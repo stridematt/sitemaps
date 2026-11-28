@@ -1,10 +1,10 @@
 {
- "today": "2026-11-27",
+ "today": "2026-11-28",
  "sitemap_urls": 36406,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 30644,
+ "event_pages_listed": 30623,
  "count_mismatch": [],
  "uncounted_city_pages": [
   [
@@ -416,12 +416,6 @@
    "Donut Decorating with the Grinch at Urban Apples"
   ],
   [
-   "/christmas-events/downtown-beloit-grand-lighted-holiday-parade-and-tree-lighting-wi",
-   "2026-11-27",
-   "/christmas-events/janesville-wi",
-   "Downtown Beloit Grand Lighted Holiday Parade and Tree Lighting"
-  ],
-  [
    "/christmas-events/downtown-hampton-lighted-boat-parade-va",
    "2026-12-12",
    "/christmas-events/newport-news-va",
@@ -694,7 +688,7 @@
   [
    "/christmas-events/krist-kindl-markt-copperas-cove-tx",
    "2026-12-06",
-   "/christmas-events/killeen-tx",
+   "/christmas-events/copperas-cove-tx",
    "Krist Kindl Markt"
   ],
   [
@@ -736,7 +730,7 @@
   [
    "/christmas-events/light-up-sanford-fl",
    "2026-12-04",
-   "/christmas-events/orlando-fl",
+   "/christmas-events/sanford-fl",
    "Light Up Sanford"
   ],
   [
@@ -816,12 +810,6 @@
    "2026-12-23",
    "/christmas-events/natal-com-criancas-matosinhos",
    "Mercado de Natal de Matosinhos (FaMa )"
-  ],
-  [
-   "/christmas-events/merry-main-street-kick-off-and-christmas-tree-lighting-mesa-az",
-   "2026-11-27",
-   "/christmas-events/phoenix-az",
-   "Merry Main Street Kick-off and Christmas Tree Lighting"
   ],
   [
    "/christmas-events/moko-pamplona-es",
@@ -904,7 +892,7 @@
   [
    "/christmas-events/north-pole-express-at-union-depot-saint-paul-mn",
    "2026-12-13",
-   "/christmas-events/minneapolis-mn",
+   "/christmas-events/saint-paul-mn",
    "North Pole Express at Union Depot"
   ],
   [
@@ -1100,12 +1088,6 @@
    "Taller navideño de armado de pesebre en yeso"
   ],
   [
-   "/christmas-events/teatro-infantil-la-vendedora-de-palabras-madrid-es",
-   "2026-11-27",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Teatro infantil: 'La vendedora de palabras'"
-  ],
-  [
    "/christmas-events/the-christmas-bakery-the-musical-die-weihnachtsbackerei-bruges-be",
    "2026-12-05",
    "/christmas-events/christmas-in-bruges-with-kids",
@@ -1209,8 +1191,8 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "Spain": 76,
-  "United States": 64,
+  "Spain": 75,
+  "United States": 62,
   "Belgium": 26,
   "Argentina": 8,
   "Portugal": 7,
@@ -1250,11 +1232,6 @@
    "Christmas Decoration Workshop for Children with Wicklow Willow at Deansgrange Library"
   ],
   [
-   "/christmas-events/christmas-on-main-and-stuart-tree-lighting-fl",
-   "/christmas-events/stuart-fl",
-   "Christmas on Main and Stuart Tree Lighting"
-  ],
-  [
    "/christmas-events/dlr-elf-dash-dublin-ie",
    "/christmas-events/dublin-ie",
    "dlr Elf Dash 2026"
@@ -1285,7 +1262,7 @@
    "Tidings of Tradition: Christmas Tour 2026"
   ]
  ],
- "past_not_listed": 415,
+ "past_not_listed": 441,
  "other": [
   [
    "/christmas-events/arrival-and-sint-festival-in-zandvoort-intocht-en-sintfestival-zandvoort-nl",
