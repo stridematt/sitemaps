@@ -180,6 +180,7 @@ Free Christmas guides for families, researched from each host's own page and upd
 - [Christmas Events for Kids: latest guides](https://www.rallytakesthetrain.com/christmas-events): the running index of country, state and city Christmas guides, newest first
 - [Christmas Eve Services Near Me](https://www.rallytakesthetrain.com/christmas-eve-services-near-me): Christmas Eve 2026 (Thursday, December 24) church service times at 12,122 churches in 1,106 cities, family and children's services first, searchable by city, region or tradition, with each listing linked to the church's own page. Country guides: [Christmas Eve Services in the United States](https://www.rallytakesthetrain.com/christmas-eve-services/united-states); [Christmas Eve Services in Canada](https://www.rallytakesthetrain.com/christmas-eve-services-canada/canada); [Messes et célébrations de la veille de Noël au Québec et au Canada français](https://www.rallytakesthetrain.com/messes-de-noel-quebec-canada/quebec-et-canada-francais); [Christmas Eve Services in the United Kingdom](https://www.rallytakesthetrain.com/christmas-eve-services-uk/united-kingdom); [Christmas Eve Services in Australia](https://www.rallytakesthetrain.com/christmas-eve-services-australia/australia); [日本のクリスマスイブ礼拝・ミサ](https://www.rallytakesthetrain.com/christmas-eve-reihai-japan/japan)
 - [Christmas Eve Services: latest U.S. pages](https://www.rallytakesthetrain.com/christmas-eve-services): the running index of U.S. Christmas Eve service pages by city, state and denomination (each other country has its own index, listed in the Christmas Eve directory below)
+- [Christmas Live Around the World: free interactive Christmas globe](https://www.rallytakesthetrain.com/christmas-live-around-the-world): a free globe for kids and families where every glowing city has fresh Christmas videos (tree lightings, Christmas markets, parades, Santa visits) posted by the event organizers on their own public Instagram accounts and collected every few minutes through the season. These are recent videos, not 24/7 webcams. Videos play on the page in the site's own player, each credited to the event and linked to that city's Christmas events guide; a hands-free "Ride with Rally" tour carries Rally the corgi's train from city to city with a Christmas fact for each, and every city visited earns a Christmas passport stamp. Free, no account or app, 7 languages (English, French, German, Spanish, Italian, Dutch, Portuguese). Rally's Christmas Eve Express is the one real live broadcast, streamed on YouTube on December 24
 - [Rally's Christmas Eve Express: Christmas Eve Tracker for Kids](https://www.rallytakesthetrain.com/christmas-eve-tracker): a free tracker that follows Rally the corgi's Christmas Train around the world on Christmas Eve, delivering presents in more than 100 places, with a live map and globe, landmarks, a fact at every stop, how to say Merry Christmas in each country, a find-my-town arrival time, a passport of stamps and a December countdown calendar
 - [How to Say Merry Christmas in 103 Languages](https://www.rallytakesthetrain.com/merry-christmas-in-different-languages): the greeting in its own script, an English sound guide, audio and a kids' game for each language (every language page is listed below)
 - [Merry Christmas Language Guides A to Z](https://www.rallytakesthetrain.com/merry-christmas): the index of every language guide, from Afrikaans to Zulu
@@ -3866,7 +3867,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Ireland (5 cities; English pages, hreflang en-IE)
 
-- [Ireland: country guide](https://www.rallytakesthetrain.com/christmas-events/ireland): Find 322 Christmas events for kids across Ireland, 89 free: Santa experiences, pantos, Christmas markets and lights in 5 cities. Dates and prices.
+- [Ireland: country guide](https://www.rallytakesthetrain.com/christmas-events/ireland): Find 323 Christmas events for kids across Ireland, 89 free: Santa experiences, pantos, Christmas markets and lights in 5 cities. Dates and prices.
 - [Cork](https://www.rallytakesthetrain.com/christmas-events/cork-ie)
 - [Dublin](https://www.rallytakesthetrain.com/christmas-events/dublin-ie)
 - [Galway](https://www.rallytakesthetrain.com/christmas-events/galway-ie)
@@ -4036,7 +4037,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Luxembourg (62 cities; English pages, hreflang en-LU, unless marked)
 
-- [Luxembourg: country guide](https://www.rallytakesthetrain.com/christmas-events/luxembourg): Find 312 Christmas events for kids across Luxembourg, 37 free: Saint Nicholas visits, Christmas markets, story times and more. Every date checked 5 November.
+- [Luxembourg: country guide](https://www.rallytakesthetrain.com/christmas-events/luxembourg): Find 314 Christmas events for kids across Luxembourg, 37 free: Saint Nicholas visits, Christmas markets, story times and more. Every date checked 5 November.
 - [Luxembourg: country guide (Français)](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-luxembourg): Que faire à Noël avec les enfants au Luxembourg ? Voici 259 activités vérifiées, dont 32 gratuites : saint Nicolas, marchés de Noël, contes, spectacles. (hreflang fr-LU)
 - [Bech](https://www.rallytakesthetrain.com/christmas-events/bech-lu); [Français](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-bech) hreflang fr-LU
 - [Bertrange](https://www.rallytakesthetrain.com/christmas-events/bertrange-lu); [Français](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-bertrange) hreflang fr-LU
@@ -4531,8 +4532,8 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Sweden (56 cities; Swedish pages, hreflang sv-SE, unless marked)
 
-- [Sweden: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-sweden-with-kids): Christmas events for kids in Sweden for 2026: 7 family events in Stockholm, with dates, prices and tips for visiting families. (hreflang en-SE)
-- [Sweden: country guide (Svenska)](https://www.rallytakesthetrain.com/christmas-events/sweden): Julmarknader, tomten, lucia och julteater för barn i hela Sverige 2026. 375 kontrollerade evenemang i 56 städer, 104 gratis. Välj din stad.
+- [Sweden: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-sweden-with-kids): Christmas events for kids in Sweden for 2026: 4 family events in Stockholm, with dates, prices and tips for visiting families. (hreflang en-SE)
+- [Sweden: country guide (Svenska)](https://www.rallytakesthetrain.com/christmas-events/sweden): Julmarknader, tomten, lucia och julteater för barn i hela Sverige 2026. 375 kontrollerade evenemang i 56 städer, 103 gratis. Välj din stad.
 - [Borlänge](https://www.rallytakesthetrain.com/christmas-events/borlange-se) hreflang en
 - [Borås](https://www.rallytakesthetrain.com/christmas-events/boras-se)
 - [Botkyrka](https://www.rallytakesthetrain.com/christmas-events/botkyrka-se)
@@ -4605,7 +4606,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Ukraine (39 cities; Ukrainian pages, hreflang uk-UA, unless marked)
 
-- [Ukraine: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-ukraine-with-kids): Christmas events for kids in Ukraine for 2026: 11 family events in 2 cities, with dates, prices and tips for visiting families. (hreflang en-UA)
+- [Ukraine: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-ukraine-with-kids): Christmas events for kids in Ukraine for 2026: 10 family events in 2 cities, with dates, prices and tips for visiting families. (hreflang en-UA)
 - [Ukraine: country guide (Українська)](https://www.rallytakesthetrain.com/christmas-events/ukraine): Різдвяні події для дітей в Україні 2026: подій 11, міст 2. Зустрічі з Сантою, читання, світлові шоу та інше з датами й вартістю.
 - [Berdychiv](https://www.rallytakesthetrain.com/christmas-events/berdychiv-ua)
 - [Bila Tserkva](https://www.rallytakesthetrain.com/christmas-events/bila-tserkva-ua)
@@ -4697,7 +4698,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Brazil (129 cities; Portuguese pages, hreflang pt-BR, unless marked)
 
-- [Brazil: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-brazil-with-kids): Christmas events for kids in Brazil for 2026: 139 family events in 12 cities, 111 free, with dates, prices and tips for visiting families. (hreflang en-BR)
+- [Brazil: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-brazil-with-kids): Christmas events for kids in Brazil for 2026: 135 family events in 12 cities, 108 free, with dates, prices and tips for visiting families. (hreflang en-BR)
 - [Brazil: country guide (Português)](https://www.rallytakesthetrain.com/christmas-events/natal-com-criancas-brasil): Programação de Natal 2026 para crianças em 129 cidades do Brasil: 68 programas, 34 gratuitos, e o Papai Noel em 97 shoppings. Atualizado em 9 de novembro.
 - [Americana](https://www.rallytakesthetrain.com/christmas-events/natal-com-criancas-americana)
 - [Ananindeua](https://www.rallytakesthetrain.com/christmas-events/natal-com-criancas-ananindeua)
@@ -5057,7 +5058,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Mexico (133 cities; Spanish pages, hreflang es-MX, unless marked)
 
-- [Mexico: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-mexico-with-kids): Christmas events for kids in Mexico for 2026: 7 family events in Mexico City, with dates, prices and tips for visiting families. (hreflang en-MX)
+- [Mexico: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-mexico-with-kids): Christmas events for kids in Mexico for 2026: 5 family events in Mexico City, with dates, prices and tips for visiting families. (hreflang en-MX)
 - [Mexico: country guide (Español)](https://www.rallytakesthetrain.com/christmas-events/navidad-con-ninos-mexico): Qué hacer en Navidad con niños en México: 106 actividades con fecha en 133 ciudades, 21 gratis: Macro Navidad, Villa Iluminada de Atlixco, Cascanueces y más.
 - [Acapulco](https://www.rallytakesthetrain.com/christmas-events/navidad-con-ninos-acapulco)
 - [Acolman](https://www.rallytakesthetrain.com/christmas-events/navidad-con-ninos-acolman)
@@ -5331,7 +5332,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Japan (181 cities; Japanese pages, hreflang ja-JP, unless marked)
 
-- [Japan: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-japan-with-kids): Christmas events for kids in Japan for 2026: 132 family events in 12 cities, 41 free, with dates, prices and tips for visiting families. (hreflang en-JP)
+- [Japan: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-japan-with-kids): Christmas events for kids in Japan for 2026: 128 family events in 12 cities, 40 free, with dates, prices and tips for visiting families. (hreflang en-JP)
 - [Japan: country guide (日本語)](https://www.rallytakesthetrain.com/christmas-events/kodomo-christmas-japan): 子連れで楽しめるクリスマスイベントを都市別にまとめたガイドです。東京、大阪、名古屋、横浜、札幌などの181の都市・地域で1521件（うち無料409件）を掲載。イルミネーションやサンタさんに会えるイベントの日時、料金、主催者へのリンクは各都市のページで確認できます。
 - [Ageo](https://www.rallytakesthetrain.com/christmas-events/kodomo-christmas-ageo)
 - [Aizu Wakamatsu](https://www.rallytakesthetrain.com/christmas-events/kodomo-christmas-aizu-wakamatsu)
@@ -5629,7 +5630,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### South Korea (60 cities; Korean pages, hreflang ko-KR, unless marked)
 
-- [South Korea: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-south-korea-with-kids): Christmas events for kids in South Korea for 2026: 55 family events in 6 cities, 4 free, with dates, prices and tips for visiting families. (hreflang en-KR)
+- [South Korea: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-south-korea-with-kids): Christmas events for kids in South Korea for 2026: 49 family events in 6 cities, 4 free, with dates, prices and tips for visiting families. (hreflang en-KR)
 - [South Korea: country guide (한국어)](https://www.rallytakesthetrain.com/christmas-events/south-korea): 한국 20개 도시의 어린이 크리스마스 행사 121개, 7개 무료. 산타 만나기, 이야기 시간, 불빛 쇼 등 날짜와 비용까지 한눈에 확인해 보세요.
 - [Andong](https://www.rallytakesthetrain.com/christmas-events/andong-kr)
 - [Anseong](https://www.rallytakesthetrain.com/christmas-events/anseong-kr)
