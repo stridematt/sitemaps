@@ -1685,13 +1685,170 @@ __name(getServices, "getServices");
   return null;
 }
 __name(healerFor, "healerFor");
+/* ---- Nov 29 2026: events with more than one date. Each card gets every date in its own section (date stubs plus
+   a fold-out list with times, or a season bar for a long run), and a live signal worked out in the visitor's own
+   time ("Happening now", "Open now", "Next: Tue, Dec 1 · in 2 days", "Last day today"). Trial on MD_PAGES first. ---- */
+var MD_PAGES = new Set(["/christmas-events/new-york-ny"]);
+var MD_MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+var MD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+var MD_WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+function mdDate(s) { const a = String(s).split("-"); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
+function mdShort(s) { const d = mdDate(s); return `${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdDay(s) { const d = mdDate(s); return `${MD_WD[d.getUTCDay()]}, ${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdTime(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? "am" : "pm"}`; }
+function mdEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+function mdCal(attr) { try { return JSON.parse(attr.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { return null; } }
+function mdRow(e, cls) {
+  const t = e.st ? mdTime(e.st) + (e.en ? ` to ${mdTime(e.en)}` : "") : e.to && e.to > e.d ? `Through ${mdShort(e.to)}` : "All day";
+  return `<li class="rtt-md__r${cls || ""}" data-d="${e.d}"${e.st ? ` data-st="${e.st}"` : ""}${e.en ? ` data-en="${e.en}"` : ""}><span class="rtt-md__rd">${mdDay(e.d)}</span><span class="rtt-md__rt">${t}<b class="rtt-md__tag"></b></span><button type="button" class="rtt-md__cal" data-d="${e.d}" data-ke-skip>+ Calendar</button></li>`;
+}
+function mdSection(cal) {
+  const E = (cal && Array.isArray(cal.d) ? cal.d : []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || "")).map((r) => ({ d: r[0], st: r[1] || "", en: r[2] || "", to: r[3] || "" }));
+  const range = E.filter((e) => e.to && e.to > e.d).sort((a, b) => (b.to > a.to ? 1 : -1))[0] || null;
+  const occ = E.filter((e) => e !== range).sort((a, b) => (a.d + a.st > b.d + b.st ? 1 : -1));
+  if (range) {
+    const sp = occ.filter((e) => e.d >= range.d && e.d <= range.to);
+    return `<div class="rtt-md rtt-md--run" data-rtt-md data-from="${range.d}" data-to="${range.to}"><div class="rtt-md__hd"><span class="rtt-md__t">The season</span><span class="rtt-md__n" data-md-note>${mdShort(range.d)} to ${mdShort(range.to)}</span></div><div class="rtt-md__bar" aria-hidden="true"><i class="rtt-md__fill"></i><i class="rtt-md__pin"></i></div><div class="rtt-md__ends"><span>Opens ${mdShort(range.d)}</span><span data-md-mid></span><span>Closes ${mdShort(range.to)}</span></div>` + (sp.length ? `<span class="rtt-md__t rtt-md__t2">Special dates</span><ul class="rtt-md__rows" role="list">${sp.map((e) => mdRow(e)).join("")}</ul>` : "") + `</div>`;
+  }
+  const days = [...new Set(occ.map((e) => e.d))];
+  if (days.length < 2) return "";
+  const wds = new Set(days.map((s) => mdDate(s).getUTCDay()));
+  const every = days.length >= 3 && wds.size === 1 ? ` <span>· every ${MD_WDL[[...wds][0]]}</span>` : "";
+  const SHOW = 8, stubs = days.slice(0, SHOW).map((s) => { const d = mdDate(s); return `<li class="rtt-md__s" data-d="${s}"><span class="rtt-md__k">${MD_WD[d.getUTCDay()]}</span><b>${d.getUTCDate()}</b><span>${MD_MO[d.getUTCMonth()]}</span></li>`; }).join("") + (days.length > SHOW ? `<li class="rtt-md__s rtt-md__s--more"><button type="button" class="rtt-md__more" data-ke-skip><b>+${days.length - SHOW}</b><span>more</span></button></li>` : "");
+  return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>See all ${days.length} dates and times</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
+}
+var MD_CSS = `<style id="rtt-md-css">
+.rtt-md{margin:0 0 14px;padding:14px;border:1px solid #efe5d6;border-radius:14px;background:#fff;font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;color:#2b2622}
+.rtt-md__hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;margin:0 0 12px}
+.rtt-md__t{font:800 15px/1.3 "Nunito",sans-serif}.rtt-md__t span{font-weight:600;color:#5f5650}.rtt-md__t2{display:block;margin:16px 0 2px}
+.rtt-md__n{font:700 13px/1.3 "Nunito",sans-serif;color:#5f5650}.rtt-md__n.is-now{color:#155c39}.rtt-md__n.is-soon{color:#7a2f26}
+.rtt-post .rtt-md ol,.rtt-post .rtt-md ul{list-style:none!important;margin:0!important;padding:0!important}.rtt-post .rtt-md li{margin:0!important;padding-left:0}.rtt-md li::before{display:none!important;content:none!important}
+.rtt-post .rtt-md .rtt-md__stubs{display:flex!important;gap:8px;overflow-x:auto;padding:2px!important;scrollbar-width:thin}
+.rtt-md__s,.rtt-md__more{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:66px;border-radius:10px;background:#fbf8f2;box-shadow:inset 0 0 0 1px #efe5d6;font:700 11px/1 "Nunito",sans-serif;color:#5f5650}
+.rtt-md__s b,.rtt-md__more b{margin:3px 0 2px;font:600 22px/1 "Fraunces",Georgia,serif;color:#2b2622}.rtt-md__s--more{box-shadow:none;background:none}.rtt-md__more{border:0;cursor:pointer;padding:0}
+.rtt-md__s.is-past{opacity:.45}.rtt-md__s.is-past b{text-decoration:line-through}.rtt-md__s.is-today{background:#e3f2e8;box-shadow:inset 0 0 0 2px #1f7a4d;color:#155c39}.rtt-md__s.is-next{background:#fdebe7;box-shadow:inset 0 0 0 2px #ee7b6c;color:#b8443a}
+.rtt-md__all{margin:12px 0 0}.rtt-md__all>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:0 14px;border-radius:12px;background:#fbf5ea;font:700 14.5px/1.2 "Nunito",sans-serif;color:#7a2f26;cursor:pointer;list-style:none}
+.rtt-md__all>summary::-webkit-details-marker{display:none}.rtt-md__all>summary::after{content:"";width:8px;height:8px;border-right:2px solid #b8443a;border-bottom:2px solid #b8443a;transform:rotate(45deg) translateY(-2px)}.rtt-md__all[open]>summary::after{transform:rotate(225deg)}
+.rtt-post .rtt-md .rtt-md__r{display:grid;grid-template-columns:7.4em minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:9px 10px!important;border-radius:10px;font:600 14.5px/1.35 "Nunito",sans-serif}
+.rtt-md__r.is-today{background:#f2f9f4}.rtt-md__r.is-past{opacity:.5}.rtt-md__r.is-past .rtt-md__rd{text-decoration:line-through}.rtt-md__tag{margin-left:6px;font-weight:800;color:#155c39}.rtt-md__tag.is-last{color:#b8443a}
+.rtt-md__cal{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #efe5d6;background:#fff;font:700 12.5px "Nunito",sans-serif;color:#b8443a;cursor:pointer;white-space:nowrap}.rtt-md__r.is-past .rtt-md__cal,.rtt-pe-ride:not(:has(.rtt-cal)) .rtt-md__cal{display:none}
+.rtt-md__bar{position:relative;height:10px;margin:4px 6px 0;border-radius:999px;background:#f1ebe1}.rtt-md__fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#9fd3b4,#1f7a4d)}.rtt-md__pin{position:absolute;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #1f7a4d;display:none}
+.rtt-md__ends{display:flex;justify-content:space-between;gap:8px;margin:8px 4px 0;font:700 12.5px/1.2 "Nunito",sans-serif;color:#5f5650}.rtt-md__ends [data-md-mid]{color:#155c39}
+.rtt-md-sig{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:5px 12px;border-radius:999px;font:800 13px/1.25 "Nunito",sans-serif;background:#f6ecd9;color:#7a2f26}.rtt-md-sig--now{background:#e3f2e8;color:#155c39;padding-left:10px}.rtt-md-sig--urgent{background:#fdebe7;color:#9a3329}
+.rtt-md-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1f7a4d;animation:rttmdp 1.8s ease-out infinite}@keyframes rttmdp{0%{box-shadow:0 0 0 0 rgba(31,122,77,.45)}70%{box-shadow:0 0 0 7px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
+.rtt-xt.rtt-xt--now{background:#e3f2e8!important;box-shadow:inset 0 0 0 2px #1f7a4d}.rtt-xt--now .rtt-xt__m{color:#1f7a4d!important;letter-spacing:.08em}.rtt-xt--now::after{border-right-color:rgba(31,122,77,.35)!important}
+.rtt-post .rtt-md .rtt-md__s>span,.rtt-post .rtt-md .rtt-md__more>span{font:700 11px/1.1 "Nunito",sans-serif!important;letter-spacing:.02em}.rtt-post .rtt-md .rtt-md__s>b,.rtt-post .rtt-md .rtt-md__more>b{font:600 22px/1 "Fraunces",Georgia,serif!important}
+.rtt-post .rtt-md .rtt-md__t{font:800 15px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-md .rtt-md__t span{font-weight:600!important}.rtt-post .rtt-md .rtt-md__n{font:700 13px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-md .rtt-md__ends{font:700 12.5px/1.2 "Nunito",sans-serif!important}
+.rtt-post .rtt-md .rtt-md__r,.rtt-post .rtt-md .rtt-md__r span{font-size:14.5px!important;line-height:1.35!important}.rtt-post .rtt-md .rtt-md__rd{font-weight:800}.rtt-post .rtt-md .rtt-md__all>summary{font:700 14.5px/1.2 "Nunito",sans-serif!important}
+.rtt-post .rtt-md-sig{font:800 13px/1.25 "Nunito",sans-serif!important}
+@media (max-width:480px){.rtt-post .rtt-md .rtt-md__r{grid-template-columns:minmax(0,1fr) auto}.rtt-md__rt{grid-column:1/-1;grid-row:2}}
+@media (prefers-reduced-motion:reduce){.rtt-md-dot{animation:none}}
+</style>`;
+var MD_JS = String.raw`<script id="rtt-md-js">(function(){
+var MO=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function p2(n){return (n<10?"0":"")+n;}
+function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());}
+function dt(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2]);}
+function diff(a,b){return Math.round((dt(b)-dt(a))/864e5);}
+function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?(+m[1])*60+(+m[2]):null;}
+function t12(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
+function sh(s){var d=dt(s);return MO[d.getMonth()]+" "+d.getDate();}
+function day(s){var d=dt(s);return WD[d.getDay()]+", "+MO[d.getMonth()]+" "+d.getDate();}
+function ord(n){return n+(n%10===1&&n%100!==11?"st":n%10===2&&n%100!==12?"nd":n%10===3&&n%100!==13?"rd":"th");}
+function cardState(c,now){
+ var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}
+ var today=iso(now),nm=now.getHours()*60+now.getMinutes();
+ var E=(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}).map(function(r){return {d:r[0],st:r[1]||"",en:r[2]||"",to:r[3]||""};});
+ var range=null;E.forEach(function(e){if(e.to&&e.to>e.d&&(!range||e.to>range.to))range=e;});
+ var occ=E.filter(function(e){return e!==range;}).sort(function(a,b){return a.d+a.st>b.d+b.st?1:-1;});
+ var v=c.querySelector(".rtt-xc__v"),opens=!range&&occ.length===1&&v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent);
+ function done(e){if(e.d<today)return true;if(e.d>today)return false;var en=mins(e.en),st=mins(e.st);if(en!==null)return nm>en;if(st!==null)return nm>st+120;return false;}
+ var multi=occ.length>1,lastOcc=occ[occ.length-1],s=null;
+ var tod=occ.filter(function(e){return e.d===today&&!done(e);})[0];
+ if(tod){var st=mins(tod.st),en=mins(tod.en),last=multi&&!range&&tod===lastOcc;
+  var txt=st===null?"Happening today":(en!==null&&nm>=st)?"Happening now · until "+t12(tod.en):(st>=17*60?"Tonight · ":"Today · ")+t12(tod.st)+(en!==null?" to "+t12(tod.en):"");
+  s={k:last?"urgent":"now",t:(last?"Last date · ":"")+txt,today:true};}
+ else if(range&&range.d<=today&&today<=range.to){var left=diff(today,range.to);
+  s=left===0?{k:"urgent",t:"Last day today",today:true}:left===1?{k:"urgent",t:"Ends tomorrow",run:true}:left<=6?{k:"urgent",t:"Ends "+WDL[dt(range.to).getDay()],run:true}:{k:"now",t:"Open now · through "+sh(range.to),run:true};}
+ else if(opens&&occ[0].d<=today){s={k:"now",t:"Open now · opened "+sh(occ[0].d),run:true,opened:true};}
+ else{var nx=occ.filter(function(e){return !done(e);})[0],start=range&&range.d>today?range.d:null;
+  var nd=nx?nx.d:null;if(start&&(!nd||start<=nd)){var dl=diff(today,start);if(dl<=7)s={k:"soon",t:dl===1?"Opens tomorrow":"Opens "+day(start)};}
+  else if(nx){var dn=diff(today,nx.d),wk=dt(nx.d).getDay(),tn=nx.st?" · "+t12(nx.st):"",isLast=multi&&nx===lastOcc;
+   if(dn===1)s={k:isLast?"urgent":"soon",t:(isLast?"Last date · ":"")+"Tomorrow"+tn};
+   else if(dn<=6&&(wk===0||wk===6)&&now.getDay()>=1&&now.getDay()<=5)s={k:isLast?"urgent":"soon",t:(isLast?"Last date · ":"")+"This weekend · "+WD[wk]+tn};
+   else if(dn<=7)s={k:isLast?"urgent":"soon",t:(isLast?"Last date: ":multi?"Next: ":"")+day(nx.d)+tn+" · in "+dn+" days"};}}
+ return {s:s,occ:occ,range:range,today:today,done:done,tod:tod};}
+function paint(c,now){
+ var r=cardState(c,now);if(!r)return;var s=r.s,head=c.querySelector(".rtt-xh>div:nth-child(2)"),sig=c.querySelector(".rtt-md-sig");
+ if(c.matches&&c.matches(".rtt-fp__h--past~section"))s=null;
+ if(s&&head){if(!sig){sig=document.createElement("span");head.insertBefore(sig,head.firstChild);}
+  sig.className="rtt-md-sig rtt-md-sig--"+s.k;sig.innerHTML=(s.k==="now"||s.today?'<span class="rtt-md-dot" aria-hidden="true"></span>':"")+s.t.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+ else if(sig)sig.remove();
+ var tile=c.querySelector(".rtt-xt");if(tile){if(!tile.hasAttribute("data-md-orig"))tile.setAttribute("data-md-orig",tile.innerHTML);
+  var on=s&&(s.today||s.run);tile.classList.toggle("rtt-xt--now",!!on);
+  if(s&&s.today&&r.tod){var d=dt(r.tod.d);tile.innerHTML='<span class="rtt-xt__m">TODAY</span><span class="rtt-xt__d">'+d.getDate()+'</span><span class="rtt-xt__s">'+WD[d.getDay()]+'</span>';}
+  else if(s&&s.run){tile.innerHTML='<span class="rtt-xt__m">OPEN</span><span class="rtt-xt__d">now</span><span class="rtt-xt__s">'+(r.range?"to "+sh(r.range.to):"since "+sh(r.occ[0].d))+'</span>';}
+  else tile.innerHTML=tile.getAttribute("data-md-orig");}
+ var md=c.querySelector("[data-rtt-md]");if(!md)return;var today=r.today,note=md.querySelector("[data-md-note]");
+ if(md.hasAttribute("data-from")){var f=md.getAttribute("data-from"),t=md.getAttribute("data-to"),len=diff(f,t),at=diff(f,today),pct=Math.max(0,Math.min(1,at/len)),fill=md.querySelector(".rtt-md__fill"),pin=md.querySelector(".rtt-md__pin"),mid=md.querySelector("[data-md-mid]");
+  fill.style.width=(pct*100)+"%";pin.style.left=(pct*100)+"%";pin.style.display=today>=f&&today<=t?"block":"none";
+  if(today<f){note.textContent="Opens in "+diff(today,f)+" days";note.className="rtt-md__n is-soon";mid.textContent="";}
+  else if(today>t){note.textContent="This season has ended";note.className="rtt-md__n";mid.textContent="";}
+  else{var lf=diff(today,t);note.textContent="Day "+(at+1)+" of "+(len+1)+" · "+(lf===0?"last day":lf+(lf===1?" day":" days")+" left");note.className="rtt-md__n is-now";mid.textContent="Today";}}
+ var stubs=[].slice.call(md.querySelectorAll(".rtt-md__s[data-d]")),rows=[].slice.call(md.querySelectorAll(".rtt-md__r[data-d]"));
+ var days=r.occ.map(function(e){return e.d;}).filter(function(d,i,a){return a.indexOf(d)===i;});
+ var nextDay=null;r.occ.forEach(function(e){if(!nextDay&&!r.done(e)&&e.d!==today)nextDay=e.d;});
+ var todayOn=r.occ.some(function(e){return e.d===today&&!r.done(e);});
+ stubs.forEach(function(el){var d=el.getAttribute("data-d"),k=el.querySelector(".rtt-md__k"),past=d<today||(d===today&&!todayOn);
+  el.classList.toggle("is-past",past);el.classList.toggle("is-today",d===today&&todayOn);el.classList.toggle("is-next",!todayOn&&d===nextDay);
+  if(!k.hasAttribute("data-wd"))k.setAttribute("data-wd",k.textContent);k.textContent=d===today&&todayOn?"Today":(!todayOn&&d===nextDay)?"Next":k.getAttribute("data-wd");});
+ rows.forEach(function(el,i){var d=el.getAttribute("data-d"),e=r.occ.filter(function(x){return x.d===d&&x.st===(el.getAttribute("data-st")||"");})[0]||{d:d,st:"",en:""},past=r.done(e),tag=el.querySelector(".rtt-md__tag");
+  el.classList.toggle("is-past",past);el.classList.toggle("is-today",d===today&&!past);
+  var st=mins(e.st),en=mins(e.en),nm=new Date().getHours()*60+new Date().getMinutes(),isLast=!md.hasAttribute("data-from")&&i===rows.length-1&&!past;
+  var isNext=!past&&d===nextDay&&d!==today,dn=isNext?diff(today,d):0;tag.className="rtt-md__tag"+((isLast||isNext)&&d!==today?" is-last":"");tag.textContent=d===today&&!past?(st!==null&&en!==null&&nm>=st?"· On now":"· Today"):isLast?"· Last date"+(isNext&&dn<=7?(dn===1?", tomorrow":", in "+dn+" days"):""):isNext&&dn<=7?(dn===1?"· Tomorrow":"· in "+dn+" days"):"";});
+ if(note&&!md.hasAttribute("data-from")){var n=days.length;
+  if(todayOn){note.textContent=ord(days.indexOf(today)+1)+" of "+n+" is today";note.className="rtt-md__n is-now";}
+  else if(nextDay){var dn=diff(today,nextDay);note.textContent=dn===1?"Next one is tomorrow":"Next in "+dn+" days";note.className="rtt-md__n is-soon";}
+  else{note.textContent="All dates have passed";note.className="rtt-md__n";}}
+ var all=md.querySelector(".rtt-md__all");if(all&&todayOn&&!all.hasAttribute("data-md-auto")){all.open=true;all.setAttribute("data-md-auto","");}}
+function run(){var now=new Date();[].forEach.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]"),function(c){try{paint(c,now);}catch(e){}});}
+document.addEventListener("click",function(ev){var t=ev.target.closest&&ev.target.closest(".rtt-md__more,.rtt-md__cal");if(!t)return;var c=t.closest("section.rtt-pe-ride");
+ if(t.classList.contains("rtt-md__more")){var a=c.querySelector(".rtt-md__all");if(a){a.open=true;a.scrollIntoView({block:"nearest",behavior:"smooth"});}return;}
+ var w=c.querySelector(".rtt-cal");if(!w)return;var sel=w.querySelector("select"),d=t.getAttribute("data-d");
+ if(sel){var D=JSON.parse(c.getAttribute("data-cal")),tu=new Date().toISOString().slice(0,10),ds=D.d.filter(function(x){return (x[3]||x[0])>=tu;});if(!ds.length)ds=D.d.slice(-1);ds.forEach(function(x,i){if(x[0]===d)sel.value=String(i);});}
+ var b=w.querySelector(".rtt-cal__b"),m=w.querySelector(".rtt-cal__m");if(b&&m&&m.hidden)b.click();w.scrollIntoView({block:"nearest",behavior:"smooth"});});
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();setInterval(run,60000);
+})();</script>`;
+function addMultiDates(html) {
+  if (!html || html.includes('id="rtt-md-js"')) return null;
+  let out = "", last = 0, n = 0;
+  for (const m of html.matchAll(CARD_RE)) {
+    if (m.index < last) continue;
+    const end = sectionEnd(html, m.index);
+    if (end < 0) continue;
+    let card = html.slice(m.index, end);
+    const attr = (m[1].match(/data-cal="([^"]*)"/) || [])[1];
+    if (attr && !card.includes("data-rtt-md")) {
+      const sec = mdSection(mdCal(attr));
+      const ul = card.indexOf('<ul class="rtt-xc"'), ue = ul < 0 ? -1 : card.indexOf("</ul>", ul);
+      if (sec && ue > 0) { card = card.slice(0, ue + 5) + "\n  " + sec + card.slice(ue + 5); n++; }
+    }
+    out += html.slice(last, m.index) + card;
+    last = end;
+  }
+  out += html.slice(last);
+  out = out.replace("</head>", MD_CSS + "</head>");
+  const b = out.lastIndexOf("</body>");
+  out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
+  return out;
+}
 function runHealer(kind, html, live, path, today, cardDb) {
   if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
   const mod = live.mod && live.mod[path];
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -2085,4 +2242,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection };
