@@ -1874,7 +1874,7 @@ var GO_CSS = `<style id="rtt-go-css">.rtt-go{box-sizing:border-box;position:rela
 .rtt-go__s:hover{border-color:#b8443a}
 .rtt-go__x{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#7a6e64;font:400 24px/1 system-ui,sans-serif;cursor:pointer;padding:0}
 .rtt-go__x:hover{background:#f3ead9}
-.rtt-go a:focus-visible,.rtt-go button:focus-visible{outline:3px solid #2f6f8f;outline-offset:2px}
+.rtt-go:focus{outline:none}.rtt-go a:focus-visible,.rtt-go button:focus-visible{outline:3px solid #2f6f8f;outline-offset:2px}
 @media (max-width:640px){.rtt-go{margin:0 0 18px;padding:16px 15px}.rtt-go__h{font-size:19px}}</style>`;
 var GO_JS_BODY = `(function(){if(window.__rttGo)return;window.__rttGo=1;
 var K="rtt-go-v1",me=document.currentScript,PL=(me&&me.getAttribute("data-l"))||"";
@@ -1924,7 +1924,11 @@ function arrive(){var s=null;try{s=JSON.parse(sessionStorage.getItem(K)||"null")
   if(navigator.share){navigator.share({title:nm,text:nm,url:url}).catch(function(){});return;}
   copy(url).then(function(ok){if(ok){sh.textContent=T.sd;setTimeout(function(){sh.textContent=T.s;},2500);}});});
  R.parentNode.insertBefore(b,R);ga("christmas_go_banner",{event_id:id,copied:s.c?1:0});
- try{var top=b.getBoundingClientRect().top+window.pageYOffset-96;window.scrollTo(0,Math.max(0,top));b.focus({preventScroll:true});}catch(x){}}
+ function off(){var o=0;[].forEach.call(document.querySelectorAll("header,#header,.header,.Header,[data-rtt-sticky]"),function(h){try{var r=h.getBoundingClientRect(),p=getComputedStyle(h).position;if((p==="fixed"||p==="sticky")&&r.top<=1&&r.bottom>o&&r.bottom<window.innerHeight/2)o=r.bottom;}catch(x){}});return Math.max(o,72)+16;}
+ function show(){try{window.scrollTo(0,Math.max(0,b.getBoundingClientRect().top+window.pageYOffset-off()));}catch(x){}}
+ show();try{b.focus({preventScroll:true});}catch(x){}
+ var moved=false;["wheel","touchmove","keydown"].forEach(function(n){window.addEventListener(n,function(){moved=true;},{passive:true,once:true});});
+ window.addEventListener("load",function(){setTimeout(function(){if(!moved)show();},150);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrive);else arrive();
 })();`;
 function goLayer(html, lang) {
