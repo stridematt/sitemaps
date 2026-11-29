@@ -1768,10 +1768,12 @@ function state(c,now){
  var multi=occ.length>1,lastOcc=occ[occ.length-1],s=null;
  var tod=occ.filter(function(e){return e.d===today&&!done(e);})[0];
  var running=range&&range.d<=today&&today<=range.to;
- if(tod){var st=mins(tod.st),en=mins(tod.en),last=multi&&!range&&tod===lastOcc,live=st!==null&&en!==null&&nm>=st;
-  var txt=st===null?(running?"Open today":"Today"):live?"Happening now · until "+t12(tod.en):(st>=17*60?"Tonight at ":"Today at ")+t12(tod.st);
+ if(tod){var st=mins(tod.st),en=mins(tod.en),last=multi&&!range&&tod===lastOcc,live=st!==null&&nm>=st&&(en===null||nm<=en),eve=st!==null&&st>=17*60,txt;
+  if(st===null)txt=last?"Last date: today":running?"Open today":"Today";
+  else if(live)txt="Happening now"+(last?" · last date":"")+(en!==null?" · until "+t12(tod.en):" · started at "+t12(tod.st));
+  else txt=last?"Last date: "+(eve?"tonight":"today")+" at "+t12(tod.st):(eve?"Tonight at ":"Today at ")+t12(tod.st);
   if(running&&!live&&st!==null)txt+=(range.to===today?" · last day":" · open through "+sh(range.to));
-  s={k:last?"urgent":"now",t:(last?"Last date: ":"")+txt,pulse:live,today:tod.d};}
+  s={k:last?"urgent":"now",t:txt,pulse:live,today:tod.d};}
  else if(running){var left=diff(today,range.to);
   s=left===0?{k:"urgent",t:"Last day today",today:today}:left===1?{k:"urgent",t:"Open today · ends tomorrow",today:today}:left<=6?{k:"urgent",t:"Open today · ends "+WDL[dt(range.to).getDay()],today:today}:{k:"now",t:"Open today · through "+sh(range.to),today:today};}
  else if(opens&&occ[0].d<=today){s={k:"now",t:"Open today · since "+sh(occ[0].d),today:today};}
@@ -1823,7 +1825,9 @@ function paint(c,now){
  else if(sig)sig.parentNode.removeChild(sig);
  var tile=c.querySelector(".rtt-xt");if(tile){if(!tile.hasAttribute("data-md-orig"))tile.setAttribute("data-md-orig",tile.innerHTML);
   if(s&&s.today){var d=dt(s.today);tile.classList.add("rtt-xt--now");tile.innerHTML='<span class="rtt-xt__m">Today</span><span class="rtt-xt__d">'+d.getDate()+'</span><span class="rtt-xt__s">'+MO[d.getMonth()]+"</span>";}
-  else{tile.classList.remove("rtt-xt--now");tile.innerHTML=tile.getAttribute("data-md-orig");}}
+  else{tile.classList.remove("rtt-xt--now");var nx2=r.occ.filter(function(e){return !r.done(e);})[0];
+   if(!r.range&&nx2&&r.occ.length>1&&nx2.d!==r.occ[0].d){var d3=dt(nx2.d);tile.innerHTML='<span class="rtt-xt__m">'+MO[d3.getMonth()]+'</span><span class="rtt-xt__d">'+d3.getDate()+'</span><span class="rtt-xt__s">'+WD[d3.getDay()]+"</span>";}
+   else tile.innerHTML=tile.getAttribute("data-md-orig");}}
  var w=c.querySelector(".rtt-cal:not([data-md-cal])");if(w)upgradeCal(c,w,now);
  var md=c.querySelector("[data-rtt-md]");if(!md)return;var today=r.today,note=md.querySelector("[data-md-note]");
  if(md.hasAttribute("data-from")){var f=md.getAttribute("data-from"),t=md.getAttribute("data-to"),len=diff(f,t),at=diff(f,today),pct=Math.max(0,Math.min(1,at/len)),fill=md.querySelector(".rtt-md__fill"),pin=md.querySelector(".rtt-md__pin"),mid=md.querySelector("[data-md-mid]");
