@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const ROOT = new URL('../../', import.meta.url).pathname;
 import { FIX } from './paths.mjs';
 import { refToday } from '../src/heal.js';
-import { runHealer } from '../src/index.js';
+import { runHealer, goLayer } from '../src/index.js';
 const SITE = 'https://www.rallytakesthetrain.com';
 const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
 
@@ -130,7 +130,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const out = await r.text();
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
     const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
-    const after = inlineScripts(out);
+    // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"'));
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -140,7 +141,10 @@ await t('tagged pages: every inline script still compiles; only the planned line
         const tn = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1];
         if (tn && code === before[i][1].replace(/(Christmas Events for Kids Near Me 2026: )[\d,]+\+?( Events)/g, `$1${tn}$2`)) { new vm.Script(code); return; }
         changed++;
-        let want = before[i][1].replace("l.rel='alternate'", "l.rel='x-rtt-hreflang-off'");
+        // the email gates on the filters and map links are switched off on purpose (goLayer)
+        const ungate = (x) => x.split('if(XF&&!fgOpen())').join('if(false)').split('function fgHit(x){if(fgOpen())return;').join('function fgHit(x){return;');
+        if (code === ungate(before[i][1])) { new vm.Script(code); return; }
+        let want = ungate(before[i][1]).replace("l.rel='alternate'", "l.rel='x-rtt-hreflang-off'");
         if (code !== want) for (const [a, b] of HUBFIX) want = want.replace(a, b);
         if (code !== want && sh.test(code)) want = want.replace(sh, code.match(sh)[0]);
         // the site title Squarespace puts in its page context carries the live total ("30,179 Events")
@@ -154,7 +158,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
       }
       new vm.Script(code); // throws on a syntax error
     });
-    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1), path + ' changed ' + changed);
+    // a page whose sign-up script was ungated (and healed too) may count that script as one more change
+    const gated = before.some(([, c]) => c.includes('function fgHit(x){if(fgOpen())return;')) ? 1 : 0;
+    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated, path + ' changed ' + changed);
   }
 });
 
@@ -286,8 +292,11 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   const h = await r.text();
   const saved = readFileSync(DYN + 'christmas-events_denver-co.html', 'utf8');
   const want = runHealer('city', saved, JSON.parse(liveText), '/christmas-events/denver-co', refToday());
-  if (want === null) assert.equal(h, saved);
-  else { assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(h, want); }
+  // then the address-tap layer (goLayer) runs on every Christmas events page as it goes out
+  const gl = (x) => goLayer(x, (h.match(/id="rtt-go-js" data-cfasync="false" data-l="([^"]*)"/) || [])[1] || '') || x;
+  assert.equal(r.headers.get('x-rtt-go'), 'on');
+  if (want === null) assert.equal(h, gl(saved));
+  else { assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(h, gl(want)); }
   const g = await get('/christmas-events/colorado');
   const gh = await g.text();
   assert.ok(['healed', 'hit'].includes(g.headers.get('x-rtt-counts')));
