@@ -19,6 +19,7 @@ Static files served at https://sitemaps.rallytakesthetrain.com/ through GitHub P
 - Christmas events for kids: the country hub (`/christmas-events-for-kids` for the U.S. plus every country guide, including the English country guides as `en-<country>`), and each city guide paired with its local-language version.
 - Christmas Eve services: the hub (`/christmas-eve-services-near-me`) with Canada, the UK and Quebec (French), and each denomination page across those countries.
 - Christmas train rides: the U.S. page with the UK, Germany, Austria, Switzerland, France and Italy pages.
+- Event pages that have a version in a second language (705 pairs on 2026-11-29: English with Russian, Latvian, German, Norwegian, Turkish, Thai or Georgian). `auto_pair.py` pairs them when both pages link to each other through the event template's language switcher (`a.rvx-lang`); the English page, which declares no language of its own, takes the code the partner's switcher gives it. The English page is the x-default.
 
 ## Adding pages
 
@@ -99,21 +100,22 @@ Every script that reads URLs from the sitemap follows the index through `tools/s
 
 ## Event images (`images-worker/`)
 
-Every U.S. English event page (`/christmas-events/<slug>`, 12,881 pages on 2026-11-29) has its own image card, made from the Canva template (design DAHcOyjvVR8: the corgi wreath, Fraunces Bold title, Poppins city and date) in four sizes: 1200x800 for social sharing, and 16:9, 4:3 and 1:1 for Google.
+Every event page (`/christmas-events/<slug>`, 31,079 pages in 28 languages on 2026-11-29) has its own image card, made from the Canva template (design DAHcOyjvVR8: the corgi wreath, Fraunces Bold title, Poppins city and date) in four sizes: 1200x800 for social sharing, and 16:9, 4:3 and 1:1 for Google.
 
 **What the `rtt-images` Worker adds to each event page.** It fetches the page through `rtt-hreflang` (service binding `SITE`), so counts, hreflang tags and the edge cache still run, then adds:
 - the 16:9 image as the cover of the event details card (`section.rvx-list`), with alt text, width and height;
 - `og:image` (1200x800) with width, height, type and alt; `twitter:image` and `twitter:image:alt`; `twitter:card` = `summary_large_image`;
 - Event JSON-LD `image`: the 1:1, 4:3 and 16:9 images as ImageObjects (creator, creditText, copyrightNotice; the 16:9 marked representativeOfPage). WebPage `primaryImageOfPage` and the Article `image` point to the same images;
-- for events marked free in the events database: `isAccessibleForFree: true`, and an offer price of 0 where no price is given;
+- for events marked free in the events database: `isAccessibleForFree: true`, and an offer price of 0 where no price is given (in the country's currency);
+- on pages that `rtt-hreflang` did not tag (no hreflang cluster), `<html lang>` and `og:locale` from the page's own language (e.g. `ja-JP`), so pages no longer all say `en-US`. Clustered pages keep the language `rtt-hreflang` sets;
 - `max-image-preview:large` in the robots meta.
 
-Pages without an image record (city guides, country guides, other languages) pass through unchanged, with header `x-rtt-img: nodata`. Event pages that got their image carry `x-rtt-img: on`. Turn it off by deleting the route `www.rallytakesthetrain.com/christmas-events/*` in Cloudflare, or by setting the variable `IMG_OFF` to `1`.
+Pages without an image record (city guides, country guides) pass through unchanged, with header `x-rtt-img: nodata`. Event pages that got their image carry `x-rtt-img: on`. Turn it off by deleting the route `www.rallytakesthetrain.com/christmas-events/*` in Cloudflare, or by setting the variable `IMG_OFF` to `1`.
 
 **Where things live.**
 - Images: R2 bucket `rally-event-images`, keys `events/<file>.jpg` (social) and `events/<file>-16x9.jpg`, `-4x3`, `-1x1`, served at `https://www.rallytakesthetrain.com/img/events/...` with a one-year immutable cache. File names say what the event is, e.g. `tweetsie-christmas-at-tweetsie-railroad-blowing-rock-nc-nov-28-to-dec-23-2026-16x9.jpg`.
 - Each JPEG carries IPTC photo metadata (XMP) that Google Images reads: title, description, alt text, creator, credit line, copyright notice, keywords, city, state, country and event date. The same fields are copied to each R2 object's custom metadata so they show in the Cloudflare dashboard.
-- Image records: D1 database `rally-events`, table `rtt_event_images` (slug, file, alt, caption, title, free, updated_at). It is not part of the `rally-events` Worker's schema and that Worker never touches it.
+- Image records: D1 database `rally-events`, table `rtt_event_images` (slug, file, alt, caption, title, free, lang, cur, updated_at). It is not part of the `rally-events` Worker's schema and that Worker never touches it.
 - Image sitemap: https://www.rallytakesthetrain.com/event-image-sitemap.xml (an index; 5,000 pages per file). Submit it in Search Console next to the hreflang sitemap.
 
 **Deploying the Worker.** From `images-worker/`: `npx wrangler deploy`. It is not connected to Workers Builds. The routes in `wrangler.toml` are exactly the live ones, and a deploy replaces only this Worker's routes. Its routes are more specific than `rtt-hreflang`'s `christmas-*`, so they take over those paths and pass everything on to `rtt-hreflang`. They are deliberately not in `tools/worker-routes.txt`, which lists `rtt-hreflang`'s own routes for the auto-pair check.
@@ -125,5 +127,6 @@ Pages without an image record (city guides, country guides, other languages) pas
 4. `RTT_UPLOAD_KEY=... python3 upload.py` uploads to R2 through the Worker (40 files per request, about 40 files a second; resumable through `uploaded_v3.txt`). Then `RTT_UPLOAD_KEY=... python3 push_meta.py` writes the records.
 5. Fill the free flags: `UPDATE rtt_event_images SET free=(SELECT ed.is_free FROM pages pg JOIN editions ed ON ed.event_id=pg.event_id AND ed.season=2026 WHERE pg.slug=rtt_event_images.slug)`.
 
-Titles drop a trailing city name, use one line at the playbook size when it fits and otherwise two balanced lines (three on the square image). Dates read `DEC 5, 2026`, `DEC 12 – 19, 2026`, `NOV 27 – DEC 24, 2026` or `NOV 14, 2026 – JAN 17, 2027`. Other languages need translated date and "Free" text and alt text, and fonts for Japanese, Cyrillic, Greek, Arabic, Thai and Georgian before they can use this.
+**International pages** (`pipeline/intl/`): each page's card is in its own language, from `page_detail` (localized title and place) via `export_intl.sql`. Dates, month names and country names come from Babel (Unicode CLDR), e.g. `5.–19. DEZ. 2026`, `5–19 ДЕК. 2026`, `2026年12月5日～19日`; "Free" and the alt-text sentence are in `i18n.py`. Latin script uses the same Fraunces/Poppins; Cyrillic and Greek use Noto Serif/Sans; Japanese, Thai, Georgian and Arabic use their Noto families (Thai and Arabic shaped with RAQM, Arabic right to left). Very long names are shortened on the image only (a bracketed translation, then the part after a colon), and a stored place that is a street address is replaced by the city. Steps: `export_intl.sql` → `build_intl.py` → `batch_intl.py` → `upload_intl.py` → `push_meta_intl.py`.
 
+Titles drop a trailing city name, use one line at the playbook size when it fits and otherwise two balanced lines (three on the square image). Dates read `DEC 5, 2026`, `DEC 12 – 19, 2026`, `NOV 27 – DEC 24, 2026` or `NOV 14, 2026 – JAN 17, 2027`. 
