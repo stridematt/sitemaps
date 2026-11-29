@@ -4,7 +4,8 @@ main = "src/index.js"
 compatibility_date = "2026-11-18"
 workers_dev = false
 
-# Routes: the international sections and every Christmas Eve services collection (kept in sync with tools/worker-routes.txt).
+# Routes: exactly the routes live in Cloudflare (kept in sync with tools/worker-routes.txt). A deploy from this file
+# replaces the Worker's routes with this list, so a route added in the dashboard must be added here too.
 routes = [
   { pattern = "www.rallytakesthetrain.com/christmas-*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/messes-de-noel*", zone_name = "rallytakesthetrain.com" },
@@ -25,6 +26,11 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/sitemap.xml", zone_name = "rallytakesthetrain.com" },
   # Squarespace's split files (sitemap0.xml, sitemap1.xml, ...) and sitemap-new-pages.xml; other /sitemap* paths pass straight through.
   { pattern = "www.rallytakesthetrain.com/sitemap*", zone_name = "rallytakesthetrain.com" },
+  # Pages that state the guide's totals (healHome, healList in src/index.js). Exact paths: /home must not catch /homeschool...
+  { pattern = "www.rallytakesthetrain.com/", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/home", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/merry-christmas-in-different-languages", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/list-your-christmas-event*", zone_name = "rallytakesthetrain.com" },
 ]
 
 # The events directory: the site's headline event count comes from it (read only, see getDbCounts in src/index.js).
@@ -45,5 +51,6 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 # Tests run before every deploy (Workers Builds and wrangler deploy): a failing test stops the deploy.
+# These need no saved pages; the full suite (with saved pages and Miniflare) runs in GitHub Actions.
 [build]
-command = "node test/services.test.mjs"
+command = "node test/services.test.mjs && node test/sitemap.test.mjs && node test/counts.test.mjs"

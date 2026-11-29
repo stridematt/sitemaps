@@ -1,65 +1,1326 @@
-// hreflang Worker for www.rallytakesthetrain.com
-//
-// Driven by tools/clusters.json in the stridematt/sitemaps repo:
-//   1. Pages in a cluster get <link rel="alternate" hreflang> tags for every page in
-//      their cluster (plus x-default) and the right <html lang>. The site-wide
-//      Squarespace script that used to add older hreflang tags in the browser has that
-//      one part switched off on these pages (its links get a harmless rel), so Google
-//      sees a single set.
-//   2. /hreflang-sitemap.xml is served from the main domain, built from the same data.
-//   3. Edge cache: anonymous GET requests are cached at Cloudflare for 5 minutes
-//      (Tiered Cache), so visitors and crawlers worldwide get pages from a nearby
-//      data center instead of waiting on Squarespace. Signed-in or cart visitors,
-//      Squarespace special URLs and errors are never cached.
-//   4. /llms.txt and /llms-full.txt are served from the repo (rebuilt every 3 hours).
-// Pages not in a cluster are handed to Squarespace (through the cache) unread.
-// If anything fails, the original Squarespace response is returned (fail open).
-//
-// Cost notes:
-// - Routes only cover the international sections (see wrangler.toml), so favicon,
-//   /s/ files, /api/ beacons, blog, shop etc. never start this Worker.
-// - Pages not in a cluster are passed through without reading or rewriting the body.
-// - Cluster data stays in memory per isolate and refreshes in the background every
-//   5 minutes; requests never wait for a refresh after the first load. It is only
-//   re-parsed when the file actually changed.
+var __defProp = Object.defineProperty;
+var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 
-import { healHub, healCity, healGuide, refToday, freshen } from './heal.js';
-import { isServicesPath, servicesHealerFor, runServicesHealer } from './services.js';
-
-const SOURCES = [
-  'https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/clusters.json',
-  'https://sitemaps.rallytakesthetrain.com/tools/clusters.json',
+// src/heal.js
+var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
+var plural = /* @__PURE__ */ __name((n, one, many) => `${num(n)} ${n === 1 ? one : many}`, "plural");
+var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function dateLabel(iso, short) {
+  const [y, m, d] = iso.split("-").map(Number);
+  return short ? `${MONTHS[m - 1].slice(0, 3)} ${d}` : `${MONTHS[m - 1]} ${d}, ${y}`;
+}
+__name(dateLabel, "dateLabel");
+function refToday(now = Date.now()) {
+  return new Date(now - 12 * 3600 * 1e3).toISOString().slice(0, 10);
+}
+__name(refToday, "refToday");
+var esc = /* @__PURE__ */ __name((s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"), "esc");
+var LANG_PREFIX = [
+  ["navidad-con-ninos-", "es"],
+  ["natal-com-criancas-", "pt"],
+  ["noel-avec-les-enfants-", "fr"],
+  ["activites-de-noel-pour-enfants-", "fr"],
+  ["weihnachten-mit-kindern-", "de"],
+  ["natale-con-i-bambini-", "it"],
+  ["kerst-met-kinderen-", "nl"],
+  ["kodomo-christmas-", "ja"]
 ];
-const SAVED_KEY = 'https://rtt-hreflang.internal/clusters.json';
-const REFRESH_MS = 5 * 60 * 1000;
-const SITEMAP_PATH = '/hreflang-sitemap.xml';
+var pageRef = /* @__PURE__ */ __name((p) => {
+  const s = String(p).replace(/^\/christmas-events\//, "");
+  return `${(LANG_PREFIX.find(([pre]) => s.startsWith(pre)) || [0, "en"])[1]}:${s}`;
+}, "pageRef");
+var escText = /* @__PURE__ */ __name((s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"), "escText");
+var escAttr = /* @__PURE__ */ __name((s) => escText(s).replace(/"/g, "&quot;"), "escAttr");
+var GROUP = {};
+for (const n of ["Argentina", "Bolivia", "Brazil", "Chile", "Colombia", "Ecuador", "Paraguay", "Peru", "Uruguay", "Venezuela", "Mexico", "Canada", "United States", "Dominican Republic", "Puerto Rico", "Cuba", "Jamaica", "Trinidad and Tobago"]) GROUP[n] = "The Americas";
+for (const n of ["Belize", "Costa Rica", "El Salvador", "Guatemala", "Honduras", "Nicaragua", "Panama"]) GROUP[n] = "Central America";
+for (const n of ["South Africa", "Kenya", "Nigeria", "Ghana", "Egypt", "Morocco", "Ethiopia", "Madagascar", "Tanzania", "Uganda", "Israel", "Lebanon", "Jordan", "United Arab Emirates", "Qatar", "Saudi Arabia", "Bahrain", "Kuwait", "Oman"]) GROUP[n] = "Africa and the Middle East";
+for (const n of ["Australia", "New Zealand", "Japan", "South Korea", "Philippines", "Singapore", "Hong Kong", "India", "Indonesia", "Malaysia", "Thailand", "Vietnam", "Taiwan", "China", "Fiji"]) GROUP[n] = "Asia and the Pacific";
+for (const n of ["Albania", "Andorra", "Austria", "Belgium", "Bosnia and Herzegovina", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark", "Estonia", "Finland", "France", "Germany", "Greece", "Hungary", "Iceland", "Ireland", "Italy", "Latvia", "Liechtenstein", "Lithuania", "Luxembourg", "Malta", "Monaco", "Montenegro", "Netherlands", "North Macedonia", "Norway", "Poland", "Portugal", "Romania", "Serbia", "Slovakia", "Slovenia", "Spain", "Sweden", "Switzerland", "Ukraine", "United Kingdom"]) GROUP[n] = "Europe";
+for (const n of ["The Bahamas", "Bahamas", "Barbados", "Bermuda", "Cayman Islands", "Guyana", "Grenada", "Saint Lucia", "Saint Kitts and Nevis", "Saint Vincent and the Grenadines", "Antigua and Barbuda", "Turks and Caicos Islands", "US Virgin Islands", "British Virgin Islands", "Republica Dominicana", "Haiti", "Suriname", "Dominica", "Aruba", "Curacao", "Anguilla", "Montserrat", "Sint Maarten", "Greenland"]) GROUP[n] = "The Americas";
+for (const n of ["The Gambia", "Gambia", "Sierra Leone", "Liberia", "Mauritius", "Rwanda", "Zambia", "Zimbabwe", "Namibia", "Botswana", "Malawi", "Senegal", "Cameroon", "Angola", "Mozambique", "Seychelles", "Cape Verde", "Equatorial Guinea", "Tunisia", "Algeria", "Ivory Coast", "Lesotho", "Eswatini", "South Sudan", "Turkey", "Palestine", "Iraq", "Syria"]) GROUP[n] = "Africa and the Middle East";
+for (const n of ["Cambodia", "Bangladesh", "Sri Lanka", "Pakistan", "Guam", "Vanuatu", "Samoa", "Tonga", "Papua New Guinea", "Solomon Islands", "Nepal", "Mongolia", "Laos", "Myanmar", "Brunei", "Macau", "Kazakhstan", "Uzbekistan", "Kyrgyzstan", "Northern Mariana Islands", "New Caledonia", "French Polynesia"]) GROUP[n] = "Asia and the Pacific";
+for (const n of ["Gibraltar", "Guernsey", "Jersey", "Isle of Man", "Czechia", "Armenia", "Georgia", "Moldova", "Belarus", "San Marino", "Faroe Islands", "Kosovo", "Russia"]) GROUP[n] = "Europe";
+var US_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+function healHub(html, live, opts = {}) {
+  if (!live || !live.total || !html.includes('id="xn-data"')) return null;
+  const T = live.total;
+  const day = opts.day || live.today; const CW = T.cities_with_events || T.cities, TC = Object.values(live.countries || {}).filter((g) => g.events > 0).length || T.countries; /* event totals are stated with the cities and countries that have events; T.cities and T.countries stay for coverage */
+  let out = html;
+  const rep = /* @__PURE__ */ __name((re, fn) => {
+    out = out.replace(re, fn);
+  }, "rep");
+  const rounded = `${num(Math.floor(T.events / 1e3) * 1e3)}+`;
+  const dataRe = /(<script type="application\/json" id="xn-data">)([\s\S]*?)(<\/script>)/;
+  const m = out.match(dataRe);
+  let mapped = 0;
+  let onMap = 0;
+  if (m) {
+    let D;
+    try {
+      D = JSON.parse(m[2]);
+    } catch (e) {
+      D = null;
+    }
+    if (D && Array.isArray(D.c) && Array.isArray(D.p)) {
+      const byPath = /* @__PURE__ */ new Map();
+      for (const [p, c] of Object.entries(live.cities || {})) {
+        byPath.set(p, c);
+        for (const a of c[6] || []) byPath.set(a, c);
+      }
+      for (const a of D.p) {
+        const slugs = String(a[6] || "").split(",").map((x) => x.slice(x.indexOf(":") + 1));
+        const c = slugs.map((s) => byPath.get("/christmas-events/" + s)).find(Boolean);
+        if (c) {
+          a[5] = c[0];
+          mapped++;
+        }
+        if (a[7] != null) onMap++;
+      }
+      for (const c of D.c) {
+        const g = (live.countries || {})[c[1]];
+        if (!g) continue;
+        c[5] = g.cities;
+        c[6] = g.cities_with_events;
+        c[7] = g.events;
+      }
+      const cIdx = new Map(D.c.map((c, i) => [c[1], i]));
+      for (const [name, g] of Object.entries(live.countries || {})) {
+        if (cIdx.has(name) || !g.guide || !/^[A-Z]{2}$/.test(g.cc || "")) continue;
+        D.c.push([g.cc, name, "", "", pageRef(g.guide), g.cities, g.cities_with_events, g.events]);
+        cIdx.set(name, D.c.length - 1);
+      }
+      const known = /* @__PURE__ */ new Set();
+      for (const a of D.p) for (const x of String(a[6] || "").split(",")) known.add("/christmas-events/" + x.slice(x.indexOf(":") + 1));
+      for (const [p, c] of Object.entries(live.cities || {})) {
+        if (c[3] === "Canada" || !cIdx.has(c[3])) continue;
+        if (known.has(p) || (c[6] || []).some((q) => known.has(q))) continue;
+        let st = "";
+        if (c[3] === "United States") {
+          const code = (p.match(/-([a-z]{2})$/) || [])[1];
+          if (!code || !US_CODES.has(code.toUpperCase())) continue;
+          st = code.toUpperCase();
+        }
+        D.p.push([c[2], "", "", cIdx.get(c[3]), st, c[0], [p].concat(c[6] || []).map(pageRef).join(","), typeof c[7] === "number" ? c[7] : null, typeof c[8] === "number" ? c[8] : null, 0]);
+      }
+      for (const cc of Object.keys(D.r || {})) {
+        for (const r of D.r[cc][1] || []) {
+          const g = (live.regions || {})[`${cc}-${r[0]}`];
+          if (!g) continue;
+          r[3] = g.events;
+          r[4] = g.cities;
+        }
+      }
+      const json = JSON.stringify(D).replace(/</g, "\\u003c");
+      out = out.replace(dataRe, (_, a, __, b) => a + json + b);
+    }
+  }
+  if (!mapped) return null;
+  out = out.replace(
+    "cities: a[5], live: a[6], regs: [], list: []}",
+    "cities: a[5], live: a[6], events: a[7] || 0, regs: [], list: []}"
+  );
+  out = out.replace(
+    "sub || (x.t === 'r' && q ? x.c.name : ''), plural(n, 'city', 'cities'), 'xn-cta--place');",
+    "sub || (x.t === 'r' && q ? x.c.name : ''), (x.events > 0 ? plural(x.events, 'event', 'events') : plural(n, 'city', 'cities')), 'xn-cta--place');"
+  );
+  const cc2name = {};
+  if (m) {
+    try {
+      for (const c of JSON.parse(m[2]).c) cc2name[c[0]] = c[1];
+    } catch (e) {
+    }
+  }
+  rep(
+    /(<a class="xn-row" href="[^"]*" data-xn-cc="([A-Z]{2})"[^>]*>[\s\S]*?<span class="rtt-sr">, )([\d,]+ cit(?:y|ies))(<\/span><\/a><\/span><span class="xn-cta xn-cta--place" aria-hidden="true">)([\d,]+ cit(?:y|ies))/g,
+    (all, a, cc, _s, b) => {
+      const g = (live.countries || {})[cc2name[cc]];
+      if (!g) return all;
+      const cities = plural(g.cities, "city", "cities");
+      if (!(g.events > 0)) return `${a}${cities}${b}${cities}`;
+      const label = plural(g.events, "event", "events");
+      return `${a}${label} in ${cities}${b}${label}`;
+    }
+  );
+  // City-state rows (Singapore, Hong Kong...) say only "N events", and some rows were written as "N events in N cities": keep them on the same count.
+  rep(
+    /(<a class="xn-row" href="[^"]*" data-xn-cc="([A-Z]{2})"[^>]*>(?:(?!<\/a>)[\s\S])*?<span class="rtt-sr">, )([\d,]+ events?)((?: in [\d,]+ cit(?:y|ies))?<\/span><\/a><\/span><span class="xn-cta xn-cta--place" aria-hidden="true">)([\d,]+ events?)/g,
+    (all, a, cc, _s, b) => {
+      const g = (live.countries || {})[cc2name[cc]];
+      if (!g || !(g.events > 0)) return all;
+      const label = plural(g.events, "event", "events");
+      return `${a}${label}${b}${label}`;
+    }
+  );
+  rep(/(<summary>Christmas events for kids in (?:the )?([^<]+)<span>)([\d,]+ events?)(<\/span><\/summary>)/g, (all, a, name, _c, b) => {
+    const g = (live.countries || {})[name];
+    return g && g.events > 0 ? a + plural(g.events, "event", "events") + b : all;
+  });
+  rep(/(<a class="xn-row" href="[^"]*" data-xn-cc="([A-Z]{2})"[^>]*>(?:(?!<\/a>)[\s\S])*?<span class="rtt-sr">, [\d,]+ events? in )[\d,]+ cit(?:y|ies)/g, (all, a, cc) => { const g = (live.countries || {})[cc2name[cc]]; return g && g.cities_with_events > 0 ? a + plural(g.cities_with_events, "city", "cities") : all; }); const svg = (out.match(/<span class="xn-cta xn-cta--place" aria-hidden="true">[^<]*(<svg class="xn-cta__ic"[\s\S]*?<\/svg>)/) || [])[1] || "";
+  const listed = new Set([...out.matchAll(/<a class="xn-row" href="[^"]*" data-xn-cc="[A-Z]{2}"[^>]*><span class="xn-row__n">([^<]+?)\s*(?:<|<\/span>)/g)].map((x) => x[1].trim()));
+  const extra = {};
+  for (const [name, g] of Object.entries(live.countries || {})) {
+    if (listed.has(name) || !g.guide || !GROUP[name] || !/^[A-Z]{2}$/.test(g.cc || "")) continue;
+    const cities = plural(g.cities, "city", "cities");
+    const label = g.events > 0 ? plural(g.events, "event", "events") : cities;
+    const sr = g.events > 0 ? `${label} in ${plural(g.cities_with_events || g.cities, "city", "cities")}` : cities;
+    (extra[GROUP[name]] = extra[GROUP[name]] || []).push([
+      name,
+      `<li class="xn-item xn-item--place"><span class="xn-row__t"><a class="xn-row" href="${escAttr(g.guide)}" data-xn-cc="${g.cc}"><span class="xn-row__n">${escText(name)}</span><span class="rtt-sr">, ${sr}</span></a></span><span class="xn-cta xn-cta--place" aria-hidden="true">${label}${svg}</span></li>`
+    ]);
+  }
+  rep(/(<h3 class="xn-grp">)([^<]+?)(\s*<span class="xn-grp__n">\()\d+( countr(?:y|ies)\)<\/span><\/h3><ul class="xn-list" role="list">)([\s\S]*?)(<\/ul>)/g, (all, a, grp, b, c, body, d) => {
+    let rows = [...body.matchAll(/<li class="xn-item xn-item--place">[\s\S]*?<\/li>(?=<li class="xn-item|$)/g)].map((x) => x[0]);
+    if (!rows.length) return all;
+    const name = /* @__PURE__ */ __name((r) => ((r.match(/<span class="xn-row__n">([^<]+)/) || [])[1] || "").trim(), "name");
+    const add = extra[grp.trim()] || [];
+    if (add.length) rows = rows.concat(add.map((x) => x[1])).sort((x, y) => name(x).localeCompare(name(y)));
+    const n = rows.length;
+    return `${a}${grp}${b}${n}${c.replace(/countr(?:y|ies)/, n === 1 ? "country" : "countries")}${rows.join("")}${d}`;
+  });
+  rep(/setHead\('Christmas around the world', [^;]*?\);/, () => `setHead('Christmas around the world', ${JSON.stringify(`${num(T.events)} Christmas events in ${num(CW)} cities across ${TC} countries. Type your city above, start near you, or browse every country below.`)});`);
+  const listNames = /* @__PURE__ */ __name((txt) => txt.split(/, | and /).map((x) => x.trim()).filter(Boolean), "listNames");
+  const joinNames = /* @__PURE__ */ __name((a) => a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : a.join(""), "joinNames");
+  const allCountries = Object.keys(live.countries || {});
+  rep(/((?:<summary>|"name":")Which countries have Christmas events for kids in the guide\?(?:<\/summary><p>|","acceptedAnswer":\{"@type":"Answer","text":"))([^<"]+?)(\. Choose any country)/g, (all, a, list, b) => {
+    const names2 = new Set(listNames(list));
+    if (!names2.size) return all;
+    for (const n of allCountries) names2.add(n);
+    return a + joinNames([...names2].sort((x, y) => x.localeCompare(y))) + b;
+  });
+  if (T.languages > 0) rep(/(Merry Christmas in )\d+( languages)/g, (_, a, b) => `${a}${T.languages}${b}`);
+  const names = Object.keys(live.countries || {});
+  rep(/(<summary>Christmas events for kids in (?:the )?([^<]+)<span>)([\d,]+ cit(?:y|ies))(<\/span><\/summary>)/g, (all, a, name, _c, b) => {
+    const g = (live.countries || {})[name];
+    if (!g) return all;
+    return `${a}${g.events > 0 ? plural(g.events, "event", "events") + " \xB7 " : ""}${plural(g.cities, "city guide", "city guides")}${b}`;
+  });
+  const missing = {};
+  for (const [p, c] of Object.entries(live.cities || {})) {
+    if (c[5]) continue;
+    const key = c[3] === "United States" ? "st:" + c[4] : "co:" + c[3];
+    (missing[key] = missing[key] || []).push([c[2], p]);
+  }
+  const addLis = /* @__PURE__ */ __name((ul, list) => {
+    const items = ul.match(/<li>[\s\S]*?<\/li>/g) || [];
+    const all = items.map((li) => [((li.match(/>([^<]+)<\/a>/) || [])[1] || "").toLowerCase(), li]);
+    for (const [n, p] of list) {
+      if (ul.includes(`href="${p}"`)) continue;
+      all.push([n.toLowerCase(), `<li><a href="${p}">${esc(n)}</a></li>`]);
+    }
+    all.sort((x, y) => x[0].localeCompare(y[0]));
+    return all.map((x) => x[1]).join("");
+  }, "addLis");
+  rep(/(<h4 class="xn-az__st" id="st-[a-z]+"><a href="([^"]+)">[^<]*<\/a><\/h4><ul class="xn-az__l" role="list">)([\s\S]*?)(<\/ul>)/g, (all, a, statePath, ul, b) => {
+    const list = missing["st:" + statePath];
+    return list ? a + addLis(ul, list) + b : all;
+  });
+  rep(/(<details class="xn-az__c" id="az-[a-z]+"><summary>Christmas events for kids in (?:the )?([^<]+)<span>[\s\S]*?<\/summary>[\s\S]*?<ul class="xn-az__l" role="list">)([\s\S]*?)(<\/ul><\/div><\/details>)/g, (all, a, name, ul, b) => {
+    const list = missing["co:" + name];
+    return list && name !== "United States" ? a + addLis(ul, list) + b : all;
+  });
+  rep(
+    /<ul class="xn-stat" id="xn-stat" role="list">[\s\S]*?<\/ul>/,
+    () => `<ul class="xn-stat" id="xn-stat" role="list"><li><b>${num(T.events)}</b>Christmas events</li><li><b>${num(CW)}</b>cities</li><li><b>${num(TC)}</b>countries</li></ul>`
+  );
+  const adding = Math.max(0, T.cities - T.cities_with_events);
+  const evLine = `${num(T.events)} Christmas events for kids in ${num(CW)} cities across ${TC} countries`;
+  rep(/(<p class="rtt-lp__lede">)[\s\S]*?(<\/p>)/, (_, a, b) => `${a}${evLine}: Santa visits, story times, tree lightings, markets and holiday shows. Every guide has dates, times, costs and a link straight to the host.${b}`);
+  rep(/(<p class="xn-res__sub" id="xn-sub">)[\s\S]*?(<\/p>)/, (_, a, b) => `${a}${num(T.events)} Christmas events in ${num(CW)} cities across ${TC} countries. Type your city above, start near you, or browse every country below.${b}`);
+  rep(/(<h2 class="xn-map__h" id="xn-map-h">)[\s\S]*?(<\/h2>)/, (_, a, b) => `${a}${num(T.events)} Christmas events for kids <em>around the world</em>${b}`);
+  rep(/(<p class="xn-map__p">)[\s\S]*?(<\/p>)/, (_, a, b) => `${a}Every gold light is a city with confirmed Christmas events for kids, and the bigger the light, the more events it has. Gray lights are cities we are actively adding as hosts post their dates. Tap any part of the map to see the guides closest to that spot.${b}`);
+  rep(/(<canvas class="xn-map__c" id="xn-map-c" role="img" aria-label=")[^"]*(")/, (_, a, b) => `${a}World map of ${num(T.events)} Christmas events for kids: gold lights for the ${num(T.cities_with_events)} cities with confirmed events, gray lights for ${num(adding)} cities we are adding. Use the search box or the Find guides near me button to reach the same guides.${b}`);
+  rep(/(<ul class="xn-map__legend" role="list"><li><i aria-hidden="true"><\/i>)[^<]*(<\/li><li><i aria-hidden="true"><\/i>)[^<]*(<\/li>)/, (_, a, b, c) => `${a}${num(T.events)} Christmas events in ${plural(T.cities_with_events, "city", "cities")}${b}${plural(adding, "city", "cities")} we&rsquo;re actively adding${c}`);
+  rep(/fillStyle = dim \? 'rgba\(214,226,246,\.14\)' : 'rgba\(214,226,246,\.55\)'/, () => "fillStyle = dim ? 'rgba(170,176,186,.16)' : 'rgba(170,176,186,.62)'");
+  rep(/(\.xn-map__legend li\+li i\{width:8px;height:8px;background:)rgba\(214,226,246,\.7\)/, (_, a) => a + "rgba(170,176,186,.85)");
+  rep(/(Choose a country to see every city we cover there\. )[\d,]+( cities already have confirmed 2026 events)/, (_, a, b) => a + num(T.cities_with_events) + b);
+  rep(/(Christmas 2026 in )\d+( countries)/g, (_, a, b) => a + TC + b);
+  rep(/The guide covers [\d,]+ cities in \d+ countries/g, () => `The guide covers ${num(T.cities)} cities in ${T.countries} countries`);
+  rep(
+    /[\d,]+ of those cities already have confirmed 2026 events, and together the guides answer [\d,]+ questions/g,
+    () => `${num(T.cities_with_events)} of those cities already have confirmed 2026 events (${num(T.events)} events in all), and together the guides answer ${num(T.faq)} questions`
+  );
+  rep(/\b[\d,]+( cities across )\d+( countries)/g, (_, a, b) => num(CW) + a + TC + b);
+  rep(/\b[\d,]+( city guides in )\d+( countries)/g, (_, a, b) => num(T.cities) + a + T.countries + b);
+  rep(/(All )[\d,]+( cities in one place)/g, (_, a, b) => a + num(T.cities) + b);
+  rep(/Christmas events for kids in [\d,]+ cities and \d+ countries/g, () => `Christmas events for kids in ${num(CW)} cities and ${TC} countries`); /* "how many events" is answered first, with the same totals as the headline */ rep(/("description":")Christmas events for kids in ([\d,]+ cities and \d+ countries)/g, (_, a, b) => `${a}${num(T.events)} Christmas events for kids in ${b}`); rep(/How many cities and countries does this Christmas guide cover\?/g, () => "How many Christmas events and cities does this guide cover?"); rep(/The guide covers ([\d,]+) cities in (\d+) countries across ([^.<"]+?)\. [\d,]+ of those cities already have confirmed 2026 events \([\d,]+ events in all\), and together the guides answer ([\d,]+) questions/g, (_, c, k, where, q) => `The guide lists ${num(T.events)} Christmas events for kids confirmed for 2026, in ${num(CW)} cities across ${TC} countries. It has city guides for ${c} cities in ${k} countries across ${where}, and together they answer ${q} questions`);
+  rep(/(Last updated )[A-Z][a-z]+ \d{1,2}, \d{4}/, (_, a) => a + dateLabel(day));
+  rep(/(Christmas Events for Kids Near Me 2026: )[\d,]+\+?( Events)/g, (_, a, b) => a + num(T.events) + b);
+  rep(
+    /Updated [A-Z][a-z]{2} \d{1,2}: [\d,]+\+? Christmas events for kids, ([^"]*?) in [\d,]+ cities across \d+ countries\./g,
+    (_, mid) => `${num(T.events)} Christmas events for kids in ${num(CW)} cities across ${TC} countries: Santa visits, tree lightings, markets and holiday shows. Updated ${dateLabel(opts.mod || day, true)}.`
+  );
+  rep(/("name":"Christmas events for kids in (?:the )?([^"]+)","about":\{"@id":"#c-[a-z]+"\},"description":")[\d,]+ city guides?, [\d,]+ with confirmed 2026 events"/g, (all, a, name) => {
+    const g = (live.countries || {})[name];
+    return g ? `${a}${plural(g.cities, "city guide", "city guides")}, ${num(g.cities_with_events)} with confirmed 2026 events, ${plural(g.events, "event", "events")}"` : all;
+  });
+  return out === html ? null : out;
+}
+__name(healHub, "healHub");
+var PAGE_TYPES = /* @__PURE__ */ new Set(["Article", "BlogPosting", "NewsArticle", "CollectionPage", "WebPage"]);
+function freshen(html, mod) {
+  if (!html || !/^\d{4}-\d\d-\d\d$/.test(mod || "")) return html;
+  const sq = (html.match(/<meta itemprop="dateModified" content="([^"]+)"/) || [])[1] || "";
+  const target = sq && sq.slice(0, 10) >= mod ? sq : mod;
+  let out = html;
+  if (sq && target === mod) out = out.replace(/(<meta itemprop="dateModified" content=")[^"]+"/, `$1${mod}"`);
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
+    if (!js.includes('"dateModified"') && !js.includes('"datePublished"')) return all;
+    let J;
+    try {
+      J = JSON.parse(js);
+    } catch (e) {
+      return all;
+    }
+    let hit = false;
+    const nodes = Array.isArray(J) ? J : J["@graph"] || [J];
+    for (const n of nodes) {
+      const t = n && n["@type"];
+      if (!(Array.isArray(t) ? t.some((x) => PAGE_TYPES.has(x)) : PAGE_TYPES.has(t))) continue;
+      if (!n.dateModified && !n.datePublished) continue;
+      const cur = String(n.dateModified || "");
+      if (cur.slice(0, 10) >= target.slice(0, 10)) continue;
+      n.dateModified = target;
+      hit = true;
+    }
+    return hit ? o + JSON.stringify(J).replace(/<\//g, "<\\/") + c : all;
+  });
+  return out;
+}
+__name(freshen, "freshen");
+var EVENT_WORDS = [
+  "events?",
+  "Events?",
+  "Christmas events?",
+  "family events?",
+  "kids events?",
+  "kids Christmas events?",
+  "confirmed events?", "dogodkov", "bo.i.nih dogodkov", "doga.anja", "bo.i.nih doga.anja",
+  "activit\xE9s?",
+  "sorties",
+  "Veranstaltungen",
+  "Tipps",
+  "gepr\xFCfte Tipps",
+  "Ausflugstipps",
+  "Termine",
+  "uitjes",
+  "uitstappen",
+  "activiteiten",
+  "planes",
+  "eventos",
+  "actividades",
+  "eventi",
+  "programas",
+  "programmi",
+  "atividades",
+  "juleaktiviteter",
+  "aktiviteter",
+  "julevenemang",
+  "evenemang",
+  "arrangementer",
+  "joulutapahtumaa",
+  "tapahtumaa",
+  "kar\xE1csonyi programot?",
+  "programot?",
+  "programok",
+  "wydarze\u0144",
+  "wydarzenia",
+  "imprez",
+  "evenimente",
+  "\u043F\u043E\u0434\u0456\u0457",
+  "\u043F\u043E\u0434\u0456\u0439",
+  "\u043F\u043E\u0434\u0456\u0457",
+  "\u03B5\u03BA\u03B4\u03B7\u03BB\u03CE\u03C3\u03B5\u03B9\u03C2",
+  "\u03B5\u03BA\u03B4\u03AE\u03BB\u03C9\u03C3\u03B7",
+  "Weihnachtsveranstaltungen",
+  "Weihnachtsaktivit\xE4ten",
+  "Aktivit\xE4ten",
+  "id\xE9es",
+  "ideas",
+  "Ideas",
+  "Ideen",
+  "Weihnachtsangebote",
+  "Advent- und Weihnachtsangebote",
+  "Angebote",
+  "idee",
+  "id\xE9ias",
+  "ideias",
+  "doga\u0111anja",
+  "s\xFCndmust",
+  "pas\u0101kumi",
+  "rengini\u0173",
+  "renginiai",
+  "podujat\xED",
+  "prireditev",
+  "vi\xF0bur\xF0ir",
+  "vi\xF0bur\xF0i",
+  "akc\xED",
+  "akce",
+  "akci",
+  "ud\xE1lost\xED",
+  "\u0641\u0639\u0627\u0644\u064A\u0629",
+  "\u0641\u0639\u0627\u0644\u064A\u0627\u062A"
+];
+var FREE_AFTER = [
+  "free",
+  "Free",
+  "sont gratuites?",
+  "sont gratuits",
+  "son gratuitos",
+  "son gratuitas",
+  "sono gratuiti",
+  "s\xE3o gratuitos",
+  "s\xE3o gratuitas",
+  "zijn gratis",
+  "sind kostenlos",
+  "er gratis",
+  "\xE4r gratis",
+  "kostenlos",
+  "gratis",
+  "gratuites?",
+  "gratuits?",
+  "gratuitos",
+  "gratuitas",
+  "gratuiti",
+  "gratuite",
+  "ingyenes",
+  "maksuttomia",
+  "bezp\u0142atnych",
+  "bezp\u0142atne",
+  "darmowych",
+  "\u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u0438\u0445",
+  "\u0431\u0435\u0437\u043A\u043E\u0448\u0442\u043E\u0432\u043D\u0456",
+  "\u03B4\u03C9\u03C1\u03B5\u03AC\u03BD",
+  "besplatnih",
+  "tasuta",
+  "bezmaksas",
+  "nemokam\u0173",
+  "zadarmo",
+  "brezpla\u010Dnih",
+  "\xF3keypis",
+  "free events?",
+  "zdarma",
+  "\u0645\u062C\u0627\u0646\u064A\u0629",
+  "\u0645\u062C\u0627\u0646\u064B\u0627",
+  "\u0645\u062C\u0627\u0646\u0627"
+];
+var SP = "[\\s\\u00a0\\u202f]+";
+var NUM = "(\\d{1,3}(?:[,.\\u00a0\\u202f]\\d{3})+|\\d+)";
+var ADJ = `(?:(?:confirmed|verified|family|Christmas|holiday|festive|kids|gepr\xFCfte|best\xE4tigte|weihnachtliche|lasten|vahvistettua|barnens|gyerek|bekreftede|bekr\xE4ftade|bekr\xE6ftede|bevestigde|confirmados|confirmadas|confirm\xE9es|confermati|v\xE1no\u010Dn\xEDch|adventn\xEDch|ov\u011B\u0159en\xFDch)${SP}){0,2}`;
+var E_RE = new RegExp(`(^|[^\\d.,:/-])${NUM}(?=${SP}${ADJ}(?:${EVENT_WORDS.join("|")})(?![\\w-]))`, "g");
+var F_RE = new RegExp(`(^|[^\\d.,:/-])${NUM}(?=${SP}(?:${FREE_AFTER.join("|")})(?![\\w-]))`, "g");
+var FREE_BEFORE = [
+  "joista maksuttomia",
+  "joista ilmaisia",
+  "varav gratis",
+  "hvorav gratis",
+  "heraf gratis",
+  "davon kostenlos",
+  "davon gratis",
+  "w tym bezp\u0142atnych",
+  "ebb\u0151l ingyenes",
+  "of which free",
+  "dont gratuites"
+];
+var FB_RE = new RegExp(`((?:${FREE_BEFORE.join("|")}):?${SP})${NUM}(?![\\d]|[.,]\\d)`, "g");
+var FOUND_RE = /(\b(?:We|we|Rally) found )(\d[\d,]*)( for (?:kids|20\d\d))/g;
+var ARE_FREE_RE = /(^|[^\d.,:\/-])(\d+)(?= (?:are|is) free)/g;
+var THEM_RE = /(^|[^\d.,:\/-])(\d+)(?= of them (?:are |is )?free)/g;
+var OF_WORDS = "(?:of(?: the)?|von|de|sur|van|van de|di|av|af|z|din|\u03B1\u03C0\u03CC|od|i\u0161|\u0438\u0437|\u0437|af|af de)";
+var OF_RE = new RegExp(`(^|[^\\d.,:/-])(\\d+)(${SP}${OF_WORDS}${SP})(\\d+)(?=${SP}(?:are free|is free|${EVENT_WORDS.join("|")})(?![\\w-]))`, "g");
+var JA_RE = /(\d+)件/g;
+var JA_FREE_RE = /(無料|무료\s?)(\d+)(件|개)/g;
+var KO_RE = /(행사\s?)(\d+)(개)/g;
+var FMT_SEP = ""; function fmtLike(old, n) {
+  const sep = (old.match(/[,.  ]/) || [""])[0];
+  const s = String(n);
+  const sp = sep || FMT_SEP; return sp && n >= 1e3 ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sp) : s;
+}
+__name(fmtLike, "fmtLike");
+var toInt = /* @__PURE__ */ __name((s) => parseInt(String(s).replace(/[^\d]/g, ""), 10), "toInt");
+var PAID_RE = /(^|[^\d.,:\/-])(\d+)(?= (?:are|is) (?:ticketed|paid))/g;
+var FREE_HINT = /\b(?:free|kostenlos|gratis|gratuit|gratuites?|gratuitos?|gratuiti|ingyenes|maksuttom|bezpłatn|δωρεάν|tasuta|bezmaksas|nemokam|zadarmo|brezplačn|ókeypis)/i;
+var PAID_HINT = /\b(?:tickets?|ticketed|paid|sign up ahead|book ahead|kostenpflichtig|payant|payantes?|de pago|a pagamento|pagos)/i;
+var FAQ_TOTAL_RE = /(has confirmed )(\d[\d,]*)( Christmas events? for kids in [^.<>"]{1,80}? for the \d{4} season, and )(\d[\d,]*)( of them (?:are|is) free)/g; function healFaqTotals(text, N2, F) { const t = text.replace(FAQ_TOTAL_RE, (all, a, n, b, f, c) => a + fmtLike(n, N2) + b + fmtLike(f, F) + c); return t === text ? t : englishGrammar(t); } __name(healFaqTotals, "healFaqTotals"); function rewriteCounts(text, N2, F, only, base) {
+  if (!text || !/\d/.test(text)) return text;
+  const P = N2 - F;
+  const ok = /* @__PURE__ */ __name((v, kind) => !only || only[kind].has(v), "ok");
+  let t = text.replace(OF_RE, (all, pre, a, mid, b, off, str) => {
+    const va = toInt(a), vb = toInt(b);
+    if (!ok(vb, "e")) return all;
+    const rest = str.slice(off + all.length, off + all.length + 160).split(/[.!?。]/)[0];
+    const lead = str.slice(Math.max(0, off - 60), off);
+    let x = a;
+    const paid = PAID_HINT.test(rest) || !FREE_HINT.test(rest) && PAID_HINT.test(lead);
+    const free = !paid && (FREE_HINT.test(rest) || FREE_HINT.test(lead));
+    if (paid) x = only && !only.p.has(va) ? a : fmtLike(a, P);
+    else if (free) x = ok(va, "f") ? fmtLike(a, F) : a;
+    return pre + x + mid + fmtLike(b, N2);
+  });
+  t = t.replace(PAID_RE, (all, pre, n) => !only || only.p.has(toInt(n)) ? pre + fmtLike(n, P) : all);
+  t = t.replace(F_RE, (all, pre, n, off, str) => ok(toInt(n), "f") && !notCount(str, off + pre.length) ? pre + fmtLike(n, F) : all);
+  t = t.replace(FB_RE, (all, pre, n) => ok(toInt(n), "f") ? pre + fmtLike(n, F) : all);
+  t = t.replace(THEM_RE, (all, pre, n) => ok(toInt(n), "f") ? pre + fmtLike(n, F) : all);
+  t = t.replace(FOUND_RE, (all, a, n, b) => ok(toInt(n), "e") ? a + fmtLike(n, N2) + b : all);
+  t = t.replace(ARE_FREE_RE, (all, pre, n, off, str) => {
+    if (/\b(?:of|von|de|sur|van|di) (?:the )?$/.test(str.slice(Math.max(0, off - 8), off + pre.length)) || notCount(str, off + pre.length)) return all;
+    return ok(toInt(n), "f") ? pre + fmtLike(n, F) : all;
+  });
+  t = t.replace(E_RE, (all, pre, n, off, str) => ok(toInt(n), "e") && !notCount(str, off + pre.length) && !/^[\s\u00a0\u202f]+Termine(?![\w-])/.test(str.slice(off + all.length, off + all.length + 12)) ? pre + fmtLike(n, N2) : all);
+  if (base) {
+    t = t.replace(JA_FREE_RE, (all, a, n, b) => toInt(n) === base.f ? a + F + b : all);
+    t = t.replace(/(\d+)(件が無料)/g, (all, n, b) => toInt(n) === base.f ? F + b : all);
+    t = t.replace(KO_RE, (all, a, n, b) => toInt(n) === base.e ? a + N2 + b : all);
+    t = t.replace(JA_RE, (all, n, off, str) => str.slice(Math.max(0, off - 3), off).includes("\u7121\u6599") || toInt(n) !== base.e ? all : N2 + "\u4EF6");
+  }
+  return t === text ? t : englishGrammar(t);
+}
+__name(rewriteCounts, "rewriteCounts");
+function englishGrammar(t) {
+  return t.replace(/\b1 ((?:(?:confirmed|verified|family|Christmas|holiday|kids|free) )*)events\b/g, "1 $1event").replace(/\b1 ((?:(?:Christmas|Holiday) )*)Events\b/g, "1 $1Event").replace(/\b1 of them are free\b/g, "1 of them is free").replace(/\b([2-9]|\d{2,}) of them is free\b/g, "$1 of them are free").replace(/, 0 of them free\b/g, ", none of them free").replace(/\band 0 of them (?:are|is) free\b/g, "and none of them are free").replace(/\b0 free events?\b/g, "no free events").replace(/\bAll 1 events\b/g, "1 event").replace(/(^|[.!?] )0 of the (\d+)/g, "$1None of the $2").replace(/\b1 planes\b/g, "1 plan").replace(/\b1 activités\b/g, "1 activit\xE9").replace(/\b1 sorties\b/g, "1 sortie").replace(/\b1 Ausflugstipps\b/g, "1 Ausflugstipp").replace(/\b1 Tipps\b/g, "1 Tipp").replace(/\b1 Veranstaltungen\b/g, "1 Veranstaltung").replace(/\b1 geprüfte Tipps\b/g, "1 gepr\xFCfter Tipp").replace(/\b1 uitjes\b/g, "1 uitje").replace(/\b1 uitstappen\b/g, "1 uitstap").replace(/\b1 eventi\b/g, "1 evento").replace(/\b1 programas\b/g, "1 programa").replace(/\b1 atividades\b/g, "1 atividade").replace(/\b1 eventos\b/g, "1 evento").replace(/\b1 gratuitos\b/g, "1 gratuito").replace(/\b1 gratuitas\b/g, "1 gratuita").replace(/\b1 gratuites\b/g, "1 gratuite").replace(/\b1 gratuiti\b/g, "1 gratuito").replace(/\b1 actividades\b/g, "1 actividad");
+}
+__name(englishGrammar, "englishGrammar");
+function claimedCounts(text) {
+  const e = /* @__PURE__ */ new Set(), f = /* @__PURE__ */ new Set();
+  if (!text) return { e, f };
+  for (const m of text.matchAll(OF_RE)) e.add(toInt(m[4]));
+  for (const m of text.matchAll(F_RE)) f.add(toInt(m[2]));
+  for (const m of text.matchAll(FB_RE)) f.add(toInt(m[2]));
+  for (const m of text.matchAll(ARE_FREE_RE)) {
+    if (/\b(?:of|von|de|sur|van|di) (?:the )?$/.test(text.slice(Math.max(0, m.index - 8), m.index + m[1].length))) continue;
+    f.add(toInt(m[2]));
+  }
+  for (const m of text.matchAll(THEM_RE)) f.add(toInt(m[2]));
+  for (const m of text.matchAll(FOUND_RE)) e.add(toInt(m[2]));
+  for (const m of text.matchAll(E_RE)) e.add(toInt(m[2]));
+  return { e, f };
+}
+__name(claimedCounts, "claimedCounts");
+function healCityLinks(html, pages, self, mask) {
+  return html.replace(/<a href="(\/christmas-events\/[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (all, p, attrs, inner) => {
+    if (p === self || !/\d/.test(inner)) return all;
+    const c = pages && pages[p];
+    return mask(c && (c[0] || c[0] === 0) ? `<a href="${p}"${attrs}>${rewriteCounts(inner, c[0], c[1] || 0).replace(/\b0 event\b(?!s)/g, "0 events")}</a>` : all); /* a city whose page now shows no events says 0, not its old count */
+  });
+}
+__name(healCityLinks, "healCityLinks");
 
-const state = { index: null, text: null, at: 0, refreshing: null };
+// ---- Nov 28 2026: page UI counters (jump links, unlock chips, "and N more", Squarespace site title) ----
+var JUMP_RE = /(<a href="#(free|paid)-events"[^>]*>(?:(?!<\/a>)[\s\S])*?<b>)([\d,.]+)(<\/b>)/g;
+var CHIP_RE = /<li data-(k|f)="([^"]*)">((?:(?!<\/li>)[\s\S])*?<b>)(\d+)(<\/b>(?:(?!<\/li>)[\s\S])*?<\/li>)/g;
+function cardHas(live, attr, v) { return live.filter((c) => c[attr].includes(v)).length; }
+__name(cardHas, "cardHas");
+function cityUiStale(html, live) {
+  const F = cardHas(live, "fl", "free"), P = live.length - F;
+  for (const m of html.matchAll(JUMP_RE)) if (toInt(m[3]) !== (m[2] === "free" ? F : P)) return true;
+  for (const m of html.matchAll(CHIP_RE)) if (toInt(m[4]) !== cardHas(live, m[1] === "k" ? "ty" : "fl", m[2])) return true;
+  if (/"fullSiteTitle":"[^"]*\d/.test(html)) {
+    const t = (html.match(/<title>([^<]*)<\/title>/) || [])[1], f = (html.match(/"fullSiteTitle":"([^"]*)"/) || [])[1];
+    if (t && f && t.trim() !== f.trim()) return true;
+  }
+  return MORE_RE.test(html);
+}
+__name(cityUiStale, "cityUiStale");
+var MORE_RE = /\b(?:and|et|und|y|en) \d+ (?:more|autres?|weitere|más|andere)\b/;
+var NAME_TY = new Map();
+function cardNames(html) {
+  const names = new Set();
+  NAME_TY = new Map();
+  for (const m of html.matchAll(/<section class="rtt-pe-ride[^>]*data-cal="([^"]*)"/g)) {
+    try {
+      const n = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&")).n;
+      if (n && n.length > 3) { names.add(n); NAME_TY.set(n, attrOf(m[0], "data-xf-ty").split(" ").filter(Boolean)); }
+    } catch (e) {}
+  }
+  return [...names].sort((a, b) => b.length - a.length);
+}
+__name(cardNames, "cardNames");
+function listedCount(seg, names) {
+  return listedNames(seg, names).length;
+}
+__name(listedCount, "listedCount");
+function listedNames(seg, names) {
+  const taken = [], found = [];
+  for (const nm of names) {
+    for (const v of [nm, nm.replace(/&/g, "&amp;"), nm.replace(/'/g, "&#x27;"), nm.replace(/'/g, "’")]) {
+      let i = seg.indexOf(v);
+      while (i >= 0) {
+        if (!taken.some(([a, b]) => i < b && i + v.length > a)) { taken.push([i, i + v.length]); found.push(nm); }
+        i = seg.indexOf(v, i + v.length);
+      }
+    }
+  }
+  return found;
+}
+__name(listedNames, "listedNames");
+// "Yes, 8 of the 25 events here are free: A, B, C and 8 more." -> the "more" matches the stated total
+function fixMore(text, names, N2, F, live) {
+  if (!MORE_RE.test(text)) return text;
+  return text.split(/(?<!\b(?:St|Ste|Mt|Ft|Dr|Mr|Mrs|Ms|Jr|Sr|No|Ave|Rd)\.)(?<=[.?!])(\s+)/).map((s) => fixMoreSentence(s, names, N2, F, live)).join("");
+}
+__name(fixMore, "fixMore");
+function fixMoreSentence(text, names, N2, F, live) {
+  // No number in the sentence ("Where to see Santa: A, B, C and 7 more"): count the type all listed events share.
+  const head = text.split(/\b(?:and|et|und|y|en) \d+ (?:more|autres?|weitere|más|andere)\b/)[0];
+  if (live && !/\d/.test(head)) {
+    return text.replace(/^([\s\S]*?) (and|et|und|y|en) (\d+) (more|autres?|weitere|más|andere)\b/, (all, list, conj, n, word) => {
+      const found = listedNames(list, names);
+      if (!found.length) return all;
+      let common = null;
+      for (const nm of found) { const t = new Set(NAME_TY.get(nm) || []); common = common ? new Set([...common].filter((x) => t.has(x))) : t; }
+      if (!common || common.size !== 1) return all;
+      const ty = [...common][0];
+      const want = live.filter((c) => c.ty.includes(ty)).length - found.length;
+      if (want === toInt(n)) return all;
+      return want <= 0 ? list : `${list} ${conj} ${want} ${word}`;
+    });
+  }
+  return text.replace(/([\s\S]*?)\b(\d[\d,.]*)( (?:of the \d[\d,.]* )?(?:[A-Za-zÀ-ÿ]+ ){0,4}?)([\s\S]*?) (and|et|und|y|en) (\d+) (more|autres?|weitere|más|andere)\b/g, (all, pre, total, mid, list, conj, n, word) => {
+    const listed = listedCount(list, names);
+    if (!listed) return all;
+    const isFree = FREE_HINT.test(pre + total + mid + list.split(":")[0]);
+    const want = (isFree ? F : N2) - listed;
+    if (want === toInt(n)) return all;
+    if (want <= 0) return `${pre}${total}${mid}${list}`;
+    return `${pre}${total}${mid}${list} ${conj} ${want} ${word}`;
+  });
+}
+__name(fixMoreSentence, "fixMoreSentence");
+/* ---- Nov 28 2026 (b): template sentences always take their counts from the cards the page shows ---- */ function tplGrammar(t) { return englishGrammar(t).replace(/\b([2-9]|\d{2,}) ((?:(?:free|Christmas|family) )*)event\b(?!s)/g, "$1 $2events").replace(/(^|[.!?>] ?)0 of them (?:are|is) free/g, "$1None of them are free").replace(/Yes\. (?:0|None) of the (\d+)/g, "No. None of the $1"); } __name(tplGrammar, "tplGrammar"); /* a number right after a month, "under", "ages" or a currency sign is a date, an age or a price, never a count of events */ function notCount(str, at) { return /(?:\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?|\b(?:under|to|through|age|ages|aged)|[$\u20ac\u00a3]) ?$/i.test(str.slice(Math.max(0, at - 14), at)); } __name(notCount, "notCount"); /* swap every event card for a placeholder, so page-level rewriting can never touch the text of a card */ function maskCards(html) { const keep = []; let out = "", last = 0; for (const m of html.matchAll(CARD_RE)) { if (m.index < last) continue; const end = sectionEnd(html, m.index); if (end < 0) continue; out += html.slice(last, m.index) + "\u0001" + String(keep.push(html.slice(m.index, end)) - 1).replace(/\d/g, (d) => "abcdefghij"[d]) + "\u0001"; last = end; } out += html.slice(last); return { out, restore: (s) => s.replace(/\u0001([a-j]+)\u0001/g, (m0, k) => keep[+k.replace(/[a-j]/g, (c) => "abcdefghij".indexOf(c))]) }; } __name(maskCards, "maskCards"); function ruEnd(n) { const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? "\u0435" : a >= 2 && a <= 4 && (b < 12 || b > 14) ? "\u044f" : "\u0439"; } __name(ruEnd, "ruEnd"); /* totals the page states in its own counters: stale copies of these may be rewritten anywhere on the page */ function tplClaims(html) { const e = [], f = []; const add = (arr, re) => { const m = html.match(re); if (m) arr.push(toInt(m[1])); }; add(e, /data-xf-total="(\d+)"/); add(e, /<p class="rtt-xf__count"[^>]*>[^<\d]*(\d+)/); add(e, /"c_pg": "[^"]*\D(\d+)[^"\d]*\{fr\}/); add(e, /<li>\s*<strong>(\d+) Christmas events? for kids<\/strong>/); add(f, /<a href="#free-events"[^>]*>\s*<strong>[^<\d]*(\d+)/); add(f, /"c_pg": "[^"]*"(?:, "[a-z_0-9]+": "[^"]*"){0,12}?, "fr": "[^"\d]*(\d+)/); return { e: e.filter((v) => v > 0), f: f.filter((v) => v > 0) }; } __name(tplClaims, "tplClaims"); function healTemplates(html) { const [N2, F] = pageCountsOf(html); if (!N2) return html; const evs = N2 === 1 ? "event" : "events"; const cm = maskCards(html); let out = cm.out; out = out.replace(/(<p class="rtt-post__lede">)([\s\S]*?)(<\/p>)/, (all, a, t, b) => { t = t.replace(/(\b(?:Rally|We|we) found )(\d[\d,]*)(?= for (?:kids|20\d\d))/g, (m, x) => x + N2).replace(/(found: )(\d[\d,]*)(?= family events?\b)/g, (m, x) => x + N2); if (!F) t = t.replace(/\s*(?:<[^>]+>)?\b\d+ of them (?:are|is) free\./g, ""); t = t.replace(/(^|[^\d.,:\/-])(\d+)(?= of them (?:are |is )?free)/g, (m, pre) => pre + F); return a + tplGrammar(t) + b; }); out = out.replace(/(<div class="rtt-post__tldr">)([\s\S]*?)(<\/div>)/, (all, a, body, b) => { body = body.replace(/<li>\s*<a href="#free-events"[^>]*>\s*<strong>([^<]*)<\/strong>\s*<\/a>(?:(?!<\/li>)[\s\S])*<\/li>/g, (li, s) => { if (!/\d/.test(s)) return li; if (!F) return ""; return li.replace(/(<strong>)([^<]*)(<\/strong>)/, (m, x, t, y) => x + tplGrammar(t.replace(/\d[\d,.]*/, String(F))) + y); }); body = body.replace(/<li>\s*(?:<a [^>]*>\s*)?<strong>All \d+ are free(?: to attend)?<\/strong>(?:(?!<\/li>)[\s\S])*<\/li>/g, (li) => F === N2 ? li.replace(/(<strong>All )\d+/, (m, x) => x + N2) : !F ? "" : li.replace(/(<strong>)All \d+ are free/, (m, x) => x + F + " of " + N2 + (F === 1 ? " is free" : " are free"))); body = body.replace(/(<li>\s*(?:<a (?!href="#free-events")[^>]*>\s*)?<strong>)\d+( Christmas events? for kids<\/strong>)/g, (m, x, y) => x + tplGrammar(N2 + y)); body = body.replace(/(<li>\s*(?:<a (?!href="#free-events")[^>]*>\s*)?<strong>)\d+( \u0441\u043e\u0431\u044b\u0442\u0438)[\u0435\u044f\u0439]( \u0434\u043b\u044f \u0434\u0435\u0442\u0435\u0439<\/strong>)/g, (m, x, w, y) => x + N2 + w + ruEnd(N2) + y); body = body.replace(/<li>\s*(?:<a (?!href="#free-events")[^>]*>\s*)?<strong>(?:\d+ free (?:Christmas )?events?(?: for kids)?|\d+ (?:is|are) free|(?:Gratis|Free|Kostenlos|Gratuit|\u0411\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e): \d+)<\/strong>(?:(?!<\/li>)[\s\S])*<\/li>/g, (li) => !F ? "" : li.replace(/(<strong>)([^<]*)(<\/strong>)/, (m, x, t, y) => x + tplGrammar(t.replace(/\d+/, String(F))).replace(/^(\d+) (?:is|are) free$/, (z, n) => n + (n === "1" ? " is free" : " are free")) + y)); return a + body + b; }); out = out.replace(/(<p class="rtt-post__lede">)([\s\S]*?)(<\/p>)/, (all, a, t, b) => { t = t.replace(/(: )\d+( \u0441\u043e\u0431\u044b\u0442\u0438)[\u0435\u044f\u0439](?= \u0434\u043b\u044f \u0441\u0435\u043c\u0435\u0439)/g, (m, x, w) => x + N2 + w + ruEnd(N2)); t = F ? t.replace(/(\u0438\u0437 \u043d\u0438\u0445 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e )\d+/g, (m, x) => x + F) : t.replace(/, \u0438\u0437 \u043d\u0438\u0445 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d\u043e \d+/g, ""); return a + t + b; }); out = out.replace(/(^|[^\d.,:\/-])\d+( \u0438\u0437 )\d+(?= \u0441\u043e\u0431\u044b\u0442\u0438\u0439 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435 \u0431\u0435\u0441\u043f\u043b\u0430\u0442\u043d)/g, (m, pre, mid) => pre + F + mid + N2); out = out.replace(/<dd>Yes\. \d+ of the \d+ events? on this page (?:are|is) free(?:, and they are listed first)?\.(?: <a href="#free-events">[^<]*<\/a>\.)?<\/dd>/g, (m) => F ? m : "<dd>Not this year so far. " + (N2 === 1 ? "The event" : "Each of the " + N2 + " events") + " on this page has a ticket or admission price, shown on its card.</dd>"); out = out.replace(/<dd>Not this year so far\. (?:The event|Each of the \d+ events?) on this page has a ticket or admission price, shown on its card\.<\/dd>/g, (m) => !F ? m : "<dd>Yes. " + F + " of the " + N2 + " " + evs + " on this page " + (F === 1 ? "is" : "are") + " free.</dd>"); out = out.replace(/(^|[^\d.,:\/-])(\d+)( of the )(\d+) events? on this page (?:are|is) free/g, (m, pre, f, mid) => pre + F + mid + N2 + " " + evs + " on this page " + (F === 1 ? "is" : "are") + " free"); out = out.replace(/(Each of the )(\d+)(?= events? on this page has a ticket)/g, (m, x) => x + N2); out = out.replace(/(^|[^\d.,:\/-])(\d+)( of the )(\d+)(?= Christmas events? for kids in [^.<>"]{1,80}? confirmed for 20\d\d (?:are|is) free)/g, (m, pre, f, mid) => pre + F + mid + N2); out = out.replace(/(\bFor \d+ of the )(\d+)(?= Christmas events? for kids in [^.<>"]{1,80}?, yes: they sell tickets)/g, (m, x) => x + N2); out = healFaqTotals(out, N2, F); out = out.replace(/(has confirmed )(\d[\d,]*)(?= Christmas events? for kids in [^.<>"]{1,80}? for 20\d\d[:.])/g, (m, x) => x + N2); out = out.replace(/(has confirmed )(\d[\d,]*)(?= free Christmas events? for kids in [^.<>"]{1,80}? for 20\d\d[:.])/g, (m, x) => x + F); out = out.replace(/Yes\. 0 of the (\d+)/g, "No. None of the $1"); out = out.replace(/(^|[^\d.,:\/-])(\d+) (?:is|are)(?= free, and every date was checked)/g, (m, pre, n) => pre + n + (n === "1" ? " is" : " are")); out = out.replace(/<nav id="rtt-big"[\s\S]*?<\/nav>/, (nav) => { const at = nav.search(/>\s*The \d+ events? [^<]*look for first/); if (at < 0) return nav; const list = nav.slice(at).match(/<(ul|ol)\b[\s\S]*?<\/\1>/); const k = list ? (list[0].match(/<li\b/g) || []).length : 0; return k ? nav.slice(0, at) + nav.slice(at).replace(/(>\s*The )\d+ events?/, (m, x) => x + k + (k === 1 ? " event" : " events")) : nav; }); out = out.replace(/("c_pg": "[^"]*\D)(\d+)([^"\d]*\{fr\})/g, (m, a, n, b) => (a + N2 + b).replace(/\bThere (?:are|is) (\d+) Christmas events? for kids\b/, (x, k) => k === "1" ? "There is 1 Christmas event for kids" : "There are " + k + " Christmas events for kids")); out = out.replace(/("c_pg": "[^"]*"(?:, "[a-z_0-9]+": "[^"]*"){0,12}?, "fr": ")([^"]*)(")/, (m, a, t, b) => !t ? m : !F ? a + b : /\d/.test(t) ? a + tplGrammar(t.replace(/\d+/, String(F))) + b : m); return cm.restore(out); } __name(healTemplates, "healTemplates"); function healCityUi(out, live, N2, F) {
+  const P = N2 - F;
+  out = out.replace(JUMP_RE, (all, a, kind, n, b) => a + (kind === "free" ? F : P) + b);
+  out = out.replace(CHIP_RE, (all, kind, v, a, n, b) => {
+    const c = cardHas(live, kind === "k" ? "ty" : "fl", v);
+    return c ? `<li data-${kind}="${v}">${a}${c}${b}` : "";
+  });
+  const title = (out.match(/<title>([^<]*)<\/title>/) || [])[1];
+  if (title) out = out.replace(/("fullSiteTitle":")([^"]*)(")/g, (all, a, t, b) => a + title.trim().replace(/"/g, '\\"') + b);
+  const names = cardNames(out);
+  if (names.length) {
+    const head = out.indexOf("</head>");
+    out = out.slice(0, head) + out.slice(head).replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)|(<(?:p|div|dd|span)\b[^>]*>)([^<]*\d[^<]*)(?=<)/g, (all, a, body, b, tag, txt) => {
+      if (a) return a + body.replace(/("text":")((?:[^"\\]|\\.)*)(")/g, (m0, x, t, y) => x + fixMore(t, names, N2, F, live) + y) + b;
+      return tag + fixMore(txt, names, N2, F, live);
+    });
+  }
+  return out;
+}
+__name(healCityUi, "healCityUi");
 
-// ---- Edge cache ---------------------------------------------------------------
-// Squarespace marks every page no-cache and sets a CSRF "crumb" cookie; the page HTML
-// itself is the same for every anonymous visitor (no tokens in it), and Squarespace's
-// own background calls (/api/census etc.) hand out the crumb, so caching is safe.
-const EDGE_TTL = {
-  '200-299': 300, // 5 minutes
-  '300-399': 300, // redirects
-  '404': 60,
-  '400-403': -1, // never store
-  '405-599': -1,
+// ---- Nov 28 2026: every card on a city page is checked against the rally-events database ----
+// In the database and live: shown, with the database's free/paid answer (free only when is_free=1).
+// In the database but gone or over: hidden. A second card for the same event (same event_id): hidden.
+// Not in the database at all: kept as it is and reported (rtt_page_counts.missing) so it gets added.
+function cardSlug(html, at) {
+  const m = html.slice(at, at + 8000).match(/data-rtt-evp="([^"]+)"/);
+  return m ? m[1] : "";
+}
+__name(cardSlug, "cardSlug");
+function firstDay(tag2) {
+  const m = tag2.match(/data-cal="([^"]*)"/);
+  if (!m) return "";
+  try {
+    const c = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+    return (c.d && c.d[0] && c.d[0][0]) || "";
+  } catch (e) {
+    return "";
+  }
+}
+__name(firstDay, "firstDay");
+function dbCutoff(now = Date.now()) {
+  return new Date(now - 12 * 3600 * 1e3).toISOString().slice(0, 10);
+}
+__name(dbCutoff, "dbCutoff");
+function applyCardDb(cards, db) {
+  const cutoff = dbCutoff();
+  const seen = new Set(), flips = [], missing = [];
+  let hidden = 0, dupes = 0;
+  for (const c of cards) {
+    const r = c.slug ? db.get(c.slug) : null;
+    if (!r) { if (c.slug) missing.push(c.slug); continue; }
+    c.dbKnown = true;
+    const end = String(r.end_date || c.last || r.first_date || "9999-12-31");
+    if (r.status !== "live") { c.dbOut = true; hidden++; continue; } if (end < cutoff) c.dbEnded = true;
+    if (r.event_id && seen.has(r.event_id)) { c.dbOut = true; dupes++; continue; }
+    if (r.event_id) seen.add(r.event_id);
+    const free = Number(r.is_free) === 1, was = c.fl.includes("free");
+    if (free !== was) {
+      c.fl = free ? c.fl.concat("free") : c.fl.filter((x) => x !== "free");
+      flips.push({ id: c.id, free, cal: c.cal });
+    }
+  }
+  return { flips, missing, hidden, dupes };
+}
+__name(applyCardDb, "applyCardDb");
+// Move a card whose free/paid answer changed into the right section, in date order, and fix its label.
+function flipCards(html, flips) {
+  let out = html;
+  for (const f of flips) {
+    const start = out.search(new RegExp(`<section class="rtt-pe-ride[^"]*" id="${f.id.replace(/[^\w-]/g, "")}"`));
+    if (start < 0) continue;
+    const end = sectionEnd(out, start);
+    if (end < 0) continue;
+    let card = out.slice(start, end);
+    card = card.replace(/(\bdata-xf-fl=")([^"]*)(")/, (all, a, v, b) => {
+      const parts = v.split(" ").filter((x) => x && x !== "free");
+      if (f.free) parts.unshift("free");
+      return a + parts.join(" ") + b;
+    });
+    if (f.free && !/<span class="rtt-pe-tag">Free<\/span>/.test(card)) card = card.replace(/(<p class="rtt-pe-ride__op">(?:<span class="rtt-pe-tag rtt-pe-tag--lic">[^<]*<\/span>)?)/, '$1<span class="rtt-pe-tag">Free</span>');
+    if (!f.free) card = card.replace(/<span class="rtt-pe-tag">Free<\/span>/, "");
+    const rest = out.slice(0, start) + out.slice(end);
+    const freeAt = rest.search(/<h2[^>]*class="[^"]*rtt-fp__h--free[^"]*"/);
+    const paidAnchor = rest.indexOf('<span class="rtt-fp__a" id="paid-events">');
+    const paidAt = rest.search(/<h2[^>]*class="[^"]*rtt-fp__h--paid[^"]*"/);
+    if (freeAt < 0 || paidAnchor < 0 || paidAt < 0) { out = out.slice(0, start) + card + out.slice(end); continue; }
+    const [lo, hi] = f.free ? [freeAt, paidAnchor] : [paidAt, nextH2(rest, paidAt)];
+    let at = -1, lastEnd = -1;
+    CARD_RE.lastIndex = 0;
+    for (const m of rest.matchAll(CARD_RE)) {
+      if (m.index < lo || m.index >= hi) continue;
+      const e = sectionEnd(rest, m.index);
+      lastEnd = e;
+      if (at < 0 && f.cal && firstDay(m[1]) > f.cal) at = m.index;
+    }
+    if (at < 0) at = lastEnd;
+    if (at < 0) { out = out.slice(0, start) + card + out.slice(end); continue; }
+    out = rest.slice(0, at) + card + rest.slice(at);
+  }
+  return out;
+}
+__name(flipCards, "flipCards");
+function nextH2(html, from) {
+  const re = /<h2\b[^>]*\bdata-n=/g;
+  re.lastIndex = from + 4;
+  const m = re.exec(html);
+  return m ? m.index : html.length;
+}
+__name(nextH2, "nextH2");
+async function lookupCards(env, html) {
+  if (!env || !env.EVENTS_DB) return null;
+  const slugs = [...new Set([...html.matchAll(/data-rtt-evp="([^"]+)"/g)].map((m) => m[1]))];
+  if (!slugs.length) return null;
+  const map = new Map();
+  const st = [];
+  for (let i = 0; i < slugs.length; i += 90) {
+    const part = slugs.slice(i, i + 90);
+    st.push(env.EVENTS_DB.prepare(`SELECT slug, status, event_id, is_free, first_date, end_date FROM events WHERE slug IN (${part.map(() => "?").join(",")})`).bind(...part));
+  }
+  const res = await env.EVENTS_DB.batch(st);
+  for (const r of res) for (const row of r.results || []) map.set(row.slug, row);
+  // Cards whose event page moved or is gone: rtt_slug_fix says where it went (new) or that it is gone (new NULL).
+  const unknown = slugs.filter((s) => !map.has(s));
+  map.renames = new Map();
+  if (unknown.length) {
+    const fx = [];
+    for (let i = 0; i < unknown.length; i += 90) {
+      const part = unknown.slice(i, i + 90);
+      fx.push(env.EVENTS_DB.prepare(`SELECT f.old, f.new, e.slug, e.status, e.event_id, e.is_free, e.first_date, e.end_date FROM rtt_slug_fix f LEFT JOIN events e ON e.slug=f.new WHERE f.old IN (${part.map(() => "?").join(",")})`).bind(...part));
+    }
+    for (const r of await env.EVENTS_DB.batch(fx)) for (const row of r.results || []) {
+      if (row.new && row.slug) { map.renames.set(row.old, row.new); map.set(row.new, { slug: row.new, status: row.status, event_id: row.event_id, is_free: row.is_free, first_date: row.first_date, end_date: row.end_date }); }
+      else map.set(row.old, { slug: row.old, status: "gone", event_id: null });
+    }
+  }
+  return map;
+}
+__name(lookupCards, "lookupCards");
+// Point every link to a moved event page at its new address (cards, buttons, schema).
+function renameSlugs(html, renames) {
+  if (!renames || !renames.size) return html;
+  let out = html;
+  for (const [o, n] of renames) {
+    out = out.split(`/christmas-events/${o}"`).join(`/christmas-events/${n}"`).split(`/christmas-events/${o}#`).join(`/christmas-events/${n}#`)
+      .split(`/christmas-events/${o}?`).join(`/christmas-events/${n}?`).split(`data-rtt-evp="${o}"`).join(`data-rtt-evp="${n}"`);
+  }
+  return out;
+}
+__name(renameSlugs, "renameSlugs");
+function pageCountsOf(html) {
+  let n = 0, f = 0;
+  for (const m of html.matchAll(CARD_RE)) { n++; if (/\bdata-xf-fl="[^"]*\bfree\b/.test(m[0])) f++; }
+  return [n, f];
+}
+__name(pageCountsOf, "pageCountsOf");
+async function savePageCounts(env, path, html, cardDb) {
+  if (!env || !env.EVENTS_DB) return;
+  const [n, f] = pageCountsOf(html);
+  const slugs = [], missing = [];
+  for (const m of html.matchAll(CARD_RE)) {
+    const slug = cardSlug(html, m.index);
+    if (slug) { slugs.push(slug); if (cardDb && !cardDb.has(slug)) missing.push(slug); }
+    else { let nm = ""; try { nm = JSON.parse(attrOf(m[0], "data-cal").replace(/&quot;/g, '"').replace(/&amp;/g, "&")).n || ""; } catch (e) {} missing.push("no-page: " + (nm || attrOf(m[0], "id"))); }
+  }
+  await env.EVENTS_DB.prepare(`INSERT OR REPLACE INTO rtt_page_counts(page, events, free, not_in_db, missing, at, slugs) VALUES(?1,?2,?3,?4,?5,?6,?7)`)
+    .bind(path, n, f, missing.length, JSON.stringify(missing.slice(0, 50)), new Date().toISOString(), JSON.stringify(slugs)).run();
+}
+__name(savePageCounts, "savePageCounts");
+var CARD_RE = /<section class="rtt-pe-ride(?: [^"]*)?"([^>]*)>/g;
+function lastDay(tag2) {
+  const m = tag2.match(/data-cal="([^"]*)"/);
+  if (!m) return "";
+  try {
+    const c = JSON.parse(m[1].replace(/&quot;/g, '"').replace(/&amp;/g, "&"));
+    let best = "";
+    for (const r of c.d || []) {
+      const x = r[3] || r[0] || "";
+      if (x > best) best = x;
+    }
+    return best;
+  } catch (e) {
+    return "";
+  }
+}
+__name(lastDay, "lastDay");
+function attrOf(tag2, name) {
+  const m = tag2.match(new RegExp(`\\b${name}="([^"]*)"`));
+  return m ? m[1] : "";
+}
+__name(attrOf, "attrOf");
+function sectionEnd(html, i) {
+  const re = /<section\b|<\/section>/g;
+  re.lastIndex = i + 1;
+  let depth = 1, m;
+  while (m = re.exec(html)) {
+    depth += m[0] === "</section>" ? -1 : 1;
+    if (!depth) return m.index + 10;
+  }
+  return -1;
+}
+__name(sectionEnd, "sectionEnd");
+var PAST_CSS = "<style>.rtt-fp__h .rtt-fp__k--in.rtt-fp__k--past{color:#7a6f63}.rtt-fp__h--past~section.rtt-pe-ride img{filter:grayscale(.6)}</style>"; var PAST_N = {"en": "These events are over for this season. They stay listed here so you can see what happened and plan ahead for next year.", "de": "Diese Veranstaltungen sind für diese Saison vorbei. Sie bleiben hier stehen, damit ihr seht, was es gab, und fürs nächste Jahr planen könnt.", "fr": "Ces événements sont terminés pour cette saison. Ils restent affichés ici pour vous donner des idées pour l’année prochaine.", "es": "Estos eventos ya terminaron por esta temporada. Los dejamos aquí para que veas qué hubo y planifiques el próximo año.", "pt": "Estes eventos já terminaram nesta temporada. Continuam aqui para você ver o que aconteceu e planejar o próximo ano.", "it": "Questi eventi sono terminati per questa stagione. Restano qui per mostrarti cosa c’è stato e aiutarti a organizzare il prossimo anno.", "nl": "Deze evenementen zijn voorbij voor dit seizoen. Ze blijven hier staan, zodat je kunt zien wat er was en alvast kunt plannen voor volgend jaar."}; var PAST_H = {"en": "Events that already happened", "de": "Bereits vergangene Veranstaltungen", "fr": "Événements déjà passés", "es": "Eventos que ya pasaron", "pt": "Eventos que já aconteceram", "it": "Eventi già passati", "nl": "Evenementen die al voorbij zijn", "ru": "Прошедшие события", "uk": "Події, що вже відбулися", "ja": "終了したイベント", "ko": "종료된 행사", "pl": "Wydarzenia, które już się odbyły", "cs": "Akce, které už proběhly", "sk": "Podujatia, ktoré už prebehli", "hu": "Már lezajlott programok", "ro": "Evenimente care au avut deja loc", "hr": "Događanja koja su već prošla", "sl": "Dogodki, ki so se že zgodili", "da": "Arrangementer, der allerede er afholdt", "sv": "Evenemang som redan har ägt rum", "no": "Arrangementer som allerede er avholdt", "nb": "Arrangementer som allerede er avholdt", "fi": "Jo päättyneet tapahtumat", "el": "Εκδηλώσεις που έχουν ήδη γίνει", "et": "Juba toimunud üritused", "lv": "Jau notikušie pasākumi", "lt": "Jau įvykę renginiai", "is": "Viðburðir sem þegar hafa farið fram", "tr": "Sona eren etkinlikler", "zh": "已结束的活动"}; /* healing a page that already has a Past section (a copy saved back to Squarespace) rebuilds it instead of adding a second one */ var PAST_SEC_RE = /\n?<span class="rtt-fp__a" id="past-events"><\/span>\n?<h2 id="town-past-events"[^>]*>[\s\S]*?<\/h2>(?:<p class="rtt-fp__note">[^<]*<\/p>)?(?:<style>\.rtt-fp__h \.rtt-fp__k--in\.rtt-fp__k--past[^<]*<\/style>)?\n?/g, PAST_JUMP_RE = /<a href="#past-events" data-ke-skip>[^<]*<b>\d+<\/b><\/a>/g; function movePast(html, ended) { html = html.replace(PAST_SEC_RE, "\n").replace(PAST_JUMP_RE, ""); let out = html; const blocks = []; for (const c of ended) { if (!c.id) continue; const start = out.search(new RegExp(`<section class="rtt-pe-ride[^"]*" id="${c.id.replace(/[^\w-]/g, "")}"`)); if (start < 0) continue; const end = sectionEnd(out, start); if (end < 0) continue; blocks.push(out.slice(start, end)); out = out.slice(0, start) + out.slice(end).replace(/^\n/, ""); } if (!blocks.length) return { out: html, n: 0 }; let last = -1; for (const m of out.matchAll(CARD_RE)) last = m.index; const at = last < 0 ? -1 : sectionEnd(out, last); if (at < 0) return { out: html, n: 0 }; const lang = (html.match(/"inLanguage":"(?!en")([a-z]{2})/) || [])[1] || "en", t = PAST_H[lang] || PAST_H.en, pn = PAST_N[lang] || "", tail = lang === "en" ? (html.match(/<h2[^>]*class="rtt-fp__h[^"]*"[^>]*><span class="rtt-fp__k rtt-fp__k--in[^"]*">[^<]*<\/span>( [^<]*)<\/h2>/) || [])[1] || "" : "", hd = tail ? `<span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--past">Past</span>${tail}` : `<span class="rtt-fp__k rtt-fp__k--in rtt-fp__k--past">${t}</span>`, jl = lang === "en" ? "Already happened" : t; out = out.slice(0, at) + `\n<span class="rtt-fp__a" id="past-events"></span>\n<h2 id="town-past-events" class="rtt-fp__h rtt-fp__h--past" data-n="${blocks.length}">${hd}</h2>${pn ? `<p class="rtt-fp__note">${pn}</p>` : ""}${PAST_CSS}\n` + blocks.join("\n") + out.slice(at); out = out.replace(/(<p class="rtt-fp__jump"[^>]*>(?:(?!<\/p>)[\s\S])*?)(<\/p>)/, (all, a, b) => a + `<a href="#past-events" data-ke-skip>${jl} <b>${blocks.length}</b></a>` + b); /* a town label whose events all moved to the Past section is left with no cards under it: drop it */ out = out.replace(/\n?<p class="rtt-fp__town">[^<]*<\/p>/g, (m, off, str) => { const rest = str.slice(off + m.length); const nc = rest.search(/<section class="rtt-pe-ride[" ]/), nb = rest.search(/<h2\b|<p class="rtt-fp__town">/); return nc >= 0 && (nb < 0 || nc < nb) ? m : ""; }); return { out, n: blocks.length }; } function healCity(html, today, pages, self, cardDb) {
+  if (!html.includes('class="rtt-pe-ride')) return null;
+  const cards = [];
+  for (const m of html.matchAll(CARD_RE)) {
+    const tag2 = m[1];
+    cards.push({ start: m.index, id: attrOf(tag2, "id"), last: lastDay(tag2), fl: attrOf(tag2, "data-xf-fl").split(" "), ty: attrOf(tag2, "data-xf-ty").split(" "), slug: cardSlug(html, m.index), cal: firstDay(tag2) });
+  }
+  if (!cards.length) return null;
+  const Fm0 = cards.filter((c) => c.fl.includes("free")).length; const dbx = cardDb ? applyCardDb(cards, cardDb) : null;
+  const N0 = cards.length, F0 = cards.filter((c) => c.fl.includes("free")).length;
+  const isOut = (c) => !!c.dbOut; const isEnded = (c) => !c.dbOut && !!(c.dbEnded || !c.dbKnown && c.last && c.last < today); /* an event that is over stays on the page and in every count; its card moves to the section at the bottom */
+  let past = cards.filter(isOut);
+  let live = cards.filter((c) => !isOut(c)); const seasonOver = !live.length || live.every(isEnded); if (!live.length) { past = []; live = cards; } const ended = seasonOver ? [] : live.filter(isEnded); /* season over: keep the cards, and make every count match them */
+  const N2 = live.length, F = live.filter((c) => c.fl.includes("free")).length;
+  if (!N2) return null;
+  const head = html.slice(0, html.indexOf("</head>") + 1);
+  const claimed = claimedCounts(
+    [...head.matchAll(/<title>([^<]*)<\/title>|<meta (?:name|property|itemprop)="(?:description|og:title|og:description|twitter:title|twitter:description|name)" content="([^"]*)"/g)].map((m) => m[1] || m[2]).join(" | ")
+  );
+  const headStale = [...claimed.e].some((v) => v !== N2) || [...claimed.f].some((v) => v !== F);
+  let linksStale = false;
+  if (pages) {
+    for (const m of html.matchAll(/<a href="(\/christmas-events\/[a-z0-9-]+)"[^>]*>(?:(?!<\/a>)[\s\S]){0,300}?(\d+) events?</g)) {
+      const c = pages[m[1]];
+      if (m[1] !== self && c && c[0] && c[0] !== toInt(m[2])) {
+        linksStale = true;
+        break;
+      }
+    }
+  }
+  const faqStale = [...html.matchAll(FAQ_TOTAL_RE)].some((m) => toInt(m[2]) !== N2 || toInt(m[4]) !== F); const uiStale = cityUiStale(html, cards.filter((c) => !(c.last && c.last < today)));
+  /* always rewrite: an unchanged page still returns null at the end */
+  const tc = tplClaims(html); const only = { e: /* @__PURE__ */ new Set([N0, ...claimed.e, ...tc.e]), f: /* @__PURE__ */ new Set([F0, Fm0, ...claimed.f, ...tc.f]), p: /* @__PURE__ */ new Set([N0 - F0, N0 - Fm0]) };
+  const base = { e: N0, f: Fm0 };
+  let out = html;
+  const gone = new Set(past.map((c) => c.id));
+  const liveSlugs = new Set(live.map((c) => c.slug).filter(Boolean));
+  const goneSlugs = new Set(past.map((c) => c.slug).filter((x) => x && !liveSlugs.has(x)));
+  for (const c of [...past].sort((a, b) => b.start - a.start)) {
+    const end = sectionEnd(out, c.start);
+    if (end > 0) out = out.slice(0, c.start) + out.slice(end);
+  }
+  if (gone.size) {
+    out = out.replace(/<li\b[^>]*>(?:(?!<\/?li\b)[\s\S]){0,1500}?href="#([^"]+)"[\s\S]{0,1500}?<\/li>/g, (li, id) => gone.has(id) && !/<li\b/.test(li.slice(3)) ? "" : li);
+  }
+  out = out.replace(/<title>([^<]*)<\/title>/, (all, t) => `<title>${rewriteCounts(t, N2, F, null, base)}</title>`);
+  out = out.replace(
+    /(<meta (?:name|property|itemprop)="(?:description|og:title|og:description|twitter:title|twitter:description|name)" content=")([^"]*)(")/g,
+    (all, a, t, b) => a + rewriteCounts(t, N2, F, null, base) + b
+  );
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, b) => {
+    let j;
+    try {
+      j = JSON.parse(body);
+    } catch (e) {
+      return all;
+    }
+    let g = j["@graph"] || [j];
+    const drop = /* @__PURE__ */ new Set();
+    g = g.filter((x) => {
+      if (x["@type"] !== "Event") return true;
+      const id = String(x["@id"] || ""), u = String(x.url || "");
+      const key = "ev-" + (id.split("#event-")[1] || "");
+      const end = String(x.endDate || x.startDate || "").slice(0, 10);
+      const us = u.replace(/^.*\/christmas-events\//, "").split(/[#?]/)[0];
+      if (gone.has(key) || gone.has(u.split("#")[1]) || goneSlugs.has(us) || !seasonOver && end && end < today) {
+        drop.add(id);
+        return false;
+      }
+      return true;
+    });
+    const fix = /* @__PURE__ */ __name((o) => {
+      if (Array.isArray(o)) return o.forEach(fix);
+      if (!o || typeof o !== "object") return;
+      if (o["@type"] === "ItemList" && Array.isArray(o.itemListElement)) {
+        o.itemListElement = o.itemListElement.filter((e) => !(e.item && drop.has(e.item["@id"])));
+        o.itemListElement.forEach((e, i) => {
+          e.position = i + 1;
+        });
+        if ("numberOfItems" in o) o.numberOfItems = o.itemListElement.length;
+        else if ("numberOfItems" in o) o.numberOfItems = o.itemListElement.length;
+      }
+      for (const k of ["name", "description", "headline", "text"]) if (typeof o[k] === "string") o[k] = rewriteCounts(o[k], N2, F, k !== "text" && /^(?:BlogPosting|Article|NewsArticle|WebPage)$/.test(o["@type"]) ? null : only, base);
+      for (const v of Object.values(o)) if (v && typeof v === "object") fix(v);
+    }, "fix");
+    if (j["@graph"]) {
+      j["@graph"] = g;
+      fix(j["@graph"]);
+    } else if (!g.length) return "";
+    else fix(j);
+    return a + JSON.stringify(j).replace(/</g, "\\u003c") + b;
+  });
+  if (dbx && dbx.flips.length) out = flipCards(out, dbx.flips); let movedPast = 0; if (ended.length) { const mp = movePast(out, ended); out = mp.out; movedPast = mp.n; }
+  const has = /* @__PURE__ */ __name((attr, v) => live.filter((c) => !v || c[attr].includes(v)).length, "has");
+  out = out.replace(/data-xf-total="\d+"/g, `data-xf-total="${N2}"`);
+  out = out.replace(/(<p class="rtt-xf__count"[^>]*>)([^<]*?)(\d+)([^<]*<\/p>)/g, (all, a, x, n, b) => englishGrammar(a + x + N2 + b));
+  out = out.replace(/(<button[^>]*data-xf-type="([^"]*)"[^>]*>(?:(?!<\/button>)[\s\S])*?<b>)(\d+)(<\/b>)/g, (all, a, v, n, b) => a + has("ty", v) + b);
+  out = out.replace(/(<(?:button|a)[^>]*data-xf-flag="([^"]*)"[^>]*>(?:(?!<\/(?:button|a)>)[\s\S])*?<b>)(\d+)(<\/b>)/g, (all, a, v, n, b) => a + has("fl", v) + b);
+  out = out.replace(/(<h2[^>]*\bdata-n=")(\d+)("[^>]*>)/g, (all, a, n, b, off) => {
+    const rest = out.slice(off + all.length);
+    const nxt = rest.search(/<h2\b[^>]*\bdata-n=/);
+    const seg = nxt < 0 ? rest : rest.slice(0, nxt);
+    return a + (seg.match(/<section class="rtt-pe-ride[" ]/g) || []).length + b;
+  });
+  out = healCityUi(out, live, N2, F); out = healFaqTotals(out, N2, F); if (movedPast) { const up = live.filter((c) => !isEnded(c)), uf = up.filter((c) => c.fl.includes("free")).length; out = out.replace(JUMP_RE, (all, a, kind, n, b) => a + (kind === "free" ? uf : up.length - uf) + b); }
+  const delta = N0 - N2;
+  if (delta > 0) {
+    out = out.replace(/(<span class="rtt-ul__more"[^>]*>\+)(\d+)/g, (all, a, n) => a + Math.max(0, toInt(n) - delta));
+    out = out.replace(/(<span class="rtt-ul__one"[^>]*>)(\d+)/g, (all, a, n) => a + Math.max(0, toInt(n) - delta));
+  }
+  const masks = [];
+  if (pages) out = healCityLinks(out, pages, self, (x) => `\0${masks.push(x) - 1}\0`);
+  const bodyAt = out.indexOf("</head>");
+  const cm = maskCards(out); out = cm.out; const olds = [.../* @__PURE__ */ new Set([...only.e, ...only.f, ...only.p])].map(String);
+  const parts = out.slice(bodyAt).split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>)/);
+  for (let i = 0; i < parts.length; i += 2) {
+    if (!olds.some((v) => parts[i].includes(v))) continue;
+    parts[i] = parts[i].replace(/>([^<>]*\d[^<>]*)</g, (all, t) => olds.some((v) => t.includes(v)) ? ">" + rewriteCounts(t, N2, F, only, base) + "<" : all);
+  }
+  out = cm.restore(out.slice(0, bodyAt) + parts.join("")); /* the stored page carries a script that deletes finished events in the browser; they now stay, in their own section */ out = out.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (s) => s.includes("data-rtt-expired") && s.includes("c.remove()") ? "" : s);
+  out = out.replace(/\u0000(\d+)\u0000/g, (m0, i) => masks[+i]);
+  return out === html ? null : out;
+}
+__name(healCity, "healCity");
+var CITY_WORDS = [
+  "cities",
+  "Canadian cities",
+  "cities across",
+  "villes",
+  "St\xE4dten",
+  "St\xE4dte",
+  "ciudades",
+  "citt\xE0",
+  "cidades",
+  "steden",
+  "byer",
+  "st\xE4der",
+  "kaupungissa",
+  "kaupunkia",
+  "v\xE1rosban",
+  "v\xE1rosban",
+  "miastach",
+  "ora\u0219e",
+  "\u043C\u0456\u0441\u0442\u0430\u0445",
+  "\u03C0\u03CC\u03BB\u03B5\u03B9\u03C2",
+  "gradova",
+  "linnas",
+  "pils\u0113t\u0101s",
+  "miestuose",
+  "mest\xE1ch",
+  "mestih",
+  "b\xE6jum",
+  "st\xF6\xF0um",
+  "towns and cities"
+];
+var C_RE = new RegExp(`(^|[^\\d.,:/-])${NUM}(?=${SP}(?:${CITY_WORDS.join("|")})(?![\\w-]))`, "g");
+var JA_CITY_RE = /(\d+)(の都市)/g;
+function dropPastItems(html, today) {
+  return html.replace(/<li\b([^>]*\bdata-cal="[^"]*"[^>]*)>[\s\S]*?<\/li>/g, (li, attrs) => {
+    const last = lastDay(attrs);
+    return last && last < today ? "" : li;
+  });
+}
+__name(dropPastItems, "dropPastItems");
+function healGuide(html, today, live, path) {
+  let g = live && live.guides && live.guides[path];
+  if (!g || !g.e) return null;
+  const pages = live.pages || {};
+  {
+    // The guide's totals are the sum of the city pages it links to (in its own state or country), so they always
+    // match the city counts it shows.
+    const listed = new Set(), cities = live.cities || {};
+    const body = html.slice(html.indexOf("</head>"));
+    for (const m of body.matchAll(/href="(\/christmas-events\/[a-z0-9-]+)(?:#[^"]*)?"/g)) {
+      const q = m[1], c = cities[q];
+      if (q === path || !pages[q] || !c) continue;
+      if (g.kind === "state" ? c[4] === path : g.kind === "country" ? c[3] === g.name : true) listed.add(q);
+    }
+    if (listed.size) {
+      let e = 0, f = 0;
+      for (const p of listed) { e += pages[p][0] || 0; f += pages[p][1] || 0; }
+      if (e > 0) g = { ...g, e, f };
+    }
+  }
+  FMT_SEP = /^\/christmas-events\/(?:weihnachten|navidad|natal|natale|kerst)-/.test(path) ? "." : /^\/christmas-events\/(?:noel|activites)-/.test(path) ? "\u202f" : /^\/christmas-events\/novyy-god-/.test(path) ? "\u00a0" : ","; const g1 = g, g0 = live.guides[path] || g; if (live.countSource === "db" && g0.c > 0 && (g.kind === "state" ? g0.c > 1 : g.kind === "country" && (/^\/christmas-events\/christmas-in-[a-z-]+-with-kids$/.test(path) || ((live.countries || {})[g.name] || {}).guide === path || !Object.entries(live.guides).some(([q, x]) => q !== path && x.kind === "country" && x.name === g.name && (x.c > g0.c || x.c === g0.c && x.e > g0.e))))) { /* the main guide for a country or state gives the unique events in all of it, the same figure the hub shows; a guide for one language edition keeps the total of the cities it covers */ let r = null; if (g.kind === "country") r = (live.countries || {})[g.name]; else { const by = {}; for (const [q, c] of Object.entries(live.cities || {})) if (c[4] === path) { const s = q.slice(q.lastIndexOf("-") + 1); by[s] = (by[s] || 0) + 1; } const top = Object.keys(by).sort((x, y) => by[y] - by[x])[0]; r = top ? (live.regions || {})["US-" + top.toUpperCase()] : null; } if (r && r.events > 0) { let big = 0; for (const m of html.matchAll(/href="(\/christmas-events\/[a-z0-9-]+)(?:#[^"]*)?"/g)) { const c = pages[m[1]], ci = (live.cities || {})[m[1]]; if (c && ci && m[1] !== path && (g.kind === "state" ? ci[4] === path : ci[3] === g.name) && c[0] > big) big = c[0]; } const e = Math.max(r.events, big); g = { ...g, e, f: Math.min(r.free || 0, e), c: r.cities_with_events > 0 ? r.cities_with_events : g.c }; } } /* only the totals this page states for itself are rewritten; counts for one city, one kind of event or one date are left alone */ const gHead = html.slice(0, html.indexOf("</head>")); const gCl = claimedCounts([...gHead.matchAll(/<title>([^<]*)<\/title>|<meta (?:name|property|itemprop)="(?:description|og:title|og:description|twitter:title|twitter:description|name)" content="([^"]*)"/g)].map((m) => m[1] || m[2]).join(" | ") + " | " + ((html.match(/<p class="rtt-post__lede">([\s\S]*?)<\/p>/) || [])[1] || "").replace(/<[^>]+>/g, " ")); const gOk = (v) => v > 0 && (v < 1900 || v > 2100); const gOnly = { e: new Set([g0.e, g1.e, ...gCl.e].filter(gOk)), f: new Set([g0.f, g1.f, ...gCl.f].filter(gOk)), p: new Set([g0.e - g0.f, g1.e - g1.f].filter(gOk)) }; /* sentences whose own count was overwritten with the page total in the stored page: put the city count back where it is known, and say "many" or "some" where the real count is not known */ const gBy = {}; for (const [q, c] of Object.entries(live.cities || {})) if (pages[q] && (g.kind === "state" ? c[4] === path : g.kind === "country" ? c[3] === g.name : false)) gBy[c[2]] = pages[q]; const gYear = (gHead.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || "2026"; const gs = (t) => !/\d/.test(t) ? t : t.replace(/(\d[\d,.]*)( events? in and around )([^,.<"]{2,40}?)(, led by[^<"]{0,300}?)(\d+)( of them (?:are|is) free)/g, (m, n, a, city, mid, f, b) => { const k = gBy[city.trim()]; return k ? k[0] + (k[0] === 1 ? "\u0002 event in and around " : "\u0002 events in and around ") + city + mid + k[1] + (k[1] === 1 ? "\u0002 of them is free" : "\u0002 of them are free") : m; }).replace(/(\d[\d,.]*)\u0002?( events? in and around )([^,.<"]{2,40}?)(?=, led by)/g, (m, n, a, city) => { const k = gBy[city.trim()]; return k ? k[0] + (k[0] === 1 ? "\u0002 event in and around " : "\u0002 events in and around ") + city : m; }).replace(/( confirmed for )(\d+)(?= (?:are|is) free)/g, (m, a, n) => /^(?:19|20)\d\d$/.test(n) ? m : a + gYear).replace(/(^|[^\d.,:\/-])(\d[\d,.]*)(?= Christmas events in [^.<"]{2,60}? this season include a visit with Santa)/g, (m, pre, n) => gOnly.e.has(toInt(n)) ? pre + "Many" : m).replace(/(Yes, )(\d[\d,.]*)(?= events run on Christmas Eve or later)/g, (m, a, n) => gOnly.e.has(toInt(n)) ? a + "some" : m).replace(/(\bFor )(\d[\d,.]*)(?= of the \d[\d,.]* Christmas events for kids in [^.<"]{2,60}?, yes: they sell tickets)/g, (m, a, n) => g.e !== g1.e ? a + "many" : m); let out = dropPastItems(html, today);
+  const items = (out.match(/\bdata-xf-ty="/g) || []).length;
+  const masks = [];
+  const mask = /* @__PURE__ */ __name((s) => `\0${masks.push(s) - 1}\0`, "mask");
+  out = out.replace(/<h2 id="city-[^"]*"[^>]*>[\s\S]*?(?=<h2\b|<\/article>|$)/g, (sec) => {
+    const m = sec.match(/href="(\/christmas-events\/[a-z0-9-]+)(?:#[^"]*)?"/);
+    const c = m && pages[m[1]];
+    if (!c) return mask(sec);
+    return mask(healCityLinks(rewriteCounts(sec, c[0], c[1]), pages, path, (x) => x));
+  });
+  out = out.replace(/<li class="rtt-rc">[\s\S]*?<\/li>/g, (li) => {
+    const m = li.match(/href="(\/christmas-events\/[a-z0-9-]+)"/);
+    const c = m && pages[m[1]];
+    return mask(c && c[0] ? rewriteCounts(li, c[0], c[1]) : li);
+  });
+  out = healCityLinks(out, pages, path, mask);
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, b) => {
+    let j;
+    try {
+      j = JSON.parse(body);
+    } catch (e) {
+      return mask(all);
+    }
+    const walk = /* @__PURE__ */ __name((o, E, F) => {
+      if (Array.isArray(o)) return o.forEach((x) => walk(x, E, F));
+      if (!o || typeof o !== "object") return;
+      const u = String(o.url || o["@id"] || "");
+      const p = u.replace("https://www.rallytakesthetrain.com", "").split("#")[0];
+      const c = pages[p];
+      const [e, f] = c && c[0] && p !== path ? c : [E, F];
+      for (const k of ["name", "description", "headline", "text"]) {
+        if (typeof o[k] !== "string") continue;
+        let s = c && c[0] && p !== path ? rewriteCounts(o[k], e, f) : rewriteCounts(gs(o[k]), e, f, gOnly).split("\u0002").join("");
+        if (p === path || !c) s = s.replace(C_RE, (m0, pre, n) => pre + fmtLike(n, g.c));
+        s = s.replace(/\((\d+) events?\)/, (m0, n) => `(${e} ${e === 1 ? "event" : "events"})`);
+        o[k] = s;
+      }
+      for (const v of Object.values(o)) if (v && typeof v === "object") walk(v, e, f);
+    }, "walk");
+    const before = JSON.stringify(j);
+    walk(j, g.e, g.f);
+    const after = JSON.stringify(j);
+    return mask(after === before ? all : a + after.replace(/</g, "\\u003c") + b);
+  });
+  if (items) {
+    out = out.replace(/data-xf-total="\d+"/g, `data-xf-total="${items}"`);
+    out = out.replace(/(<p class="rtt-xf__count"[^>]*>)([^<]*?)(\d+)([^<]*<\/p>)/g, (all, a, x, n, b) => mask(a + x + items + b));
+  }
+  out = out.replace(/<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>/g, mask);
+  const fixText = /* @__PURE__ */ __name((t) => rewriteCounts(gs(t), g.e, g.f, gOnly).split("\u0002").join("").replace(C_RE, (m0, pre, n) => pre + fmtLike(n, g.c)).replace(JA_CITY_RE, (m0, n, b) => g.c + b).replace(/(^|[^\d.,:\/-])\d+(?= Cities\b)/g, (m0, pre) => pre + g.c), "fixText");
+  out = out.replace(/<title>([^<]*)<\/title>/, (all, t) => `<title>${fixText(t)}</title>`);
+  out = out.replace(
+    /(<meta (?:name|property|itemprop)="(?:description|og:title|og:description|twitter:title|twitter:description|name)" content=")([^"]*)(")/g,
+    (all, a, t, b) => a + fixText(t) + b
+  );
+  const bodyAt = out.indexOf("</head>");
+  out = out.slice(0, bodyAt) + out.slice(bodyAt).replace(/>([^<>]*\d[^<>]*)</g, (all, t) => ">" + fixText(t) + "<");
+  out = out.replace(/\u0000(\d+)\u0000/g, (m0, i) => masks[+i]);
+  return out === html ? null : out;
+}
+__name(healGuide, "healGuide");
+
+// src/services.js
+var SERVICES_HUB = "/christmas-eve-services-near-me";
+var SERVICE_COLLECTIONS = [
+  "christmas-eve-services",
+  "christmas-eve-services-canada",
+  "christmas-eve-services-uk",
+  "christmas-eve-services-australia",
+  "christmas-eve-services-in-ireland",
+  "christmas-eve-reihai-japan",
+  "gottesdienste-heiligabend-deutschland",
+  "misa-de-nochebuena-mexico",
+  "pasterka-wigilia-polska",
+  "slujbe-de-craciun-romania",
+  "misa-del-gallo-espana",
+  "messes-de-noel-france",
+  "missa-do-galo-brasil",
+  "messes-de-noel-quebec-canada",
+  "messe-vigilia-di-natale-italia"
+];
+function isServicesPath(path) {
+  if (path === SERVICES_HUB) return true;
+  const c = path.split("/")[1];
+  return SERVICE_COLLECTIONS.includes(c);
+}
+__name(isServicesPath, "isServicesPath");
+function servicesHealerFor(path, sv) {
+  if (!sv || !sv.total) return null;
+  if (path === SERVICES_HUB) return "svhub";
+  if (sv.guides && sv.guides[path]) return "svguide";
+  return null;
+}
+__name(servicesHealerFor, "servicesHealerFor");
+var DOT = /^\/(?:gottesdienste|misa-|pasterka|slujbe|missa-|messe-vigilia)/;
+var SPACE = /^\/messes-de-noel/;
+var SEP = ",";
+function sepFor(path) {
+  return DOT.test(path || "") ? "." : SPACE.test(path || "") ? "\u202F" : ",";
+}
+__name(sepFor, "sepFor");
+function fmtLike2(old, n) {
+  const s = String(n);
+  if (n < 1e3) return s;
+  const sep = (String(old).match(/[,.  ]/) || [""])[0] || SEP;
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+}
+__name(fmtLike2, "fmtLike");
+var N = "(\\d{1,3}(?:[,.  ]\\d{3})+|\\d+)";
+function slugPath(s) {
+  s = String(s || "").trim();
+  if (!s) return "";
+  s = s.includes(":") && !s.startsWith("/") ? s.slice(s.indexOf(":") + 1) : s;
+  return s.startsWith("/") ? s.replace(/\/$/, "") : "/christmas-eve-services/" + s;
+}
+__name(slugPath, "slugPath");
+function hubCountries(html) {
+  const m = html.match(/<script type="application\/json" id="xn-data">([\s\S]*?)<\/script>/);
+  try {
+    return (JSON.parse(m[1]).c || []).map((c) => ({ name: c[1], guide: c[4] }));
+  } catch (e) {
+    return [];
+  }
+}
+__name(hubCountries, "hubCountries");
+function healServicesHub(html, sv) {
+  SEP = ",";
+  const T = sv.total, G = sv.guides || {}, C = sv.cities || {};
+  const SV = !!T.services;
+  let out = html;
+  out = out.replace(/(<script type="application\/json" id="xn-data">)([\s\S]*?)(<\/script>)/, (all, a, body, b) => {
+    let D;
+    try {
+      D = JSON.parse(body);
+    } catch (e) {
+      return all;
+    }
+    for (const c of D.c || []) {
+      const g = G[slugPath(c[4])];
+      if (g) {
+        c[5] = g.cities;
+        c[6] = g.cw;
+        c[7] = g.services || 0;
+      }
+    }
+    for (const cc of Object.keys(D.r || {})) {
+      for (const row of (D.r[cc] || [])[1] || []) {
+        const g = G[slugPath(row[2])];
+        if (g) {
+          row[3] = SV ? g.services || 0 : g.churches;
+          row[4] = g.cities;
+        }
+      }
+    }
+    for (const p of D.p || []) {
+      let best = -1;
+      for (const s of String(p[6] || "").split(",")) {
+        const x = C[slugPath(s)];
+        const v = x ? SV ? x[3] || 0 : x[0] : -1;
+        if (v > best) best = v;
+      }
+      if (best >= 0) p[5] = best;
+    }
+    return a + JSON.stringify(D).replace(/</g, "\\u003c") + b;
+  });
+  const m = out.match(/<script type="application\/json" id="xn-data">[\s\S]*?<\/script>/);
+  const keep = m ? m[0] : "";
+  let t = m ? out.replace(keep, "\0XN\0") : out;
+  t = t.replace(
+    new RegExp('(<a class="xn-row" href="([^"]+)"[^>]*>[\\s\\S]{0,400}?<span class="rtt-sr">, )' + N + "( cit(?:y|ies), )" + N + '( churche?s?</span>[\\s\\S]{0,200}?aria-hidden="true">)' + N + "( cit(?:y|ies))", "g"),
+    (all, a, href, c1, b, ch2, d, c2, e) => {
+      const g = G[href.replace(/\/$/, "")];
+      if (!g) return all;
+      if (SV && g.services) {
+        const w = g.services === 1 ? "service" : "services";
+        return a + fmtLike2("1,000", g.services) + " " + w + ", " + fmtLike2(c1, g.cities) + (g.cities === 1 ? " city" : " cities") + d.replace(/^ churche?s?/, "") + fmtLike2("1,000", g.services) + " " + w;
+      }
+      return a + fmtLike2(c1, g.cities) + b.replace(/cit(?:y|ies)/, g.cities === 1 ? "city" : "cities") + fmtLike2(ch2, g.churches) + d.replace(/churche?s?/, g.churches === 1 ? "church" : "churches") + fmtLike2(c2, g.cities) + e.replace(/cit(?:y|ies)/, g.cities === 1 ? "city" : "cities");
+    }
+  );
+  t = t.replace(
+    new RegExp("(<summary>[^<]*<span>)" + N + '( cit(?:y|ies)</span></summary><div class="xn-az__in"><p class="xn-az__st"><a href="([^"]+)")', "g"),
+    (all, a, n2, b, href) => {
+      const g = G[href.replace(/\/$/, "")];
+      return g ? a + fmtLike2(n2, g.cities) + b.replace(/cit(?:y|ies)/, g.cities === 1 ? "city" : "cities") : all;
+    }
+  );
+  const ch = T.churches, ci = T.cities, cw = T.cw, tm = T.timed, nsv = T.services || 0;
+  const rep = /* @__PURE__ */ __name((re, f) => {
+    t = t.replace(re, f);
+  }, "rep");
+  const n = /* @__PURE__ */ __name((x) => fmtLike2("1,000", x), "n");
+  if (nsv) {
+    const plus = nsv >= 1e3 ? n(Math.floor(nsv / 1e3) * 1e3) + "+" : n(nsv);
+    rep(
+      /(<title>|<meta property="og:title" content="|<meta name="twitter:title" content=")Christmas Eve Services Near Me 2026: [^<"]*/g,
+      (all, a) => `${a}Christmas Eve Services Near Me 2026: ${plus} Services by City`
+    );
+    rep(
+      /(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")(?:[\d,]+ Christmas Eve services at [\d,]+ churches: )?Christmas Eve 2026 service times by city/g,
+      (all, a) => `${a}${n(nsv)} Christmas Eve services at ${n(ch)} churches: Christmas Eve 2026 service times by city`
+    );
+    rep(
+      new RegExp("(?:" + N + " Christmas Eve services, from family services and candlelight services to midnight Masses|Family services, candlelight services and midnight Masses) at " + N + " churches in " + N + " cities", "g"),
+      () => `${n(nsv)} Christmas Eve services, from family services and candlelight services to midnight Masses, at ${n(ch)} churches in ${n(ci)} cities`
+    );
+    rep(/<ul class="xn-stat"([^>]*)>[\s\S]*?<\/ul>/, (all, at) => `<ul class="xn-stat"${at}><li><b>${n(nsv)}</b>Christmas Eve services</li><li><b>${n(ch)}</b>churches</li><li><b>${n(ci)}</b>cities</li></ul>`);
+    rep(
+      new RegExp("(?:" + N + " )?(Christmas Eve 2026 services at )" + N + "( churches in )" + N + "( cities in )", "g"),
+      (all, o, b, c, d, e, f) => `${n(nsv)} ${b}${n(ch)}${d}${n(ci)}${f}`
+    );
+    rep(
+      new RegExp('(<p>|"text":")(?:' + N + " Christmas Eve services at )?" + N + "( churches in )" + N + "( cities across )", "g"),
+      (all, a, b, c, d, e, f) => `${a}${n(nsv)} Christmas Eve services at ${n(ch)}${d}${n(ci)}${f}`
+    );
+    rep(/(How many )cities and churches( are listed\?)/g, "$1services, churches and cities$2");
+    rep(/plural\((p\.n|hot\.p\.n), 'church', 'churches'\)/g, "plural($1, 'service', 'services')");
+    rep(/plural\((x\.events|r\.events), 'church', 'churches'\)/g, "($1 ? plural($1, 'service', 'services') : 'Times coming soon')");
+    rep(/cities: a\[5\], live: a\[6\], regs:/g, "cities: a[5], live: a[6], sv: a[7] || 0, regs:");
+    rep(
+      /plural\(n, 'city', 'cities'\), 'xn-cta--place'\)/g,
+      "((x.t === 'c' ? x.sv : x.events) ? plural(x.t === 'c' ? x.sv : x.events, 'service', 'services') : plural(n, 'city', 'cities')), 'xn-cta--place')"
+    );
+    rep(/'church with Christmas Eve services', 'churches with Christmas Eve services'/g, "'Christmas Eve service posted', 'Christmas Eve services posted'");
+    rep(/Cities with the most churches listed/g, "Cities with the most services posted");
+    rep(new RegExp(N + "( Christmas Eve lights)", "g"), () => `${n(nsv)} Christmas Eve services`);
+    rep(/Every light is a city with its own Christmas Eve services page\./g, `Every light is a city: ${n(ci)} cities, each with its own Christmas Eve services page.`);
+    rep(new RegExp("(>|')" + N + " cities in (\\d+) countries\\. Type your city", "g"), (all, a, o, k) => `${a}${n(nsv)} Christmas Eve services in ${n(ci)} cities across ${k} countries. Type your city`);
+    rep(new RegExp("(Yes\\. )" + N + "( churches in )" + N + "( cities in )([A-Z][^<.,;]*?)( are listed)", "g"), (all, a, c1, b, c2, d, name, e) => {
+      const g = G[slugPath((hubCountries(out).find((c) => c.name === name) || {}).guide)];
+      return g && g.services ? `${a}${n(g.services)} Christmas Eve services at ${n(g.churches)}${b}${n(g.cities)}${d}${name}${e}` : all;
+    });
+  }
+  const byName = {};
+  for (const c of hubCountries(out)) byName[c.name] = G[slugPath(c.guide)];
+  rep(new RegExp(N + "( churches in )" + N + "( cities in )([A-Z][^<.,;]*?)( are listed)", "g"), (all, a, b, c, d, name, e) => {
+    const g = byName[name];
+    return g ? fmtLike2(a, g.churches) + b + fmtLike2(c, g.cities) + d + name + e : all;
+  });
+  rep(new RegExp(N + "( churches in )" + N + "( cities(?: across| in the United States))", "g"), (all, a, b, c, d) => fmtLike2(a, ch) + b + fmtLike2(c, ci) + d);
+  rep(new RegExp("(<b>)" + N + "(</b>\\s*cities)", "g"), (all, a, n2, b) => a + fmtLike2(n2, ci) + b);
+  rep(new RegExp("(<b>)" + N + "(</b>\\s*churches)", "g"), (all, a, n2, b) => a + fmtLike2(n2, ch) + b);
+  rep(new RegExp(N + "( cities in \\d+ countries)", "g"), (all, n2, b) => fmtLike2(n2, ci) + b);
+  rep(new RegExp(N + "( Christmas Eve lights)", "g"), (all, n2, b) => fmtLike2(n2, ci) + b);
+  rep(new RegExp("(each of the )" + N + "( cities)", "g"), (all, a, n2, b) => a + fmtLike2(n2, ci) + b);
+  rep(new RegExp(N + "( cities with Christmas Eve services listed)", "g"), (all, n2, b) => fmtLike2(n2, ci) + b);
+  rep(new RegExp("(All )" + N + "( cities)", "g"), (all, a, n2, b) => a + fmtLike2(n2, ci) + b);
+  rep(new RegExp(N + "( with 2026 service times)", "g"), (all, n2, b) => fmtLike2(n2, cw) + b);
+  rep(new RegExp(N + "( of our )" + N + "( cities)", "g"), (all, a, b, c, d) => fmtLike2(a, cw) + b + fmtLike2(c, ci) + d);
+  rep(new RegExp(N + "( churches have posted)", "g"), (all, n2, b) => fmtLike2(n2, tm) + b);
+  out = m ? t.replace("\0XN\0", () => keep) : t;
+  return out === html ? null : out;
+}
+__name(healServicesHub, "healServicesHub");
+var CHURCH = "(?:churches|church|Kirchen|Kirche|\xE9glises|\xE9glise|iglesias|iglesia|igrejas|igreja|chiese|chiesa|ko\u015Bcio\u0142\xF3w|ko\u015Bcio\u0142y|ko\u015Bci\xF3\u0142|ko\u015Bciele|parafii|parafie|biserici|biseric\u0103|\u6559\u4F1A)";
+var CITY = "(?:cities|city|towns|St\xE4dten|Stadt|Orten|Ort|villes|ville|ciudades|ciudad|cidades|cidade|citt\xE0|miastach|miast|miasta|mie\u015Bcie|ora\u0219e|ora\u0219|localit\u0103\u021Bi|\u90FD\u5E02|\u5E02\u533A\u753A\u6751)";
+var QUAL = "(?:\\s+[A-Za-z\xC0-\xFF\u0100-\u017E\u0410-\u044F'-]+){0,2}";
+var PAIR = new RegExp(N + "(" + QUAL + "\\s*" + CHURCH + "[^<>.\u3002\\d]{0,40}?)" + N + "(\\s*" + CITY + ")(?![A-Za-z\xC0-\xFF])", "g");
+var TIMED = new RegExp(N + "((?: of them)? (?:have|has) (?:confirmed|posted) (?:their )?2026)", "g");
+var ROW = new RegExp('(<a href="([^"]+)"[^>]*>)([^<]*</a>\\s*</th>\\s*<td>)' + N + "(</td>\\s*<td>)" + N + "(</td>)", "g");
+var CHIP = new RegExp('(<a href="([^"]+)"[^>]*><b>[^<]*</b><span>)' + N + "(\\s*" + CHURCH + ")(</span>)", "g");
+var SING = { churches: "church", Kirchen: "Kirche", "\xE9glises": "\xE9glise", iglesias: "iglesia", igrejas: "igreja", chiese: "chiesa", biserici: "biseric\u0103" };
+var PLUR = Object.fromEntries(Object.entries(SING).map(([a, b]) => [b, a]));
+function agree(n, w) {
+  return w.replace(/[A-Za-zÀ-ÿăâîșțĂÂÎȘȚ]+$/, (word) => n === 1 ? SING[word] || word : PLUR[word] || word);
+}
+__name(agree, "agree");
+function healServicesGuide(html, sv, path) {
+  const g = sv.guides[path];
+  if (!g) return null;
+  SEP = sepFor(path);
+  const C = sv.cities || {}, D = sv.denoms || {};
+  const isDenom = !!g.denom;
+  const parts = html.split(/(<script(?![^>]*ld\+json)[^>]*>[\s\S]*?<\/script>|<style[^>]*>[\s\S]*?<\/style>)/);
+  for (let i = 0; i < parts.length; i += 2) {
+    let t = parts[i];
+    if (!/\d/.test(t)) continue;
+    const rowOf = /* @__PURE__ */ __name((href) => {
+      const u = href.replace(/^https?:\/\/[^/]+/, "");
+      const p = u.split("#")[0].replace(/\/$/, "");
+      const frag = (u.split("#")[1] || "").replace(/^t-/, "");
+      if (frag) {
+        const x = C[p] && C[p][2] && C[p][2][frag];
+        if (x) return x;
+        return isDenom ? (g.rows || {})[p] || null : null;
+      }
+      if (isDenom) return (g.rows || {})[p] || null;
+      if (D[p]) return D[p];
+      return C[p] || null;
+    }, "rowOf");
+    t = t.replace(CHIP, (all, a, href, n, w, b) => {
+      const v = rowOf(href);
+      if (!v) return all;
+      if (v[3] && /church/.test(w) && !href.includes("#")) return a + fmtLike2(n, v[3]) + (v[3] === 1 ? " service" : " services") + b;
+      return a + fmtLike2(n, v[0]) + agree(v[0], w) + b;
+    });
+    t = t.replace(ROW, (all, a, href, mid, n, b, m, c) => {
+      const v = rowOf(href);
+      return v ? a + mid + fmtLike2(n, v[0]) + b + fmtLike2(m, v[1]) + c : all;
+    });
+    if (g.services && !isDenom) {
+      t = t.replace(
+        new RegExp("(?:" + N + " Christmas Eve services at )?" + N + "( churches listed in )", "g"),
+        (all, o, n, rest) => `${fmtLike2(n, g.services)} Christmas Eve services at ${n}${rest}`
+      );
+    }
+    t = t.replace(PAIR, (all, a, mid, b, c, off, str) => {
+      return fmtLike2(a, g.churches) + mid + fmtLike2(b, g.cities) + c;
+    });
+    t = t.replace(TIMED, (all, n, rest) => fmtLike2(n, g.timed) + rest);
+    parts[i] = t;
+  }
+  const out = parts.join("");
+  return out === html ? null : out;
+}
+__name(healServicesGuide, "healServicesGuide");
+function runServicesHealer(kind, html, sv, path) {
+  if (kind === "svhub") return healServicesHub(html, sv);
+  if (kind === "svguide") return healServicesGuide(html, sv, path);
+  return null;
+}
+__name(runServicesHealer, "runServicesHealer");
+
+// src/index.js
+var SOURCES = [
+  "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/clusters.json",
+  "https://sitemaps.rallytakesthetrain.com/tools/clusters.json"
+];
+var SAVED_KEY = "https://rtt-hreflang.internal/clusters.json";
+var REFRESH_MS = 5 * 60 * 1e3;
+var SITEMAP_PATH = "/hreflang-sitemap.xml";
+var state = { index: null, text: null, at: 0, refreshing: null };
+var EDGE_TTL = {
+  "200-299": 300,
+  // 5 minutes
+  "300-399": 300,
+  // redirects
+  "404": 60,
+  "400-403": -1,
+  // never store
+  "405-599": -1
 };
-// Cookies that mean the visitor is signed in, has a cart, or passed a password page.
-const BYPASS_COOKIES = /(?:^|;\s*)(?:SiteUserInfo|SiteUserSecureAuthToken|siteUserCrumb|_acloggedin|hasCart|Locked|SQ_LANGUAGE_SESSION)=/i;
-// Squarespace special URLs that must always go to Squarespace.
-const BYPASS_PARAMS = new Set(['format', 'nochrome', 'preview', 'password', 'ss_preview', 'author']);
-// Ad and email tracking parameters: they don't change the page, so they shouldn't
-// create separate cache copies. They stay in the visitor's address bar for analytics.
-const TRACKING_PARAM = /^(?:utm_[a-z]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid|twclid|igshid|li_fat_id|mc_cid|mc_eid|_ga|_gl|srsltid)$/i;
-
-// How to fetch this request from Squarespace: null = no caching, else the URL to use.
-export function cachePlan(request) {
-  if (request.method !== 'GET' && request.method !== 'HEAD') return null;
-  if (request.headers.has('authorization')) return null;
-  if (BYPASS_COOKIES.test(request.headers.get('cookie') || '')) return null;
+var BYPASS_COOKIES = /(?:^|;\s*)(?:SiteUserInfo|SiteUserSecureAuthToken|siteUserCrumb|_acloggedin|hasCart|Locked|SQ_LANGUAGE_SESSION)=/i;
+var BYPASS_PARAMS = /* @__PURE__ */ new Set(["format", "nochrome", "preview", "password", "ss_preview", "author"]);
+var TRACKING_PARAM = /^(?:utm_[a-z]+|fbclid|gclid|gbraid|wbraid|dclid|msclkid|ttclid|twclid|igshid|li_fat_id|mc_cid|mc_eid|_ga|_gl|srsltid)$/i;
+function cachePlan(request) {
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  if (request.headers.has("authorization")) return null;
+  if (BYPASS_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
   for (const k of url.searchParams.keys()) if (BYPASS_PARAMS.has(k.toLowerCase())) return null;
   let changed = false;
@@ -71,87 +1332,85 @@ export function cachePlan(request) {
   }
   return { url: changed ? url.toString() : request.url };
 }
-
+__name(cachePlan, "cachePlan");
 function originFetch(request) {
   const plan = cachePlan(request);
   if (!plan) return fetch(request);
   const req = plan.url === request.url ? request : new Request(plan.url, request);
   return fetch(req, { cf: { cacheEverything: true, cacheTtlByStatus: EDGE_TTL } });
 }
-
-// Browsers keep checking back (same as Squarespace's own no-cache); the edge does the caching.
+__name(originFetch, "originFetch");
 function forBrowser(resp) {
   const r = new Response(resp.body, resp);
-  r.headers.set('cache-control', 'no-cache');
+  r.headers.set("cache-control", "no-cache");
   return r;
 }
-
+__name(forBrowser, "forBrowser");
 function escapeXml(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
-
+__name(escapeXml, "escapeXml");
 function normPath(p) {
-  return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+  return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
-
+__name(normPath, "normPath");
 function valid(data) {
   return data && Array.isArray(data.clusters) && data.clusters.length > 0;
 }
-
-// clusters.json -> { data, byPath: Map(path -> { lang, links }), sitemap (built on first use) }
-export function buildIndex(data) {
-  const byPath = new Map();
+__name(valid, "valid");
+function buildIndex(data) {
+  const byPath = /* @__PURE__ */ new Map();
   for (const c of data.clusters) {
-    let links = '';
+    let links = "";
     for (const p of c.pages) {
       for (const code of p.hreflang) links += `<link rel="alternate" hreflang="${code}" href="${escapeXml(p.url)}">`;
     }
     links += `<link rel="alternate" hreflang="x-default" href="${escapeXml(c.x_default)}">`;
     for (const p of c.pages) {
-      const lang = p.hreflang.find((h) => h.includes('-')) || p.hreflang[0];
+      const lang = p.hreflang.find((h) => h.includes("-")) || p.hreflang[0];
       byPath.set(normPath(new URL(p.url).pathname), { lang, links });
     }
   }
   return { data, byPath, sitemap: null };
 }
-
-export function buildSitemap(data) {
+__name(buildIndex, "buildIndex");
+function buildSitemap(data) {
   const out = [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'
   ];
   for (const c of data.clusters) {
     const alts = [];
     for (const p of c.pages) for (const code of p.hreflang) alts.push([code, p.url]);
-    alts.push(['x-default', c.x_default]);
+    alts.push(["x-default", c.x_default]);
     for (const p of c.pages) {
-      out.push('  <url>', `    <loc>${escapeXml(p.url)}</loc>`);
+      out.push("  <url>", `    <loc>${escapeXml(p.url)}</loc>`);
       for (const [code, url] of alts) {
         out.push(`    <xhtml:link rel="alternate" hreflang="${code}" href="${escapeXml(url)}"/>`);
       }
-      out.push('  </url>');
+      out.push("  </url>");
     }
   }
-  out.push('</urlset>');
-  return out.join('\n') + '\n';
+  out.push("</urlset>");
+  return out.join("\n") + "\n";
 }
-
-// Latest clusters.json text: GitHub, then the GitHub Pages copy, then the last good copy
-// saved in Cloudflare's cache.
+__name(buildSitemap, "buildSitemap");
 async function loadText() {
   for (const src of SOURCES) {
     try {
       const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
       if (r.ok) return { text: await r.text(), fresh: true };
-    } catch (e) {}
+    } catch (e) {
+    }
   }
   try {
     const r = await caches.default.match(SAVED_KEY);
     if (r) return { text: await r.text(), fresh: false };
-  } catch (e) {}
+  } catch (e) {
+  }
   return null;
 }
-
+__name(loadText, "loadText");
 function refresh(ctx) {
   if (state.refreshing) return state.refreshing;
   state.refreshing = (async () => {
@@ -163,13 +1422,13 @@ function refresh(ctx) {
           state.index = buildIndex(data);
           state.text = got.text;
           if (got.fresh) {
-            const saved = new Response(got.text, { headers: { 'cache-control': 'public, max-age=2592000', 'content-type': 'application/json' } });
-            ctx.waitUntil(caches.default.put(SAVED_KEY, saved).catch(() => {}));
+            const saved = new Response(got.text, { headers: { "cache-control": "public, max-age=2592000", "content-type": "application/json" } });
+            ctx.waitUntil(caches.default.put(SAVED_KEY, saved).catch(() => {
+            }));
           }
         }
       }
     } catch (e) {
-      // keep the index we have
     } finally {
       state.at = Date.now();
       state.refreshing = null;
@@ -177,24 +1436,22 @@ function refresh(ctx) {
   })();
   return state.refreshing;
 }
-
+__name(refresh, "refresh");
 async function getIndex(ctx) {
   if (!state.index) {
     await refresh(ctx);
   } else if (Date.now() - state.at > REFRESH_MS) {
-    ctx.waitUntil(refresh(ctx)); // refresh in the background, answer with what we have
+    ctx.waitUntil(refresh(ctx));
   }
   return state.index;
 }
-
-// ---- Live counts (tools/truth/live.json, rebuilt every 3 hours) ------------------------
-const LIVE_SOURCES = [
-  'https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/truth/live.json',
-  'https://sitemaps.rallytakesthetrain.com/tools/truth/live.json',
+__name(getIndex, "getIndex");
+var LIVE_SOURCES = [
+  "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/truth/live.json",
+  "https://sitemaps.rallytakesthetrain.com/tools/truth/live.json"
 ];
-const LIVE_SAVED = 'https://rtt-hreflang.internal/live.json';
-const lstate = { data: null, text: null, at: 0, refreshing: null };
-
+var LIVE_SAVED = "https://rtt-hreflang.internal/live.json";
+var lstate = { data: null, text: null, at: 0, refreshing: null };
 function refreshLive(ctx) {
   if (lstate.refreshing) return lstate.refreshing;
   lstate.refreshing = (async () => {
@@ -203,22 +1460,31 @@ function refreshLive(ctx) {
       for (const src of LIVE_SOURCES) {
         try {
           const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
-          if (r.ok) { text = await r.text(); fresh = true; break; }
-        } catch (e) {}
+          if (r.ok) {
+            text = await r.text();
+            fresh = true;
+            break;
+          }
+        } catch (e) {
+        }
       }
       if (!text) {
-        try { const r = await caches.default.match(LIVE_SAVED); if (r) text = await r.text(); } catch (e) {}
+        try {
+          const r = await caches.default.match(LIVE_SAVED);
+          if (r) text = await r.text();
+        } catch (e) {
+        }
       }
       if (text && text !== lstate.text) {
         const d = JSON.parse(text);
         if (d && d.total && d.cities) {
           lstate.data = d;
           lstate.text = text;
-          if (fresh) ctx.waitUntil(caches.default.put(LIVE_SAVED, new Response(text, { headers: { 'cache-control': 'public, max-age=2592000' } })).catch(() => {}));
+          if (fresh) ctx.waitUntil(caches.default.put(LIVE_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {
+          }));
         }
       }
     } catch (e) {
-      // keep what we have
     } finally {
       lstate.at = Date.now();
       lstate.refreshing = null;
@@ -226,30 +1492,83 @@ function refreshLive(ctx) {
   })();
   return lstate.refreshing;
 }
-
+__name(refreshLive, "refreshLive");
 async function getLive(ctx, env) {
   if (!lstate.data) await refreshLive(ctx);
   else if (Date.now() - lstate.at > REFRESH_MS) ctx.waitUntil(refreshLive(ctx));
   return withDbTotals(lstate.data, await getDbCounts(ctx, env));
 }
-
-// ---- Event totals from the events directory (D1 rally-events) ----------------------------
-// The site's headline event count is the directory's count of events, not a sum of what the
-// page crawl managed to read: unique live events whose last day has not passed anywhere yet
-// (UTC-12, the same rule the page counts use), each event once however many pages list it.
-// If the database is unreachable the crawl's numbers in live.json are used as before.
-const DB_SQL = "SELECT COUNT(DISTINCT event_id) events, COUNT(DISTINCT CASE WHEN is_free=1 THEN event_id END) free " +
-  "FROM events WHERE status='live' AND COALESCE(NULLIF(end_date,''), NULLIF(first_date,''), '9999-12-31') >= date('now','-12 hours')";
-const dstate = { data: null, at: 0, refreshing: null };
-
+__name(getLive, "getLive");
+// ---- Database is the source of truth for every count (Nov 28 2026) ----
+// Headline, country rows and state rows come from one grouped query of the rally-events database, so they always
+// add up. City pages are checked card by card against the database (see healCity), and what each page ends up
+// showing is saved to rtt_page_counts, which feeds the city counts on the hub and state pages.
+var DB_SQL = `WITH ev AS (SELECT e.event_id, MAX(CASE WHEN e.is_free=1 THEN 1 ELSE 0 END) f, MAX(l.country_iso2) pcc, MAX(l.subdivision_iso) psub,
+  MAX(CASE WHEN length(e.country)=2 THEN upper(e.country) END) ecc, MAX(lower(e.cc)) rcc
+  FROM events e LEFT JOIN pages p ON p.slug=e.slug LEFT JOIN places l ON l.place_id=p.place_id
+  WHERE e.status='live' AND e.event_id IS NOT NULL
+  GROUP BY e.event_id)
+SELECT pcc, psub, ecc, rcc, COUNT(*) n, SUM(f) f FROM ev GROUP BY pcc, psub, ecc, rcc`;
+var US_STATE = new Set("al ak az ar ca co ct de dc fl ga hi id il in ia ks ky la me md ma mi mn ms mo mt ne nv nh nj nm ny nc nd oh ok or pa ri sc sd tn tx ut vt va wa wv wi wy".split(" "));
+var CA_PROV = new Set("ab bc mb nb nl ns nt nu on pe qc sk yt".split(" "));
+// Hub country names without a code in live.json.
+var NAME_ISO = { Australia: "AU", Austria: "AT", Belgium: "BE", Belize: "BZ", Brazil: "BR", Canada: "CA", Colombia: "CO", Croatia: "HR", Cyprus: "CY", Denmark: "DK", Estonia: "EE", Ethiopia: "ET", Finland: "FI", France: "FR", Germany: "DE", Greece: "GR", "Hong Kong": "HK", Hungary: "HU", Iceland: "IS", Ireland: "IE", Italy: "IT", Japan: "JP", Latvia: "LV", Lebanon: "LB", Lithuania: "LT", Luxembourg: "LU", Madagascar: "MG", Mexico: "MX", Netherlands: "NL", "New Zealand": "NZ", Nicaragua: "NI", Norway: "NO", Philippines: "PH", Poland: "PL", Portugal: "PT", Romania: "RO", Singapore: "SG", Slovakia: "SK", Slovenia: "SI", "South Korea": "KR", Spain: "ES", Sweden: "SE", Switzerland: "CH", Ukraine: "UA", "United Kingdom": "GB", "United States": "US", Russia: "RU", Turkey: "TR", "The Bahamas": "BS", "The Gambia": "GM", "US Virgin Islands": "VI", "British Virgin Islands": "VG" };
+function placeOf(r) {
+  const rcc = String(r.rcc || "");
+  let cc = r.pcc || r.ecc || null, sub = r.psub || null;
+  if (!cc) cc = US_STATE.has(rcc) ? "US" : CA_PROV.has(rcc) ? "CA" : rcc === "uk" ? "GB" : /^[a-z]{2}$/.test(rcc) ? rcc.toUpperCase() : "??";
+  if (!sub && cc === "US" && US_STATE.has(rcc)) sub = "US-" + rcc.toUpperCase();
+  if (!sub && cc === "CA" && CA_PROV.has(rcc)) sub = "CA-" + rcc.toUpperCase();
+  return { cc, sub };
+}
+__name(placeOf, "placeOf");
+var dstate = { data: null, at: 0, refreshing: null };
+// The grouped query reads ~235k rows, so it runs at most once every AGG_MS for the whole network: one isolate
+// claims the row in rtt_counts_cache, computes, and saves the result; every other isolate reads that one row.
+var AGG_MS = 10 * 60 * 1e3;
+async function computeDbCounts(db) {
+  const [ag, pc] = await Promise.all([
+    db.prepare(DB_SQL).all(),
+    db.prepare(`SELECT page, events, free FROM rtt_page_counts`).all().catch(() => ({ results: [] }))
+  ]);
+  const countries = {}, subs = {};
+  let events = 0, free = 0;
+  for (const r of ag.results || []) {
+    const { cc, sub } = placeOf(r);
+    if (cc === "??") continue;   // no place at all (e.g. "duplicate-copy" pages): not counted
+    const n = Number(r.n) || 0, f = Number(r.f) || 0;
+    events += n; free += f;
+    const c = countries[cc] || (countries[cc] = { events: 0, free: 0 });
+    c.events += n; c.free += f;
+    if (sub) { const s = subs[sub] || (subs[sub] = { events: 0, free: 0 }); s.events += n; s.free += f; }
+  }
+  const pages = {};
+  for (const r of pc.results || []) pages[r.page] = [Number(r.events) || 0, Number(r.free) || 0];
+  return events > 0 ? { events, free, countries, subs, pages, key: `${events}/${free}/${Object.keys(pages).length}` } : null;
+}
+__name(computeDbCounts, "computeDbCounts");
 function refreshDbCounts(env) {
   if (dstate.refreshing) return dstate.refreshing;
   dstate.refreshing = (async () => {
+    const db = env.EVENTS_DB, now = Date.now();
     try {
-      const r = await env.EVENTS_DB.prepare(DB_SQL).first();
-      if (r && Number(r.events) > 0) dstate.data = { events: Number(r.events), free: Number(r.free) || 0 };
+      const row = await db.prepare(`SELECT v, at FROM rtt_counts_cache WHERE k='agg'`).first();
+      let data = row && row.v ? JSON.parse(row.v) : null;
+      if (!row || now - Number(row.at) > AGG_MS) {
+        const claim = row
+          ? await db.prepare(`UPDATE rtt_counts_cache SET at=?1 WHERE k='agg' AND at=?2`).bind(now, Number(row.at)).run()
+          : await db.prepare(`INSERT OR IGNORE INTO rtt_counts_cache(k, v, at) VALUES('agg', NULL, ?1)`).bind(now).run();
+        if (claim.meta && claim.meta.changes === 1) {
+          const fresh = await computeDbCounts(db);
+          if (fresh) {
+            data = fresh;
+            await db.prepare(`UPDATE rtt_counts_cache SET v=?1, at=?2 WHERE k='agg'`).bind(JSON.stringify(fresh), Date.now()).run();
+          }
+        }
+      }
+      if (data && data.events > 0) dstate.data = data;
     } catch (e) {
-      // keep what we have
+      console.log("db counts", e && e.message);
     } finally {
       dstate.at = Date.now();
       dstate.refreshing = null;
@@ -257,42 +1576,59 @@ function refreshDbCounts(env) {
   })();
   return dstate.refreshing;
 }
-
+__name(refreshDbCounts, "refreshDbCounts");
 async function getDbCounts(ctx, env) {
   if (!env || !env.EVENTS_DB) return null;
   if (!dstate.data) await refreshDbCounts(env);
   else if (Date.now() - dstate.at > REFRESH_MS) ctx.waitUntil(refreshDbCounts(env));
   return dstate.data;
 }
-
-const dbMerged = { base: null, key: '', out: null };
-// The directory count is used unless it is far below what the page crawl counted (live.json): then something is
-// wrong with the database or its sync (a bad sync, a mass status change), and the crawl's number is shown instead.
-// Both fall as events pass, so the check holds all season, including the big drop after Christmas.
-const DB_FLOOR = 0.85;   // not exported: a Worker module may only export handlers
-export function withDbTotals(live, db) {
+__name(getDbCounts, "getDbCounts");
+var dbMerged = { base: null, key: "", out: null };
+var DB_FLOOR = 0.85;
+function withDbTotals(live, db) {
   if (!live || !live.total) return live;
   const crawl = Number(live.total.events) || 0;
-  const src = !db ? 'crawl' : (crawl && db.events < DB_FLOOR * crawl ? 'crawl-guard' : 'db');
-  const key = src === 'db' ? `${db.events}/${db.free}` : src;
+  const src = !db ? "crawl" : crawl && db.events < DB_FLOOR * crawl ? "crawl-guard" : "db";
+  const key = src === "db" ? db.key : src;
   if (dbMerged.base === live && dbMerged.key === key) return dbMerged.out;
-  // generated carries the count too, so healed pages cached for the old number are not reused
-  const out = src === 'db'
-    ? { ...live, total: { ...live.total, events: db.events, free: db.free }, generated: `${live.generated || ''}|db${key}`, countSource: 'db' }
-    : { ...live, countSource: src, dbEvents: db ? db.events : null };
-  if (src === 'crawl-guard') console.log(`event count guard: directory says ${db.events}, crawl says ${crawl}; showing the crawl`);
+  let out;
+  if (src === "db") {
+    const countries = {};
+    let shown = 0;
+    for (const [name, g] of Object.entries(live.countries || {})) {
+      const iso = /^[A-Z]{2}$/.test(g.cc || "") ? g.cc : NAME_ISO[name];
+      const d = iso && db.countries[iso];
+      countries[name] = { ...g, events: d ? d.events : 0, free: d ? d.free : 0 };
+      if (d) shown += d.events;
+    }
+    const regions = {};
+    for (const [k, g] of Object.entries(live.regions || {})) {
+      const d = db.subs[k];
+      regions[k] = { ...g, events: d ? d.events : 0, free: d ? d.free : 0 };
+    }
+    const pages = { ...(live.pages || {}) };
+    const cities = { ...(live.cities || {}) }; const cwFix = () => { const by = {}; for (const c of Object.values(cities)) if (c[0] > 0) by[c[3]] = (by[c[3]] || 0) + 1; for (const n of Object.keys(countries)) if (countries[n].cities) countries[n] = { ...countries[n], cities_with_events: Math.min(countries[n].cities, by[n] || 0) }; }; /* cities with events are counted from the same page counts the city links show */
+    for (const [p, c] of Object.entries(db.pages)) {
+      if (pages[p]) pages[p] = [c[0], c[1], ...pages[p].slice(2)];
+      if (cities[p]) { const x = cities[p].slice(); x[0] = c[0]; x[1] = c[1]; cities[p] = x; }
+    }
+    out = { ...live, countries, regions, pages, cities, total: (cwFix(), { ...live.total, events: db.events, free: db.free, cities_with_events: Object.values(cities).filter((c) => c[0] > 0).length || live.total.cities_with_events }),
+      generated: `${live.generated || ""}|db${key}`, countSource: "db", dbUnlisted: db.events - shown };
+  } else {
+    out = { ...live, countSource: src, dbEvents: db ? db.events : null };
+    if (src === "crawl-guard") console.log(`event count guard: directory says ${db.events}, crawl says ${crawl}; showing the crawl`);
+  }
   Object.assign(dbMerged, { base: live, key, out });
   return out;
 }
-
-// ---- Christmas Eve services counts (tools/services/live_services.json, rebuilt hourly) ------
-const SV_SOURCES = [
-  'https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/services/live_services.json',
-  'https://sitemaps.rallytakesthetrain.com/tools/services/live_services.json',
+__name(withDbTotals, "withDbTotals");
+var SV_SOURCES = [
+  "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/services/live_services.json",
+  "https://sitemaps.rallytakesthetrain.com/tools/services/live_services.json"
 ];
-const SV_SAVED = 'https://rtt-hreflang.internal/live_services.json';
-const sstate = { data: null, text: null, at: 0, refreshing: null };
-
+var SV_SAVED = "https://rtt-hreflang.internal/live_services.json";
+var sstate = { data: null, text: null, at: 0, refreshing: null };
 function refreshServices(ctx) {
   if (sstate.refreshing) return sstate.refreshing;
   sstate.refreshing = (async () => {
@@ -301,22 +1637,31 @@ function refreshServices(ctx) {
       for (const src of SV_SOURCES) {
         try {
           const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
-          if (r.ok) { text = await r.text(); fresh = true; break; }
-        } catch (e) {}
+          if (r.ok) {
+            text = await r.text();
+            fresh = true;
+            break;
+          }
+        } catch (e) {
+        }
       }
       if (!text) {
-        try { const r = await caches.default.match(SV_SAVED); if (r) text = await r.text(); } catch (e) {}
+        try {
+          const r = await caches.default.match(SV_SAVED);
+          if (r) text = await r.text();
+        } catch (e) {
+        }
       }
       if (text && text !== sstate.text) {
         const d = JSON.parse(text);
         if (d && d.total && d.guides) {
           sstate.data = d;
           sstate.text = text;
-          if (fresh) ctx.waitUntil(caches.default.put(SV_SAVED, new Response(text, { headers: { 'cache-control': 'public, max-age=2592000' } })).catch(() => {}));
+          if (fresh) ctx.waitUntil(caches.default.put(SV_SAVED, new Response(text, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {
+          }));
         }
       }
     } catch (e) {
-      // keep what we have
     } finally {
       sstate.at = Date.now();
       sstate.refreshing = null;
@@ -324,75 +1669,78 @@ function refreshServices(ctx) {
   })();
   return sstate.refreshing;
 }
-
+__name(refreshServices, "refreshServices");
 async function getServices(ctx) {
   if (!sstate.data) await refreshServices(ctx);
   else if (Date.now() - sstate.at > REFRESH_MS) ctx.waitUntil(refreshServices(ctx));
   return sstate.data;
 }
-
-// Which healer a path gets, if any.
-export function healerFor(path, live) {
+__name(getServices, "getServices");
+/* the homepage and the llms files state the guide's totals too: same numbers as the hub */ var fmtN = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); function liveTotals(live) { const T = (live && live.total) || {}; return { E: Number(T.events) || 0, CW: Number(T.cities_with_events || T.cities) || 0, TC: Object.values((live && live.countries) || {}).filter((g) => g.events > 0).length || Number(T.countries) || 0, C: Number(T.cities) || 0, K: Number(T.countries) || 0 }; } function healHome(html, live) { const { E, CW, TC } = liveTotals(live); if (!E || !CW || !TC) return null; const f = fmtN; const out = html.replace(/(?:[\d,]+ )?(<a href="\/christmas-events-for-kids">Christmas events for kids<\/a> in )(?:more than )?[\d,]+\+? cities across \d+ countries/g, (_, a) => `${f(E)} ${a}${f(CW)} cities across ${TC} countries`).replace(/(?:[\d,]+ )?Christmas events for kids in (?:more than )?[\d,]+\+? cities across \d+ countries/g, () => `${f(E)} Christmas events for kids in ${f(CW)} cities across ${TC} countries`).replace(/(holiday shows for kids), in (?:more than )?[\d,]+\+? cities across \d+ countries/g, (_, a) => `${a}: ${f(E)} events in ${f(CW)} cities across ${TC} countries`).replace(/Christmas events for kids in (?:\d+|dozens of) countries/g, () => `Christmas events for kids in ${TC} countries`).replace(/(<a href="\/christmas-events-for-kids">Christmas events for kids<\/a> in )dozens of countries/g, (_, a) => `${a}${TC} countries`).replace(/(data-rh-season-fact>)[\d,]+\+? cities/g, (_, a) => `${a}${f(CW)} cities`); return out === html ? null : out; } function healLlms(t, live, sv) { const { E, CW, TC, C, K } = liveTotals(live); if (!E || !CW || !TC) return t; const f = fmtN; const day = new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/Los_Angeles" }); const L = (live && live.countries) || {}; t = t.replace(/(?:[\d,]+ )?Christmas events for kids in [\d,]+ cities across \d+ countries/g, () => `${f(E)} Christmas events for kids in ${f(CW)} cities across ${TC} countries`); if (C && K) t = t.replace(/[\d,]+ city guides in \d+ countries( \(as of [A-Z][a-z]+ \d{1,2}, \d{4}\))?/g, (m, asof) => `${f(C)} city guides in ${K} countries` + (asof ? ` (as of ${day})` : "")); t = t.replace(/As of [A-Z][a-z]+ \d{1,2}, \d{4}, [\d,]+ cities have confirmed 2026 events(?: \([\d,]+ events in all\))?/g, () => `As of ${day}, ${f(CW)} cities have confirmed 2026 events (${f(E)} events in all)`); t = t.replace(/(Christmas events for kids in (?:the )?)([A-Z][A-Za-z .'-]+?)( for 2026: )[\d,]+ family events in [^,\n]+, [\d,]+ free/g, (all, a, name, b) => { const g = L[name]; if (!g || !(g.events > 0)) return all; const cw = g.cities_with_events || g.cities; return `${a}${name}${b}${f(g.events)} family events in ${cw === 1 ? "1 city" : f(cw) + " cities"}, ${f(g.free || 0)} free`; }); t = t.replace(/Find [\d,]+ Christmas events for kids in [\d,]+ UK cities, [\d,]+ free/g, (all) => { const g = L["United Kingdom"]; return g && g.events > 0 ? `Find ${f(g.events)} Christmas events for kids in ${f(g.cities_with_events || g.cities)} UK cities, ${f(g.free || 0)} free` : all; }); const S = sv && sv.total; if (S && S.churches && S.cities) { t = t.replace(/(Christmas Eve church services at |church service times at )[\d,]+ churches in [\d,]+ cities/g, (_, a) => `${a}${f(S.churches)} churches in ${f(S.cities)} cities`); t = t.replace(/(As of )[A-Z][a-z]+ \d{1,2}, \d{4}(: )[\d,]+ churches in [\d,]+ cities in five countries \(the United States, Canada, the United Kingdom, Australia and Japan\)/g, (_, a, b) => `${a}${day}${b}${f(S.churches)} churches in ${f(S.cities)} cities, including the United States, Canada, the United Kingdom, Australia and Japan`); t = t.replace(/\]\((?:https:\/\/www\.rallytakesthetrain\.com)?(\/[a-z0-9\/-]+)\): [^\n]*?[\d,]+ churches listed in [\d,]+ cit(?:y|ies)/g, (all, p) => { const g = (sv.guides || {})[p]; return g && g.churches ? all.replace(/[\d,]+ churches listed in [\d,]+ cit(?:y|ies)$/, `${f(g.churches)} churches listed in ${g.cities === 1 ? "1 city" : f(g.cities) + " cities"}`) : all; }); } return t; } /* the "List your event" page states how many events, cities and countries the guide covers: those numbers come from the same totals as the hub */ function healList(html, live) { const T = live.total || {}; const E = Number(T.events) || 0, CW = Number(T.cities_with_events || T.cities) || 0, TC = Object.values(live.countries || {}).filter((g) => g.events > 0).length || Number(T.countries) || 0; if (!E || !CW || !TC) return null; const f = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); const out = html.replace(/List Your Christmas Event (?:for Free 2026: Reach Local Families|Free: Reach Families in [\d,]+ Cities)/g, `List Your Christmas Event Free: Reach Families in ${f(CW)} Cities`).replace(/(?:List your Christmas event for kids free in a guide (?:parents use in|to [\d,]+ events in) [\d,]+\+? cities\. Free listing, Verified badge and a link to your site\. Takes about 2 minutes\.|Free listing in a guide to [\d,]+ Christmas events in [\d,]+ cities\. Reach local families, get a Verified badge and a link to your site\. Takes 2 minutes\.)/g, `Free listing in a guide to ${f(E)} Christmas events in ${f(CW)} cities. Reach local families, get a Verified badge and a link to your site. Takes 2 minutes.`).replace(/a guide (?:parents use in|to [\d,]+ events in) [\d,]+\+? cities/g, `a guide to ${f(E)} events in ${f(CW)} cities`).replace(/the Christmas guide parents use (?:in|to find [\d,]+ events in) [\d,]+\+? cities/g, `the Christmas guide parents use to find ${f(E)} events in ${f(CW)} cities`).replace(/covering (?:[\d,]+ events in )?[\d,]+\+? cities (?:in|across) \d+ countries/g, `covering ${f(E)} events in ${f(CW)} cities across ${TC} countries`).replace(/covers (?:[\d,]+ )?cities (?:in|across) \d+ countries/g, `covers ${f(CW)} cities in ${TC} countries`).replace(/City guides in \d+ countries/g, `City guides in ${TC} countries`); return out === html ? null : out; } function healerFor(path, live) {
   if (!live) return null;
-  if (path === '/christmas-events-for-kids') return 'hub';
-  if (!path.startsWith('/christmas-events/')) return null;
-  if (live.guides && live.guides[path]) return 'guide';
-  if (live.pages && live.pages[path]) return 'city';
+  if (path === "/christmas-events-for-kids") return "hub"; if (path === "/list-your-christmas-event") return "list"; if (path === "/" || path === "/home" || path === "/merry-christmas-in-different-languages") return "home";
+  if (!path.startsWith("/christmas-events/")) return null;
+  if (live.guides && live.guides[path]) return "guide";
+  if (live.pages && live.pages[path]) return "city";
   return null;
 }
-
-export function runHealer(kind, html, live, path, today) {
-  if (kind === 'svhub' || kind === 'svguide') return runServicesHealer(kind, html, live, path);
+__name(healerFor, "healerFor");
+function runHealer(kind, html, live, path, today, cardDb) {
+  if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
   const mod = live.mod && live.mod[path];
   let out = null;
-  if (kind === 'hub') out = healHub(html, live, { day: today, mod });
-  else if (kind === 'guide') out = healGuide(html, today, live, path);
-  else if (kind === 'city') out = healCity(html, today, live.pages, path);
+  if (kind === "hub") out = healHub(html, live, { day: today, mod });
+  else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; }
   else return null;
-  // dateModified follows the day the page's content last changed (see freshen in heal.js)
   const base = out || html;
   const dated = freshen(base, mod);
   return dated !== base ? dated : out;
 }
-
-// Healed pages are kept for an hour per data version, day and code build, so the work runs rarely
-// and a new deploy never serves pages healed by older code. BUILD is filled in by scripts/oneline.mjs.
-let BUILD = 'dev';   // replaced by the bundler, or by the deployed version's id at run time (wrangler deploys)
-async function healed(request, path, kind, live, ctx) {
+__name(runHealer, "runHealer");
+var BUILD = "dev";
+async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
-  const key = `https://rtt-heal.internal${path}?d=${today}&v=${encodeURIComponent(live.generated || '')}&b=${BUILD}`;
+  const key = `https://rtt-heal.internal${path}?d=${today}&v=${encodeURIComponent(live.generated || "")}&b=${BUILD}`;
   try {
     const hit = await caches.default.match(key);
-    if (hit) return { html: await hit.text(), status: 'hit' };
-  } catch (e) {}
+    if (hit) return { html: await hit.text(), status: "hit" };
+  } catch (e) {
+  }
   const origin = await originFetch(request);
-  if (origin.status !== 200 || !(origin.headers.get('content-type') || '').includes('text/html')) return { resp: origin };
-  const html = await origin.text();
-  let out = null;
+  if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("text/html")) return { resp: origin };
+  let html = await origin.text();
+  let out = null, cardDb = null;
+  if (kind === "city") {
+    try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; console.log("card lookup", e && e.message); }
+    if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
+  }
   try {
-    out = runHealer(kind, html, live, path, today);
+    out = runHealer(kind, html, live, path, today, cardDb);
   } catch (e) {
     out = null;
   }
   const body = out || html;
-  ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=3600' } })).catch(() => {}));
-  return { html: body, status: out ? 'healed' : 'clean', headers: origin.headers };
+  if (kind === "city" && cardDb) ctx.waitUntil(savePageCounts(env, path, body, cardDb).catch((e) => console.log("page counts", e && e.message)));
+  const ttl = kind === "city" && env && env.EVENTS_DB && !cardDb ? 120 : 3600;   // database check failed: retry soon
+  ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })).catch(() => {
+  }));
+  return { html: body, status: out ? "healed" : "clean", headers: origin.headers };
 }
-
-// Switch off client-side hreflang link creation in inline scripts.
-const REL_PROP = /(\.rel\s*=\s*)(['"])alternate\2/g;
-const REL_ATTR = /(setAttribute\(\s*(['"])rel\2\s*,\s*)(['"])alternate\3/g;
-export function disableScriptHreflang(code) {
-  if (!code.includes('hreflang')) return code;
-  return code.replace(REL_PROP, '$1$2x-rtt-hreflang-off$2').replace(REL_ATTR, '$1$3x-rtt-hreflang-off$3');
+__name(healed, "healed");
+var REL_PROP = /(\.rel\s*=\s*)(['"])alternate\2/g;
+var REL_ATTR = /(setAttribute\(\s*(['"])rel\2\s*,\s*)(['"])alternate\3/g;
+function disableScriptHreflang(code) {
+  if (!code.includes("hreflang")) return code;
+  return code.replace(REL_PROP, "$1$2x-rtt-hreflang-off$2").replace(REL_ATTR, "$1$3x-rtt-hreflang-off$3");
 }
-
+__name(disableScriptHreflang, "disableScriptHreflang");
 function scriptCleaner() {
   let buf = null;
   return {
     element(el) {
-      const type = (el.getAttribute('type') || '').toLowerCase();
-      buf = el.getAttribute('src') || type.includes('json') ? null : '';
+      const type = (el.getAttribute("type") || "").toLowerCase();
+      buf = el.getAttribute("src") || type.includes("json") ? null : "";
     },
     text(t) {
       if (buf === null) return;
@@ -404,62 +1752,50 @@ function scriptCleaner() {
       } else {
         t.remove();
       }
-    },
+    }
   };
 }
-
+__name(scriptCleaner, "scriptCleaner");
 function tag(origin, entry) {
-  const out = new HTMLRewriter()
-    .on('html', {
-      element(el) {
-        el.setAttribute('lang', entry.lang);
-      },
-    })
-    .on('head script', scriptCleaner())
-    // Remove any hreflang link tags already in the head so there is only one set.
-    .on('head link[hreflang]', {
-      element(el) {
-        el.remove();
-      },
-    })
-    .on('head', {
-      element(el) {
-        el.append(entry.links, { html: true });
-      },
-    })
-    .transform(origin);
+  const out = new HTMLRewriter().on("html", {
+    element(el) {
+      el.setAttribute("lang", entry.lang);
+    }
+  }).on("head script", scriptCleaner()).on("head link[hreflang]", {
+    element(el) {
+      el.remove();
+    }
+  }).on("head", {
+    element(el) {
+      el.append(entry.links, { html: true });
+    }
+  }).transform(origin);
   const r = new Response(out.body, out);
-  r.headers.delete('content-length');
-  r.headers.set('cache-control', 'no-cache');
-  r.headers.set('x-rtt-hreflang', 'tagged');
+  r.headers.delete("content-length");
+  r.headers.set("cache-control", "no-cache");
+  r.headers.set("x-rtt-hreflang", "tagged");
   return r;
 }
-
-// ---- llms.txt -------------------------------------------------------------------
-// Built from the live site every 3 hours by GitHub Actions (tools/llms/build_llms.py)
-// and served here, so it has no size limit and never needs pasting into Squarespace.
-// Order: GitHub, then the GitHub Pages copy, then the last good copy saved in
-// Cloudflare's cache, then Squarespace's own llms.txt.
-const LLMS = {
-  '/llms.txt': [
-    'https://raw.githubusercontent.com/stridematt/sitemaps/main/llms.txt',
-    'https://sitemaps.rallytakesthetrain.com/llms.txt',
+__name(tag, "tag");
+var LLMS = {
+  "/llms.txt": [
+    "https://raw.githubusercontent.com/stridematt/sitemaps/main/llms.txt",
+    "https://sitemaps.rallytakesthetrain.com/llms.txt"
   ],
-  '/llms-full.txt': [
-    'https://raw.githubusercontent.com/stridematt/sitemaps/main/llms-full.txt',
-    'https://sitemaps.rallytakesthetrain.com/llms-full.txt',
-  ],
+  "/llms-full.txt": [
+    "https://raw.githubusercontent.com/stridematt/sitemaps/main/llms-full.txt",
+    "https://sitemaps.rallytakesthetrain.com/llms-full.txt"
+  ]
 };
-const LLMS_HEADERS = { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=300' };
-
-export function looksLikeLlms(text) {
-  return typeof text === 'string' && text.startsWith('# Rally Takes the Train') && text.length > 10000;
+var LLMS_HEADERS = { "content-type": "text/plain; charset=utf-8", "cache-control": "public, max-age=300" };
+function looksLikeLlms(text) {
+  return typeof text === "string" && text.startsWith("# Rally Takes the Train") && text.length > 1e4;
 }
-
-async function serveLlms(path, request, ctx) {
-  const savedKey = 'https://rtt-hreflang.internal' + path;
+__name(looksLikeLlms, "looksLikeLlms");
+async function serveLlms(path, request, ctx, env) {
+  const savedKey = "https://rtt-hreflang.internal" + path;
   let text = null;
-  let from = 'github';
+  let from = "github";
   for (const src of LLMS[path]) {
     try {
       const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -467,112 +1803,103 @@ async function serveLlms(path, request, ctx) {
       const t = await r.text();
       if (!looksLikeLlms(t)) continue;
       text = t;
-      if (r.headers.get('cf-cache-status') !== 'HIT') {
-        // A fresh copy: keep it as the last good one.
-        const saved = new Response(t, { headers: { ...LLMS_HEADERS, 'cache-control': 'public, max-age=2592000' } });
-        ctx.waitUntil(caches.default.put(savedKey, saved).catch(() => {}));
+      if (r.headers.get("cf-cache-status") !== "HIT") {
+        const saved = new Response(t, { headers: { ...LLMS_HEADERS, "cache-control": "public, max-age=2592000" } });
+        ctx.waitUntil(caches.default.put(savedKey, saved).catch(() => {
+        }));
       }
       break;
-    } catch (e) {}
+    } catch (e) {
+    }
   }
   if (!text) {
     try {
       const r = await caches.default.match(savedKey);
       if (r) {
         text = await r.text();
-        from = 'saved';
+        from = "saved";
       }
-    } catch (e) {}
+    } catch (e) {
+    }
   }
-  if (!text) return originFetch(request); // Squarespace's own copy
-  return new Response(request.method === 'HEAD' ? null : text, { headers: { ...LLMS_HEADERS, 'x-rtt-llms': from } });
+  if (!text) return originFetch(request); try { text = healLlms(text, await getLive(ctx, env), await getServices(ctx)); } catch (e) { console.log("llms counts", e && e.message); }
+  return new Response(request.method === "HEAD" ? null : text, { headers: { ...LLMS_HEADERS, "x-rtt-llms": from } });
 }
-
-// ---- sitemap.xml ------------------------------------------------------------------
-// Squarespace's sitemap lags behind new pages and keeps URLs that now 404 or redirect.
-// tools/sitemap/build_fix.py (every 3 hours) lists what to add and remove; it is applied
-// here as the sitemap is served. A request with x-rtt-raw gets Squarespace's own copy.
-//
-// Past 50,000 URLs Squarespace turns /sitemap.xml into an index of /sitemap0.xml, /sitemap1.xml, ...
-// and lists those files by relative name. Then:
-//   /sitemap.xml            the index, every file given as a full URL, plus /sitemap-new-pages.xml
-//   /sitemapN.xml           Squarespace's file with dead URLs dropped
-//   /sitemap-new-pages.xml  pages Squarespace does not list yet (the fix list's additions)
-// A page in the additions can sit in a Squarespace file too for up to 3 hours, until the next fix
-// list; a URL in two sitemap files is harmless.
-const SITEMAP_FIX = [
-  'https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/sitemap/fix.json',
-  'https://sitemaps.rallytakesthetrain.com/tools/sitemap/fix.json',
+__name(serveLlms, "serveLlms");
+var SITEMAP_FIX = [
+  "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/sitemap/fix.json",
+  "https://sitemaps.rallytakesthetrain.com/tools/sitemap/fix.json"
 ];
-const MAX_SITEMAP_URLS = 50000;
-const SITE_ORIGIN = 'https://www.rallytakesthetrain.com';
-const NEW_PAGES_SITEMAP = '/sitemap-new-pages.xml';
-const SITEMAP_FILE = /^\/sitemap\d*\.xml$/;
-const NL = '\n'; // kept as an escape so the deploy bundle stays on one line
-
-export function isSitemapPath(p) {
+var MAX_SITEMAP_URLS = 5e4;
+var SITE_ORIGIN = "https://www.rallytakesthetrain.com";
+var NEW_PAGES_SITEMAP = "/sitemap-new-pages.xml";
+var SITEMAP_FILE = /^\/sitemap\d*\.xml$/;
+var NL = "\n";
+function isSitemapPath(p) {
   return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP;
 }
-
+__name(isSitemapPath, "isSitemapPath");
 function sitemapEntries(add) {
-  return add.map(([p, d]) =>
-    '  <url>' + NL + '    <loc>' + SITE_ORIGIN + escapeXml(p) + '</loc>' + NL + '    <changefreq>weekly</changefreq>' + NL +
-    '    <priority>0.75</priority>' + NL + (/^\d{4}-\d\d-\d\d$/.test(d || '') ? '    <lastmod>' + d + '</lastmod>' + NL : '') + '  </url>' + NL).join('');
+  return add.map(([p, d]) => "  <url>" + NL + "    <loc>" + SITE_ORIGIN + escapeXml(p) + "</loc>" + NL + "    <changefreq>weekly</changefreq>" + NL + "    <priority>0.75</priority>" + NL + (/^\d{4}-\d\d-\d\d$/.test(d || "") ? "    <lastmod>" + d + "</lastmod>" + NL : "") + "  </url>" + NL).join("");
 }
-
+__name(sitemapEntries, "sitemapEntries");
 function cleanAdds(fix) {
-  const seen = new Set();
-  return ((fix && fix.add) || []).filter(([p]) => p && p.startsWith('/') && !seen.has(p) && seen.add(p));
+  const seen = /* @__PURE__ */ new Set();
+  return (fix && fix.add || []).filter(([p]) => p && p.startsWith("/") && !seen.has(p) && seen.add(p));
 }
-
-export function applySitemapFix(xml, fix) {
-  if (!fix || !xml.includes('</urlset>')) return null;
+__name(cleanAdds, "cleanAdds");
+function applySitemapFix(xml, fix) {
+  if (!fix || !xml.includes("</urlset>")) return null;
   const drop = new Set(fix.remove || []);
-  const seen = new Set();
+  const seen = /* @__PURE__ */ new Set();
   let removed = 0;
   let out = xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
-    if (drop.has(p)) { removed++; return ''; }
+    if (drop.has(p)) {
+      removed++;
+      return "";
+    }
     seen.add(p);
     return block;
   });
   const add = cleanAdds(fix).filter(([p]) => !seen.has(p));
-  if (seen.size + add.length > MAX_SITEMAP_URLS) return null; // over the protocol limit: leave Squarespace's as is
-  out = out.replace(/<\/urlset>\s*$/, sitemapEntries(add) + '</urlset>' + NL);
+  if (seen.size + add.length > MAX_SITEMAP_URLS) return null;
+  out = out.replace(/<\/urlset>\s*$/, sitemapEntries(add) + "</urlset>" + NL);
   return { xml: out, added: add.length, removed };
 }
-
-// The index: every file as a full URL (the protocol requires it; Squarespace writes "sitemap0.xml"),
-// plus the new-pages file when there are pages to add.
-export function fixSitemapIndex(xml, fix) {
-  if (!xml.includes('</sitemapindex>')) return null;
+__name(applySitemapFix, "applySitemapFix");
+function fixSitemapIndex(xml, fix) {
+  if (!xml.includes("</sitemapindex>")) return null;
   let files = 0;
   let out = xml.replace(/<loc>\s*([^<\s]+)\s*<\/loc>/g, (m, loc) => {
     files++;
     let u;
-    try { u = new URL(loc.replace(/&amp;/g, '&'), SITE_ORIGIN + '/'); } catch (e) { return m; }
-    if (u.hostname === 'rallytakesthetrain.com' || u.hostname === 'www.rallytakesthetrain.com') u = new URL(u.pathname + u.search, SITE_ORIGIN);
-    return '<loc>' + escapeXml(u.href) + '</loc>';
+    try {
+      u = new URL(loc.replace(/&amp;/g, "&"), SITE_ORIGIN + "/");
+    } catch (e) {
+      return m;
+    }
+    if (u.hostname === "rallytakesthetrain.com" || u.hostname === "www.rallytakesthetrain.com") u = new URL(u.pathname + u.search, SITE_ORIGIN);
+    return "<loc>" + escapeXml(u.href) + "</loc>";
   });
   if (!files) return null;
   const add = cleanAdds(fix);
-  if (add.length && !out.includes(SITE_ORIGIN + NEW_PAGES_SITEMAP + '<')) {
-    const last = add.map(([, d]) => d).filter(d => /^\d{4}-\d\d-\d\d$/.test(d || '')).sort().pop();
-    out = out.replace(/<\/sitemapindex>\s*$/, '  <sitemap>' + NL + '    <loc>' + SITE_ORIGIN + NEW_PAGES_SITEMAP + '</loc>' + NL +
-      (last ? '    <lastmod>' + last + '</lastmod>' + NL : '') + '  </sitemap>' + NL + '</sitemapindex>' + NL);
+  if (add.length && !out.includes(SITE_ORIGIN + NEW_PAGES_SITEMAP + "<")) {
+    const last = add.map(([, d]) => d).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d || "")).sort().pop();
+    out = out.replace(/<\/sitemapindex>\s*$/, "  <sitemap>" + NL + "    <loc>" + SITE_ORIGIN + NEW_PAGES_SITEMAP + "</loc>" + NL + (last ? "    <lastmod>" + last + "</lastmod>" + NL : "") + "  </sitemap>" + NL + "</sitemapindex>" + NL);
   }
   return { xml: out, files, added: add.length };
 }
-
-export function newPagesSitemap(fix) {
+__name(fixSitemapIndex, "fixSitemapIndex");
+function newPagesSitemap(fix) {
   const add = cleanAdds(fix).slice(0, MAX_SITEMAP_URLS);
   return {
-    xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + '</urlset>' + NL,
-    added: add.length,
+    xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + "</urlset>" + NL,
+    added: add.length
   };
 }
-
+__name(newPagesSitemap, "newPagesSitemap");
 async function loadSitemapFix(ctx) {
-  const saved = 'https://rtt-hreflang.internal/sitemap-fix.json';
+  const saved = "https://rtt-hreflang.internal/sitemap-fix.json";
   for (const src of SITEMAP_FIX) {
     try {
       const r = await fetch(src, { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -580,72 +1907,76 @@ async function loadSitemapFix(ctx) {
       const t = await r.text();
       const j = JSON.parse(t);
       if (!Array.isArray(j.add) || !Array.isArray(j.remove)) continue;
-      ctx.waitUntil(caches.default.put(saved, new Response(t, { headers: { 'cache-control': 'public, max-age=2592000' } })).catch(() => {}));
+      ctx.waitUntil(caches.default.put(saved, new Response(t, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => {
+      }));
       return j;
-    } catch (e) {}
+    } catch (e) {
+    }
   }
   try {
     const r = await caches.default.match(saved);
     if (r) return JSON.parse(await r.text());
-  } catch (e) {}
+  } catch (e) {
+  }
   return null;
 }
-
+__name(loadSitemapFix, "loadSitemapFix");
 async function serveSitemap(path, request, ctx) {
-  if (request.headers.has('x-rtt-raw')) return fetch(request);
-  const head = request.method === 'HEAD';
-  const headers = { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'no-cache' };
+  if (request.headers.has("x-rtt-raw")) return fetch(request);
+  const head = request.method === "HEAD";
+  const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
   if (path === NEW_PAGES_SITEMAP) {
     const r = newPagesSitemap(fix);
-    return new Response(head ? null : r.xml, { headers: { ...headers, 'x-rtt-sitemap': `new pages ${r.added}` } });
+    return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
   }
-  const origin = await fetch(new Request(request.url, { method: 'GET', headers: request.headers }), { cf: { cacheTtl: 600, cacheEverything: true } });
-  if (origin.status !== 200 || !(origin.headers.get('content-type') || '').includes('xml')) return origin;
-  const tagv = origin.headers.get('etag') || origin.headers.get('last-modified') || origin.headers.get('content-length') || '';
-  const key = `https://rtt-hreflang.internal${path}?f=${encodeURIComponent((fix && fix.generated) || '')}&o=${encodeURIComponent(tagv)}&b=${BUILD}`;
+  const origin = await fetch(new Request(request.url, { method: "GET", headers: request.headers }), { cf: { cacheTtl: 600, cacheEverything: true } });
+  if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("xml")) return origin;
+  const tagv = origin.headers.get("etag") || origin.headers.get("last-modified") || origin.headers.get("content-length") || "";
+  const key = `https://rtt-hreflang.internal${path}?f=${encodeURIComponent(fix && fix.generated || "")}&o=${encodeURIComponent(tagv)}&b=${BUILD}`;
   try {
     const hit = await caches.default.match(key);
-    if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, 'x-rtt-sitemap': hit.headers.get('x-rtt-sitemap') || 'fixed' } });
-  } catch (e) {}
+    if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "fixed" } });
+  } catch (e) {
+  }
   const text = await origin.text();
-  let xml = text, note = 'as is';
+  let xml = text, note = "as is";
   const idx = fixSitemapIndex(text, fix);
   if (idx) {
-    xml = idx.xml; note = `index ${idx.files} files` + (idx.added ? ` +new-pages ${idx.added}` : '');
+    xml = idx.xml;
+    note = `index ${idx.files} files` + (idx.added ? ` +new-pages ${idx.added}` : "");
   } else if (fix) {
-    // The single sitemap takes the additions itself; a split file only loses its dead URLs.
-    const res = applySitemapFix(text, path === '/sitemap.xml' ? fix : { remove: fix.remove, add: [] });
-    if (res) { xml = res.xml; note = `fixed +${res.added} -${res.removed}`; }
+    const res = applySitemapFix(text, path === "/sitemap.xml" ? fix : { remove: fix.remove, add: [] });
+    if (res) {
+      xml = res.xml;
+      note = `fixed +${res.added} -${res.removed}`;
+    }
   }
-  ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { 'cache-control': 'public, max-age=600', 'x-rtt-sitemap': note } })).catch(() => {}));
-  return new Response(head ? null : xml, { headers: { ...headers, 'x-rtt-sitemap': note } });
+  ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
+  }));
+  return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
 }
-
+__name(serveSitemap, "serveSitemap");
 async function handle(request, ctx, env) {
   const method = request.method;
-  if (method !== 'GET' && method !== 'HEAD') return fetch(request);
+  if (method !== "GET" && method !== "HEAD") return fetch(request);
   const path = normPath(new URL(request.url).pathname);
-  if (LLMS[path]) return serveLlms(path, request, ctx);
+  if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   const index = await getIndex(ctx);
   if (!index) return originFetch(request);
-
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    return new Response(method === 'HEAD' ? null : index.sitemap, {
+    return new Response(method === "HEAD" ? null : index.sitemap, {
       headers: {
-        'content-type': 'application/xml; charset=utf-8',
-        'cache-control': 'public, max-age=3600',
-        'x-rtt-hreflang': 'sitemap',
-      },
+        "content-type": "application/xml; charset=utf-8",
+        "cache-control": "public, max-age=3600",
+        "x-rtt-hreflang": "sitemap"
+      }
     });
   }
-
-  const entry = method === 'GET' ? index.byPath.get(path) : null;
-
-  // Self-healing counts (anonymous GET only; signed-in editors see Squarespace as stored).
-  if (method === 'GET' && cachePlan(request)) {
+  const entry = method === "GET" ? index.byPath.get(path) : null;
+  if (method === "GET" && cachePlan(request)) {
     let live, kind;
     if (isServicesPath(path)) {
       live = await getServices(ctx);
@@ -655,33 +1986,103 @@ async function handle(request, ctx, env) {
       kind = healerFor(path, live);
     }
     if (kind) {
-      const h = await healed(request, path, kind, live, ctx);
+      const h = await healed(request, path, kind, live, ctx, env);
       if (h.resp) return forBrowser(h.resp);
-      const resp = new Response(h.html, { status: 200, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-rtt-counts': h.status } });
-      if (kind === 'hub' && live.countSource) resp.headers.set('x-rtt-count-source', live.countSource);
+      const resp = new Response(h.html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-counts": h.status } });
+      if (kind === "hub" && live.countSource) resp.headers.set("x-rtt-count-source", live.countSource);
       return entry ? tag(resp, entry) : resp;
     }
   }
-
-  if (!entry) {
-    // Not a clustered page: through the edge cache, body untouched.
-    const resp = await originFetch(request);
-    return (resp.headers.get('content-type') || '').includes('text/html') ? forBrowser(resp) : resp;
+  if (method === "GET" && !cachePlan(request)) {
+    // Signed-in visitors and shoppers with a cart (Squarespace cookies) skip the shared cache, but they
+    // must still get the healed counts. Heal their own origin copy and never cache it.
+    const live = isServicesPath(path) ? await getServices(ctx) : await getLive(ctx, env);
+    const kind = isServicesPath(path) ? servicesHealerFor(path, live) : healerFor(path, live);
+    if (kind) {
+      const origin = await fetch(request);
+      if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
+        let html = await origin.text();
+        let out = null;
+        let cardDb = null;
+        if (kind === "city") { try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; } }
+        if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
+        try { out = runHealer(kind, html, live, path, refToday(), cardDb); } catch (e) { out = null; }
+        const headers = new Headers(origin.headers);
+        headers.delete("content-length");
+        headers.set("cache-control", "private, no-store");
+        headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
+        if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
+        const resp = new Response(out || html, { status: 200, headers });
+        const r = entry ? tag(resp, entry) : forBrowser(resp);
+        r.headers.set("cache-control", "private, no-store");
+        return r;
+      }
+      return forBrowser(origin);
+    }
   }
-
+  if (!entry) {
+    const resp = await originFetch(request);
+    return (resp.headers.get("content-type") || "").includes("text/html") ? forBrowser(resp) : resp;
+  }
   const origin = await originFetch(request);
-  if (origin.status !== 200 || !(origin.headers.get('content-type') || '').includes('text/html')) return forBrowser(origin);
+  if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("text/html")) return forBrowser(origin);
   return tag(origin, entry);
 }
-
-export default {
+__name(handle, "handle");
+var index_default = {
   async fetch(request, env, ctx) {
     try {
       const vm = env && env.CF_VERSION_METADATA;
-      if (vm && vm.id && BUILD === 'dev') BUILD = String(vm.id).slice(0, 10);
-      return await handle(request, ctx, env);
+      if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10);
+            const du = new URL(request.url);
+      if ((du.pathname === "/__rtt/drafts" || du.pathname === "/christmas-events/__rtt-drafts") && env && env.EVENTS_DB) {
+        const ao = request.headers.get("origin") || "";
+        const ch = { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": /^https:\/\/[a-z0-9-]+\.squarespace\.com$/.test(ao) ? ao : "https://rally-takes-the-train-site.squarespace.com", "vary": "origin" };
+        if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: ch });
+        const lim = Math.min(50, Math.max(1, parseInt(du.searchParams.get("limit") || "10", 10) || 10));
+        const lang = du.searchParams.get("lang") || "";
+        const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
+        return new Response(JSON.stringify(r.results || []), { headers: ch });
+      }
+return await slimLive(request, await handle(request, ctx, env));
+      // Christmas Live page only: Squarespace pads two header attributes with ~450 KB of indentation each.
+      // Strip that indentation (the layout data is unchanged) so the HTML stays well under Bing's size warning.
+      async function slimLive(req, res) {
+        try {
+          if (new URL(req.url).pathname.replace(/\/+$/, "") !== "/christmas-live-around-the-world") return res;
+          if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          const html = await res.text();
+          const out = html.replace(/(data-current-styles=")([^"]*)"/g, (m, a, v) => a + v.replace(/\n[ \t]*/g, "") + '"');
+          const r = new Response(out, res);
+          r.headers.delete("content-length");
+          r.headers.set("x-rtt-slim", String(html.length - out.length));
+          return r;
+        } catch (e) { return res; }
+      }
+      // previous entry point (no longer reached):
+return await handle(request, ctx, env);
     } catch (e) {
-      return fetch(request); // fail open: never break the site
+      return fetch(request);
     }
-  },
+  }
 };
+export {
+  applySitemapFix,
+  buildIndex,
+  buildSitemap,
+  cachePlan,
+  index_default as default,
+  disableScriptHreflang,
+  fixSitemapIndex,
+  healerFor,
+  isSitemapPath,
+  looksLikeLlms,
+  newPagesSitemap,
+  runHealer,
+  withDbTotals
+};
+// Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
+// Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
+// anything else (a string or an array).
+export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer };

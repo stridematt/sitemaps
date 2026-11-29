@@ -19,3 +19,8 @@ www.rallytakesthetrain.com/llms.txt
 www.rallytakesthetrain.com/llms-full.txt
 www.rallytakesthetrain.com/sitemap.xml
 www.rallytakesthetrain.com/sitemap*
+# Pages that state the guide's totals (exact paths; /home must not catch /homeschool...)
+www.rallytakesthetrain.com/
+www.rallytakesthetrain.com/home
+www.rallytakesthetrain.com/merry-christmas-in-different-languages
+www.rallytakesthetrain.com/list-your-christmas-event*

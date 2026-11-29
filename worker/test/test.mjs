@@ -128,7 +128,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
   for (const [path, file] of Object.entries(pages)) {
     const r = await get(path);
     const out = await r.text();
-    const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8'));
+    // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
+    const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     const after = inlineScripts(out);
     assert.equal(after.length, before.length, path);
     let changed = 0;
@@ -136,16 +137,19 @@ await t('tagged pages: every inline script still compiles; only the planned line
       if (/json/i.test(attrs)) { if (code.trim()) JSON.parse(code); return; } // data blocks may be healed; they must still parse
       if (code !== before[i][1]) {
         // a script whose only change is the live total in the site title is expected and not counted
-        const tn = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+) Events/) || [])[1];
-        if (tn && code === before[i][1].replace(/(Christmas Events for Kids Near Me 2026: )[\d,]+\+( Events)/g, `$1${tn}$2`)) { new vm.Script(code); return; }
+        const tn = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1];
+        if (tn && code === before[i][1].replace(/(Christmas Events for Kids Near Me 2026: )[\d,]+\+?( Events)/g, `$1${tn}$2`)) { new vm.Script(code); return; }
         changed++;
         let want = before[i][1].replace("l.rel='alternate'", "l.rel='x-rtt-hreflang-off'");
         if (code !== want) for (const [a, b] of HUBFIX) want = want.replace(a, b);
         if (code !== want && sh.test(code)) want = want.replace(sh, code.match(sh)[0]);
-        // the site title Squarespace puts in its page context carries the rounded live total ("28,000+ Events")
-        const st = /(Christmas Events for Kids Near Me 2026: )[\d,]+\+( Events)/g;
-        if (code !== want) { const n = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+) Events/) || [])[1]; if (n) want = want.replace(st, `$1${n}$2`); }
+        // the site title Squarespace puts in its page context carries the live total ("30,179 Events")
+        const st = /(Christmas Events for Kids Near Me 2026: )[\d,]+\+?( Events)/g;
+        if (code !== want) { const n = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1]; if (n) want = want.replace(st, `$1${n}$2`); }
         if (code !== want) want = want.replace("l.rel='x-rtt-hreflang-off'", "l.rel='alternate'");
+        // the share button's text states the page's count ("There are 49 Christmas events for kids...", "12 of them are free"): healed too
+        const shareN = (x) => x.replace(/"(?:c_pg|fr)": "[^"]*"/g, (m) => m.replace(/\d+/g, 'N'));
+        if (code !== want && shareN(code) === shareN(want)) want = code;
         assert.equal(code, want, path);
       }
       new vm.Script(code); // throws on a syntax error
@@ -290,9 +294,10 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   assert.match(gh, /See all \d+ events in Denver/);
 });
 
-await t('signed-in visitors and unknown pages are never healed', async () => {
+await t('signed-in visitors get their own healed copy (never cached); unknown pages are never healed', async () => {
   const r = await get('/christmas-events-for-kids', { headers: { cookie: 'SiteUserInfo=me' } });
-  assert.equal(r.headers.get('x-rtt-counts'), null);
+  assert.equal(r.headers.get('x-rtt-counts'), 'healed-private');
+  assert.match(r.headers.get('cache-control') || '', /private|no-store/);
   await r.arrayBuffer();
   const e = await get('/christmas-events/some-event-page-co');
   assert.equal(e.headers.get('x-rtt-counts'), null);
@@ -374,17 +379,24 @@ await mf3.dispose();
 const mfEvents = new Miniflare({ modules: true, scriptPath: new URL('../dist/index.js', import.meta.url).pathname, compatibilityDate: '2026-08-01',
   d1Databases: ['EVENTS_DB'], outboundService: outbound });
 const eventsDb = await mfEvents.getD1Database('EVENTS_DB');
-await eventsDb.exec("CREATE TABLE events (event_id TEXT, status TEXT, first_date TEXT, end_date TEXT, is_free INTEGER)");
+// the live schema the count query reads: events by page, pages by place, places by country (see DB_SQL in src/index.js)
+await eventsDb.exec("CREATE TABLE events (event_id TEXT, status TEXT, first_date TEXT, end_date TEXT, is_free INTEGER, slug TEXT, country TEXT, cc TEXT)");
+await eventsDb.exec("CREATE TABLE pages (slug TEXT, place_id TEXT)");
+await eventsDb.exec("CREATE TABLE places (place_id TEXT, country_iso2 TEXT, subdivision_iso TEXT)");
+await eventsDb.exec("CREATE TABLE rtt_counts_cache (k TEXT PRIMARY KEY, v TEXT, at INTEGER)");
+await eventsDb.exec("INSERT INTO pages VALUES ('denver-co', 'p-denver')");
+await eventsDb.exec("INSERT INTO places VALUES ('p-denver', 'US', 'US-CO')");
 const crawlTotal = JSON.parse(liveText).total.events;
 const dbRows = [];
-for (let i = 0; i < crawlTotal + 7; i++) dbRows.push(`('RTT-${i}','live','2099-12-01','',${i % 3 === 0 ? 1 : 0})`);
-dbRows.push("('RTT-past','live','2000-01-01','2000-01-02',1)", "('RTT-gone','gone','2099-12-01','',1)", "('RTT-0','live','2099-12-01','',1)");
+for (let i = 0; i < crawlTotal + 7; i++) dbRows.push(`('RTT-${i}','live','2099-12-01','',${i % 3 === 0 ? 1 : 0},'denver-co','','co')`);
+// an event that already happened still counts (the total never drops as dates pass); a gone page and a repeat id do not
+dbRows.push("('RTT-past','live','2000-01-01','2000-01-02',1,'denver-co','','co')", "('RTT-gone','gone','2099-12-01','',1,'denver-co','','co')", "('RTT-0','live','2099-12-01','',1,'denver-co','','co')");
 for (let i = 0; i < dbRows.length; i += 500) await eventsDb.exec(`INSERT INTO events VALUES ${dbRows.slice(i, i + 500).join(',')}`);
-await t('hub shows the events directory count (unique live upcoming events)', async () => {
+await t('hub shows the events directory count (unique live events, past ones included)', async () => {
   const r = await mfEvents.dispatchFetch(SITE + '/christmas-events-for-kids');
   const h = await r.text();
   assert.equal(r.headers.get('x-rtt-count-source'), 'db');
-  assert.match(h, new RegExp(`${(crawlTotal + 7).toLocaleString('en-US')} Christmas events`));
+  assert.match(h, new RegExp(`${(crawlTotal + 8).toLocaleString('en-US')} Christmas events`));
 });
 await mfEvents.dispose();
 
