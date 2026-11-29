@@ -1743,7 +1743,7 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-cal[data-md-cal] select{max-width:100%}
 .rtt-ag{margin:8px 0 28px;padding:22px 22px 18px;border-radius:20px;background:#fff;border:1px solid rgba(43,38,34,.1);box-shadow:0 24px 48px -40px rgba(43,38,34,.5);font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;color:#2b2622}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__h{margin:0 0 16px!important;font:600 clamp(21px,3.6vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
-.rtt-ag__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
+.rtt-ag__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__d{margin:0 0 2px!important;font:800 16px/1.3 "Nunito",sans-serif!important;color:#2b2622}.rtt-post.rtt-post .rtt-ag .rtt-ag__d span{font-weight:600!important;color:#6b625b}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__n{margin:0 0 10px!important;font:700 13px/1.35 "Nunito",sans-serif!important;color:#1f6b45}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__wd{margin:12px 0 4px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#7a5643}
@@ -1753,7 +1753,7 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-post.rtt-post .rtt-ag .rtt-ag__f{padding:2px 7px;border-radius:999px;background:#f6ecd9;color:#b8443a;font:800 10.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
 .rtt-post.rtt-post .rtt-ag li.is-now .rtt-ag__t{color:#1f6b45!important}.rtt-ag__list li.is-now .rtt-md-dot{animation:rttmdp 2s ease-out infinite}.rtt-ag__list li.is-done{opacity:.5}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__runs,.rtt-post.rtt-post .rtt-ag .rtt-ag__more{margin:8px 8px 4px!important;font:600 13.5px/1.5 "Nunito",sans-serif!important;color:#4a423c}.rtt-post.rtt-post .rtt-ag .rtt-ag__runs b{font-weight:800}.rtt-post .rtt-ag .rtt-ag__runs a{color:#b8443a!important}
-@media (max-width:720px){.rtt-ag{padding:18px 14px 12px}.rtt-ag__cols{grid-template-columns:1fr;gap:12px}}
+@media (max-width:720px){.rtt-ag{padding:18px 14px 12px}}
 .rtt-post .rtt-pe-ride a.rtt-mdl{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid #efe5d6;background:#fbf8f2;color:#2b2622!important;text-decoration:none!important;transition:border-color .15s,background .15s}
 .rtt-post .rtt-pe-ride a.rtt-mdl:hover{border-color:#d9c8b1;background:#f8f2e8}
 .rtt-mdl__i{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#2b2622;color:#fff}.rtt-mdl__cam,.rtt-mdl__play{display:grid;place-items:center}.rtt-mdl__cam,.rtt-mdl__dot{display:none}
