@@ -1696,7 +1696,7 @@ function mdDate(s) { const a = String(s).split("-"); return new Date(Date.UTC(+a
 function mdShort(s) { const d = mdDate(s); return `${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
 function mdDay(s) { const d = mdDate(s); return `${MD_WD[d.getUTCDay()]}, ${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
 function mdLong(s) { const d = mdDate(s); return `${MD_WDL[d.getUTCDay()]}, ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; }
-function mdTime(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}:${m[2]} ${h < 12 ? "am" : "pm"}`; }
+function mdTime(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}:${m[2]}\u00a0${h < 12 ? "am" : "pm"}`; }
 function mdEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mdCal(attr) { try { return JSON.parse(attr.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { return null; } }
 function mdRow(e, cls) {
@@ -1737,11 +1737,12 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-md__cal{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid #efe5d6;background:#fff;font:700 12.5px "Nunito",sans-serif;color:#b8443a;cursor:pointer;white-space:nowrap}.rtt-md__cal:hover{border-color:#e6907f}.rtt-md__r.is-past .rtt-md__cal,.rtt-pe-ride:not(:has(.rtt-cal)) .rtt-md__cal{display:none}
 .rtt-md__bar{position:relative;height:8px;margin:6px 6px 0;border-radius:999px;background:#f1ebe1}.rtt-md__fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:999px;background:linear-gradient(90deg,#b9dcc6,#2f8a5b)}.rtt-md__pin{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #2f8a5b,0 2px 6px rgba(31,107,69,.25);display:none}
 .rtt-md__ends{position:relative;height:18px;margin:8px 6px 0}.rtt-post .rtt-md .rtt-md__ends span{position:absolute;top:0;font:700 12.5px/1.3 "Nunito",sans-serif!important;color:#6b625b;white-space:nowrap}.rtt-md__e0{left:0}.rtt-md__e1{right:0}.rtt-md__ends .rtt-md__mid{transform:translateX(-50%);color:#1f6b45!important}
-.rtt-post.rtt-post .rtt-md-sig{display:flex;align-items:center;gap:7px;margin:7px 0 0!important;font:700 14.5px/1.35 "Nunito",sans-serif!important;color:#1f6b45!important}.rtt-post.rtt-post .rtt-md-sig--urgent{color:#a8372d!important}.rtt-post.rtt-post .rtt-md-sig--soon{color:#7a5643!important}
-.rtt-md-dot{flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}.rtt-md-sig.is-live .rtt-md-dot{animation:rttmdp 2s ease-out infinite}@keyframes rttmdp{0%{box-shadow:0 0 0 0 rgba(31,107,69,.4)}75%{box-shadow:0 0 0 6px rgba(31,107,69,0)}100%{box-shadow:0 0 0 0 rgba(31,107,69,0)}}
+.rtt-post.rtt-post .rtt-md-sig{display:flex;align-items:flex-start;gap:7px;margin:7px 0 0!important;font:700 14.5px/1.35 "Nunito",sans-serif!important;color:#1f6b45!important}.rtt-post.rtt-post .rtt-md-sig--urgent{color:#a8372d!important}.rtt-post.rtt-post .rtt-md-sig--soon{color:#7a5643!important}
+.rtt-md-dot{flex:none;width:7px;height:7px;margin-top:.55em;border-radius:50%;background:currentColor}.rtt-md-sig.is-live .rtt-md-dot{animation:rttmdp 2s ease-out infinite}@keyframes rttmdp{0%{box-shadow:0 0 0 0 rgba(31,107,69,.4)}75%{box-shadow:0 0 0 6px rgba(31,107,69,0)}100%{box-shadow:0 0 0 0 rgba(31,107,69,0)}}
 .rtt-xt.rtt-xt--now{background:#eaf5ee!important;box-shadow:inset 0 0 0 1.5px #2f8a5b}.rtt-xt--now .rtt-xt__m{color:#1f6b45!important}.rtt-xt--now::after{border-right-color:rgba(47,138,91,.35)!important}
 .rtt-cal[data-md-cal] select{max-width:100%}
-@media (max-width:480px){.rtt-post .rtt-md .rtt-md__r{grid-template-columns:minmax(0,1fr) auto auto}.rtt-md__rt{grid-column:1/-1;grid-row:2}}
+.rtt-md__rd{grid-column:1;white-space:nowrap}.rtt-md__rt{grid-column:2}.rtt-md__tag{grid-column:3}.rtt-md__cal{grid-column:4}
+@media (max-width:480px){.rtt-post .rtt-md .rtt-md__r{grid-template-columns:auto minmax(0,1fr) auto}.rtt-md__rd{grid-row:1}.rtt-md__tag{grid-column:2;grid-row:1;justify-self:start}.rtt-md__cal{grid-column:3;grid-row:1}.rtt-md__rt{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){.rtt-md-sig.is-live .rtt-md-dot{animation:none}}
 </style>`;
 var MD_JS = String.raw`<script id="rtt-md-js">(function(){
@@ -1751,7 +1752,7 @@ function iso(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()
 function dt(s){var a=s.split("-");return new Date(+a[0],a[1]-1,+a[2]);}
 function diff(a,b){return Math.round((dt(b)-dt(a))/864e5);}
 function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?(+m[1])*60+(+m[2]):null;}
-function t12(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
+function t12(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+"\u00a0"+(h<12?"am":"pm");}
 function sh(s){var d=dt(s);return MO[d.getMonth()]+" "+d.getDate();}
 function day(s){var d=dt(s);return WD[d.getDay()]+", "+MO[d.getMonth()]+" "+d.getDate();}
 function ord(n){return n+(n%10===1&&n%100!==11?"st":n%10===2&&n%100!==12?"nd":n%10===3&&n%100!==13?"rd":"th");}
