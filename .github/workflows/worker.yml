@@ -2,8 +2,8 @@ name: rtt-hreflang Worker (bundle and full tests)
 
 # Every change to the Worker: rebuild worker/deploy/rtt-hreflang.min.js and run every test, including the
 # Miniflare suite against fresh copies of live pages. On main the rebuilt bundle is committed, so the
-# checked-in copy always matches src/. (Workers Builds deploys from src/ on its own; this keeps the
-# manual-upload copy and the tests honest.)
+# checked-in copy always matches src/. (Workers Builds deploys src/index.js on its own, with the routes in
+# worker/wrangler.toml; this keeps the manual-upload copy and the tests honest.)
 on:
   push:
     paths:
@@ -80,7 +80,7 @@ jobs:
         working-directory: worker
         run: |
           rc=0
-          for f in sitemap services heal sqsp; do node test/$f.test.mjs || rc=1; done
+          for f in sitemap services counts heal sqsp; do node test/$f.test.mjs || rc=1; done
           exit $rc
 
       - name: Full tests (Miniflare, the bundle as deployed)

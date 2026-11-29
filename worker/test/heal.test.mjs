@@ -52,24 +52,36 @@ const calLast = (tag) => {
 };
 const cardsOf = (h) => [...h.matchAll(/<section class="rtt-pe-ride(?: [^"]*)?"([^>]*)>/g)].map((m) => ({ id: (m[1].match(/\bid="([^"]*)"/) || [])[1], last: calLast(m[1]) }));
 
-t('city page on Dec 1: past events removed and every count follows', () => {
+t('city page on Dec 1: past events move to a Past section at the bottom, and no count goes down', () => {
   const html = readFileSync(DYN + 'christmas-events_denver-co.html', 'utf8');
   const before = cardsOf(html);
   const past = before.filter((c) => c.last && c.last < '2026-12-01');
   const out = healCity(html, '2026-12-01', live.pages, '/christmas-events/denver-co');
-  if (!past.length && out === null) return; // a copy saved after Dec 1 has nothing to remove
-  const after = cardsOf(out);
+  if (!past.length && out === null) return; // a copy saved after Dec 1 has nothing to move
+  const after = [...out.matchAll(/<section class="rtt-pe-ride(?: [^"]*)?"([^>]*)>/g)].map((m) => ({ at: m.index, id: (m[1].match(/\bid="([^"]*)"/) || [])[1] }));
   const cards = after.length;
-  const free = [...out.matchAll(/<section class="rtt-pe-ride"[^>]*data-xf-fl="([^"]*)"/g)].filter((m) => m[1].split(' ').includes('free')).length;
-  assert.equal(cards, before.length - past.length, 'exactly the past events are removed');
-  for (const c of past) assert.ok(!out.includes(`id="${c.id}"`), `${c.id} (last day ${c.last}) is gone`);
-  for (const c of before.filter((c) => !past.includes(c))) assert.ok(out.includes(`id="${c.id}"`), `${c.id} stays`);
-  assert.match(out, new RegExp(`<title>Denver Christmas Events for Kids 2026: ${cards} Events, ${free} Free</title>`));
+  assert.equal(cards, before.length, 'every card stays on the page');
+  const hi = out.indexOf('id="town-past-events"');
+  if (past.length < before.length) {
+    assert.ok(hi > 0, 'a Past section is added');
+    const below = after.filter((c) => c.at > hi).map((c) => c.id).sort();
+    assert.deepEqual(below, past.map((c) => c.id).sort(), 'exactly the ended events are under the Past heading');
+    assert.equal((out.match(/id="town-past-events"/g) || []).length, 1, 'one Past heading');
+    assert.match(out, new RegExp(`id="town-past-events"[^>]*data-n="${past.length}"`));
+    const jump = (out.match(/<p class="rtt-fp__jump"[^>]*>([\s\S]*?)<\/p>/) || [])[1] || '';
+    const nums = [...jump.matchAll(/<b>(\d+)<\/b>/g)].map((m) => +m[1]);
+    assert.equal(nums.reduce((a, b) => a + b, 0), cards, 'jump links add up to every card');
+    assert.equal(nums[nums.length - 1], past.length, 'Already happened count');
+    const seq = [...out.matchAll(/<p class="rtt-fp__town">[^<]*<\/p>|<section class="rtt-pe-ride[^"]*" id="[^"]*"|<h2 id="[^"]*" class="rtt-fp__h/g)].map((m) => m[0][1] === 'p' ? 'T' : m[0][1] === 'h' ? 'H' : 'c').join('');
+    assert.ok(!/T(?=T|H|$)/.test(seq), 'no town label is left without events under it');
+  }
+  const free = [...out.matchAll(/<section class="rtt-pe-ride[^"]*"[^>]*data-xf-fl="([^"]*)"/g)].filter((m) => m[1].split(' ').includes('free')).length;
+  assert.match(out, new RegExp(`<title>${cards} Christmas Events for Kids in Denver, CO 2026: ${free} Free`));
   assert.ok(out.includes(`${free} of ${cards} are free.`));
   assert.ok(out.includes(`data-xf-total="${cards}"`));
   for (const m of out.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
-  const kept = after.find((c) => c.last);
-  if (kept) assert.ok(out.includes(html.match(new RegExp(`<section class="rtt-pe-ride[^>]*id="${kept.id}"[^>]*>`))[0]), 'a remaining card is untouched');
+  const again = healCity(out, '2026-12-01', live.pages, '/christmas-events/denver-co');
+  assert.ok(again === null || again.replace(/\s+/g, '') === out.replace(/\s+/g, ''), 'healing the result again changes nothing (a copy saved back to Squarespace)');
 });
 
 t('state guide: each city section and link says that city’s own counts', () => {
@@ -85,14 +97,15 @@ t('hub: finder data, rows, A to Z and headline all from live.json', () => {
   const html = readFileSync(DYN + 'christmas-events-for-kids.html', 'utf8');
   const out = healHub(html, live, { day: '2026-11-18' });
   const T = live.total;
-  assert.ok(out.includes(`<title>Christmas Events for Kids Near Me 2026: ${(Math.floor(T.events / 1000) * 1000).toLocaleString('en-US')}+ Events</title>`));
-  const notInHub = Object.entries(live.cities).find(([, c]) => !c[5]);
-  if (notInHub) assert.ok(out.includes(`href="${notInHub[0]}"`), 'a city missing from the A to Z is listed');
   const n = (x) => x.toLocaleString('en-US');
+  const TC = Object.values(live.countries).filter((g) => g.events > 0).length;
+  assert.ok(out.includes(`<title>Christmas Events for Kids Near Me 2026: ${n(T.events)} Events</title>`), 'title gives the exact count');
+  const notInHub = Object.entries(live.cities).find(([p, c]) => !c[5] && c[0] > 0 && c[4] && html.includes(`<h4 class="xn-az__st" id="st-`) && html.includes(`<a href="${c[4]}">`) && !html.includes(`href="${p}"`)); // a city with events whose state has an A to Z section
+  if (notInHub) assert.ok(out.includes(`href="${notInHub[0]}"`), 'a city missing from the A to Z is listed');
   assert.ok(out.includes(`<h2 class="xn-map__h" id="xn-map-h">${n(T.events)} Christmas events for kids <em>around the world</em></h2>`), 'map heading leads with events');
   assert.ok(out.includes(`${n(T.events)} Christmas events in ${n(T.cities_with_events)} cities</li>`), 'gold legend: events and cities');
   assert.ok(out.includes(`${n(T.cities - T.cities_with_events)} cities we&rsquo;re actively adding</li>`), 'gray legend: cities being added');
-  assert.ok(out.includes(`<p class="rtt-lp__lede">${n(T.events)} Christmas events for kids in ${n(T.cities)} cities across ${T.countries} countries:`), 'hero line');
+  assert.ok(out.includes(`<p class="rtt-lp__lede">${n(T.events)} Christmas events for kids in ${n(T.cities_with_events)} cities across ${TC} countries:`), 'hero line: cities and countries that have events');
   assert.ok(out.includes("rgba(170,176,186,.62)") && !out.includes("rgba(214,226,246,.55)"), 'cities being added are gray on the map');
   assert.ok(out.includes('Last updated November 18, 2026'));
   const text = out.replace(/<script[\s\S]*?<\/script>/g, '').replace(/a light for each of the [\d,]+ cities/g, '');
@@ -123,11 +136,11 @@ t('hub: countries live on the site but not on the hub get a row, finder data, an
 
 t('hub total: the events directory count, unless it is far below the crawl', () => {
   const base = { generated: 'g1', total: { events: 26000, free: 9000, cities: 4500 } };
-  const a = withDbTotals(base, { events: 28212, free: 10348 });
+  const a = withDbTotals(base, { events: 28212, free: 10348, countries: {}, subs: {}, pages: {}, key: 'k1' });
   assert.equal(a.total.events, 28212); assert.equal(a.total.free, 10348); assert.equal(a.countSource, 'db');
   assert.equal(a.total.cities, 4500, 'cities still come from the crawl');
   assert.notEqual(a.generated, base.generated, 'a new number invalidates healed-page caches');
-  const b = withDbTotals(base, { events: Math.floor(DB_FLOOR * 26000) - 1, free: 1 });
+  const b = withDbTotals(base, { events: Math.floor(DB_FLOOR * 26000) - 1, free: 1, countries: {}, subs: {}, pages: {}, key: 'k2' });
   assert.equal(b.total.events, 26000); assert.equal(b.countSource, 'crawl-guard');
   const c = withDbTotals(base, null);
   assert.equal(c.total.events, 26000); assert.equal(c.countSource, 'crawl');

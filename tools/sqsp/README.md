@@ -4,13 +4,14 @@ The Worker heals every Christmas events page as it is served. This sync writes t
 corrections back into the stored Squarespace posts, so the editor, RSS, search snippets and any
 copy served without the Worker say exactly what the live site says.
 
-* Same code as the Worker: `worker/src/sqsp.js` calls the healer in `worker/src/heal.js`.
+* Same code as the Worker: `worker/src/sqsp.js` calls the Worker's own healers (`worker/src/index.js`, through `worker/src/heal.js`).
 * Source of truth: `tools/truth/live.json`, rebuilt every 3 hours by the GitHub workflow.
 * What it updates per post:
   * SEO title and SEO description
   * Post title (only counts, never years or dates)
   * Excerpt
-  * Code and text blocks: counts, filter totals, structured data, and past events removed, in both
+  * Code and text blocks: counts, filter totals, structured data, and ended events moved to the Past section at the
+    bottom of the page (never removed; the counts include them), in both
     copies of each code block (the served html and the editor's wysiwyg.source), so an editor save
     never puts stale counts back
 * Which posts: every path in `tools/sqsp/ids.json` (Squarespace post ids, refreshed by the truth build).

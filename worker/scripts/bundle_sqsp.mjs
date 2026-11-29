@@ -1,16 +1,13 @@
-import fs from 'node:fs';
-const strip = (src) => src.replace(/^import .*$/mg, '').replace(/^export (async function|function|const|let|class) /mg, '$1 ');
-const heal = strip(fs.readFileSync('src/heal.js', 'utf8'));
-const sqsp = strip(fs.readFileSync('src/sqsp.js', 'utf8'));
-const out = `// Built from worker/src/heal.js and worker/src/sqsp.js (same code as the Worker). Rebuild: node scripts/bundle_sqsp.mjs
-var RTTSync = (() => {
-const { healCity, healGuide, refToday, claimedCounts } = (() => {
-${heal}
-return { healCity, healGuide, refToday, claimedCounts };
-})();
-${sqsp}
-return { backups, describe, htmlBlocks, kindFor, planItem, restore, run, signature };
-})();
-`;
-fs.writeFileSync('../tools/sqsp/rtt-sqsp-sync.js', out);
+// Builds tools/sqsp/rtt-sqsp-sync.js for the browser from worker/src/sqsp.js and the Worker's own healers
+// (src/index.js, through src/heal.js), so the sync writes exactly what the live site shows.
+// Rebuild: npm run bundle:sqsp
+import { build } from 'esbuild';
+import { writeFileSync } from 'node:fs';
+const r = await build({
+  stdin: { contents: "export * from './src/sqsp.js';", resolveDir: new URL('..', import.meta.url).pathname, loader: 'js' },
+  bundle: true, format: 'iife', globalName: 'RTTSync', write: false, legalComments: 'none', target: 'es2020',
+});
+const out = '// Built from worker/src/sqsp.js and worker/src/index.js (same code as the Worker). Rebuild: npm run bundle:sqsp\n'
+  + r.outputFiles[0].text;
+writeFileSync(new URL('../../tools/sqsp/rtt-sqsp-sync.js', import.meta.url), out);
 console.log('written', out.length);
