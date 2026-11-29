@@ -1,5 +1,5 @@
 {
- "today": "2026-11-28",
+ "today": "2026-11-29",
  "sitemap_urls": 36406,
  "city_pages": 5209,
  "city_pages_unread": [],
@@ -266,12 +266,6 @@
    "El Cascanueces, Ballet Clásico de San Petersburgo"
   ],
   [
-   "/christmas-events/christmas-at-the-plaza-downtown-temple-tx",
-   "2026-11-28",
-   "/christmas-events/killeen-tx",
-   "Christmas at the Plaza"
-  ],
-  [
    "/christmas-events/christmas-in-larnaca-with-kids",
    "2027-01-06",
    "/christmas-events/larnaca-cy",
@@ -380,12 +374,6 @@
    "Cranger Weihnachtszauber in Herten"
   ],
   [
-   "/christmas-events/cuentacuentos-shh-we-have-a-plan-bilbao-es",
-   "2026-11-28",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Cuentacuentos: \"SHH! WE HAVE A PLAN"
-  ],
-  [
    "/christmas-events/das-geheimnis-der-weihnachtswichtel-the-secret-of-the-christmas-elves-namur-be",
    "2026-12-06",
    "/christmas-events/christmas-in-namur-with-kids",
@@ -458,18 +446,6 @@
    "Ene Kantak: Amagoia Dragoia"
   ],
   [
-   "/christmas-events/engel-maxi-angel-maxi-leuven-be",
-   "2026-11-28",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Engel Maxi (Angel Maxi)"
-  ],
-  [
-   "/christmas-events/epa-txiki-san-sebastian-es",
-   "2026-11-28",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Epa Txiki!"
-  ],
-  [
    "/christmas-events/era-uma-vez-nos-jardins-do-marques-o-natal-oeiras-pt",
    "2026-12-19",
    "/christmas-events/natal-com-criancas-oeiras",
@@ -506,12 +482,6 @@
    "Family Concert: Christmas with Astrid Lindgren"
   ],
   [
-   "/christmas-events/fantasy-of-lights-street-parade-tree-lighting-tempe-az",
-   "2026-11-28",
-   "/christmas-events/phoenix-az",
-   "Fantasy of Lights Street Parade + Tree Lighting"
-  ],
-  [
    "/christmas-events/feria-de-santo-tomas-en-bilbao-es",
    "2026-12-21",
    "/christmas-events/navidad-con-ninos-bilbao",
@@ -528,12 +498,6 @@
    "2026-12-27",
    "/christmas-events/navidad-con-ninos-zaragoza",
    "Garbeo cósmico"
-  ],
-  [
-   "/christmas-events/glendale-glitters-az",
-   "2026-11-28",
-   "/christmas-events/phoenix-az",
-   "Glendale Glitters"
   ],
   [
    "/christmas-events/glittery-and-the-sparkle-elf-glittery-und-der-funkelwichtel-bruges-be",
@@ -644,12 +608,6 @@
    "Junie B. Jones in Jingle Bells, Batman Smells"
   ],
   [
-   "/christmas-events/kameleoiak-gara-artes-vivas-nuur-san-sebastian-es",
-   "2026-11-28",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Kameleoiak gara! Artes vivas. NUUR"
-  ],
-  [
    "/christmas-events/kameleoiak-gara-festibala-san-sebastian-es",
    "2026-12-27",
    "/christmas-events/navidad-con-ninos-san-sebastian",
@@ -690,18 +648,6 @@
    "2026-12-06",
    "/christmas-events/navidad-con-ninos-pamplona",
    "La leyenda de los Gigantes"
-  ],
-  [
-   "/christmas-events/le-studio-cinekrafte-special-noel-dudelange",
-   "2026-11-28",
-   "/christmas-events/noel-avec-les-enfants-esch-sur-alzette",
-   "Le Studio CinéKrafté : Spécial Noël (Dudelange)"
-  ],
-  [
-   "/christmas-events/le-studio-cinekrafte-special-noel-dudelange-lu",
-   "2026-11-28",
-   "/christmas-events/esch-sur-alzette-lu",
-   "Le Studio CinéKrafté : Spécial Noël (Dudelange)"
   ],
   [
    "/christmas-events/lectura-y-juego-en-familia-con-alfombras-de-cuentos-zaragoza-es",
@@ -938,12 +884,6 @@
    "Pop-up: Gingerbread Houses!"
   ],
   [
-   "/christmas-events/porrotx-marimotots-pupu-eta-lore-musu-bete-urte-donostia-san-sebastian-es",
-   "2026-11-28",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Porrotx, Marimotots, Pupu eta Lore: \"Musu bete urte\" (Donostia)"
-  ],
-  [
    "/christmas-events/raya-real-con-alegria-by-amazon-music-bilbao-es",
    "2026-12-09",
    "/christmas-events/navidad-con-ninos-bilbao",
@@ -990,12 +930,6 @@
    "2026-12-12",
    "/christmas-events/christmas-in-leuven-with-kids",
    "Santa Reads in the Crane (Der Weihnachtsmann liest im Kran)"
-  ],
-  [
-   "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
-   "2026-11-28",
-   "/christmas-events/henderson-nv",
-   "Santa Trains at Nevada State Railroad Museum"
   ],
   [
    "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
@@ -1185,15 +1119,14 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "Spain": 75,
-  "United States": 61,
-  "Belgium": 26,
+  "Spain": 71,
+  "United States": 57,
+  "Belgium": 25,
   "Argentina": 8,
   "Portugal": 7,
   "Cyprus": 4,
   "Germany": 4,
   "Puerto Rico": 3,
-  "Luxembourg": 2,
   "?": 2,
   "United Arab Emirates": 1,
   "Hungary": 1,
@@ -1246,7 +1179,7 @@
    "Tidings of Tradition: Christmas Tour 2026"
   ]
  ],
- "past_not_listed": 441,
+ "past_not_listed": 452,
  "other": [
   [
    "/christmas-events/arrival-and-sint-festival-in-zandvoort-intocht-en-sintfestival-zandvoort-nl",
