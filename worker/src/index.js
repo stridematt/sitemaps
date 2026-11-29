@@ -1737,6 +1737,10 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-md-sig{display:inline-flex;align-items:center;gap:8px;margin:0 0 8px;padding:5px 12px;border-radius:999px;font:800 13px/1.25 "Nunito",sans-serif;background:#f6ecd9;color:#7a2f26}.rtt-md-sig--now{background:#e3f2e8;color:#155c39;padding-left:10px}.rtt-md-sig--urgent{background:#fdebe7;color:#9a3329}
 .rtt-md-dot{flex:none;width:8px;height:8px;border-radius:50%;background:#1f7a4d;animation:rttmdp 1.8s ease-out infinite}@keyframes rttmdp{0%{box-shadow:0 0 0 0 rgba(31,122,77,.45)}70%{box-shadow:0 0 0 7px rgba(31,122,77,0)}100%{box-shadow:0 0 0 0 rgba(31,122,77,0)}}
 .rtt-xt.rtt-xt--now{background:#e3f2e8!important;box-shadow:inset 0 0 0 2px #1f7a4d}.rtt-xt--now .rtt-xt__m{color:#1f7a4d!important;letter-spacing:.08em}.rtt-xt--now::after{border-right-color:rgba(31,122,77,.35)!important}
+.rtt-post .rtt-md .rtt-md__s>span,.rtt-post .rtt-md .rtt-md__more>span{font:700 11px/1.1 "Nunito",sans-serif!important;letter-spacing:.02em}.rtt-post .rtt-md .rtt-md__s>b,.rtt-post .rtt-md .rtt-md__more>b{font:600 22px/1 "Fraunces",Georgia,serif!important}
+.rtt-post .rtt-md .rtt-md__t{font:800 15px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-md .rtt-md__t span{font-weight:600!important}.rtt-post .rtt-md .rtt-md__n{font:700 13px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-md .rtt-md__ends{font:700 12.5px/1.2 "Nunito",sans-serif!important}
+.rtt-post .rtt-md .rtt-md__r,.rtt-post .rtt-md .rtt-md__r span{font-size:14.5px!important;line-height:1.35!important}.rtt-post .rtt-md .rtt-md__rd{font-weight:800}.rtt-post .rtt-md .rtt-md__all>summary{font:700 14.5px/1.2 "Nunito",sans-serif!important}
+.rtt-post .rtt-md-sig{font:800 13px/1.25 "Nunito",sans-serif!important}
 @media (max-width:480px){.rtt-post .rtt-md .rtt-md__r{grid-template-columns:minmax(0,1fr) auto}.rtt-md__rt{grid-column:1/-1;grid-row:2}}
 @media (prefers-reduced-motion:reduce){.rtt-md-dot{animation:none}}
 </style>`;
