@@ -4,7 +4,7 @@
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 30623,
+ "event_pages_listed": 31135,
  "count_mismatch": [],
  "uncounted_city_pages": [
   [
@@ -214,7 +214,7 @@
   [
    "/christmas-events/buena-park-christmas-tree-lighting-ca",
    "2026-12-04",
-   "/christmas-events/anaheim-ca",
+   "/christmas-events/buena-park-ca",
    "Buena Park Christmas Tree Lighting"
   ],
   [
@@ -390,12 +390,6 @@
    "2026-12-06",
    "/christmas-events/christmas-in-namur-with-kids",
    "Das Geheimnis der Weihnachtswichtel (The Secret of the Christmas Elves)"
-  ],
-  [
-   "/christmas-events/dickens-street-faire-elk-grove-ca",
-   "2026-11-28",
-   "/christmas-events/sacramento-ca",
-   "Dickens Street Faire"
   ],
   [
    "/christmas-events/die-himmelskinder-weihnacht-the-sky-childrens-christmas-leuven-be",
@@ -1192,7 +1186,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 75,
-  "United States": 62,
+  "United States": 61,
   "Belgium": 26,
   "Argentina": 8,
   "Portugal": 7,
@@ -1225,16 +1219,6 @@
    "/christmas-events/christmas-craft-workshop-for-children-with-kim-jenkinson-at-shankill-dublin-ie",
    "/christmas-events/dublin-ie",
    "Christmas Craft Workshop for Children with Kim Jenkinson at Shankill Library"
-  ],
-  [
-   "/christmas-events/christmas-decoration-workshop-for-children-with-wicklow-willow-dublin-ie",
-   "/christmas-events/dublin-ie",
-   "Christmas Decoration Workshop for Children with Wicklow Willow at Deansgrange Library"
-  ],
-  [
-   "/christmas-events/dlr-elf-dash-dublin-ie",
-   "/christmas-events/dublin-ie",
-   "dlr Elf Dash 2026"
   ],
   [
    "/christmas-events/oneiroupoli-drama-gr",
