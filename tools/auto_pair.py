@@ -44,6 +44,7 @@ UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like 
 # Our own pipeline proves itself to Cloudflare with this header (GitHub secret RTT_BOT_KEY), so bot protection never challenges it.
 HDR = {'User-Agent': UA, **({'x-rtt-key': os.environ['RTT_BOT_KEY']} if os.environ.get('RTT_BOT_KEY') else {})}
 READ_BYTES = 450_000          # the switcher sits ~150 KB into the page
+EVENT_READ_BYTES = 2_500_000  # event pages (rvx template): the switcher and language sit up to ~1 MB in
 MAX_NEW_PER_RUN = 3000
 PENDING_DAYS = 7              # keep retrying a declared pair whose partner isn't live yet
 EVE_SECTIONS = {
@@ -96,7 +97,10 @@ def fetch(path):
     for attempt in range(3):
         try:
             r = OPENER.open(urllib.request.Request(url, headers={**HDR}), timeout=60)
-            s = r.read(READ_BYTES).decode('utf-8', 'ignore')
+            raw = r.read(READ_BYTES)
+            if path.startswith('/christmas-events/'):
+                raw += r.read(EVENT_READ_BYTES - READ_BYTES)
+            s = raw.decode('utf-8', 'ignore')
             break
         except urllib.error.HTTPError as e:
             info['status'] = e.code
@@ -127,6 +131,15 @@ def fetch(path):
             lg = re.search(r'\slang="([^"]+)"', tag)
             if href and hl and lg and (href.group(1).startswith('/') or href.group(1).startswith(SITE)):
                 sw.append((hl.group(1), path_of(href.group(1).split('?')[0].split('#')[0])))
+    # Event pages (rvx template): the switcher is an <a class="rvx-lang"> in the hero eyebrow.
+    for tag in re.findall(r'<a\s[^>]*class="[^"]*\brvx-lang\b[^"]*"[^>]*>', s):
+        href = re.search(r'href="([^"]+)"', tag)
+        hl = re.search(r'hreflang="([^"]+)"', tag)
+        lg = re.search(r'\slang="([^"]+)"', tag)
+        if href and hl and lg and (href.group(1).startswith('/') or href.group(1).startswith(SITE)):
+            pair = (hl.group(1), path_of(href.group(1).split('?')[0].split('#')[0]))
+            if pair not in sw:
+                sw.append(pair)
     info['switchers'] = sw
     info['ok'] = info['canonical_ok'] and info['indexable']
     return info
@@ -342,13 +355,23 @@ def main():
                 pending[p] = pending.get(p, now)
                 review.append(f'`{p}` links to `{q}` ({code}) but that page is not live yet (status {j.get("status") if j else "?"}); retrying for {PENDING_DAYS} days')
                 continue
-            if not j['locale'] or j['locale'].split('-')[0].lower() != code.split('-')[0].lower():
+            partner_lang = j['locale']
+            if not partner_lang and q.startswith('/christmas-events/') and any(q2 == p for _, q2 in j.get('switchers', [])):
+                partner_lang = code  # English event page: no language of its own, but it links back
+            if not partner_lang or partner_lang.split('-')[0].lower() != code.split('-')[0].lower():
                 review.append(f'`{p}` says `{q}` is in {code}, but that page declares {j["locale"]}')
                 continue
-            if not i['locale']:
-                review.append(f'`{p}` has a language switcher but declares no language of its own; not paired')
-                continue
-            a_codes, b_codes = codes_for(i['locale']), codes_for(j['locale'])
+            own = i['locale']
+            if not own:
+                # Event pages in English declare no language of their own. The partner's switcher names
+                # this page's language; accept it only when both pages link to each other.
+                back = [c2 for c2, q2 in j.get('switchers', []) if q2 == p]
+                if back and p.startswith('/christmas-events/'):
+                    own = back[0]
+                else:
+                    review.append(f'`{p}` has a language switcher but declares no language of its own; not paired')
+                    continue
+            a_codes, b_codes = codes_for(own), codes_for(partner_lang)
             if a_codes[0] == b_codes[0]:
                 review.append(f'`{p}` and `{q}` are both {a_codes[0]}; not paired')
                 continue
