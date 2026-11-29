@@ -1741,6 +1741,19 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-md-dot{flex:none;width:7px;height:7px;margin-top:.55em;border-radius:50%;background:currentColor}.rtt-md-sig.is-live .rtt-md-dot{animation:rttmdp 2s ease-out infinite}@keyframes rttmdp{0%{box-shadow:0 0 0 0 rgba(31,107,69,.4)}75%{box-shadow:0 0 0 6px rgba(31,107,69,0)}100%{box-shadow:0 0 0 0 rgba(31,107,69,0)}}
 .rtt-xt.rtt-xt--now{background:#eaf5ee!important;box-shadow:inset 0 0 0 1.5px #2f8a5b}.rtt-xt--now .rtt-xt__m{color:#1f6b45!important}.rtt-xt--now::after{border-right-color:rgba(47,138,91,.35)!important}
 .rtt-cal[data-md-cal] select{max-width:100%}
+.rtt-ag{margin:8px 0 28px;padding:22px 22px 18px;border-radius:20px;background:#fff;border:1px solid rgba(43,38,34,.1);box-shadow:0 24px 48px -40px rgba(43,38,34,.5);font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;color:#2b2622}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__h{margin:0 0 16px!important;font:600 clamp(21px,3.6vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
+.rtt-ag__cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__d{margin:0 0 2px!important;font:800 16px/1.3 "Nunito",sans-serif!important;color:#2b2622}.rtt-post.rtt-post .rtt-ag .rtt-ag__d span{font-weight:600!important;color:#6b625b}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__n{margin:0 0 10px!important;font:700 13px/1.35 "Nunito",sans-serif!important;color:#1f6b45}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__wd{margin:12px 0 4px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#7a5643}
+.rtt-post .rtt-ag .rtt-ag__list{list-style:none!important;margin:0!important;padding:0!important}.rtt-post .rtt-ag .rtt-ag__list li{margin:0!important;padding:0!important}.rtt-ag__list li::before{display:none!important;content:none!important}
+.rtt-post .rtt-ag .rtt-ag__list a{display:grid;grid-template-columns:4.6em minmax(0,1fr) auto;align-items:baseline;gap:8px;padding:7px 8px;border-radius:9px;color:#2b2622!important;text-decoration:none!important}.rtt-post .rtt-ag .rtt-ag__list a:hover{background:#f3ecdf}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__t{font:800 13px/1.35 "Nunito",sans-serif!important;color:#6b625b;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.rtt-post.rtt-post .rtt-ag .rtt-ag__nm{font:700 14.5px/1.35 "Nunito",sans-serif!important}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__f{padding:2px 7px;border-radius:999px;background:#f6ecd9;color:#b8443a;font:800 10.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
+.rtt-post.rtt-post .rtt-ag li.is-now .rtt-ag__t{color:#1f6b45!important}.rtt-ag__list li.is-now .rtt-md-dot{animation:rttmdp 2s ease-out infinite}.rtt-ag__list li.is-done{opacity:.5}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__runs,.rtt-post.rtt-post .rtt-ag .rtt-ag__more{margin:8px 8px 4px!important;font:600 13.5px/1.5 "Nunito",sans-serif!important;color:#4a423c}.rtt-post.rtt-post .rtt-ag .rtt-ag__runs b{font-weight:800}.rtt-post .rtt-ag .rtt-ag__runs a{color:#b8443a!important}
+@media (max-width:720px){.rtt-ag{padding:18px 14px 12px}.rtt-ag__cols{grid-template-columns:1fr;gap:12px}}
 .rtt-post .rtt-pe-ride a.rtt-mdl{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid #efe5d6;background:#fbf8f2;color:#2b2622!important;text-decoration:none!important;transition:border-color .15s,background .15s}
 .rtt-post .rtt-pe-ride a.rtt-mdl:hover{border-color:#d9c8b1;background:#f8f2e8}
 .rtt-mdl__i{position:relative;flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#2b2622;color:#fff}.rtt-mdl__cam,.rtt-mdl__play{display:grid;place-items:center}.rtt-mdl__cam,.rtt-mdl__dot{display:none}
@@ -1868,7 +1881,31 @@ function paint(c,now){
   else if(nextDay){var dn2=diff(today,nextDay),left=days.filter(function(x){return x>=nextDay;}).length;note.textContent=(dn2===1?"Next is tomorrow":"Next in "+dn2+" days")+(left<n?" · "+left+" of "+n+" left":"");note.className="rtt-md__n is-soon";}
   else{note.textContent="All dates have passed";note.className="rtt-md__n";}}
  var all=md.querySelector(".rtt-md__all");if(all&&todayOn&&!all.hasAttribute("data-md-auto")){all.open=true;all.setAttribute("data-md-auto","");}}
-function run(){var now=new Date();[].forEach.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]"),function(c){try{paint(c,now);}catch(e){}});}
+function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]")).map(function(c){var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}var a=c.querySelector(".rtt-xh h3"),v=c.querySelector(".rtt-xc__v");
+ return {id:c.id,name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent))};}).filter(Boolean);}
+function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]&&(!range||r[3]>range[3]))range=r;});
+ var on=c.d.filter(function(r){return r!==range&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
+ else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c});});
+ timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});return {timed:timed,runs:runs};}
+function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
+function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
+function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
+function agRows(list,max,nm,today){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
+  return '<li class="'+(on?"is-now":done?"is-done":"")+'"><a href="#'+x.c.id+'"><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a></li>";}).join("");
+ return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
+function agRuns(runs,label){if(!runs.length)return "";var l=runs.slice(0,6).map(function(x){return '<a href="#'+x.c.id+'">'+esc(x.c.name)+"</a>";}).join(", ");return '<p class="rtt-ag__runs"><b>'+label+"</b> "+l+(runs.length>6?" and "+(runs.length-6)+" more":"")+"</p>";}
+function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
+function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards(),wd=now.getDay();
+ var sat=wd===0?agAdd(today,6):wd===6?today:agAdd(today,6-wd),sun=agAdd(sat,1),days=wd===6?[sun]:[sat,sun],label=wd===0?"Next weekend":wd===6?"Tomorrow":"This weekend";
+ var T=agDay(cards,today),tIds={},tFree={};T.timed.concat(T.runs).forEach(function(x){tIds[x.c.id]=1;if(x.c.free)tFree[x.c.id]=1;});
+ var W=days.map(function(d){var r=agDay(cards,d);r.d=d;return r;}),wIds={},wFree={};W.forEach(function(w){w.timed.concat(w.runs).forEach(function(x){wIds[x.c.id]=1;if(x.c.free)wFree[x.c.id]=1;});});
+ var both=W.length>1?W[0].runs.filter(function(x){return W[1].runs.some(function(y){return y.c.id===x.c.id;});}):W[0].runs,tn=Object.keys(tIds).length,wn=Object.keys(wIds).length;
+ var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ today and .*$/," today and "+(label==="Tomorrow"?"tomorrow":label.toLowerCase()));
+ var cols=el.querySelectorAll(".rtt-ag__col");if(cols.length<2)return;
+ cols[0].innerHTML='<h3 class="rtt-ag__d">Today <span>'+agLong(today)+"</span></h3>"+(tn?agCount(tn,Object.keys(tFree).length,"today")+agRows(T.timed,8,nm,true)+agRuns(T.runs,T.timed.length?"Also open today:":"Open today:"):'<p class="rtt-ag__n">Nothing on our list today.</p>');
+ cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?agCount(wn,Object.keys(wFree).length,label==="Tomorrow"?"tomorrow":"this weekend")+W.map(function(w){return w.timed.length?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>"+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
+ el.setAttribute("data-day",today);}
+function run(){var now=new Date();[].forEach.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]"),function(c){try{paint(c,now);}catch(e){}});try{agenda(now);}catch(e){}}
 document.addEventListener("click",function(ev){var lk=ev.target.closest&&ev.target.closest("[data-md-live]");if(lk){var cc=lk.closest("section.rtt-pe-ride");try{if(window.gtag)window.gtag("event","christmas_live_click",{mode:lk.getAttribute("data-mode"),event_id:cc?cc.id:""});}catch(e){}return;}
  var t=ev.target.closest&&ev.target.closest(".rtt-md__more,.rtt-md__cal");if(!t)return;var c=t.closest("section.rtt-pe-ride");if(!c)return;
  if(t.classList.contains("rtt-md__more")){var a=c.querySelector(".rtt-md__all");if(a){a.open=true;a.scrollIntoView({block:"nearest",behavior:"smooth"});}return;}
@@ -1886,7 +1923,107 @@ function mdLive(isPast) {
   const mode = isPast ? "recap" : "preview";
   return `<a class="rtt-mdl rtt-mdl--${mode}" href="/christmas-live-around-the-world" data-md-live data-mode="${mode}" data-ke-skip><span class="rtt-mdl__i"><span class="rtt-mdl__cam">${MD_LIVE_ICON}</span><span class="rtt-mdl__play">${MD_PLAY_ICON}</span><span class="rtt-mdl__dot" aria-hidden="true"></span></span><span class="rtt-mdl__x"><span class="rtt-mdl__t">${isPast ? "Watch the recap" : "Watch what to expect"}</span><span class="rtt-mdl__s">On Rally\u2019s Christmas Live globe</span></span><span class="rtt-mdl__go" aria-hidden="true">\u2192</span></a>`;
 }
-function addMultiDates(html) {
+/* ---- Nov 29 2026 (c): "Today and this weekend" on city pages (MD_PAGES). Written into the page every day so search
+   engines see what's on today and this weekend; the page script redraws it in the visitor's own date and time. ---- */
+var MD_MOL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function mdAddDays(s, n) { const d = mdDate(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
+function mdLongNoYear(s) { const d = mdDate(s); return `${MD_WDL[d.getUTCDay()]}, ${MD_MOL[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdShortTime(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}${m[2] === "00" ? "" : ":" + m[2]} ${h < 12 ? "am" : "pm"}`; }
+function mdCards(html) {
+  const pastAt = html.indexOf('id="town-past-events"'), out = [];
+  for (const m of html.matchAll(CARD_RE)) {
+    const end = sectionEnd(html, m.index); if (end < 0) continue;
+    const card = html.slice(m.index, end), id = (m[1].match(/\bid="([^"]*)"/) || [])[1], attr = (m[1].match(/data-cal="([^"]*)"/) || [])[1];
+    if (!id || !attr) continue;
+    const cal = mdCal(attr); if (!cal) continue;
+    const nm = (card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "", name = nm.replace(/<[^>]+>/g, "").trim();
+    const href = (card.match(/class="rtt-evp-h" href="([^"]+)"/) || [])[1] || "";
+    const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || "");
+    const when = ((card.match(/<span class="rtt-xc__v">([^<]*)/) || [])[1] || "");
+    out.push({ id, name, href, free, past: pastAt > 0 && m.index > pastAt, cal, opens: /^\s*(opens|starting|starts)\b/i.test(when) });
+  }
+  return out;
+}
+/* what's on one day: dated events with their times, and runs open that day */
+function mdOnDay(cards, day) {
+  const timed = [], runs = [];
+  for (const c of cards) {
+    if (c.past) continue;
+    const E = (c.cal.d || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || ""));
+    const range = E.filter((r) => r[3] && r[3] > r[0]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
+    const on = E.filter((r) => r !== range && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
+    if (on.length) for (const r of on) timed.push({ c, st: r[1] || "", en: r[2] || "" });
+    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c });
+  }
+  timed.sort((a, b) => ((a.st || "99") > (b.st || "99") ? 1 : -1));
+  return { timed, runs };
+}
+function mdAgendaRow(x) {
+  const t = x.st ? mdShortTime(x.st) : "All day";
+  return `<li><a href="#${x.c.id}"><span class="rtt-ag__t">${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a></li>`;
+}
+function mdAgendaRuns(runs, label) {
+  if (!runs.length) return "";
+  const SHOW = 6, list = runs.slice(0, SHOW).map((x) => `<a href="#${x.c.id}">${x.c.name}</a>`).join(", ");
+  return `<p class="rtt-ag__runs"><b>${label}</b> ${list}${runs.length > SHOW ? ` and ${runs.length - SHOW} more` : ""}</p>`;
+}
+function mdAgendaCount(n, free, when) { return `<p class="rtt-ag__n">${n === 1 ? "1 event" : n + " events"} ${when}${free ? `, ${free} free` : ""}</p>`; }
+function mdAgendaDay(cards, day, rows) {
+  const { timed, runs } = mdOnDay(cards, day);
+  const SHOW = rows || 8, more = timed.length - SHOW;
+  return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more that day</p>` : "") : "") };
+}
+function mdAgenda(html, today) {
+  const cards = mdCards(html); if (!cards.length) return "";
+  const city = (html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || [])[1] || "this city";
+  const wd = mdDate(today).getUTCDay(), sat = wd === 0 ? mdAddDays(today, 6) : wd === 6 ? today : mdAddDays(today, 6 - wd), sun = mdAddDays(sat, 1);
+  const weekendDays = wd === 6 ? [sun] : [sat, sun], label = wd === 0 ? "Next weekend" : wd === 6 ? "Tomorrow" : "This weekend";
+  const T = mdAgendaDay(cards, today, 8), tFree = new Set([...T.timed, ...T.runs].filter((x) => x.c.free).map((x) => x.c.id)).size, tN = new Set([...T.timed, ...T.runs].map((x) => x.c.id)).size;
+  const W = weekendDays.map((d) => ({ d, ...mdAgendaDay(cards, d, 6) }));
+  const wAll = new Map(); W.forEach((w) => [...w.timed, ...w.runs].forEach((x) => wAll.set(x.c.id, x.c)));
+  const wFree = [...wAll.values()].filter((c) => c.free).length;
+  const runIds = (w) => new Set(w.runs.map((x) => x.c.id));
+  const allWeekendRuns = W.length > 1 ? W[0].runs.filter((x) => runIds(W[1]).has(x.c.id)) : W[0].runs;
+  const wDays = weekendDays.map((d) => mdLongNoYear(d)).join(" and ");
+  const wBody = W.map((w) => (w.timed.length ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>${w.html}` : "")).join("");
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} today and ${label === "Tomorrow" ? "tomorrow" : label.toLowerCase()}</h2><div class="rtt-ag__cols">`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">Today <span>${mdLongNoYear(today)}</span></h3>${tN ? mdAgendaCount(tN, tFree, "today") + T.html + mdAgendaRuns(T.runs, T.timed.length ? "Also open today:" : "Open today:") : '<p class="rtt-ag__n">Nothing on our list today.</p>'}</div>`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${label} <span>${wDays}</span></h3>${wAll.size ? mdAgendaCount(wAll.size, wFree, label === "Tomorrow" ? "tomorrow" : "this weekend") + wBody + mdAgendaRuns(allWeekendRuns, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
+    + `</div></section>`;
+}
+/* structured data: one Event per date. A series (every Sunday) becomes one Event for each Sunday with its own times;
+   a long run stays one Event, and each special date inside it (a tree lighting at 5:30 pm) gets its own. */
+function mdLd(html) {
+  const cards = mdCards(html), byUrl = new Map();
+  for (const c of cards) if (c.href) byUrl.set(c.href.replace(/^https?:\/\/[^/]+/, ""), c);
+  const offAny = (html.match(/"startDate":\s*"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?([+-]\d{2}:\d{2})"/) || [])[1] || "";
+  return html.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, a, body, b) => {
+    let j; try { j = JSON.parse(body); } catch (e) { return all; }
+    const g = j && j["@graph"]; if (!Array.isArray(g)) return all;
+    let changed = false; const out = [];
+    for (const n of g) {
+      const isEv = n && (n["@type"] === "Event" || (Array.isArray(n["@type"]) && n["@type"].includes("Event")));
+      const c = isEv && n.url ? byUrl.get(String(n.url).replace(/^https?:\/\/[^/]+/, "")) : null;
+      if (!c) { out.push(n); continue; }
+      const E = (c.cal.d || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || ""));
+      const range = E.filter((r) => r[3] && r[3] > r[0]).sort((x, y) => (y[3] > x[3] ? 1 : -1))[0];
+      const occ = E.filter((r) => r !== range).sort((x, y) => (x[0] + (x[1] || "") > y[0] + (y[1] || "") ? 1 : -1));
+      if (!range && occ.length < 2) { out.push(n); continue; }
+      const off = ((String(n.startDate || "").match(/T\d{2}:\d{2}(?::\d{2})?([+-]\d{2}:\d{2})$/) || [])[1]) || offAny;
+      const at = (d, t) => (t ? `${d}T${t.length === 5 ? t + ":00" : t}${off}` : d);
+      const one = (r, i) => { const e = { ...n }; if (i > 0) e["@id"] = `${n["@id"] || n.url}-${r[0].replace(/-/g, "")}${r[1] ? r[1].replace(":", "") : ""}`; e.startDate = at(r[0], r[1]); e.endDate = r[2] ? at(r[0], r[2]) : r[1] ? at(r[0], r[1]) : r[0]; if (!r[2] && r[1]) delete e.endDate; return e; };
+      if (range) {
+        const e = { ...n }; e.startDate = range[1] ? at(range[0], range[1]) : range[0]; e.endDate = range[2] ? at(range[3], range[2]) : range[3]; out.push(e);
+        occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1]).forEach((r) => out.push(one(r, 1)));
+      } else occ.forEach((r, i) => out.push(one(r, i)));
+      changed = true;
+    }
+    if (!changed) return all;
+    j["@graph"] = out;
+    return a + JSON.stringify(j).replace(/</g, "\\u003c") + b;
+  });
+}
+function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
   for (const m of html.matchAll(CARD_RE)) {
@@ -1908,6 +2045,8 @@ function addMultiDates(html) {
     last = end;
   }
   out += html.slice(last);
+  try { out = mdLd(out); } catch (e) { console.log("md ld", e && e.message); }
+  if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, today), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
@@ -2023,7 +2162,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
