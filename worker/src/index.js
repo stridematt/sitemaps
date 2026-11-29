@@ -1805,7 +1805,7 @@ function paint(c,now){
  rows.forEach(function(el,i){var d=el.getAttribute("data-d"),e=r.occ.filter(function(x){return x.d===d&&x.st===(el.getAttribute("data-st")||"");})[0]||{d:d,st:"",en:""},past=r.done(e),tag=el.querySelector(".rtt-md__tag");
   el.classList.toggle("is-past",past);el.classList.toggle("is-today",d===today&&!past);
   var st=mins(e.st),en=mins(e.en),nm=new Date().getHours()*60+new Date().getMinutes(),isLast=!md.hasAttribute("data-from")&&i===rows.length-1&&!past;
-  tag.className="rtt-md__tag"+(isLast&&d!==today?" is-last":"");tag.textContent=d===today&&!past?(st!==null&&en!==null&&nm>=st?"· On now":"· Today"):isLast?"· Last date":"";});
+  var isNext=!past&&d===nextDay&&d!==today,dn=isNext?diff(today,d):0;tag.className="rtt-md__tag"+((isLast||isNext)&&d!==today?" is-last":"");tag.textContent=d===today&&!past?(st!==null&&en!==null&&nm>=st?"· On now":"· Today"):isLast?"· Last date"+(isNext&&dn<=7?(dn===1?", tomorrow":", in "+dn+" days"):""):isNext&&dn<=7?(dn===1?"· Tomorrow":"· in "+dn+" days"):"";});
  if(note&&!md.hasAttribute("data-from")){var n=days.length;
   if(todayOn){note.textContent=ord(days.indexOf(today)+1)+" of "+n+" is today";note.className="rtt-md__n is-now";}
   else if(nextDay){var dn=diff(today,nextDay);note.textContent=dn===1?"Next one is tomorrow":"Next in "+dn+" days";note.className="rtt-md__n is-soon";}
