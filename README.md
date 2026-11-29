@@ -9,6 +9,7 @@ Static files served at https://sitemaps.rallytakesthetrain.com/ through GitHub P
 - `tools/find_unpaired.py`: pattern check run with the job above; lists likely pairs by URL and clustered pages that no longer exist.
 - Both report to one GitHub issue, "hreflang: pages to review", which closes itself when everything is paired. Rejected suggestions go in `tools/hreflang-ignore.txt`.
 - `worker/`: the Cloudflare Worker on www.rallytakesthetrain.com (see below).
+- `images-worker/`: the `rtt-images` Worker and the pipeline that makes the event page images (see "Event images" below).
 - `CNAME`: the custom domain for GitHub Pages
 - `llms-full.txt` and `llms.txt`: the complete AI guide to https://www.rallytakesthetrain.com/ with every address written in full. The version served at https://www.rallytakesthetrain.com/llms.txt lists the same pages, with the three large directories written as site paths.
 - `robots.txt`: allows crawling and points to the sitemap
@@ -94,3 +95,34 @@ Since 2026-11-25 the site has more than 50,000 URLs, so Squarespace serves `/sit
 - `/sitemap-new-pages.xml`: the pages Squarespace does not list yet (`x-rtt-sitemap: new pages M`)
 
 Every script that reads URLs from the sitemap follows the index through `tools/sitemap/sitemap_read.py` (`SR.expand(text, url, fetch)`; tests: `python3 tools/sitemap/test_sitemap_read.py`), and so do `tools/sqsp/link_cards.js` and the rally-events sitemap audit. A new script that reads `/sitemap.xml` should use it too.
+
+## Event images (`images-worker/`)
+
+Every U.S. English event page (`/christmas-events/<slug>`, 12,881 pages on 2026-11-29) has its own image card, made from the Canva template (design DAHcOyjvVR8: the corgi wreath, Fraunces Bold title, Poppins city and date) in four sizes: 1200x800 for social sharing, and 16:9, 4:3 and 1:1 for Google.
+
+**What the `rtt-images` Worker adds to each event page.** It fetches the page through `rtt-hreflang` (service binding `SITE`), so counts, hreflang tags and the edge cache still run, then adds:
+- the 16:9 image as the cover of the event details card (`section.rvx-list`), with alt text, width and height;
+- `og:image` (1200x800) with width, height, type and alt; `twitter:image` and `twitter:image:alt`; `twitter:card` = `summary_large_image`;
+- Event JSON-LD `image`: the 1:1, 4:3 and 16:9 images as ImageObjects (creator, creditText, copyrightNotice; the 16:9 marked representativeOfPage). WebPage `primaryImageOfPage` and the Article `image` point to the same images;
+- for events marked free in the events database: `isAccessibleForFree: true`, and an offer price of 0 where no price is given;
+- `max-image-preview:large` in the robots meta.
+
+Pages without an image record (city guides, country guides, other languages) pass through unchanged, with header `x-rtt-img: nodata`. Event pages that got their image carry `x-rtt-img: on`. Turn it off by deleting the route `www.rallytakesthetrain.com/christmas-events/*` in Cloudflare, or by setting the variable `IMG_OFF` to `1`.
+
+**Where things live.**
+- Images: R2 bucket `rally-event-images`, keys `events/<file>.jpg` (social) and `events/<file>-16x9.jpg`, `-4x3`, `-1x1`, served at `https://www.rallytakesthetrain.com/img/events/...` with a one-year immutable cache. File names say what the event is, e.g. `tweetsie-christmas-at-tweetsie-railroad-blowing-rock-nc-nov-28-to-dec-23-2026-16x9.jpg`.
+- Each JPEG carries IPTC photo metadata (XMP) that Google Images reads: title, description, alt text, creator, credit line, copyright notice, keywords, city, state, country and event date. The same fields are copied to each R2 object's custom metadata so they show in the Cloudflare dashboard.
+- Image records: D1 database `rally-events`, table `rtt_event_images` (slug, file, alt, caption, title, free, updated_at). It is not part of the `rally-events` Worker's schema and that Worker never touches it.
+- Image sitemap: https://www.rallytakesthetrain.com/event-image-sitemap.xml (an index; 5,000 pages per file). Submit it in Search Console next to the hreflang sitemap.
+
+**Deploying the Worker.** From `images-worker/`: `npx wrangler deploy`. It is not connected to Workers Builds. The routes in `wrangler.toml` are exactly the live ones, and a deploy replaces only this Worker's routes. Its routes are more specific than `rtt-hreflang`'s `christmas-*`, so they take over those paths and pass everything on to `rtt-hreflang`. They are deliberately not in `tools/worker-routes.txt`, which lists `rtt-hreflang`'s own routes for the auto-pair check.
+
+**Making images for new events** (from `images-worker/pipeline/`, Python 3 with `pip install -r requirements.txt`, and Node for the fonts):
+1. `./fetch_fonts.sh`
+2. `npx wrangler d1 execute rally-events --remote --json --file export_rows.sql > rows.json`, then `python3 build_jobs.py` (writes `us_jobs.jsonl`: title, city line, date line, file name, alt text and caption for each page).
+3. `python3 batch.py` renders the four sizes with the metadata into `out/`. It skips files that already exist and writes each file under a temporary name first, so an interrupted run can simply be started again. It flags any line that would not fit.
+4. `RTT_UPLOAD_KEY=... python3 upload.py` uploads to R2 through the Worker (40 files per request, about 40 files a second; resumable through `uploaded_v3.txt`). Then `RTT_UPLOAD_KEY=... python3 push_meta.py` writes the records.
+5. Fill the free flags: `UPDATE rtt_event_images SET free=(SELECT ed.is_free FROM pages pg JOIN editions ed ON ed.event_id=pg.event_id AND ed.season=2026 WHERE pg.slug=rtt_event_images.slug)`.
+
+Titles drop a trailing city name, use one line at the playbook size when it fits and otherwise two balanced lines (three on the square image). Dates read `DEC 5, 2026`, `DEC 12 – 19, 2026`, `NOV 27 – DEC 24, 2026` or `NOV 14, 2026 – JAN 17, 2027`. Other languages need translated date and "Free" text and alt text, and fonts for Japanese, Cyrillic, Greek, Arabic, Thai and Georgian before they can use this.
+
