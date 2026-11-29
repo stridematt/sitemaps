@@ -1842,6 +1842,106 @@ function addMultiDates(html) {
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
   return out;
 }
+/* ---- Nov 29 2026 (owner request): no email gates on the Christmas events filters or map links, and an address
+   tap on a city or state page goes to the event's own page (one more page view) instead of straight to the map.
+   1. The filter gate and the map gate in each page's sign-up script are switched off here, at the source: the
+      "Filter gate (Nov 4, 2026)" lock is never drawn and its click catcher returns at once (exact strings only;
+      a page whose script differs is left as it is).
+   2. GO_JS (one small script, end of body): on English pages, tapping a card's address copies the address and
+      opens that card's event page in the same tab. The event page then shows a short note at the top: the
+      address (copied), "Here are all of the details on the event.", an Open in Maps button and a Share button.
+      Other languages keep the plain map link until the note is translated and reviewed by a native speaker.
+      Cards without an event page link keep the plain map link. Nothing is stored beyond one sessionStorage
+      hand-off (rtt-go-v1) that the event page reads once and deletes. GA4 events: christmas_map_to_event,
+      christmas_go_banner, christmas_go_maps, christmas_go_share. ---- */
+var GATE_LOCK = "if(XF&&!fgOpen())";
+var GATE_HIT = "function fgHit(x){if(fgOpen())return;";
+var GO_CSS = `<style id="rtt-go-css">.rtt-go{box-sizing:border-box;position:relative;max-width:760px;margin:0 auto 22px;padding:18px 20px 18px;border:1px solid #ecdcc0;border-left:4px solid #e0a92e;border-radius:16px;background:#fffdf8;color:#2b2622;text-align:left;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 6px 22px rgba(43,38,34,.08);scroll-margin-top:96px;animation:rtt-go-in .35s ease-out}
+@keyframes rtt-go-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.rtt-go{animation:none}}
+.rtt-go span{display:block}
+.rtt-go__k{display:flex!important;align-items:center;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#3f7a52;padding-right:30px}
+.rtt-go__k.no{color:#7d5f10}
+.rtt-go__a{display:flex!important;align-items:flex-start;gap:7px;margin-top:8px;font-size:16px;font-weight:700;line-height:1.35;word-break:break-word}
+.rtt-go__a svg{flex:0 0 auto;margin-top:2px;color:#b8443a}
+.rtt-go__h{margin-top:12px;font-family:"Fraunces",Georgia,serif;font-size:21px;line-height:1.25;font-weight:600}
+.rtt-go__p{margin-top:4px;font-size:15.5px;line-height:1.45;color:#5a4f46}
+.rtt-go__b{display:flex!important;flex-wrap:wrap;gap:10px;margin-top:14px}
+.rtt-go__b a,.rtt-go__b button{box-sizing:border-box;flex:1 1 180px;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:999px;font:800 15px/1.2 "Nunito",system-ui,sans-serif;text-decoration:none!important;cursor:pointer;margin:0}
+.rtt-go__m{background:#b8443a;border:1.5px solid #b8443a;color:#fff!important}
+.rtt-go__m:hover{background:#a3382f;border-color:#a3382f}
+.rtt-go__s{background:#fff;border:1.5px solid #d9cbb3;color:#2b2622}
+.rtt-go__s:hover{border-color:#b8443a}
+.rtt-go__x{position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:transparent;color:#7a6e64;font:400 24px/1 system-ui,sans-serif;cursor:pointer;padding:0}
+.rtt-go__x:hover{background:#f3ead9}
+.rtt-go a:focus-visible,.rtt-go button:focus-visible{outline:3px solid #2f6f8f;outline-offset:2px}
+@media (max-width:640px){.rtt-go{margin:0 0 18px;padding:16px 15px}.rtt-go__h{font-size:19px}}</style>`;
+var GO_JS_BODY = `(function(){if(window.__rttGo)return;window.__rttGo=1;
+var K="rtt-go-v1",me=document.currentScript,PL=(me&&me.getAttribute("data-l"))||"";
+function lang(){var l=PL||document.documentElement.getAttribute("lang")||"en";return l.toLowerCase();}
+function ga(n,p){try{if(typeof window.gtag==="function")window.gtag("event",n,p||{});}catch(e){}}
+var PIN='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>';
+var OK='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+var T={k:"Address copied",k0:"The address",h:"Here are all of the details on the event.",p:"Share it with a friend and have a magical time!",m:"Open in Maps",s:"Share with a friend",sd:"Link copied!",x:"Close",nt:" (opens in a new tab)"};
+function txt(a){var c=a.cloneNode(true);[].forEach.call(c.querySelectorAll(".rtt-map__sr,.sr,.rtt-sr"),function(x){x.remove();});return (c.textContent||"").replace(/\\s+/g," ").trim();}
+function copy(t){return new Promise(function(res){var d=false;function f(v){if(!d){d=true;res(v);}}
+ if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){f(true);},function(){f(old(t));});setTimeout(function(){f(false);},700);}else f(old(t));});}
+function old(t){try{var a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;font-size:16px;pointer-events:none";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);var ok=document.execCommand("copy");a.remove();return !!ok;}catch(e){return false;}}
+/* city and state pages: address tap -> event page */
+window.addEventListener("click",function(e){
+ var a=e.target&&e.target.closest&&e.target.closest("a[data-map]");if(!a)return;
+ if(lang().slice(0,2)!=="en")return;
+ if(e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ var card=a.closest("section.rtt-pe-ride"),ev=card&&card.querySelector("a[data-rtt-evp][href]");if(!ev)return;
+ var u;try{u=new URL(ev.getAttribute("href"),location.href);}catch(x){return;}
+ if(u.origin!==location.origin||u.pathname.replace(/\\/$/,"")===location.pathname.replace(/\\/$/,""))return;
+ e.preventDefault();e.stopImmediatePropagation();
+ var ad=txt(a),go=false;function nav(ok){if(go)return;go=true;
+  try{sessionStorage.setItem(K,JSON.stringify({p:u.pathname.replace(/\\/$/,""),a:ad,m:a.href,c:!!ok,t:Date.now()}));}catch(x){}
+  ga("christmas_map_to_event",{event_id:ev.getAttribute("data-rtt-evp")||"",copied:ok?1:0,from_page:location.pathname});
+  location.assign(u.pathname+u.search);}
+ copy(ad).then(nav);setTimeout(function(){nav(false);},1500);
+},true);
+/* event page: the note at the top */
+function arrive(){var s=null;try{s=JSON.parse(sessionStorage.getItem(K)||"null");}catch(x){}if(!s||!s.p)return;
+ if(s.p!==location.pathname.replace(/\\/$/,"")||!(Date.now()-s.t<6e5))return;
+ var R=document.querySelector("section.rvx-list");if(!R||document.querySelector(".rtt-go"))return;
+ try{sessionStorage.removeItem(K);}catch(x){}
+ var m=String(s.m||"");if(!/^https:\\/\\/(www\\.)?google\\.[a-z.]+\\/maps\\//.test(m))m="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.a||"");
+ var b=document.createElement("div");b.className="rtt-go";b.setAttribute("role","region");b.setAttribute("aria-label",T.h);b.setAttribute("tabindex","-1");
+ b.innerHTML='<button type="button" class="rtt-go__x"></button><span class="rtt-go__k"></span><span class="rtt-go__a"></span><span class="rtt-go__h"></span><span class="rtt-go__p"></span><span class="rtt-go__b"><a class="rtt-go__m" target="_blank" rel="noopener" data-ke-skip></a><button type="button" class="rtt-go__s"></button></span>';
+ var q=function(x){return b.querySelector(x);};
+ var k=q(".rtt-go__k");if(s.c){k.innerHTML=OK;k.appendChild(document.createTextNode(T.k));}else{k.classList.add("no");k.textContent=T.k0;}
+ var ae=q(".rtt-go__a");ae.innerHTML=PIN;var as=document.createElement("span");as.textContent=s.a||"";ae.appendChild(as);if(!s.a)ae.style.display="none";
+ q(".rtt-go__h").textContent=T.h;q(".rtt-go__p").textContent=T.p;
+ var mp=q(".rtt-go__m");mp.href=m;mp.innerHTML=PIN;mp.appendChild(document.createTextNode(T.m));mp.setAttribute("aria-label",T.m+T.nt);
+ var sh=q(".rtt-go__s");sh.textContent=T.s;var x=q(".rtt-go__x");x.textContent="\\u00d7";x.setAttribute("aria-label",T.x);
+ var id=location.pathname.split("/").pop();
+ mp.addEventListener("click",function(){ga("christmas_go_maps",{event_id:id});});
+ x.addEventListener("click",function(){b.remove();});
+ sh.addEventListener("click",function(){var c=document.querySelector('link[rel="canonical"]'),url=(c&&c.href)||location.href.split("#")[0],n=document.getElementById("rvx-name"),nm=(n&&n.textContent.trim())||document.title;
+  ga("christmas_go_share",{event_id:id,method:navigator.share?"native":"copy"});
+  if(navigator.share){navigator.share({title:nm,text:nm,url:url}).catch(function(){});return;}
+  copy(url).then(function(ok){if(ok){sh.textContent=T.sd;setTimeout(function(){sh.textContent=T.s;},2500);}});});
+ R.parentNode.insertBefore(b,R);ga("christmas_go_banner",{event_id:id,copied:s.c?1:0});
+ try{var top=b.getBoundingClientRect().top+window.pageYOffset-96;window.scrollTo(0,Math.max(0,top));b.focus({preventScroll:true});}catch(x){}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrive);else arrive();
+})();`;
+function goLayer(html, lang) {
+  if (!html || html.includes('id="rtt-go-js"')) return null;
+  let out = html;
+  if (out.includes(GATE_LOCK)) out = out.split(GATE_LOCK).join("if(false)");
+  if (out.includes(GATE_HIT)) out = out.split(GATE_HIT).join("function fgHit(x){return;");
+  const hasCards = out.includes("data-map") || out.includes('class="rvx-list"');
+  if (hasCards) {
+    const l = String(lang || "").replace(/[^A-Za-z-]/g, "");
+    const tag = `${GO_CSS}<script id="rtt-go-js" data-cfasync="false" data-l="${l}">${GO_JS_BODY}</script>`;
+    const b = out.lastIndexOf("</body>");
+    out = b > 0 ? out.slice(0, b) + tag + out.slice(b) : out + tag;
+  }
+  return out === html ? null : out;
+}
+__name(goLayer, "goLayer");
 function runHealer(kind, html, live, path, today, cardDb) {
   if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
   const mod = live.mod && live.mod[path];
@@ -2201,7 +2301,23 @@ var index_default = {
         const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
         return new Response(JSON.stringify(r.results || []), { headers: ch });
       }
-return await slimLive(request, await handle(request, ctx, env));
+return await goLive(request, await slimLive(request, await handle(request, ctx, env)), ctx);
+      // Christmas events pages (city, state, country and event pages): no email gates, and address taps lead to
+      // the event page (goLayer). Never breaks a page: on any error the page goes out unchanged.
+      async function goLive(req, res, c) {
+        try {
+          if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          const p = normPath(new URL(req.url).pathname);
+          if (!p.startsWith("/christmas-events/")) return res;
+          const html = await res.text();
+          let out = null;
+          try { const ix = await getIndex(c); const en = ix && ix.byPath.get(p); out = goLayer(html, en ? en.lang : ""); } catch (e) { out = null; }
+          const r = new Response(out || html, res);
+          r.headers.delete("content-length");
+          r.headers.set("x-rtt-go", out ? "on" : "off");
+          return r;
+        } catch (e) { return res; }
+      }
       // Christmas Live page only: Squarespace pads two header attributes with ~450 KB of indentation each.
       // Strip that indentation (the layout data is unchanged) so the HTML stays well under Bing's size warning.
       async function slimLive(req, res) {
@@ -2242,4 +2358,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer };
