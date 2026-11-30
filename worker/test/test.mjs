@@ -64,6 +64,8 @@ async function outbound(req) {
   if (u.pathname === '/with-old-tags') {
     return new Response('<html lang="en-US"><head><link rel="alternate" hreflang="fr" href="https://x/old"><title>t</title></head><body><a hreflang="de" href="/x">x</a></body></html>', { headers: { 'content-type': 'text/html' } });
   }
+  if (u.pathname === '/api/commerce/cart' || u.pathname === '/s/guide.pdf') return new Response('<html><head><meta name="robots" content="index"></head><body>raw</body></html>', { headers: { 'content-type': 'text/html' } });
+  if (u.pathname === '/gift-guides/test-guide') return new Response('<html><head><meta name="robots" content="index"></head><body><script>var x="rtt-aan-fx--rail";</script>guide</body></html>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
   if (u.pathname === '/form' && req.method === 'POST') return new Response('posted ' + (await req.text()), { headers: { 'content-type': 'text/html' } });
   const key = u.pathname.length > 1 ? u.pathname.replace(/\/$/, '') : u.pathname;
   if (pages[key]) return new Response(readFileSync(pages[key].startsWith('/') ? pages[key] : FIX + '/' + pages[key]), { headers: { 'content-type': 'text/html; charset=utf-8' } });
@@ -222,6 +224,16 @@ await t('images, POSTs and 404s pass through', async () => {
   const nf = await get('/nope');
   assert.equal(nf.status, 404);
   assert.equal(nf.headers.get('x-rtt-hreflang'), null);
+});
+
+await t('site-wide route: Squarespace API and files go straight to the origin; other pages get the page layer', async () => {
+  for (const p of ['/api/commerce/cart', '/s/guide.pdf']) {
+    const r = await get(p);
+    assert.equal(await r.text(), '<html><head><meta name="robots" content="index"></head><body>raw</body></html>', p);
+  }
+  const g = await get('/gift-guides/test-guide');
+  assert.equal(g.status, 200);
+  assert.ok((await g.text()).includes('guide'));
 });
 
 await t('cache rules: who is cached and who bypasses', async () => {

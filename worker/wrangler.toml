@@ -33,6 +33,10 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/list-your-christmas-event*", zone_name = "rallytakesthetrain.com" },
   # The Ad-Free pass page (with a * so ?from=signup matches too: a route without one skips any address with a query): no "we emailed you" line, and a "Back to <city>" button for people who came from a city guide.
   { pattern = "www.rallytakesthetrain.com/ad-free*", zone_name = "rallytakesthetrain.com" },
+  # Every other page of the site (Nov 30 2026): the side-rail ad cards and the large-preview robots tag on every page. Less
+  # specific than every route above and than the other Workers' routes (rtt-images, rally-indexnow, rally-tg, ...), so they
+  # all keep their paths; the Worker hands Squarespace's API, files, editor, cart and checkout straight to the origin.
+  { pattern = "www.rallytakesthetrain.com/*", zone_name = "rallytakesthetrain.com" },
 ]
 
 # The events directory: the site's headline event count comes from it (read only, see getDbCounts in src/index.js).
