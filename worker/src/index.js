@@ -4860,6 +4860,13 @@ function mdShareCounts(html) {
   t = cm.restore(t);
   return t === html ? null : t;
 }
+/* Nov 30 2026: 129 city pages still open with a leftover header from an older template, above the city guide:
+   "CHRISTMAS EVENTS AND HISTORY", a second H1 "Christmas with kids in <city>" and a one-paragraph intro. It is not
+   part of the city format, so it goes (the kicker, the heading and its paragraph); the rest of the page stays. */
+function mdDropSoonHead(html) {
+  return html.replace(/(<div class="rtt-soon">)\s*<p class="k">[^<]*<\/p>\s*<h[12][^>]*>Christmas with kids in <em>[^<]*<\/em><\/h[12]>\s*<p>(?:(?!<\/?p\b)[\s\S]){0,2000}<\/p>\s*/g, "$1")
+    .replace(/<h[12][^>]*>Christmas with kids in <em>[^<]*<\/em><\/h[12]>\s*/g, "");
+}
 var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function mdCtaShort(name) {
   // the event's own short name ("Macy's Santaland", "The Rink"); never a clipped one, and never a bare "Christmas"
@@ -5010,9 +5017,9 @@ function mdTidyCards(html) {
   out = out.replace(/(<section class="rtt-pe-ride\b[^"]*" id="(ev-[a-z0-9-]+)" data-rtt-id2="(ev-[a-z0-9-]+)"[^>]*>)([\s\S]*?<\/h3>)/g, (m, open, nid, old, rest) =>
     open.replace(`aria-labelledby="${old}-h"`, `aria-labelledby="${nid}-h"`).replace(` data-rtt-id2="${old}"`, "") + rest.replace(`id="${old}-h"`, `id="${nid}-h"`));
   // 4. Pages on the newer guide template (wave 4) carry a second H1, "Christmas with kids in <city>", over their story
-  //    of Christmas section, and their FAQ heading has no id: the second H1 becomes an H2 (one H1 per page) and the
+  //    of Christmas section, and their FAQ heading has no id: the leftover header goes (mdDropSoonHead) and the
   //    FAQ gets the id and wrapper the city format adds its questions to.
-  out = out.replace(/<h1>(Christmas with kids in <em>[^<]*<\/em>)<\/h1>/g, '<h2 class="rtt-soon__h">$1</h2>');
+  out = mdDropSoonHead(out);
   if (!out.includes('id="faq"')) out = out.replace(/<section class="h"><h2>(Questions about Christmas in [^<]*)<\/h2>([\s\S]*?)<\/section>/, (m, q, body) => `<section class="h"><h2 id="faq">${q}</h2><div class="rtt-post__faq">${body}</div></section>`);
   // 3. "Jump to the free events" needs a target: when the page has no free-events heading, it lands on the first
   //    free card
@@ -5228,7 +5235,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -5664,4 +5671,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdShareCounts, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdShareCounts, mdDropSoonHead, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

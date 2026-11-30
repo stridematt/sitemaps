@@ -557,3 +557,12 @@ console.log(`${n} today-page tests passed`);
   if (M.mdShareCounts(o) !== null) throw new Error("page counts: not idempotent");
   console.log("ok page counts");
 }
+
+// the leftover header of the older template (kicker, "Christmas with kids in <city>", intro paragraph) is dropped
+{
+  const h = '<div class="rtt-soon"> <p class="k">Christmas events and history</p> <h1>Christmas with kids in <em>Coral Gables</em></h1> <p>Coral Gables celebrates Christmas.</p> <div class="rtt-post" id="rtt-intro"><p>Guide</p></div></div>';
+  const o = M.mdDropSoonHead(h);
+  if (o !== '<div class="rtt-soon"><div class="rtt-post" id="rtt-intro"><p>Guide</p></div></div>') throw new Error("soon head: " + o);
+  if (M.mdDropSoonHead(o) !== o) throw new Error("soon head twice");
+  console.log("ok soon head");
+}
