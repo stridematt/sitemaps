@@ -2267,7 +2267,7 @@ function mdWear(d, us, ev, short) {
   const F = (c) => c * 9 / 5 + 32, cold = F(d.feels !== null ? Math.min(d.feels, d.hi) : d.lo + (d.hi - d.lo) * 0.4), U = mdWxUnits(us), tips = [];
   const snow = d.sym && /snow|sleet/.test(d.sym.icon), wet = !snow && d.mm >= 0.5, night = wet && d.dayMm < d.mm * 0.3;
   const band = cold <= 20 ? 0 : cold <= 32 ? 1 : cold <= 42 ? 2 : cold <= 52 ? 3 : cold <= 65 ? 4 : 5;
-  const you = ["Your warmest coat, a hat, gloves and boots. Don't skip the scarf today.", "Your winter coat, hat and gloves, with a sweater underneath.", "A warm coat and a hat, and stick gloves in your bag for later.", "A jacket over a cozy sweater is plenty.", "A light jacket or a sweater.", "Light layers. Leave the heavy coat at home."][band];
+  const you = ["Your warmest [[coat|coat]], a [[hat|hat]], [[gloves|gloves]] and boots. Don't skip the scarf today.", "Your winter [[coat|coat]], [[hat|hat]] and [[gloves|gloves]], with a [[fleece|fleece]] underneath.", "A warm [[coat|coat]] and a [[hat|hat]], and stick [[gloves|gloves]] in your bag for later.", "A [[fleece|fleece]] or a cozy [[sweat|matching Christmas sweatshirt]] under a light jacket is plenty. Matching ones make the best photos.", "A light jacket or a [[fleece|fleece]].", "Light layers, like a [[sweat|matching Christmas sweatshirt]]. Leave the heavy coat at home."][band];
   const kids = short
     ? ["Snowsuit or their warmest puffer, hat over the ears, mittens and boots.", "Puffer coat, hat and mittens, with a warm layer underneath.", "A warm jacket over a fleece, plus a hat and gloves.", "A fleece or light puffer, with a hat in the bag.", "A hoodie or light jacket.", "A T-shirt and a light layer for later."][band]
     : ["Snowsuit or their warmest puffer, a hat that covers the ears, mittens (clip them on!), thick socks and boots. Bring a blanket for the stroller.", "Puffer coat, hat and mittens with a warm layer underneath. Little hands and noses get cold first, so pack a spare pair of mittens.", "A warm jacket over a fleece, plus a hat and gloves. Layers are your friend, since you'll peel them off the minute you walk inside.", "A fleece or light puffer, with a hat tucked in the bag just in case.", "A hoodie or light jacket they can tie around their waist.", "A T-shirt and a light layer for later."][band];
@@ -2284,8 +2284,23 @@ function mdWear(d, us, ev, short) {
   return { you, kids, tips };
 }
 var MD_OUTFITS = "/cutest-christmas-outfits-for-kids";
-function mdWearHtml(w, outfits) { return `<p class="rtt-wx__wear"><b>What to wear</b><span class="rtt-wx__who"><i>You</i>${mdEsc(w.you)}</span><span class="rtt-wx__who"><i>Kids</i>${mdEsc(w.kids)}${outfits ? ` <a class="rtt-wx__outfits" href="${MD_OUTFITS}" data-ag>See the cutest Christmas outfits for kids we recommend<span aria-hidden="true"> \u2192</span></a>` : ""}</span>${w.tips.length ? `<span class="rtt-wx__tip">${mdEsc(w.tips.join(" "))}</span>` : ""}</p>`; }
-function mdWearText(w) { return `For you: ${w.you} For the kids: ${w.kids}${w.tips.length ? " " + w.tips.join(" ") : ""}`; }
+/* the shopping guides the advice points to; a tab opens with #mens, #womens (and for hats #cute, #funny, #couples) */
+var MD_SHOP = {
+  coat: { href: "/warm-christmas-coats-for-men-and-women", name: "Coats", tabs: [["mens", "Men's"], ["womens", "Women's"]] },
+  gloves: { href: "/warm-christmas-gloves-for-men-and-women", name: "Gloves", tabs: [["mens", "Men's"], ["womens", "Women's"]] },
+  hat: { href: "/christmas-hats-for-men-women-and-couples", name: "Hats", tabs: [["mens", "Men's"], ["womens", "Women's"], ["couples", "Couples"]] },
+  fleece: { href: "/christmas-fleece-jackets-for-men-and-women", name: "Fleeces", tabs: [["mens", "Men's"], ["womens", "Women's"]] },
+  sweat: { href: "/matching-christmas-sweatshirts-for-couples", name: "Matching sweatshirts", tabs: [] }
+};
+function mdShopKeys(t) { return [...new Set([...String(t).matchAll(/\[\[(\w+)\|/g)].map((m) => m[1]).filter((k) => MD_SHOP[k]))]; }
+function mdShopHtml(t) { return mdEsc(t).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, w) => (MD_SHOP[k] ? `<a class="rtt-wx__shop" href="${MD_SHOP[k].href}" data-ag>${w}</a>` : w)); }
+function mdShopText(t, md) { return String(t).replace(/\[\[(\w+)\|([^\]]+)\]\]/g, (m, k, w) => (md && MD_SHOP[k] ? `[${w}](${SITE_ORIGIN}${MD_SHOP[k].href})` : w)); }
+function mdShopRow(keys) {
+  if (!keys.length) return "";
+  return `<span class="rtt-wx__look"><b>Shop the look</b>${keys.map((k) => { const x = MD_SHOP[k]; return `<span class="rtt-wx__lk"><a href="${x.href}" data-ag>${x.name}</a>${x.tabs.map((t) => `<a class="rtt-wx__tab" href="${x.href}#${t[0]}" data-ag>${t[1]}</a>`).join("")}</span>`; }).join("")}</span>`;
+}
+function mdWearHtml(w, outfits) { return `<p class="rtt-wx__wear"><b>What to wear</b><span class="rtt-wx__who"><i>You</i>${mdShopHtml(w.you)}</span>${outfits ? mdShopRow(mdShopKeys(w.you)) : ""}<span class="rtt-wx__who"><i>Kids</i>${mdEsc(w.kids)}${outfits ? ` <a class="rtt-wx__outfits" href="${MD_OUTFITS}" data-ag>See the cutest Christmas outfits for kids we recommend<span aria-hidden="true"> \u2192</span></a>` : ""}</span>${w.tips.length ? `<span class="rtt-wx__tip">${mdEsc(w.tips.join(" "))}</span>` : ""}</p>`; }
+function mdWearText(w) { return `For you: ${mdShopText(w.you, true)} For the kids: ${w.kids}${w.tips.length ? " " + w.tips.join(" ") : ""}`; }
 var MD_WX_ICON = {
   sun: '<circle cx="24" cy="24" r="9" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g>',
   partly: '<circle cx="18" cy="18" r="8" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="2.6" stroke-linecap="round"><path d="M18 3v4M3 18h4M7.4 7.4l2.8 2.8M28.6 7.4l-2.8 2.8"/></g><path d="M15 40h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z" fill="#e9e4dc" stroke="#b9b1a6" stroke-width="1.5"/>',
@@ -2337,6 +2352,14 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
 .rtt-wx__who{display:block;margin:4px 0 0}.rtt-wx__who i{display:inline-block;min-width:38px;margin-right:6px;padding:1px 7px;border-radius:999px;background:#dfeaf7;color:#2d5a91;font:800 11px/1.5 "Nunito",sans-serif;font-style:normal;text-align:center;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.rtt-post.rtt-post .rtt-wk a.rtt-wx__shop{color:#2d5a91!important;font-weight:700;text-decoration:underline!important;text-decoration-color:rgba(45,90,145,.4)!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px}
+.rtt-post.rtt-post .rtt-wk a.rtt-wx__shop:hover{color:#b8443a!important;text-decoration-color:#b8443a!important}
+.rtt-wx__look{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 2px}
+.rtt-wx__look>b{margin:0!important;font-size:10.5px!important}
+.rtt-wx__lk{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:0;border:1px solid #c9d8ea;border-radius:14px;background:#fff;overflow:hidden;font:800 12px/1 "Nunito",sans-serif}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__lk a{padding:6px 8px;color:#1d2a3a!important;text-decoration:none!important;white-space:nowrap}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__lk a.rtt-wx__tab{border-left:1px solid #e1e9f2;color:#2d5a91!important;font-weight:700}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__lk a:hover{background:#eef4fb}
 .rtt-post.rtt-post .rtt-wk a.rtt-wx__outfits{display:inline;color:#b8443a!important;font-weight:800;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px}
 .rtt-post.rtt-post .rtt-wk a.rtt-wx__outfits:hover{color:#8e1f28!important}
 .rtt-wx__tip{display:block;margin:8px 0 0;padding-top:8px;border-top:1px dashed #c9d8ea}
@@ -2357,7 +2380,7 @@ function mdWkSchema(o) {
       audience: { "@type": "PeopleAudience", audienceType: "Parents and families with young children" },
       ...(img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
-      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
+      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS, ...Object.values(MD_SHOP).map((x) => SITE_ORIGIN + x.href)], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
       keywords: [`Christmas events ${cityT} today`, `things to do with kids in ${cityT} this weekend`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum", ".rtt-wk__a"] } },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
@@ -3140,4 +3163,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys };
