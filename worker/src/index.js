@@ -1719,6 +1719,20 @@ function mdSection(cal) {
   return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>See all ${days.length} dates and times</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
 }
 var MD_CSS = `<style id="rtt-md-css">
+#rtt-big details.rtt-lx{margin:14px 0 0;border:1px solid rgba(43,38,34,.12);border-radius:16px;background:#fff;overflow:hidden}
+#rtt-big details.rtt-lx>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
+#rtt-big details.rtt-lx>summary::-webkit-details-marker{display:none}
+#rtt-big details.rtt-lx>summary:hover{background:#fbf8f2}
+#rtt-big details.rtt-lx>summary:focus-visible{outline:3px solid #2b2622;outline-offset:-3px}
+#rtt-big details.rtt-lx>summary h3{flex:1 1 auto;min-width:0;margin:0!important}
+.rtt-lx__n{flex:none;padding:4px 10px;border-radius:999px;background:#f6ecd9;color:#7a5643;font:800 12.5px/1.2 "Nunito",sans-serif;white-space:nowrap}
+.rtt-lx__go{flex:none;display:inline-flex;align-items:center;gap:6px;color:#b8443a;font:800 14px/1 "Nunito",sans-serif}
+.rtt-lx__go::after{content:"";width:8px;height:8px;margin-top:-4px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s ease}
+#rtt-big details.rtt-lx[open]>summary .rtt-lx__go::after{margin-top:4px;transform:rotate(-135deg)}
+.rtt-lx__hide,#rtt-big details.rtt-lx[open] .rtt-lx__show{display:none}#rtt-big details.rtt-lx[open] .rtt-lx__hide{display:inline}
+#rtt-big details.rtt-lx>.rb-n{margin:0!important;padding:4px 16px 16px;animation:rtt-go-in .22s ease-out}
+@media (max-width:560px){#rtt-big details.rtt-lx>summary{flex-wrap:wrap;gap:6px 10px;padding:12px 14px}#rtt-big details.rtt-lx>summary h3{flex-basis:100%}}
+
 .rtt-md{margin:0 0 14px;padding:14px 14px 12px;border:1px solid #efe5d6;border-radius:14px;background:#fff;font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;color:#2b2622}
 .rtt-md__hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 12px}
 .rtt-post .rtt-md .rtt-md__t{font:800 15px/1.3 "Nunito",sans-serif!important}.rtt-post .rtt-md .rtt-md__t span{font-weight:600!important;color:#6b625b}.rtt-post .rtt-md .rtt-md__t2{display:block;margin:18px 0 4px}
@@ -2607,6 +2621,17 @@ function mdLd(html, ids, mod) {
     return a + JSON.stringify(j).replace(/</g, "\\u003c") + b;
   });
 }
+/* ---- Nov 30 2026 (owner request): the link groups under a heading on a city page ("Where to see Santa in New
+   York City", "Free Christmas events in New York City": a heading and a wall of pill links) open on demand. The
+   heading becomes the button, with how many there are; the links stay in the page (search engines read content
+   inside <details>) and open with a tap. ---- */
+function mdCollapseLinks(html) {
+  return html.replace(/<h3>([^<]{3,120})<\/h3>(<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (all, title, a, links, b) => {
+    const n = (links.match(/<a\b/g) || []).length; if (n < 4) return all;
+    const what = /^where\b/i.test(title) ? "places" : "events";
+    return `<details class="rtt-lx"><summary><h3>${title}</h3><span class="rtt-lx__n">${n} ${what}</span><span class="rtt-lx__go"><span class="rtt-lx__show">Show</span><span class="rtt-lx__hide">Hide</span></span></summary>${a}${links}${b}</details>`;
+  });
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2635,6 +2660,7 @@ function addMultiDates(html, today) {
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
+  try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
@@ -3163,4 +3189,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks };
