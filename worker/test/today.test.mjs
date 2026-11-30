@@ -188,7 +188,7 @@ test("city page confirmed box", () => {
   const out = M.addMultiDates(withVf, "2026-12-02");
   assert.ok(!/class="rtt-vf"/.test(out), "old box gone (and with it the script that rewrites it)");
   assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all Testville Christmas events<\/h2>/);
-  assert.match(out, /<details class="rtt-conf__x"><summary><span>See all of the things we check<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
+  assert.match(out, /<details class="rtt-conf__x"><summary><span>See the details parents ask about most<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
   assert.ok(!/<details class="rtt-conf__x" open/.test(out), "the checklist starts folded");
   assert.ok(out.includes('href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
 });

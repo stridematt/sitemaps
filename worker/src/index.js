@@ -2660,8 +2660,8 @@ var MD_CF_CHECKS = ["Dates, times and the exact address", "Ticket prices for adu
 var MD_CHECK_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 function mdConfirmBox(city) {
   return `<aside class="rtt-conf" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">Researched and confirmed</p><h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all ${city} Christmas events</h2></div></div>`
-    + `<p class="rtt-conf__p">We researched every event and confirmed the details on the organizer’s own website, so you don’t have to. You can plan your Christmas with confidence.</p>`
-    + `<details class="rtt-conf__x"><summary><span>See all of the things we check</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
+    + `<p class="rtt-conf__p">We researched every event and confirmed the details parents ask about most on the organizer’s own website, so you don’t have to. You can plan your Christmas with confidence.</p>`
+    + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
 }
 /* where the "Coming up" card goes: right under the Top picks box (nav#rtt-big), owner request Nov 30 2026; if a page
