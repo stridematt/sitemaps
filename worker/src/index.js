@@ -3170,13 +3170,16 @@ var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
  if(info&&(info.to!==me||Date.now()-info.t>6*3600e3))info=null;
  var ref='';try{var r=new URL(d.referrer);if(r.origin===location.origin)ref=r.pathname.replace(/\/$/,'')}catch(e){}
  if(!info&&/^\/christmas-events\/[a-z0-9-]+(\/this-weekend)?$/.test(ref)&&ref!==me){info={from:ref,kind:/\/this-weekend$/.test(ref)?'today':'city',name:art.getAttribute('data-city')||''}}
- if(!info||!/^\/christmas-events\//.test(info.from))return;
+ /* landed here some other way (search, a shared link): the button opens the whole city guide instead */
+ if(!info||!/^\/christmas-events\//.test(info.from)){var cl=art.querySelectorAll('.rvx-crumb a'),ca=cl.length?cl[cl.length-1]:null,cp=ca&&ca.getAttribute('href');
+  if(!cp||!/^\/christmas-events\/[a-z0-9-]+$/.test(cp)||cp===me)return;info={from:cp,kind:'all',name:art.getAttribute('data-city')||ca.textContent}}
  var name=String(info.name||art.getAttribute('data-city')||'the guide').replace(/[<>&"]/g,''),today=info.kind==='today';
  var st=d.createElement('style');st.textContent='.rtt-evback{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 16px 9px 12px;border-radius:999px;background:#fffdf8;color:#2b2622!important;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 8px 20px -12px rgba(0,0,0,.55);position:relative;z-index:2;transition:transform .2s,background .2s}.rtt-evback:hover{transform:translateX(-2px);background:#fff}.rtt-evback:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-evback b{color:#b8443a;font-size:17px;line-height:1}';d.head.appendChild(st);
  var a=d.createElement('a');a.className='rtt-evback';a.href=info.from;a.innerHTML='<b aria-hidden="true">←</b><span></span>';
- a.querySelector('span').textContent=today?'Back to what’s on in '+name:'Back to '+name+' Christmas events';
+ a.querySelector('span').textContent=info.kind==='all'?'See all events in '+name:today?'Back to what\u2019s on in '+name:'Back to '+name+' Christmas events';
+ if(info.kind==='all')a.querySelector('b').textContent='\u2192',a.appendChild(a.querySelector('b'));
  /* straight back when the reader came from that page: the browser puts them right where they were */
- a.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event','event_back_click',{back_to:info.from,kind:info.kind,transport_type:'beacon'})}catch(x){}
+ a.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event',info.kind==='all'?'event_see_all_click':'event_back_click',{back_to:info.from,kind:info.kind,transport_type:'beacon'})}catch(x){}
   if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
  var hero=art.querySelector('.rvx-hero')||art;hero.insertBefore(a,hero.firstChild&&hero.querySelector('nav')?hero.querySelector('nav'):hero.firstChild);
 }catch(e){}})(document);</script>`;
