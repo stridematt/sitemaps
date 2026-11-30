@@ -2356,8 +2356,8 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk a.rtt-wx__shop:hover{color:#b8443a!important;text-decoration-color:#b8443a!important}
 .rtt-wx__look{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:8px 0 2px}
 .rtt-wx__look>b{margin:0!important;font-size:10.5px!important}
-.rtt-wx__lk{display:inline-flex;align-items:center;gap:0;border:1px solid #c9d8ea;border-radius:999px;background:#fff;overflow:hidden;font:800 12px/1 "Nunito",sans-serif}
-.rtt-post.rtt-post .rtt-wk .rtt-wx__lk a{padding:6px 9px;color:#1d2a3a!important;text-decoration:none!important;white-space:nowrap}
+.rtt-wx__lk{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:0;border:1px solid #c9d8ea;border-radius:14px;background:#fff;overflow:hidden;font:800 12px/1 "Nunito",sans-serif}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__lk a{padding:6px 8px;color:#1d2a3a!important;text-decoration:none!important;white-space:nowrap}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__lk a.rtt-wx__tab{border-left:1px solid #e1e9f2;color:#2d5a91!important;font-weight:700}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__lk a:hover{background:#eef4fb}
 .rtt-post.rtt-post .rtt-wk a.rtt-wx__outfits{display:inline;color:#b8443a!important;font-weight:800;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px}
