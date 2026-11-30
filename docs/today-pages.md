@@ -93,6 +93,17 @@ These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-pag
      (about 9 days) say so. 6-hour steps are marked "early forecast".
    - **Plain-text copy:** it carries the same forecast and advice.
 
+9. **Voice.** The summary sentence and the advice are written the way a friend (or a mom) would say them, not like
+   a database.
+   - **Summary examples:**
+     - "You've got 15 Christmas events for kids to pick from in New York City today, and 7 of them are free. Next up
+       is Rockefeller Center Christmas Tree Lighting at 7 pm. Planning ahead? This weekend has 31 more, 10 of them
+       free."
+     - "Today's events are wrapped up, so here's tomorrow: …"
+   - **What to wear** has three parts: a line **for you**, a line **for the kids**, then the day's tips (rain, snow,
+     wind, evening cold, outdoor events by name).
+   - **Meta description:** the same friendly sentence.
+
 Things not to do:
 - Don't build rows as city-page cards (`section.rtt-pe-ride`). The ad script would put ads between rows, and the
   planner would treat the short list as the whole city and flag a family's other events as "no longer listed".

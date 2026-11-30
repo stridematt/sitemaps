@@ -152,6 +152,16 @@ test("plan buttons", () => {
   assert.equal((wk.match(/See the details and price/g) || []).length, keys.length);
 });
 
+// Rule 9: the summary sounds like a person, not a database
+test("summary voice", () => {
+  const sum = tag(wk, /<p class="rtt-ag__sum"[^>]*>[\s\S]*?<\/time> ([\s\S]*?)<\/p>/).replace(/&#x27;/g, "'");
+  assert.match(sum, /^You've (still )?got \d+ Christmas events for kids to pick from in Testville today, and they're all free\./);
+  assert.match(sum, /Next up is Testville Tree Lighting at 7[ \u00a0]pm\./);
+  assert.match(sum, /Planning ahead\? This weekend has \d+ more/);
+  assert.doesNotMatch(sum, /\(Saturday, December 5 and Sunday, December 6\):/, "no database-style parentheses");
+  assert.equal(tag(wk, /<meta name="description" content="([^"]*)"/).replace(/&#x27;/g, "'").slice(0, 40), sum.slice(0, 40), "the description is the same friendly sentence");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
@@ -183,16 +193,16 @@ test("weather", () => {
   assert.match(t, /MET Norway/); assert.match(t, /in °F/); assert.match(t, /updated 12:30 pm/);
   const panels = t.split("What to wear");
   assert.equal(panels.length, 4, "today, Saturday, Sunday");
-  assert.match(panels[1], /winter coat|warm coat/i, "cold today");
-  assert.match(panels[1], /windy/i, "21 mph wind");
-  assert.match(panels[1], /evening events/, "the 7 pm tree lighting");
-  assert.match(panels[1], /Outdoors today: .*Testville Tree Lighting/, "the outdoor event by name");
-  assert.match(panels[2], /Rain is likely/);
-  assert.match(panels[3], /Snow is in the forecast/);
+  assert.match(panels[1], /You .*(warmest coat|winter coat).* Kids .*(Snowsuit|Puffer)/, "a line for you and a line for the kids");
+  assert.match(panels[1], /It'll be windy, so it'll feel more like/, "21 mph wind");
+  assert.match(panels[1], /Heading to an evening event\? It drops to about/, "the 7 pm tree lighting");
+  assert.match(panels[1], /Outdoors today: .*Testville Tree Lighting.*one layer warmer than you/, "the outdoor event by name");
+  assert.match(panels[2], /Rain's likely/);
+  assert.match(panels[3], /Snow's in the forecast/);
   // no forecast: no section, the page still builds
   assert.ok(!/class="rtt-wx"/.test(wk));
   // the plain-text copy has it too
-  assert.match(M.mdWxText(WX, { offMin: -300, us: true, d0: "2026-12-02", first: "Today", days: ["2026-12-05", "2026-12-06"] }), /## Weather[\s\S]*Today, Wednesday, December 2: .*°F.*What to wear/);
+  assert.match(M.mdWxText(WX, { offMin: -300, us: true, d0: "2026-12-02", first: "Today", days: ["2026-12-05", "2026-12-06"] }), /## Weather[\s\S]*Today, Wednesday, December 2: .*°F.*What to wear: For you: .* For the kids: /);
   // outside the US: Celsius
   assert.match(M.mdWxText(WX, { offMin: -300, us: false, d0: "2026-12-02", first: "Today", days: [] }), /°C/);
 });
