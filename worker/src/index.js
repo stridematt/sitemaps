@@ -1727,6 +1727,7 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-post.rtt-post h2.rtt-how__h{margin:0 0 10px!important;font-size:22px!important}
 .rtt-post.rtt-post ol.rtt-how__steps{margin:0 0 14px!important;padding-left:22px!important}
 .rtt-post.rtt-post ol.rtt-how__steps li{margin:0 0 6px!important;font-size:16.5px!important;line-height:1.55!important}
+.rtt-post.rtt-post ol.rtt-how__steps li.rtt-how__f{margin:0 0 10px -4px!important;padding:10px 14px 10px 12px!important;border-radius:12px;background:#fdece8;box-shadow:inset 3px 0 0 #c2463f}
 .rtt-post.rtt-post p.rtt-how__more{margin:0!important;font-size:15px!important;line-height:1.55!important;color:#5f5650!important}
 .rtt-post.rtt-post a.rtt-alc-go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:10px 0 0;padding:10px 16px;border:1.5px dashed #e3c9a0;border-radius:14px;background:#fffaf0;font:800 14.5px/1.3 "Nunito",sans-serif;color:#7d5f10!important;text-decoration:none!important;text-align:center}
 .rtt-post.rtt-post a.rtt-alc-go:hover{border-style:solid;border-color:#b8443a;color:#b8443a!important}
@@ -2816,9 +2817,10 @@ function mdIntro(html, path) {
     lights || show || market ? `<li><strong>As a couple:</strong> ${mdAnd([market ? "the holiday markets" : "", lights ? "the light displays" : "", show ? "the evening shows" : ""].filter(Boolean))} make a lovely date night.</li>` : "",
   ].filter(Boolean).join("");
   const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
+  // owner request (Nov 30 2026): the filters are the main way to use the guide, so they come first and are named
   const steps = [
+    hasFind ? `<li class="rtt-how__f"><strong><a href="#find">Use the filters</a></strong> to see only what fits you: tap Santa, Free, Story time or This weekend, or pick a town to find Christmas events near you.</li>` : "",
     `<li><strong><a href="${wk}">See what’s on today and this weekend</a></strong>, with times, the weather and what to wear.</li>`,
-    hasFind ? `<li><strong><a href="#find">Find Christmas events near you</a></strong>: tap Santa, Free or This weekend, or pick a town to see what’s close.</li>` : "",
     `<li><strong>Open any event</strong> for photos, prices, hours and directions, then add it to your calendar in one tap.</li>`,
     hasPlan ? `<li><strong><a href="#planner">See the whole season at a glance</a></strong> on the Christmas calendar, from the first tree lighting to the last show.</li>` : "",
     hasMail ? `<li><strong><a href="#weekly-emails">Get one email a week</a></strong> with the best new events we find, all season long.</li>` : "",
@@ -2955,6 +2957,13 @@ var MD_RAIL = `<style id="rtt-rail-css">
 .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
 .rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
 .header--menu-open .rhj{display:none}
+.rhj--f .rhj__next{padding-right:calc(6vw + 92px)}
+.rhj__f{position:absolute;right:6vw;top:7px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rhj--f .rhj__go{background:transparent;padding:5px 4px;color:#b8443a}
+.rhj__f:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+@keyframes rttXfHi{0%{box-shadow:0 0 0 0 rgba(194,70,63,.55)}100%{box-shadow:0 0 0 18px rgba(194,70,63,0)}}
+.rtt-xf.rtt-xf--hi{animation:rttXfHi 1.1s ease-out 2;border-radius:16px}
+@media (prefers-reduced-motion:reduce){.rtt-xf.rtt-xf--hi{animation:none}}
 /* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
    how far along you are, and every section as a stop you can click on the line */
 @media (min-width:861px){
@@ -2967,6 +2976,10 @@ var MD_RAIL = `<style id="rtt-rail-css">
   .rhj__go{padding:8px 16px;font-size:13.5px;background:#2b2622;color:#fffdf8}
   .rhj__next:hover .rhj__go{background:#b8443a}
   .rhj__track{left:20px;right:20px;bottom:9px;height:3px;border-radius:3px}
+  .rhj--f .rhj__next{padding-right:128px}
+  .rhj__f{right:18px;top:9px;height:30px;padding:0 14px;font-size:13.5px;background:#b8443a}
+  .rhj__f:hover{background:#2b2622}
+  .rhj--f .rhj__go{padding:8px 16px;background:#2b2622;color:#fffdf8}
   .rhj__fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#ee7b6c,#c2463f)}
   .rhj__stop{top:-4px;width:11px;height:11px;margin-left:-5.5px;cursor:pointer;transition:transform .2s}
   .rhj__stop:hover{transform:scale(1.35)}
@@ -2998,7 +3011,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var defs=[['#rtt-big','Top picks','The season\u2019s big ones, picked by Rally. Tap any name for photos, prices and directions.'],
     ['section.rtt-ag',"What's on today",'What you can do today and this weekend, with times. The full list is one tap away.'],
-    ['#find','Find your events','Tap Santa, Free or Weekends, or pick a town, and the list below shows only what fits you.'],
+    ['#find','Filters','Use the filters: tap Santa, Free or This weekend, or pick a town, and the list shows only what fits you. The Filters button on this bar brings you back here anytime.'],
     ['.rtt-fp__h--free','Free events','Every event in this part is free. Tap \u201cAdd to calendar\u201d on a card to save the date.'],
     ['.rtt-fp__h--paid','Ticketed events','Prices are on each card. \u201cSee photos, dates and full details\u201d opens the event\u2019s own page.'],
     ['#planner','The season calendar','Every event as a bar across the season, so you can plan around your own dates.'],
@@ -3019,6 +3032,13 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this guide');
   rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
     +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
+  /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
+  var fx=document.getElementById('find');
+  if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span>';
+    fb.addEventListener('click',function(e){e.preventDefault();try{seen.Filters=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','city_rail_filters',{page_path:location.pathname})}catch(x){}
+      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?100:52),behavior:still?'auto':'smooth'});
+      fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
+    rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
   document.body.appendChild(rail);rail.inert=true;
   var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
   var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
