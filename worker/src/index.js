@@ -1720,9 +1720,10 @@ function mdSection(cal) {
 }
 var MD_CSS = `<style id="rtt-md-css">
 #rtt-big details.rtt-lx{margin:14px 0 0;border:1px solid rgba(43,38,34,.12);border-radius:16px;background:#fff;overflow:hidden}
-#rtt-big details.rtt-lx>summary{display:flex;align-items:center;gap:10px;padding:14px 16px;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
+#rtt-big details.rtt-lx>summary{display:flex;align-items:center;justify-content:flex-start!important;gap:10px;min-height:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#2b2622!important;box-shadow:none!important;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
+#rtt-big details.rtt-lx>summary::after{content:none!important;display:none!important}
 #rtt-big details.rtt-lx>summary::-webkit-details-marker{display:none}
-#rtt-big details.rtt-lx>summary:hover{background:#fbf8f2}
+#rtt-big details.rtt-lx>summary:hover{background:#fbf8f2!important}
 #rtt-big details.rtt-lx>summary:focus-visible{outline:3px solid #2b2622;outline-offset:-3px}
 #rtt-big details.rtt-lx>summary h3{flex:1 1 auto;min-width:0;margin:0!important}
 .rtt-lx__n{flex:none;padding:4px 10px;border-radius:999px;background:#f6ecd9;color:#7a5643;font:800 12.5px/1.2 "Nunito",sans-serif;white-space:nowrap}
