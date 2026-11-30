@@ -5262,35 +5262,54 @@ function mdPerfFix(code) {
   out = out.replace("function run(){\n  var L=lang(); if(!L) return;", "var __rttL;function run(){\n  var L=__rttL!==undefined?__rttL:(__rttL=lang()); if(!L) return;");
   return out;
 }
-// Side-rail ad note (the "Our story · ad-free for $1" card under Google's side rail ads, from the site's footer code, block
-// "RTT auto ad note v6"). Two faults, fixed here on every page until the footer copy is changed too:
-// 1. a 300x600 rail on a laptop-height screen left no room for the card above or below, so the Ad-Free offer never showed;
-//    the card now falls back to a compact one (Rally's picture and "Ad-free for life · $1 →", about 50px), which fits.
-//    The whole card glides with its rail, and the button darkens when the card is hovered.
-// 2. any change in the measured spot (Google's collapse arrow and the creative settling move it by a few pixels) hid the card
-//    and showed it again 150ms later, so it flashed (Google moves the rails up and down as the site header hides and
-//    shows); a rail card already showing now just moves with its rail.
-// 3. the two rails got different cards (one full, one missing) and different widths: both cards now share one size (the narrower rail's width,
-//    180 to 300px, centred under their rail), one style and one line, set by the lower of the two rails, so they always match.
+// Side-rail ad cards (the "In memory of my mom..." / "Ad-free for life · $1" card under Google's side rail ads), from the
+// site's footer code, block "RTT auto ad note v6". Fixed here on every page until the footer copy is changed too.
+// Google hides its side rails while the reader scrolls up and slides them back in (fade plus a ~130px rise) on the way down,
+// and the footer script made its card follow every one of those moves, so the card bounced, vanished and came back with the
+// ads. The rail cards are now our own steady pair: placed once the rails have settled (fully shown), in the rails' columns
+// just under them, one size and style for both sides, and they stay put while Google hides and re-shows its rails. They move
+// only when the rails really change place (another ad size, a resized window). When a full card has no room, a compact one
+// (Rally's picture and "Ad-free for life · $1 →") is used; with no room at all, none. Anchor bars keep the footer's own note.
+var MD_AAN_RAIL = `var RG=null,RX={},RSEEN=false;
+  function railCard(k){var n=RX[k];if(n)return n;n=d.createElement('div');n.className='rtt-aan-fx rtt-aan-fx--rail rtt-aan-fx--steady';n.setAttribute('data-nosnippet','');
+    n.innerHTML=pic(44)+'<b>'+esc(C.rh)+'</b><span>'+esc(C.k)+'</span>'+link('rtt-aan-fx__g','side_rail',C.r)+link('rtt-aan-fx__g rtt-aan-fx__m','side_rail_mini',(C.t2||C.r)+' \\u2192')+'<button type="button" class="rtt-aan-fx__x" aria-label="'+esc(C.x)+'">\\u00d7</button>';
+    d.body.appendChild(n);RX[k]=n;return n}
+  function railCards(blocked){
+    var vh=w.innerHeight,vw=w.innerWidth,cols={},cnt=0,RB=0,RW=1e9,settled=true,any=false;
+    [].forEach.call(d.querySelectorAll('ins.adsbygoogle[data-side-rail-status]'),function(ins){
+      if(ins.getAttribute('data-ad-status')!=='filled')return;any=true;
+      if(ins.getAttribute('data-side-rail-status')!=='displayed')return;
+      var r=vis(ins);if(!r||r.height<40)return;if(+getComputedStyle(ins).opacity<0.99)settled=false;
+      cols[r.left<vw/2?'L':'R']={l:r.left,w:r.width};cnt++;RB=Math.max(RB,r.bottom);RW=Math.min(RW,r.width)});
+    if(RG&&(RG.vh!==vh||RG.vw!==vw))RG=null;   /* window resized: wait for the rails to settle again */
+    if(cnt&&settled&&(!RG||cnt>RG.cnt||(cnt===RG.cnt&&Math.abs(RG.RB-RB)>24)))RG={RB:RB,RW:Math.round(Math.max(180,Math.min(RW,300))),cols:cols,cnt:cnt,vh:vh,vw:vw};
+    var show=!blocked&&any&&RG,top=null,mini=false;
+    if(show){
+      var k0=Object.keys(RG.cols)[0],n0=railCard(k0),hd=vis(d.querySelector('header#header')),floor=(hd?Math.max(0,hd.bottom):0)+8,below=Math.round(RG.RB+36);
+      n0.style.width=RG.RW+'px';n0.classList.remove('rtt-aan-fx--mini');var h=n0.offsetHeight;
+      if(below+h<=vh-8)top=below;else{n0.classList.add('rtt-aan-fx--mini');h=n0.offsetHeight;mini=true;if(below+h<=vh-8)top=below}
+    }
+    for(var k in RX){var n=RX[k],c=RG&&RG.cols[k],on=show&&top!==null&&!!c;
+      if(on){var s=n.style,lf=Math.round(c.l+(c.w-RG.RW)/2)+'px',tp=top+'px';n.classList.toggle('rtt-aan-fx--mini',mini);if(s.width!==RG.RW+'px')s.width=RG.RW+'px';
+        if(!n.classList.contains('on')){s.left=lf;s.top=tp;s.bottom='auto'}else{if(s.left!==lf)s.left=lf;if(s.top!==tp)s.top=tp}}
+      n.classList.toggle('on',on)}
+    if(show&&top!==null){for(var k2 in RG.cols)if(!RX[k2]){railCard(k2);railCards(blocked);return}if(!RSEEN){RSEEN=true;view('side_rail')}}
+  }
+  function vig(){`;
 var MD_AAN_FIX = [
   ["'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+",
-   "'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+'.rtt-aan-fx__m{display:none!important}.rtt-aan-fx--rail.on{transition:opacity .25s,transform .25s,top .45s ease-in}.rtt-aan-fx--rail .rtt-aan-fx__g{transition:background .15s,transform .15s}.rtt-aan-fx--rail:hover .rtt-aan-fx__g{background:#ad3826}.rtt-aan-fx--rail.rtt-aan-fx--mini{flex-direction:row;align-items:center;gap:8px;padding:7px 30px 7px 7px;border-radius:18px;text-align:left}.rtt-aan-fx--mini>b,.rtt-aan-fx--mini>span,.rtt-aan-fx--mini>.rtt-aan-fx__g:not(.rtt-aan-fx__m){display:none!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan__i{flex:0 0 34px;width:34px!important;height:34px!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__m{display:flex!important;flex:1 1 auto;width:auto;margin:0;padding:8px 10px;border-radius:12px;font-size:12.5px!important;line-height:1.25!important;white-space:normal;text-align:left;justify-content:flex-start}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__x{top:50%;right:4px;transform:translateY(-50%)}'+"],
-  ["n.innerHTML=pic(rail?44:30)+(rail?'<b>'+esc(C.rh)+'</b>':'')+'<span>'+esc(rail?C.k:C.s)+'</span>'+link('rtt-aan-fx__g',rail?'side_rail':'bottom_bar',C.r)+'<button",
-   "n.innerHTML=pic(rail?44:30)+(rail?'<b>'+esc(C.rh)+'</b>':'')+'<span>'+esc(rail?C.k:C.s)+'</span>'+link('rtt-aan-fx__g',rail?'side_rail':'bottom_bar',C.r)+(rail?link('rtt-aan-fx__g rtt-aan-fx__m','side_rail_mini',(C.t2||C.r)+' \\u2192'):'')+'<button"],
-  ["var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8;",
-   "var hd=vis(d.querySelector('header#header')),floor=(hd?Math.max(0,hd.bottom):0)+8,below=Math.round(RB+36);n.classList.remove('rtt-aan-fx--mini');var h=n.offsetHeight,above=RT-h-8;"],
-  ["var wd=Math.round(Math.max(r.width,132))+'px';if(s.width!==wd)s.width=wd;\n        lf=Math.round(r.left);bt='auto';",
-   "var wd=RW+'px';if(s.width!==wd)s.width=wd;\n        lf=Math.round(r.left+(r.width-RW)/2);bt='auto';"],
-  ["var vh=w.innerHeight,vw=w.innerWidth,live={},first='',blocked=shut||off()||vig()||!!d.querySelector('#rxp.on,#rtt-af-ask');",
-   "var vh=w.innerHeight,vw=w.innerWidth,live={},first='',blocked=shut||off()||vig()||!!d.querySelector('#rxp.on,#rtt-af-ask');var RB=0,RT=1e9,RW=1e9;[].forEach.call(d.querySelectorAll('ins.adsbygoogle[data-side-rail-status=\"displayed\"][data-ad-status=\"filled\"]'),function(i){var q=vis(i);if(q&&q.height>=40){RB=Math.max(RB,q.bottom);RT=Math.min(RT,q.top);RW=Math.min(RW,q.width)}});RW=Math.round(Math.max(180,Math.min(RW,300)));"],
-  ["var top=below+h<=vh-8?below:(above>=(hd?Math.max(0,hd.bottom):0)+8?above:null);",
-   "var top=below+h<=vh-8?below:(above>=floor?above:null);if(top===null){n.classList.add('rtt-aan-fx--mini');h=n.offsetHeight;above=r.top-h-8;top=below+h<=vh-8?below:(above>=floor?above:null)}"],
-  ["if(n.__p!==P){ /* new spot",
-   "if(n.__p!==P&&rail&&n.classList.contains('on')&&n.__lf===lf){n.__p=P;s.top=tp;}else if(n.__p!==P){n.__lf=lf; /* new spot"]
+   "'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+'.rtt-aan-fx__m{display:none!important}.rtt-aan-fx--steady{transition:opacity .3s,visibility 0s .3s,top .35s ease-out,left .35s ease-out!important;transform:none!important}.rtt-aan-fx--steady.on{transition:opacity .3s,top .35s ease-out,left .35s ease-out!important}.rtt-aan-fx--rail .rtt-aan-fx__g{transition:background .15s}.rtt-aan-fx--rail:hover .rtt-aan-fx__g{background:#ad3826}.rtt-aan-fx--rail.rtt-aan-fx--mini{flex-direction:row;align-items:center;gap:8px;padding:7px 30px 7px 7px;border-radius:18px;text-align:left}.rtt-aan-fx--mini>b,.rtt-aan-fx--mini>span,.rtt-aan-fx--mini>.rtt-aan-fx__g:not(.rtt-aan-fx__m){display:none!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan__i{flex:0 0 34px;width:34px!important;height:34px!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__m{display:flex!important;flex:1 1 auto;width:auto;margin:0;padding:8px 10px;border-radius:12px;font-size:12.5px!important;line-height:1.25!important;white-space:normal;text-align:left;justify-content:flex-start}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__x{top:50%;right:4px;transform:translateY(-50%)}'+"],
+  // the footer's own placement now skips side rails (railCards does them) ...
+  ["var rail=ins.hasAttribute('data-side-rail-status'),st=ins.getAttribute(rail?'data-side-rail-status':'data-anchor-status');",
+   "var rail=ins.hasAttribute('data-side-rail-status'),st=ins.getAttribute(rail?'data-side-rail-status':'data-anchor-status');if(rail)return;"],
+  // ... and calls it at the end of every pass (scroll, every 400ms, resize, the x)
+  ["for(var k in fx){if(live[k])fx[k].classList.remove('rtt-aan-fx--mv');fx[k].classList.toggle('on',!!live[k])}",
+   "for(var k in fx){if(live[k])fx[k].classList.remove('rtt-aan-fx--mv');fx[k].classList.toggle('on',!!live[k])}railCards(blocked);"],
+  ["function vig(){", MD_AAN_RAIL]
 ];
 function mdAdNoteFix(html) {
-  if (!html || !html.includes("rtt-aan-fx--rail") || html.includes("rtt-aan-fx--mini")) return html;
-  for (const [a] of MD_AAN_FIX) if (html.split(a).length !== 2) return html;   // all four or none
+  if (!html || !html.includes("rtt-aan-fx--rail") || html.includes("function railCards(")) return html;
+  for (const [a] of MD_AAN_FIX) if (html.split(a).length !== 2) return html;   // all or none
   let out = html;
   for (const [a, b] of MD_AAN_FIX) out = out.replace(a, () => b);
   return out;

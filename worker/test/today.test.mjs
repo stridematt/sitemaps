@@ -617,7 +617,7 @@ console.log(`${n} today-page tests passed`);
   const f = "/tmp/mob/ev.html";
   if (fs.existsSync(f)) {
     const h = fs.readFileSync(f, "utf8"), o = M.mdAdNoteFix(h);
-    if (o === h || M.mdAdNoteFix(o) !== o || !o.includes("rtt-aan-fx--mini")) throw new Error("ad note: not applied once");
+    if (o === h || M.mdAdNoteFix(o) !== o || !o.includes("function railCards(") || !o.includes("if(rail)return;")) throw new Error("ad note: not applied once");
     const i = o.indexOf("RTT auto ad note v6"), s = o.indexOf(">", o.indexOf("<script", i)) + 1;
     new vm.Script(o.slice(s, o.indexOf("</script>", s)));
   }
