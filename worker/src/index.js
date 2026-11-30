@@ -1978,10 +1978,10 @@ function mdCards(html) {
     const cal = mdCal(attr); if (!cal) continue;
     const nm = (card.match(/<h3[^>]*>([\s\S]*?)<\/h3>/) || [])[1] || "", name = nm.replace(/<[^>]+>/g, "").trim();
     const href = (card.match(/class="rtt-evp-h" href="([^"]+)"/) || [])[1] || "";
-    const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || "");
+    const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || ""), ty = (m[1].match(/data-xf-ty="([^"]*)"/) || [])[1] || "";
     const when = ((card.match(/<span class="rtt-xc__v">([^<]*)/) || [])[1] || "");
     const facts = [...card.matchAll(/<span class="rtt-xc__sr">([^<:]+): <\/span>([\s\S]*?)<\/li>/g)].map((f) => [f[1], mdText(f[2].replace(/<span class="rtt-map__sr">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()]).filter((f) => f[1]);
-    out.push({ id, name, href, free, past: pastAt > 0 && m.index > pastAt, cal, opens: /^\s*(opens|starting|starts)\b/i.test(when), facts });
+    out.push({ id, name, href, free, past: pastAt > 0 && m.index > pastAt, cal, opens: /^\s*(opens|starting|starts)\b/i.test(when), facts, ty });
   }
   return out;
 }
@@ -2165,11 +2165,13 @@ function mdEvIndex(html) {
     return (st && mine.find((n) => sd(n).startsWith(`${day}T${st}`))) || mine.find((n) => sd(n).slice(0, 10) === day) || mine.find((n) => sd(n).slice(0, 10) <= day && ed(n).slice(0, 10) >= day) || mine[0];
   };
 }
-function mdWkRow(x, day, live, find) {
+function mdWkRow(x, day, live, find, plan) {
   const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
-  const venue = fact("Where").split(",")[0].trim(), cost = /^(price|prices) not listed$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
+  const venue = fact("Where").split(",")[0].trim(), cost = /^(no admission |admission )?(price|prices) not listed$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
   const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : "All day";
-  return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}<span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}</li>`;
+  const slug = ((c.href || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
+  if (slug && plan) plan[slug] = { k: slug, n: mdText(c.cal.n || c.name), l: c.cal.l || "", m: c.cal.m || "", d: c.cal.d || [], f: c.free ? 1 : 0, ty: c.ty || "" };
+  return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}<span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}<div class="rtt-wk__acts">${slug ? `<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>Add to my plan</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>` : ""}<a class="rtt-wk__det" href="${mdHref(c)}" data-ag>See the details<span aria-hidden="true"> \u2192</span><span class="rtt-wk__sr"> of ${mdEsc(mdText(c.name))}</span></a></div></li>`;
 }
 function mdWeekendPage(html, base) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
@@ -2179,7 +2181,7 @@ function mdWeekendPage(html, base) {
   const short = (((html.match(/<title>([^<]*?) Christmas Events/) || [])[1]) || cityT).trim();
   const first = A.first, fl = first.toLowerCase(), liveToday = !P.tomorrow;
   const N = (k, w) => `${k === 1 ? "1 event" : k + " events"} ${w}`;
-  const list = (xs, d, live) => (xs.length ? `<ul class="rtt-ag__list rtt-wk__list" role="list">${xs.map((x) => mdWkRow(x, d, live, find)).join("")}</ul>` : "");
+  const planData = {}, list = (xs, d, live) => (xs.length ? `<ul class="rtt-ag__list rtt-wk__list" role="list">${xs.map((x) => mdWkRow(x, d, live, find, planData)).join("")}</ul>` : "");
   const lastDay = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
   const upN = A.cards.filter((c) => !c.past && (!lastDay(c) || lastDay(c) >= day)).length;
   // first day
@@ -2211,7 +2213,7 @@ function mdWeekendPage(html, base) {
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.</time> ${A.sum}</p>`
     + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="On this page">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">Free only</button></nav>`
-    + body + `</div></div>` + MD_WK_JS;
+    + body + `</div></div><script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + MD_WK_JS;
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: n } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
@@ -2241,6 +2243,8 @@ function mdShell(html, o) {
   const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "");
   return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
 }
+var MD_PLUS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+var MD_CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
 .rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
 .rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#8a7f76}
@@ -2259,6 +2263,21 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk .rtt-wk__meta{margin-top:2px;font:700 13px/1.4 "Nunito",sans-serif!important;color:#6b625b}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__ds{margin-top:3px;font:400 14px/1.5 "Nunito",sans-serif!important;color:#4a423c}
 .rtt-post.rtt-post .rtt-wk .rtt-ag__nm{font-size:16px!important}
+.rtt-post .rtt-wk .rtt-wk__list li{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px;padding:2px 0 12px!important;border-bottom:1px solid rgba(43,38,34,.07)}
+.rtt-post .rtt-wk .rtt-wk__list li:last-child{border-bottom:0}
+.rtt-wk__acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:2px 10px 0}
+.rtt-wk__plan,.rtt-post.rtt-post .rtt-wk a.rtt-wk__det{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 16px;border-radius:999px;font:800 14px/1.1 "Nunito",sans-serif!important;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
+.rtt-wk__plan{border:2px solid #24553f;background:#24553f;color:#fff;box-shadow:0 2px 0 #173a2b}
+.rtt-wk__plan:hover{background:#1d4a35}.rtt-wk__plan:active,.rtt-wk a.rtt-wk__det:active{transform:scale(.97)}
+.rtt-wk__plan[aria-pressed="true"]{background:#fffdf8;color:#24553f;box-shadow:none}
+.rtt-wk__plan:focus-visible,.rtt-wk a.rtt-wk__det:focus-visible{outline:3px solid #2b2622;outline-offset:2px}
+.rtt-post.rtt-post .rtt-wk a.rtt-wk__det{border:2px solid rgba(43,38,34,.18);background:#fff;color:#2b2622!important}
+.rtt-post.rtt-post .rtt-wk a.rtt-wk__det:hover{border-color:#2b2622}
+.rtt-wk__sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rtt-wk__toast{position:fixed;left:50%;bottom:96px;z-index:2147483000;transform:translate(-50%,12px);opacity:0;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 32px);padding:12px 14px 12px 18px;border-radius:14px;background:#172235;color:#fff;font:700 14.5px/1.3 "Nunito",sans-serif;box-shadow:0 18px 40px -16px rgba(0,0,0,.6);transition:opacity .2s ease,transform .2s ease;pointer-events:none}
+.rtt-wk__toast.is-on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.rtt-wk__toast button{flex:none;padding:8px 12px;border-radius:999px;border:0;background:#fff;color:#172235;font:900 13px/1 "Nunito",sans-serif;cursor:pointer}
+@media (max-width:560px){.rtt-wk__acts{padding:4px 6px 0}.rtt-wk__plan,.rtt-post.rtt-post .rtt-wk a.rtt-wk__det{flex:1 1 0;min-width:0}}
 .rtt-wk li.is-done{display:none!important}
 .rtt-wk.only-free .rtt-wk__list li:not(.is-free){display:none!important}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__q{margin:14px 0 2px!important;font:800 16px/1.35 "Nunito",sans-serif!important;color:#2b2622}
@@ -2275,6 +2294,22 @@ function tick(){var d=cityNow(),iso=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p
   li.classList.toggle("is-done",done);li.classList.toggle("is-now",on);var t=li.querySelector(".rtt-ag__t");if(t)t.innerHTML='<span class="rtt-ag__ld" aria-hidden="true"></span>'+(on?"Live now":t.getAttribute("data-t"));});}
 var fb=root.querySelector("[data-wk-free]");if(fb)fb.addEventListener("click",function(){var on=fb.getAttribute("aria-pressed")!=="true";fb.setAttribute("aria-pressed",on?"true":"false");root.classList.toggle("only-free",on);try{if(window.gtag)window.gtag("event","christmas_weekend_free",{on:on});}catch(e){}});
 document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-ag],[data-md-live]");if(!a||!window.gtag)return;try{if(a.hasAttribute("data-md-live"))window.gtag("event","christmas_live_click",{mode:"live",page:"weekend",transport_type:"beacon"});else window.gtag("event","christmas_weekend_click",{link_url:a.getAttribute("href"),transport_type:"beacon"});}catch(e){}});
+var PD={},CITY="";try{var pe=document.getElementById("rtt-wk-plan");PD=JSON.parse(pe.textContent);CITY=pe.getAttribute("data-city")||"";}catch(e){}
+var KEY="rtt-plan-v1",PLUS='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',CHECK='<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function load(){try{var p=JSON.parse(localStorage.getItem(KEY)||"null");if(p&&p.items&&typeof p.items==="object")return p;}catch(e){}return {v:1,items:{}};}
+function paint(){var p=load();[].forEach.call(root.querySelectorAll("[data-wk-plan]"),function(b){var on=!!p.items[b.getAttribute("data-wk-plan")],sr=b.querySelector(".rtt-wk__sr");if((b.getAttribute("aria-pressed")==="true")===on&&b.firstChild)return;b.setAttribute("aria-pressed",on?"true":"false");b.innerHTML=(on?CHECK+"<span>On my plan</span>":PLUS+"<span>Add to my plan</span>")+(sr?sr.outerHTML:"");});}
+function core(){var s=document.querySelector('script[src*="rtt-plan-core"]');return s&&s.src;}
+function wake(){var R=window.RallyPlan;if(document.querySelector(".rpl-bar")){try{window.dispatchEvent(new StorageEvent("storage",{key:KEY}));}catch(e){}return;}
+ var src=core();if(!src)return;try{delete window.RallyPlan;}catch(e){window.RallyPlan=undefined;}var s=document.createElement("script");s.src=src;s.defer=true;document.head.appendChild(s);}
+var tt;function toast(msg,open){var t=document.querySelector(".rtt-wk__toast");if(!t){t=document.createElement("div");t.className="rtt-wk__toast";t.setAttribute("role","status");document.body.appendChild(t);}
+ t.innerHTML="<span></span>"+(open?'<button type="button">See my plan</button>':"");t.firstChild.textContent=msg;var b=t.querySelector("button");if(b)b.addEventListener("click",function(){try{window.RallyPlan&&window.RallyPlan.open();}catch(e){}t.classList.remove("is-on");});
+ t.classList.add("is-on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("is-on");},4200);}
+root.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.closest("[data-wk-plan]");if(!b)return;var k=b.getAttribute("data-wk-plan"),d=PD[k];if(!d)return;
+ var p=load(),on=!!p.items[k];if(on){delete p.items[k];}else{p.items[k]={k:k,n:d.n,l:d.l,m:d.m,d:d.d,c:CITY,f:d.f,ty:d.ty,p:null,t:Date.now()};p.touched=1;}
+ p.v=p.v||1;try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){toast("Your browser would not save the plan.");return;}
+ paint();wake();toast(on?"Removed from your plan":"Added to your Christmas plan",!on);
+ try{if(window.gtag)window.gtag("event",on?"plan_remove":"plan_add",{event_slug:k,source:"weekend",city:CITY});}catch(e){}});
+paint();setInterval(paint,2000);document.addEventListener("visibilitychange",paint);
 tick();setInterval(tick,60000);})();</script>`;
 async function mdCityHtml(base, request, ctx, env) {
   const live = await getLive(ctx, env);
