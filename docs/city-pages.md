@@ -193,3 +193,6 @@ needs fixing in Squarespace.
 
 ## Share buttons (Nov 30 2026)
 Each city page's share script keeps its events in `D.ev`. On 360 of the 662 new city pages that list was damaged on the Squarespace side: an extra `}` ended it early on 129 pages (a syntax error, so no share button on the page opened, on phones or computers), an entry sat inside the one before it, or cards had no entry. `mdShareData` (city healer, every city page) rebuilds `D.ev` from its entries, adds missing cards from the card's first date, town and free flag, and leaves the page alone if the result would not parse.
+
+## Page counts (Nov 30 2026)
+Every count a city page states follows the cards it shows (`pageCountsOf`, the same numbers the worker saves to `rtt_page_counts` in D1). `mdShareCounts` (city healer, every city page) brings the rest in line: the share captions (`c_ev`, `c_pg`, `fr`), the tickets FAQ ("For N of the M…", "K are ticketed or paid"), "All N / F of the N … confirmed for 2026 are free" (city names with a period too, like St. Louis), the lede's "M …, F of them free", "confirmed F free …", "See all F free events", "has confirmed N for 2026", Santa visits (the cards' Santa tag) and "N events run on Christmas Eve or later". `mdCity` now reads the post's own heading first; Squarespace's previous/next links had made Los Angeles say "in Chicago today".

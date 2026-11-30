@@ -541,3 +541,19 @@ console.log(`${n} today-page tests passed`);
   if (M.mdShareData(early) !== null) throw new Error("share data: not idempotent");
   console.log("ok share data");
 }
+
+// page counts: the share text, the tickets FAQ and other stated counts follow the cards the page shows
+{
+  const card = (k, fl, ty, d) => `<section class="rtt-pe-ride" id="ev-${k}" data-xf-fl="${fl}" data-xf-ty="${ty}" data-cal="{&quot;n&quot;:&quot;A&quot;,&quot;d&quot;:${JSON.stringify(d).replace(/"/g, "&quot;")}}"><p>For 9 of the 9 Christmas events for kids in Nowhere, yes: they sell tickets</p></section>`;
+  const cards = card("a", "free", "santa", [["2026-12-05", "", "", ""]]) + card("b", "weekend", "lights", [["2026-12-20", "", "", "2027-01-03"]]) + card("c", "", "santa show", [["2026-12-12", "", "", ""]]);
+  const sh = `<script>(function(){if(window.__shInit)return;window.__shInit=1;var S={"c_ev": "{e} {w}. There are 9 Christmas events for kids in St. Louis this year: {u}", "c_pg": "There are 9 Christmas events for kids this year{fr}: {u}", "fe": ", and it's free", "fr": ", and 5 of them are free"},D={"ev": {}, "img": "x"};var touch=1;})();</script>`;
+  const faq = `<h1 class="entry-title">Christmas Events in St. Louis for Kids (2026)</h1><p>Rally confirmed 9 Christmas events for kids in St. Louis for 2026, 5 of them free.</p><p>All 9 Christmas events for kids in St. Louis confirmed for 2026 are free.</p><p>For most of the 9 Christmas events for kids in St. Louis, yes: 7 are ticketed or paid, and some free events ask you to reserve ahead.</p><p>Rally Takes the Train has confirmed 2 for 2026: the parade and the lights.</p><p>4 Christmas events in St. Louis this season include a visit with Santa.</p><p>Yes, 3 events run on Christmas Eve or later.</p><a href="#free-events">See all 5 free events</a>`;
+  const o = M.mdShareCounts(sh + faq + cards);
+  for (const want of ["There are 3 Christmas events for kids in St. Louis this year", "There are 3 Christmas events for kids this year{fr}", '"fr": ", and 1 of them is free"',
+    "confirmed 3 Christmas events for kids in St. Louis for 2026, 1 of them free.", "1 of the 3 Christmas events for kids in St. Louis confirmed for 2026 is free.",
+    "For 2 of the 3 Christmas events for kids in St. Louis, yes: they sell tickets, and some free", "has confirmed 3 for 2026, including the parade",
+    "2 Christmas events in St. Louis this season include a visit with Santa", "Yes, 1 event runs on Christmas Eve or later", "See all 1 free event<", "For 9 of the 9 Christmas events for kids in Nowhere"])
+    if (!o.includes(want)) throw new Error("page counts: missing " + want + "\n" + o);
+  if (M.mdShareCounts(o) !== null) throw new Error("page counts: not idempotent");
+  console.log("ok page counts");
+}
