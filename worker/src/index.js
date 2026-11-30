@@ -1895,15 +1895,19 @@ function agRows(list,max,nm,today){var h=list.slice(0,max).map(function(x){var s
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
 function agRuns(runs,label){if(!runs.length)return "";var l=runs.slice(0,6).map(function(x){return '<a href="#'+x.c.id+'">'+esc(x.c.name)+"</a>";}).join(", ");return '<p class="rtt-ag__runs"><b>'+label+"</b> "+l+(runs.length>6?" and "+(runs.length-6)+" more":"")+"</p>";}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
-function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards(),wd=now.getDay();
- var sat=wd===0?agAdd(today,6):wd===6?today:agAdd(today,6-wd),sun=agAdd(sat,1),days=wd===6?[sun]:[sat,sun],label=wd===0?"Next weekend":wd===6?"Tomorrow":"This weekend";
- var T=agDay(cards,today),tIds={},tFree={};T.timed.concat(T.runs).forEach(function(x){tIds[x.c.id]=1;if(x.c.free)tFree[x.c.id]=1;});
- var W=days.map(function(d){var r=agDay(cards,d);r.d=d;return r;}),wIds={},wFree={};W.forEach(function(w){w.timed.concat(w.runs).forEach(function(x){wIds[x.c.id]=1;if(x.c.free)wFree[x.c.id]=1;});});
- var both=W.length>1?W[0].runs.filter(function(x){return W[1].runs.some(function(y){return y.c.id===x.c.id;});}):W[0].runs,tn=Object.keys(tIds).length,wn=Object.keys(wIds).length;
- var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ today and .*$/," today and "+(label==="Tomorrow"?"tomorrow":label.toLowerCase()));
+function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
+function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards();
+ var T=agDay(cards,today),rem=T.timed.filter(function(x){return !agDone(x,nm);}),tom=!rem.length&&(nm>=18*60||!T.runs.length);
+ var d0=tom?agAdd(today,1):today,D0=tom?agDay(cards,d0):{timed:rem,runs:T.runs},fin=tom?0:T.timed.length-rem.length,first=tom?"Tomorrow":"Today",wd=dt(d0).getDay(),days,label;
+ if(wd===6){days=[agAdd(d0,1)];label=tom?"Also this weekend":"Tomorrow";}else if(wd===0){days=[agAdd(d0,6),agAdd(d0,7)];label="Next weekend";}else{var sat=agAdd(d0,6-wd);days=[sat,agAdd(sat,1)];label="This weekend";}
+ var i0={},f0={};D0.timed.concat(D0.runs).forEach(function(x){i0[x.c.id]=1;if(x.c.free)f0[x.c.id]=1;});var n0=Object.keys(i0).length,fr0=Object.keys(f0).length;
+ var W=days.map(function(d){var r=agDay(cards,d);r.d=d;return r;}),wI={},wF={};W.forEach(function(w){w.timed.concat(w.runs).forEach(function(x){wI[x.c.id]=1;if(x.c.free)wF[x.c.id]=1;});});
+ var both=W.length>1?W[0].runs.filter(function(x){return W[1].runs.some(function(y){return y.c.id===x.c.id;});}):W[0].runs,wn=Object.keys(wI).length,wfr=Object.keys(wF).length;
+ var whenR=label==="Tomorrow"?"tomorrow":label==="Also this weekend"?"on Sunday":"this weekend",headR=label==="Tomorrow"?"tomorrow":label==="Next weekend"?"next weekend":"this weekend";
+ var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ (today|tomorrow) and .*$/," "+first.toLowerCase()+" and "+headR);
  var cols=el.querySelectorAll(".rtt-ag__col");if(cols.length<2)return;
- cols[0].innerHTML='<h3 class="rtt-ag__d">Today <span>'+agLong(today)+"</span></h3>"+(tn?agCount(tn,Object.keys(tFree).length,"today")+agRows(T.timed,8,nm,true)+agRuns(T.runs,T.timed.length?"Also open today:":"Open today:"):'<p class="rtt-ag__n">Nothing on our list today.</p>');
- cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?agCount(wn,Object.keys(wFree).length,label==="Tomorrow"?"tomorrow":"this weekend")+W.map(function(w){return w.timed.length?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>"+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
+ cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase()+":":"Open "+first.toLowerCase()+":"):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
+ cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?'<p class="rtt-ag__n">'+(wn===1?"1 event":wn+" events")+" "+whenR+(wfr?", "+wfr+" free":"")+"</p>"+W.map(function(w){return w.timed.length?(W.length>1?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>":"")+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
  el.setAttribute("data-day",today);}
 function run(){var now=new Date();[].forEach.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]"),function(c){try{paint(c,now);}catch(e){}});try{agenda(now);}catch(e){}}
 document.addEventListener("click",function(ev){var lk=ev.target.closest&&ev.target.closest("[data-md-live]");if(lk){var cc=lk.closest("section.rtt-pe-ride");try{if(window.gtag)window.gtag("event","christmas_live_click",{mode:lk.getAttribute("data-mode"),event_id:cc?cc.id:""});}catch(e){}return;}
@@ -1973,22 +1977,45 @@ function mdAgendaDay(cards, day, rows) {
   const SHOW = rows || 8, more = timed.length - SHOW;
   return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more that day</p>` : "") : "") };
 }
-function mdAgenda(html, today) {
+/* Time-aware: finished events leave "Today"; once nothing is left today (from 6 pm, or sooner when nothing runs all
+   day) the first column is "Tomorrow". The second column is the weekend, without the day the first column shows. */
+function mdLocalNow(html) {
+  const off = (html.match(/"startDate":\s*"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?([+-])(\d{2}):(\d{2})"/) || []);
+  if (!off[1]) return null;
+  const mins = (off[1] === "-" ? -1 : 1) * (+off[2] * 60 + +off[3]), d = new Date(Date.now() + mins * 60000);
+  return { day: d.toISOString().slice(0, 10), mins: d.getUTCHours() * 60 + d.getUTCMinutes() };
+}
+function mdMins(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); return m ? +m[1] * 60 + +m[2] : null; }
+function mdDone(x, nm) { const st = mdMins(x.st), en = mdMins(x.en); return st !== null && (en !== null ? nm > en : nm > st + 120); }
+function mdAgendaPlan(today, nm, cards) {
+  const T = mdOnDay(cards, today), rem = T.timed.filter((x) => !mdDone(x, nm));
+  const tomorrow = !rem.length && (nm >= 18 * 60 || !T.runs.length);
+  const d0 = tomorrow ? mdAddDays(today, 1) : today, D0 = tomorrow ? mdOnDay(cards, d0) : { timed: rem, runs: T.runs };
+  const wd = mdDate(d0).getUTCDay();
+  let days, label;
+  if (wd === 6) { days = [mdAddDays(d0, 1)]; label = tomorrow ? "Also this weekend" : "Tomorrow"; }
+  else if (wd === 0) { days = [mdAddDays(d0, 6), mdAddDays(d0, 7)]; label = "Next weekend"; }
+  else { const sat = mdAddDays(d0, 6 - wd); days = [sat, mdAddDays(sat, 1)]; label = "This weekend"; }
+  return { tomorrow, d0, D0, finished: tomorrow ? 0 : T.timed.length - rem.length, days, label };
+}
+function mdAgenda(html, today, nm) {
   const cards = mdCards(html); if (!cards.length) return "";
+  if (nm === undefined || nm === null) nm = 12 * 60;
   const city = (html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || [])[1] || "this city";
-  const wd = mdDate(today).getUTCDay(), sat = wd === 0 ? mdAddDays(today, 6) : wd === 6 ? today : mdAddDays(today, 6 - wd), sun = mdAddDays(sat, 1);
-  const weekendDays = wd === 6 ? [sun] : [sat, sun], label = wd === 0 ? "Next weekend" : wd === 6 ? "Tomorrow" : "This weekend";
-  const T = mdAgendaDay(cards, today, 8), tFree = new Set([...T.timed, ...T.runs].filter((x) => x.c.free).map((x) => x.c.id)).size, tN = new Set([...T.timed, ...T.runs].map((x) => x.c.id)).size;
-  const W = weekendDays.map((d) => ({ d, ...mdAgendaDay(cards, d, 6) }));
+  const P = mdAgendaPlan(today, nm, cards), first = P.tomorrow ? "Tomorrow" : "Today";
+  const ids0 = new Map(); [...P.D0.timed, ...P.D0.runs].forEach((x) => ids0.set(x.c.id, x.c));
+  const free0 = [...ids0.values()].filter((c) => c.free).length, SHOW = 8, more0 = P.D0.timed.length - SHOW;
+  const list0 = P.D0.timed.length ? `<ul class="rtt-ag__list" role="list">${P.D0.timed.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more0 > 0 ? `<p class="rtt-ag__more">and ${more0} more that day</p>` : "") : "";
+  const W = P.days.map((d) => ({ d, ...mdAgendaDay(cards, d, 6) }));
   const wAll = new Map(); W.forEach((w) => [...w.timed, ...w.runs].forEach((x) => wAll.set(x.c.id, x.c)));
   const wFree = [...wAll.values()].filter((c) => c.free).length;
-  const runIds = (w) => new Set(w.runs.map((x) => x.c.id));
-  const allWeekendRuns = W.length > 1 ? W[0].runs.filter((x) => runIds(W[1]).has(x.c.id)) : W[0].runs;
-  const wDays = weekendDays.map((d) => mdLongNoYear(d)).join(" and ");
-  const wBody = W.map((w) => (w.timed.length ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>${w.html}` : "")).join("");
-  return `<section class="rtt-ag" data-md-agenda data-day="${today}" aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} today and ${label === "Tomorrow" ? "tomorrow" : label.toLowerCase()}</h2><div class="rtt-ag__cols">`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">Today <span>${mdLongNoYear(today)}</span></h3>${tN ? mdAgendaCount(tN, tFree, "today") + T.html + mdAgendaRuns(T.runs, T.timed.length ? "Also open today:" : "Open today:") : '<p class="rtt-ag__n">Nothing on our list today.</p>'}</div>`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${label} <span>${wDays}</span></h3>${wAll.size ? mdAgendaCount(wAll.size, wFree, label === "Tomorrow" ? "tomorrow" : "this weekend") + wBody + mdAgendaRuns(allWeekendRuns, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
+  const both = W.length > 1 ? W[0].runs.filter((x) => W[1].runs.some((y) => y.c.id === x.c.id)) : W[0].runs;
+  const whenR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Also this weekend" ? "on Sunday" : "this weekend";
+  const headR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Next weekend" ? "next weekend" : "this weekend";
+  const count0 = ids0.size ? `<p class="rtt-ag__n">${ids0.size === 1 ? "1 event" : ids0.size + " events"} ${P.tomorrow ? "tomorrow" : P.finished ? "still to come today" : "today"}${free0 ? `, ${free0} free` : ""}</p>` : "";
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2><div class="rtt-ag__cols">`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}:` : `Open ${first.toLowerCase()}:`) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
     + `</div></section>`;
 }
 /* structured data: one Event per date. A series (every Sunday) becomes one Event for each Sunday with its own times;
@@ -2046,7 +2073,7 @@ function addMultiDates(html, today) {
   }
   out += html.slice(last);
   try { out = mdLd(out); } catch (e) { console.log("md ld", e && e.message); }
-  if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, today), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
+  if (today && !out.includes("data-md-agenda")) { try { const L = mdLocalNow(out), ag = mdAgenda(out, L ? L.day : today, L ? L.mins : null), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
@@ -2572,4 +2599,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow };
