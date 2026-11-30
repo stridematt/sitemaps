@@ -2544,7 +2544,7 @@ function mdShell(html, o) {
     .replace(/(<meta property="og:image:height" content=")\d+/, (m, k) => (o.img ? k + o.img.wide.h : m))
     .replace(/<link rel="alternate" type="text\/markdown"[^>]*>/, `<link rel="alternate" type="text/markdown" href="${o.md}" title="Today and this weekend as plain text">`)
     .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd);
-  const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "");
+  const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "").replace(/<style id="rtt-rail-css">[\s\S]*?<\/script>/, "");
   if (o.img) { const w = o.img.wide, add = [["og:image", `<meta property="og:image" content="${w.url}"/>`], ["og:image:width", `<meta property="og:image:width" content="${w.w}"/>`], ["og:image:height", `<meta property="og:image:height" content="${w.h}"/>`], ["twitter:image", `<meta name="twitter:image" content="${w.url}"/>`]]
     .filter(([k]) => !new RegExp(`<meta (?:property|name)="${k}"`).test(head)).map((x) => x[1]).join(""); if (add) head = head.replace("</head>", add + "</head>"); }
   return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
@@ -2905,6 +2905,77 @@ function mdAddCouplesFaq(html, path, today) {
   });
   return out;
 }
+/* owner request (Nov 30 2026): the home page's journey rail on the city page (phones only, New York first).
+   A small train rides a track under the header as the page scrolls; dots are the page's sections, the red runs as far
+   as you have read, and the bar names the next stop and jumps there when tapped. Nothing shows without JavaScript. */
+var MD_RAIL = `<style id="rtt-rail-css">
+.rhj{display:none}
+@media (max-width:860px){
+  .rhj{display:block;position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:42px;background:rgba(255,253,248,.94);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translateY(-120%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  .rhj.is-on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+  .rhj__next{display:flex;align-items:center;gap:9px;width:100%;height:40px;margin:0;padding:0 6vw;border:0;background:transparent;color:#2b2622;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+  .rhj__k{flex:none;font-size:13px;font-weight:700;color:#6b625b}
+  .rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2}
+  .rhj__go:empty{display:none}
+  .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
+  .rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+  .rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0))}
+  .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+  .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
+  .rhj__train{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transform:translateX(calc(var(--rhj-p,0) * (100vw - 12px)));will-change:transform}
+  .header--menu-open .rhj{display:none}
+}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on{transition:none}}
+</style><script id="rtt-rail-js">(function(){
+ function init(){
+  if(!window.matchMedia||document.querySelector('nav.rhj'))return;
+  var mq=window.matchMedia('(max-width:860px)'),still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs=[['#rtt-big','Top picks'],['section.rtt-ag',"What's on today"],['#find','Find your events'],['.rtt-fp__h--free','Free events'],['.rtt-fp__h--paid','Ticketed events'],['#planner','The season calendar'],['#weekly-emails','Weekly emails'],['#faq','Your questions']];
+  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1]})}});
+  stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  if(stops.length<3)return;
+  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Page journey');
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>';
+  document.body.appendChild(rail);rail.inert=true;
+  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
+  var dots=stops.map(function(){var i=document.createElement('i');i.className='rhj__stop';track.insertBefore(i,train);return i});
+  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
+  var next=-1,raf=0;
+  function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the rail sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
+  function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden')hb=Math.round(r.bottom)});return hb}
+  var pos=null,stale=true,lastHb=-1,done=[];
+  function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
+    var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(Math.max(0,Math.min(1,(tops[i]-first)/span))*100)+'%'}
+  function paint(){raf=0;
+    var y=window.pageYOffset,vh=window.innerHeight;
+    if(!mq.matches){if(rail.classList.contains('is-on')){rail.classList.remove('is-on');rail.inert=true;document.documentElement.style.scrollPaddingTop=''}return}
+    var hb=below();
+    if(stale||!pos)measure();
+    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
+    var line=y+hb+60,p=Math.max(0,Math.min(1,(line-pos.first)/pos.span));rail.style.setProperty('--rhj-p',p.toFixed(4));
+    var n=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
+    var on=y>pos.start&&(y+vh)<pos.foot+120;
+    if(on!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+52)+'px':''}
+  }
+  function fresh(){stale=true;req()}
+  function req(){if(!raf)raf=requestAnimationFrame(paint)}
+  window.addEventListener('load',fresh);
+  if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
+  document.addEventListener('toggle',function(){stale=true;req()},true);
+  btn.addEventListener('click',function(){if(next<0)return;var s=stops[next],hb=below();
+    try{if(typeof gtag==='function')gtag('event','city_rail_go',{stop:s.name,page_path:location.pathname})}catch(e){}
+    window.scrollTo({top:top(s.el)-hb-52,behavior:still?'auto':'smooth'})});
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
+  if(mq.addEventListener)mq.addEventListener('change',fresh);
+  paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>`;
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2948,6 +3019,7 @@ function addMultiDates(html, today) {
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
+  if (!out.includes('id="rtt-rail-js"')) { const e = out.lastIndexOf("</body>"); out = e > 0 ? out.slice(0, e) + MD_RAIL + out.slice(e) : out + MD_RAIL; }
   return out;
 }
 /* ---- Nov 29 2026 (owner request): no email gates on the Christmas events filters or map links, and an address

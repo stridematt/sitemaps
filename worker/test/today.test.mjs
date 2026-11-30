@@ -298,6 +298,14 @@ test("couples questions in the FAQ and its structured data", () => {
   assert.ok(ql && ql.every(([q, h, t]) => !/<a /.test(t) && /\(/.test(t)), "plain answers with dates for structured data");
 });
 
+// Journey rail (phones): once on the city page, its script parses, and the today page has none
+test("city page journey rail", () => {
+  assert.equal((city.match(/id="rtt-rail-js"/g) || []).length, 1);
+  new Function(city.match(/<script id="rtt-rail-js">([\s\S]*?)<\/script>/)[1]);
+  assert.equal((M.addMultiDates(city, "2026-12-02") || city).match(/id="rtt-rail-js"/g).length, 1, "never twice");
+  assert.ok(!wk.includes("rtt-rail"), "not on the today page");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
