@@ -5262,6 +5262,30 @@ function mdPerfFix(code) {
   out = out.replace("function run(){\n  var L=lang(); if(!L) return;", "var __rttL;function run(){\n  var L=__rttL!==undefined?__rttL:(__rttL=lang()); if(!L) return;");
   return out;
 }
+// Side-rail ad note (the "Our story · ad-free for $1" card under Google's side rail ads, from the site's footer code, block
+// "RTT auto ad note v6"). Two faults, fixed here on every page until the footer copy is changed too:
+// 1. a 300x600 rail on a laptop-height screen left no room for the card above or below, so the Ad-Free offer never showed;
+//    the card now falls back to just its button (about 50px), which fits under the rail.
+// 2. any change in the measured spot (Google's collapse arrow and the creative settling move it by a few pixels) hid the card
+//    and showed it again 150ms later, so it flashed (Google moves the rails up and down as the site header hides and
+//    shows); a rail card already showing now just moves with its rail.
+var MD_AAN_FIX = [
+  ["'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+",
+   "'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+'.rtt-aan-fx--mini>img,.rtt-aan-fx--mini>b,.rtt-aan-fx--mini>span{display:none!important}.rtt-aan-fx--rail.rtt-aan-fx--mini{padding:6px 30px 6px 6px}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__g{margin:0}'+"],
+  ["var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8;",
+   "var hd=vis(d.querySelector('header#header')),floor=(hd?Math.max(0,hd.bottom):0)+8,below=Math.round(r.bottom+36);n.classList.remove('rtt-aan-fx--mini');var h=n.offsetHeight,above=r.top-h-8;"],
+  ["var top=below+h<=vh-8?below:(above>=(hd?Math.max(0,hd.bottom):0)+8?above:null);",
+   "var top=below+h<=vh-8?below:(above>=floor?above:null);if(top===null){n.classList.add('rtt-aan-fx--mini');h=n.offsetHeight;above=r.top-h-8;top=below+h<=vh-8?below:(above>=floor?above:null)}"],
+  ["if(n.__p!==P){ /* new spot",
+   "if(n.__p!==P&&rail&&n.classList.contains('on')&&n.__lf===lf){n.__p=P;s.top=tp;}else if(n.__p!==P){n.__lf=lf; /* new spot"]
+];
+function mdAdNoteFix(html) {
+  if (!html || !html.includes("rtt-aan-fx--rail") || html.includes("rtt-aan-fx--mini")) return html;
+  for (const [a] of MD_AAN_FIX) if (html.split(a).length !== 2) return html;   // all four or none
+  let out = html;
+  for (const [a, b] of MD_AAN_FIX) out = out.replace(a, () => b);
+  return out;
+}
 function mdPerf(html) {
   if (!html || html.includes('id="rtt-perf"')) return html;
   let out = mdPerfFix(html);
@@ -6007,6 +6031,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
           const html = await res.text();
           let out = mdRobots(html);
+          try { out = mdAdNoteFix(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname)) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
@@ -6073,4 +6098,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
