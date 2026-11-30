@@ -4,7 +4,7 @@
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31173,
+ "event_pages_listed": 31172,
  "count_mismatch": [],
  "uncounted_city_pages": [
   [
@@ -878,6 +878,12 @@
    "Redmond Lights"
   ],
   [
+   "/christmas-events/rocket-city-trash-pandas-christmas-light-show-madison-al",
+   "2026-12-27",
+   "/christmas-events/decatur-al",
+   "Rocket City Trash Pandas Christmas Light Show (Not Happening in 2026)"
+  ],
+  [
    "/christmas-events/san-jose-holiday-lights-san-jose-ca",
    "2027-01-01",
    "/christmas-events/san-jose-ca",
@@ -1096,7 +1102,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 68,
-  "United States": 57,
+  "United States": 58,
   "Belgium": 25,
   "Argentina": 7,
   "Portugal": 7,
@@ -1195,7 +1201,7 @@
   ],
   [
    "/christmas-events/allen-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/allendale-mi/this-weekend",
@@ -1207,7 +1213,7 @@
   ],
   [
    "/christmas-events/alpharetta-ga/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/anaheim-ca/this-weekend",
@@ -1219,7 +1225,7 @@
   ],
   [
    "/christmas-events/ann-arbor-mi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/annapolis-md/this-weekend",
@@ -1263,7 +1269,7 @@
   ],
   [
    "/christmas-events/athens-ga/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/atlanta-ga/this-weekend",
@@ -1283,7 +1289,7 @@
   ],
   [
    "/christmas-events/aurora-co/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/aurora-il/this-weekend",
@@ -1303,7 +1309,7 @@
   ],
   [
    "/christmas-events/baraboo-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/baton-rouge-la/this-weekend",
@@ -2235,99 +2241,99 @@
   ],
   [
    "/christmas-events/holly-springs-nc/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/honolulu-hi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/hot-springs-ar/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/houma-la/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/houston-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/howell-mi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/huntersville-nc/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/huntington-beach-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/huntsville-al/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/hutto-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/hyattsville-md/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/independence-mo/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/indianapolis-in/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/indio-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/iowa-city-ia/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/irvine-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/irving-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/issaquah-wa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jackson-ms/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jacksonville-beach-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jacksonville-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/janesville-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jersey-city-nj/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/joliet-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jonesboro-ar/this-weekend",
@@ -2335,7 +2341,7 @@
   ],
   [
    "/christmas-events/joplin-mo/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kalamazoo-mi/this-weekend",
@@ -2731,7 +2737,7 @@
   ],
   [
    "/christmas-events/monument-co/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/moraga-ca/this-weekend",
@@ -2891,11 +2897,11 @@
   ],
   [
    "/christmas-events/odessa-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/oklahoma-city-ok/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/olathe-ks/this-weekend",
@@ -2903,19 +2909,19 @@
   ],
   [
    "/christmas-events/olympia-wa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/omaha-ne/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/ontario-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/orange-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/organizer",
@@ -2923,7 +2929,7 @@
   ],
   [
    "/christmas-events/orland-park-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/orlando-fl/this-weekend",
