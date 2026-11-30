@@ -3645,6 +3645,28 @@ function mdDateLinks(html) {
   out += html.slice(last);
   return n ? out.replace("</head>", MD_DL_CSS + "</head>") : html;
 }
+/* owner request (Nov 30 2026): a switched-on city page really changes every day (what's on today, the counts, the
+   dates still to come), so it says so: "Updated <today>" at the top, and today's date as the page's dateModified in
+   its meta tags and structured data (the hour the page was built, city time). datePublished stays as it was, and the
+   "last checked" dates on the events stay the real dates each one was checked. */
+var MD_MOL_F = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+function mdFreshDates(html, day, stamp) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return html;
+  const d = new Date(day + "T12:00:00Z"), long = `${MD_MOL_F[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
+  const canon = mdCanon(html);
+  let out = html.replace(/(<p class="rtt-post__meta"><span>Updated )<time datetime="[^"]*">[^<]*<\/time>/, (m, a) => `${a}<time datetime="${stamp}">${long}</time>`);
+  out = out.replace(/(<meta itemprop="dateModified" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
+  // the page's own Article / WebPage data (the one whose url is this page); events and other blocks keep their dates
+  out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
+    if (!j.includes('"dateModified"')) return m;
+    return a + j.replace(/("url":"([^"]*)"[^{}]{0,600}?"dateModified":")[^"]*(")|("dateModified":")[^"]*("[^{}]{0,600}?"url":"([^"]*)")/g, (all, p1, u1, p2, q1, q2, u2) => {
+      const u = (u1 || u2 || "").replace(/\/$/, ""); if (canon && u !== canon.replace(/\/$/, "")) return all;
+      return p1 ? p1 + stamp + p2 : q1 + stamp + q2;
+    }) + b; });
+  if (!/property="article:modified_time"/.test(out)) out = out.replace("</head>", `<meta property="article:modified_time" content="${stamp}">\n</head>`);
+  else out = out.replace(/(<meta property="article:modified_time" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
+  return out;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -3670,6 +3692,7 @@ function addMultiDates(html, today) {
   const L = mdLocalNow(out), ids = new Map(), nmL = L ? L.mins : 12 * 60, dayL = L ? L.day : today;
   const stamp = `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:${String(nmL % 60).padStart(2, "0")}${L ? L.off : ""}`;
   try { out = mdLd(out, ids, L ? stamp : null); } catch (e) { console.log("md ld", e && e.message); }
+  try { out = mdFreshDates(out, dayL, L ? `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:00${L.off}` : `${dayL}T00:00:00Z`); } catch (e) { console.log("fresh dates", e && e.message); }
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
@@ -4237,4 +4260,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

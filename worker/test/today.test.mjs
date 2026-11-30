@@ -460,3 +460,11 @@ console.log(`${n} today-page tests passed`);
   if (M.mdDateLinks(o) !== o) throw new Error("date links once");
   console.log("ok date links");
 }
+
+// Switched-on city pages say they were updated today (they are rebuilt every day); datePublished stays
+{
+  const h = '<head><link rel="canonical" href="https://www.rallytakesthetrain.com/christmas-events/x-ny"/><meta itemprop="datePublished" content="2026-11-26T07:06:34-0800"/><meta itemprop="dateModified" content="2026-11-26T07:06:35-0800"/><script type="application/ld+json">{"url":"https://www.rallytakesthetrain.com/christmas-events/x-ny","datePublished":"2026-11-26T07:06:34-0800","dateModified":"2026-11-26T07:06:35-0800"}</script><script type="application/ld+json">{"@type":"Event","url":"https://www.rallytakesthetrain.com/christmas-events/other-ny","dateModified":"2026-11-01"}</script></head><p class="rtt-post__meta"><span>Updated <time datetime="2026-11-26T15:30:00-05:00">November 26, 2026</time></span></p>';
+  const o = M.mdFreshDates(h, "2026-11-30", "2026-11-30T06:00-05:00");
+  if (!o.includes('Updated <time datetime="2026-11-30T06:00-05:00">November 30, 2026</time>') || !o.includes('<meta itemprop="dateModified" content="2026-11-30T06:00-05:00"/>') || !o.includes('"datePublished":"2026-11-26T07:06:34-0800","dateModified":"2026-11-30T06:00-05:00"') || !o.includes('"dateModified":"2026-11-01"') || !o.includes('article:modified_time" content="2026-11-30T06:00-05:00"')) throw new Error("fresh dates");
+  console.log("ok fresh dates");
+}
