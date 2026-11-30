@@ -3387,7 +3387,10 @@ function mdIntro(html, path) {
     hasMail ? `<li><strong><a href="#weekly-emails">Get one email a week</a></strong> with the best new events we find, all season long.</li>` : "",
   ].filter(Boolean).join("");
   const stN = mdStateName(html), st = stN ? "/christmas-events/" + stN.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
-  const more = [st ? `<a href="${st}">Christmas events across ${mdEsc(mdStateName(html) || "the state")}</a>` : "", path.startsWith("/christmas-events/") ? `<a href="${path.replace("/christmas-events/", "/christmas-eve-services/")}">Christmas Eve services in ${C}</a>` : "", `<a href="/christmas-live-around-the-world">Christmas live around the world</a>`].filter(Boolean);
+  // Nov 30 2026 link audit: only 414 of the 662 cities have a Christmas Eve services page; the rest link to the
+  // services finder (the city link 404'd). MD_SV is the services index, loaded before the page is healed.
+  const eve = path.replace("/christmas-events/", "/christmas-eve-services/"), hasEve = !!(MD_SV && ((MD_SV.cities && MD_SV.cities[eve]) || (MD_SV.guides && MD_SV.guides[eve])));
+  const more = [st ? `<a href="${st}">Christmas events across ${mdEsc(mdStateName(html) || "the state")}</a>` : "", path.startsWith("/christmas-events/") ? (hasEve ? `<a href="${eve}">Christmas Eve services in ${C}</a>` : `<a href="${SERVICES_HUB}">Christmas Eve services near you</a>`) : "", `<a href="/christmas-live-around-the-world">Christmas live around the world</a>`].filter(Boolean);
   const box = `<section class="rtt-how" aria-labelledby="rtt-how-h">${who ? `<ul class="rtt-how__who">${who}</ul>` : ""}<h2 class="rtt-how__h" id="rtt-how-h">How to use this guide</h2><ol class="rtt-how__steps">${steps}</ol>`
     + `<p class="rtt-how__more">More Christmas: ${mdAnd(more)}.</p></section>`;
   return lede + box;
@@ -5128,13 +5131,26 @@ function goLayer(html, lang) {
   return out === html ? null : out;
 }
 __name(goLayer, "goLayer");
+/* Nov 30 2026 link audit. MD_SV: the Christmas Eve services index (which city services pages exist), set by
+   healed() before a city page is healed. mdStateLinks: some pages link their state as /christmas-events/<two
+   letters> (404); those go to the state page when it exists. */
+var MD_SV = null;
+function mdSetServices(sv) { MD_SV = sv || null; }
+function mdStateLinks(html, live) {
+  const states = (live && live.states) || {};
+  return html.replace(/(href="|"(?:url|@id|item)"\s*:\s*"https:\/\/www\.rallytakesthetrain\.com)\/christmas-events\/([a-z]{2})(["#?])/g, (m, pre, code, end) => {
+    const name = MD_US[code]; if (!name) return m;
+    const p = "/christmas-events/" + name.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    return states[p] ? `${pre}${p}${end}` : m;
+  });
+}
 function runHealer(kind, html, live, path, today, cardDb) {
   if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
   const mod = live.mod && live.mod[path];
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -5158,6 +5174,7 @@ async function healed(request, path, kind, live, ctx, env) {
     try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; console.log("card lookup", e && e.message); }
     if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
   }
+  if (kind === "city") { try { MD_SV = await getServices(ctx); } catch (e) { MD_SV = null; } }
   try {
     out = runHealer(kind, html, live, path, today, cardDb);
   } catch (e) {
@@ -5569,4 +5586,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

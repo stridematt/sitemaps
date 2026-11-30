@@ -141,6 +141,21 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
   `id="faq"` (`mdTidyCards`). Those pages have no filter bar, so the intro starts with the today page.
 - llms.txt names the first 162 cities one by one and the 500 in one line that points to the today-pages sitemap.
 
+## Link audit (Nov 30 2026)
+
+All 662 city pages and their today pages were rendered and every internal link (16,834 addresses) was checked
+against the site. Two causes of 404s, both fixed in the Worker:
+
+- The "More Christmas" line linked every city to `/christmas-eve-services/<city>`, but only 414 of the 662 have
+  that page. It now links the city's services page only when the services index (`MD_SV`, loaded before healing)
+  has it, and the services finder (`/christmas-eve-services-near-me`) otherwise.
+- Some Squarespace pages link their state as `/christmas-events/<two letters>` (ca, nj, wi, or …), which 404s.
+  `mdStateLinks` points those at the state page (`/christmas-events/california`), on every city page, in links and
+  schema alike.
+
+One card (Breakfast with Santa at Outlets at Castle Rock) links to an event page that no longer exists; that card
+needs fixing in Squarespace.
+
 ## Rollout steps for one city
 
 1. Add the path to `MD_PAGES` (and `MD_WK_IMG` once the images exist).
