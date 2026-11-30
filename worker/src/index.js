@@ -2186,8 +2186,8 @@ function mdMoreLinks(base, city, sv) {
   const churches = Array.isArray(ci) ? +ci[0] || 0 : g ? +g.churches || 0 : 0;
   if (ci || g) out.push({ href: eve, k: "Christmas Eve", t: `Christmas Eve services at churches in ${city}`, d: churches > 1 ? `Service times at ${fmtN(churches)} churches, from candlelight to midnight Mass.` : "Service times, from candlelight to midnight Mass." });
   if (st) out.push({ href: "/blog/christmas-train-ride-" + st.toLowerCase().replace(/ /g, "-"), k: "Christmas trains", t: `Christmas trains in ${st}`, d: `Santa trains and holiday train rides across ${st}.` });
-  out.push({ href: "/best-christmas-gifts-for-kids", k: "Gifts", t: "Best Christmas gifts for kids", d: "Gift ideas for kids, by age." });
-  out.push({ href: "/merry-christmas-in-different-languages", k: "Around the world", t: "How to say Merry Christmas in 103 languages", d: "With the pronunciation, to try at the table." });
+  out.push({ href: "/best-christmas-gifts-for-kids", k: "Gifts", t: "Best Christmas gifts for kids", d: "Picks by age, from 1 to 10: trains, books, STEM, art and stocking stuffers." });
+  out.push({ href: "/merry-christmas-in-different-languages", k: "Around the world", t: "How to say Merry Christmas in 103 languages", d: "With easy pronunciation, to try at the table." });
   return out;
 }
 function mdMoreHtml(links, city) {
