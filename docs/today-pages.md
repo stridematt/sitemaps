@@ -1,0 +1,113 @@
+# Today pages: "Christmas events for kids in <city> today and this weekend"
+
+Each Christmas city guide can have a second page at **`/christmas-events/<city>/this-weekend`**. It answers the
+time-sensitive searches ("Christmas events NYC today", "things to do with kids in NYC this weekend", "free Christmas
+events NYC this weekend"). The city page stays the season guide ("Christmas events for kids in NYC 2026").
+
+New York is the first city: https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend
+
+The Worker builds the page from the city page it already serves, inside the site's own header, menu and footer. There
+is no Squarespace page to create or keep up. Everything below is automatic once a city is switched on.
+
+## Add a city (one line)
+
+1. **Check the city page.** It needs event cards with dates (`data-cal`), event-page links, and timed events in its
+   structured data. The time zone is read from those times. Big cities with 20+ upcoming events are the best
+   candidates.
+2. **Switch it on.** Add the city path to `MD_PAGES` in `worker/src/index.js`:
+   ```js
+   var MD_PAGES = new Set(["/christmas-events/new-york-ny", "/christmas-events/chicago-il"]);
+   ```
+3. **Open a PR and merge.** CI runs `worker/test/today.test.mjs`, which enforces the rules below. Workers Builds
+   deploys.
+4. **Check it live:**
+   ```sh
+   node tools/check-today-page.mjs chicago-il
+   ```
+   Every line must say PASS.
+5. **Search Console.**
+   - URL Inspection on the new URL, then Request indexing.
+   - A week later, check Performance for both pages. "Today / this weekend" queries should land on the today page,
+     and "2026 / guide" queries on the city page.
+6. **Google's Rich Results Test.** Run it on the new URL: Event and Breadcrumb should be detected with no errors.
+
+Switching a city on also gives it the city-card teaser, the `.md` plain-text copy, the sitemap entry and the llms.txt
+listing. The llms.txt line is added by hand, in the "What's on today" section.
+
+## Rules: what makes it its own page
+
+These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-page.mjs`.
+
+1. **Own intent, own tags.**
+   - Title "<Short city> Christmas Events for Kids Today & This Weekend (<year>)". The H1 reads "…Today and This
+     Weekend".
+   - The meta description is written from today's summary sentence and changes every day.
+   - The canonical, og:url and twitter:url point to the page itself.
+   - One H1. No hreflang copied from the city page.
+2. **The city page is a teaser, not a second today page.**
+   - The city card's heading is "Coming up in <city>" and never says today or this weekend.
+   - Its lists are short, and "and N more" plus "See everything on today and this weekend" link to the today page.
+   - The dated `ItemList`s live only on the today page.
+3. **Content the city page doesn't have.**
+   - Every row shows time, venue, cost and a short description, plus Add to my plan and See the details and price.
+   - Quick answers (today, this weekend, free this weekend) are written from that day's lists.
+   - The page may share at most 35% of its 8-word runs with the city page. New York shares about 22%. Most of the
+     overlap is event names, which is expected.
+   - When adding anything new, ask: would a parent get this on the city page? If yes, don't add it here.
+4. **Time-aware.**
+   - Finished events leave Today, and after the last one ends it shows Tomorrow.
+   - It's cached 10 minutes. The page script also hides finished events, marks Live now and reloads at midnight.
+   - A today page that shows yesterday is worse than none.
+5. **Structured data describes only what the page shows.** See the next section.
+6. **Every event is actionable.**
+   - Add to my plan writes to the same Create Your Christmas plan as the city page (`rtt-plan-v1`), filed under the
+     city slug.
+   - See the details and price goes to the event page, for the extra pageview.
+
+7. **Internal links at the foot** ("More Christmas in <city>"), each city its own, nothing set by hand (`mdMoreLinks`):
+   - the city's Christmas Eve services page, only when the services data has that city (with its church count);
+   - the state's Christmas train rides (`/blog/christmas-train-ride-<state>`, every US state);
+   - Best Christmas gifts for kids;
+   - How to say Merry Christmas in 103 languages.
+
+   They're also listed in the page's `relatedLink`. The live checker confirms every link answers 200. To add a link
+   for every city, add it in `mdMoreLinks`; to add one for a single city, add a condition on its slug there.
+
+Things not to do:
+- Don't build rows as city-page cards (`section.rtt-pe-ride`). The ad script would put ads between rows, and the
+  planner would treat the short list as the whole city and flag a family's other events as "no longer listed".
+- Don't put dates in the URL.
+- Don't copy the city page's intro or tips.
+- Don't add `VideoObject` (see below).
+
+## Structured data (`mdWkSchema`)
+
+One `@graph`, built in one function so every city gets the same complete set:
+
+| Node | What | Notes |
+|---|---|---|
+| `CollectionPage` (`<url>`) | name, headline, description (today's sentence), inLanguage, datePublished (launch), dateModified (render time, city time zone), isPartOf `#website`, publisher `#org`, author `#kelsey`, about, contentLocation and spatialCoverage (`City` with `GeoCoordinates` from the page's og:latitude/og:longitude), audience (parents), primaryImageOfPage and image (city image, https), breadcrumb, mainEntity (both lists), hasPart (lists and FAQ), relatedLink (city guide, live page and the internal links at the foot), significantLink (city guide, live page), keywords, speakable (H1, summary, answers) | The site-wide `#website`, `#org` and `#kelsey` nodes are already on every page |
+| `BreadcrumbList` | Christmas events › <city> › Today and this weekend | Matches the visible breadcrumb |
+| `ItemList #today` | Today's (or tomorrow's) events in time order | Each item is the full dated `Event` from the city page's own data. `isAccessibleForFree` is set when the guide says free. `url` is the event page. `subjectOf` is the city guide and this page |
+| `ItemList #weekend` | The weekend's dated sessions, then what's open all weekend | Same |
+| `FAQPage #qa` | The three quick answers, word for word as shown | Google limits FAQ rich results to some sites, but the markup still helps AI answers and is valid |
+
+The checks (test and live checker) require these four types, every listed Event to have name, startDate, location
+and url, list counts and positions to match, and every `@id` reference to resolve on the page.
+
+**Video.** No `VideoObject` or `BroadcastEvent` on the today page. Google only allows video markup for a video that
+plays on that page, and the Watch live buttons link to another page. The place for video markup is
+`/christmas-live-around-the-world`, which embeds YouTube videos. If those embeds are marked up there (`VideoObject`,
+plus `BroadcastEvent` with `isLiveBroadcast` for real live streams), the live page can show a LIVE badge in search.
+If a today page ever embeds a stream, mark up that stream on that page.
+
+## Files
+
+- `worker/src/index.js`:
+  - `MD_PAGES` is the switch.
+  - `mdWeekendPage` builds the page, `mdWkSchema` its structured data and `mdShell` its frame.
+  - `MD_WK_CSS` and `MD_WK_JS` are the page's styles and script.
+  - `serveWeekend` serves the page and caches it for 10 minutes.
+  - The city card is `mdAgenda`, the plain-text copy `mdMarkdown`, and the sitemap entry `mdSitemap`.
+- `worker/test/today.test.mjs`: the rules, run in CI and before every deploy.
+- `tools/check-today-page.mjs`: the same rules against the live site.
