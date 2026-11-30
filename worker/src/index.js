@@ -2110,7 +2110,7 @@ function mdAgendaPlan(today, nm, cards) {
    data (ItemList of the day's Events, page dateModified) and into a plain-text copy at <page>.md, listed in llms.txt.
    mdSumText is written once and also runs in the page (copied into MD_JS), so both always say the same thing. ---- */
 function mdSumText(o) {   // written the way a friend would tell you, not a database; also runs in the page (ES5)
-  function ev(k) { return k === 1 ? "1 Christmas event for kids" : k + " Christmas events for kids"; }
+  function ev(k) { return k === 1 ? "1 Christmas event" : k + " Christmas events"; }
   function fr(k, f) { return !f ? "" : f === k ? (k === 1 ? ", and it's free" : ", and they're all free") : f === 1 ? ", and 1 of them is free" : ", and " + f + " of them are free"; }
   function two(a) { return a.length < 2 ? a.join("") : a[0] + " and " + a[1]; }
   var s = "";
@@ -2131,7 +2131,7 @@ function mdSumText(o) {   // written the way a friend would tell you, not a data
 }
 function mdText(s) { return String(s).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&"); }
 function mdClock(nm) { const h = Math.floor(nm / 60), m = nm % 60; return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; }
-function mdCity(html) { return (html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || [])[1] || "this city"; }
+function mdCity(html) { const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
 function mdCanon(html) { return (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || ""; }
 /* everything the section, the sentence, the structured data and the text copy are drawn from */
 function mdAgendaData(html, today, nm) {
@@ -2174,8 +2174,8 @@ function mdAgendaLd(A, url, stamp, ids, pageOnly) {
   const LW = []; A.W.forEach((w) => items([...w.timed, ...w.runs], w.d).forEach((li) => { const k = li.item ? li.item["@id"] : li.url; if (!LW.some((y) => (y.item ? y.item["@id"] : y.url) === k)) LW.push({ ...li, position: LW.length + 1 }); }));
   const city = mdText(A.city), g = [];
   if (pageOnly) return `<script type="application/ld+json" id="rtt-ag-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "@id": url, url, dateModified: stamp, ...(A.wk ? { relatedLink: [SITE_ORIGIN + A.wk] } : {}), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__sum"] } }] }).replace(/</g, "\\u003c")}</script>`;
-  g.push({ "@type": "ItemList", "@id": url + "#today", name: `Christmas events for kids in ${city} on ${mdLongNoYear(A.P.d0)}, ${year(A.P.d0)}`, description: mdText(A.sum), dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 });
-  if (LW.length) g.push({ "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events for kids in ${city}, ${A.P.label.toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" and ")}, ${year(A.P.days[0])}`, dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW });
+  g.push({ "@type": "ItemList", "@id": url + "#today", name: `Christmas events in ${city} on ${mdLongNoYear(A.P.d0)}, ${year(A.P.d0)}`, description: mdText(A.sum), dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 });
+  if (LW.length) g.push({ "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events in ${city}, ${A.P.label.toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" and ")}, ${year(A.P.days[0])}`, dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW });
   g.push({ "@type": "WebPage", "@id": url, url, dateModified: stamp, hasPart: g.map((x) => ({ "@id": x["@id"] })), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__h", ".rtt-ag__sum"] } });
   return `<script type="application/ld+json" id="rtt-ag-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
 }
@@ -2190,7 +2190,7 @@ function mdMarkdown(html, base, wx) {
   const rows = (list, max) => list.slice(0, max || 999).map((x) => `- ${x.st ? mdShortTime(x.st) : "All day"}: ${link(x.c)}${fr(x.c)}`).join("\n");
   const runs = (r, lab) => (r.length ? `\n\n${lab} ${r.map((x) => link(x.c) + fr(x.c)).join(", ")}` : "");
   const y = (d) => d.slice(0, 4), first = A.first.toLowerCase();
-  let md = `# Christmas events for kids in ${city}: ${first} and ${A.P.label.toLowerCase()}\n\n`
+  let md = `# Christmas events in ${city} for kids, families and couples: ${first} and ${A.P.label.toLowerCase()}\n\n`
     + `Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${y(day)} (${city} time${L ? ", UTC" + L.off : ""}). This copy is rebuilt from the guide automatically, at least once an hour.\n`
     + `Today and this weekend, with times and details: ${url}${MD_WK}\nFull season guide with maps, photos and calendar links: ${url}\n\n`
     + `${T(A.sum)}\n\nWatch Christmas live around the world (tree lightings, markets, parades and Santa, free): ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
@@ -2202,7 +2202,7 @@ function mdMarkdown(html, base, wx) {
   md += A.wAll.size ? A.W.map((w) => (w.timed.length ? (A.W.length > 1 ? `### ${mdLongNoYear(w.d)}\n\n` : "") + rows(w.timed) + "\n\n" : "")).join("") + (A.both.length ? `${A.W.length > 1 ? "Open all weekend:" : "Also open:"} ${A.both.map((x) => link(x.c) + fr(x.c)).join(", ")}\n\n` : "") : "Nothing on our list yet.\n\n";
   const lastDay = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
   const up = A.cards.filter((c) => !c.past && (!lastDay(c) || lastDay(c) >= day)), past = A.cards.length - up.length;
-  md += `## Every upcoming Christmas event for kids in ${city} (${up.length})\n\n`;
+  md += `## Every upcoming Christmas event in ${city} (${up.length})\n\n`;
   for (const c of up) {
     md += `### ${T(c.name)}${c.free ? " (free)" : ""}\n\n` + c.facts.map((f) => `- ${f[0]}: ${f[1]}`).join("\n") + (c.facts.length ? "\n" : "") + `- Details: ${link(c).replace(/^\[[^\]]*\]\(|\)$/g, "")}\n\n`;
   }
@@ -2454,19 +2454,19 @@ function mdWkSchema(o) {
   return [
     { "@type": "CollectionPage", "@id": url, url, name: h1, headline: h1, description: sum, inLanguage: "en-US",
       datePublished: MD_WK_LAUNCH, dateModified: stamp, isPartOf: site("#website"), publisher: site("#org"), author: site("#kelsey"),
-      about: { "@type": "Thing", name: `Christmas events for kids in ${cityT}` }, contentLocation: city, spatialCoverage: city,
-      audience: { "@type": "PeopleAudience", audienceType: "Parents and families with young children" },
+      about: { "@type": "Thing", name: `Christmas events in ${cityT} for kids, families and couples` },
+      audience: [{ "@type": "PeopleAudience", audienceType: "Families with children" }, { "@type": "PeopleAudience", audienceType: "Couples" }, { "@type": "PeopleAudience", audienceType: "Adults" }], contentLocation: city, spatialCoverage: city,
       ...(o.img ? { primaryImageOfPage: { "@id": url + "#image" }, image: [o.img.wide, o.img.social].map((x, i) => ({ "@type": "ImageObject", ...(i ? {} : { "@id": url + "#image" }), url: x.url, contentUrl: x.url, width: x.w, height: x.h,
           caption: `Christmas events for kids in ${cityT} this weekend`, creditText: "Rally Takes the Train", creator: site("#org"), copyrightNotice: `© ${yr} Rally Takes the Train` })), thumbnailUrl: o.img.wide.url }
         : img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
       relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS, ...Object.values(MD_SHOP).map((x) => SITE_ORIGIN + x.href)], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
-      keywords: [`Christmas events ${cityT} today`, `things to do with kids in ${cityT} this weekend`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
+      keywords: [`Christmas events ${cityT} today`, `Christmas events near me`, `things to do with kids in ${cityT} this weekend`, `Christmas date ideas ${cityT}`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum", ".rtt-wk__a"] } },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
-    { "@type": "ItemList", "@id": url + "#today", name: `Christmas events for kids in ${cityT} on ${mdLongNoYear(P.d0)}, ${yr}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 },
-    { "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events for kids in ${cityT}: ${P.days.map(mdLongNoYear).join(" and ")}, ${P.days[0].slice(0, 4)}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW },
-    { "@type": "FAQPage", "@id": url + "#qa", url: url + "#wk-qa", name: `Christmas events for kids in ${cityT}: quick answers`, isPartOf: { "@id": url }, inLanguage: "en-US", dateModified: stamp,
+    { "@type": "ItemList", "@id": url + "#today", name: `Christmas events in ${cityT} on ${mdLongNoYear(P.d0)}, ${yr}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 },
+    { "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events in ${cityT}: ${P.days.map(mdLongNoYear).join(" and ")}, ${P.days[0].slice(0, 4)}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW },
+    { "@type": "FAQPage", "@id": url + "#qa", url: url + "#wk-qa", name: `Christmas events in ${cityT}: quick answers`, isPartOf: { "@id": url }, inLanguage: "en-US", dateModified: stamp,
       mainEntity: qa.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }
   ];
 }
@@ -2496,19 +2496,19 @@ function mdWeekendPage(html, base, sv, wx) {
   const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
   const freeW = [...A.wAll.values()].filter((c) => c.free).map((c) => mdText(c.name)).slice(0, 4);
   const qa = [
-    [`What Christmas events for kids are on in ${cityT} ${fl}?`, mdText(A.sum).split(/\s+(?=Planning ahead\?)/)[0]],
+    [`What Christmas events are on in ${cityT} ${fl}?`, mdText(A.sum).split(/\s+(?=Planning ahead\?)/)[0]],
     [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${A.wFree ? `, ${A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
-    [`Are there free Christmas events for kids in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
+    [`Are there free Christmas events in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
   ];
   body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">Quick answers</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
-  body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>See all ${upN} Christmas events for kids in ${A.city} this season</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
+  body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>See all ${upN} Christmas events in ${A.city} this season</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
   const more = mdMoreLinks(base, A.city, sv); body += mdMoreHtml(more, A.city);
   const evFor = (xs, when) => { const cs = [...new Map(xs.map((x) => [x.c.id, x])).values()]; return { any: cs.length, outdoor: [...new Map(cs.filter((x) => mdOutdoor(x.c)).map((x) => [x.c.id, mdText(x.c.name)])).values()], evening: cs.some((x) => (mdMins(x.st) || 0) >= 16 * 60), when, When: when.charAt(0).toUpperCase() + when.slice(1) }; };
   const usCity = !!MD_US[(base.split("/").pop().match(/-([a-z]{2})$/) || [])[1]];
   const wxHtml = mdWxSection(wx, { offMin: L ? L.tz : -300, us: usCity, city: A.city, d0: P.d0, first, days: P.days, label: P.label, stamp,
     ev0: evFor([...P.D0.timed, ...P.D0.runs], fl), evW: W.map((w) => evFor([...w.timed, ...w.runs], MD_WDL[mdDate(w.d).getUTCDay()])) });
   const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_WDL[mdDate(w.d).getUTCDay()]]) : [[`#weekend`, P.label]]), ...(A.both.length ? [["#open", W.length > 1 ? "Open all weekend" : "Also open"]] : [])];
-  const tz = L ? L.tz : -300, h1 = `Christmas Events for Kids in ${A.city} Today and This Weekend`;
+  const tz = L ? L.tz : -300, h1 = `Christmas Events in ${A.city} Today and This Weekend`;
   const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
     + `<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/christmas-events-for-kids">Christmas events</a><span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>Today and this weekend</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
@@ -2522,7 +2522,7 @@ function mdWeekendPage(html, base, sv, wx) {
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more, img: wkImg });
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
-  const title = `${short} Christmas Events for Kids Today & This Weekend (${day.slice(0, 4)})`;
+  const title = `${short} Christmas Events Today & This Weekend (${day.slice(0, 4)})`;
   const desc = mdClip(mdText(A.sum), 158);
   return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld, img: wkImg });
 }
@@ -2733,7 +2733,7 @@ function mdFoundBox(tldr, city) {
   const when = (lis.map((l) => l.match(/checked on the host[\s\S]*? on ([A-Z][a-z]+ \d{1,2}, \d{4})/)).find(Boolean) || [])[1];
   const keep = lis.filter((l) => /free events|Meet Santa:|Parades and tree lightings:|Season:/.test(l));
   const iso = when ? (() => { const d = new Date(when + " 12:00 UTC"); return isNaN(d) ? "" : d.toISOString().slice(0, 10); })() : "";
-  const h = total ? `${total} Christmas events for kids in ${city}, researched and confirmed` : `Every Christmas event for kids in ${city}, researched and confirmed`;
+  const h = total ? `${total} Christmas events in ${city}, researched and confirmed` : `Every Christmas event in ${city}, researched and confirmed`;
   return `<section class="rtt-conf rtt-conf--found" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">What Rally found</p><h2 class="rtt-conf__h" id="rtt-conf-h">${h}</h2></div></div>`
     + (keep.length ? `<ul class="rtt-conf__f">${keep.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">We confirmed the details parents ask about most on each organizer’s own website, so you don’t have to${when ? `. Last checked <time datetime="${iso}">${when}</time>` : ""}.</p>`
@@ -2807,6 +2807,38 @@ function mdIntro(html, path) {
 }
 function mdAnd(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs[0] || ""; }
 function mdStateName(html) { const m = html.match(/<a href="\/christmas-events\/[a-z]{2}"[^>]*>([^<]*?) Christmas events/); return m ? mdText(m[1]) : ""; }
+/* owner request (Nov 30 2026): audience expansion. The city page is for kids, families and couples, not only kids:
+   its title, description, main heading and section headings say so (the counts stay the page's own). */
+function mdAudience(html) {
+  const city = mdCity(html); if (city === "this city") return html;
+  const [n, f] = pageCountsOf(html); if (!n) return html;
+  const oldT = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "", yr = (oldT.match(/\b(20\d\d)\b/) || [])[1] || "";
+  const short = (oldT.match(/^(.+?) Christmas Events for Kids\b/) || [])[1] || mdText(city);
+  const H1 = /(<h1\b[^>]*>)((?:(?!<\/h1>)[\s\S])*?Christmas Events for Kids(?:(?!<\/h1>)[\s\S])*?)(<\/h1>)/, oldH = (html.match(H1) || [])[2] || "";
+  const T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  const H = `Christmas Events in ${city} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
+  const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
+  let D = `${n} Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
+  if (D.length > 160) D = D.replace(" Every date checked.", "");
+  const e = mdEsc, oT = mdEsc(mdText(oldT)), oH = mdText(oldH.replace(/<br\s*\/?>/g, " ")).replace(/\s+/g, " ").trim();
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  let head = html.slice(0, a), body = html.slice(a);
+  head = head.replace(/<title>[^<]*<\/title>/, `<title>${e(T)}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + e(T))
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, k) => k + e(D))
+    .replace(/(<meta itemprop="headline" content=")[^"]*/, (m, k) => k + e(H));
+  // structured data: the page's own headline and name
+  const sw = (x, a, b) => (a && a.length > 8 ? x.split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)) : x);
+  const fixLd = (x) => sw(sw(x, mdText(oldT), T), oH, H);
+  head = head.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + (oT ? fixLd(j) : j) + y);
+  body = body.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + (oT ? fixLd(j) : j) + y);
+  body = body.replace(H1, (m, x, t, y) => x + e(H) + y)
+    .replace(/(<h[23][^>]*>)([^<]*?)Christmas events and activities for kids in /g, "$1$2Christmas events and activities in ")
+    .replace(/(<h2\b[^>]*class="rtt-fp__h[^"]*"[^>]*>(?:(?!<\/h2>)[\s\S])*?) Christmas events for kids in /g, "$1 Christmas events in ")
+    .replace(/(<h2[^>]*>)([^<]*?) Christmas events for kids: (?:<em>)?questions parents ask(?:<\/em>)?/, (m, x, c) => `${x}Christmas events in ${c}: <em>questions families ask</em>`);
+  return head + body;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2845,6 +2877,7 @@ function addMultiDates(html, today) {
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
+  try { out = mdAudience(out); } catch (e) { console.log("audience", e && e.message); }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
@@ -3383,4 +3416,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity };

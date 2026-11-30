@@ -17,7 +17,7 @@ Beyond the book, the site publishes free family guides. As of November 29, 2026 
 
 Christmas city guides show what is on today, or tomorrow once today's events have finished, and this weekend. That section updates itself. Each city also has its own page for today and this weekend: every event with times, the venue, the cost and a short description. It refreshes about every 10 minutes. Every one of these guides also has a plain-text copy for AI assistants and readers. The copy has the same lists in the city's local time, then every upcoming event with when, where and cost. It's rebuilt automatically at least once an hour, and it carries an "Updated" time and a canonical link to the full guide:
 
-- [Christmas events for kids in New York City today and this weekend](https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend). Plain-text copy: [new-york-ny.md](https://www.rallytakesthetrain.com/christmas-events/new-york-ny.md). Full season guide: [Christmas events for kids in New York City](https://www.rallytakesthetrain.com/christmas-events/new-york-ny)
+- [Christmas events in New York City today and this weekend, for kids, families and couples](https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend). Plain-text copy: [new-york-ny.md](https://www.rallytakesthetrain.com/christmas-events/new-york-ny.md). Full season guide: [Christmas events in New York City for kids, families and couples](https://www.rallytakesthetrain.com/christmas-events/new-york-ny)
 
 A full index of every page is below. The short sections come first; the three large directories (train museums, Christmas Eve services by country and city, Christmas events by country and city) are at the end. Every address in this copy is written in full.
 

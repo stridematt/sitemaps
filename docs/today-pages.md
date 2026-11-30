@@ -1,8 +1,8 @@
-# Today pages: "Christmas events for kids in <city> today and this weekend"
+# Today pages: "Christmas events in <city> today and this weekend"
 
 Each Christmas city guide can have a second page at **`/christmas-events/<city>/this-weekend`**. It answers the
 time-sensitive searches ("Christmas events NYC today", "things to do with kids in NYC this weekend", "free Christmas
-events NYC this weekend"). The city page stays the season guide ("Christmas events for kids in NYC 2026").
+events NYC this weekend"). The city page stays the season guide ("NYC Christmas events 2026 for kids, families and couples").
 
 New York is the first city: https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend
 
@@ -39,7 +39,7 @@ listing. The llms.txt line is added by hand, in the "What's on today" section.
 These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-page.mjs`.
 
 1. **Own intent, own tags.**
-   - Title "<Short city> Christmas Events for Kids Today & This Weekend (<year>)". The H1 reads "…Today and This
+   - Title "<Short city> Christmas Events Today & This Weekend (<year>)". The H1 reads "…Today and This
      Weekend".
    - The meta description is written from today's summary sentence and changes every day.
    - The canonical, og:url and twitter:url point to the page itself.
@@ -96,7 +96,7 @@ These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-pag
 9. **Voice.** The summary sentence and the advice are written the way a friend (or a mom) would say them, not like
    a database.
    - **Summary examples:**
-     - "You've got 15 Christmas events for kids to pick from in New York City today, and 7 of them are free. Next up
+     - "You've got 15 Christmas events to pick from in New York City today, and 7 of them are free. Next up
        is Rockefeller Center Christmas Tree Lighting at 7 pm. Planning ahead? This weekend has 31 more, 10 of them
        free."
      - "Today's events are wrapped up, so here's tomorrow: …"

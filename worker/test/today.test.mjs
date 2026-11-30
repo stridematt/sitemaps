@@ -155,7 +155,7 @@ test("plan buttons", () => {
 // Rule 9: the summary sounds like a person, not a database
 test("summary voice", () => {
   const sum = tag(wk, /<p class="rtt-ag__sum"[^>]*>[\s\S]*?<\/time> ([\s\S]*?)<\/p>/).replace(/&#x27;/g, "'");
-  assert.match(sum, /^You've (still )?got \d+ Christmas events for kids to pick from in Testville today, and they're all free\./);
+  assert.match(sum, /^You've (still )?got \d+ Christmas events to pick from in Testville today, and they're all free\./);
   assert.match(sum, /Next up is Testville Tree Lighting at 7[ \u00a0]pm\./);
   assert.match(sum, /Planning ahead\? This weekend has \d+ more/);
   assert.doesNotMatch(sum, /\(Saturday, December 5 and Sunday, December 6\):/, "no database-style parentheses");
@@ -211,7 +211,7 @@ test("city page found + confirmed box", () => {
   const out = M.addMultiDates(src, "2026-12-02");
   assert.ok(!/class="rtt-vf"|class="rtt-post__tldr"/.test(out), "both old boxes are gone");
   assert.equal((out.match(/class="rtt-conf( |")/g) || []).length, 1, "one box");
-  assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">5 Christmas events for kids in Testville, researched and confirmed<\/h2>/);
+  assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">5 Christmas events in Testville, researched and confirmed<\/h2>/);
   assert.match(out, /<li><a href="#free-events"><strong>3 free events<\/strong><\/a>, including Testville Tree Lighting<\/li>/);
   assert.match(out, /<li><strong>Meet Santa:<\/strong>/); assert.match(out, /<li><strong>Season:<\/strong> October 28 to January 3<\/li>/);
   assert.match(out, /Last checked <time datetime="2026-11-26">November 26, 2026<\/time>\./);
@@ -275,6 +275,17 @@ test("city page opening explains the guide and links to its parts", () => {
   assert.ok(how.includes(`href="${BASE.replace("/christmas-events/", "/christmas-eve-services/")}"`), "Christmas Eve services link");
   assert.equal((page.match(/class="rtt-post__lede"/g) || []).length, 1, "one opening");
   assert.ok(how.includes('href="/christmas-events/ny"'), "state guide link kept");
+});
+
+// Audience expansion: the city page is for kids, families and couples
+test("city page title, description and headings speak to kids, families and couples", () => {
+  const head = city.slice(0, city.indexOf("</head>"));
+  assert.match(head, /<title>Testville Christmas Events 2026: \d+ for Kids, Families &amp; Couples<\/title>/);
+  assert.match(head, /<meta name="description" content="\d+ Christmas events in Testville for 2026[^"]*for kids, families and couples\./);
+  assert.match(city, /<h1>Christmas Events in Testville for Kids, Families and Couples \(2026\)<\/h1>/);
+  assert.ok(!/Christmas Events for Kids 2026: 5 Events/.test(city), "old title gone, structured data included");
+  assert.equal(M.mdCity(city), "Testville", "the today page still finds the city");
+  for (const m of city.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
 });
 
 // Rule 7: internal links at the foot, each city its own
