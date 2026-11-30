@@ -2929,7 +2929,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
 /* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
    how far along you are, and every section as a stop you can click on the line */
 @media (min-width:861px){
-  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:10px;border-radius:18px;border:1px solid rgba(43,38,34,.08);background:rgba(255,253,248,.95);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate(-50%,-160%)}
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:30px;border-radius:18px;border:1px solid rgba(43,38,34,.08);background:rgba(255,253,248,.95);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate(-50%,-160%)}
   .rhj.is-on{transform:translate(-50%,0)}
   .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
   .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
@@ -2968,20 +2968,24 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var pos=null,stale=true,lastHb=-1,done=[];
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
-    for(var i=0;i<dots.length;i++)dots[i].style.left=(Math.max(0,Math.min(1,(tops[i]-first)/span))*100)+'%'}
+    /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
+       you are through that section */
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(i/(dots.length-1)*100)+'%'}
   function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
     try{if(typeof gtag==='function')gtag('event','city_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
-    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?78:52),behavior:still?'auto':'smooth'})}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?100:52),behavior:still?'auto':'smooth'})}
   function paint(){raf=0;
     var y=window.pageYOffset,vh=window.innerHeight,hb=below();
     if(stale||!pos)measure();
     if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
-    var line=y+hb+80,p=Math.max(0,Math.min(1,(line-pos.first)/pos.span));rail.style.setProperty('--rhj-p',p.toFixed(4));
+    var line=y+hb+80;
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
+    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
     cEl.textContent=(h+1)+' of '+stops.length;
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
-    if(on!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?78:52))+'px':''}
+    if(on!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?100:52))+'px':''}
   }
   function fresh(){stale=true;req()}
   function req(){if(!raf)raf=requestAnimationFrame(paint)}
