@@ -2167,7 +2167,7 @@ function mdEvIndex(html) {
 }
 function mdWkRow(x, day, live, find, plan) {
   const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
-  const venue = fact("Where").split(",")[0].trim(), cost = /^(no admission |admission )?(price|prices) not listed$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
+  const venue = fact("Where").split(",")[0].trim(), cost = /^(?:no )?(?:admission )?(?:price|prices) (?:not )?listed\.?$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
   const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : "All day";
   const slug = ((c.href || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   if (slug && plan) plan[slug] = { k: slug, n: mdText(c.cal.n || c.name), l: c.cal.l || "", m: c.cal.m || "", d: c.cal.d || [], f: c.free ? 1 : 0, ty: c.ty || "" };
@@ -2267,6 +2267,7 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post .rtt-wk .rtt-wk__list li:last-child{border-bottom:0}
 .rtt-wk__acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;padding:2px 10px 0}
 .rtt-wk__plan,.rtt-post.rtt-post .rtt-wk a.rtt-wk__det{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 16px;border-radius:999px;font:800 14px/1.1 "Nunito",sans-serif!important;text-decoration:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease,color .15s ease,border-color .15s ease,transform .12s ease}
+.rtt-post .rtt-wk button.rtt-wk__plan{height:auto!important;min-height:40px!important;margin:0!important;line-height:1.1!important;letter-spacing:0!important;text-transform:none!important;width:auto}
 .rtt-wk__plan{border:2px solid #24553f;background:#24553f;color:#fff;box-shadow:0 2px 0 #173a2b}
 .rtt-wk__plan:hover{background:#1d4a35}.rtt-wk__plan:active,.rtt-wk a.rtt-wk__det:active{transform:scale(.97)}
 .rtt-wk__plan[aria-pressed="true"]{background:#fffdf8;color:#24553f;box-shadow:none}
