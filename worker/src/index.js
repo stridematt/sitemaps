@@ -1731,7 +1731,13 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-post.rtt-post a.rtt-alc-go:hover{border-style:solid;border-color:#b8443a;color:#b8443a!important}
 .rtt-post.rtt-post a.rtt-alc-go svg{flex:none}
 html.ke-subd a.rtt-alc-go{display:none!important}
-section.rtt-alc--end{margin:36px 0 8px;scroll-margin-top:90px}
+section.rtt-alc--end{margin:36px 0 8px;scroll-margin-top:140px}
+/* someone already signed up (the site marks them html.ke-subd and hides sign-ups): this one stays, so its links and
+   the rail's "Weekly emails" stop still land somewhere, and says they are on the list */
+section.rtt-alc--end p.rtt-alc__on{display:none!important}
+html.ke-subd section.rtt-alc.rtt-alc--end:not(.is-done){display:block!important}
+html.ke-subd section.rtt-alc--end:not(.is-done) form,html.ke-subd section.rtt-alc--end:not(.is-done) .rtt-alc__p>p:not(.rtt-alc__on){display:none!important}
+html.ke-subd section.rtt-alc--end:not(.is-done) p.rtt-alc__on{display:block!important;margin:6px 0 0!important}
 section.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #cfe3d6;border-radius:18px;background:#f4faf6;text-align:start}
 .rtt-post.rtt-post section.rtt-conf ul.rtt-conf__f{list-style:none!important;margin:14px 0 0!important;padding:0!important;display:grid;gap:8px}
 .rtt-post.rtt-post section.rtt-conf ul.rtt-conf__f li{position:relative;margin:0!important;padding:0 0 0 18px!important;font:400 15px/1.5 "Nunito",sans-serif!important;color:#2b3a31!important}
@@ -2761,7 +2767,7 @@ function mdEmailButtons(html, city) {
   if (at < 0 || !re.test(html)) return html;   // no place for the one sign-up: leave the cards as they are
   re.lastIndex = 0;
   const c = mdEsc(city || "your city");
-  const end = `<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>${MD_BELL}<span>${MD_EMAIL_T}</span></h4><p>Rally researches ${c} Christmas events every day. Get one email a week with the best new ones we find, from now until Christmas.</p><form data-al novalidate><label class="sr" for="rtt-alc-end">Your email</label><input id="rtt-alc-end" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly emails</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></section>`
+  const end = `<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>${MD_BELL}<span>${MD_EMAIL_T}</span></h4><p>Rally researches ${c} Christmas events every day. Get one email a week with the best new ones we find, from now until Christmas.</p><p class="rtt-alc__on">You\u2019re on the list. Every week we\u2019ll send you the best new ${c} Christmas events we find, from now until Christmas.</p><form data-al novalidate><label class="sr" for="rtt-alc-end">Your email</label><input id="rtt-alc-end" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly emails</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></section>`
     + `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.rtt-alc-go");if(!a)return;var i=document.getElementById("rtt-alc-end");if(!i)return;e.preventDefault();var s=document.getElementById("weekly-emails");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});setTimeout(function(){try{i.focus({preventScroll:true});}catch(x){}},450);try{if(typeof gtag==="function")gtag("event","christmas_alert_jump",{placement:"event_card",event_id:a.getAttribute("data-al-ev")||""});}catch(x){}});</script>`;
   const out = html.replace(re, (m) => { const ev = (/data-al-ev="([^"]*)"/.exec(m) || [])[1] || "";
     return `<a class="rtt-alc-go" href="#weekly-emails" data-al-ev="${ev}">${MD_BELL}<span>${MD_EMAIL_T}</span></a>`; });
@@ -2986,6 +2992,10 @@ var MD_RAIL = `<style id="rtt-rail-css">
     ['#faq','Your questions','Quick answers to what people ask most: free events, Santa, dates and tickets.']];
   var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
   stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
+     browser's first jump, so land on it again once the page has loaded */
+  if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+    if(tgt)window.addEventListener('load',function(){setTimeout(function(){if(Math.abs(tgt.getBoundingClientRect().top)>200)tgt.scrollIntoView({block:'start'})},300)})}
   /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
   function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}
   planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
