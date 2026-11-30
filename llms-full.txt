@@ -4,7 +4,7 @@
 
 rallytakesthetrain.com is the official website for the book. It is operated by the author. The paperback is bought on Amazon or Barnes & Noble, and that retailer's return policy applies; signed, personalized copies are sold in the site's own Rally Shop, alongside gifts made from the book's art (puzzle, mug, prints, apparel and more). Every illustration in the book is real watercolor on paper, painted by hand. No AI-generated imagery was used in the book or on the site.
 
-Beyond the book, the site publishes free family guides. As of November 30, 2026 the site has about 27,300 pages (not counting about 18,000 individual event listings):
+Beyond the book, the site publishes free family guides. As of November 30, 2026 the site has about 27,400 pages (not counting about 18,000 individual event listings):
 
 - Christmas 2026: Christmas events for kids in 4,307 cities across 46 countries, Christmas Eve church services at 12,122 churches in 1,106 cities in the U.S., Canada, the UK, Australia and Japan (with French pages for Quebec and Japanese pages for Japan), a free Christmas Eve tracker for kids (Rally's Christmas Eve Express), how to say Merry Christmas in 103 languages, Christmas history by city, Christmas gift guides by age, and Christmas train rides in every U.S. state plus France, Germany, Austria, Switzerland, the UK and Italy.
 - Train travel with kids: all 42 Amtrak routes (a practical guide and a stop-by-stop itinerary for each), Halloween and Thanksgiving train rides, and dog and pet policies for 84 trains and transit systems in the U.S. and Canada.
@@ -3425,7 +3425,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 - [Belgium: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-belgium-with-kids): Sinterklaas parades, Christmas markets, ice rinks and holiday shows in Brussels, Antwerp, Bruges, Ghent, Leuven, Liège and Namur. 201 free, dates and prices. (hreflang en-BE)
 - [Belgium: country guide (Français)](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-belgique): Saint Nicolas, marchés de Noël, patinoires et spectacles à Bruxelles, Liège, Charleroi et Namur : 29 sorties en famille, dont 2 gratuites. Dates et prix. (hreflang fr-BE)
-- [Belgium: country guide (Nederlands)](https://www.rallytakesthetrain.com/christmas-events/kerst-met-kinderen-belgie): Sinterklaasintredes, kerstmarkten, schaatsbanen en kerstvoorstellingen in Antwerpen, Gent, Brugge en Leuven: 130 uitstappen met kinderen, 56 gratis. (hreflang nl-BE)
+- [Belgium: country guide (Nederlands)](https://www.rallytakesthetrain.com/christmas-events/kerst-met-kinderen-belgie): Sinterklaasintredes, kerstmarkten, schaatsbanen en kerstvoorstellingen in Antwerpen, Gent, Brugge en Leuven: 120 uitstappen met kinderen, 54 gratis. (hreflang nl-BE)
 - [Antwerp](https://www.rallytakesthetrain.com/christmas-events/christmas-in-antwerp-with-kids); [Nederlands](https://www.rallytakesthetrain.com/christmas-events/kerst-met-kinderen-antwerpen) hreflang nl-BE
 - [Bruges](https://www.rallytakesthetrain.com/christmas-events/christmas-in-bruges-with-kids); [Nederlands](https://www.rallytakesthetrain.com/christmas-events/kerst-met-kinderen-brugge) hreflang nl-BE
 - [Brussels](https://www.rallytakesthetrain.com/christmas-events/christmas-in-brussels-with-kids); [Français](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-bruxelles) hreflang fr-BE
@@ -4494,8 +4494,8 @@ Each country heading names the language code that most of its pages use; a page 
 ### Switzerland (7 cities; English pages, hreflang en, unless marked)
 
 - [Switzerland: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-switzerland-with-kids): Christmas events for kids in Switzerland for 2026: 715 family events in 7 cities, 198 free, with dates, prices and tips for visiting families. (hreflang en-CH)
-- [Switzerland: country guide (Deutsch)](https://www.rallytakesthetrain.com/christmas-events/weihnachten-mit-kindern-schweiz): Weihnachten mit Kindern in der Schweiz: 232 geprüfte Tipps in 5 Städten, 22 kostenlos. Samichlaus, Weihnachtsmärkte, Kerzenziehen und Märchen. (hreflang de-CH)
-- [Switzerland: country guide (Français)](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-suisse): Que faire à Noël avec les enfants en Suisse ? Voici 111 activités vérifiées dans 2 villes, dont 17 gratuites : saint Nicolas, marchés de Noël, spectacles. (hreflang fr-CH)
+- [Switzerland: country guide (Deutsch)](https://www.rallytakesthetrain.com/christmas-events/weihnachten-mit-kindern-schweiz): Weihnachten mit Kindern in der Schweiz: 215 geprüfte Tipps in 5 Städten, 18 kostenlos. Samichlaus, Weihnachtsmärkte, Kerzenziehen und Märchen. (hreflang de-CH)
+- [Switzerland: country guide (Français)](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-suisse): Que faire à Noël avec les enfants en Suisse ? Voici 102 activités vérifiées dans 2 villes, dont 16 gratuites : saint Nicolas, marchés de Noël, spectacles. (hreflang fr-CH)
 - [Basel](https://www.rallytakesthetrain.com/christmas-events/christmas-in-basel-with-kids); [Deutsch](https://www.rallytakesthetrain.com/christmas-events/weihnachten-mit-kindern-basel) hreflang de-CH
 - [Bern](https://www.rallytakesthetrain.com/christmas-events/christmas-in-bern-with-kids); [Deutsch](https://www.rallytakesthetrain.com/christmas-events/weihnachten-mit-kindern-bern) hreflang de-CH
 - [Geneva](https://www.rallytakesthetrain.com/christmas-events/christmas-in-geneva-with-kids); [Français](https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-geneve) hreflang fr-CH
