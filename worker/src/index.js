@@ -1886,15 +1886,15 @@ function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-p
  return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent))};}).filter(Boolean);}
 function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]&&(!range||r[3]>range[3]))range=r;});
  var on=c.d.filter(function(r){return r!==range&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
- else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":""});});
- timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});runs.sort(function(a,b){return (a.rst||"")>(b.rst||"")?1:(a.rst||"")<(b.rst||"")?-1:0;});return {timed:timed,runs:runs};}
+ else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?range[3]:""});});
+ timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});runs.sort(function(a,b){return (a.rst||"99")>(b.rst||"99")?1:(a.rst||"99")<(b.rst||"99")?-1:0;});return {timed:timed,runs:runs};}
 function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
 function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
 function agRows(list,max,nm,today){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
   return '<li class="'+(on?"is-now":done?"is-done":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':x.rst!==undefined&&!x.st?agHours(x):agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a></li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
-function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):"All day";}
+function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
 function agRuns(runs,label,max){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false).replace(/<p class="rtt-ag__more">and (\d+) more that day<\/p>/,'<p class="rtt-ag__more">and $1 more open</p>');}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
@@ -1966,14 +1966,14 @@ function mdOnDay(cards, day) {
     const range = E.filter((r) => r[3] && r[3] > r[0]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
     const on = E.filter((r) => r !== range && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
     if (on.length) for (const r of on) timed.push({ c, st: r[1] || "", en: r[2] || "" });
-    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "" });
+    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "", rend: range ? range[3] : "" });
   }
   timed.sort((a, b) => ((a.st || "99") > (b.st || "99") ? 1 : -1));
-  runs.sort((a, b) => ((a.rst || "") > (b.rst || "") ? 1 : (a.rst || "") < (b.rst || "") ? -1 : 0));
+  runs.sort((a, b) => ((a.rst || "99") > (b.rst || "99") ? 1 : (a.rst || "99") < (b.rst || "99") ? -1 : 0));
   return { timed, runs };
 }
 function mdHref(c) { return c.href || "#" + c.id; }
-function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? `From ${mdShortTime(x.rst)}` : "All day"; }
+function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? `From ${mdShortTime(x.rst)}` : x.rend ? `Through ${mdShort(x.rend)}` : "Open"; }
 function mdAgendaRow(x) {
   const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : "All day";
   return `<li><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a></li>`;
