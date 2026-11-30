@@ -369,6 +369,13 @@ test("event links go to event pages", () => {
   assert.equal(M.mdCardLinks(html + '<p><a href="#ev-gone">Gone Fair</a></p>').includes('<p>Gone Fair</p>'), true, "a link to a card that is not on the page loses the dead link");
 });
 
+// The intro leads with confirmed events: the count is the cards with the "Confirmed" badge
+test("intro says confirmed", () => {
+  const card = (id, c) => `<section class="rtt-pe-ride" id="${id}" data-xf-ty="santa"><h3>X</h3>${c ? '<span class="rb-k"><span aria-hidden="true">✓ </span>Confirmed</span>' : ""}</section>`;
+  assert.equal(M.mdConfirmedCount(card("ev-a", 1) + card("ev-b", 0) + card("ev-c", 1)), 2);
+  assert.equal(M.mdConfirmedCount(card("ev-a", 0)), 0);
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));

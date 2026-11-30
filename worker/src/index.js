@@ -2802,11 +2802,17 @@ function mdIntro(html, path) {
   const hook = cfg.hook ? cfg.hook.replace(/\{a:([a-z0-9-]+)\|([^}]+)\}/g, (m, slug, t) => link(slug, t)) : `Christmas in ${C} comes with more to do than one December can hold.`;
   const nE = n === 1 ? "1 Christmas event" : `${n} Christmas events`;
   const free = f === n ? (n === 1 ? "and it’s free" : "and every one is free") : f ? `${f} of them free` : "";
-  const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${nE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. We check every date on the organizer’s own website, and every listing links straight there.</p>`;
+  // owner request (Nov 30 2026): lead with what is confirmed. The count is the cards that carry the "Confirmed" badge.
+  const ok = mdConfirmedCount(html), all = ok && ok >= n, cE = ok ? (all ? nE.replace(/ Christmas event/, " confirmed Christmas event") : nE) : nE;
+  const chk = (html.match(/Last checked <time datetime="[^"]*">([^<]+)<\/time>/) || html.match(/checked on the host[^<]*?(?:<[^>]+>[^<]*?){0,4}? on ([A-Z][a-z]+ \d{1,2}, \d{4})/) || [])[1] || "", chkS = chk.replace(/, 20\d\d$/, "");
+  const conf = all ? `We confirm every date and detail on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
+    : ok ? `${ok} of them are confirmed for ${yr || "this season"} on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
+    : "We check every date on the organizer’s own website, and every listing links straight there.";
+  const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
   const santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), trains = chip("trains"), market = chip("market") + chip("food");
   const who = [
-    santa || trains ? `<li><strong>With kids:</strong> ${santa ? `${santa === 1 ? "1 chance" : santa + " chances"} to meet Santa` : ""}${santa && trains ? ", plus holiday train shows, story times and crafts" : trains ? "Holiday train shows, story times and crafts" : ", plus story times and crafts"}.</li>` : "",
-    lights || show ? `<li><strong>With the whole family:</strong> ${lights ? `${lights} tree lightings, parades and light displays` : ""}${lights && show ? ", plus " : ""}${show ? `${show} holiday ${show === 1 ? "show" : "shows"}` : ""}.${f ? f === n ? " Every one is free." : " Plenty of them are free." : ""}</li>` : "",
+    santa || trains ? `<li><strong>With kids:</strong> ${santa ? `${santa === 1 ? "1 confirmed chance" : santa + " confirmed chances"} to meet Santa` : ""}${santa && trains ? ", plus holiday train shows, story times and crafts" : trains ? "Holiday train shows, story times and crafts" : ", plus story times and crafts"}.</li>` : "",
+    lights || show ? `<li><strong>With the whole family:</strong> ${lights ? `${lights} confirmed tree lightings, parades and light displays` : ""}${lights && show ? ", plus " : ""}${show ? `${show} holiday ${show === 1 ? "show" : "shows"}` : ""}.${f ? f === n ? " Every one is free." : " Plenty of them are free." : ""}</li>` : "",
     lights || show || market ? `<li><strong>As a couple:</strong> ${mdAnd([market ? "the holiday markets" : "", lights ? "the light displays" : "", show ? "the evening shows" : ""].filter(Boolean))} make a lovely date night.</li>` : "",
   ].filter(Boolean).join("");
   const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
@@ -2823,6 +2829,12 @@ function mdIntro(html, path) {
     + `<p class="rtt-how__more">More Christmas: ${mdAnd(more)}.</p></section>`;
   return lede + box;
 }
+/* cards whose badge says "Confirmed" (dates checked on the organizer's own site) */
+function mdConfirmedCount(html) {
+  let k = 0;
+  for (const m of html.matchAll(CARD_RE)) { const end = sectionEnd(html, m.index); if (/>\s*(?:<[^>]+>\s*)*Confirmed\b/.test(html.slice(m.index, end > 0 ? end : m.index + 30000))) k++; }
+  return k;
+}
 function mdAnd(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs[0] || ""; }
 function mdStateName(html) { const m = html.match(/<a href="\/christmas-events\/[a-z]{2}"[^>]*>([^<]*?) Christmas events/); return m ? mdText(m[1]) : ""; }
 /* owner request (Nov 30 2026): audience expansion. The city page is for kids, families and couples, not only kids:
@@ -2837,7 +2849,8 @@ function mdAudience(html) {
   const H = `Christmas Events in ${city} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
-  let D = `${n} Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
+  const okN = mdConfirmedCount(html);
+  let D = `${n}${okN >= n ? " confirmed" : ""} Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
   if (D.length > 160) D = D.replace(" Every date checked.", "");
   const e = mdEsc, oT = mdEsc(mdText(oldT)), oH = mdText(oldH.replace(/<br\s*\/?>/g, " ")).replace(/\s+/g, " ").trim();
   const a = html.indexOf("</head>"); if (a < 0) return html;
@@ -3811,4 +3824,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
