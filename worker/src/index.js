@@ -2945,22 +2945,67 @@ var MD_RAIL = `<style id="rtt-rail-css">
   .rhj__stop:hover::after{opacity:1}
   .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
-@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on{transition:none}}
+/* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
+.rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.rhj__tip.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rhj__tip::before{content:"";position:absolute;top:-6px;left:var(--tip-a,50%);width:12px;height:12px;margin-left:-6px;background:#2b2622;border-radius:2px;transform:rotate(45deg)}
+.rhj__tk{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e}
+.rhj__tk i{flex:1 1 auto;height:3px;border-radius:3px;background:rgba(255,253,248,.18);overflow:hidden;font-style:normal}
+.rhj__tk i b{display:block;height:100%;width:var(--tip-p,0%);background:#f2c14e;border-radius:3px;transition:width .4s ease}
+.rhj__th{margin:0 0 4px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;line-height:1.25;color:#fffdf8}
+.rhj__tt{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,253,248,.86)}
+.rhj__ta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rhj__ta button{min-height:34px;padding:6px 14px;border:0;border-radius:999px;font:800 13px/1.2 "Nunito",sans-serif;cursor:pointer}
+.rhj__ok{background:#ee7b6c;color:#2b2622}
+.rhj__ok:hover{background:#f39486}
+.rhj__off{margin-left:auto;background:transparent;color:rgba(255,253,248,.7);text-decoration:underline;text-underline-offset:3px}
+.rhj__off:hover{color:#fffdf8}
+.rhj__ta button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (min-width:861px){.rhj__tip{left:var(--tip-x,50%);right:auto;width:340px;margin-left:-170px}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on{transition:none}}
 </style><script id="rtt-rail-js">(function(){
  function init(){
   if(!window.matchMedia||document.querySelector('nav.rhj'))return;
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var defs=[['#rtt-big','Top picks'],['section.rtt-ag',"What's on today"],['#find','Find your events'],['.rtt-fp__h--free','Free events'],['.rtt-fp__h--paid','Ticketed events'],['#planner','The season calendar'],['#weekly-emails','Weekly emails'],['#faq','Your questions']];
-  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1]})}});
+  var defs=[['#rtt-big','Top picks','The season\u2019s big ones, picked by Rally. Tap any name for photos, prices and directions.'],
+    ['section.rtt-ag',"What's on today",'What you can do today and this weekend, with times. The full list is one tap away.'],
+    ['#find','Find your events','Tap Santa, Free or Weekends, or pick a town, and the list below shows only what fits you.'],
+    ['.rtt-fp__h--free','Free events','Every event in this part is free. Tap \u201cAdd to calendar\u201d on a card to save the date.'],
+    ['.rtt-fp__h--paid','Ticketed events','Prices are on each card. \u201cSee photos, dates and full details\u201d opens the event\u2019s own page.'],
+    ['#planner','The season calendar','Every event as a bar across the season, so you can plan around your own dates.'],
+    ['#weekly-emails','Weekly emails','One email a week with the best new events we find. Free, and you can unsubscribe anytime.'],
+    ['#faq','Your questions','Quick answers to what people ask most: free events, Santa, dates and tickets.']];
+  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
   stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
   if(stops.length<3)return;
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this guide');
-  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>';
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+    +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
   document.body.appendChild(rail);rail.inert=true;
   var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
   var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
   var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
   var next=-1,raf=0;
+  /* the tour: the first time you reach a section, a tip under the bar says what it is and how to use it.
+     Each tip shows once (remembered on this device), closes by itself, and "Hide tips" turns them off. */
+  var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
+  var KEY='rtt-rail-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
+  /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
+  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
+    var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
+    tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
+  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+    if(i<0){tK.textContent='How this guide works';tP.style.width='0%';tH.textContent='Your guide to this page';tT.textContent=innerWidth>860?'Each dot is a part of this guide. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through the guide. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
+    else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
+    tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('city_rail_tip',{tip:i<0?'intro':stops[i].name});
+    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+  tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
+  tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
+  tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('city_rail_tips_off')});
   function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
   /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
   function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
@@ -2983,9 +3028,12 @@ var MD_RAIL = `<style id="rtt-rail-css">
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
     rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
     cEl.textContent=(h+1)+' of '+stops.length;
+    /* offer a section's tip once you have settled in it (not while racing past) */
+    if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
-    if(on!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?100:52))+'px':''}
+    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?100:52))+'px':''}
   }
   function fresh(){stale=true;req()}
   function req(){if(!raf)raf=requestAnimationFrame(paint)}
