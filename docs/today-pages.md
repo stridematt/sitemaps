@@ -73,6 +73,26 @@ These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-pag
    They're also listed in the page's `relatedLink`. The live checker confirms every link answers 200. To add a link
    for every city, add it in `mdMoreLinks`; to add one for a single city, add a condition on its slug there.
 
+8. **Weather near the top**, under the summary sentence (`mdWxSection`):
+   - **What it shows:** the first day (today, or tomorrow once today is over) and the weekend days. Each has a high
+     and low, the daytime weather, rain or snow, wind and feels-like.
+   - **What to wear,** written from that day's weather and events:
+     - cold, rain, snow, wind;
+     - the evening temperature when there are evening events;
+     - the outdoor events by name ("Outdoors today: the tree lighting…"), or "mostly indoors, wear layers".
+   - **Data source:** MET Norway (api.met.no, the forecast behind yr.no). It covers the whole world, is free for
+     commercial use with credit (CC BY 4.0), and asks for a User-Agent and for caching. The page credits it and
+     shows when the forecast was issued.
+   - **How the daytime weather is picked:**
+     - It's judged on 9 am to 6 pm.
+     - Early-morning rain shows as "clearing by 9 am".
+     - Rain that falls mostly at night is shown as overnight.
+   - **Caching:** forecasts are kept 1 hour per city.
+   - **Units:** US cities get °F, mph and inches. Everywhere else gets °C, km/h and mm.
+   - **Missing data:** if the forecast is missing, the section is left out. Days beyond the forecast's reach
+     (about 9 days) say so. 6-hour steps are marked "early forecast".
+   - **Plain-text copy:** it carries the same forecast and advice.
+
 Things not to do:
 - Don't build rows as city-page cards (`section.rtt-pe-ride`). The ad script would put ads between rows, and the
   planner would treat the short list as the whole city and flag a family's other events as "no longer listed".

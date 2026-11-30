@@ -167,4 +167,34 @@ test("more internal links", () => {
   assert.deepEqual(M.mdMoreLinks("/christmas-events/noel-avec-les-enfants-paris", "Paris", null).map((l) => l.href), ["/best-christmas-gifts-for-kids", "/merry-christmas-in-different-languages"]);
 });
 
+// Rule 8: weather near the top, with what to wear for that day's events
+test("weather", () => {
+  // a made-up forecast in MET Norway's shape: hourly to Dec 4, then every 6 hours; Testville is UTC-05:00
+  const ts = [], at = (iso, c, ms, sym, mm, span) => ts.push({ time: iso, data: { instant: { details: { air_temperature: c, wind_speed: ms } }, [span === 1 ? "next_1_hours" : "next_6_hours"]: { summary: { symbol_code: sym }, details: { precipitation_amount: mm } } } });
+  for (let h = 18; h < 24 + 24 * 2; h++) { const d = new RealDate(Date.UTC(2026, 11, 2, h)); const loc = (h - 5 + 24) % 24; at(d.toISOString().replace(".000", ""), loc >= 10 && loc <= 15 ? 1 : -4, 9.5, "partlycloudy_day", 0, 1); }   // afternoons 1 °C, evenings -4 °C
+  for (const [iso, c, sym, mm] of [["2026-12-05T06:00:00Z", 3, "cloudy", 0], ["2026-12-05T12:00:00Z", 5, "rain", 4], ["2026-12-05T18:00:00Z", 6, "rain", 5], ["2026-12-06T00:00:00Z", 2, "cloudy", 0], ["2026-12-06T06:00:00Z", -2, "cloudy", 0], ["2026-12-06T12:00:00Z", -1, "snow", 3], ["2026-12-06T18:00:00Z", 0, "snow", 2], ["2026-12-07T00:00:00Z", -3, "cloudy", 0]]) at(iso, c, 3, sym, mm, 6);
+  const WX = { properties: { meta: { updated_at: "2026-12-02T17:30:00Z" }, timeseries: ts } };
+  const page = M.mdWeekendPage(city, BASE, SV, WX), sec = (page.match(/<section class="rtt-wx"[\s\S]*?<\/section>/) || [])[0];
+  assert.ok(sec, "weather section");
+  const at0 = page.indexOf('class="rtt-wx"');
+  assert.ok(at0 < page.indexOf('class="rtt-ag__cta"') && at0 < page.indexOf('id="today"'), "near the top, before the lists");
+  const t = sec.replace(/<svg[\s\S]*?<\/svg>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  assert.match(t, /Weather in Testville today and this weekend/);
+  assert.match(t, /MET Norway/); assert.match(t, /in °F/); assert.match(t, /updated 12:30 pm/);
+  const panels = t.split("What to wear");
+  assert.equal(panels.length, 4, "today, Saturday, Sunday");
+  assert.match(panels[1], /winter coat|warm coat/i, "cold today");
+  assert.match(panels[1], /windy/i, "21 mph wind");
+  assert.match(panels[1], /evening events/, "the 7 pm tree lighting");
+  assert.match(panels[1], /Outdoors today: .*Testville Tree Lighting/, "the outdoor event by name");
+  assert.match(panels[2], /Rain is likely/);
+  assert.match(panels[3], /Snow is in the forecast/);
+  // no forecast: no section, the page still builds
+  assert.ok(!/class="rtt-wx"/.test(wk));
+  // the plain-text copy has it too
+  assert.match(M.mdWxText(WX, { offMin: -300, us: true, d0: "2026-12-02", first: "Today", days: ["2026-12-05", "2026-12-06"] }), /## Weather[\s\S]*Today, Wednesday, December 2: .*°F.*What to wear/);
+  // outside the US: Celsius
+  assert.match(M.mdWxText(WX, { offMin: -300, us: false, d0: "2026-12-02", first: "Today", days: [] }), /°C/);
+});
+
 console.log(`${n} today-page tests passed`);
