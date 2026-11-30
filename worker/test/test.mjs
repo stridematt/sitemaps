@@ -134,7 +134,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"'));
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"'));   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -303,7 +303,8 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   const gl = (x) => mdRobots(goLayer(x, (h.match(/id="rtt-go-js" data-cfasync="false" data-l="([^"]*)"/) || [])[1] || '') || x);
   assert.equal(r.headers.get('x-rtt-go'), 'on');
   if (want === null) assert.equal(h, gl(saved));
-  else { assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(h, gl(want)); }
+  // the New York format script carries some functions' own source, which the bundle minifies: compare everything else
+  else { const noMd = (x) => x.replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, ''); assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(noMd(h), noMd(gl(want))); }
   const g = await get('/christmas-events/colorado');
   const gh = await g.text();
   assert.ok(['healed', 'hit'].includes(g.headers.get('x-rtt-counts')));
