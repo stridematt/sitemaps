@@ -24,7 +24,8 @@ what every city already gets, and the steps to roll it out to one more city. The
 
 **Switched on:** New York City, plus wave 1 (Nov 30 2026), the 20 largest US cities: Los Angeles, Chicago, Houston,
 Phoenix, Philadelphia, San Antonio, San Diego, Dallas, Fort Worth, Jacksonville, Austin, San Jose, Charlotte,
-Columbus, Indianapolis, San Francisco, Seattle, Denver, Nashville and Oklahoma City. Each has its own hook
+Columbus, Indianapolis, San Francisco, Seattle, Denver, Nashville and Oklahoma City; and wave 2 (Nov 30 2026), the next
+41 US cities: El Paso, Las Vegas, Boston, Detroit, Louisville, Portland, OR, Memphis, Baltimore, Milwaukee, Albuquerque, Fresno, Tucson, Sacramento, Atlanta, Kansas City, MO, Mesa, Raleigh, Colorado Springs, Miami, Omaha, Virginia Beach, Long Beach, Oakland, Minneapolis, Bakersfield, Tulsa, Tampa, Aurora, CO, Arlington, TX, Wichita, KS, Cleveland, New Orleans, Henderson, NV, Honolulu, Anaheim, Orlando, Lexington, KY, Stockton, Newark, NJ, Riverside and Irvine. Each has its own hook
 (`MD_INTRO`), hand-picked date ideas (`MD_COUPLES`), image sets for the city page and the today page (R2 + D1), and
 a line in llms.txt. `MD_WK_IMG` follows `MD_PAGES`, so a city needs its today-page images before it is switched on.
 
@@ -102,6 +103,14 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
 - Free date ideas leave out church events, reindeer visits and repeated names; two picks read "both free".
 - On a today page, an event without its own page links to its card on the city page (`<city>#ev-…`).
 - The R2 dashboard takes 100 files per upload: upload a wave's images in batches of 80 (10 cities).
+
+## Lessons from wave 2
+
+- Smaller cities can have only a handful of events (Newark has 4). When a today page has nothing on today, tomorrow
+  or this weekend, it asks search engines not to index it (`noindex, follow`) until something is on again.
+- A city with fewer than three hand-picked date ideas falls back to picks from its cards, which can read oddly
+  (library crafts, toy drives): give every city at least three hand picks.
+- The D1 image rows for a whole wave fit in one `INSERT … SELECT` from a `VALUES` list of slug and city name.
 
 ## Rollout steps for one city
 
