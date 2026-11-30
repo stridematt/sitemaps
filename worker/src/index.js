@@ -1,5 +1,6 @@
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
+import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -3508,6 +3509,7 @@ async function handle(request, ctx, env) {
   const method = request.method;
   if (method !== "GET" && method !== "HEAD") return fetch(request);
   const path = normPath(new URL(request.url).pathname);
+  if (path === STATUS_PATH) return schedulerStatus(env || {});
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
@@ -3579,6 +3581,10 @@ async function handle(request, ctx, env) {
 }
 __name(handle, "handle");
 var index_default = {
+  // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
+  },
   async fetch(request, env, ctx) {
     try {
       const vm = env && env.CF_VERSION_METADATA;
