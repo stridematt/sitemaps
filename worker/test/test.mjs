@@ -157,7 +157,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
         if (code !== want) { const n = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1]; if (n) want = want.replace(st, `$1${n}$2`); }
         if (code !== want) want = want.replace("l.rel='x-rtt-hreflang-off'", "l.rel='alternate'");
         // the share button's text states the page's count ("There are 49 Christmas events for kids...", "12 of them are free"): healed too
-        const shareN = (x) => x.replace(/"(?:c_pg|fr)": "[^"]*"/g, (m) => m.replace(/\d+/g, 'N'));
+        const shareN = (x) => x.replace(/"(?:c_pg|c_ev|fr)": "[^"]*"/g, (m) => m.replace(/\d+/g, 'N'));
         if (code !== want && shareN(code) === shareN(want)) want = code;
         // ...and its event list (D.ev) is rebuilt where the origin's is broken or misses cards (mdShareData, its own test in today.test.mjs)
         const shareEv = (x) => x.replace(/,D=\{"ev": [\s\S]*?, "img": /, ',D={"ev": EV, "img": ');

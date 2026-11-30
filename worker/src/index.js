@@ -2144,7 +2144,10 @@ function mdSumText(o) {   // written the way a friend would tell you, not a data
 }
 function mdText(s) { return String(s).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&"); }
 function mdClock(nm) { const h = Math.floor(nm / 60), m = nm % 60; return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; }
-function mdCity(html) { const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
+/* the page's own city: from its post heading first. Squarespace's previous/next links name other cities' guides
+   ("Christmas Events for Kids in Chicago (2026)"), so they never count (Nov 30 2026: Los Angeles said "in Chicago today"). */
+function mdCity(html) { const h1 = (html.match(/<h1 class="entry-title[^"]*"[^>]*>[\s\S]*?<\/h1>/) || [])[0]; if (h1) { const c = mdCityIn(h1); if (c) return c; } return mdCityIn(html.replace(/<h2 class="item-pagination-title">[\s\S]*?<\/h2>/g, "")); }
+function mdCityIn(html) { const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
 function mdCanon(html) { return (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || ""; }
 /* everything the section, the sentence, the structured data and the text copy are drawn from */
 function mdAgendaData(html, today, nm) {
@@ -4815,6 +4818,48 @@ var MD_CTA_HEAD = [
   [/\b(zoo|garden|botanic\w*|museum|aquarium)\b/i, "Plan a festive day out"],
 ];
 var MD_CTA_TAG = { "Santa visit": "Plan your visit with Santa", "Holiday show": "See show times and seats", "Christmas lights": "See the lights before you go", "Holiday lights": "See the lights before you go", "Tree lighting": "Plan your tree lighting night", "Holiday parade": "Find your spot for the parade", "Christmas crafts": "See what the kids will make", "Holiday story time": "See the story time details" };
+/* Nov 30 2026: every count a city page states comes from the cards it shows (pageCountsOf), the same count the
+   worker saves to the database (rtt_page_counts). Two places were left behind: the share text ("There are 3
+   Christmas events for kids in Addison" on a page with 8; "12 of them are free") and the tickets FAQ, whose
+   first number ("For 12 of the 10 Christmas events...", "13 are ticketed or paid") is the events that are not
+   free. */
+function mdShareCounts(html) {
+  const [N, F] = pageCountsOf(html); if (!N) return null;
+  const T = N - F, evs = (n) => (n === 1 ? "1 Christmas event" : n + " Christmas events");
+  let out = html;
+  const si = html.indexOf("window.__shInit=1;"), se = si < 0 ? -1 : html.indexOf("</script>", si);
+  if (se > 0) {
+    const sh = html.slice(si, se).replace(/("c_(?:ev|pg)": "[^"]*?)There (?:are|is) \d+ Christmas events?( for kids)/g, (m, a, b) => a + (N === 1 ? "There is " : "There are ") + evs(N) + b)
+      .replace(/("fr": ")[^"]*(")/, (m, a, b) => a + (!F ? "" : F === N ? (N === 1 ? ", and it's free" : ", and they're all free") : F === 1 ? ", and 1 of them is free" : `, and ${F} of them are free`) + b);
+    out = html.slice(0, si) + sh + html.slice(se);
+  }
+  const cm = maskCards(out); let t = cm.out;
+  t = t.replace(/For (?:\d+|most|some|all) of the \d+ (Christmas events? for kids in [^<>"]{1,80}?), yes: (?:\d+ (?:are|is) ticketed or paid|they sell tickets)/g, (m, x) => {
+    if (!T) return `None of the ${evs(N)} ${x.replace(/^Christmas events? /, "")} sell${N === 1 ? "s" : ""} tickets, but some free events ask you to sign up`;
+    return T === N ? `For all ${N === 1 ? "" : "of the "}${evs(N)} ${x.replace(/^Christmas events? /, "")}, yes: ${N === 1 ? "it sells tickets" : "they sell tickets"}` : `For ${T} of the ${evs(N)} ${x.replace(/^Christmas events? /, "")}, yes: they sell tickets`;
+  });
+  t = t.replace(/For \d+ of the \d+ (Christmas events? for kids in [^<>"]{1,80}?, a ticket, fee or sign-up applies)/g, (m, x) => `For ${T} of the ${evs(N)} ${x.replace(/^Christmas events? /, "")}`);
+  // the free count, wherever a sentence states it with the total (city names may have a period: "St. Louis")
+  const C = `([^<>"]{1,60}?)`;
+  t = t.replace(new RegExp(`(?:All \\d+|\\d+ of the \\d+|None of the \\d+) (Christmas events? for kids in ${C} confirmed for (20\\d\\d)) (?:are|is) free`, "g"), (m, x, c, y) => {
+    const tail = `for kids in ${c} confirmed for ${y}`;
+    if (F === N) return N === 1 ? `The 1 Christmas event ${tail} is free` : `All ${N} Christmas events ${tail} are free`;
+    if (!F) return `None of the ${evs(N)} ${tail} are free so far`;
+    return `${F} of the ${evs(N)} ${tail} ${F === 1 ? "is" : "are"} free`;
+  });
+  t = t.replace(/(confirmed )\d+( Christmas events? for kids in [^<>"]{1,60}? for 20\d\d), \d+ of them free/g, (m, a, b) => a + evs(N) + b.replace(/^ Christmas events?/, "") + (F ? `, ${F} of them free` : ""));
+  t = t.replace(/(confirmed )\d+ free (Christmas )?events?( for kids)/g, (m, a, c, b) => a + F + " free " + (c || "") + (F === 1 ? "event" : "events") + b);
+  t = t.replace(/(<a href="#free-events"[^>]*>See all )\d+( free events?)/g, (m, a) => a + F + (F === 1 ? " free event" : " free events"));
+  // "has confirmed 3 for 2026: the parade, ..." answers "the best events" with three of them; the total is the page's
+  t = t.replace(/(has confirmed )\d+ (?:(Christmas events? )(for kids in [^<>"]{1,60}? ))?(for (?:the )?20\d\d(?: season)?)(: the |: |, all )?/g, (m, a, ev, kid, yr, nx) => a + (ev ? evs(N) + " " + kid : N + " ") + yr + (nx === ": the " ? ", including the " : nx === ": " ? ", including: " : nx === ", all " ? ", including these, all " : nx || ""));
+  // Santa visits (the cards' Santa tag, the same as the Santa filter) and events running on Christmas Eve or later
+  let S = 0, E = 0; const yr = ((html.match(/\(20(\d\d)\)/) || [])[1]) || "";
+  for (const m of html.matchAll(CARD_RE)) { if (/\bdata-xf-ty="[^"]*\bsanta\b/.test(m[0])) S++; if (yr && lastDay(m[0]) >= `20${yr}-12-24`) E++; }
+  if (S) t = t.replace(/\d+ (Christmas events? in [^<>"]{1,60}? this season) includes? a visit with Santa/g, (m, x) => `${evs(S)} ${x.replace(/^Christmas events? /, "")} ${S === 1 ? "includes" : "include"} a visit with Santa`);
+  if (E) t = t.replace(/Yes, \d+ events? runs? on Christmas Eve or later/g, () => `Yes, ${E === 1 ? "1 event runs" : E + " events run"} on Christmas Eve or later`);
+  t = cm.restore(t);
+  return t === html ? null : t;
+}
 var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function mdCtaShort(name) {
   // the event's own short name ("Macy's Santaland", "The Rink"); never a clipped one, and never a bare "Christmas"
@@ -5183,7 +5228,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -5619,4 +5664,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdShareCounts, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
