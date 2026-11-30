@@ -162,6 +162,18 @@ test("summary voice", () => {
   assert.equal(tag(wk, /<meta name="description" content="([^"]*)"/).replace(/&#x27;/g, "'").slice(0, 40), sum.slice(0, 40), "the description is the same friendly sentence");
 });
 
+// City page: a heading over a wall of pill links opens on demand (links stay in the page)
+test("city page link groups collapse", () => {
+  const pills = (n) => Array.from({ length: n }, (_, i) => `<a href="#ev-${i}">Event ${i}</a>`).join("");
+  const src = `<h3>Where to see Santa in Testville</h3><p class="rb-n rb-c">${pills(6)}</p><h3>Free Christmas events in Testville</h3><p class="rb-n rb-c">${pills(9)}</p><h3>Short</h3><p class="rb-n rb-c">${pills(2)}</p>`;
+  const out = M.mdCollapseLinks(src);
+  assert.equal((out.match(/<details class="rtt-lx">/g) || []).length, 2, "two groups collapse, the short one stays open");
+  assert.match(out, /<summary><h3>Where to see Santa in Testville<\/h3><span class="rtt-lx__n">6 places<\/span>/);
+  assert.match(out, /<summary><h3>Free Christmas events in Testville<\/h3><span class="rtt-lx__n">9 events<\/span>/);
+  assert.equal((out.match(/<a href="#ev-/g) || []).length, 17, "every link is still in the page");
+  assert.ok(!/<details[^>]* open/.test(out), "closed by default");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
