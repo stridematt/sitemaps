@@ -3193,10 +3193,40 @@ async function serveAdFree(request) {
    (the card they tapped, so the way back lands on it); the event page reads that, or the referrer. */
 function mdEvFromJs(kind, name) {
   return `<script id="rtt-ev-from">(function(){var K=${JSON.stringify(kind)},N=${JSON.stringify(name).replace(/</g, "\\u003c")};document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
-if(u.origin!==location.origin||!/^\\/christmas-events\\/[a-z0-9-]+\\/?$/.test(u.pathname)||u.pathname.replace(/\\/$/,'')===location.pathname.replace(/\\/$/,''))return;
+if(u.origin!==location.origin||!/^\\/christmas-events\\/[a-z0-9-]+\\/?$|^\\/christmas-live-around-the-world\\/?$/.test(u.pathname)||u.pathname.replace(/\\/$/,'')===location.pathname.replace(/\\/$/,''))return;
 var c=a.closest('section[id^="ev-"],li[id],article[id]'),from=location.pathname+(c&&c.id?'#'+c.id:'');try{sessionStorage.setItem('rtt-ev-from',JSON.stringify({to:u.pathname.replace(/\\/$/,''),from:from,kind:K,name:N,t:Date.now()}))}catch(x){}},true)})();</script>`;
 }
 function mdEvBackJs() { return MD_EV_BACK; }
+/* owner request (Nov 30 2026): a reader who opens "Christmas live around the world" from a city page or a today page
+   gets a "Back to <City>" button on the live page (under the header, and docked at the bottom on phones once they
+   scroll), so they can go straight back to the guide they were reading. */
+var MD_LIVE_BACK = String.raw`<script id="rtt-live-back">(function(d){try{
+ var me=location.pathname.replace(/\/$/,''),info=null;try{info=JSON.parse(sessionStorage.getItem('rtt-ev-from')||'null')}catch(e){}
+ if(info&&(info.to!==me||Date.now()-info.t>6*3600e3))info=null;
+ var ref='';try{var r=new URL(d.referrer);if(r.origin===location.origin)ref=r.pathname.replace(/\/$/,'')}catch(e){}
+ if(!info&&/^\/christmas-events\/[a-z0-9-]+(\/this-weekend)?$/.test(ref)){var nm='';try{nm=sessionStorage.getItem('rtt-back-name:'+ref.replace(/\/this-weekend$/,''))||''}catch(e){}
+  if(nm)info={from:ref,kind:/\/this-weekend$/.test(ref)?'today':'city',name:nm}}
+ if(!info||!/^\/christmas-events\/[a-z0-9-]+/.test(info.from)||!info.name)return;
+ var name=String(info.name).replace(/[<>&"]/g,''),today=info.kind==='today',txt=today?'Back to what’s on in '+name:'Back to '+name+' Christmas events';
+ var st=d.createElement('style');st.textContent='.rtt-lvback{display:inline-flex;align-items:center;gap:8px;margin:0 auto 14px;padding:10px 18px 10px 14px;border-radius:999px;background:#0f1729;color:#fffdf8!important;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 10px 24px -14px rgba(15,23,41,.8);transition:transform .2s,background .2s}.rtt-lvback:hover{transform:translateX(-2px);background:#18223a}.rtt-lvback:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-lvback b{color:#f2a08f;font-size:17px;line-height:1}.rtt-lvback-w{display:flex;justify-content:center;margin:0 0 6px}'
+  +'.rtt-lvback--dock{display:none}@media (max-width:860px){.rtt-lvback.rtt-lvback--dock{display:inline-flex;position:fixed;left:50%;bottom:var(--evd-b,calc(14px + env(safe-area-inset-bottom)));z-index:2147481000;margin:0;max-width:calc(100vw - 28px);padding:12px 20px 12px 16px;box-shadow:0 16px 32px -12px rgba(15,23,41,.75),0 0 0 1px rgba(255,255,255,.1);transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s linear .32s}.rtt-lvback.rtt-lvback--dock.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s}.rtt-lvback.rtt-lvback--dock:hover{transform:translate(-50%,0)}.rtt-lvback--dock span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}@media (prefers-reduced-motion:reduce){.rtt-lvback.rtt-lvback--dock{transition:none}}';d.head.appendChild(st);
+ function mk(dock){var a=d.createElement('a');a.className='rtt-lvback'+(dock?' rtt-lvback--dock':'');a.href=info.from;a.innerHTML='<b aria-hidden="true">←</b><span></span>';a.querySelector('span').textContent=txt;
+  a.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event','live_back_click',{back_to:info.from,kind:info.kind,placement:dock?'dock':'top',transport_type:'beacon'})}catch(x){}
+   if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});return a}
+ var a=mk(false),w=d.createElement('div');w.className='rtt-lvback-w';w.appendChild(a);
+ var h1=d.querySelector('#rlg-top h1')||d.querySelector('h1');if(!h1)return;h1.parentNode.insertBefore(w,h1);
+ var dk=mk(true);dk.inert=true;dk.setAttribute('aria-hidden','true');d.body.appendChild(dk);
+ var raf=0,on=false;
+ function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-80)t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
+ function paint(){raf=0;var want=innerWidth<=860&&a.getBoundingClientRect().bottom<0;
+  if(want){var b=above();if(b)dk.style.setProperty('--evd-b',b);else dk.style.removeProperty('--evd-b')}
+  if(want!==on){on=want;dk.classList.toggle('is-on',on);dk.inert=!on;if(on)dk.removeAttribute('aria-hidden');else dk.setAttribute('aria-hidden','true')}}
+ function req(){if(!raf)raf=requestAnimationFrame(paint)}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setInterval(req,1500);req();
+ try{if(typeof gtag==='function')gtag('event','live_back_shown',{kind:info.kind})}catch(x){}
+}catch(e){}})(document);</script>`;
+function mdLiveBackJs() { return MD_LIVE_BACK; }
+
 var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
  var art=d.getElementById('rvx');if(!art)return;
  var me=location.pathname.replace(/\/$/,''),info=null;try{info=JSON.parse(sessionStorage.getItem('rtt-ev-from')||'null')}catch(e){}
@@ -3807,6 +3837,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           let out = mdRobots(html);
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
+          // the live page: a way back to the city or today page the reader came from
+          if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
           const r = new Response(out, res);
           r.headers.delete("content-length");
           return r;
@@ -3868,4 +3900,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdEvFromJs, mdEvBackJs, mdGeoHead };
