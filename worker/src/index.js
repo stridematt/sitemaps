@@ -2403,7 +2403,7 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__t{font-size:22px!important}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__t span{font-size:.62em;color:#6a7686}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__c{margin:3px 0 0!important;font:700 14px/1.3 "Nunito",sans-serif!important;color:#33475e}
-.rtt-wx__ish{font-weight:600;color:#8592a3}
+.rtt-wx__ish{font-weight:600;color:#5f6b7a}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__m{margin:8px 0 0!important;font:600 13px/1.45 "Nunito",sans-serif!important;color:#55657a}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
@@ -2562,7 +2562,7 @@ var MD_PLUS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true
 var MD_CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
 .rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
-.rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#8a7f76}
+.rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
 .rtt-wk__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
@@ -2611,7 +2611,7 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-wk__mgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbf8f2;color:#b8443a;font-size:16px;transition:transform .15s ease}
 .rtt-wk__mlist a:hover .rtt-wk__mgo{transform:translate(3px,-50%)}
 @media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,90px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
-var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){var root=document.querySelector("[data-wk-page]");if(!root)return;
+var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});var root=document.querySelector("[data-wk-page]");if(!root)return;
 function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
 function cityNow(){var n=new Date(),tz=+root.getAttribute("data-tz");return isNaN(tz)?n:new Date(n.getTime()+(tz+n.getTimezoneOffset())*60000);}
 function tick(){var d=cityNow(),iso=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),nm=d.getHours()*60+d.getMinutes();
@@ -2810,7 +2810,7 @@ function mdIntro(html, path) {
     hasPlan ? `<li><strong><a href="#planner">See the whole season at a glance</a></strong> on the Christmas calendar, from the first tree lighting to the last show.</li>` : "",
     hasMail ? `<li><strong><a href="#weekly-emails">Get one email a week</a></strong> with the best new events we find, all season long.</li>` : "",
   ].filter(Boolean).join("");
-  const st = (html.match(/<a href="(\/christmas-events\/[a-z]{2})"[^>]*>/) || [])[1];
+  const stN = mdStateName(html), st = stN ? "/christmas-events/" + stN.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "";
   const more = [st ? `<a href="${st}">Christmas events across ${mdEsc(mdStateName(html) || "the state")}</a>` : "", path.startsWith("/christmas-events/") ? `<a href="${path.replace("/christmas-events/", "/christmas-eve-services/")}">Christmas Eve services in ${C}</a>` : "", `<a href="/christmas-live-around-the-world">Christmas live around the world</a>`].filter(Boolean);
   const box = `<section class="rtt-how" aria-labelledby="rtt-how-h">${who ? `<ul class="rtt-how__who">${who}</ul>` : ""}<h2 class="rtt-how__h" id="rtt-how-h">How to use this guide</h2><ol class="rtt-how__steps">${steps}</ol>`
     + `<p class="rtt-how__more">More Christmas: ${mdAnd(more)}.</p></section>`;
@@ -2925,7 +2925,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
 .rhj__next{display:flex;align-items:center;gap:9px;width:100%;height:40px;margin:0;padding:0 6vw;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
 .rhj__k{flex:none;font-size:13px;font-weight:700;color:#6b625b}
 .rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#8a7f76}
+.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#6b625b}
 .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
 .rhj__go:empty{display:none}
 .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
@@ -2986,6 +2986,9 @@ var MD_RAIL = `<style id="rtt-rail-css">
     ['#faq','Your questions','Quick answers to what people ask most: free events, Santa, dates and tickets.']];
   var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
   stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
+  function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}
+  planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
   if(stops.length<3)return;
   var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this guide');
   rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
@@ -3018,7 +3021,9 @@ var MD_RAIL = `<style id="rtt-rail-css">
   function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
   /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
   function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
-    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden')hb=Math.round(r.bottom)});return hb}
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
+      /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
+      if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
   var pos=null,stale=true,lastHb=-1,done=[];
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
@@ -3061,6 +3066,21 @@ function mdAddRail(html) {
   const e = html.lastIndexOf("</body>");
   return e > 0 ? html.slice(0, e) + MD_RAIL + html.slice(e) : html + MD_RAIL;
 }
+/* QA (Nov 30 2026): outside links that moved. Each wrong address is swapped for the page that works, everywhere on
+   the page (the source list and the structured data alike). */
+var MD_URL_FIX = { "https://www.nytransitmuseum.org/holidaynostalgiarides": "https://www.nytransitmuseum.org/holiday-nostalgia-rides/" };
+/* links to an event card (#ev-...) that is not on this page: they go to that event's own page when it is known
+   (MD_ANCHOR_FIX), otherwise the words stay and the dead link goes */
+var MD_ANCHOR_FIX = {
+  "#ev-bronx-holiday-train-show": "/christmas-events/holiday-train-show-bronx-ny",
+  "#ev-bronx-holiday-train-show-family-party": "/christmas-events/holiday-train-show-family-party-bronx-ny",
+  "#ev-bronx-holiday-lights-at-the-bronx": "/christmas-events/holiday-lights-at-the-bronx-zoo-ny",
+};
+function mdFixUrls(html) {
+  let out = html; for (const [a, b] of Object.entries(MD_URL_FIX)) out = out.split(a + '"').join(b + '"');
+  const ids = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  return out.replace(/<a href="(#ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, h, attrs, t) => ids.has(h.slice(1)) ? m : MD_ANCHOR_FIX[h] ? `<a href="${MD_ANCHOR_FIX[h]}"${attrs}>${t}</a>` : t);
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -3094,6 +3114,7 @@ function addMultiDates(html, today) {
   // owner request (Nov 30 2026): no email sign-up section ("Rally's Christmas research" with its list of benefits);
   // without it the page script has nothing to turn into the "You're on the nice list!" panel either
   out = mdDropElement(out, /<section class="rtt-ul rtt-ul--open\b[^"]*"[^>]*>/, "section");
+  out = mdFixUrls(out);
   try { out = mdEmailButtons(out, mdCity(out)); } catch (e) { console.log("email buttons", e && e.message); }
   try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""), ni = p && mdIntro(out, p); if (ni) out = out.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, () => ni); } catch (e) { console.log("intro", e && e.message); }
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed

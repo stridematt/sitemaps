@@ -278,7 +278,7 @@ test("city page opening explains the guide and links to its parts", () => {
   assert.ok(/<strong>(?:With kids|With the whole family|As a couple):<\/strong>/.test(how), "who it is for");
   assert.ok(how.includes(`href="${BASE.replace("/christmas-events/", "/christmas-eve-services/")}"`), "Christmas Eve services link");
   assert.equal((page.match(/class="rtt-post__lede"/g) || []).length, 1, "one opening");
-  assert.ok(how.includes('href="/christmas-events/ny"'), "state guide link kept");
+  assert.ok(how.includes('href="/christmas-events/new-york"') && !how.includes('href="/christmas-events/ny"'), "state guide link goes to the state's own guide");
 });
 
 // Audience expansion: the city page is for kids, families and couples
@@ -310,6 +310,13 @@ test("city page journey rail", () => {
   assert.equal(M.mdAddRail(page), page, "never twice");
   assert.equal(M.mdAddRail("<html><body><p>no events</p></body></html>"), "<html><body><p>no events</p></body></html>", "only pages with event cards");
   assert.ok(!M.mdWeekendPage(page, BASE, SV).includes("rtt-rail"), "not on the today page");
+});
+
+// QA: links to event cards that are not on the page go to the event page, or lose the dead link
+test("dead #ev- anchors are fixed", () => {
+  const page = M.addMultiDates(ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<div class="rtt-xf" id="find"></div><p>See the <a href="#ev-bronx-holiday-train-show">Holiday Train Show</a> and <a href="#ev-nowhere-x">Nowhere Fair</a>.</p>'), "2026-12-02");
+  assert.ok(page.includes('<a href="/christmas-events/holiday-train-show-bronx-ny">Holiday Train Show</a>'));
+  assert.ok(page.includes("and Nowhere Fair.") && !page.includes('href="#ev-nowhere-x"'));
 });
 
 // Rule 7: internal links at the foot, each city its own
