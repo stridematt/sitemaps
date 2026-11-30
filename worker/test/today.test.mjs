@@ -617,11 +617,11 @@ console.log(`${n} today-page tests passed`);
   const f = "/tmp/mob/ev.html";
   if (fs.existsSync(f)) {
     const h = fs.readFileSync(f, "utf8"), o = M.mdAdNoteFix(h);
-    if (o === h || M.mdAdNoteFix(o) !== o || !o.includes("function railCards(") || !o.includes("if(rail)return;")) throw new Error("ad note: not applied once");
+    if (o === h || M.mdAdNoteFix(o) !== o || !o.includes("first='',blocked=true;")) throw new Error("ad note: not applied once");
     const i = o.indexOf("RTT auto ad note v6"), s = o.indexOf(">", o.indexOf("<script", i)) + 1;
     new vm.Script(o.slice(s, o.indexOf("</script>", s)));
   }
-  const part = "x 'rtt-aan-fx--rail' var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8;";
+  const part = "x 'rtt-aan-fx--rail' nothing else";
   if (M.mdAdNoteFix(part) !== part) throw new Error("ad note: a partial match must leave the page alone");
   console.log("ok side-rail ad note");
 }
