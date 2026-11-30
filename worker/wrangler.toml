@@ -31,6 +31,8 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/home", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/merry-christmas-in-different-languages", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/list-your-christmas-event*", zone_name = "rallytakesthetrain.com" },
+  # The Ad-Free pass page: no "we emailed you" line, and a "Back to <city>" button for people who came from a city guide.
+  { pattern = "www.rallytakesthetrain.com/ad-free", zone_name = "rallytakesthetrain.com" },
 ]
 
 # The events directory: the site's headline event count comes from it (read only, see getDbCounts in src/index.js).

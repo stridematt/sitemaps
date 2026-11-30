@@ -333,6 +333,20 @@ test("city coordinates and https sharing image", () => {
   assert.equal(M.mdGeoHead(M.mdGeoHead(den, "/christmas-events/denver-co"), "/christmas-events/denver-co"), den, "settles in one pass");
 });
 
+// No confirmation email is sent: the sign-up never says one was; the Ad-Free page offers "Back to <city>"
+test("sign-up wording and the Ad-Free back button", () => {
+  const S = `<html><head></head><body><h1>Christmas Events in Testville for Kids, Families and Couples (2026)</h1><script>(function(){if(window.__alInit)return;var S={"busy": "Sending", "wait_k": "Special delivery from the North Pole", "wait_h": "The elves are on it!", "wait_p": "A North Pole elf just sent a magic link to {e}. Tap \u201cConfirm my email\u201d and you're on the list for new Testville Christmas events.", "wait_s": "Can't find it? Peek in spam.", "fg_ok": "Filters unlocked! Check your inbox to confirm your email.", "cf_k": "Check your inbox", "cf_h": "One last step: confirm your email", "cf_p": "We sent a magic link to {e}.", "cf_s": "Look in spam."}})()</script><script>function toast(){if(fresh)go(true,350)}</script></body></html>`;
+  const o = M.mdSignupCopy(S);
+  assert.ok(!/elves|magic link|confirm your email|Check your inbox/.test(o), o);
+  assert.ok(o.includes('"wait_h": "Thanks for signing up!"') && o.includes("Testville Christmas events we find") && o.includes('"wait_s": ""'));
+  assert.ok(o.includes("if(fresh)go(false,0)"), "straight to the Ad-Free page, no confirm flag");
+  assert.ok(o.includes('sessionStorage.setItem("rtt-back-name:"+location.pathname,"Testville")'));
+  assert.equal(M.mdSignupCopy(o), o, "settles in one pass");
+  const af = M.mdAdFree(`<body><script>okp.innerHTML=(/[?&]confirm=1\\b/.test(location.search)?'Almost done: we emailed you a link to confirm your alerts.':'You\u2019re subscribed to Rally\u2019s weekly Christmas alerts.')</script></body>`);
+  assert.ok(!af.includes("Almost done") && af.includes("'You\u2019re subscribed to Rally\u2019s weekly Christmas alerts.'") && af.includes('id="rtt-af-backbtn"'));
+  new Function(af.match(/<script id="rtt-af-backbtn">([\s\S]*?)<\/script>/)[1]);
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
