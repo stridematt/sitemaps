@@ -9,7 +9,7 @@ import vm from 'node:vm';
 const ROOT = new URL('../../', import.meta.url).pathname;
 import { FIX } from './paths.mjs';
 import { refToday } from '../src/heal.js';
-import { runHealer, goLayer } from '../src/index.js';
+import { runHealer, goLayer, mdRobots } from '../src/index.js';
 const SITE = 'https://www.rallytakesthetrain.com';
 const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
 
@@ -113,10 +113,11 @@ await t('trailing slash still matches', async () => {
 
 const inlineScripts = (html) => [...html.matchAll(/<script(?![^>]*\ssrc=)([^>]*)>([\s\S]*?)<\/script>/g)].map((m) => [m[1], m[2]]);
 
-await t('page not in any cluster passes through byte for byte, no header', async () => {
+// Nov 30 2026: every HTML page now also gets the large-preview robots tag (mdRobots, for Google Discover); nothing else changes
+await t('page not in any cluster passes through byte for byte (plus the large-preview robots tag), no header', async () => {
   const r = await get('/christmas-eve-services/united-states');
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
-  assert.equal(Buffer.compare(Buffer.from(await r.arrayBuffer()), readFileSync(FIX + '/us.html')), 0);
+  assert.equal(await r.text(), mdRobots(readFileSync(FIX + '/us.html', 'utf8')));
 });
 
 await t('tagged pages: every inline script still compiles; only the planned lines differ', async () => {
@@ -361,7 +362,7 @@ await t('both sources down and nothing saved: site still works, untagged', async
   const r = await mf5.dispatchFetch(SITE + '/christmas-events-for-kids');
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
-  assert.equal(Buffer.compare(Buffer.from(await r.arrayBuffer()), readFileSync(FIX + '/christmas-events-for-kids.html')), 0);
+  assert.equal(await r.text(), mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')));
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
   assert.equal(sm.headers.get('x-rtt-hreflang'), null);
 });
