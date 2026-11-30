@@ -1742,6 +1742,26 @@ var MD_CSS = `<style id="rtt-md-css">
 .rtt-xt.rtt-xt--now{background:#eaf5ee!important;box-shadow:inset 0 0 0 1.5px #2f8a5b}.rtt-xt--now .rtt-xt__m{color:#1f6b45!important}.rtt-xt--now::after{border-right-color:rgba(47,138,91,.35)!important}
 .rtt-cal[data-md-cal] select{max-width:100%}
 .rtt-ag{margin:8px 0 28px;padding:22px 22px 18px;border-radius:20px;background:#fff;border:1px solid rgba(43,38,34,.1);box-shadow:0 24px 48px -40px rgba(43,38,34,.5);font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;color:#2b2622}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__cta{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:14px;margin:0 0 16px;padding:14px 14px 14px 16px;border-radius:16px;background:radial-gradient(1.6px 1.6px at 9% 28%,rgba(255,255,255,.9) 50%,transparent 52%),radial-gradient(1px 1px at 22% 78%,rgba(255,255,255,.7) 50%,transparent 52%),radial-gradient(1.4px 1.4px at 41% 18%,rgba(255,255,255,.8) 50%,transparent 52%),radial-gradient(1px 1px at 57% 84%,rgba(255,255,255,.6) 50%,transparent 52%),radial-gradient(1.6px 1.6px at 73% 30%,rgba(255,255,255,.85) 50%,transparent 52%),radial-gradient(1px 1px at 92% 70%,rgba(255,255,255,.7) 50%,transparent 52%),radial-gradient(120% 140% at 100% 0%,#a3242b 0%,rgba(163,36,43,0) 55%),linear-gradient(115deg,#141029 0%,#2a1638 48%,#5c1a2a 100%);color:#fff!important;text-decoration:none!important;box-shadow:0 18px 40px -24px rgba(92,26,42,.95),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease,box-shadow .2s ease}
+.rtt-ag__cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.13) 50%,transparent 65%);transform:translateX(-120%);animation:rttcta 5s ease-in-out infinite}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__cta:hover{transform:translateY(-2px);box-shadow:0 24px 44px -22px rgba(92,26,42,1),inset 0 0 0 1px rgba(255,255,255,.14)}
+.rtt-ag__cta-l{flex:none;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 9px;border-radius:999px;background:#ff3b30;color:#fff;font:900 11px/1 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 0 0 0 rgba(255,59,48,.6);animation:rttctal 2s ease-out infinite}
+.rtt-ag__cta-l .rtt-ag__ld{background:#fff!important;box-shadow:none!important;animation:rttblink 1.1s steps(2,jump-none) infinite}
+.rtt-ag__cta-t{min-width:0;display:flex;flex-direction:column;gap:2px}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__cta-t b{font:600 17px/1.2 "Fraunces",Georgia,serif!important;color:#fff}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__cta-t span{font:600 12.5px/1.4 "Nunito",sans-serif!important;color:rgba(255,255,255,.76)}
+.rtt-ag__cta-go{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;background:#fff;color:#8e1f28;font:900 13px/1 "Nunito",sans-serif;white-space:nowrap;box-shadow:0 6px 16px -8px rgba(0,0,0,.6)}
+.rtt-ag__ld{flex:none;display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:rttld 1.4s ease-in-out infinite}
+.rtt-post .rtt-ag .rtt-ag__list li.is-live{display:grid!important;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:4px}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__list li.is-live .rtt-ag__t{color:#c4271d}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w{display:inline-flex;align-items:center;gap:5px;margin:0 4px 0 0;padding:6px 10px;border-radius:999px;background:#fff1ef;border:1px solid rgba(255,59,48,.35);color:#c4271d!important;font:800 11.5px/1 "Nunito",sans-serif!important;white-space:nowrap;text-decoration:none!important;transition:background .15s ease,color .15s ease}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w:hover{background:#ff3b30;color:#fff!important;border-color:#ff3b30}
+@keyframes rttld{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,59,48,.55)}50%{opacity:.3;box-shadow:0 0 0 5px rgba(255,59,48,0)}}
+@keyframes rttblink{0%{opacity:1}100%{opacity:.15}}
+@keyframes rttctal{0%{box-shadow:0 0 0 0 rgba(255,59,48,.65)}70%{box-shadow:0 0 0 10px rgba(255,59,48,0)}100%{box-shadow:0 0 0 0 rgba(255,59,48,0)}}
+@keyframes rttcta{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@media (max-width:560px){.rtt-post.rtt-post .rtt-ag a.rtt-ag__cta{flex-wrap:wrap;gap:10px 12px}.rtt-ag__cta-t{flex:1 1 calc(100% - 90px)}.rtt-ag__cta-go{flex:1 1 100%;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.rtt-ag__ld,.rtt-ag__cta-l,.rtt-ag__cta-l .rtt-ag__ld,.rtt-ag__cta::after{animation:none!important}}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__sum{margin:0 0 16px!important;max-width:62ch;font:400 15px/1.55 "Nunito",sans-serif!important;color:#5a514a!important}.rtt-post.rtt-post .rtt-ag .rtt-ag__sum time{display:block;margin:0 0 2px;font:800 11.5px/1.4 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__h{margin:0 0 8px!important;font:600 clamp(21px,3.6vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
 .rtt-ag__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
@@ -1891,11 +1911,12 @@ function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.pa
 function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
 function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
-function agRows(list,max,nm,today){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
-  return '<li class="'+(on?"is-now":done?"is-done":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':x.rst!==undefined&&!x.st?agHours(x):agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a></li>";}).join("");
+var AGW='<a class="rtt-ag__w" href="/christmas-live-around-the-world" data-md-live data-mode="live"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Watch live</a>';
+function agRows(list,max,nm,today,live){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
+  return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+x.rst!==undefined&&!x.st?agHours(x):agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a>"+(live?AGW:"")+"</li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
 function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
-function agRuns(runs,label,max){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false).replace(/<p class="rtt-ag__more">and (\d+) more that day<\/p>/,'<p class="rtt-ag__more">and $1 more open</p>');}
+function agRuns(runs,label,max,live){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false,live).replace(/<p class="rtt-ag__more">and (\d+) more that day<\/p>/,'<p class="rtt-ag__more">and $1 more open</p>');}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
 function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards();
@@ -1908,7 +1929,7 @@ function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)re
  var whenR=label==="Tomorrow"?"tomorrow":label==="Also this weekend"?"on Sunday":"this weekend",headR=label==="Tomorrow"?"tomorrow":label==="Next weekend"?"next weekend":"this weekend";
  var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ (today|tomorrow) and .*$/," "+first.toLowerCase()+" and "+headR);
  var cols=el.querySelectorAll(".rtt-ag__col");if(cols.length<2)return;
- cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase():"",D0.timed.length?5:8):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
+ cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase():"",D0.timed.length?5:8,!tom):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
  cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?'<p class="rtt-ag__n">'+(wn===1?"1 event":wn+" events")+" "+whenR+(wfr?", "+wfr+" free":"")+"</p>"+W.map(function(w){return w.timed.length?(W.length>1?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>":"")+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
  var sp=el.querySelector("[data-md-sum]");if(sp){var nx=null;D0.timed.some(function(x){if(x.st){nx={name:x.c.name,time:agT(x.st),now:!tom&&mins(x.st)<=nm};return true;}return false;});var inc=[],seen={};D0.runs.forEach(function(x){if(!seen[x.c.id]&&inc.length<3){seen[x.c.id]=1;inc.push(x.c.name);}});
   var city=el.getAttribute("data-city")||"",off=el.getAttribute("data-off")||"",hh=Math.floor(nm/60),mm=nm%60;
@@ -1974,21 +1995,28 @@ function mdOnDay(cards, day) {
 }
 function mdHref(c) { return c.href || "#" + c.id; }
 function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? `From ${mdShortTime(x.rst)}` : x.rend ? `Through ${mdShort(x.rend)}` : "Open"; }
-function mdAgendaRow(x) {
+/* today's events: a blinking live dot by the time, and "Watch live" to the live globe beside each one */
+var MD_LIVE_URL = "/christmas-live-around-the-world";
+var MD_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
+function mdWatch() { return `<a class="rtt-ag__w" href="${MD_LIVE_URL}" data-md-live data-mode="live">${MD_CAM}Watch live</a>`; }
+function mdAgendaRow(x, live) {
   const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : "All day";
-  return `<li><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a></li>`;
+  return `<li${live ? ' class="is-live"' : ""}><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a>${live ? mdWatch() : ""}</li>`;
+}
+function mdLiveCta() {
+  return `<a class="rtt-ag__cta" href="${MD_LIVE_URL}" data-md-live data-mode="live"><span class="rtt-ag__cta-l"><span class="rtt-ag__ld" aria-hidden="true"></span>Live</span><span class="rtt-ag__cta-t"><b>Watch Christmas live around the world</b><span>Tree lightings, Christmas markets, parades and Santa, from cities everywhere. Free.</span></span><span class="rtt-ag__cta-go">${MD_CAM}Watch live</span></a>`;
 }
 /* events open all day (a run like a skating rink) get the same rows as timed ones: opening hours, then the name */
-function mdAgendaRuns(runs, label, max) {
+function mdAgendaRuns(runs, label, max, live) {
   if (!runs.length) return "";
   const SHOW = max || 6, more = runs.length - SHOW, lab = String(label || "").replace(/:\s*$/, "");
-  return (lab ? `<h4 class="rtt-ag__wd">${lab}</h4>` : "") + `<ul class="rtt-ag__list" role="list">${runs.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more open</p>` : "");
+  return (lab ? `<h4 class="rtt-ag__wd">${lab}</h4>` : "") + `<ul class="rtt-ag__list" role="list">${runs.slice(0, SHOW).map((x) => mdAgendaRow(x, live)).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more open</p>` : "");
 }
 function mdAgendaCount(n, free, when) { return `<p class="rtt-ag__n">${n === 1 ? "1 event" : n + " events"} ${when}${free ? `, ${free} free` : ""}</p>`; }
 function mdAgendaDay(cards, day, rows) {
   const { timed, runs } = mdOnDay(cards, day);
   const SHOW = rows || 8, more = timed.length - SHOW;
-  return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more that day</p>` : "") : "") };
+  return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map((x) => mdAgendaRow(x)).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more that day</p>` : "") : "") };
 }
 /* Time-aware: finished events leave "Today"; once nothing is left today (from 6 pm, or sooner when nothing runs all
    day) the first column is "Tomorrow". The second column is the weekend, without the day the first column shows. */
@@ -2054,15 +2082,15 @@ function mdAgenda(html, today, nm, ex) {
   const A = mdAgendaData(html, today, nm); if (!A) return "";
   const { city, P, first, ids0, free0, W, wAll, wFree, both } = A; nm = A.nm;
   const SHOW = 8, more0 = P.D0.timed.length - SHOW;
-  const list0 = P.D0.timed.length ? `<ul class="rtt-ag__list" role="list">${P.D0.timed.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more0 > 0 ? `<p class="rtt-ag__more">and ${more0} more that day</p>` : "") : "";
+  const list0 = P.D0.timed.length ? `<ul class="rtt-ag__list" role="list">${P.D0.timed.slice(0, SHOW).map((x) => mdAgendaRow(x, !P.tomorrow)).join("")}</ul>` + (more0 > 0 ? `<p class="rtt-ag__more">and ${more0} more that day</p>` : "") : "";
   const whenR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Also this weekend" ? "on Sunday" : "this weekend";
   const headR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Next weekend" ? "next weekend" : "this weekend";
   const count0 = ids0.size ? `<p class="rtt-ag__n">${ids0.size === 1 ? "1 event" : ids0.size + " events"} ${P.tomorrow ? "tomorrow" : P.finished ? "still to come today" : "today"}${free0 ? `, ${free0} free` : ""}</p>` : "";
   const off = (ex && ex.off) || "", stamp = `${today}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${off}`;
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
   const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.</time> ${A.sum}</p>`;
-  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2>${sumP}<div class="rtt-ag__cols">`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}` : "", P.D0.timed.length ? 5 : 8) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}` : "", P.D0.timed.length ? 5 : 8, !P.tomorrow) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
     + `</div></section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map()) : "");
 }
@@ -2093,7 +2121,7 @@ function mdMarkdown(html, base) {
   let md = `# Christmas events for kids in ${city}: ${first} and ${A.P.label.toLowerCase()}\n\n`
     + `Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${y(day)} (${city} time${L ? ", UTC" + L.off : ""}). This copy is rebuilt from the guide automatically, at least once an hour.\n`
     + `Full guide with maps, photos and calendar links: ${url}\n\n`
-    + `${T(A.sum)}\n\n`
+    + `${T(A.sum)}\n\nWatch Christmas live around the world (tree lightings, markets, parades and Santa, free): ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
     + `## ${A.first}: ${mdLongNoYear(A.P.d0)}, ${y(A.P.d0)}\n\n`
     + (A.ids0.size ? rows(A.P.D0.timed) + runs(A.P.D0.runs, `${A.P.D0.timed.length ? "Also open" : "Open"} ${first}:`) : `Nothing on our list ${first}.`)
     + (A.P.finished ? `\n\n${A.P.finished === 1 ? "1 event" : A.P.finished + " events"} earlier today ${A.P.finished === 1 ? "has" : "have"} finished.` : "")
