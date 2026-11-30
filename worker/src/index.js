@@ -3183,6 +3183,24 @@ var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
   if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
  var hero=art.querySelector('.rvx-hero')||art;hero.insertBefore(a,hero.firstChild&&hero.querySelector('nav')?hero.querySelector('nav'):hero.firstChild);
 }catch(e){}})(document);</script>`;
+/* owner request (Nov 30 2026): links to an event on a city page (Top picks, "Where to see Santa", the free list, FAQ
+   answers) open the event's own page instead of scrolling to its card: another page view, and the event page has
+   the photos, prices and directions. A card without an event page keeps its in-page link. Every city page. */
+function mdCardLinks(html) {
+  if (!html || !html.includes('href="#ev-')) return html;
+  const map = new Map();
+  for (const m of html.matchAll(CARD_RE)) {
+    const id = (/\sid="(ev-[^"]+)"/.exec(m[0]) || [])[1]; if (!id) continue;
+    const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 40000);
+    const slug = (/data-rtt-evp="([a-z0-9-]+)"/.exec(body) || [])[1];
+    if (slug) map.set(id, "/christmas-events/" + slug);
+  }
+  // only real links in the page, never the text of scripts; a link to a card that is not on the page at all keeps
+  // its words and loses the dead link
+  const ids = new Set([...html.matchAll(/\sid="(ev-[^"]+)"/g)].map((m) => m[1]));
+  return html.replace(/(<script\b[\s\S]*?<\/script>)|<a ([^>]*?)href="#(ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, sc, pre, id, post, txt) =>
+    sc ? sc : map.has(id) ? `<a ${pre}href="${map.get(id)}"${post}>${txt}</a>` : ids.has(id) ? m : txt);
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('class="rtt-pe-ride')) return html;
@@ -3361,7 +3379,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -3793,4 +3811,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };

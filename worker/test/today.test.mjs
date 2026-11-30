@@ -358,6 +358,17 @@ test("event pages: back to the city or to what's on today", () => {
   assert.ok(/Back to what(?:\u2019|\\u2019)s on in /.test(EB) && EB.includes(" Christmas events") && EB.includes("'See all events in '+name"));
 });
 
+// Links to an event on the city page open its event page (another page view), not a scroll to the card
+test("event links go to event pages", () => {
+  const card = (id, slug) => `<section class="rtt-pe-ride" id="${id}" data-xf-ty="santa"><h3>X</h3>${slug ? `<a href="/christmas-events/${slug}" data-rtt-evp="${slug}">See photos</a>` : ""}</section>`;
+  const html = `<p class="rb-n rb-c"><a href="#ev-a">A</a> <a class="pill" href="#ev-b">B</a></p>${card("ev-a", "a-event-testville-ny")}${card("ev-b", "")}<script>var u='<a href="#ev-a">'</script>`;
+  const o = M.mdCardLinks(html);
+  assert.ok(o.includes('<a href="/christmas-events/a-event-testville-ny">A</a>'), "to the event page");
+  assert.ok(o.includes('<a class="pill" href="#ev-b">B</a>'), "a card with no event page keeps its link");
+  assert.ok(o.includes(`<script>var u='<a href="#ev-a">'</script>`), "scripts untouched");
+  assert.equal(M.mdCardLinks(html + '<p><a href="#ev-gone">Gone Fair</a></p>').includes('<p>Gone Fair</p>'), true, "a link to a card that is not on the page loses the dead link");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
