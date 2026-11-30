@@ -468,3 +468,12 @@ console.log(`${n} today-page tests passed`);
   if (!o.includes('Updated <time datetime="2026-11-30T06:00-05:00">November 30, 2026</time>') || !o.includes('<meta itemprop="dateModified" content="2026-11-30T06:00-05:00"/>') || !o.includes('"datePublished":"2026-11-26T07:06:34-0800","dateModified":"2026-11-30T06:00-05:00"') || !o.includes('"dateModified":"2026-11-01"') || !o.includes('article:modified_time" content="2026-11-30T06:00-05:00"')) throw new Error("fresh dates");
   console.log("ok fresh dates");
 }
+
+// A today page with events on is indexable; one with nothing on today or this weekend asks not to be indexed
+{
+  if (/<meta name="robots" content="noindex/.test(wk)) throw new Error("today page with events must stay indexable");
+  const later = city.replace(/"d":\s*\[\[\s*"2026-1[12]-\d\d"/g, (m) => m.replace(/2026-1[12]-\d\d/, "2027-02-20"));
+  const o = M.mdWeekendPage(later, BASE, SV);
+  if (o && later !== city && /rtt-ag__n">/.test(o) === false && !/<meta name="robots" content="noindex, follow">/.test(o)) throw new Error("empty today page should be noindex");
+  console.log("ok today noindex");
+}
