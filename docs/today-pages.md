@@ -1,8 +1,8 @@
-# Today pages: "Christmas events for kids in <city> today and this weekend"
+# Today pages: "Christmas events in <city> today and this weekend"
 
 Each Christmas city guide can have a second page at **`/christmas-events/<city>/this-weekend`**. It answers the
 time-sensitive searches ("Christmas events NYC today", "things to do with kids in NYC this weekend", "free Christmas
-events NYC this weekend"). The city page stays the season guide ("Christmas events for kids in NYC 2026").
+events NYC this weekend"). The city page stays the season guide ("NYC Christmas events 2026 for kids, families and couples").
 
 New York is the first city: https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend
 
@@ -39,7 +39,7 @@ listing. The llms.txt line is added by hand, in the "What's on today" section.
 These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-page.mjs`.
 
 1. **Own intent, own tags.**
-   - Title "<Short city> Christmas Events for Kids Today & This Weekend (<year>)". The H1 reads "…Today and This
+   - Title "<Short city> Christmas Events Today & This Weekend (<year>)". The H1 reads "…Today and This
      Weekend".
    - The meta description is written from today's summary sentence and changes every day.
    - The canonical, og:url and twitter:url point to the page itself.
@@ -96,7 +96,7 @@ These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-pag
 9. **Voice.** The summary sentence and the advice are written the way a friend (or a mom) would say them, not like
    a database.
    - **Summary examples:**
-     - "You've got 15 Christmas events for kids to pick from in New York City today, and 7 of them are free. Next up
+     - "You've got 15 Christmas events to pick from in New York City today, and 7 of them are free. Next up
        is Rockefeller Center Christmas Tree Lighting at 7 pm. Planning ahead? This weekend has 31 more, 10 of them
        free."
      - "Today's events are wrapped up, so here's tomorrow: …"
@@ -131,6 +131,25 @@ plays on that page, and the Watch live buttons link to another page. The place f
 `/christmas-live-around-the-world`, which embeds YouTube videos. If those embeds are marked up there (`VideoObject`,
 plus `BroadcastEvent` with `isLiveBroadcast` for real live streams), the live page can show a LIVE badge in search.
 If a today page ever embeds a stream, mark up that stream on that page.
+
+## Google Discover image (one more line per city)
+
+Discover shows a page with a large image only when the page allows it and has an image at least 1200 px wide.
+Every page the Worker serves now carries `max-image-preview:large` (`mdRobots`), and its sharing card is the large one.
+
+Each today page also gets its own lead image, so it doesn't share the city page's image:
+
+1. Render it from the Canva event-card template:
+   `cd images-worker/pipeline && python3 -c "import render; [render.render(k,'Christmas Events for Kids This Weekend','<City>','UPDATED EVERY DAY').convert('RGB').save(f'/tmp/{k}.jpg',quality=88) for k in ('16x9','social')]"`
+2. Render all four sizes (social, 16x9, 4x3, 1x1) with `xmp.build` metadata, named
+   `christmas-events-<city-slug>-today-this-weekend-<year>[-16x9|-4x3|-1x1].jpg`, upload them to R2 (bucket
+   `rally-event-images`, folder `events/`), and add a row to D1 `rtt_event_images` with slug `<city-slug>/this-weekend`
+   and that file name. The row puts the page and its four images in `/event-image-sitemap.xml`. (The city page itself
+   gets a row with slug `<city-slug>` and file `christmas-events-<city-slug>-<year>`: rtt-images then sets its og:image,
+   twitter:image and structured-data images, exactly as on event pages.)
+3. Add the city page path to `MD_WK_IMG` in `worker/src/index.js`.
+
+The wide image becomes the page's `og:image`, `twitter:image` and `primaryImageOfPage`, and both are listed in the sitemap.
 
 ## Files
 
