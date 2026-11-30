@@ -7,7 +7,9 @@
 //                                (with alt text), sets og:image/twitter:image (twitter:card summary_large_image),
 //                                points the Event, WebPage and Article JSON-LD at the event images, marks free
 //                                events isAccessibleForFree, sets <html lang>/og:locale on pages rtt-hreflang did not
-//                                tag, and allows large image previews. Other pages pass through.
+//                                tag, and allows large image previews. On a page that lists many events (a city
+//                                guide with its own image record) only the page gets the page image; each listed
+//                                event gets its own event images. Other pages pass through.
 // 3. /event-image-sitemap.xml    image sitemap index, 5,000 event pages per file.
 // 4. /__img/put, /__img/meta     upload endpoints for the image pipeline (need the UPLOAD_KEY secret).
 //
@@ -56,7 +58,12 @@ function isType(n, re) {
   return (Array.isArray(t) ? t : [t]).some((x) => re.test(String(x || "")));
 }
 
-function patchLd(text, row) {
+// A page that lists many events (a city guide, Nov 30 2026): the page's own image goes on the page (og:image,
+// Article, WebPage) and never on its events. Each listed event keeps its full schema and gets its own event images
+// (the same three crops as its event page, as URLs, so 146 events do not each carry three full ImageObjects);
+// an event with no image record keeps the image it had.
+const evSlugOf = (n) => (String(n.url || n["@id"] || "").match(/\/christmas-events\/([a-z0-9-]+)(?:[#?]|$)/) || [])[1] || "";
+function patchLd(text, row, list) {
   let j;
   try { j = JSON.parse(text); } catch (e) { return null; }
   let changed = false;
@@ -65,7 +72,10 @@ function patchLd(text, row) {
   const visit = (n) => {
     if (!n || typeof n !== "object") return;
     if (Array.isArray(n)) { n.forEach(visit); return; }
-    if (isType(n, /Event$/)) {
+    if (list && isType(n, /Event$/)) {
+      const own = list.get(evSlugOf(n));
+      if (own) { n.image = ["16x9", "4x3", "1x1"].map((k) => imgUrl(own, k)); changed = true; }
+    } else if (isType(n, /Event$/)) {
       n.image = imgs;
       if (row.free === 1) {
         n.isAccessibleForFree = true;
@@ -109,6 +119,21 @@ async function eventPage(req, env, slug) {
   if (env.IMG_OFF === "1" || req.method !== "GET" || res.status !== 200 || !type.includes("text/html")) return res;
   const row = await rowFor(env, slug);
   if (!row) { const r = new Response(res.body, res); r.headers.set("x-rtt-img", "nodata"); return r; }
+  // more than one event in the page's structured data: a listing page (see patchLd)
+  const html = await res.text();
+  let list = null;
+  const lds = [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => m[1]).join("\n");
+  if ((lds.match(/"@type":\s*"[A-Za-z]*Event"/g) || []).length > 1) {
+    list = new Map();
+    const slugs = [...new Set([...lds.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=[#?"])/g)].map((m) => m[1]))].filter((s) => s !== slug);
+    for (let i = 0; i < slugs.length; i += 90) {
+      const part = slugs.slice(i, i + 90);
+      try {
+        const { results } = await env.EVENTS_DB.prepare(`SELECT slug, file FROM rtt_event_images WHERE slug IN (${part.map(() => "?").join(",")})`).bind(...part).all();
+        for (const r of results || []) list.set(r.slug, r.file);
+      } catch (e) { /* no event images: events keep theirs */ }
+    }
+  }
 
   let placed = false, robotsSeen = false, ogSeen = false, twSeen = false, ldBuf = null;
   const social = imgUrl(row.file, "social");
@@ -188,16 +213,16 @@ async function eventPage(req, env, slug) {
         if (ldBuf === null) return;
         ldBuf += t.text;
         if (t.lastInTextNode) {
-          const patched = patchLd(ldBuf, row);
+          const patched = patchLd(ldBuf, row, list);
           t.replace(patched || ldBuf, { html: true });
           ldBuf = null;
         } else t.remove();
       },
     })
-    .transform(res);
+    .transform(new Response(html, res));
   const r = new Response(out.body, out);
   r.headers.delete("content-length");
-  r.headers.set("x-rtt-img", "on");
+  r.headers.set("x-rtt-img", list ? "on-list" : "on");
   return r;
 }
 
