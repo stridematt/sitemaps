@@ -494,3 +494,14 @@ console.log(`${n} today-page tests passed`);
   if (M.mdTidyCards(o) !== o) throw new Error("tidy once");
   console.log("ok tidy cards");
 }
+
+// Cities without a hand-written hook get one from their own upcoming cards: headline events first, one of each kind
+{
+  const card = (id, n, d, ty) => `<section class="rtt-pe-ride" id="ev-${id}" data-xf-ty="${ty}" data-xf-fl="" data-cal="${JSON.stringify({ n, d }).replace(/"/g, "&quot;")}"><h3><a class="rtt-evp-h" href="/christmas-events/${id}-xx" data-rtt-evp="${id}-xx">${n}</a></h3></section>`;
+  const h = card("a", "Winter Lights at the Riverfront", [["2026-11-27", "", "", "2027-01-03"]], "lights") + card("b", "Storytime with Santa at the Library", [["2026-12-05"]], "santa story") + card("c", "The Nutcracker", [["2026-12-12"], ["2026-12-13"]], "show") + card("d", "Ballet Co: The Nutcracker", [["2026-12-19"]], "show") + card("e", "Holiday Tree Lighting", [["2026-12-04"]], "lights") + card("f", "Old Town Holiday Market", [["2026-12-05"], ["2026-12-06"]], "market") + card("g", "Gone Parade", [["2026-11-01"]], "parade");
+  const o = M.mdAutoHook(h, "Testville", "2026-11-30");
+  if (!o || !o.includes('<a href="/christmas-events/a-xx">Winter Lights at the Riverfront</a>') || !o.includes("Old Town Holiday Market") || !o.includes("The Nutcracker")) throw new Error("auto hook picks: " + o);
+  if (o.includes("Ballet Co") || o.includes("Storytime") || o.includes("Gone Parade") || o.indexOf("Holiday Tree Lighting") < o.indexOf("Old Town")) throw new Error("auto hook skips: " + o);
+  if (M.mdHookName("53rd Annual Lighted Boat Parade (Downtown) 2026!") !== "Lighted Boat Parade") throw new Error("hook name: " + M.mdHookName("53rd Annual Lighted Boat Parade (Downtown) 2026!"));
+  console.log("ok auto hook");
+}
