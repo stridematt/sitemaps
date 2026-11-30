@@ -3060,6 +3060,28 @@ var MD_RAIL = `<style id="rtt-rail-css">
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>`;
+/* every city page (from #33, Nov 25 2026, rebuilt Nov 30): Squarespace stamps one site-wide location (New York,
+   40.7207559, -74.0007613) in og:latitude/og:longitude on every page, and serves og:image over http. A city page
+   gets its own place (the middle of its events' GeoCoordinates: a median, so one far-off event cannot pull it away),
+   or loses the tags when it has none; New York keeps them, they are right for it. The today page's weather reads
+   these coordinates, so other cities need them before they get a today page. */
+var MD_SITE_GEO = ["40.7207559", "-74.0007613"];
+function mdGeoHead(html, path) {
+  if (!html) return html;
+  let out = html;
+  const lat = (out.match(/<meta property="og:latitude" content="([^"]*)"/) || [])[1];
+  if (lat === MD_SITE_GEO[0] && !/\/christmas-events\/(?:new-york-ny|nyc)$/.test(path || "")) {
+    const pts = [...out.matchAll(/"GeoCoordinates"\s*,\s*"latitude"\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*"longitude"\s*:\s*(-?\d+(?:\.\d+)?)/g)]
+      .map((m) => [Number(m[1]), Number(m[2])]).filter(([a, b]) => Math.abs(a) <= 90 && Math.abs(b) <= 180 && !(Math.abs(a - 40.7207559) < 1e-6 && Math.abs(b + 74.0007613) < 1e-6));
+    if (pts.length) {
+      const med = (xs) => { const v = [...xs].sort((x, y) => x - y), k = v.length >> 1; return v.length % 2 ? v[k] : (v[k - 1] + v[k]) / 2; };
+      const a = med(pts.map((p) => p[0])).toFixed(4), b = med(pts.map((p) => p[1])).toFixed(4);
+      out = out.replace(/(<meta property="og:latitude" content=")[^"]*/, (m, k) => k + a).replace(/(<meta property="og:longitude" content=")[^"]*/, (m, k) => k + b);
+    } else out = out.replace(/<meta property="og:(?:latitude|longitude)" content="[^"]*"\s*\/?>\n?/g, "");
+  }
+  return out.replace(/(<meta (?:property="og:image"|name="twitter:image"|itemprop="image"|itemprop="thumbnailUrl") content=")http:\/\/(static1\.squarespace\.com\/)/g, "$1https://$2")
+    .replace(/(<link rel="image_src" href=")http:\/\/(static1\.squarespace\.com\/)/g, "$1https://$2");
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('class="rtt-pe-ride')) return html;
@@ -3237,7 +3259,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -3660,4 +3682,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdGeoHead };

@@ -319,6 +319,20 @@ test("dead #ev- anchors are fixed", () => {
   assert.ok(page.includes("and Nowhere Fair.") && !page.includes('href="#ev-nowhere-x"'));
 });
 
+// Each city page gets its own place in og:latitude/og:longitude (Squarespace stamps New York on every page)
+test("city coordinates and https sharing image", () => {
+  const head = (lat, lng, ld) => `<html><head><meta property="og:latitude" content="${lat}" /><meta property="og:longitude" content="${lng}" /><meta property="og:image" content="http://static1.squarespace.com/x.jpg" /></head><body>${ld}</body></html>`;
+  const geo = (a, b) => `{"@type":"GeoCoordinates","latitude":${a},"longitude":${b}}`;
+  const den = M.mdGeoHead(head("40.7207559", "-74.0007613", geo(39.74, -104.99) + geo(39.75, -105.0) + geo(40.0, -105.27)), "/christmas-events/denver-co");
+  assert.ok(den.includes('og:latitude" content="39.7500"') && den.includes('og:longitude" content="-105.0000"'), "median of the events");
+  assert.ok(den.includes('content="https://static1.squarespace.com/x.jpg"'));
+  const none = M.mdGeoHead(head("40.7207559", "-74.0007613", ""), "/christmas-events/somewhere-xx");
+  assert.ok(!/og:latitude|og:longitude/.test(none), "no events with a place: tags removed");
+  const ny = head("40.7207559", "-74.0007613", geo(40.75, -73.98));
+  assert.ok(M.mdGeoHead(ny, "/christmas-events/new-york-ny").includes('og:latitude" content="40.7207559"'), "New York keeps its own");
+  assert.equal(M.mdGeoHead(M.mdGeoHead(den, "/christmas-events/denver-co"), "/christmas-events/denver-co"), den, "settles in one pass");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
