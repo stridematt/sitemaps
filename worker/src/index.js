@@ -3497,7 +3497,17 @@ function mdAutoHook(html, city, today) {
   const tc = {}; for (const c of cs) for (const t of c.ty) tc[t] = (tc[t] || 0) + 1;
   const top = ["lights", "market", "parade", "show", "trains"].sort((a, b) => (tc[b] || 0) - (tc[a] || 0))[0];
   let h = 0; for (const ch of city) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
-  const open = (tc[top] || 0) >= 3 && h % 2 ? MD_HOOK_TYPE[top](C) : MD_HOOK_OPEN[h % MD_HOOK_OPEN.length](C);
+  // Nov 30 2026: a third of cities open on their own dates and a third on their own count, so the first sentence is
+  // rarely word for word another city's
+  const md0 = (d) => MD_MOL[mdDate(d).getUTCMonth()] + " " + mdDate(d).getUTCDate();
+  const firsts = cs.map((c) => c.first).filter(Boolean).sort(), lasts = cs.map((c) => c.last).filter(Boolean).sort();
+  const dated = firsts.length && lasts.length && lasts[lasts.length - 1] > firsts[0] ? `Christmas in ${C} runs from ${md0(firsts[0] < today ? today : firsts[0])} to ${md0(lasts[lasts.length - 1])} this year.` : "";
+  const counted = cs.length >= 3 ? [`${C} has ${cs.length} Christmas events lined up this season.`, `There are ${cs.length} Christmas events on the calendar in ${C} this year.`, `${C} packs ${cs.length} Christmas events into this season.`][(h >> 5) % 3] : "";
+  const TYW = { lights: "light displays", parade: "parades", market: "holiday markets", show: "shows", trains: "train rides", santa: "Santa visits", crafts: "craft days", story: "story times", food: "holiday treats", tree: "tree lightings", skating: "skating", music: "music" };
+  const mix = Object.keys(TYW).filter((t) => tc[t]).sort((a, b) => tc[b] - tc[a] || a.localeCompare(b)).slice(0, 3).map((t) => TYW[t]);
+  const mixed = mix.length === 3 ? [`${C} does Christmas with ${mdAnd(mix)}.`, `In ${C}, December means ${mdAnd(mix)}.`, `${mix[0].replace(/^./, (x) => x.toUpperCase())}, ${mix[1]} and ${mix[2]} fill ${/s$/i.test(C) ? C + "’" : C + "’s"} Christmas calendar.`][(h >> 3) % 3] : "";
+  const pick = [dated, counted, mixed, mixed][h % 4];
+  const open = pick || ((tc[top] || 0) >= 3 && h % 2 ? MD_HOOK_TYPE[top](C) : MD_HOOK_OPEN[h % MD_HOOK_OPEN.length](C));
   const links = picks.map(([c, t]) => `<a href="/christmas-events/${c.slug}">${mdEsc(t)}</a>`);
   return `${open.replace(/^./, (x) => x.toUpperCase())} There’s ${mdAnd(links)}.`;
 }
@@ -3576,6 +3586,8 @@ function mdAudience(html) {
   if (!/[A-Za-z]/.test(short)) short = mdText(city);   // "42 Christmas Events for Kids in Charlotte": the number is not a name
   const H1 = /(<h1\b[^>]*>)((?:(?!<\/h1>)[\s\S])*?Christmas Events (?:for Kids|in [^<]{2,40}? for Kids)(?:(?!<\/h1>)[\s\S])*?)(<\/h1>)/, oldH = (html.match(H1) || [])[2] || "";
   // titles stay 65 characters or fewer: drop the count, then "Families", before a long city name is cut
+  // same-name cities (Norwalk, CT and Norwalk, CA) carry the state in the title too, so no two titles match
+  { const cp0 = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []); if (cp0[1] && mdSameName(cp0[1]) && !/,\s*[A-Z]{2}$/.test(short) && !short.includes(",")) short = `${short}, ${cp0[2].toUpperCase()}`; }
   let T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
@@ -5107,7 +5119,9 @@ function mdFaqLocal(html, today) {
   const tl = Object.entries(towns).sort((x, y) => y[1] - x[1]), home = mdText(city).split(",")[0].toLowerCase();
   const others = tl.filter(([t]) => t.toLowerCase() !== home);
   A.what = () => { const Lc = up.filter((c) => has(c, "lights", "tree", "lighting")).length; return `${C} has ${n(N, "Christmas event", "Christmas events")} on this page this season. ${two(best(up))} lead the list${S.length ? `; ${S.length} include${S.length === 1 ? "s" : ""} a visit with Santa` : ""}${Lc ? `${S.length ? " and" : ";"} ${Lc} ${Lc === 1 ? "is a light display or tree lighting" : "are light displays or tree lightings"}` : ""}.`; };
-  A.where = () => `They are spread across ${mdAnd(tl.slice(0, 4).map(([t, k]) => `${mdEsc(t)} (${k})`))}${tl.length > 4 ? ` and ${tl.length - 4} more ${tl.length - 4 === 1 ? "town" : "towns"}` : ""}. Each card has the address and a map link.`;
+  const venue = (c) => { let l = ""; for (const m of html.matchAll(CARD_RE)) if ((m[1].match(/\bid="([^"]*)"/) || [])[1] === c.id) { try { l = (mdCal((m[1].match(/data-cal="([^"]*)"/) || [])[1] || "") || {}).l || ""; } catch (e) {} break; } return l.split(",")[0].trim(); };
+  const venues = [...new Set(up.map(venue).filter((x) => x && x.length < 60 && !/^\d/.test(x)))].slice(0, 3);
+  A.where = () => tl.length === 1 && venues.length >= 2 ? `All ${n(N, "event", "events")} on this page are in ${mdEsc(tl[0][0])}, at places like ${mdAnd(venues.map(mdEsc))}. Each card has the address and a map link.` : `They are spread across ${mdAnd(tl.slice(0, 4).map(([t, k]) => `${mdEsc(t)} (${k})`))}${tl.length > 4 ? ` and ${tl.length - 4} more ${tl.length - 4 === 1 ? "town" : "towns"}` : ""}. Each card has the address and a map link.`;
   A.towns = () => (others.length ? `Besides ${C}, this page has events in ${mdAnd(others.slice(0, 6).map(([t, k]) => `${mdEsc(t)} (${k})`))}${others.length > 6 ? ` and ${others.length - 6} more` : ""}, each a short drive for a family outing.` : null);
   // how we confirm: the hosts this page's events were checked on
   const hosts = []; for (const c of all) { let d = ""; try { d = new URL(c.u).hostname.replace(/^www\./, ""); } catch (e) {} if (d && !hosts.includes(d) && !/google\.|facebook\.|eventbrite\.|instagram\.|rallytakesthetrain\./.test(d)) hosts.push(d); if (hosts.length === 3) break; }
