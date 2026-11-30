@@ -3654,6 +3654,9 @@ function mdFreshDates(html, day, stamp) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(day || "")) return html;
   const d = new Date(day + "T12:00:00Z"), long = `${MD_MOL_F[d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`;
   const canon = mdCanon(html);
+  // never earlier than the publish date (the publish date itself is moved to today in Squarespace every night)
+  const pub = (html.match(/<meta itemprop="datePublished" content="([^"]+)"/) || [])[1], pubT = pub ? Date.parse(pub.replace(/([+-]\d{2})(\d{2})$/, "$1:$2")) : NaN;
+  if (pubT && Date.parse(stamp) < pubT) stamp = pub;
   let out = html.replace(/(<p class="rtt-post__meta"><span>Updated )<time datetime="[^"]*">[^<]*<\/time>/, (m, a) => `${a}<time datetime="${stamp}">${long}</time>`);
   out = out.replace(/(<meta itemprop="dateModified" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
   // the page's own Article / WebPage data (the one whose url is this page); events and other blocks keep their dates
