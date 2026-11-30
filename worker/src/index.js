@@ -2662,6 +2662,7 @@ function addMultiDates(html, today) {
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
+  out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;

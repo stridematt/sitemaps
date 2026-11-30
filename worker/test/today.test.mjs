@@ -174,6 +174,14 @@ test("city page link groups collapse", () => {
   assert.ok(!/<details[^>]* open/.test(out), "closed by default");
 });
 
+// City page: no "Meet Rally" book box
+test("city page has no Meet Rally box", () => {
+  const withBox = ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<aside class="rtt-meet" aria-labelledby="rtt-meet-h"><p class="rtt-meet__k">Meet Rally</p><h2 class="rtt-meet__h" id="rtt-meet-h">The corgi behind this list</h2></aside><div class="rtt-xf" id="find"></div>');
+  const out = M.addMultiDates(withBox, "2026-12-02");
+  assert.ok(!/rtt-meet"|Meet Rally/.test(out), "the box is gone");
+  assert.ok(out.includes('id="find"'), "the rest of the page is untouched");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
