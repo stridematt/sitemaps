@@ -524,3 +524,20 @@ console.log(`${n} today-page tests passed`);
   if (!o.includes('href="/christmas-events/zz"') || !o.includes('href="/christmas-events/or"')) throw new Error("state links kept: " + o);
   console.log("ok state links");
 }
+
+// share data: a broken D.ev (extra "}" or a nested entry) is rebuilt, and a card with no entry gets one
+{
+  const tail = ', "img": "x.png", "nets": "<li></li>"};var touch=1;';
+  const card = (k, town, fl, d) => `<section class="rtt-pe-ride" id="ev-${k}" data-xf-fl="${fl}" data-xf-town="${town}" data-cal="{&quot;n&quot;:&quot;A&quot;,&quot;d&quot;:${JSON.stringify(d).replace(/"/g, "&quot;")}}"><button class="rtt-shc" data-sh-ev="${k}" data-sh-name="A"></button></section>`;
+  const cards = card("a-one", "Plano", "free weekend", [["2026-12-05", "17:00", "", ""]]) + card("a-two", "Frisco", "weekend", [["2026-12-11", "", "", ""], ["2026-12-04", "", "", ""]]);
+  const page = (d) => `<script>(function(){if(window.__shInit)return;window.__shInit=1;var S={},D=${d}${tail}})();</script>${cards}`;
+  const read = (h) => { const i = h.indexOf(",D=") + 3; return JSON.parse(h.slice(i, h.indexOf("};var touch=") + 1)); };
+  const early = M.mdShareData(page('{"ev": {"a-one": {"w": "is on Dec 5", "c": "Plano", "f": 1}}}'));
+  const d1 = read(early);
+  if (d1.img !== "x.png" || d1.ev["a-one"].w !== "is on Dec 5" || d1.ev["a-two"].w !== "starts Dec 4" || d1.ev["a-two"].c !== "Frisco" || d1.ev["a-two"].f !== 0) throw new Error("share data early: " + JSON.stringify(d1));
+  const nested = read(M.mdShareData(page('{"ev": {"a-one": {"w": "is on Dec 5", "c": "Plano", "f": 1, "a-two": {"w": "starts Dec 4", "c": "Frisco", "f": 0}}}')));
+  if (Object.keys(nested.ev).join() !== "a-one,a-two" || nested.ev["a-one"]["a-two"]) throw new Error("share data nested: " + JSON.stringify(nested));
+  if (M.mdShareData(page('{"ev": {"a-one": {"w": "is on Dec 5", "c": "Plano", "f": 1}, "a-two": {"w": "starts Dec 4", "c": "Frisco", "f": 0}}')) !== null) throw new Error("share data: a good page changed");
+  if (M.mdShareData(early) !== null) throw new Error("share data: not idempotent");
+  console.log("ok share data");
+}

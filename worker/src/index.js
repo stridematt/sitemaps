@@ -5134,6 +5134,39 @@ __name(goLayer, "goLayer");
 /* Nov 30 2026 link audit. MD_SV: the Christmas Eve services index (which city services pages exist), set by
    healed() before a city page is healed. mdStateLinks: some pages link their state as /christmas-events/<two
    letters> (404); those go to the state page when it exists. */
+/* Nov 30 2026: the card share buttons. Each city page's share script carries its events as D.ev (date, town,
+   free) inside one inline script. On some pages that object is broken where events were added or removed: an
+   extra "}" ends it early (a syntax error, so the whole script stops and no share button opens) or an entry
+   sits inside the one before it. mdShareData rebuilds D.ev from its entries, adds any card that has a share
+   button but no entry (its first date, town and free flag from the card), and leaves the page alone if the
+   result would not parse. */
+var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function mdShareData(html) {
+  const i = html.indexOf("window.__shInit=1;"); if (i < 0) return null;
+  const a = html.indexOf(',D={"ev":', i); if (a < 0) return null;
+  const z = html.indexOf("};var touch=", a); if (z < 0 || z - a > 200000) return null;
+  const txt = html.slice(a + 3, z + 1), img = txt.indexOf(', "img": '); if (img < 0) return null;
+  let flat = false;
+  try { const d = JSON.parse(txt); flat = !!(d && d.ev && Object.values(d.ev).every((v) => v && typeof v === "object" && !Object.values(v).some((x) => x && typeof x === "object"))); } catch (e) {}
+  const ent = new Map(), re = /"([a-z0-9-]+)": (\{"w": "(?:[^"\\]|\\.)*", "c": "(?:[^"\\]|\\.)*", "f": \d)[},]/g;
+  const evPart = txt.slice(0, img); let m;
+  while ((m = re.exec(evPart))) { if (!ent.has(m[1])) ent.set(m[1], m[2] + "}"); re.lastIndex = m.index + m[0].length - 1; }
+  let added = 0;
+  const unq = (v) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  for (const b of html.matchAll(/data-sh-ev="([a-z0-9-]+)"/g)) {
+    const k = b[1]; if (ent.has(k)) continue;
+    const at = html.indexOf(`id="ev-${k}"`); if (at < 0) continue;
+    const tag = html.slice(at, html.indexOf(">", at));
+    const town = unq((tag.match(/data-xf-town="([^"]*)"/) || [])[1] || ""), fl = (tag.match(/data-xf-fl="([^"]*)"/) || [])[1] || "";
+    let w = "";
+    try { const cal = JSON.parse(unq((tag.match(/data-cal="([^"]*)"/) || [])[1] || "")); const ds = (cal.d || []).map((d) => d[0]).filter(Boolean).sort(); if (ds.length) { const [, mo, dd] = ds[0].split("-"); w = (ds.length > 1 ? "starts " : "is on ") + MD_MON[+mo - 1] + " " + +dd; } } catch (e) {}
+    ent.set(k, JSON.stringify({ w, c: town, f: /\bfree\b/.test(fl) ? 1 : 0 }).replace(/":/g, '": ').replace(/,"/g, ', "')); added++;
+  }
+  if (flat && !added) return null;
+  const fixed = '{"ev": {' + [...ent].map(([k, v]) => `"${k}": ${v}`).join(", ") + "}" + txt.slice(img);
+  try { JSON.parse(fixed); } catch (e) { return null; }
+  return html.slice(0, a + 3) + fixed + html.slice(z + 1);
+}
 var MD_SV = null;
 function mdSetServices(sv) { MD_SV = sv || null; }
 function mdStateLinks(html, live) {
@@ -5150,7 +5183,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -5586,4 +5619,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

@@ -159,6 +159,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
         // the share button's text states the page's count ("There are 49 Christmas events for kids...", "12 of them are free"): healed too
         const shareN = (x) => x.replace(/"(?:c_pg|fr)": "[^"]*"/g, (m) => m.replace(/\d+/g, 'N'));
         if (code !== want && shareN(code) === shareN(want)) want = code;
+        // ...and its event list (D.ev) is rebuilt where the origin's is broken or misses cards (mdShareData, its own test in today.test.mjs)
+        const shareEv = (x) => x.replace(/,D=\{"ev": [\s\S]*?, "img": /, ',D={"ev": EV, "img": ');
+        if (code !== want && shareEv(shareN(code)) === shareEv(shareN(want))) want = code;
         assert.equal(code, want, path);
       }
       new vm.Script(code); // throws on a syntax error
