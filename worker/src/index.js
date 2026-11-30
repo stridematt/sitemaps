@@ -3302,6 +3302,90 @@ var MD_INTRO = {
     hook: "Annapolis does Christmas on the Chesapeake. There’s {a:eastport-yacht-club-lights-parade-annapolis-md|the Eastport Yacht Club Lights Parade}, {a:lights-on-the-bay-at-sandy-point-state-park-annapolis-md|Lights on the Bay}, {a:1776-yuletide-in-revolutionary-annapolis-md|Yuletide in Revolutionary Annapolis} and {a:annapolis-gingerbread-houses-md|the Annapolis gingerbread houses}.",
   },
 };
+/* Nov 30 2026: hand-written openings for the 80 city pages whose guide text was most like every other page's
+   (small suburbs and towns with fewer events). Each names that town's own events, in its own words. */
+Object.assign(MD_INTRO, Object.fromEntries(Object.entries({
+  "palatine-il": "Palatine keeps Christmas close to home and full of music. The village {a:village-of-palatines-annual-tree-lighting-il|lights its tree} the weekend before Thanksgiving, then the {a:palatine-concert-band-holiday-concert-il|Palatine Concert Band}, the {a:palatine-childrens-chorus-winter-concert-il|Children’s Chorus} and {a:jingle-mingle-with-the-melodeers-palatine-il|the Melodeers} take turns on stage, with a {a:family-gingerbread-house-decorating-palatine-il|family gingerbread night} in between.",
+  "round-lake-beach-il": "Round Lake Beach does Christmas the small-town way, with Santa in the park and everyone invited. The {a:round-lake-beach-tree-lighting-il|village tree lighting} starts the season, {a:santa-in-the-park-and-puppy-grinchmas-round-lake-beach-il|Puppy Grinchmas} brings the dogs along, and {a:supper-with-santa-and-craft-fair-round-lake-beach-il|Supper with Santa} pairs dinner with a craft fair.",
+  "crown-point-in": "Crown Point builds its Christmas around the old courthouse square. Santa poses for {a:photos-with-santa-at-the-courthouse-crown-point-in|photos at the Courthouse}, the {a:santa-parade-crown-point-in|Santa Parade} rolls through downtown, and a {a:tour-of-lights-trolley-crown-point-in|trolley tour of lights} shows off the neighborhoods after dark.",
+  "oak-lawn-il": "Oak Lawn packs a lot of Santa into one December. He arrives for {a:santa-on-the-green-and-tree-lighting-oak-lawn-il|Santa on the Green and the tree lighting}, laces up for {a:skate-with-santa-oak-lawn-il|Skate with Santa}, and shares the ice with the {a:holly-days-holiday-ice-show-oak-lawn-il|Holly Days ice show}, which is free.",
+  "lockport-il": "Lockport’s Christmas has a soft spot for little ones. Kids can mail notes through {a:rudolphs-reindeer-mail-express-lockport-il|Rudolph’s Reindeer Mail Express}, dance at the {a:jingle-bell-jam-lockport-il|Jingle Bell Jam}, ride along with {a:the-polar-express-experience-lockport-il|The Polar Express Experience} and even go {a:swimming-with-santa-lockport-il|swimming with Santa}.",
+  "delano-ca": "From Delano, Christmas is a short drive in either direction up and down the valley. Bakersfield has its {a:bakersfield-christmas-parade-ca|Christmas parade} and {a:holidaylights-at-calm-bakersfield-ca|HolidayLights at CALM}, and Tulare answers with the {a:tulare-county-sheriffs-winter-wonderland-ca|Sheriff’s Winter Wonderland} and {a:the-north-pole-market-at-the-international-agri-center-tulare-ca|the North Pole Market}.",
+  "fort-walton-beach-fl": "Fort Walton Beach trades snow for sand and keeps the lights. Downtown kicks off with the {a:downtown-fort-walton-beach-holiday-market-and-light-up-the-night-fl|holiday market and Light Up the Night}, the {a:fort-walton-beach-christmas-parade-fort-walton-beach-fl|Christmas parade} follows, and Okaloosa Island throws {a:a-beachy-little-christmas-at-the-island-fort-walton-beach-fl|A Beachy Little Christmas}.",
+  "casper-wy": "Casper’s Christmas centers on downtown’s David Street Station. Families {a:skate-with-santa-at-david-street-station-casper-wy|skate with Santa} there and shop the {a:hallmarket-at-david-street-station-casper-wy|Hallmarket}, the {a:casper-christmas-parade-let-it-glow-wy|Let It Glow parade} lights up the streets, and {a:world-ballet-company-the-nutcracker-with-a-live-orchestra-casper-wy|The Nutcracker} plays with a live orchestra.",
+  "ormond-beach-fl": "Ormond Beach celebrates along the Halifax River. The {a:home-for-the-holidays-nighttime-parade-and-tree-lighting-ormond-beach-fl|nighttime parade and tree lighting} draws the whole town, {a:holidays-at-the-casements-ormond-beach-fl|Holidays at The Casements} fills the historic house with music, and {a:movies-on-the-halifax-the-santa-clause-2-ormond-beach-fl|Movies on the Halifax} screens a Santa favorite outdoors.",
+  "occoquan-va": "Occoquan is a tiny river town that goes all in on the first Saturday in December. {a:santa-comes-to-occoquan-va|Santa comes to town}, the {a:holiday-artisan-market-occoquan-va|artisan market} fills the streets, and the {a:occoquan-gingerbread-house-contest-va|gingerbread house contest} is free to browse. Down the road, {a:christmastide-at-gunston-hall-storytime-and-santa-mason-neck-va|Gunston Hall} adds a colonial Christmas.",
+  "pico-rivera-ca": "Pico Rivera starts at home with its {a:holiday-festival-and-tree-lighting-ceremony-pico-rivera-ca|holiday festival and tree lighting}, then the city’s own trips head out to {a:enchant-los-angeles-trip-pico-rivera-ca|Enchant} and {a:festival-of-lights-trip-to-the-mission-inn-pico-rivera-ca|the Mission Inn’s Festival of Lights}. Next door, {a:santas-big-day-pancake-breakfast-at-citadel-outlets-commerce-ca|Citadel Outlets} serves pancakes with Santa.",
+  "daphne-al": "Daphne sits on the Eastern Shore of Mobile Bay, and its Christmas has a bayside feel. The city {a:daphnes-annual-tree-lighting-al|lights its tree}, holds its {a:daphnes-christmas-parade-al|Christmas parade}, and goes {a:skating-with-santa-daphne-al|skating with Santa}, while Point Clear’s {a:grand-holiday-stroll-point-clear-al|Grand Holiday Stroll} is a short drive south.",
+  "wichita-falls-tx": "Wichita Falls is a city of lights at Christmas. Midwestern State University’s {a:msu-burns-fantasy-of-lights-wichita-falls-tx|Fantasy of Lights} is the big one, {a:electricritters-lighted-christmas-display-wichita-falls-tx|ElectriCritters} glows for free, and the Wichita Theatre stages {a:rudolph-the-red-nosed-reindeer-at-the-wichita-theatre-wichita-falls-tx|Rudolph the Red-Nosed Reindeer}.",
+  "crystal-lake-il": "Crystal Lake mixes old traditions with a few surprises. The {a:festival-of-lights-parade-crystal-lake-il|Festival of Lights Parade} opens the season, the {a:luminaria-walk-at-veteran-acres-crystal-lake-il|Luminaria Walk} glows at Veteran Acres, McHenry County College runs {a:the-christmas-star-planetarium-show-at-mchenry-county-college-crystal-lake-il|a planetarium Christmas Star show}, and {a:saint-lucia-a-swedish-holiday-tea-crystal-lake-il|Saint Lucia} gets a Swedish tea.",
+  "warner-robins-ga": "Warner Robins brings aviation into Christmas. The Museum of Aviation hosts a {a:festival-of-trees-at-the-museum-of-aviation-robins-afb-ga|Festival of Trees} and a {a:planes-and-trains-model-railroad-display-robins-afb-ga|Planes and Trains model railroad}, Perkins Park {a:warner-robins-christmas-tree-lighting-at-perkins-park-ga|lights the city tree}, and the {a:warner-robins-christmas-parade-ga|Christmas parade} follows.",
+  "northbrook-il": "Northbrook’s Christmas starts early with the {a:willow-hill-lights-drive-thru-holiday-show-northbrook-il|Willow Hill Lights drive-thru}, open from mid-November. Then come {a:skate-with-santa-northbrook-il|Skate with Santa}, {a:breakfast-with-santa-at-neiman-marcus-northbrook-il|breakfast with Santa at Neiman Marcus}, and the community theatre’s {a:yes-virginia-there-is-a-santa-claus-at-northbrook-community-theatre-il|Yes, Virginia, There Is a Santa Claus}.",
+  "holly-springs-nc": "A town named Holly Springs takes Christmas seriously. {a:light-the-springs-holly-springs-nc|Light the Springs} turns on the season, the {a:happy-holly-days-parade-holly-springs-nc|Happy Holly Days Parade} follows, and the Cultural Center stages {a:the-best-christmas-pageant-ever-at-holly-springs-cultural-center-nc|The Best Christmas Pageant Ever}. {a:santa-cares-sensory-friendly-santa-visit-holly-springs-nc|Santa Cares} offers a quiet, sensory-friendly visit.",
+  "moraga-ca": "Moraga keeps Christmas small and sweet in the hills east of Berkeley. The town {a:moraga-holiday-tree-lighting-ca|lights its tree}, Santa answers kids through {a:letters-from-santa-moraga-ca|Letters from Santa}, and Saint Mary’s College hosts {a:breakfast-with-santa-at-saint-marys-college-moraga-ca|breakfast with Santa}, with two local Nutcrackers to choose from.",
+  "evanston-il": "Evanston rings in Christmas on the North Shore with lights, music and a famous train. The {a:downtown-evanston-holiday-light-celebration-il|Downtown Holiday Light Celebration} comes first, the {a:cta-holiday-train-on-the-purple-line-in-evanston-il|CTA Holiday Train} rolls down the Purple Line, and the Robert Crown Center stages {a:nutcracker-on-ice-at-robert-crown-center-evanston-il|Nutcracker on Ice}.",
+  "gurnee-il": "Gurnee’s Christmas stretches across northern Lake County. {a:holiday-lights-at-welton-plaza-gurnee-il|Holiday Lights at Welton Plaza} glow from November, Lindenhurst throws a {a:holiday-palooza-and-tree-lighting-in-lindenhurst-il|Holiday Palooza}, and kids can {a:post-a-letter-to-santa-from-a-pony-at-susanna-farms-lake-villa-il|post a letter to Santa from a pony} at Susanna Farms.",
+  "oak-park-il": "Oak Park’s Christmas has a storybook look. Santa and Mrs. Claus lead a {a:candlelight-walk-with-santa-and-mrs-claus-oak-park-il|candlelight walk}, Cheney Mansion serves {a:breakfast-lunch-and-tea-with-santa-at-cheney-mansion-oak-park-il|breakfast, lunch and tea with Santa}, and downtown holds a {a:winterfest-and-cookie-walk-in-downtown-oak-park-il|Winterfest and Cookie Walk}.",
+  "yorkville-il": "Yorkville’s Christmas is mostly free and mostly downtown. The {a:deck-the-trees-holiday-walk-yorkville-il|Deck the Trees walk} lines the streets, kids sign up for {a:elf-in-training-in-downtown-yorkville-il|Elf in Training}, NCG runs a {a:holiday-free-film-fest-at-ncg-cinema-yorkville-il|free holiday film fest}, and Lyon Farm hosts {a:christmas-at-the-farm-at-lyon-farm-yorkville-il|Christmas at the Farm}.",
+  "wheeling-il": "Wheeling’s park district makes Christmas easy on families. Kids drop off {a:letters-to-santa-at-the-wheeling-park-district-il|letters to Santa}, wander {a:lollipop-lane-wheeling-il|Lollipop Lane}, celebrate at {a:holiday-hoopla-wheeling-il|Holiday Hoopla} and meet Santa in a {a:winter-wonderland-with-santa-and-bubbles-wheeling-il|winter wonderland of bubbles}, all for free.",
+  "dekalb-il": "DeKalb pairs a college-town Christmas with old-house charm. {a:lights-on-lincoln-and-santa-comes-to-town-dekalb-il|Lights on Lincoln} brings Santa to town, {a:visits-with-santa-at-santas-house-dekalb-il|Santa’s House} opens for visits, Ellwood House holds {a:holiday-tours-and-holiday-open-house-at-ellwood-house-dekalb-il|holiday tours}, and the Egyptian Theatre shows {a:holiday-movies-at-the-egyptian-theatre-dekalb-il|holiday movies}.",
+  "natchitoches-la": "Natchitoches is famous for Christmas lights on Cane River Lake, and this year the festival turns 100. The {a:natchitoches-christmas-festival-of-lights-la|Festival of Lights} glows all season, the {a:festival-of-lights-parade-and-100th-annual-christmas-festival-natchitoches-la|100th Christmas Festival and parade} fills the riverbank, and a {a:lighted-boat-parade-on-cane-river-natchitoches-la|lighted boat parade} follows.",
+  "wilmette-il": "Wilmette celebrates on the lakefront and on the ice. {a:wilmette-holiday-happenings-and-tree-lighting-wilmette-il|Holiday Happenings} lights the village tree, the {a:santa-photos-at-the-cta-holiday-train-linden-station-wilmette-il|CTA Holiday Train} stops at Linden for Santa photos, and Centennial Ice Rinks hosts a {a:holiday-exhibition-at-centennial-ice-rinks-wilmette-il|holiday exhibition} and {a:skate-with-santa-on-christmas-eve-at-centennial-ice-rinks-wilmette-il|a Christmas Eve skate with Santa}.",
+  "hialeah-fl": "Hialeah makes its own winter. {a:santas-snow-blast-hialeah-fl|Santa’s Snow Blast} brings the snow, {a:ripleys-believe-it-or-not-christmas-park-hialeah-fl|Ripley’s Christmas Park} brings the lights, and kids can hear {a:stories-with-mrs-claus-hialeah-fl|stories with Mrs. Claus} or build a train at a {a:holiday-train-kids-workshop-at-the-home-depot-east-hialeah-fl|free kids workshop}.",
+  "monroe-la": "Monroe celebrates on the Ouachita River. {a:christmas-on-the-river-festival-weekend-parades-and-fireworks-downtown-monroe-la|Christmas on the River} brings parades and fireworks downtown, the Biedenharn, home of the first Coca-Cola bottler, holds a {a:christmas-open-house-at-the-biedenharn-monroe-la|Christmas open house}, and the {a:coca-cola-christmas-truck-night-monroe-la|Coca-Cola Christmas truck} rolls in.",
+  "league-city-tx": "League City’s Christmas runs from its historic park to the water. {a:holiday-in-the-park-at-league-park-league-city-tx|Holiday in the Park} fills League Park, {a:nutcracker-in-the-park-league-city-tx|Nutcracker in the Park} glows for free, and nearby Clear Lake hosts its {a:christmas-boat-parade-on-clear-lake-kemah-tx|Christmas boat parade}.",
+  "kennesaw-ga": "Kennesaw’s Christmas has a railroad heart. The Southern Museum invites families {a:all-aboard-for-holiday-fun-at-the-southern-museum-kennesaw-ga|all aboard for holiday fun}, downtown holds the {a:illuminate-holly-days-parade-kennesaw-ga|Illuminate Holly Days Parade}, and a {a:glimmer-and-glee-drone-show-in-kennesaw-ga|Glimmer and Glee drone show} lights the sky.",
+  "oxford-ms": "Oxford gives Christmas a college-town glow around the Square. The Ford Center builds a {a:ford-center-holiday-village-oxford-ms|Holiday Village}, {a:oxford-on-ice-ms|Oxford on Ice} opens for skating, the {a:walk-of-lights-at-holly-jolly-holidays-oxford-ms|Walk of Lights} sparkles, and Theatre Oxford stages {a:the-best-christmas-pageant-ever-theatre-oxford-ms|The Best Christmas Pageant Ever}.",
+  "folsom-ca": "Folsom does Christmas with a Gold Rush backdrop. The {a:historic-folsom-ice-rink-folsom-ca|Historic Folsom ice rink} opens early, {a:santas-whistlestop-adventure-train-at-oak-station-folsom-ca|Santa’s Whistlestop Adventure Train} leaves from Oak Station, and the zoo sanctuary hosts {a:wild-nights-and-holiday-lights-at-the-folsom-zoo-sanctuary-ca|Wild Nights and Holiday Lights}.",
+  "skokie-il": "Skokie’s Christmas leans on ice and rail. The Skatium hosts {a:holiday-themed-skates-at-the-skatium-skokie-il|holiday skates} and a {a:holiday-skating-exhibition-at-the-skatium-skokie-il|free skating exhibition}, the Exploritorium serves {a:breakfast-with-santa-at-the-exploritorium-skokie-il|breakfast with Santa}, and the {a:cta-holiday-trains-on-the-yellow-line-in-skokie-il|CTA Holiday Train} runs the Yellow Line.",
+  "issaquah-wa": "Issaquah, in the foothills east of Seattle, keeps Christmas cozy. The {a:issaquah-reindeer-festival-wa|Reindeer Festival} brings real reindeer, Santa and Mrs. Claus lead {a:caroling-at-the-depot-with-santa-and-mrs-claus-issaquah-wa|caroling at the depot}, and the {a:santa-chalet-at-issaquah-commons-wa|Santa Chalet} opens at Issaquah Commons.",
+  "indio-ca": "Indio and the Coachella Valley do Christmas in the desert sun. The Living Desert glows with {a:wildlights-at-the-living-desert-palm-desert-ca|WildLights}, Palm Springs holds its {a:palm-springs-festival-of-lights-parade-ca|Festival of Lights Parade}, and Cathedral City trucks in snow for {a:snowfest-cathedral-city-ca|Snowfest}.",
+  "frankfort-ky": "Frankfort’s Christmas runs through Kentucky’s capital and the towns around it. The {a:frankfort-christmas-parade-a-holly-dolly-christmas-ky|Holly Dolly Christmas parade} rolls downtown, Liberty Hall pours a {a:holiday-tea-at-liberty-hall-frankfort-ky|holiday tea}, and Lexington’s {a:southern-lights-holiday-festival-lexington-ky|Southern Lights} is a short drive east.",
+  "woodstock-il": "Woodstock’s Square looks made for Christmas, and the town knows it. The {a:lighting-of-the-square-woodstock-il|Lighting of the Square} opens the season, the Opera House hosts a {a:christmas-tree-walk-at-the-woodstock-opera-house-il|Christmas tree walk} and {a:the-nutcracker-ballet-at-the-woodstock-opera-house-woodstock-il|The Nutcracker}, and the {a:woodstock-christmas-parade-and-cookies-and-churros-with-santa-il|Christmas parade} ends with cookies and churros.",
+  "nashua-nh": "Nashua’s Christmas starts with the {a:nashua-winter-stroll-and-city-tree-lighting-nh|Winter Stroll and city tree lighting} downtown. The Vienna Boys Choir brings {a:vienna-boys-choir-christmas-in-vienna-nashua-nh|Christmas in Vienna}, and nearby Derry’s {a:labelle-lights-walk-through-light-show-derry-nh|LaBelle Lights} is a walk-through light show worth the short drive.",
+  "prattville-al": "Prattville brings Christmas to its creekside downtown. There’s an {a:christmas-ice-skating-rink-at-spillway-park-prattville-al|ice rink at Spillway Park}, {a:christmas-carriage-rides-prattville-al|carriage rides}, a {a:christmas-market-and-pictures-with-santa-prattville-al|market with Santa photos} and the {a:prattville-christmas-parade-al|Christmas parade}, and much of it is free.",
+  "mountain-view-ca": "Mountain View’s Christmas sits in the middle of Silicon Valley, and most of it is free. The city {a:community-tree-lighting-celebration-mountain-view-ca|lights its tree}, {a:quaint-victorian-holiday-with-the-lyric-theatre-victorian-mountain-view-ca|Victorian carolers} stroll, the library hosts {a:western-ballet-presents-the-nutcracker-at-the-library-mountain-view-ca|a Nutcracker preview}, and Atherton holds {a:athertons-hometown-holidays-ca|Hometown Holidays}.",
+  "meridian-ms": "Meridian’s Christmas mixes a children’s museum and a grand old house. The Mississippi Children’s Museum builds a {a:winter-wonderland-at-mississippi-childrens-museum-meridian-ms|Winter Wonderland}, Merrehope dresses up for {a:trees-of-christmas-at-merrehope-a-season-to-sparkle-meridian-ms|Trees of Christmas}, and the {a:cpkc-holiday-train-meridian-ms|CPKC Holiday Train} stops in town.",
+  "dunedin-fl": "Dunedin celebrates on the Gulf with a boat parade and an old-fashioned main street. The {a:dunedin-holiday-boat-parade-and-tree-lighting-at-edgewater-park-fl|holiday boat parade} lights up the water at Edgewater Park, the {a:dunedin-holiday-parade-and-old-fashioned-christmas-fl|Old Fashioned Christmas} parade follows, and {a:santas-calling-in-dunedin-fl|Santa calls} kids at home.",
+  "clemmons-nc": "Clemmons’ Christmas is built around Tanglewood Park. The {a:tanglewood-festival-of-lights-clemmons-nc|Tanglewood Festival of Lights} is the drive families come back for, the village holds its {a:clemmons-annual-tree-lighting-clemmons-nc|tree lighting}, and the library hosts {a:storytime-with-santa-clemmons-nc|story time with Santa} and a {a:grinch-day-clemmons-nc|Grinch Day}.",
+  "brighton-co": "Brighton’s Christmas runs from Main Street out to Barr Lake. The city holds a {a:tree-lighting-ceremony-and-winter-market-brighton-co|tree lighting and winter market}, the {a:festival-of-lights-parade-brighton-co|Festival of Lights Parade} follows, and Barr Lake State Park lights a {a:holiday-trail-of-lights-and-chili-cook-off-at-barr-lake-brighton-co|trail of lights with a chili cook-off}.",
+  "danville-ca": "Danville’s Christmas centers on its Old Town. Kids drop letters in {a:santas-mailbox-danville-ca|Santa’s Mailbox}, {a:christmas-at-the-livery-in-danville-ca|Christmas at the Livery} fills downtown, and the Museum of the San Ramon Valley sets up {a:holidays-in-the-valley-at-the-museum-of-the-san-ramon-valley-danville-ca|model trains for Holidays in the Valley}.",
+  "jonesboro-ar": "Jonesboro’s Christmas is a full month in northeast Arkansas. The {a:79th-annual-jonesboro-christmas-parade-ar|79th Christmas parade} rolls downtown, {a:downtown-joyfest-jonesboro-ar|Downtown JoyFest} follows, {a:christmas-at-the-park-jonesboro-ar|Christmas at the Park} lights up with a train, and the Delta Symphony plays {a:delta-symphony-orchestra-jonesboros-sounds-of-christmas-ar|Sounds of Christmas}.",
+  "fishers-in": "Fishers’ Christmas leans on Conner Prairie. {a:a-merry-prairie-holiday-fishers-in|A Merry Prairie Holiday} lights up the living history museum, which also hosts {a:breakfast-with-santa-at-conner-prairie-fishers-in|breakfast with Santa}, and the city kicks off with {a:night-lights-city-of-fishers-tree-lighting-and-kickoff-celebration-in|Night Lights}, its tree lighting.",
+  "park-ridge-il": "Park Ridge’s park district keeps Santa busy. He leads a {a:santa-trail-park-ridge-il|Santa Trail}, jogs in the {a:santa-stroll-jingle-jog-for-kids-park-ridge-il|Jingle Jog}, swims, skates and shows up at {a:santas-reindeer-at-olsons-ace-hardware-park-ridge-il|Olson’s Ace with his reindeer}, while the Grinch hides candy canes for a {a:grinch-candy-cane-hunt-park-ridge-il|hunt}.",
+  "salinas-ca": "Salinas celebrates in the heart of the valley. The {a:salinas-holiday-parade-of-lights-in-downtown-salinas-ca|Holiday Parade of Lights} rolls downtown, the {a:tree-for-peace-lighting-ceremony-in-downtown-salinas-ca|Tree for Peace} lights up, and {a:christmas-in-closter-park-in-salinas-ca|Christmas in Closter Park} and {a:country-christmas-at-the-salinas-sports-complex-ca|Country Christmas} are free for families.",
+  "cocoa-fl": "Cocoa’s Christmas runs from the historic village to the beach. Cocoa Village holds a {a:hot-cocoa-crawl-in-historic-cocoa-village-fl|hot cocoa crawl} and a {a:holiday-bike-parade-in-historic-cocoa-village-fl|bike parade}, the {a:cocoa-beach-christmas-boat-parade-fl|Cocoa Beach boat parade} lights the river, and the {a:surfing-santas-of-cocoa-beach-fl|Surfing Santas} ride waves on Christmas Eve.",
+  "garland-tx": "Garland gathers on its downtown square for Christmas. {a:a-garland-christmas-on-the-square-tx|A Garland Christmas on the Square} brings Santa and lights, the Landmark Museum opens its {a:christmas-at-the-pullman-at-the-garland-landmark-museum-tx|Pullman car for Christmas}, and Garland Civic Theatre stages {a:the-best-christmas-pageant-ever-by-garland-civic-theatre-tx|The Best Christmas Pageant Ever}.",
+  "cornelius-nc": "Cornelius celebrates on the shore of Lake Norman. {a:light-up-cornelius-nc|Light Up Cornelius} starts the season with a train and a market, the {a:cornelius-christmas-parade-and-town-hall-festivities-nc|Christmas parade} ends at Town Hall, and kids race in the {a:flashlight-candy-cane-dash-cornelius-nc|Flashlight Candy Cane Dash}.",
+  "bozeman-mt": "Bozeman’s Christmas has a mountain-town glow. The {a:46th-annual-christmas-stroll-bozeman-mt|Christmas Stroll} fills Main Street, two companies dance the Nutcracker, {a:montana-ballet-companys-43rd-annual-nutcracker-bozeman-mt|Montana Ballet} and {a:yellowstone-ballet-companys-35th-annual-the-nutcracker-bozeman-mt|Yellowstone Ballet}, and the Museum of the Rockies holds a {a:homestead-holiday-at-museum-of-the-rockies-bozeman-mt|Homestead Holiday}.",
+  "richardson-tx": "Richardson is a Nutcracker town at Christmas. The Eisemann Center hosts {a:royale-ballets-24th-annual-nutcracker-at-the-eisemann-center-richardson-tx|Royale Ballet} and {a:the-nutcracker-by-tuzer-ballet-at-the-eisemann-center-richardson-tx|Tuzer Ballet}, and between the ballets, families head to {a:santas-village-at-huffhines-park-richardson-tx|Santa’s Village at Huffhines Park} and the {a:richardson-christmas-parade-tx|Christmas parade}.",
+  "monroeville-pa": "Monroeville’s Christmas sits just east of Pittsburgh. The {a:monroeville-festival-of-trees-pa|Festival of Trees} is free to browse, the parks department builds a {a:recreation-and-parks-winter-wonderland-monroeville-pa|Winter Wonderland}, and the library tours {a:grinchmas-around-the-world-monroeville-pa|Grinchmas around the world}.",
+  "grapevine-tx": "Grapevine calls itself the Christmas Capital of Texas, and the calendar backs it up. The {a:47th-annual-parade-of-lights-grapevine-tx|Parade of Lights} fills Main Street, the Gaylord Texan does {a:christmas-at-gaylord-texan-grapevine-tx|Christmas big}, and {a:santas-north-pole-express-grapevine-tx|Santa’s North Pole Express} runs on the Grapevine Vintage Railroad.",
+  "vista-ca": "Vista celebrates in its village and on the old rancho. The {a:68th-annual-vista-christmas-parade-ca|68th Vista Christmas Parade} comes first, the {a:vista-village-tree-lighting-ca|Village tree lighting} follows, {a:rancho-christmas-at-rancho-guajome-adobe-vista-ca|Rancho Christmas} opens the historic adobe, and the {a:vista-cowboy-christmas-ca|Cowboy Christmas} adds a market.",
+  "boothbay-me": "Boothbay Harbor does Christmas by the sea, with Santa arriving the Maine way. He comes {a:santa-and-friends-arrive-by-boat-boothbay-harbor-me|by boat}, the {a:lighted-boat-parade-and-sparkle-fireworks-boothbay-harbor-me|lighted boat parade} ends in fireworks, and Coastal Maine Botanical Gardens glows with {a:gardens-aglow-boothbay-me|Gardens Aglow}.",
+  "westland-mi": "Westland’s Christmas is close to home and mostly free. The city {a:city-hall-tree-lighting-ceremony-westland-mi|lights the tree at City Hall}, the {a:westland-winter-market-mi|Winter Market} glows, the Historic Village Park hosts {a:santa-day-at-westland-historic-village-park-mi|Santa Day}, and {a:wayne-county-lightfest-westland-mi|Wayne County LightFest} is a drive-through classic.",
+  "north-charleston-sc": "North Charleston throws one of the Lowcountry’s big Christmas parties. The {a:christmas-parade-and-festival-north-charleston-sc|Christmas parade and festival} fills the city, the {a:christmas-tree-lighting-north-charleston-sc|tree lighting} comes first, and the city hosts {a:cirque-dreams-holidaze-north-charleston-sc|Cirque Dreams Holidaze}.",
+  "san-marcos-ca": "San Marcos celebrates by the lake and in the new downtown. {a:lakehouse-winter-wonderland-at-lake-san-marcos-ca|Lakehouse Winter Wonderland} lights up Lake San Marcos with {a:santa-sundays-at-lakehouse-winter-wonderland-san-marcos-ca|Santa Sundays}, and North City holds a {a:san-marcos-holly-jolly-holiday-market-at-north-city-ca|Holly Jolly Holiday Market}.",
+  "deer-park-tx": "Deer Park keeps its Christmas playful. The {a:reindeer-park-at-jimmy-burke-activity-center-tx|Reindeer Park} opens at Jimmy Burke, kids go {a:swimming-with-santa-deer-park-tx|swimming with Santa}, {a:geocaching-twas-the-night-at-dow-park-deer-park-tx|geocache through ’Twas the Night} and sign up for {a:elf-camp-deer-park-tx|Elf Camp}.",
+  "clearwater-fl": "Clearwater does Christmas on the water. The yacht club’s {a:clearwater-yacht-club-annual-holiday-lighted-boat-parade-fl|lighted boat parade} cruises the harbor, the Marine Aquarium hosts {a:breakfast-with-santa-at-clearwater-marine-aquarium-fl|breakfast with Santa}, and Santas race on the sand in the {a:santa-beach-dash-on-clearwater-beach-fl|Santa Beach Dash}.",
+  "poway-ca": "Poway’s Christmas runs on an old railroad. {a:poways-christmas-in-the-park-ca|Christmas in the Park} fills Old Poway Park, the {a:poway-midland-railroad-train-rides-at-old-poway-park-ca|Poway-Midland Railroad} gives train rides, and families watch {a:winter-movie-in-the-park-the-polar-express-poway-ca|The Polar Express under the stars}.",
+  "lenexa-ks": "Lenexa’s Christmas centers on its Public Market and parks. Sar-Ko-Par Trails Park lights up for {a:sar-ko-aglow-lighting-ceremony-lenexa-ks|Sar-Ko Aglow}, Santa visits {a:santa-at-the-market-at-lenexa-public-market-ks|the market}, and kids sell their own crafts at the {a:holiday-kid-makers-market-in-lenexa-ks|Holiday Kid Makers Market}.",
+  "great-falls-mt": "Great Falls brings Christmas to the Missouri River with music and a downtown stroll. The {a:downtown-great-falls-christmas-stroll-mt|Christmas Stroll} lights up downtown, the symphony plays {a:the-nutcracker-ballet-with-the-great-falls-symphony-mt|The Nutcracker} and a {a:great-falls-symphony-christmas-concert-mt|Christmas concert}, and Gibson Park hosts a {a:holiday-story-walk-in-gibson-park-great-falls-mt|holiday story walk}.",
+  "schertz-tx": "Schertz celebrates just northeast of San Antonio. The city {a:deck-the-city-hall-tree-lighting-at-schertz-city-hall-tx|decks City Hall}, holds a {a:festival-of-angels-parade-schertz-tx|Festival of Angels parade}, and throws {a:holiday-hoopla-with-mt-schertz-tx|Holiday Hoopla} at Mt. Schertz, all free.",
+  "oviedo-fl": "Oviedo’s Christmas fills its city center and amphitheatre. The {a:oviedo-tree-lighting-fl|tree lighting} and {a:oviedo-winter-parade-fl|Winter Parade} come first, runners dress up for the {a:oviedo-santa-run-fl|Santa Run}, and University Carillon hosts a {a:campfire-christmas-at-university-carillon-oviedo-fl|Campfire Christmas}.",
+  "redmond-wa": "Redmond turns its downtown into an art walk of light. {a:redmond-lights-kick-off-wa|Redmond Lights} opens with a kick-off, {a:redmond-lights-art-light-installations-wa|art and light installations} line the way, and Farrel-McWhirter Park marks the {a:solstice-at-the-farm-at-farrel-mcwhirter-park-redmond-wa|solstice at the farm}.",
+  "mercer-island-wa": "Mercer Island celebrates in the middle of Lake Washington. The island {a:holiday-tree-lighting-mercer-island-wa|lights its tree}, two young companies take on the Nutcracker, and the {a:argosy-christmas-ship-at-luther-burbank-mercer-island-wa|Argosy Christmas Ship} sails up to Luther Burbank Park with carolers aboard.",
+  "hyattsville-md": "Hyattsville keeps Christmas neighborly, just outside Washington, DC. The {a:hyattsville-holiday-cookie-crawl-md|Holiday Cookie Crawl} winds through town, Santa makes {a:calls-from-santa-city-of-hyattsville-md|phone calls}, and {a:nuestra-navidad-la-pastorela-hyattsville-md|Nuestra Navidad} stages a traditional pastorela.",
+  "coral-springs-fl": "Coral Springs lights up its downtown for December. {a:downtown-in-december-holiday-lights-coral-springs-fl|Downtown in December} brings the lights, {a:light-up-the-lawn-tree-lighting-coral-springs-fl|Light Up the Lawn} lights the tree, the {a:coral-springs-holiday-parade-fl|holiday parade} rolls through, and First Church stages {a:bethlehem-revisited-at-first-church-of-coral-springs-fl|Bethlehem Revisited}.",
+  "janesville-wi": "Janesville’s Christmas mixes gardens, an old mansion and a parade. Rotary Botanical Gardens holds a {a:holiday-light-show-at-rotary-botanical-gardens-janesville-wi|holiday light show}, the Lincoln-Tallman House fills with a {a:holiday-tree-show-at-the-lincoln-tallman-house-janesville-wi|holiday tree show}, and {a:janesvilles-jolly-jingle-wi|Janesville’s Jolly Jingle} brings Santa downtown.",
+  "denison-tx": "Denison, on the edge of Lake Texoma, does Christmas on Main Street. The {a:tree-lighting-christmas-parade-and-hot-cocoa-competition-denison-tx|tree lighting, parade and hot cocoa competition} share one night, {a:denison-on-ice-tx|Denison on Ice} opens for skating, and the old depot hosts {a:christmas-at-the-depot-denison-tx|Christmas at the Depot}.",
+  "golden-co": "Golden does a Western Christmas at the foot of the Rockies. The {a:olde-golden-candlelight-walk-co|Olde Golden Candlelight Walk} opens the season, the {a:golden-holiday-parade-western-winter-wonderland-co|Western Winter Wonderland parade} follows, and downtown offers {a:free-holiday-carriage-rides-in-downtown-golden-co|free carriage rides}.",
+  "rogers-ar": "Rogers’ Christmas spreads across Northwest Arkansas. The {a:rogers-christmas-parade-and-christmas-village-ar|Christmas parade and village} fills downtown, the historical museum holds a {a:rogers-historical-museum-holiday-open-house-ar|holiday open house}, and Fayetteville’s {a:lights-of-the-ozarks-fayetteville-ar|Lights of the Ozarks} is a short drive south.",
+  "hendersonville-tn": "Hendersonville celebrates on Old Hickory Lake. The {a:deck-the-hulls-christmas-boat-parade-hendersonville-tn|Deck the Hulls boat parade} lights up the water, Historic Rock Castle hosts {a:a-merry-castle-christmas-at-historic-rock-castle-hendersonville-tn|A Merry Castle Christmas}, and {a:holidayfest-christmas-parade-and-tree-lighting-hendersonville-tn|HolidayFest} brings a parade and tree lighting.",
+  "kernersville-nc": "Kernersville’s Christmas has a famous old house at its center. Körner’s Folly opens for {a:christmas-by-candlelight-at-korners-folly-kernersville-nc|Christmas by Candlelight} and a {a:german-christmas-market-at-korners-folly-kernersville-nc|German Christmas market}, and the town holds its {a:kernersvilles-hometown-christmas-nc|Hometown Christmas} and {a:kernersville-christmas-parade-kernersville-nc|Christmas parade}.",
+  "joliet-il": "Joliet’s Christmas runs through the Rialto Square Theatre. The Rialto stages {a:a-magical-cirque-christmas-at-the-rialto-joliet-il|A Magical Cirque Christmas} and {a:the-wizards-of-winter-at-the-rialto-joliet-il|The Wizards of Winter}, the {a:festival-of-the-gnomes-50th-anniversary-joliet-il|Festival of the Gnomes} turns 50, and Santa poses for {a:underwater-photos-with-santa-at-inwood-athletic-club-joliet-il|underwater photos}.",
+  "fairbanks-ak": "Fairbanks has one of the darkest, coziest Christmases on this site, and the North Pole next door. Kids can {a:visit-santa-at-santa-claus-house-north-pole-ak|visit Santa at Santa Claus House} in North Pole, Fairbanks marks the {a:winter-solstice-festival-fairbanks-ak|Winter Solstice Festival}, and the Drama Association stages {a:a-christmas-carol-at-fairbanks-drama-association-ak|A Christmas Carol}.",
+}).filter(([k]) => !MD_INTRO["/christmas-events/" + k]).map(([k, v]) => ["/christmas-events/" + k, { hook: v }])));
 /* wave 4 (Nov 30 2026): cities without a hand-written hook get one built from their own cards when the page is
    rendered, so it always names events that are still to come: up to four headline events (season-long runs, light
    shows, markets, parades, ballets and shows first; library crafts, story times and Santa photo sessions last), each
@@ -3329,13 +3413,13 @@ function mdHookName(n) {
   if (t.length > 48) t = t.replace(/:.*$/, "");
   return t.length > 56 ? "" : t;
 }
-function mdAutoHook(html, city, today) {
-  const C = mdEsc(city);
+/* the page's strongest events, one of each kind (shared by the opening hook, the meta description and the FAQ) */
+var MD_PLAIN_RE = /\b(?:the|a|an|and|of|with|at|in|on|for|to|our|annual|christmas|holiday|holidays|xmas|tree|trees|lighting|lightings|ceremony|santa|claus|winter|festival|fest|concert|parade|party|celebration|celebrate|wonderland|market|movie|night|nights|light|lights|family|families|kids|community|day|show|merry|bright|jolly|season|seasonal|event|celebrations|visit|visits|photo|photos|pictures|meet|greet)\b|[^a-z]+/g;
+function mdPlainName(n) { return !String(n).toLowerCase().replace(MD_PLAIN_RE, "").trim(); }
+function mdPickScore(c) { const plain = mdPlainName; return (plain(c.name) ? -4 : 0) + (c.run ? 3 : 0) + (MD_HOOK_TOP.test(c.name) ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 1 : 0) - (MD_HOOK_LOW.test(c.name) ? 6 : 0) - (/\bsanta\b/i.test(c.name) && !MD_HOOK_TOP.test(c.name) ? 2 : 0); }
+function mdTopPicks(html, today, max) {
   const cs = mdCardList(html).filter((c) => c.slug && c.name && (!c.last || c.last >= today) && html.includes(`href="/christmas-events/${c.slug}"`));
-  if (cs.length < 2) return null;
-  // a name made only of everyday words ("Holiday Tree Lighting", "Christmas") says nothing about this city
-  const plain = (n) => !String(n).toLowerCase().replace(/\b(?:the|a|an|and|of|with|at|in|on|for|to|our|annual|christmas|holiday|holidays|xmas|tree|trees|lighting|lightings|ceremony|santa|claus|winter|festival|fest|concert|parade|party|celebration|celebrate|wonderland|market|movie|night|nights|light|lights|family|families|kids|community|day|show|merry|bright|jolly|season|seasonal|event|celebrations|visit|visits|photo|photos|pictures|meet|greet)\b|[^a-z]+/g, "").trim();
-  const score = (c) => (plain(c.name) ? -4 : 0) + (c.run ? 3 : 0) + (MD_HOOK_TOP.test(c.name) ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 1 : 0) - (MD_HOOK_LOW.test(c.name) ? 6 : 0) - (/\bsanta\b/i.test(c.name) && !MD_HOOK_TOP.test(c.name) ? 2 : 0);
+  const plain = mdPlainName, score = mdPickScore;
   const seen = new Set(), kinds = new Set(), heads = new Set(), picks = [];
   for (const c of cs.map((c, i) => [c, score(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0])) {
     const t = mdHookName(c.name), k = t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
@@ -3343,8 +3427,14 @@ function mdAutoHook(html, city, today) {
     const kind = (/nutcracker|christmas carol|polar express|tree lighting|parade|santa|concert/i.exec(t) || [""])[0].toLowerCase(), k3 = k.split(" ").slice(0, 3).join(" ");
     if (!t || /\?/.test(t) || score(c) < -2 || (plain(c.name) && t.split(" ").length <= 2) || (kind && kinds.has(kind)) || heads.has(k3) || [...seen].some((x) => k.startsWith(x) || x.startsWith(k))) continue;
     seen.add(k); heads.add(k3); if (kind) kinds.add(kind); picks.push([c, t]);
-    if (picks.length === 4) break;
+    if (picks.length === max) break;
   }
+  return { cs, picks };
+}
+function mdAutoHook(html, city, today) {
+  const C = mdEsc(city);
+  const { cs, picks } = mdTopPicks(html, today, 4);
+  if (cs.length < 2) return null;
   if (picks.length < 2) return null;
   const tc = {}; for (const c of cs) for (const t of c.ty) tc[t] = (tc[t] || 0) + 1;
   const top = ["lights", "market", "parade", "show", "trains"].sort((a, b) => (tc[b] || 0) - (tc[a] || 0))[0];
@@ -3375,10 +3465,17 @@ function mdIntro(html, path) {
     : "We check every date on the organizer’s own website, and every listing links straight there.";
   const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
   const santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), trains = chip("trains"), market = chip("market") + chip("food");
+  // Nov 30 2026: each line names one of this page's own events, so the box reads differently in every city
+  const usedS = new Set([...hook.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const cl = mdCardList(html).filter((c) => c.slug && c.name && has(c.slug) && (!c.last || c.last >= refToday())).map((c, i) => [c, mdPickScore(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+  const ex = (ts, re) => { const ok = (c) => !usedS.has(c.slug) && !(re && MD_HOOK_LOW.test(c.name)); const c = (re && cl.find((c) => ok(c) && re.test(c.name))) || cl.find((c) => ok(c) && c.ty.some((t) => ts.includes(t))); if (!c) return ""; usedS.add(c.slug); return link(c.slug, mdEsc(mdHookName(c.name) || c.name)); };
+  const exK = ex(["santa", "story", "trains", "crafts"]), exF = ex(["lights", "parade", "show", "tree"]), exC = ex(["market", "lights"], /concert|ballet|nutcracker|\btea\b|carol|symphony|lights|market|stroll|candlelight|skat/i);
+  let hh = 0; for (const ch of city) hh = (hh * 31 + ch.charCodeAt(0)) >>> 0;
+  const say = (k, x) => (x ? " " + [["Start with", "Try", "A good first pick:"], ["Don’t miss", "Put", "Look for"], ["Try", "Think", "Consider"]][k][(hh + k) % 3] + " " + x + [[".", ".", "."], [".", " on the list.", "."], [".", " for a date.", "."]][k][(hh + k) % 3] : "");
   const who = [
-    santa || trains ? `<li><strong>With kids:</strong> ${santa ? `${santa === 1 ? "1 confirmed chance" : santa + " confirmed chances"} to meet Santa` : ""}${santa && trains ? ", plus holiday train shows, story times and crafts" : trains ? "Holiday train shows, story times and crafts" : ", plus story times and crafts"}.</li>` : "",
-    lights || show ? `<li><strong>With the whole family:</strong> ${lights ? `${lights} confirmed tree lightings, parades and light displays` : ""}${lights && show ? ", plus " : ""}${show ? `${show} holiday ${show === 1 ? "show" : "shows"}` : ""}.${f ? f === n ? " Every one is free." : " Plenty of them are free." : ""}</li>` : "",
-    lights || show || market ? `<li><strong>As a couple:</strong> ${mdAnd([market ? "the holiday markets" : "", lights ? "the light displays" : "", show ? "the evening shows" : ""].filter(Boolean))} make a lovely date night.</li>` : "",
+    santa || trains ? `<li><strong>With kids:</strong> ${santa ? `${santa === 1 ? "1 confirmed chance" : santa + " confirmed chances"} to meet Santa` : ""}${santa && trains ? ", plus holiday train shows, story times and crafts" : trains ? "Holiday train shows, story times and crafts" : ", plus story times and crafts"}.${say(0, exK)}</li>` : "",
+    lights || show ? `<li><strong>With the whole family:</strong> ${lights ? (lights === 1 ? "1 confirmed tree lighting, parade or light display" : `${lights} confirmed tree lightings, parades and light displays`) : ""}${lights && show ? ", plus " : ""}${show ? `${show} holiday ${show === 1 ? "show" : "shows"}` : ""}.${f ? f === n ? " Every one is free." : " Plenty of them are free." : ""}${say(1, exF)}</li>` : "",
+    lights || show || market ? `<li><strong>As a couple:</strong> ${mdAnd([market ? "the holiday markets" : "", lights ? "the light displays" : "", show ? "the evening shows" : ""].filter(Boolean))} make a lovely date night.${say(2, exC)}</li>` : "",
   ].filter(Boolean).join("");
   const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
   // owner request (Nov 30 2026): the filters are the main way to use the guide, so they come first and are named
@@ -3408,6 +3505,11 @@ function mdAnd(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " and "
 function mdStateName(html) { const m = html.match(/<a href="\/christmas-events\/[a-z]{2}"[^>]*>([^<]*?) Christmas events/); return m ? mdText(m[1]) : ""; }
 /* owner request (Nov 30 2026): audience expansion. The city page is for kids, families and couples, not only kids:
    its title, description, main heading and section headings say so (the counts stay the page's own). */
+var MD_SAME = null;
+function mdSameName(base) {
+  if (!MD_SAME) { const c = {}; for (const p of MD_PAGES) { const m = /\/christmas-events\/([a-z0-9-]+)-[a-z]{2}$/.exec(p); if (m) c[m[1]] = (c[m[1]] || 0) + 1; } MD_SAME = new Set(Object.keys(c).filter((k) => c[k] > 1)); }
+  return MD_SAME.has(base);
+}
 function mdAudience(html) {
   const city = mdCity(html); if (city === "this city") return html;
   const [n, f] = pageCountsOf(html); if (!n) return html;
@@ -3419,11 +3521,18 @@ function mdAudience(html) {
   let T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
-  const H = `Christmas Events in ${city} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
+  const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${cp[2].toUpperCase()}` : city;
+  const H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
-  let D = `${n} confirmed Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
-  if (D.length > 160) D = D.replace(" Every date checked.", "");
+  // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
+  const lead = `${n} confirmed Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}`;
+  let tops = []; try { tops = mdTopPicks(html, refToday(), 3).picks.map((x) => mdText(x[1])); } catch (e) {}
+  const kinds = mdAnd(what.length ? what : ["festive things to do"]);
+  let D = "";
+  for (let k = Math.min(tops.length, 3); k >= 1 && !D; k--) for (const x of [`${lead}, including ${mdAnd(tops.slice(0, k))}, for kids, families and couples.`, `${lead}, including ${mdAnd(tops.slice(0, k))}.`]) if (!D && x.length <= 160) D = x;
+  if (!D) { D = `${lead}: ${kinds} for kids, families and couples. Every date checked.`; if (D.length > 160) D = D.replace(" Every date checked.", ""); }
   const e = mdEsc, oT = mdEsc(mdText(oldT)), oH = mdText(oldH.replace(/<br\s*\/?>/g, " ")).replace(/\s+/g, " ").trim();
   const a = html.indexOf("</head>"); if (a < 0) return html;
   let head = html.slice(0, a), body = html.slice(a);
@@ -4375,7 +4484,7 @@ function mdCardList(html) {
     const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 30000);
     const slug = (/data-rtt-evp="([^"]+)"/.exec(body) || /href="\/christmas-events\/([a-z0-9-]+-[a-z]{2})"/.exec(body) || [])[1] || "";
     const ds = (c.d || []).map((x) => [x[0], x[3] || x[0]]), last = ds.reduce((z, x) => (x[1] > z ? x[1] : z), ""), first = ds.reduce((z, x) => (!z || x[0] < z ? x[0] : z), "");
-    out.push({ dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]) });
+    out.push({ dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]), id: (/\bid="(ev-[^"]+)"/.exec(a) || [])[1] || "", town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), u: c.u || "" });
   }
   return out;
 }
@@ -4865,7 +4974,152 @@ function mdShareCounts(html) {
    part of the city format, so it goes (the kicker, the heading and its paragraph); the rest of the page stays. */
 function mdDropSoonHead(html) {
   return html.replace(/(<div class="rtt-soon">)\s*<p class="k">[^<]*<\/p>\s*<h[12][^>]*>Christmas with kids in <em>[^<]*<\/em><\/h[12]>\s*<p>(?:(?!<\/?p\b)[\s\S]){0,2000}<\/p>\s*/g, "$1")
-    .replace(/<h[12][^>]*>Christmas with kids in <em>[^<]*<\/em><\/h[12]>\s*/g, "");
+    .replace(/<h[12][^>]*>Christmas with kids in <em>[^<]*<\/em><\/h[12]>\s*/g, "")
+    // a story section whose text never arrived reads "undefined": the empty subsection goes (Celina, Rockwall)
+    .replace(/<h3>[^<]{1,120}<\/h3>\s*<p>\s*undefined\s*<\/p>\s*/g, "").replace(/<p>\s*undefined\s*<\/p>/g, "");
+}
+/* Nov 30 2026: the guide's FAQ answers are written from this page's own events, so no two cities answer alike and
+   every count is a number the page can show. Santa, lights, shows, Christmas Eve, story times, tickets, how we
+   confirm and train rides; a question with nothing on the page to answer it is dropped (with its structured data). */
+function mdShortWhen(c, today) {
+  const md = (d) => MD_MO[mdDate(d).getUTCMonth()] + " " + mdDate(d).getUTCDate();
+  if (c.run) return c.first > today ? `${md(c.first)} to ${md(c.last)}` : `through ${md(c.last)}`;
+  const up = (c.dates || []).filter((d) => d >= today), nx = up[0] || c.first;
+  return nx ? md(nx) + (up.length > 1 ? " and later dates" : "") : "";
+}
+function mdFaqLocal(html, today) {
+  if (!html.includes('class="rtt-post__faq"')) return null;
+  today = today || refToday();
+  const city = mdCity(html); if (!city || city === "this city") return null;
+  const C = mdEsc(mdText(city));
+  const all = mdCardList(html), up = all.filter((c) => c.name && c.id && (!c.last || c.last >= today));
+  if (!up.length) return null;
+  const [N, F] = pageCountsOf(html), T = N - F;
+  let h = 0; for (const ch of city) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const v = (k, xs) => xs[(h + k) % xs.length];
+  const yr = ((html.match(/\((20\d\d)\)/) || [])[1]) || today.slice(0, 4);
+  const has = (c, ...ts) => ts.some((t) => c.ty.includes(t));
+  const best = (xs) => xs.map((c, i) => [c, mdPickScore(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
+  const nm = (c) => mdEsc(mdHookName(c.name) || c.name);
+  const town = (c) => (c.town && c.town.toLowerCase() !== mdText(city).toLowerCase().split(",")[0] && !c.name.toLowerCase().includes(c.town.toLowerCase()) ? ` in ${mdEsc(c.town)}` : "");
+  const ref = (c, w = true) => `<a href="#${c.id}">${nm(c)}</a>${town(c)}${w && mdShortWhen(c, today) ? ` (${mdShortWhen(c, today)})` : ""}`;
+  const used = new Set(), fresh = (xs) => { const u = xs.filter((c) => !used.has(c.id)); return (u.length >= Math.min(2, xs.length) ? u : xs); };
+  const two = (xs) => { const p2 = fresh(xs).slice(0, 2); p2.forEach((c) => used.add(c.id)); return mdAnd(p2.map((c) => ref(c))); };
+  const n = (k, one, many) => (k === 1 ? `1 ${one}` : `${k} ${many}`);
+  const A = {}, Q2 = {};
+  // Santa
+  const S = all.filter((c) => has(c, "santa")), Su = best(up.filter((c) => has(c, "santa")));
+  if (S.length && Su.length) {
+    const meal = Su.find((c) => has(c, "breakfast", "meal", "brunch") || /breakfast|brunch|pancake|lunch|dinner|\btea\b|cookies (?:with|and)/i.test(c.name)), Sf = S.filter((c) => c.fl.includes("free")).length;
+    const tip = meal ? v(1, [`${ref(meal, false)} comes with a meal, and those seats go first, so book it once you pick a date.`, `Book ${ref(meal, false)} early: visits with a meal sell out before the free ones.`])
+      : Sf ? `${Sf === S.length ? (S.length === 1 ? "It is" : "All of them are") : Sf + " of them " + (Sf === 1 ? "is" : "are")} free.` : v(2, ["Bring your own camera; most visits allow photos.", "Most visits allow your own photos, so bring a phone."]);
+    A.santa = () => `${n(S.length, `Christmas event in ${C} this season includes`, `Christmas events in ${C} this season include`)} a visit with Santa. ${v(3, ["Start with", "Good first picks:", "Try"])} ${two(Su)}. ${tip}`;
+  }
+  else if (!S.length) A.santa = `None of the ${n(N, "event", "events")} on this page lists a Santa visit so far. Hosts add Santa dates through December, so check back.`;
+  // lights and tree lightings
+  const L = best(up.filter((c) => has(c, "lights", "tree", "lighting", "tree-lighting")));
+  if (L.length) A.lights = () => {
+    const Lf = L.filter((c) => c.fl.includes("free")), nights = L.find((c) => c.run);
+    return (L.length > 1 ? v(4, [`${C} has ${L.length} light displays and tree lightings on this page. Start with ${two(L)}.`, `Look for ${two(L)}: two of the ${L.length} light displays and tree lightings in and around ${C} this year.`])
+      : `One light display or tree lighting is on this page for ${C}: ${ref(L[0])}.`)
+      + " " + (Lf.length ? `${Lf.length === L.length ? (L.length === 1 ? "It is" : "All of them are") : Lf.length + " of them " + (Lf.length === 1 ? "is" : "are")} free${Lf.length < L.length && !L.slice(0, 2).includes(Lf[0]) ? `, including ${ref(Lf[0], false)}` : ""}.` : nights ? `${ref(nights, false)} runs on set evenings, so check its nights before you go.` : "Light walks often sell timed entry, so book a night ahead.");
+  };
+  // shows
+  const Sh = best(up.filter((c) => has(c, "show", "nutcracker", "ballet", "theater", "concert", "musical", "play", "puppet", "performance")));
+  if (Sh.length) A.shows = () => `Yes, ${Sh.length === 1 ? "one this season" : Sh.length + " this season"}: ${two(Sh)}${Sh.length > 2 ? ` lead the list` : Sh.length === 1 ? " is the one to see" : ""}. ${v(5, ["Shows sell out closer to Christmas, so grab seats early if you have a date in mind.", "Matinees suit younger kids best; run times are on each host’s page.", "Book early: the best seats for Christmas shows go in early December."])}`;
+  // Christmas Eve or later
+  const E = best(up.filter((c) => c.last >= `${yr}-12-24`)), md = (d) => MD_MO[mdDate(d).getUTCMonth()] + " " + mdDate(d).getUTCDate();
+  if (E.length) A.eve = `Yes, ${E.length === 1 ? "1 event runs" : E.length + " events run"} on Christmas Eve or later. ${E.slice(0, 2).map((c, i) => `${i ? "" : ""}<a href="#${c.id}">${nm(c)}</a>${town(c)} runs through ${md(c.last)}`).join(" and ")}.`;
+  else { const last = up.reduce((z, c) => (c.last > (z ? z.last : "") ? c : z), null); A.eve = last ? `Not on this page so far. The last event here, <a href="#${last.id}">${nm(last)}</a>, ends ${md(last.last)}; hosts add late-December dates through the season, so check back.` : null; }
+  // story times
+  const St = best(up.filter((c) => has(c, "story", "storytime", "stories", "library") || /story ?time|storytime/i.test(c.name)));
+  A.story = !St.length ? null : () => `Yes: ${two(St)}${St.length > 2 ? `, plus ${St.length - 2} more on this page` : ""}. ${St.some((c) => c.fl.includes("free")) ? v(6, ["Library story times are usually free and walk-in; ones with a meal or a show are ticketed.", "Most are free and walk-in, so they are an easy stop on a weekday."]) : "These are ticketed, so sign up on the host’s page."}`;
+  // tickets
+  const tk = best(up.filter((c) => !c.fl.includes("free"))), fr = best(up.filter((c) => c.fl.includes("free")));
+  const fill = tk.find((c) => has(c, "breakfast", "meal", "show", "nutcracker") || /breakfast|brunch|\btea\b|nutcracker|carol/i.test(c.name));
+  A.tickets = !T ? `None of the ${n(N, "Christmas event", "Christmas events")} for kids in ${C} sell${N === 1 ? "s" : ""} tickets, but some free events ask you to sign up ahead.`
+    : `For ${T === N ? `all ${N}` : `${T} of the ${N}`} Christmas events for kids in ${C}, yes: they sell tickets. ${fill ? `${ref(fill, false)} is the one to book first.` : tk.length ? `Book ${ref(tk[0], false)} ahead.` : ""}${F ? ` The ${n(F, "free one", "free ones")}${fr.length ? `, like ${ref(fr[0], false)},` : ""} ${F === 1 ? "is" : "are"} mostly walk-in, though some ask you to reserve.` : ""}`;
+  // free events
+  A.free = () => !F ? `None of the ${n(N, "Christmas event", "Christmas events")} for kids in ${C} on this page ${N === 1 ? "is" : "are"} free so far.${tk.length ? ` ${ref(fresh(tk)[0], false)} is a good one to budget for.` : ""}`
+    : `${/^(?:Are|Is|Do) /.test(q0) ? "Yes. " : ""}${F === N ? (N === 1 ? "The 1 Christmas event" : `All ${N} Christmas events`) : `${F} of the ${N} Christmas events`} for kids in ${C} on this page ${F === 1 ? "is" : "are"} free${fr.length ? `, including ${two(fr)}` : ""}. Some free events still ask you to sign up, so check the host’s page before you go.`;
+  // who runs them
+  A.org = () => `The ${n(N, "event", "events")} on this page come from ${hosts.length ? `hosts such as ${mdAnd(hosts.map(mdEsc))}` : "their hosts"}. Each card names its host and links to the host’s own page for times, prices and changes.`;
+  // what's on, and where
+  const towns = {}; for (const c of all) { const t = c.town || mdText(city).split(",")[0]; towns[t] = (towns[t] || 0) + 1; }
+  const tl = Object.entries(towns).sort((x, y) => y[1] - x[1]), home = mdText(city).split(",")[0].toLowerCase();
+  const others = tl.filter(([t]) => t.toLowerCase() !== home);
+  A.what = () => { const Lc = up.filter((c) => has(c, "lights", "tree", "lighting")).length; return `${C} has ${n(N, "Christmas event", "Christmas events")} on this page this season. ${two(best(up))} lead the list${S.length ? `; ${S.length} include${S.length === 1 ? "s" : ""} a visit with Santa` : ""}${Lc ? `${S.length ? " and" : ";"} ${Lc} ${Lc === 1 ? "is a light display or tree lighting" : "are light displays or tree lightings"}` : ""}.`; };
+  A.where = () => `They are spread across ${mdAnd(tl.slice(0, 4).map(([t, k]) => `${mdEsc(t)} (${k})`))}${tl.length > 4 ? ` and ${tl.length - 4} more ${tl.length - 4 === 1 ? "town" : "towns"}` : ""}. Each card has the address and a map link.`;
+  A.towns = () => (others.length ? `Besides ${C}, this page has events in ${mdAnd(others.slice(0, 6).map(([t, k]) => `${mdEsc(t)} (${k})`))}${others.length > 6 ? ` and ${others.length - 6} more` : ""}, each a short drive for a family outing.` : null);
+  // how we confirm: the hosts this page's events were checked on
+  const hosts = []; for (const c of all) { let d = ""; try { d = new URL(c.u).hostname.replace(/^www\./, ""); } catch (e) {} if (d && !hosts.includes(d) && !/google\.|facebook\.|eventbrite\.|instagram\.|rallytakesthetrain\./.test(d)) hosts.push(d); if (hosts.length === 3) break; }
+  // train rides
+  const Tr = best(up.filter((c) => (has(c, "trains", "train") || /\b(?:train|railroad|railway)s?\b/i.test(c.name)) && !/watch party|movie|film/i.test(c.name)));
+  const alt = best(up.filter((c) => has(c, "lights", "parade")))[0];
+  let out = html;
+  const ldQ = [];
+  const ldSet = (q, txt) => ldQ.push([q, txt]);
+  const ldApply = (q, txt) => {
+    const nameJ = JSON.stringify(mdText(q)).slice(1, -1);
+    out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, a, j, b) => {
+      if (!j.includes('"FAQPage"')) return m;
+      let jj = j;
+      for (const nm2 of new Set([nameJ, JSON.stringify(q).slice(1, -1)])) {
+        const at = jj.indexOf(`"name":"${nm2}"`); if (at < 0) continue;
+        const qs = jj.lastIndexOf('{"@type":"Question"', at); if (qs < 0) continue;
+        const te = jj.indexOf('"text":"', at); if (te < 0) continue;
+        let i = te + 8; while (i < jj.length && !(jj[i] === '"' && jj[i - 1] !== "\\")) i++;
+        const qe = jj.indexOf("}}", i); if (qe < 0) continue;
+        if (txt === null) { let a2 = qs, b2 = qe + 2; if (jj[b2] === ",") b2++; else if (jj[a2 - 1] === ",") a2--; jj = jj.slice(0, a2) + jj.slice(b2); }
+        else jj = jj.slice(0, te + 8) + JSON.stringify(txt).slice(1, -1) + jj.slice(i);
+        break;
+      }
+      return a + jj + b;
+    });
+  };
+  const seen = {}; let q0 = "";
+  out = out.replace(/<details><summary>([^<]{5,200})<\/summary>\s*<p>([\s\S]{0,3000}?)<\/p>\s*<\/details>/g, (m, q, old) => {
+    let key = "";
+    if (/^Where can kids (?:meet|see) Santa in .+\?$/.test(q)) key = "santa";
+    else if (/^Where can kids see Christmas lights in .+\?$/.test(q)) key = "lights";
+    else if (/^Are there Christmas shows for kids in .+\?$/.test(q)) key = "shows";
+    else if (/^Is anything on for kids in .+ on Christmas Eve or after Christmas\?$/.test(q)) key = "eve";
+    else if (/^Are there Christmas story times for kids in .+\?$/.test(q)) key = "story";
+    else if (/^Do we need tickets or reservations\?$/.test(q)) key = "tickets";
+    else if (/^How do you confirm these events\?$/.test(q)) key = "confirm";
+    else if (/^(?:Are there free Christmas (?:events|activities)(?: for kids)? in .+|Which Christmas events in .+ are free|Is anything free at Christmas in .+|Are the Christmas events in .+ free)\?$/.test(q)) key = "free";
+    else if (/^Who (?:organizes|runs|hosts) (?:these Christmas events|them|the Christmas (?:events|programs) (?:listed for|in) .+|Christmas events (?:for kids )?in .+|.+?(?:&#x27;|’|')s (?:Christmas|holiday) events(?: for kids)?)\?$/.test(q)) key = "org";
+    else if (!/library|librar/i.test(q) && /^(?:What is free at Christmas in .+|Are (?:the )?.+? (?:Christmas|holiday) events free|Which .+ (?:Christmas|holiday) events are free|Are there low-cost Christmas activities for kids in .+)\?$/.test(q)) key = "free";
+    else if (!/library|librar/i.test(q) && /^(?:Do (?:any )?.+? (?:Christmas |holiday )?(?:events|programs) need (?:registration|tickets|sign-up|tickets or sign-up)|Do the .+ (?:events|programs) cost anything or need sign-up)\?$/.test(q)) key = "tickets";
+    else if (/^(?:Is there a place to meet Santa|Can kids (?:meet|see) Santa) in .+\?$/.test(q) && q.includes(mdText(city).split(",")[0])) key = "santa";
+    else if (/^What happens at Christmas(?: for kids)? in .+\?$/.test(q)) key = "what";
+    else if (/^Where do .+ Christmas events(?: for kids)? take place\?$/.test(q)) key = "where";
+    else if (/^Which nearby towns are on this page\?$/.test(q)) key = "towns";
+    else if (/^Are there Christmas train rides for kids (?:in|near) .+\?$/.test(q)) key = "train";
+    if (!key) return m;
+    const seenK = (seen[key] = (seen[key] || 0) + 1);
+    let a = seenK > 1 ? null : A[key];   // a second question asking the same thing would repeat the first: it goes
+    q0 = q; if (typeof a === "function") a = a();
+    if (key === "confirm") {
+      const when = (old.match(/We last checked every listing on [^.]+\./) || [""])[0];
+      a = `We list an event only after we find this season’s date on the host’s own website or an official city or tourism calendar.${hosts.length ? ` For ${C}, that means pages like ${mdAnd(hosts.map(mdEsc))}.` : ""}${when ? " " + when : ""} Hosts change details, so always confirm on the host’s page before you go.`;
+    }
+    if (key === "train") {
+      const guide = (old.match(/<a href="\/blog\/christmas-train-ride[^"]*">[^<]*<\/a>/) || [""])[0];
+      const cityQ = q.includes(mdText(city).split(",")[0]) || q.includes(C.split(",")[0]), st = (q.match(/ (?:in|near) (.+)\?$/) || [])[1] || "";
+      if (!cityQ) { a = `Yes. Santa trains and holiday train rides across ${st} are in ${guide ? `Rally Takes the Train’s ${guide}` : "Rally Takes the Train’s train rides guides"}.${Tr.length ? ` On this page, ${two(Tr)} ${Tr.length > 1 ? "are" : "is"} the closest.` : alt ? ` In ${C}, ${ref(alt)} makes a good outing instead.` : ""}`; }
+      else a = Tr.length ? `Yes: ${two(Tr)} ${Tr.length > 1 ? "are" : "is"} on this page.${guide ? ` For more Santa trains and holiday train rides, see Rally Takes the Train’s ${guide}.` : ""}`
+        : `Not in ${C} itself this year.${guide ? ` Santa trains and holiday train rides nearby are in Rally Takes the Train’s ${guide}.` : ""}${alt ? ` Closer to home, ${ref(alt)} makes a good outing instead.` : ""}`;
+    }
+    if (a === undefined) return m;
+    if (a === null || !a) { ldSet(q, null); return ""; }
+    a = a.replace(/\s+/g, " ").trim();
+    ldSet(q, mdText(a.replace(/<[^>]+>/g, "")));
+    return `<details><summary>${q}</summary><p>${a}</p></details>`;
+  });
+  for (const [q, t] of ldQ) ldApply(q, t);
+  out = out.replace(/(All )\d+( events on this page list dates)/g, (m, x, y) => x + N + y);
+  return out === html ? null : out;
 }
 var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function mdCtaShort(name) {
@@ -5235,7 +5489,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } try { const t8 = mdStateLinks(out || html, live); if (t8 !== (out || html)) out = t8; } catch (e) { console.log("dead links", e && e.message); } try { const t9 = mdShareData(out || html); if (t9) out = t9; } catch (e) { console.log("share data", e && e.message); } try { const t12 = mdFaqLocal(out || html, today); if (t12) out = t12; } catch (e) { console.log("faq local", e && e.message); } try { const t10 = mdShareCounts(out || html); if (t10) out = t10; } catch (e) { console.log("share counts", e && e.message); } try { const t11 = mdDropSoonHead(out || html); if (t11 !== (out || html)) out = t11; } catch (e) { console.log("soon head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -5671,4 +5925,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdShareCounts, mdDropSoonHead, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdShareData, mdShareCounts, mdDropSoonHead, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
