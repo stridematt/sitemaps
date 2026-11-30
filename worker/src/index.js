@@ -2257,17 +2257,17 @@ var MD_OUTDOOR = /tree lighting|lighting ceremony|skat|rink|parade|market|holida
 var MD_INDOOR = /theat|museum|show|nutcracker|ballet|concert|chorus|spectacular|brunch|breakfast|library|hall|cinema|opera|carol(?!ousel)/i;
 function mdOutdoor(c) { const t = mdText((c.name || "") + " " + (c.ty || "")); return MD_OUTDOOR.test(t) && !(MD_INDOOR.test(mdText(c.name || "")) && !/tree lighting|skat|rink|parade/i.test(t)); }
 /* what to wear: a sentence or three, from the day's weather and its events */
-function mdWear(d, us, ev) {
+function mdWear(d, us, ev, short) {
   const F = (c) => c * 9 / 5 + 32, cold = F(d.feels !== null ? Math.min(d.feels, d.hi) : d.lo + (d.hi - d.lo) * 0.4), U = mdWxUnits(us), out = [];
   const snow = d.sym && /snow|sleet/.test(d.sym.icon), wet = !snow && d.mm >= 0.5, night = wet && d.dayMm < d.mm * 0.3;
   out.push(cold <= 20 ? "Bundle up: a winter coat, hat, gloves, scarf and warm boots, and one extra layer for the kids." : cold <= 32 ? "A warm winter coat, hat and gloves, with layers underneath." : cold <= 42 ? "A warm coat and a hat; bring gloves for later." : cold <= 52 ? "A jacket or a warm sweater, in layers." : cold <= 65 ? "A light jacket or sweater." : "Light layers.");
   if (snow) out.push("Snow is in the forecast: snow boots and waterproof mittens.");
-  else if (wet && !night) out.push(`Rain is likely (${U.p(d.mm)}): rain jackets, an umbrella and a rain cover for the stroller.`);
-  else if (night) out.push(d.clears !== null ? `Rain early, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}: waterproof shoes for the puddles, and an umbrella if you head out early.` : "Most of the rain falls overnight, but pack an umbrella for wet sidewalks and puddles.");
+  else if (wet && !night) out.push(short ? "Rain is likely: rain jackets and a stroller cover." : `Rain is likely (${U.p(d.mm)}): rain jackets, an umbrella and a rain cover for the stroller.`);
+  else if (night) out.push(d.clears !== null ? `Rain early, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}: waterproof shoes for the puddles, and an umbrella if you head out early.` : (short ? "Rain mostly overnight: waterproof shoes for puddles." : "Most of the rain falls overnight, but pack an umbrella for wet sidewalks and puddles."));
   if (d.wind * 2.23694 >= 18) out.push(`It will be windy (up to ${U.w(d.wind)})${d.feels !== null ? `, so it will feel like ${U.t(d.feels)}` : ""}: a windproof layer helps.`);
   if (ev) {
-    if (ev.evening && d.eve !== null && d.eve < d.hi - 2) out.push(`For the evening events it will be about ${U.t(d.eve)}.`);
-    if (ev.outdoor.length && F(d.hi) < 55) out.push(`Outdoors ${ev.when}: ${ev.outdoor.length > 2 ? ev.outdoor.slice(0, 2).join(", ") + ` and ${ev.outdoor.length - 2} more` : ev.outdoor.join(" and ")}. Standing still at a lighting or out on the ice gets cold fast, so dress the kids a layer warmer than you.`);
+    if (ev.evening && d.eve !== null && d.eve < d.hi - 2) out.push(short ? `Evenings about ${U.t(d.eve)}.` : `For the evening events it will be about ${U.t(d.eve)}.`);
+    if (ev.outdoor.length && F(d.hi) < 55) out.push(short ? `${ev.outdoor.length === 1 ? "1 outdoor event" : ev.outdoor.length + " outdoor events"}: dress the kids a layer warmer.` : `Outdoors ${ev.when}: ${ev.outdoor.length > 2 ? ev.outdoor.slice(0, 2).join(", ") + ` and ${ev.outdoor.length - 2} more` : ev.outdoor.join(" and ")}. ${short ? "" : " Standing still at a lighting or out on the ice gets cold fast, so dress the kids a layer warmer than you."}`);
     else if (!ev.outdoor.length && ev.any) out.push(`${ev.When}'s picks are mostly indoors, so wear layers you can take off.`);
   }
   return out.join(" ");
@@ -2297,17 +2297,18 @@ function mdWxSection(wx, o) {
   const meta = (d) => [d.mm >= 0.25 ? (d.sym && /snow|sleet/.test(d.sym.icon) ? "Snow " : "Rain ") + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : d.dayMm < d.mm * 0.3 ? ", mostly overnight" : "") : "No rain expected", "Wind " + U.w(d.wind), d.feels !== null && d.feels < d.lo + 3 ? "Feels like " + U.t(d.feels) : ""].filter(Boolean).join(" · ");
   const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p><p class="rtt-wx__wear"><b>What to wear</b> ${mdEsc(wear)}</p></div>`;
   const WD = days.map((d) => mdWxDay(wx, offMin, d));
-  const side = WD.map((d, i) => d ? panel(d, `${days.length > 1 ? MD_WDL[mdDate(days[i]).getUTCDay()] : label} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span>`, false, mdWear(d, us, evW[i])) : `<div class="rtt-wx__day rtt-wx__day--na"><p class="rtt-wx__k">${MD_WDL[mdDate(days[i]).getUTCDay()]} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span></p><p class="rtt-wx__m">The forecast reaches this day soon. Check back in a day or two.</p></div>`).join("");
+  const side = WD.map((d, i) => d ? panel(d, `${days.length > 1 ? MD_WDL[mdDate(days[i]).getUTCDay()] : label} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span>`, false, mdWear(d, us, evW[i], true)) : `<div class="rtt-wx__day rtt-wx__day--na"><p class="rtt-wx__k">${MD_WDL[mdDate(days[i]).getUTCDay()]} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span></p><p class="rtt-wx__m">The forecast reaches this day soon. Check back in a day or two.</p></div>`).join("");
   const ua = Date.parse((wx.properties.meta || {}).updated_at || ""), upd = isFinite(ua) ? (() => { const t = new Date(ua + offMin * 60000); return (t.toISOString().slice(0, 10) === d0 ? "" : mdLongNoYear(t.toISOString().slice(0, 10)).replace(/^[A-Za-z]+, /, "") + " ") + mdClock(t.getUTCHours() * 60 + t.getUTCMinutes()); })() : "";
-  return `<section class="rtt-wx" aria-labelledby="wk-wx"><div class="rtt-wx__hd"><h2 class="rtt-wx__h" id="wk-wx">Weather in ${city} ${first.toLowerCase()} and ${label === "Next weekend" ? "next weekend" : label === "Tomorrow" ? "tomorrow" : "this weekend"}</h2><p class="rtt-wx__src">Forecast from <a href="https://www.met.no/en" rel="noopener" target="_blank">MET Norway</a> (yr.no)${upd ? `, updated ${upd}` : ""}, in °${U.deg}</p></div><div class="rtt-wx__grid">${panel(D0, `${first} <span>${mdLongNoYear(d0)}</span>`, true, mdWear(D0, us, ev0))}<div class="rtt-wx__side">${side}</div></div></section>`;
+  return `<section class="rtt-wx" aria-labelledby="wk-wx"><div class="rtt-wx__hd"><h2 class="rtt-wx__h" id="wk-wx">Weather in ${city} ${first.toLowerCase()} and ${label === "Next weekend" ? "next weekend" : label === "Tomorrow" ? "tomorrow" : "this weekend"}</h2><p class="rtt-wx__src">Forecast from <a href="https://www.met.no/en" rel="noopener" target="_blank">MET Norway</a> (yr.no)${upd ? `, updated ${upd}` : ""}, in °${U.deg}</p></div><div class="rtt-wx__grid">${panel(D0, `${first} <span>${mdLongNoYear(d0)}</span>`, true, mdWear(D0, us, ev0))}${side}</div></section>`;
 }
 var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(180deg,#eef4fb 0%,#f8fafc 100%);border:1px solid #dbe6f2}
 .rtt-wx__hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 12px}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__h{margin:0!important;font:600 clamp(19px,3vw,22px)/1.25 "Fraunces",Georgia,serif!important;color:#1d2a3a}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__src{margin:0!important;font:600 12px/1.4 "Nunito",sans-serif!important;color:#6a7686}
 .rtt-post .rtt-wk .rtt-wx__src a{color:#3d6fb0!important}
-.rtt-wx__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
-.rtt-wx__side{display:grid;gap:12px}
+.rtt-wx__grid{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.rtt-wx__day--main{border:2px solid #9fc0e6;box-shadow:0 10px 24px -20px rgba(29,42,58,.6)}
 .rtt-wx__day{min-width:0;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e1e9f2}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__k{margin:0 0 6px!important;font:800 14px/1.3 "Nunito",sans-serif!important;color:#1d2a3a}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__k span{font-weight:600;color:#6a7686}
@@ -2322,7 +2323,8 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
 .rtt-wx__wear b{display:block;margin:0 0 2px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0}
-@media (max-width:640px){.rtt-wx{padding:14px 12px}.rtt-wx__grid{grid-template-columns:minmax(0,1fr)}}`;
+@media (max-width:820px){.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-wx__day--main{grid-column:1/-1}}
+@media (max-width:520px){.rtt-wx{padding:14px 12px}.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}`;
 var MD_WK_LAUNCH = "2026-11-30";
 function mdWkSchema(o) {
   const { html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum } = o, more = (o.more || []).map((l) => SITE_ORIGIN + l.href);
