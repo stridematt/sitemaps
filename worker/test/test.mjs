@@ -9,6 +9,7 @@ import vm from 'node:vm';
 const ROOT = new URL('../../', import.meta.url).pathname;
 import { FIX } from './paths.mjs';
 import { refToday } from '../src/heal.js';
+import * as M from '../src/index.js';
 import { runHealer, goLayer, mdRobots } from '../src/index.js';
 const SITE = 'https://www.rallytakesthetrain.com';
 const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
@@ -133,7 +134,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"'));
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"'));
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -145,8 +146,10 @@ await t('tagged pages: every inline script still compiles; only the planned line
         changed++;
         // the email gates on the filters and map links are switched off on purpose (goLayer)
         const ungate = (x) => x.split('if(XF&&!fgOpen())').join('if(false)').split('function fgHit(x){if(fgOpen())return;').join('function fgHit(x){return;');
+        // ...and the sign-up wording no longer promises a confirmation email (mdSignupCopy, its own test in today.test.mjs)
+        if (code === M.mdSignupText(ungate(before[i][1]))) { new vm.Script(code); return; }
         if (code === ungate(before[i][1])) { new vm.Script(code); return; }
-        let want = ungate(before[i][1]).replace("l.rel='alternate'", "l.rel='x-rtt-hreflang-off'");
+        let want = M.mdSignupText(ungate(before[i][1])).replace("l.rel='alternate'", "l.rel='x-rtt-hreflang-off'");
         if (code !== want) for (const [a, b] of HUBFIX) want = want.replace(a, b);
         if (code !== want && sh.test(code)) want = want.replace(sh, code.match(sh)[0]);
         // the site title Squarespace puts in its page context carries the live total ("30,179 Events")
@@ -162,7 +165,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
     });
     // a page whose sign-up script was ungated (and healed too) may count that script as one more change
     const gated = before.some(([, c]) => c.includes('function fgHit(x){if(fgOpen())return;')) ? 1 : 0;
-    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated, path + ' changed ' + changed);
+    // ...and so may the after-signup script whose only change is the wording and the no-confirm redirect (mdSignupText)
+    const worded = before.filter(([, c]) => M.mdSignupText(c) !== c && !c.includes('function fgHit(x){if(fgOpen())return;')).length;
+    assert.ok(changed <= (r.headers.get('x-rtt-hreflang') === 'tagged' ? 2 : 1) + gated + worded, path + ' changed ' + changed);
   }
 });
 

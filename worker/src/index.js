@@ -3083,6 +3083,66 @@ function mdGeoHead(html, path) {
   return out.replace(/(<meta (?:property="og:image"|name="twitter:image"|itemprop="image"|itemprop="thumbnailUrl") content=")http:\/\/(static1\.squarespace\.com\/)/g, "$1https://$2")
     .replace(/(<link rel="image_src" href=")http:\/\/(static1\.squarespace\.com\/)/g, "$1https://$2");
 }
+/* owner request (Nov 30 2026): no confirmation email is sent, so city pages never say one was. The site-wide sign-up
+   script's English wording ("The elves are on it!", "we sent a magic link", "check your inbox to confirm") becomes a
+   plain thank-you; a new subscriber goes straight to the Ad-Free page (no "confirm" flag, no pause on the elves
+   panel); and the page remembers its city's name so the Ad-Free page can offer "Back to <city>". */
+function mdSignupCopy(html) {
+  if (!html || !html.includes("window.__alInit")) return html;
+  let out = mdSignupText(html);
+  const name = mdText(mdCity(out));
+  if (name && name !== "this city" && !out.includes('id="rtt-back-name"')) {
+    const tag = `<script id="rtt-back-name">try{sessionStorage.setItem("rtt-back-name:"+location.pathname,${JSON.stringify(name).replace(/</g, "\\u003c")})}catch(e){}</script>`;
+    const b = out.lastIndexOf("</body>"); out = b > 0 ? out.slice(0, b) + tag + out.slice(b) : out + tag;
+  }
+  return out;
+}
+function mdSignupText(html) {
+  const sub = (s) => s.replace(/"/g, "\\u201d");
+  let city = "";
+  let out = html.replace(/"wait_k": "[^"]*", "wait_h": "[^"]*elves[^"]*", "wait_p": "([^"]*)", "wait_s": "[^"]*"/, (m, p) => {
+    city = (p.match(/for new (.+?) Christmas events/) || [])[1] || "";
+    return `"wait_k": "You\u2019re on the list", "wait_h": "Thanks for signing up!", "wait_p": "${sub(city ? `Every week we\u2019ll send you the best new ${city} Christmas events we find.` : "Every week we\u2019ll send you the best new Christmas events we find.")}", "wait_s": ""`;
+  });
+  out = out.replace(/"cf_k": "Check your inbox", "cf_h": "[^"]*", "cf_p": "[^"]*", "cf_s": "[^"]*"/, () => `"cf_k": "You\u2019re on the list", "cf_h": "Thanks for signing up!", "cf_p": "${sub(city ? `Every week we\u2019ll send {e} the best new ${city} Christmas events we find.` : "Every week we\u2019ll send {e} the best new Christmas events we find.")}", "cf_s": ""`)
+    .replace(`"fg_fine": "Free. We'll send one quick email to confirm it's you. Unsubscribe anytime."`, `"fg_fine": "Free. Unsubscribe anytime."`)
+    .replace(`"fg_ok": "Filters unlocked! Check your inbox to confirm your email."`, `"fg_ok": "Filters unlocked!"`)
+    .replace(`"mp_ok_p": "Tap below for directions to {e}. Then check your inbox to confirm your email."`, `"mp_ok_p": "Tap below for directions to {e}."`)
+    .replace("if(fresh)go(true,350)", "if(fresh)go(false,0)");
+  return out;
+}
+/* the Ad-Free page (/ad-free): never says a confirmation email was sent, and anyone who came from a city guide gets a
+   "Back to <city>" button at the top and "No thanks, take me back to <city>" under the offer */
+var MD_AF_BACK = String.raw`<script id="rtt-af-backbtn">(function(d){try{
+ var bk=null;try{bk=sessionStorage.getItem('rtt-af-back')}catch(e){}
+ var ref='';try{var r=new URL(d.referrer);if(r.origin===location.origin)ref=r.pathname}catch(e){}
+ var path=/^\/christmas-events\/[a-z0-9-]+(\/this-weekend)?\/?$/.test(ref)?ref.replace(/\/$/,''):(bk&&/^\/christmas-events\/[a-z0-9-]+/.test(bk)?bk:'');
+ if(!path)return;
+ var name=null;try{name=sessionStorage.getItem('rtt-back-name:'+path.split('#')[0].replace(/\/this-weekend$/,''))}catch(e){}
+ if(!name){var sl=path.split('#')[0].replace(/\/this-weekend$/,'').split('/').pop().replace(/-[a-z]{2}$/,'');name=sl.split('-').map(function(w){return w.charAt(0).toUpperCase()+w.slice(1)}).join(' ')}
+ name=String(name).replace(/[<>&"]/g,'');
+ try{sessionStorage.setItem('rtt-af-back',path)}catch(e){}
+ var st=d.createElement('style');st.textContent='.rtt-backbtn{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;padding:10px 18px 10px 14px;border-radius:999px;background:#fff;border:1.5px solid #e3d3bd;color:#2b2622!important;font:800 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 10px 22px -16px rgba(43,38,34,.5);transition:border-color .2s,transform .2s}.rtt-backbtn:hover{border-color:#b8443a;transform:translateX(-2px)}.rtt-backbtn:focus-visible{outline:3px solid #b8443a;outline-offset:2px}.rtt-backbtn b{color:#b8443a;font-size:18px;line-height:1}';d.head.appendChild(st);
+ var n=0,t=setInterval(function(){var box=d.querySelector('#rtt-sell .h-a');if(!box&&++n<40)return;clearInterval(t);if(!box||d.querySelector('.rtt-backbtn'))return;
+  var a=d.createElement('a');a.className='rtt-backbtn';a.href=path;a.innerHTML='<b aria-hidden="true">\u2190</b><span></span>';a.querySelector('span').textContent='Back to '+name;
+  a.addEventListener('click',function(){try{if(typeof gtag==='function')gtag('event','adfree_back_click',{back_to:path,transport_type:'beacon'})}catch(e){}});
+  box.insertBefore(a,box.firstChild);
+  var sk=d.querySelector('#rtt-sell .skip a');if(sk&&/back to my events/.test(sk.textContent)){sk.textContent='No thanks, take me back to '+name+' \u2192';sk.setAttribute('href',path)}
+ },125);
+}catch(e){}})(document);</script>`;
+function mdAdFree(html) {
+  if (!html) return html;
+  let out = html.split("(/[?&]confirm=1\\b/.test(location.search)?'Almost done: we emailed you a link to confirm your alerts.':'You\u2019re subscribed to Rally\u2019s weekly Christmas alerts.')").join("'You\u2019re subscribed to Rally\u2019s weekly Christmas alerts.'");
+  if (!out.includes('id="rtt-af-backbtn"')) { const b = out.lastIndexOf("</body>"); out = b > 0 ? out.slice(0, b) + MD_AF_BACK + out.slice(b) : out; }
+  return out;
+}
+async function serveAdFree(request) {
+  const r = await fetch(request);
+  if (request.method !== "GET" || !(r.headers.get("content-type") || "").includes("text/html")) return r;
+  const out = mdAdFree(await r.text());
+  const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
+  return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('class="rtt-pe-ride')) return html;
@@ -3260,7 +3320,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -3532,6 +3592,7 @@ async function handle(request, ctx, env) {
   if (method !== "GET" && method !== "HEAD") return fetch(request);
   const path = normPath(new URL(request.url).pathname);
   if (path === STATUS_PATH) return schedulerStatus(env || {});
+  if (path === "/ad-free") return serveAdFree(request);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
@@ -3688,4 +3749,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdGeoHead };
