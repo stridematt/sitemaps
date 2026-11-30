@@ -182,6 +182,17 @@ test("city page has no Meet Rally box", () => {
   assert.ok(out.includes('id="find"'), "the rest of the page is untouched");
 });
 
+// City page: the "promise" box is replaced by the smaller "confirmed" box
+test("city page confirmed box", () => {
+  const withVf = ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<aside class="rtt-vf" aria-labelledby="rtt-vf-h"><p class="rtt-vf__k">Rally&rsquo;s promise to parents</p><h2 class="rtt-vf__h" id="rtt-vf-h">Every Testville event has to earn its spot on this list</h2></aside><div class="rtt-xf" id="find"></div>');
+  const out = M.addMultiDates(withVf, "2026-12-02");
+  assert.ok(!/class="rtt-vf"/.test(out), "old box gone (and with it the script that rewrites it)");
+  assert.match(out, /<h2 class="rtt-cf__h" id="rtt-cf-h">Rally Takes the Train has confirmed all Testville Christmas events<\/h2>/);
+  assert.match(out, /<details class="rtt-cf__x"><summary><span>See all of the things we check<\/span><span class="rtt-cf__n">8<\/span><\/summary>/);
+  assert.ok(!/<details class="rtt-cf__x" open/.test(out), "the checklist starts folded");
+  assert.ok(out.includes('href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
