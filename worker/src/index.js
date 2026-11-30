@@ -2995,7 +2995,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
      browser's first jump, so land on it again once the page has loaded */
   if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
-    if(tgt){var moved=false,land=function(){if(!moved&&Math.abs(tgt.getBoundingClientRect().top-(below()+80))>120)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-below()-80)};
+    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?112:64);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
       ['wheel','touchstart','keydown','mousedown'].forEach(function(k){window.addEventListener(k,function(){moved=true},{passive:true,once:true})});
       land();window.addEventListener('load',function(){[200,900,2000,3500].forEach(function(t){setTimeout(land,t)})})}}
   /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
