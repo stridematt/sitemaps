@@ -2415,26 +2415,15 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 @media (max-width:820px){.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-wx__day--main{grid-column:1/-1}}
 @media (max-width:520px){.rtt-wx{padding:14px 12px}.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}`;
 var MD_WK_LAUNCH = "2026-11-30";
-/* Google Discover (Nov 30 2026): each today page gets its own large lead image (made from the Canva event-card
-   template by images-worker/pipeline/render.py), kept in this repo under img/discover/ (GitHub Pages) and served
-   from the page's own address: <city page>/this-weekend.jpg (1200x800) and /this-weekend-16x9.jpg (1200x675). */
+/* Google Discover (Nov 30 2026): each today page gets its own large lead image, made from the Canva event-card
+   template by images-worker/pipeline/render.py and stored in R2 (bucket rally-event-images, events/) beside the
+   event images, so rtt-images serves it at /img/events/<city-slug>-this-weekend-16x9.jpg (1200x675) and
+   /img/events/<city-slug>-this-weekend.jpg (1200x800). */
 var MD_WK_IMG = new Set(["/christmas-events/new-york-ny"]);
-var MD_IMG_SRC = "https://sitemaps.rallytakesthetrain.com/img/discover/";
 function mdWkImg(base) {
   if (!MD_WK_IMG.has(base)) return null;
-  const u = SITE_ORIGIN + base + MD_WK;
+  const u = SITE_ORIGIN + "/img/events/" + base.split("/").pop() + "-this-weekend";
   return { wide: { url: u + "-16x9.jpg", w: 1200, h: 675 }, social: { url: u + ".jpg", w: 1200, h: 800 } };
-}
-async function serveWkImg(base, wide, request, ctx) {
-  const key = `https://rtt-heal.internal${base}${MD_WK}${wide ? "-16x9" : ""}.jpg?b=${BUILD}`;
-  let hit = await caches.default.match(key);
-  if (!hit) {
-    const r = await fetch(MD_IMG_SRC + base.split("/").pop() + "-this-weekend" + (wide ? "-16x9" : "") + ".jpg", { cf: { cacheTtl: 86400 } });
-    if (r.status !== 200) return new Response("Not found", { status: 404 });
-    hit = new Response(await r.arrayBuffer(), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
-    ctx.waitUntil(caches.default.put(key, hit.clone()).catch(() => { }));
-  }
-  return new Response(request.method === "HEAD" ? null : hit.body, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "access-control-allow-origin": "*", "x-content-type-options": "nosniff" } });
 }
 /* every page this Worker serves allows large image and video previews (Google Discover and Search) */
 var MD_ROBOTS = "max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -3193,7 +3182,6 @@ async function handle(request, ctx, env) {
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
-  { const im = /^(.+)\/this-weekend(-16x9)?\.jpg$/.exec(path); if (im && MD_WK_IMG.has(im[1])) return serveWkImg(im[1], !!im[2], request, ctx); }
   if (path.endsWith(MD_WK) && MD_PAGES.has(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
   if (!index) return originFetch(request);

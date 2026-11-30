@@ -141,11 +141,11 @@ Each today page also gets its own lead image, so it doesn't share the city page'
 
 1. Render it from the Canva event-card template:
    `cd images-worker/pipeline && python3 -c "import render; [render.render(k,'Christmas Events for Kids This Weekend','<City>','UPDATED EVERY DAY').convert('RGB').save(f'/tmp/{k}.jpg',quality=88) for k in ('16x9','social')]"`
-2. Save the two files as `img/discover/<city-slug>-this-weekend-16x9.jpg` (1200x675) and `img/discover/<city-slug>-this-weekend.jpg` (1200x800).
+2. Upload both to R2 (bucket `rally-event-images`, folder `events/`) as `<city-slug>-this-weekend-16x9.jpg` (1200x675) and
+   `<city-slug>-this-weekend.jpg` (1200x800). rtt-images serves them at `/img/events/<file>`.
 3. Add the city page path to `MD_WK_IMG` in `worker/src/index.js`.
 
-The Worker serves them at `<city page>/this-weekend-16x9.jpg` and `/this-weekend.jpg`, uses the wide one for
-`og:image`, `twitter:image` and the page's `primaryImageOfPage`, and lists both in the sitemap.
+The wide image becomes the page's `og:image`, `twitter:image` and `primaryImageOfPage`, and both are listed in the sitemap.
 
 ## Files
 
