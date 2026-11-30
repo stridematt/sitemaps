@@ -3013,7 +3013,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
     ['section.rtt-ag',"What's on today",'What you can do today and this weekend, with times. The full list is one tap away.'],
     ['#find','Filters','Use the filters: tap Santa, Free or This weekend, or pick a town, and the list shows only what fits you. The Filters button on this bar brings you back here anytime.'],
     ['.rtt-fp__h--free','Free events','Every event in this part is free. Tap \u201cAdd to calendar\u201d on a card to save the date.'],
-    ['.rtt-fp__h--paid','Ticketed events','Prices are on each card. \u201cSee photos, dates and full details\u201d opens the event\u2019s own page.'],
+    ['.rtt-fp__h--paid','Ticketed events','Prices are on each card. The big red button on a card opens that event\u2019s own page, with photos, times and directions.'],
     ['#planner','The season calendar','Every event as a bar across the season, so you can plan around your own dates.'],
     ['#weekly-emails','Weekly emails','One email a week with the best new events we find. Free, and you can unsubscribe anytime.'],
     ['#faq','Your questions','Quick answers to what people ask most: free events, Santa, dates and tickets.']];
@@ -3310,6 +3310,105 @@ function mdFixUrls(html) {
   const ids = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
   return out.replace(/<a href="(#ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, h, attrs, t) => ids.has(h.slice(1)) ? m : MD_ANCHOR_FIX[h] ? `<a href="${MD_ANCHOR_FIX[h]}"${attrs}>${t}</a>` : t);
 }
+/* ---- owner request (Nov 30 2026): the card's "See photos, dates and full details" button becomes a personal,
+   eye-catching call to action. The headline fits the kind of event (Santa, a show, lights, a parade, a train
+   show...), the line under it names the event and says why now (on today, this weekend, ends soon, next date),
+   and a badge flags today / this weekend / ending soon / free. It shimmers, pops once when it scrolls into view
+   and its arrow nudges; all motion stops for readers who ask for less. NYC first. ---- */
+var MD_CTA_HEAD = [
+  [/\b(santa|claus|elf|elves)\b/i, "Plan your visit with Santa"],
+  [/\b(menorah)\b/i, "Be there for the menorah lighting"],
+  [/\b(trains?|express|railroad|railway|trolley|locomotive|subway|nostalgia rides?)\b/i, "All aboard: see the train ride"],
+  [/\b(rockettes|nutcracker|spectacular|ballet|musical|concert|carol|sing\w*|choir|chorus|show|theat(?:er|re)|cirque|circus|opera|magic)\b/i, "See show times and seats"],
+  [/\b(skat\w*|rink)\b/i, "Plan your skate, then cocoa"],
+  [/\b(market|fair|village|bazaar|shops?)\b/i, "Tour the market before you go"],
+  [/\b(parade)\b/i, "Find your spot for the parade"],
+  [/\btree lighting\b/i, "Plan your tree lighting night"],
+  [/\blighting\b/i, "Be there for the big lighting"],
+  [/\b(lights?|glow|lantern|illuminat\w*|dazzle)\b/i, "See the lights before you go"],
+  [/\b(story|stories|storytime|book|read)\b/i, "See the story time details"],
+  [/\b(craft\w*|workshop|gingerbread|ornament|decorat\w*)\b/i, "See what the kids will make"],
+  [/\b(tree)\b/i, "See the tree before you go"],
+  [/\b(hanukkah|chanukah)\b/i, "Plan your Hanukkah day out"],
+  [/\b(zoo|garden|botanic\w*|museum|aquarium)\b/i, "Plan a festive day out"],
+];
+var MD_CTA_TAG = { "Santa visit": "Plan your visit with Santa", "Holiday show": "See show times and seats", "Christmas lights": "See the lights before you go", "Holiday lights": "See the lights before you go", "Tree lighting": "Plan your tree lighting night", "Holiday parade": "Find your spot for the parade", "Christmas crafts": "See what the kids will make", "Holiday story time": "See the story time details" };
+var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function mdCtaShort(name) {
+  // the event's own short name ("Macy's Santaland", "The Rink"); never a clipped one, and never a bare "Christmas"
+  const n = name.split(/\s+(?:at|in|@)\s+|\s+[-–—|]\s+|:\s+|\s+\(/)[0].trim();
+  return n.length >= 4 && n.length <= 34 && n.includes(" ") && !/^(?:the\s+)?(?:christmas|holidays?|chanukah|hanukkah)$/i.test(n) ? n : "";
+}
+function mdCtaWhen(cal, today) {
+  if (!today || !cal || !Array.isArray(cal.d)) return null;
+  const dt = (s) => new Date(s + "T12:00:00Z"), add = (s, k) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
+  const lab = (s) => { const d = dt(s); return MD_MON[d.getUTCMonth()] + " " + d.getUTCDate(); };
+  const rows = cal.d.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || ""));
+  const runs = rows.filter((r) => r[3] && r[3] > r[0]), days = rows.filter((r) => !(r[3] && r[3] > r[0])).map((r) => r[0]).sort();
+  const run = runs.find((r) => r[0] <= today && today <= r[3]);
+  const wd = dt(today).getUTCDay(), sat = add(today, (6 - wd + 7) % 7), sun = add(sat, 1), wkStart = wd === 0 ? today : sat, wkEnd = wd === 0 ? today : sun;
+  if (run) { const left = Math.round((dt(run[3]) - dt(today)) / 864e5); if (left <= 10) return { k: "soon", b: "Ends soon", t: "Ends " + lab(run[3]) }; return { k: "today", b: "On today", t: "On today, through " + lab(run[3]) }; }
+  if (days.includes(today)) return { k: "today", b: "Today", t: "On today" };
+  const next = days.find((d) => d > today) || (runs.map((r) => r[0]).filter((d) => d > today).sort()[0]);
+  if (!next) return null;
+  if (next === add(today, 1)) return { k: "soon", b: "Tomorrow", t: "Tomorrow, " + lab(next) };
+  if (next >= wkStart && next <= wkEnd) return { k: "wk", b: "This weekend", t: "This weekend, " + lab(next) };
+  const inDays = Math.round((dt(next) - dt(today)) / 864e5);
+  const after = days.filter((d) => d > today).length;
+  if (inDays <= 7) return { k: "wk", b: "This week", t: "Next up " + lab(next) };
+  return { k: "", b: "", t: (after > 1 ? after + " dates, next " : "") + lab(next) };
+}
+var MD_CTA_CSS = `<style id="rtt-cta-css">
+.rtt-post.rtt-post a.rtt-pe-ride__book.rtt-cta{position:relative;overflow:hidden;isolation:isolate;display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px;width:100%;min-height:64px;padding:12px 12px 12px 18px;border-radius:18px;text-align:left!important;color:#fff!important;text-decoration:none!important;background:radial-gradient(1.4px 1.4px at 12% 26%,rgba(255,255,255,.85) 50%,transparent 52%),radial-gradient(1px 1px at 31% 78%,rgba(255,255,255,.7) 50%,transparent 52%),radial-gradient(1.5px 1.5px at 58% 20%,rgba(255,255,255,.8) 50%,transparent 52%),radial-gradient(1px 1px at 77% 74%,rgba(255,255,255,.65) 50%,transparent 52%),radial-gradient(120% 160% at 100% 0%,#f08a6f 0%,rgba(240,138,111,0) 55%),linear-gradient(115deg,#9e2a2b 0%,#c2463f 45%,#e0604f 100%);box-shadow:0 18px 34px -18px rgba(158,42,43,.95),inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.08);transition:transform .2s ease,box-shadow .2s ease}
+.rtt-cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,rgba(255,255,255,.08) 54%,transparent 68%);transform:translateX(-130%);animation:rttCtaSh 4.8s ease-in-out infinite;animation-delay:var(--cta-d,0s)}
+.rtt-post.rtt-post a.rtt-cta:hover{transform:translateY(-2px);box-shadow:0 24px 40px -18px rgba(158,42,43,1),inset 0 1px 0 rgba(255,255,255,.3)}
+.rtt-post.rtt-post a.rtt-cta:focus-visible{outline:3px solid #2b2622;outline-offset:3px}
+.rtt-cta__t{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}
+.rtt-post.rtt-post .rtt-cta__h{font:600 18px/1.2 "Fraunces",Georgia,serif!important;letter-spacing:-.005em;color:#fff}
+.rtt-post.rtt-post .rtt-cta__s{font:700 13px/1.35 "Nunito",-apple-system,"Segoe UI",sans-serif!important;color:rgba(255,255,255,.88)}
+.rtt-cta__s b{color:#ffe2a8;font-weight:900}
+.rtt-cta__b{flex:none;align-self:flex-start;margin-top:2px;padding:4px 9px;border-radius:999px;background:#fff4d6;color:#8e1f28;font:900 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
+.rtt-cta__b--today,.rtt-cta__b--soon{background:#fff;color:#c4271d;animation:rttCtaB 2.2s ease-out infinite}
+.rtt-cta__b--free{background:#e7f3ec;color:#1f6b45}
+.rtt-cta__a{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#fff;color:#b8443a;box-shadow:0 8px 18px -8px rgba(0,0,0,.55);transition:transform .2s ease}
+.rtt-cta__a svg{animation:rttCtaA 1.8s ease-in-out infinite}
+.rtt-post.rtt-post a.rtt-cta:hover .rtt-cta__a{transform:scale(1.08)}
+.rtt-cta.is-pop{animation:rttCtaP .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rttCtaSh{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@keyframes rttCtaA{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
+@keyframes rttCtaB{0%{box-shadow:0 0 0 0 rgba(255,255,255,.75)}70%,100%{box-shadow:0 0 0 9px rgba(255,255,255,0)}}
+@keyframes rttCtaP{0%{transform:scale(.96)}55%{transform:scale(1.025)}100%{transform:scale(1)}}
+@media (max-width:420px){.rtt-post.rtt-post a.rtt-pe-ride__book.rtt-cta{padding:12px 10px 12px 14px;gap:10px}.rtt-post.rtt-post .rtt-cta__h{font-size:16.5px!important}.rtt-cta__a{width:38px;height:38px}}
+@media (prefers-reduced-motion:reduce){.rtt-cta::after,.rtt-cta__a svg,.rtt-cta__b--today,.rtt-cta__b--soon,.rtt-cta.is-pop{animation:none!important}.rtt-post.rtt-post a.rtt-cta:hover{transform:none}}
+</style>`;
+var MD_CTA_JS = `<script id="rtt-cta-js">(function(){try{var cs=document.querySelectorAll('a.rtt-cta');if(!cs.length)return;
+ if('IntersectionObserver' in window&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-pop');io.unobserve(e.target)}})},{threshold:.9});[].forEach.call(cs,function(c){io.observe(c)})}
+ document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a.rtt-cta');if(!a)return;try{if(typeof gtag==='function')gtag('event','city_event_cta_click',{event_id:a.getAttribute('data-rtt-evp')||'',cta_kind:a.getAttribute('data-cta-k')||'',cta_when:a.getAttribute('data-cta-w')||'',page_path:location.pathname,transport_type:'beacon'})}catch(x){}},true)}catch(e){}})();</script>`;
+function mdCardCta(html, today) {
+  if (!html || html.includes('id="rtt-cta-css"')) return html;
+  let out = "", last = 0, n = 0;
+  for (const m of html.matchAll(CARD_RE)) {
+    if (m.index < last) continue;
+    const end = sectionEnd(html, m.index); if (end < 0) continue;
+    let card = html.slice(m.index, end);
+    const attr = (m[1].match(/data-cal="([^"]*)"/) || [])[1], cal = attr ? mdCal(attr) : null;
+    const name = mdText(((card.match(/<a class="rtt-evp-h"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || (cal && cal.n) || "").replace(/<[^>]+>/g, "")).trim();
+    const tag = mdText((card.match(/<p class="rtt-pe-ride__op"><span class="rtt-pe-tag[^"]*">([^<]+)<\/span>/) || [])[1] || "").trim();
+    const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || "");
+    const pastAt = html.indexOf('id="town-past-events"'), isPast = pastAt > 0 && m.index > pastAt;
+    const hit = MD_CTA_HEAD.find((x) => x[0].test(name));
+    const head = isPast ? "See the photos and details" : hit ? hit[1] : MD_CTA_TAG[tag] || "See photos, times and directions";
+    const w = isPast ? null : mdCtaWhen(cal, today), sh = mdCtaShort(name);
+    const facts = [sh ? mdEsc(sh) : "", w && w.t ? (w.k ? `<b>${mdEsc(w.t)}</b>` : mdEsc(w.t)) : "", free ? "Free" : "Photos, prices and directions"].filter(Boolean).join(" · ");
+    const badge = w && w.b ? `<span class="rtt-cta__b rtt-cta__b--${w.k || "next"}">${mdEsc(w.b)}</span>` : free && !isPast ? `<span class="rtt-cta__b rtt-cta__b--free">Free</span>` : "";
+    const inner = `${badge}<span class="rtt-cta__t"><span class="rtt-cta__h">${mdEsc(head)}</span><span class="rtt-cta__s">${facts}</span></span><span class="rtt-cta__a" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>`;
+    const card2 = card.replace(/<a class="rtt-pe-ride__book"([^>]*)>[\s\S]*?<\/a>/, (all, at) => { n++; return `<a class="rtt-pe-ride__book rtt-cta"${at} data-cta-k="${mdEsc(head)}" data-cta-w="${w ? w.k || "next" : ""}" style="--cta-d:${((n * 0.7) % 4.8).toFixed(1)}s">${inner}</a>`; });
+    out += html.slice(last, m.index) + card2; last = end;
+  }
+  out += html.slice(last);
+  if (!n) return html;
+  return out.replace("</head>", MD_CTA_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, MD_CTA_JS + "</body>");
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -3339,6 +3438,7 @@ function addMultiDates(html, today) {
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
+  try { out = mdCardCta(out, dayL); } catch (e) { console.log("card cta", e && e.message); }
   out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");
   // owner request (Nov 30 2026): no email sign-up section ("Rally's Christmas research" with its list of benefits);
   // without it the page script has nothing to turn into the "You're on the nice list!" panel either
@@ -3900,4 +4000,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdEvFromJs, mdEvBackJs, mdGeoHead };
