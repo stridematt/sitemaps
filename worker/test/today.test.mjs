@@ -241,6 +241,19 @@ test("event cards link to one email sign-up at the end", () => {
 });
 
 // Rule 7: internal links at the foot, each city its own
+// City page opening: for kids, families and couples, what the guide is and how to use it
+test("city page opening explains the guide and links to its parts", () => {
+  const page = M.addMultiDates(ORIGIN.replace(/data-xf-ty="Holiday event"/g, 'data-xf-ty="santa lights"').replace('<div class="rtt-xf" id="find"></div>', '<p class="rtt-post__lede">Looking for Christmas events for kids in Testville this year? See the <a href="/christmas-events/ny">New York Christmas events for kids guide</a>.</p><div class="rtt-xf" id="find"></div>'), "2026-12-02");
+  const lede = page.match(/<p class="rtt-post__lede">[\s\S]*?<\/p>/)[0], how = (page.match(/<section class="rtt-how"[\s\S]*?<\/section>/) || [""])[0];
+  assert.ok(/Christmas events in Testville/.test(lede) && /for kids, for the whole family and for a night out together/.test(lede), "kids, families and couples");
+  assert.ok(/organizer’s own website/.test(lede));
+  assert.ok(how.includes(`href="${BASE}/this-weekend"`) && how.includes(">How to use this guide</h2>"), "steps with the today page");
+  assert.ok(/<strong>(?:With kids|With the whole family|As a couple):<\/strong>/.test(how), "who it is for");
+  assert.ok(how.includes(`href="${BASE.replace("/christmas-events/", "/christmas-eve-services/")}"`), "Christmas Eve services link");
+  assert.equal((page.match(/class="rtt-post__lede"/g) || []).length, 1, "one opening");
+  assert.ok(how.includes('href="/christmas-events/ny"'), "state guide link kept");
+});
+
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
   const hrefs = [...sec.matchAll(/<a href="([^"]+)" data-ag>/g)].map((m) => m[1]);
