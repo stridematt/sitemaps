@@ -197,6 +197,8 @@ test("weather", () => {
   assert.match(panels[1], /It'll be windy, so it'll feel more like/, "21 mph wind");
   assert.match(panels[1], /Heading to an evening event\? It drops to about/, "the 7 pm tree lighting");
   assert.match(panels[1], /Outdoors today: .*Testville Tree Lighting.*one layer warmer than you/, "the outdoor event by name");
+  assert.equal((sec.match(/href="\/cutest-christmas-outfits-for-kids"/g) || []).length, 1, "outfits link once, on the first day");
+  assert.match(panels[1].replace(/\s+/g, " "), /Kids .*See the cutest Christmas outfits for kids we recommend/);
   assert.match(panels[2], /Rain's likely/);
   assert.match(panels[3], /Snow's in the forecast/);
   // no forecast: no section, the page still builds

@@ -2283,7 +2283,8 @@ function mdWear(d, us, ev, short) {
   }
   return { you, kids, tips };
 }
-function mdWearHtml(w) { return `<p class="rtt-wx__wear"><b>What to wear</b><span class="rtt-wx__who"><i>You</i>${mdEsc(w.you)}</span><span class="rtt-wx__who"><i>Kids</i>${mdEsc(w.kids)}</span>${w.tips.length ? `<span class="rtt-wx__tip">${mdEsc(w.tips.join(" "))}</span>` : ""}</p>`; }
+var MD_OUTFITS = "/cutest-christmas-outfits-for-kids";
+function mdWearHtml(w, outfits) { return `<p class="rtt-wx__wear"><b>What to wear</b><span class="rtt-wx__who"><i>You</i>${mdEsc(w.you)}</span><span class="rtt-wx__who"><i>Kids</i>${mdEsc(w.kids)}${outfits ? ` <a class="rtt-wx__outfits" href="${MD_OUTFITS}" data-ag>See the cutest Christmas outfits for kids we recommend<span aria-hidden="true"> \u2192</span></a>` : ""}</span>${w.tips.length ? `<span class="rtt-wx__tip">${mdEsc(w.tips.join(" "))}</span>` : ""}</p>`; }
 function mdWearText(w) { return `For you: ${w.you} For the kids: ${w.kids}${w.tips.length ? " " + w.tips.join(" ") : ""}`; }
 var MD_WX_ICON = {
   sun: '<circle cx="24" cy="24" r="9" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g>',
@@ -2298,7 +2299,7 @@ var MD_WX_ICON = {
 function mdWxText(wx, o) {   // the same forecast and advice, as lines for the plain-text copy
   if (!wx) return "";
   const U = mdWxUnits(o.us), line = (k, d) => (d ? `- ${k}: ${d.sym ? d.sym.label : ""}, high ${U.t(d.hi)}${U.deg}, low ${U.t(d.lo)}${U.deg}, ${d.mm >= 0.25 ? "rain " + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : "") : "no rain expected"}, wind ${U.w(d.wind)}. What to wear: ${mdWearText(mdWear(d, o.us, null))}` : "");
-  const rows = [line(`${o.first}, ${mdLongNoYear(o.d0)}`, mdWxDay(wx, o.offMin, o.d0)), ...o.days.map((d) => line(mdLongNoYear(d), mdWxDay(wx, o.offMin, d)))].filter(Boolean);
+  const rows = [line(`${o.first}, ${mdLongNoYear(o.d0)}`, mdWxDay(wx, o.offMin, o.d0)).replace(/(For the kids: [^]*?)( (?:It's|It'll|Snow's|Rain|Heading|Outdoors|Most of)|$)/, (m, a, b) => `${a} See the cutest Christmas outfits for kids we recommend (${SITE_ORIGIN}${MD_OUTFITS}).${b}`), ...o.days.map((d) => line(mdLongNoYear(d), mdWxDay(wx, o.offMin, d)))].filter(Boolean);
   return rows.length ? `## Weather (forecast from MET Norway, yr.no)\n\n${rows.join("\n")}\n\n` : "";
 }
 function mdWxIcon(k) { return `<svg class="rtt-wx__i" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false">${MD_WX_ICON[k] || MD_WX_ICON.cloud}</svg>`; }
@@ -2308,7 +2309,7 @@ function mdWxSection(wx, o) {
   const { offMin, us, city, d0, first, days, label, ev0, evW, stamp } = o, U = mdWxUnits(us);
   const D0 = mdWxDay(wx, offMin, d0); if (!D0) return "";
   const meta = (d) => [d.mm >= 0.25 ? (d.sym && /snow|sleet/.test(d.sym.icon) ? "Snow " : "Rain ") + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : d.dayMm < d.mm * 0.3 ? ", mostly overnight" : "") : "No rain expected", "Wind " + U.w(d.wind), d.feels !== null && d.feels < d.lo + 3 ? "Feels like " + U.t(d.feels) : ""].filter(Boolean).join(" · ");
-  const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p>${mdWearHtml(wear)}</div>`;
+  const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p>${mdWearHtml(wear, big)}</div>`;
   const WD = days.map((d) => mdWxDay(wx, offMin, d));
   const side = WD.map((d, i) => d ? panel(d, `${days.length > 1 ? MD_WDL[mdDate(days[i]).getUTCDay()] : label} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span>`, false, mdWear(d, us, evW[i], true)) : `<div class="rtt-wx__day rtt-wx__day--na"><p class="rtt-wx__k">${MD_WDL[mdDate(days[i]).getUTCDay()]} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span></p><p class="rtt-wx__m">The forecast reaches this day soon. Check back in a day or two.</p></div>`).join("");
   const ua = Date.parse((wx.properties.meta || {}).updated_at || ""), upd = isFinite(ua) ? (() => { const t = new Date(ua + offMin * 60000); return (t.toISOString().slice(0, 10) === d0 ? "" : mdLongNoYear(t.toISOString().slice(0, 10)).replace(/^[A-Za-z]+, /, "") + " ") + mdClock(t.getUTCHours() * 60 + t.getUTCMinutes()); })() : "";
@@ -2336,6 +2337,8 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
 .rtt-wx__who{display:block;margin:4px 0 0}.rtt-wx__who i{display:inline-block;min-width:38px;margin-right:6px;padding:1px 7px;border-radius:999px;background:#dfeaf7;color:#2d5a91;font:800 11px/1.5 "Nunito",sans-serif;font-style:normal;text-align:center;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.rtt-post.rtt-post .rtt-wk a.rtt-wx__outfits{display:inline;color:#b8443a!important;font-weight:800;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px}
+.rtt-post.rtt-post .rtt-wk a.rtt-wx__outfits:hover{color:#8e1f28!important}
 .rtt-wx__tip{display:block;margin:8px 0 0;padding-top:8px;border-top:1px dashed #c9d8ea}
 .rtt-wx__wear b{display:block;margin:0 0 2px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0}
 @media (max-width:820px){.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-wx__day--main{grid-column:1/-1}}
@@ -2354,7 +2357,7 @@ function mdWkSchema(o) {
       audience: { "@type": "PeopleAudience", audienceType: "Parents and families with young children" },
       ...(img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
-      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
+      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
       keywords: [`Christmas events ${cityT} today`, `things to do with kids in ${cityT} this weekend`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum", ".rtt-wk__a"] } },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
