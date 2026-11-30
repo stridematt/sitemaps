@@ -2463,7 +2463,7 @@ function mdWkSchema(o) {
         : img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
       relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS, ...Object.values(MD_SHOP).map((x) => SITE_ORIGIN + x.href)], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
-      keywords: [`Christmas events ${cityT} today`, `Christmas events near me`, `things to do with kids in ${cityT} this weekend`, `Christmas date ideas ${cityT}`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
+      keywords: [`Christmas events in ${cityT} today and this weekend`, `Christmas events ${cityT} today`, `Christmas events ${cityT} this weekend`, `Christmas events near me`, `things to do with kids in ${cityT} this weekend`, `Christmas date ideas ${cityT}`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum", ".rtt-wk__a"] } },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
     { "@type": "ItemList", "@id": url + "#today", name: `Christmas events in ${cityT} on ${mdLongNoYear(P.d0)}, ${yr}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 },
@@ -2524,8 +2524,17 @@ function mdWeekendPage(html, base, sv, wx) {
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more, img: wkImg });
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
-  const title = `${short} Christmas Events Today & This Weekend (${day.slice(0, 4)})`;
-  const desc = mdClip(mdText(A.sum), 158);
+  // owner request (Nov 30 2026): search title and description lead with the broad phrase people type,
+  // "Christmas events in <city> today and this weekend", not a kids-only phrase
+  const yr4 = day.slice(0, 4), longT = `Christmas Events in ${cityT} Today & This Weekend (${yr4})`;
+  const title = longT.length <= 62 ? longT : `${short} Christmas Events Today & This Weekend (${yr4})`;
+  const d0w = P.tomorrow ? "tomorrow" : "today", wkw = P.label === "Next weekend" ? "next weekend" : "this weekend";
+  const counts = [A.ids0.size ? `${A.ids0.size} on ${d0w}${A.free0 ? ` (${A.free0} free)` : ""}` : "", A.wAll.size ? `${A.wAll.size} ${wkw}` : ""].filter(Boolean).join(", ");
+  const descs = [
+    `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}. Times, prices and weather for kids, families and couples, updated daily.`,
+    `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}. Times, prices and weather for kids, families and couples.`,
+    `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}, with times, prices and weather.`];
+  const desc = descs.find((x) => x.length <= 160) || mdClip(descs[2], 158);
   return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld, img: wkImg });
 }
 /* the site's own page around new content: same header, menu and footer; this page's title, description,
