@@ -3060,7 +3060,18 @@ function mdAddRail(html) {
 /* QA (Nov 30 2026): outside links that moved. Each wrong address is swapped for the page that works, everywhere on
    the page (the source list and the structured data alike). */
 var MD_URL_FIX = { "https://www.nytransitmuseum.org/holidaynostalgiarides": "https://www.nytransitmuseum.org/holiday-nostalgia-rides/" };
-function mdFixUrls(html) { let out = html; for (const [a, b] of Object.entries(MD_URL_FIX)) out = out.split(a + '"').join(b + '"'); return out; }
+/* links to an event card (#ev-...) that is not on this page: they go to that event's own page when it is known
+   (MD_ANCHOR_FIX), otherwise the words stay and the dead link goes */
+var MD_ANCHOR_FIX = {
+  "#ev-bronx-holiday-train-show": "/christmas-events/holiday-train-show-bronx-ny",
+  "#ev-bronx-holiday-train-show-family-party": "/christmas-events/holiday-train-show-family-party-bronx-ny",
+  "#ev-bronx-holiday-lights-at-the-bronx": "/christmas-events/holiday-lights-at-the-bronx-zoo-ny",
+};
+function mdFixUrls(html) {
+  let out = html; for (const [a, b] of Object.entries(MD_URL_FIX)) out = out.split(a + '"').join(b + '"');
+  const ids = new Set([...out.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  return out.replace(/<a href="(#ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, h, attrs, t) => ids.has(h.slice(1)) ? m : MD_ANCHOR_FIX[h] ? `<a href="${MD_ANCHOR_FIX[h]}"${attrs}>${t}</a>` : t);
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
