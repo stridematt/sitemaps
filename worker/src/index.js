@@ -4713,6 +4713,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
   var KEY='rtt-rail-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
+  if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
   function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
   /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
@@ -5192,6 +5193,80 @@ function mdFaqLocal(html, today) {
   for (const [q, t] of ldQ) ldApply(q, t);
   out = out.replace(/(All )\d+( events on this page list dates)/g, (m, x, y) => x + N + y);
   return out === html ? null : out;
+}
+/* Nov 30 2026: mobile speed. 75% of readers are on phones, where these long city pages scrolled at about 13 frames a
+   second (Pixel 7 profile, CPU slowed 4x): about 460 animations ran at once, one of them animating height (so every
+   frame needed a new layout of an 11,000-element page), others animating shadows and backgrounds (a repaint every
+   frame), and a scroll handler read the page height on every scroll event. This layer, added to every
+   /christmas-events/ page on its way out:
+   - skips rendering of event cards and long sections that are off screen (content-visibility), so their animations
+     and layout cost nothing until they come near the screen;
+   - redraws the pulses and the sound-wave bars with transform and opacity only, which the GPU handles without a
+     repaint, and stops the background shimmers after two passes;
+   - drops the frosted-glass blur behind the fixed section bar on phones;
+   - on phones, makes the Cyber Week bar one line and lets it slide away while reading down (back on the way up);
+   - reads the page height for the sign-up prompt's scroll depth at most once a second;
+   - honours "reduce motion". */
+var MD_PERF_CSS = `<style id="rtt-perf">
+section.rtt-pe-ride{content-visibility:auto;contain-intrinsic-size:auto 1000px}
+.rtt-soon>section.h,.rtt-post__faq,.rtt-more-links,#rtt-big{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+@keyframes rttWave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
+.rtt-au__wave i{height:18px!important;transform-origin:50% 50%}
+@keyframes rttCtaB{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+@keyframes rttctal{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes rhBfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@keyframes rttld{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.8)}}
+@keyframes rttmdl{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+@keyframes xn-live{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes rlpD{0%,100%{opacity:1}50%{opacity:.4}}
+.rtt-xd--tip>summary,.rh-bar--bf,.rh-bar--bf .rh-bf-hl{animation-iteration-count:2!important}
+@media (max-width:860px){
+.rhj{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:#fffdf8!important}
+#rtt-cy .sn{animation:none!important}
+#rtt-cy .ph,#rtt-cy .k,#rtt-cy .s,#rtt-cy ul{display:none!important}
+#rtt-cy a.in{padding:8px 12px!important;gap:10px!important}
+#rtt-cy .tx{min-width:0;flex:1 1 auto}
+#rtt-cy .t{display:block;font-size:15px!important;line-height:1.3!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rtt-cy .b{flex:none;padding:8px 12px!important;font-size:13px!important;white-space:nowrap}
+#rtt-cy.rtt-away{transform:translateY(-100%)!important}
+#rtt-cy.rtt-away .tab{opacity:0!important;pointer-events:none!important}
+.gdpr-cookie-banner.bar{padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
+.gdpr-cookie-banner .sqs-cookie-banner-v2-text,.gdpr-cookie-banner .sqs-cookie-banner-v2-text *{font-size:13px!important;line-height:1.45!important;margin:0 0 10px!important}
+.gdpr-cookie-banner .sqs-cookie-banner-v2-cta-container{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important}
+.gdpr-cookie-banner .sqs-cookie-banner-v2-cta-container button{flex:1 1 0!important;min-width:0!important;width:auto!important;min-height:44px!important;padding:6px!important;font-size:13px!important;line-height:1.2!important;margin:0!important;white-space:normal!important}
+.gdpr-cookie-banner .sqs-cookie-banner-v2-cta-container button *{font-size:13px!important;line-height:1.2!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+.rtt-pz,.rtt-pz *,.rtt-pz *::before,.rtt-pz *::after{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>`;
+var MD_PERF_JS = `<script id="rtt-perf-js">(function(){var d=document,w=window;
+function last(){var s=d.getElementById("rtt-perf");if(s&&d.body&&s!==d.body.lastElementChild)d.body.appendChild(s)}
+w.addEventListener("load",function(){last();setTimeout(last,4000)});
+if("IntersectionObserver" in w){var pz=function(el,off){el.classList.toggle("rtt-pz",off);if(!el.getAnimations)return;var a=el.getAnimations({subtree:true});for(var j=0;j<a.length;j++){try{if(off){if(a[j].playState==="running")a[j].pause()}else if(a[j].playState==="paused")a[j].play()}catch(e){}}};
+var io=new IntersectionObserver(function(es){for(var i=0;i<es.length;i++)pz(es[i].target,!es[i].isIntersecting)},{rootMargin:"300px 0px"});
+var watch=function(){var q=d.querySelectorAll("section.rtt-pe-ride,.rtt-ag,.rtt-post>*,.rtt-soon>*,.blog-item-top-wrapper,.rtt-lc,.rlp");for(var i=0;i<q.length;i++){if(!q[i].__rttPz){q[i].__rttPz=1;io.observe(q[i])}}};
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",watch);else watch();w.addEventListener("load",function(){watch();setTimeout(watch,3000)})}
+/* while the page is moving, the decorative loops (pulses, shimmers, bobbing icons) hold still and pick up again 250ms after the
+   finger stops: each of them otherwise costs a style pass every frame of the scroll. Transitions are left alone, so bars still slide. */
+if(d.getAnimations&&w.CSSAnimation){var held=[],mv=0,rest=function(){mv=0;for(var i=0;i<held.length;i++){var a=held[i],t=a.effect&&a.effect.target;try{if(a.playState==="paused"&&!(t&&t.closest&&t.closest(".rtt-pz")))a.play()}catch(e){}}held=[]};
+w.addEventListener("scroll",function(){if(!mv){mv=1;var a=d.getAnimations();for(var i=0;i<a.length;i++){if(a[i] instanceof CSSAnimation&&a[i].playState==="running"){try{a[i].pause();held.push(a[i])}catch(e){}}}}else clearTimeout(mv);mv=setTimeout(rest,250)},{passive:true})}
+if(!w.matchMedia||!w.matchMedia("(max-width:860px)").matches)return;
+var y0=w.pageYOffset,away=false,tk=0;
+w.addEventListener("scroll",function(){if(tk)return;tk=w.requestAnimationFrame(function(){tk=0;var y=w.pageYOffset,dy=y-y0;if(dy<12&&dy>-12)return;y0=y;var a=dy>0&&y>240,cy=d.getElementById("rtt-cy");if(cy&&a!==away){away=a;cy.classList.toggle("rtt-away",a)}})},{passive:true});
+})();</script>`;
+// the two script rewrites of mdPerf, on their own so the tests can apply them to a single script
+function mdPerfFix(code) {
+  let out = code.replace(/function scrollPct\(\)\s*\{\s*var h = document\.documentElement\.scrollHeight - innerHeight;/, 'var __rttSH = 0, __rttST = 0; function scrollPct() { var __n = Date.now(); if (__n - __rttST > 1000) { __rttSH = document.documentElement.scrollHeight; __rttST = __n; } var h = __rttSH - innerHeight;');
+  // the cookie banner's language check read the whole page's text (innerText, a full layout) after every DOM change,
+  // which on a scrolling city page is most frames; the page language does not change, so it is read once
+  out = out.replace("function run(){\n  var L=lang(); if(!L) return;", "var __rttL;function run(){\n  var L=__rttL!==undefined?__rttL:(__rttL=lang()); if(!L) return;");
+  return out;
+}
+function mdPerf(html) {
+  if (!html || html.includes('id="rtt-perf"')) return html;
+  let out = mdPerfFix(html);
+  const b = out.lastIndexOf("</body>");
+  return b > 0 ? out.slice(0, b) + MD_PERF_CSS + MD_PERF_JS + out.slice(b) : out + MD_PERF_CSS + MD_PERF_JS;
 }
 var MD_MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function mdCtaShort(name) {
@@ -5932,6 +6007,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
           const html = await res.text();
           let out = mdRobots(html);
+          if (/^\/christmas-events\//.test(new URL(req.url).pathname)) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
@@ -5997,4 +6073,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
