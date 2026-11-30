@@ -2167,7 +2167,7 @@ function mdEvIndex(html) {
 }
 function mdWkRow(x, day, live, find) {
   const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
-  const venue = fact("Where").split(",")[0].trim(), cost = mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
+  const venue = fact("Where").split(",")[0].trim(), cost = /^(price|prices) not listed$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
   const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : "All day";
   return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}<span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}</li>`;
 }
