@@ -126,6 +126,21 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
 - The R2 upload runs ten batches of 80 from one script in the dashboard tab (click Upload, set the files, wait for
   "All files were successfully uploaded", click Done).
 
+## Wave 4 (Nov 30 2026): 500 more cities, built from their own cards
+
+- The next 500 US cities by event count (Coral Gables, St. Augustine and Franklin, VA first, then Roswell, GA to
+  Temecula, CA) are switched on in `MD_PAGES`. Left out: Middleburg, FL (its name makes a title over 65 characters)
+  and Winnetka, IL (nothing on the season calendar).
+- These cities have no hand-written `MD_INTRO` hook. `mdAutoHook` builds one when the page renders, from the page's
+  own upcoming cards: up to four headline events (runs, light shows, markets, parades, ballets and shows first;
+  library crafts, story times, Santa photo sessions and plain names like "Holiday Tree Lighting" last), one of each
+  kind, each linked to its event page, after an opening line picked for the city. It never names a past event.
+- Date ideas come from the cards too (the fallback in `mdCouplesFaq`); a city with fewer than two good picks has no
+  date-ideas question.
+- The newer guide template is handled: its second H1 ("Christmas with kids in <city>") becomes an H2 and its FAQ gets
+  `id="faq"` (`mdTidyCards`). Those pages have no filter bar, so the intro starts with the today page.
+- llms.txt names the first 162 cities one by one and the 500 in one line that points to the today-pages sitemap.
+
 ## Rollout steps for one city
 
 1. Add the path to `MD_PAGES` (and `MD_WK_IMG` once the images exist).
