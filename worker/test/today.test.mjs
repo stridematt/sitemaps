@@ -199,6 +199,12 @@ test("weather", () => {
   assert.match(panels[1], /Outdoors today: .*Testville Tree Lighting.*one layer warmer than you/, "the outdoor event by name");
   assert.equal((sec.match(/href="\/cutest-christmas-outfits-for-kids"/g) || []).length, 1, "outfits link once, on the first day");
   assert.match(panels[1].replace(/\s+/g, " "), /Kids .*See the cutest Christmas outfits for kids we recommend/);
+  // shopping guides: the clothing words in the You lines link to them; today's card adds men's / women's tabs
+  const shop = { coat: "/warm-christmas-coats-for-men-and-women", gloves: "/warm-christmas-gloves-for-men-and-women", hat: "/christmas-hats-for-men-women-and-couples" };
+  for (const [w, h] of Object.entries(shop)) assert.match(sec, new RegExp(`<a class="rtt-wx__shop" href="${h}" data-ag>${w}</a>`), "keyword link " + w);
+  for (const h of Object.values(shop)) for (const t of ["mens", "womens"]) assert.ok(sec.includes(`href="${h}#${t}"`), `tab link ${h}#${t}`);
+  assert.ok(sec.includes('href="/christmas-hats-for-men-women-and-couples#couples"'));
+  assert.equal((sec.match(/class="rtt-wx__look"/g) || []).length, 1, "Shop the look on the first day only");
   assert.match(panels[2], /Rain's likely/);
   assert.match(panels[3], /Snow's in the forecast/);
   // no forecast: no section, the page still builds
