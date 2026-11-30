@@ -3207,7 +3207,10 @@ var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
  if(!info||!/^\/christmas-events\//.test(info.from)){var cl=art.querySelectorAll('.rvx-crumb a'),ca=cl.length?cl[cl.length-1]:null,cp=ca&&ca.getAttribute('href');
   if(!cp||!/^\/christmas-events\/[a-z0-9-]+$/.test(cp)||cp===me)return;info={from:cp,kind:'all',name:art.getAttribute('data-city')||ca.textContent}}
  var name=String(info.name||art.getAttribute('data-city')||'the guide').replace(/[<>&"]/g,''),today=info.kind==='today';
- var st=d.createElement('style');st.textContent='.rtt-evback{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 16px 9px 12px;border-radius:999px;background:#fffdf8;color:#2b2622!important;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 8px 20px -12px rgba(0,0,0,.55);position:relative;z-index:2;transition:transform .2s,background .2s}.rtt-evback:hover{transform:translateX(-2px);background:#fff}.rtt-evback:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-evback b{color:#b8443a;font-size:17px;line-height:1}';d.head.appendChild(st);
+ var st=d.createElement('style');st.textContent='.rtt-evback{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 16px 9px 12px;border-radius:999px;background:#fffdf8;color:#2b2622!important;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 8px 20px -12px rgba(0,0,0,.55);position:relative;z-index:2;transition:transform .2s,background .2s}.rtt-evback:hover{transform:translateX(-2px);background:#fff}.rtt-evback:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-evback b{color:#b8443a;font-size:17px;line-height:1}'
+  /* owner request (Nov 30 2026): on phones the same button docks at the bottom of the screen once you scroll past it,
+     sitting just above the plan bar (or a bottom ad), so going back and forth is always one tap */
+  +'.rtt-evback--dock{display:none}@media (max-width:860px){.rtt-evback.rtt-evback--dock{display:inline-flex;position:fixed;left:50%;bottom:var(--evd-b,calc(14px + env(safe-area-inset-bottom)));z-index:2147481000;margin:0;max-width:calc(100vw - 28px);padding:12px 20px 12px 16px;background:#0f1729;color:#fffdf8!important;font-size:15px;box-shadow:0 16px 32px -12px rgba(15,23,41,.75),0 0 0 1px rgba(255,255,255,.1);transform:translate(-50%,160%);opacity:0;visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s linear .32s}.rtt-evback.rtt-evback--dock.is-on{transform:translate(-50%,0);opacity:1;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s}.rtt-evback.rtt-evback--dock:hover{transform:translate(-50%,0);background:#18223a}.rtt-evback--dock b{color:#f2a08f}.rtt-evback--dock span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}@media (prefers-reduced-motion:reduce){.rtt-evback.rtt-evback--dock{transition:none}}';d.head.appendChild(st);
  var a=d.createElement('a');a.className='rtt-evback';a.href=info.from;a.innerHTML='<b aria-hidden="true">←</b><span></span>';
  a.querySelector('span').textContent=info.kind==='all'?'See all events in '+name:today?'Back to what\u2019s on in '+name:'Back to '+name+' Christmas events';
  if(info.kind==='all')a.querySelector('b').textContent='\u2192',a.appendChild(a.querySelector('b'));
@@ -3215,6 +3218,17 @@ var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
  a.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event',info.kind==='all'?'event_see_all_click':'event_back_click',{back_to:info.from,kind:info.kind,transport_type:'beacon'})}catch(x){}
   if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
  var hero=art.querySelector('.rvx-hero')||art;hero.insertBefore(a,hero.firstChild&&hero.querySelector('nav')?hero.querySelector('nav'):hero.firstChild);
+ var dk=a.cloneNode(true);dk.className='rtt-evback rtt-evback--dock';dk.inert=true;dk.setAttribute('aria-hidden','true');
+ dk.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event',info.kind==='all'?'event_see_all_click':'event_back_click',{back_to:info.from,kind:info.kind,placement:'dock',transport_type:'beacon'})}catch(x){}
+  if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
+ d.body.appendChild(dk);
+ var raf=0,on=false;
+ function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-80&&(cs.position==='fixed'||el.closest('[style*="fixed"]')))t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
+ function paint(){raf=0;var want=innerWidth<=860&&a.getBoundingClientRect().bottom<0;
+  if(want){var b=above();if(b)dk.style.setProperty('--evd-b',b);else dk.style.removeProperty('--evd-b')}
+  if(want!==on){on=want;dk.classList.toggle('is-on',on);dk.inert=!on;if(on)dk.removeAttribute('aria-hidden');else dk.setAttribute('aria-hidden','true');if(on)try{if(typeof gtag==='function'&&!dk._seen){dk._seen=1;gtag('event','event_back_dock_shown',{kind:info.kind})}}catch(x){}}}
+ function req(){if(!raf)raf=requestAnimationFrame(paint)}
+ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);setInterval(req,1500);req();
 }catch(e){}})(document);</script>`;
 /* owner request (Nov 30 2026): links to an event on a city page (Top picks, "Where to see Santa", the free list, FAQ
    answers) open the event's own page instead of scrolling to its card: another page view, and the event page has
