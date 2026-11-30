@@ -22,6 +22,12 @@ what every city already gets, and the steps to roll it out to one more city. The
 
 ## What a city gets when it is switched on (`MD_PAGES`)
 
+**Switched on:** New York City, plus wave 1 (Nov 30 2026), the 20 largest US cities: Los Angeles, Chicago, Houston,
+Phoenix, Philadelphia, San Antonio, San Diego, Dallas, Fort Worth, Jacksonville, Austin, San Jose, Charlotte,
+Columbus, Indianapolis, San Francisco, Seattle, Denver, Nashville and Oklahoma City. Each has its own hook
+(`MD_INTRO`), hand-picked date ideas (`MD_COUPLES`), image sets for the city page and the today page (R2 + D1), and
+a line in llms.txt. `MD_WK_IMG` follows `MD_PAGES`, so a city needs its today-page images before it is switched on.
+
 Add the city page path to `MD_PAGES` in `worker/src/index.js`. That one line turns on, for that city:
 
 1. **Multi-date cards** (`addMultiDates`): every date and time on each card, with live and "open today" states.
@@ -84,6 +90,18 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
    file, alt, caption, title, `lang` `en-US`, `free` NULL. They list both pages in `/event-image-sitemap.xml`, and
    rtt-images fills the city page's og:image, twitter:image and structured-data images.
 4. Add the city page path to `MD_WK_IMG` so the today page uses its set.
+
+## Lessons from wave 1
+
+- Titles stay at 65 characters or fewer: long city names drop the count, then "Families" (`mdAudience`).
+- An old title that starts with the count ("42 Christmas Events for Kids in Charlotte") is not a city name: the city
+  from the H1 is used.
+- The H1 can read "Christmas Events in <City> for Kids (2026)" (Los Angeles) as well as "Christmas Events for Kids in
+  <City> (2026)"; `mdCity` and `mdAudience` read both.
+- Date ideas never show a date that has passed: a series shows its next date ("December 4 and later dates").
+- Free date ideas leave out church events, reindeer visits and repeated names; two picks read "both free".
+- On a today page, an event without its own page links to its card on the city page (`<city>#ev-…`).
+- The R2 dashboard takes 100 files per upload: upload a wave's images in batches of 80 (10 cities).
 
 ## Rollout steps for one city
 

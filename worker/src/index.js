@@ -1689,7 +1689,8 @@ __name(healerFor, "healerFor");
 /* ---- Nov 29 2026: events with more than one date. Each card gets every date in its own section (date stubs plus
    a fold-out list with times, or a season bar for a long run), and a live signal worked out in the visitor's own
    time ("Happening now", "Open now", "Next: Tue, Dec 1 · in 2 days", "Last day today"). Trial on MD_PAGES first. ---- */
-var MD_PAGES = new Set(["/christmas-events/new-york-ny"]);
+/* city pages with the full New York format (docs/city-pages.md). Wave 1 (Nov 30 2026): the 20 largest US cities. */
+var MD_PAGES = new Set(["/christmas-events/new-york-ny","/christmas-events/los-angeles-ca","/christmas-events/chicago-il","/christmas-events/houston-tx","/christmas-events/phoenix-az","/christmas-events/philadelphia-pa","/christmas-events/san-antonio-tx","/christmas-events/san-diego-ca","/christmas-events/dallas-tx","/christmas-events/fort-worth-tx","/christmas-events/jacksonville-fl","/christmas-events/austin-tx","/christmas-events/san-jose-ca","/christmas-events/charlotte-nc","/christmas-events/columbus-oh","/christmas-events/indianapolis-in","/christmas-events/san-francisco-ca","/christmas-events/seattle-wa","/christmas-events/denver-co","/christmas-events/nashville-tn","/christmas-events/oklahoma-city-ok"]);
 var MD_MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var MD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var MD_WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2139,7 +2140,7 @@ function mdSumText(o) {   // written the way a friend would tell you, not a data
 }
 function mdText(s) { return String(s).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&"); }
 function mdClock(nm) { const h = Math.floor(nm / 60), m = nm % 60; return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "am" : "pm"}`; }
-function mdCity(html) { const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
+function mdCity(html) { const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
 function mdCanon(html) { return (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || ""; }
 /* everything the section, the sentence, the structured data and the text copy are drawn from */
 function mdAgendaData(html, today, nm) {
@@ -2435,7 +2436,7 @@ var MD_WK_LAUNCH = "2026-11-30";
    template by images-worker/pipeline/render.py and stored in R2 (bucket rally-event-images, events/) beside the
    event images, so rtt-images serves it at /img/events/<city-slug>-this-weekend-16x9.jpg (1200x675) and
    /img/events/<city-slug>-this-weekend.jpg (1200x800). */
-var MD_WK_IMG = new Set(["/christmas-events/new-york-ny"]);
+var MD_WK_IMG = new Set(MD_PAGES);   // every switched-on city has its today-page image set (Nov 30 2026: NYC + wave 1)
 function mdWkImg(base) {
   if (!MD_WK_IMG.has(base)) return null;
   // same files and D1 record (rtt_event_images, slug "<city>/this-weekend") as the event images, so the page is
@@ -2543,7 +2544,7 @@ function mdWeekendPage(html, base, sv, wx) {
     `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}. Times, prices and weather for kids, families and couples.`,
     `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}, with times, prices and weather.`];
   const desc = descs.find((x) => x.length <= 160) || mdClip(descs[2], 158);
-  return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld, img: wkImg });
+  return mdShell(html, { title, desc, url, md: base + ".md", body: main.replace(/href="#(ev-[a-z0-9-]+)"/g, (mm, id) => `href="${base}#${id}"`), ld, img: wkImg });
 }
 /* the site's own page around new content: same header, menu and footer; this page's title, description,
    canonical and sharing tags; none of the city page's structured data or scripts that only make sense there */
@@ -2770,7 +2771,7 @@ function mdEmailButtons(html, city) {
   re.lastIndex = 0;
   const c = mdEsc(city || "your city");
   const end = `<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>${MD_BELL}<span>${MD_EMAIL_T}</span></h4><p>Rally researches ${c} Christmas events every day. Get one email a week with the best new ones we find, from now until Christmas.</p><p class="rtt-alc__on">You\u2019re on the list. Every week we\u2019ll send you the best new ${c} Christmas events we find, from now until Christmas.</p><form data-al novalidate><label class="sr" for="rtt-alc-end">Your email</label><input id="rtt-alc-end" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly emails</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></section>`
-    + `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.rtt-alc-go");if(!a)return;var i=document.getElementById("rtt-alc-end");if(!i)return;e.preventDefault();var s=document.getElementById("weekly-emails");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});setTimeout(function(){try{i.focus({preventScroll:true});}catch(x){}},450);try{if(typeof gtag==="function")gtag("event","christmas_alert_jump",{placement:"event_card",event_id:a.getAttribute("data-al-ev")||""});}catch(x){}});</script>`;
+    + `<script id="rtt-alc-js">document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.rtt-alc-go");if(!a)return;var i=document.getElementById("rtt-alc-end");if(!i)return;e.preventDefault();var s=document.getElementById("weekly-emails");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});setTimeout(function(){try{i.focus({preventScroll:true});}catch(x){}},450);try{if(typeof gtag==="function")gtag("event","christmas_alert_jump",{placement:"event_card",event_id:a.getAttribute("data-al-ev")||""});}catch(x){}});</script>`;
   const out = html.replace(re, (m) => { const ev = (/data-al-ev="([^"]*)"/.exec(m) || [])[1] || "";
     return `<a class="rtt-alc-go" href="#weekly-emails" data-al-ev="${ev}">${MD_BELL}<span>${MD_EMAIL_T}</span></a>`; });
   const at2 = out.indexOf('<h2 id="faq"');
@@ -2789,6 +2790,66 @@ function mdDropElement(html, openRe, tag) {
 var MD_INTRO = {
   "/christmas-events/new-york-ny": {
     hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block.',
+  },
+  "/christmas-events/los-angeles-ca": {
+    hook: "Christmas in Los Angeles trades real snow for sparkle, and then makes its own anyway. There’s {a:nightly-snowfall-at-the-grove-los-angeles-ca|snow falling every night at The Grove}, {a:l-a-zoo-lights-los-angeles-ca|L.A. Zoo Lights}, {a:pershing-square-holiday-ice-rink-los-angeles-ca|skating in Pershing Square} and {a:north-pole-railway-at-travel-town-los-angeles-ca|a North Pole train ride at Travel Town}.",
+  },
+  "/christmas-events/chicago-il": {
+    hook: "Chicago does Christmas big and bundled up. There’s {a:christkindlmarket-chicago-il|the Christkindlmarket in Daley Plaza}, {a:zoolights-presented-by-invesco-and-comed-chicago-il|ZooLights at Lincoln Park Zoo}, {a:mccormick-tribune-ice-rink-chicago-il|skating in Millennium Park} and {a:cta-holiday-train-and-holiday-bus-chicago-il|the CTA Holiday Train} rolling through the neighborhoods.",
+  },
+  "/christmas-events/houston-tx": {
+    hook: "Houston’s Christmas season runs warm and bright. There’s {a:galaxy-lights-at-space-center-houston-tx|Galaxy Lights at Space Center Houston}, {a:txu-energy-presents-zoo-lights-houston-tx|Zoo Lights}, {a:ice-rink-at-discovery-green-houston-tx|skating at Discovery Green} and {a:holiday-train-on-the-hermann-park-railroad-houston-tx|a holiday train circling Hermann Park}.",
+  },
+  "/christmas-events/phoenix-az": {
+    hook: "Phoenix swaps snow for luminarias, and it works beautifully. There’s {a:las-noches-de-las-luminarias-phoenix-az|Las Noches de las Luminarias}, {a:zoolights-phoenix-az|ZooLights}, {a:jingle-at-jw-marriott-phoenix-desert-ridge-az|Jingle at Desert Ridge} and {a:aps-electric-light-parade-phoenix-az|the APS Electric Light Parade} lighting up the streets.",
+  },
+  "/christmas-events/philadelphia-pa": {
+    hook: "Philadelphia wraps its history in lights every December. There’s {a:christmas-village-in-philadelphia-pa|Christmas Village by City Hall}, {a:holidays-in-franklin-square-electrical-spectacle-light-show-philadelphia-pa|the light show in Franklin Square}, {a:rothman-orthopaedics-ice-rink-and-wintergarden-at-dilworth-park-philadelphia-pa|skating at Dilworth Park} and {a:holiday-garden-railway-at-morris-arboretum-philadelphia-pa|the holiday railway at Morris Arboretum}.",
+  },
+  "/christmas-events/san-antonio-tx": {
+    hook: "San Antonio may be the most magical place in Texas at Christmas. There’s {a:holiday-lights-on-the-river-walk-san-antonio-tx|the River Walk lit end to end}, {a:ford-holiday-boat-caroling-on-the-san-antonio-river-walk-tx|carols on a river boat}, {a:zoo-lights-powered-by-cps-energy-san-antonio-tx|Zoo Lights} and {a:la-gran-tamalada-at-historic-market-square-san-antonio-tx|tamales at Market Square}.",
+  },
+  "/christmas-events/san-diego-ca": {
+    hook: "San Diego celebrates Christmas by the water. There’s {a:san-diego-bay-parade-of-lights-ca|the Bay Parade of Lights}, {a:jungle-bells-at-the-san-diego-zoo-ca|Jungle Bells at the San Diego Zoo}, {a:christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca|Christmas in Old Town} and {a:swiss-winter-village-at-liberty-station-san-diego-ca|a Swiss winter village at Liberty Station}.",
+  },
+  "/christmas-events/dallas-tx": {
+    hook: "Dallas goes all in on Christmas. There’s {a:holiday-at-the-arboretum-the-12-days-of-christmas-one-final-chorus-dallas-tx|the 12 Days of Christmas at the Dallas Arboretum}, {a:dallas-zoo-lights-tx|Dallas Zoo Lights}, {a:trains-at-northpark-dallas-tx|the model trains at NorthPark} and {a:santaland-at-galleria-dallas-tx|Santaland at the Galleria}.",
+  },
+  "/christmas-events/fort-worth-tx": {
+    hook: "Fort Worth does Christmas with a little cowboy in it. There’s {a:stockyards-rodeo-rink-fort-worth-tx|skating at the Stockyards Rodeo Rink}, {a:christmas-in-the-garden-fort-worth-tx|Christmas in the Garden}, {a:ice-featuring-harry-potter-and-lone-star-christmas-at-gaylord-texan-grapevine-tx|ICE! at the Gaylord Texan} and {a:santas-north-pole-express-grapevine-tx|the North Pole Express in Grapevine}.",
+  },
+  "/christmas-events/jacksonville-fl": {
+    hook: "Jacksonville’s Christmas is a coastal one. There’s {a:zoolights-jacksonville-fl|ZOOLights}, {a:jax-artist-walk-on-ice-jacksonville-fl|skating at Artist Walk on Ice}, {a:24th-annual-gingerbread-extravaganza-jacksonville-fl|the Gingerbread Extravaganza} and {a:springfield-holiday-tree-lighting-and-lantern-parade-jacksonville-fl|a lantern parade in Springfield}.",
+  },
+  "/christmas-events/austin-tx": {
+    hook: "Christmas in Austin is a little quirky and full of lights. There’s {a:austin-trail-of-lights-tx|the Trail of Lights}, {a:zilker-holiday-tree-lighting-austin-tx|the Zilker Holiday Tree}, {a:armadillo-christmas-bazaar-austin-tx|the Armadillo Christmas Bazaar} and {a:peppermint-in-the-park-at-cotaland-austin-tx|Peppermint in the Park at COTA}.",
+  },
+  "/christmas-events/san-jose-ca": {
+    hook: "San Jose has done Christmas in the Park for decades, and it still steals the show. There’s {a:christmas-in-the-park-downtown-park-experience-san-jose-ca|Christmas in the Park downtown}, {a:snow-showers-at-santana-row-san-jose-ca|snow showers at Santana Row}, {a:the-original-san-jose-nutcracker-ca|the Original San Jose Nutcracker} and {a:willow-glen-christmas-lights-pedicab-tours-san-jose-ca|pedicab light tours in Willow Glen}.",
+  },
+  "/christmas-events/charlotte-nc": {
+    hook: "Charlotte’s holiday season fills every weekend. There’s {a:winterfest-charlotte-nc|WinterFest}, {a:carolina-holiday-light-spectacular-charlotte-nc|the Carolina Holiday Light Spectacular}, {a:light-the-knights-festival-charlotte-nc|Light the Knights} and {a:uptown-holiday-market-charlotte-nc|the Uptown Holiday Market}.",
+  },
+  "/christmas-events/columbus-oh": {
+    hook: "Columbus lights up from downtown to Dublin. There’s {a:wanderlights-in-downtown-columbus-oh|Wanderlights}, {a:wildlights-powell-oh|Wildlights at the Columbus Zoo}, {a:conservatory-aglow-columbus-oh|Conservatory Aglow at Franklin Park} and {a:christkindlmarkt-dublin-oh|the Christkindlmarkt in Dublin}.",
+  },
+  "/christmas-events/indianapolis-in": {
+    hook: "Indianapolis puts on one of the Midwest’s best Christmas seasons. There’s {a:christmas-at-the-zoo-indianapolis-in|Christmas at the Zoo}, {a:jingle-rails-the-great-western-adventure-indianapolis-in|Jingle Rails at the Eiteljorg}, {a:winterfaire-at-the-childrens-museum-indianapolis-in|WinterFaire at The Children’s Museum} and {a:christmas-nights-of-lights-at-the-indiana-state-fairgrounds-indianapolis-in|Christmas Nights of Lights at the fairgrounds}.",
+  },
+  "/christmas-events/san-francisco-ca": {
+    hook: "San Francisco does Christmas with a view. There’s {a:the-safeway-holiday-ice-rink-in-union-square-san-francisco-ca|skating in Union Square}, {a:lightscape-at-san-francisco-botanical-garden-ca|Lightscape at the Botanical Garden}, {a:gingerbread-house-lighting-ceremony-san-francisco-ca|a life-size gingerbread house} and {a:zoolights-san-francisco-ca|ZooLights by the ocean}.",
+  },
+  "/christmas-events/seattle-wa": {
+    hook: "Seattle’s Christmas is cozy, rain or shine. There’s {a:seattle-center-winterfest-wa|Winterfest at Seattle Center}, {a:westlake-park-holiday-carousel-seattle-wa|the carousel in Westlake Park}, {a:gingerbread-village-at-sheraton-grand-seattle-wa|the Gingerbread Village} and {a:seattle-christmas-market-wa|the Seattle Christmas Market}.",
+  },
+  "/christmas-events/denver-co": {
+    hook: "Denver brings the snow and the lights. There’s {a:denver-christkindlmarket-co|the Christkindlmarket downtown}, {a:blossoms-of-light-denver-co|Blossoms of Light at the Botanic Gardens}, {a:zoo-lights-denver-co|Zoo Lights} and {a:9news-parade-of-lights-denver-co|the 9NEWS Parade of Lights}.",
+  },
+  "/christmas-events/nashville-tn": {
+    hook: "Nashville goes big at Christmas. There’s {a:ice-featuring-home-alone-nashville-tn|ICE! featuring Home Alone at Opryland}, {a:glow-wild-at-nashville-zoo-tn|Glow Wild at the Nashville Zoo}, {a:holiday-lights-nashville-tn|Holiday LIGHTS at Cheekwood} and {a:holiday-central-at-nashville-yards-tn|Holiday Central at Nashville Yards}.",
+  },
+  "/christmas-events/oklahoma-city-ok": {
+    hook: "Oklahoma City sparkles at Christmas, from Scissortail Park to the Myriad Gardens. There’s {a:sparkle-holiday-walk-at-scissortail-park-oklahoma-city-ok|the SPARKLE holiday walk}, {a:devon-ice-rink-oklahoma-city-ok|skating at the Devon Ice Rink}, {a:safari-lights-oklahoma-city-ok|Safari Lights at the zoo} and {a:the-polar-express-train-ride-oklahoma-city-ok|THE POLAR EXPRESS train ride}.",
   },
 };
 function mdIntro(html, path) {
@@ -2846,9 +2907,13 @@ function mdAudience(html) {
   const city = mdCity(html); if (city === "this city") return html;
   const [n, f] = pageCountsOf(html); if (!n) return html;
   const oldT = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "", yr = (oldT.match(/\b(20\d\d)\b/) || [])[1] || "";
-  const short = (oldT.match(/^(.+?) Christmas Events for Kids\b/) || [])[1] || mdText(city);
-  const H1 = /(<h1\b[^>]*>)((?:(?!<\/h1>)[\s\S])*?Christmas Events for Kids(?:(?!<\/h1>)[\s\S])*?)(<\/h1>)/, oldH = (html.match(H1) || [])[2] || "";
-  const T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  let short = (oldT.match(/^(.+?) Christmas Events for Kids\b/) || [])[1] || mdText(city);
+  if (!/[A-Za-z]/.test(short)) short = mdText(city);   // "42 Christmas Events for Kids in Charlotte": the number is not a name
+  const H1 = /(<h1\b[^>]*>)((?:(?!<\/h1>)[\s\S])*?Christmas Events (?:for Kids|in [^<]{2,40}? for Kids)(?:(?!<\/h1>)[\s\S])*?)(<\/h1>)/, oldH = (html.match(H1) || [])[2] || "";
+  // titles stay 65 characters or fewer: drop the count, then "Families", before a long city name is cut
+  let T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   const H = `Christmas Events in ${city} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
@@ -2884,6 +2949,136 @@ var MD_COUPLES = {
     ["george-balanchines-the-nutcracker-new-york-ny", "dress up for {a}", "George Balanchine’s The Nutcracker"],
     ["christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny", "catch the {a}", "Radio City Rockettes"],
   ],
+  "/christmas-events/los-angeles-ca": [
+    ["nightly-snowfall-at-the-grove-los-angeles-ca", "stroll under the nightly snowfall at {a}", "The Grove"],
+    ["pershing-square-holiday-ice-rink-los-angeles-ca", "skate downtown at {a}", "Pershing Square’s ice rink"],
+    ["nighttales-at-the-natural-history-museum-los-angeles-ca", "wander the lantern-lit gardens at {a}", "NightTales"],
+    ["enchanted-forest-of-light-la-canada-flintridge-ca", "walk the {a} at Descanso Gardens", "Enchanted Forest of Light"],
+    ["swiss-winter-village-at-santa-monica-pier-ca", "warm up with fondue at the {a}", "Swiss Winter Village on Santa Monica Pier"],
+  ],
+  "/christmas-events/chicago-il": [
+    ["christkindlmarket-chicago-il", "share mulled wine at the {a}", "Christkindlmarket"],
+    ["mccormick-tribune-ice-rink-chicago-il", "skate beside the Bean at the {a}", "McCormick Tribune Ice Rink"],
+    ["illumination-tree-lights-at-the-morton-arboretum-chicago-il", "walk {a}", "Illumination at The Morton Arboretum"],
+    ["holiday-afternoon-tea-with-santa-at-the-peninsula-chicago-il", "book {a}", "holiday afternoon tea at The Peninsula"],
+    ["a-christmas-carol-chicago-il", "see the Goodman’s {a}", "A Christmas Carol"],
+  ],
+  "/christmas-events/houston-tx": [
+    ["galaxy-lights-at-space-center-houston-tx", "walk the {a}", "Galaxy Lights at Space Center Houston"],
+    ["ice-rink-at-discovery-green-houston-tx", "skate under the skyline at {a}", "Discovery Green"],
+    ["uptown-houston-holiday-lights-on-post-oak-boulevard-tx", "drive or stroll the {a}", "holiday lights on Post Oak Boulevard"],
+    ["a-christmas-carol-at-alley-theatre-houston-tx", "see {a}", "A Christmas Carol at the Alley Theatre"],
+    ["winter-wonderlawn-at-post-houston-tx", "go to {a}", "Winter Wonderlawn at POST Houston"],
+  ],
+  "/christmas-events/phoenix-az": [
+    ["las-noches-de-las-luminarias-phoenix-az", "walk {a}", "Las Noches de las Luminarias"],
+    ["jingle-at-jw-marriott-phoenix-desert-ridge-az", "go to {a}", "Jingle at Desert Ridge"],
+    ["zoolights-phoenix-az", "stroll {a}", "ZooLights"],
+    ["phoenix-ballet-the-nutcracker-az", "dress up for {a}", "Phoenix Ballet’s The Nutcracker"],
+  ],
+  "/christmas-events/philadelphia-pa": [
+    ["christmas-village-in-philadelphia-pa", "sip glühwein at {a}", "Christmas Village"],
+    ["rothman-orthopaedics-ice-rink-and-wintergarden-at-dilworth-park-philadelphia-pa", "skate by City Hall at {a}", "Dilworth Park"],
+    ["independence-blue-cross-riverrink-winterfest-philadelphia-pa", "warm up by the fire pits at {a}", "RiverRink Winterfest"],
+    ["luminature-philadelphia-pa", "walk {a} at the Philadelphia Zoo", "LumiNature"],
+    ["cirque-du-soleil-twas-the-night-before-philadelphia-pa", "see {a}", "Cirque du Soleil’s ’Twas the Night Before"],
+  ],
+  "/christmas-events/san-antonio-tx": [
+    ["holiday-lights-on-the-river-walk-san-antonio-tx", "walk {a}", "the River Walk under the lights"],
+    ["ford-holiday-boat-caroling-on-the-san-antonio-river-walk-tx", "take a {a}", "caroling boat ride on the river"],
+    ["illuminate-presented-by-h-e-b-san-antonio-tx", "see {a}", "Illuminate at the Botanical Garden"],
+    ["ice-skating-at-holidays-at-the-rock-san-antonio-tx", "skate at {a}", "Holidays at The Rock"],
+    ["pearl-holiday-night-markets-san-antonio-tx", "shop the {a}", "Pearl Holiday Night Markets"],
+  ],
+  "/christmas-events/san-diego-ca": [
+    ["swiss-winter-village-at-liberty-station-san-diego-ca", "share fondue at the {a}", "Swiss Winter Village at Liberty Station"],
+    ["rady-childrens-ice-rink-at-liberty-station-san-diego-ca", "skate under the palms at {a}", "Liberty Station’s ice rink"],
+    ["san-diego-bay-parade-of-lights-ca", "watch the {a} from the waterfront", "Bay Parade of Lights"],
+    ["christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca", "stroll {a}", "Christmas in Old Town"],
+    ["jungle-bells-at-the-san-diego-zoo-ca", "see {a}", "Jungle Bells at the San Diego Zoo"],
+  ],
+  "/christmas-events/dallas-tx": [
+    ["holiday-at-the-arboretum-the-12-days-of-christmas-one-final-chorus-dallas-tx", "walk {a}", "the 12 Days of Christmas at the Arboretum"],
+    ["christmas-at-the-anatole-at-hilton-anatole-dallas-tx", "go to {a}", "Christmas at the Anatole"],
+    ["a-christmas-carol-at-the-wyly-theatre-dallas-tx", "see {a}", "A Christmas Carol at the Wyly"],
+    ["dallas-zoo-lights-tx", "stroll {a}", "Dallas Zoo Lights"],
+    ["cirque-musica-holiday-wonderland-at-the-winspear-opera-house-dallas-tx", "catch {a}", "Cirque Musica at the Winspear"],
+  ],
+  "/christmas-events/fort-worth-tx": [
+    ["stockyards-rodeo-rink-fort-worth-tx", "skate at the {a}", "Stockyards Rodeo Rink"],
+    ["christmas-in-the-garden-fort-worth-tx", "walk {a}", "Christmas in the Garden"],
+    ["ice-featuring-harry-potter-and-lone-star-christmas-at-gaylord-texan-grapevine-tx", "bundle up for {a}", "ICE! at the Gaylord Texan"],
+    ["holiday-in-the-park-at-six-flags-over-texas-fort-worth-tx", "ride the lights at {a}", "Holiday in the Park"],
+  ],
+  "/christmas-events/jacksonville-fl": [
+    ["jax-artist-walk-on-ice-jacksonville-fl", "skate at {a}", "Artist Walk on Ice"],
+    ["zoolights-jacksonville-fl", "stroll {a}", "ZOOLights"],
+    ["24th-annual-gingerbread-extravaganza-jacksonville-fl", "see the {a}", "Gingerbread Extravaganza"],
+    ["first-coast-nutcracker-jacksonville-fl", "dress up for {a}", "the First Coast Nutcracker"],
+  ],
+  "/christmas-events/austin-tx": [
+    ["austin-trail-of-lights-tx", "walk the {a}", "Trail of Lights"],
+    ["lake-austin-lights-holiday-boat-ride-at-hula-hut-tx", "take the {a}", "Lake Austin lights boat ride"],
+    ["ice-rink-at-the-long-center-austin-tx", "skate with a skyline view at the {a}", "Long Center’s ice rink"],
+    ["armadillo-christmas-bazaar-austin-tx", "shop live music and local art at the {a}", "Armadillo Christmas Bazaar"],
+    ["luminations-austin-tx", "see {a} at the Wildflower Center", "Luminations"],
+  ],
+  "/christmas-events/san-jose-ca": [
+    ["christmas-in-the-park-downtown-park-experience-san-jose-ca", "walk {a}", "Christmas in the Park"],
+    ["snow-showers-at-santana-row-san-jose-ca", "catch the {a}", "snow showers at Santana Row"],
+    ["willow-glen-christmas-lights-pedicab-tours-san-jose-ca", "take a {a}", "pedicab lights tour in Willow Glen"],
+    ["the-original-san-jose-nutcracker-ca", "see {a}", "the Original San Jose Nutcracker"],
+  ],
+  "/christmas-events/charlotte-nc": [
+    ["carolina-holiday-light-spectacular-charlotte-nc", "drive through the {a}", "Carolina Holiday Light Spectacular"],
+    ["light-the-knights-festival-charlotte-nc", "go to the {a}", "Light the Knights Festival"],
+    ["winterfest-charlotte-nc", "skate at {a}", "WinterFest"],
+    ["uptown-holiday-market-charlotte-nc", "shop the {a}", "Uptown Holiday Market"],
+  ],
+  "/christmas-events/columbus-oh": [
+    ["wanderlights-in-downtown-columbus-oh", "walk {a}", "Wanderlights downtown"],
+    ["conservatory-aglow-columbus-oh", "see {a}", "Conservatory Aglow at Franklin Park"],
+    ["christkindlmarkt-dublin-oh", "browse the {a}", "Christkindlmarkt in Dublin"],
+    ["balletmets-the-nutcracker-columbus-oh", "dress up for {a}", "BalletMet’s The Nutcracker"],
+  ],
+  "/christmas-events/indianapolis-in": [
+    ["winterlights-indianapolis-in", "walk {a} at Newfields", "Winterlights"],
+    ["jingle-rails-the-great-western-adventure-indianapolis-in", "see {a}", "Jingle Rails at the Eiteljorg"],
+    ["festival-of-trees-at-the-indiana-history-center-indianapolis-in", "browse the {a}", "Festival of Trees"],
+    ["a-christmas-carol-at-beef-and-boards-dinner-theatre-indianapolis-in", "make it dinner and a show with {a}", "A Christmas Carol at Beef & Boards"],
+  ],
+  "/christmas-events/san-francisco-ca": [
+    ["the-safeway-holiday-ice-rink-in-union-square-san-francisco-ca", "skate in {a}", "Union Square"],
+    ["lightscape-at-san-francisco-botanical-garden-ca", "walk {a}", "Lightscape at the Botanical Garden"],
+    ["glow-at-the-exploratorium-san-francisco-ca", "go to {a}", "Glow at the Exploratorium"],
+    ["holidays-at-filoli-woodside-ca", "tour the decorated house at {a}", "Holidays at Filoli"],
+  ],
+  "/christmas-events/seattle-wa": [
+    ["seattle-christmas-market-wa", "share glühwein at the {a}", "Seattle Christmas Market"],
+    ["wildlanterns-seattle-wa", "walk {a} at Woodland Park Zoo", "WildLanterns"],
+    ["pacific-northwest-ballets-the-nutcracker-seattle-wa", "dress up for {a}", "Pacific Northwest Ballet’s The Nutcracker"],
+    ["holiday-teas-and-teddy-bear-suite-at-fairmont-olympic-seattle-wa", "book a {a}", "holiday tea at the Fairmont Olympic"],
+    ["the-great-figgy-pudding-caroling-competition-at-pike-place-market-seattle-wa", "cheer on the {a}", "Figgy Pudding caroling contest"],
+  ],
+  "/christmas-events/denver-co": [
+    ["denver-christkindlmarket-co", "sip glühwein at the {a}", "Denver Christkindlmarket"],
+    ["blossoms-of-light-denver-co", "walk {a}", "Blossoms of Light"],
+    ["elitch-holidays-denver-co", "go to {a}", "Elitch Holidays"],
+    ["magical-winter-nights-at-the-denver-museum-of-nature-and-science-co", "see {a}", "Magical Winter Nights at the museum"],
+    ["a-christmas-carol-denver-co", "see {a}", "A Christmas Carol"],
+  ],
+  "/christmas-events/nashville-tn": [
+    ["holiday-lights-nashville-tn", "walk {a}", "Holiday LIGHTS at Cheekwood"],
+    ["ice-featuring-home-alone-nashville-tn", "bundle up for {a}", "ICE! at Gaylord Opryland"],
+    ["glow-wild-at-nashville-zoo-tn", "stroll {a}", "Glow Wild"],
+    ["ken-ludwigs-twas-the-night-before-christmas-nashville-tn", "see {a}", "’Twas the Night Before Christmas"],
+  ],
+  "/christmas-events/oklahoma-city-ok": [
+    ["devon-ice-rink-oklahoma-city-ok", "skate in the Myriad Gardens at the {a}", "Devon Ice Rink"],
+    ["sparkle-holiday-walk-at-scissortail-park-oklahoma-city-ok", "walk the {a}", "SPARKLE holiday walk"],
+    ["edmond-electrics-luminance-an-enchanted-stroll-ok", "take {a}", "Luminance, an enchanted stroll in Edmond"],
+    ["lyrics-a-christmas-carol-oklahoma-city-ok", "see {a}", "Lyric’s A Christmas Carol"],
+  ],
 };
 var MD_KIDDY = /\b(?:kids?|children'?s?|family|families|young people|toddlers?|baby|story ?time|santa|cuentos|american girl|my first)\b/i;
 function mdCardList(html) {
@@ -2894,33 +3089,37 @@ function mdCardList(html) {
     const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 30000);
     const slug = (/data-rtt-evp="([^"]+)"/.exec(body) || /href="\/christmas-events\/([a-z0-9-]+-[a-z]{2})"/.exec(body) || [])[1] || "";
     const ds = (c.d || []).map((x) => [x[0], x[3] || x[0]]), last = ds.reduce((z, x) => (x[1] > z ? x[1] : z), ""), first = ds.reduce((z, x) => (!z || x[0] < z ? x[0] : z), "");
-    out.push({ name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]) });
+    out.push({ dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]) });
   }
   return out;
 }
 function mdWhen(c, today) {
   const md = (d) => MD_MOL[mdDate(d).getUTCMonth()] + " " + mdDate(d).getUTCDate();
-  return c.run ? (c.first > today ? `${md(c.first)} to ${md(c.last)}` : `through ${md(c.last)}`) : md(c.first);
+  if (c.run) return c.first > today ? `${md(c.first)} to ${md(c.last)}` : `through ${md(c.last)}`;
+  // a series of single dates: the next one still to come, never a date that has passed
+  const up = (c.dates || []).filter((d) => d >= today), nx = up[0] || c.first;
+  return md(nx) + (up.length > 1 ? " and later dates" : "");
 }
 function mdCouplesFaq(html, path, today) {
   const city = mdCity(html); if (city === "this city") return null;
   const cs = mdCardList(html).filter((c) => c.slug && c.last >= today), by = new Map(cs.map((c) => [c.slug, c]));
   const link = (c, t) => [`<a href="/christmas-events/${c.slug}">${mdEsc(t || c.name)}</a>`, t || c.name];
   const phrase = (c, say, lab) => { const [h, t] = link(c, lab); return [say.replace("{a}", h) + ` (${mdWhen(c, today)})`, say.replace("{a}", t) + ` (${mdWhen(c, today)})`]; };
-  const adultOk = (c) => !c.fl.includes("little") && !MD_KIDDY.test(c.name) && c.ty.some((t) => ["lights", "market", "show", "outing", "food"].includes(t));
+  const adultOk = (c) => !c.fl.includes("little") && !MD_KIDDY.test(c.name) && !/\b(?:church|chapel|parish|ministr(?:y|ies)|reindeer)\b/i.test(c.name) && c.ty.some((t) => ["lights", "market", "show", "outing", "food"].includes(t));
   let picks = (MD_COUPLES[path] || []).map(([slug, say, lab]) => by.get(slug) && phrase(by.get(slug), say, lab)).filter(Boolean).slice(0, 5);
   if (picks.length < 3) picks = cs.filter(adultOk).sort((a, b) => (b.run - a.run) || (a.first < b.first ? -1 : 1)).slice(0, 4).map((c) => phrase(c, c.ty.includes("show") ? "see {a}" : c.ty.includes("market") ? "browse {a}" : "visit {a}"));
   const free = cs.filter((c) => c.fl.includes("free") && adultOk(c) && c.ty.some((t) => ["lights", "market", "outing"].includes(t)));
   const freeRun = free.filter((c) => c.run), freeDay = free.filter((c) => !c.run && c.first >= today).sort((a, b) => (a.first < b.first ? -1 : 1));
-  const fp = [...freeRun.slice(0, 2), ...freeDay.slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
+  const seenN = new Set(), uniq = (c) => { const k = c.name.toLowerCase(); if (seenN.has(k)) return false; seenN.add(k); return true; };
+  const fp = [...freeRun.filter(uniq).slice(0, 2), ...freeDay.filter(uniq).slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
   const C = mdText(city), qa = [];
   const list = (xs, k) => mdAnd(xs.map((x) => x[k]));
   if (picks.length) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
     `For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. Every date is checked on the organizer’s website, and each name links to the details.`,
     `For a Christmas date in ${C}, ${list(picks, 1)}. Every date is checked on the organizer's website.`]);
   if (fp.length >= 2) qa.push([`What are some free Christmas date ideas in ${C}?`,
-    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are all free, and most look their best after dark. <a href="#free-events">See every free event</a>.`,
-    `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are all free, and most look their best after dark.`]);
+    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark. <a href="#free-events">See every free event</a>.`,
+    `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
   return qa.length ? qa : null;
 }
 function mdAddCouplesFaq(html, path, today) {
