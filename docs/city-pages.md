@@ -14,6 +14,11 @@ what every city already gets, and the steps to roll it out to one more city. The
 | Large previews for Discover | `mdRobots` (every HTML page the Worker serves) | `max-image-preview:large, max-snippet:-1, max-video-preview:-1`, merged into any robots tag; `twitter:card` becomes `summary_large_image`. |
 | Each listed event shows its own image | rtt-images `patchLd` (listing pages) | On a page with more than one Event, the page image stays on the page (og:image, Article, WebPage) and each Event gets its own 16:9, 4:3 and 1:1 crops as URLs. Header `x-rtt-img: on-list`. |
 | Planner sheet name | rail script | Names the Create Your Christmas sheet "Your Christmas plan" for screen readers until it builds its own heading. |
+| Event links open event pages | `mdCardLinks` (city healer) | Every `#ev-…` link (Top picks, Santa and free lists, FAQ answers) goes to the event's own page when its card has one (`data-rtt-evp`); a link to a card not on the page loses its dead link and keeps its words. |
+| Confirmed marks | `mdConfirmedMarks` (city healer), agenda rows | Every event is confirmed: season-calendar rows say "✓ Confirmed", link-list counts say "all confirmed" with a ✓ on each name, and every "Coming up" / today-page row has a green ✓ CONFIRMED chip. |
+| Filters button on the rail | `MD_RAIL` | A "Filters" pill on the bar jumps to `#find` (pulses the filters, focuses the first chip); the stop is named "Filters". |
+| Back to the city from event pages | `MD_EV_BACK` (discover, every event page) | "← Back to <City> Christmas events" / "← Back to what's on in <City>" / "See all events in <City> →"; it docks at the bottom of the screen (above the plan bar) once you scroll past it, on phones and computers. Clicks are captured on city and today pages by `mdEvFromJs` (`rtt-ev-from`). |
+| Back to the city from the live page | `MD_LIVE_BACK` (discover, `/christmas-live-around-the-world`) | Same pill and dock for readers who opened the live globe from a city or today page. |
 
 ## What a city gets when it is switched on (`MD_PAGES`)
 
@@ -47,6 +52,15 @@ Add the city page path to `MD_PAGES` in `worker/src/index.js`. That one line tur
    Dates come from the cards; past events drop out.
 9. **Link repairs** (`mdFixUrls`): outside addresses that moved (`MD_URL_FIX`), and links to event cards that are not
    on the page (`MD_ANCHOR_FIX` sends them to the event's own page; otherwise the words stay and the dead link goes).
+10. **"Use the filters" first** in How to use this guide (highlighted step linking `#find`).
+11. **Confirmed wording**: the intro and description say "<N> confirmed Christmas events", "last checked <date>",
+    "<n> confirmed chances to meet Santa".
+12. **Personal event buttons** (`mdCardCta`): each card's event-page button gets a headline for its kind of event
+    (`MD_CTA_HEAD`, then `MD_CTA_TAG`), a line with the event's short name, why now (on today, tomorrow, this
+    weekend, ends soon, next date) and Free, a badge, a shimmer, an arrow nudge and a pop on view. Clicks:
+    `city_event_cta_click`.
+13. **Dates link to the event page** (`mdDateLinks`): date stubs, the dates in "Special dates" / "See all dates",
+    and the date tile at the top of the card.
 
 ## Hand-written pieces for each city
 
