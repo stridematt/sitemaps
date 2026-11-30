@@ -134,7 +134,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"'));
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"'));
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {

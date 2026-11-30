@@ -2518,13 +2518,13 @@ function mdWeekendPage(html, base, sv, wx) {
     ev0: evFor([...P.D0.timed, ...P.D0.runs], fl), evW: W.map((w) => evFor([...w.timed, ...w.runs], MD_WDL[mdDate(w.d).getUTCDay()])) });
   const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_WDL[mdDate(w.d).getUTCDay()]]) : [[`#weekend`, P.label]]), ...(A.both.length ? [["#open", W.length > 1 ? "Open all weekend" : "Also open"]] : [])];
   const tz = L ? L.tz : -300, h1 = `Christmas Events in ${A.city} Today and This Weekend`;
-  const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
+  const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
     + `<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/christmas-events-for-kids">Christmas events</a><span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>Today and this weekend</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.</time> ${A.sum}</p>`
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="On this page">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">Free only</button></nav>`
-    + body + `</div></div><script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + MD_WK_JS;
+    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + MD_WK_JS;
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: `Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})` }, { "@id": url }] } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
@@ -2560,7 +2560,7 @@ function mdShell(html, o) {
     .replace(/(<meta property="og:image:height" content=")\d+/, (m, k) => (o.img ? k + o.img.wide.h : m))
     .replace(/<link rel="alternate" type="text\/markdown"[^>]*>/, `<link rel="alternate" type="text/markdown" href="${o.md}" title="Today and this weekend as plain text">`)
     .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd);
-  const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "").replace(/<style id="rtt-rail-css">[\s\S]*?<\/script>/, "");
+  const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "").replace(/<style id="rtt-rail-css">[\s\S]*?<\/script>/, "").replace(/<script id="rtt-ev-from">[\s\S]*?<\/script>/, "");
   if (o.img) { const w = o.img.wide, add = [["og:image", `<meta property="og:image" content="${w.url}"/>`], ["og:image:width", `<meta property="og:image:width" content="${w.w}"/>`], ["og:image:height", `<meta property="og:image:height" content="${w.h}"/>`], ["twitter:image", `<meta name="twitter:image" content="${w.url}"/>`]]
     .filter(([k]) => !new RegExp(`<meta (?:property|name)="${k}"`).test(head)).map((x) => x[1]).join(""); if (add) head = head.replace("</head>", add + "</head>"); }
   return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
@@ -3155,11 +3155,37 @@ async function serveAdFree(request) {
   const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
   return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
 }
+/* owner request (Nov 30 2026): an event page opened from a city page or its today page gets a "Back to <city>" /
+   "Back to what's on in <city>" button. The city and today pages note where the reader was when they tap an event
+   (the card they tapped, so the way back lands on it); the event page reads that, or the referrer. */
+function mdEvFromJs(kind, name) {
+  return `<script id="rtt-ev-from">(function(){var K=${JSON.stringify(kind)},N=${JSON.stringify(name).replace(/</g, "\\u003c")};document.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+if(u.origin!==location.origin||!/^\\/christmas-events\\/[a-z0-9-]+\\/?$/.test(u.pathname)||u.pathname.replace(/\\/$/,'')===location.pathname.replace(/\\/$/,''))return;
+var c=a.closest('section[id^="ev-"],li[id],article[id]'),from=location.pathname+(c&&c.id?'#'+c.id:'');try{sessionStorage.setItem('rtt-ev-from',JSON.stringify({to:u.pathname.replace(/\\/$/,''),from:from,kind:K,name:N,t:Date.now()}))}catch(x){}},true)})();</script>`;
+}
+function mdEvBackJs() { return MD_EV_BACK; }
+var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
+ var art=d.getElementById('rvx');if(!art)return;
+ var me=location.pathname.replace(/\/$/,''),info=null;try{info=JSON.parse(sessionStorage.getItem('rtt-ev-from')||'null')}catch(e){}
+ if(info&&(info.to!==me||Date.now()-info.t>6*3600e3))info=null;
+ var ref='';try{var r=new URL(d.referrer);if(r.origin===location.origin)ref=r.pathname.replace(/\/$/,'')}catch(e){}
+ if(!info&&/^\/christmas-events\/[a-z0-9-]+(\/this-weekend)?$/.test(ref)&&ref!==me){info={from:ref,kind:/\/this-weekend$/.test(ref)?'today':'city',name:art.getAttribute('data-city')||''}}
+ if(!info||!/^\/christmas-events\//.test(info.from))return;
+ var name=String(info.name||art.getAttribute('data-city')||'the guide').replace(/[<>&"]/g,''),today=info.kind==='today';
+ var st=d.createElement('style');st.textContent='.rtt-evback{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:9px 16px 9px 12px;border-radius:999px;background:#fffdf8;color:#2b2622!important;font:800 14.5px/1.2 Nunito,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 8px 20px -12px rgba(0,0,0,.55);position:relative;z-index:2;transition:transform .2s,background .2s}.rtt-evback:hover{transform:translateX(-2px);background:#fff}.rtt-evback:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-evback b{color:#b8443a;font-size:17px;line-height:1}';d.head.appendChild(st);
+ var a=d.createElement('a');a.className='rtt-evback';a.href=info.from;a.innerHTML='<b aria-hidden="true">←</b><span></span>';
+ a.querySelector('span').textContent=today?'Back to what’s on in '+name:'Back to '+name+' Christmas events';
+ /* straight back when the reader came from that page: the browser puts them right where they were */
+ a.addEventListener('click',function(e){try{if(typeof gtag==='function')gtag('event','event_back_click',{back_to:info.from,kind:info.kind,transport_type:'beacon'})}catch(x){}
+  if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
+ var hero=art.querySelector('.rvx-hero')||art;hero.insertBefore(a,hero.firstChild&&hero.querySelector('nav')?hero.querySelector('nav'):hero.firstChild);
+}catch(e){}})(document);</script>`;
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('class="rtt-pe-ride')) return html;
+  const nm = mdText(mdCity(html)), add = MD_RAIL + (nm && nm !== "this city" ? mdEvFromJs("city", nm) : "");
   const e = html.lastIndexOf("</body>");
-  return e > 0 ? html.slice(0, e) + MD_RAIL + html.slice(e) : html + MD_RAIL;
+  return e > 0 ? html.slice(0, e) + add + html.slice(e) : html + add;
 }
 /* QA (Nov 30 2026): outside links that moved. Each wrong address is swapped for the page that works, everywhere on
    the page (the source list and the structured data alike). */
@@ -3699,7 +3725,10 @@ return await discover(request, await goLive(request, await slimLive(request, awa
       async function discover(req, res) {
         try {
           if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
-          const html = await res.text(), out = mdRobots(html);
+          const html = await res.text();
+          let out = mdRobots(html);
+          // event pages (article#rvx): a way back to the city or today page the reader came from
+          if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           const r = new Response(out, res);
           r.headers.delete("content-length");
           return r;
@@ -3761,4 +3790,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdEvFromJs, mdEvBackJs, mdGeoHead };

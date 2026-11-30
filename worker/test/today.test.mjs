@@ -347,6 +347,17 @@ test("sign-up wording and the Ad-Free back button", () => {
   new Function(af.match(/<script id="rtt-af-backbtn">([\s\S]*?)<\/script>/)[1]);
 });
 
+// A way back from an event page to the city page or today page it was opened from
+test("event pages: back to the city or to what's on today", () => {
+  const page = M.mdAddRail(city), wkp = M.mdWeekendPage(page, BASE, SV);
+  assert.ok(page.includes('<script id="rtt-ev-from">') && page.includes('var K="city",N="Testville"'));
+  assert.equal((wkp.match(/<script id="rtt-ev-from">/g) || []).length, 1, "the today page notes its own clicks only");
+  assert.ok(wkp.includes('var K="today",N="Testville"'));
+  const EB = M.mdEvBackJs();
+  new Function(EB.match(/<script id="rtt-ev-back">([\s\S]*?)<\/script>/)[1]);
+  assert.ok(/Back to what(?:\u2019|\\u2019)s on in /.test(EB) && EB.includes(" Christmas events"));
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
