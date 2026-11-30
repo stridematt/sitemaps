@@ -132,6 +132,21 @@ plays on that page, and the Watch live buttons link to another page. The place f
 plus `BroadcastEvent` with `isLiveBroadcast` for real live streams), the live page can show a LIVE badge in search.
 If a today page ever embeds a stream, mark up that stream on that page.
 
+## Google Discover image (one more line per city)
+
+Discover shows a page with a large image only when the page allows it and has an image at least 1200 px wide.
+Every page the Worker serves now carries `max-image-preview:large` (`mdRobots`), and its sharing card is the large one.
+
+Each today page also gets its own lead image, so it doesn't share the city page's image:
+
+1. Render it from the Canva event-card template:
+   `cd images-worker/pipeline && python3 -c "import render; [render.render(k,'Christmas Events for Kids This Weekend','<City>','UPDATED EVERY DAY').convert('RGB').save(f'/tmp/{k}.jpg',quality=88) for k in ('16x9','social')]"`
+2. Save the two files as `img/discover/<city-slug>-this-weekend-16x9.jpg` (1200x675) and `img/discover/<city-slug>-this-weekend.jpg` (1200x800).
+3. Add the city page path to `MD_WK_IMG` in `worker/src/index.js`.
+
+The Worker serves them at `<city page>/this-weekend-16x9.jpg` and `/this-weekend.jpg`, uses the wide one for
+`og:image`, `twitter:image` and the page's `primaryImageOfPage`, and lists both in the sitemap.
+
 ## Files
 
 - `worker/src/index.js`:

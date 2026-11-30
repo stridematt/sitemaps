@@ -2415,6 +2415,39 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 @media (max-width:820px){.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-wx__day--main{grid-column:1/-1}}
 @media (max-width:520px){.rtt-wx{padding:14px 12px}.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}`;
 var MD_WK_LAUNCH = "2026-11-30";
+/* Google Discover (Nov 30 2026): each today page gets its own large lead image (made from the Canva event-card
+   template by images-worker/pipeline/render.py), kept in this repo under img/discover/ (GitHub Pages) and served
+   from the page's own address: <city page>/this-weekend.jpg (1200x800) and /this-weekend-16x9.jpg (1200x675). */
+var MD_WK_IMG = new Set(["/christmas-events/new-york-ny"]);
+var MD_IMG_SRC = "https://sitemaps.rallytakesthetrain.com/img/discover/";
+function mdWkImg(base) {
+  if (!MD_WK_IMG.has(base)) return null;
+  const u = SITE_ORIGIN + base + MD_WK;
+  return { wide: { url: u + "-16x9.jpg", w: 1200, h: 675 }, social: { url: u + ".jpg", w: 1200, h: 800 } };
+}
+async function serveWkImg(base, wide, request, ctx) {
+  const key = `https://rtt-heal.internal${base}${MD_WK}${wide ? "-16x9" : ""}.jpg?b=${BUILD}`;
+  let hit = await caches.default.match(key);
+  if (!hit) {
+    const r = await fetch(MD_IMG_SRC + base.split("/").pop() + "-this-weekend" + (wide ? "-16x9" : "") + ".jpg", { cf: { cacheTtl: 86400 } });
+    if (r.status !== 200) return new Response("Not found", { status: 404 });
+    hit = new Response(await r.arrayBuffer(), { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400" } });
+    ctx.waitUntil(caches.default.put(key, hit.clone()).catch(() => { }));
+  }
+  return new Response(request.method === "HEAD" ? null : hit.body, { headers: { "content-type": "image/jpeg", "cache-control": "public, max-age=86400", "access-control-allow-origin": "*", "x-content-type-options": "nosniff" } });
+}
+/* every page this Worker serves allows large image and video previews (Google Discover and Search) */
+var MD_ROBOTS = "max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+function mdRobots(html) {
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  let head = html.slice(0, a), seen = false;
+  head = head.replace(/<meta name="robots" content="([^"]*)"\s*\/?>/gi, (m, c) => { seen = true;
+    const add = ["max-image-preview:large", "max-snippet:-1", "max-video-preview:-1"].filter((d) => !new RegExp(d.split(":")[0], "i").test(c));
+    return add.length ? `<meta name="robots" content="${c ? c + ", " : ""}${add.join(", ")}">` : m; });
+  if (!seen) head += `<meta name="robots" content="${MD_ROBOTS}">\n`;
+  head = head.replace(/<meta name="twitter:card" content="summary"\s*\/?>/, '<meta name="twitter:card" content="summary_large_image"/>');
+  return head + html.slice(a);
+}
 function mdWkSchema(o) {
   const { html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum } = o, more = (o.more || []).map((l) => SITE_ORIGIN + l.href);
   const meta = (p) => mdText((html.match(new RegExp(`<meta (?:property|name|itemprop)="${p}" content="([^"]*)"`)) || [])[1] || "");
@@ -2426,7 +2459,9 @@ function mdWkSchema(o) {
       datePublished: MD_WK_LAUNCH, dateModified: stamp, isPartOf: site("#website"), publisher: site("#org"), author: site("#kelsey"),
       about: { "@type": "Thing", name: `Christmas events for kids in ${cityT}` }, contentLocation: city, spatialCoverage: city,
       audience: { "@type": "PeopleAudience", audienceType: "Parents and families with young children" },
-      ...(img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
+      ...(o.img ? { primaryImageOfPage: { "@id": url + "#image" }, image: [o.img.wide, o.img.social].map((x, i) => ({ "@type": "ImageObject", ...(i ? {} : { "@id": url + "#image" }), url: x.url, contentUrl: x.url, width: x.w, height: x.h,
+          caption: `Christmas events for kids in ${cityT} this weekend`, creditText: "Rally Takes the Train", creator: site("#org"), copyrightNotice: `© ${yr} Rally Takes the Train` })), thumbnailUrl: o.img.wide.url }
+        : img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
       relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more, SITE_ORIGIN + MD_OUTFITS, ...Object.values(MD_SHOP).map((x) => SITE_ORIGIN + x.href)], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
       keywords: [`Christmas events ${cityT} today`, `things to do with kids in ${cityT} this weekend`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
@@ -2487,11 +2522,12 @@ function mdWeekendPage(html, base, sv, wx) {
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: `Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})` }, { "@id": url }] } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
-  const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more });
+  const wkImg = mdWkImg(base);
+  const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more, img: wkImg });
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
   const title = `${short} Christmas Events for Kids Today & This Weekend (${day.slice(0, 4)})`;
   const desc = mdClip(mdText(A.sum), 158);
-  return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld });
+  return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld, img: wkImg });
 }
 /* the site's own page around new content: same header, menu and footer; this page's title, description,
    canonical and sharing tags; none of the city page's structured data or scripts that only make sense there */
@@ -2503,9 +2539,15 @@ function mdShell(html, o) {
     .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${o.url}"/>`)
     .replace(/(<meta (?:name="description"|property="og:title"|name="twitter:title"|itemprop="name"|itemprop="headline"|property="og:description"|name="twitter:description"|itemprop="description"|property="og:url"|name="twitter:url"|itemprop="url") content=")[^"]*/g, (m, k) => k + (/title|name"|headline/.test(k) ? T : /url/.test(k) ? o.url : D))
     .replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/g, "")
+    .replace(/(<meta (?:property="og:image"|name="twitter:image"|itemprop="image"|itemprop="thumbnailUrl") content=")[^"]*/g, (m, k) => (o.img ? k + o.img.wide.url : m))
+    .replace(/(<link rel="image_src" href=")[^"]*/, (m, k) => (o.img ? k + o.img.wide.url : m))
+    .replace(/(<meta property="og:image:width" content=")\d+/, (m, k) => (o.img ? k + o.img.wide.w : m))
+    .replace(/(<meta property="og:image:height" content=")\d+/, (m, k) => (o.img ? k + o.img.wide.h : m))
     .replace(/<link rel="alternate" type="text\/markdown"[^>]*>/, `<link rel="alternate" type="text/markdown" href="${o.md}" title="Today and this weekend as plain text">`)
     .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd);
   const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "");
+  if (o.img) { const w = o.img.wide, add = [["og:image", `<meta property="og:image" content="${w.url}"/>`], ["og:image:width", `<meta property="og:image:width" content="${w.w}"/>`], ["og:image:height", `<meta property="og:image:height" content="${w.h}"/>`], ["twitter:image", `<meta name="twitter:image" content="${w.url}"/>`]]
+    .filter(([k]) => !new RegExp(`<meta (?:property|name)="${k}"`).test(head)).map((x) => x[1]).join(""); if (add) head = head.replace("</head>", add + "</head>"); }
   return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
 }
 var MD_PLUS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
@@ -2616,7 +2658,7 @@ async function serveMd(base, request, ctx, env) {
 /* the sitemap says these pages change every day (they do: today's list) */
 function mdSitemap(xml, day) {
   let out = xml;
-  for (const p of MD_PAGES) if (out.includes(`<loc>${SITE_ORIGIN}${p}</loc>`) && !out.includes(`<loc>${SITE_ORIGIN}${p}${MD_WK}</loc>`)) out = out.replace(new RegExp(`(<url>\\s*<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), (all) => `${all}\n  <url>\n    <loc>${SITE_ORIGIN}${p}${MD_WK}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n    <lastmod>${day}</lastmod>\n  </url>`);
+  for (const p of MD_PAGES) if (out.includes(`<loc>${SITE_ORIGIN}${p}</loc>`) && !out.includes(`<loc>${SITE_ORIGIN}${p}${MD_WK}</loc>`)) out = out.replace(new RegExp(`(<url>\\s*<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), (all) => `${all}\n  <url>\n    <loc>${SITE_ORIGIN}${p}${MD_WK}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n    <lastmod>${day}</lastmod>${mdWkImg(p) && /xmlns:image=/.test(out) ? [mdWkImg(p).wide, mdWkImg(p).social].map((x) => `\n    <image:image>\n      <image:loc>${x.url}</image:loc>\n    </image:image>`).join("") : ""}\n  </url>`);
   for (const p of MD_PAGES) out = out.replace(new RegExp(`(<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?)</url>`), (all, a) => a.replace(/<changefreq>[^<]*<\/changefreq>/, "<changefreq>daily</changefreq>").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) + "</url>");
   return out;
 }
@@ -3151,6 +3193,7 @@ async function handle(request, ctx, env) {
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
+  { const im = /^(.+)\/this-weekend(-16x9)?\.jpg$/.exec(path); if (im && MD_WK_IMG.has(im[1])) return serveWkImg(im[1], !!im[2], request, ctx); }
   if (path.endsWith(MD_WK) && MD_PAGES.has(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
   if (!index) return originFetch(request);
@@ -3233,7 +3276,17 @@ var index_default = {
         const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
         return new Response(JSON.stringify(r.results || []), { headers: ch });
       }
-return await goLive(request, await slimLive(request, await handle(request, ctx, env)), ctx);
+return await discover(request, await goLive(request, await slimLive(request, await handle(request, ctx, env)), ctx));
+      // every HTML page this Worker serves: large image and video previews allowed, large sharing card
+      async function discover(req, res) {
+        try {
+          if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          const html = await res.text(), out = mdRobots(html);
+          const r = new Response(out, res);
+          r.headers.delete("content-length");
+          return r;
+        } catch (e) { return res; }
+      }
       // Christmas events pages (city, state, country and event pages): no email gates, and address taps lead to
       // the event page (goLayer). Never breaks a page: on any error the page goes out unchanged.
       async function goLive(req, res, c) {
@@ -3290,4 +3343,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG };

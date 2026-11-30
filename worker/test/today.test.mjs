@@ -241,6 +241,30 @@ test("event cards link to one email sign-up at the end", () => {
 });
 
 // Rule 7: internal links at the foot, each city its own
+// Google Discover: large previews on every page, and the today page's own large lead image
+test("discover: robots allow large previews, today page has its own 1200px image", () => {
+  const a = M.mdRobots('<html><head><title>x</title><meta name="twitter:card" content="summary"/></head><body></body></html>');
+  assert.ok(a.includes('<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">') && a.includes("summary_large_image"));
+  const b = M.mdRobots('<head><meta name="robots" content="noindex"></head>');
+  assert.ok(/content="noindex, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/.test(b), "merged, noindex kept");
+  const c = '<head><meta name="robots" content="max-image-preview:large, max-video-preview:-1, max-snippet:-1"></head>';
+  assert.equal(M.mdRobots(c), c, "already right: unchanged");
+  assert.equal(M.mdRobots(M.mdRobots("<head></head>")).match(/name="robots"/g).length, 1, "never twice");
+  assert.equal(M.mdWkImg(BASE), null, "cities without an image keep the city image");
+  M.MD_WK_IMG.add(BASE);
+  try {
+    const page = M.mdWeekendPage(city, BASE, SV), u = `https://www.rallytakesthetrain.com${BASE}/this-weekend`;
+    assert.ok(page.includes(`<meta property="og:image" content="${u}-16x9.jpg"`) && page.includes('<meta property="og:image:width" content="1200"') && page.includes('<meta property="og:image:height" content="675"'));
+    const ld = JSON.parse(page.match(/<script type="application\/ld\+json" id="rtt-wk-ld">([\s\S]*?)<\/script>/)[1]), cp = ld["@graph"][0];
+    assert.equal(cp.primaryImageOfPage["@id"], u + "#image");
+    assert.deepEqual(cp.image.map((x) => [x.url, x.width, x.height]), [[u + "-16x9.jpg", 1200, 675], [u + ".jpg", 1200, 800]]);
+    const sm = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com${BASE}</loc>\n  </url></urlset>`, "2026-12-01");
+    assert.ok(!sm.includes("<image:loc>") || sm.includes(`<image:loc>${u}-16x9.jpg</image:loc>`));
+  } finally { M.MD_WK_IMG.delete(BASE); }
+  const sm2 = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny</loc>\n  </url></urlset>`, "2026-12-01");
+  assert.ok(sm2.includes("<image:loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend-16x9.jpg</image:loc>"), "New York's today page lists its image in the sitemap");
+});
+
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
   const hrefs = [...sec.matchAll(/<a href="([^"]+)" data-ag>/g)].map((m) => m[1]);
