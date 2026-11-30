@@ -439,3 +439,14 @@ console.log(`${n} today-page tests passed`);
   if (M.mdConfirmedMarks(o) !== o) throw new Error("confirmed marks run once");
   console.log("ok confirmed marks");
 }
+
+// The card's event-page button: personal headline, why-now line and badge (NYC)
+{
+  const card = (name, tag, fl, d) => `<section class="rtt-pe-ride" id="ev-x${name.length}" data-xf-fl="${fl}" data-cal="${JSON.stringify({ n: name, d }).replace(/"/g, "&quot;")}"><p class="rtt-pe-ride__op"><span class="rtt-pe-tag rtt-pe-tag--lic">${tag}</span></p><h3><a class="rtt-evp-h" href="/christmas-events/x">${name}</a></h3><a class="rtt-pe-ride__book" href="/christmas-events/x" data-rtt-evp="x"><span class="rtt-xb"><span>See photos, dates and full details</span><small>Hours</small></span></a></section>`;
+  const h = "<head></head><body>" + card("Macy's Santaland at Herald Square", "Santa visit", "free", [["2026-11-28", "", "", "2026-12-24"]]) + card("The Rink at Rockefeller Center", "Holiday event", "", [["2026-12-05", "10:00", "", ""]]) + "</body>";
+  const o = M.mdCardCta(h, "2026-11-30");
+  if (!o.includes("Plan your visit with Santa") || !o.includes("Macy&#x27;s Santaland") && !o.includes("Macy's Santaland")) throw new Error("cta santa " + o.slice(0, 0));
+  if (!/rtt-cta__b--today">On today</.test(o) || !o.includes("Plan your skate, then cocoa") || !o.includes("This weekend, Dec 5")) throw new Error("cta when");
+  if (o.includes("See photos, dates and full details") || !o.includes('id="rtt-cta-js"') || M.mdCardCta(o, "2026-11-30") !== o) throw new Error("cta once");
+  console.log("ok card cta");
+}
