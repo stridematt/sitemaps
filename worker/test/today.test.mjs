@@ -188,7 +188,7 @@ test("city page confirmed box", () => {
   const out = M.addMultiDates(withVf, "2026-12-02");
   assert.ok(!/class="rtt-vf"/.test(out), "old box gone (and with it the script that rewrites it)");
   assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all Testville Christmas events<\/h2>/);
-  assert.match(out, /<details class="rtt-conf__x"><summary><span>See all of the things we check<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
+  assert.match(out, /<details class="rtt-conf__x"><summary><span>See the details parents ask about most<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
   assert.ok(!/<details class="rtt-conf__x" open/.test(out), "the checklist starts folded");
   assert.ok(out.includes('href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
 });
@@ -202,6 +202,21 @@ test("city card under Top picks", () => {
   assert.ok(out.indexOf('class="rtt-post__tldr"') > out.indexOf("data-md-agenda"));
   // no Top picks box: above the filters, as before
   assert.ok(M.addMultiDates(ORIGIN, "2026-12-02").indexOf("data-md-agenda") < M.addMultiDates(ORIGIN, "2026-12-02").indexOf('id="find"'));
+});
+
+// City page: "What Rally found" and the confirmed box are one box
+test("city page found + confirmed box", () => {
+  const tldr = '<div class="rtt-post__tldr"> <p class="rtt-post__tldr-k">What Rally found in Testville</p> <ul><li><strong>5 Christmas events for kids</strong> in Testville and nearby Elmtown</li><li><a href="#free-events"><strong>3 free events</strong></a>, including Testville Tree Lighting</li><li><strong>Meet Santa:</strong> 1 chance, at Breakfast with Santa (December 5)</li><li><strong>Season:</strong> October 28 to January 3</li><li>Every date checked on the host&rsquo;s own page or an official calendar on November 26, 2026</li></ul> </div>';
+  const src = ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<aside class="rtt-vf" aria-labelledby="rtt-vf-h"><h2 class="rtt-vf__h" id="rtt-vf-h">Every Testville event has to earn its spot</h2></aside>' + tldr + '<div class="rtt-xf" id="find"></div>');
+  const out = M.addMultiDates(src, "2026-12-02");
+  assert.ok(!/class="rtt-vf"|class="rtt-post__tldr"/.test(out), "both old boxes are gone");
+  assert.equal((out.match(/class="rtt-conf( |")/g) || []).length, 1, "one box");
+  assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">5 Christmas events for kids in Testville, researched and confirmed<\/h2>/);
+  assert.match(out, /<li><a href="#free-events"><strong>3 free events<\/strong><\/a>, including Testville Tree Lighting<\/li>/);
+  assert.match(out, /<li><strong>Meet Santa:<\/strong>/); assert.match(out, /<li><strong>Season:<\/strong> October 28 to January 3<\/li>/);
+  assert.match(out, /Last checked <time datetime="2026-11-26">November 26, 2026<\/time>\./);
+  assert.match(out, /<span>See the details parents ask about most<\/span>/);
+  assert.ok(!/nearby Elmtown/.test(out), "simplified: the first bullet's detail is folded into the heading");
 });
 
 // Rule 7: internal links at the foot, each city its own
