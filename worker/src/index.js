@@ -1763,6 +1763,11 @@ var MD_CSS = `<style id="rtt-md-css">
 @keyframes rttcta{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 @media (max-width:560px){.rtt-post.rtt-post .rtt-ag a.rtt-ag__cta{flex-wrap:wrap;gap:10px 12px}.rtt-ag__cta-t{flex:1 1 calc(100% - 90px)}.rtt-ag__cta-go{flex:1 1 100%;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.rtt-ag__ld,.rtt-ag__cta-l,.rtt-ag__cta-l .rtt-ag__ld,.rtt-ag__cta::after{animation:none!important}}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__mlink{display:inline-flex;align-items:center;gap:4px;margin:8px 8px 4px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(184,68,58,.3);color:#b8443a!important;font:800 13px/1 "Nunito",sans-serif!important;text-decoration:none!important;transition:background .15s ease,border-color .15s ease}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__mlink:hover{background:#fbefe9;border-color:#b8443a}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__all{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:14px 18px;border-radius:14px;background:#2b2622;color:#fff!important;font:800 15px/1.3 "Nunito",sans-serif!important;text-decoration:none!important;transition:background .15s ease,transform .15s ease}
+.rtt-post.rtt-post .rtt-ag a.rtt-ag__all:hover{background:#b8443a;transform:translateY(-1px)}
+.rtt-ag__all-go{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.14);font-size:17px}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__sum{margin:0 0 16px!important;max-width:62ch;font:400 15px/1.55 "Nunito",sans-serif!important;color:#5a514a!important}.rtt-post.rtt-post .rtt-ag .rtt-ag__sum time{display:block;margin:0 0 2px;font:800 11.5px/1.4 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__h{margin:0 0 8px!important;font:600 clamp(21px,3.6vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
 .rtt-ag__cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.rtt-ag__col{min-width:0;padding:14px 14px 10px;border-radius:14px;background:#fbf8f2}
@@ -1913,11 +1918,12 @@ function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";va
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
 function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
 var AGW='<a class="rtt-ag__w" href="/christmas-live-around-the-world" data-md-live data-mode="live"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Watch live</a>';
-function agRows(list,max,nm,today,live){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
+function agRows(list,max,nm,today,live,word,anc){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
   return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now':'<span class="rtt-md-dot" aria-hidden="true"></span>Now'):(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+(x.rst!==undefined&&!x.st?agHours(x):agT(x.st)))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a>"+(live?AGW:"")+"</li>";}).join("");
- return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
+ return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?agMore(list.length-max,word||"that day",anc||"today"):""):"";}
+function agMore(n,word,anc){var a=document.querySelector("[data-md-agenda]"),wk=a&&a.getAttribute("data-wk");return wk?'<a class="rtt-ag__mlink" href="'+wk+"#"+anc+'" data-ag>and '+n+" more "+word+'<span aria-hidden="true"> \u2192</span></a>':'<p class="rtt-ag__more">and '+n+" more "+word+"</p>";}
 function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
-function agRuns(runs,label,max,live){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false,live).replace(/<p class="rtt-ag__more">and (\d+) more that day<\/p>/,'<p class="rtt-ag__more">and $1 more open</p>');}
+function agRuns(runs,label,max,live,anc){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false,live,"open",anc);}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
 function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards();
@@ -1928,10 +1934,10 @@ function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)re
  var W=days.map(function(d){var r=agDay(cards,d);r.d=d;return r;}),wI={},wF={};W.forEach(function(w){w.timed.concat(w.runs).forEach(function(x){wI[x.c.id]=1;if(x.c.free)wF[x.c.id]=1;});});
  var both=W.length>1?W[0].runs.filter(function(x){return W[1].runs.some(function(y){return y.c.id===x.c.id;});}):W[0].runs,wn=Object.keys(wI).length,wfr=Object.keys(wF).length;
  var whenR=label==="Tomorrow"?"tomorrow":label==="Also this weekend"?"on Sunday":"this weekend",headR=label==="Tomorrow"?"tomorrow":label==="Next weekend"?"next weekend":"this weekend";
- var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ (today|tomorrow) and .*$/," "+first.toLowerCase()+" and "+headR);
+ var al=el.querySelector(".rtt-ag__all span");if(al)al.textContent="See everything on "+first.toLowerCase()+" and "+headR;
  var cols=el.querySelectorAll(".rtt-ag__col");if(cols.length<2)return;
  cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase():"",D0.timed.length?5:8,!tom):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
- cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?'<p class="rtt-ag__n">'+(wn===1?"1 event":wn+" events")+" "+whenR+(wfr?", "+wfr+" free":"")+"</p>"+W.map(function(w){return w.timed.length?(W.length>1?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>":"")+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
+ cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?'<p class="rtt-ag__n">'+(wn===1?"1 event":wn+" events")+" "+whenR+(wfr?", "+wfr+" free":"")+"</p>"+W.map(function(w){return w.timed.length?(W.length>1?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>":"")+agRows(w.timed,6,nm,false,false,"that day","d"+w.d):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:",6,false,"open"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
  var sp=el.querySelector("[data-md-sum]");if(sp){var nx=null;D0.timed.some(function(x){if(x.st){nx={name:x.c.name,time:agT(x.st),now:!tom&&mins(x.st)<=nm};return true;}return false;});var inc=[],seen={};D0.runs.forEach(function(x){if(!seen[x.c.id]&&inc.length<3){seen[x.c.id]=1;inc.push(x.c.name);}});
   var city=el.getAttribute("data-city")||"",off=el.getAttribute("data-off")||"",hh=Math.floor(nm/60),mm=nm%60;
   var txt=mdSumText({tom:tom,city:city,d0:agLong(d0),n0:n0,fr0:fr0,fin:fin,next:nx,incl:inc,label:label,days:days.map(agLong).join(" and "),wn:wn,wfr:wfr});
@@ -2008,16 +2014,19 @@ function mdLiveCta() {
   return `<a class="rtt-ag__cta" href="${MD_LIVE_URL}" data-md-live data-mode="live"><span class="rtt-ag__cta-l"><span class="rtt-ag__ld" aria-hidden="true"></span>Live</span><span class="rtt-ag__cta-t"><b>Watch Christmas live around the world</b><span>Tree lightings, Christmas markets, parades and Santa, from cities everywhere. Free.</span></span><span class="rtt-ag__cta-go">${MD_CAM}Watch live</span></a>`;
 }
 /* events open all day (a run like a skating rink) get the same rows as timed ones: opening hours, then the name */
-function mdAgendaRuns(runs, label, max, live) {
+/* the city card is a teaser: what's on next, and "and 6 more" goes to the full today-and-this-weekend page */
+var MD_WK = "/this-weekend";
+function mdMoreLink(wk, n, word, anchor) { return wk ? `<a class="rtt-ag__mlink" href="${wk}#${anchor}" data-ag>and ${n} more ${word}<span aria-hidden="true"> \u2192</span></a>` : `<p class="rtt-ag__more">and ${n} more ${word}</p>`; }
+function mdAgendaRuns(runs, label, max, live, wk, anchor) {
   if (!runs.length) return "";
   const SHOW = max || 6, more = runs.length - SHOW, lab = String(label || "").replace(/:\s*$/, "");
-  return (lab ? `<h4 class="rtt-ag__wd">${lab}</h4>` : "") + `<ul class="rtt-ag__list" role="list">${runs.slice(0, SHOW).map((x) => mdAgendaRow(x, live)).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more open</p>` : "");
+  return (lab ? `<h4 class="rtt-ag__wd">${lab}</h4>` : "") + `<ul class="rtt-ag__list" role="list">${runs.slice(0, SHOW).map((x) => mdAgendaRow(x, live)).join("")}</ul>` + (more > 0 ? mdMoreLink(wk, more, "open", anchor || "today") : "");
 }
 function mdAgendaCount(n, free, when) { return `<p class="rtt-ag__n">${n === 1 ? "1 event" : n + " events"} ${when}${free ? `, ${free} free` : ""}</p>`; }
-function mdAgendaDay(cards, day, rows) {
+function mdAgendaDay(cards, day, rows, wk) {
   const { timed, runs } = mdOnDay(cards, day);
   const SHOW = rows || 8, more = timed.length - SHOW;
-  return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map((x) => mdAgendaRow(x)).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more that day</p>` : "") : "") };
+  return { timed, runs, html: (timed.length ? `<ul class="rtt-ag__list" role="list">${timed.slice(0, SHOW).map((x) => mdAgendaRow(x)).join("")}</ul>` + (more > 0 ? mdMoreLink(wk, more, "that day", "d" + day) : "") : "") };
 }
 /* Time-aware: finished events leave "Today"; once nothing is left today (from 6 pm, or sooner when nothing runs all
    day) the first column is "Tomorrow". The second column is the weekend, without the day the first column shows. */
@@ -2071,38 +2080,40 @@ function mdAgendaData(html, today, nm) {
   const city = mdCity(html), P = mdAgendaPlan(today, nm, cards), first = P.tomorrow ? "Tomorrow" : "Today";
   const ids0 = new Map(); [...P.D0.timed, ...P.D0.runs].forEach((x) => ids0.set(x.c.id, x.c));
   const free0 = [...ids0.values()].filter((c) => c.free).length;
-  const W = P.days.map((d) => ({ d, ...mdAgendaDay(cards, d, 6) }));
+  const wk = mdCanon(html) ? mdCanon(html).replace(/^https?:\/\/[^/]+/, "") + MD_WK : "";
+  const W = P.days.map((d) => ({ d, ...mdAgendaDay(cards, d, 6, wk) }));
   const wAll = new Map(); W.forEach((w) => [...w.timed, ...w.runs].forEach((x) => wAll.set(x.c.id, x.c)));
   const wFree = [...wAll.values()].filter((c) => c.free).length;
   const both = W.length > 1 ? W[0].runs.filter((x) => W[1].runs.some((y) => y.c.id === x.c.id)) : W[0].runs;
   const nx = P.D0.timed.find((x) => x.st), incl = [...new Map(P.D0.runs.map((x) => [x.c.id, x.c.name])).values()].slice(0, 3);
   const sum = mdSumText({ tom: P.tomorrow, city, d0: mdLongNoYear(P.d0), n0: ids0.size, fr0: free0, fin: P.finished, next: nx ? { name: nx.c.name, time: mdShortTime(nx.st), now: !P.tomorrow && mdMins(nx.st) <= nm } : null, incl, label: P.label, days: P.days.map(mdLongNoYear).join(" and "), wn: wAll.size, wfr: wFree });
-  return { cards, city, P, first, ids0, free0, W, wAll, wFree, both, sum, today, nm };
+  return { cards, city, P, first, ids0, free0, W, wAll, wFree, both, sum, today, nm, wk };
 }
 function mdAgenda(html, today, nm, ex) {
   const A = mdAgendaData(html, today, nm); if (!A) return "";
   const { city, P, first, ids0, free0, W, wAll, wFree, both } = A; nm = A.nm;
   const SHOW = 8, more0 = P.D0.timed.length - SHOW;
-  const list0 = P.D0.timed.length ? `<ul class="rtt-ag__list" role="list">${P.D0.timed.slice(0, SHOW).map((x) => mdAgendaRow(x, !P.tomorrow)).join("")}</ul>` + (more0 > 0 ? `<p class="rtt-ag__more">and ${more0} more that day</p>` : "") : "";
+  const list0 = P.D0.timed.length ? `<ul class="rtt-ag__list" role="list">${P.D0.timed.slice(0, SHOW).map((x) => mdAgendaRow(x, !P.tomorrow)).join("")}</ul>` + (more0 > 0 ? mdMoreLink(A.wk, more0, "that day", "today") : "") : "";
   const whenR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Also this weekend" ? "on Sunday" : "this weekend";
   const headR = P.label === "Tomorrow" ? "tomorrow" : P.label === "Next weekend" ? "next weekend" : "this weekend";
   const count0 = ids0.size ? `<p class="rtt-ag__n">${ids0.size === 1 ? "1 event" : ids0.size + " events"} ${P.tomorrow ? "tomorrow" : P.finished ? "still to come today" : "today"}${free0 ? `, ${free0} free` : ""}</p>` : "";
   const off = (ex && ex.off) || "", stamp = `${today}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${off}`;
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
   const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.</time> ${A.sum}</p>`;
-  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}` : "", P.D0.timed.length ? 5 : 8, !P.tomorrow) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
-    + `</div></section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map()) : "");
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr}${A.wk ? ` data-wk="${A.wk}"` : ""} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Coming up in ${city}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}` : "", P.D0.timed.length ? 5 : 8, !P.tomorrow, A.wk, "today") : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:", 6, false, A.wk, "open") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
+    + `</div>` + (A.wk ? `<a class="rtt-ag__all" href="${A.wk}" data-ag><span>See everything on ${first.toLowerCase()} and ${headR}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>` : "") + `</section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map(), true) : "");
 }
 /* structured data for the two lists: each ListItem points at the Event already on the page (the dated one for a
    series), so search engines read "these events, on this day, in this order"; the page says when it last changed */
-function mdAgendaLd(A, url, stamp, ids) {
+function mdAgendaLd(A, url, stamp, ids, pageOnly) {
   const year = (d) => d.slice(0, 4);
   const items = (list, day) => { const seen = new Set(), out = []; for (const x of list) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const id = (x.st !== undefined && (ids.get(`${x.c.id}|${day}|${x.st}`) || ids.get(`${x.c.id}|${day}`))) || ids.get(x.c.id); out.push(id ? { "@type": "ListItem", position: out.length + 1, item: { "@id": id } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: url + "#" + x.c.id }); } return out; };
   const L0 = items([...A.P.D0.timed, ...A.P.D0.runs], A.P.d0);
   const LW = []; A.W.forEach((w) => items([...w.timed, ...w.runs], w.d).forEach((li) => { const k = li.item ? li.item["@id"] : li.url; if (!LW.some((y) => (y.item ? y.item["@id"] : y.url) === k)) LW.push({ ...li, position: LW.length + 1 }); }));
   const city = mdText(A.city), g = [];
+  if (pageOnly) return `<script type="application/ld+json" id="rtt-ag-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebPage", "@id": url, url, dateModified: stamp, speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__sum"] } }] }).replace(/</g, "\\u003c")}</script>`;
   g.push({ "@type": "ItemList", "@id": url + "#today", name: `Christmas events for kids in ${city} on ${mdLongNoYear(A.P.d0)}, ${year(A.P.d0)}`, description: mdText(A.sum), dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 });
   if (LW.length) g.push({ "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events for kids in ${city}, ${A.P.label.toLowerCase()}: ${A.P.days.map(mdLongNoYear).join(" and ")}, ${year(A.P.days[0])}`, dateModified: stamp, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW });
   g.push({ "@type": "WebPage", "@id": url, url, dateModified: stamp, hasPart: g.map((x) => ({ "@id": x["@id"] })), speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-ag__h", ".rtt-ag__sum"] } });
@@ -2121,7 +2132,7 @@ function mdMarkdown(html, base) {
   const y = (d) => d.slice(0, 4), first = A.first.toLowerCase();
   let md = `# Christmas events for kids in ${city}: ${first} and ${A.P.label.toLowerCase()}\n\n`
     + `Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${y(day)} (${city} time${L ? ", UTC" + L.off : ""}). This copy is rebuilt from the guide automatically, at least once an hour.\n`
-    + `Full guide with maps, photos and calendar links: ${url}\n\n`
+    + `Today and this weekend, with times and details: ${url}${MD_WK}\nFull season guide with maps, photos and calendar links: ${url}\n\n`
     + `${T(A.sum)}\n\nWatch Christmas live around the world (tree lightings, markets, parades and Santa, free): ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
     + `## ${A.first}: ${mdLongNoYear(A.P.d0)}, ${y(A.P.d0)}\n\n`
     + (A.ids0.size ? rows(A.P.D0.timed) + runs(A.P.D0.runs, `${A.P.D0.timed.length ? "Also open" : "Open"} ${first}:`) : `Nothing on our list ${first}.`)
@@ -2138,18 +2149,159 @@ function mdMarkdown(html, base) {
   md += `Source: Rally Takes the Train (rallytakesthetrain.com), free family guides. Times are local ${city} time. Please check the organizer's page before you go.\n`;
   return md.replace(/\n{3,}/g, "\n\n");
 }
-async function serveMd(base, request, ctx, env) {
+
+/* ---- Nov 30 2026: "Christmas events for kids in <city> today and this weekend" at <city page>/this-weekend.
+   Its own page for the "today / this weekend / tonight" searches; the city page keeps the season and a short
+   teaser whose "and 6 more" lead here. Built by the Worker from the healed city page (same cards, same clock),
+   inside the site's own header and footer; cached 10 minutes, and the page script hides finished events,
+   marks what is live now and reloads at midnight. ---- */
+function mdClip(s, n) { s = String(s || "").replace(/\s+/g, " ").trim(); if (s.length <= n) return s; const k = s.lastIndexOf(" ", n); return s.slice(0, k > 40 ? k : n).replace(/[,;:.\s]+$/, "") + "\u2026"; }
+function mdEvIndex(html) {
+  const ev = [], path = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "");
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; } const g = Array.isArray(j["@graph"]) ? j["@graph"] : [j]; for (const n of g) if (n && n["@type"] === "Event") ev.push(n); }
+  return (c, day, st) => {
+    const mine = c.href ? ev.filter((n) => path(n.url) === path(c.href)) : []; if (!mine.length) return null;
+    const sd = (n) => String(n.startDate || ""), ed = (n) => String(n.endDate || n.startDate || "");
+    return (st && mine.find((n) => sd(n).startsWith(`${day}T${st}`))) || mine.find((n) => sd(n).slice(0, 10) === day) || mine.find((n) => sd(n).slice(0, 10) <= day && ed(n).slice(0, 10) >= day) || mine[0];
+  };
+}
+function mdWkRow(x, day, live, find) {
+  const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
+  const venue = fact("Where").split(",")[0].trim(), cost = mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
+  const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : "All day";
+  return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}<span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}</li>`;
+}
+function mdWeekendPage(html, base) {
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+  const A = mdAgendaData(html, day, nm); if (!A) return null;
+  const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = canon + MD_WK, cityT = mdText(A.city);
+  const stamp = `${day}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${L ? L.off : ""}`;
+  const short = (((html.match(/<title>([^<]*?) Christmas Events/) || [])[1]) || cityT).trim();
+  const first = A.first, fl = first.toLowerCase(), liveToday = !P.tomorrow;
+  const N = (k, w) => `${k === 1 ? "1 event" : k + " events"} ${w}`;
+  const list = (xs, d, live) => (xs.length ? `<ul class="rtt-ag__list rtt-wk__list" role="list">${xs.map((x) => mdWkRow(x, d, live, find)).join("")}</ul>` : "");
+  const lastDay = (c) => (c.cal.d || []).reduce((m, r) => { const e = r[3] && r[3] > r[0] ? r[3] : r[0]; return /^\d{4}-\d{2}-\d{2}$/.test(e || "") && e > m ? e : m; }, "");
+  const upN = A.cards.filter((c) => !c.past && (!lastDay(c) || lastDay(c) >= day)).length;
+  // first day
+  let body = `<section class="rtt-wk__sec" id="today" aria-labelledby="wk-today"${liveToday ? " data-live" : ""}><h2 class="rtt-wk__h2" id="wk-today">${first} <span>${mdLongNoYear(P.d0)}</span></h2>`
+    + (A.ids0.size ? `<p class="rtt-ag__n">${N(A.ids0.size, P.tomorrow ? "tomorrow" : P.finished ? "still to come today" : "today")}${A.free0 ? `, ${A.free0} free` : ""}</p>` + list(P.D0.timed, P.d0, liveToday) + (P.D0.runs.length ? (P.D0.timed.length ? `<h3 class="rtt-ag__wd">Also open ${fl}</h3>` : "") + list(P.D0.runs, P.d0, liveToday) : "") : `<p class="rtt-ag__n">Nothing on our list ${fl}.</p>`)
+    + (P.finished ? `<p class="rtt-ag__more">${N(P.finished, "earlier today")} ${P.finished === 1 ? "has" : "have"} finished.</p>` : "") + `</section>`;
+  // the weekend (or tomorrow / Sunday)
+  const W = A.W, bothIds = new Set(A.both.map((x) => x.c.id));
+  body += `<section class="rtt-wk__sec" id="weekend" aria-labelledby="wk-weekend"><h2 class="rtt-wk__h2" id="wk-weekend">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h2>`
+    + (A.wAll.size ? `<p class="rtt-ag__n">${N(A.wAll.size, P.label === "Tomorrow" ? "tomorrow" : P.label === "Also this weekend" ? "on Sunday" : "this weekend")}${A.wFree ? `, ${A.wFree} free` : ""}</p>` : `<p class="rtt-ag__n">Nothing on our list yet.</p>`)
+    + W.map((w) => { const solo = w.runs.filter((x) => !bothIds.has(x.c.id)); return (W.length > 1 ? `<h3 class="rtt-wk__h3" id="d${w.d}">${mdLongNoYear(w.d)}</h3>` : `<span id="d${w.d}"></span>`) + list(w.timed, w.d, false) + (solo.length ? `<h4 class="rtt-ag__wd">Also open ${W.length > 1 ? "that day" : ""}</h4>` + list(solo, w.d, false) : ""); }).join("")
+    + (A.both.length ? `<h3 class="rtt-wk__h3" id="open">${W.length > 1 ? "Open all weekend" : "Also open"}</h3>` + list(A.both, W[0].d, false) : "") + `</section>`;
+  // quick answers, written from the same lists
+  const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
+  const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  const freeW = [...A.wAll.values()].filter((c) => c.free).map((c) => mdText(c.name)).slice(0, 4);
+  const qa = [
+    [`What Christmas events for kids are on in ${cityT} ${fl}?`, mdText(A.sum).split(/(?<=\.)\s+(?=This weekend|Next weekend|Also this weekend|Tomorrow \()/)[0]],
+    [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${A.wFree ? `, ${A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
+    [`Are there free Christmas events for kids in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
+  ];
+  body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">Quick answers</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
+  body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>See all ${upN} Christmas events for kids in ${A.city} this season</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
+  const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_WDL[mdDate(w.d).getUTCDay()]]) : [[`#weekend`, P.label]]), ...(A.both.length ? [["#open", W.length > 1 ? "Open all weekend" : "Also open"]] : [])];
+  const tz = L ? L.tz : -300, h1 = `Christmas Events for Kids in ${A.city} Today and This Weekend`;
+  const main = `<style id="rtt-wk-css">${MD_WK_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
+    + `<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/christmas-events-for-kids">Christmas events</a><span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>Today and this weekend</span></nav>`
+    + `<h1 class="rtt-wk__h1">${h1}</h1>`
+    + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.</time> ${A.sum}</p>`
+    + mdLiveCta()
+    + `<nav class="rtt-wk__nav" aria-label="On this page">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">Free only</button></nav>`
+    + body + `</div></div>` + MD_WK_JS;
+  // structured data: the page, its breadcrumb and the two lists with their dated Events
+  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: n } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
+  const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
+  const g = [
+    { "@type": "CollectionPage", "@id": url, url, name: h1, description: mdText(A.sum), inLanguage: "en-US", dateModified: stamp, isPartOf: { "@id": SITE_ORIGIN + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" }, mainEntity: [{ "@id": url + "#today" }, { "@id": url + "#weekend" }], speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum"] } },
+    { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
+    { "@type": "ItemList", "@id": url + "#today", name: `Christmas events for kids in ${cityT} on ${mdLongNoYear(P.d0)}, ${P.d0.slice(0, 4)}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: L0.length, itemListElement: L0 },
+    { "@type": "ItemList", "@id": url + "#weekend", name: `Christmas events for kids in ${cityT}: ${P.days.map(mdLongNoYear).join(" and ")}, ${P.days[0].slice(0, 4)}`, itemListOrder: "https://schema.org/ItemListOrderAscending", numberOfItems: LW.length, itemListElement: LW }
+  ];
+  const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
+  const title = `${short} Christmas Events for Kids Today & This Weekend (${day.slice(0, 4)})`;
+  const desc = mdClip(`${first}, ${mdLongNoYear(P.d0)}: ${mdText(A.sum).replace(/^Today's events have finished\. /, "")}`, 158);
+  return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld });
+}
+/* the site's own page around new content: same header, menu and footer; this page's title, description,
+   canonical and sharing tags; none of the city page's structured data or scripts that only make sense there */
+function mdShell(html, o) {
+  const a = html.indexOf('<main id="page"'), b = a < 0 ? -1 : html.indexOf("</main>", a); if (a < 0 || b < 0) return null;
+  const T = mdEsc(o.title), D = mdEsc(o.desc);
+  const dropLd = (m) => (/"(?:Article|BlogPosting|Event|ItemList|FAQPage|BreadcrumbList|WebPage)"/.test(m) && !/"Book"|"WebSite"/.test(m) ? "" : m);   // the site-wide graphs (WebSite, Organization and Book) stay
+  let head = html.slice(0, a).replace(/<title>[\s\S]*?<\/title>/, `<title>${T}</title>`)
+    .replace(/<link rel="canonical"[^>]*>/, `<link rel="canonical" href="${o.url}"/>`)
+    .replace(/(<meta (?:name="description"|property="og:title"|name="twitter:title"|itemprop="name"|itemprop="headline"|property="og:description"|name="twitter:description"|itemprop="description"|property="og:url"|name="twitter:url"|itemprop="url") content=")[^"]*/g, (m, k) => k + (/title|name"|headline/.test(k) ? T : /url/.test(k) ? o.url : D))
+    .replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\s*/g, "")
+    .replace(/<link rel="alternate" type="text\/markdown"[^>]*>/, `<link rel="alternate" type="text/markdown" href="${o.md}" title="Today and this weekend as plain text">`)
+    .replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd);
+  const tail = html.slice(b + 7).replace(/<script type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, dropLd).replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, "");
+  return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
+}
+var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
+.rtt-wk{max-width:780px;margin:0 auto!important;padding:28px 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
+.rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#8a7f76}
+.rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
+.rtt-wk__nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.rtt-post.rtt-post .rtt-wk__nav a,.rtt-wk__free{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.14);color:#2b2622!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
+.rtt-post.rtt-post .rtt-wk__nav a:hover,.rtt-wk__free:hover{border-color:#b8443a;color:#b8443a!important}
+.rtt-wk__free[aria-pressed="true"]{background:#1f6b45;border-color:#1f6b45;color:#fff!important}
+.rtt-wk__sec{margin:18px 0 0;padding:20px 18px 14px;border-radius:18px;background:#fbf8f2;scroll-margin-top:110px}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h2{margin:0 0 4px!important;font:600 clamp(22px,3.6vw,28px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h2 span{font-family:"Nunito",sans-serif!important;font-weight:600;font-size:.7em;color:#6b625b}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h3{margin:18px 0 4px!important;padding-top:12px;border-top:1px solid rgba(43,38,34,.08);font:800 15px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#7a5643;scroll-margin-top:110px}
+.rtt-post .rtt-wk .rtt-wk__list a{padding:10px 10px!important}
+.rtt-wk__meta{grid-row:3;grid-column:1/-1}.rtt-wk__ds{grid-row:4;grid-column:1/-1}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__meta{margin-top:2px;font:700 13px/1.4 "Nunito",sans-serif!important;color:#6b625b}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__ds{margin-top:3px;font:400 14px/1.5 "Nunito",sans-serif!important;color:#4a423c}
+.rtt-post.rtt-post .rtt-wk .rtt-ag__nm{font-size:16px!important}
+.rtt-wk li.is-done{display:none!important}
+.rtt-wk.only-free .rtt-wk__list li:not(.is-free){display:none!important}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__q{margin:14px 0 2px!important;font:800 16px/1.35 "Nunito",sans-serif!important;color:#2b2622}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__a{margin:0!important;font:400 15px/1.55 "Nunito",sans-serif!important;color:#4a423c}
+.rtt-wk__guide{margin-top:22px!important}
+@media (max-width:560px){.rtt-wk{padding:18px 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
+var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){var root=document.querySelector("[data-wk-page]");if(!root)return;
+function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
+function cityNow(){var n=new Date(),tz=+root.getAttribute("data-tz");return isNaN(tz)?n:new Date(n.getTime()+(tz+n.getTimezoneOffset())*60000);}
+function tick(){var d=cityNow(),iso=d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()),nm=d.getHours()*60+d.getMinutes();
+ if(iso!==root.getAttribute("data-day")){var k="rtt-wk-r"+iso;try{if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload();return;}}catch(e){}}
+ var sec=root.querySelector("#today[data-live]");if(!sec)return;
+ [].forEach.call(sec.querySelectorAll("li[data-st]"),function(li){var st=mins(li.getAttribute("data-st")),en=mins(li.getAttribute("data-en")),done=st!==null&&(en!==null?nm>en:nm>st+120),on=!done&&st!==null&&nm>=st;
+  li.classList.toggle("is-done",done);li.classList.toggle("is-now",on);var t=li.querySelector(".rtt-ag__t");if(t)t.innerHTML='<span class="rtt-ag__ld" aria-hidden="true"></span>'+(on?"Live now":t.getAttribute("data-t"));});}
+var fb=root.querySelector("[data-wk-free]");if(fb)fb.addEventListener("click",function(){var on=fb.getAttribute("aria-pressed")!=="true";fb.setAttribute("aria-pressed",on?"true":"false");root.classList.toggle("only-free",on);try{if(window.gtag)window.gtag("event","christmas_weekend_free",{on:on});}catch(e){}});
+document.addEventListener("click",function(ev){var a=ev.target.closest&&ev.target.closest("[data-ag],[data-md-live]");if(!a||!window.gtag)return;try{if(a.hasAttribute("data-md-live"))window.gtag("event","christmas_live_click",{mode:"live",page:"weekend",transport_type:"beacon"});else window.gtag("event","christmas_weekend_click",{link_url:a.getAttribute("href"),transport_type:"beacon"});}catch(e){}});
+tick();setInterval(tick,60000);})();</script>`;
+async function mdCityHtml(base, request, ctx, env) {
   const live = await getLive(ctx, env);
-  if (healerFor(base, live) !== "city") return new Response("Not found", { status: 404 });
-  const req = new Request(new URL(base, request.url).toString(), { headers: request.headers });
-  const h = await healed(req, base, "city", live, ctx, env);
-  const md = h.html ? mdMarkdown(h.html, base) : null;
+  if (healerFor(base, live) !== "city") return null;
+  const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }   // never a visitor's cookies: the result is shared
+  const h = await healed(new Request(new URL(base, request.url).toString(), { headers: hd }), base, "city", live, ctx, env);
+  return h && h.html ? h : null;
+}
+async function serveWeekend(base, path, request, ctx, env) {
+  const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
+  try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
+  const h = await mdCityHtml(base, request, ctx, env);
+  let page = null; try { page = h ? mdWeekendPage(h.html, base) : null; } catch (e) { console.log("weekend page", e && e.message); }
+  if (!page) return new Response("Not found", { status: 404 });
+  ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
+  return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status } });
+}
+async function serveMd(base, request, ctx, env) {
+  const h = await mdCityHtml(base, request, ctx, env);
+  const md = h ? mdMarkdown(h.html, base) : null;
   if (!md) return new Response("Not found", { status: 404 });
-  return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}>; rel="canonical"`, "x-rtt-md": h.status } });
+  return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}${MD_WK}>; rel="canonical"`, "x-rtt-md": h.status } });
 }
 /* the sitemap says these pages change every day (they do: today's list) */
 function mdSitemap(xml, day) {
   let out = xml;
+  for (const p of MD_PAGES) if (out.includes(`<loc>${SITE_ORIGIN}${p}</loc>`) && !out.includes(`<loc>${SITE_ORIGIN}${p}${MD_WK}</loc>`)) out = out.replace(new RegExp(`(<url>\\s*<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), (all) => `${all}\n  <url>\n    <loc>${SITE_ORIGIN}${p}${MD_WK}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n    <lastmod>${day}</lastmod>\n  </url>`);
   for (const p of MD_PAGES) out = out.replace(new RegExp(`(<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?)</url>`), (all, a) => a.replace(/<changefreq>[^<]*<\/changefreq>/, "<changefreq>daily</changefreq>").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) + "</url>");
   return out;
 }
@@ -2605,6 +2757,7 @@ async function handle(request, ctx, env) {
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
+  if (path.endsWith(MD_WK) && MD_PAGES.has(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
@@ -2743,4 +2896,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage };
