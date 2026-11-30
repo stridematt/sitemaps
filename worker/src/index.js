@@ -3409,6 +3409,39 @@ function mdCardCta(html, today) {
   if (!n) return html;
   return out.replace("</head>", MD_CTA_CSS + "</head>").replace(/<\/body>(?![\s\S]*<\/body>)/, MD_CTA_JS + "</body>");
 }
+/* owner request (Nov 30 2026): every date on a card links to that event's own page when it has one: the date tile
+   at the top of the card, the date stubs ("Next 6 Dec", "Sun 13 Dec"...), and the dates in the "Special dates" and
+   "See all dates and times" lists. Another page view instead of a dead number. */
+var MD_DL_CSS = `<style id="rtt-dl-css">
+.rtt-post .rtt-md a.rtt-md__go{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;border-radius:inherit;color:inherit!important;text-decoration:none!important}
+.rtt-post .rtt-md .rtt-md__go>span{font:700 11px/1.1 "Nunito",sans-serif!important;letter-spacing:.02em}.rtt-post .rtt-md .rtt-md__go>b{margin:3px 0 2px;font:600 21px/1 "Fraunces",Georgia,serif!important;color:#2b2622}
+.rtt-md__s.is-past .rtt-md__go b{text-decoration:line-through}
+.rtt-md__s:has(a.rtt-md__go){transition:transform .15s ease,box-shadow .15s ease}.rtt-md__s:has(a.rtt-md__go):hover{transform:translateY(-2px);box-shadow:inset 0 0 0 1.5px #e6907f,0 8px 16px -10px rgba(168,55,45,.6)}
+.rtt-post .rtt-md a.rtt-md__go:focus-visible,.rtt-post a.rtt-md__dl:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+.rtt-post a.rtt-md__dl{color:inherit!important;text-decoration:underline!important;text-decoration-color:rgba(184,68,58,.45)!important;text-underline-offset:3px}.rtt-post a.rtt-md__dl:hover{color:#b8443a!important}
+a.rtt-xt-go{display:block;color:inherit!important;text-decoration:none!important;border-radius:14px}a.rtt-xt-go:hover .rtt-xt{box-shadow:inset 0 0 0 1.5px #e6907f}
+</style>`;
+function mdDateLinks(html) {
+  if (!html || html.includes('id="rtt-dl-css"')) return html;
+  let out = "", last = 0, n = 0;
+  for (const m of html.matchAll(CARD_RE)) {
+    if (m.index < last) continue;
+    const end = sectionEnd(html, m.index); if (end < 0) continue;
+    let card = html.slice(m.index, end);
+    const slug = (/data-rtt-evp="([a-z0-9-]+)"/.exec(card) || [])[1];
+    if (slug) {
+      const href = "/christmas-events/" + slug, nm = mdEsc(mdText(((card.match(/<a class="rtt-evp-h"[^>]*>([\s\S]*?)<\/a>/) || [])[1] || "").replace(/<[^>]+>/g, "")).trim() || "this event");
+      const c0 = card;
+      card = card.replace(/(<li class="rtt-md__s" data-d="(\d{4}-\d{2}-\d{2})">)([\s\S]*?)(<\/li>)/g, (all, a, d, inner, b) => `${a}<a class="rtt-md__go" href="${href}" aria-label="${mdEsc(mdDay(d))}: see ${nm}">${inner}</a>${b}`)
+        .replace(/<span class="rtt-md__rd">([^<]+)<\/span>/g, (all, t) => `<span class="rtt-md__rd"><a class="rtt-md__dl" href="${href}">${t}</a></span>`)
+        .replace(/(<div class="rtt-xt"[^>]*>[\s\S]*?<\/div>)/, (all) => `<a class="rtt-xt-go" href="${href}" tabindex="-1" aria-hidden="true">${all}</a>`);
+      if (card !== c0) n++;
+    }
+    out += html.slice(last, m.index) + card; last = end;
+  }
+  out += html.slice(last);
+  return n ? out.replace("</head>", MD_DL_CSS + "</head>") : html;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -3439,6 +3472,7 @@ function addMultiDates(html, today) {
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
   try { out = mdCardCta(out, dayL); } catch (e) { console.log("card cta", e && e.message); }
+  try { out = mdDateLinks(out); } catch (e) { console.log("date links", e && e.message); }
   out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");
   // owner request (Nov 30 2026): no email sign-up section ("Rally's Christmas research" with its list of benefits);
   // without it the page script has nothing to turn into the "You're on the nice list!" panel either
@@ -4000,4 +4034,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };

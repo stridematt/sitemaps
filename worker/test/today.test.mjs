@@ -450,3 +450,13 @@ console.log(`${n} today-page tests passed`);
   if (o.includes("See photos, dates and full details") || !o.includes('id="rtt-cta-js"') || M.mdCardCta(o, "2026-11-30") !== o) throw new Error("cta once");
   console.log("ok card cta");
 }
+
+// Every date on a card with an event page links to it (stubs, date rows, the date tile)
+{
+  const h = '<head></head><section class="rtt-pe-ride" id="ev-a"><div class="rtt-xh"><div class="rtt-xt" aria-hidden="true"><span class="rtt-xt__m">Dec</span><span class="rtt-xt__d">6</span></div><div><h3><a class="rtt-evp-h" href="/christmas-events/a-ny" data-rtt-evp="a-ny">A Fair</a></h3></div></div><ol class="rtt-md__stubs"><li class="rtt-md__s" data-d="2026-12-06"><span class="rtt-md__k">Sun</span><b>6</b><span>Dec</span></li></ol><ul class="rtt-md__rows"><li class="rtt-md__r" data-d="2026-12-06"><span class="rtt-md__rd">Sun, Dec 6</span></li></ul></section><section class="rtt-pe-ride" id="ev-b"><ol><li class="rtt-md__s" data-d="2026-12-07"><b>7</b></li></ol></section>';
+  const o = M.mdDateLinks(h);
+  if (!o.includes('<li class="rtt-md__s" data-d="2026-12-06"><a class="rtt-md__go" href="/christmas-events/a-ny"') || !o.includes('<span class="rtt-md__rd"><a class="rtt-md__dl" href="/christmas-events/a-ny">Sun, Dec 6</a></span>') || !o.includes('<a class="rtt-xt-go" href="/christmas-events/a-ny" tabindex="-1" aria-hidden="true"><div class="rtt-xt"')) throw new Error("date links");
+  if (!o.includes('<li class="rtt-md__s" data-d="2026-12-07"><b>7</b></li>')) throw new Error("no event page, no link");
+  if (M.mdDateLinks(o) !== o) throw new Error("date links once");
+  console.log("ok date links");
+}
