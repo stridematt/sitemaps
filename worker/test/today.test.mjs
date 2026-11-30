@@ -1,0 +1,154 @@
+// Today pages (/christmas-events/<city>/this-weekend): the rules in docs/today-pages.md, checked on a small
+// made-up city so the build fails if the page stops being its own page or its structured data breaks.
+// Run: node test/today.test.mjs
+import assert from "node:assert/strict";
+import * as M from "../src/index.js";
+
+const SITE = "https://www.rallytakesthetrain.com";
+const BASE = "/christmas-events/testville-ny";
+const CANON = SITE + BASE;
+const WK = CANON + "/this-weekend";
+
+// the clock: Wednesday, December 2, 2026, 1:00 pm in the city (UTC-05:00)
+const T = new Date("2026-12-02T13:00:00-05:00").getTime();
+const RealDate = Date;
+globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [T])); } static now() { return T; } };
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+const CARDS = [
+  // id, slug, name, cal dates [date, start, end, rangeEnd], free, when line, start for JSON-LD
+  ["ev-a", "winter-village-testville-ny", "Winter Village at Test Park", [["2026-10-28", "10:00", "22:00", "2027-01-03"]], true, "Wednesday, October 28, 2026 to Sunday, January 3, 2027", "2026-10-28T10:00:00-05:00", "2027-01-03T22:00:00-05:00"],
+  ["ev-b", "breakfast-with-santa-testville-ny", "Breakfast with Santa at Test Diner", [["2026-12-05", "10:00", "11:30"], ["2026-12-06", "10:00", "11:30"]], false, "Saturday, December 5 and Sunday, December 6, 2026", "2026-12-05T10:00:00-05:00", "2026-12-05T11:30:00-05:00"],
+  ["ev-c", "tree-lighting-testville-ny", "Testville Tree Lighting", [["2026-12-02", "19:00", "21:00"]], true, "Wednesday, December 2, 2026, 7:00 to 9:00 pm", "2026-12-02T19:00:00-05:00", "2026-12-02T21:00:00-05:00"],
+  ["ev-d", "morning-carols-testville-ny", "Morning Carols at Test Library", [["2026-12-02", "09:00", "10:00"]], true, "Wednesday, December 2, 2026, 9:00 to 10:00 am", "2026-12-02T09:00:00-05:00", "2026-12-02T10:00:00-05:00"],
+  ["ev-e", "nutcracker-matinee-testville-ny", "Nutcracker Matinee at Test Theater", [["2026-12-06", "15:00", "17:00"]], false, "Sunday, December 6, 2026, 3:00 to 5:00 pm", "2026-12-06T15:00:00-05:00", "2026-12-06T17:00:00-05:00"],
+];
+const card = ([id, slug, name, d, free, when]) =>
+  `<section class="rtt-pe-ride" id="${id}" data-cal="${esc(JSON.stringify({ n: name, l: "Test Venue, 1 Main St, Testville, NY", d }))}" data-xf-fl="${free ? "free" : ""}" data-xf-ty="Holiday event">` +
+  `<div class="rtt-xh"><h3 id="${id}-h"><a class="rtt-evp-h" href="/christmas-events/${slug}" data-rtt-evp="${slug}">${name}</a></h3></div>` +
+  `<ul class="rtt-xc" role="list"><li><span class="rtt-xc__sr">When: </span><span class="rtt-xc__v">${when}</span></li>` +
+  `<li><span class="rtt-xc__sr">Where: </span><span class="rtt-xc__v">Test Venue, 1 Main St, Testville, NY</span></li>` +
+  `<li><span class="rtt-xc__sr">Cost: </span><span class="rtt-xc__v">${free ? "Free" : "$25 per child"}</span></li></ul>` +
+  `<p>${name} is a family event in Testville that the guide describes at length on the city page.</p></section>`;
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BlogPosting", "@id": CANON + "#post", headline: "Christmas Events for Kids in Testville (2026)", url: CANON },
+    ...CARDS.map(([id, slug, name, , free, , sd, ed]) => ({
+      "@type": "Event", "@id": CANON + "#event-" + slug, name, description: `${name}: a holiday outing for families with young kids, with a few words only the event data has.`,
+      startDate: sd, endDate: ed, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: "Test Venue", address: { "@type": "PostalAddress", streetAddress: "1 Main St", addressLocality: "Testville", addressRegion: "NY", addressCountry: "US" } },
+      url: SITE + "/christmas-events/" + slug, subjectOf: { "@id": CANON + "#post" }, ...(free ? { isAccessibleForFree: true } : {})
+    }))
+  ]
+};
+const site = { "@context": "https://schema.org", "@graph": [
+  { "@type": "WebSite", "@id": SITE + "/#website", url: SITE + "/", name: "Rally Takes the Train" },
+  { "@type": "Organization", "@id": SITE + "/#org", name: "Rally Takes the Train" },
+  { "@type": "Person", "@id": SITE + "/#kelsey", name: "Kelsey Lizee Cecil" },
+  { "@type": "Book", "@id": SITE + "/#book", name: "Rally Takes the Train" }
+] };
+const ORIGIN = `<!doctype html><html lang="en-US"><head><title>Testville Christmas Events for Kids 2026: 5 Events, 3 Free</title>
+<meta name="description" content="Christmas events for kids in Testville for 2026: 3 free events and a tree lighting."/>
+<link rel="canonical" href="${CANON}"/><meta property="og:title" content="Testville Christmas Events for Kids 2026"/><meta property="og:url" content="${CANON}"/>
+<meta property="og:latitude" content="41.1"/><meta property="og:longitude" content="-73.9"/><meta property="og:image" content="http://images.example.com/testville.jpg"/>
+<link rel="alternate" hreflang="en-us" href="${CANON}"/></head><body><header id="header">Site header</header>
+<main id="page" class="container" role="main"><article><h1>Christmas Events for Kids in Testville (2026)</h1>
+<p>Rally found 5 Christmas events for kids in Testville this year, from a tree lighting to breakfast with Santa.</p>
+<div class="rtt-xf" id="find"></div>${CARDS.map(card).join("\n")}
+<script type="application/ld+json">${JSON.stringify(graph)}</script></article></main>
+<footer>Site footer</footer><script type="application/ld+json">${JSON.stringify(site)}</script></body></html>`;
+
+const city = M.addMultiDates(ORIGIN, "2026-12-02");
+const wk = M.mdWeekendPage(city, BASE);
+assert.ok(city && wk, "both pages build");
+
+const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const nodes = (h) => lds(h).flatMap((j) => j["@graph"] || [j]);
+const tag = (h, re) => (h.match(re) || [])[1] || "";
+const main = (h) => h.slice(h.indexOf('<main id="page"'), h.indexOf("</main>"));
+const text = (h) => main(h).replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, " ").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/gi, " ").replace(/\s+/g, " ").trim().toLowerCase();
+let n = 0;
+const test = (name, fn) => { fn(); n++; };
+
+// Rule 1: its own page, for its own searches
+test("own title, H1, description, canonical and sharing tags", () => {
+  assert.notEqual(tag(wk, /<title>([^<]*)/), tag(city, /<title>([^<]*)/));
+  assert.match(tag(wk, /<title>([^<]*)/), /Today &amp; This Weekend/);
+  assert.match(tag(wk, /<h1[^>]*>([\s\S]*?)<\/h1>/), /Today and This Weekend/);
+  assert.notEqual(tag(wk, /<meta name="description" content="([^"]*)"/), tag(city, /<meta name="description" content="([^"]*)"/));
+  assert.equal(tag(wk, /<link rel="canonical" href="([^"]*)"/), WK);
+  assert.equal(tag(wk, /<meta property="og:url" content="([^"]*)"/), WK);
+  assert.ok(!/hreflang=/.test(wk.slice(0, wk.indexOf("<main"))), "no hreflang copied from the city page");
+  assert.equal((main(wk).match(/<h1\b/g) || []).length, 1, "one H1");
+});
+
+// Rule 2: the city page is the season guide; its card is a teaser that sends people to the today page
+test("city card is a teaser, not a second today page", () => {
+  const sec = city.slice(city.indexOf("data-md-agenda") - 40, city.indexOf("</section>", city.indexOf("data-md-agenda")));
+  assert.doesNotMatch(tag(sec, /<h2[^>]*>([\s\S]*?)<\/h2>/), /today|tomorrow|this weekend/i);
+  assert.ok(sec.includes(BASE + "/this-weekend"), "the card links to the today page");
+  assert.ok(!nodes(city).some((x) => x["@type"] === "ItemList" && /#(today|weekend)$/.test(x["@id"] || "")), "the dated lists live on the today page only");
+});
+
+// Rule 3: content the city page does not have
+test("content of its own: quick answers, venue and cost on every row, little copied text", () => {
+  assert.equal((wk.match(/class="rtt-wk__q"/g) || []).length, 3);
+  const rows = main(wk).match(/<li class="[^"]*"[^>]*><a href="[^"]+" data-ag>[\s\S]*?<\/li>/g) || [];
+  assert.ok(rows.length >= 5);
+  for (const r of rows) assert.match(r, /rtt-wk__meta/, "venue or cost on each row");
+  const sh = (t) => { const w = t.split(" "), s = new Set(); for (let i = 0; i + 8 <= w.length; i++) s.add(w.slice(i, i + 8).join(" ")); return s; };
+  const a = sh(text(wk)), b = sh(text(city)); let both = 0; for (const x of a) if (b.has(x)) both++;
+  const share = both / a.size;
+  assert.ok(share < 0.35, `today page shares ${(share * 100).toFixed(0)}% of its 8-word runs with the city page (limit 35%)`);
+});
+
+// Rule 4: time-aware, so it never lists what has already finished
+test("finished events leave Today", () => {
+  const today = main(wk).slice(main(wk).indexOf('id="today"'), main(wk).indexOf('id="weekend"'));
+  assert.ok(today.includes("Testville Tree Lighting"));
+  assert.ok(!today.includes("Morning Carols"), "the 9 am event is over at 1 pm");
+});
+
+// Rule 5: structured data that is complete, valid and only describes what the page shows
+test("structured data", () => {
+  const all = nodes(wk), own = lds(wk).find((j) => (j["@graph"] || []).some((x) => x["@type"] === "CollectionPage"))["@graph"];
+  const types = own.map((x) => x["@type"]);
+  for (const t of ["CollectionPage", "BreadcrumbList", "ItemList", "FAQPage"]) assert.ok(types.includes(t), t);
+  assert.ok(!JSON.stringify(own).match(/"VideoObject"|"BroadcastEvent"/), "no video markup of its own without a video on the page");
+  assert.ok(!all.some((x) => x["@type"] === "BlogPosting" && x["@id"] === CANON + "#post" && x.articleBody), "the city page's article is not copied");
+  const cp = own.find((x) => x["@type"] === "CollectionPage");
+  for (const k of ["name", "description", "url", "datePublished", "dateModified", "isPartOf", "publisher", "author", "about", "contentLocation", "audience", "breadcrumb", "mainEntity", "hasPart", "relatedLink", "speakable", "primaryImageOfPage"]) assert.ok(cp[k] !== undefined, "CollectionPage." + k);
+  assert.match(cp.dateModified, /^2026-12-02T13:00-05:00$/);
+  assert.match(cp.primaryImageOfPage.url, /^https:/);
+  // every reference resolves to a node on the page
+  const ids = new Set(); const walk = (o) => { if (o && typeof o === "object") { if (o["@id"] && Object.keys(o).length > 1) ids.add(o["@id"]); Object.values(o).forEach(walk); } }; all.forEach(walk);
+  const refs = []; const walk2 = (o) => { if (o && typeof o === "object") { if (o["@id"] && Object.keys(o).length === 1) refs.push(o["@id"]); Object.values(o).forEach(walk2); } }; walk2(own);
+  assert.deepEqual([...new Set(refs.filter((r) => !ids.has(r)))], []);
+  // lists match the page, and every Event is usable
+  for (const l of own.filter((x) => x["@type"] === "ItemList")) {
+    assert.equal(l.numberOfItems, l.itemListElement.length);
+    l.itemListElement.forEach((li, i) => {
+      assert.equal(li.position, i + 1);
+      const e = li.item; if (!e) { assert.match(li.url, /^https:/); return; }
+      for (const k of ["name", "startDate", "location", "url"]) assert.ok(e[k], `Event.${k} (${e.name})`);
+      assert.match(e.url, /^https:\/\//);
+      assert.ok(main(wk).includes(esc(e.name).replace(/&quot;/g, '"')) || main(wk).includes(e.name), "each listed Event is on the page");
+    });
+  }
+  // the FAQ is the visible quick answers, word for word
+  const faq = own.find((x) => x["@type"] === "FAQPage");
+  for (const q of faq.mainEntity) { assert.ok(main(wk).includes(esc(q.name)), "question shown: " + q.name); assert.ok(main(wk).includes(esc(q.acceptedAnswer.text)), "answer shown"); }
+});
+
+// Rule 6: every Add to my plan button has the event data the planner needs
+test("plan buttons", () => {
+  const pd = JSON.parse(tag(wk, /<script type="application\/json" id="rtt-wk-plan"[^>]*>([\s\S]*?)<\/script>/));
+  assert.equal(tag(wk, /id="rtt-wk-plan" data-city="([^"]*)"/), "testville-ny");
+  const keys = [...wk.matchAll(/data-wk-plan="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(keys.length >= 5);
+  for (const k of keys) { assert.ok(pd[k] && pd[k].n && Array.isArray(pd[k].d) && pd[k].d.length, "plan data for " + k); }
+  assert.equal((wk.match(/See the details and price/g) || []).length, keys.length);
+});
+
+console.log(`${n} today-page tests passed`);
