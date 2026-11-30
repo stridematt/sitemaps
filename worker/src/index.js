@@ -1719,6 +1719,26 @@ function mdSection(cal) {
   return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>See all ${days.length} dates and times</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
 }
 var MD_CSS = `<style id="rtt-md-css">
+aside.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #cfe3d6;border-radius:18px;background:#f4faf6;text-align:start}
+.rtt-conf__top{display:flex;align-items:center;gap:12px}
+.rtt-conf__badge{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f6b45;color:#fff;box-shadow:0 6px 14px -8px rgba(31,107,69,.9)}
+.rtt-post.rtt-post aside.rtt-conf p.rtt-conf__k{margin:0 0 2px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em!important;text-transform:uppercase;color:#1f6b45!important}
+.rtt-post.rtt-post aside.rtt-conf h2.rtt-conf__h{margin:0!important;font:600 clamp(19px,3.2vw,23px)/1.25 "Fraunces",Georgia,serif!important;color:#1d2b23!important}
+.rtt-post.rtt-post aside.rtt-conf p.rtt-conf__p{margin:10px 0 0!important;font:400 15.5px/1.55 "Nunito",sans-serif!important;color:#33443a!important}
+aside.rtt-conf details.rtt-conf__x{margin:12px 0 0}
+.rtt-post aside.rtt-conf details.rtt-conf__x>summary{display:inline-flex!important;align-items:center;gap:8px;min-height:0!important;padding:8px 14px!important;border-radius:999px!important;border:1.5px solid #9cc7ad!important;background:#fff!important;color:#1f6b45!important;font:800 14px/1.2 "Nunito",sans-serif!important;list-style:none;cursor:pointer;box-shadow:none!important;justify-content:flex-start!important}
+.rtt-post aside.rtt-conf details.rtt-conf__x>summary::-webkit-details-marker{display:none}
+.rtt-post aside.rtt-conf details.rtt-conf__x>summary::after{content:""!important;width:7px;height:7px;margin:-3px 0 0 2px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s ease;font-size:0!important}
+.rtt-post aside.rtt-conf details.rtt-conf__x[open]>summary::after{margin-top:3px;transform:rotate(-135deg)}
+.rtt-post aside.rtt-conf details.rtt-conf__x>summary:hover{background:#eaf5ee!important}
+.rtt-conf__n{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1f6b45;color:#fff;font:800 12px/1 "Nunito",sans-serif}
+.rtt-post.rtt-post aside.rtt-conf ul.rtt-conf__l{list-style:none!important;margin:12px 0 0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 18px;animation:rtt-go-in .22s ease-out}
+.rtt-post.rtt-post aside.rtt-conf ul.rtt-conf__l li{display:flex;align-items:flex-start;gap:8px;margin:0!important;padding:0!important;font:700 14.5px/1.4 "Nunito",sans-serif!important;color:#1d2b23!important}
+aside.rtt-conf ul.rtt-conf__l li::before{display:none!important;content:none!important}
+aside.rtt-conf ul.rtt-conf__l li svg{flex:none;margin-top:2px;padding:3px;box-sizing:content-box;border-radius:50%;background:#1f6b45;color:#fff}
+.rtt-post.rtt-post aside.rtt-conf p.rtt-conf__o{margin:14px 0 0!important;padding-top:12px;border-top:1px solid #d6e8dc;font:400 13.5px/1.55 "Nunito",sans-serif!important;color:#55685c!important}
+.rtt-post aside.rtt-conf p.rtt-conf__o a{color:#b8443a!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+
 #rtt-big details.rtt-lx{margin:14px 0 0;border:1px solid rgba(43,38,34,.12);border-radius:16px;background:#fff;overflow:hidden}
 #rtt-big details.rtt-lx>summary{display:flex;align-items:center;justify-content:flex-start!important;gap:10px;min-height:0!important;padding:14px 16px!important;border:0!important;border-radius:0!important;background:#fff!important;color:#2b2622!important;box-shadow:none!important;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s ease}
 #rtt-big details.rtt-lx>summary::after{content:none!important;display:none!important}
@@ -2633,6 +2653,17 @@ function mdCollapseLinks(html) {
     return `<details class="rtt-lx"><summary><h3>${title}</h3><span class="rtt-lx__n">${n} ${what}</span><span class="rtt-lx__go"><span class="rtt-lx__show">Show</span><span class="rtt-lx__hide">Hide</span></span></summary>${a}${links}${b}</details>`;
   });
 }
+/* ---- Nov 30 2026 (owner request): the "Rally's promise to parents" box (aside.rtt-vf, rewritten in the page by the
+   rtt-vf-v2 script) becomes a smaller one that says plainly that every event was researched and confirmed, with
+   what we check folded away. New class (rtt-conf) so the old script leaves it alone. ---- */
+var MD_CF_CHECKS = ["Dates, times and the exact address", "Ticket prices for adults, kids and families", "Age range and what kids can do", "Parking and public transit", "Restrooms, changing stations and stroller access", "Accessibility and sensory-friendly options", "Indoors or outdoors, and the bad-weather plan", "How big a crowd to expect"];
+var MD_CHECK_SVG = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function mdConfirmBox(city) {
+  return `<aside class="rtt-conf" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">Researched and confirmed</p><h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all ${city} Christmas events</h2></div></div>`
+    + `<p class="rtt-conf__p">We researched every event and confirmed the details on the organizer’s own website, so you don’t have to. You can plan your Christmas with confidence.</p>`
+    + `<details class="rtt-conf__x"><summary><span>See all of the things we check</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
+    + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2662,6 +2693,8 @@ function addMultiDates(html, today) {
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
+  out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");
+  out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out)));   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
   out = b > 0 ? out.slice(0, b) + MD_JS + out.slice(b) : out + MD_JS;
@@ -3190,4 +3223,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox };
