@@ -4,7 +4,7 @@
 
 rallytakesthetrain.com is the official website for the book. It is operated by the author. The paperback is bought on Amazon or Barnes & Noble, and that retailer's return policy applies; signed, personalized copies are sold in the site's own Rally Shop, alongside gifts made from the book's art (puzzle, mug, prints, apparel and more). Every illustration in the book is real watercolor on paper, painted by hand. No AI-generated imagery was used in the book or on the site.
 
-Beyond the book, the site publishes free family guides. As of November 29, 2026 the site has about 27,350 pages (not counting about 18,000 individual event listings):
+Beyond the book, the site publishes free family guides. As of November 30, 2026 the site has about 27,350 pages (not counting about 18,000 individual event listings):
 
 - Christmas 2026: Christmas events for kids in 4,431 cities across 46 countries, Christmas Eve church services at 12,122 churches in 1,106 cities in the U.S., Canada, the UK, Australia and Japan (with French pages for Quebec and Japanese pages for Japan), a free Christmas Eve tracker for kids (Rally's Christmas Eve Express), how to say Merry Christmas in 103 languages, Christmas history by city, Christmas gift guides by age, and Christmas train rides in every U.S. state plus France, Germany, Austria, Switzerland, the UK and Italy.
 - Train travel with kids: all 42 Amtrak routes (a practical guide and a stop-by-stop itinerary for each), Halloween and Thanksgiving train rides, and dog and pet policies for 84 trains and transit systems in the U.S. and Canada.
@@ -12,12 +12,6 @@ Beyond the book, the site publishes free family guides. As of November 29, 2026 
 - For teachers: 43 free, standards-aligned train lesson plans for Pre-K to 5th grade, a read-aloud guide and a field trip planner.
 - Grief and remembering: "Finding the Light After Loss," a library for adults who have lost a parent and for parents helping children who miss a grandparent.
 - Reading at home, gift ideas and corgi articles on the blog.
-
-## What's on today
-
-Christmas city guides show what is on today, or tomorrow once today's events have finished, and this weekend. That section updates itself. Each city also has its own page for today and this weekend: every event with times, the venue, the cost and a short description. It refreshes about every 10 minutes. Every one of these guides also has a plain-text copy for AI assistants and readers. The copy has the same lists in the city's local time, then every upcoming event with when, where and cost. It's rebuilt automatically at least once an hour, and it carries an "Updated" time and a canonical link to the full guide:
-
-- [Christmas events in New York City today and this weekend, for kids, families and couples](https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend). Plain-text copy: [new-york-ny.md](https://www.rallytakesthetrain.com/christmas-events/new-york-ny.md). Full season guide: [Christmas events in New York City for kids, families and couples](https://www.rallytakesthetrain.com/christmas-events/new-york-ny)
 
 A full index of every page is below. The short sections come first; the three large directories (train museums, Christmas Eve services by country and city, Christmas events by country and city) are at the end. In those three directories the links are written as paths on this site (https://www.rallytakesthetrain.com plus the path). A copy of this file with every address written in full is at [llms-full.txt](https://www.rallytakesthetrain.com/llms-full.txt).
 
@@ -61,7 +55,7 @@ A full index of every page is below. The short sections come first; the three la
 - The book is suitable for a child who is grieving a grandparent, but the story itself contains no death or loss.
 - The coloring pages are traced by hand from the original watercolors; they are not AI-generated.
 - The train, holiday event, church service, museum and pet policy guides are independent family guides. The site is not affiliated with Amtrak, any railroad, church, museum, or event host, and schedules, prices and policies should be confirmed with the operator or host. A "Museum Verified" badge on a museum page means that museum reviewed and approved its own page; it is not a paid placement.
-- Many guides are seasonal and updated daily. Counts on this page (cities, events, churches, ratings) are as of November 29, 2026; the live page is the source of truth.
+- Many guides are seasonal and updated daily. Counts on this page (cities, events, churches, ratings) are as of November 30, 2026; the live page is the source of truth.
 
 ## Languages and international pages (hreflang)
 
@@ -2012,7 +2006,7 @@ Links under the headings below are written as paths on this site: put https://ww
 
 ## Christmas Eve services by country, region, city and tradition (2026)
 
-Christmas Eve is Thursday, December 24, 2026. Each page lists churches with a Christmas Eve service, family and children's services first, with addresses, maps and 2026 times as each church posts them. Every listing links to the church's own page; confirm times there. As of November 29, 2026: 12,122 churches in 1,106 cities in five countries (the United States, Canada, the United Kingdom, Australia and Japan), plus French-language pages for Quebec and French-speaking Canada. Cities are added weekly.
+Christmas Eve is Thursday, December 24, 2026. Each page lists churches with a Christmas Eve service, family and children's services first, with addresses, maps and 2026 times as each church posts them. Every listing links to the church's own page; confirm times there. As of November 30, 2026: 12,122 churches in 1,106 cities in five countries (the United States, Canada, the United Kingdom, Australia and Japan), plus French-language pages for Quebec and French-speaking Canada. Cities are added weekly.
 
 - [Christmas Eve Services Near Me 2026: Times by City](https://www.rallytakesthetrain.com/christmas-eve-services-near-me): the searchable hub, with a guide for each country
 - [Add your church's Christmas Eve services (free listing)](https://www.rallytakesthetrain.com/add-christmas-eve-service)
@@ -3409,7 +3403,7 @@ By city, with tradition pages after the semicolon:
 
 ## Christmas events for kids: every country, state and city guide (2026)
 
-4,431 city guides in 46 countries (as of November 29, 2026). Each guide lists confirmed Christmas events for kids (Santa visits, story times, tree lightings, markets, light displays, holiday shows) with dates, times, costs and a link to the host, plus the story of Christmas in that city. Thousands of individual event pages sit under these guides and are not listed here; each city guide links to them.
+4,431 city guides in 46 countries (as of November 30, 2026). Each guide lists confirmed Christmas events for kids (Santa visits, story times, tree lightings, markets, light displays, holiday shows) with dates, times, costs and a link to the host, plus the story of Christmas in that city. Thousands of individual event pages sit under these guides and are not listed here; each city guide links to them.
 
 - [Christmas Events for Kids Near Me 2026](https://www.rallytakesthetrain.com/christmas-events-for-kids): the searchable finder and map
 - [Christmas Events for Kids: latest guides](https://www.rallytakesthetrain.com/christmas-events): the running index
@@ -13413,6 +13407,15 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Summerlea United Church : Noël 2026 à Dorval, 1 célébration](https://www.rallytakesthetrain.com/eglises-quebec/summerlea-united-church-eglise-unie-summerlea-dorval-qc)
 - [The Church of St. Andrew and St. Paul : Noël 2026, 2 célébrations](https://www.rallytakesthetrain.com/eglises-quebec/the-church-of-st-andrew-and-st-paul-montreal-qc)
 - [The Church of St. Andrew and St. Paul : Noël 2026, 2 célébrations](https://www.rallytakesthetrain.com/eglises-quebec/the-church-of-st-andrew-and-st-paul-westmount-qc)
+- [Best Advent Calendars 2026: 6 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-advent-calendars)
+- [Best Artificial Christmas Trees 2026: 8 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-artificial-christmas-trees)
+- [Black Friday & Cyber Monday Kids Craft Deals: Up to 50% Off Kits](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-arts-and-crafts-deals-for-kids)
+- [Black Friday & Cyber Monday Barbie and Doll Deals: Up to 55% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-barbie-and-doll-deals)
+- [Black Friday & Cyber Monday Bluey and PAW Patrol Toy Deals: Up to 65% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-bluey-and-paw-patrol-toy-deals)
+- [Black Friday & Cyber Monday Board Game Deals for Kids: To 60% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-board-game-deals-for-kids)
+- [Black Friday & Cyber Monday Disney Toy Deals: Up to 62% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-disney-toy-deals)
+- [Black Friday & Cyber Monday Educational Toy Deals: Up to 56% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-educational-toy-deals)
+- [Black Friday & Cyber Monday Furby and Plush Deals: Up to 63% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-furby-and-plush-deals)
 - [Best Black Friday Gifts for 1 Year Olds 2026: Up to 41% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-1-year-olds)
 - [Best Black Friday Gifts for 10 Year Olds 2026: Up to 55% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-10-year-olds)
 - [Best Black Friday Gifts for 2 Year Olds 2026: Up to 62% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-2-year-olds)
@@ -13424,6 +13427,13 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Black Friday Gifts for 8 Year Olds 2026: Up to 56% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-8-year-olds)
 - [Best Black Friday Gifts for 9 Year Olds 2026: Up to 55% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-9-year-olds)
 - [Best Black Friday Gifts for Kids 2026: Up to 63% Off by Age](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-gifts-for-kids)
+- [Black Friday & Cyber Monday LEGO Deals for Kids: Up to 50% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-lego-deals-for-kids)
+- [Black Friday & Cyber Monday Magnetic Tile Deals: Up to 44% Off Sets](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-magnetic-tile-deals)
+- [Black Friday & Cyber Monday Marvel and Star Wars Toy Deals: Up to 40% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-marvel-and-star-wars-toy-deals)
+- [Black Friday & Cyber Monday Melissa & Doug Deals: Up to 65% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-melissa-and-doug-deals)
+- [Black Friday & Cyber Monday STEM Toy Deals: Up to 56% Off Kits](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-stem-toy-deals)
+- [Black Friday & Cyber Monday Stocking Stuffers for Kids: Under $10](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-stocking-stuffer-deals-for-kids)
+- [Black Friday & Cyber Monday Toddler Toy Deals: Up to 54% Off](https://www.rallytakesthetrain.com/gift-guides/best-black-friday-toddler-toy-deals)
 - [Best Art Gifts for 1 Year Olds: 4 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-art-gifts-for-1-year-olds)
 - [Best Art Gifts for 10 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-art-gifts-for-10-year-olds)
 - [Best Art Gifts for 2 Year Olds: 8 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-art-gifts-for-2-year-olds)
@@ -13444,6 +13454,8 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Christmas Books for 7 Year Olds: 11 Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-books-for-7-year-olds)
 - [Best Christmas Books for 8 Year Olds: 11 Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-books-for-8-year-olds)
 - [Best Christmas Books for 9 Year Olds: 10 Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-books-for-9-year-olds)
+- [Best Christmas Decorations 2026: 100+ Picks for Every Room](https://www.rallytakesthetrain.com/gift-guides/best-christmas-decorations)
+- [Best Christmas Decorations for Kids 2026: 6 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-decorations-for-kids)
 - [Best Games for 1 Year Olds: 3 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-1-year-olds)
 - [Best Games for 10 Year Olds: 10 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-10-year-olds)
 - [Best Games for 2 Year Olds: 7 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-2-year-olds)
@@ -13454,8 +13466,11 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Games for 7 Year Olds: 10 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-7-year-olds)
 - [Best Games for 8 Year Olds: 10 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-8-year-olds)
 - [Best Games for 9 Year Olds: 10 Christmas Picks (2026)](https://www.rallytakesthetrain.com/gift-guides/best-christmas-games-for-9-year-olds)
+- [Best Christmas Garlands 2026: 7 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-garlands)
 - [Best Christmas Gifts for 10 Year Olds 2026: 12 Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-gifts-for-10-year-olds)
 - [Best Christmas Gifts for 9 Year Olds 2026: 12 Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-gifts-for-9-year-olds)
+- [Best Christmas Nutcrackers 2026: 6 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-nutcrackers)
+- [Best Christmas Ornaments 2026: 8 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-ornaments)
 - [Best Outdoor Toys for 1 Year Olds: 6 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-1-year-olds)
 - [Best Outdoor Toys for 10 Year Olds: 8 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-10-year-olds)
 - [Best Outdoor Toys for 2 Year Olds: 10 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-2-year-olds)
@@ -13466,6 +13481,8 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Outdoor Toys for 7 Year Olds: 10 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-7-year-olds)
 - [Best Outdoor Toys for 8 Year Olds: 9 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-8-year-olds)
 - [Best Outdoor Toys for 9 Year Olds: 8 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-outdoor-toys-for-9-year-olds)
+- [Best Christmas Pillows and Blankets 2026: 14 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-pillows-and-blankets)
+- [Best Christmas Ribbon and Bows 2026: 7 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-ribbon-and-bows)
 - [Best STEM Toys for 1 Year Olds: 5 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stem-toys-for-1-year-olds)
 - [Best STEM Toys for 10 Year Olds: 10 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stem-toys-for-10-year-olds)
 - [Best STEM Toys for 2 Year Olds: 7 Christmas Gifts](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stem-toys-for-2-year-olds)
@@ -13486,6 +13503,8 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Stocking Stuffers for 7 Year Olds: 10 Under $25](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stocking-stuffers-for-7-year-olds)
 - [Best Stocking Stuffers for 8 Year Olds: 10 Under $25](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stocking-stuffers-for-8-year-olds)
 - [Best Stocking Stuffers for 9 Year Olds: 10 Under $25](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stocking-stuffers-for-9-year-olds)
+- [Best Christmas Stockings 2026: 8 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-stockings)
+- [Best Christmas Table Decorations 2026: 8 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-table-decorations)
 - [Best Train Gifts for 1 Year Olds: 5 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-1-year-olds)
 - [Best Train Gifts for 10 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-10-year-olds)
 - [Best Train Gifts for 2 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-2-year-olds)
@@ -13496,6 +13515,22 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Best Train Gifts for 7 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-7-year-olds)
 - [Best Train Gifts for 8 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-8-year-olds)
 - [Best Train Gifts for 9 Year Olds: 9 Christmas Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-gifts-for-9-year-olds)
+- [Best Christmas Train Sets 2026: 7 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-train-sets)
+- [Best Christmas Tree Lights 2026: 12 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-tree-lights)
+- [Best Christmas Tree Skirts and Collars 2026: 8 Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-tree-skirts-and-collars)
+- [Best Christmas Tree Toppers 2026: 8 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-tree-toppers)
+- [Best Christmas Village Sets 2026: 9 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-village-sets)
+- [Best Christmas Window Candles 2026: 7 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-window-candles)
+- [Best Christmas Wreaths 2026: 9 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-christmas-wreaths)
+- [Black Friday & Cyber Monday Decoration Deals: Up to 68% Off](https://www.rallytakesthetrain.com/gift-guides/best-cyber-week-christmas-decoration-deals)
+- [Best Nativity Sets 2026: 6 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-nativity-sets)
+- [Best Outdoor Christmas Decorations 2026: 10 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-outdoor-christmas-decorations)
+- [Best Outdoor Christmas Lights 2026: 11 Top-Rated Picks](https://www.rallytakesthetrain.com/gift-guides/best-outdoor-christmas-lights)
+- [Christmas Tree Decorations 2026: 51 Picks by Category](https://www.rallytakesthetrain.com/gift-guides/christmas-decorations-for-the-tree)
+- [Christmas Decorations for Kids and Family Traditions](https://www.rallytakesthetrain.com/gift-guides/christmas-decorations-kids-and-traditions)
+- [Mantel and Living Room Christmas Decor (2026 Guide)](https://www.rallytakesthetrain.com/gift-guides/christmas-decorations-mantel-and-living-room)
+- [Outdoor Christmas Decorating 2026: 30 Picks by Category](https://www.rallytakesthetrain.com/gift-guides/christmas-decorations-outdoor)
+- [Christmas Table and Display Decor 2026: 23 Picks by Category](https://www.rallytakesthetrain.com/gift-guides/christmas-decorations-table-and-displays)
 - [Gottesdienste an Heiligabend in Deutschland](https://www.rallytakesthetrain.com/gottesdienste-heiligabend-deutschland)
 - [Gottesdienste an Heiligabend in Deutschland](https://www.rallytakesthetrain.com/gottesdienste-heiligabend-deutschland-1)
 - [Heiligabend-Gottesdienste in Aachen 2026: Uhrzeiten](https://www.rallytakesthetrain.com/gottesdienste-heiligabend-deutschland/aachen-de)
