@@ -252,16 +252,16 @@ test("discover: robots allow large previews, today page has its own 1200px image
   assert.equal(M.mdWkImg(BASE), null, "cities without an image keep the city image");
   M.MD_WK_IMG.add(BASE);
   try {
-    const page = M.mdWeekendPage(city, BASE, SV), u = `https://www.rallytakesthetrain.com/img/events/${BASE.split("/").pop()}-this-weekend`, pu = `https://www.rallytakesthetrain.com${BASE}/this-weekend`;
+    const page = M.mdWeekendPage(city, BASE, SV), u = `https://www.rallytakesthetrain.com/img/events/christmas-events-${BASE.split("/").pop()}-today-this-weekend-2026`, pu = `https://www.rallytakesthetrain.com${BASE}/this-weekend`;
     assert.ok(page.includes(`<meta property="og:image" content="${u}-16x9.jpg"`) && page.includes('<meta property="og:image:width" content="1200"') && page.includes('<meta property="og:image:height" content="675"'));
     const ld = JSON.parse(page.match(/<script type="application\/ld\+json" id="rtt-wk-ld">([\s\S]*?)<\/script>/)[1]), cp = ld["@graph"][0];
     assert.equal(cp.primaryImageOfPage["@id"], pu + "#image");
-    assert.deepEqual(cp.image.map((x) => [x.url, x.width, x.height]), [[u + "-16x9.jpg", 1200, 675], [u + ".jpg", 1200, 800]]);
+    assert.deepEqual(cp.image.map((x) => [x.url, x.width, x.height]), [[u + "-16x9.jpg", 1200, 675], [u + ".jpg", 1200, 800], [u + "-4x3.jpg", 1200, 900], [u + "-1x1.jpg", 1200, 1200]]);
     const sm = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com${BASE}</loc>\n  </url></urlset>`, "2026-12-01");
     assert.ok(!sm.includes("<image:loc>") || sm.includes(`<image:loc>${u}-16x9.jpg</image:loc>`));
   } finally { M.MD_WK_IMG.delete(BASE); }
   const sm2 = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny</loc>\n  </url></urlset>`, "2026-12-01");
-  assert.ok(sm2.includes("<image:loc>https://www.rallytakesthetrain.com/img/events/new-york-ny-this-weekend-16x9.jpg</image:loc>"), "New York's today page lists its image in the sitemap");
+  assert.ok(sm2.includes("<image:loc>https://www.rallytakesthetrain.com/img/events/christmas-events-new-york-ny-today-this-weekend-2026-16x9.jpg</image:loc>"), "New York's today page lists its image in the sitemap");
 });
 
 // City page opening: for kids, families and couples, what the guide is and how to use it

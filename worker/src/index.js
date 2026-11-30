@@ -2430,8 +2430,10 @@ var MD_WK_LAUNCH = "2026-11-30";
 var MD_WK_IMG = new Set(["/christmas-events/new-york-ny"]);
 function mdWkImg(base) {
   if (!MD_WK_IMG.has(base)) return null;
-  const u = SITE_ORIGIN + "/img/events/" + base.split("/").pop() + "-this-weekend";
-  return { wide: { url: u + "-16x9.jpg", w: 1200, h: 675 }, social: { url: u + ".jpg", w: 1200, h: 800 } };
+  // same files and D1 record (rtt_event_images, slug "<city>/this-weekend") as the event images, so the page is
+  // also in /event-image-sitemap.xml; the file name carries the year so a new season never meets an old cached copy
+  const u = SITE_ORIGIN + "/img/events/christmas-events-" + base.split("/").pop() + "-today-this-weekend-2026";
+  return { wide: { url: u + "-16x9.jpg", w: 1200, h: 675 }, social: { url: u + ".jpg", w: 1200, h: 800 }, more: [{ url: u + "-4x3.jpg", w: 1200, h: 900 }, { url: u + "-1x1.jpg", w: 1200, h: 1200 }] };
 }
 /* every page this Worker serves allows large image and video previews (Google Discover and Search) */
 var MD_ROBOTS = "max-image-preview:large, max-snippet:-1, max-video-preview:-1";
@@ -2456,7 +2458,7 @@ function mdWkSchema(o) {
       datePublished: MD_WK_LAUNCH, dateModified: stamp, isPartOf: site("#website"), publisher: site("#org"), author: site("#kelsey"),
       about: { "@type": "Thing", name: `Christmas events in ${cityT} for kids, families and couples` },
       audience: [{ "@type": "PeopleAudience", audienceType: "Families with children" }, { "@type": "PeopleAudience", audienceType: "Couples" }, { "@type": "PeopleAudience", audienceType: "Adults" }], contentLocation: city, spatialCoverage: city,
-      ...(o.img ? { primaryImageOfPage: { "@id": url + "#image" }, image: [o.img.wide, o.img.social].map((x, i) => ({ "@type": "ImageObject", ...(i ? {} : { "@id": url + "#image" }), url: x.url, contentUrl: x.url, width: x.w, height: x.h,
+      ...(o.img ? { primaryImageOfPage: { "@id": url + "#image" }, image: [o.img.wide, o.img.social, ...(o.img.more || [])].map((x, i) => ({ "@type": "ImageObject", ...(i ? {} : { "@id": url + "#image" }), url: x.url, contentUrl: x.url, width: x.w, height: x.h,
           caption: `Christmas events for kids in ${cityT} this weekend`, creditText: "Rally Takes the Train", creator: site("#org"), copyrightNotice: `© ${yr} Rally Takes the Train` })), thumbnailUrl: o.img.wide.url }
         : img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],

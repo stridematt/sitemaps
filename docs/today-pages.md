@@ -141,8 +141,12 @@ Each today page also gets its own lead image, so it doesn't share the city page'
 
 1. Render it from the Canva event-card template:
    `cd images-worker/pipeline && python3 -c "import render; [render.render(k,'Christmas Events for Kids This Weekend','<City>','UPDATED EVERY DAY').convert('RGB').save(f'/tmp/{k}.jpg',quality=88) for k in ('16x9','social')]"`
-2. Upload both to R2 (bucket `rally-event-images`, folder `events/`) as `<city-slug>-this-weekend-16x9.jpg` (1200x675) and
-   `<city-slug>-this-weekend.jpg` (1200x800). rtt-images serves them at `/img/events/<file>`.
+2. Render all four sizes (social, 16x9, 4x3, 1x1) with `xmp.build` metadata, named
+   `christmas-events-<city-slug>-today-this-weekend-<year>[-16x9|-4x3|-1x1].jpg`, upload them to R2 (bucket
+   `rally-event-images`, folder `events/`), and add a row to D1 `rtt_event_images` with slug `<city-slug>/this-weekend`
+   and that file name. The row puts the page and its four images in `/event-image-sitemap.xml`. (The city page itself
+   gets a row with slug `<city-slug>` and file `christmas-events-<city-slug>-<year>`: rtt-images then sets its og:image,
+   twitter:image and structured-data images, exactly as on event pages.)
 3. Add the city page path to `MD_WK_IMG` in `worker/src/index.js`.
 
 The wide image becomes the page's `og:image`, `twitter:image` and `primaryImageOfPage`, and both are listed in the sitemap.
