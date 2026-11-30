@@ -2905,122 +2905,83 @@ function mdAddCouplesFaq(html, path, today) {
   });
   return out;
 }
-/* owner request (Nov 30 2026): the home page's journey rail on the city page (New York first): the bar under the
-   header on phones and small screens, and on desktop a route map beside the guide (stations are the sections).
+/* owner request (Nov 30 2026): the home page's journey rail on the city page (New York first): a bar under the
+   header on phones, and on computers the same bar as a floating card over the guide's column (the side margins
+   hold ads).
    A small train rides a track under the header as the page scrolls; dots are the page's sections, the red runs as far
    as you have read, and the bar names the next stop and jumps there when tapped. Nothing shows without JavaScript. */
 var MD_RAIL = `<style id="rtt-rail-css">
-.rhj,.rhm{display:none}
-@media (max-width:1179px){
-  .rhj{display:block;position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:42px;background:rgba(255,253,248,.94);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translateY(-120%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  .rhj.is-on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
-  .rhj__next{display:flex;align-items:center;gap:9px;width:100%;max-width:760px;height:40px;margin:0 auto;padding:0 6vw;border:0;background:transparent;color:#2b2622;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
-  .rhj__k{flex:none;font-size:13px;font-weight:700;color:#6b625b}
-  .rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2}
-  .rhj__go:empty{display:none}
-  .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
-  .rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
-  .rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0))}
-  .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
-  .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
-  .rhj__train{position:absolute;left:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transform:translateX(calc(var(--rhj-p,0) * (100vw - 12px)));will-change:transform}
-  .header--menu-open .rhj{display:none}
+.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:42px;background:rgba(255,253,248,.94);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translateY(-120%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rhj.is-on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rhj__next{display:flex;align-items:center;gap:9px;width:100%;height:40px;margin:0;padding:0 6vw;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.rhj__k{flex:none;font-size:13px;font-weight:700;color:#6b625b}
+.rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#8a7f76}
+.rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
+.rhj__go:empty{display:none}
+.rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
+.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0))}
+.rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+.rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
+.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
+.header--menu-open .rhj{display:none}
+/* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
+   how far along you are, and every section as a stop you can click on the line */
+@media (min-width:861px){
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:10px;border-radius:18px;border:1px solid rgba(43,38,34,.08);background:rgba(255,253,248,.95);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate(-50%,-160%)}
+  .rhj.is-on{transform:translate(-50%,0)}
+  .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
+  .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
+  .rhj__n{font-size:18px}
+  .rhj__c{display:inline}
+  .rhj__go{padding:8px 16px;font-size:13.5px;background:#2b2622;color:#fffdf8}
+  .rhj__next:hover .rhj__go{background:#b8443a}
+  .rhj__track{left:20px;right:20px;bottom:9px;height:3px;border-radius:3px}
+  .rhj__fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#ee7b6c,#c2463f)}
+  .rhj__stop{top:-4px;width:11px;height:11px;margin-left:-5.5px;cursor:pointer;transition:transform .2s}
+  .rhj__stop:hover{transform:scale(1.35)}
+  .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .rhj__stop:hover::after{opacity:1}
+  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
-/* desktop: "Your guide", a card beside the guide listing its sections. A Christmas star moves down the list as you
-   read, the section you are in glows, finished ones fill in, and any section can be tapped to jump there. */
-@media (min-width:1180px){
-  .rhm{display:block;position:fixed;z-index:8;left:var(--rhm-x,24px);top:calc(var(--rhm-top,90px) + 24px);width:204px;padding:16px 14px 14px 16px;border-radius:20px;background:rgba(255,253,248,.92);-webkit-backdrop-filter:blur(12px) saturate(1.15);backdrop-filter:blur(12px) saturate(1.15);border:1px solid rgba(43,38,34,.08);box-shadow:0 30px 50px -36px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.2);font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622;opacity:0;transform:translateX(-14px);visibility:hidden;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
-  .rhm.is-on{opacity:1;transform:none;visibility:visible;transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
-  .rhm__k{margin:0 0 2px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
-  .rhm__h{margin:0 0 12px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;line-height:1.2;letter-spacing:-.01em}
-  .rhm__h span{color:#8a7f76;font-family:"Nunito",sans-serif;font-size:12.5px;font-weight:700;letter-spacing:0}
-  .rhm__line{position:relative;margin:0;padding:0;list-style:none}
-  .rhm__rail,.rhm__fill{position:absolute;left:9px;top:10px;width:4px;margin-left:-2px;border-radius:4px}
-  .rhm__rail{bottom:10px;background:repeating-linear-gradient(180deg,rgba(43,38,34,.16) 0 6px,transparent 6px 10px)}
-  .rhm__fill{height:var(--rhm-fill,0px);background:linear-gradient(180deg,#e0665b,#c2463f);transition:height .25s ease-out}
-  .rhm__train{position:absolute;left:9px;top:10px;z-index:2;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#c2463f;color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fffdf8,0 4px 12px -2px rgba(194,70,63,.55);transform:translateY(var(--rhm-y,0px));transition:transform .25s ease-out}
-  .rhm__train svg{width:13px;height:13px}
-  .rhm__train::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:2px solid rgba(194,70,63,.45);animation:rhm-pulse 2.2s ease-out infinite}
-  @keyframes rhm-pulse{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.9);opacity:0}}
-  .rhm__st{position:relative;margin:0;padding:0}
-  .rhm__st button{display:flex;align-items:center;gap:11px;width:100%;min-height:34px;margin:0;padding:4px 6px 4px 0;border:0;border-radius:10px;background:transparent;color:#5f5650;font:600 14px/1.25 "Nunito",sans-serif;text-align:left;cursor:pointer;transition:color .2s,background .2s}
-  .rhm__st button:hover{color:#2b2622;background:rgba(238,123,108,.1)}
-  .rhm__st button:focus-visible{outline:3px solid #b8443a;outline-offset:1px}
-  .rhm__dot{flex:none;position:relative;z-index:1;width:12px;height:12px;margin-left:3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 2px rgba(43,38,34,.28);transition:background .25s,box-shadow .25s,transform .25s}
-  .rhm__st.is-done .rhm__dot{background:#c2463f;box-shadow:0 0 0 2px #c2463f}
-  .rhm__st.is-done button{color:#8a7f76}
-  .rhm__st.is-here button{color:#2b2622;font-weight:800;background:rgba(238,123,108,.12)}
-  .rhm__st.is-here .rhm__dot{transform:scale(1.25)}
-  .rhm__go{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:12px 0 0;padding:9px 12px;border:0;border-radius:12px;background:#2b2622;color:#fffdf8;font:800 13px/1.2 "Nunito",sans-serif;cursor:pointer;transition:background .2s,transform .2s}
-  .rhm__go:hover{background:#b8443a;transform:translateY(-1px)}
-  .rhm__go:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
-  .rhm__go b{font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .rhm__go[hidden]{display:none}
-}
-@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhm,.rhm.is-on,.rhm__fill,.rhm__train{transition:none}.rhm__train::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on{transition:none}}
 </style><script id="rtt-rail-js">(function(){
  function init(){
   if(!window.matchMedia||document.querySelector('nav.rhj'))return;
-  var mqP=window.matchMedia('(max-width:1179px)'),mqD=window.matchMedia('(min-width:1180px)'),still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var defs=[['#rtt-big','Top picks'],['section.rtt-ag',"What's on today"],['#find','Find your events'],['.rtt-fp__h--free','Free events'],['.rtt-fp__h--paid','Ticketed events'],['#planner','The season calendar'],['#weekly-emails','Weekly emails'],['#faq','Your questions']];
   var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1]})}});
   stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
   if(stops.length<3)return;
-  var TRAIN='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.6l2.75 5.95 6.5.72-4.86 4.38 1.36 6.4L12 16.8l-5.75 3.25 1.36-6.4L2.75 9.27l6.5-.72z"/></svg>';
-  /* phones and small screens: the bar under the header */
-  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Page journey');
-  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>';
+  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this guide');
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>';
   document.body.appendChild(rail);rail.inert=true;
-  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
-  var dots=stops.map(function(){var i=document.createElement('i');i.className='rhj__stop';track.insertBefore(i,train);return i});
-  /* desktop: the route map */
-  var map=document.createElement('nav');map.className='rhm';map.setAttribute('aria-label','Sections of this guide');
-  map.innerHTML='<p class="rhm__k">Your guide</p><p class="rhm__h">Christmas planner <span></span></p><ol class="rhm__line"><i class="rhm__rail" aria-hidden="true"></i><i class="rhm__fill" aria-hidden="true"></i><i class="rhm__train" aria-hidden="true">'+TRAIN+'</i></ol><button class="rhm__go" type="button"><span>Next</span><b></b></button>';
-  var line=map.querySelector('.rhm__line'),mTrain=map.querySelector('.rhm__train'),mGo=map.querySelector('.rhm__go'),mGoN=mGo.querySelector('b'),mCount=map.querySelector('.rhm__h span');
-  var sts=stops.map(function(s,i){var li=document.createElement('li');li.className='rhm__st';li.innerHTML='<button type="button"><i class="rhm__dot" aria-hidden="true"></i><span></span></button>';li.querySelector('span').textContent=s.name;
-    li.querySelector('button').addEventListener('click',function(){jump(i,'map')});line.appendChild(li);return li});
-  document.body.appendChild(map);map.inert=true;
-  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections'),post=document.querySelector('.rtt-post');
-  var next=-1,raf=0,here=-2;
+  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
+  var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
+  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
+  var next=-1,raf=0;
   function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
   function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
     [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden')hb=Math.round(r.bottom)});return hb}
-  var pos=null,stale=true,lastHb=-1,done=[],mapFits=false;
+  var pos=null,stale=true,lastHb=-1,done=[];
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
-    for(var i=0;i<dots.length;i++)dots[i].style.left=(Math.max(0,Math.min(1,(tops[i]-first)/span))*100)+'%';
-    /* the map sits in the margin to the left of the guide, only when there is room for it */
-    var pl=post?post.getBoundingClientRect().left:0;mapFits=pl>=262;if(mapFits)map.style.setProperty('--rhm-x',Math.max(16,Math.round(pl-204-40))+'px');
-    pos.dy=sts.map(function(li){return li.offsetTop+li.offsetHeight/2})}
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(Math.max(0,Math.min(1,(tops[i]-first)/span))*100)+'%'}
   function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
     try{if(typeof gtag==='function')gtag('event','city_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
-    window.scrollTo({top:top(s.el)-hb-(src==='map'?24:52),behavior:still?'auto':'smooth'})}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?78:52),behavior:still?'auto':'smooth'})}
   function paint(){raf=0;
     var y=window.pageYOffset,vh=window.innerHeight,hb=below();
     if(stale||!pos)measure();
-    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px');map.style.setProperty('--rhm-top',hb+'px')}
-    var ln=y+hb+60,p=Math.max(0,Math.min(1,(ln-pos.first)/pos.span));
-    var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=ln;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d);sts[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
-    var visible=y>pos.start&&(y+vh)<pos.foot+120;
-    if(mqP.matches){
-      rail.style.setProperty('--rhj-p',p.toFixed(4));
-      if(map.classList.contains('is-on')){map.classList.remove('is-on');map.inert=true}
-      if(visible!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',visible);rail.inert=!visible;document.documentElement.style.scrollPaddingTop=visible?(hb+52)+'px':''}
-    }else{
-      if(rail.classList.contains('is-on')){rail.classList.remove('is-on');rail.inert=true;document.documentElement.style.scrollPaddingTop=''}
-      var on=visible&&mapFits;if(on!==map.classList.contains('is-on')){map.classList.toggle('is-on',on);map.inert=!on}
-      /* the train sits between stations in proportion to how far you are through that section */
-      var fi=0;if(h>=0){var nxt=pos.tops[h+1];fi=h+(nxt?Math.max(0,Math.min(1,(ln-pos.tops[h])/(nxt-pos.tops[h]))):0)}
-      var a=Math.floor(fi),b=Math.min(pos.dy.length-1,a+1),yy=pos.dy[0]+(h<0?0:(pos.dy[a]+(pos.dy[b]-pos.dy[a])*(fi-a))-pos.dy[0]);
-      map.style.setProperty('--rhm-y',(yy-pos.dy[0]).toFixed(1)+'px');map.style.setProperty('--rhm-fill',Math.max(0,yy-pos.dy[0]).toFixed(1)+'px');
-      mTrain.style.top=pos.dy[0]+'px';map.querySelector('.rhm__rail').style.top=pos.dy[0]+'px';map.querySelector('.rhm__rail').style.bottom=(line.offsetHeight-pos.dy[pos.dy.length-1])+'px';map.querySelector('.rhm__fill').style.top=pos.dy[0]+'px';
-      if(h!==here){if(here>=0&&sts[here])sts[here].classList.remove('is-here');here=h;if(h>=0){sts[h].classList.add('is-here');sts[h].querySelector('button').setAttribute('aria-current','location')}
-        sts.forEach(function(li,i){if(i!==h)li.querySelector('button').removeAttribute('aria-current')});
-        mCount.textContent=h>=0?'· '+(h+1)+' of '+stops.length:'· '+stops.length+' sections'}
-    }
-    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name);mGo.hidden=true}
-      else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name);mGo.hidden=false;mGoN.textContent=stops[n].name+' →';mGo.setAttribute('aria-label','Go to the next section, '+stops[n].name)}}
+    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
+    var line=y+hb+80,p=Math.max(0,Math.min(1,(line-pos.first)/pos.span));rail.style.setProperty('--rhj-p',p.toFixed(4));
+    var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    cEl.textContent=(h+1)+' of '+stops.length;
+    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
+    var on=y>pos.start&&(y+vh)<pos.foot+120;
+    if(on!==rail.classList.contains('is-on')){rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?78:52))+'px':''}
   }
   function fresh(){stale=true;req()}
   function req(){if(!raf)raf=requestAnimationFrame(paint)}
@@ -3028,9 +2989,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
   document.addEventListener('toggle',function(){stale=true;req()},true);
   btn.addEventListener('click',function(){if(next>=0)jump(next,'bar')});
-  mGo.addEventListener('click',function(){if(next>=0)jump(next,'map_next')});
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
-  if(mqP.addEventListener){mqP.addEventListener('change',fresh);mqD.addEventListener('change',fresh)}
   paint();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
