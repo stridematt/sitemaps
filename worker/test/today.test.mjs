@@ -595,3 +595,17 @@ console.log(`${n} today-page tests passed`);
   if (!no.some((u) => u.endsWith("/new-york-ny/this-weekend")) || no.some((u) => u.includes("/arlington-tn/"))) throw new Error("today sitemap keeps a city without a today page");
   console.log("ok no today page under 4 events");
 }
+
+// mobile perf layer (mdPerf): added once before </body>, script rewrites keep the code valid, decorative loops pause off screen and while scrolling
+{
+  const vm = await import("node:vm");
+  const src = "<html><body><p>x</p><script>function scrollPct() { var h = document.documentElement.scrollHeight - innerHeight; return h; }\nfunction run(){\n  var L=lang(); if(!L) return; }</script></body></html>";
+  const o = M.mdPerf(src);
+  if ((o.match(/id="rtt-perf"/g) || []).length !== 1 || !o.includes('id="rtt-perf-js"') || o.indexOf("rtt-perf") > o.lastIndexOf("</body>")) throw new Error("perf: layer placement");
+  if (M.mdPerf(o) !== o) throw new Error("perf: not idempotent");
+  if (!o.includes("__rttSH") || !o.includes("__rttL")) throw new Error("perf: script rewrites missing");
+  for (const m of o.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g)) new vm.Script(m[1]);
+  if (!/content-visibility:auto/.test(o) || !/prefers-reduced-motion/.test(o) || !/IntersectionObserver/.test(o) || !/CSSAnimation/.test(o)) throw new Error("perf: rules missing");
+  if (/@keyframes rttWave[^}]*height/.test(o)) throw new Error("perf: the wave still animates height");
+  console.log("ok mobile perf layer");
+}
