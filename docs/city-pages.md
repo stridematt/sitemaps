@@ -141,6 +141,20 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
   `id="faq"` (`mdTidyCards`). Those pages have no filter bar, so the intro starts with the today page.
 - llms.txt names the first 162 cities one by one and the 500 in one line that points to the today-pages sitemap.
 
+## Wave 5 (Nov 30 2026): 500 more cities, and no today page under 4 events
+
+- The next 500 US cities by event count (ties broken by free events, then name: Casselberry, FL to Arlington, TN)
+  are switched on in `MD_PAGES` (1,162 cities). Washington, DC (a guide page), Middleburg, FL and Winnetka, IL stay
+  out.
+- Owner rule: a city page with fewer than 4 events gets no today-and-this-weekend page. Those 64 cities are in
+  `MD_NO_WK`; `mdHasWk` keeps them out of the route (Squarespace answers 404), the today-pages sitemap, the agenda's
+  "see everything" and "and N more" links, the How-to-use step, the `.md` copy and `MD_WK_IMG`. They get only the
+  city-page image set and one D1 image row.
+- 50 pages whose events were too plain for `mdAutoHook` (Santa visits, library programs) got hand-written openings
+  (45 of wave 5, 5 of wave 4), so no page opens with the stock line.
+- Images: 3,744 files (500 city sets, 436 today sets), uploaded to R2 in batches of 80 from the
+  `r2-upload-tmp` branch; 936 D1 rows from one `INSERT … SELECT`.
+
 ## Link audit (Nov 30 2026)
 
 All 662 city pages and their today pages were rendered and every internal link (16,834 addresses) was checked

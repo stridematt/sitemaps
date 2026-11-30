@@ -587,3 +587,11 @@ console.log(`${n} today-page tests passed`);
   if (M.mdFaqLocal(o, "2026-11-30") !== null && M.mdFaqLocal(o, "2026-11-30") !== o) throw new Error("faq: not stable");
   console.log("ok faq local");
 }
+
+// wave 5 rule: a city with fewer than 4 events has no today page (route, sitemap, links)
+{
+  const no = [...M.mdTodaySitemap("2026-11-30").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  if (!M.mdHasWk("/christmas-events/new-york-ny") || M.mdHasWk("/christmas-events/arlington-tn")) throw new Error("mdHasWk");
+  if (!no.some((u) => u.endsWith("/new-york-ny/this-weekend")) || no.some((u) => u.includes("/arlington-tn/"))) throw new Error("today sitemap keeps a city without a today page");
+  console.log("ok no today page under 4 events");
+}
