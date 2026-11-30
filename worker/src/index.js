@@ -3022,7 +3022,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
   var fx=document.getElementById('find');
   if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span>';
-    fb.addEventListener('click',function(e){e.preventDefault();try{if(typeof gtag==='function')gtag('event','city_rail_filters',{page_path:location.pathname})}catch(x){}
+    fb.addEventListener('click',function(e){e.preventDefault();try{seen.Filters=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','city_rail_filters',{page_path:location.pathname})}catch(x){}
       window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?100:52),behavior:still?'auto':'smooth'});
       fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
     rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
