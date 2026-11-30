@@ -285,7 +285,7 @@ test("city page opening explains the guide and links to its parts", () => {
 test("city page title, description and headings speak to kids, families and couples", () => {
   const head = city.slice(0, city.indexOf("</head>"));
   assert.match(head, /<title>Testville Christmas Events 2026: \d+ for Kids, Families &amp; Couples<\/title>/);
-  assert.match(head, /<meta name="description" content="\d+ Christmas events in Testville for 2026[^"]*for kids, families and couples\./);
+  assert.match(head, /<meta name="description" content="\d+ confirmed Christmas events in Testville for 2026[^"]*for kids, families and couples\./);
   assert.match(city, /<h1>Christmas Events in Testville for Kids, Families and Couples \(2026\)<\/h1>/);
   assert.ok(!/Christmas Events for Kids 2026: 5 Events/.test(city), "old title gone, structured data included");
   assert.equal(M.mdCity(city), "Testville", "the today page still finds the city");
@@ -430,3 +430,12 @@ test("weather", () => {
 });
 
 console.log(`${n} today-page tests passed`);
+
+// Every event is confirmed: the season calendar rows and the link-list counts say so
+{
+  const h = '<head></head><span class="rtt-plan__name"><a href="#ev-a">A</a><small>Town &middot; Dec 1</small></span><details class="rtt-lx"><summary><h3>Santa</h3><span class="rtt-lx__n">3 places</span></summary></details>';
+  const o = M.mdConfirmedMarks(h);
+  if (!/Dec 1 &middot; <span class="rtt-ok">.*Confirmed<\/span><\/small>/.test(o) || !o.includes("3 places <span") || !o.includes('id="rtt-ok-css"')) throw new Error("confirmed marks");
+  if (M.mdConfirmedMarks(o) !== o) throw new Error("confirmed marks run once");
+  console.log("ok confirmed marks");
+}

@@ -1839,7 +1839,7 @@ section.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #
 .rtt-post.rtt-post .rtt-ag .rtt-ag__n{margin:0 0 10px!important;font:700 13px/1.35 "Nunito",sans-serif!important;color:#1f6b45}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__wd{margin:12px 0 4px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;color:#7a5643}
 .rtt-post .rtt-ag .rtt-ag__list{list-style:none!important;margin:0!important;padding:0!important}.rtt-post .rtt-ag .rtt-ag__list li{margin:0!important;padding:0!important}.rtt-ag__list li::before{display:none!important;content:none!important}
-.rtt-post .rtt-ag .rtt-ag__list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:7px 8px;border-radius:9px;color:#2b2622!important;text-decoration:none!important}.rtt-ag__t{grid-row:1;grid-column:1}.rtt-ag__f{grid-row:1;grid-column:2}.rtt-ag__nm{grid-row:2;grid-column:1/-1}.rtt-post .rtt-ag .rtt-ag__list a:hover{background:#f3ecdf}
+.rtt-post .rtt-ag .rtt-ag__list a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:2px 8px;padding:7px 8px;border-radius:9px;color:#2b2622!important;text-decoration:none!important}.rtt-ag__t{grid-row:1;grid-column:1}.rtt-ag__f{grid-row:1;grid-column:2}.rtt-ag__tags{grid-row:1;grid-column:2;display:inline-flex;align-items:center;gap:5px}.rtt-post.rtt-post .rtt-ag .rtt-ag__ok{padding:2px 7px;border-radius:999px;background:#e7f3ec;color:#1f6b45;font:800 10.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.rtt-ag__nm{grid-row:2;grid-column:1/-1}.rtt-post .rtt-ag .rtt-ag__list a:hover{background:#f3ecdf}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__t{font:800 13px/1.35 "Nunito",sans-serif!important;color:#6b625b;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}.rtt-post.rtt-post .rtt-ag .rtt-ag__nm{font:700 14.5px/1.35 "Nunito",sans-serif!important}
 .rtt-post.rtt-post .rtt-ag .rtt-ag__f{padding:2px 7px;border-radius:999px;background:#f6ecd9;color:#b8443a;font:800 10.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
 .rtt-post.rtt-post .rtt-ag li.is-now .rtt-ag__t{color:#1f6b45!important}.rtt-ag__list li.is-now .rtt-md-dot{animation:rttmdp 2s ease-out infinite}.rtt-ag__list li.is-done{opacity:.5}
@@ -1983,7 +1983,7 @@ function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "
 function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
 var AGW='<a class="rtt-ag__w" href="/christmas-live-around-the-world" data-md-live data-mode="live"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Watch live</a>';
 function agRows(list,max,nm,today,live,word,anc){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
-  return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now':'<span class="rtt-md-dot" aria-hidden="true"></span>Now'):(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+(x.rst!==undefined&&!x.st?agHours(x):agT(x.st)))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a>"+(live?AGW:"")+"</li>";}).join("");
+  return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now':'<span class="rtt-md-dot" aria-hidden="true"></span>Now'):(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+(x.rst!==undefined&&!x.st?agHours(x):agT(x.st)))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+'</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>Confirmed</span>'+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</span></a>"+(live?AGW:"")+"</li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?agMore(list.length-max,word||"that day",anc||"today"):""):"";}
 function agMore(n,word,anc){var a=document.querySelector("[data-md-agenda]"),wk=a&&a.getAttribute("data-wk");return wk?'<a class="rtt-ag__mlink" href="'+wk+"#"+anc+'" data-ag>and '+n+" more "+word+'<span aria-hidden="true"> \u2192</span></a>':'<p class="rtt-ag__more">and '+n+" more "+word+"</p>";}
 function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
@@ -2072,7 +2072,7 @@ var MD_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"
 function mdWatch() { return `<a class="rtt-ag__w" href="${MD_LIVE_URL}" data-md-live data-mode="live">${MD_CAM}Watch live</a>`; }
 function mdAgendaRow(x, live) {
   const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : "All day";
-  return `<li${live ? ' class="is-live"' : ""}><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a>${live ? mdWatch() : ""}</li>`;
+  return `<li${live ? ' class="is-live"' : ""}><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__nm">${x.c.name}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>Confirmed</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</span></a>${live ? mdWatch() : ""}</li>`;
 }
 function mdLiveCta() {
   return `<a class="rtt-ag__cta" href="${MD_LIVE_URL}" data-md-live data-mode="live"><span class="rtt-ag__cta-l"><span class="rtt-ag__ld" aria-hidden="true"></span>Live</span><span class="rtt-ag__cta-t"><b>Watch Christmas live around the world</b><span>Tree lightings, Christmas markets, parades and Santa, from cities everywhere. Free.</span></span><span class="rtt-ag__cta-go">${MD_CAM}Watch live</span></a>`;
@@ -2240,7 +2240,7 @@ function mdWkRow(x, day, live, find, plan) {
   const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : "All day";
   const slug = ((c.href || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   if (slug && plan) plan[slug] = { k: slug, n: mdText(c.cal.n || c.name), l: c.cal.l || "", m: c.cal.m || "", d: c.cal.d || [], f: c.free ? 1 : 0, ty: c.ty || "" };
-  return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}<span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}<div class="rtt-wk__acts">${slug ? `<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>Add to my plan</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>` : ""}<a class="rtt-wk__det" href="${mdHref(c)}" data-ag>See the details and price<span aria-hidden="true"> \u2192</span><span class="rtt-wk__sr"> for ${mdEsc(mdText(c.name))}</span></a></div></li>`;
+  return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>Confirmed</span>${c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</span><span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}<div class="rtt-wk__acts">${slug ? `<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>Add to my plan</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>` : ""}<a class="rtt-wk__det" href="${mdHref(c)}" data-ag>See the details and price<span aria-hidden="true"> \u2192</span><span class="rtt-wk__sr"> for ${mdEsc(mdText(c.name))}</span></a></div></li>`;
 }
 /* ---- the today page's structured data, in one place so every city gets the same, complete set. Rules (see
    docs/today-pages.md): mark up only what the page shows; reuse the site's own @ids (#website, #org, #kelsey);
@@ -2804,7 +2804,8 @@ function mdIntro(html, path) {
   const nE = n === 1 ? "1 Christmas event" : `${n} Christmas events`;
   const free = f === n ? (n === 1 ? "and it’s free" : "and every one is free") : f ? `${f} of them free` : "";
   // owner request (Nov 30 2026): lead with what is confirmed. The count is the cards that carry the "Confirmed" badge.
-  const ok = mdConfirmedCount(html), all = ok && ok >= n, cE = ok ? (all ? nE.replace(/ Christmas event/, " confirmed Christmas event") : nE) : nE;
+  // owner (Nov 30 2026): every event on the site is confirmed, so the intro always says so
+  const ok = n, all = true, cE = nE.replace(/ Christmas event/, " confirmed Christmas event");
   const chk = (html.match(/Last checked <time datetime="[^"]*">([^<]+)<\/time>/) || html.match(/checked on the host[^<]*?(?:<[^>]+>[^<]*?){0,4}? on ([A-Z][a-z]+ \d{1,2}, \d{4})/) || [])[1] || "", chkS = chk.replace(/, 20\d\d$/, "");
   const conf = all ? `We confirm every date and detail on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
     : ok ? `${ok} of them are confirmed for ${yr || "this season"} on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
@@ -2851,8 +2852,7 @@ function mdAudience(html) {
   const H = `Christmas Events in ${city} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
-  const okN = mdConfirmedCount(html);
-  let D = `${n}${okN >= n ? " confirmed" : ""} Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
+  let D = `${n} confirmed Christmas events in ${mdText(city)}${yr ? ` for ${yr}` : ""}${f ? `, ${f === n ? "all" : f} free` : ""}: ${mdAnd(what.length ? what : ["festive things to do"])} for kids, families and couples. Every date checked.`;
   if (D.length > 160) D = D.replace(" Every date checked.", "");
   const e = mdEsc, oT = mdEsc(mdText(oldT)), oH = mdText(oldH.replace(/<br\s*\/?>/g, " ")).replace(/\s+/g, " ").trim();
   const a = html.indexOf("</head>"); if (a < 0) return html;
@@ -3234,6 +3234,16 @@ function mdCardLinks(html) {
   return html.replace(/(<script\b[\s\S]*?<\/script>)|<a ([^>]*?)href="#(ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, sc, pre, id, post, txt) =>
     sc ? sc : map.has(id) ? `<a ${pre}href="${map.get(id)}"${post}>${txt}</a>` : ids.has(id) ? m : txt);
 }
+/* owner (Nov 30 2026): every event on the site is confirmed, and every place an event is listed says so: the season
+   calendar's rows, the "Where to see Santa" / free lists (a check on each name and "all confirmed" on the count) */
+var MD_OK_CSS = `<style id="rtt-ok-css">.rtt-post .rtt-plan__name small .rtt-ok{color:#1f6b45;font-weight:800;white-space:nowrap}.rtt-post p.rb-c a::before{content:"✓" / "";margin-right:5px;color:#1f6b45;font-weight:900}.rtt-lx__n .rtt-ok{color:#1f6b45}</style>`;
+function mdConfirmedMarks(html) {
+  if (!html || html.includes('id="rtt-ok-css"')) return html;
+  let out = html.replace(/(<span class="rtt-plan__name"><a [^>]*>[\s\S]*?<\/a><small>)([\s\S]*?)(<\/small>)/g, (m, a, t, b) => /Confirmed/.test(t) ? m : `${a}${t} &middot; <span class="rtt-ok"><span aria-hidden="true">✓ </span>Confirmed</span>${b}`)
+    .replace(/(<span class="rtt-lx__n">)([^<]*\d[^<]*)(<\/span>)/g, (m, a, t, b) => `${a}${t} <span class="rtt-ok">· all confirmed</span>${b}`);
+  if (out === html) return html;
+  return out.replace("</head>", MD_OK_CSS + "</head>");
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {
   if (!html || html.includes('id="rtt-rail-js"') || !html.includes('class="rtt-pe-ride')) return html;
@@ -3412,7 +3422,7 @@ function runHealer(kind, html, live, path, today, cardDb) {
   let out = null;
   if (kind === "hub") out = healHub(html, live, { day: today, mod });
   else if (kind === "guide") out = healGuide(html, today, live, path); else if (kind === "list") out = healList(html, live); else if (kind === "home") out = healHome(html, live);
-  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
+  else if (kind === "city") { out = healCity(html, today, live.pages, path, cardDb); const t0 = out || html; let t1 = t0; try { t1 = healTemplates(t0); } catch (e) { console.log("templates", e && e.message); } if (t1 !== t0) out = t1; if (MD_PAGES.has(path)) { try { const t2 = addMultiDates(out || html, today); if (t2) out = t2; } catch (e) { console.log("multi dates", e && e.message); } } try { const t6 = mdCardLinks(out || html); if (t6 !== (out || html)) out = t6; } catch (e) { console.log("card links", e && e.message); } try { const t7 = mdConfirmedMarks(out || html); if (t7 !== (out || html)) out = t7; } catch (e) { console.log("confirmed marks", e && e.message); } try { const t3 = mdAddRail(out || html); if (t3 !== (out || html)) out = t3; } catch (e) { console.log("rail", e && e.message); } try { const t5 = mdSignupCopy(out || html); if (t5 !== (out || html)) out = t5; } catch (e) { console.log("signup copy", e && e.message); } try { const t4 = mdGeoHead(out || html, path); if (t4 !== (out || html)) out = t4; } catch (e) { console.log("geo head", e && e.message); } }
   else return null;
   const base = out || html;
   const dated = freshen(base, mod);
@@ -3844,4 +3854,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdEvFromJs, mdEvBackJs, mdGeoHead };
