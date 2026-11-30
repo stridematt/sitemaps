@@ -51,6 +51,8 @@ for (const slug of process.argv.slice(2)) {
     const dead = [];
     for (const h of more) { const r = await fetch(SITE + h, { method: "HEAD", headers: { "user-agent": UA }, redirect: "manual" }); if (r.status !== 200) dead.push(h + " " + r.status); }
     check("7 every internal link answers 200", !dead.length, dead.join(", "));
+    const wxAt = w.body.indexOf('class="rtt-wx"');
+    check("8 weather near the top, with what to wear", wxAt > 0 && wxAt < w.body.indexOf('id="today"') && /What to wear/.test(w.body) && /MET Norway/.test(w.body), wxAt > 0 ? "" : "no forecast (the section hides itself when MET Norway does not answer)");
     check("7 in the sitemap", sm.body.includes(wkUrl) || (await get(SITE + "/sitemap0.xml")).body.includes(wkUrl));
     check("7 plain-text copy points here", md.status === 200 && (md.headers.get("link") || "").includes(wkUrl));
   }

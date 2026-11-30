@@ -2121,7 +2121,7 @@ function mdAgendaLd(A, url, stamp, ids, pageOnly) {
 }
 /* the plain-text copy for AI assistants and anyone who wants the list without the page: today (or tomorrow), the
    weekend, then every upcoming event with when, where and cost. Rebuilt with the page (at most an hour old). */
-function mdMarkdown(html, base) {
+function mdMarkdown(html, base, wx) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
   const url = mdCanon(html) || SITE_ORIGIN + base, city = mdText(A.city), T = (s) => mdText(s);
@@ -2134,6 +2134,7 @@ function mdMarkdown(html, base) {
     + `Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${y(day)} (${city} time${L ? ", UTC" + L.off : ""}). This copy is rebuilt from the guide automatically, at least once an hour.\n`
     + `Today and this weekend, with times and details: ${url}${MD_WK}\nFull season guide with maps, photos and calendar links: ${url}\n\n`
     + `${T(A.sum)}\n\nWatch Christmas live around the world (tree lightings, markets, parades and Santa, free): ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
+    + mdWxText(wx, { offMin: L ? L.tz : -300, us: !!MD_US[(base.split("/").pop().match(/-([a-z]{2})$/) || [])[1]], d0: A.P.d0, first: A.first, days: A.P.days })
     + `## ${A.first}: ${mdLongNoYear(A.P.d0)}, ${y(A.P.d0)}\n\n`
     + (A.ids0.size ? rows(A.P.D0.timed) + runs(A.P.D0.runs, `${A.P.D0.timed.length ? "Also open" : "Open"} ${first}:`) : `Nothing on our list ${first}.`)
     + (A.P.finished ? `\n\n${A.P.finished === 1 ? "1 event" : A.P.finished + " events"} earlier today ${A.P.finished === 1 ? "has" : "have"} finished.` : "")
@@ -2193,6 +2194,135 @@ function mdMoreLinks(base, city, sv) {
 function mdMoreHtml(links, city) {
   return links.length ? `<section class="rtt-wk__more" aria-labelledby="wk-more"><h2 class="rtt-wk__h2" id="wk-more">More Christmas in ${city}</h2><ul class="rtt-wk__mlist" role="list">${links.map((l) => `<li><a href="${l.href}" data-ag><span class="rtt-wk__mk">${l.k}</span><span class="rtt-wk__mt">${l.t}</span><span class="rtt-wk__md">${l.d}</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>`).join("")}</ul></section>` : "";
 }
+/* ---- Weather on today pages: the forecast for the first day (today, or tomorrow once today is done) and the
+   weekend days, with what to wear for that day's events (outdoor ones get the warmer advice). Forecast from MET
+   Norway (api.met.no, the forecast behind yr.no): worldwide, free for commercial use with credit (CC BY 4.0), asks
+   for a User-Agent and for caching. Kept 1 hour per city. US cities in °F/mph/in, everywhere else °C/km/h/mm. ---- */
+var MD_WX_UA = "rallytakesthetrain.com/1.0 kelsey@rallytakesthetrain.com";
+async function mdForecast(lat, lon, ctx) {
+  if (!isFinite(lat) || !isFinite(lon) || (!lat && !lon)) return null;
+  const la = lat.toFixed(4), lo = lon.toFixed(4), key = `https://rtt-heal.internal/wx/${la},${lo}`;
+  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  try {
+    const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, { headers: { "user-agent": MD_WX_UA, accept: "application/json" } });
+    if (!r.ok) return null;
+    const j = await r.json(); if (!j || !j.properties || !Array.isArray(j.properties.timeseries)) return null;
+    ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })).catch(() => { }));
+    return j;
+  } catch (e) { return null; }
+}
+/* symbol codes, worst first: a day takes the worst of its daytime hours */
+var MD_WX_SYM = [["thunder", "storm", "Thunderstorms"], ["heavysnow", "snow", "Heavy snow"], ["snowshowers", "snow", "Snow showers"], ["lightsnow", "snow", "Light snow"], ["snow", "snow", "Snow"], ["sleet", "sleet", "Sleet"], ["heavyrain", "rain", "Heavy rain"], ["rainshowers", "rain", "Rain showers"], ["lightrain", "rain", "Light rain"], ["rain", "rain", "Rain"], ["fog", "fog", "Fog"], ["cloudy", "cloud", "Cloudy"], ["partlycloudy", "partly", "Partly cloudy"], ["fair", "partly", "Mostly sunny"], ["clearsky", "sun", "Sunny"]];
+function mdWxSym(code) {   // an exact name first ("partlycloudy" is not "cloudy"), then the worst part of a combined one ("lightrainshowersandthunder")
+  const b = String(code || "").replace(/_(day|night|polartwilight)$/, ""), mk = (i) => ({ i, icon: MD_WX_SYM[i][1], label: MD_WX_SYM[i][2] });
+  for (let i = 0; i < MD_WX_SYM.length; i++) if (b === MD_WX_SYM[i][0]) return mk(i);
+  for (let i = 0; i < MD_WX_SYM.length; i++) if (b.includes(MD_WX_SYM[i][0]) && !(MD_WX_SYM[i][0] === "cloudy" && b.includes("partlycloudy"))) return mk(i);
+  return null;
+}
+/* one local day out of the forecast: high, low, the day's weather, rain or snow, wind, feels-like, evening temperature */
+function mdWxDay(wx, offMin, day) {
+  const ts = (wx && wx.properties && wx.properties.timeseries) || [], pts = [];
+  for (const t of ts) {
+    const d = new Date(Date.parse(t.time) + offMin * 60000), loc = d.toISOString().slice(0, 10); if (loc !== day) continue;
+    const det = (t.data && t.data.instant && t.data.instant.details) || {}, nx = t.data.next_1_hours ? [t.data.next_1_hours, 1] : t.data.next_6_hours ? [t.data.next_6_hours, 6] : [null, 0];
+    pts.push({ h: d.getUTCHours(), temp: det.air_temperature, wind: det.wind_speed, sym: nx[0] && nx[0].summary && nx[0].summary.symbol_code, mm: nx[0] && nx[0].details ? +nx[0].details.precipitation_amount || 0 : 0, span: nx[1] });
+  }
+  if (pts.length < 2) return null;
+  const temps = pts.map((p) => p.temp).filter((x) => typeof x === "number"); if (!temps.length) return null;
+  // the hours families are out: 9 am to 6 pm (with 6-hour steps, the 7 am and 1 pm steps cover that)
+  const hourly = pts.some((p) => p.span === 1), dayPts = pts.filter((p) => (hourly ? p.h >= 9 && p.h <= 18 : p.h >= 7 && p.h <= 18)), useP = dayPts.length ? dayPts : pts;
+  const early = hourly ? pts.filter((p) => p.span === 1 && p.h < 9 && p.mm >= 0.2).reduce((a, p) => Math.max(a, p.h), -1) : -1;
+  // the day's weather is the worst daytime weather, but rain or snow only counts when some actually falls by day
+  const dayWet = useP.reduce((a, p) => a + p.mm, 0) >= 1;
+  let sym = null;
+  if (dayWet) { for (const p of useP) { const x = mdWxSym(p.sym); if (x && (!sym || x.i < sym.i)) sym = x; } }
+  else {   // a dry day is what most of its daylight hours look like (9 am to 4 pm), not its gloomiest hour
+    const cnt = {}, lab = { sun: "Sunny", partly: "Partly sunny", cloud: "Cloudy", fog: "Foggy" };
+    for (const p of useP.filter((q) => !hourly || q.h <= 16)) { const x = mdWxSym(p.sym); if (x && x.i >= 10) cnt[x.icon] = (cnt[x.icon] || 0) + 1; }
+    const top = ["partly", "cloud", "sun", "fog"].sort((a, b) => (cnt[b] || 0) - (cnt[a] || 0))[0];
+    sym = cnt[top] ? { i: 12, icon: top, label: lab[top] } : null;
+  }
+  if (!sym) sym = { i: 11, icon: "cloud", label: "Cloudy" };
+  const windMax = Math.max(...useP.map((p) => p.wind || 0)), coldDay = useP.reduce((a, p) => (typeof p.temp === "number" && (a === null || p.temp < a.temp) ? p : a), null);
+  const eve = pts.filter((p) => p.h >= 17 && p.h <= 21).sort((a, b) => Math.abs(a.h - 19) - Math.abs(b.h - 19))[0];
+  // feels-like at the coldest daytime point (the North American wind chill formula)
+  let feels = null; if (coldDay) { const tF = coldDay.temp * 9 / 5 + 32, vM = (coldDay.wind || 0) * 2.23694; if (tF <= 50 && vM > 3) feels = (35.74 + 0.6215 * tF - 35.75 * Math.pow(vM, 0.16) + 0.4275 * tF * Math.pow(vM, 0.16) - 32) * 5 / 9; }
+  return { day, hi: Math.max(...temps), lo: Math.min(...temps), sym, mm: pts.reduce((a, p) => a + p.mm, 0), dayMm: dayPts.reduce((a, p) => a + p.mm, 0), clears: early >= 0 && dayPts.reduce((a, p) => a + p.mm, 0) < 1 ? early + 1 : null, wind: windMax, feels, eve: eve ? eve.temp : null, coarse: pts.every((p) => p.span !== 1) };
+}
+function mdWxUnits(us) {
+  return us ? { t: (c) => Math.round(c * 9 / 5 + 32) + "°", w: (ms) => Math.round(ms * 2.23694) + " mph", p: (mm) => (mm < 0.25 ? "no rain" : (Math.round(mm / 25.4 * 10) / 10 || 0.1) + " in"), deg: "F" }
+    : { t: (c) => Math.round(c) + "°", w: (ms) => Math.round(ms * 3.6) + " km/h", p: (mm) => (mm < 0.25 ? "no rain" : Math.round(mm) + " mm"), deg: "C" };
+}
+var MD_OUTDOOR = /tree lighting|lighting ceremony|skat|rink|parade|market|holiday fair|lights|light show|park|plaza|cruise|pier|menorah|village|garden|zoo|stroll|walk|square|carousel|outdoor/i;
+var MD_INDOOR = /theat|museum|show|nutcracker|ballet|concert|chorus|spectacular|brunch|breakfast|library|hall|cinema|opera|carol(?!ousel)/i;
+function mdOutdoor(c) { const t = mdText((c.name || "") + " " + (c.ty || "")); return MD_OUTDOOR.test(t) && !(MD_INDOOR.test(mdText(c.name || "")) && !/tree lighting|skat|rink|parade/i.test(t)); }
+/* what to wear: a sentence or three, from the day's weather and its events */
+function mdWear(d, us, ev) {
+  const F = (c) => c * 9 / 5 + 32, cold = F(d.feels !== null ? Math.min(d.feels, d.hi) : d.lo + (d.hi - d.lo) * 0.4), U = mdWxUnits(us), out = [];
+  const snow = d.sym && /snow|sleet/.test(d.sym.icon), wet = !snow && d.mm >= 0.5, night = wet && d.dayMm < d.mm * 0.3;
+  out.push(cold <= 20 ? "Bundle up: a winter coat, hat, gloves, scarf and warm boots, and one extra layer for the kids." : cold <= 32 ? "A warm winter coat, hat and gloves, with layers underneath." : cold <= 42 ? "A warm coat and a hat; bring gloves for later." : cold <= 52 ? "A jacket or a warm sweater, in layers." : cold <= 65 ? "A light jacket or sweater." : "Light layers.");
+  if (snow) out.push("Snow is in the forecast: snow boots and waterproof mittens.");
+  else if (wet && !night) out.push(`Rain is likely (${U.p(d.mm)}): rain jackets, an umbrella and a rain cover for the stroller.`);
+  else if (night) out.push(d.clears !== null ? `Rain early, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}: waterproof shoes for the puddles, and an umbrella if you head out early.` : "Most of the rain falls overnight, but pack an umbrella for wet sidewalks and puddles.");
+  if (d.wind * 2.23694 >= 18) out.push(`It will be windy (up to ${U.w(d.wind)})${d.feels !== null ? `, so it will feel like ${U.t(d.feels)}` : ""}: a windproof layer helps.`);
+  if (ev) {
+    if (ev.evening && d.eve !== null && d.eve < d.hi - 2) out.push(`For the evening events it will be about ${U.t(d.eve)}.`);
+    if (ev.outdoor.length && F(d.hi) < 55) out.push(`Outdoors ${ev.when}: ${ev.outdoor.length > 2 ? ev.outdoor.slice(0, 2).join(", ") + ` and ${ev.outdoor.length - 2} more` : ev.outdoor.join(" and ")}. Standing still at a lighting or out on the ice gets cold fast, so dress the kids a layer warmer than you.`);
+    else if (!ev.outdoor.length && ev.any) out.push(`${ev.When}'s picks are mostly indoors, so wear layers you can take off.`);
+  }
+  return out.join(" ");
+}
+var MD_WX_ICON = {
+  sun: '<circle cx="24" cy="24" r="9" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g>',
+  partly: '<circle cx="18" cy="18" r="8" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="2.6" stroke-linecap="round"><path d="M18 3v4M3 18h4M7.4 7.4l2.8 2.8M28.6 7.4l-2.8 2.8"/></g><path d="M15 40h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z" fill="#e9e4dc" stroke="#b9b1a6" stroke-width="1.5"/>',
+  cloud: '<path d="M12 38h24a9 9 0 0 0 0-18 12 12 0 0 0-23 3.5A7.3 7.3 0 0 0 12 38z" fill="#e9e4dc" stroke="#a79f94" stroke-width="1.6"/>',
+  rain: '<path d="M12 30h24a8.5 8.5 0 0 0 0-17 11.5 11.5 0 0 0-22 3.3A6.9 6.9 0 0 0 12 30z" fill="#d9dde3" stroke="#8d97a3" stroke-width="1.6"/><g stroke="#3d7fd6" stroke-width="2.6" stroke-linecap="round"><path d="M16 35l-2 6M25 35l-2 6M34 35l-2 6"/></g>',
+  snow: '<path d="M12 30h24a8.5 8.5 0 0 0 0-17 11.5 11.5 0 0 0-22 3.3A6.9 6.9 0 0 0 12 30z" fill="#e9eef4" stroke="#8d97a3" stroke-width="1.6"/><g fill="#7fb0e8"><circle cx="15" cy="37" r="2.4"/><circle cx="24" cy="41" r="2.4"/><circle cx="33" cy="37" r="2.4"/></g>',
+  sleet: '<path d="M12 30h24a8.5 8.5 0 0 0 0-17 11.5 11.5 0 0 0-22 3.3A6.9 6.9 0 0 0 12 30z" fill="#e1e5ea" stroke="#8d97a3" stroke-width="1.6"/><path d="M17 35l-2 6M31 35l-2 6" stroke="#3d7fd6" stroke-width="2.6" stroke-linecap="round"/><circle cx="24" cy="39" r="2.4" fill="#7fb0e8"/>',
+  fog: '<g stroke="#a79f94" stroke-width="3" stroke-linecap="round"><path d="M8 18h32M12 25h28M8 32h30M14 39h22"/></g>',
+  storm: '<path d="M12 28h24a8.5 8.5 0 0 0 0-17 11.5 11.5 0 0 0-22 3.3A6.9 6.9 0 0 0 12 28z" fill="#cfd4db" stroke="#7d8793" stroke-width="1.6"/><path d="M25 30l-6 9h6l-3 7 9-11h-6l3-5z" fill="#f5b83d"/>'
+};
+function mdWxText(wx, o) {   // the same forecast and advice, as lines for the plain-text copy
+  if (!wx) return "";
+  const U = mdWxUnits(o.us), line = (k, d) => (d ? `- ${k}: ${d.sym ? d.sym.label : ""}, high ${U.t(d.hi)}${U.deg}, low ${U.t(d.lo)}${U.deg}, ${d.mm >= 0.25 ? "rain " + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : "") : "no rain expected"}, wind ${U.w(d.wind)}. What to wear: ${mdWear(d, o.us, null)}` : "");
+  const rows = [line(`${o.first}, ${mdLongNoYear(o.d0)}`, mdWxDay(wx, o.offMin, o.d0)), ...o.days.map((d) => line(mdLongNoYear(d), mdWxDay(wx, o.offMin, d)))].filter(Boolean);
+  return rows.length ? `## Weather (forecast from MET Norway, yr.no)\n\n${rows.join("\n")}\n\n` : "";
+}
+function mdWxIcon(k) { return `<svg class="rtt-wx__i" viewBox="0 0 48 48" width="56" height="56" aria-hidden="true" focusable="false">${MD_WX_ICON[k] || MD_WX_ICON.cloud}</svg>`; }
+/* the section: first day large with what to wear, the weekend days beside it */
+function mdWxSection(wx, o) {
+  if (!wx) return "";
+  const { offMin, us, city, d0, first, days, label, ev0, evW, stamp } = o, U = mdWxUnits(us);
+  const D0 = mdWxDay(wx, offMin, d0); if (!D0) return "";
+  const meta = (d) => [d.mm >= 0.25 ? (d.sym && /snow|sleet/.test(d.sym.icon) ? "Snow " : "Rain ") + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : d.dayMm < d.mm * 0.3 ? ", mostly overnight" : "") : "No rain expected", "Wind " + U.w(d.wind), d.feels !== null && d.feels < d.lo + 3 ? "Feels like " + U.t(d.feels) : ""].filter(Boolean).join(" · ");
+  const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p><p class="rtt-wx__wear"><b>What to wear</b> ${mdEsc(wear)}</p></div>`;
+  const WD = days.map((d) => mdWxDay(wx, offMin, d));
+  const side = WD.map((d, i) => d ? panel(d, `${days.length > 1 ? MD_WDL[mdDate(days[i]).getUTCDay()] : label} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span>`, false, mdWear(d, us, evW[i])) : `<div class="rtt-wx__day rtt-wx__day--na"><p class="rtt-wx__k">${MD_WDL[mdDate(days[i]).getUTCDay()]} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span></p><p class="rtt-wx__m">The forecast reaches this day soon. Check back in a day or two.</p></div>`).join("");
+  const ua = Date.parse((wx.properties.meta || {}).updated_at || ""), upd = isFinite(ua) ? (() => { const t = new Date(ua + offMin * 60000); return (t.toISOString().slice(0, 10) === d0 ? "" : mdLongNoYear(t.toISOString().slice(0, 10)).replace(/^[A-Za-z]+, /, "") + " ") + mdClock(t.getUTCHours() * 60 + t.getUTCMinutes()); })() : "";
+  return `<section class="rtt-wx" aria-labelledby="wk-wx"><div class="rtt-wx__hd"><h2 class="rtt-wx__h" id="wk-wx">Weather in ${city} ${first.toLowerCase()} and ${label === "Next weekend" ? "next weekend" : label === "Tomorrow" ? "tomorrow" : "this weekend"}</h2><p class="rtt-wx__src">Forecast from <a href="https://www.met.no/en" rel="noopener" target="_blank">MET Norway</a> (yr.no)${upd ? `, updated ${upd}` : ""}, in °${U.deg}</p></div><div class="rtt-wx__grid">${panel(D0, `${first} <span>${mdLongNoYear(d0)}</span>`, true, mdWear(D0, us, ev0))}<div class="rtt-wx__side">${side}</div></div></section>`;
+}
+var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:18px;background:linear-gradient(180deg,#eef4fb 0%,#f8fafc 100%);border:1px solid #dbe6f2}
+.rtt-wx__hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin:0 0 12px}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__h{margin:0!important;font:600 clamp(19px,3vw,22px)/1.25 "Fraunces",Georgia,serif!important;color:#1d2a3a}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__src{margin:0!important;font:600 12px/1.4 "Nunito",sans-serif!important;color:#6a7686}
+.rtt-post .rtt-wk .rtt-wx__src a{color:#3d6fb0!important}
+.rtt-wx__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px}
+.rtt-wx__side{display:grid;gap:12px}
+.rtt-wx__day{min-width:0;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e1e9f2}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__k{margin:0 0 6px!important;font:800 14px/1.3 "Nunito",sans-serif!important;color:#1d2a3a}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__k span{font-weight:600;color:#6a7686}
+.rtt-wx__row{display:flex;align-items:center;gap:10px}
+.rtt-wx__i{flex:none}.rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__i{width:42px;height:42px}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__t{margin:0!important;font:600 30px/1 "Fraunces",Georgia,serif!important;color:#1d2a3a}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__t{font-size:22px!important}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__t span{font-size:.62em;color:#6a7686}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__c{margin:3px 0 0!important;font:700 14px/1.3 "Nunito",sans-serif!important;color:#33475e}
+.rtt-wx__ish{font-weight:600;color:#8592a3}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__m{margin:8px 0 0!important;font:600 13px/1.45 "Nunito",sans-serif!important;color:#55657a}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
+.rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
+.rtt-wx__wear b{display:block;margin:0 0 2px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0}
+@media (max-width:640px){.rtt-wx{padding:14px 12px}.rtt-wx__grid{grid-template-columns:minmax(0,1fr)}}`;
 var MD_WK_LAUNCH = "2026-11-30";
 function mdWkSchema(o) {
   const { html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum } = o, more = (o.more || []).map((l) => SITE_ORIGIN + l.href);
@@ -2217,7 +2347,7 @@ function mdWkSchema(o) {
       mainEntity: qa.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }
   ];
 }
-function mdWeekendPage(html, base, sv) {
+function mdWeekendPage(html, base, sv, wx) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
   const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = canon + MD_WK, cityT = mdText(A.city);
@@ -2250,13 +2380,17 @@ function mdWeekendPage(html, base, sv) {
   body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">Quick answers</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
   body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>See all ${upN} Christmas events for kids in ${A.city} this season</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
   const more = mdMoreLinks(base, A.city, sv); body += mdMoreHtml(more, A.city);
+  const evFor = (xs, when) => { const cs = [...new Map(xs.map((x) => [x.c.id, x])).values()]; return { any: cs.length, outdoor: [...new Map(cs.filter((x) => mdOutdoor(x.c)).map((x) => [x.c.id, mdText(x.c.name)])).values()], evening: cs.some((x) => (mdMins(x.st) || 0) >= 16 * 60), when, When: when.charAt(0).toUpperCase() + when.slice(1) }; };
+  const usCity = !!MD_US[(base.split("/").pop().match(/-([a-z]{2})$/) || [])[1]];
+  const wxHtml = mdWxSection(wx, { offMin: L ? L.tz : -300, us: usCity, city: A.city, d0: P.d0, first, days: P.days, label: P.label, stamp,
+    ev0: evFor([...P.D0.timed, ...P.D0.runs], fl), evW: W.map((w) => evFor([...w.timed, ...w.runs], MD_WDL[mdDate(w.d).getUTCDay()])) });
   const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_WDL[mdDate(w.d).getUTCDay()]]) : [[`#weekend`, P.label]]), ...(A.both.length ? [["#open", W.length > 1 ? "Open all weekend" : "Also open"]] : [])];
   const tz = L ? L.tz : -300, h1 = `Christmas Events for Kids in ${A.city} Today and This Weekend`;
-  const main = `<style id="rtt-wk-css">${MD_WK_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
+  const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
     + `<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/christmas-events-for-kids">Christmas events</a><span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>Today and this weekend</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.</time> ${A.sum}</p>`
-    + mdLiveCta()
+    + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="On this page">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">Free only</button></nav>`
     + body + `</div></div><script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + MD_WK_JS;
   // structured data: the page, its breadcrumb and the two lists with their dated Events
@@ -2375,14 +2509,16 @@ async function serveWeekend(base, path, request, ctx, env) {
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   const h = await mdCityHtml(base, request, ctx, env);
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
-  let page = null; try { page = h ? mdWeekendPage(h.html, base, sv) : null; } catch (e) { console.log("weekend page", e && e.message); }
+  let wx = null; if (h) { const g = (p) => parseFloat((h.html.match(new RegExp(`<meta property="og:${p}" content="([-\\d.]+)"`)) || [])[1]); try { wx = await mdForecast(g("latitude"), g("longitude"), ctx); } catch (e) { wx = null; } }
+  let page = null; try { page = h ? mdWeekendPage(h.html, base, sv, wx) : null; } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status } });
 }
 async function serveMd(base, request, ctx, env) {
   const h = await mdCityHtml(base, request, ctx, env);
-  const md = h ? mdMarkdown(h.html, base) : null;
+  let wx = null; if (h) { const g = (p) => parseFloat((h.html.match(new RegExp(`<meta property="og:${p}" content="([-\\d.]+)"`)) || [])[1]); try { wx = await mdForecast(g("latitude"), g("longitude"), ctx); } catch (e) { wx = null; } }
+  const md = h ? mdMarkdown(h.html, base, wx) : null;
   if (!md) return new Response("Not found", { status: 404 });
   return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}${MD_WK}>; rel="canonical"`, "x-rtt-md": h.status } });
 }
@@ -2984,4 +3120,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText };
