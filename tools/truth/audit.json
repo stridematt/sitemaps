@@ -1,6 +1,6 @@
 {
  "today": "2026-11-29",
- "sitemap_urls": 36406,
+ "sitemap_urls": 37051,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
@@ -1192,6 +1192,10 @@
   [
    "/christmas-events/christmas-in-cyprus-with-kids",
    "no event dates"
+  ],
+  [
+   "/christmas-events/new-york-ny/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/organizer",
