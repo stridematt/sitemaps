@@ -276,13 +276,22 @@ test("discover: robots allow large previews, today page has its own 1200px image
 
 // City page opening: for kids, families and couples, what the guide is and how to use it
 test("city page opening explains the guide and links to its parts", () => {
-  const page = M.addMultiDates(ORIGIN.replace(/data-xf-ty="Holiday event"/g, 'data-xf-ty="santa lights"').replace('<div class="rtt-xf" id="find"></div>', '<p class="rtt-post__lede">Looking for Christmas events for kids in Testville this year? See the <a href="/christmas-events/ny">New York Christmas events for kids guide</a>.</p><div class="rtt-xf" id="find"></div>'), "2026-12-02");
+  const src = ORIGIN.replace(/data-xf-ty="Holiday event"/g, 'data-xf-ty="santa lights"').replace('<div class="rtt-xf" id="find"></div>', '<p class="rtt-post__lede">Looking for Christmas events for kids in Testville this year? See the <a href="/christmas-events/ny">New York Christmas events for kids guide</a>.</p><div class="rtt-xf" id="find"></div>');
+  const page = M.addMultiDates(src, "2026-12-02");
   const lede = page.match(/<p class="rtt-post__lede">[\s\S]*?<\/p>/)[0], how = (page.match(/<section class="rtt-how"[\s\S]*?<\/section>/) || [""])[0];
   assert.ok(/Christmas events in Testville/.test(lede) && /for kids, for the whole family and for a night out together/.test(lede), "kids, families and couples");
   assert.ok(/organizer’s own website/.test(lede));
   assert.ok(how.includes(`href="${BASE}/this-weekend"`) && how.includes(">How to use this guide</h2>"), "steps with the today page");
   assert.ok(/<strong>(?:With kids|With the whole family|As a couple):<\/strong>/.test(how), "who it is for");
-  assert.ok(how.includes(`href="${BASE.replace("/christmas-events/", "/christmas-eve-services/")}"`), "Christmas Eve services link");
+  // no services index: the services finder (a city services page may not exist); with one, the city's own page
+  assert.ok(how.includes('href="/christmas-eve-services-near-me"') && !how.includes('href="/christmas-eve-services/'), "Christmas Eve services finder");
+  const eve = BASE.replace("/christmas-events/", "/christmas-eve-services/");
+  M.mdSetServices({ cities: { [eve]: [1] } });
+  const how2 = (M.addMultiDates(src, "2026-12-02").match(/<section class="rtt-how"[\s\S]*?<\/section>/) || [""])[0];
+  M.mdSetServices({ cities: {} });
+  const how3 = (M.addMultiDates(src, "2026-12-02").match(/<section class="rtt-how"[\s\S]*?<\/section>/) || [""])[0];
+  M.mdSetServices(null);
+  assert.ok(how2.includes(`href="${eve}"`) && !how3.includes(`href="${eve}"`) && how3.includes("/christmas-eve-services-near-me"), "Christmas Eve services link only when the page exists");
   assert.equal((page.match(/class="rtt-post__lede"/g) || []).length, 1, "one opening");
   assert.ok(how.includes('href="/christmas-events/new-york"') && !how.includes('href="/christmas-events/ny"'), "state guide link goes to the state's own guide");
 });
@@ -504,4 +513,14 @@ console.log(`${n} today-page tests passed`);
   if (o.includes("Ballet Co") || o.includes("Storytime") || o.includes("Gone Parade") || o.indexOf("Holiday Tree Lighting") < o.indexOf("Old Town")) throw new Error("auto hook skips: " + o);
   if (M.mdHookName("53rd Annual Lighted Boat Parade (Downtown) 2026!") !== "Lighted Boat Parade") throw new Error("hook name: " + M.mdHookName("53rd Annual Lighted Boat Parade (Downtown) 2026!"));
   console.log("ok auto hook");
+}
+
+// Link audit (Nov 30 2026): two-letter state links go to the state page; unknown codes and pages stay as they are
+{
+  const live = { states: { "/christmas-events/california": {}, "/christmas-events/new-jersey": {} } };
+  const h = '<a href="/christmas-events/ca">California Christmas events</a> <a href="/christmas-events/nj#x">NJ</a> <a href="/christmas-events/zz">?</a> <a href="/christmas-events/or">Oregon</a> {"item": "https://www.rallytakesthetrain.com/christmas-events/ca"}';
+  const o = M.mdStateLinks(h, live);
+  if (!o.includes('href="/christmas-events/california"') || !o.includes('href="/christmas-events/new-jersey#x"') || !o.includes('"item": "https://www.rallytakesthetrain.com/christmas-events/california"')) throw new Error("state links: " + o);
+  if (!o.includes('href="/christmas-events/zz"') || !o.includes('href="/christmas-events/or"')) throw new Error("state links kept: " + o);
+  console.log("ok state links");
 }
