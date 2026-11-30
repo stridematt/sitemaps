@@ -2242,7 +2242,7 @@ function mdShell(html, o) {
   return head.replace("</head>", o.ld + "</head>") + `<main id="page" class="container" role="main">${o.body}</main>` + tail;
 }
 var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Nunito:wght@400;600;700;800;900&display=swap");
-.rtt-wk{max-width:780px;margin:0 auto!important;padding:28px 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
+.rtt-wk{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;border:0!important;box-shadow:none!important;background:none!important}
 .rtt-wk__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px;font:700 13px/1.4 "Nunito",sans-serif;color:#8a7f76}
 .rtt-post .rtt-wk__bc a{color:#b8443a!important;text-decoration:none!important}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h1{margin:0 0 12px!important;font:600 clamp(30px,5.4vw,46px)/1.1 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622}
@@ -2250,10 +2250,10 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk__nav a,.rtt-wk__free{display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid rgba(43,38,34,.14);color:#2b2622!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;cursor:pointer}
 .rtt-post.rtt-post .rtt-wk__nav a:hover,.rtt-wk__free:hover{border-color:#b8443a;color:#b8443a!important}
 .rtt-wk__free[aria-pressed="true"]{background:#1f6b45;border-color:#1f6b45;color:#fff!important}
-.rtt-wk__sec{margin:18px 0 0;padding:20px 18px 14px;border-radius:18px;background:#fbf8f2;scroll-margin-top:110px}
+.rtt-wk__sec{margin:18px 0 0;padding:20px 18px 14px;border-radius:18px;background:#fbf8f2;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h2{margin:0 0 4px!important;font:600 clamp(22px,3.6vw,28px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__h2 span{font-family:"Nunito",sans-serif!important;font-weight:600;font-size:.7em;color:#6b625b}
-.rtt-post.rtt-post .rtt-wk .rtt-wk__h3{margin:18px 0 4px!important;padding-top:12px;border-top:1px solid rgba(43,38,34,.08);font:800 15px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#7a5643;scroll-margin-top:110px}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__h3{margin:18px 0 4px!important;padding-top:12px;border-top:1px solid rgba(43,38,34,.08);font:800 15px/1.3 "Nunito",sans-serif!important;letter-spacing:.04em;text-transform:uppercase;color:#7a5643;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
 .rtt-post .rtt-wk .rtt-wk__list a{padding:10px 10px!important}
 .rtt-wk__meta{grid-row:3;grid-column:1/-1}.rtt-wk__ds{grid-row:4;grid-column:1/-1}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__meta{margin-top:2px;font:700 13px/1.4 "Nunito",sans-serif!important;color:#6b625b}
@@ -2264,7 +2264,7 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk .rtt-wk__q{margin:14px 0 2px!important;font:800 16px/1.35 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__a{margin:0!important;font:400 15px/1.55 "Nunito",sans-serif!important;color:#4a423c}
 .rtt-wk__guide{margin-top:22px!important}
-@media (max-width:560px){.rtt-wk{padding:18px 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
+@media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,90px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
 var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){var root=document.querySelector("[data-wk-page]");if(!root)return;
 function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
 function cityNow(){var n=new Date(),tz=+root.getAttribute("data-tz");return isNaN(tz)?n:new Date(n.getTime()+(tz+n.getTimezoneOffset())*60000);}
