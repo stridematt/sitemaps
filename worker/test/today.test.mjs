@@ -274,7 +274,7 @@ test("city page opening explains the guide and links to its parts", () => {
   assert.ok(/<strong>(?:With kids|With the whole family|As a couple):<\/strong>/.test(how), "who it is for");
   assert.ok(how.includes(`href="${BASE.replace("/christmas-events/", "/christmas-eve-services/")}"`), "Christmas Eve services link");
   assert.equal((page.match(/class="rtt-post__lede"/g) || []).length, 1, "one opening");
-  assert.ok(how.includes('href="/christmas-events/ny"'), "state guide link kept");
+  assert.ok(how.includes('href="/christmas-events/new-york"') && !how.includes('href="/christmas-events/ny"'), "state guide link goes to the state's own guide");
 });
 
 // Audience expansion: the city page is for kids, families and couples
