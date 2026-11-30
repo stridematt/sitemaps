@@ -1,0 +1,107 @@
+# City pages: the New York upgrade, and how to give it to another city
+
+New York (`/christmas-events/new-york-ny`) is the model. Everything on it was built by the rtt-hreflang Worker
+(`worker/src/index.js`) and the rtt-images Worker (`images-worker/src/index.js`) on top of the Squarespace page,
+so a city gets the same upgrade without anyone rewriting its Squarespace page. This file lists what New York has,
+what every city already gets, and the steps to roll it out to one more city. The today page has its own playbook:
+[today-pages.md](today-pages.md).
+
+## What every city page already gets (no action)
+
+| Feature | Where | Notes |
+|---|---|---|
+| Journey rail and guided tour | `MD_RAIL`, `mdAddRail` (city healer) | Phones: slim bar under the header. Computers: floating card over the column (the side margins hold ads). Stops: Top picks, What's on today, Find your events, Free events, Ticketed events, The season calendar, Weekly emails, Your questions (whichever exist, at least 3). A tip for each section the first time you settle in it; "Got it" and "Hide tips"; shown once per device (`rtt-rail-tips-v1`). Tracks `city_rail_go`, `city_rail_tip`, `city_rail_tips_off`. Sits under the header and under the promo bar `#rtt-cy` and its pull-down tab. |
+| Large previews for Discover | `mdRobots` (every HTML page the Worker serves) | `max-image-preview:large, max-snippet:-1, max-video-preview:-1`, merged into any robots tag; `twitter:card` becomes `summary_large_image`. |
+| Each listed event shows its own image | rtt-images `patchLd` (listing pages) | On a page with more than one Event, the page image stays on the page (og:image, Article, WebPage) and each Event gets its own 16:9, 4:3 and 1:1 crops as URLs. Header `x-rtt-img: on-list`. |
+| Planner sheet name | rail script | Names the Create Your Christmas sheet "Your Christmas plan" for screen readers until it builds its own heading. |
+
+## What a city gets when it is switched on (`MD_PAGES`)
+
+Add the city page path to `MD_PAGES` in `worker/src/index.js`. That one line turns on, for that city:
+
+1. **Multi-date cards** (`addMultiDates`): every date and time on each card, with live and "open today" states.
+2. **What's on today** section right under Top picks (`mdAgenda`, `mdAfterTopPicks`), plus the **today page** at
+   `<city page>/this-weekend` and its plain-text copy `<city page>.md`, both in the sitemap and llms.txt.
+3. **Opening** (`mdIntro`): the drop-cap paragraph written for kids, families and couples, "With kids / With the
+   whole family / As a couple" lines with counts from the cards, **How to use this guide** (5 linked steps), and
+   "More Christmas" links to the state guide (from the state name: `/christmas-events/<state-name>`), Christmas Eve
+   services in the city, and the live globe.
+4. **Audience** (`mdAudience`): title `<Short> Christmas Events <year>: <N> for Kids, Families & Couples`,
+   description `<N> Christmas events in <City> for <year>, <F> free: <kinds> for kids, families and couples.`,
+   H1 `Christmas Events in <City> for Kids, Families and Couples (<year>)`, section headings without "for kids",
+   FAQ heading "questions families ask", and the same title and headline swapped through the JSON-LD.
+   `mdCity` reads both the old and the new H1.
+5. **One researched-and-confirmed box** (`mdFoundBox`, or `mdConfirmBox` when the page has no summary box).
+6. **Collapsed link groups** (`mdCollapseLinks`): "Where to see Santa" and similar link lists open on tap.
+7. **No email clutter**: the "Rally's Christmas research" sign-up section is removed (`mdDropElement`), each card's
+   form becomes a "Get weekly emails of the best Christmas events all season long" button, and one sign-up sits just
+   above the questions (`mdEmailButtons`, `#weekly-emails`). No "Meet Rally" box.
+8. **Couples questions** at the top of the FAQ, on the page and in the FAQPage data (`mdAddCouplesFaq`): "What are
+   the most romantic Christmas things to do in <City>?" and "What are some free Christmas date ideas in <City>?".
+   Dates come from the cards; past events drop out.
+9. **Link repairs** (`mdFixUrls`): outside addresses that moved (`MD_URL_FIX`), and links to event cards that are not
+   on the page (`MD_ANCHOR_FIX` sends them to the event's own page; otherwise the words stay and the dead link goes).
+
+## Hand-written pieces for each city
+
+These make a city read like a person wrote it. All live in `worker/src/index.js`.
+
+- **`MD_INTRO[path].hook`**: one or two sentences that open the page, naming three season-long favourites. Use
+  `{a:<event-slug>|<words>}` to link an event page; a link only appears if that event is on the page.
+  New York: skating at Rockefeller Center, Santa at Macy's, the holiday shops at Bryant Park.
+- **`MD_COUPLES[path]`**: up to six date ideas, each `[event-slug, "phrase with {a}", "short label"]`.
+  Without a list the city gets picks from its own cards (lights, markets, shows, outings; no kids-only events).
+- **`MD_URL_FIX` / `MD_ANCHOR_FIX`**: whatever the QA run below finds.
+
+## Images (search, Discover and sharing)
+
+Each page gets the same four-size set as an event page, in the Canva event-card style:
+
+1. Render with `images-worker/pipeline/render.py` and embed metadata with `xmp.build`:
+   - city page: title `Christmas Events in <City>`, sub `Kids, Families & Couples`, date `<YEAR> SEASON GUIDE`,
+     file `christmas-events-<city-slug>-<year>`;
+   - today page: title `Christmas Events Today & This Weekend`, sub `<City>`, date `UPDATED EVERY DAY`,
+     file `christmas-events-<city-slug>-today-this-weekend-<year>`.
+   Sizes: social (no suffix, 1200x800), `-16x9` (1200x675), `-4x3` (1200x900), `-1x1` (1200x1200). Add
+   "Christmas date ideas" and "Christmas events near me" to the keywords.
+2. Upload the eight files to R2, bucket `rally-event-images`, folder `events/` (dashboard Upload). New files only:
+   images are cached for a year, so a changed image needs a new name.
+3. Add two rows to D1 `rtt_event_images`: slug `<city-slug>` (the city page) and `<city-slug>/this-weekend`, with
+   file, alt, caption, title, `lang` `en-US`, `free` NULL. They list both pages in `/event-image-sitemap.xml`, and
+   rtt-images fills the city page's og:image, twitter:image and structured-data images.
+4. Add the city page path to `MD_WK_IMG` so the today page uses its set.
+
+## Rollout steps for one city
+
+1. Add the path to `MD_PAGES` (and `MD_WK_IMG` once the images exist).
+2. Write `MD_INTRO` and, if you like, `MD_COUPLES`.
+3. Make and upload the images; add the two D1 rows.
+4. Update llms.txt and llms-full.txt entries for the city ("Christmas events in <City> for kids, families and
+   couples"; "…today and this weekend").
+5. Run the tests (`cd worker && for f in services sitemap counts go today; do node test/$f.test.mjs; done`), open
+   the PR, merge.
+6. **QA the live pages** (below). Fix anything it finds with `MD_URL_FIX` / `MD_ANCHOR_FIX` or in the event data.
+7. Check Search Console after a week or two: clicks, impressions and click-through rate for the city and its today
+   page.
+
+## QA checklist (what New York passed)
+
+- `node tools/qa-city.mjs <city-slug> --external`: titles (65 or fewer) and descriptions (160 or fewer), H1,
+  large-preview robots tag, every JSON-LD block parses, no duplicate ids, every `#anchor` exists, every link to our
+  own pages returns 200, outside links (404s fail; 403/429 and Cloudflare checks are sites refusing scripts: open
+  those in a browser).
+- **Accessibility**: run axe-core (WCAG 2.2 AA plus best practices) on both pages. New York passed except two items
+  that live in Squarespace code (ad boxes as repeated landmarks; the planner sheet, now named by the rail script).
+  Text must reach 4.5:1 contrast: use #6b625b, not #8a7f76, for small grey text on white.
+- **Phone, 390px wide**: no sideways scroll; the rail shows after Top picks and sits clear of the promo bar's tab;
+  filters (Santa shows only Santa events; All shows them all); FAQ answers, link groups and calendar buttons open;
+  no console errors.
+- **Computer**: the rail card floats over the column, clear of the side ads; tips point at the right stop.
+
+## Known items outside the Worker (Squarespace)
+
+- The promo bar (`#rtt-cy`, Cyber Monday) is 122px tall on phones; with the rail, filter button and planner bar
+  about a third of a phone screen is covered while scrolling. Make it one line, or let it collapse on scroll.
+- Ad text at 8px ("Free shipping" in the Black Friday ad), and the footer "Cookie preferences" button is 18px tall
+  (24px is the minimum tap target).
+- `rtt-plan-core-1i.js`: hide the planner overlay from screen readers while it is closed.

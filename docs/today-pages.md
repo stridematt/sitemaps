@@ -9,6 +9,9 @@ New York is the first city: https://www.rallytakesthetrain.com/christmas-events/
 The Worker builds the page from the city page it already serves, inside the site's own header, menu and footer. There
 is no Squarespace page to create or keep up. Everything below is automatic once a city is switched on.
 
+The city page itself (opening, audience, couples questions, images, the journey rail) has its own playbook:
+[city-pages.md](city-pages.md).
+
 ## Add a city (one line)
 
 1. **Check the city page.** It needs event cards with dates (`data-cal`), event-page links, and timed events in its

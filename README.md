@@ -54,6 +54,8 @@ Deployed in Cloudflare as the Worker `rtt-hreflang` (account hello@rallytakesthe
 
 ## Today pages (`/christmas-events/<city>/this-weekend`)
 
+The New York city page is the model for every city guide: what it has, what every city already gets, the hand-written pieces, the images, the rollout steps and the QA checklist are in [docs/city-pages.md](docs/city-pages.md). `node tools/qa-city.mjs <city-slug> --external` checks a live city and its today page.
+
 A page per city for "today / this weekend" searches, built by the Worker. Add a city with one line in `MD_PAGES`. The rules, structured data and launch steps are in [docs/today-pages.md](docs/today-pages.md). `worker/test/today.test.mjs` enforces them in CI, and `node tools/check-today-page.mjs <city-slug>` checks a live city.
 
 ## Hosting
