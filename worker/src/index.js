@@ -5270,13 +5270,19 @@ function mdPerfFix(code) {
 // 2. any change in the measured spot (Google's collapse arrow and the creative settling move it by a few pixels) hid the card
 //    and showed it again 150ms later, so it flashed (Google moves the rails up and down as the site header hides and
 //    shows); a rail card already showing now just moves with its rail.
+// 3. the two rails got different cards (one full, one missing) and different widths: both cards now share one size (200px,
+//    centred under their rail), one style and one line, set by the lower of the two rails, so they always match.
 var MD_AAN_FIX = [
   ["'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+",
    "'@media(max-width:520px){.rtt-aan-fx--anch>span{display:none}}'+'.rtt-aan-fx__m{display:none!important}.rtt-aan-fx--rail.on{transition:opacity .25s,transform .25s,top .45s ease-in}.rtt-aan-fx--rail .rtt-aan-fx__g{transition:background .15s,transform .15s}.rtt-aan-fx--rail:hover .rtt-aan-fx__g{background:#ad3826}.rtt-aan-fx--rail.rtt-aan-fx--mini{flex-direction:row;align-items:center;gap:8px;padding:7px 30px 7px 7px;border-radius:18px;text-align:left}.rtt-aan-fx--mini>b,.rtt-aan-fx--mini>span,.rtt-aan-fx--mini>.rtt-aan-fx__g:not(.rtt-aan-fx__m){display:none!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan__i{flex:0 0 34px;width:34px!important;height:34px!important}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__m{display:flex!important;flex:1 1 auto;width:auto;margin:0;padding:8px 10px;border-radius:12px;font-size:12.5px!important;line-height:1.25!important;white-space:normal;text-align:left;justify-content:flex-start}.rtt-aan-fx--rail.rtt-aan-fx--mini .rtt-aan-fx__x{top:50%;right:4px;transform:translateY(-50%)}'+"],
   ["n.innerHTML=pic(rail?44:30)+(rail?'<b>'+esc(C.rh)+'</b>':'')+'<span>'+esc(rail?C.k:C.s)+'</span>'+link('rtt-aan-fx__g',rail?'side_rail':'bottom_bar',C.r)+'<button",
    "n.innerHTML=pic(rail?44:30)+(rail?'<b>'+esc(C.rh)+'</b>':'')+'<span>'+esc(rail?C.k:C.s)+'</span>'+link('rtt-aan-fx__g',rail?'side_rail':'bottom_bar',C.r)+(rail?link('rtt-aan-fx__g rtt-aan-fx__m','side_rail_mini',(C.t2||C.r)+' \\u2192'):'')+'<button"],
   ["var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8;",
-   "var hd=vis(d.querySelector('header#header')),floor=(hd?Math.max(0,hd.bottom):0)+8,below=Math.round(r.bottom+36);n.classList.remove('rtt-aan-fx--mini');var h=n.offsetHeight,above=r.top-h-8;"],
+   "var hd=vis(d.querySelector('header#header')),floor=(hd?Math.max(0,hd.bottom):0)+8,below=Math.round(RB+36);n.classList.remove('rtt-aan-fx--mini');var h=n.offsetHeight,above=RT-h-8;"],
+  ["var wd=Math.round(Math.max(r.width,132))+'px';if(s.width!==wd)s.width=wd;\n        lf=Math.round(r.left);bt='auto';",
+   "var wd='200px';if(s.width!==wd)s.width=wd;\n        lf=Math.round(r.left+(r.width-200)/2);bt='auto';"],
+  ["var vh=w.innerHeight,vw=w.innerWidth,live={},first='',blocked=shut||off()||vig()||!!d.querySelector('#rxp.on,#rtt-af-ask');",
+   "var vh=w.innerHeight,vw=w.innerWidth,live={},first='',blocked=shut||off()||vig()||!!d.querySelector('#rxp.on,#rtt-af-ask');var RB=0,RT=1e9;[].forEach.call(d.querySelectorAll('ins.adsbygoogle[data-side-rail-status=\"displayed\"][data-ad-status=\"filled\"]'),function(i){var q=vis(i);if(q&&q.height>=40){RB=Math.max(RB,q.bottom);RT=Math.min(RT,q.top)}});"],
   ["var top=below+h<=vh-8?below:(above>=(hd?Math.max(0,hd.bottom):0)+8?above:null);",
    "var top=below+h<=vh-8?below:(above>=floor?above:null);if(top===null){n.classList.add('rtt-aan-fx--mini');h=n.offsetHeight;above=r.top-h-8;top=below+h<=vh-8?below:(above>=floor?above:null)}"],
   ["if(n.__p!==P){ /* new spot",
