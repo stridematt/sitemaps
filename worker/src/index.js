@@ -2053,20 +2053,24 @@ function mdAgendaPlan(today, nm, cards) {
    snippet or an AI assistant quotes), stamped with the time it was written; the same lists go into the structured
    data (ItemList of the day's Events, page dateModified) and into a plain-text copy at <page>.md, listed in llms.txt.
    mdSumText is written once and also runs in the page (copied into MD_JS), so both always say the same thing. ---- */
-function mdSumText(o) {
-  function n(k) { return k === 1 ? "1 Christmas event for kids" : k + " Christmas events for kids"; }
-  function fr(k, f) { return !f ? "" : f === k ? (k === 1 ? ", free" : ", all free") : ", " + f + " of them free"; }
-  function join(a) { return a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]; }
+function mdSumText(o) {   // written the way a friend would tell you, not a database; also runs in the page (ES5)
+  function ev(k) { return k === 1 ? "1 Christmas event for kids" : k + " Christmas events for kids"; }
+  function fr(k, f) { return !f ? "" : f === k ? (k === 1 ? ", and it's free" : ", and they're all free") : f === 1 ? ", and 1 of them is free" : ", and " + f + " of them are free"; }
+  function two(a) { return a.length < 2 ? a.join("") : a[0] + " and " + a[1]; }
   var s = "";
   if (o.tom) {
-    s = "Today's events have finished. ";
-    s += o.n0 ? "Tomorrow, " + o.d0 + ", " + n(o.n0) + (o.n0 === 1 ? " is" : " are") + " on in " + o.city + fr(o.n0, o.fr0) + (o.next ? ", starting with " + o.next.name + " at " + o.next.time : o.incl.length ? ", including " + join(o.incl) : "") + "." : "Nothing on our list is on tomorrow.";
+    s = o.n0 ? "Today's events are wrapped up, so here's tomorrow: " + ev(o.n0) + " in " + o.city + " on " + o.d0 + fr(o.n0, o.fr0) + "." : "Today's events are wrapped up, and nothing on our list is on tomorrow.";
+    if (o.next) s += " First up is " + o.next.name + " at " + o.next.time + ".";
+    else if (o.incl.length) s += " Open all day: " + two(o.incl) + ".";
   } else {
-    s = n(o.n0) + (o.n0 === 1 ? " is " : " are ") + (o.fin ? "still to come" : "on") + " today in " + o.city + fr(o.n0, o.fr0) + ".";
-    if (o.next) s += o.next.now ? " On now: " + o.next.name + "." : " Next up: " + o.next.name + " at " + o.next.time + ".";
-    else if (o.incl.length) s += " Open today: " + join(o.incl) + ".";
+    s = (o.fin ? "You've still got " : "You've got ") + ev(o.n0) + " to pick from in " + o.city + " today" + fr(o.n0, o.fr0) + ".";
+    if (o.next) s += o.next.now ? " Happening right now: " + o.next.name + "." : " Next up is " + o.next.name + " at " + o.next.time + ".";
+    else if (o.incl.length) s += " Open all day: " + two(o.incl) + ".";
   }
-  if (o.wn) s += " " + o.label + " (" + o.days + "): " + (o.wn === 1 ? "1 event" : o.wn + " events") + (o.wfr ? ", " + o.wfr + " free" : "") + ".";
+  if (o.wn) {
+    var who = o.label === "Tomorrow" ? "Tomorrow" : o.label === "Next weekend" ? "Next weekend" : o.label === "Also this weekend" ? "Sunday" : "This weekend";
+    s += " Planning ahead? " + who + " has " + (o.wn === 1 ? "1 more" : o.wn + " more") + (o.wfr ? ", " + o.wfr + " of them free" : "") + ".";
+  }
   return s;
 }
 function mdText(s) { return String(s).replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&"); }
@@ -2257,21 +2261,30 @@ var MD_OUTDOOR = /tree lighting|lighting ceremony|skat|rink|parade|market|holida
 var MD_INDOOR = /theat|museum|show|nutcracker|ballet|concert|chorus|spectacular|brunch|breakfast|library|hall|cinema|opera|carol(?!ousel)/i;
 function mdOutdoor(c) { const t = mdText((c.name || "") + " " + (c.ty || "")); return MD_OUTDOOR.test(t) && !(MD_INDOOR.test(mdText(c.name || "")) && !/tree lighting|skat|rink|parade/i.test(t)); }
 /* what to wear: a sentence or three, from the day's weather and its events */
+/* what to wear, the way a mom would tell a friend: one line for you, one for the kids, then the tips that matter
+   that day (rain, snow, wind, evening cold, outdoor events). Returns { you, kids, tips }. */
 function mdWear(d, us, ev, short) {
-  const F = (c) => c * 9 / 5 + 32, cold = F(d.feels !== null ? Math.min(d.feels, d.hi) : d.lo + (d.hi - d.lo) * 0.4), U = mdWxUnits(us), out = [];
+  const F = (c) => c * 9 / 5 + 32, cold = F(d.feels !== null ? Math.min(d.feels, d.hi) : d.lo + (d.hi - d.lo) * 0.4), U = mdWxUnits(us), tips = [];
   const snow = d.sym && /snow|sleet/.test(d.sym.icon), wet = !snow && d.mm >= 0.5, night = wet && d.dayMm < d.mm * 0.3;
-  out.push(cold <= 20 ? "Bundle up: a winter coat, hat, gloves, scarf and warm boots, and one extra layer for the kids." : cold <= 32 ? "A warm winter coat, hat and gloves, with layers underneath." : cold <= 42 ? "A warm coat and a hat; bring gloves for later." : cold <= 52 ? "A jacket or a warm sweater, in layers." : cold <= 65 ? "A light jacket or sweater." : "Light layers.");
-  if (snow) out.push("Snow is in the forecast: snow boots and waterproof mittens.");
-  else if (wet && !night) out.push(short ? "Rain is likely: rain jackets and a stroller cover." : `Rain is likely (${U.p(d.mm)}): rain jackets, an umbrella and a rain cover for the stroller.`);
-  else if (night) out.push(d.clears !== null ? `Rain early, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}: waterproof shoes for the puddles, and an umbrella if you head out early.` : (short ? "Rain mostly overnight: waterproof shoes for puddles." : "Most of the rain falls overnight, but pack an umbrella for wet sidewalks and puddles."));
-  if (d.wind * 2.23694 >= 18) out.push(`It will be windy (up to ${U.w(d.wind)})${d.feels !== null ? `, so it will feel like ${U.t(d.feels)}` : ""}: a windproof layer helps.`);
+  const band = cold <= 20 ? 0 : cold <= 32 ? 1 : cold <= 42 ? 2 : cold <= 52 ? 3 : cold <= 65 ? 4 : 5;
+  const you = ["Your warmest coat, a hat, gloves and boots. Don't skip the scarf today.", "Your winter coat, hat and gloves, with a sweater underneath.", "A warm coat and a hat, and stick gloves in your bag for later.", "A jacket over a cozy sweater is plenty.", "A light jacket or a sweater.", "Light layers. Leave the heavy coat at home."][band];
+  const kids = short
+    ? ["Snowsuit or their warmest puffer, hat over the ears, mittens and boots.", "Puffer coat, hat and mittens, with a warm layer underneath.", "A warm jacket over a fleece, plus a hat and gloves.", "A fleece or light puffer, with a hat in the bag.", "A hoodie or light jacket.", "A T-shirt and a light layer for later."][band]
+    : ["Snowsuit or their warmest puffer, a hat that covers the ears, mittens (clip them on!), thick socks and boots. Bring a blanket for the stroller.", "Puffer coat, hat and mittens with a warm layer underneath. Little hands and noses get cold first, so pack a spare pair of mittens.", "A warm jacket over a fleece, plus a hat and gloves. Layers are your friend, since you'll peel them off the minute you walk inside.", "A fleece or light puffer, with a hat tucked in the bag just in case.", "A hoodie or light jacket they can tie around their waist.", "A T-shirt and a light layer for later."][band];
+  const at = (h) => mdShortTime(String(h).padStart(2, "0") + ":00");
+  if (snow) tips.push(short ? "Snow's in the forecast: snow boots and waterproof mittens." : "Snow's in the forecast! Snow boots and waterproof mittens, and throw an extra pair of socks in the bag.");
+  else if (wet && !night) tips.push(short ? "Rain's likely: rain jackets, and rain boots for the kids." : "It's going to be wet, so grab rain jackets and an umbrella, plus the stroller rain cover if you have one. Rain boots for the kids will save you from soggy socks.");
+  else if (night) tips.push(d.clears !== null ? `It's raining early but should clear by ${at(d.clears)}, so puddle-proof shoes for everyone.` : short ? "Rain overnight means puddles, so waterproof shoes." : "Rain overnight means puddles in the morning, so waterproof shoes are a good call.");
+  if (d.wind * 2.23694 >= 18) tips.push(`It'll be windy${d.feels !== null ? `, so it'll feel more like ${U.t(d.feels)}` : ""}. A windproof layer and a hat that stays on make a big difference.`);
   if (ev) {
-    if (ev.evening && d.eve !== null && d.eve < d.hi - 2) out.push(short ? `Evenings about ${U.t(d.eve)}.` : `For the evening events it will be about ${U.t(d.eve)}.`);
-    if (ev.outdoor.length && F(d.hi) < 55) out.push(short ? `${ev.outdoor.length === 1 ? "1 outdoor event" : ev.outdoor.length + " outdoor events"}: dress the kids a layer warmer.` : `Outdoors ${ev.when}: ${ev.outdoor.length > 2 ? ev.outdoor.slice(0, 2).join(", ") + ` and ${ev.outdoor.length - 2} more` : ev.outdoor.join(" and ")}. ${short ? "" : " Standing still at a lighting or out on the ice gets cold fast, so dress the kids a layer warmer than you."}`);
-    else if (!ev.outdoor.length && ev.any) out.push(`${ev.When}'s picks are mostly indoors, so wear layers you can take off.`);
+    if (ev.evening && d.eve !== null && d.eve < d.hi - 2) tips.push(short ? `Evenings drop to about ${U.t(d.eve)}.` : `Heading to an evening event? It drops to about ${U.t(d.eve)}, so bring that extra layer.`);
+    if (ev.outdoor.length && F(d.hi) < 55) tips.push(short ? `${ev.outdoor.length === 1 ? "1 event is" : ev.outdoor.length + " events are"} outdoors, so dress the kids one layer warmer than you.` : `Outdoors ${ev.when}: ${ev.outdoor.length > 2 ? ev.outdoor.slice(0, 2).join(", ") + ` and ${ev.outdoor.length - 2} more` : ev.outdoor.join(" and ")}. Kids get cold fast standing still at a tree lighting or out on the ice, so dress them one layer warmer than you.`);
+    else if (!ev.outdoor.length && ev.any) tips.push(`Most of ${ev.when === "today" || ev.when === "tomorrow" ? ev.when + "'s" : ev.When + "'s"} picks are indoors, so wear layers you can peel off.`);
   }
-  return out.join(" ");
+  return { you, kids, tips };
 }
+function mdWearHtml(w) { return `<p class="rtt-wx__wear"><b>What to wear</b><span class="rtt-wx__who"><i>You</i>${mdEsc(w.you)}</span><span class="rtt-wx__who"><i>Kids</i>${mdEsc(w.kids)}</span>${w.tips.length ? `<span class="rtt-wx__tip">${mdEsc(w.tips.join(" "))}</span>` : ""}</p>`; }
+function mdWearText(w) { return `For you: ${w.you} For the kids: ${w.kids}${w.tips.length ? " " + w.tips.join(" ") : ""}`; }
 var MD_WX_ICON = {
   sun: '<circle cx="24" cy="24" r="9" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="3" stroke-linecap="round"><path d="M24 5v5M24 38v5M5 24h5M38 24h5M10.6 10.6l3.5 3.5M33.9 33.9l3.5 3.5M10.6 37.4l3.5-3.5M33.9 14.1l3.5-3.5"/></g>',
   partly: '<circle cx="18" cy="18" r="8" fill="#f5b83d"/><g stroke="#f5b83d" stroke-width="2.6" stroke-linecap="round"><path d="M18 3v4M3 18h4M7.4 7.4l2.8 2.8M28.6 7.4l-2.8 2.8"/></g><path d="M15 40h20a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0 1 13z" fill="#e9e4dc" stroke="#b9b1a6" stroke-width="1.5"/>',
@@ -2284,7 +2297,7 @@ var MD_WX_ICON = {
 };
 function mdWxText(wx, o) {   // the same forecast and advice, as lines for the plain-text copy
   if (!wx) return "";
-  const U = mdWxUnits(o.us), line = (k, d) => (d ? `- ${k}: ${d.sym ? d.sym.label : ""}, high ${U.t(d.hi)}${U.deg}, low ${U.t(d.lo)}${U.deg}, ${d.mm >= 0.25 ? "rain " + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : "") : "no rain expected"}, wind ${U.w(d.wind)}. What to wear: ${mdWear(d, o.us, null)}` : "");
+  const U = mdWxUnits(o.us), line = (k, d) => (d ? `- ${k}: ${d.sym ? d.sym.label : ""}, high ${U.t(d.hi)}${U.deg}, low ${U.t(d.lo)}${U.deg}, ${d.mm >= 0.25 ? "rain " + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : "") : "no rain expected"}, wind ${U.w(d.wind)}. What to wear: ${mdWearText(mdWear(d, o.us, null))}` : "");
   const rows = [line(`${o.first}, ${mdLongNoYear(o.d0)}`, mdWxDay(wx, o.offMin, o.d0)), ...o.days.map((d) => line(mdLongNoYear(d), mdWxDay(wx, o.offMin, d)))].filter(Boolean);
   return rows.length ? `## Weather (forecast from MET Norway, yr.no)\n\n${rows.join("\n")}\n\n` : "";
 }
@@ -2295,7 +2308,7 @@ function mdWxSection(wx, o) {
   const { offMin, us, city, d0, first, days, label, ev0, evW, stamp } = o, U = mdWxUnits(us);
   const D0 = mdWxDay(wx, offMin, d0); if (!D0) return "";
   const meta = (d) => [d.mm >= 0.25 ? (d.sym && /snow|sleet/.test(d.sym.icon) ? "Snow " : "Rain ") + U.p(d.mm) + (d.clears !== null ? `, clearing by ${mdShortTime(String(d.clears).padStart(2, "0") + ":00")}` : d.dayMm < d.mm * 0.3 ? ", mostly overnight" : "") : "No rain expected", "Wind " + U.w(d.wind), d.feels !== null && d.feels < d.lo + 3 ? "Feels like " + U.t(d.feels) : ""].filter(Boolean).join(" · ");
-  const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p><p class="rtt-wx__wear"><b>What to wear</b> ${mdEsc(wear)}</p></div>`;
+  const panel = (d, k, big, wear) => `<div class="rtt-wx__day${big ? " rtt-wx__day--main" : ""}"><p class="rtt-wx__k">${k}</p><div class="rtt-wx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<div><p class="rtt-wx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></p><p class="rtt-wx__c">${d.sym ? d.sym.label : ""}${d.coarse ? '<span class="rtt-wx__ish"> (early forecast)</span>' : ""}</p></div></div><p class="rtt-wx__m">${meta(d)}</p>${mdWearHtml(wear)}</div>`;
   const WD = days.map((d) => mdWxDay(wx, offMin, d));
   const side = WD.map((d, i) => d ? panel(d, `${days.length > 1 ? MD_WDL[mdDate(days[i]).getUTCDay()] : label} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span>`, false, mdWear(d, us, evW[i], true)) : `<div class="rtt-wx__day rtt-wx__day--na"><p class="rtt-wx__k">${MD_WDL[mdDate(days[i]).getUTCDay()]} <span>${mdLongNoYear(days[i]).replace(/^[A-Za-z]+, /, "")}</span></p><p class="rtt-wx__m">The forecast reaches this day soon. Check back in a day or two.</p></div>`).join("");
   const ua = Date.parse((wx.properties.meta || {}).updated_at || ""), upd = isFinite(ua) ? (() => { const t = new Date(ua + offMin * 60000); return (t.toISOString().slice(0, 10) === d0 ? "" : mdLongNoYear(t.toISOString().slice(0, 10)).replace(/^[A-Za-z]+, /, "") + " ") + mdClock(t.getUTCHours() * 60 + t.getUTCMinutes()); })() : "";
@@ -2322,6 +2335,8 @@ var MD_WX_CSS = `.rtt-wx{margin:4px 0 18px;padding:18px 18px 16px;border-radius:
 .rtt-post.rtt-post .rtt-wk .rtt-wx__m{margin:8px 0 0!important;font:600 13px/1.45 "Nunito",sans-serif!important;color:#55657a}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__wear{margin:10px 0 0!important;padding:10px 12px;border-radius:10px;background:#f4f8fd;font:400 14px/1.5 "Nunito",sans-serif!important;color:#2b3a4c}
 .rtt-post.rtt-post .rtt-wk .rtt-wx__day:not(.rtt-wx__day--main) .rtt-wx__wear{font-size:13px!important}
+.rtt-wx__who{display:block;margin:4px 0 0}.rtt-wx__who i{display:inline-block;min-width:38px;margin-right:6px;padding:1px 7px;border-radius:999px;background:#dfeaf7;color:#2d5a91;font:800 11px/1.5 "Nunito",sans-serif;font-style:normal;text-align:center;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.rtt-wx__tip{display:block;margin:8px 0 0;padding-top:8px;border-top:1px dashed #c9d8ea}
 .rtt-wx__wear b{display:block;margin:0 0 2px;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0}
 @media (max-width:820px){.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-wx__day--main{grid-column:1/-1}}
 @media (max-width:520px){.rtt-wx{padding:14px 12px}.rtt-wx__grid,.rtt-wx__grid:has(> :nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}}`;
@@ -2375,7 +2390,7 @@ function mdWeekendPage(html, base, sv, wx) {
   const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
   const freeW = [...A.wAll.values()].filter((c) => c.free).map((c) => mdText(c.name)).slice(0, 4);
   const qa = [
-    [`What Christmas events for kids are on in ${cityT} ${fl}?`, mdText(A.sum).split(/(?<=\.)\s+(?=This weekend|Next weekend|Also this weekend|Tomorrow \()/)[0]],
+    [`What Christmas events for kids are on in ${cityT} ${fl}?`, mdText(A.sum).split(/\s+(?=Planning ahead\?)/)[0]],
     [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${A.wFree ? `, ${A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
     [`Are there free Christmas events for kids in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
   ];
@@ -2401,7 +2416,7 @@ function mdWeekendPage(html, base, sv, wx) {
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more });
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
   const title = `${short} Christmas Events for Kids Today & This Weekend (${day.slice(0, 4)})`;
-  const desc = mdClip(`${first}, ${mdLongNoYear(P.d0)}: ${mdText(A.sum).replace(/^Today's events have finished\. /, "")}`, 158);
+  const desc = mdClip(mdText(A.sum), 158);
   return mdShell(html, { title, desc, url, md: base + ".md", body: main, ld });
 }
 /* the site's own page around new content: same header, menu and footer; this page's title, description,
@@ -3122,4 +3137,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText };
