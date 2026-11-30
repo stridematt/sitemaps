@@ -59,8 +59,14 @@
 43.85,
 -79.02
 ],
-"/christmas-events/akhali-tseli-batumi-ge": [],
-"/christmas-events/akhali-tseli-tbilisi-ge": [],
+"/christmas-events/akhali-tseli-batumi-ge": [
+41.64,
+41.64
+],
+"/christmas-events/akhali-tseli-tbilisi-ge": [
+41.72,
+44.79
+],
 "/christmas-events/al-ain-ae": [
 24.22,
 55.75
@@ -1929,7 +1935,10 @@
 39.65,
 -104.99
 ],
-"/christmas-events/ennis-tx": [],
+"/christmas-events/ennis-tx": [
+32.33,
+-96.63
+],
 "/christmas-events/enterprise-al": [
 31.32,
 -85.86
@@ -2994,8 +3003,14 @@
 46.02,
 -73.44
 ],
-"/christmas-events/jul-notteroy-no": [],
-"/christmas-events/jul-sandvika-no": [],
+"/christmas-events/jul-notteroy-no": [
+59.2,
+10.41
+],
+"/christmas-events/jul-sandvika-no": [
+59.89,
+10.52
+],
 "/christmas-events/julian-ca": [
 33.07,
 -116.59
@@ -3904,7 +3919,10 @@
 33.35,
 -112.49
 ],
-"/christmas-events/marina-bay-singapore-sg": [],
+"/christmas-events/marina-bay-singapore-sg": [
+1.28,
+103.86
+],
 "/christmas-events/marion-ar": [
 36.24,
 -92.7
@@ -4553,7 +4571,10 @@
 -33.73,
 -70.74
 ],
-"/christmas-events/navidad-con-ninos-caguas-pr": [],
+"/christmas-events/navidad-con-ninos-caguas-pr": [
+18.23,
+-66.04
+],
 "/christmas-events/navidad-con-ninos-caleta-olivia-ar": [
 -46.44,
 -67.52
@@ -4886,7 +4907,10 @@
 -34.51,
 -58.78
 ],
-"/christmas-events/navidad-con-ninos-juana-diaz-pr": [],
+"/christmas-events/navidad-con-ninos-juana-diaz-pr": [
+18.05,
+-66.51
+],
 "/christmas-events/navidad-con-ninos-juigalpa-ni": [
 12.06,
 -85.39
@@ -5023,7 +5047,10 @@
 12.21,
 -86.41
 ],
-"/christmas-events/navidad-con-ninos-mayaguez-pr": [],
+"/christmas-events/navidad-con-ninos-mayaguez-pr": [
+18.2,
+-67.14
+],
 "/christmas-events/navidad-con-ninos-mejicanos-sv": [
 13.72,
 -89.19
@@ -5332,7 +5359,10 @@
 13.88,
 -89.36
 ],
-"/christmas-events/navidad-con-ninos-san-juan-pr": [],
+"/christmas-events/navidad-con-ninos-san-juan-pr": [
+18.47,
+-66.11
+],
 "/christmas-events/navidad-con-ninos-san-lorenzo-ar": [
 -32.75,
 -60.74
@@ -5897,7 +5927,10 @@
 41.31,
 -81.72
 ],
-"/christmas-events/north-singapore-sg": [],
+"/christmas-events/north-singapore-sg": [
+1.38,
+103.85
+],
 "/christmas-events/northbrook-il": [
 42.13,
 -87.83
@@ -6078,7 +6111,10 @@
 52.79,
 52.25
 ],
-"/christmas-events/novyy-god-chaykovskiy-ru": [],
+"/christmas-events/novyy-god-chaykovskiy-ru": [
+56.77,
+54.15
+],
 "/christmas-events/novyy-god-cheboksary-ru": [
 56.14,
 47.25
@@ -6475,7 +6511,10 @@
 57.25,
 60.1
 ],
-"/christmas-events/novyy-god-novyy-urengoy-ru": [],
+"/christmas-events/novyy-god-novyy-urengoy-ru": [
+66.08,
+76.68
+],
 "/christmas-events/novyy-god-noyabrsk-ru": [
 63.2,
 75.45
@@ -6640,7 +6679,10 @@
 47.71,
 40.22
 ],
-"/christmas-events/novyy-god-shchelkovo-ru": [],
+"/christmas-events/novyy-god-shchelkovo-ru": [
+55.92,
+38.0
+],
 "/christmas-events/novyy-god-sibay-ru": [
 52.72,
 58.67
@@ -6665,7 +6707,10 @@
 52.66,
 104.5
 ],
-"/christmas-events/novyy-god-staryy-oskol-ru": [],
+"/christmas-events/novyy-god-staryy-oskol-ru": [
+51.3,
+37.84
+],
 "/christmas-events/novyy-god-stavropol-ru": [
 44.86,
 43.44
@@ -6994,7 +7039,10 @@
 43.92,
 -80.1
 ],
-"/christmas-events/orchard-road-singapore-sg": [],
+"/christmas-events/orchard-road-singapore-sg": [
+1.3,
+103.83
+],
 "/christmas-events/oregon-city-or": [
 45.36,
 -122.61
@@ -7167,7 +7215,10 @@
 41.38,
 -81.74
 ],
-"/christmas-events/parnu-ee": [],
+"/christmas-events/parnu-ee": [
+58.39,
+24.5
+],
 "/christmas-events/parow-za": [
 -33.9,
 18.59
@@ -8144,7 +8195,10 @@
 28.72,
 -81.24
 ],
-"/christmas-events/sentosa-harbourfront-singapore-sg": [],
+"/christmas-events/sentosa-harbourfront-singapore-sg": [
+1.25,
+103.83
+],
 "/christmas-events/sergiyev-posad-ru": [
 56.32,
 38.14
@@ -8905,7 +8959,10 @@
 40.01,
 -83.06
 ],
-"/christmas-events/us-virgin-islands": [],
+"/christmas-events/us-virgin-islands": [
+18.34,
+-64.93
+],
 "/christmas-events/ussuriysk-ru": [
 43.8,
 131.95
@@ -9470,14 +9527,38 @@
 52.62,
 38.53
 ],
-"/christmas-events/yilbasi-ankara-tr": [],
-"/christmas-events/yilbasi-antalya-tr": [],
-"/christmas-events/yilbasi-bodrum-tr": [],
-"/christmas-events/yilbasi-eskisehir-tr": [],
-"/christmas-events/yilbasi-istanbul-tr": [],
-"/christmas-events/yilbasi-izmir-tr": [],
-"/christmas-events/yilbasi-mersin-tr": [],
-"/christmas-events/yilbasi-samsun-tr": [],
+"/christmas-events/yilbasi-ankara-tr": [
+39.93,
+32.86
+],
+"/christmas-events/yilbasi-antalya-tr": [
+36.9,
+30.71
+],
+"/christmas-events/yilbasi-bodrum-tr": [
+37.04,
+27.43
+],
+"/christmas-events/yilbasi-eskisehir-tr": [
+39.78,
+30.52
+],
+"/christmas-events/yilbasi-istanbul-tr": [
+41.01,
+28.98
+],
+"/christmas-events/yilbasi-izmir-tr": [
+38.42,
+27.14
+],
+"/christmas-events/yilbasi-mersin-tr": [
+36.81,
+34.64
+],
+"/christmas-events/yilbasi-samsun-tr": [
+41.29,
+36.33
+],
 "/christmas-events/yorktown-va": [
 37.24,
 -76.51
@@ -9526,33 +9607,114 @@
 55.57,
 38.12
 ],
-"/christmas-events/ziemassvetki-adazi-lv": [],
-"/christmas-events/ziemassvetki-aizpute-lv": [],
-"/christmas-events/ziemassvetki-cesis-lv": [],
-"/christmas-events/ziemassvetki-daugavpils-lv": [],
-"/christmas-events/ziemassvetki-dobele-lv": [],
-"/christmas-events/ziemassvetki-grobina-lv": [],
-"/christmas-events/ziemassvetki-jekabpils-lv": [],
-"/christmas-events/ziemassvetki-jelgava-lv": [],
-"/christmas-events/ziemassvetki-jurmala-lv": [],
-"/christmas-events/ziemassvetki-kekava-lv": [],
-"/christmas-events/ziemassvetki-kuldiga-lv": [],
-"/christmas-events/ziemassvetki-liepaja-lv": [],
-"/christmas-events/ziemassvetki-ligatne-lv": [],
-"/christmas-events/ziemassvetki-madona-lv": [],
-"/christmas-events/ziemassvetki-marupe-lv": [],
-"/christmas-events/ziemassvetki-ogre-lv": [],
-"/christmas-events/ziemassvetki-olaine-lv": [],
-"/christmas-events/ziemassvetki-preili-lv": [],
-"/christmas-events/ziemassvetki-rezekne-lv": [],
-"/christmas-events/ziemassvetki-riga-lv": [],
-"/christmas-events/ziemassvetki-salaspils-lv": [],
-"/christmas-events/ziemassvetki-sigulda-lv": [],
-"/christmas-events/ziemassvetki-smiltene-lv": [],
-"/christmas-events/ziemassvetki-tukums-lv": [],
-"/christmas-events/ziemassvetki-valka-lv": [],
-"/christmas-events/ziemassvetki-valmiera-lv": [],
-"/christmas-events/ziemassvetki-ventspils-lv": [],
+"/christmas-events/ziemassvetki-adazi-lv": [
+57.08,
+24.32
+],
+"/christmas-events/ziemassvetki-aizpute-lv": [
+56.72,
+21.6
+],
+"/christmas-events/ziemassvetki-cesis-lv": [
+57.31,
+25.27
+],
+"/christmas-events/ziemassvetki-daugavpils-lv": [
+55.87,
+26.53
+],
+"/christmas-events/ziemassvetki-dobele-lv": [
+56.62,
+23.28
+],
+"/christmas-events/ziemassvetki-grobina-lv": [
+56.54,
+21.17
+],
+"/christmas-events/ziemassvetki-jekabpils-lv": [
+56.5,
+25.86
+],
+"/christmas-events/ziemassvetki-jelgava-lv": [
+56.65,
+23.72
+],
+"/christmas-events/ziemassvetki-jurmala-lv": [
+56.97,
+23.77
+],
+"/christmas-events/ziemassvetki-kekava-lv": [
+56.83,
+24.23
+],
+"/christmas-events/ziemassvetki-kuldiga-lv": [
+56.97,
+21.97
+],
+"/christmas-events/ziemassvetki-liepaja-lv": [
+56.51,
+21.01
+],
+"/christmas-events/ziemassvetki-ligatne-lv": [
+57.23,
+25.04
+],
+"/christmas-events/ziemassvetki-madona-lv": [
+56.85,
+26.22
+],
+"/christmas-events/ziemassvetki-marupe-lv": [
+56.91,
+24.0
+],
+"/christmas-events/ziemassvetki-ogre-lv": [
+56.82,
+24.6
+],
+"/christmas-events/ziemassvetki-olaine-lv": [
+56.79,
+23.94
+],
+"/christmas-events/ziemassvetki-preili-lv": [
+56.29,
+26.72
+],
+"/christmas-events/ziemassvetki-rezekne-lv": [
+56.51,
+27.33
+],
+"/christmas-events/ziemassvetki-riga-lv": [
+56.95,
+24.11
+],
+"/christmas-events/ziemassvetki-salaspils-lv": [
+56.86,
+24.35
+],
+"/christmas-events/ziemassvetki-sigulda-lv": [
+57.15,
+24.86
+],
+"/christmas-events/ziemassvetki-smiltene-lv": [
+57.42,
+25.9
+],
+"/christmas-events/ziemassvetki-tukums-lv": [
+56.97,
+23.15
+],
+"/christmas-events/ziemassvetki-valka-lv": [
+57.78,
+26.02
+],
+"/christmas-events/ziemassvetki-valmiera-lv": [
+57.54,
+25.43
+],
+"/christmas-events/ziemassvetki-ventspils-lv": [
+57.39,
+21.56
+],
 "/christmas-events/zlatoust-ru": [
 55.03,
 59.53
