@@ -159,7 +159,11 @@ test("summary voice", () => {
   assert.match(sum, /Next up is Testville Tree Lighting at 7[ \u00a0]pm\./);
   assert.match(sum, /Planning ahead\? This weekend has \d+ more/);
   assert.doesNotMatch(sum, /\(Saturday, December 5 and Sunday, December 6\):/, "no database-style parentheses");
-  assert.equal(tag(wk, /<meta name="description" content="([^"]*)"/).replace(/&#x27;/g, "'").slice(0, 40), sum.slice(0, 40), "the description is the same friendly sentence");
+  // search title and description lead with the broad phrase (Nov 30 2026)
+  const desc = tag(wk, /<meta name="description" content="([^"]*)"/);
+  assert.match(desc, /^Christmas events in Testville (?:today|tomorrow) and (?:this|next) weekend: \d+ on (?:today|tomorrow)/, desc);
+  assert.ok(desc.length <= 160 && /kids, families and couples/.test(desc), desc);
+  assert.match(tag(wk, /<title>([^<]*)<\/title>/), /^Christmas Events in Testville Today &amp; This Weekend \(2026\)$/);
 });
 
 // City page: a heading over a wall of pill links opens on demand (links stay in the page)

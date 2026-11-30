@@ -39,7 +39,7 @@ listing. The llms.txt line is added by hand, in the "What's on today" section.
 These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-page.mjs`.
 
 1. **Own intent, own tags.**
-   - Title "<Short city> Christmas Events Today & This Weekend (<year>)". The H1 reads "…Today and This
+   - Title "Christmas Events in <City> Today & This Weekend (<year>)" (the short city name only when that runs past 62 characters); description "Christmas events in <City> today and this weekend: 14 on today (6 free), 20 this weekend. Times, prices and weather for kids, families and couples, updated daily." (shortened to fit 160 characters). The H1 reads "…Today and This
      Weekend".
    - The meta description is written from today's summary sentence and changes every day.
    - The canonical, og:url and twitter:url point to the page itself.
