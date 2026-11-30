@@ -1882,19 +1882,20 @@ function paint(c,now){
   else if(nextDay){var dn2=diff(today,nextDay),left=days.filter(function(x){return x>=nextDay;}).length;note.textContent=(dn2===1?"Next is tomorrow":"Next in "+dn2+" days")+(left<n?" · "+left+" of "+n+" left":"");note.className="rtt-md__n is-soon";}
   else{note.textContent="All dates have passed";note.className="rtt-md__n";}}
  var all=md.querySelector(".rtt-md__all");if(all&&todayOn&&!all.hasAttribute("data-md-auto")){all.open=true;all.setAttribute("data-md-auto","");}}
-function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]")).map(function(c){var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}var a=c.querySelector(".rtt-xh h3"),v=c.querySelector(".rtt-xc__v");
- return {id:c.id,name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent))};}).filter(Boolean);}
+function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]")).map(function(c){var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}var a=c.querySelector(".rtt-xh h3"),v=c.querySelector(".rtt-xc__v"),hl=c.querySelector("a.rtt-evp-h");
+ return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent))};}).filter(Boolean);}
 function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]&&(!range||r[3]>range[3]))range=r;});
  var on=c.d.filter(function(r){return r!==range&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
- else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c});});
- timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});return {timed:timed,runs:runs};}
+ else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":""});});
+ timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});runs.sort(function(a,b){return (a.rst||"")>(b.rst||"")?1:(a.rst||"")<(b.rst||"")?-1:0;});return {timed:timed,runs:runs};}
 function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
 function agAdd(s,n){var d=dt(s);d.setDate(d.getDate()+n);return iso(d);}
 function agRows(list,max,nm,today){var h=list.slice(0,max).map(function(x){var st=mins(x.st),en=mins(x.en),on=today&&st!==null&&nm>=st&&(en===null?nm<=st+120:nm<=en),done=today&&st!==null&&(en!==null?nm>en:nm>st+120);
-  return '<li class="'+(on?"is-now":done?"is-done":"")+'"><a href="#'+x.c.id+'"><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a></li>";}).join("");
+  return '<li class="'+(on?"is-now":done?"is-done":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?'<span class="rtt-md-dot" aria-hidden="true"></span>Now':x.rst!==undefined&&!x.st?agHours(x):agT(x.st))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+"</span>"+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</a></li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?'<p class="rtt-ag__more">and '+(list.length-max)+" more that day</p>":""):"";}
-function agRuns(runs,label){if(!runs.length)return "";var l=runs.slice(0,6).map(function(x){return '<a href="#'+x.c.id+'">'+esc(x.c.name)+"</a>";}).join(", ");return '<p class="rtt-ag__runs"><b>'+label+"</b> "+l+(runs.length>6?" and "+(runs.length-6)+" more":"")+"</p>";}
+function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):"All day";}
+function agRuns(runs,label,max){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false).replace(/<p class="rtt-ag__more">and (\d+) more that day<\/p>/,'<p class="rtt-ag__more">and $1 more open</p>');}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
 function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)return;var today=iso(now),nm=now.getHours()*60+now.getMinutes(),cards=agCards();
@@ -1907,7 +1908,7 @@ function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)re
  var whenR=label==="Tomorrow"?"tomorrow":label==="Also this weekend"?"on Sunday":"this weekend",headR=label==="Tomorrow"?"tomorrow":label==="Next weekend"?"next weekend":"this weekend";
  var h=el.querySelector(".rtt-ag__h");if(h)h.textContent=h.textContent.replace(/ (today|tomorrow) and .*$/," "+first.toLowerCase()+" and "+headR);
  var cols=el.querySelectorAll(".rtt-ag__col");if(cols.length<2)return;
- cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase()+":":"Open "+first.toLowerCase()+":"):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
+ cols[0].innerHTML='<h3 class="rtt-ag__d">'+first+" <span>"+agLong(d0)+"</span></h3>"+(n0?'<p class="rtt-ag__n">'+(n0===1?"1 event":n0+" events")+" "+(tom?"tomorrow":fin?"still to come today":"today")+(fr0?", "+fr0+" free":"")+"</p>"+agRows(D0.timed,8,nm,!tom)+agRuns(D0.runs,D0.timed.length?"Also open "+first.toLowerCase():"",D0.timed.length?5:8):'<p class="rtt-ag__n">Nothing on our list '+first.toLowerCase()+".</p>")+(fin?'<p class="rtt-ag__more">'+(fin===1?"1 event":fin+" events")+" earlier today "+(fin===1?"has":"have")+" finished</p>":"");
  cols[1].innerHTML='<h3 class="rtt-ag__d">'+label+" <span>"+days.map(agLong).join(" and ")+"</span></h3>"+(wn?'<p class="rtt-ag__n">'+(wn===1?"1 event":wn+" events")+" "+whenR+(wfr?", "+wfr+" free":"")+"</p>"+W.map(function(w){return w.timed.length?(W.length>1?'<h4 class="rtt-ag__wd">'+agLong(w.d)+"</h4>":"")+agRows(w.timed,6,nm,false):"";}).join("")+agRuns(both,W.length>1?"Open all weekend:":"Also open:"):'<p class="rtt-ag__n">Nothing on our list yet.</p>');
  var sp=el.querySelector("[data-md-sum]");if(sp){var nx=null;D0.timed.some(function(x){if(x.st){nx={name:x.c.name,time:agT(x.st),now:!tom&&mins(x.st)<=nm};return true;}return false;});var inc=[],seen={};D0.runs.forEach(function(x){if(!seen[x.c.id]&&inc.length<3){seen[x.c.id]=1;inc.push(x.c.name);}});
   var city=el.getAttribute("data-city")||"",off=el.getAttribute("data-off")||"",hh=Math.floor(nm/60),mm=nm%60;
@@ -1917,7 +1918,7 @@ function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)re
 ${mdSumText.toString()}
 function cityNow(){var now=new Date(),a=document.querySelector("[data-md-agenda]"),tz=a&&a.getAttribute("data-tz");return tz!==null&&tz!==""&&!isNaN(+tz)?new Date(now.getTime()+(+tz+now.getTimezoneOffset())*60000):now;}
 function run(){var now=cityNow();[].forEach.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]"),function(c){try{paint(c,now);}catch(e){}});try{agenda(now);}catch(e){}}
-document.addEventListener("click",function(ev){var lk=ev.target.closest&&ev.target.closest("[data-md-live]");if(lk){var cc=lk.closest("section.rtt-pe-ride");try{if(window.gtag)window.gtag("event","christmas_live_click",{mode:lk.getAttribute("data-mode"),event_id:cc?cc.id:""});}catch(e){}return;}
+document.addEventListener("click",function(ev){var ag=ev.target.closest&&ev.target.closest("[data-ag]");if(ag){try{if(window.gtag)window.gtag("event","christmas_today_click",{link_url:ag.getAttribute("href"),transport_type:"beacon"});}catch(e){}return;}var lk=ev.target.closest&&ev.target.closest("[data-md-live]");if(lk){var cc=lk.closest("section.rtt-pe-ride");try{if(window.gtag)window.gtag("event","christmas_live_click",{mode:lk.getAttribute("data-mode"),event_id:cc?cc.id:""});}catch(e){}return;}
  var t=ev.target.closest&&ev.target.closest(".rtt-md__more,.rtt-md__cal");if(!t)return;var c=t.closest("section.rtt-pe-ride");if(!c)return;
  if(t.classList.contains("rtt-md__more")){var a=c.querySelector(".rtt-md__all");if(a){a.open=true;a.scrollIntoView({block:"nearest",behavior:"smooth"});}return;}
  var w=c.querySelector(".rtt-cal");if(!w)return;if(!w.hasAttribute("data-md-cal")){upgradeCal(c,w,new Date());w=c.querySelector(".rtt-cal");}
@@ -1965,19 +1966,23 @@ function mdOnDay(cards, day) {
     const range = E.filter((r) => r[3] && r[3] > r[0]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
     const on = E.filter((r) => r !== range && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
     if (on.length) for (const r of on) timed.push({ c, st: r[1] || "", en: r[2] || "" });
-    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c });
+    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "" });
   }
   timed.sort((a, b) => ((a.st || "99") > (b.st || "99") ? 1 : -1));
+  runs.sort((a, b) => ((a.rst || "") > (b.rst || "") ? 1 : (a.rst || "") < (b.rst || "") ? -1 : 0));
   return { timed, runs };
 }
+function mdHref(c) { return c.href || "#" + c.id; }
+function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? `From ${mdShortTime(x.rst)}` : "All day"; }
 function mdAgendaRow(x) {
-  const t = x.st ? mdShortTime(x.st) : "All day";
-  return `<li><a href="#${x.c.id}"><span class="rtt-ag__t">${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a></li>`;
+  const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : "All day";
+  return `<li><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${t}</span><span class="rtt-ag__nm">${x.c.name}</span>${x.c.free ? '<span class="rtt-ag__f">Free</span>' : ""}</a></li>`;
 }
-function mdAgendaRuns(runs, label) {
+/* events open all day (a run like a skating rink) get the same rows as timed ones: opening hours, then the name */
+function mdAgendaRuns(runs, label, max) {
   if (!runs.length) return "";
-  const SHOW = 6, list = runs.slice(0, SHOW).map((x) => `<a href="#${x.c.id}">${x.c.name}</a>`).join(", ");
-  return `<p class="rtt-ag__runs"><b>${label}</b> ${list}${runs.length > SHOW ? ` and ${runs.length - SHOW} more` : ""}</p>`;
+  const SHOW = max || 6, more = runs.length - SHOW, lab = String(label || "").replace(/:\s*$/, "");
+  return (lab ? `<h4 class="rtt-ag__wd">${lab}</h4>` : "") + `<ul class="rtt-ag__list" role="list">${runs.slice(0, SHOW).map(mdAgendaRow).join("")}</ul>` + (more > 0 ? `<p class="rtt-ag__more">and ${more} more open</p>` : "");
 }
 function mdAgendaCount(n, free, when) { return `<p class="rtt-ag__n">${n === 1 ? "1 event" : n + " events"} ${when}${free ? `, ${free} free` : ""}</p>`; }
 function mdAgendaDay(cards, day, rows) {
@@ -2057,7 +2062,7 @@ function mdAgenda(html, today, nm, ex) {
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
   const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.</time> ${A.sum}</p>`;
   return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2>${sumP}<div class="rtt-ag__cols">`
-    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}:` : `Open ${first.toLowerCase()}:`) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
+    + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}` : "", P.D0.timed.length ? 5 : 8) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
     + `</div></section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map()) : "");
 }
