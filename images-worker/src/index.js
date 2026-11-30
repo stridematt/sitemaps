@@ -6,11 +6,12 @@
 //                                has an image record: puts the 16:9 image on the event details card as its cover
 //                                (with alt text), sets og:image/twitter:image (twitter:card summary_large_image),
 //                                points the Event, WebPage and Article JSON-LD at the event images, marks free
-//                                events isAccessibleForFree, and allows large image previews. Other pages pass through.
+//                                events isAccessibleForFree, sets <html lang>/og:locale on pages rtt-hreflang did not
+//                                tag, and allows large image previews. Other pages pass through.
 // 3. /event-image-sitemap.xml    image sitemap index, 5,000 event pages per file.
 // 4. /__img/put, /__img/meta     upload endpoints for the image pipeline (need the UPLOAD_KEY secret).
 //
-// Image records live in D1 table rtt_event_images (slug -> file, alt, caption, title, free).
+// Image records live in D1 table rtt_event_images (slug -> file, alt, caption, title, free, lang, cur).
 // Kill switch: set the IMG_OFF variable to "1" and every page passes through unchanged.
 
 const SITE_ORIGIN = "https://www.rallytakesthetrain.com";
@@ -27,7 +28,7 @@ async function rowFor(env, slug) {
   if (hit && hit.exp > Date.now()) return hit.row;
   let row = null;
   try {
-    row = await env.EVENTS_DB.prepare("SELECT slug, file, alt, caption, title, free FROM rtt_event_images WHERE slug=?").bind(slug).first();
+    row = await env.EVENTS_DB.prepare("SELECT slug, file, alt, caption, title, free, lang, cur FROM rtt_event_images WHERE slug=?").bind(slug).first();
   } catch (e) { row = null; }
   if (MEM.size > 20000) MEM.clear();
   MEM.set(slug, { row, exp: Date.now() + 10 * 60 * 1000 });
@@ -72,7 +73,7 @@ function patchLd(text, row) {
         for (const o of offers) {
           if (o && typeof o === "object" && o.price === undefined && o.lowPrice === undefined) {
             o.price = 0;
-            if (!o.priceCurrency) o.priceCurrency = "USD";
+            if (!o.priceCurrency) o.priceCurrency = row.cur || "USD";
           }
         }
       }
@@ -113,7 +114,21 @@ async function eventPage(req, env, slug) {
   const social = imgUrl(row.file, "social");
   const ogExtra = `<meta property="og:image:width" content="1200"><meta property="og:image:height" content="800">` +
     `<meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="${esc(row.alt)}">`;
+  // Page language: rtt-hreflang sets <html lang> on pages in an hreflang cluster; for the rest, use the page's own language.
+  const tagged = res.headers.get("x-rtt-hreflang") === "tagged";
+  const pageLang = row.lang && !tagged ? row.lang : null;
+  const ogLocale = row.lang ? row.lang.replace("-", "_") : null;
+  let ogLocaleSeen = false;
   const out = new HTMLRewriter()
+    .on("html", {
+      element(el) { if (pageLang) el.setAttribute("lang", pageLang); },
+    })
+    .on('meta[property="og:locale"]', {
+      element(el) {
+        ogLocaleSeen = true;
+        if (ogLocale && row.lang.includes("-")) el.setAttribute("content", ogLocale);
+      },
+    })
     .on('meta[property="og:image"]', {
       element(el) {
         if (ogSeen) { el.remove(); return; }
@@ -156,6 +171,7 @@ async function eventPage(req, env, slug) {
           if (!robotsSeen) end.before('<meta name="robots" content="max-image-preview:large">', { html: true });
           if (!ogSeen) end.before(`<meta property="og:image" content="${esc(social)}">` + ogExtra, { html: true });
           if (!twSeen) end.before(`<meta name="twitter:image" content="${esc(social)}">`, { html: true });
+          if (!ogLocaleSeen && ogLocale && row.lang.includes("-")) end.before(`<meta property="og:locale" content="${esc(ogLocale)}">`, { html: true });
         });
       },
     })
@@ -243,8 +259,8 @@ async function upload(req, env) {
 
 async function meta(req, env) {
   const rows = await req.json();
-  const st = env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_event_images(slug, file, alt, caption, title, updated_at) VALUES(?,?,?,?,?,datetime('now'))");
-  const batch = rows.map((r) => st.bind(r.slug, r.file, r.alt, r.caption, r.title));
+  const st = env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_event_images(slug, file, alt, caption, title, free, lang, cur, updated_at) VALUES(?,?,?,?,?,?,?,?,datetime('now'))");
+  const batch = rows.map((r) => st.bind(r.slug, r.file, r.alt, r.caption, r.title, r.free ?? null, r.lang ?? null, r.cur ?? null));
   for (let i = 0; i < batch.length; i += 100) await env.EVENTS_DB.batch(batch.slice(i, i + 100));
   return Response.json({ ok: true, n: rows.length });
 }
