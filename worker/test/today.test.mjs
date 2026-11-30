@@ -60,7 +60,8 @@ const ORIGIN = `<!doctype html><html lang="en-US"><head><title>Testville Christm
 <footer>Site footer</footer><script type="application/ld+json">${JSON.stringify(site)}</script></body></html>`;
 
 const city = M.addMultiDates(ORIGIN, "2026-12-02");
-const wk = M.mdWeekendPage(city, BASE);
+const SV = { cities: { "/christmas-eve-services/testville-ny": [12, 8, {}, 20] }, guides: {} };
+const wk = M.mdWeekendPage(city, BASE, SV);
 assert.ok(city && wk, "both pages build");
 
 const lds = (h) => [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
@@ -149,6 +150,21 @@ test("plan buttons", () => {
   assert.ok(keys.length >= 5);
   for (const k of keys) { assert.ok(pd[k] && pd[k].n && Array.isArray(pd[k].d) && pd[k].d.length, "plan data for " + k); }
   assert.equal((wk.match(/See the details and price/g) || []).length, keys.length);
+});
+
+// Rule 7: internal links at the foot, each city its own
+test("more internal links", () => {
+  const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
+  const hrefs = [...sec.matchAll(/<a href="([^"]+)" data-ag>/g)].map((m) => m[1]);
+  assert.deepEqual(hrefs, ["/christmas-eve-services/testville-ny", "/blog/christmas-train-ride-new-york", "/best-christmas-gifts-for-kids", "/merry-christmas-in-different-languages"]);
+  assert.match(sec, /Service times at 12 churches/);
+  assert.match(sec, /More Christmas in Testville/);
+  const cp = nodes(wk).find((x) => x["@type"] === "CollectionPage");
+  for (const h of hrefs) assert.ok(cp.relatedLink.includes(SITE + h), "relatedLink " + h);
+  // no services page for the city: no link to one
+  const bare = M.mdMoreLinks(BASE, "Testville", { cities: {}, guides: {} }).map((l) => l.href);
+  assert.ok(!bare.some((h) => h.startsWith("/christmas-eve-services/")));
+  assert.deepEqual(M.mdMoreLinks("/christmas-events/noel-avec-les-enfants-paris", "Paris", null).map((l) => l.href), ["/best-christmas-gifts-for-kids", "/merry-christmas-in-different-languages"]);
 });
 
 console.log(`${n} today-page tests passed`);

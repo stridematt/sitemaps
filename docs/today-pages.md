@@ -64,6 +64,15 @@ These are numbered as in `worker/test/today.test.mjs` and `tools/check-today-pag
      city slug.
    - See the details and price goes to the event page, for the extra pageview.
 
+7. **Internal links at the foot** ("More Christmas in <city>"), each city its own, nothing set by hand (`mdMoreLinks`):
+   - the city's Christmas Eve services page, only when the services data has that city (with its church count);
+   - the state's Christmas train rides (`/blog/christmas-train-ride-<state>`, every US state);
+   - Best Christmas gifts for kids;
+   - How to say Merry Christmas in 103 languages.
+
+   They're also listed in the page's `relatedLink`. The live checker confirms every link answers 200. To add a link
+   for every city, add it in `mdMoreLinks`; to add one for a single city, add a condition on its slug there.
+
 Things not to do:
 - Don't build rows as city-page cards (`section.rtt-pe-ride`). The ad script would put ads between rows, and the
   planner would treat the short list as the whole city and flag a family's other events as "no longer listed".
@@ -77,7 +86,7 @@ One `@graph`, built in one function so every city gets the same complete set:
 
 | Node | What | Notes |
 |---|---|---|
-| `CollectionPage` (`<url>`) | name, headline, description (today's sentence), inLanguage, datePublished (launch), dateModified (render time, city time zone), isPartOf `#website`, publisher `#org`, author `#kelsey`, about, contentLocation and spatialCoverage (`City` with `GeoCoordinates` from the page's og:latitude/og:longitude), audience (parents), primaryImageOfPage and image (city image, https), breadcrumb, mainEntity (both lists), hasPart (lists and FAQ), relatedLink and significantLink (city guide, live page), keywords, speakable (H1, summary, answers) | The site-wide `#website`, `#org` and `#kelsey` nodes are already on every page |
+| `CollectionPage` (`<url>`) | name, headline, description (today's sentence), inLanguage, datePublished (launch), dateModified (render time, city time zone), isPartOf `#website`, publisher `#org`, author `#kelsey`, about, contentLocation and spatialCoverage (`City` with `GeoCoordinates` from the page's og:latitude/og:longitude), audience (parents), primaryImageOfPage and image (city image, https), breadcrumb, mainEntity (both lists), hasPart (lists and FAQ), relatedLink (city guide, live page and the internal links at the foot), significantLink (city guide, live page), keywords, speakable (H1, summary, answers) | The site-wide `#website`, `#org` and `#kelsey` nodes are already on every page |
 | `BreadcrumbList` | Christmas events › <city> › Today and this weekend | Matches the visible breadcrumb |
 | `ItemList #today` | Today's (or tomorrow's) events in time order | Each item is the full dated `Event` from the city page's own data. `isAccessibleForFree` is set when the guide says free. `url` is the event page. `subjectOf` is the city guide and this page |
 | `ItemList #weekend` | The weekend's dated sessions, then what's open all weekend | Same |

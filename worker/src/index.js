@@ -2176,9 +2176,26 @@ function mdWkRow(x, day, live, find, plan) {
 /* ---- the today page's structured data, in one place so every city gets the same, complete set. Rules (see
    docs/today-pages.md): mark up only what the page shows; reuse the site's own @ids (#website, #org, #kelsey);
    Events come from the city page's own Event data, never invented; no VideoObject unless a video plays on the page. ---- */
+/* ---- more internal links at the foot of a today page: the city's Christmas Eve services (only when that guide
+   exists in the services data), the state's Christmas train rides (every US state has one), gifts and Merry
+   Christmas in 103 languages. Each city gets its own, with nothing to set by hand. ---- */
+var MD_US = { al: "Alabama", ak: "Alaska", az: "Arizona", ar: "Arkansas", ca: "California", co: "Colorado", ct: "Connecticut", de: "Delaware", fl: "Florida", ga: "Georgia", hi: "Hawaii", id: "Idaho", il: "Illinois", in: "Indiana", ia: "Iowa", ks: "Kansas", ky: "Kentucky", la: "Louisiana", me: "Maine", md: "Maryland", ma: "Massachusetts", mi: "Michigan", mn: "Minnesota", ms: "Mississippi", mo: "Missouri", mt: "Montana", ne: "Nebraska", nv: "Nevada", nh: "New Hampshire", nj: "New Jersey", nm: "New Mexico", ny: "New York", nc: "North Carolina", nd: "North Dakota", oh: "Ohio", ok: "Oklahoma", or: "Oregon", pa: "Pennsylvania", ri: "Rhode Island", sc: "South Carolina", sd: "South Dakota", tn: "Tennessee", tx: "Texas", ut: "Utah", vt: "Vermont", va: "Virginia", wa: "Washington", wv: "West Virginia", wi: "Wisconsin", wy: "Wyoming" };
+function mdMoreLinks(base, city, sv) {
+  const slug = base.split("/").pop(), st = MD_US[(slug.match(/-([a-z]{2})$/) || [])[1]] || "", out = [];
+  const eve = "/christmas-eve-services/" + slug, ci = sv && sv.cities && sv.cities[eve], g = sv && sv.guides && sv.guides[eve];   // a city page: [churches, timed, denominations, services]
+  const churches = Array.isArray(ci) ? +ci[0] || 0 : g ? +g.churches || 0 : 0;
+  if (ci || g) out.push({ href: eve, k: "Christmas Eve", t: `Christmas Eve services at churches in ${city}`, d: churches > 1 ? `Service times at ${fmtN(churches)} churches, from candlelight to midnight Mass.` : "Service times, from candlelight to midnight Mass." });
+  if (st) out.push({ href: "/blog/christmas-train-ride-" + st.toLowerCase().replace(/ /g, "-"), k: "Christmas trains", t: `Christmas trains in ${st}`, d: `Santa trains and holiday train rides across ${st}.` });
+  out.push({ href: "/best-christmas-gifts-for-kids", k: "Gifts", t: "Best Christmas gifts for kids", d: "Gift ideas for kids, by age." });
+  out.push({ href: "/merry-christmas-in-different-languages", k: "Around the world", t: "How to say Merry Christmas in 103 languages", d: "With the pronunciation, to try at the table." });
+  return out;
+}
+function mdMoreHtml(links, city) {
+  return links.length ? `<section class="rtt-wk__more" aria-labelledby="wk-more"><h2 class="rtt-wk__h2" id="wk-more">More Christmas in ${city}</h2><ul class="rtt-wk__mlist" role="list">${links.map((l) => `<li><a href="${l.href}" data-ag><span class="rtt-wk__mk">${l.k}</span><span class="rtt-wk__mt">${l.t}</span><span class="rtt-wk__md">${l.d}</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>`).join("")}</ul></section>` : "";
+}
 var MD_WK_LAUNCH = "2026-11-30";
 function mdWkSchema(o) {
-  const { html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum } = o;
+  const { html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum } = o, more = (o.more || []).map((l) => SITE_ORIGIN + l.href);
   const meta = (p) => mdText((html.match(new RegExp(`<meta (?:property|name|itemprop)="${p}" content="([^"]*)"`)) || [])[1] || "");
   const lat = parseFloat(meta("og:latitude")), lng = parseFloat(meta("og:longitude")), img = meta("og:image").replace(/^http:\/\//, "https://");
   const city = { "@type": "City", name: cityT, ...(isFinite(lat) && isFinite(lng) && (lat || lng) ? { geo: { "@type": "GeoCoordinates", latitude: lat, longitude: lng } } : {}) };
@@ -2190,7 +2207,7 @@ function mdWkSchema(o) {
       audience: { "@type": "PeopleAudience", audienceType: "Parents and families with young children" },
       ...(img ? { primaryImageOfPage: { "@type": "ImageObject", url: img }, image: img } : {}),
       breadcrumb: id("#breadcrumb"), mainEntity: [id("#today"), id("#weekend")], hasPart: [id("#today"), id("#weekend"), id("#qa")],
-      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
+      relatedLink: [canon, SITE_ORIGIN + MD_LIVE_URL, ...more], significantLink: [canon, SITE_ORIGIN + MD_LIVE_URL],
       keywords: [`Christmas events ${cityT} today`, `things to do with kids in ${cityT} this weekend`, `free Christmas events ${cityT}`, `Christmas ${cityT} ${yr}`].join(", "),
       speakable: { "@type": "SpeakableSpecification", cssSelector: [".rtt-wk__h1", ".rtt-ag__sum", ".rtt-wk__a"] } },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 1, name: "Christmas events for kids", item: SITE_ORIGIN + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 2, name: `Christmas events for kids in ${cityT}`, item: canon }, { "@type": "ListItem", position: 3, name: "Today and this weekend", item: url }] },
@@ -2200,7 +2217,7 @@ function mdWkSchema(o) {
       mainEntity: qa.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }
   ];
 }
-function mdWeekendPage(html, base) {
+function mdWeekendPage(html, base, sv) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
   const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = canon + MD_WK, cityT = mdText(A.city);
@@ -2232,6 +2249,7 @@ function mdWeekendPage(html, base) {
   ];
   body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">Quick answers</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
   body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>See all ${upN} Christmas events for kids in ${A.city} this season</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
+  const more = mdMoreLinks(base, A.city, sv); body += mdMoreHtml(more, A.city);
   const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_WDL[mdDate(w.d).getUTCDay()]]) : [[`#weekend`, P.label]]), ...(A.both.length ? [["#open", W.length > 1 ? "Open all weekend" : "Also open"]] : [])];
   const tz = L ? L.tz : -300, h1 = `Christmas Events for Kids in ${A.city} Today and This Weekend`;
   const main = `<style id="rtt-wk-css">${MD_WK_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}">`
@@ -2244,7 +2262,7 @@ function mdWeekendPage(html, base) {
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: `Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})` }, { "@id": url }] } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
-  const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum) });
+  const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more });
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
   const title = `${short} Christmas Events for Kids Today & This Weekend (${day.slice(0, 4)})`;
   const desc = mdClip(`${first}, ${mdLongNoYear(P.d0)}: ${mdText(A.sum).replace(/^Today's events have finished\. /, "")}`, 158);
@@ -2306,6 +2324,17 @@ var MD_WK_CSS = `@import url("https://fonts.googleapis.com/css2?family=Fraunces:
 .rtt-post.rtt-post .rtt-wk .rtt-wk__q{margin:14px 0 2px!important;font:800 16px/1.35 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-post.rtt-post .rtt-wk .rtt-wk__a{margin:0!important;font:400 15px/1.55 "Nunito",sans-serif!important;color:#4a423c}
 .rtt-wk__guide{margin-top:22px!important}
+.rtt-wk__more{margin:34px 0 0;scroll-margin-top:calc(var(--header-height,120px) + 12px)}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__more .rtt-wk__h2{margin:0 0 12px!important}
+.rtt-post .rtt-wk .rtt-wk__mlist{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.rtt-post .rtt-wk .rtt-wk__mlist li{margin:0!important;padding:0!important}.rtt-wk__mlist li::before{display:none!important;content:none!important}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__mlist a{position:relative;display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:16px 46px 16px 18px;border-radius:16px;background:#fff;border:1px solid rgba(43,38,34,.12);color:#2b2622!important;text-decoration:none!important;transition:border-color .15s ease,transform .15s ease,box-shadow .15s ease}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__mlist a:hover{border-color:#b8443a;transform:translateY(-2px);box-shadow:0 14px 28px -22px rgba(43,38,34,.6)}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__mk{font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#b8443a}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__mt{font:600 18px/1.25 "Fraunces",Georgia,serif!important;color:#2b2622}
+.rtt-post.rtt-post .rtt-wk .rtt-wk__md{font:400 14px/1.45 "Nunito",sans-serif!important;color:#5a514a}
+.rtt-wk__mgo{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fbf8f2;color:#b8443a;font-size:16px;transition:transform .15s ease}
+.rtt-wk__mlist a:hover .rtt-wk__mgo{transform:translate(3px,-50%)}
 @media (max-width:560px){.rtt-wk{padding:calc(var(--header-height,90px) + 16px) 12px 48px!important}.rtt-wk__sec{padding:16px 10px 10px}}`;
 var MD_WK_JS = String.raw`<script id="rtt-wk-js">(function(){var root=document.querySelector("[data-wk-page]");if(!root)return;
 function p2(n){return (n<10?"0":"")+n;}function mins(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null;}
@@ -2345,7 +2374,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   const h = await mdCityHtml(base, request, ctx, env);
-  let page = null; try { page = h ? mdWeekendPage(h.html, base) : null; } catch (e) { console.log("weekend page", e && e.message); }
+  let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
+  let page = null; try { page = h ? mdWeekendPage(h.html, base, sv) : null; } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status } });
@@ -2954,4 +2984,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks };

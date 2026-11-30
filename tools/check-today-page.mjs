@@ -45,6 +45,12 @@ for (const slug of process.argv.slice(2)) {
     check("5 every listed Event has name, startDate, location, url", !weak.length, `${ev.length} events` + (weak.length ? `, missing on: ${weak.map((e) => e.name).join("; ")}` : ""));
     const keys = [...w.body.matchAll(/data-wk-plan="([^"]+)"/g)].length;
     check("6 Add to my plan + See the details and price on every row", keys > 0 && keys === (w.body.match(/See the details and price/g) || []).length, keys + " rows");
+    const moreSec = main(w.body).slice(main(w.body).indexOf('class="rtt-wk__more"'));
+    const more = [...moreSec.matchAll(/<a href="([^"]+)" data-ag>/g)].map((m) => m[1]);
+    check("7 more internal links at the foot", more.length >= 2 && more.includes("/best-christmas-gifts-for-kids"), more.join(" "));
+    const dead = [];
+    for (const h of more) { const r = await fetch(SITE + h, { method: "HEAD", headers: { "user-agent": UA }, redirect: "manual" }); if (r.status !== 200) dead.push(h + " " + r.status); }
+    check("7 every internal link answers 200", !dead.length, dead.join(", "));
     check("7 in the sitemap", sm.body.includes(wkUrl) || (await get(SITE + "/sitemap0.xml")).body.includes(wkUrl));
     check("7 plain-text copy points here", md.status === 200 && (md.headers.get("link") || "").includes(wkUrl));
   }
