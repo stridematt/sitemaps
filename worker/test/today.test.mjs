@@ -227,6 +227,19 @@ test("city page has no email sign-up section", () => {
   assert.ok(out.includes('<p id="after-box">next</p>'), "what follows it stays (nested sections handled)");
 });
 
+// City page: one sign-up at the end, a button on every card that jumps to it
+test("event cards link to one email sign-up at the end", () => {
+  const card = (id) => `<div class="rtt-alc" data-al-src="event_card" data-al-ev="${id}" data-al-name="X"><div class="rtt-alc__p"><h4><span>New events every week</span></h4><p>Rally researches...</p><form data-al novalidate><input type="email"><button type="submit">Get weekly updates</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free.</p></div></div>`;
+  const html = `<p>a</p>${card("e1")}<p>b</p>${card("e2")}<h2 id="faq">Questions</h2>`;
+  const out = M.mdEmailButtons(html, "Testville");
+  assert.equal((out.match(/<form data-al/g) || []).length, 1, "one form left");
+  assert.equal((out.match(/class="rtt-alc-go" href="#weekly-emails"/g) || []).length, 2, "a button on each card");
+  assert.ok(out.includes("Get weekly emails of the best Christmas events all season long"));
+  assert.ok(out.indexOf('id="weekly-emails"') < out.indexOf('<h2 id="faq"') && out.indexOf('id="weekly-emails"') > out.indexOf("<p>b</p>"), "sign-up sits just above the questions");
+  assert.ok(out.includes('data-al-src="page_end"') && out.includes("Testville Christmas events"));
+  assert.equal(M.mdEmailButtons(`${card("e1")}<p>no faq</p>`, "T"), `${card("e1")}<p>no faq</p>`, "no questions section: cards untouched");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
