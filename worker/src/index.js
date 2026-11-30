@@ -1912,7 +1912,7 @@ function agenda(now){var el=document.querySelector("[data-md-agenda]");if(!el)re
  var sp=el.querySelector("[data-md-sum]");if(sp){var nx=null;D0.timed.some(function(x){if(x.st){nx={name:x.c.name,time:agT(x.st),now:!tom&&mins(x.st)<=nm};return true;}return false;});var inc=[],seen={};D0.runs.forEach(function(x){if(!seen[x.c.id]&&inc.length<3){seen[x.c.id]=1;inc.push(x.c.name);}});
   var city=el.getAttribute("data-city")||"",off=el.getAttribute("data-off")||"",hh=Math.floor(nm/60),mm=nm%60;
   var txt=mdSumText({tom:tom,city:city,d0:agLong(d0),n0:n0,fr0:fr0,fin:fin,next:nx,incl:inc,label:label,days:days.map(agLong).join(" and "),wn:wn,wfr:wfr});
-  sp.innerHTML='<time datetime="'+today+"T"+p2(hh)+":"+p2(mm)+off+'">Updated '+(hh%12||12)+":"+p2(mm)+" "+(hh<12?"am":"pm")+", "+agLong(today)+"</time> ("+esc(city)+" time). "+esc(txt);}
+  sp.innerHTML='<time datetime="'+today+"T"+p2(hh)+":"+p2(mm)+off+'">Updated '+(hh%12||12)+":"+p2(mm)+" "+(hh<12?"am":"pm")+", "+agLong(today)+", "+esc(city)+" time.</time> "+esc(txt);}
  el.setAttribute("data-day",today);}
 ${mdSumText.toString()}
 function cityNow(){var now=new Date(),a=document.querySelector("[data-md-agenda]"),tz=a&&a.getAttribute("data-tz");return tz!==null&&tz!==""&&!isNaN(+tz)?new Date(now.getTime()+(+tz+now.getTimezoneOffset())*60000):now;}
@@ -2055,7 +2055,7 @@ function mdAgenda(html, today, nm, ex) {
   const count0 = ids0.size ? `<p class="rtt-ag__n">${ids0.size === 1 ? "1 event" : ids0.size + " events"} ${P.tomorrow ? "tomorrow" : P.finished ? "still to come today" : "today"}${free0 ? `, ${free0} free` : ""}</p>` : "";
   const off = (ex && ex.off) || "", stamp = `${today}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${off}`;
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
-  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(today)}</time> (${city} time). ${A.sum}</p>`;
+  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.</time> ${A.sum}</p>`;
   return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${tzAttr} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">Things to do with kids in ${city} ${first.toLowerCase()} and ${headR}</h2>${sumP}<div class="rtt-ag__cols">`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? `Also open ${first.toLowerCase()}:` : `Open ${first.toLowerCase()}:`) : `<p class="rtt-ag__n">Nothing on our list ${first.toLowerCase()}.</p>`}${P.finished ? `<p class="rtt-ag__more">${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished</p>` : ""}</div>`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${P.label} <span>${P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${wAll.size === 1 ? "1 event" : wAll.size + " events"} ${whenR}${wFree ? `, ${wFree} free` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? "Open all weekend:" : "Also open:") : '<p class="rtt-ag__n">Nothing on our list yet.</p>'}</div>`
