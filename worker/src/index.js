@@ -3049,7 +3049,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
     var y=window.pageYOffset,vh=window.innerHeight,hb=below();
     if(stale||!pos)measure();
     if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
-    var line=y+hb+80;
+    var line=y+hb+(innerWidth>860?130:80);   /* just under the bar (taller on computers) */
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
     rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
