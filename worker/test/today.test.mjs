@@ -483,3 +483,14 @@ console.log(`${n} today-page tests passed`);
   if (o && later !== city && /rtt-ag__n">/.test(o) === false && !/<meta name="robots" content="noindex, follow">/.test(o)) throw new Error("empty today page should be noindex");
   console.log("ok today noindex");
 }
+
+// Older pages: the coming-soon box goes, repeated card ids become unique, and "#free-events" always has a target
+{
+  const h = '<a href="#free-events">Jump</a><section class="rtt-pe-ride" id="ev-a" aria-labelledby="ev-a-h" data-xf-fl="weekend"><h3 id="ev-a-h">A</h3></section><section class="rtt-pe-ride" id="ev-a" aria-labelledby="ev-a-h" data-xf-fl="free"><h3 id="ev-a-h">A again</h3></section><div class="rtt-soon"> <style>.x{}</style> <section class="h"><h2>Already confirmed in X</h2><div class="ev" id="ev-a"><h3>A</h3></div></section></div>';
+  const o = M.mdTidyCards(h);
+  if (o.includes("Already confirmed")) throw new Error("coming-soon box stays");
+  if (!o.includes('id="ev-a-2" aria-labelledby="ev-a-2-h"') || !o.includes('<h3 id="ev-a-2-h">A again') || o.includes("data-rtt-id2")) throw new Error("second card id");
+  if (!o.includes('<span id="free-events"></span><section class="rtt-pe-ride" id="ev-a-2"')) throw new Error("free-events target");
+  if (M.mdTidyCards(o) !== o) throw new Error("tidy once");
+  console.log("ok tidy cards");
+}

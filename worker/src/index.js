@@ -1690,7 +1690,7 @@ __name(healerFor, "healerFor");
    a fold-out list with times, or a season bar for a long run), and a live signal worked out in the visitor's own
    time ("Happening now", "Open now", "Next: Tue, Dec 1 · in 2 days", "Last day today"). Trial on MD_PAGES first. ---- */
 /* city pages with the full New York format (docs/city-pages.md). Wave 1 (Nov 30 2026): the 20 largest US cities. */
-var MD_PAGES = new Set(["/christmas-events/new-york-ny","/christmas-events/los-angeles-ca","/christmas-events/chicago-il","/christmas-events/houston-tx","/christmas-events/phoenix-az","/christmas-events/philadelphia-pa","/christmas-events/san-antonio-tx","/christmas-events/san-diego-ca","/christmas-events/dallas-tx","/christmas-events/fort-worth-tx","/christmas-events/jacksonville-fl","/christmas-events/austin-tx","/christmas-events/san-jose-ca","/christmas-events/charlotte-nc","/christmas-events/columbus-oh","/christmas-events/indianapolis-in","/christmas-events/san-francisco-ca","/christmas-events/seattle-wa","/christmas-events/denver-co","/christmas-events/nashville-tn","/christmas-events/oklahoma-city-ok","/christmas-events/el-paso-tx","/christmas-events/las-vegas-nv","/christmas-events/boston-ma","/christmas-events/detroit-mi","/christmas-events/louisville-ky","/christmas-events/portland-or","/christmas-events/memphis-tn","/christmas-events/baltimore-md","/christmas-events/milwaukee-wi","/christmas-events/albuquerque-nm","/christmas-events/fresno-ca","/christmas-events/tucson-az","/christmas-events/sacramento-ca","/christmas-events/atlanta-ga","/christmas-events/kansas-city-mo","/christmas-events/mesa-az","/christmas-events/raleigh-nc","/christmas-events/colorado-springs-co","/christmas-events/miami-fl","/christmas-events/omaha-ne","/christmas-events/virginia-beach-va","/christmas-events/long-beach-ca","/christmas-events/oakland-ca","/christmas-events/minneapolis-mn","/christmas-events/bakersfield-ca","/christmas-events/tulsa-ok","/christmas-events/tampa-fl","/christmas-events/aurora-co","/christmas-events/arlington-tx","/christmas-events/wichita-ks","/christmas-events/cleveland-oh","/christmas-events/new-orleans-la","/christmas-events/henderson-nv","/christmas-events/honolulu-hi","/christmas-events/anaheim-ca","/christmas-events/orlando-fl","/christmas-events/lexington-ky","/christmas-events/stockton-ca","/christmas-events/newark-nj","/christmas-events/riverside-ca","/christmas-events/irvine-ca"]);
+var MD_PAGES = new Set(["/christmas-events/new-york-ny","/christmas-events/los-angeles-ca","/christmas-events/chicago-il","/christmas-events/houston-tx","/christmas-events/phoenix-az","/christmas-events/philadelphia-pa","/christmas-events/san-antonio-tx","/christmas-events/san-diego-ca","/christmas-events/dallas-tx","/christmas-events/fort-worth-tx","/christmas-events/jacksonville-fl","/christmas-events/austin-tx","/christmas-events/san-jose-ca","/christmas-events/charlotte-nc","/christmas-events/columbus-oh","/christmas-events/indianapolis-in","/christmas-events/san-francisco-ca","/christmas-events/seattle-wa","/christmas-events/denver-co","/christmas-events/nashville-tn","/christmas-events/oklahoma-city-ok","/christmas-events/el-paso-tx","/christmas-events/las-vegas-nv","/christmas-events/boston-ma","/christmas-events/detroit-mi","/christmas-events/louisville-ky","/christmas-events/portland-or","/christmas-events/memphis-tn","/christmas-events/baltimore-md","/christmas-events/milwaukee-wi","/christmas-events/albuquerque-nm","/christmas-events/fresno-ca","/christmas-events/tucson-az","/christmas-events/sacramento-ca","/christmas-events/atlanta-ga","/christmas-events/kansas-city-mo","/christmas-events/mesa-az","/christmas-events/raleigh-nc","/christmas-events/colorado-springs-co","/christmas-events/miami-fl","/christmas-events/omaha-ne","/christmas-events/virginia-beach-va","/christmas-events/long-beach-ca","/christmas-events/oakland-ca","/christmas-events/minneapolis-mn","/christmas-events/bakersfield-ca","/christmas-events/tulsa-ok","/christmas-events/tampa-fl","/christmas-events/aurora-co","/christmas-events/arlington-tx","/christmas-events/wichita-ks","/christmas-events/cleveland-oh","/christmas-events/new-orleans-la","/christmas-events/henderson-nv","/christmas-events/honolulu-hi","/christmas-events/anaheim-ca","/christmas-events/orlando-fl","/christmas-events/lexington-ky","/christmas-events/stockton-ca","/christmas-events/newark-nj","/christmas-events/riverside-ca","/christmas-events/irvine-ca","/christmas-events/salt-lake-city-ut","/christmas-events/fort-myers-fl","/christmas-events/richmond-va","/christmas-events/west-palm-beach-fl","/christmas-events/st-petersburg-fl","/christmas-events/grand-rapids-mi","/christmas-events/plano-tx","/christmas-events/winston-salem-nc","/christmas-events/sarasota-fl","/christmas-events/lancaster-pa","/christmas-events/knoxville-tn","/christmas-events/baton-rouge-la","/christmas-events/akron-oh","/christmas-events/tacoma-wa","/christmas-events/springfield-mo","/christmas-events/pittsburgh-pa","/christmas-events/corpus-christi-tx","/christmas-events/st-louis-mo","/christmas-events/savannah-ga","/christmas-events/reno-nv","/christmas-events/lansing-mi","/christmas-events/greensboro-nc","/christmas-events/gainesville-fl","/christmas-events/durham-nc","/christmas-events/roanoke-va","/christmas-events/des-moines-ia","/christmas-events/birmingham-al","/christmas-events/waukegan-il","/christmas-events/south-bend-in","/christmas-events/shreveport-la","/christmas-events/little-rock-ar","/christmas-events/cincinnati-oh","/christmas-events/washington-dc","/christmas-events/montgomery-al","/christmas-events/hartford-ct","/christmas-events/athens-ga","/christmas-events/allentown-pa","/christmas-events/syracuse-ny","/christmas-events/scottsdale-az","/christmas-events/norfolk-va","/christmas-events/mobile-al","/christmas-events/dubuque-ia","/christmas-events/charleston-sc","/christmas-events/port-saint-lucie-fl","/christmas-events/new-haven-ct","/christmas-events/waco-tx","/christmas-events/port-orange-fl","/christmas-events/madison-wi","/christmas-events/lincoln-ne","/christmas-events/eugene-or","/christmas-events/buffalo-ny","/christmas-events/brooklyn-ny","/christmas-events/tallahassee-fl","/christmas-events/santa-rosa-ca","/christmas-events/saint-paul-mn","/christmas-events/naperville-il","/christmas-events/worcester-ma","/christmas-events/topeka-ks","/christmas-events/fort-wayne-in","/christmas-events/evansville-in","/christmas-events/eau-claire-wi","/christmas-events/albany-ny","/christmas-events/west-chester-pa","/christmas-events/vancouver-wa","/christmas-events/spokane-wa","/christmas-events/columbia-sc","/christmas-events/bowling-green-ky","/christmas-events/sioux-falls-sd","/christmas-events/salem-or","/christmas-events/port-arthur-tx","/christmas-events/longmont-co","/christmas-events/leavenworth-wa","/christmas-events/lakeland-fl","/christmas-events/kissimmee-fl","/christmas-events/chandler-az","/christmas-events/champaign-il","/christmas-events/cary-nc","/christmas-events/anchorage-ak","/christmas-events/rock-hill-sc","/christmas-events/modesto-ca","/christmas-events/mcallen-tx","/christmas-events/lafayette-la","/christmas-events/kankakee-il","/christmas-events/jonesboro-ar","/christmas-events/high-point-nc","/christmas-events/harrisburg-pa","/christmas-events/fort-lauderdale-fl","/christmas-events/wilmington-de","/christmas-events/pensacola-fl","/christmas-events/palm-beach-fl","/christmas-events/olympia-wa","/christmas-events/niles-il","/christmas-events/littleton-co","/christmas-events/huntsville-al","/christmas-events/green-bay-wi","/christmas-events/davenport-ia","/christmas-events/columbus-ga","/christmas-events/bossier-city-la","/christmas-events/augusta-ga","/christmas-events/annapolis-md"]);
 var MD_MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var MD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 var MD_WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -2440,7 +2440,7 @@ var MD_WK_LAUNCH = "2026-11-30";
    template by images-worker/pipeline/render.py and stored in R2 (bucket rally-event-images, events/) beside the
    event images, so rtt-images serves it at /img/events/<city-slug>-this-weekend-16x9.jpg (1200x675) and
    /img/events/<city-slug>-this-weekend.jpg (1200x800). */
-var MD_WK_IMG = new Set(MD_PAGES);   // every switched-on city has its today-page image set (Nov 30 2026: NYC + waves 1 and 2)
+var MD_WK_IMG = new Set(MD_PAGES);   // every switched-on city has its today-page image set (Nov 30 2026: NYC + waves 1, 2 and 3)
 function mdWkImg(base) {
   if (!MD_WK_IMG.has(base)) return null;
   // same files and D1 record (rtt_event_images, slug "<city>/this-weekend") as the event images, so the page is
@@ -2998,6 +2998,306 @@ var MD_INTRO = {
   "/christmas-events/irvine-ca": {
     hook: "Irvine’s Christmas is all about lights. There’s {a:hikari-festival-of-lights-at-tanaka-farms-irvine-ca|Hikari at Tanaka Farms}, {a:ice-skating-at-irvine-spectrum-center-ca|skating at Irvine Spectrum}, {a:palm-lights-musical-delights-irvine-ca|Palm Lights, Musical Delights} and {a:festival-ballet-theatre-the-nutcracker-at-irvine-barclay-theatre-ca|The Nutcracker at the Irvine Barclay}.",
   },
+  "/christmas-events/salt-lake-city-ut": {
+    hook: "Salt Lake City does Christmas with mountain snow and city lights. There’s {a:hogle-holidays-zoolights-salt-lake-city-ut|ZooLights at Hogle Zoo}, {a:gallivan-center-ice-rink-salt-lake-city-ut|skating at the Gallivan Center}, {a:aquarium-lantern-festival-draper-ut|the Aquarium Lantern Festival} and {a:christmas-in-the-village-west-jordan-ut|Christmas in the Village}.",
+  },
+  "/christmas-events/fort-myers-fl": {
+    hook: "Fort Myers does Christmas the Gulf Coast way. There’s {a:51st-annual-holiday-nights-celebration-fort-myers-fl|Holiday Nights at the Edison and Ford Winter Estates}, {a:fort-myers-festival-of-trees-downtown-fort-myers-fl|the Festival of Trees}, {a:holiday-lights-fort-myers-fl|holiday lights} and {a:holiday-boat-a-long-cape-coral-fl|the Holiday Boat-a-Long in Cape Coral}.",
+  },
+  "/christmas-events/richmond-va": {
+    hook: "Richmond’s Christmas glows from the gardens to the grand hotels. There’s {a:dominion-energy-gardenfest-of-lights-richmond-va|GardenFest of Lights}, {a:holidays-at-the-jefferson-richmond-va|the holidays at The Jefferson}, {a:winterworld-presented-by-servpro-richmond-va|WinterWorld} and {a:light-up-the-tracks-ashland-va|Light Up the Tracks in Ashland}.",
+  },
+  "/christmas-events/west-palm-beach-fl": {
+    hook: "West Palm Beach makes its own snow for Christmas. There’s {a:nightly-snowfall-and-wishing-tree-lightshow-west-palm-beach-fl|nightly snowfall and the Wishing Tree light show}, {a:holiday-in-paradise-sandis-music-and-light-shows-west-palm-beach-fl|Sandi’s music and light shows}, {a:ballet-palm-beach-the-nutcracker-west-palm-beach-fl|Ballet Palm Beach’s Nutcracker} and {a:delray-beach-100-ft-christmas-tree-lighting-fl|Delray Beach’s 100-foot tree}.",
+  },
+  "/christmas-events/st-petersburg-fl": {
+    hook: "St. Petersburg celebrates Christmas on the water. There’s {a:downtown-st-pete-lighted-christmas-boat-parade-st-petersburg-fl|the Downtown St. Pete Lighted Boat Parade}, {a:holiday-lights-and-displays-st-petersburg-fl|holiday lights and displays}, {a:oakdale-christmas-house-light-display-st-petersburg-fl|the Oakdale Christmas House} and {a:merry-beach-market-and-holiday-festival-at-roc-park-madeira-beach-fl|the Merry Beach Market}.",
+  },
+  "/christmas-events/grand-rapids-mi": {
+    hook: "Grand Rapids does an old-world Christmas. There’s {a:grand-rapids-christkindl-markt-mi|the Christkindl Markt}, {a:christmas-and-holiday-traditions-grand-rapids-mi|Christmas and Holiday Traditions at the Public Museum}, {a:the-polar-express-for-1-grand-rapids-mi|The Polar Express for $1} and {a:holiday-stroll-at-breton-village-grand-rapids-mi|the Breton Village holiday stroll}.",
+  },
+  "/christmas-events/plano-tx": {
+    hook: "Plano and its neighbors light up the whole north side of Dallas. There’s {a:lights-on-the-farmstead-plano-tx|Lights on the Farmstead}, {a:holiday-lights-at-assembly-park-plano-tx|holiday lights at Assembly Park}, {a:christmas-in-the-square-frisco-tx|Christmas in the Square in Frisco} and {a:red-white-and-merry-plano-holiday-parade-tx|the Plano Holiday Parade}.",
+  },
+  "/christmas-events/winston-salem-nc": {
+    hook: "Winston-Salem has one of the South’s oldest Christmas traditions. There’s {a:joy-of-christmas-evening-tours-at-old-salem-winston-salem-nc|Joy of Christmas evening tours at Old Salem}, {a:caroling-fridays-at-reynolda-winston-salem-nc|caroling at Reynolda}, {a:camel-train-a-pop-up-holiday-extravaganza-at-muse-winston-salem-nc|Camel Train at MUSE} and {a:winston-salem-holiday-parade-and-tree-lighting-nc|the holiday parade and tree lighting}.",
+  },
+  "/christmas-events/sarasota-fl": {
+    hook: "Sarasota does Christmas with a circus twist. There’s {a:wonderland-circus-home-for-the-holidays-sarasota-fl|the Wonderland Circus}, {a:lights-in-bloom-sarasota-fl|Lights in Bloom at Selby Gardens}, {a:the-rink-at-utc-sarasota-fl|The Rink at UTC} and {a:holiday-night-of-lights-on-st-armands-circle-sarasota-fl|the Night of Lights on St. Armands Circle}.",
+  },
+  "/christmas-events/lancaster-pa": {
+    hook: "Lancaster’s Christmas runs on trains, farms and old traditions. There’s {a:santas-paradise-express-at-strasburg-rail-road-ronks-pa|Santa’s Paradise Express on the Strasburg Rail Road}, {a:dutch-winter-wonderland-at-dutch-wonderland-lancaster-pa|Dutch Winter Wonderland}, {a:the-christmas-show-winter-wonderland-lancaster-pa|the Christmas show at Sight & Sound} and {a:yuletide-at-wheatland-lancaster-pa|Yuletide at Wheatland}.",
+  },
+  "/christmas-events/knoxville-tn": {
+    hook: "Knoxville sits at the doorstep of the Smokies at Christmas. There’s {a:dollywoods-smoky-mountain-christmas-pigeon-forge-tn|Dollywood’s Smoky Mountain Christmas}, {a:christmas-lantern-express-knoxville-tn|the Christmas Lantern Express}, {a:a-christmas-carol-knoxville-tn|A Christmas Carol} and {a:wivk-christmas-parade-knoxville-tn|the WIVK Christmas Parade}.",
+  },
+  "/christmas-events/baton-rouge-la": {
+    hook: "Baton Rouge lights up the bayou for Christmas. There’s {a:louisiana-lights-baton-rouge-la|Louisiana Lights}, {a:zoo-lights-baton-rouge-la|Zoo Lights}, {a:festival-of-lights-baton-rouge-la|the Festival of Lights} and {a:festive-first-sunday-at-louisianas-old-state-capitol-baton-rouge-la|Festive First Sunday at the Old State Capitol}.",
+  },
+  "/christmas-events/akron-oh": {
+    hook: "Akron’s Christmas mixes zoo lights with a big downtown winter park. There’s {a:wild-lights-akron-oh|Wild Lights at the Akron Zoo}, {a:lock-3-winterblast-akron-oh|Lock 3 Winterblast}, {a:a-christmas-carol-akron-oh|A Christmas Carol} and {a:deck-the-hall-holidays-through-the-decades-akron-oh|Deck the Hall at Stan Hywet}.",
+  },
+  "/christmas-events/tacoma-wa": {
+    hook: "Tacoma does Christmas with glowing lights and Puget Sound views. There’s {a:zoolights-at-point-defiance-zoo-and-aquarium-tacoma-wa|ZooLights at Point Defiance}, {a:winter-glow-at-lakewold-gardens-lakewood-wa|Winter Glow at Lakewold Gardens}, {a:the-30th-annual-model-train-festival-tacoma-wa|the Model Train Festival} and {a:tacoma-city-ballet-the-nutcracker-wa|Tacoma City Ballet’s Nutcracker}.",
+  },
+  "/christmas-events/springfield-mo": {
+    hook: "Springfield’s Christmas glows all over the Ozarks. There’s {a:sea-of-lights-enchanted-christmas-springfield-mo|the Sea of Lights}, {a:gardens-aglow-springfield-mo|Gardens Aglow}, {a:festival-of-lights-free-ice-skating-springfield-mo|free skating at the Festival of Lights} and {a:c-street-christmas-market-springfield-mo|the C-Street Christmas Market}.",
+  },
+  "/christmas-events/pittsburgh-pa": {
+    hook: "Pittsburgh does Christmas in a big, glowing way. There’s {a:phipps-holiday-magic-winter-flower-show-and-light-garden-pittsburgh-pa|Holiday Magic at Phipps}, {a:the-upmc-rink-at-ppg-place-pittsburgh-pa|The Rink at PPG Place}, {a:holiday-lights-at-kennywood-west-mifflin-pa|Holiday Lights at Kennywood} and {a:the-nutcracker-pittsburgh-pa|The Nutcracker}.",
+  },
+  "/christmas-events/corpus-christi-tx": {
+    hook: "Corpus Christi does Christmas by the bay. There’s {a:artesian-park-winter-wonderland-corpus-christi-tx|Winter Wonderland in Artesian Park}, {a:holly-days-at-the-gardens-corpus-christi-tx|Holly-Days at the Gardens}, {a:a-christmas-carol-corpus-christi-tx|A Christmas Carol} and {a:holiday-lights-at-whitecap-corpus-christi-tx|holiday lights at Whitecap}.",
+  },
+  "/christmas-events/st-louis-mo": {
+    hook: "St. Louis does Christmas with gardens, trains and a lot of light. There’s {a:garden-glow-st-louis-mo|Garden Glow}, {a:the-polar-express-train-ride-st-louis-mo|THE POLAR EXPRESS train ride}, {a:wild-lights-st-louis-mo|Wild Lights at the zoo} and {a:winterfest-at-kiener-plaza-st-louis-mo|Winterfest at Kiener Plaza}.",
+  },
+  "/christmas-events/savannah-ga": {
+    hook: "Savannah’s squares look their prettiest at Christmas. There’s {a:savannah-christmas-market-ga|the Savannah Christmas Market}, {a:festival-of-trees-savannah-ga|the Festival of Trees}, {a:december-nights-and-holiday-lights-savannah-ga|December Nights and Holiday Lights} and {a:lighted-christmas-street-parade-savannah-ga|the Lighted Christmas Parade}.",
+  },
+  "/christmas-events/reno-nv": {
+    hook: "Reno’s Christmas comes with Sierra snow and old mining-town charm. There’s {a:electric-holiday-train-o-lights-virginia-city-nv|the Electric Holiday Train O’ Lights}, {a:santa-train-carson-city-nv|the Santa Train in Carson City}, {a:deck-the-halls-at-reno-public-market-nv|Deck the Halls at Reno Public Market} and {a:reno-phil-presents-spirit-of-the-season-hometown-holidays-nv|the Reno Phil’s holiday concert}.",
+  },
+  "/christmas-events/lansing-mi": {
+    hook: "Lansing’s Christmas is cozy and full of lights. There’s {a:wonderland-of-lights-lansing-mi|Wonderland of Lights at Potter Park Zoo}, {a:holiday-nights-of-lights-at-frances-park-lansing-mi|Holiday Nights of Lights at Frances Park}, {a:night-lights-christmas-parade-and-festivities-grand-ledge-mi|Grand Ledge’s Night Lights parade} and {a:winter-wonder-llama-rama-lansing-mi|Winter Wonder Llama-rama}.",
+  },
+  "/christmas-events/greensboro-nc": {
+    hook: "Greensboro’s Christmas season is full of lights and live shows. There’s {a:winter-wonderlights-greensboro-nc|Winter Wonderlights}, {a:cone-health-winterfest-ice-skating-greensboro-nc|Winterfest ice skating}, {a:greensboro-ballet-the-nutcracker-nc|Greensboro Ballet’s Nutcracker} and {a:mclaurin-farms-christmas-festival-greensboro-nc|the McLaurin Farms Christmas Festival}.",
+  },
+  "/christmas-events/gainesville-fl": {
+    hook: "Gainesville’s Christmas is a string of small-town celebrations. There’s {a:holiday-lights-celebration-at-city-hall-plaza-gainesville-fl|the holiday lights at City Hall Plaza}, {a:light-up-micanopy-holiday-weekend-fl|Light Up Micanopy}, {a:high-springs-museum-christmas-train-event-fl|the Christmas train in High Springs} and {a:alachua-christmas-parade-on-main-street-fl|the Alachua Christmas Parade}.",
+  },
+  "/christmas-events/durham-nc": {
+    hook: "Durham does Christmas with a bit of Bull City flair. There’s {a:festibull-of-lights-durham-nc|the FestiBull of Lights}, {a:christmas-by-candlelight-at-duke-homestead-durham-nc|Christmas by Candlelight at Duke Homestead}, {a:twas-the-night-before-by-cirque-du-soleil-at-dpac-durham-nc|Cirque du Soleil at DPAC} and {a:durham-holiday-parade-nc|the Durham Holiday Parade}.",
+  },
+  "/christmas-events/roanoke-va": {
+    hook: "Roanoke’s Christmas is warm and hometown. There’s {a:candy-cane-celebration-roanoke-va|the Candy Cane Celebration}, {a:roanoke-county-tree-lighting-va|the Roanoke County tree lighting}, {a:nutcracker-tea-party-roanoke-va|a Nutcracker tea party} and {a:the-grinch-at-main-roanoke-va|the Grinch at Main}.",
+  },
+  "/christmas-events/des-moines-ia": {
+    hook: "Des Moines does an old-world Christmas right downtown. There’s {a:christkindlmarket-des-moines-ia|the Christkindlmarket}, {a:holiday-promenade-in-the-historic-east-village-des-moines-ia|the Holiday Promenade in the East Village}, {a:dome-for-the-holidays-des-moines-ia|Dome for the Holidays at the Botanical Garden} and {a:ballet-des-moines-the-nutcracker-ia|Ballet Des Moines’s Nutcracker}.",
+  },
+  "/christmas-events/birmingham-al": {
+    hook: "Birmingham does Christmas with lanterns and lights. There’s {a:glow-wild-a-holiday-lantern-festival-for-everyone-birmingham-al|Glow Wild at the zoo}, {a:lights-of-noel-drive-thru-light-show-birmingham-al|the Lights of Noel drive-thru}, {a:red-mountain-theatre-holiday-spectacular-birmingham-al|Red Mountain Theatre’s Holiday Spectacular} and {a:holiday-family-films-at-the-alabama-theatre-birmingham-al|holiday films at the Alabama Theatre}.",
+  },
+  "/christmas-events/waukegan-il": {
+    hook: "Waukegan and the North Shore keep Christmas classic. There’s {a:cpkc-holiday-train-in-gurnee-il|the CPKC Holiday Train in Gurnee}, {a:rudolph-the-red-nosed-reindeer-the-musical-waukegan-il|Rudolph the musical}, {a:santa-parade-in-libertyville-il|the Santa Parade in Libertyville} and {a:the-polar-express-holiday-movie-at-the-genesee-theatre-waukegan-il|The Polar Express at the Genesee Theatre}.",
+  },
+  "/christmas-events/south-bend-in": {
+    hook: "South Bend does Christmas with lights, skating and history. There’s {a:holiday-lights-on-the-diamond-south-bend-in|Holiday Lights on the Diamond}, {a:christmas-at-copshaholm-south-bend-in|Christmas at Copshaholm}, {a:german-winter-market-south-bend-in|the German Winter Market} and {a:dtsb-holiday-light-parade-south-bend-in|the downtown Holiday Light Parade}.",
+  },
+  "/christmas-events/shreveport-la": {
+    hook: "Shreveport does Christmas with roses, lights and a little snow. There’s {a:christmas-in-roseland-at-the-american-rose-center-shreveport-la|Christmas in Roseland}, {a:believe-lights-the-night-at-shreveport-aquarium-la|BELIEVE Lights the Night at the aquarium}, {a:snoport-arctic-blast-at-sci-port-discovery-center-shreveport-la|SnoPort at Sci-Port} and {a:world-ballet-company-the-nutcracker-at-the-strand-theatre-shreveport-la|The Nutcracker at the Strand}.",
+  },
+  "/christmas-events/little-rock-ar": {
+    hook: "Little Rock’s Christmas glows from the zoo to the river. There’s {a:glowild-little-rock-ar|GloWild}, {a:christmas-spectacular-light-show-at-rock-creek-little-rock-ar|the Rock Creek light show}, {a:the-nutcracker-spectacular-little-rock-ar|the Nutcracker Spectacular} and {a:little-rock-holiday-parade-ar|the Little Rock Holiday Parade}.",
+  },
+  "/christmas-events/cincinnati-oh": {
+    hook: "Cincinnati has some of the Midwest’s best-loved Christmas traditions. There’s {a:pnc-festival-of-lights-cincinnati-oh|the PNC Festival of Lights}, {a:holiday-junction-featuring-the-duke-energy-holiday-trains-cincinnati-oh|the Duke Energy holiday trains}, {a:cincinnati-christkindlmarkt-oh|the Christkindlmarkt} and {a:the-shillitos-elves-cincinnati-oh|Shillito’s Elves}.",
+  },
+  "/christmas-events/washington-dc": {
+    hook: "Washington does Christmas on a national scale. There’s {a:national-christmas-tree-and-america-celebrates-display-washington-dc|the National Christmas Tree}, {a:zoolights-washington-dc|ZooLights}, {a:the-nutcracker-washington-dc|The Nutcracker} and {a:christmas-at-gaylord-national-with-ice-national-harbor-md|ICE! at Gaylord National}.",
+  },
+  "/christmas-events/montgomery-al": {
+    hook: "Montgomery’s Christmas is full of Southern charm. There’s {a:christmas-lights-festival-montgomery-al|the Christmas Lights Festival}, {a:ballpark-lights-montgomery-al|Ballpark Lights}, {a:governors-mansion-holiday-candlelight-tours-montgomery-al|candlelight tours of the Governor’s Mansion} and {a:capital-city-christmas-parade-montgomery-al|the Capital City Christmas Parade}.",
+  },
+  "/christmas-events/hartford-ct": {
+    hook: "Hartford does Christmas the New England way. There’s {a:winterfest-hartford-ct|skating at Winterfest in Bushnell Park}, {a:a-christmas-carol-hartford-ct|A Christmas Carol at Hartford Stage}, {a:festival-of-trees-and-traditions-hartford-ct|the Festival of Trees and Traditions} and {a:magic-of-lights-east-hartford-ct|Magic of Lights}.",
+  },
+  "/christmas-events/athens-ga": {
+    hook: "Athens does Christmas with a college-town glow. There’s {a:winter-wonderlights-athens-ga|Winter WonderLights}, {a:downtown-parade-of-lights-athens-ga|the Downtown Parade of Lights}, {a:athens-symphony-christmas-concerts-ga|the Athens Symphony’s Christmas concerts} and {a:jolly-jamboree-at-lay-park-athens-ga|the Jolly Jamboree}.",
+  },
+  "/christmas-events/allentown-pa": {
+    hook: "Allentown sits right next to Christmas City. There’s {a:christkindlmarkt-bethlehem-pa|Christkindlmarkt Bethlehem}, {a:lights-in-the-parkway-allentown-pa|Lights in the Parkway}, {a:easton-winter-village-pa|the Easton Winter Village} and {a:jim-thorpes-olde-time-christmas-pa|Jim Thorpe’s Olde Time Christmas}.",
+  },
+  "/christmas-events/syracuse-ny": {
+    hook: "Syracuse does Christmas with real snow and a lakeside light show. There’s {a:lights-on-the-lake-liverpool-ny|Lights on the Lake}, {a:festival-of-trees-and-light-syracuse-ny|the Festival of Trees and Light}, {a:gingerbread-gallery-syracuse-ny|the Gingerbread Gallery} and {a:holiday-nights-syracuse-ny|Holiday Nights}.",
+  },
+  "/christmas-events/scottsdale-az": {
+    hook: "Scottsdale does Christmas in the desert sunshine. There’s {a:north-scottsdale-christmas-festival-az|the North Scottsdale Christmas Festival}, {a:winter-at-the-waterfront-scottsdale-az|Winter at the Waterfront}, {a:merry-merchantile-market-scottsdale-az|the Merry Merchantile Market} and {a:starlight-movie-night-elf-at-scottsdale-civic-center-az|Elf under the stars}.",
+  },
+  "/christmas-events/norfolk-va": {
+    hook: "Norfolk does Christmas on the waterfront. There’s {a:dominion-energy-garden-of-lights-norfolk-va|the Garden of Lights}, {a:skate-the-riverwalk-at-towne-point-park-norfolk-va|skating on the Riverwalk}, {a:a-merry-little-christmas-carol-norfolk-va|A Merry Little Christmas Carol} and {a:holiday-yule-log-bonfire-and-holiday-marketplace-norfolk-va|the Yule Log bonfire}.",
+  },
+  "/christmas-events/mobile-al": {
+    hook: "Mobile’s Christmas glows along the Gulf Coast. There’s {a:christmas-nights-in-lights-mobile-al|Christmas Nights in Lights at Bellingrath Gardens}, {a:mobile-ballet-presents-the-nutcracker-al|Mobile Ballet’s Nutcracker}, {a:lighting-up-midtown-festival-mobile-al|Lighting Up Midtown} and {a:the-polar-express-experience-mobile-al|The Polar Express Experience}.",
+  },
+  "/christmas-events/dubuque-ia": {
+    hook: "Dubuque’s Christmas has river-town charm. There’s {a:the-polar-express-dubuque-ia|The Polar Express}, {a:a-merry-millwork-market-dubuque-ia|A Merry Millwork Market}, {a:scuba-santa-dubuque-ia|Scuba Santa at the river museum} and {a:the-nutcracker-symphony-of-lights-dubuque-ia|The Nutcracker: Symphony of Lights}.",
+  },
+  "/christmas-events/charleston-sc": {
+    hook: "Charleston does Christmas by candlelight and on the water. There’s {a:holiday-festival-of-lights-charleston-sc|the Holiday Festival of Lights}, {a:aquarium-aglow-at-the-south-carolina-aquarium-charleston-sc|Aquarium Aglow}, {a:charleston-holiday-parade-and-tree-lighting-at-marion-square-sc|the parade and tree lighting at Marion Square} and {a:a-christmas-carol-charleston-sc|A Christmas Carol}.",
+  },
+  "/christmas-events/port-saint-lucie-fl": {
+    hook: "Port St. Lucie lights up its whole riverfront for Christmas. There’s {a:pslinlights-at-the-port-district-port-st-lucie-fl|PSLinLights at The Port District}, {a:garden-of-lights-at-heathcote-botanical-gardens-fort-pierce-fl|the Garden of Lights at Heathcote}, {a:st-lucie-county-christmas-boat-parade-fort-pierce-fl|the Christmas Boat Parade} and {a:winter-wonderland-at-the-community-center-port-st-lucie-fl|Winter Wonderland at the Community Center}.",
+  },
+  "/christmas-events/new-haven-ct": {
+    hook: "New Haven’s Christmas comes with carolers, trains and the Green. There’s {a:winterfair-new-havens-holiday-market-ct|Winterfair}, {a:north-pole-express-at-essex-steam-train-ct|the North Pole Express}, {a:the-nutcracker-new-haven-ballet-ct|New Haven Ballet’s Nutcracker} and {a:a-c-gilberts-american-flyer-train-show-hamden-ct|the American Flyer Train Show}.",
+  },
+  "/christmas-events/waco-tx": {
+    hook: "Waco does Christmas with a hometown parade and a famous farm. There’s {a:christmas-at-the-silos-waco-tx|Christmas at the Silos}, {a:waco-wonderland-tx|Waco Wonderland}, {a:wild-lights-waco-tx|Wild Lights} and {a:a-christmas-carol-the-musical-waco-tx|A Christmas Carol: The Musical}.",
+  },
+  "/christmas-events/port-orange-fl": {
+    hook: "Port Orange and Daytona do Christmas by the beach. There’s {a:magic-of-lights-daytona-daytona-beach-fl|Magic of Lights Daytona}, {a:47th-annual-port-orange-holiday-parade-fl|the Port Orange Holiday Parade}, {a:volusia-civic-ballet-the-nutcracker-daytona-beach-fl|The Nutcracker} and {a:daytona-beach-christmas-parade-fl|the Daytona Beach Christmas Parade}.",
+  },
+  "/christmas-events/madison-wi": {
+    hook: "Madison does a cozy Wisconsin Christmas. There’s {a:zoo-lights-madison-wi|Zoo Lights}, {a:holiday-express-model-train-and-flower-show-at-olbrich-botanical-madison-wi|the Holiday Express at Olbrich}, {a:madison-ballets-the-nutcracker-at-overture-hall-wi|Madison Ballet’s Nutcracker} and {a:cave-of-lights-at-cave-of-the-mounds-blue-mounds-wi|the Cave of Lights}.",
+  },
+  "/christmas-events/lincoln-ne": {
+    hook: "Lincoln’s Christmas is full of lights and music. There’s {a:nebraska-christmas-lights-show-lincoln-ne|the Nebraska Christmas Lights Show}, {a:zoo-lights-powered-by-les-lincoln-ne|Zoo Lights}, {a:holiday-carols-concert-at-the-state-capitol-lincoln-ne|carols at the State Capitol} and {a:the-nutcracker-lincoln-midwest-ballet-company-ne|The Nutcracker}.",
+  },
+  "/christmas-events/eugene-or": {
+    hook: "Eugene does Christmas the homegrown Oregon way. There’s {a:saturday-markets-holiday-market-eugene-or|the Holiday Market}, {a:candlelight-tours-at-shelton-mcmurphey-johnson-house-eugene-or|candlelight tours at the Shelton McMurphey Johnson House}, {a:eugene-ballet-the-nutcracker-or|Eugene Ballet’s Nutcracker} and {a:40th-annual-christmas-tree-lighting-at-oakway-center-eugene-or|the Oakway Center tree lighting}.",
+  },
+  "/christmas-events/buffalo-ny": {
+    hook: "Buffalo does Christmas with real snow and a lot of heart. There’s {a:poinsettias-after-dark-buffalo-ny|Poinsettias After Dark at the Botanical Gardens}, {a:jingle-falls-usa-niagara-falls-ny|Jingle Falls USA}, {a:the-nutcracker-with-neglia-ballet-buffalo-ny|Neglia Ballet’s Nutcracker} and {a:community-bank-presents-the-downtown-christmas-tree-lighting-buffalo-ny|the downtown tree lighting}.",
+  },
+  "/christmas-events/brooklyn-ny": {
+    hook: "Brooklyn has its own Christmas, separate from Manhattan’s. There’s {a:dyker-heights-christmas-lights-tour-brooklyn-ny|the Dyker Heights lights}, {a:lightscape-at-brooklyn-botanic-garden-ny|Lightscape at Brooklyn Botanic Garden}, {a:skate-with-santa-at-lakeside-in-prospect-park-brooklyn-ny|skating at Lakeside in Prospect Park} and {a:the-brooklyn-nutcracker-ny|The Brooklyn Nutcracker}.",
+  },
+  "/christmas-events/tallahassee-fl": {
+    hook: "Tallahassee does Christmas with old oaks and soft lights. There’s {a:holiday-light-display-at-dorothy-b-oven-park-tallahassee-fl|the lights at Dorothy B. Oven Park}, {a:40th-annual-winter-festival-tallahassee-fl|the Winter Festival}, {a:christmas-cruise-at-wakulla-springs-fl|a Christmas cruise at Wakulla Springs} and {a:the-nutcracker-40th-anniversary-tallahassee-fl|The Nutcracker}.",
+  },
+  "/christmas-events/santa-rosa-ca": {
+    hook: "Santa Rosa does Christmas wine-country style, with a little Snoopy. There’s {a:northern-lights-winter-lights-art-walk-at-luther-burbank-center-santa-rosa-ca|the Northern Lights art walk}, {a:a-very-merry-ice-show-at-snoopys-home-ice-santa-rosa-ca|the ice show at Snoopy’s Home Ice}, {a:historic-railroad-square-horse-and-carriage-rides-santa-rosa-ca|carriage rides in Railroad Square} and {a:home-for-the-holidays-santa-rosa-symphony-ca|the Santa Rosa Symphony}.",
+  },
+  "/christmas-events/saint-paul-mn": {
+    hook: "Saint Paul does a true northern Christmas. There’s {a:european-christmas-market-saint-paul-mn|the European Christmas Market}, {a:holiday-flower-show-at-como-park-zoo-and-conservatory-saint-paul-mn|the Holiday Flower Show at Como}, {a:holidays-on-the-hill-at-the-james-j-hill-house-saint-paul-mn|the James J. Hill House for the holidays} and {a:cpkc-holiday-train-at-union-depot-saint-paul-mn|the CPKC Holiday Train}.",
+  },
+  "/christmas-events/naperville-il": {
+    hook: "Naperville lights up its whole riverwalk for Christmas. There’s {a:naper-lights-naperville-il|Naper Lights}, {a:naperville-trolley-holiday-lights-tour-il|the trolley lights tour}, {a:holiday-magic-at-brookfield-zoo-chicago-il|Holiday Magic at Brookfield Zoo} and {a:illumination-tree-lights-lisle-il|Illumination at the Morton Arboretum}.",
+  },
+  "/christmas-events/worcester-ma": {
+    hook: "Worcester’s Christmas is a classic New England season. There’s {a:night-lights-fantastical-forest-boylston-ma|Night Lights at Tower Hill}, {a:a-christmas-carol-worcester-ma|A Christmas Carol}, {a:frosty-festival-worcester-ma|the Frosty Festival} and {a:worcester-wonderland-festival-ma|the Worcester Wonderland Festival}.",
+  },
+  "/christmas-events/topeka-ks": {
+    hook: "Topeka’s Christmas is full of lights and hometown traditions. There’s {a:zoo-lights-joy-to-the-world-topeka-ks|Zoo Lights}, {a:winter-wonderland-a-celebration-of-lights-benefitting-tarc-topeka-ks|Winter Wonderland at Lake Shawnee}, {a:miracle-on-kansas-avenue-parade-topeka-ks|the Miracle on Kansas Avenue Parade} and {a:ballet-midwest-presents-the-nutcracker-topeka-ks|Ballet Midwest’s Nutcracker}.",
+  },
+  "/christmas-events/fort-wayne-in": {
+    hook: "Fort Wayne does Christmas big for its size. There’s {a:wild-lights-at-the-fort-wayne-zoo-in|Wild Lights at the zoo}, {a:festival-of-gingerbread-fort-wayne-in|the Festival of Gingerbread}, {a:fort-wayne-ballet-the-nutcracker-in|Fort Wayne Ballet’s Nutcracker} and {a:indiana-christmas-train-pleasant-lake-in|the Indiana Christmas Train}.",
+  },
+  "/christmas-events/evansville-in": {
+    hook: "Evansville’s Christmas glows along the Ohio River. There’s {a:ritzys-fantasy-of-lights-evansville-in|Ritzy’s Fantasy of Lights}, {a:winterfest-evansville-in|WinterFest}, {a:christmas-in-new-harmony-in|Christmas in New Harmony} and {a:ballet-indiana-presents-the-nutcracker-evansville-in|Ballet Indiana’s Nutcracker}.",
+  },
+  "/christmas-events/eau-claire-wi": {
+    hook: "Eau Claire’s Christmas is a snowy Wisconsin classic. There’s {a:christmas-village-in-irvine-park-chippewa-falls-wi|the Christmas Village in Irvine Park}, {a:schoolhouse-christmas-trolley-express-eau-claire-wi|the Schoolhouse Christmas Trolley Express}, {a:bridge-to-wonderland-parade-and-christmas-tree-lighting-chippewa-falls-wi|the Bridge to Wonderland Parade} and {a:nutcracker-magical-christmas-ballet-eau-claire-wi|The Nutcracker}.",
+  },
+  "/christmas-events/albany-ny": {
+    hook: "Albany does Christmas as New York’s capital. There’s {a:new-york-state-tree-lighting-and-fireworks-festival-albany-ny|the State Tree Lighting and fireworks}, {a:empire-state-plaza-ice-rink-albany-ny|the Empire State Plaza ice rink}, {a:70th-annual-holiday-greens-show-albany-ny|the Holiday Greens Show} and {a:a-very-fairy-christmas-village-albany-ny|A Very FAIRy Christmas Village}.",
+  },
+  "/christmas-events/west-chester-pa": {
+    hook: "West Chester’s Christmas is small-town Pennsylvania at its best. There’s {a:christmas-tree-train-at-west-chester-railroad-pa|the Christmas Tree Train}, {a:caroling-in-downtown-west-chester-pa|caroling downtown}, {a:irving-berlins-white-christmas-west-chester-pa|White Christmas} and {a:the-nutcracker-west-chester-pa|The Nutcracker}.",
+  },
+  "/christmas-events/vancouver-wa": {
+    hook: "Vancouver, Washington, does Christmas on the Columbia River. There’s {a:christmas-ships-parade-vancouver-wa|the Christmas Ships Parade}, {a:chelatchie-prairie-railroad-christmas-special-yacolt-wa|the Chelatchie Prairie Christmas train}, {a:columbia-dance-presents-a-nutcracker-rooted-in-1840s-fort-vancouver-wa|an 1840s Fort Vancouver Nutcracker} and {a:holiday-pops-vancouver-wa|Holiday Pops}.",
+  },
+  "/christmas-events/spokane-wa": {
+    hook: "Spokane does a snowy Inland Northwest Christmas. There’s {a:kendall-yards-night-market-winter-festival-spokane-wa|the Kendall Yards winter night market}, {a:wheatland-bank-horse-and-carriage-rides-spokane-wa|horse and carriage rides downtown}, {a:winter-wonderland-at-orchard-park-liberty-lake-wa|Winter Wonderland at Orchard Park} and {a:the-nutcracker-ballet-spokane-wa|The Nutcracker}.",
+  },
+  "/christmas-events/columbia-sc": {
+    hook: "Columbia’s Christmas glows from the zoo to the ballpark. There’s {a:wild-lights-columbia-sc|Wild Lights at Riverbanks}, {a:fireflies-holiday-lights-columbia-sc|the Fireflies Holiday Lights}, {a:west-columbia-holiday-parade-of-lights-and-parade-day-sc|the West Columbia Parade of Lights} and {a:holiday-planetarium-lighting-columbia-sc|the holiday planetarium lighting}.",
+  },
+  "/christmas-events/bowling-green-ky": {
+    hook: "Bowling Green does Christmas with skating and small-town lights. There’s {a:soky-ice-rink-bowling-green-ky|the SoKY Ice Rink}, {a:trees-of-christmas-bowling-green-ky|Trees of Christmas}, {a:bg-wc-jaycees-70th-christmas-parade-bowling-green-ky|the 70th Christmas Parade} and {a:skypac-community-christmas-tree-lighting-light-up-bgky-bowling-green-ky|Light Up BGKY}.",
+  },
+  "/christmas-events/sioux-falls-sd": {
+    hook: "Sioux Falls lights up its famous falls for Christmas. There’s {a:winter-wonderland-at-the-falls-sioux-falls-sd|Winter Wonderland at the Falls}, {a:homes-that-shine-light-tour-sioux-falls-sd|the Homes That Shine light tour}, {a:downtown-christmas-market-sioux-falls-sd|the Downtown Christmas Market} and {a:elf-the-musical-sioux-falls-sd|Elf: The Musical}.",
+  },
+  "/christmas-events/salem-or": {
+    hook: "Salem’s Christmas is cozy and historic. There’s {a:deepwood-holiday-open-house-salem-or|the Deepwood holiday open house}, {a:holidays-in-hudson-hall-salem-or|Holidays in Hudson Hall}, {a:annual-tree-lighting-ceremony-salem-or|the tree lighting} and {a:american-ballet-academy-a-childrens-nutcracker-salem-or|a children’s Nutcracker}.",
+  },
+  "/christmas-events/port-arthur-tx": {
+    hook: "Port Arthur and the Golden Triangle do Christmas along the Gulf. There’s {a:christmas-strolls-at-shangri-la-gardens-orange-tx|Christmas strolls at Shangri La Gardens}, {a:reindeer-trail-at-the-stark-museum-of-art-orange-tx|the Reindeer Trail at the Stark Museum}, {a:port-arthur-holiday-parade-tx|the Port Arthur Holiday Parade} and {a:the-nutcracker-by-beaumont-civic-ballet-tx|Beaumont Civic Ballet’s Nutcracker}.",
+  },
+  "/christmas-events/longmont-co": {
+    hook: "Longmont’s Christmas comes with Front Range views. There’s {a:longmont-lights-holiday-parade-co|the Longmont Lights parade}, {a:holiday-tours-at-historic-hoverhome-in-longmont-co|holiday tours of the Hoverhome}, {a:scrooge-at-jesters-dinner-theatre-in-longmont-co|Scrooge at Jesters Dinner Theatre} and {a:the-nutcracker-with-the-longmont-symphony-and-boulder-ballet-co|The Nutcracker with the Longmont Symphony}.",
+  },
+  "/christmas-events/leavenworth-wa": {
+    hook: "Leavenworth turns into a Bavarian Christmas village. There’s {a:village-of-lights-christmastown-leavenworth-wa|the Village of Lights}, {a:live-holiday-music-at-the-gazebo-and-strolling-carolers-leavenworth-wa|carolers and music at the gazebo}, {a:magical-strings-celtic-yuletide-leavenworth-wa|a Celtic Yuletide concert} and {a:christmas-spectacular-with-manuela-horn-and-her-slay-belles-leavenworth-wa|Manuela Horn’s Christmas Spectacular}.",
+  },
+  "/christmas-events/lakeland-fl": {
+    hook: "Lakeland does Christmas around its lakes. There’s {a:snowfall-and-sparkle-at-lakeside-village-lakeland-fl|Snowfall and Sparkle at Lakeside Village}, {a:lakeland-christmas-parade-fl|the Lakeland Christmas Parade}, {a:north-pole-express-air-mail-edition-lakeland-fl|the North Pole Express} and {a:lakeland-symphony-orchestra-christmas-carols-at-florida-southern-college-fl|carols with the Lakeland Symphony}.",
+  },
+  "/christmas-events/kissimmee-fl": {
+    hook: "Kissimmee does Christmas big, right next to the theme parks. There’s {a:ice-featuring-the-polar-express-at-christmas-at-gaylord-palms-kissimmee-fl|ICE! at Gaylord Palms}, {a:festival-of-lights-and-snow-at-kissimmee-lakefront-park-fl|the Festival of Lights and Snow at the lakefront}, {a:cozy-cow-christmas-festival-at-boggy-creek-airboat-adventures-kissimmee-fl|the Cozy Cow Christmas Festival} and {a:festival-of-lights-parade-and-holiday-festival-kissimmee-fl|the Festival of Lights Parade}.",
+  },
+  "/christmas-events/chandler-az": {
+    hook: "Chandler does Christmas desert-style. There’s {a:tumbleweed-tree-lighting-ceremony-and-parade-of-lights-chandler-az|the Tumbleweed tree lighting and Parade of Lights}, {a:chandler-for-the-holidays-lego-winter-village-az|the LEGO Winter Village}, {a:40th-anniversary-of-the-nutcracker-chandler-az|the 40th-anniversary Nutcracker} and {a:polar-express-at-tumbleweed-recreation-center-chandler-az|The Polar Express at Tumbleweed}.",
+  },
+  "/christmas-events/champaign-il": {
+    hook: "Champaign-Urbana’s Christmas reaches out into the prairie. There’s {a:night-lights-at-lake-of-the-woods-mahomet-il|Night Lights at Lake of the Woods}, {a:the-polar-express-train-ride-at-monticello-railway-museum-il|THE POLAR EXPRESS at the Monticello Railway Museum}, {a:holiday-glow-at-allerton-park-monticello-il|Holiday GLOW at Allerton Park} and {a:cu-ballets-the-nutcracker-champaign-il|CU Ballet’s Nutcracker}.",
+  },
+  "/christmas-events/cary-nc": {
+    hook: "Cary does Christmas with lanterns and a skating square. There’s {a:nc-chinese-lantern-festival-cary-nc|the NC Chinese Lantern Festival}, {a:skate-the-square-at-fenton-cary-nc|Skate the Square at Fenton}, {a:victorian-christmas-at-the-page-walker-cary-nc|a Victorian Christmas at the Page-Walker} and {a:cary-jaycees-christmas-parade-nc|the Cary Christmas Parade}.",
+  },
+  "/christmas-events/anchorage-ak": {
+    hook: "Anchorage has the snowiest Christmas on this list. There’s {a:zoo-lights-anchorage-ak|Zoo Lights}, {a:the-north-pole-express-christmas-lights-tour-anchorage-ak|the North Pole Express lights tour}, {a:winter-solstice-festival-anchorage-ak|the Winter Solstice Festival} and {a:an-alaskan-holiday-featuring-the-land-of-the-sweets-anchorage-ak|An Alaskan Holiday}.",
+  },
+  "/christmas-events/rock-hill-sc": {
+    hook: "Rock Hill turns its downtown into ChristmasVille. There’s {a:christmasville-rock-hill-sc|ChristmasVille}, {a:christmasville-horse-and-carriage-rides-rock-hill-sc|carriage rides through town}, {a:christmas-candlelight-tours-at-historic-brattonsville-mcconnells-sc|candlelight tours at Historic Brattonsville} and {a:rock-hill-christmas-parade-sc|the Rock Hill Christmas Parade}.",
+  },
+  "/christmas-events/modesto-ca": {
+    hook: "Modesto’s Christmas is a Central Valley hometown celebration. There’s {a:celebration-of-lights-holiday-parade-modesto-ca|the Celebration of Lights parade}, {a:central-west-ballet-the-nutcracker-modesto-ca|Central West Ballet’s Nutcracker}, {a:model-train-show-turlock-ca|the model train show in Turlock} and {a:strut-performing-arts-presents-the-twelve-gifts-of-christmas-modesto-ca|The Twelve Gifts of Christmas}.",
+  },
+  "/christmas-events/mcallen-tx": {
+    hook: "McAllen does Christmas with a Rio Grande Valley glow. There’s {a:south-pole-illuminated-festival-mcallen-tx|the South Pole Illuminated Festival}, {a:imas-guild-christmas-tree-forest-mcallen-tx|the Christmas Tree Forest at IMAS}, {a:mcallen-holiday-parade-tx|the McAllen Holiday Parade} and {a:the-nutcracker-by-rio-grande-valley-ballet-mcallen-tx|Rio Grande Valley Ballet’s Nutcracker}.",
+  },
+  "/christmas-events/lafayette-la": {
+    hook: "Lafayette’s Christmas season is Cajun and close to home. There’s {a:city-of-rayne-annual-christmas-parade-la|the Rayne Christmas Parade}, {a:cookies-and-cocoa-with-santa-at-rocknbowl-lafayette-la|cookies and cocoa with Santa at Rock’n’Bowl}, {a:live-at-the-public-library-holiday-music-concert-south-regional-lafayette-la|a holiday music concert} and {a:gingerbread-house-workshop-main-library-lafayette-la|a gingerbread house workshop}.",
+  },
+  "/christmas-events/kankakee-il": {
+    hook: "Kankakee County keeps Christmas small-town and free. There’s {a:kankakee-christmas-parade-il|the Kankakee Christmas Parade}, {a:bradley-lighted-christmas-parade-stars-stripes-and-christmas-lights-il|Bradley’s lighted parade}, {a:lion-wreathing-and-city-of-kankakee-tree-lighting-il|the Lion Wreathing and tree lighting} and {a:christmas-in-manteno-il|Christmas in Manteno}.",
+  },
+  "/christmas-events/jonesboro-ar": {
+    hook: "Jonesboro’s Christmas is warm and hometown. There’s {a:christmas-at-the-park-jonesboro-ar|Christmas at the Park}, {a:lights-at-reynolds-lake-paragould-ar|the lights at Reynolds Lake}, {a:79th-annual-jonesboro-christmas-parade-ar|the 79th Christmas Parade} and {a:scrooge-the-musical-jonesboro-ar|Scrooge the Musical}.",
+  },
+  "/christmas-events/high-point-nc": {
+    hook: "High Point’s Christmas glows at the ballpark and the lake. There’s {a:winter-glow-at-the-point-at-truist-point-stadium-high-point-nc|Winter Glow at Truist Point}, {a:winter-wonderpark-at-high-point-city-lake-park-nc|Winter WonderPark at City Lake}, {a:a-christmas-carol-the-musical-at-high-point-theatre-nc|A Christmas Carol: The Musical} and {a:high-point-university-community-christmas-drive-nc|the High Point University Christmas drive}.",
+  },
+  "/christmas-events/harrisburg-pa": {
+    hook: "Harrisburg sits next door to the sweetest Christmas in America. There’s {a:hersheypark-christmas-candylane-pa|Hersheypark Christmas Candylane}, {a:christmas-at-fort-hunter-mansion-harrisburg-pa|Christmas at Fort Hunter Mansion}, {a:the-christmas-tree-showcase-at-hershey-gardens-pa|the Christmas Tree Showcase at Hershey Gardens} and {a:george-balanchines-the-nutcracker-central-pennsylvania-youth-harrisburg-pa|Balanchine’s Nutcracker}.",
+  },
+  "/christmas-events/fort-lauderdale-fl": {
+    hook: "Fort Lauderdale does Christmas on the water. There’s {a:winterfest-boat-parade-viewing-area-fort-lauderdale-fl|the Winterfest Boat Parade}, {a:hoffmans-chocolates-winter-wonderland-at-flamingo-gardens-davie-fl|Hoffman’s Winter Wonderland at Flamingo Gardens}, {a:holiday-magic-whimsical-wonderland-at-bonnet-house-fort-lauderdale-fl|Holiday Magic at Bonnet House} and {a:christmas-on-las-olas-fort-lauderdale-fl|Christmas on Las Olas}.",
+  },
+  "/christmas-events/wilmington-de": {
+    hook: "Wilmington does Christmas in the grand estates of the Brandywine Valley. There’s {a:yuletide-at-winterthur-de|Yuletide at Winterthur}, {a:noel-at-nemours-wilmington-de|Noël at Nemours}, {a:holidays-at-hagley-wilmington-de|Holidays at Hagley} and {a:santa-claus-express-wilmington-de|the Santa Claus Express}.",
+  },
+  "/christmas-events/pensacola-fl": {
+    hook: "Pensacola does Christmas on the Gulf with a surfing Santa. There’s {a:winterfest-christmas-special-stage-show-pensacola-fl|Winterfest}, {a:surfin-santa-beach-parade-pensacola-beach-fl|the Surfin’ Santa Beach Parade}, {a:cox-pensacola-christmas-parade-fl|the Pensacola Christmas Parade} and {a:ballet-pensacolas-the-nutcracker-fl|Ballet Pensacola’s Nutcracker}.",
+  },
+  "/christmas-events/palm-beach-fl": {
+    hook: "Palm Beach does Christmas with a touch of Gilded Age glamour. There’s {a:holiday-evening-tours-at-whitehall-palm-beach-fl|holiday evening tours at Whitehall}, {a:holidays-on-worth-tree-lighting-palm-beach-fl|the Worth Avenue tree lighting}, {a:nightly-snowfall-and-light-show-at-cityplace-west-palm-beach-fl|nightly snowfall at CityPlace} and {a:carols-on-the-lawn-with-the-palm-beach-atlantic-university-concert-choir-fl|carols on the lawn}.",
+  },
+  "/christmas-events/olympia-wa": {
+    hook: "Olympia does Christmas at the foot of the Capitol. There’s {a:oly-on-ice-olympia-wa|Oly on Ice}, {a:the-nutcracker-by-ballet-northwest-olympia-wa|Ballet Northwest’s Nutcracker}, {a:olympia-symphony-presents-the-snowman-wa|The Snowman with the Olympia Symphony} and {a:yelm-hot-cocoa-trail-wa|the Yelm Hot Cocoa Trail}.",
+  },
+  "/christmas-events/niles-il": {
+    hook: "Niles sits in the middle of the North Shore’s Christmas. There’s {a:lightscape-at-chicago-botanic-garden-glencoe-il|Lightscape at Chicago Botanic Garden}, {a:iceland-santas-hollyday-follies-ice-show-niles-il|Santa’s Hollyday Follies ice show}, {a:santa-comes-to-town-parade-morton-grove-il|the Santa Comes to Town Parade} and {a:festival-of-trees-holiday-celebration-glenview-il|the Festival of Trees}.",
+  },
+  "/christmas-events/littleton-co": {
+    hook: "Littleton has an old-fashioned Main Street Christmas. There’s {a:original-dickens-carolers-and-santa-on-main-street-littleton-co|Dickens carolers on Main Street}, {a:trail-of-lights-littleton-co|the Trail of Lights}, {a:hudson-holidays-littleton-co|Hudson Holidays} and {a:holidays-evening-at-littleton-museum-co|a holiday evening at the Littleton Museum}.",
+  },
+  "/christmas-events/huntsville-al": {
+    hook: "Huntsville does Christmas with rockets and lights. There’s {a:galaxy-of-lights-huntsville-al|the Galaxy of Lights}, {a:tinsel-trail-huntsville-al|the Tinsel Trail}, {a:huntsville-christmas-parade-al|the Huntsville Christmas Parade} and {a:the-nutcracker-huntsville-ballet-al|Huntsville Ballet’s Nutcracker}.",
+  },
+  "/christmas-events/green-bay-wi": {
+    hook: "Green Bay does Christmas with lights and trains. There’s {a:garden-of-lights-green-bay-wi|the Garden of Lights}, {a:the-polar-express-train-ride-at-the-national-railroad-museum-green-bay-wi|THE POLAR EXPRESS at the National Railroad Museum}, {a:merry-and-bright-canopy-lights-suamico-wi|the Merry & Bright canopy lights} and {a:bruce-the-spruce-green-bay-wi|Bruce the Spruce}.",
+  },
+  "/christmas-events/davenport-ia": {
+    hook: "Davenport and the Quad Cities do Christmas along the Mississippi. There’s {a:fejervary-holiday-lights-davenport-ia|the Fejervary holiday lights}, {a:the-polar-express-pajama-party-davenport-ia|The Polar Express pajama party}, {a:skate-with-santa-davenport-ia|skating with Santa} and {a:indoor-movie-in-the-park-the-grinch-moline-il|the Grinch movie night in Moline}.",
+  },
+  "/christmas-events/columbus-ga": {
+    hook: "Columbus, Georgia, has a cozy Christmas along the Chattahoochee. There’s {a:gingerbread-village-columbus-ga|the Gingerbread Village}, {a:holidays-with-the-wave-columbus-ga|Holidays with The WAVE}, {a:12-days-of-christmas-sing-along-columbus-ga|a 12 Days of Christmas sing-along} and {a:a-cozy-holiday-mystery-columbus-ga|A Cozy Holiday Mystery}.",
+  },
+  "/christmas-events/bossier-city-la": {
+    hook: "Bossier City does Christmas along the Red River boardwalk. There’s {a:reindeer-trails-christmas-light-park-in-greenwood-la|the Reindeer Trails light park}, {a:big-at-the-boardwalk-christmas-weekends-bossier-city-la|Christmas weekends at The Boardwalk}, {a:bass-pro-christmas-parade-at-louisiana-boardwalk-bossier-city-la|the Christmas parade at the Louisiana Boardwalk} and {a:christmas-on-caddo-fireworks-festival-in-oil-city-la|Christmas on Caddo with fireworks}.",
+  },
+  "/christmas-events/augusta-ga": {
+    hook: "Augusta’s Christmas runs along the Savannah River. There’s {a:holiday-market-at-the-marina-augusta-ga|the Holiday Market at the Marina}, {a:christmas-in-columbia-county-evans-ga|Christmas in Columbia County}, {a:home-alone-live-in-concert-augusta-ga|Home Alone in concert} and {a:downtown-aiken-christmas-parade-sc|the Aiken Christmas Parade}.",
+  },
+  "/christmas-events/annapolis-md": {
+    hook: "Annapolis does Christmas on the Chesapeake. There’s {a:eastport-yacht-club-lights-parade-annapolis-md|the Eastport Yacht Club Lights Parade}, {a:lights-on-the-bay-at-sandy-point-state-park-annapolis-md|Lights on the Bay}, {a:1776-yuletide-in-revolutionary-annapolis-md|Yuletide in Revolutionary Annapolis} and {a:annapolis-gingerbread-houses-md|the Annapolis gingerbread houses}.",
+  },
 };
 function mdIntro(html, path) {
   const city = mdCity(html); if (city === "this city") return null;
@@ -3454,6 +3754,559 @@ var MD_COUPLES = {
     ["movies-in-the-cove-holiday-films-tulsa-ok", "catch {a}", "a holiday film in the Cove"],
     ["winter-concert-tulsa-ok", "hear the {a}", "Winter Concert"],
   ],
+  "/christmas-events/salt-lake-city-ut": [
+    ["gallivan-center-ice-rink-salt-lake-city-ut", "skate downtown at the {a}", "Gallivan Center Ice Rink"],
+    ["hogle-holidays-zoolights-salt-lake-city-ut", "walk {a}", "ZooLights at Hogle Zoo"],
+    ["aquarium-lantern-festival-draper-ut", "wander the {a}", "Aquarium Lantern Festival"],
+    ["art-haus-christmas-market-salt-lake-city-ut", "browse the {a}", "Art Haus Christmas Market"],
+  ],
+  "/christmas-events/fort-myers-fl": [
+    ["51st-annual-holiday-nights-celebration-fort-myers-fl", "stroll {a}", "Holiday Nights at the Edison and Ford Winter Estates"],
+    ["downtown-bonita-springs-holiday-stroll-fl", "take the {a}", "Bonita Springs Holiday Stroll"],
+    ["fort-myers-festival-of-trees-downtown-fort-myers-fl", "browse the {a}", "Festival of Trees"],
+    ["holiday-boat-a-long-cape-coral-fl", "watch the {a}", "Holiday Boat-a-Long"],
+  ],
+  "/christmas-events/richmond-va": [
+    ["dominion-energy-gardenfest-of-lights-richmond-va", "walk {a}", "GardenFest of Lights"],
+    ["holidays-at-the-jefferson-richmond-va", "see the tree at {a}", "The Jefferson"],
+    ["winterworld-presented-by-servpro-richmond-va", "go to {a}", "WinterWorld"],
+    ["light-up-the-tracks-ashland-va", "stroll {a}", "Light Up the Tracks in Ashland"],
+  ],
+  "/christmas-events/west-palm-beach-fl": [
+    ["nightly-snowfall-and-wishing-tree-lightshow-west-palm-beach-fl", "catch the {a}", "nightly snowfall and Wishing Tree light show"],
+    ["ballet-palm-beach-the-nutcracker-west-palm-beach-fl", "dress up for {a}", "Ballet Palm Beach’s Nutcracker"],
+    ["disneys-the-muppet-christmas-carol-in-concert-live-to-film-west-palm-beach-fl", "see {a}", "The Muppet Christmas Carol in concert"],
+    ["holiday-in-paradise-sandis-music-and-light-shows-west-palm-beach-fl", "watch {a}", "Sandi’s light shows"],
+  ],
+  "/christmas-events/st-petersburg-fl": [
+    ["downtown-st-pete-lighted-christmas-boat-parade-st-petersburg-fl", "watch the {a}", "Downtown St. Pete Lighted Boat Parade"],
+    ["holiday-lights-and-displays-st-petersburg-fl", "walk the {a}", "holiday lights and displays"],
+    ["st-pete-beach-annual-boat-parade-and-tree-lighting-ceremony-fl", "catch the {a}", "St. Pete Beach boat parade and tree lighting"],
+    ["merry-beach-market-and-holiday-festival-at-roc-park-madeira-beach-fl", "browse the {a}", "Merry Beach Market"],
+  ],
+  "/christmas-events/grand-rapids-mi": [
+    ["grand-rapids-christkindl-markt-mi", "share a mug of glühwein at the {a}", "Christkindl Markt"],
+    ["christmas-and-holiday-traditions-grand-rapids-mi", "see {a}", "Christmas and Holiday Traditions"],
+    ["holiday-stroll-at-breton-village-grand-rapids-mi", "take the {a}", "Breton Village holiday stroll"],
+  ],
+  "/christmas-events/plano-tx": [
+    ["lights-on-the-farmstead-plano-tx", "walk {a}", "Lights on the Farmstead"],
+    ["holiday-lights-at-assembly-park-plano-tx", "stroll the {a}", "holiday lights at Assembly Park"],
+    ["christmas-in-the-square-frisco-tx", "see {a}", "Christmas in the Square in Frisco"],
+    ["deerfield-holiday-lights-plano-tx", "drive through {a}", "the Deerfield holiday lights"],
+  ],
+  "/christmas-events/winston-salem-nc": [
+    ["joy-of-christmas-evening-tours-at-old-salem-winston-salem-nc", "take {a}", "an evening tour at Old Salem"],
+    ["caroling-fridays-at-reynolda-winston-salem-nc", "sing along at {a}", "Caroling Fridays at Reynolda"],
+    ["camel-train-a-pop-up-holiday-extravaganza-at-muse-winston-salem-nc", "explore {a}", "Camel Train at MUSE"],
+  ],
+  "/christmas-events/sarasota-fl": [
+    ["lights-in-bloom-sarasota-fl", "walk {a}", "Lights in Bloom"],
+    ["dazzling-light-shows-and-carriage-rides-at-utc-sarasota-fl", "take a carriage ride at {a}", "UTC"],
+    ["the-rink-at-utc-sarasota-fl", "skate at {a}", "The Rink at UTC"],
+    ["holiday-night-of-lights-on-st-armands-circle-sarasota-fl", "stroll the {a}", "Night of Lights on St. Armands Circle"],
+  ],
+  "/christmas-events/lancaster-pa": [
+    ["night-before-christmas-train-at-strasburg-rail-road-ronks-pa", "ride the {a}", "Night Before Christmas Train"],
+    ["yuletide-at-wheatland-lancaster-pa", "tour {a}", "Yuletide at Wheatland"],
+    ["the-christmas-show-winter-wonderland-lancaster-pa", "see {a}", "the Christmas show"],
+    ["stone-gables-estate-christmas-light-drive-thru-elizabethtown-pa", "drive the {a}", "Stone Gables Estate lights"],
+  ],
+  "/christmas-events/knoxville-tn": [
+    ["dollywoods-smoky-mountain-christmas-pigeon-forge-tn", "spend a night at {a}", "Dollywood’s Smoky Mountain Christmas"],
+    ["a-christmas-carol-knoxville-tn", "see {a}", "A Christmas Carol"],
+    ["campbell-station-skate-farragut-tn", "skate at {a}", "Campbell Station"],
+    ["light-the-park-farragut-tn", "walk {a}", "Light the Park"],
+  ],
+  "/christmas-events/baton-rouge-la": [
+    ["louisiana-lights-baton-rouge-la", "walk {a}", "Louisiana Lights"],
+    ["festival-of-lights-baton-rouge-la", "go to the {a}", "Festival of Lights"],
+    ["baton-rouge-general-holiday-lights-la", "see the {a}", "Baton Rouge General holiday lights"],
+  ],
+  "/christmas-events/akron-oh": [
+    ["wild-lights-akron-oh", "walk {a}", "Wild Lights"],
+    ["lock-3-winterblast-akron-oh", "skate at {a}", "Lock 3 Winterblast"],
+    ["deck-the-hall-holidays-through-the-decades-akron-oh", "tour {a}", "Deck the Hall at Stan Hywet"],
+    ["a-christmas-carol-akron-oh", "see {a}", "A Christmas Carol"],
+  ],
+  "/christmas-events/tacoma-wa": [
+    ["zoolights-at-point-defiance-zoo-and-aquarium-tacoma-wa", "walk {a}", "ZooLights at Point Defiance"],
+    ["winter-glow-at-lakewold-gardens-lakewood-wa", "stroll {a}", "Winter Glow at Lakewold Gardens"],
+    ["tacoma-city-ballet-the-nutcracker-wa", "dress up for {a}", "Tacoma City Ballet’s Nutcracker"],
+    ["ice-lights-at-sprinker-recreation-center-tacoma-wa", "skate at {a}", "Ice Lights at Sprinker"],
+  ],
+  "/christmas-events/springfield-mo": [
+    ["gardens-aglow-springfield-mo", "walk {a}", "Gardens Aglow"],
+    ["free-carriage-rides-at-park-central-square-springfield-mo", "take one of the {a}", "free carriage rides on Park Central Square"],
+    ["c-street-christmas-market-springfield-mo", "browse the {a}", "C-Street Christmas Market"],
+    ["festival-of-lights-free-ice-skating-springfield-mo", "skate for free at the {a}", "Festival of Lights"],
+  ],
+  "/christmas-events/pittsburgh-pa": [
+    ["the-upmc-rink-at-ppg-place-pittsburgh-pa", "skate at {a}", "The Rink at PPG Place"],
+    ["phipps-holiday-magic-winter-flower-show-and-light-garden-pittsburgh-pa", "walk {a}", "Holiday Magic at Phipps"],
+    ["peoples-gas-holiday-market-downtown-pittsburgh-pa", "browse the {a}", "Peoples Gas Holiday Market"],
+    ["a-musical-christmas-carol-at-byham-theater-pittsburgh-pa", "see {a}", "A Musical Christmas Carol"],
+  ],
+  "/christmas-events/corpus-christi-tx": [
+    ["artesian-park-winter-wonderland-corpus-christi-tx", "walk {a}", "Winter Wonderland in Artesian Park"],
+    ["holly-days-at-the-gardens-corpus-christi-tx", "stroll {a}", "Holly-Days at the Gardens"],
+    ["a-christmas-carol-corpus-christi-tx", "see {a}", "A Christmas Carol"],
+  ],
+  "/christmas-events/st-louis-mo": [
+    ["garden-glow-st-louis-mo", "walk {a}", "Garden Glow"],
+    ["winterfest-at-kiener-plaza-st-louis-mo", "skate at {a}", "Winterfest at Kiener Plaza"],
+    ["the-nutcracker-st-louis-mo", "dress up for {a}", "The Nutcracker"],
+    ["wild-lights-st-louis-mo", "see {a}", "Wild Lights"],
+  ],
+  "/christmas-events/savannah-ga": [
+    ["savannah-christmas-market-ga", "browse the {a}", "Savannah Christmas Market"],
+    ["december-nights-and-holiday-lights-savannah-ga", "walk {a}", "December Nights and Holiday Lights"],
+    ["wild-lights-holiday-trail-at-oatland-island-savannah-ga", "walk the {a}", "Wild Lights trail at Oatland Island"],
+    ["savannahs-waterfront-dance-and-musical-performances-ga", "catch {a}", "the waterfront holiday performances"],
+  ],
+  "/christmas-events/reno-nv": [
+    ["electric-holiday-train-o-lights-virginia-city-nv", "ride the {a}", "Electric Holiday Train O’ Lights"],
+    ["reno-phil-presents-spirit-of-the-season-hometown-holidays-nv", "hear {a}", "the Reno Phil’s Spirit of the Season"],
+    ["deck-the-halls-at-reno-public-market-nv", "browse {a}", "Deck the Halls at Reno Public Market"],
+  ],
+  "/christmas-events/lansing-mi": [
+    ["wonderland-of-lights-lansing-mi", "walk {a}", "Wonderland of Lights"],
+    ["holiday-nights-of-lights-at-frances-park-lansing-mi", "drive through {a}", "Holiday Nights of Lights at Frances Park"],
+    ["night-lights-christmas-parade-and-festivities-grand-ledge-mi", "catch {a}", "the Night Lights parade in Grand Ledge"],
+  ],
+  "/christmas-events/greensboro-nc": [
+    ["winter-wonderlights-greensboro-nc", "walk {a}", "Winter Wonderlights"],
+    ["cone-health-winterfest-ice-skating-greensboro-nc", "skate at {a}", "Winterfest"],
+    ["greensboro-ballet-the-nutcracker-nc", "dress up for {a}", "Greensboro Ballet’s Nutcracker"],
+    ["christmas-at-the-carolina-at-carolina-theatre-greensboro-nc", "catch {a}", "Christmas at the Carolina"],
+  ],
+  "/christmas-events/gainesville-fl": [
+    ["light-up-micanopy-holiday-weekend-fl", "stroll {a}", "Light Up Micanopy"],
+    ["holiday-lights-celebration-at-city-hall-plaza-gainesville-fl", "see the {a}", "holiday lights at City Hall Plaza"],
+    ["light-up-tioga-at-tioga-town-center-newberry-fl", "go to {a}", "Light Up Tioga"],
+  ],
+  "/christmas-events/durham-nc": [
+    ["festibull-of-lights-durham-nc", "walk the {a}", "FestiBull of Lights"],
+    ["christmas-by-candlelight-at-duke-homestead-durham-nc", "see {a}", "Christmas by Candlelight at Duke Homestead"],
+    ["twas-the-night-before-by-cirque-du-soleil-at-dpac-durham-nc", "catch {a}", "Cirque du Soleil’s ’Twas the Night Before"],
+    ["holidays-in-the-park-durham-nc", "stroll {a}", "Holidays in the Park"],
+  ],
+  "/christmas-events/roanoke-va": [
+    ["candy-cane-celebration-roanoke-va", "go to the {a}", "Candy Cane Celebration"],
+    ["roanoke-county-tree-lighting-va", "watch the {a}", "Roanoke County tree lighting"],
+    ["williamson-road-reels-a-muppets-christmas-roanoke-va", "catch {a}", "a Muppets Christmas movie night"],
+  ],
+  "/christmas-events/des-moines-ia": [
+    ["christkindlmarket-des-moines-ia", "share a mug of glühwein at the {a}", "Christkindlmarket"],
+    ["holiday-promenade-in-the-historic-east-village-des-moines-ia", "stroll the {a}", "Holiday Promenade in the East Village"],
+    ["dome-for-the-holidays-des-moines-ia", "warm up at {a}", "Dome for the Holidays"],
+    ["ballet-des-moines-the-nutcracker-ia", "dress up for {a}", "Ballet Des Moines’s Nutcracker"],
+  ],
+  "/christmas-events/birmingham-al": [
+    ["glow-wild-a-holiday-lantern-festival-for-everyone-birmingham-al", "walk {a}", "Glow Wild"],
+    ["red-mountain-theatre-holiday-spectacular-birmingham-al", "see {a}", "the Holiday Spectacular"],
+    ["holiday-family-films-at-the-alabama-theatre-birmingham-al", "catch {a}", "a holiday film at the Alabama Theatre"],
+    ["lights-of-noel-drive-thru-light-show-birmingham-al", "drive through the {a}", "Lights of Noel"],
+  ],
+  "/christmas-events/waukegan-il": [
+    ["cpkc-holiday-train-in-gurnee-il", "see the {a}", "CPKC Holiday Train"],
+    ["the-polar-express-holiday-movie-at-the-genesee-theatre-waukegan-il", "catch {a}", "The Polar Express at the Genesee Theatre"],
+    ["holiday-open-house-at-the-waukegan-history-museum-il", "visit the {a}", "Waukegan History Museum’s holiday open house"],
+  ],
+  "/christmas-events/south-bend-in": [
+    ["holiday-lights-on-the-diamond-south-bend-in", "walk {a}", "Holiday Lights on the Diamond"],
+    ["christmas-at-copshaholm-south-bend-in", "tour {a}", "Christmas at Copshaholm"],
+    ["miracle-on-34th-street-south-bend-in", "see {a}", "Miracle on 34th Street"],
+    ["ironworks-ice-rink-season-opening-mishawaka-in", "skate at the {a}", "Ironworks Ice Rink"],
+  ],
+  "/christmas-events/shreveport-la": [
+    ["christmas-in-roseland-at-the-american-rose-center-shreveport-la", "walk {a}", "Christmas in Roseland"],
+    ["world-ballet-company-the-nutcracker-at-the-strand-theatre-shreveport-la", "dress up for {a}", "The Nutcracker at the Strand"],
+    ["shreveport-christmas-festival-at-festival-plaza-la", "go to the {a}", "Christmas Festival at Festival Plaza"],
+  ],
+  "/christmas-events/little-rock-ar": [
+    ["glowild-little-rock-ar", "walk {a}", "GloWild"],
+    ["the-nutcracker-spectacular-little-rock-ar", "dress up for the {a}", "Nutcracker Spectacular"],
+    ["christmas-spectacular-light-show-at-rock-creek-little-rock-ar", "see the {a}", "Rock Creek light show"],
+  ],
+  "/christmas-events/cincinnati-oh": [
+    ["cincinnati-christkindlmarkt-oh", "share a mug of glühwein at the {a}", "Christkindlmarkt"],
+    ["pnc-festival-of-lights-cincinnati-oh", "walk the {a}", "PNC Festival of Lights"],
+    ["pyramid-hill-lights-hamilton-oh", "see {a}", "Pyramid Hill Lights"],
+    ["lebanon-horse-drawn-carriage-parade-and-christmas-festival-oh", "watch the {a}", "Lebanon carriage parade"],
+  ],
+  "/christmas-events/washington-dc": [
+    ["national-christmas-tree-and-america-celebrates-display-washington-dc", "stroll past the {a}", "National Christmas Tree"],
+    ["seasons-greenings-national-parks-and-historic-places-washington-dc", "see {a}", "Season’s Greenings at the Botanic Garden"],
+    ["the-nutcracker-washington-dc", "dress up for {a}", "The Nutcracker"],
+    ["holiday-boat-parade-and-party-washington-dc", "watch the {a}", "Holiday Boat Parade"],
+  ],
+  "/christmas-events/montgomery-al": [
+    ["governors-mansion-holiday-candlelight-tours-montgomery-al", "take the {a}", "Governor’s Mansion candlelight tour"],
+    ["a-christmas-carol-the-musical-montgomery-al", "see {a}", "A Christmas Carol: The Musical"],
+    ["christmas-lights-festival-montgomery-al", "walk the {a}", "Christmas Lights Festival"],
+    ["christmas-carriage-rides-prattville-al", "take one of the {a}", "carriage rides in Prattville"],
+  ],
+  "/christmas-events/hartford-ct": [
+    ["winterfest-hartford-ct", "skate in Bushnell Park at {a}", "Winterfest"],
+    ["a-christmas-carol-hartford-ct", "see {a}", "A Christmas Carol"],
+    ["winterfair-hartfords-holiday-market-ct", "browse {a}", "Winterfair"],
+    ["glow-gardens-hartford-ct", "walk {a}", "Glow Gardens"],
+  ],
+  "/christmas-events/athens-ga": [
+    ["winter-wonderlights-athens-ga", "walk {a}", "Winter WonderLights"],
+    ["athens-symphony-christmas-concerts-ga", "hear the {a}", "Athens Symphony Christmas concerts"],
+    ["downtown-parade-of-lights-athens-ga", "catch the {a}", "Downtown Parade of Lights"],
+  ],
+  "/christmas-events/allentown-pa": [
+    ["christkindlmarkt-bethlehem-pa", "share a mug of glühwein at {a}", "Christkindlmarkt Bethlehem"],
+    ["historic-bethlehem-live-advent-calendar-pa", "open the {a}", "Live Advent Calendar in Bethlehem"],
+    ["lights-in-the-parkway-allentown-pa", "drive {a}", "Lights in the Parkway"],
+    ["jim-thorpes-olde-time-christmas-pa", "spend a day at {a}", "Jim Thorpe’s Olde Time Christmas"],
+  ],
+  "/christmas-events/syracuse-ny": [
+    ["lights-on-the-lake-liverpool-ny", "drive {a}", "Lights on the Lake"],
+    ["festival-of-trees-and-light-syracuse-ny", "see the {a}", "Festival of Trees and Light"],
+    ["holiday-nights-syracuse-ny", "go to {a}", "Holiday Nights"],
+  ],
+  "/christmas-events/scottsdale-az": [
+    ["omni-lights-up-the-holidays-at-omni-scottsdale-resort-and-spa-at-montelucia-az", "see {a}", "the Omni Montelucia light-up"],
+    ["winter-at-the-waterfront-scottsdale-az", "stroll {a}", "Winter at the Waterfront"],
+    ["merry-merchantile-market-scottsdale-az", "browse the {a}", "Merry Merchantile Market"],
+    ["starlight-movie-night-elf-at-scottsdale-civic-center-az", "watch {a}", "Elf under the stars"],
+  ],
+  "/christmas-events/norfolk-va": [
+    ["skate-the-riverwalk-at-towne-point-park-norfolk-va", "{a}", "skate the Riverwalk"],
+    ["dominion-energy-garden-of-lights-norfolk-va", "drive the {a}", "Garden of Lights"],
+    ["winter-twilight-at-the-hermitage-museum-and-gardens-norfolk-va", "stroll {a}", "Winter Twilight at the Hermitage"],
+    ["holiday-yule-log-bonfire-and-holiday-marketplace-norfolk-va", "warm up at the {a}", "Yule Log bonfire"],
+  ],
+  "/christmas-events/mobile-al": [
+    ["christmas-nights-in-lights-mobile-al", "walk {a}", "Christmas Nights in Lights"],
+    ["mobile-ballet-presents-the-nutcracker-al", "dress up for {a}", "Mobile Ballet’s Nutcracker"],
+    ["swing-into-the-holidays-mobile-al", "dance at {a}", "Swing into the Holidays"],
+  ],
+  "/christmas-events/dubuque-ia": [
+    ["a-merry-millwork-market-dubuque-ia", "browse {a}", "A Merry Millwork Market"],
+    ["a-christmas-carol-dubuque-ia", "see {a}", "A Christmas Carol"],
+    ["the-nutcracker-symphony-of-lights-dubuque-ia", "see {a}", "The Nutcracker: Symphony of Lights"],
+    ["frost-holiday-cirque-extravaganza-dubuque-ia", "catch {a}", "FROST: Holiday Cirque Extravaganza"],
+  ],
+  "/christmas-events/charleston-sc": [
+    ["holiday-festival-of-lights-charleston-sc", "drive the {a}", "Holiday Festival of Lights"],
+    ["light-the-lake-at-colonial-lake-charleston-sc", "watch them {a}", "Light the Lake"],
+    ["charlestons-nutcracker-by-palmetto-city-ballet-at-the-sottile-theatre-sc", "dress up for {a}", "Charleston’s Nutcracker"],
+    ["aquarium-aglow-at-the-south-carolina-aquarium-charleston-sc", "see {a}", "Aquarium Aglow"],
+  ],
+  "/christmas-events/port-saint-lucie-fl": [
+    ["pslinlights-at-the-port-district-port-st-lucie-fl", "stroll {a}", "PSLinLights"],
+    ["garden-of-lights-at-heathcote-botanical-gardens-fort-pierce-fl", "walk the {a}", "Garden of Lights at Heathcote"],
+    ["st-lucie-county-christmas-boat-parade-fort-pierce-fl", "watch the {a}", "Christmas Boat Parade"],
+  ],
+  "/christmas-events/new-haven-ct": [
+    ["winterfair-new-havens-holiday-market-ct", "browse {a}", "Winterfair"],
+    ["mike-roses-one-man-a-christmas-carol-in-new-haven-ct", "see {a}", "Mike Rose’s one-man A Christmas Carol"],
+    ["the-hip-hop-nutcracker-new-haven-ct", "catch {a}", "The Hip Hop Nutcracker"],
+    ["strolling-connecticut-yuletide-carolers-new-haven-ct", "listen to the {a}", "strolling Yuletide carolers"],
+  ],
+  "/christmas-events/waco-tx": [
+    ["christmas-at-the-silos-waco-tx", "shop {a}", "Christmas at the Silos"],
+    ["waco-wonderland-tx", "go to {a}", "Waco Wonderland"],
+    ["wild-lights-waco-tx", "walk {a}", "Wild Lights"],
+    ["a-christmas-carol-the-musical-waco-tx", "see {a}", "A Christmas Carol: The Musical"],
+  ],
+  "/christmas-events/port-orange-fl": [
+    ["magic-of-lights-daytona-daytona-beach-fl", "drive {a}", "Magic of Lights Daytona"],
+    ["ormond-ballet-under-the-mistletoe-ormond-beach-fl", "see {a}", "Ormond Ballet’s Under the Mistletoe"],
+    ["a-nashville-family-holiday-show-ormond-beach-fl", "catch {a}", "A Nashville Family Holiday Show"],
+  ],
+  "/christmas-events/madison-wi": [
+    ["holiday-express-model-train-and-flower-show-at-olbrich-botanical-madison-wi", "see the {a}", "Holiday Express at Olbrich"],
+    ["madison-ballets-the-nutcracker-at-overture-hall-wi", "dress up for {a}", "Madison Ballet’s Nutcracker"],
+    ["cave-of-lights-at-cave-of-the-mounds-blue-mounds-wi", "explore the {a}", "Cave of Lights"],
+    ["zoo-lights-madison-wi", "walk {a}", "Zoo Lights"],
+  ],
+  "/christmas-events/lincoln-ne": [
+    ["holiday-carols-concert-at-the-state-capitol-lincoln-ne", "hear {a}", "the carols concert at the State Capitol"],
+    ["nebraska-christmas-lights-show-lincoln-ne", "see the {a}", "Nebraska Christmas Lights Show"],
+    ["the-swingles-together-for-the-holidays-lincoln-ne", "catch {a}", "The Swingles"],
+    ["the-nutcracker-lincoln-midwest-ballet-company-ne", "dress up for {a}", "The Nutcracker"],
+  ],
+  "/christmas-events/eugene-or": [
+    ["saturday-markets-holiday-market-eugene-or", "browse the {a}", "Holiday Market"],
+    ["candlelight-tours-at-shelton-mcmurphey-johnson-house-eugene-or", "take {a}", "a candlelight tour"],
+    ["eugene-ballet-the-nutcracker-or", "dress up for {a}", "Eugene Ballet’s Nutcracker"],
+    ["choose-and-cut-christmas-trees-at-northern-lights-christmas-pleasant-hill-or", "{a}", "cut your own tree"],
+  ],
+  "/christmas-events/buffalo-ny": [
+    ["poinsettias-after-dark-buffalo-ny", "walk {a}", "Poinsettias After Dark"],
+    ["holiday-pops-buffalo-ny", "hear the {a}", "Holiday Pops"],
+    ["the-nutcracker-with-neglia-ballet-buffalo-ny", "dress up for {a}", "Neglia Ballet’s Nutcracker"],
+    ["jingle-falls-usa-niagara-falls-ny", "visit {a}", "Jingle Falls USA"],
+  ],
+  "/christmas-events/brooklyn-ny": [
+    ["lightscape-at-brooklyn-botanic-garden-ny", "walk {a}", "Lightscape"],
+    ["dyker-heights-christmas-lights-tour-brooklyn-ny", "tour the {a}", "Dyker Heights lights"],
+    ["the-brooklyn-nutcracker-ny", "see {a}", "The Brooklyn Nutcracker"],
+    ["dumbo-holiday-tree-lighting-brooklyn-ny", "catch the {a}", "Dumbo tree lighting"],
+  ],
+  "/christmas-events/tallahassee-fl": [
+    ["holiday-light-display-at-dorothy-b-oven-park-tallahassee-fl", "stroll the {a}", "lights at Dorothy B. Oven Park"],
+    ["christmas-cruise-at-wakulla-springs-fl", "take a {a}", "Christmas cruise at Wakulla Springs"],
+    ["camellia-christmas-at-maclay-gardens-tallahassee-fl", "see {a}", "Camellia Christmas at Maclay Gardens"],
+    ["holiday-stroll-at-cascades-park-tallahassee-fl", "join the {a}", "holiday stroll at Cascades Park"],
+  ],
+  "/christmas-events/santa-rosa-ca": [
+    ["historic-railroad-square-horse-and-carriage-rides-santa-rosa-ca", "take a {a}", "carriage ride in Railroad Square"],
+    ["northern-lights-winter-lights-art-walk-at-luther-burbank-center-santa-rosa-ca", "walk the {a}", "Northern Lights art walk"],
+    ["merry-healdsburg-tree-lighting-celebration-ca", "catch the {a}", "Healdsburg tree lighting"],
+    ["home-for-the-holidays-santa-rosa-symphony-ca", "hear {a}", "the Santa Rosa Symphony"],
+  ],
+  "/christmas-events/saint-paul-mn": [
+    ["european-christmas-market-saint-paul-mn", "browse the {a}", "European Christmas Market"],
+    ["holidays-on-the-hill-at-the-james-j-hill-house-saint-paul-mn", "tour {a}", "the James J. Hill House"],
+    ["glow-holiday-festival-saint-paul-mn", "walk the {a}", "GLOW Holiday Festival"],
+    ["holiday-flower-show-at-como-park-zoo-and-conservatory-saint-paul-mn", "warm up at the {a}", "Holiday Flower Show at Como"],
+  ],
+  "/christmas-events/naperville-il": [
+    ["naper-lights-naperville-il", "walk {a}", "Naper Lights"],
+    ["illumination-tree-lights-lisle-il", "walk {a}", "Illumination"],
+    ["naperville-trolley-holiday-lights-tour-il", "take the {a}", "trolley lights tour"],
+    ["marvelous-christmas-sundays-at-christmas-at-cantigny-wheaton-il", "spend a Sunday at {a}", "Christmas at Cantigny"],
+  ],
+  "/christmas-events/worcester-ma": [
+    ["night-lights-fantastical-forest-boylston-ma", "walk {a}", "Night Lights"],
+    ["a-christmas-carol-worcester-ma", "see {a}", "A Christmas Carol"],
+    ["worcester-wonderland-festival-ma", "go to the {a}", "Worcester Wonderland Festival"],
+  ],
+  "/christmas-events/topeka-ks": [
+    ["winter-wonderland-a-celebration-of-lights-benefitting-tarc-topeka-ks", "drive {a}", "Winter Wonderland"],
+    ["zoo-lights-joy-to-the-world-topeka-ks", "walk {a}", "Zoo Lights"],
+    ["ballet-midwest-presents-the-nutcracker-topeka-ks", "dress up for {a}", "Ballet Midwest’s Nutcracker"],
+    ["lawrence-old-fashioned-christmas-parade-ks", "watch the {a}", "Lawrence Old Fashioned Christmas Parade"],
+  ],
+  "/christmas-events/fort-wayne-in": [
+    ["1-night-light-display-at-the-botanical-conservatory-fort-wayne-in", "see the {a}", "$1 night light display at the Conservatory"],
+    ["a-christmas-carol-a-fort-wayne-tradition-in", "see {a}", "A Christmas Carol"],
+    ["holiday-promenade-at-the-pitch-fort-wayne-in", "stroll the {a}", "Holiday Promenade at the Pitch"],
+    ["fort-wayne-ballet-the-nutcracker-in", "dress up for {a}", "Fort Wayne Ballet’s Nutcracker"],
+  ],
+  "/christmas-events/evansville-in": [
+    ["ritzys-fantasy-of-lights-evansville-in", "drive {a}", "Ritzy’s Fantasy of Lights"],
+    ["christmas-in-new-harmony-in", "spend a day at {a}", "Christmas in New Harmony"],
+    ["peppermint-pops-evansville-in", "hear {a}", "Peppermint Pops"],
+    ["ballet-indiana-presents-the-nutcracker-evansville-in", "dress up for {a}", "Ballet Indiana’s Nutcracker"],
+  ],
+  "/christmas-events/eau-claire-wi": [
+    ["christmas-village-in-irvine-park-chippewa-falls-wi", "walk the {a}", "Christmas Village in Irvine Park"],
+    ["schoolhouse-christmas-trolley-express-eau-claire-wi", "ride the {a}", "Christmas Trolley Express"],
+    ["cook-rutledge-mansion-christmas-open-house-chippewa-falls-wi", "tour the {a}", "Cook-Rutledge Mansion at Christmas"],
+  ],
+  "/christmas-events/albany-ny": [
+    ["empire-state-plaza-ice-rink-albany-ny", "skate at the {a}", "Empire State Plaza ice rink"],
+    ["new-york-state-tree-lighting-and-fireworks-festival-albany-ny", "watch the {a}", "State Tree Lighting and fireworks"],
+    ["70th-annual-holiday-greens-show-albany-ny", "browse the {a}", "Holiday Greens Show"],
+  ],
+  "/christmas-events/west-chester-pa": [
+    ["christmas-tree-train-at-west-chester-railroad-pa", "ride the {a}", "Christmas Tree Train"],
+    ["irving-berlins-white-christmas-west-chester-pa", "see {a}", "Irving Berlin’s White Christmas"],
+    ["caroling-in-downtown-west-chester-pa", "stroll the {a}", "caroling downtown"],
+  ],
+  "/christmas-events/vancouver-wa": [
+    ["christmas-ships-parade-vancouver-wa", "watch the {a}", "Christmas Ships Parade"],
+    ["holiday-pops-vancouver-wa", "hear {a}", "Holiday Pops"],
+    ["the-polar-express-at-kiggins-theatre-vancouver-wa", "catch {a}", "The Polar Express at the Kiggins Theatre"],
+  ],
+  "/christmas-events/spokane-wa": [
+    ["wheatland-bank-horse-and-carriage-rides-spokane-wa", "take one of the {a}", "horse and carriage rides"],
+    ["kendall-yards-night-market-winter-festival-spokane-wa", "browse the {a}", "Kendall Yards winter night market"],
+    ["christmas-tree-elegance-spokane-wa", "see {a}", "Christmas Tree Elegance"],
+    ["elf-in-concert-spokane-wa", "catch {a}", "Elf in Concert"],
+  ],
+  "/christmas-events/columbia-sc": [
+    ["wild-lights-columbia-sc", "walk {a}", "Wild Lights"],
+    ["fireflies-holiday-lights-columbia-sc", "see the {a}", "Fireflies Holiday Lights"],
+    ["west-columbia-holiday-parade-of-lights-and-parade-day-sc", "watch the {a}", "Parade of Lights"],
+  ],
+  "/christmas-events/bowling-green-ky": [
+    ["soky-ice-rink-bowling-green-ky", "skate at the {a}", "SoKY Ice Rink"],
+    ["merry-and-bright-shopping-night-with-water-wheel-lighting-bowling-green-ky", "stroll the {a}", "Merry and Bright shopping night"],
+    ["trees-of-christmas-bowling-green-ky", "see {a}", "Trees of Christmas"],
+  ],
+  "/christmas-events/sioux-falls-sd": [
+    ["winter-wonderland-at-the-falls-sioux-falls-sd", "walk {a}", "Winter Wonderland at the Falls"],
+    ["a-holiday-evening-at-the-pettigrew-home-and-museum-sioux-falls-sd", "spend {a}", "a holiday evening at the Pettigrew Home"],
+    ["downtown-christmas-market-sioux-falls-sd", "browse the {a}", "Downtown Christmas Market"],
+    ["elf-the-musical-sioux-falls-sd", "see {a}", "Elf: The Musical"],
+  ],
+  "/christmas-events/salem-or": [
+    ["deepwood-holiday-open-house-salem-or", "tour the {a}", "Deepwood holiday open house"],
+    ["holidays-in-hudson-hall-salem-or", "go to {a}", "Holidays in Hudson Hall"],
+    ["star-trees-family-concert-salem-or", "hear the {a}", "Star Trees concert"],
+  ],
+  "/christmas-events/port-arthur-tx": [
+    ["christmas-strolls-at-shangri-la-gardens-orange-tx", "take one of the {a}", "Christmas strolls at Shangri La Gardens"],
+    ["mcfaddin-ward-house-holiday-open-house-weekend-beaumont-tx", "tour the {a}", "McFaddin-Ward House at Christmas"],
+    ["the-nutcracker-by-beaumont-civic-ballet-tx", "dress up for {a}", "Beaumont Civic Ballet’s Nutcracker"],
+  ],
+  "/christmas-events/longmont-co": [
+    ["scrooge-at-jesters-dinner-theatre-in-longmont-co", "have dinner and see {a}", "Scrooge at Jesters"],
+    ["holiday-tours-at-historic-hoverhome-in-longmont-co", "take one of the {a}", "holiday tours of the Hoverhome"],
+    ["the-nutcracker-with-the-longmont-symphony-and-boulder-ballet-co", "dress up for {a}", "The Nutcracker with the Longmont Symphony"],
+    ["longmont-lights-holiday-parade-co", "watch the {a}", "Longmont Lights parade"],
+  ],
+  "/christmas-events/leavenworth-wa": [
+    ["village-of-lights-christmastown-leavenworth-wa", "stroll the {a}", "Village of Lights"],
+    ["vince-guaraldis-a-charlie-brown-christmas-jose-gonzales-trio-leavenworth-wa", "hear {a}", "A Charlie Brown Christmas live"],
+    ["magical-strings-celtic-yuletide-leavenworth-wa", "catch {a}", "Magical Strings’ Celtic Yuletide"],
+    ["live-holiday-music-at-the-gazebo-and-strolling-carolers-leavenworth-wa", "listen to {a}", "the carolers at the gazebo"],
+  ],
+  "/christmas-events/lakeland-fl": [
+    ["snowfall-and-sparkle-at-lakeside-village-lakeland-fl", "stroll {a}", "Snowfall and Sparkle"],
+    ["lakeland-symphony-orchestra-christmas-carols-at-florida-southern-college-fl", "hear {a}", "Christmas carols with the Lakeland Symphony"],
+    ["first-friday-holiday-spectacular-at-munn-park-lakeland-fl", "go to the {a}", "First Friday Holiday Spectacular"],
+  ],
+  "/christmas-events/kissimmee-fl": [
+    ["christmas-at-gaylord-palms-kissimmee-fl", "spend an evening at {a}", "Christmas at Gaylord Palms"],
+    ["festival-of-lights-and-snow-at-kissimmee-lakefront-park-fl", "stroll the {a}", "Festival of Lights and Snow"],
+    ["pomp-snow-and-cirqueumstance-kissimmee-fl", "see {a}", "POMP, SNOW & CIRQUEumstance"],
+  ],
+  "/christmas-events/chandler-az": [
+    ["40th-anniversary-of-the-nutcracker-chandler-az", "dress up for {a}", "the 40th-anniversary Nutcracker"],
+    ["tumbleweed-tree-lighting-ceremony-and-parade-of-lights-chandler-az", "watch the {a}", "Tumbleweed tree lighting and Parade of Lights"],
+    ["spirit-of-christmas-presented-by-christian-dance-company-chandler-az", "see {a}", "Spirit of Christmas"],
+  ],
+  "/christmas-events/champaign-il": [
+    ["holiday-glow-at-allerton-park-monticello-il", "walk {a}", "Holiday GLOW at Allerton Park"],
+    ["night-lights-at-lake-of-the-woods-mahomet-il", "drive {a}", "Night Lights at Lake of the Woods"],
+    ["riggs-christmas-market-urbana-il", "browse the {a}", "Riggs Christmas Market"],
+    ["cu-ballets-the-nutcracker-champaign-il", "dress up for {a}", "CU Ballet’s Nutcracker"],
+  ],
+  "/christmas-events/cary-nc": [
+    ["nc-chinese-lantern-festival-cary-nc", "walk the {a}", "NC Chinese Lantern Festival"],
+    ["skate-the-square-at-fenton-cary-nc", "{a}", "Skate the Square at Fenton"],
+    ["tea-with-santa-at-the-umstead-hotel-and-spa-cary-nc", "book {a}", "holiday tea at The Umstead"],
+    ["holiday-movies-at-the-cary-theater-nc", "catch {a}", "a holiday movie at The Cary Theater"],
+  ],
+  "/christmas-events/anchorage-ak": [
+    ["the-north-pole-express-christmas-lights-tour-anchorage-ak", "take the {a}", "North Pole Express lights tour"],
+    ["zoo-lights-anchorage-ak", "walk {a}", "Zoo Lights"],
+    ["the-nutcracker-anchorage-ak", "dress up for {a}", "The Nutcracker"],
+    ["the-ugly-sweater-holiday-show-anchorage-ak", "catch {a}", "The Ugly Sweater Holiday Show"],
+  ],
+  "/christmas-events/rock-hill-sc": [
+    ["christmasville-horse-and-carriage-rides-rock-hill-sc", "take one of the {a}", "ChristmasVille carriage rides"],
+    ["christmas-candlelight-tours-at-historic-brattonsville-mcconnells-sc", "take {a}", "a candlelight tour at Historic Brattonsville"],
+    ["christmasville-rock-hill-sc", "spend an evening at {a}", "ChristmasVille"],
+  ],
+  "/christmas-events/modesto-ca": [
+    ["central-west-ballet-the-nutcracker-modesto-ca", "dress up for {a}", "Central West Ballet’s Nutcracker"],
+    ["celebration-of-lights-holiday-parade-modesto-ca", "watch the {a}", "Celebration of Lights parade"],
+    ["strut-performing-arts-presents-the-twelve-gifts-of-christmas-modesto-ca", "see {a}", "The Twelve Gifts of Christmas"],
+  ],
+  "/christmas-events/mcallen-tx": [
+    ["south-pole-illuminated-festival-mcallen-tx", "walk the {a}", "South Pole Illuminated Festival"],
+    ["imas-guild-christmas-tree-forest-mcallen-tx", "see the {a}", "Christmas Tree Forest"],
+    ["a-celtic-christmas-by-a-taste-of-ireland-mcallen-tx", "catch {a}", "A Celtic Christmas"],
+    ["the-nutcracker-by-rio-grande-valley-ballet-mcallen-tx", "dress up for {a}", "The Nutcracker"],
+  ],
+  "/christmas-events/kankakee-il": [
+    ["bradley-lighted-christmas-parade-stars-stripes-and-christmas-lights-il", "watch {a}", "Bradley’s lighted parade"],
+    ["lion-wreathing-and-city-of-kankakee-tree-lighting-il", "see the {a}", "Lion Wreathing and tree lighting"],
+    ["dance-in-the-light-christmas-show-the-season-the-reason-kankakee-il", "see {a}", "the Dance in the Light Christmas Show"],
+  ],
+  "/christmas-events/jonesboro-ar": [
+    ["christmas-at-the-park-jonesboro-ar", "drive {a}", "Christmas at the Park"],
+    ["scrooge-the-musical-jonesboro-ar", "see {a}", "Scrooge the Musical"],
+    ["judd-hill-farmers-market-christmas-market-jonesboro-ar", "browse the {a}", "Judd Hill Christmas Market"],
+    ["downtown-joyfest-jonesboro-ar", "go to {a}", "Downtown JoyFest"],
+  ],
+  "/christmas-events/high-point-nc": [
+    ["winter-glow-at-the-point-at-truist-point-stadium-high-point-nc", "walk {a}", "Winter Glow at Truist Point"],
+    ["high-point-university-community-christmas-drive-nc", "drive through the {a}", "High Point University Christmas lights"],
+    ["a-christmas-carol-the-musical-at-high-point-theatre-nc", "see {a}", "A Christmas Carol: The Musical"],
+  ],
+  "/christmas-events/harrisburg-pa": [
+    ["hersheypark-christmas-candylane-pa", "spend an evening at {a}", "Christmas Candylane"],
+    ["christmas-at-fort-hunter-mansion-harrisburg-pa", "tour {a}", "Fort Hunter Mansion at Christmas"],
+    ["the-christmas-tree-showcase-at-hershey-gardens-pa", "see the {a}", "Christmas Tree Showcase"],
+    ["george-balanchines-the-nutcracker-central-pennsylvania-youth-harrisburg-pa", "dress up for {a}", "Balanchine’s Nutcracker"],
+  ],
+  "/christmas-events/fort-lauderdale-fl": [
+    ["winterfest-boat-parade-viewing-area-fort-lauderdale-fl", "watch the {a}", "Winterfest Boat Parade"],
+    ["hoffmans-chocolates-winter-wonderland-at-flamingo-gardens-davie-fl", "walk {a}", "Hoffman’s Winter Wonderland"],
+    ["holiday-magic-whimsical-wonderland-at-bonnet-house-fort-lauderdale-fl", "see {a}", "Holiday Magic at Bonnet House"],
+    ["christmas-on-las-olas-fort-lauderdale-fl", "stroll {a}", "Christmas on Las Olas"],
+  ],
+  "/christmas-events/wilmington-de": [
+    ["yuletide-at-winterthur-de", "tour {a}", "Yuletide at Winterthur"],
+    ["noel-at-nemours-wilmington-de", "see {a}", "Noël at Nemours"],
+    ["holiday-lights-express-wilmington-de", "ride the {a}", "Holiday Lights Express"],
+    ["the-nutcracker-wilmington-de", "dress up for {a}", "The Nutcracker"],
+  ],
+  "/christmas-events/pensacola-fl": [
+    ["ballet-pensacolas-the-nutcracker-fl", "dress up for {a}", "Ballet Pensacola’s Nutcracker"],
+    ["navarre-christmas-in-the-park-and-merry-market-fl", "browse the {a}", "Navarre Christmas in the Park and Merry Market"],
+    ["surfin-santa-beach-parade-pensacola-beach-fl", "catch the {a}", "Surfin’ Santa Beach Parade"],
+  ],
+  "/christmas-events/palm-beach-fl": [
+    ["holiday-evening-tours-at-whitehall-palm-beach-fl", "take {a}", "a holiday evening tour at Whitehall"],
+    ["sandis-nightly-music-and-light-shows-and-ferris-wheel-west-palm-beach-fl", "ride the Ferris wheel at {a}", "Sandi’s nightly light shows"],
+    ["carols-on-the-lawn-with-the-palm-beach-atlantic-university-concert-choir-fl", "hear {a}", "carols on the lawn"],
+    ["dr-seuss-how-the-grinch-stole-christmas-the-musical-west-palm-beach-fl", "see {a}", "the Grinch musical"],
+  ],
+  "/christmas-events/olympia-wa": [
+    ["oly-on-ice-olympia-wa", "skate at {a}", "Oly on Ice"],
+    ["the-nutcracker-by-ballet-northwest-olympia-wa", "dress up for {a}", "Ballet Northwest’s Nutcracker"],
+    ["olympia-symphony-presents-the-snowman-wa", "see {a}", "The Snowman with the Olympia Symphony"],
+  ],
+  "/christmas-events/niles-il": [
+    ["lightscape-at-chicago-botanic-garden-glencoe-il", "walk {a}", "Lightscape"],
+    ["iceland-santas-hollyday-follies-ice-show-niles-il", "see {a}", "Santa’s Hollyday Follies ice show"],
+    ["des-plaines-holiday-tree-lighting-il", "catch the {a}", "Des Plaines tree lighting"],
+  ],
+  "/christmas-events/littleton-co": [
+    ["trail-of-lights-littleton-co", "walk the {a}", "Trail of Lights"],
+    ["hudson-holidays-littleton-co", "see {a}", "Hudson Holidays"],
+    ["original-dickens-carolers-and-santa-on-main-street-littleton-co", "stroll past the {a}", "Dickens carolers on Main Street"],
+    ["littleton-symphony-orchestra-holiday-concert-co", "hear the {a}", "Littleton Symphony holiday concert"],
+  ],
+  "/christmas-events/huntsville-al": [
+    ["galaxy-of-lights-huntsville-al", "walk the {a}", "Galaxy of Lights"],
+    ["tinsel-trail-huntsville-al", "stroll the {a}", "Tinsel Trail"],
+    ["the-nutcracker-huntsville-ballet-al", "dress up for {a}", "Huntsville Ballet’s Nutcracker"],
+  ],
+  "/christmas-events/green-bay-wi": [
+    ["garden-of-lights-green-bay-wi", "walk the {a}", "Garden of Lights"],
+    ["merry-and-bright-canopy-lights-suamico-wi", "stroll under the {a}", "Merry & Bright canopy lights"],
+    ["holidays-on-the-rails-at-the-national-railroad-museum-green-bay-wi", "see {a}", "Holidays on the Rails"],
+  ],
+  "/christmas-events/davenport-ia": [
+    ["fejervary-holiday-lights-davenport-ia", "walk the {a}", "Fejervary holiday lights"],
+    ["new-years-eve-eve-davenport-ia", "celebrate {a}", "New Year’s Eve Eve"],
+    ["skate-with-santa-davenport-ia", "{a}", "skate with Santa"],
+  ],
+  "/christmas-events/columbus-ga": [
+    ["gingerbread-village-columbus-ga", "see the {a}", "Gingerbread Village"],
+    ["holidays-with-the-wave-columbus-ga", "go to {a}", "Holidays with The WAVE"],
+    ["a-cozy-holiday-mystery-columbus-ga", "solve {a}", "A Cozy Holiday Mystery"],
+  ],
+  "/christmas-events/bossier-city-la": [
+    ["reindeer-trails-christmas-light-park-in-greenwood-la", "walk the {a}", "Reindeer Trails light park"],
+    ["big-at-the-boardwalk-christmas-weekends-bossier-city-la", "spend an evening at {a}", "Christmas weekends at The Boardwalk"],
+    ["christmas-on-caddo-fireworks-festival-in-oil-city-la", "watch the fireworks at {a}", "Christmas on Caddo"],
+  ],
+  "/christmas-events/augusta-ga": [
+    ["holiday-market-at-the-marina-augusta-ga", "browse the {a}", "Holiday Market at the Marina"],
+    ["home-alone-live-in-concert-augusta-ga", "see {a}", "Home Alone in concert"],
+    ["cirque-musica-holiday-wonderland-augusta-ga", "catch {a}", "Cirque Musica Holiday Wonderland"],
+  ],
+  "/christmas-events/annapolis-md": [
+    ["eastport-yacht-club-lights-parade-annapolis-md", "watch the {a}", "Eastport Yacht Club Lights Parade"],
+    ["lights-on-the-bay-at-sandy-point-state-park-annapolis-md", "drive {a}", "Lights on the Bay"],
+    ["1776-yuletide-in-revolutionary-annapolis-md", "step into {a}", "Yuletide in Revolutionary Annapolis"],
+    ["north-pole-lights-walk-at-willow-oak-flower-and-herb-farm-severn-md", "stroll the {a}", "North Pole Lights Walk"],
+  ],
 };
 var MD_KIDDY = /\b(?:kids?|children'?s?|family|families|young people|toddlers?|baby|story ?time|santa|cuentos|american girl|my first)\b/i;
 function mdCardList(html) {
@@ -3489,11 +4342,11 @@ function mdCouplesFaq(html, path, today) {
   const fp = [...freeRun.filter(uniq).slice(0, 2), ...freeDay.filter(uniq).slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
   const C = mdText(city), qa = [];
   const list = (xs, k) => mdAnd(xs.map((x) => x[k]));
-  if (picks.length) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
+  if (picks.length >= 2) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
     `For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. Every date is checked on the organizer’s website, and each name links to the details.`,
     `For a Christmas date in ${C}, ${list(picks, 1)}. Every date is checked on the organizer's website.`]);
   if (fp.length >= 2) qa.push([`What are some free Christmas date ideas in ${C}?`,
-    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark. <a href="#free-events">See every free event</a>.`,
+    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.${html.includes('id="free-events"') ? ' <a href="#free-events">See every free event</a>.' : ""}`,
     `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
   return qa.length ? qa : null;
 }
@@ -4038,8 +4891,35 @@ function mdFreshDates(html, day, stamp) {
   else out = out.replace(/(<meta property="article:modified_time" content=")[^"]*(")/, (m, a, b) => a + stamp + b);
   return out;
 }
+/* wave 3 (Nov 30 2026): two cleanups some older city pages need before the New York format goes on.
+   1. A leftover "Already confirmed in <city>" box from the page's coming-soon days repeats one event (with the
+      card's own id) under the full list; once the page has cards it goes.
+   2. Two cards can share an id when the same event was added twice from different sources; the second one gets
+      "-2" so every id on the page is unique and links land on the right card. */
+function mdTidyCards(html) {
+  let out = html;
+  if (/<section class="rtt-pe-ride\b/.test(out)) out = out.replace(/<div class="rtt-soon">(?:\s*<style>[^<]*<\/style>)?\s*<section class="h"><h2>Already confirmed in [\s\S]*?<\/section>\s*<\/div>/g, "");
+  const seen = new Set();
+  out = out.replace(/<section class="rtt-pe-ride\b[^"]*" id="(ev-[a-z0-9-]+)"/g, (m, id) => {
+    if (!seen.has(id)) { seen.add(id); return m; }
+    let k = 2; while (seen.has(`${id}-${k}`)) k++;
+    const nid = `${id}-${k}`; seen.add(nid);
+    return m.replace(`id="${id}"`, `id="${nid}" data-rtt-id2="${id}"`);
+  });
+  // the renamed card's heading id and aria-labelledby follow it
+  out = out.replace(/(<section class="rtt-pe-ride\b[^"]*" id="(ev-[a-z0-9-]+)" data-rtt-id2="(ev-[a-z0-9-]+)"[^>]*>)([\s\S]*?<\/h3>)/g, (m, open, nid, old, rest) =>
+    open.replace(`aria-labelledby="${old}-h"`, `aria-labelledby="${nid}-h"`).replace(` data-rtt-id2="${old}"`, "") + rest.replace(`id="${old}-h"`, `id="${nid}-h"`));
+  // 3. "Jump to the free events" needs a target: when the page has no free-events heading, it lands on the first
+  //    free card
+  if (out.includes('href="#free-events"') && !out.includes('id="free-events"')) {
+    const m = /<section class="rtt-pe-ride\b[^>]*data-xf-fl="[^"]*\bfree\b/.exec(out);
+    if (m) out = out.slice(0, m.index) + '<span id="free-events"></span>' + out.slice(m.index);
+  }
+  return out;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
+  html = mdTidyCards(html);
   let out = "", last = 0, n = 0;
   for (const m of html.matchAll(CARD_RE)) {
     if (m.index < last) continue;
@@ -4632,4 +5512,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
