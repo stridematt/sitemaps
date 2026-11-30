@@ -190,3 +190,6 @@ needs fixing in Squarespace.
 - Ad text at 8px ("Free shipping" in the Black Friday ad), and the footer "Cookie preferences" button is 18px tall
   (24px is the minimum tap target).
 - `rtt-plan-core-1i.js`: hide the planner overlay from screen readers while it is closed.
+
+## Share buttons (Nov 30 2026)
+Each city page's share script keeps its events in `D.ev`. On 360 of the 662 new city pages that list was damaged on the Squarespace side: an extra `}` ended it early on 129 pages (a syntax error, so no share button on the page opened, on phones or computers), an entry sat inside the one before it, or cards had no entry. `mdShareData` (city healer, every city page) rebuilds `D.ev` from its entries, adds missing cards from the card's first date, town and free flag, and leaves the page alone if the result would not parse.
