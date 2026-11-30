@@ -294,7 +294,7 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   const saved = readFileSync(DYN + 'christmas-events_denver-co.html', 'utf8');
   const want = runHealer('city', saved, JSON.parse(liveText), '/christmas-events/denver-co', refToday());
   // then the address-tap layer (goLayer) runs on every Christmas events page as it goes out
-  const gl = (x) => goLayer(x, (h.match(/id="rtt-go-js" data-cfasync="false" data-l="([^"]*)"/) || [])[1] || '') || x;
+  const gl = (x) => mdRobots(goLayer(x, (h.match(/id="rtt-go-js" data-cfasync="false" data-l="([^"]*)"/) || [])[1] || '') || x);
   assert.equal(r.headers.get('x-rtt-go'), 'on');
   if (want === null) assert.equal(h, gl(saved));
   else { assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(h, gl(want)); }
