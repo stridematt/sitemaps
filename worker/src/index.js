@@ -1719,6 +1719,14 @@ function mdSection(cal) {
   return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>See all ${days.length} dates and times</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
 }
 var MD_CSS = `<style id="rtt-md-css">
+.rtt-post.rtt-post section.rtt-how{margin:4px 0 26px;padding:0}
+.rtt-post.rtt-post ul.rtt-how__who{list-style:none!important;margin:0 0 22px!important;padding:0!important;display:grid;gap:8px}
+.rtt-post.rtt-post ul.rtt-how__who li{margin:0!important;padding:10px 14px!important;border-radius:12px;background:#fbf5ea;font-size:16.5px!important;line-height:1.55!important}
+.rtt-post.rtt-post ul.rtt-how__who li::before{content:none!important}
+.rtt-post.rtt-post h2.rtt-how__h{margin:0 0 10px!important;font-size:22px!important}
+.rtt-post.rtt-post ol.rtt-how__steps{margin:0 0 14px!important;padding-left:22px!important}
+.rtt-post.rtt-post ol.rtt-how__steps li{margin:0 0 6px!important;font-size:16.5px!important;line-height:1.55!important}
+.rtt-post.rtt-post p.rtt-how__more{margin:0!important;font-size:15px!important;line-height:1.55!important;color:#5f5650!important}
 .rtt-post.rtt-post a.rtt-alc-go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:10px 0 0;padding:10px 16px;border:1.5px dashed #e3c9a0;border-radius:14px;background:#fffaf0;font:800 14.5px/1.3 "Nunito",sans-serif;color:#7d5f10!important;text-decoration:none!important;text-align:center}
 .rtt-post.rtt-post a.rtt-alc-go:hover{border-style:solid;border-color:#b8443a;color:#b8443a!important}
 .rtt-post.rtt-post a.rtt-alc-go svg{flex:none}
@@ -2756,6 +2764,49 @@ function mdDropElement(html, openRe, tag) {
   while ((t = re.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return html.slice(0, m.index) + html.slice(t.index + t[0].length); }
   return html;
 }
+/* owner request (Nov 30 2026): the opening of the city page is written for kids, families and couples, says what the
+   guide is and how to use it, and links to the parts of the site that help. Counts come from the cards on the page.
+   MD_INTRO holds the hand-written opening line for each city; cities without one get the plain version. */
+var MD_INTRO = {
+  "/christmas-events/new-york-ny": {
+    hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block.',
+  },
+};
+function mdIntro(html, path) {
+  const city = mdCity(html); if (city === "this city") return null;
+  const [n, f] = pageCountsOf(html); if (!n) return null;
+  const yr = (html.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || "";
+  const tys = [...html.matchAll(CARD_RE)].map((m) => (/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "");
+  const chip = (t) => tys.filter((x) => x.split(" ").includes(t)).length;
+  const has = (slug) => html.includes(`href="/christmas-events/${slug}"`);
+  const link = (slug, t) => (has(slug) ? `<a href="/christmas-events/${slug}">${t}</a>` : t);
+  const cfg = MD_INTRO[path] || {}, C = mdEsc(city);
+  const hook = cfg.hook ? cfg.hook.replace(/\{a:([a-z0-9-]+)\|([^}]+)\}/g, (m, slug, t) => link(slug, t)) : `Christmas in ${C} comes with more to do than one December can hold.`;
+  const nE = n === 1 ? "1 Christmas event" : `${n} Christmas events`;
+  const free = f === n ? (n === 1 ? "and it’s free" : "and every one is free") : f ? `${f} of them free` : "";
+  const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${nE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. We check every date on the organizer’s own website, and every listing links straight there.</p>`;
+  const santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), trains = chip("trains"), market = chip("market") + chip("food");
+  const who = [
+    santa || trains ? `<li><strong>With kids:</strong> ${santa ? `${santa === 1 ? "1 chance" : santa + " chances"} to meet Santa` : ""}${santa && trains ? ", plus holiday train shows, story times and crafts" : trains ? "Holiday train shows, story times and crafts" : ", plus story times and crafts"}.</li>` : "",
+    lights || show ? `<li><strong>With the whole family:</strong> ${lights ? `${lights} tree lightings, parades and light displays` : ""}${lights && show ? ", plus " : ""}${show ? `${show} holiday ${show === 1 ? "show" : "shows"}` : ""}.${f ? f === n ? " Every one is free." : " Plenty of them are free." : ""}</li>` : "",
+    lights || show || market ? `<li><strong>As a couple:</strong> ${mdAnd([market ? "the holiday markets" : "", lights ? "the light displays" : "", show ? "the evening shows" : ""].filter(Boolean))} make a lovely date night.</li>` : "",
+  ].filter(Boolean).join("");
+  const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
+  const steps = [
+    `<li><strong><a href="${wk}">See what’s on today and this weekend</a></strong>, with times, the weather and what to wear.</li>`,
+    hasFind ? `<li><strong><a href="#find">Find Christmas events near you</a></strong>: tap Santa, Free or This weekend, or pick a town to see what’s close.</li>` : "",
+    `<li><strong>Open any event</strong> for photos, prices, hours and directions, then add it to your calendar in one tap.</li>`,
+    hasPlan ? `<li><strong><a href="#planner">See the whole season at a glance</a></strong> on the Christmas calendar, from the first tree lighting to the last show.</li>` : "",
+    hasMail ? `<li><strong><a href="#weekly-emails">Get one email a week</a></strong> with the best new events we find, all season long.</li>` : "",
+  ].filter(Boolean).join("");
+  const st = (html.match(/<a href="(\/christmas-events\/[a-z]{2})"[^>]*>/) || [])[1];
+  const more = [st ? `<a href="${st}">Christmas events across ${mdEsc(mdStateName(html) || "the state")}</a>` : "", path.startsWith("/christmas-events/") ? `<a href="${path.replace("/christmas-events/", "/christmas-eve-services/")}">Christmas Eve services in ${C}</a>` : "", `<a href="/christmas-live-around-the-world">Christmas live around the world</a>`].filter(Boolean);
+  const box = `<section class="rtt-how" aria-labelledby="rtt-how-h">${who ? `<ul class="rtt-how__who">${who}</ul>` : ""}<h2 class="rtt-how__h" id="rtt-how-h">How to use this guide</h2><ol class="rtt-how__steps">${steps}</ol>`
+    + `<p class="rtt-how__more">More Christmas: ${mdAnd(more)}.</p></section>`;
+  return lede + box;
+}
+function mdAnd(xs) { return xs.length > 1 ? xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1] : xs[0] || ""; }
+function mdStateName(html) { const m = html.match(/<a href="\/christmas-events\/[a-z]{2}"[^>]*>([^<]*?) Christmas events/); return m ? mdText(m[1]) : ""; }
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2790,6 +2841,7 @@ function addMultiDates(html, today) {
   // without it the page script has nothing to turn into the "You're on the nice list!" panel either
   out = mdDropElement(out, /<section class="rtt-ul rtt-ul--open\b[^"]*"[^>]*>/, "section");
   try { out = mdEmailButtons(out, mdCity(out)); } catch (e) { console.log("email buttons", e && e.message); }
+  try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""), ni = p && mdIntro(out, p); if (ni) out = out.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, () => ni); } catch (e) { console.log("intro", e && e.message); }
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
@@ -3331,4 +3383,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro };
