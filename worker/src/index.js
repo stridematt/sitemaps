@@ -2989,18 +2989,19 @@ var MD_RAIL = `<style id="rtt-rail-css">
   /* the tour: the first time you reach a section, a tip under the bar says what it is and how to use it.
      Each tip shows once (remembered on this device), closes by itself, and "Hide tips" turns them off. */
   var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
-  var KEY='rtt-rail-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false;
+  var KEY='rtt-rail-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
   try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
   function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
   function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
-  function hideTip(){clearTimeout(tipTimer);tip.classList.remove('is-on');tipFor=-2}
+  /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
+  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
   function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
     var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
     tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
   function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
     if(i<0){tK.textContent='How this guide works';tP.style.width='0%';tH.textContent='Your guide to this page';tT.textContent='Follow the dots: each one is a part of the guide. Tap Go for the next part, or any dot to jump. We\u2019ll share a tip as you reach each one.'}
     else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
-    tipFor=i;placeTip(i);tip.classList.add('is-on');ev('city_rail_tip',{tip:i<0?'intro':stops[i].name});
+    tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('city_rail_tip',{tip:i<0?'intro':stops[i].name});
     clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
   tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
   tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
@@ -3027,8 +3028,9 @@ var MD_RAIL = `<style id="rtt-rail-css">
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
     rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
     cEl.textContent=(h+1)+' of '+stops.length;
-    if(rail.classList.contains('is-on')&&h!==tipFor&&(h>=0?!seen[stops[h].name]:!seen._intro))showTip(h);
-    else if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    /* offer a section's tip once you have settled in it (not while racing past) */
+    if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
     if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?100:52))+'px':''}
