@@ -355,7 +355,7 @@ test("event pages: back to the city or to what's on today", () => {
   assert.ok(wkp.includes('var K="today",N="Testville"'));
   const EB = M.mdEvBackJs();
   new Function(EB.match(/<script id="rtt-ev-back">([\s\S]*?)<\/script>/)[1]);
-  assert.ok(/Back to what(?:\u2019|\\u2019)s on in /.test(EB) && EB.includes(" Christmas events"));
+  assert.ok(/Back to what(?:\u2019|\\u2019)s on in /.test(EB) && EB.includes(" Christmas events") && EB.includes("'See all events in '+name"));
 });
 
 // Rule 7: internal links at the foot, each city its own
