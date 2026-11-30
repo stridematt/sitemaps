@@ -219,6 +219,14 @@ test("city page found + confirmed box", () => {
   assert.ok(!/nearby Elmtown/.test(out), "simplified: the first bullet's detail is folded into the heading");
 });
 
+// City page: no email sign-up section (and so no "nice list" panel)
+test("city page has no email sign-up section", () => {
+  const box = '<section class="rtt-ul rtt-ul--open is-in" aria-labelledby="rtt-ulo-h" data-al-src="gate_panel"><div class="rtt-ul__lights"><i></i></div><section class="inner"><p>nested</p></section><h2 id="rtt-ulo-h">Rally\u2019s Christmas research</h2><form><input type="email"></form></section>';
+  const out = M.addMultiDates(ORIGIN.replace('<div class="rtt-xf" id="find"></div>', box + '<p id="after-box">next</p><div class="rtt-xf" id="find"></div>'), "2026-12-02");
+  assert.ok(!/rtt-ul--open|Rally\u2019s Christmas research|type="email"/.test(out), "the section and its form are gone");
+  assert.ok(out.includes('<p id="after-box">next</p>'), "what follows it stays (nested sections handled)");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
