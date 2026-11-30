@@ -288,6 +288,16 @@ test("city page title, description and headings speak to kids, families and coup
   for (const m of city.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
 });
 
+// Couples questions in the city FAQ, from the page's own cards
+test("couples questions in the FAQ and its structured data", () => {
+  const page = M.addMultiDates(ORIGIN.replace(/data-xf-ty="Holiday event"/g, 'data-xf-ty="lights"').replace('<div class="rtt-xf" id="find"></div>', '<div class="rtt-xf" id="find"></div><h2 id="faq">Questions</h2><div class="rtt-post__faq"><details><summary>Old?</summary><p>Yes.</p></details></div>'), "2026-12-02");
+  const qs = [...page.matchAll(/<details class="rtt-faq-cp"><summary>([^<]*)<\/summary>/g)].map((m) => m[1]);
+  assert.ok(qs.some((q) => /romantic Christmas things to do in Testville/.test(q)), qs.join(" | "));
+  assert.ok(page.indexOf('class="rtt-faq-cp"') < page.indexOf("<summary>Old?</summary>"), "asked first");
+  const ql = M.mdCouplesFaq(page, BASE, "2026-12-02");
+  assert.ok(ql && ql.every(([q, h, t]) => !/<a /.test(t) && /\(/.test(t)), "plain answers with dates for structured data");
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));

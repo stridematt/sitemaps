@@ -2839,6 +2839,70 @@ function mdAudience(html) {
     .replace(/(<h2[^>]*>)([^<]*?) Christmas events for kids: (?:<em>)?questions parents ask(?:<\/em>)?/, (m, x, c) => `${x}Christmas events in ${c}: <em>questions families ask</em>`);
   return head + body;
 }
+/* owner request (Nov 30 2026): couples questions in the city FAQ ("Christmas date ideas" searches). Answers come from
+   the cards on the page, so every date is the page's own and past events drop out by themselves. MD_COUPLES lists
+   hand-picked date ideas per city ({a} is the event's link); any city without a list gets picks from its cards. */
+var MD_COUPLES = {
+  "/christmas-events/new-york-ny": [
+    ["the-rink-at-rockefeller-center-ice-skating-new-york-ny", "skate under the tree at {a}", "The Rink at Rockefeller Center"],
+    ["bank-of-america-winter-village-at-bryant-park-new-york-ny", "browse the holiday shops with a hot chocolate at {a}", "Bryant Park’s Winter Village"],
+    ["shine-bright-at-hudson-yards-and-vessel-holiday-lighting-ceremony-new-york-ny", "walk the lights at {a}", "Hudson Yards"],
+    ["christmas-tree-and-neapolitan-baroque-creche-new-york-ny", "see the Met’s {a}", "Christmas tree and Baroque crèche"],
+    ["george-balanchines-the-nutcracker-new-york-ny", "dress up for {a}", "George Balanchine’s The Nutcracker"],
+    ["christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny", "catch the {a}", "Radio City Rockettes"],
+  ],
+};
+var MD_KIDDY = /\b(?:kids?|children'?s?|family|families|young people|toddlers?|baby|story ?time|santa|cuentos|american girl|my first)\b/i;
+function mdCardList(html) {
+  const out = [];
+  for (const m of html.matchAll(CARD_RE)) {
+    const a = m[0], cal = (/\bdata-cal="([^"]*)"/.exec(a) || [])[1]; if (!cal) continue;
+    let c; try { c = JSON.parse(cal.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, "&")); } catch (e) { continue; }
+    const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 30000);
+    const slug = (/data-rtt-evp="([^"]+)"/.exec(body) || /href="\/christmas-events\/([a-z0-9-]+-[a-z]{2})"/.exec(body) || [])[1] || "";
+    const ds = (c.d || []).map((x) => [x[0], x[3] || x[0]]), last = ds.reduce((z, x) => (x[1] > z ? x[1] : z), ""), first = ds.reduce((z, x) => (!z || x[0] < z ? x[0] : z), "");
+    out.push({ name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]) });
+  }
+  return out;
+}
+function mdWhen(c, today) {
+  const md = (d) => MD_MOL[mdDate(d).getUTCMonth()] + " " + mdDate(d).getUTCDate();
+  return c.run ? (c.first > today ? `${md(c.first)} to ${md(c.last)}` : `through ${md(c.last)}`) : md(c.first);
+}
+function mdCouplesFaq(html, path, today) {
+  const city = mdCity(html); if (city === "this city") return null;
+  const cs = mdCardList(html).filter((c) => c.slug && c.last >= today), by = new Map(cs.map((c) => [c.slug, c]));
+  const link = (c, t) => [`<a href="/christmas-events/${c.slug}">${mdEsc(t || c.name)}</a>`, t || c.name];
+  const phrase = (c, say, lab) => { const [h, t] = link(c, lab); return [say.replace("{a}", h) + ` (${mdWhen(c, today)})`, say.replace("{a}", t) + ` (${mdWhen(c, today)})`]; };
+  const adultOk = (c) => !c.fl.includes("little") && !MD_KIDDY.test(c.name) && c.ty.some((t) => ["lights", "market", "show", "outing", "food"].includes(t));
+  let picks = (MD_COUPLES[path] || []).map(([slug, say, lab]) => by.get(slug) && phrase(by.get(slug), say, lab)).filter(Boolean).slice(0, 5);
+  if (picks.length < 3) picks = cs.filter(adultOk).sort((a, b) => (b.run - a.run) || (a.first < b.first ? -1 : 1)).slice(0, 4).map((c) => phrase(c, c.ty.includes("show") ? "see {a}" : c.ty.includes("market") ? "browse {a}" : "visit {a}"));
+  const free = cs.filter((c) => c.fl.includes("free") && adultOk(c) && c.ty.some((t) => ["lights", "market", "outing"].includes(t)));
+  const freeRun = free.filter((c) => c.run), freeDay = free.filter((c) => !c.run && c.first >= today).sort((a, b) => (a.first < b.first ? -1 : 1));
+  const fp = [...freeRun.slice(0, 2), ...freeDay.slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
+  const C = mdText(city), qa = [];
+  const list = (xs, k) => mdAnd(xs.map((x) => x[k]));
+  if (picks.length) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
+    `For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. Every date is checked on the organizer’s website, and each name links to the details.`,
+    `For a Christmas date in ${C}, ${list(picks, 1)}. Every date is checked on the organizer's website.`]);
+  if (fp.length >= 2) qa.push([`What are some free Christmas date ideas in ${C}?`,
+    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are all free, and most look their best after dark. <a href="#free-events">See every free event</a>.`,
+    `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are all free, and most look their best after dark.`]);
+  return qa.length ? qa : null;
+}
+function mdAddCouplesFaq(html, path, today) {
+  const qa = mdCouplesFaq(html, path, today); if (!qa) return html;
+  const at = html.indexOf('<h2 id="faq"'), d = at < 0 ? -1 : html.indexOf('<div class="rtt-post__faq">', at); if (d < 0) return html;
+  const k = d + '<div class="rtt-post__faq">'.length;
+  let out = html.slice(0, k) + qa.map(([q, a]) => `<details class="rtt-faq-cp"><summary>${mdEsc(q)}</summary><p>${a}</p></details>`).join("") + html.slice(k);
+  out = out.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => {
+    if (!/"FAQPage"/.test(j)) return m;
+    try { const o = JSON.parse(j), g = o["@graph"] || [o], f = g.find((n) => n["@type"] === "FAQPage" && /#faq$/.test(n["@id"] || "")); if (!f) return m;
+      f.mainEntity = [...qa.map(([q, , t]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: t } })), ...(f.mainEntity || [])];
+      return x + JSON.stringify(o).replace(/</g, "\\u003c") + y; } catch (e) { return m; }
+  });
+  return out;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2877,6 +2941,7 @@ function addMultiDates(html, today) {
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
+  try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""); if (p) out = mdAddCouplesFaq(out, p, today || refToday()); } catch (e) { console.log("couples faq", e && e.message); }
   try { out = mdAudience(out); } catch (e) { console.log("audience", e && e.message); }
   out = out.replace("</head>", MD_CSS + "</head>");
   const b = out.lastIndexOf("</body>");
@@ -3416,4 +3481,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq };
