@@ -3195,9 +3195,11 @@ function mdCardLinks(html) {
     const slug = (/data-rtt-evp="([a-z0-9-]+)"/.exec(body) || [])[1];
     if (slug) map.set(id, "/christmas-events/" + slug);
   }
-  if (!map.size) return html;
-  // only real links in the page, never the text of scripts
-  return html.replace(/(<script\b[\s\S]*?<\/script>)|<a ([^>]*?)href="#(ev-[a-z0-9-]+)"/g, (m, sc, pre, id) => sc ? sc : map.has(id) ? `<a ${pre}href="${map.get(id)}"` : m);
+  // only real links in the page, never the text of scripts; a link to a card that is not on the page at all keeps
+  // its words and loses the dead link
+  const ids = new Set([...html.matchAll(/\sid="(ev-[^"]+)"/g)].map((m) => m[1]));
+  return html.replace(/(<script\b[\s\S]*?<\/script>)|<a ([^>]*?)href="#(ev-[a-z0-9-]+)"([^>]*)>([\s\S]*?)<\/a>/g, (m, sc, pre, id, post, txt) =>
+    sc ? sc : map.has(id) ? `<a ${pre}href="${map.get(id)}"${post}>${txt}</a>` : ids.has(id) ? m : txt);
 }
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 function mdAddRail(html) {

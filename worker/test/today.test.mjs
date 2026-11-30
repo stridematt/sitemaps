@@ -366,6 +366,7 @@ test("event links go to event pages", () => {
   assert.ok(o.includes('<a href="/christmas-events/a-event-testville-ny">A</a>'), "to the event page");
   assert.ok(o.includes('<a class="pill" href="#ev-b">B</a>'), "a card with no event page keeps its link");
   assert.ok(o.includes(`<script>var u='<a href="#ev-a">'</script>`), "scripts untouched");
+  assert.equal(M.mdCardLinks(html + '<p><a href="#ev-gone">Gone Fair</a></p>').includes('<p>Gone Fair</p>'), true, "a link to a card that is not on the page loses the dead link");
 });
 
 // Rule 7: internal links at the foot, each city its own
