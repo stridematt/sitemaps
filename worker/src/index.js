@@ -2943,6 +2943,9 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
   var next=-1,raf=0;
   function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the rail sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
+  function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden')hb=Math.round(r.bottom)});return hb}
   var pos=null,stale=true,lastHb=-1,done=[];
   function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
     var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
@@ -2950,7 +2953,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   function paint(){raf=0;
     var y=window.pageYOffset,vh=window.innerHeight;
     if(!mq.matches){if(rail.classList.contains('is-on')){rail.classList.remove('is-on');rail.inert=true;document.documentElement.style.scrollPaddingTop=''}return}
-    var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    var hb=below();
     if(stale||!pos)measure();
     if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
     var line=y+hb+60,p=Math.max(0,Math.min(1,(line-pos.first)/pos.span));rail.style.setProperty('--rhj-p',p.toFixed(4));
@@ -2964,7 +2967,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   window.addEventListener('load',fresh);
   if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
   document.addEventListener('toggle',function(){stale=true;req()},true);
-  btn.addEventListener('click',function(){if(next<0)return;var s=stops[next],hb=header?Math.max(0,header.getBoundingClientRect().bottom):0;
+  btn.addEventListener('click',function(){if(next<0)return;var s=stops[next],hb=below();
     try{if(typeof gtag==='function')gtag('event','city_rail_go',{stop:s.name,page_path:location.pathname})}catch(e){}
     window.scrollTo({top:top(s.el)-hb-52,behavior:still?'auto':'smooth'})});
   window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
