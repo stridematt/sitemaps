@@ -609,3 +609,19 @@ console.log(`${n} today-page tests passed`);
   if (/@keyframes rttWave[^}]*height/.test(o)) throw new Error("perf: the wave still animates height");
   console.log("ok mobile perf layer");
 }
+
+// side-rail ad note (mdAdNoteFix): all four edits or none, idempotent, and the footer script still compiles
+{
+  const vm = await import("node:vm");
+  const fs = await import("node:fs");
+  const f = "/tmp/mob/ev.html";
+  if (fs.existsSync(f)) {
+    const h = fs.readFileSync(f, "utf8"), o = M.mdAdNoteFix(h);
+    if (o === h || M.mdAdNoteFix(o) !== o || !o.includes("rtt-aan-fx--mini")) throw new Error("ad note: not applied once");
+    const i = o.indexOf("RTT auto ad note v6"), s = o.indexOf(">", o.indexOf("<script", i)) + 1;
+    new vm.Script(o.slice(s, o.indexOf("</script>", s)));
+  }
+  const part = "x 'rtt-aan-fx--rail' var h=n.offsetHeight,below=Math.max(bx.bottom,r.bottom+28)+8,hd=vis(d.querySelector('header#header')),above=r.top-h-8;";
+  if (M.mdAdNoteFix(part) !== part) throw new Error("ad note: a partial match must leave the page alone");
+  console.log("ok side-rail ad note");
+}
