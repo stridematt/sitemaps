@@ -2681,11 +2681,27 @@ async function serveMd(base, request, ctx, env) {
   return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}${MD_WK}>; rel="canonical"`, "x-rtt-md": h.status } });
 }
 /* the sitemap says these pages change every day (they do: today's list) */
+/* Nov 30 2026: Squarespace fills sitemap0.xml to the 50,000-URL limit, so a today page added into it made Google
+   reject the file ("Too many URLs"). Today pages now live in their own file, /sitemap-today-pages.xml, listed in the
+   index; the Squarespace files only get the city pages' daily lastmod and changefreq, never extra URLs. */
+var MD_WK_SITEMAP = "/sitemap-today-pages.xml";
 function mdSitemap(xml, day) {
   let out = xml;
-  for (const p of MD_PAGES) if (out.includes(`<loc>${SITE_ORIGIN}${p}</loc>`) && !out.includes(`<loc>${SITE_ORIGIN}${p}${MD_WK}</loc>`)) out = out.replace(new RegExp(`(<url>\\s*<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>)`), (all) => `${all}\n  <url>\n    <loc>${SITE_ORIGIN}${p}${MD_WK}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n    <lastmod>${day}</lastmod>${mdWkImg(p) && /xmlns:image=/.test(out) ? [mdWkImg(p).wide, mdWkImg(p).social].map((x) => `\n    <image:image>\n      <image:loc>${x.url}</image:loc>\n    </image:image>`).join("") : ""}\n  </url>`);
+  if (/<\/sitemapindex>\s*$/.test(out)) {
+    if (out.includes(SITE_ORIGIN + MD_WK_SITEMAP + "<")) return out;
+    return out.replace(/<\/sitemapindex>\s*$/, `  <sitemap>\n    <loc>${SITE_ORIGIN}${MD_WK_SITEMAP}</loc>\n    <lastmod>${day}</lastmod>\n  </sitemap>\n</sitemapindex>\n`);
+  }
+  // a today page that an older build put in a Squarespace file comes out again
+  for (const p of MD_PAGES) out = out.replace(new RegExp(`\\s*<url>\\s*<loc>${(SITE_ORIGIN + p + MD_WK).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>`), "");
   for (const p of MD_PAGES) out = out.replace(new RegExp(`(<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?)</url>`), (all, a) => a.replace(/<changefreq>[^<]*<\/changefreq>/, "<changefreq>daily</changefreq>").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) + "</url>");
   return out;
+}
+function mdTodaySitemap(day) {
+  const urls = [...MD_PAGES].map((p) => {
+    const im = mdWkImg(p);
+    return `  <url>\n    <loc>${SITE_ORIGIN}${p}${MD_WK}</loc>\n    <changefreq>daily</changefreq>\n    <priority>0.6</priority>\n    <lastmod>${day}</lastmod>${im ? [im.wide, im.social].map((x) => `\n    <image:image>\n      <image:loc>${x.url}</image:loc>\n    </image:image>`).join("") : ""}\n  </url>\n`;
+  }).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls}</urlset>\n`;
 }
 /* structured data: one Event per date. A series (every Sunday) becomes one Event for each Sunday with its own times;
    a long run stays one Event, and each special date inside it (a tree lighting at 5:30 pm) gets its own. */
@@ -4326,7 +4342,7 @@ var NEW_PAGES_SITEMAP = "/sitemap-new-pages.xml";
 var SITEMAP_FILE = /^\/sitemap\d*\.xml$/;
 var NL = "\n";
 function isSitemapPath(p) {
-  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP;
+  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP || p === MD_WK_SITEMAP;
 }
 __name(isSitemapPath, "isSitemapPath");
 function sitemapEntries(add) {
@@ -4416,6 +4432,7 @@ async function serveSitemap(path, request, ctx) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
+  if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
     const r = newPagesSitemap(fix);
     return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
@@ -4615,4 +4632,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

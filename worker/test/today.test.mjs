@@ -261,11 +261,17 @@ test("discover: robots allow large previews, today page has its own 1200px image
     const ld = JSON.parse(page.match(/<script type="application\/ld\+json" id="rtt-wk-ld">([\s\S]*?)<\/script>/)[1]), cp = ld["@graph"][0];
     assert.equal(cp.primaryImageOfPage["@id"], pu + "#image");
     assert.deepEqual(cp.image.map((x) => [x.url, x.width, x.height]), [[u + "-16x9.jpg", 1200, 675], [u + ".jpg", 1200, 800], [u + "-4x3.jpg", 1200, 900], [u + "-1x1.jpg", 1200, 1200]]);
-    const sm = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com${BASE}</loc>\n  </url></urlset>`, "2026-12-01");
-    assert.ok(!sm.includes("<image:loc>") || sm.includes(`<image:loc>${u}-16x9.jpg</image:loc>`));
   } finally { M.MD_WK_IMG.delete(BASE); }
-  const sm2 = M.mdSitemap(`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"><url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny</loc>\n  </url></urlset>`, "2026-12-01");
+  const sm2 = M.mdTodaySitemap("2026-12-01");
   assert.ok(sm2.includes("<image:loc>https://www.rallytakesthetrain.com/img/events/christmas-events-new-york-ny-today-this-weekend-2026-16x9.jpg</image:loc>"), "New York's today page lists its image in the sitemap");
+  // Google rejects a file over 50,000 URLs: the Squarespace files never get a today page added, only fresh dates
+  const full = `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny</loc>\n    <changefreq>weekly</changefreq>\n    <lastmod>2026-11-01</lastmod>\n  </url>\n  <url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/new-york-ny/this-weekend</loc>\n  </url>\n</urlset>`;
+  const f2 = M.mdSitemap(full, "2026-12-01");
+  assert.equal((f2.match(/<url>/g) || []).length, 1, "no today page in a Squarespace file");
+  assert.ok(f2.includes("<changefreq>daily</changefreq>") && f2.includes("<lastmod>2026-12-01</lastmod>"));
+  const ix = M.mdSitemap(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>https://www.rallytakesthetrain.com/sitemap0.xml</loc>\n  </sitemap>\n</sitemapindex>\n`, "2026-12-01");
+  assert.ok(ix.includes("<loc>https://www.rallytakesthetrain.com/sitemap-today-pages.xml</loc>"), "the index lists the today-pages file");
+  assert.equal(M.mdSitemap(ix, "2026-12-01"), ix, "listed once");
 });
 
 // City page opening: for kids, families and couples, what the guide is and how to use it
