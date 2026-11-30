@@ -566,3 +566,24 @@ console.log(`${n} today-page tests passed`);
   if (M.mdDropSoonHead(o) !== o) throw new Error("soon head twice");
   console.log("ok soon head");
 }
+
+// FAQ answers are written from the page's own cards; a repeated question goes, with its structured data
+{
+  const card = (id, name, ty, fl, d, town) => `<section class="rtt-pe-ride" id="ev-${id}" data-xf-ty="${ty}" data-xf-fl="${fl}" data-xf-town="${town}" data-cal="{&quot;n&quot;:&quot;${name}&quot;,&quot;u&quot;:&quot;https://www.host-${id}.org/x&quot;,&quot;d&quot;:${JSON.stringify(d).replace(/"/g, "&quot;")}}"><h3>${name}</h3><a class="rtt-evp-h" href="/christmas-events/${id}-xx">x</a></section>`;
+  const cards = card("lights-walk", "Zoo Lights Walk", "lights", "free weekend", [["2026-12-01", "", "", "2026-12-31"]], "Testville")
+    + card("santa-brunch", "Brunch with Santa", "santa", "", [["2026-12-12", "", "", ""]], "Testville")
+    + card("santa-park", "Santa in the Park", "santa", "free", [["2026-12-05", "", "", ""]], "Nearby");
+  const faq = (q, a) => `<details><summary>${q}</summary><p>${a}</p></details>`;
+  const ld = (qs) => `<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[${qs.map(([q, a]) => `{"@type":"Question","name":"${q}","acceptedAnswer":{"@type":"Answer","text":"${a}"}}`).join(",")}]}</script>`;
+  const qs = [["Where can kids meet Santa in Testville?", "Five Christmas events include Santa."], ["Where can kids see Santa in Testville in 2026?", "Kids can see Santa at ."], ["Is anything on for kids in Testville on Christmas Eve or after Christmas?", "Yes, three events run."], ["Are there Christmas story times for kids in Testville?", "Yes. Library story times are usually free."]];
+  const h = `<h1 class="entry-title">Christmas Events in Testville for Kids (2026)</h1>${ld(qs)}<div class="rtt-post__faq">${qs.map(([q, a]) => faq(q, a)).join("")}</div>${cards}`;
+  const o = M.mdFaqLocal(h, "2026-11-30");
+  if (!o.includes("2 Christmas events in Testville this season include a visit with Santa") || !o.includes('href="#ev-santa-brunch"') || !/meal/.test(o)) throw new Error("faq: santa\n" + o);
+  if (o.includes("Kids can see Santa at .") || o.includes("in Testville in 2026?")) throw new Error("faq: the repeated Santa question stays");
+  if (!o.includes("Yes, 1 event runs on Christmas Eve or later") || !o.includes("runs through Dec 31")) throw new Error("faq: eve\n" + o);
+  if (o.includes("story times for kids in Testville")) throw new Error("faq: a story-time question with no story times stays");
+  const j = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  if (j.mainEntity.length !== 2 || !/include a visit with Santa/.test(j.mainEntity[0].acceptedAnswer.text) || /</.test(j.mainEntity[0].acceptedAnswer.text)) throw new Error("faq: structured data " + JSON.stringify(j));
+  if (M.mdFaqLocal(o, "2026-11-30") !== null && M.mdFaqLocal(o, "2026-11-30") !== o) throw new Error("faq: not stable");
+  console.log("ok faq local");
+}

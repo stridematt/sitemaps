@@ -196,3 +196,11 @@ Each city page's share script keeps its events in `D.ev`. On 360 of the 662 new 
 
 ## Page counts (Nov 30 2026)
 Every count a city page states follows the cards it shows (`pageCountsOf`, the same numbers the worker saves to `rtt_page_counts` in D1). `mdShareCounts` (city healer, every city page) brings the rest in line: the share captions (`c_ev`, `c_pg`, `fr`), the tickets FAQ ("For N of the M…", "K are ticketed or paid"), "All N / F of the N … confirmed for 2026 are free" (city names with a period too, like St. Louis), the lede's "M …, F of them free", "confirmed F free …", "See all F free events", "has confirmed N for 2026", Santa visits (the cards' Santa tag) and "N events run on Christmas Eve or later". `mdCity` now reads the post's own heading first; Squarespace's previous/next links had made Los Angeles say "in Chicago today".
+
+## Unique pages (Nov 30 2026)
+- `mdFaqLocal` (every city page): the FAQ answers for Santa, lights, shows, Christmas Eve, story times, tickets, free events, who runs them, where, nearby towns, how we confirm and train rides are written from the page's own cards (names link to the cards, digits for every count). A question with nothing to answer it, or a second question asking the same thing, is dropped along with its FAQPage entry; the FAQPage text always matches the page.
+- Meta descriptions name the page's top 2–3 events (`mdTopPicks`, shared with the auto hook).
+- City names that exist in two states get the state in the H1 (`mdSameName`).
+- The intro's "With kids / whole family / as a couple" lines each name one of the page's events.
+- 80 thin pages got hand-written openings (MD_INTRO, "hand-written openings for the 80 city pages").
+- `mdDropSoonHead` also removes story subsections whose text is "undefined" (Celina, Rockwall).
