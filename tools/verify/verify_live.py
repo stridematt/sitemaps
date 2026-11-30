@@ -39,6 +39,19 @@ def age_minutes(stamp):
         return 1e9
 
 
+def services_ran_recently():
+    """The services counts only commit when a number changes, so an old file is fine when the workflow itself
+    succeeded in the last 30 hours (it read every page and found nothing new)."""
+    try:
+        import subprocess
+        out = subprocess.run(['gh', 'api', 'repos/' + os.environ.get('GITHUB_REPOSITORY', 'stridematt/sitemaps')
+                              + '/actions/workflows/services-counts.yml/runs?status=success&per_page=1',
+                              '--jq', '.workflow_runs[0].updated_at'], capture_output=True, text=True, timeout=60).stdout.strip()
+        return bool(out) and age_minutes(out[:16] + 'Z') < 60 * 30
+    except Exception:
+        return False
+
+
 def main():
     live = json.load(open(os.path.join(ROOT, 'tools/truth/live.json'), encoding='utf-8'))
     sv = json.load(open(os.path.join(ROOT, 'tools/services/live_services.json'), encoding='utf-8'))
@@ -53,7 +66,12 @@ def main():
         m = re.search(r'<ul class="xn-stat"[^>]*>(.*?)</ul>', h, re.S)
         shown = [num(x) for x in re.findall(r'<b>([\d,.]+)</b>', m.group(1))] if m else []
         want = [T['events'], T['cities'], T['countries']]
-        if shown[:3] != want:
+        if hd.get('x-rtt-count-source') == 'db':
+            # since Nov 26 the hub's totals come from the events database (unique events, never down when dates pass,
+            # checked hourly by counts-health): the crawl in live.json is only a floor and the ceiling for places
+            ok = len(shown) >= 3 and shown[0] >= 0.85 * T['events'] and 0 < shown[1] <= T['cities'] and 0 < shown[2] <= T['countries']
+            (notes if ok else problems).append(f'events hub totals show {shown[:3]} (from the database); the crawl says {want}')
+        elif shown[:3] != want:
             (notes if fresh else problems).append(f'events hub totals show {shown[:3]}, counts say {want}')
         D = json.loads(re.search(r'id="xn-data">(.*?)</script>', h, re.S).group(1))
         names = {c[1] for c in D.get('c', [])}
@@ -98,7 +116,7 @@ def main():
     # ---- the counts files themselves ----
     if age_minutes(live.get('generated', '')) > 60 * 30:
         problems.append(f"events counts are {age_minutes(live['generated']) / 60:.0f} hours old (the hreflang workflow is not publishing)")
-    if age_minutes(sv.get('generated', '')) > 60 * 30:
+    if age_minutes(sv.get('generated', '')) > 60 * 30 and not services_ran_recently():
         problems.append(f"services counts are {age_minutes(sv['generated']) / 60:.0f} hours old (the services-counts workflow is not publishing)")
     nog = sorted(n for n, v in live['countries'].items() if not v.get('guide') and v.get('hub') == 0)
     if nog:
