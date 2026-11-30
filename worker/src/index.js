@@ -1719,6 +1719,11 @@ function mdSection(cal) {
   return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>See all ${days.length} dates and times</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
 }
 var MD_CSS = `<style id="rtt-md-css">
+.rtt-post.rtt-post a.rtt-alc-go{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:44px;margin:10px 0 0;padding:10px 16px;border:1.5px dashed #e3c9a0;border-radius:14px;background:#fffaf0;font:800 14.5px/1.3 "Nunito",sans-serif;color:#7d5f10!important;text-decoration:none!important;text-align:center}
+.rtt-post.rtt-post a.rtt-alc-go:hover{border-style:solid;border-color:#b8443a;color:#b8443a!important}
+.rtt-post.rtt-post a.rtt-alc-go svg{flex:none}
+html.ke-subd a.rtt-alc-go{display:none!important}
+section.rtt-alc--end{margin:36px 0 8px;scroll-margin-top:90px}
 section.rtt-conf.rtt-conf{margin:0 0 28px;padding:18px 20px;border:1.5px solid #cfe3d6;border-radius:18px;background:#f4faf6;text-align:start}
 .rtt-post.rtt-post section.rtt-conf ul.rtt-conf__f{list-style:none!important;margin:14px 0 0!important;padding:0!important;display:grid;gap:8px}
 .rtt-post.rtt-post section.rtt-conf ul.rtt-conf__f li{position:relative;margin:0!important;padding:0 0 0 18px!important;font:400 15px/1.5 "Nunito",sans-serif!important;color:#2b3a31!important}
@@ -2696,6 +2701,30 @@ function mdFoundBox(tldr, city) {
     + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
 }
+/* owner request (Nov 30 2026): one email sign-up at the end of the page instead of one inside every event card;
+   each card keeps a small button that jumps to it */
+const MD_BELL = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>';
+const MD_EMAIL_T = "Get weekly emails of the best Christmas events all season long";
+function mdEmailButtons(html, city) {
+  const at = html.indexOf('<h2 id="faq"');
+  const re = /<div class="rtt-alc"[^>]*><div class="rtt-alc__p">[\s\S]*?<\/div><\/div>/g;
+  if (at < 0 || !re.test(html)) return html;   // no place for the one sign-up: leave the cards as they are
+  re.lastIndex = 0;
+  const c = mdEsc(city || "your city");
+  const end = `<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>${MD_BELL}<span>${MD_EMAIL_T}</span></h4><p>Rally researches ${c} Christmas events every day. Get one email a week with the best new ones we find, from now until Christmas.</p><form data-al novalidate><label class="sr" for="rtt-alc-end">Your email</label><input id="rtt-alc-end" type="email" autocomplete="email" placeholder="Your email" required><button type="submit">Get weekly emails</button></form><p class="rtt-alc__err" role="alert"></p><p class="rtt-alc__fine">Free. Unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy<span class="sr"> (opens in a new tab)</span></a></p></div></section>`
+    + `<script>document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.rtt-alc-go");if(!a)return;var i=document.getElementById("rtt-alc-end");if(!i)return;e.preventDefault();var s=document.getElementById("weekly-emails");s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});setTimeout(function(){try{i.focus({preventScroll:true});}catch(x){}},450);try{if(typeof gtag==="function")gtag("event","christmas_alert_jump",{placement:"event_card",event_id:a.getAttribute("data-al-ev")||""});}catch(x){}});</script>`;
+  const out = html.replace(re, (m) => { const ev = (/data-al-ev="([^"]*)"/.exec(m) || [])[1] || "";
+    return `<a class="rtt-alc-go" href="#weekly-emails" data-al-ev="${ev}">${MD_BELL}<span>${MD_EMAIL_T}</span></a>`; });
+  const at2 = out.indexOf('<h2 id="faq"');
+  return out.slice(0, at2) + end + out.slice(at2);
+}
+/* remove one element by its opening tag, nested elements of the same kind included */
+function mdDropElement(html, openRe, tag) {
+  const m = openRe.exec(html); if (!m) return html;
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g"); re.lastIndex = m.index; let depth = 0, t;
+  while ((t = re.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return html.slice(0, m.index) + html.slice(t.index + t[0].length); }
+  return html;
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2726,6 +2755,10 @@ function addMultiDates(html, today) {
   if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
   out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");
+  // owner request (Nov 30 2026): no email sign-up section ("Rally's Christmas research" with its list of benefits);
+  // without it the page script has nothing to turn into the "You're on the nice list!" panel either
+  out = mdDropElement(out, /<section class="rtt-ul rtt-ul--open\b[^"]*"[^>]*>/, "section");
+  try { out = mdEmailButtons(out, mdCity(out)); } catch (e) { console.log("email buttons", e && e.message); }
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
@@ -3257,4 +3290,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons };
