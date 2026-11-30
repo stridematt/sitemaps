@@ -2664,6 +2664,13 @@ function mdConfirmBox(city) {
     + `<details class="rtt-conf__x"><summary><span>See all of the things we check</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
 }
+/* where the "Coming up" card goes: right under the Top picks box (nav#rtt-big), owner request Nov 30 2026; if a page
+   has no Top picks box, just above the filters as before */
+function mdAfterTopPicks(html) {
+  const st = html.indexOf('<nav id="rtt-big"');
+  if (st >= 0) { const re = /<(\/?)nav\b[^>]*>/g; re.lastIndex = st; let depth = 0, m; while ((m = re.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) return m.index + m[0].length; } }
+  return html.indexOf('<div class="rtt-xf" id="find"');
+}
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   let out = "", last = 0, n = 0;
@@ -2691,7 +2698,7 @@ function addMultiDates(html, today) {
   try { out = mdLd(out, ids, L ? stamp : null); } catch (e) { console.log("md ld", e && e.message); }
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="Today's list as plain text">\n</head>`);
-  if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = out.indexOf('<div class="rtt-xf" id="find"'); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
+  if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
   out = out.replace(/<aside class="rtt-meet"[\s\S]*?<\/aside>/g, "");
   out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out)));   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
@@ -3223,4 +3230,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks };

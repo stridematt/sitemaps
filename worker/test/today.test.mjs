@@ -193,6 +193,17 @@ test("city page confirmed box", () => {
   assert.ok(out.includes('href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
 });
 
+// City page: the "Coming up" card sits right under the Top picks box
+test("city card under Top picks", () => {
+  const withTop = ORIGIN.replace('<div class="rtt-xf" id="find"></div>', '<nav id="rtt-big" aria-labelledby="rtt-big-h"><h2 id="rtt-big-h">Biggest Christmas events</h2><nav class="inner"><a href="#ev-a">A</a></nav><p>Top picks end</p></nav><div class="rtt-post__tldr">What Rally found</div><div class="rtt-xf" id="find"></div>');
+  const out = M.addMultiDates(withTop, "2026-12-02");
+  const nav = out.indexOf("<p>Top picks end</p></nav>") + "<p>Top picks end</p></nav>".length;
+  assert.equal(out.indexOf("<section class=\"rtt-ag\""), nav, "card right after the Top picks box (nested nav handled)");
+  assert.ok(out.indexOf('class="rtt-post__tldr"') > out.indexOf("data-md-agenda"));
+  // no Top picks box: above the filters, as before
+  assert.ok(M.addMultiDates(ORIGIN, "2026-12-02").indexOf("data-md-agenda") < M.addMultiDates(ORIGIN, "2026-12-02").indexOf('id="find"'));
+});
+
 // Rule 7: internal links at the foot, each city its own
 test("more internal links", () => {
   const sec = main(wk).slice(main(wk).indexOf('class="rtt-wk__more"'));
