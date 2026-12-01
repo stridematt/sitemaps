@@ -60,7 +60,7 @@ const FR_CARDS = [
 /* "Au programme": the two columns, written again in the visitor's own date and time */
 const FR_AGENDA = [
   ['function agT(t){var m=/^(\\d{1,2}):(\\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+"\u00a0"+(h<12?"am":"pm");}',
-    'function agT(t){var m=/^(\\d{1,2}):(\\d{2})/.exec(t||"");if(!m)return "Toute la journée";return (+m[1])+"\\u00a0h"+(m[2]==="00"?"":"\\u00a0"+m[2]);}'],
+    'function agT(t){var m=/^(\\d{1,2}):(\\d{2})/.exec(t||"");if(!m)return "Horaire à confirmer";return (+m[1])+"\\u00a0h"+(m[2]==="00"?"":"\\u00a0"+m[2]);}'],
   ['function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}', 'function agLong(s){var d=dt(s);return WDL[d.getDay()]+" "+d1(d.getDate())+" "+MOL[d.getMonth()];}'],
   ['<path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Watch live</a>\';', '<path d="M15.5 10.5l5-3v9l-5-3z"/></svg>Voir en direct</a>\';AGW="";'],
   ['\'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now\':\'<span class="rtt-md-dot" aria-hidden="true"></span>Now\')', '\'<span class="rtt-ag__ld" aria-hidden="true"></span>En direct\':\'<span class="rtt-md-dot" aria-hidden="true"></span>En cours\')'],

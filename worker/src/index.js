@@ -1725,7 +1725,7 @@ function mdTime(t) { if (MD_FR) return frTime(t); const m = /^(\d{1,2}):(\d{2})/
 function mdEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mdCal(attr) { try { return JSON.parse(attr.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { return null; } }
 function mdRow(e, cls) {
-  const t = e.st ? (MD_FR && e.en ? "de " : "") + mdTime(e.st) + (e.en ? F(` to ${mdTime(e.en)}`, ` à ${mdTime(e.en)}`) : "") : e.to && e.to > e.d ? F(`Through ${mdShort(e.to)}`, `Jusqu’au ${mdShort(e.to)}`) : F("All day", "Toute la journée");
+  const t = e.st ? (MD_FR && e.en ? "de " : "") + mdTime(e.st) + (e.en ? F(` to ${mdTime(e.en)}`, ` à ${mdTime(e.en)}`) : "") : e.to && e.to > e.d ? F(`Through ${mdShort(e.to)}`, `Jusqu’au ${mdShort(e.to)}`) : F("All day", "Horaire à confirmer");
   return `<li class="rtt-md__r${cls || ""}" data-d="${e.d}"${e.st ? ` data-st="${e.st}"` : ""}${e.en ? ` data-en="${e.en}"` : ""}><span class="rtt-md__rd">${mdDay(e.d)}</span><span class="rtt-md__rt">${t}</span><b class="rtt-md__tag"></b><button type="button" class="rtt-md__cal" data-d="${e.d}"${e.st ? ` data-st="${e.st}"` : ""} data-ke-skip>${F("+ Calendar", "+ Agenda")}</button></li>`;
 }
 function mdSection(cal) {
@@ -2138,7 +2138,7 @@ var MD_LIVE_URL = "/christmas-live-around-the-world";
 var MD_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
 function mdWatch() { if (MD_FR) return ""; return `<a class="rtt-ag__w" href="${MD_LIVE_URL}" data-md-live data-mode="live">${MD_CAM}${F("Watch live", "Voir en direct")}</a>`; }
 function mdAgendaRow(x, live) {
-  const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : F("All day", "Toute la journée");
+  const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : F("All day", "Horaire à confirmer");
   return `<li${live ? ' class="is-live"' : ""}><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__nm">${x.c.name}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>${F("Confirmed", "Confirmé")}</span>${x.c.free ? `<span class="rtt-ag__f">${F("Free", "Gratuit")}</span>` : ""}</span></a>${live ? mdWatch() : ""}</li>`;
 }
 function mdLiveCta() {
@@ -2296,7 +2296,7 @@ function mdMarkdown0(html, base, wx) {
   const url = mdCanon(html) || SITE_ORIGIN + base, city = mdText(A.city), T = (s) => mdText(s);
   const link = (c) => `[${T(c.name)}](${c.href ? (c.href.startsWith("http") ? c.href : SITE_ORIGIN + c.href) : url + "#" + c.id})`;
   const fr = (c) => (c.free ? F(" (free)", " (gratuit)") : ""), aC = frA(city);
-  const rows = (list, max) => list.slice(0, max || 999).map((x) => `- ${x.st ? mdShortTime(x.st) : F("All day", "Toute la journée")} : ${link(x.c)}${fr(x.c)}`.replace(MD_FR ? /^$/ : / : /, ": ")).join("\n");
+  const rows = (list, max) => list.slice(0, max || 999).map((x) => `- ${x.st ? mdShortTime(x.st) : F("All day", "Horaire à confirmer")} : ${link(x.c)}${fr(x.c)}`.replace(MD_FR ? /^$/ : / : /, ": ")).join("\n");
   const runs = (r, lab) => (r.length ? `\n\n${lab} ${r.map((x) => link(x.c) + fr(x.c)).join(", ")}` : "");
   const y = (d) => d.slice(0, 4), first = A.first.toLowerCase();
   let md = MD_FR ? `# Noël ${aC} avec les enfants, en famille et en amoureux : ${first} et ${mdLabel(A.P.label).toLowerCase()}\n\n`
@@ -2346,7 +2346,7 @@ function mdEvIndex(html) {
 function mdWkRow(x, day, live, find, plan) {
   const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
   const venue = fact("Where").split(",")[0].trim(), cost = /^(?:no )?(?:admission )?(?:price|prices) (?:not )?listed\.?$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
-  const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : F("All day", "Toute la journée");
+  const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : F("All day", "Horaire à confirmer");
   const slug = ((c.href || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   if (slug && plan) plan[slug] = { k: slug, n: mdText(c.cal.n || c.name), l: c.cal.l || "", m: c.cal.m || "", d: c.cal.d || [], f: c.free ? 1 : 0, ty: c.ty || "" };
   return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>${F("Confirmed", "Confirmé")}</span>${c.free ? `<span class="rtt-ag__f">${F("Free", "Gratuit")}</span>` : ""}</span><span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}<div class="rtt-wk__acts">${slug ? `<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>${F("Add to my plan", "Ajouter à mon programme")}</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>` : ""}<a class="rtt-wk__det" href="${mdHref(c)}" data-ag>${F("See the details and price", "Voir les détails et le tarif")}<span aria-hidden="true"> \u2192</span><span class="rtt-wk__sr">${F(" for ", " : ")}${mdEsc(mdText(c.name))}</span></a></div></li>`;
