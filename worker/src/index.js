@@ -5230,6 +5230,16 @@ section.rtt-pe-ride{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 #rtt-cy .b{flex:none;padding:8px 12px!important;font-size:13px!important;white-space:nowrap}
 #rtt-cy.rtt-away{transform:translateY(-100%)!important}
 #rtt-cy.rtt-away .tab{opacity:0!important;pointer-events:none!important}
+html:has(.rhj.is-on) .rtl-ms{display:none!important}
+.rtt-xf__pill{min-height:42px!important;padding:7px 16px!important;font-size:13.5px!important;line-height:1.2!important;max-width:calc(100vw - 24px)!important;text-wrap:balance}
+html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on,html:not(.rtt-up) .rtt-lvback.rtt-lvback--dock.is-on{transform:translate(-50%,160%)!important;opacity:0!important;visibility:hidden!important}
+.rtt-md__dl,a.rtt-map,.rvx-hero li a{display:inline-block;padding:10px 0;margin:-10px 0}
+.rtt-ag__mlink{min-height:40px;box-sizing:border-box}
+.rvx-snow{min-height:36px}
+.rvx-hero>.rtt-evback:not(.rtt-evback--dock){margin-top:44px}
+.rtt-pt__ship{font-size:10px!important}
+.rpl-bar .rpl-bar__t{font-size:14px!important}
+.rpl-bar .rpl-bar__go{padding-left:12px!important;padding-right:12px!important;font-size:14px!important}
 .gdpr-cookie-banner.bar{padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
 .gdpr-cookie-banner .sqs-cookie-banner-v2-text,.gdpr-cookie-banner .sqs-cookie-banner-v2-text *{font-size:13px!important;line-height:1.45!important;margin:0 0 10px!important}
 .gdpr-cookie-banner .sqs-cookie-banner-v2-cta-container{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;margin:0!important}
@@ -5251,8 +5261,10 @@ if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",watch);else wa
 if(d.getAnimations&&w.CSSAnimation){var held=[],mv=0,rest=function(){mv=0;for(var i=0;i<held.length;i++){var a=held[i],t=a.effect&&a.effect.target;try{if(a.playState==="paused"&&!(t&&t.closest&&t.closest(".rtt-pz")))a.play()}catch(e){}}held=[]};
 w.addEventListener("scroll",function(){if(!mv){mv=1;var a=d.getAnimations();for(var i=0;i<a.length;i++){if(a[i] instanceof CSSAnimation&&a[i].playState==="running"){try{a[i].pause();held.push(a[i])}catch(e){}}}}else clearTimeout(mv);mv=setTimeout(rest,250)},{passive:true})}
 if(!w.matchMedia||!w.matchMedia("(max-width:860px)").matches)return;
-var y0=w.pageYOffset,away=false,tk=0;
-w.addEventListener("scroll",function(){if(tk)return;tk=w.requestAnimationFrame(function(){tk=0;var y=w.pageYOffset,dy=y-y0;if(dy<12&&dy>-12)return;y0=y;var a=dy>0&&y>240,cy=d.getElementById("rtt-cy");if(cy&&a!==away){away=a;cy.classList.toggle("rtt-away",a)}})},{passive:true});
+/* phones: the Cyber Week bar shows only at the top of the page (further down it covered the logo, menu and cart);
+   html.rtt-up marks "scrolling up", which is when the "See all events in <city>" dock may show (it covered the text otherwise) */
+var y0=w.pageYOffset,away=null,tk=0;
+w.addEventListener("scroll",function(){if(tk)return;tk=w.requestAnimationFrame(function(){tk=0;var y=w.pageYOffset,dy=y-y0,a=y>240,cy=d.getElementById("rtt-cy");if(cy&&a!==away){away=a;cy.classList.toggle("rtt-away",a)}if(dy<12&&dy>-12)return;y0=y;d.documentElement.classList.toggle("rtt-up",dy<0)})},{passive:true});
 })();</script>`;
 // the two script rewrites of mdPerf, on their own so the tests can apply them to a single script
 function mdPerfFix(code) {
@@ -5260,6 +5272,9 @@ function mdPerfFix(code) {
   // the cookie banner's language check read the whole page's text (innerText, a full layout) after every DOM change,
   // which on a scrolling city page is most frames; the page language does not change, so it is read once
   out = out.replace("function run(){\n  var L=lang(); if(!L) return;", "var __rttL;function run(){\n  var L=__rttL!==undefined?__rttL:(__rttL=lang()); if(!L) return;");
+  // the sign-up pop-up read its "Your city" from the address, so on an event page it offered the whole event name
+  // ("Kids Gingerbread House Making At Avanti Denver"); it now takes the city from the event's "See all events in <city>" link
+  out = out.replace("var s = slug.replace(/-duplicate.*$/, ''), citySlug, region = '';", "var __eb = document.querySelector('#rvx a.rtt-evback[href^=\"/christmas-events/\"]'), __es = __eb ? (__eb.getAttribute('href').split(/[?#]/)[0].split('/').pop() || '') : ''; if (__es) { var __m = null; try { __m = window.__keGeo.P[__es]; } catch (e) {} if (__m && __m[2] === 'c') return { slug: slug, city: __m[0], region: __m[3] || '', section: __m[1] || '' }; } var s = (__es || slug).replace(/-duplicate.*$/, ''), citySlug, region = '';");
   return out;
 }
 // Ad-free notes next to Google's overlay ads (side rails and the top/bottom anchor bar), from the site's footer code,
