@@ -675,7 +675,7 @@ console.log(`${n} today-page tests passed`);
   if (M.mdLong("2026-12-01") !== "Tuesday, December 1, 2026") throw new Error("fr: the language goes back after the render");
   if (M.frA("Le Havre") !== "au Havre" || M.frA("Paris") !== "à Paris" || M.frDe("Angers") !== "d’Angers" || M.frDe("Le Mans") !== "du Mans" || M.frDe("Haguenau") !== "de Haguenau") throw new Error("fr: prepositions");
   const s = M.mdSumTextFr({ tom: false, city: "Paris", at: "à Paris", n0: 54, fr0: 11, fin: 0, next: null, incl: ["A", "B"], label: "This weekend", wn: 79, wfr: 19 });
-  if (s !== "54 sorties de Noël au programme aujourd’hui à Paris, dont 11 gratuites. Ouvert toute la journée : A et B. Et pour la suite : ce week-end, 79 autres sorties, dont 19 gratuites.") throw new Error("fr: summary " + s);
+  if (s !== "54 sorties de Noël au programme aujourd’hui à Paris, dont 11 gratuites. À voir aussi aujourd’hui\u00a0: A et B. Ce week-end\u00a0: 79 sorties, dont 19 gratuites.") throw new Error("fr: summary " + s);
   // the page scripts: every English word swapped
   const FS = M.mdFrScripts();
   for (const [k, js] of [["md", FS.md], ["wk", FS.wk], ["rail", FS.rail]]) for (const w of ["Happening now", "Open today", "Last date", "Watch live", "Add to my plan", "Updated ", "Nothing on our list", "See everything on"]) if (js.includes(w)) throw new Error(`fr: ${k} script still says "${w}"`);
@@ -686,4 +686,13 @@ console.log(`${n} today-page tests passed`);
   if ((hl.match(/\/this-weekend"/g) || []).length !== 3) throw new Error("fr: today page hreflang " + hl);
   if (M.mdWkHreflang(links.replace(/christmas-in-paris-with-kids/g, "christmas-in-nowhere-with-kids"), "/christmas-events/noel-avec-les-enfants-paris") !== "") throw new Error("fr: no hreflang without a pair");
   console.log("ok France in French");
+}
+
+// France publish date (Dec 1 2026): the page's own datePublished, never the book's
+{
+  const h = '<link rel="canonical" href="https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-paris"/><meta itemprop="datePublished" content="2026-11-18T23:36:04-0800"/><script type="application/ld+json">{"@graph":[{"@type":"BlogPosting","url":"https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-paris","datePublished":"2026-11-19T07:45:00.000Z"},{"@type":"Book","isbn":"1","datePublished":"2022-11-05"}]}</script>';
+  const o = M.mdPubDate(h, "/christmas-events/noel-avec-les-enfants-paris");
+  if ((o.match(/2026-11-30T19:00:00Z/g) || []).length !== 2 || !o.includes('"2022-11-05"')) throw new Error("pub date " + o);
+  if (M.mdPubDate(h, "/christmas-events/denver-co") !== h) throw new Error("pub date: other pages untouched");
+  console.log("ok France publish date");
 }
