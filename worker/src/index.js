@@ -4849,7 +4849,7 @@ function mdAdFree(html) {
 async function serveAdFree(request) {
   const r = await fetch(request);
   if (request.method !== "GET" || !(r.headers.get("content-type") || "").includes("text/html")) return r;
-  const out = mdAdFree(await r.text());
+  const out = mdCyberOff(mdTopBar(mdAdFree(await r.text())));
   const h = new Headers(r.headers); h.delete("content-length"); h.set("cache-control", "private, no-store");
   return new Response(out, { status: r.status, statusText: r.statusText, headers: h });
 }
@@ -5316,6 +5316,11 @@ html.rtl-has-ms body{padding-top:40px}
 html.rtl-has-ms:has(.header--menu-open) .rtl-ms{display:none!important}
 @media print{.rtl-ms{display:none!important}}
 </style>`;
+// The Cyber Week bar at the top of the screen comes from another Worker's script (rally-cyber, cyber.js), loaded by a tag in
+// the site's footer code. Owner request (Nov 30 2026): off. The tag is taken out of every page, so the script never loads.
+function mdCyberOff(html) {
+  return html && html.includes("/cyber.js") ? html.replace(/<script\b[^>]*\bsrc="https:\/\/rally-cyber\.[^"]*\/cyber\.js"[^>]*><\/script>/g, "") : html;
+}
 function mdTopBar(html) {
   if (!html || html.includes('id="rtt-top"') || !html.includes("rtl-ms")) return html;
   const h = html.indexOf("</head>");
@@ -6073,6 +6078,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           let out = mdRobots(html);
           try { out = mdAdNoteFix(out); } catch (e) {}
           try { out = mdTopBar(out); } catch (e) {}
+          try { out = mdCyberOff(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname)) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
@@ -6139,4 +6145,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
