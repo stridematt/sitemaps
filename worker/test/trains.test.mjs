@@ -159,6 +159,22 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("train scripts parse");
 }
 
+/* 6c. authority flow: state cards follow the data and link every ride, the by-state page and the homepage feed the hubs */
+{
+  const CARD = `<ul class="rtt-rcs" role="list"><li class="rtt-rc" data-q="New York"><h3 class="rtt-rc__h"><a href="/blog/christmas-train-ride-new-york">Christmas trains in New York</a></h3><p class="rtt-rc__meta">2 holiday trains &middot; No licensed Polar Express</p><p class="rtt-rc__hook">Hook.</p><details class="rtt-rc__rides"><summary>See all 2 rides</summary><p>Old (Utica); Older (Rush)</p></details></li></ul>`;
+  const c = TR.trStateCards(SHELL(CARD), T, "2026-12-02");
+  assert.match(c, /<p class="rtt-rc__meta">4 holiday trains &middot; Polar Express in Utica<\/p>/, "stale card counts follow the rides");
+  for (const t of DATA.trains) assert.ok(c.includes(`<a href="${t.page}">`), "every ride linked: " + t.id);
+  assert.ok(c.includes('href="/christmas-train-rides/new-york/this-weekend"') && c.includes("2 trains this weekend in New York"));
+  const by = TR.trByStateLayer(SHELL(`<div class="rtt-post" id="rtt-post-christmas-train-rides-by-state"><svg class="rtt-lights"></svg>${CARD}</div>`), T);
+  assert.ok(by.indexOf('id="rtt-tr-bystate"') < by.indexOf('class="rtt-rc"') && by.includes(`href="/christmas-train-rides"`));
+  assert.ok(nodes(by).some((x) => x["@type"] === "BreadcrumbList" && x.itemListElement[1].item === SITE + "/christmas-train-rides"), "the by-state page sits under the hub");
+  const home = TR.trHomeLayer(SHELL(`<section class="rh-season" id="rh-season" data-season="christmas"><h2>Christmas magic</h2></section><section class="rh-story">s</section>`), T);
+  assert.ok(home.indexOf('id="rtt-tr-home"') > home.indexOf('data-season="christmas"') && home.indexOf('id="rtt-tr-home"') < home.indexOf('class="rh-story"'));
+  for (const u of ["/christmas-train-rides", "/christmas-events-for-kids", "/christmas-live-around-the-world", "/christmas-events/new-york-ny/this-weekend"]) assert.ok(home.includes(`href="${u}"`), "homepage links " + u);
+  ok("authority flow: state cards, by-state page, homepage");
+}
+
 /* 7. the route answers only its own paths, and never throws */
 {
   const req = (p) => new Request(SITE + p);
