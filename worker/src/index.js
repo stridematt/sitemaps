@@ -2006,7 +2006,7 @@ function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-p
  return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent)),wd:(c.getAttribute("data-wd")||"").split(",").filter(Boolean).map(Number),ty:c.getAttribute("data-xf-ty")||""};}).filter(Boolean);}
 function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null,cov=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]){if(!range||r[3]>range[3])range=r;if(r[0]<=day&&day<=r[3]&&(!cov||r[3]>cov[3]))cov=r;}});if(cov)range=cov;
  var on=c.d.filter(function(r){return !(r[3]&&r[3]>r[0])&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
- else if(((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))&&!(c.wd&&c.wd.length&&c.wd.indexOf(new Date(day+"T12:00:00Z").getUTCDay())<0))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?range[3]:""});});
+ else if(((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))&&!(c.wd&&c.wd.length&&c.wd.indexOf(new Date(day+"T12:00:00Z").getUTCDay())<0))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?c.d.reduce(function(z,r){var e=r[3]||r[0];return e>z?e:z;},range[3]):""});});
  timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});runs.sort(function(a,b){return (a.rst||"99")>(b.rst||"99")?1:(a.rst||"99")<(b.rst||"99")?-1:0;});return {timed:timed,runs:runs};}
 function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
@@ -2069,8 +2069,10 @@ function mdShortTime(t) { if (MD_FR) return frTime(t); const m = /^(\d{1,2}):(\d
    never lists it on a day it is closed. null when every day, or when the line doesn't say. 0 = Sunday. */
 var MD_WDW = [[/\b(?:dimanches?|sundays?|sun)\b/, 0], [/\b(?:lundis?|mondays?|mon)\b/, 1], [/\b(?:mardis?|tuesdays?|tue|tues)\b/, 2], [/\b(?:mercredis?|wednesdays?|wed)\b/, 3], [/\b(?:jeudis?|thursdays?|thu|thur|thurs)\b/, 4], [/\b(?:vendredis?|fridays?|fri)\b/, 5], [/\b(?:samedis?|saturdays?|sat)\b/, 6]];
 function mdWeekdays(text) {
-  let t = " " + String(text || "").toLowerCase().replace(/[\u00a0\u202f]/g, " ") + " ";
-  if (/tous les jours|chaque jour|7\s*j\s*\/\s*7|7 jours sur 7|every day|daily|7 days a week/.test(t)) return null;
+  // hours given for some days ("(20 h le vendredi)", "lundi dès 14 h", "vendredi et samedi jusqu’à 21 h") are not opening days
+  let t = " " + String(text || "").toLowerCase().replace(/[\u00a0\u202f]/g, " ").replace(/\([^)]*\)/g, " ") + " ";
+  t = t.replace(/(?:(?:le |les )?(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)s?(?:\s*(?:,|et)\s*)?)+\s*(?:dès|à partir de|jusqu.à|jusqu.au)\s*\d[^,;.]*/g, " ");
+  if (/tous les jours|chaque jour|en semaine|les autres jours|du lundi au (?:vendredi|samedi|dimanche)|weekdays|7\s*j\s*\/\s*7|7 jours sur 7|every day|daily|7 days a week/.test(t)) return null;
   const dow = (w) => { for (const [re, d] of MD_WDW) if (re.test(w)) return d; return -1; };
   const W = "(dimanches?|lundis?|mardis?|mercredis?|jeudis?|vendredis?|samedis?|sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)";
   // a weekday that is part of a date ("samedi 5 décembre", "Saturday, Dec 5") is not a rule
@@ -2125,7 +2127,7 @@ function mdOnDay(cards, day) {
     const rs = E.filter((r) => r[3] && r[3] > r[0]), range = rs.filter((r) => r[0] <= day && day <= r[3]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0] || rs.sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
     const on = E.filter((r) => !rs.includes(r) && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
     if (on.length) for (const r of on) timed.push({ c, st: r[1] || "", en: r[2] || "" });
-    else if (((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) && !(c.wd && !c.wd.includes(mdDate(day).getUTCDay()))) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "", rend: range ? range[3] : "" });
+    else if (((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) && !(c.wd && !c.wd.includes(mdDate(day).getUTCDay()))) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "", rend: range ? E.reduce((z, r) => ((r[3] || r[0]) > z ? r[3] || r[0] : z), range[3]) : "" });
   }
   timed.sort((a, b) => ((a.st || "99") > (b.st || "99") ? 1 : -1));
   runs.sort((a, b) => ((a.rst || "99") > (b.rst || "99") ? 1 : (a.rst || "99") < (b.rst || "99") ? -1 : 0));
@@ -2974,6 +2976,8 @@ function mdFrTrust(html, today) {
     .replace(/Cette page recense \d+ activités? vérifiées?/g, () => `Cette page recense ${sg(N, "activité")} ${N > 1 ? "vérifiées" : "vérifiée"}`)
     .replace(/(^|[^\d])\d+( des )\d+( activités sont gratuites)/g, (m, pre, a, b) => `${pre}${F}${a}${N}${b}`)
     .replace(/Nous avons vérifié \d+ activités?/g, () => `Nous avons vérifié ${sg(N, "activité")}`)
+    .replace(/(Oui[.,]\s*)\d+ sur \d+(\s*(?:sont gratuites|:|,|et dont|dont))?/g, (m, a, b) => `${a}${F} sur ${N}${b && /dont/.test(b) ? ", dont" : b || ""}`)
+    .replace(/(?:L’une|L'une|l’une|l'une) des \d+ activités est gratuite/g, () => (F === 1 ? `L’une des ${N} activités est gratuite` : `${F} des ${N} activités sont gratuites`))
     .replace(/\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");
   out = cm.restore(out);
   // the jump links count the sections under them: what is still to come
@@ -6227,7 +6231,8 @@ function mdFrSoon(html, today) {
   if (!html || !html.includes('class="rtt-soon"')) return null;
   const city = mdText((html.match(/<h2 class="t">Noël avec les enfants (?:à|au|aux) <em>([^<]+)<\/em>/) || [])[1] || "");
   const md = (d) => `${frN(mdDate(d).getUTCDate())} ${FR_MOL[mdDate(d).getUTCMonth()]} ${d.slice(0, 4)}`;
-  const box = city ? `Sorties de Noël 2026 ${mdEsc(frA(city))} : nous vérifions encore les dates` : "Sorties de Noël 2026 : nous vérifions encore les dates";
+  const some = /Déjà confirmées/.test(html);
+  const box = (city ? `Sorties de Noël 2026 ${mdEsc(frA(city))}` : "Sorties de Noël 2026") + (some ? " : les premières sont confirmées, les autres arrivent" : " : nous vérifions encore les dates");
   let out = html.replace(/(<html\b[^>]*\blang=")[^"]*"/, '$1fr-FR"')
     .replace(/(<meta property="og:locale" content=")[^"]*"/, "$1fr_FR\"")
     .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")Les sorties de Noël[^"]*?arrivent fin novembre\.\s*/g, (m, k) => k + (city ? `Que faire à Noël ${mdEsc(frA(city))} avec les enfants ? ` : ""))
