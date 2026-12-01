@@ -2236,7 +2236,7 @@ function mdClock(nm) { const h = Math.floor(nm / 60), m = nm % 60; return MD_FR 
 /* the page's own city: from its post heading first. Squarespace's previous/next links name other cities' guides
    ("Christmas Events for Kids in Chicago (2026)"), so they never count (Nov 30 2026: Los Angeles said "in Chicago today"). */
 function mdCity(html) { const h1 = (html.match(/<h1 class="entry-title[^"]*"[^>]*>[\s\S]*?<\/h1>/) || [])[0]; if (h1) { const c = mdCityIn(h1); if (c) return c; } return mdCityIn(html.replace(/<h2 class="item-pagination-title">[\s\S]*?<\/h2>/g, "")); }
-function mdCityIn(html) { const fr = html.match(/Que faire à Noël avec les enfants (à|au|aux) ([^<?(]{2,40}?)\s*\?/) || html.match(/Noël (?:20\d\d )?(à|au|aux) ([^<:(]{2,40}?)\s*(?:&nbsp;|\u00a0|\s)*:\s*que faire/) || html.match(/Noël (à|au|aux) ([^<(]{2,40}?) avec les enfants/) || html.match(/Noël avec les enfants (à|au|aux) ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/); if (fr && MD_FR) return (fr[1] === "au" ? "Le " : fr[1] === "aux" ? "Les " : "") + fr[2].trim(); const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
+function mdCityIn(html) { const fr = html.match(/Que faire à Noël avec les enfants (à|au|aux) ([^<?(]{2,40}?)\s*\?/) || html.match(/Noël (?:20\d\d )?(à|au|aux) ([^<:(]{2,40}?)\s*(?:&nbsp;|\u00a0|\s)*:\s*que faire/) || html.match(/Noël (à|au|aux) ([^<(]{2,40}?) avec les enfants/) || html.match(/Noël avec les enfants (à|au|aux) ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/); if (fr && MD_FR) return (fr[1] === "au" ? "Le " : fr[1] === "aux" ? "Les " : "") + fr[2].trim().replace(/\s+et alentours$/, ""); const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
 function mdCanon(html) { return (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || ""; }
 /* everything the section, the sentence, the structured data and the text copy are drawn from */
 function mdAgendaData(html, today, nm) {
@@ -3983,10 +3983,17 @@ function mdFrHook(html, city, today) {
   const p = mdFrPicks(html, today, 4).map(([c, t]) => ln(c, t));
   return p.length >= 2 ? `${open} Parmi les incontournables : ${frAnd(p)}.` : open;
 }
+/* Dec 1 2026: a page whose events are mostly in neighbouring towns says so ("à Clamart et alentours") */
+function mdFrAround(html, city) {
+  const T = [...html.matchAll(/<section class="rtt-pe-ride[^"]*"[^>]*\bdata-xf-town="([^"]*)"/g)].map((m) => mdText(m[1]).toLowerCase());
+  if (T.length < 3) return "";
+  const c = String(city || "").toLowerCase(), own = T.filter((t) => t === c || t.startsWith(c + " ") || t.includes(c)).length;
+  return own / T.length < 0.5 ? " et alentours" : "";
+}
 function mdIntroFr(html, path) {
   const city = mdCity(html); if (!city || city === "this city") return null;
   const [n, f] = pageCountsOf(html); if (!n) return null;
-  const today = refToday(), yr = (html.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || today.slice(0, 4), aV = mdEsc(frA(city));
+  const today = refToday(), yr = (html.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || today.slice(0, 4), aV = mdEsc(frA(city)) + mdFrAround(html, city);
   const has = (slug) => html.includes(`href="/christmas-events/${slug}"`), link = (slug, t) => (has(slug) ? `<a href="/christmas-events/${slug}">${t}</a>` : t);
   const hook = mdFrHook(html, city, today) || `Noël ${aV} réserve plus de belles sorties qu’un seul mois de décembre ne peut en contenir.`;
   const nE = n === 1 ? "1 sortie de Noël vérifiée" : `${n} sorties de Noël vérifiées`;
@@ -4025,7 +4032,7 @@ function mdAudienceFr(html) {
   const [n, f] = pageCountsOf(html); if (!n) return html;
   const oldT = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "", yr = (oldT.match(/\b(20\d\d)\b/) || [])[1] || refToday().slice(0, 4);
   const cs = mdCardList(html).filter((c) => !c.last || c.last >= refToday()), mk = cs.filter((c) => c.ty.includes("market")).length;
-  const V = mdText(city), aV = frA(V), nS = n === 1 ? "1 sortie" : `${n} sorties`;
+  const V = mdText(city), aV = frA(V) + mdFrAround(html, city), nS = n === 1 ? "1 sortie" : `${n} sorties`;
   const cands = mk ? [`Noël ${aV} ${yr} en famille : ${nS} et ${mk > 1 ? "marchés" : "marché"} de Noël`, `Noël ${aV} ${yr} : ${nS} et ${mk > 1 ? "marchés" : "marché"} de Noël`, `Noël ${aV} ${yr} en famille : ${nS}`, `Noël ${aV} ${yr} : ${nS}`]
     : [`Que faire à Noël ${aV} en ${yr} ? ${nS} en famille et en amoureux`, `Que faire à Noël ${aV} en ${yr} ? ${nS} en famille`, `Noël ${aV} ${yr} : ${nS} en famille`, `Noël ${aV} ${yr} : que faire en famille`];
   const T = frTypo(cands.find((x) => x.length <= 65) || cands[cands.length - 1]);
