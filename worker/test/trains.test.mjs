@@ -175,6 +175,26 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("authority flow: state cards, by-state page, homepage");
 }
 
+/* 6d. the kids' events page speaks to kids, families and couples; its FAQ data matches the page word for word */
+{
+  const faqLd = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": SITE + "/christmas-events-for-kids#page", name: "Christmas Events for Kids Near Me (2026)" },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas Events for Kids", item: SITE + "/christmas-events-for-kids" }] },
+    { "@type": "FAQPage", mainEntity: ["Where can I find Christmas events for kids near me?", "What kinds of Christmas events for kids are in the guides?", "What else can families do here before Christmas?"].map((q) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: "a" } })) }] };
+  const page = `<!doctype html><html><head><title>Christmas Events for Kids Near Me 2026: 30,179 Events</title><meta name="description" content="30,179 Christmas events for kids in 3,939 cities across 111 countries: Santa visits, tree lightings, markets and holiday shows. Updated Nov 30."/><script type="application/ld+json">${JSON.stringify(faqLd)}</script></head><body><main id="page"><ol class="rtt-lp__crumb"><li><a href="/">Home</a></li><li aria-current="page">Christmas Events for Kids</li></ol><h1 class="rtt-lp__h1">Christmas events for kids <em>near you</em></h1><p>30,179 Christmas events for kids in 3,939 cities across 111 countries: Santa visits, story times, tree lightings, markets and holiday shows.</p><h2 class="xn-map__h" id="xn-map-h">30,179 Christmas events for kids <em>around the world</em></h2><h2 class="xn-sec-h">Questions parents ask</h2><details><summary>Where can I find Christmas events for kids near me?</summary><p>x</p></details><details><summary>What kinds of Christmas events for kids are in the guides?</summary><p>Santa, and local traditions such as Saint Nicholas visits. Christmas train rides have their own guide.</p></details><details><summary>What else can families do here before Christmas?</summary><p>x</p></details></main></body></html>`;
+  const k = TR.trKidsAudience(page);
+  assert.equal(title(k), "Christmas Events for Kids, Families & Couples Near Me 2026"); assert.ok(title(k).length <= 65);
+  assert.ok(desc(k).length <= 160 && desc(k).startsWith("30,179 Christmas events for kids, families and couples in 3,939 cities"), desc(k));
+  assert.match(k, /Christmas events for kids, families and couples <em>near you<\/em>/);
+  assert.ok(!/Questions parents ask|for kids <em>around/.test(k));
+  const vis = [...k.matchAll(/<details><summary>([^<]+)<\/summary>/g)].map((m) => m[1]);
+  const faq = nodes(k).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name);
+  assert.deepEqual(faq, vis, "FAQ data matches the questions shown, in order");
+  assert.ok(vis.includes("What are the best Christmas date ideas near me?"));
+  assert.equal(nodes(k).find((x) => x["@type"] === "BreadcrumbList").itemListElement[1].name, "Christmas Events for Kids, Families & Couples");
+  assert.equal(TR.trKidsAudience(k), k, "running twice changes nothing");
+  ok("kids' page audience: kids, families and couples");
+}
+
 /* 7. the route answers only its own paths, and never throws */
 {
   const req = (p) => new Request(SITE + p);
