@@ -2918,20 +2918,62 @@ function mdFoundBox(tldr, city) {
     + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
 }
+/* Dec 1 2026 (owner request, after the French audit): every number a French page states is the page's own count, the
+   same one saved to the database (rtt_page_counts, from pageCountsOf): the season's events and free events, past ones
+   included. The page's older sentences are rewritten to it; the section jump links, which count what is still to come,
+   say so; finished events leave the "grands rendez-vous" lists; "dates encore provisoires" goes (every date on the
+   page is confirmed); and the theme's leftovers (Previous / Next, English tags) are French or hidden. */
+function mdFrTrust(html, today) {
+  const [N, F] = pageCountsOf(html); if (!N) return html;
+  const cm = maskCards(html); let out = cm.out;
+  const sg = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+  out = out.replace(/(en recense )\d+( sur )\d+/g, (m, a, b) => a + F + b + N)
+    .replace(/(Voir les activités gratuites )\(\d+\)/g, (m, a) => `${a}(${F})`)
+    .replace(/Cette page recense \d+ activités? de Noël, dont \d+ en accès gratuit/g, () => `Cette page recense ${sg(N, "activité")} de Noël, dont ${F} en accès gratuit`)
+    .replace(/Cette page recense \d+ activités? vérifiées?/g, () => `Cette page recense ${sg(N, "activité")} ${N > 1 ? "vérifiées" : "vérifiée"}`)
+    .replace(/(^|[^\d])\d+( des )\d+( activités sont gratuites)/g, (m, pre, a, b) => `${pre}${F}${a}${N}${b}`)
+    .replace(/Nous avons vérifié \d+ activités?/g, () => `Nous avons vérifié ${sg(N, "activité")}`)
+    .replace(/\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");
+  out = cm.restore(out);
+  // the jump links count the sections under them: what is still to come
+  out = out.replace(/(<p class="rtt-fp__jump"[^>]*>[\s\S]*?<\/p>)/, (j) => j.replace(/>Gratuit </, ">Gratuites à venir <").replace(/>Payant ou tarif à vérifier </, ">Payantes à venir <"));
+  // the sign-up panel that says "0 autres activités" on a one-event page goes
+  out = out.replace(/<section class="rtt-ul"[^>]*>(?:(?!<\/section>)[\s\S])*?<b data-ul-count>0<\/b>[\s\S]*?<\/section>/, "");
+  // finished events leave the lists of highlights
+  const ended = new Set(), lastOf = new Map();
+  const cards = mdCardList(html), endedNames = new Set();
+  for (const c of cards) if (c.last) { if (c.slug) lastOf.set(c.slug, c.last); if (c.id) lastOf.set("#" + c.id, c.last); }
+  const pastAt = html.indexOf('id="town-past-events"');
+  if (pastAt > 0) for (const m of html.slice(pastAt).matchAll(/<section class="rtt-pe-ride[^"]*" id="([^"]+)"|data-rtt-evp="([a-z0-9-]+)"/g)) ended.add(m[1] ? "#" + m[1] : m[2]);
+  for (const [k, v] of lastOf) if (today && v < today) ended.add(k);
+  const endedLink = (h) => ended.has(h.startsWith("#") ? h : h.replace(/^\/christmas-events\//, ""));
+  for (const c of cards) if (c.name && ((c.slug && ended.has(c.slug)) || (c.id && ended.has("#" + c.id)))) endedNames.add(mdEsc(mdText(c.name)));
+  out = out.replace(/<nav id="rtt-big"[\s\S]*?<\/nav>/, (nav) => nav
+    .replace(/<li>(?:(?!<\/li>)[\s\S])*?href="((?:\/christmas-events\/[a-z0-9-]+)|#ev-[a-z0-9-]+)"(?:(?!<\/li>)[\s\S])*?<\/li>/g, (li, h) => (endedLink(h) ? "" : li))
+    // link lists ("Où voir le père Noël"): the finished ones go
+    .replace(/(<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, body, b) => a + body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (x, h) => (endedLink(h) ? "" : x)) + b)
+    // a sentence naming a finished event drops its name: "A, B et C" -> "A et C"
+    .replace(/(<dd>)([\s\S]*?)(<\/dd>)/g, (m, a, body, b) => { let t = body; for (const x of [...body.matchAll(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]) if (endedLink(x[1])) t = t.replace(new RegExp(`(?:,\\s*|\\s+et\\s+)?${x[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), ""); for (const nm of endedNames) for (const v of [nm, mdText(nm)]) { const e = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"); if (new RegExp(`(?:^|[\\s:,>])${e}(?=[,.]|\\s+et\\s)`).test(t)) t = t.replace(new RegExp(`(,\\s*|\\s+et\\s+)${e}(?=[,.]|\\s+et\\s)|${e}(,\\s*|\\s+et\\s+)`), (m0, p1, p2) => (p1 && /et/.test(p1) ? "" : p2 && /et/.test(p2) ? "" : "")); } t = t.replace(/:\s*,\s*/, " : ").replace(/,\s+([^,<]*<a [^>]*>[^<]*<\/a>)\s*\./, " et $1."); return a + t + b; }));
+  // theme leftovers
+  out = out.replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Previous(<\/div>)/g, "$1Précédent$2").replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Next(<\/div>)/g, "$1Suivant$2")
+    .replace(/<div class="blog-meta-item blog-meta-item--tags"/, '<div hidden class="blog-meta-item blog-meta-item--tags"');
+  return out;
+}
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
 var MD_FR_HTML = "";
 var MD_CF_CHECKS_FR = ["Les dates, les horaires et l’adresse exacte", "Les tarifs adultes, enfants et familles", "L’âge conseillé et ce que les enfants peuvent faire", "Le stationnement et les transports en commun", "Les toilettes, les tables à langer et l’accès poussette", "L’accessibilité et les options adaptées", "En intérieur ou en extérieur, et le plan B s’il pleut", "L’affluence à prévoir"];
 function mdFoundBoxFr(html, city) { return frTypo(mdFoundBoxFr0(html, city)); }
 function mdFoundBoxFr0(html, city) {
-  const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || ""), today = refToday(), up = cs.filter((c) => !c.last || c.last >= today);
-  const chip = (t) => up.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights") + chip("parade"), market = chip("market");
+  const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
+  const chip = (t) => cs.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights"), parade = chip("parade"), market = chip("market");
   const firsts = cs.map((c) => c.first).filter(Boolean).sort(), lasts = cs.map((c) => c.last).filter(Boolean).sort();
   const md = (d) => `${frN(mdDate(d).getUTCDate())} ${FR_MOL[mdDate(d).getUTCMonth()]}`;
   const facts = [
-    f ? `<strong>${f === n ? (n === 1 ? "Elle est gratuite" : `Les ${n} sont gratuites`) : `${f} sortie${f > 1 ? "s" : ""} gratuite${f > 1 ? "s" : ""}`}</strong>${f !== n ? `, <a href="#free-events">à voir ici</a>` : ""}` : "",
-    santa ? `<strong>Le père Noël :</strong> ${santa === 1 ? "1 rendez-vous confirmé" : santa + " rendez-vous confirmés"}` : "",
+    f ? `<strong>${f === n ? (n === 1 ? "Elle est gratuite" : `Les ${n} sont gratuites`) : `Sorties gratuites :`}</strong>${f !== n ? ` ${f} cette saison` : ""}` : "",
+    santa ? `<strong>Rencontres avec le père Noël :</strong> ${santa}` : "",
     market ? `<strong>Marchés de Noël :</strong> ${market}` : "",
-    lights ? `<strong>Illuminations et parades :</strong> ${lights}` : "",
+    lights ? `<strong>Illuminations :</strong> ${lights}` : "",
+    parade ? `<strong>Parades :</strong> ${parade}` : "",
     firsts.length && lasts.length ? (() => { const main = lasts[Math.floor((lasts.length - 1) * 0.85)], end = lasts[lasts.length - 1]; const late = lasts.length >= 5 && (mdDate(end) - mdDate(main)) / 864e5 > 14; return `<strong>La saison :</strong> du ${md(firsts[0])} au ${md(late ? main : end)}${late ? `, et quelques spectacles jusqu’au ${md(end)}` : ""}`; })() : "",
   ].filter(Boolean);
   const h = n ? `${n === 1 ? "1 sortie de Noël" : n + " sorties de Noël"} ${frA(city)}, vérifiées une à une` : `Toutes les sorties de Noël ${frA(city)}, vérifiées une à une`;
@@ -3867,8 +3909,8 @@ function mdIntroFr(html, path) {
   const nE = n === 1 ? "1 sortie de Noël vérifiée" : `${n} sorties de Noël vérifiées`;
   const free = f === n ? (n === 1 ? "et elle est gratuite" : "toutes gratuites") : f ? `dont ${f} gratuite${f > 1 ? "s" : ""}` : "";
   const lede = `<p class="rtt-post__lede">${hook} Ce guide rassemble tout : ${nE} ${aV} pour ${yr}${free ? ", " + free : ""}, à faire avec les enfants, en famille ou en amoureux. Nous vérifions chaque date et chaque détail sur le site de l’organisateur, et chaque fiche renvoie directement vers lui.</p>`;
-  const cl = mdCardList(html).filter((c) => (!c.last || c.last >= today));
-  const chip = (t) => cl.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), market = chip("market") + chip("food"), kids = chip("story") + chip("crafts") + chip("trains");
+  const call = mdCardList(html), cl = call.filter((c) => (!c.last || c.last >= today));
+  const chip = (t) => call.filter((c) => c.ty.includes(t)).length, any = (...ts) => call.filter((c) => ts.some((t) => c.ty.includes(t))).length, santa = chip("santa"), lights = any("lights", "parade"), show = chip("show"), market = any("market", "food"), kids = any("story", "crafts", "trains");
   const used = new Set([...hook.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
   const ex = (ts, re) => { const c = cl.find((c) => c.slug && has(c.slug) && !used.has(c.slug) && ((re && re.test(c.name)) || c.ty.some((t) => ts.includes(t)))); if (!c) return ""; used.add(c.slug); return link(c.slug, mdEsc(frName(c.name))); };
   const exK = ex(["santa", "story", "crafts", "trains"]), exF = ex(["lights", "parade", "show"]), exC = ex(["market", "lights"], /march[ée]|illumin|patin|concert|ballet|casse-noisette|f[ée]erie/i);
@@ -5903,7 +5945,7 @@ function addMultiDates(html, today) {
   out = mdFixUrls(out);
   try { out = mdEmailButtons(out, mdCity(out)); } catch (e) { console.log("email buttons", e && e.message); }
   try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""), ni = p && mdIntro(out, p); if (ni) out = out.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, () => ni); } catch (e) { console.log("intro", e && e.message); }
-  if (MD_FR) MD_FR_HTML = out;
+  if (MD_FR) { try { out = mdFrTrust(out, dayL); } catch (e) { console.log("fr trust", e && e.message); } MD_FR_HTML = out; }
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
@@ -6527,4 +6569,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
