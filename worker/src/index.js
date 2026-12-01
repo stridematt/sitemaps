@@ -7976,6 +7976,12 @@ async function serveLlms(path, request, ctx, env) {
   return new Response(request.method === "HEAD" ? null : text, { headers: { ...LLMS_HEADERS, "x-rtt-llms": from } });
 }
 __name(serveLlms, "serveLlms");
+/* Dec 1 2026 (owner): duplicate event pages merged into one. The duplicate's card is off its city page; the
+   Squarespace page itself stays published but is never served. */
+var RTT_REDIRECTS = {
+  // two pages for the San Diego Zoo's Jungle Bells split "jungle bells san diego zoo" at 10 and 11; this one had Dec 18 wrong
+  "/christmas-events/jungle-bells-san-diego-ca": "/christmas-events/jungle-bells-at-the-san-diego-zoo-ca",
+};
 var SITEMAP_FIX = [
   "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/sitemap/fix.json",
   "https://sitemaps.rallytakesthetrain.com/tools/sitemap/fix.json"
@@ -8206,6 +8212,9 @@ var index_default = {
         const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
         return new Response(JSON.stringify(r.results || []), { headers: ch });
       }
+      // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
+      { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
+        if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
       // Site-wide route (www.rallytakesthetrain.com/*, Nov 30 2026): only pages are worked on. Squarespace's own
       // machinery (its API, uploaded files, scripts, the editor, cart, checkout and member area) and any file
       // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
