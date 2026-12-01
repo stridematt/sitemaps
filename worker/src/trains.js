@@ -766,6 +766,76 @@ function trHomeLayer(html, T) {
   return out;
 }
 
+/* ---------- the kids' events page: copy for kids, families and couples (Dec 1 2026) ---------- */
+// Same audience change as the city pages (mdAudience): the Squarespace page and its address stay, the count healers run
+// first, and the words change as the page is served. Names of other pages ("Christmas history for kids", the gift guide)
+// stay as they are. The FAQ's structured data is rewritten from the same map, so it matches the page word for word.
+var TR_KIDS_FAQ_NEW = ["What are the best Christmas date ideas near me?", "Search your city at the top of this page: every city guide has an <em>As a couple</em> section with date ideas picked from its own events, such as light displays, Christmas markets, evening shows and tree lightings, and a list of free date ideas. For a night out on the rails, the <a href=\"/christmas-train-rides\">Christmas train guide</a> marks the evening, lights and dinner rides in every state."];
+var TR_KIDS_TEXT = [
+  [/Christmas events for kids <em>near you<\/em>/g, "Christmas events for kids, families and couples <em>near you</em>"],
+  [/Christmas events for kids near you/g, "Christmas events for kids, families and couples near you"],
+  [/: Santa visits, story times, tree lightings, markets and holiday shows\./g, ": Santa visits and story times for kids, tree lightings and parades for the whole family, and markets, light shows and evening concerts for couples."],
+  [/Find Christmas events for kids by city, state or country/g, "Find Christmas events by city, state or country"],
+  [/confirmed Christmas events for kids, and the bigger/g, "confirmed Christmas events for kids, families and couples, and the bigger"],
+  [/Christmas events for kids by country/g, "Christmas events by country"],
+  [/what we made for families this season/g, "what we made for families and couples this season"],
+  [/>Questions parents ask</g, ">Questions families ask<"],
+  [/Where can I find Christmas events for kids near me\?/g, "Where can I find Christmas events near me for kids, families and couples?"],
+  [/(\d[\d,]*) Christmas events for kids confirmed for (20\d\d)/g, "$1 Christmas events for kids, families and couples confirmed for $2"],
+  [/questions parents ask about Christmas where they live/g, "questions families ask about Christmas where they live"],
+  [/Which countries have Christmas events for kids in the guide\?/g, "Which countries have Christmas events in the guide?"],
+  [/What kinds of Christmas events for kids are in the guides\?/g, "What kinds of Christmas events are in the guides?"],
+  [/local traditions such as Saint Nicholas visits\. Christmas train rides have their own guide\./g, "local traditions such as Saint Nicholas visits for kids and families; Christmas markets, light displays, evening concerts, holiday shows and ice skating for couples. Christmas train rides, including evening and dinner trains, have their own guide."],
+  [/What else can families do here before Christmas\?/g, "What else can families and couples do here before Christmas?"],
+  [/Can I add my Christmas event for kids to a city guide\?/g, "Can I add my Christmas event to a city guide?"],
+  [/a free or ticketed Christmas event for children in (20\d\d)/g, "a free or ticketed Christmas event for kids, families or couples in $1"],
+  [/(<summary>)Christmas events for kids in ([^<]+)(<span>)/g, "$1Christmas events in $2$3"],
+  [/(\d[\d,]*) Christmas events for kids in (\d[\d,]*) cities/g, "$1 Christmas events for kids, families and couples in $2 cities"],
+  // the map heading and this page's own breadcrumb (visible and in its BreadcrumbList)
+  [/(<h2 class="xn-map__h"[^>]*>[\d,]+ Christmas events) for kids( <em>)/g, "$1$2"],
+  [/(<li aria-current="page">)Christmas Events for Kids(<\/li>)/g, "$1Christmas Events for Kids, Families &amp; Couples$2"],
+  [/("name": ?")Christmas Events for Kids(", ?"item": ?"https:\/\/www\.rallytakesthetrain\.com\/christmas-events-for-kids")/g, "$1Christmas Events for Kids, Families & Couples$2"]
+];
+function trKidsAudience(html) {
+  let out = html;
+  const year = (out.match(/Near Me (20\d\d)/) || [])[1] || String(TR_YEAR);
+  const N = (out.match(/<title>[^<]*?([\d,]{4,}) Events<\/title>/) || [])[1];
+  const title = `Christmas Events for Kids, Families & Couples Near Me ${year}`;
+  out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${title.replace(/&/g, "&amp;")}</title>`)
+    .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + title.replace(/&/g, "&amp;"));
+  // description: counts kept as the healer wrote them
+  out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")([^"]*)/g, (m, k, d) => {
+    const c = d.match(/^([\d,]+) Christmas events for kids in ([\d,]+) cities (?:across|and) ([\d,]+) countries[^.]*\.\s*(Updated [^.]+\.)?/);
+    if (!c) return k + d.replace(/Christmas events for kids(?!, families)/g, "Christmas events for kids, families and couples");
+    const opts = [`${c[1]} Christmas events for kids, families and couples in ${c[2]} cities and ${c[3]} countries: Santa, tree lightings, markets and shows.${c[4] ? " " + c[4] : ""}`,
+      `${c[1]} Christmas events for kids, families and couples in ${c[2]} cities and ${c[3]} countries: Santa, tree lightings, markets and shows.`];
+    return k + (opts.find((x) => x.length <= 160) || opts[1]);
+  });
+  // visible copy and the structured data use the same words
+  for (const [re, to] of TR_KIDS_TEXT) out = out.replace(re, to);
+  out = out.replace(/"name": ?"Christmas Events for Kids Near Me \((20\d\d)\)"/g, '"name": "Christmas Events for Kids, Families and Couples Near Me ($1)"');
+  // a date-ideas question for couples, on the page and in the FAQ data
+  if (!out.includes(TR_KIDS_FAQ_NEW[0])) {
+    out = out.replace(/(<details><summary>What else can families and couples do here before Christmas\?<\/summary>)/, `<details><summary>${TR_KIDS_FAQ_NEW[0]}</summary><p>${TR_KIDS_FAQ_NEW[1]}</p></details>$1`);
+    out = out.replace(/<script type="application\/ld\+json"([^>]*)>([\s\S]*?)<\/script>/g, (m, a, body) => {
+      if (!/"FAQPage"/.test(body)) return m;
+      try {
+        const j = JSON.parse(body), g = j["@graph"] || [j];
+        for (const n of g) {
+          if (n["@type"] === "CollectionPage") n.audience = [{ "@type": "PeopleAudience", audienceType: "Kids" }, { "@type": "PeopleAudience", audienceType: "Families" }, { "@type": "PeopleAudience", audienceType: "Couples" }];
+          if (n["@type"] !== "FAQPage" || !Array.isArray(n.mainEntity)) continue;
+          if (n.mainEntity.some((q) => q.name === TR_KIDS_FAQ_NEW[0])) continue;
+          const at = n.mainEntity.findIndex((q) => /^What else can families/.test(q.name));
+          const q = { "@type": "Question", name: TR_KIDS_FAQ_NEW[0], acceptedAnswer: { "@type": "Answer", text: TR_KIDS_FAQ_NEW[1].replace(/<[^>]+>/g, "") } };
+          n.mainEntity.splice(at < 0 ? n.mainEntity.length : at, 0, q);
+        }
+        return `<script type="application/ld+json"${a}>${trJson(j)}</script>`;
+      } catch (e) { return m; }
+    });
+  }
+  return out;
+}
+
 /* ---------- the kids' events page (/christmas-events-for-kids) ---------- */
 // the biggest cities with a today page: the links Google sees, before the visitor's own city replaces them
 var TR_NOW_CITIES = [["New York City", "/christmas-events/new-york-ny/this-weekend"], ["Los Angeles", "/christmas-events/los-angeles-ca/this-weekend"], ["Chicago", "/christmas-events/chicago-il/this-weekend"], ["Houston", "/christmas-events/houston-tx/this-weekend"], ["Phoenix", "/christmas-events/phoenix-az/this-weekend"], ["Philadelphia", "/christmas-events/philadelphia-pa/this-weekend"], ["San Antonio", "/christmas-events/san-antonio-tx/this-weekend"], ["San Diego", "/christmas-events/san-diego-ca/this-weekend"], ["Dallas", "/christmas-events/dallas-tx/this-weekend"], ["Austin", "/christmas-events/austin-tx/this-weekend"], ["Seattle", "/christmas-events/seattle-wa/this-weekend"], ["Denver", "/christmas-events/denver-co/this-weekend"], ["Nashville", "/christmas-events/nashville-tn/this-weekend"], ["Boston", "/christmas-events/boston-ma/this-weekend"], ["Atlanta", "/christmas-events/atlanta-ga/this-weekend"], ["Miami", "/christmas-events/miami-fl/this-weekend"]];
@@ -939,7 +1009,7 @@ async function trainsLayer(request, res, ctx, env) {
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
       else if (g) { out = await trGuideLayer(html, g[1], T, env); kind = "guide"; }
       else if (isHub) { out = trHubLayer(html, T); kind = "hub"; }
-      else if (isKids) { out = trKidsLayer(html, T); kind = "kids"; }
+      else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
     } catch (e) { console.log("trains layer", kind, e && e.message); out = null; }
@@ -956,5 +1026,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
