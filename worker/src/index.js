@@ -2200,11 +2200,11 @@ function mdSumTextFr(o) {
   } else {
     s = (o.fin ? "Encore " : "") + ev(o.n0) + " au programme aujourd’hui " + at + fr(o.n0, o.fr0) + ".";
     if (o.next) s += o.next.now ? " En ce moment\u00a0: " + o.next.name + "." : " Prochain rendez-vous\u00a0: " + o.next.name + " à " + o.next.time + ".";
-    else if (o.incl.length) s += " À voir aussi aujourd’hui\u00a0: " + two(o.incl) + ".";
+    else if (o.incl.length && o.n0 > o.incl.length) s += " À voir aussi aujourd’hui\u00a0: " + two(o.incl) + ".";
   }
   if (o.wn) {
     var who = o.label === "Tomorrow" ? "Demain" : o.label === "Next weekend" ? "Le week-end prochain" : o.label === "Also this weekend" ? "Dimanche" : "Ce week-end";
-    s += " " + who + "\u00a0: " + (o.wn === 1 ? "1 sortie" : o.wn + " sorties") + (o.wfr ? (o.wfr === 1 ? ", dont 1 gratuite" : ", dont " + o.wfr + " gratuites") : "") + ".";
+    s += " " + who + "\u00a0: " + (o.wn === 1 ? "1 sortie" : o.wn + " sorties") + (o.wfr ? (o.wfr === o.wn ? (o.wn === 1 ? ", gratuite" : ", toutes gratuites") : o.wfr === 1 ? ", dont 1 gratuite" : ", dont " + o.wfr + " gratuites") : "") + ".";
   }
   return s;
 }
@@ -2266,9 +2266,9 @@ function mdAgenda(html, today, nm, ex) {
   const count0 = ids0.size ? `<p class="rtt-ag__n">${mdEvN(ids0.size)} ${P.tomorrow ? F("tomorrow", "demain") : P.finished ? F("still to come today", "encore à venir aujourd’hui") : F("today", "aujourd’hui")}${free0 ? `, ${mdFreeN(free0)}` : ""}</p>` : "";
   const off = (ex && ex.off) || "", stamp = `${today}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${off}`;
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
-  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${MD_FR ? `Mis à jour le ${mdLongNoYear(today)} à ${mdClock(nm)} (heure ${frDe(city)}).` : `Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.`}</time> ${A.sum}</p>`;
+  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${MD_FR ? `Mis à jour le ${mdLongNoYear(today)} à ${mdClock(nm)} (heure de Paris).` : `Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.`}</time> ${A.sum}</p>`;
   const fin = P.finished ? `<p class="rtt-ag__more">${MD_FR ? `${P.finished === 1 ? "1 sortie plus tôt aujourd’hui est terminée" : P.finished + " sorties plus tôt aujourd’hui sont terminées"}` : `${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished`}</p>` : "";
-  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${MD_FR ? ` data-at="${mdEsc(mdText(frA(city)))}" data-de="${mdEsc(mdText(frDe(city)))}" data-lang="fr"` : ""}${tzAttr}${A.wk ? ` data-wk="${A.wk}"` : ""} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">${F(`Coming up in ${city}`, `Au programme ${frA(city)}`)}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${MD_FR ? ` data-at="${mdEsc(mdText(frA(city)))}" data-de="de Paris" data-lang="fr"` : ""}${tzAttr}${A.wk ? ` data-wk="${A.wk}"` : ""} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">${F(`Coming up in ${city}`, `Au programme ${frA(city)}`)}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? F(`Also open ${fl}`, `À voir aussi ${fl}`) : "", P.D0.timed.length ? 5 : 8, !P.tomorrow, A.wk, "today") : `<p class="rtt-ag__n">${F(`Nothing on our list ${fl}.`, `Rien sur notre liste ${fl}.`)}</p>`}${fin}</div>`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${mdLabel(P.label)} <span>${MD_FR ? mdDaysFr(P.days) : P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${mdEvN(wAll.size)} ${whenR}${wFree ? `, ${mdFreeN(wFree)}` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? F("Open all weekend:", "Tout le week-end\u00a0:") : F("Also open:", "À voir aussi\u00a0:"), 6, false, A.wk, "open") : `<p class="rtt-ag__n">${F("Nothing on our list yet.", "Rien sur notre liste pour l’instant.")}</p>`}</div>`
     + `</div>` + (A.wk ? `<a class="rtt-ag__all" href="${A.wk}" data-ag><span>${F(`See everything on ${fl} and ${headR}`, `Tout voir pour ${fl} et ${headR}`)}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>` : "") + `</section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map(), true) : "");
@@ -2300,7 +2300,7 @@ function mdMarkdown0(html, base, wx) {
   const runs = (r, lab) => (r.length ? `\n\n${lab} ${r.map((x) => link(x.c) + fr(x.c)).join(", ")}` : "");
   const y = (d) => d.slice(0, 4), first = A.first.toLowerCase();
   let md = MD_FR ? `# Noël ${aC} avec les enfants, en famille et en amoureux : ${first} et ${mdLabel(A.P.label).toLowerCase()}\n\n`
-    + `Mis à jour à ${mdClock(nm)}, ${mdLongNoYear(day)} ${y(day)} (heure de ${city}${L ? ", UTC" + L.off : ""}). Cette copie est reconstruite automatiquement à partir du guide, au moins une fois par heure.\n`
+    + `Mis à jour à ${mdClock(nm)}, ${mdLongNoYear(day)} ${y(day)} (heure ${MD_FR ? "de Paris" : "de " + city}${L ? ", UTC" + L.off : ""}). Cette copie est reconstruite automatiquement à partir du guide, au moins une fois par heure.\n`
     + (mdHasWk(base) ? `Aujourd’hui et ce week-end, avec les horaires et les détails : ${url}${MD_WK}\n` : "") + `Le guide complet de la saison, avec la carte, les photos et l’ajout à l’agenda : ${url}\n\n`
     + `${T(A.sum)}\n\nNoël en direct dans le monde entier (illuminations, marchés, parades et père Noël, gratuit) : ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
     + `## ${A.first} : ${mdLongNoYear(A.P.d0)} ${y(A.P.d0)}\n\n`
@@ -2671,7 +2671,7 @@ function mdWeekendPage0(html, base, sv, wx) {
   const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
     + `<nav class="rtt-wk__bc" aria-label="${F("Breadcrumb", "Fil d’Ariane")}">${MD_FR ? `<a href="/christmas-events/noel-avec-les-enfants-france">Noël en France</a>` : `<a href="/christmas-events-for-kids">Christmas events</a>`}<span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>${F("Today and this weekend", "Aujourd’hui et ce week-end")}</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
-    + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure ${frDe(A.city)}).`)}</time> ${A.sum}</p>`
+    + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure de Paris).`)}</time> ${A.sum}</p>`
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="${F("On this page", "Sur cette page")}">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">${F("Free only", "Gratuit uniquement")}</button></nav>`
     + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_WK_JS);
@@ -3000,12 +3000,27 @@ function mdFrTrust(html, today) {
   // the filter chips: "1 marché", not "1 Marchés" is the chip's label, so it stays; the FAQ line about sign-ups only when one is needed
   out = out.replace(/ Certaines demandent tout de même une inscription\./g, "");
   // a list's own count is the number of names it shows; the button keeps the season's total
-  out = out.replace(/(<span class="rtt-lx__n">)\d+ (sorties?)( <span class="rtt-ok">[^<]*<\/span>)?(<\/span>[\s\S]*?<\/summary>)(\s*<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, w, ok, mid, p0, body, p1) => { const k = (body.match(/<a href="(?:\/christmas-events\/|#ev-)/g) || []).length; return `${a}${k} ${k > 1 ? "sorties" : "sortie"} à venir${ok || ""}${mid}${p0}${body}${p1}`; });
+  out = out.replace(/(<h3>([^<]*)<\/h3>\s*<span class="rtt-lx__n">)\d+ (sorties?)( <span class="rtt-ok">[^<]*<\/span>)?(<\/span>[\s\S]*?<\/summary>)(\s*<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, h3, w, ok, mid, p0, body, p1) => { const up = cards.filter((c) => !(c.last && today && c.last < today) && !endedNames.has(mdEsc(mdText(c.name))));
+      const k = /gratuit/i.test(h3) ? up.filter((c) => c.fl.includes("free")).length : /p[èe]re no[ëe]l/i.test(h3) ? up.filter((c) => c.ty.includes("santa")).length : (body.match(/<a href="(?:\/christmas-events\/|#ev-)/g) || []).length; return `${a}${k} ${k > 1 ? "sorties" : "sortie"} à venir${ok || ""}${mid}${p0}${body}${p1}`; });
   out = out.replace(/(Voir les activités gratuites) \((\d+)\)/g, (m, a, n) => `Toutes les activités gratuites de la saison (${n})`);
   // French punctuation after a link: no space before a comma or a full stop
   out = out.replace(/<\/a>[ \t]+([,.])(?=\s|<)/g, "</a>$1");
   // after a colon, a heading carries on in lower case ("Gratuit : activités de Noël…")
   out = out.replace(/((?:Gratuit|Payant ou tarif à vérifier)\s*(?:&nbsp;|\u00a0|\u202f)?:\s*)Activités/g, "$1activités");
+  // every list of event links on the page (markets, free, père Noël): finished events go
+  out = out.replace(/(<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, body, b) => a + body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (x, h) => (endedLink(h) ? "" : x)) + b);
+  // the card date tiles too: "sam. / 5 / déc.", "du / 27 / nov. au 3 janv.", "dès le / 5 / déc. · 2 dates"
+  out = out.replace(/<span class="rtt-xt__m">([^<]{2,8})<\/span><span class="rtt-xt__d">(\d{1,2})<\/span><span class="rtt-xt__s">([^<]{0,24})<\/span>/g, (m, mo, d, x) => {
+    const [t, b] = /^au\s/.test(x) ? ["du", `${mo} ${x}`] : /^\d+ (?:dates?|jours?)$/.test(x) ? ["dès le", `${mo} · ${x}`] : x ? [x, mo] : ["", mo];
+    return `<span class="rtt-xt__m">${t}</span><span class="rtt-xt__d">${d}</span><span class="rtt-xt__s">${b}</span>`; });
+  // "Rally le corgi a trouvé N autres activités" says the same number as its "+N" badge
+  out = out.replace(/(<span class="rtt-ul__more">\+(\d+)<\/span>[\s\S]{0,600}?<b data-ul-count>)\d+(<\/b>)/g, "$1$2$3");
+  // the highlights heading counts what it shows
+  out = out.replace(/<nav id="rtt-big"[\s\S]*?<\/nav>/, (nav) => { const k = nav.split("<li>").length - 1; return k ? nav.replace(/Les \d+ rendez-vous/, `Les ${k} rendez-vous`).replace(/\b(?:Les|les) (?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze) (rendez-vous|sorties)\b/, `les ${k} $1`) : nav; });
+  // an address that repeats itself ("Cours Mirabeau, Cours Mirabeau, Aix")
+  out = out.replace(/(<span class="rtt-xc__v">(?:<a [^>]*>)?)([^<,]{4,70}), \2(?=[,<])/g, "$1$2");
+  // research notes that were never meant for parents
+  out = out.replace(/(<p>|<p class="rtt-ev__tip">(?:<b>[^<]*<\/b>\s*)?)([^<]*)(<\/p>)/g, (m, a, t, b) => { const u = t.replace(/(?:^|(?<=[.!?]\s))[^.!?]*(?:est déduit|La fiche (?:parle|ne précise|reprend|indique)|la fiche reprend|selon une autre source|selon (?:la|une) source|quand cette page a été écrite|Nous n’avons pas trouvé|Les noms sont traduits)[^.!?]*[.!?]\s*/g, ""); return u.trim() ? a + u + b : a + t + b; });
   // date tiles read the French way: "ven. 4 déc.", "du 27 nov. au 3 janv."
   out = out.replace(/<span class="rb-d"><i>([^<]{2,8})<\/i><b>(\d{1,2})<\/b><em>([^<]{0,24})<\/em><\/span>/g, (m, mo, d, x) => /^\d+ dates?$/.test(x) ? `<span class="rb-d"><i>dès le</i><b>${d}</b><em>${mo} · ${x}</em></span>` : /^au\s/.test(x)
     ? `<span class="rb-d"><i>du</i><b>${d}</b><em style="white-space:normal">${mo} ${x}</em></span>`
@@ -3015,7 +3030,7 @@ function mdFrTrust(html, today) {
   // the byline date: the day the page was last rebuilt, not the day the post was first written
   if (today) out = out.replace(/(<p class="rtt-post__meta"><span>)Mis à jour le <time datetime="[^"]*">[^<]*<\/time>(?: · \d+ min de lecture)?/, (m, a) => `${a}Mis à jour le <time datetime="${today}">${frN(mdDate(today).getUTCDate())} ${FR_MOL[mdDate(today).getUTCMonth()]} ${today.slice(0, 4)}</time>`);
   // the Christmas Eve tracker keeps a French name
-  out = out.replace(/(?:le |Le )?Christmas Eve Express de Rally/g, (m) => (/^Le /.test(m) ? "Le " : /^le /.test(m) ? "le " : "") + "suivi du soir de Noël de Rally").replace(/Christmas Eve Express/g, "suivi du soir de Noël");
+  out = out.replace(/(?:le |Le )?Christmas Eve Express de Rally/g, (m) => (/^Le /.test(m) ? "Le " : /^le /.test(m) ? "le " : "") + "Noël en direct de Rally").replace(/Christmas Eve Express/g, "Noël en direct");
   // previous / next posts in English (other countries' guides) leave the French page
   out = out.replace(/<a href="(\/christmas-events\/[^"]+)" class="item-pagination-link item-pagination-link--(?:prev|next)">[\s\S]*?<\/a>/g, (m, h) => (/^\/christmas-events\/noel-/.test(h) ? m : ""));
   // research notes written in early November read as stale on the page: drop their date stamps
@@ -3032,8 +3047,9 @@ function mdFrStale(html) {
   const R = (re, to) => (html = html.replace(new RegExp(re, "g"), to));
   R(`(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
   R(`Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
-  R(`${S}+(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "");
-  R(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "");
+  html = html.replace(/[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
+    .replace(new RegExp(`${S}+(?:en${S}+)?(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "g"), "")
+    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""));
   R(`n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
   R(`n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
   R(`Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
@@ -3950,10 +3966,11 @@ function mdWhenFr(c, today) {
 function frName(n) { n = mdText(String(n || "")).replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+[-–—]\s+.*$/, "").replace(/\u00a0/g, " ").trim(); const k = n.search(/\s:\s/); return k > 12 ? n.slice(0, k).trim() : n; }
 function mdFrPicks(html, today, max, skip) {
   const cl = mdCardList(html).filter((c) => c.name && (!c.last || c.last >= today) && !(skip && skip.has(c.slug)));
-  const score = (c) => (c.run ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 2 : 0) + (/march[ée] de no[ëe]l|illuminations?|patinoire|parade|village de no[ëe]l|f[ée]erie/i.test(c.name) ? 2 : 0) - (/\b(?:atelier|lecture|biblioth|m[ée]diath|bricolage|heure du conte)/i.test(c.name) ? 3 : 0);
+  const home = String(mdCity(html) || "").toLowerCase();
+  const score = (c) => (home && c.town && c.town.toLowerCase().includes(home) ? 4 : 0) + (c.run ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 2 : 0) + (/march[ée] de no[ëe]l|illuminations?|patinoire|parade|village de no[ëe]l|f[ée]erie/i.test(c.name) ? 2 : 0) - (/\b(?:atelier|lecture|biblioth|m[ée]diath|bricolage|heure du conte)/i.test(c.name) ? 3 : 0);
   const seen = new Set(), out = [];
   for (const c of cl.map((c, i) => [c, score(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0])) {
-    const t = frName(c.name), k = t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim().split(" ").slice(0, 4).join(" ");
+    const t = frName(c.name), k = t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim().replace(/^(?:le|la|les|l|un|une) /, "").split(" ").slice(0, 3).join(" ");
     if (!t || t.length > 70 || seen.has(k)) continue; seen.add(k); out.push([c, t]); if (out.length === max) break;
   }
   return out;
@@ -5018,7 +5035,7 @@ function mdCardList(html) {
     const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 30000);
     const slug = (/data-rtt-evp="([^"]+)"/.exec(body) || /href="\/christmas-events\/([a-z0-9-]+-[a-z]{2})"/.exec(body) || [])[1] || "";
     const ds = (c.d || []).map((x) => [x[0], x[3] || x[0]]), last = ds.reduce((z, x) => (x[1] > z ? x[1] : z), ""), first = ds.reduce((z, x) => (!z || x[0] < z ? x[0] : z), "");
-    out.push({ dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]), id: (/\bid="(ev-[^"]+)"/.exec(a) || [])[1] || "", town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), u: c.u || "" });
+    out.push({ town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]), id: (/\bid="(ev-[^"]+)"/.exec(a) || [])[1] || "", town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), u: c.u || "" });
   }
   return out;
 }
