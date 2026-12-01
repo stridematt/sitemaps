@@ -210,6 +210,17 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("kids' page: book section removed");
 }
 
+/* 6e2. no "Put Rally under the tree" buy band on the kids' events page (Matt, Dec 1) */
+{
+  const band = `<div class="xn-buy"><img src="x.jpg" alt=""><div><h2 class="xn-buy__h">Put Rally under the tree</h2><p>Book</p></div><div class="xn-buy__btns"><a href="https://www.amazon.com/dp/B0BLJG8VKL">Buy on Amazon</a><a href="/shop/p/author-signed-copy-rally-takes-the-train">Get a signed copy</a></div></div>`;
+  const page = `<section class="xn-more"><a href="/train-museums">m</a></section> ${band} <section class="xn-qa" id="faq"><h2>Questions</h2></section>`;
+  const o = TR.trKidsNoBook(page);
+  assert.ok(!o.includes("Put Rally under the tree") && !o.includes("xn-buy"), "buy band gone");
+  assert.ok(o.includes('href="/train-museums"') && o.includes('id="faq"'), "neighbours kept");
+  assert.equal((o.match(/<div/g) || []).length, (o.match(/<\/div>/g) || []).length, "divs balanced");
+  assert.equal(TR.trKidsNoBook(o), o, "idempotent");
+}
+
 /* 6f. below the globe: organized, collapsible, nothing removed */
 {
   const page = `<main><section class="xn-map" id="map">globe</section><section class="xn-browse" id="other-countries"><h2 class="xn-browse__h">Christmas events by country</h2><h3 class="xn-grp">Europe <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/croatia">Croatia</a></li></ul><h3 class="xn-grp">The Americas <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/canada">Canada</a></li></ul></section><article class="rtt-lp rtt-xn2"><section aria-labelledby="xn-more-h"><h2 class="xn-sec-h" id="xn-more-h">More</h2></section><section class="xn-qa" id="faq"><h2>Q</h2></section><section class="xn-az" id="all-cities"><h2 class="xn-sec-h">A to Z</h2><h3 class="xn-grp">Europe</h3><details class="xn-az__c" id="az-hr"><summary>Croatia</summary><div class="xn-az__in"><a href="/christmas-events/zagreb-hr">Zagreb</a></div></details></section><section class="xn-kx"><h2>Keep exploring</h2></section><section class="xn-mx"><h2>Merry Christmas</h2></section></article></main></body>`;
