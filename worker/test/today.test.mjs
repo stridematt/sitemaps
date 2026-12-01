@@ -639,3 +639,11 @@ console.log(`${n} today-page tests passed`);
   if (M.mdTopBar(none) !== none) throw new Error("top bar: a page without the strip must be left alone");
   console.log("ok top bar");
 }
+
+// Cyber Week bar off (mdCyberOff): the cyber.js tag is removed, other scripts stay
+{
+  const pg = '<body><script src="https://x/a.js"></script><script src="https://rally-cyber.billowing-wave-c5de.workers.dev/cyber.js" async type="03b9-text/javascript"></script><p>hi</p></body>';
+  const o = M.mdCyberOff(pg);
+  if (o !== '<body><script src="https://x/a.js"></script><p>hi</p></body>' || M.mdCyberOff(o) !== o) throw new Error("cyber off");
+  console.log("ok cyber bar off");
+}
