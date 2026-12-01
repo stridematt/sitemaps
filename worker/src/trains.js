@@ -493,7 +493,8 @@ function trRidePage(guideHtml, t, T, day, deps, img) {
   const url = TR_SITE + t.page, sn = trStateName(t), nm = trShortName(t), st = trStatus(t, day);
   const near = T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 4);
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
-  const titles = [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates & Tickets`, `${trClip(nm, 50)} ${TR_YEAR}`];
+  const tail = ` ${TR_YEAR}: Dates & Tickets`;
+  const titles = [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
   const title = titles.find((x) => x.length <= 65) || titles[3];
   const descs = [`${nm} in ${t.town}, ${t.st}, ${TR_YEAR}: ${trSpan(t) || "dates"}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for kids, families and couples.`,
     `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. Dates, tickets and tips for families.`];
@@ -736,8 +737,19 @@ var TR_PAGE_RE = /^\/christmas-train-rides\/([a-z-]+)\/([a-z0-9-]+)\/?$/;
 // today pages fetch their city page: the visitor's browser headers but never their cookies (the result is shared).
 async function trFetchGuide(st, request) {
   const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }
-  const r = await fetch(new Request(new URL(trGuideUrl(st), request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
-  return r.ok && (r.headers.get("content-type") || "").includes("text/html") ? await r.text() : null;
+  const key = `https://rtt-trains.internal/shell/${st}`;
+  for (let i = 0; i < 2; i++) {
+    try {
+      const r = await fetch(new Request(new URL(trGuideUrl(st), request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
+      if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) {
+        const html = await r.text();
+        if (html.includes('<main id="page"')) { try { await caches.default.put(key, new Response(html, { headers: { "cache-control": "public, max-age=86400" } })); } catch (e) { } return html; }
+      }
+    } catch (e) { }
+  }
+  // Squarespace slow or down: the last good copy of the guide's frame (a day old at most), never a 404
+  try { const hit = await caches.default.match(key); if (hit) return await hit.text(); } catch (e) { }
+  return null;
 }
 // Pages and files this module answers itself. Returns a Response or null.
 async function trainsRoute(request, ctx, env, deps) {
