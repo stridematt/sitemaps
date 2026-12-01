@@ -39,6 +39,23 @@ Then a
 "Christmas trains near <city>" block on every U.S. city page with a ride within 120 miles, and
 `/sitemap-train-pages.xml` (the pages the Worker builds), listed in the sitemap index.
 
+## Authority flow (Dec 1 2026, from Search Console and GA4)
+
+Google Analytics (last 28 days): `/christmas-train-rides` is the most viewed page on the site (2,535 views), the kids'
+events page second (2,351), the homepage the top landing page (1,380 sessions, 39% engagement). The state guides hold
+readers (72% engaged) but send them on rarely (1.3 pages per visit). `/blog/christmas-train-rides-by-state` ranks
+better than the hub (position 6.6 against 12.5) and the state guides link both. Ad revenue is not linked to GA4, so
+pageviews stand in for earnings. What the Worker does with that:
+
+- **State cards** (`li.rtt-rc`) on the hub and the by-state page: count, Polar Express line and "See all N rides" from
+  the data, every ride linked to its page (261 links from the two strongest train pages), and a "this weekend" link
+  to each state's today page. The hub's cards were stale on 20 of 50 states (Pennsylvania said 16, the guide has 27).
+- **By-state page:** trains near you at the top, breadcrumb Home › Christmas Train Rides › By state, and a link up to
+  the hub, so the two pages point at each other rather than compete.
+- **Homepage:** under its Christmas section, happening today, trains this weekend, and links to the hub, the kids'
+  events page and the live globe.
+- **State guides:** "Just over the state line": the guides of neighbouring states with a ride within 75 miles.
+
 ## The data (`tools/trains/`)
 
 - `build_trains.py` reads the 50 state guides' ride cards (`section.rtt-pe-ride`: operator, boarding point, season,
