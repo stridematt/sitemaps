@@ -210,6 +210,17 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("kids' page: book section removed");
 }
 
+/* 6e2. no "Put Rally under the tree" buy band on the kids' events page (Matt, Dec 1) */
+{
+  const band = `<div class="xn-buy"><img src="x.jpg" alt=""><div><h2 class="xn-buy__h">Put Rally under the tree</h2><p>Book</p></div><div class="xn-buy__btns"><a href="https://www.amazon.com/dp/B0BLJG8VKL">Buy on Amazon</a><a href="/shop/p/author-signed-copy-rally-takes-the-train">Get a signed copy</a></div></div>`;
+  const page = `<section class="xn-more"><a href="/train-museums">m</a></section> ${band} <section class="xn-qa" id="faq"><h2>Questions</h2></section>`;
+  const o = TR.trKidsNoBook(page);
+  assert.ok(!o.includes("Put Rally under the tree") && !o.includes("xn-buy"), "buy band gone");
+  assert.ok(o.includes('href="/train-museums"') && o.includes('id="faq"'), "neighbours kept");
+  assert.equal((o.match(/<div/g) || []).length, (o.match(/<\/div>/g) || []).length, "divs balanced");
+  assert.equal(TR.trKidsNoBook(o), o, "idempotent");
+}
+
 /* 6g. the train hub works like the kids' page: near you, today, weekend, live; below the map organized; one FAQ in data */
 {
   const u = DATA.trains[0];

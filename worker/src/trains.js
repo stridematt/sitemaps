@@ -344,7 +344,8 @@ function trLink(t) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}
 /* ---------- state guide (/blog/christmas-train-ride-<state>) ---------- */
 /* Dec 1 2026 (owner, Search Console test): the New York train guide is the site's busiest New York page and did not
    link the New York City events guide; a state guide can name its big-city events page here */
-var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"] };
+var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"],
+  "illinois": ["/christmas-events/chicago-il", "Christmas events in Chicago for kids and families"] };
 function trTitleState(sn, c) {
   const opts = c.licensed
     ? [`${sn} Christmas Train Rides ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & More`]
@@ -1113,7 +1114,15 @@ function trKidsAudience(html) {
 /* ---------- the kids' events page: no "Look inside the book" section (Dec 1 2026, Matt) ---------- */
 // The section, its page-turner script (which already skips when the section is missing) and the style block that only
 // styles it. Other pages keep their book preview.
+/* also the "Put Rally under the tree" buy band (Matt, Dec 1): <div class="xn-buy">…</div> */
+function trKidsNoBuy(html) {
+  const s = html.indexOf('<div class="xn-buy"'); if (s < 0) return html;
+  let depth = 0, e = -1;
+  for (const m of html.slice(s).matchAll(/<div\b|<\/div>/g)) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) { e = s + m.index + m[0].length; break; } }
+  return e < 0 ? html : html.slice(0, s) + html.slice(e);
+}
 function trKidsNoBook(html) {
+  html = trKidsNoBuy(html);
   const i = html.indexOf('id="rtt-look-inside"'); if (i < 0) return html;
   const s = html.lastIndexOf("<section", i); if (s < 0) return html;
   let depth = 0, e = -1;
