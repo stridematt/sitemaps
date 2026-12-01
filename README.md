@@ -1,5 +1,25 @@
 # Rally Takes the Train sitemaps
 
+## Start here (status on Dec 1 2026)
+
+This repo holds the sitemaps, the `rtt-hreflang` Cloudflare Worker that formats every Christmas events page on
+www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang pairs correct. To pick the work up:
+
+- **International rollout (the current project):** [docs/international.md](docs/international.md) has the status
+  table (what is live, what is next), the per-country routine, how the language layer works, and the checks. Live
+  now: U.S., France, Germany, Austria, Switzerland, Netherlands, Paris arrondissements, Belgium, Luxembourg (French
+  and English), Italy, Spain, Portugal, Ireland. Next: 15 countries whose pages are in the local language but still
+  served as English (Sweden, Latvia, Hungary, Finland, Poland, Greece, Czechia, Denmark, Slovakia, Croatia, Cyprus,
+  Lithuania, Slovenia, Estonia, Romania), then a native-speaker review of the live countries, then IndexNow.
+- **Tools for a country batch:** [tools/intl/README.md](tools/intl/README.md) (fetch raw pages, local render audit,
+  live sweep, the language-layer generator).
+- **City page format and today pages:** [docs/city-pages.md](docs/city-pages.md), [docs/today-pages.md](docs/today-pages.md).
+- **How changes ship:** branch → PR → CI (28 worker tests) → the owner merges → Cloudflare Workers Builds deploys the
+  Worker within minutes. Agents never merge, force-push, delete branches, edit the Worker in the dashboard, or paste
+  tokens into chat (the GitHub token lives only in Cloudflare as `GH_DISPATCH_TOKEN`).
+- **Scheduled jobs (GitHub Actions, every 3 hours):** hreflang auto-pairing, live counts (`tools/truth`), sitemap fix
+  list, llms.txt; plus the worker tests on every change to `worker/`. Workflows are in `.github/workflows/`.
+
 Static files served at https://sitemaps.rallytakesthetrain.com/ through GitHub Pages.
 
 - `hreflang-sitemap.xml`: language and region alternates for the international pages on https://www.rallytakesthetrain.com/. Generated; do not edit by hand.
@@ -60,9 +80,10 @@ A page per city for "today / this weekend" searches, built by the Worker. Add a 
 
 ## International countries
 
-How we handle countries outside the U.S. (URLs and languages, hreflang pairs, what makes a page trusted by local
-parents, the weather on every today/weekend page, and the launch checklist for a new country):
-[docs/international.md](docs/international.md). France is the model.
+Status per country, the batch routine, the language layer in the Worker (`F()` strings, `mdWithLang`, per-language
+intro/trust/coming-soon functions, `worker/src/<lang>-client.js` page scripts), hreflang pairs, trust rules, weather
+on every today/weekend page (D1 `places` coordinates), and the live checks: [docs/international.md](docs/international.md).
+Tools: [tools/intl/](tools/intl/README.md).
 
 ## Hosting
 
