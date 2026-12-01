@@ -5281,8 +5281,8 @@ function mdCardLinks(html) {
 var MD_OK_CSS = `<style id="rtt-ok-css">.rtt-post .rtt-plan__name small .rtt-ok{color:#1f6b45;font-weight:800;white-space:nowrap}.rtt-post p.rb-c a::before{content:"✓" / "";margin-right:5px;color:#1f6b45;font-weight:900}.rtt-lx__n .rtt-ok{color:#1f6b45}</style>`;
 function mdConfirmedMarks(html) {
   if (!html || html.includes('id="rtt-ok-css"')) return html;
-  let out = html.replace(/(<span class="rtt-plan__name"><a [^>]*>[\s\S]*?<\/a><small>)([\s\S]*?)(<\/small>)/g, (m, a, t, b) => /Confirmed/.test(t) ? m : `${a}${t} &middot; <span class="rtt-ok"><span aria-hidden="true">✓ </span>Confirmed</span>${b}`)
-    .replace(/(<span class="rtt-lx__n">)([^<]*\d[^<]*)(<\/span>)/g, (m, a, t, b) => `${a}${t} <span class="rtt-ok">· all confirmed</span>${b}`);
+  let out = html.replace(/(<span class="rtt-plan__name"><a [^>]*>[\s\S]*?<\/a><small>)([\s\S]*?)(<\/small>)/g, (m, a, t, b) => /Confirmed|Confirmé/.test(t) ? m : `${a}${t} &middot; <span class="rtt-ok"><span aria-hidden="true">✓ </span>${F("Confirmed", "Confirmé")}</span>${b}`)
+    .replace(/(<span class="rtt-lx__n">)([^<]*\d[^<]*)(<\/span>)/g, (m, a, t, b) => `${a}${t} <span class="rtt-ok">· ${F("all confirmed", "toutes confirmées")}</span>${b}`);
   if (out === html) return html;
   return out.replace("</head>", MD_OK_CSS + "</head>");
 }
