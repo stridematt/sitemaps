@@ -127,3 +127,21 @@ one H1, every `@id` reference resolves, counts match the rows shown, dated subEv
    `guide`; the ride and weekend pages answer 200; Google's Rich Results Test finds Event, Breadcrumb and FAQ.
 5. Search Console: submit `/sitemap-train-pages.xml` (it is also in the sitemap index), request indexing for the
    largest states' guides and today pages, and compare "near me" and train-name queries a week later.
+
+## The hub, rebuilt like the kids' events page (Dec 1, 2026)
+
+`/christmas-train-rides` (`trHubLayer`): hero and search (Squarespace) → **near you, running today, this weekend
+(state weekend pages), Watch Christmas trains live** → the map → a sticky jump bar and, in one column of cards:
+**Christmas trains by kind** (Polar Express, Santa, evenings, couples, steam, under $30, after Christmas,
+sensory-friendly; every ride linked), **by state** and **town by town** (each region collapsible; town links go to
+ride pages, not guide anchors), **questions** (built from the data, one FAQPage that matches the page word for word),
+**more train trips**. The book and shop panels, "Look inside" and the second article are gone. The search's ride list
+(`#xm-data`) gets every ride with its own page and no railroad links; its script opens ride pages.
+
+- **Only ride pages link out to railroads** (`trNoOutbound`): on the hub, every state guide and the by-state guide,
+  railroad links become the ride's page ("Dates and tickets") or plain text (operator names, sources). The book's
+  stores and Rally's social accounts stay. Ride pages are built from the raw guide and keep their ticket links.
+- **Watch Christmas trains live** (`/christmas-train-rides/live.json`, `trTrainLiveJson`): videos from the live globe
+  that show a Christmas train or were filmed within 15 miles of a ride's station, each opening that ride's page;
+  cached 15 minutes; the section hides itself when there's nothing.
+- `near.json` also returns the closest rides running today and the visitor's state, which opens their region.
