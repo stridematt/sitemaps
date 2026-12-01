@@ -24,7 +24,18 @@ The Search Console data that shaped this (last 30 days on Dec 1 2026):
 | Ride without one | `/christmas-train-rides/<state>/<ride>-<town>` | the Worker |
 | Railroad | `/museums/<railroad>` | Squarespace; the rides' structured data names it as the organizer |
 
-Also: a "Christmas trains this weekend" and "Watch Christmas live" block on `/christmas-events-for-kids`, a
+Also, on `/christmas-events-for-kids`, one block before the world map with three parts:
+
+- **Happening today near you.** The HTML has links to the biggest cities' today pages (what Google crawls). The
+  browser then asks `/christmas-events-for-kids/now.json`, which uses Cloudflare's location for the request (no
+  permission prompt, nothing stored) and D1 (`editions` on today joined to `pages`, `events_v3`, `places`, within
+  60 miles; one-day events first), cached per half-degree area for 10 minutes. On a database error it answers
+  `{"n":0}` and the city links stay.
+- **Christmas trains this weekend** (closest first, from `/christmas-train-rides/near.json`).
+- **Watch Christmas live:** the six newest videos from the globe's feed (`rally-social` Worker, `/api/live`), with
+  the globe's own thumbnail address (`/t/<id>`), each linking to its event page. "New" marks posts under 3 hours old.
+
+Then a
 "Christmas trains near <city>" block on every U.S. city page with a ride within 120 miles, and
 `/sitemap-train-pages.xml` (the pages the Worker builds), listed in the sitemap index.
 

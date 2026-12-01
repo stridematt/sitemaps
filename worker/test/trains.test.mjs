@@ -149,6 +149,15 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("hub, kids page, city pages, sitemaps");
 }
 
+/* 6b. every script the train layers add parses (a quoting slip once broke the Watch live cards silently) */
+{
+  const pages = [await TR.trGuideLayer(GUIDE, "new-york", T, null), TR.trHubLayer(SHELL(`<section class="xm-map"></section>`), T), TR.trKidsLayer(SHELL(`<section class="xn-map"></section>`), T)];
+  let k = 0;
+  for (const h of pages) for (const m of h.matchAll(/<script id="(rtt-tr[^"]*)">([\s\S]*?)<\/script>/g)) { new Function(m[2]); k++; }
+  assert.ok(k >= 5, "scripts checked: " + k);
+  ok("train scripts parse");
+}
+
 /* 7. the route answers only its own paths, and never throws */
 {
   const req = (p) => new Request(SITE + p);
@@ -157,6 +166,27 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const nr = await TR.trainsRoute(req("/christmas-train-rides/near.json"), { waitUntil() {} }, {}, deps);
   assert.equal(nr.status, 200); assert.deepEqual(await nr.json(), { n: 0 }, "no location, no list");
   ok("routes");
+}
+
+/* 8. happening today near you: events on today from the database, nearest and one-day events first, cached per area */
+{
+  const rows = [
+    { slug: "tree-lighting-utica-ny", name: "Tree Lighting", city: "Utica", st: "NY", pslug: "utica-ny", lat: 43.1, lng: -75.23, start_date: "2026-12-02", end_date: "2026-12-02", is_free: 1 },
+    { slug: "lights-rome-ny", name: "Holiday Lights", city: "Rome", st: "NY", pslug: "rome-ny", lat: 43.21, lng: -75.46, start_date: "2026-11-20", end_date: "2026-12-31", is_free: 0 },
+    { slug: "far-away-ny", name: "Far Away Fair", city: "Albany", st: "NY", pslug: "albany-ny", lat: 42.65, lng: -73.75, start_date: "2026-12-02", end_date: "2026-12-02", is_free: 0 }];
+  let bound = null;
+  const env = { EVENTS_DB: { prepare: (q) => ({ bind: (...a) => { bound = a; return { all: async () => ({ results: rows }) }; } }) } };
+  globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+  const req = new Request(SITE + "/christmas-events-for-kids/now.json"); Object.defineProperty(req, "cf", { value: { latitude: "43.1", longitude: "-75.2", country: "US", city: "Utica", timezone: "America/New_York" } });
+  const j = await TR.trNowJson(req, env, { waitUntil() {} });
+  assert.equal(bound[0], 2026); assert.equal(bound[1], "2026-12-02", "today in the visitor's time zone");
+  assert.equal(j.n, 2, "Albany is more than 60 miles away"); assert.equal(j.where, "Utica");
+  assert.ok(j.html.indexOf("tree-lighting-utica-ny") < j.html.indexOf("lights-rome-ny"), "one-day events first");
+  assert.match(j.html, /Today only/); assert.match(j.html, /Through Dec 31/); assert.match(j.lede, /2 Christmas events on today within an hour of you, 1 of them free/);
+  assert.ok(!j.cities.includes("albany-ny"));
+  const bad = await TR.trNowJson(req, { EVENTS_DB: { prepare: () => { throw new Error("no such column"); } } }, { waitUntil() {} });
+  assert.deepEqual(bad, { n: 0 }, "a database error leaves the page's own links in place");
+  ok("happening today near you");
 }
 
 console.log(`${n} train tests passed`);

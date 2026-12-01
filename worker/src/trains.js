@@ -300,9 +300,15 @@ var TR_CSS = `<style id="rtt-tr-css">
 .rtt-ride-cta .rtt-ride-cta__go{background:#b8443a;color:#fff!important;box-shadow:0 2px 0 #8c2f26}.rtt-ride-cta .rtt-ride-cta__go:hover{background:#9c3830}
 .rtt-ride-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 section.rtt-pe-ride.is-hid{display:none!important}
-.rtt-tr__live{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:10px 0 0}
+.rtt-tr__live{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 0}
 .rtt-tr__live a{display:flex;flex-direction:column;gap:6px;color:#2b2622!important;text-decoration:none!important;font:800 13px/1.3 "Nunito",sans-serif}
-.rtt-tr__live img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#e9e4dc}
+.rtt-tr__live img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#e9e4dc}
+.rtt-tr__live i{font-style:normal;font-weight:700;font-size:12px;color:#6b625b}
+.rtt-tr__lv{position:relative;display:block}.rtt-tr__lv b{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;background:#b8443a;color:#fff;font:900 11px/1.2 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.rtt-tr__now{list-style:none!important;margin:8px 0 0!important;padding:0!important;display:grid;gap:8px}
+.rtt-tr__now li{margin:0!important;padding:0!important}.rtt-tr__now li::before{display:none!important;content:none!important}
+.rtt-tr__cities{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}
+@media (max-width:760px){.rtt-tr__live{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rtt-tr__live a{font-size:12px}}
 @media (max-width:560px){.rtt-tr{padding:18px 14px 14px;border-radius:16px}.rtt-tr__who b{display:block;min-width:0}.rtt-tr__all{border-radius:18px}}
 </style>`;
 
@@ -679,10 +685,16 @@ function trNearJson(request, T) {
 }
 
 /* ---------- the kids' events page (/christmas-events-for-kids) ---------- */
+// the biggest cities with a today page: the links Google sees, before the visitor's own city replaces them
+var TR_NOW_CITIES = [["New York City", "/christmas-events/new-york-ny/this-weekend"], ["Los Angeles", "/christmas-events/los-angeles-ca/this-weekend"], ["Chicago", "/christmas-events/chicago-il/this-weekend"], ["Houston", "/christmas-events/houston-tx/this-weekend"], ["Phoenix", "/christmas-events/phoenix-az/this-weekend"], ["Philadelphia", "/christmas-events/philadelphia-pa/this-weekend"], ["San Antonio", "/christmas-events/san-antonio-tx/this-weekend"], ["San Diego", "/christmas-events/san-diego-ca/this-weekend"], ["Dallas", "/christmas-events/dallas-tx/this-weekend"], ["Austin", "/christmas-events/austin-tx/this-weekend"], ["Seattle", "/christmas-events/seattle-wa/this-weekend"], ["Denver", "/christmas-events/denver-co/this-weekend"], ["Nashville", "/christmas-events/nashville-tn/this-weekend"], ["Boston", "/christmas-events/boston-ma/this-weekend"], ["Atlanta", "/christmas-events/atlanta-ga/this-weekend"], ["Miami", "/christmas-events/miami-fl/this-weekend"]];
 function trKidsLayer(html, T) {
   const day = trLocal("-05:00").day, wk = trWeekend(day), c = trCounts(T.uniq, day);
   const wkL = T.uniq.filter((t) => trRunsOn(t, wk).length && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || (b.santa - a.santa));
-  const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-kids" aria-labelledby="tr-kids" data-tr-near>
+  const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-kids" aria-labelledby="tr-now" data-tr-near data-tr-now>
+<h2 class="rtt-tr__h2" id="tr-now">Happening today <span data-tr-now-where>in the biggest cities</span></h2>
+<p class="rtt-tr__lede" data-tr-now-lede>Every Christmas event on today, with times, prices and what's free, updated through the day.</p>
+<ul class="rtt-tr__now" role="list" data-tr-now-list></ul>
+<div class="rtt-tr__cities" data-tr-now-cities>${TR_NOW_CITIES.map(([n, u]) => `<a class="rtt-tr__chip" href="${u}">${trEsc(n)}</a>`).join("")}</div>
 <h2 class="rtt-tr__h2" id="tr-kids">Christmas trains this weekend <span data-tr-where></span></h2>
 <p class="rtt-tr__lede">A Christmas train is the event most families remember. Rally checked <b>${c.trains} Christmas train rides</b> in ${new Set(T.uniq.map((t) => t.st)).size} states, and <b>${c.weekend} run this weekend</b>, ${c.licensed} of them licensed Polar Express rides across the season.</p>
 <ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
@@ -693,18 +705,63 @@ function trKidsLayer(html, T) {
 <a class="rtt-tr__all rtt-tr__all--ghost" href="/christmas-live-around-the-world"><span>Open the live Christmas globe</span><span aria-hidden="true">→</span></a>
 </section>`;
   let out = html;
-  // right after the hero search, before the stats bar and the map
+  // right after the search results header, before the world map
   const ins = out.search(/<section class="xn-map"/);
   if (ins < 0) return null;
   out = out.slice(0, ins) + block + out.slice(ins);
-  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_NEAR_JS.replace("rtt-tr-near-js", "rtt-tr-near-js-k") + TR_LIVE_JS + out.slice(b);
+  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_NEAR_JS.replace("rtt-tr-near-js", "rtt-tr-near-js-k") + TR_NOW_JS + TR_LIVE_JS + out.slice(b);
+  return out;
+}
+// "Happening today near you": the visitor's own area from /christmas-events-for-kids/now.json (Cloudflare location)
+var TR_NOW_JS = `<script id="rtt-tr-now-js">(function(){var r=document.querySelector("[data-tr-now]");if(!r)return;
+fetch("/christmas-events-for-kids/now.json",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.n)return;
+r.querySelector("[data-tr-now-list]").innerHTML=j.html;var w=r.querySelector("[data-tr-now-where]");if(w&&j.where)w.textContent="near "+j.where;
+var l=r.querySelector("[data-tr-now-lede]");if(l&&j.lede)l.textContent=j.lede;var c=r.querySelector("[data-tr-now-cities]");if(c&&j.cities)c.innerHTML=j.cities;
+try{if(window.gtag)window.gtag("event","kids_now_shown",{n:j.n});}catch(e){}}).catch(function(){});})();</script>`;
+// events on today within ~60 miles (a box of 0.9 degrees), from the events database; one query per area per 10 minutes
+var TR_NOW_SQL = `SELECT pg.slug, COALESCE(pg.title, e.canonical_name) AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st, p.slug AS pslug,
+  p.lat, p.lng, ed.start_date, ed.end_date, ed.is_free
+FROM editions ed
+JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live' AND pg.lang = 'en-US'
+JOIN events_v3 e ON e.event_id = ed.event_id
+JOIN places p ON p.place_id = e.place_id
+WHERE ed.season = ?1 AND ed.start_date <= ?2 AND ed.end_date >= ?2
+  AND p.lat BETWEEN ?3 AND ?4 AND p.lng BETWEEN ?5 AND ?6
+LIMIT 300`;
+async function trNowJson(request, env, ctx) {
+  const cf = request.cf || {}, lat = cf.latitude != null ? +cf.latitude : null, lng = cf.longitude != null ? +cf.longitude : null;
+  if (lat == null || !env || !env.EVENTS_DB || (cf.country && cf.country !== "US")) return { n: 0 };
+  const day = trLocal(cf.timezone === "America/Los_Angeles" ? "-08:00" : cf.timezone === "America/Denver" || cf.timezone === "America/Phoenix" ? "-07:00" : cf.timezone === "America/Chicago" ? "-06:00" : "-05:00").day;
+  const gl = Math.round(lat * 2) / 2, gg = Math.round(lng * 2) / 2, key = `https://rtt-trains.internal/now/${day}/${gl}/${gg}`;
+  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  let rows = [];
+  try { const r = await env.EVENTS_DB.prepare(TR_NOW_SQL).bind(TR_YEAR, day, gl - 0.9, gl + 0.9, gg - 1.1, gg + 1.1).all(); rows = r.results || []; } catch (e) { console.log("now.json", e && e.message); return { n: 0 }; }
+  const me = { lat, lng };
+  const seen = new Set();
+  const all = rows.map((x) => ({ ...x, d: trMiles(me, x) })).filter((x) => x.d <= 60 && !seen.has(x.slug) && seen.add(x.slug));
+  // one-day events first (they are what makes today special), then the nearest
+  const list = [...all].sort((a, b) => ((a.start_date === a.end_date ? 0 : 1) - (b.start_date === b.end_date ? 0 : 1)) || a.d - b.d).slice(0, 8);
+  const free = all.filter((x) => x.is_free).length;
+  const cities = [...new Map(all.filter((x) => x.pslug).map((x) => [x.city, x])).values()].sort((a, b) => a.d - b.d).slice(0, 8);
+  const out = { n: list.length, where: cf.city || cf.region || "",
+    lede: `${trPlural(seen.size, "Christmas event")} on today within an hour of you${free ? `, ${free} of them free` : ""}. Tap one for times and prices.`,
+    html: list.map((x) => `<li><a class="rtt-tr__row" href="/christmas-events/${trEsc(x.slug)}"><span class="rtt-tr__nm">${trEsc(x.name)}</span><span class="rtt-tr__mt">${trEsc([x.city && x.st ? `${x.city}, ${x.st}` : x.city, x.d >= 5 ? `about ${Math.round(x.d / 5) * 5} miles away` : null, x.start_date === x.end_date ? "Today only" : `Through ${trDateShort(x.end_date)}`].filter(Boolean).join(" · "))}</span><span class="rtt-tr__tags"><span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span><span class="rtt-tr__tag rtt-tr__tag--today">On today</span>${x.is_free ? '<span class="rtt-tr__tag">Free</span>' : ""}</span><span class="rtt-tr__go" aria-hidden="true">→</span></a></li>`).join(""),
+    cities: cities.map((x) => `<a class="rtt-tr__chip" href="/christmas-events/${trEsc(x.pslug)}">${trEsc(x.city)}</a>`).join("") };
+  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
 // the newest videos on the live globe (the rally-tg Worker's feed, the same one the globe reads)
+var TR_LIVE_API = "https://rally-social.billowing-wave-c5de.workers.dev/api/live";
 var TR_LIVE_JS = `<script id="rtt-tr-live-js">(function(){var box=document.querySelector("[data-tr-live]");if(!box)return;
-fetch("/__tg/feed",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){var a=(j&&(j.items||j.videos||j))||[];if(!a.length){box.remove();return;}
-box.innerHTML=a.slice(0,6).map(function(v){var t=v.thumb||v.thumbnail||v.poster||"";var c=(v.city||v.place||v.title||"").toString().slice(0,60);
-return '<a href="/christmas-live-around-the-world'+(v.id?"#v="+encodeURIComponent(v.id):"")+'">'+(t?'<img loading="lazy" alt="" src="'+t.replace(/"/g,"")+'">':"")+'<span>'+c.replace(/</g,"&lt;")+'</span></a>';}).join("");}).catch(function(){box.remove();});})();</script>`;
+function ago(t){var m=Math.max(1,Math.round((Date.now()-Date.parse(t))/6e4));return m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago";}
+function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+fetch("${TR_LIVE_API}",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){var a=(j&&j.posts)||[];
+a=a.filter(function(v){return v.id&&v.thumb&&v.event}).slice(0,6);if(!a.length){box.parentNode&&box.remove();return;}
+box.innerHTML=a.map(function(v){var href=v.page?"/christmas-events/"+encodeURIComponent(v.page):"/christmas-live-around-the-world";
+var fresh=(Date.now()-Date.parse(v.posted_at))<3*3600e3;
+return '<a href="'+href+'" data-tr-live-go><span class="rtt-tr__lv">'+(fresh?'<b>New</b>':'')+'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(v.event)+(v.city?", "+esc(v.city):"")+'" src="${TR_LIVE_API.replace("/api/live", "/t/")}'+encodeURIComponent(v.id)+'" onerror="this.parentNode.parentNode.remove()"></span><span>'+esc(v.event)+'</span><i>'+esc(v.city||"")+(v.posted_at?" · "+ago(v.posted_at):"")+'</i></a>';}).join("");
+box.addEventListener("click",function(e){var x=e.target.closest("a[data-tr-live-go]");if(x)try{if(window.gtag)window.gtag("event","kids_live_click",{href:x.getAttribute("href")});}catch(er){}});
+}).catch(function(){box.remove();});})();</script>`;
 
 /* ---------- city pages: "Christmas trains near <city>" ---------- */
 function trCityLayer(html, T, path) {
@@ -760,6 +817,7 @@ async function trainsRoute(request, ctx, env, deps) {
   try {
     if (request.method !== "GET" && request.method !== "HEAD") return null;
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+    if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
@@ -768,7 +826,8 @@ async function trainsRoute(request, ctx, env, deps) {
     const [, st, leaf] = TR_PAGE_RE.exec(path);
     const isWk = leaf === "this-weekend", t = isWk ? null : T.byPage.get(path);
     if (!T.byState.has(st) || (!isWk && !t)) return null;
-    const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}`;
+    const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
+    const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
     const guide = await trFetchGuide(st, request); if (!guide) return null;
     const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (isWk ? null : await trImage(env, `trains/${st}`));
@@ -810,5 +869,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
