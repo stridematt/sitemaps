@@ -577,6 +577,16 @@ def city_near(rides):
     return out
 
 
+def us_city_pages():
+    """Every U.S. city guide the counts job knows (tools/truth/live.json): the Worker links a city only if it is here."""
+    try:
+        live = json.load(open(os.path.join(HERE, '..', 'truth', 'live.json')))
+    except Exception:
+        return []
+    ab = {v.lower() for v in STATES.values()}
+    return sorted(p.rsplit('/', 1)[1] for p in live.get('pages', {}) if re.match(r'^/christmas-events/[a-z0-9-]+-([a-z]{2})$', p) and p[-2:] in ab)
+
+
 def sql_str(v):
     if v is None:
         return 'NULL'
@@ -662,6 +672,7 @@ def main():
         'states': by_state,
         'trains': rides,
         'city_near': city_near(rides),
+        'city_pages': us_city_pages(),
     }
     if only:
         print(json.dumps(out['total']), file=sys.stderr)
