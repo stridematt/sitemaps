@@ -2158,7 +2158,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 var MD_JS_FR = frMdJs(MD_JS, mdSumTextFr.toString());
 var MD_JS_DE = deMdJs(MD_JS, mdSumTextDe.toString());
 var MD_JS_NL = nlMdJs(MD_JS, mdSumTextNl.toString());
-var MD_JS_IT = itMdJs(MD_JS, mdSumTextIt.toString());
+var MD_JS_IT = itMdJs(MD_JS, itA.toString() + "\n" + mdSumTextIt.toString());   // the summary calls itA in the page too
 var MD_JS_ES = esMdJs(MD_JS, mdSumTextEs.toString());
 var MD_LIVE_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
 var MD_PLAY_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
