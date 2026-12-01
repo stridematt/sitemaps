@@ -1,3 +1,4 @@
+import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
 //
 // Source of truth: tools/trains/trains.json (built from the 50 state guides by tools/trains/build_trains.py every 3 hours),
@@ -847,7 +848,7 @@ function trBlock(html, start, tag) {
   return null;
 }
 function trHubLayer(html, T) {
-  if (html.includes('id="rtt-hx"')) return html;
+  if (html.includes('id="rtt-hx"') || html.includes('id="xn-night"')) return html;
   const day = trLocal("-05:00").day, c = trCounts(T.uniq, day), nS = new Set(T.uniq.map((t) => t.st)).size;
   let out = html;
   // stale totals in the Squarespace copy follow the data
@@ -861,6 +862,7 @@ function trHubLayer(html, T) {
   out = trHubCopy(out, T, c, nS);
   out = trHubSearchData(out, T);
   out = trHubSearchJs(out);
+  out = trHubNight(out, T, c, nS, day);
   out = trStateCards(out, T, day);
   // near you, running today, this weekend, watch live: before the map (where the kids' page has them)
   const wk = trWeekend(day), wkL = T.uniq.filter((t) => trRunsOn(t, wk).length && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || (b.santa - a.santa) || a.name.localeCompare(b.name));
@@ -929,6 +931,62 @@ function trHubLd(T, day, title, desc, wkL, qa) {
       itemListElement: wkL.slice(0, 60).map((t, i) => ({ "@type": "ListItem", position: i + 1, url: TR_SITE + t.page, name: `${trShortName(t)} (${(t.town || "").split(" to ")[0]}, ${t.st})` })) },
     ...(qa ? [{ "@type": "FAQPage", "@id": U + "#faq", mainEntity: qa.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: trPlain(a) } })) }] : []),
     trBreadcrumb(U, [["Home", "/"], ["Christmas Train Rides", TR_HUB]])] };
+}
+
+/* ---------- the hub's hero: the kids' page night sky with Rally's train, and the ticket search card (Dec 1 2026) ---------- */
+// Same look as /christmas-events-for-kids (styles, scene and snow script built from it: tools/trains/build_night.py);
+// the hub's own search keeps working: same ids (xm-q, xm-sug, xm-go, xm-loc, xm-days, data-metro), plus a state menu.
+var TR_TICKET_CSS = `<style id="rtt-tr-ticket-css">
+.rtt-xm .xn-fw,.rtt-xm .xn-field{position:relative}
+.rtt-xm .xn-field .xn-in{padding-right:132px}
+.rtt-xm .xn-go{position:absolute;right:7px;top:50%;transform:translateY(-50%);min-height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--coral,#ee7b6c);color:#2b2622;font:800 15px/1 "Nunito",sans-serif;cursor:pointer}
+.rtt-xm .xn-go:hover{background:var(--coral-dark,#e0665b)}
+.rtt-xm .xn-field .xm-sug{z-index:40}
+.rtt-xm .xn-fw .xn-go{z-index:2}
+.rtt-xm .xn-also a{font-weight:700}
+.rtt-xm .xn-ticket+.xm-res,.rtt-xm .xn-ticket~.xm-res{margin-top:clamp(28px,4vw,44px)}
+@media (max-width:560px){.rtt-xm .xn-field .xn-in{padding-right:16px}.rtt-xm .xn-go{position:static;transform:none;display:block;width:100%;margin-top:10px}}
+</style>`;
+function trHubNight(html, T, c, nS, day) {
+  if (html.includes('id="xn-night"')) return html;
+  const a = html.indexOf('<article class="rtt-lp rtt-xm" id="rtt-christmas-train-rides">'); if (a < 0) return html;
+  const crumb = html.indexOf('<ol class="rtt-lp__crumb"', a), heroAt = html.indexOf('<div class="rtt-lp__hero">', a);
+  const hero = trBlock(html, heroAt, "div"); if (crumb < 0 || !hero || crumb > heroAt) return html;
+  const h = html.slice(heroAt, hero[1]);
+  const pick = (re) => (re.exec(h) || [])[0] || "";
+  const eyebrow = `<p class="rtt-lp__eyebrow">Christmas train rides ${TR_YEAR} in ${nS} states, checked on every railroad&rsquo;s own site</p>`;
+  const h1 = pick(/<h1 class="rtt-lp__h1"[\s\S]*?<\/h1>/), lede = pick(/<p class="rtt-lp__lede">[\s\S]*?<\/p>/);
+  const input = pick(/<input[^>]*id="xm-q"[^>]*>/), sug = pick(/<ul class="xm-sug"[^>]*><\/ul>/);
+  if (!h1 || !input || !sug || !/id="xm-go"/.test(h) || !/id="xm-loc"/.test(h)) return html;
+  const crumbHtml = html.slice(crumb, html.indexOf("</ol>", crumb) + 5);
+  const today = T.uniq.filter((t) => trDayState(t, trLocal(t.tz).day) === "runs" && !t.sold_out).length;
+  const pill = `<p class="xn-live" data-no-subnote><span class="xn-live__t"><span class="xn-live__dot" aria-hidden="true"></span><strong>${today ? "Running today" : "This weekend"}</strong><span class="xn-live__rest">: ${today ? `${trPlural(today, "Christmas train")} ${today === 1 ? "runs" : "run"} today, and ${c.weekend} this weekend.` : `${trPlural(c.weekend, "Christmas train")} run this weekend.`}</span></span> <a class="xn-live__go" href="${today ? "#tr-today" : "#tr-wk"}">See them<span class="rtt-sr"> (${today ? "Christmas trains running today" : "Christmas trains this weekend"})</span></a></p>`;
+  const night = `<div class="xn-night" id="xn-night">${TR_NIGHT_SCENE}<span class="xn-shoot" aria-hidden="true"></span><canvas class="xn-night__snow" data-xn-snow aria-hidden="true"></canvas><div class="xn-night__in">
+  ${crumbHtml}
+  <div class="rtt-lp__hero"><div>${eyebrow}${h1}${lede}${pill}</div></div></div>${TR_NIGHT_STILL}</div>`;
+  const metros = [...h.matchAll(/<button type="button" data-metro="([^"]+)">([^<]+)<\/button>/g)].slice(0, 5);
+  const stOpts = [...T.byState.values()].map((l) => l[0].st).sort((x, y) => TR_STATE_NAMES[x].localeCompare(TR_STATE_NAMES[y])).map((st) => `<option value="${st}">${trEsc(TR_STATE_NAMES[st])}</option>`).join("");
+  const ticket = `<div class="xn-ticket" role="search" aria-label="Find a Christmas train near you" id="find">
+    <div class="xn-ticket__main">
+      <label class="xn-label" for="xm-q">Where are you starting from?</label>
+      <div class="xn-fw"><div class="xn-field">${TR_NIGHT_ICONS.search}${input.replace(/class="[^"]*"/, 'class="xn-in"')}${sug}</div><button type="button" class="xn-go" id="xm-go">Find trains</button></div>
+      <ul class="xn-hints" id="xn-hints" role="list"><li><button type="button" class="xn-hint xn-hint--near" id="xm-loc">${TR_NIGHT_ICONS.near}<span>Near me</span></button></li><li>or try</li>${metros.map((m, i) => `<li><button type="button" class="xn-hint" data-metro="${m[1]}">${m[2]}</button></li>`).join("")}</ul>
+      <ul class="xn-also" role="list">
+        <li>${TR_NIGHT_ICONS.moon}<span><b id="xm-days">Count the sleeps until Christmas</b>. The best train dates sell out first, so book early.</span></li>
+        <li>${TR_NIGHT_ICONS.moon.replace(/<path[\s\S]*?<\/svg>/, '<path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>')}<span><a href="/christmas-events-for-kids">Christmas events near you</a>: tree lightings, Santa and markets the same weekend as your train.</span></li>
+      </ul>
+    </div>
+    <div class="xn-ticket__stub">${TR_NIGHT_STAMP}
+      <label class="xn-sel"><span class="xn-sel__l">State</span><select id="tr-state" autocomplete="off"><option value="">All states</option>${stOpts}</select></label>
+      <ul class="xn-stat" id="xn-stat" role="list"><li><b>${c.trains}</b>Christmas trains</li><li><b>${nS}</b>states</li><li><b>${c.licensed}</b>Polar Express</li></ul>
+    </div>
+  </div>`;
+  let out = html.slice(0, crumb) + night + TR_TICKET_CSS + `<style id="rtt-tr-night-css">${TR_NIGHT_CSS}</style>` + ticket + html.slice(hero[1]);
+  // the search script: a hook for the state menu (pick a whole state, or all of them)
+  out = out.replace("$('xm-go').addEventListener('click', submit);", "window.rttTrainState = function (st) { if (!st) { state.stateFilter = null; state.origin = null; state.label = ''; input.value = ''; state.sort = 'soon'; sortSel.value = 'soon'; state.shown = 12; render(true); return; } if (G.s[st]) pick({ type: 'state', st: st, label: G.s[st] }); };\n  $('xm-go').addEventListener('click', submit);");
+  const b = out.lastIndexOf("</body>");
+  const js = `<script id="rtt-tr-night-js">${TR_NIGHT_JS}\n(function(){var s=document.getElementById("tr-state");if(!s)return;s.addEventListener("change",function(){if(window.rttTrainState)window.rttTrainState(s.value);try{if(window.gtag)window.gtag("event","train_state_pick",{st:s.value||"all"});}catch(e){}});})();</script>`;
+  return b > 0 ? out.slice(0, b) + js + out.slice(b) : out;
 }
 
 /* ---------- outbound links: only ride pages link to railroad sites (Matt, Dec 1 2026) ---------- */
