@@ -86,7 +86,7 @@ function trIndex(d, db) {
     byPage.set(t.page, t); byId.set(t.id, t);
   }
   const uniq = list.filter((t) => !t.dup_of);
-  return { db, list, uniq, byState, byPage, byId, cityNear: d.city_near || {}, generated: d.generated, source: db ? "d1+json" : "json" };
+  return { db, list, uniq, byState, byPage, byId, cityNear: d.city_near || {}, cityPages: new Set(d.city_pages || []), generated: d.generated, source: db ? "d1+json" : "json" };
 }
 
 /* ---------- small helpers ---------- */
@@ -728,7 +728,7 @@ JOIN places p ON p.place_id = e.place_id
 WHERE ed.season = ?1 AND ed.start_date <= ?2 AND ed.end_date >= ?2
   AND p.lat BETWEEN ?3 AND ?4 AND p.lng BETWEEN ?5 AND ?6
 LIMIT 300`;
-async function trNowJson(request, env, ctx) {
+async function trNowJson(request, env, ctx, T) {
   const cf = request.cf || {}, lat = cf.latitude != null ? +cf.latitude : null, lng = cf.longitude != null ? +cf.longitude : null;
   if (lat == null || !env || !env.EVENTS_DB || (cf.country && cf.country !== "US")) return { n: 0 };
   const day = trLocal(cf.timezone === "America/Los_Angeles" ? "-08:00" : cf.timezone === "America/Denver" || cf.timezone === "America/Phoenix" ? "-07:00" : cf.timezone === "America/Chicago" ? "-06:00" : "-05:00").day;
@@ -742,11 +742,13 @@ async function trNowJson(request, env, ctx) {
   // one-day events first (they are what makes today special), then the nearest
   const list = [...all].sort((a, b) => ((a.start_date === a.end_date ? 0 : 1) - (b.start_date === b.end_date ? 0 : 1)) || a.d - b.d).slice(0, 8);
   const free = all.filter((x) => x.is_free).length;
-  const cities = [...new Map(all.filter((x) => x.pslug).map((x) => [x.city, x])).values()].sort((a, b) => a.d - b.d).slice(0, 8);
+  // a city links its guide only when that guide exists (places.slug is "omaha"; the guide is /christmas-events/omaha-ne)
+  const cityPath = (x) => { const st = String(x.st || "").toLowerCase(), base = String(x.pslug || "").replace(/^us-[a-z]{2}\//, ""); for (const c of [base, `${base}-${st}`]) if (c && T && T.cityPages.has(c)) return c; return null; };
+  const cities = [...new Map(all.map((x) => [x.city, { ...x, path: cityPath(x) }]).filter(([, x]) => x.path)).values()].sort((a, b) => a.d - b.d).slice(0, 8);
   const out = { n: list.length, where: cf.city || cf.region || "",
     lede: `${trPlural(seen.size, "Christmas event")} on today within an hour of you${free ? `, ${free} of them free` : ""}. Tap one for times and prices.`,
     html: list.map((x) => `<li><a class="rtt-tr__row" href="/christmas-events/${trEsc(x.slug)}"><span class="rtt-tr__nm">${trEsc(x.name)}</span><span class="rtt-tr__mt">${trEsc([x.city && x.st ? `${x.city}, ${x.st}` : x.city, x.d >= 5 ? `about ${Math.round(x.d / 5) * 5} miles away` : null, x.start_date === x.end_date ? "Today only" : `Through ${trDateShort(x.end_date)}`].filter(Boolean).join(" · "))}</span><span class="rtt-tr__tags"><span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span><span class="rtt-tr__tag rtt-tr__tag--today">On today</span>${x.is_free ? '<span class="rtt-tr__tag">Free</span>' : ""}</span><span class="rtt-tr__go" aria-hidden="true">→</span></a></li>`).join(""),
-    cities: cities.map((x) => `<a class="rtt-tr__chip" href="/christmas-events/${trEsc(x.pslug)}">${trEsc(x.city)}</a>`).join("") };
+    cities: cities.map((x) => `<a class="rtt-tr__chip" href="/christmas-events/${trEsc(x.path)}">${trEsc(x.city)}</a>`).join("") };
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
@@ -817,7 +819,7 @@ async function trainsRoute(request, ctx, env, deps) {
   try {
     if (request.method !== "GET" && request.method !== "HEAD") return null;
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
-    if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
+    if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";

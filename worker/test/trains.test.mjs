@@ -20,6 +20,7 @@ const DATA = {
     ride({ id: "ny-rush", anchor: "ride-rush", name: "Santa Trains at Rochester Museum", headline: "Rush", town: "Rush", railroad: "Rochester Museum", station: "Rush depot", season: "Saturday, December 5, 2026", dates: ["2026-12-05"], exact: true, start: "2026-12-05", end: "2026-12-05", times: ["10:00"], price: "Free", free: true, price_low: 0, price_high: 0, tickets: "Walk up", book: "https://example-railroad.test/rush", page: "/christmas-events/santa-trains-rush-ny", event: "/christmas-events/santa-trains-rush-ny", lat: 42.99, lng: -77.64 }),
     ride({ id: "ny-old", anchor: "ride-old", name: "Adirondack Christmas Train at Adirondack Railroad", headline: "Old Forge", town: "Utica to Old Forge", railroad: "Adirondack Railroad", station: "Utica", season: "November 27, 28 and 29, 2026", dates: ["2026-11-27", "2026-11-28", "2026-11-29"], exact: true, start: "2026-11-27", end: "2026-11-29", price: "$40", price_low: 40, price_high: 40, tickets: "Over", book: "https://example-railroad.test/old", page: "/christmas-train-rides/new-york/adirondack-christmas-train-utica" })
   ],
+  city_pages: ["utica-ny"],
   city_near: { "/christmas-events/utica-ny": [["ny-utica", 0], ["ny-old", 0], ["ny-arcade", 95]] }
 };
 const T = TR.trIndex(DATA, null);
@@ -171,19 +172,21 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
 /* 8. happening today near you: events on today from the database, nearest and one-day events first, cached per area */
 {
   const rows = [
-    { slug: "tree-lighting-utica-ny", name: "Tree Lighting", city: "Utica", st: "NY", pslug: "utica-ny", lat: 43.1, lng: -75.23, start_date: "2026-12-02", end_date: "2026-12-02", is_free: 1 },
+    { slug: "tree-lighting-utica-ny", name: "Tree Lighting", city: "Utica", st: "NY", pslug: "utica", lat: 43.1, lng: -75.23, start_date: "2026-12-02", end_date: "2026-12-02", is_free: 1 },
     { slug: "lights-rome-ny", name: "Holiday Lights", city: "Rome", st: "NY", pslug: "rome-ny", lat: 43.21, lng: -75.46, start_date: "2026-11-20", end_date: "2026-12-31", is_free: 0 },
     { slug: "far-away-ny", name: "Far Away Fair", city: "Albany", st: "NY", pslug: "albany-ny", lat: 42.65, lng: -73.75, start_date: "2026-12-02", end_date: "2026-12-02", is_free: 0 }];
   let bound = null;
   const env = { EVENTS_DB: { prepare: (q) => ({ bind: (...a) => { bound = a; return { all: async () => ({ results: rows }) }; } }) } };
   globalThis.caches = { default: { match: async () => null, put: async () => {} } };
   const req = new Request(SITE + "/christmas-events-for-kids/now.json"); Object.defineProperty(req, "cf", { value: { latitude: "43.1", longitude: "-75.2", country: "US", city: "Utica", timezone: "America/New_York" } });
-  const j = await TR.trNowJson(req, env, { waitUntil() {} });
+  const j = await TR.trNowJson(req, env, { waitUntil() {} }, T);
   assert.equal(bound[0], 2026); assert.equal(bound[1], "2026-12-02", "today in the visitor's time zone");
   assert.equal(j.n, 2, "Albany is more than 60 miles away"); assert.equal(j.where, "Utica");
   assert.ok(j.html.indexOf("tree-lighting-utica-ny") < j.html.indexOf("lights-rome-ny"), "one-day events first");
   assert.match(j.html, /Today only/); assert.match(j.html, /Through Dec 31/); assert.match(j.lede, /2 Christmas events on today within an hour of you, 1 of them free/);
   assert.ok(!j.cities.includes("albany-ny"));
+  assert.ok(j.cities.includes('href="/christmas-events/utica-ny"'), "places slug utica + state = the Utica guide");
+  assert.ok(!j.cities.includes("rome"), "Rome has no guide, so no link");
   const bad = await TR.trNowJson(req, { EVENTS_DB: { prepare: () => { throw new Error("no such column"); } } }, { waitUntil() {} });
   assert.deepEqual(bad, { n: 0 }, "a database error leaves the page's own links in place");
   ok("happening today near you");
