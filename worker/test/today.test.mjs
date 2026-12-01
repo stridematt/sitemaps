@@ -608,7 +608,7 @@ console.log(`${n} today-page tests passed`);
   if (!/content-visibility:auto/.test(o) || !/prefers-reduced-motion/.test(o) || !/IntersectionObserver/.test(o) || !/CSSAnimation/.test(o)) throw new Error("perf: rules missing");
   if (/@keyframes rttWave[^}]*height/.test(o)) throw new Error("perf: the wave still animates height");
   // phone layout layer: the rail is not covered by the Live App strip, the event dock waits for an upward scroll, and the sign-up pop-up takes its city from the event
-  if (!o.includes("html:has(.rhj.is-on) .rtl-ms{display:none!important}") || !o.includes('classList.toggle("rtt-up"') || !o.includes("html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on")) throw new Error("perf: phone layout rules missing");
+  if (!o.includes('classList.toggle("rtt-up"') || !o.includes("html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on")) throw new Error("perf: phone layout rules missing");
   const pop = "function pageInfo() { var slug = 'x'; var s = slug.replace(/-duplicate.*$/, ''), citySlug, region = ''; return s; }";
   const fixed = M.mdPerfFix(pop); if (fixed === pop || !fixed.includes("a.rtt-evback")) throw new Error("perf: sign-up city fix missing"); new vm.Script(fixed);
   console.log("ok mobile perf layer");
@@ -628,4 +628,14 @@ console.log(`${n} today-page tests passed`);
   const part = "x 'rtt-aan-fx--rail' nothing else";
   if (M.mdAdNoteFix(part) !== part) throw new Error("ad note: a partial match must leave the page alone");
   console.log("ok side-rail ad note");
+}
+
+// top bar (mdTopBar): the Live App strip replaces the Cyber Week banners on pages that carry the strip; added once, in the head
+{
+  const pg = "<html><head><title>t</title></head><body><style>.rtl-ms{display:none}</style></body></html>";
+  const o = M.mdTopBar(pg);
+  if (o === pg || M.mdTopBar(o) !== o || o.indexOf('id="rtt-top"') > o.indexOf("</head>") || !o.includes("#rtt-cy,.rh-bar--bf{display:none!important}")) throw new Error("top bar");
+  const none = "<html><head></head><body>no strip here</body></html>";
+  if (M.mdTopBar(none) !== none) throw new Error("top bar: a page without the strip must be left alone");
+  console.log("ok top bar");
 }

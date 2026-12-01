@@ -5232,7 +5232,6 @@ section.rtt-pe-ride{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 #rtt-cy .b{flex:none;padding:8px 12px!important;font-size:13px!important;white-space:nowrap}
 #rtt-cy.rtt-away{transform:translateY(-100%)!important}
 #rtt-cy.rtt-away .tab{opacity:0!important;pointer-events:none!important}
-html:has(.rhj.is-on) .rtl-ms{display:none!important}
 .rtt-xf__pill{min-height:42px!important;padding:7px 16px!important;font-size:13.5px!important;line-height:1.2!important;max-width:calc(100vw - 24px)!important;text-wrap:balance}
 html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on,html:not(.rtt-up) .rtt-lvback.rtt-lvback--dock.is-on{transform:translate(-50%,160%)!important;opacity:0!important;visibility:hidden!important}
 .rtt-md__dl,a.rtt-map,.rvx-hero li a{display:inline-block;padding:10px 0;margin:-10px 0}
@@ -5302,6 +5301,25 @@ function mdAdNoteFix(html) {
   let out = html;
   for (const [a, b] of MD_AAN_OFF) out = out.replace(a, () => b);
   return out;
+}
+// Top of every page (Nov 30 2026, owner request): the "Free Christmas Live App" strip takes the place of the Cyber Week
+// banners (the #rtt-cy bar from cyber.js and the header's Cyber Week announcement). It sits at the very top on phones and
+// computers and stays there, with the site header right under it, so the journey rail on city pages keeps its own line under
+// the header and nothing covers it. The header's own Live App button is dropped on computers (the strip says the same).
+// Pages where the strip's script does not run (the Live page itself) are left as they are.
+var MD_TOP_CSS = `<style id="rtt-top">
+#rtt-cy,.rh-bar--bf{display:none!important}
+html.rtl-has-ms .rtl-ms{display:flex!important;top:var(--rtt-anch-top,0px)!important}
+html.rtl-has-ms header#header{top:calc(var(--rtt-anch-top,0px) + 42px)!important}
+html.rtl-has-ms .rtl-hb{display:none!important}
+html.rtl-has-ms body{padding-top:40px}
+html.rtl-has-ms:has(.header--menu-open) .rtl-ms{display:none!important}
+@media print{.rtl-ms{display:none!important}}
+</style>`;
+function mdTopBar(html) {
+  if (!html || html.includes('id="rtt-top"') || !html.includes("rtl-ms")) return html;
+  const h = html.indexOf("</head>");
+  return h > 0 ? html.slice(0, h) + MD_TOP_CSS + html.slice(h) : html;
 }
 function mdPerf(html) {
   if (!html || html.includes('id="rtt-perf"')) return html;
@@ -6054,6 +6072,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const html = await res.text();
           let out = mdRobots(html);
           try { out = mdAdNoteFix(out); } catch (e) {}
+          try { out = mdTopBar(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname)) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
@@ -6120,4 +6139,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdFaqLocal, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
