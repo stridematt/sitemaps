@@ -58,6 +58,12 @@ The New York city page is the model for every city guide: what it has, what ever
 
 A page per city for "today / this weekend" searches, built by the Worker. Add a city with one line in `MD_PAGES`. The rules, structured data and launch steps are in [docs/today-pages.md](docs/today-pages.md). `worker/test/today.test.mjs` enforces them in CI, and `node tools/check-today-page.mjs <city-slug>` checks a live city.
 
+## International countries
+
+How we handle countries outside the U.S. (URLs and languages, hreflang pairs, what makes a page trusted by local
+parents, the weather on every today/weekend page, and the launch checklist for a new country):
+[docs/international.md](docs/international.md). France is the model.
+
 ## Hosting
 
 `sitemaps.rallytakesthetrain.com` needs a DNS record in Cloudflare (the domain's DNS host): CNAME `sitemaps` to `stridematt.github.io`, set to DNS only (grey cloud) so GitHub Pages can serve its HTTPS certificate. Submit the sitemap in the `rallytakesthetrain.com` Domain property in Google Search Console, which covers both the `sitemaps` and `www` hosts.
