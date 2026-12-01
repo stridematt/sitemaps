@@ -4074,7 +4074,7 @@ function mdDropElement(html, openRe, tag) {
    MD_INTRO holds the hand-written opening line for each city; cities without one get the plain version. */
 var MD_INTRO = {
   "/christmas-events/new-york-ny": {
-    hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block.',
+    hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block. The other boroughs add their own: <a href="/christmas-events/lightscape-at-brooklyn-botanic-garden-ny">Lightscape at Brooklyn Botanic Garden</a>, <a href="/christmas-events/holiday-lights-at-the-bronx-zoo-ny">Holiday Lights at the Bronx Zoo</a> and <a href="/christmas-events/winter-wonder-at-queens-botanical-garden-ny">Winter Wonder at Queens Botanical Garden</a>, with more in our <a href="/christmas-events/brooklyn-ny">Brooklyn</a>, <a href="/christmas-events/bronx-ny">Bronx</a>, <a href="/christmas-events/queens-ny">Queens</a> and <a href="/christmas-events/staten-island-ny">Staten Island</a> guides.',
   },
   "/christmas-events/los-angeles-ca": {
     hook: "Christmas in Los Angeles trades real snow for sparkle, and then makes its own anyway. There’s {a:nightly-snowfall-at-the-grove-los-angeles-ca|snow falling every night at The Grove}, {a:l-a-zoo-lights-los-angeles-ca|L.A. Zoo Lights}, {a:pershing-square-holiday-ice-rink-los-angeles-ca|skating in Pershing Square} and {a:north-pole-railway-at-travel-town-los-angeles-ca|a North Pole train ride at Travel Town}.",
@@ -4871,6 +4871,15 @@ function mdSameName(base) {
   if (!MD_SAME) { const c = {}; for (const p of MD_PAGES) { const m = /\/christmas-events\/([a-z0-9-]+)-[a-z]{2}$/.exec(p); if (m) c[m[1]] = (c[m[1]] || 0) + 1; } MD_SAME = new Set(Object.keys(c).filter((k) => c[k] > 1)); }
   return MD_SAME.has(base);
 }
+/* per-city title and main heading, tried in order until one fits in 65 characters; the count stays the live one */
+var MD_SEO = {
+  "/christmas-events/new-york-ny": {
+    t: [(n, f, yr) => `Christmas in NYC ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}`,
+      (n, f, yr) => `Christmas in NYC ${yr}: ${n} Events for Kids & Families`,
+      (n, f, yr) => `Christmas in NYC ${yr}: Events for Kids & Families`],
+    h: (yr) => `Christmas in New York City${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
+  },
+};
 function mdAudience(html) {
   if (MD_FR) return mdAudienceFr(html);
   if (MD_DE) return mdAudienceDe(html);
@@ -4892,7 +4901,11 @@ function mdAudience(html) {
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
   const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${MD_EU_EN[cp[2]] || cp[2].toUpperCase()}` : city;
-  const H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  let H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  // Dec 1 2026 (owner, Search Console test): a city can carry its own title and main heading, written for how people
+  // search it ("christmas in new york 2026" sat on page 5 while the page title said "NYC Christmas Events")
+  { const ov = MD_SEO[(mdCanon(html).match(/\/christmas-events\/[a-z0-9-]+\/?$/) || [""])[0].replace(/\/$/, "")];
+    if (ov) { const t = ov.t.map((fn) => fn(n, f, yr).replace(/\s+/g, " ").trim()).find((x) => x.length <= 65); if (t) T = t; H = ov.h(yr); } }
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
