@@ -2390,13 +2390,25 @@ async function mdForecast(lat, lon, ctx) {
   if (!isFinite(lat) || !isFinite(lon) || (!lat && !lon)) return null;
   const la = lat.toFixed(4), lo = lon.toFixed(4), key = `https://rtt-heal.internal/wx/${la},${lo}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
-  try {
-    const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, { headers: { "user-agent": MD_WX_UA, accept: "application/json" } });
-    if (!r.ok) return null;
-    const j = await r.json(); if (!j || !j.properties || !Array.isArray(j.properties.timeseries)) return null;
-    ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(j), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })).catch(() => { }));
-    return j;
-  } catch (e) { return null; }
+  // MET Norway can answer slowly or refuse under load: try twice, then fall back to the last good forecast for this
+  // spot (kept 2 days; still the right weekend), so a today/weekend page never loses its weather to a blip
+  const last = `https://rtt-heal.internal/wx-last/${la},${lo}`;
+  for (let i = 0; i < 2; i++) {
+    try {
+      if (i) await new Promise((z) => setTimeout(z, 400));
+      const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${la}&lon=${lo}`, { headers: { "user-agent": MD_WX_UA, accept: "application/json" } });
+      if (!r.ok) continue;
+      const j = await r.json(); if (!j || !j.properties || !Array.isArray(j.properties.timeseries)) continue;
+      const body = JSON.stringify(j);
+      ctx.waitUntil(Promise.all([
+        caches.default.put(key, new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })),
+        caches.default.put(last, new Response(body, { headers: { "content-type": "application/json", "cache-control": "public, max-age=172800" } }))
+      ]).catch(() => { }));
+      return j;
+    } catch (e) { }
+  }
+  try { const old = await caches.default.match(last); if (old) return await old.json(); } catch (e) { }
+  return null;
 }
 /* symbol codes, worst first: a day takes the worst of its daytime hours */
 var MD_WX_SYM = [["thunder", "storm", "Thunderstorms"], ["heavysnow", "snow", "Heavy snow"], ["snowshowers", "snow", "Snow showers"], ["lightsnow", "snow", "Light snow"], ["snow", "snow", "Snow"], ["sleet", "sleet", "Sleet"], ["heavyrain", "rain", "Heavy rain"], ["rainshowers", "rain", "Rain showers"], ["lightrain", "rain", "Light rain"], ["rain", "rain", "Rain"], ["fog", "fog", "Fog"], ["cloudy", "cloud", "Cloudy"], ["partlycloudy", "partly", "Partly cloudy"], ["fair", "partly", "Mostly sunny"], ["clearsky", "sun", "Sunny"]];
@@ -2872,8 +2884,9 @@ async function serveWeekend(base, path, request, ctx, env) {
   let page = null; try { page = h ? mdWeekendPage(h.html, base, sv, wx) : null; } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
-  ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
-  return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status } });
+  // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
+  ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
+  return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
 }
 async function serveMd(base, request, ctx, env) {
   const h = await mdCityHtml(base, request, ctx, env);
