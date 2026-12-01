@@ -5239,6 +5239,8 @@ html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on,html:not(.rtt-up) .rtt-lvba
 .rvx-hero>.rtt-evback:not(.rtt-evback--dock){margin-top:44px}
 .rtt-pt__ship{font-size:10px!important}
 html.rtt-noswipe .rpl-bar__swipe{display:none!important}
+html.rtt-swipe-go .rpl-bar.is-swipe.is-on::after{content:"\\1F446";position:absolute;left:50%;bottom:2px;z-index:3;font-size:30px;line-height:1;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:rttSwipe 1.9s ease-in-out 1.2s 3 both}
+@keyframes rttSwipe{0%{opacity:0;transform:translateX(-70px) rotate(-12deg)}18%{opacity:1;transform:translateX(-70px) rotate(-12deg)}70%{opacity:1;transform:translateX(60px) rotate(10deg)}100%{opacity:0;transform:translateX(60px) rotate(10deg)}}
 .rpl-bar .rpl-bar__t{font-size:14px!important}
 .rpl-bar .rpl-bar__go{padding-left:12px!important;padding-right:12px!important;font-size:14px!important}
 .gdpr-cookie-banner.bar{padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
@@ -5266,8 +5268,10 @@ if(!w.matchMedia||!w.matchMedia("(max-width:860px)").matches)return;
    html.rtt-up marks "scrolling up", which is when the "See all events in <city>" dock may show (it covered the text otherwise) */
 /* the plan bar's "Swipe left / Swipe right" hint row (event pages) made the bar 88px tall for the whole visit: it now shows for
    8 seconds on the first event page of a visit, then the bar is its normal height. Swiping itself is unchanged. */
-var sw=function(){d.documentElement.classList.add("rtt-noswipe")},seen=0;try{seen=sessionStorage.getItem("rtt-swh")==="1"}catch(e){}
-if(seen)sw();else setTimeout(function(){sw();try{sessionStorage.setItem("rtt-swh","1")}catch(e){}},8000);
+var H=d.documentElement,seen=0,n=0;try{seen=sessionStorage.getItem("rtt-swh")==="1"}catch(e){}
+if(seen)H.classList.add("rtt-noswipe");
+/* ...and a finger slides across the bar three times to show the swipe, once the bar is really on screen (not behind the cookie banner) */
+var iv=setInterval(function(){var b=d.querySelector(".rpl-bar.is-swipe.is-on"),c=b&&getComputedStyle(b);if(++n>240)clearInterval(iv);if(!c||c.visibility==="hidden"||c.display==="none"||+c.opacity<.5||d.querySelector(".gdpr-cookie-banner"))return;clearInterval(iv);H.classList.add("rtt-swipe-go");if(!seen)setTimeout(function(){H.classList.add("rtt-noswipe");try{sessionStorage.setItem("rtt-swh","1")}catch(e){}},8000)},500);
 var y0=w.pageYOffset,away=null,tk=0;
 w.addEventListener("scroll",function(){if(tk)return;tk=w.requestAnimationFrame(function(){tk=0;var y=w.pageYOffset,dy=y-y0,a=y>240,cy=d.getElementById("rtt-cy");if(cy&&a!==away){away=a;cy.classList.toggle("rtt-away",a)}if(dy<12&&dy>-12)return;y0=y;d.documentElement.classList.toggle("rtt-up",dy<0)})},{passive:true});
 })();</script>`;
