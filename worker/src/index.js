@@ -6105,7 +6105,17 @@ return await discover(request, await goLive(request, await slimLive(request, awa
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
         try {
-          if (req.method !== "GET" || res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          if (req.method !== "GET" || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+          // error pages (404 and the like): the same top bar, and no Cyber Week script, as every other page
+          if (res.status !== 200) {
+            if (res.status < 400) return res;
+            const eh = await res.text();
+            let eo = eh;
+            try { eo = mdCyberOff(mdTopBar(eh)); } catch (e) { eo = eh; }
+            const er = new Response(eo, res);
+            er.headers.delete("content-length");
+            return er;
+          }
           const html = await res.text();
           let out = mdRobots(html);
           try { out = mdAdNoteFix(out); } catch (e) {}
