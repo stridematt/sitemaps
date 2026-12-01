@@ -5238,6 +5238,7 @@ html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on,html:not(.rtt-up) .rtt-lvba
 .rvx-snow{min-height:36px}
 .rvx-hero>.rtt-evback:not(.rtt-evback--dock){margin-top:44px}
 .rtt-pt__ship{font-size:10px!important}
+html.rtt-noswipe .rpl-bar__swipe{display:none!important}
 .rpl-bar .rpl-bar__t{font-size:14px!important}
 .rpl-bar .rpl-bar__go{padding-left:12px!important;padding-right:12px!important;font-size:14px!important}
 .gdpr-cookie-banner.bar{padding:12px 14px calc(12px + env(safe-area-inset-bottom))!important}
@@ -5263,6 +5264,10 @@ w.addEventListener("scroll",function(){if(!mv){mv=1;var a=d.getAnimations();for(
 if(!w.matchMedia||!w.matchMedia("(max-width:860px)").matches)return;
 /* phones: the Cyber Week bar shows only at the top of the page (further down it covered the logo, menu and cart);
    html.rtt-up marks "scrolling up", which is when the "See all events in <city>" dock may show (it covered the text otherwise) */
+/* the plan bar's "Swipe left / Swipe right" hint row (event pages) made the bar 88px tall for the whole visit: it now shows for
+   8 seconds on the first event page of a visit, then the bar is its normal height. Swiping itself is unchanged. */
+var sw=function(){d.documentElement.classList.add("rtt-noswipe")},seen=0;try{seen=sessionStorage.getItem("rtt-swh")==="1"}catch(e){}
+if(seen)sw();else setTimeout(function(){sw();try{sessionStorage.setItem("rtt-swh","1")}catch(e){}},8000);
 var y0=w.pageYOffset,away=null,tk=0;
 w.addEventListener("scroll",function(){if(tk)return;tk=w.requestAnimationFrame(function(){tk=0;var y=w.pageYOffset,dy=y-y0,a=y>240,cy=d.getElementById("rtt-cy");if(cy&&a!==away){away=a;cy.classList.toggle("rtt-away",a)}if(dy<12&&dy>-12)return;y0=y;d.documentElement.classList.toggle("rtt-up",dy<0)})},{passive:true});
 })();</script>`;
