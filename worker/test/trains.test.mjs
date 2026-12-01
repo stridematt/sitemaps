@@ -277,6 +277,21 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("outbound links only on ride pages");
 }
 
+/* 6i. the hub's hero: the kids' page night sky with Rally's train, and the ticket search card, with the search's ids kept */
+{
+  const HERO = SHELL(`<main id="page"><article class="rtt-lp rtt-xm" id="rtt-christmas-train-rides"><ol class="rtt-lp__crumb" role="list"><li><a href="/">Home</a></li><li aria-current="page">Christmas Train Rides</li></ol><svg class="rtt-lights"></svg><div class="rtt-lp__hero"><div><p class="rtt-lp__eyebrow">x</p><h1 class="rtt-lp__h1">Find a Christmas train <em>near you</em></h1><p class="rtt-lp__lede">Lede.</p><div class="xm-search" id="find"><div class="xm-search__field"><svg></svg><input class="xm-search__in" id="xm-q" type="text" role="combobox" aria-controls="xm-sug"><ul class="xm-sug" id="xm-sug" role="listbox" hidden></ul></div><button type="button" class="xm-search__go" id="xm-go">Find trains</button><button type="button" class="xm-search__loc" id="xm-loc"><svg></svg><span>Near me</span></button><p class="xm-metros">Popular: <button type="button" data-metro="Los Angeles">Los Angeles</button>, <button type="button" data-metro="Chicago">Chicago</button></p></div><p class="xm-count"><span id="xm-days" hidden></span></p></div><figure class="rtt-lp__media"><img src="x.png"></figure></div><section class="xm-res" id="xm-results"><h2 id="xm-head">r</h2></section><section class="xm-map"></section></article><script>  $('xm-go').addEventListener('click', submit);</script></main>`);
+  const h = TR.trHubLayer(HERO, T);
+  assert.ok(h.includes('id="xn-night"') && h.includes('class="xn-scene"') && h.includes("data-xn-snow") && h.includes('class="xn-ticket"'), "night sky and ticket");
+  assert.equal((h.match(/<h1\b/g) || []).length, 1, "one H1");
+  for (const id of ["xm-q", "xm-sug", "xm-go", "xm-loc", "xm-days", "tr-state", "find"]) assert.equal((h.match(new RegExp(`id="${id}"`, "g")) || []).length, 1, "id once: " + id);
+  assert.ok(h.includes('data-metro="Chicago"') && !h.includes("<figure class=\"rtt-lp__media\"") && !h.includes("<div class=\"xm-search\""));
+  assert.ok(h.indexOf('id="xn-night"') < h.indexOf('class="xn-ticket"') && h.indexOf('class="xn-ticket"') < h.indexOf('id="xm-results"'));
+  assert.ok(h.includes("window.rttTrainState = function") && h.includes('getElementById(\'rtt-christmas-train-rides\')'), "state menu hook and the snow script on this page");
+  assert.equal(TR.trHubLayer(h, T), h, "idempotent");
+  for (const m of h.matchAll(/<script id="(rtt-[^"]*)">([\s\S]*?)<\/script>/g)) new Function(m[2]);
+  ok("train hub hero like the kids' page");
+}
+
 /* 6f. below the globe: organized, collapsible, nothing removed */
 {
   const page = `<main><section class="xn-map" id="map">globe</section><section class="xn-browse" id="other-countries"><h2 class="xn-browse__h">Christmas events by country</h2><h3 class="xn-grp">Europe <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/croatia">Croatia</a></li></ul><h3 class="xn-grp">The Americas <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/canada">Canada</a></li></ul></section><article class="rtt-lp rtt-xn2"><section aria-labelledby="xn-more-h"><h2 class="xn-sec-h" id="xn-more-h">More</h2></section><section class="xn-qa" id="faq"><h2>Q</h2></section><section class="xn-az" id="all-cities"><h2 class="xn-sec-h">A to Z</h2><h3 class="xn-grp">Europe</h3><details class="xn-az__c" id="az-hr"><summary>Croatia</summary><div class="xn-az__in"><a href="/christmas-events/zagreb-hr">Zagreb</a></div></details></section><section class="xn-kx"><h2>Keep exploring</h2></section><section class="xn-mx"><h2>Merry Christmas</h2></section></article></main></body>`;

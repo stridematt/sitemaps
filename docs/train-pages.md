@@ -145,3 +145,8 @@ ride pages, not guide anchors), **questions** (built from the data, one FAQPage 
   that show a Christmas train or were filmed within 15 miles of a ride's station, each opening that ride's page;
   cached 15 minutes; the section hides itself when there's nothing.
 - `near.json` also returns the closest rides running today and the visitor's state, which opens their region.
+- **The hero** (`trHubNight`): the kids' page night sky (snow, stars, Rally's little train, Pause the snow) and its
+  ticket search card, with a state menu and live counts in the stub. The search keeps its ids (`xm-q`, `xm-go`,
+  `xm-loc`, `xm-days`, `data-metro`), and the menu calls a hook added to the search script (`window.rttTrainState`).
+  Styles, scene and snow script come from the kids' page: rebuild with
+  `python3 tools/trains/build_night.py <saved christmas-events-for-kids.html>` if that page's look changes.
