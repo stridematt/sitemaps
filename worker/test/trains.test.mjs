@@ -210,6 +210,24 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("kids' page: book section removed");
 }
 
+/* 6f. below the globe: organized, collapsible, nothing removed */
+{
+  const page = `<main><section class="xn-map" id="map">globe</section><section class="xn-browse" id="other-countries"><h2 class="xn-browse__h">Christmas events by country</h2><h3 class="xn-grp">Europe <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/croatia">Croatia</a></li></ul><h3 class="xn-grp">The Americas <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/canada">Canada</a></li></ul></section><article class="rtt-lp rtt-xn2"><section aria-labelledby="xn-more-h"><h2 class="xn-sec-h" id="xn-more-h">More</h2></section><section class="xn-qa" id="faq"><h2>Q</h2></section><section class="xn-az" id="all-cities"><h2 class="xn-sec-h">A to Z</h2><h3 class="xn-grp">Europe</h3><details class="xn-az__c" id="az-hr"><summary>Croatia</summary><div class="xn-az__in"><a href="/christmas-events/zagreb-hr">Zagreb</a></div></details></section><section class="xn-kx"><h2>Keep exploring</h2></section><section class="xn-mx"><h2>Merry Christmas</h2></section></article></main></body>`;
+  const o = TR.trKidsBelowGlobe(page, { parade: { n: 12, f: 3 }, santa: { n: 5, f: 1 } }, T);
+  const hrefs = (x) => [...x.matchAll(/href="(\/christmas-events\/[^"#]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(hrefs(o).filter((u) => !/^\/christmas-eve-services/.test(u)), hrefs(page), "every link that was there is still there");
+  assert.ok(o.indexOf('id="by-kind"') > o.indexOf('id="map"') && o.indexOf('id="by-kind"') < o.indexOf('id="other-countries"'));
+  assert.match(o, /<details class="rtt-hx__grp" open><summary><h3 class="xn-grp">The Americas/, "the Americas open, the heading still an h3");
+  assert.equal((o.match(/<details\b/g) || []).length, (o.match(/<\/details>/g) || []).length);
+  assert.equal((o.match(/<section\b/g) || []).length, (o.match(/<\/section>/g) || []).length);
+  assert.match(o, /Parades <b>12<\/b>/); assert.match(o, /17 events confirmed for 2026, 4 of them free/);
+  assert.ok(o.includes('href="/christmas-train-rides"') && o.includes('href="/christmas-eve-services-near-me"'));
+  for (const id of ["by-kind", "other-countries", "xn-more-h", "faq", "all-cities"]) assert.ok(o.includes(`href="#${id}"`) && o.includes(`id="${id}"`), "jump link has a target: " + id);
+  assert.equal(TR.trKidsBelowGlobe(o, null, T), o, "running twice changes nothing");
+  const noK = TR.trKidsBelowGlobe(page, null, T); assert.ok(!/<b>undefined|<b>null/.test(noK), "no counts when the database has none");
+  ok("below the globe: organized, collapsible, nothing removed");
+}
+
 /* 7. the route answers only its own paths, and never throws */
 {
   const req = (p) => new Request(SITE + p);
