@@ -5920,6 +5920,7 @@ async function serveSitemap(path, request, ctx) {
   return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
 }
 __name(serveSitemap, "serveSitemap");
+var MD_BYPASS = /^\/(api|s|static|universal|assets|config|commerce|checkout|cart|account|login|logout|search|__[a-z0-9_-]+)(\/|$)/i;
 async function handle(request, ctx, env) {
   const method = request.method;
   if (method !== "GET" && method !== "HEAD") return fetch(request);
@@ -6015,6 +6016,10 @@ var index_default = {
         const r = await env.EVENTS_DB.prepare("SELECT slug, page, card_id, lang, data FROM rtt_drafts WHERE status='ready' AND (?1='' OR lang=?1) ORDER BY at LIMIT ?2").bind(lang, lim).all();
         return new Response(JSON.stringify(r.results || []), { headers: ch });
       }
+      // Site-wide route (www.rallytakesthetrain.com/*, Nov 30 2026): only pages are worked on. Squarespace's own
+      // machinery (its API, uploaded files, scripts, the editor, cart, checkout and member area) and any file
+      // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
+      if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 return await discover(request, await goLive(request, await slimLive(request, await handle(request, ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {

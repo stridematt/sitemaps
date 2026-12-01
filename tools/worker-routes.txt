@@ -1,5 +1,6 @@
 # Cloudflare routes for the rtt-hreflang Worker (zone rallytakesthetrain.com).
-# Only these paths start the Worker; everything else on the site never touches it.
+# Since Nov 30 2026 the last line sends every other page through the Worker too (it passes Squarespace's
+# API, files, editor, cart and checkout straight to the origin).
 # The 3-hour auto-pair job flags any clustered page that falls outside these.
 www.rallytakesthetrain.com/christmas-*
 www.rallytakesthetrain.com/messes-de-noel*
@@ -25,3 +26,5 @@ www.rallytakesthetrain.com/home
 www.rallytakesthetrain.com/merry-christmas-in-different-languages
 www.rallytakesthetrain.com/list-your-christmas-event*
 www.rallytakesthetrain.com/ad-free*
+# Every other page (least specific; every route above and the other Workers' routes win over it)
+www.rallytakesthetrain.com/*
