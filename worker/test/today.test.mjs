@@ -696,3 +696,15 @@ console.log(`${n} today-page tests passed`);
   if (M.mdPubDate(h, "/christmas-events/denver-co") !== h) throw new Error("pub date: other pages untouched");
   console.log("ok France publish date");
 }
+
+// France: every number a page states is its own count (the one saved to the database); finished events leave the highlights
+{
+  const card = (id, slug, d, free) => `<section class="rtt-pe-ride" id="${id}" data-xf-ty="market"${free ? ' data-xf-fl="free"' : ""} data-cal="{&quot;n&quot;:&quot;${slug}&quot;,&quot;d&quot;:[[&quot;${d}&quot;]]}"><a class="rtt-evp-h" data-rtt-evp="${slug}" href="/christmas-events/${slug}">${slug}</a></section>`;
+  const h = '<p class="rtt-fp__jump" data-ke-skip><a href="#free-events">Gratuit <b>1</b></a><a href="#paid-events">Payant ou tarif à vérifier <b>1</b></a></p>'
+    + '<nav id="rtt-big"><ul><li><a href="/christmas-events/a">A</a></li><li><a href="/christmas-events/old">Old</a></li></ul><dl><dd>En tête de notre sélection : A, old et b.</dd><dd>Oui. Cette page en recense 30 sur 85. <a href="#free-events">Voir les activités gratuites (30)</a>.</dd></dl></nav>'
+    + card("ev-a", "a", "2026-12-12", true) + card("ev-b", "b", "2026-12-13", false) + card("ev-old", "old", "2026-11-22", true) + "<p>Oui. 4 des 12 activités sont gratuites (dates encore provisoires).</p>";
+  const o = M.mdFrTrust(h, "2026-12-01");
+  for (const want of ["en recense 2 sur 3", "Voir les activités gratuites (2)", "2 des 3 activités sont gratuites", ">Gratuites à venir <", ">Payantes à venir <", "En tête de notre sélection : A et b."]) if (!o.includes(want)) throw new Error("fr trust: " + want + "\n" + o);
+  if (/href="\/christmas-events\/old">Old<\/a><\/li>/.test(o) || o.includes("provisoire")) throw new Error("fr trust: finished event or provisional dates left");
+  console.log("ok France counts and highlights");
+}
