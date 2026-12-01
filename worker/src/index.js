@@ -668,8 +668,11 @@ function flipCards(html, flips) {
       if (f.free) parts.unshift("free");
       return a + parts.join(" ") + b;
     });
-    if (f.free && !/<span class="rtt-pe-tag">Free<\/span>/.test(card)) card = card.replace(/(<p class="rtt-pe-ride__op">(?:<span class="rtt-pe-tag rtt-pe-tag--lic">[^<]*<\/span>)?)/, '$1<span class="rtt-pe-tag">Free</span>');
-    if (!f.free) card = card.replace(/<span class="rtt-pe-tag">Free<\/span>/, "");
+    const freeTag = MD_FR || /<span class="rtt-xc__sr">Quand : /.test(card) ? "Gratuit" : "Free";
+    if (f.free && !/<span class="rtt-pe-tag">(?:Free|Gratuit)<\/span>/.test(card)) card = card.replace(/(<p class="rtt-pe-ride__op">(?:<span class="rtt-pe-tag rtt-pe-tag--lic">[^<]*<\/span>)?)/, `$1<span class="rtt-pe-tag">${freeTag}</span>`);
+    if (!f.free) card = card.replace(/<span class="rtt-pe-tag">(?:Free|Gratuit)<\/span>/, "");
+    // Dec 1 2026: a card the database now knows is free stops saying its price is unknown
+    if (f.free) card = card.replace(/(<span class="rtt-xc__sr">Prix : <\/span><span class="rtt-xc__v">)(?:Tarif |Prix )?(?:non (?:précisé|communiqué)|Non précisé|Non communiqué)[^<]*(<\/span>)/, "$1Entrée libre$2").replace(/(<span class="rtt-xc__sr">Price: <\/span><span class="rtt-xc__v">)(?:Not (?:listed|given)|Price not (?:listed|given))[^<]*(<\/span>)/i, "$1Free entry$2");
     const rest = out.slice(0, start) + out.slice(end);
     const freeAt = rest.search(/<h2[^>]*class="[^"]*rtt-fp__h--free[^"]*"/);
     const paidAnchor = rest.indexOf('<span class="rtt-fp__a" id="paid-events">');
@@ -2000,7 +2003,7 @@ function paint(c,now){
   else{note.textContent="All dates have passed";note.className="rtt-md__n";}}
  var all=md.querySelector(".rtt-md__all");if(all&&todayOn&&!all.hasAttribute("data-md-auto")){all.open=true;all.setAttribute("data-md-auto","");}}
 function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]")).map(function(c){var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}var a=c.querySelector(".rtt-xh h3"),v=c.querySelector(".rtt-xc__v"),hl=c.querySelector("a.rtt-evp-h");
- return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent)),wd:(c.getAttribute("data-wd")||"").split(",").filter(Boolean).map(Number)};}).filter(Boolean);}
+ return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent)),wd:(c.getAttribute("data-wd")||"").split(",").filter(Boolean).map(Number),ty:c.getAttribute("data-xf-ty")||""};}).filter(Boolean);}
 function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null,cov=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]){if(!range||r[3]>range[3])range=r;if(r[0]<=day&&day<=r[3]&&(!cov||r[3]>cov[3]))cov=r;}});if(cov)range=cov;
  var on=c.d.filter(function(r){return !(r[3]&&r[3]>r[0])&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
  else if(((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))&&!(c.wd&&c.wd.length&&c.wd.indexOf(new Date(day+"T12:00:00Z").getUTCDay())<0))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?range[3]:""});});
@@ -2013,7 +2016,7 @@ function agRows(list,max,nm,today,live,word,anc){var h=list.slice(0,max).map(fun
   return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now':'<span class="rtt-md-dot" aria-hidden="true"></span>Now'):(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+(x.rst!==undefined&&!x.st?agHours(x):agT(x.st)))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+'</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>Confirmed</span>'+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</span></a>"+(live?AGW:"")+"</li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?agMore(list.length-max,word||"that day",anc||"today"):""):"";}
 function agMore(n,word,anc){var a=document.querySelector("[data-md-agenda]"),wk=a&&a.getAttribute("data-wk");return wk?'<a class="rtt-ag__mlink" href="'+wk+"#"+anc+'" data-ag>and '+n+" more "+word+'<span aria-hidden="true"> \u2192</span></a>':'<p class="rtt-ag__more">and '+n+" more "+word+"</p>";}
-function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
+function agHours(x){var mk=/\b(market|lights)\b/.test(x.c&&x.c.ty||"");return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst&&!mk?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
 function agRuns(runs,label,max,live,anc){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false,live,"open",anc);}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
@@ -2082,6 +2085,16 @@ function mdWeekdays(text) {
   set.delete(-1);
   return set.size && set.size < 7 ? [...set].sort() : null;
 }
+/* Dec 1 2026: saint Nicolas is not the père Noël (Alsace, Lorraine, the Nord): his visits stop counting as
+   "Rencontre avec le Père Noël" on French pages, and their label says who comes */
+function mdNicolas(html) {
+  return html.replace(CARD_RE, (m, attrs) => {
+    const n = mdText(((attrs.match(/data-cal="([^"]*)"/) || [])[1] || "").replace(/&quot;/g, '"')).match(/"n":"([^"]*)"/);
+    const name = n ? n[1] : "";
+    if (!/\b(?:saint|st)[- ]nicolas\b|p[èe]re fouettard/i.test(name) || /p[èe]re no[ëe]l/i.test(name)) return m;
+    return m.replace(/(\bdata-xf-ty=")([^"]*)(")/, (x, a, v, b) => a + (v.split(" ").filter((t) => t && t !== "santa").join(" ") || "parade") + b);
+  }).replace(/(<span class="rtt-pe-tag rtt-pe-tag--lic">)Rencontre avec le Père Noël(<\/span>\s*<\/p>\s*<h3[^>]*>(?:<a[^>]*>)?[^<]*(?:[Ss]aint|St)[- ]Nicolas)/g, "$1Saint Nicolas$2");
+}
 function mdTagWeekdays(html) {
   const by = new Map(mdCards(html).filter((c) => c.wd).map((c) => [c.id, c.wd.join(",")])); if (!by.size) return html;
   return html.replace(CARD_RE, (m, attrs) => { const id = (attrs.match(/\bid="([^"]*)"/) || [])[1]; return id && by.has(id) && !/\sdata-wd=/.test(attrs) ? m.replace(/>$/, ` data-wd="${by.get(id)}">`) : m; });
@@ -2119,7 +2132,7 @@ function mdOnDay(cards, day) {
   return { timed, runs };
 }
 function mdHref(c) { return c.href || "#" + c.id; }
-function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? F(`From ${mdShortTime(x.rst)}`, `À ${mdShortTime(x.rst)}`) : x.rend ? F(`Through ${mdShort(x.rend)}`, `Jusqu’au ${mdShort(x.rend)}`) : F("Open", "Ouvert"); }
+function mdHours(x) { const mk = /\b(?:market|lights)\b/.test((x.c && x.c.ty) || ""); return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst && !mk ? F(`From ${mdShortTime(x.rst)}`, `À ${mdShortTime(x.rst)}`) : x.rend ? F(`Through ${mdShort(x.rend)}`, `Jusqu’au ${mdShort(x.rend)}`) : F("Open", "Ouvert"); }
 /* today's events: a blinking live dot by the time, and "Watch live" to the live globe beside each one */
 var MD_LIVE_URL = "/christmas-live-around-the-world";
 var MD_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
@@ -3005,10 +3018,29 @@ function mdFrTrust(html, today) {
   out = out.replace(/(?:le |Le )?Christmas Eve Express de Rally/g, (m) => (/^Le /.test(m) ? "Le " : /^le /.test(m) ? "le " : "") + "suivi du soir de Noël de Rally").replace(/Christmas Eve Express/g, "suivi du soir de Noël");
   // previous / next posts in English (other countries' guides) leave the French page
   out = out.replace(/<a href="(\/christmas-events\/[^"]+)" class="item-pagination-link item-pagination-link--(?:prev|next)">[\s\S]*?<\/a>/g, (m, h) => (/^\/christmas-events\/noel-/.test(h) ? m : ""));
+  // research notes written in early November read as stale on the page: drop their date stamps
+  out = mdFrStale(out);
   // theme leftovers
   out = out.replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Previous(<\/div>)/g, "$1Précédent$2").replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Next(<\/div>)/g, "$1Suivant$2")
     .replace(/<div class="blog-meta-item blog-meta-item--tags"/, '<div hidden class="blog-meta-item blog-meta-item--tags"');
   return out;
+}
+/* Dec 1 2026: sentences written while the season was being researched ("n'étaient pas encore publiés début
+   novembre", "Au 7 novembre 2026, …", "attendu le 13 novembre") lose their past date stamps and speak in the present */
+function mdFrStale(html) {
+  const A = "(?:’|'|&rsquo;|&#x27;|&#39;)", S = "(?:\\s|&nbsp;|\u00a0|\u202f)";
+  const R = (re, to) => (html = html.replace(new RegExp(re, "g"), to));
+  R(`(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  R(`Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  R(`${S}+(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "");
+  R(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "");
+  R(`n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
+  R(`n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
+  R(`Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
+  R(`Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
+  R(`${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
+  R(`les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
+  return html;
 }
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
 var MD_FR_HTML = "";
@@ -5960,6 +5992,7 @@ function mdTidyCards(html) {
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
   html = mdTagWeekdays(mdTidyCards(html));
+  if (MD_FR) html = mdNicolas(html);
   let out = "", last = 0, n = 0;
   for (const m of html.matchAll(CARD_RE)) {
     if (m.index < last) continue;
@@ -6181,7 +6214,7 @@ function mdFrSoon(html, today) {
     .replace(/<p class="k">Rally prépare la saison<\/p>/, '<p class="k">Noël avec les enfants</p>')
     .replace(/(<h2[^>]*>)Les sorties de Noël \d{4} arrivent fin novembre(<\/h2>)/g, `$1${box}$2`)
     .replace(/<a href="(\/christmas-events\/[^"]+)" class="item-pagination-link item-pagination-link--(?:prev|next)">[\s\S]*?<\/a>/g, (m, h) => (/^\/christmas-events\/noel-/.test(h) ? m.replace(/>Previous</g, ">Précédent<").replace(/>Next</g, ">Suivant<") : ""));
-  return out;
+  return mdFrStale(out);
 }
 function runHealer0(kind, html, live, path, today, cardDb) {
   if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
@@ -6644,4 +6677,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
