@@ -853,6 +853,104 @@ function trKidsNoBook(html) {
   return html.slice(0, a) + html.slice(b);
 }
 
+/* ---------- the kids' events page: everything below the globe, organized (Dec 1 2026) ---------- */
+// Nothing is removed and every link stays in the HTML (collapsed parts are native <details>, which search engines
+// read). A jump bar, a new "by kind" section (the topics Search Console shows families searching: parades, tree
+// lightings, breakfast with Santa, lights, markets, shows, free events), countries and the A to Z list grouped into
+// collapsible regions, and one card style for the rest.
+var TR_KIND_SQL = `SELECT e.kind AS kind, COUNT(DISTINCT e.event_id) AS n, SUM(CASE WHEN ed.is_free = 1 THEN 1 ELSE 0 END) AS f
+FROM editions ed JOIN events_v3 e ON e.event_id = ed.event_id JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live'
+WHERE ed.season = ?1 GROUP BY e.kind`;
+async function trKindCounts(env) {
+  if (!env || !env.EVENTS_DB) return null;
+  const k = "kinds", hit = trState[k]; if (hit && hit.exp > Date.now()) return hit.v;
+  let v = null;
+  try { const r = await env.EVENTS_DB.prepare(TR_KIND_SQL).bind(TR_YEAR).all(); v = {}; for (const x of r.results || []) if (x.kind) v[x.kind] = { n: x.n, f: x.f }; if (!Object.keys(v).length) v = null; } catch (e) { console.log("kind counts", e && e.message); v = null; }
+  trState[k] = { v, exp: Date.now() + 60 * 60 * 1e3 };
+  return v;
+}
+var TR_KINDS = [
+  ["parade", "Christmas parades", "Santa parades, parades of lights and lighted boat parades, most of them on the first two December weekends. Every city guide lists the route, start time and where families watch.", "Parades"],
+  ["lights", "Tree lightings and Christmas lights", "Town tree lightings with carols and Santa's arrival, plus drive-through, zoo and garden light shows that run nightly into January.", "Lights"],
+  ["santa", "Santa visits and breakfast with Santa", "Photos with Santa, breakfasts, story times and letters to the North Pole, at malls, museums, farms and libraries. Book early: the weekend breakfasts sell out.", "Santa"],
+  ["market", "Christmas markets", "Outdoor markets with crafts, cocoa and gifts, from German-style Christkindlmarkts to small-town holiday bazaars.", "Markets"],
+  ["show", "Shows and The Nutcracker", "Nutcrackers, A Christmas Carol, holiday concerts and kids' theater, with relaxed and sensory-friendly performances marked.", "Shows"],
+  ["free", "Free Christmas events", "Every guide marks what's free: tree lightings, parades, library programs, light walks and Santa visits that cost nothing.", "Free"],
+  ["couples", "Christmas date nights", "Evening light shows, markets, concerts and dinner trains. Every city guide has an <em>As a couple</em> section with date ideas from its own events.", "Couples"]
+];
+function trKindsSection(K, T) {
+  const total = K ? Object.values(K).reduce((a, x) => a + x.n, 0) : 0, free = K ? Object.values(K).reduce((a, x) => a + (x.f || 0), 0) : 0;
+  const n = (k) => k === "free" ? free : k === "couples" ? null : K && K[k] ? K[k].n : null;
+  const cards = TR_KINDS.map(([k, h, p, tag]) => { const c = n(k); return `<li class="rtt-hx__kind"><a href="#find" data-hx-kind="${k}"><span class="rtt-hx__kk">${tag}${c ? ` <b>${c.toLocaleString("en-US")}</b>` : ""}</span><h3 class="rtt-hx__kh">${h}</h3><p class="rtt-hx__kp">${p}</p><span class="rtt-hx__kgo">Search your city <span aria-hidden="true">→</span></span></a></li>`; }).join("")
+    + `<li class="rtt-hx__kind"><a href="${TR_HUB}"><span class="rtt-hx__kk">Trains <b>${T ? T.uniq.length : ""}</b></span><h3 class="rtt-hx__kh">Christmas train rides</h3><p class="rtt-hx__kp">Polar Express rides, Santa trains and evening light trains in every state, with dates, prices and the closest to you first.</p><span class="rtt-hx__kgo">Find a Christmas train <span aria-hidden="true">→</span></span></a></li>`
+    + `<li class="rtt-hx__kind"><a href="/christmas-eve-services-near-me"><span class="rtt-hx__kk">Christmas Eve</span><h3 class="rtt-hx__kh">Christmas Eve services</h3><p class="rtt-hx__kp">Family-friendly candlelight, children's and midnight services, with times and what to expect with little ones.</p><span class="rtt-hx__kgo">Find a service <span aria-hidden="true">→</span></span></a></li>`;
+  return `<section class="rtt-hx__sec" id="by-kind" aria-labelledby="hx-kind-h"><p class="rtt-hx__eb">Things to do</p><h2 class="rtt-hx__h" id="hx-kind-h">Christmas events by kind</h2>
+<p class="rtt-hx__p">${total ? `${total.toLocaleString("en-US")} events confirmed for ${TR_YEAR}, ${free.toLocaleString("en-US")} of them free. ` : ""}Pick what you're in the mood for, then search your city: every city guide can filter by kind.</p>
+<ul class="rtt-hx__kinds" role="list">${cards}</ul></section>`;
+}
+var TR_HX_CSS = `<style id="rtt-hx-css">
+.rtt-hx{--ink:#2b2622;--soft:#6b625b;--red:#b8443a;--cream:#fbf8f2;box-sizing:border-box;max-width:1080px;margin:0 auto;padding:8px 16px 24px;font:400 16px/1.55 "Nunito",sans-serif;color:var(--ink)}
+.rtt-hx *{box-sizing:border-box}
+.rtt-hx__nav{position:sticky;top:calc(var(--header-height,72px) + 6px);z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:8px 0 18px;padding:8px;border-radius:999px;background:rgba(255,253,248,.94);backdrop-filter:blur(6px);border:1px solid rgba(43,38,34,.1);box-shadow:0 10px 24px -20px rgba(43,38,34,.6)}
+.rtt-hx__nav::-webkit-scrollbar{display:none}
+.rtt-hx__nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:8px 16px;border-radius:999px;color:var(--ink)!important;font:800 14px/1 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}
+.rtt-hx__nav a:hover,.rtt-hx__nav a.is-on{background:var(--red);color:#fff!important}
+.rtt-hx__sec,.rtt-hx .xn-browse,.rtt-hx .rtt-xn2>section,.rtt-hx .xn-qa,.rtt-hx .xn-az,.rtt-hx .xn-kx{margin:0 0 22px!important;padding:26px 22px 20px!important;border-radius:22px!important;background:var(--cream)!important;border:1px solid rgba(43,38,34,.08)!important;scroll-margin-top:calc(var(--header-height,72px) + 72px)}
+.rtt-hx__eb,.rtt-hx .xn-kx__k{margin:0 0 4px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:var(--red)!important}
+.rtt-hx__h,.rtt-hx .xn-browse__h,.rtt-hx .xn-sec-h{margin:0 0 6px!important;font:600 clamp(24px,4vw,34px)/1.15 "Fraunces",Georgia,serif!important;color:var(--ink)!important}
+.rtt-hx__p,.rtt-hx .xn-sec-p,.rtt-hx .xn-browse .xn-res__sub{margin:0 0 16px!important;max-width:720px;font:400 16px/1.55 "Nunito",sans-serif!important;color:#4a423c!important}
+.rtt-hx__kinds{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.rtt-hx__kinds li{margin:0!important;padding:0!important}.rtt-hx__kinds li::before{display:none!important;content:none!important}
+.rtt-hx__kind a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 18px 16px;border-radius:18px;background:#fff;border:1px solid rgba(43,38,34,.1);color:var(--ink)!important;text-decoration:none!important;transition:border-color .15s,transform .15s,box-shadow .15s}
+.rtt-hx__kind a:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:0 16px 30px -24px rgba(43,38,34,.7)}
+.rtt-hx__kk{font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#7a5643}.rtt-hx__kk b{margin-left:4px;padding:2px 8px;border-radius:999px;background:#fde8d4;color:#8a3b12;letter-spacing:0}
+.rtt-hx__kh{margin:0!important;font:600 19px/1.25 "Fraunces",Georgia,serif!important;color:var(--ink)!important}
+.rtt-hx__kp{margin:0!important;font:400 14.5px/1.5 "Nunito",sans-serif!important;color:#5a514a!important}
+.rtt-hx__kgo{margin-top:auto;padding-top:4px;font:800 14px/1.2 "Nunito",sans-serif;color:var(--red)}
+.rtt-hx__grp{margin:0 0 10px;border-radius:16px;background:#fff;border:1px solid rgba(43,38,34,.1)}
+.rtt-hx__grp>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px;padding:12px 18px;cursor:pointer;list-style:none;font:800 16px/1.3 "Nunito",sans-serif;color:var(--ink)}
+.rtt-hx__grp>summary::-webkit-details-marker{display:none}
+.rtt-hx__grp>summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:#fbf8f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b8443a' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .2s}
+.rtt-hx__grp[open]>summary::after{transform:rotate(180deg)}
+.rtt-hx__grp>summary .xn-grp{margin:0!important;padding:0!important;border:0!important;font:inherit!important;color:inherit!important}
+.rtt-hx__grp>summary small{margin-left:auto;font:700 13px/1.2 "Nunito",sans-serif;color:var(--soft)}
+.rtt-hx__grp>.xn-list,.rtt-hx__grp>.rtt-hx__in{padding:0 14px 14px!important;margin:0!important}
+.rtt-hx .rtt-xn2{max-width:none!important;padding:0!important;margin:0!important}
+.rtt-hx .xn-mx{border-radius:22px;overflow:hidden}
+@media (max-width:560px){.rtt-hx{padding:4px 10px 18px}.rtt-hx__sec,.rtt-hx .xn-browse,.rtt-hx .rtt-xn2>section,.rtt-hx .xn-qa,.rtt-hx .xn-az,.rtt-hx .xn-kx{padding:20px 14px 14px!important;border-radius:18px!important}.rtt-hx__kinds{display:grid;grid-auto-flow:column;grid-auto-columns:82%;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding:2px 2px 10px!important;scrollbar-width:thin}.rtt-hx__kind{scroll-snap-align:start}}
+</style>`;
+var TR_HX_JS = `<script id="rtt-hx-js">(function(){var nav=document.querySelector(".rtt-hx__nav");if(!nav)return;var links=[].slice.call(nav.querySelectorAll("a[href^='#']"));
+function on(){var y=window.scrollY+160,cur=null;links.forEach(function(a){var t=document.getElementById(a.getAttribute("href").slice(1));if(t&&t.getBoundingClientRect().top+window.scrollY<=y)cur=a;});links.forEach(function(a){a.classList.toggle("is-on",a===cur);});}
+window.addEventListener("scroll",on,{passive:true});on();
+document.addEventListener("click",function(e){var k=e.target.closest("[data-hx-kind]");if(k){try{if(window.gtag)window.gtag("event","hub_kind_click",{kind:k.getAttribute("data-hx-kind")});}catch(x){}var q=document.getElementById("xn-q");if(q)setTimeout(function(){try{q.focus({preventScroll:true});}catch(x){}},400);}
+var n=e.target.closest(".rtt-hx__nav a");if(n)try{if(window.gtag)window.gtag("event","hub_jump",{to:n.getAttribute("href")});}catch(x){}});})();</script>`;
+// regions of a list (h3.xn-grp followed by its block) become collapsible groups; the heading stays an h3 inside the summary
+function trHxGroups(sectionHtml, blockRe, openFirst) {
+  let i = 0;
+  return sectionHtml.replace(new RegExp(`(<h3 class="xn-grp">[\\s\\S]*?<\\/h3>)(${blockRe})`, "g"), (m, h3, block) => {
+    const name = h3.replace(/<[^>]+>/g, "").replace(/\s*\(.*$/, "").trim();
+    const n = (block.match(/class="xn-item\b/g) || []).length || (block.match(/<details class="xn-az__c"/g) || []).length;
+    const open = openFirst && name === openFirst ? " open" : "";
+    i++;
+    return `<details class="rtt-hx__grp"${open}><summary>${h3.replace(/<span class="xn-grp__n">[^<]*<\/span>/, "")}<small>${n} ${n === 1 ? "country" : "countries"}</small></summary>${/^<ul/.test(block) ? block : `<div class="rtt-hx__in">${block}</div>`}</details>`;
+  });
+}
+function trKidsBelowGlobe(html, K, T) {
+  if (html.includes('id="rtt-hx"')) return html;
+  const a = html.indexOf('<section class="xn-browse"'); if (a < 0) return html;
+  const kxEnd = (() => { const k = html.indexOf('<section class="xn-mx"', a); if (k < 0) return -1; let d = 0; for (const m of html.slice(k).matchAll(/<section\b|<\/section>/g)) { d += m[0] === "</section>" ? -1 : 1; if (!d) return k + m.index + m[0].length; } return -1; })();
+  if (kxEnd < 0) return html;
+  let mid = html.slice(a, kxEnd);
+  // countries: each region a collapsible group (the Americas open)
+  mid = mid.replace(/(<section class="xn-browse"[\s\S]*?)(?=<\/section>)/, (sec) => trHxGroups(sec, '<ul class="xn-list"[\\s\\S]*?<\\/ul>', "The Americas"));
+  // A to Z: each continent a collapsible group of its countries (each country already opens on its own)
+  mid = mid.replace(/(<section class="xn-az"[\s\S]*?)(<\/section>\s*<section class="xn-kx")/, (m, sec, tail) => trHxGroups(sec, '(?:<details class="xn-az__c"[\\s\\S]*?<\\/details>)+', "") + tail);
+  const nav = `<nav class="rtt-hx__nav" aria-label="On this page"><a href="#by-kind">Kinds of events</a><a href="#other-countries">By country</a><a href="#xn-more-h">Plan more</a><a href="#faq">Questions</a><a href="#all-cities">Every city A to Z</a></nav>`;
+  const out = html.slice(0, a) + `${TR_HX_CSS}<div class="rtt-hx" id="rtt-hx">${nav}${trKindsSection(K, T)}` + mid + `</div>` + html.slice(kxEnd);
+  const b = out.lastIndexOf("</body>");
+  return b > 0 ? out.slice(0, b) + TR_HX_JS + out.slice(b) : out;
+}
+
 /* ---------- the kids' events page (/christmas-events-for-kids) ---------- */
 // the biggest cities with a today page: the links Google sees, before the visitor's own city replaces them
 var TR_NOW_CITIES = [["New York City", "/christmas-events/new-york-ny/this-weekend"], ["Los Angeles", "/christmas-events/los-angeles-ca/this-weekend"], ["Chicago", "/christmas-events/chicago-il/this-weekend"], ["Houston", "/christmas-events/houston-tx/this-weekend"], ["Phoenix", "/christmas-events/phoenix-az/this-weekend"], ["Philadelphia", "/christmas-events/philadelphia-pa/this-weekend"], ["San Antonio", "/christmas-events/san-antonio-tx/this-weekend"], ["San Diego", "/christmas-events/san-diego-ca/this-weekend"], ["Dallas", "/christmas-events/dallas-tx/this-weekend"], ["Austin", "/christmas-events/austin-tx/this-weekend"], ["Seattle", "/christmas-events/seattle-wa/this-weekend"], ["Denver", "/christmas-events/denver-co/this-weekend"], ["Nashville", "/christmas-events/nashville-tn/this-weekend"], ["Boston", "/christmas-events/boston-ma/this-weekend"], ["Atlanta", "/christmas-events/atlanta-ga/this-weekend"], ["Miami", "/christmas-events/miami-fl/this-weekend"]];
@@ -1026,7 +1124,7 @@ async function trainsLayer(request, res, ctx, env) {
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
       else if (g) { out = await trGuideLayer(html, g[1], T, env); kind = "guide"; }
       else if (isHub) { out = trHubLayer(html, T); kind = "hub"; }
-      else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
+      else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
     } catch (e) { console.log("trains layer", kind, e && e.message); out = null; }
@@ -1043,5 +1141,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
