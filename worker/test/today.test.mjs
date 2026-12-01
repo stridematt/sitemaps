@@ -647,3 +647,16 @@ console.log(`${n} today-page tests passed`);
   if (o !== '<body><script src="https://x/a.js"></script><p>hi</p></body>' || M.mdCyberOff(o) !== o) throw new Error("cyber off");
   console.log("ok cyber bar off");
 }
+
+// wave 6: a small city (one or two events) opens on its own events with their dates, never the stock line
+{
+  const card = (id, n, d, slug) => `<section class="rtt-pe-ride" id="ev-${id}" data-cal="${JSON.stringify({ n, d: [[d, "", "", ""]] }).replace(/"/g, "&quot;")}" data-xf-ty="santa"><a href="/christmas-events/${slug}" data-rtt-evp="${slug}">${n}</a></section>`;
+  const one = card("a", "Santa at the Library", "2026-12-12", "santa-at-the-library-smallville-ks");
+  const h = M.mdSmallHook(one, "Smallville", "2026-11-30");
+  if (!h || !h.includes("Santa at the Library</a> (December 12)") || /more to do than one December/.test(h)) throw new Error("small hook: one event " + h);
+  const two = one + card("b", "Cookie Decorating", "2026-12-05", "cookie-decorating-smallville-ks");
+  const h2 = M.mdSmallHook(two, "Smallville", "2026-11-30");
+  if (!h2 || !h2.includes(" and ") || !h2.includes("(December 5)")) throw new Error("small hook: two events " + h2);
+  if (M.mdSmallHook(one, "Smallville", "2026-12-20") !== null) throw new Error("small hook: past events are not named");
+  console.log("ok small-city hook");
+}
