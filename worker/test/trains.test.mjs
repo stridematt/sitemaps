@@ -195,6 +195,21 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("kids' page audience: kids, families and couples");
 }
 
+/* 6e. no "Look inside the book" section on the kids' events page (Matt, Dec 1) */
+{
+  const page = `<main><style>.rtt-s1{padding:1px}.rtt-pg__x{color:red}</style><section class="rtt-s1" id="rtt-look-inside"><h2>After the Christmas outing, meet Rally.</h2><section class="rtt-pg">p</section></section>
+<script type="text/javascript">
+(function () {
+  var root = document.getElementById('rtt-look-inside'); if (!root) return;
+})();
+</script><article class="rtt-lp"><section aria-labelledby="xn-more-h"><h2>More Christmas with Rally</h2></section></article></main>`;
+  const o = TR.trKidsNoBook(page);
+  assert.ok(!o.includes("rtt-look-inside") && !o.includes("meet Rally") && o.includes("More Christmas with Rally"));
+  assert.equal((o.match(/<section\b/g) || []).length, (o.match(/<\/section>/g) || []).length, "sections stay balanced");
+  assert.equal(TR.trKidsNoBook(o), o);
+  ok("kids' page: book section removed");
+}
+
 /* 7. the route answers only its own paths, and never throws */
 {
   const req = (p) => new Request(SITE + p);

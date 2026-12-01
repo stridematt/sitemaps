@@ -836,6 +836,23 @@ function trKidsAudience(html) {
   return out;
 }
 
+/* ---------- the kids' events page: no "Look inside the book" section (Dec 1 2026, Matt) ---------- */
+// The section, its page-turner script (which already skips when the section is missing) and the style block that only
+// styles it. Other pages keep their book preview.
+function trKidsNoBook(html) {
+  const i = html.indexOf('id="rtt-look-inside"'); if (i < 0) return html;
+  const s = html.lastIndexOf("<section", i); if (s < 0) return html;
+  let depth = 0, e = -1;
+  for (const m of html.slice(s).matchAll(/<section\b|<\/section>/g)) { depth += m[0] === "</section>" ? -1 : 1; if (!depth) { e = s + m.index + m[0].length; break; } }
+  if (e < 0) return html;
+  let a = s, b = e;
+  const st = html.lastIndexOf("<style", s);
+  if (st >= 0 && /^<style[^>]*>[^<]*\.rtt-s1[^<]*<\/style>\s*$/.test(html.slice(st, s)) && !/\.(?!rtt-s1|rtt-pg)[a-z][\w-]*\{/.test(html.slice(st, s).replace(/\.rtt-(?:s1|pg)[\w-]*/g, ""))) a = st;
+  const after = html.slice(e).match(/^\s*<script[^>]*>\s*\(function \(\) \{\s*var root = document\.getElementById\('rtt-look-inside'\)[\s\S]*?<\/script>/);
+  if (after) b = e + after[0].length;
+  return html.slice(0, a) + html.slice(b);
+}
+
 /* ---------- the kids' events page (/christmas-events-for-kids) ---------- */
 // the biggest cities with a today page: the links Google sees, before the visitor's own city replaces them
 var TR_NOW_CITIES = [["New York City", "/christmas-events/new-york-ny/this-weekend"], ["Los Angeles", "/christmas-events/los-angeles-ca/this-weekend"], ["Chicago", "/christmas-events/chicago-il/this-weekend"], ["Houston", "/christmas-events/houston-tx/this-weekend"], ["Phoenix", "/christmas-events/phoenix-az/this-weekend"], ["Philadelphia", "/christmas-events/philadelphia-pa/this-weekend"], ["San Antonio", "/christmas-events/san-antonio-tx/this-weekend"], ["San Diego", "/christmas-events/san-diego-ca/this-weekend"], ["Dallas", "/christmas-events/dallas-tx/this-weekend"], ["Austin", "/christmas-events/austin-tx/this-weekend"], ["Seattle", "/christmas-events/seattle-wa/this-weekend"], ["Denver", "/christmas-events/denver-co/this-weekend"], ["Nashville", "/christmas-events/nashville-tn/this-weekend"], ["Boston", "/christmas-events/boston-ma/this-weekend"], ["Atlanta", "/christmas-events/atlanta-ga/this-weekend"], ["Miami", "/christmas-events/miami-fl/this-weekend"]];
@@ -1009,7 +1026,7 @@ async function trainsLayer(request, res, ctx, env) {
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
       else if (g) { out = await trGuideLayer(html, g[1], T, env); kind = "guide"; }
       else if (isHub) { out = trHubLayer(html, T); kind = "hub"; }
-      else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
+      else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
     } catch (e) { console.log("trains layer", kind, e && e.message); out = null; }
@@ -1026,5 +1043,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
