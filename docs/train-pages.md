@@ -1,0 +1,101 @@
+# Christmas train pages
+
+Every Christmas train ride on the site, from one dataset, in the New York city-page format. Built Dec 1 2026.
+
+The Search Console data that shaped this (last 30 days on Dec 1 2026):
+
+- **"Near me" searches land on the state guides**, not the hub: "christmas train rides near me" (6,373 impressions,
+  position 6.6), "christmas train" (8,532, 7.4) and "polar express near me" (3,353, 6.8) are answered with the guide for
+  the searcher's state. `/christmas-train-rides` sat at position 12.5 and `/christmas-events-for-kids` at 15.
+  89% of these searches are on phones.
+- **Searches for a ride by name are the biggest pool**, and the pages that rank for them get very few clicks: "polar
+  express sacramento" 5,684 impressions and 22 clicks, "polar express okc" 3,764 and 1, "dollywood express" 35,410 and 1.
+- **The rides' event pages already rank** (`/christmas-events/the-polar-express-train-ride-sacramento-ca`, 14,270
+  impressions), so a ride with an event page keeps that address.
+
+## The structure
+
+| Level | Address | Built by |
+|---|---|---|
+| Hub ("near me") | `/christmas-train-rides` | Squarespace + the train layer (live counts, trains near you, running this weekend) |
+| State guide | `/blog/christmas-train-ride-<state>` | Squarespace post + the train layer (the city-page format). Moves to `/christmas-train-rides/<state>` in January, with 301s. |
+| State today page | `/christmas-train-rides/<state>/this-weekend` | the Worker |
+| Ride with an event page | `/christmas-events/<event>` | Squarespace + the train layer |
+| Ride without one | `/christmas-train-rides/<state>/<ride>-<town>` | the Worker |
+| Railroad | `/museums/<railroad>` | Squarespace; the rides' structured data names it as the organizer |
+
+Also: a "Christmas trains this weekend" and "Watch Christmas live" block on `/christmas-events-for-kids`, a
+"Christmas trains near <city>" block on every U.S. city page with a ride within 120 miles, and
+`/sitemap-train-pages.xml` (the pages the Worker builds), listed in the sitemap index.
+
+## The data (`tools/trains/`)
+
+- `build_trains.py` reads the 50 state guides' ride cards (`section.rtt-pe-ride`: operator, boarding point, season,
+  ride length, what's included, price, tickets, best ages, booking link), matches each ride to its event page and its
+  railroad page, adds coordinates (the event page's, else the town's or the railroad's ZIP code's U.S. Census centroid),
+  and writes `trains.json` and `seed.sql`. It runs every 3 hours in the upkeep job (`hreflang.yml`) and refuses to
+  write a file with under 90% of the last run's rides.
+- **Dates:** a season with listed days ("December 5, 12 and 19", or a range with its weekdays) becomes exact running
+  days, and each departure becomes a dated `subEvent`. A bare span ("November 13 to December 30") stays a span: the
+  pages never claim a departure the railroad has not listed. "Late November through..." has no start date.
+- **D1** (`rally-events`): `schema.sql` creates `rtt_trains`, `rtt_train_runs` and `rtt_train_counts`. The Worker reads
+  `rtt_trains` every 10 minutes: a ride set to `status='hidden'` disappears from every page and count, and `sold_out`,
+  `few_left`, `ticket_url` and prices set there override the guide. `rtt_train_counts` records what each train page
+  stated (like `rtt_page_counts`). Until the tables exist, the Worker runs on `trains.json` alone (header
+  `x-rtt-trains`).
+- **Counts:** every number on a train page is counted from the rides, the same way the city pages count their cards.
+  Rides whose season has ended still count (like events), so the totals never drop during December.
+- **Images:** `images.py` renders the four-size event-card set (social, 16x9, 4x3, 1x1, with IPTC/XMP) for the hub,
+  each state guide, each state today page and each ride page the Worker builds (rides with an event page already
+  have theirs), and writes `images.sql` (rows in `rtt_event_images`, slugs `trains/hub`, `trains/<state>`,
+  `trains/<state>/this-weekend`, `trains/ride/<id>`). The Worker sets og:image, twitter:image and the structured-data
+  images from those rows, so a page picks up its image as soon as its files are in R2 and its row is in D1.
+
+## Structured data
+
+- **Ride pages:** one `Event` for the season with every remaining departure as a dated `subEvent`
+  (`startDate`/`endDate` with the UTC offset, end from the ride length); `location` is the boarding station
+  (`Place` + `TrainStation`, `PostalAddress`, `GeoCoordinates`, `containedInPlace` the state, `amenityFeature` from
+  the guide's text); `organizer` is the railroad (`Organization` with a stable `@id`, `sameAs` its own site and its
+  `/museums/` page); `offers` an `AggregateOffer` (low and high price, `availability` InStock, LimitedAvailability or
+  SoldOut, the railroad's ticket page); `audience` kids (with the guide's age range), families, and couples for
+  evening, lights and dinner rides; `duration`; a `TouristTrip` (`touristType`, `provider`, `itinerary`); `FAQPage`
+  word for word as shown; `BreadcrumbList`; `WebPage` with `lastReviewed`, `speakable` and `relatedLink`.
+- **Event pages:** the page's own `Event` keeps its `@id` and gains the railroad, departures, audience, ride length and
+  keywords; a `TouristTrip` and a train breadcrumb sit beside it.
+- **State guides:** the guide's `ItemList` pointed at 15 `#event-<ride>` nodes that were never defined. They are now
+  full `Event` nodes (with station and railroad), each with `url` and `sameAs` its ride page; plus a `CollectionPage`
+  for the state, `hasPart` the today page, and a breadcrumb Home › Christmas Train Rides › State.
+- **State today pages:** `CollectionPage`, `ItemList #today` and `#weekend` with one dated `Event` per row shown, the
+  three quick answers as `FAQPage`, `BreadcrumbList`. A state with nothing running and nothing in season is `noindex`
+  until trains run again.
+- **Hub:** `ItemList` of the 50 state guides with their counts, `ItemList` of the rides running this weekend.
+
+`worker/test/trains.test.mjs` enforces all of this (titles of 65 characters or fewer, descriptions of 160 or fewer,
+one H1, every `@id` reference resolves, counts match the rows shown, dated subEvents only from today on).
+
+## Titles
+
+- Guide with a licensed ride: `<State> Christmas Train Rides 2026: Polar Express & <N> More`; without:
+  `<State> Christmas Train Rides 2026: <N> for Kids, Families & Couples` (shorter forms when that runs past 65).
+  H1: `Christmas Train Rides in <State> for Kids, Families and Couples (2026)`.
+- Ride: `<Ride> <Town> 2026: Dates, Tickets & Prices`. "THE POLAR EXPRESS™" is written "The Polar Express" in titles
+  and lists, as the event pages already do; only licensed rides carry the name.
+- Hub: `Christmas Train Rides Near Me 2026: <N> in <S> States`.
+
+## Not done here (on purpose)
+
+- **Moving the A to Z city list off `/christmas-events-for-kids`.** The counts job (`tools/truth/build_truth.py`) and
+  the llms.txt build find city guides through that list. Moving it needs those two changed first.
+- **Weather on ride pages.** `mdWxSection` is built around a city's agenda; a ride-day forecast is a follow-up.
+
+## Launch steps
+
+1. Merge the PR (Workers Builds deploys).
+2. D1: `npx wrangler d1 execute rally-events --remote --file tools/trains/schema.sql`, then `--file tools/trains/seed.sql`.
+3. Images: upload the 1,272 files from the `r2-upload-trains` branch to R2 (`rally-event-images`, folder `events/`,
+   batches of 80), then `--file tools/trains/images.sql`.
+4. Check: `curl -sI https://www.rallytakesthetrain.com/blog/christmas-train-ride-new-york | grep x-rtt-trains` says
+   `guide`; the ride and weekend pages answer 200; Google's Rich Results Test finds Event, Breadcrumb and FAQ.
+5. Search Console: submit `/sitemap-train-pages.xml` (it is also in the sitemap index), request indexing for the
+   largest states' guides and today pages, and compare "near me" and train-name queries a week later.

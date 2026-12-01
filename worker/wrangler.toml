@@ -67,4 +67,4 @@ binding = "CF_VERSION_METADATA"
 # Tests run before every deploy (Workers Builds and wrangler deploy): a failing test stops the deploy.
 # These need no saved pages; the full suite (with saved pages and Miniflare) runs in GitHub Actions.
 [build]
-command = "node test/services.test.mjs && node test/sitemap.test.mjs && node test/counts.test.mjs && node test/go.test.mjs && node test/today.test.mjs"
+command = "node test/services.test.mjs && node test/sitemap.test.mjs && node test/counts.test.mjs && node test/go.test.mjs && node test/today.test.mjs && node test/trains.test.mjs"

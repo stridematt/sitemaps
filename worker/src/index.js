@@ -1,3 +1,4 @@
+import { trainsRoute, trainsLayer, trSitemapIndex } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -3403,6 +3404,8 @@ var MD_WK_JS_PT = ptWkJs(MD_WK_JS);
 /* for the tests (a Worker module may only export functions and handlers) */
 function mdFrScripts() { return { md: MD_JS_FR, wk: MD_WK_JS_FR, rail: MD_RAIL_FR || (MD_RAIL_FR = frRail(MD_RAIL)) }; }
 var MD_WK_SITEMAP = "/sitemap-today-pages.xml";
+/* what src/trains.js needs to build its pages in the today-page look: the shell and the agenda and today-page styles */
+function mdTrainDeps() { return { mdShell, css: MD_CSS + `<style id="rtt-wk-css">${MD_WK_CSS}</style>` }; }
 function mdSitemap(xml, day) {
   let out = xml;
   if (/<\/sitemapindex>\s*$/.test(out)) {
@@ -8075,6 +8078,7 @@ async function serveSitemap(path, request, ctx) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
+  try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
   return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
@@ -8179,8 +8183,11 @@ var index_default = {
       // Site-wide route (www.rallytakesthetrain.com/*, Nov 30 2026): only pages are worked on. Squarespace's own
       // machinery (its API, uploaded files, scripts, the editor, cart, checkout and member area) and any file
       // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
+      // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
+      // the train sitemap), before the file bypass below.
+      { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
-return await discover(request, await goLive(request, await slimLive(request, await handle(request, ctx, env)), ctx));
+return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
         try {
@@ -8265,5 +8272,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

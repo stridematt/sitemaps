@@ -1,0 +1,162 @@
+// Christmas train pages (src/trains.js): the rules in docs/train-pages.md, checked on a small made-up state so the
+// build fails if a page loses its own intent, its counts stop matching its rides, or its structured data breaks.
+// Run: node test/trains.test.mjs
+import assert from "node:assert/strict";
+import * as M from "../src/index.js";
+import * as TR from "../src/trains.js";
+
+const SITE = "https://www.rallytakesthetrain.com";
+// the clock: Wednesday, December 2, 2026, 1:00 pm Eastern
+const NOW = new Date("2026-12-02T13:00:00-05:00").getTime();
+const RealDate = Date;
+globalThis.Date = class extends RealDate { constructor(...a) { super(...(a.length ? a : [NOW])); } static now() { return NOW; } };
+
+const ride = (o) => ({ state: "new-york", st: "NY", guide: "/blog/christmas-train-ride-new-york", tz: "-05:00", about: ["A long enough description of the ride for families, with Santa on board and cocoa for everyone.", "Book early: the evening trains sell out first."], included: "Cocoa and a bell", length: "About 1 hour", minutes: 60, best_ages: "Best for ages 3 to 9", ages: [3, 9], times: [], dates: [], exact: false, licensed: false, santa: true, steam: false, evening: false, dinner: false, sensory: false, free: false, sold_out: false, few_left: false, lat: 43.1, lng: -75.2, museum: null, event: null, railroad_url: "https://example-railroad.test/", ...o });
+const DATA = {
+  generated: "2026-12-02T12:00Z", season: 2026, total: { trains: 4 }, states: {},
+  trains: [
+    ride({ id: "ny-utica", anchor: "ride-utica", name: "THE POLAR EXPRESS\u2122 Train Ride at Adirondack Railroad", headline: "Utica: the Adirondack Railroad", town: "Utica", railroad: "Adirondack Railroad", station: "Utica Union Station", season: "December 5, 6, 12 and 13, 2026, at 5:00 and 7:30 pm", times: ["17:00", "19:30"], dates: ["2026-12-05", "2026-12-06", "2026-12-12", "2026-12-13"], exact: true, start: "2026-12-05", end: "2026-12-13", licensed: true, evening: true, price: "Coach $47 adult, $39 child", price_low: 39, price_high: 47, tickets: "On sale now", book: "https://example-railroad.test/polar", page: "/christmas-train-rides/new-york/polar-express-train-ride-utica" }),
+    ride({ id: "ny-arcade", anchor: "ride-arcade", name: "Santa's Wonderland Express at Arcade and Attica Railroad", headline: "Arcade: steam", town: "Arcade", railroad: "Arcade and Attica Railroad", station: "Arcade depot", season: "November 21 to December 20, 2026", start: "2026-11-21", end: "2026-12-20", steam: true, price: "$33 to $40", price_low: 33, price_high: 40, tickets: "Sold out", sold_out: true, book: "https://example-railroad.test/arcade", page: "/christmas-train-rides/new-york/santas-wonderland-express-arcade", lat: 42.53, lng: -78.42 }),
+    ride({ id: "ny-rush", anchor: "ride-rush", name: "Santa Trains at Rochester Museum", headline: "Rush", town: "Rush", railroad: "Rochester Museum", station: "Rush depot", season: "Saturday, December 5, 2026", dates: ["2026-12-05"], exact: true, start: "2026-12-05", end: "2026-12-05", times: ["10:00"], price: "Free", free: true, price_low: 0, price_high: 0, tickets: "Walk up", book: "https://example-railroad.test/rush", page: "/christmas-events/santa-trains-rush-ny", event: "/christmas-events/santa-trains-rush-ny", lat: 42.99, lng: -77.64 }),
+    ride({ id: "ny-old", anchor: "ride-old", name: "Adirondack Christmas Train at Adirondack Railroad", headline: "Old Forge", town: "Utica to Old Forge", railroad: "Adirondack Railroad", station: "Utica", season: "November 27, 28 and 29, 2026", dates: ["2026-11-27", "2026-11-28", "2026-11-29"], exact: true, start: "2026-11-27", end: "2026-11-29", price: "$40", price_low: 40, price_high: 40, tickets: "Over", book: "https://example-railroad.test/old", page: "/christmas-train-rides/new-york/adirondack-christmas-train-utica" })
+  ],
+  city_near: { "/christmas-events/utica-ny": [["ny-utica", 0], ["ny-old", 0], ["ny-arcade", 95]] }
+};
+const T = TR.trIndex(DATA, null);
+TR.trState.data = DATA; TR.trState.ix = T; TR.trState.at = NOW;
+const deps = M.mdTrainDeps();
+
+const lds = (html) => [...html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const nodes = (html) => lds(html).flatMap((j) => j["@graph"] || [j]);
+function walk(x, f) { if (Array.isArray(x)) x.forEach((y) => walk(y, f)); else if (x && typeof x === "object") { f(x); Object.values(x).forEach((y) => walk(y, f)); } }
+function ids(html) { const def = new Set(), ref = new Set(); for (const j of lds(html)) walk(j, (o) => { const k = Object.keys(o); if (o["@id"] && k.length > 1) def.add(o["@id"]); if (o["@id"] && k.length === 1) ref.add(o["@id"]); }); return { def, ref }; }
+const title = (h) => ((h.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "").replace(/&amp;/g, "&");
+const desc = (h) => (h.match(/<meta name="description" content="([^"]*)"/) || [])[1];
+let n = 0; const ok = (m) => { n++; console.log("ok", m); };
+
+const SHELL = (body, ld = "") => `<!doctype html><html lang="en-US"><head><title>Old title</title><meta name="description" content="old"/><meta property="og:title" content="old"/><meta property="og:image" content="https://x.test/a.png"/><meta property="og:image:width" content="1500"/><meta property="og:image:height" content="1000"/><meta name="twitter:card" content="summary"/><link rel="canonical" href="${SITE}/blog/christmas-train-ride-new-york"/><meta name="robots" content="max-image-preview:large"/>${ld}<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"${SITE}/#website","name":"Rally Takes the Train"},{"@type":"Organization","@id":"${SITE}/#org","name":"Rally Takes the Train"}]}</script></head><body><header>menu</header><main id="page" class="container" role="main">${body}</main><footer>footer</footer></body></html>`;
+const card = (t) => `<section class="rtt-pe-ride" id="${t.anchor}" aria-labelledby="${t.anchor}-h"><h3 id="${t.anchor}-h">${t.headline}</h3><dl><dt>Season</dt><dd>${t.season}</dd></dl><p>About it.</p><a class="rtt-pe-ride__book" href="${t.book}">Check dates</a></section>`;
+const GUIDE_LD = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": SITE + "/blog/christmas-train-ride-new-york#post", headline: "Christmas Train Rides in New York (2026)" }, { "@type": "ItemList", "@id": SITE + "/blog/christmas-train-ride-new-york#rides", numberOfItems: 9, itemListElement: DATA.trains.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: { "@id": `${SITE}/blog/christmas-train-ride-new-york#event-${t.anchor.slice(5)}` } })) }] })}</script>`;
+const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">Christmas Train Rides in New York (2026)</h1><div class="rtt-post" id="rtt-post-christmas-train-ride-new-york"><svg class="rtt-lights"><path/></svg><p>Intro.</p>${DATA.trains.map(card).join("")}</div></article>`, GUIDE_LD);
+
+/* 1. counts follow the rides, and the database can hide a ride or mark it sold out */
+{
+  const c = TR.trCounts(T.list, "2026-12-02");
+  assert.equal(c.trains, 4); assert.equal(c.licensed, 1); assert.equal(c.today, 0);
+  assert.equal(c.weekend, 2, "Utica and Rush run on Saturday December 5");
+  assert.equal(TR.trDayState(T.byId.get("ny-old"), "2026-12-02"), "ended");
+  assert.equal(TR.trDayState(T.byId.get("ny-arcade"), "2026-12-02"), "season", "a season span never claims a running day");
+  const db = new Map([["ny-arcade", { status: "hidden" }], ["ny-utica", { status: "live", sold_out: 1 }]]);
+  const T2 = TR.trIndex(DATA, db);
+  assert.equal(T2.list.length, 3, "hidden in D1 means gone from every page and count");
+  assert.equal(T2.byId.get("ny-utica").sold_out, true);
+  ok("counts come from the rides, D1 overrides win");
+}
+
+/* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
+{
+  const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
+  assert.ok(h);
+  assert.ok(title(h).length <= 65, title(h)); assert.match(title(h), /New York Christmas Train Rides 2026: Polar Express & 3 More|Polar Express &amp; 3 More/);
+  assert.ok(desc(h).length <= 160 && /kids, families and couples/.test(desc(h)), desc(h));
+  assert.match(h, /<h1 class="entry-title[^>]*>Christmas Train Rides in New York for Kids, Families and Couples \(2026\)<\/h1>/);
+  assert.equal((h.match(/<h1\b/g) || []).length, 1);
+  assert.ok(h.indexOf('id="rtt-tr-guide"') > h.indexOf("</svg>") && h.indexOf('id="rtt-tr-guide"') < h.indexOf("<p>Intro."), "the hero opens the article, after the lights");
+  for (const t of DATA.trains) {
+    assert.ok(h.includes(`data-tr="${t.id}"`)); assert.ok(h.includes(`href="${t.page}" data-tr-go`), "every card links its own page");
+  }
+  assert.ok(h.includes(`href="/christmas-train-rides/new-york/this-weekend"`));
+  assert.ok(/All <b>4<\/b>/.test(h) && /Polar Express <b>1<\/b>/.test(h), "filter counts match the cards");
+  const { def, ref } = ids(h);
+  for (const r of ref) if (r.startsWith(SITE + "/blog/")) assert.ok(def.has(r), "every reference on the guide resolves: " + r);
+  const evs = nodes(h).filter((x) => x["@type"] === "Event");
+  assert.equal(evs.length, 4); for (const e of evs) { assert.ok(e.name && e.location && e.url && e.organizer, e.name); assert.ok(!e.subEvent); }
+  const il = nodes(h).find((x) => x["@type"] === "ItemList"); assert.equal(il.numberOfItems, 4, "the guide's ItemList counts its rides");
+  assert.ok(il.itemListElement.every((li) => li.url && li.url.startsWith(SITE + "/")));
+  assert.ok(nodes(h).some((x) => x["@type"] === "BreadcrumbList" && x.itemListElement.length === 3));
+  ok("state guide");
+}
+
+/* 3. a ride's own page: one H1, its own title, every remaining departure as a dated subEvent, FAQ as shown */
+{
+  const t = T.byId.get("ny-utica");
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  assert.ok(h);
+  assert.equal((h.match(/<h1\b/g) || []).length, 1);
+  assert.ok(title(h).length <= 65 && /The Polar Express Train Ride Utica 2026: Dates, Tickets & Prices/.test(title(h)), title(h));
+  assert.ok(desc(h).length <= 160);
+  assert.match(h, new RegExp(`<link rel="canonical" href="${SITE}${t.page}"`));
+  assert.ok(!/BlogPosting/.test(h), "the guide's article data does not follow it onto the ride page");
+  const ev = nodes(h).find((x) => x["@type"] === "Event" && x.subEvent);
+  assert.equal(ev.subEvent.length, 8, "4 days x 2 departures");
+  assert.ok(ev.subEvent.every((s) => s.startDate >= "2026-12-02" && /T\d\d:\d\d:00-05:00$/.test(s.startDate) && s.endDate > s.startDate));
+  assert.equal(ev.offers["@type"], "AggregateOffer"); assert.equal(ev.offers.lowPrice, 39);
+  assert.ok(nodes(h).some((x) => x["@type"] === "TouristTrip"));
+  const place = nodes(h).find((x) => [].concat(x["@type"]).includes("TrainStation")); assert.ok(place.geo && place.address.addressRegion === "NY");
+  const faq = nodes(h).find((x) => x["@type"] === "FAQPage");
+  for (const q of faq.mainEntity) assert.ok(h.includes(`<h3 class="rtt-wk__q">${q.name.replace(/&/g, "&amp;").replace(/'/g, "'")}</h3>`) || h.includes(q.name), "FAQ markup matches the page: " + q.name);
+  const { def, ref } = ids(h); for (const r of ref) if (r.startsWith(SITE + "/christmas-train-rides")) assert.ok(def.has(r), "resolves: " + r);
+  assert.ok(h.includes("<header>menu</header>") && h.includes("<footer>footer</footer>"), "the site's own header and footer");
+  ok("ride page");
+}
+
+/* 4. the state's today and this weekend page */
+{
+  const h = TR.trWeekendPage(GUIDE, "new-york", T, deps, null);
+  assert.ok(h);
+  assert.ok(title(h).length <= 65); assert.ok(desc(h).length <= 160 && !/\b0 running today/.test(desc(h)), desc(h));
+  assert.match(h, /<meta name="robots" content="index, follow/);
+  const wk = nodes(h).find((x) => x["@id"] === SITE + "/christmas-train-rides/new-york/this-weekend#weekend");
+  assert.equal(wk.numberOfItems, 3, "Utica Saturday and Sunday, Rush Saturday: one item per row shown"); assert.equal(wk.itemListElement.length, 3); assert.equal(new Set(wk.itemListElement.map((x) => x.item.startDate)).size, 3, "each row its own date and time");
+  for (const li of wk.itemListElement) assert.ok(li.item.startDate.startsWith("2026-12-0") && li.item.url && li.item.location.name);
+  // nothing running and nothing in season: kept out of the index
+  const T3 = TR.trIndex({ ...DATA, trains: [DATA.trains[3]] }, null);
+  assert.match(TR.trWeekendPage(GUIDE, "new-york", T3, deps, null), /<meta name="robots" content="noindex, follow/);
+  ok("state weekend page");
+}
+
+/* 5. a ride's event page keeps its own data and gains the railroad, departures and a train breadcrumb */
+{
+  const t = T.byId.get("ny-rush"), url = SITE + t.page;
+  const EV = SHELL(`<article class="rvx" id="rvx"><h1 class="entry-title">Santa Trains</h1><section class="rvx-faq">q</section></article>`,
+    `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "Event", "@id": url + "#event", name: "Santa Trains", startDate: "2026-12-05", location: { "@type": "Place", "@id": url + "#place", name: "Rush depot" } }] })}</script>`);
+  const h = TR.trEventLayer(EV, t, T);
+  assert.ok(h.indexOf('id="rtt-tr-event"') < h.indexOf('class="rvx-faq"'));
+  const ev = nodes(h).find((x) => x["@type"] === "Event");
+  assert.equal(ev["@id"], url + "#event", "the page's own Event id stays");
+  assert.ok(ev.organizer["@id"] && nodes(h).some((x) => x["@id"] === ev.organizer["@id"] && x["@type"] === "Organization"));
+  assert.ok(nodes(h).some((x) => x["@type"] === "TouristTrip") && nodes(h).some((x) => x["@type"] === "BreadcrumbList"));
+  ok("event page layer");
+}
+
+/* 6. hub counts, kids page block, city block, sitemaps */
+{
+  const HUB = SHELL(`<p class="xm-count"><span>214 Christmas trains in 50 states</span></p><section class="xm-map"><p>Every light is a Christmas train</p><h2>map of 214 lights</h2></section>`);
+  const h = TR.trHubLayer(HUB, T);
+  assert.ok(h.includes("<span>4 Christmas trains in 1 state</span>"), "stale hub totals follow the data (finished rides still count, like events)");
+  assert.ok(h.includes("map of 4 lights"));
+  assert.ok(h.indexOf('id="rtt-tr-hub"') < h.indexOf('class="xm-map"'));
+  const K = TR.trKidsLayer(SHELL(`<section class="xn-res">r</section><section class="xn-map">m</section>`), T);
+  assert.ok(K && K.indexOf('id="rtt-tr-kids"') < K.indexOf('class="xn-map"') && K.includes("/christmas-live-around-the-world"));
+  const C = TR.trCityLayer(SHELL(`<h1 class="entry-title">Christmas Events in Utica for Kids, Families and Couples (2026)</h1><span class="rtt-fp__a" id="weekly-emails"></span>`), T, "/christmas-events/utica-ny");
+  assert.ok(C && C.indexOf('id="rtt-tr-city"') < C.indexOf('id="weekly-emails"'));
+  assert.ok(!C.includes("ny-old\""), "rides whose season is over are not offered");
+  const sm = TR.trSitemap(T);
+  assert.ok(sm.includes(`${SITE}/christmas-train-rides/new-york/this-weekend`) && sm.includes(`${SITE}/christmas-train-rides/new-york/polar-express-train-ride-utica`));
+  assert.ok(!sm.includes("/christmas-events/"), "event pages stay in Squarespace's sitemap");
+  const idx = TR.trSitemapIndex(`<?xml version="1.0"?>\n<sitemapindex>\n  <sitemap><loc>${SITE}/sitemap0.xml</loc></sitemap>\n</sitemapindex>\n`);
+  assert.ok(idx.includes(`${SITE}/sitemap-train-pages.xml`) && TR.trSitemapIndex(idx) === idx);
+  ok("hub, kids page, city pages, sitemaps");
+}
+
+/* 7. the route answers only its own paths, and never throws */
+{
+  const req = (p) => new Request(SITE + p);
+  assert.equal(await TR.trainsRoute(req("/christmas-train-rides/new-york/not-a-ride"), { waitUntil() {} }, {}, deps), null);
+  assert.equal(await TR.trainsRoute(req("/christmas-events/new-york-ny"), { waitUntil() {} }, {}, deps), null);
+  const nr = await TR.trainsRoute(req("/christmas-train-rides/near.json"), { waitUntil() {} }, {}, deps);
+  assert.equal(nr.status, 200); assert.deepEqual(await nr.json(), { n: 0 }, "no location, no list");
+  ok("routes");
+}
+
+console.log(`${n} train tests passed`);
