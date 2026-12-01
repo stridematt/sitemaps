@@ -4882,7 +4882,7 @@ var MD_LIVE_BACK = String.raw`<script id="rtt-live-back">(function(d){try{
  var h1=d.querySelector('#rlg-top h1')||d.querySelector('h1');if(!h1)return;h1.parentNode.insertBefore(w,h1);
  var dk=mk(true);dk.inert=true;dk.setAttribute('aria-hidden','true');d.body.appendChild(dk);
  var raf=0,on=false;
- function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-80)t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
+ function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-260)t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
  function paint(){raf=0;var want=a.getBoundingClientRect().bottom<0;
   if(want){var b=above();if(b)dk.style.setProperty('--evd-b',b);else dk.style.removeProperty('--evd-b')}
   if(want!==on){on=want;dk.classList.toggle('is-on',on);dk.inert=!on;if(on)dk.removeAttribute('aria-hidden');else dk.setAttribute('aria-hidden','true')}}
@@ -4918,7 +4918,7 @@ var MD_EV_BACK = String.raw`<script id="rtt-ev-back">(function(d){try{
   if(ref&&ref===info.from.split('#')[0]&&history.length>1){e.preventDefault();history.back()}});
  d.body.appendChild(dk);
  var raf=0,on=false;
- function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-80&&(cs.position==='fixed'||el.closest('[style*="fixed"]')))t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
+ function above(){var vh=innerHeight,t=vh;[].forEach.call(d.querySelectorAll('.rpl-bar,ins.adsbygoogle[data-anchor-status="displayed"],[data-anchor-shown="true"]'),function(el){var r=el.getBoundingClientRect(),cs=getComputedStyle(el);if(r.height>0&&r.width>0&&cs.visibility!=='hidden'&&cs.display!=='none'&&r.top>vh*.5&&r.top<vh&&r.bottom>=vh-260&&(cs.position==='fixed'||el.closest('[style*="fixed"]')))t=Math.min(t,r.top)});return t<vh?Math.round(vh-t+10)+'px':''}
  function paint(){raf=0;var want=a.getBoundingClientRect().bottom<0;
   if(want){var b=above();if(b)dk.style.setProperty('--evd-b',b);else dk.style.removeProperty('--evd-b')}
   if(want!==on){on=want;dk.classList.toggle('is-on',on);dk.inert=!on;if(on)dk.removeAttribute('aria-hidden');else dk.setAttribute('aria-hidden','true');if(on)try{if(typeof gtag==='function'&&!dk._seen){dk._seen=1;gtag('event','event_back_dock_shown',{kind:info.kind})}}catch(x){}}}
@@ -5210,6 +5210,8 @@ function mdFaqLocal(html, today) {
 var MD_PERF_CSS = `<style id="rtt-perf">
 section.rtt-pe-ride{content-visibility:auto;contain-intrinsic-size:auto 1000px}
 .rtt-soon>section.h,.rtt-post__faq,.rtt-more-links,#rtt-big{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+/* the floating filters button sat on a bottom anchor ad and its collapse tab: it now rides above the ad, like the plan bar */
+.rtt-xf__pill{bottom:calc(88px + var(--rtt-anch,0px) + var(--rtt-anch-gap,0px) + env(safe-area-inset-bottom))!important}
 @keyframes rttWave{0%,100%{transform:scaleY(.22)}50%{transform:scaleY(1)}}
 .rtt-au__wave i{height:18px!important;transform-origin:50% 50%}
 @keyframes rttCtaB{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
@@ -5239,7 +5241,7 @@ html:not(.rtt-up) .rtt-evback.rtt-evback--dock.is-on,html:not(.rtt-up) .rtt-lvba
 .rvx-hero>.rtt-evback:not(.rtt-evback--dock){margin-top:44px}
 .rtt-pt__ship{font-size:10px!important}
 html.rtt-noswipe .rpl-bar__swipe{display:none!important}
-html.rtt-swipe-go .rpl-bar.is-swipe.is-on::after{content:"\\1F446";position:absolute;left:50%;bottom:2px;z-index:3;font-size:30px;line-height:1;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:rttSwipe 1.9s ease-in-out 1.2s 3 both}
+html.rtt-swipe-go .rpl-bar.is-swipe.is-on::after{content:"\\1F446";position:absolute;left:50%;bottom:10px;z-index:3;font-size:30px;line-height:1;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:rttSwipe 1.9s ease-in-out 1.2s 3 both}
 @keyframes rttSwipe{0%{opacity:0;transform:translateX(-70px) rotate(-12deg)}18%{opacity:1;transform:translateX(-70px) rotate(-12deg)}70%{opacity:1;transform:translateX(60px) rotate(10deg)}100%{opacity:0;transform:translateX(60px) rotate(10deg)}}
 .rpl-bar .rpl-bar__t{font-size:14px!important}
 .rpl-bar .rpl-bar__go{padding-left:12px!important;padding-right:12px!important;font-size:14px!important}
