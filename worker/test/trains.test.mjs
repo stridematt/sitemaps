@@ -210,6 +210,62 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("kids' page: book section removed");
 }
 
+/* 6g. the train hub works like the kids' page: near you, today, weekend, live; below the map organized; one FAQ in data */
+{
+  const u = DATA.trains[0];
+  const XM = { icon: "", r: [["THE POLAR EXPRESS Train Ride", "Utica", "NY", 43.1, -75.2, "2026-12-05", "2026-12-13", "Dec 5 to 13", "$40", 40, "santa,lic", "christmas-train-ride-new-york", "utica", "https://example-railroad.test/polar", "Adirondack RR", "1 hour"]], t: {}, s: {}, slug: {}, a: {} };
+  const JS = `<script>var R = G.r.map(function (a, i) { return { tix: a[13], op: a[14], len: a[15] }; });  var promos = { book: $('xm-promo-book').innerHTML, shop: $('xm-promo-shop').innerHTML }; function card(r){ var url = '/blog/' + r.slug + '#ride-' + r.key, cal; return '<a class="xm-btn xm-btn--main" href="' + url + '">Dates and tips<span class="rtt-sr"> for ' + esc(r.ev) + '</span></a><a class="xm-btn xm-btn--ghost" href="' + esc(r.tix) + '" target="_blank" rel="noopener">Tickets ' + G.icon + '<span class="rtt-sr"> for ' + esc(r.ev) + ' (opens in a new tab)</span></a></div></li>'; } shown.forEach(function (r, i) { html.push(card(r)); if (i === 2) html.push('<li class="xm-promo xm-promo--book">' + promos.book + '</li>'); }); if (x) html.push('<li class="xm-promo xm-promo--shop">' + promos.shop + '</li>');</script>`;
+  const HUB = SHELL(`<main id="page"><article class="rtt-lp rtt-xm" id="rtt-christmas-train-rides"><div class="rtt-lp__hero"><p class="rtt-lp__eyebrow">Holiday train rides 2026 &middot; all 50 states</p><h1 class="rtt-lp__h1">Find a Christmas train</h1><p class="rtt-lp__lede">Type your town and see every Christmas train near you, closest first: 214 Christmas trains, each with dates, prices and the railroad&rsquo;s own ticket link.</p></div><section class="xm-res" id="xm-results"><h2>r</h2></section><section class="xm-map"><h2 class="xm-map__h">214 holiday trains</h2></section>
+<template id="xm-promo-book"><a href="https://www.amazon.com/dp/B0BLJG8VKL">Get the book</a></template><template id="xm-promo-shop"><a href="/shop/p/x">See</a></template><ol class="xm-steps"><li><b>Find your train</b>old</li><li><b>Book with the railroad</b>old</li><li><b>Read Rally on the way</b><a href="https://www.amazon.com/dp/B0BLJG8VKL">$16.99</a></li></ol>
+<section class="rtt-hf" id="states"><h2 class="xm-sec-h">Browse by state</h2><section class="rtt-hf__rg" aria-labelledby="st-ne"><h3 class="rtt-cx__rg" id="st-ne">New England and New York</h3><ul class="rtt-rcs" role="list"><li class="rtt-rc" data-q="New York"><h3 class="rtt-rc__h"><a href="/blog/christmas-train-ride-new-york">Christmas trains in New York</a></h3><p class="rtt-rc__meta">2</p><details class="rtt-rc__rides"><summary>See all 2 rides</summary><p>x</p></details></li></ul></section></section>
+<section class="rtt-cx" id="by-town"><h2 class="xm-sec-h">Town by town</h2><p>Open a state to see its towns, then jump straight to that ride.</p><h3 class="rtt-cx__rg">New England and New York</h3><details class="rtt-cx__st"><summary><b>New York</b><span>1 ride</span></summary><ul role="list"><li><b>Utica</b>: <a href="/blog/christmas-train-ride-new-york#ride-utica">The Polar Express</a></li></ul><p class="rtt-cx__more"><a href="/blog/christmas-train-ride-new-york">Full guide</a></p></details></section></article>
+<section class="rtt-s1" id="rtt-look-inside"><h2>Look inside</h2></section>
+<article class="rtt-lp rtt-xm"><h2 id="gifts">Tradition</h2><h2 id="faq">Old questions</h2><div class="rtt-lp__faq"><details><summary>Old?</summary><p>Book only <a href="https://example-railroad.test/polar">here</a>.</p></details></div><h2>Pack a book</h2></article>
+<script type="application/json" id="xm-data">${JSON.stringify(XM)}</script>${JS}
+<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": SITE + "/christmas-train-rides#page" }, { "@type": "FAQPage", "@id": SITE + "/christmas-train-rides#faq", mainEntity: [] }] })}</script></main>`);
+  const h = TR.trHubLayer(HUB, T);
+  const at = (x) => h.indexOf(x);
+  assert.ok(at('id="rtt-tr-hub"') < at('class="xm-map"') && at('class="xm-map"') < at('id="rtt-hx"') && at('id="by-kind"') < at('id="states"') && at('id="states"') < at('id="by-town"') && at('id="by-town"') < at('id="faq"'), "order: near you block, map, then the organized sections");
+  for (const id of ["tr-near", "tr-today", "tr-wk", "tr-live"]) assert.ok(h.includes(`id="${id}"`), id);
+  assert.ok(h.includes('data-tr-live="/christmas-train-rides/live.json"') && h.includes('href="/christmas-live-around-the-world"'), "watch Christmas trains live");
+  for (const a of h.match(/<nav class="rtt-hx__nav"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(`id="${a[1]}"`), "jump target " + a[1]);
+  const main = h.slice(h.indexOf("<main"), h.lastIndexOf("</main>")).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "");
+  assert.ok(!/href="https?:\/\/(?!www\.rallytakesthetrain)/.test(main), "no outbound links on the hub");
+  for (const x of ["rtt-look-inside", 'id="gifts"', "Pack a book", "xm-promo-book", "Read Rally on the way", "Old questions"]) assert.ok(!h.includes(x), "gone: " + x);
+  assert.ok(main.includes(`href="${u.page}"`) && !main.includes("#ride-utica\""), "town list goes to the ride's page");
+  assert.ok(/<details class="rtt-hx__grp" open><summary><h3 class="rtt-cx__rg" id="st-ne">/.test(h) && /<details class="rtt-hx__grp"><summary><h3 class="rtt-cx__rg">/.test(h), "regions collapse");
+  const G = JSON.parse(h.match(/id="xm-data">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(G.r[0][13], ""); assert.equal(G.r[0][16], u.page);
+  assert.equal(G.r.length, T.uniq.filter((t) => t.lat != null).length, "every ride is in the search");
+  assert.ok(h.includes("pg: a[16]") && h.includes("var url = r.pg ||") && !h.includes("esc(r.tix)") && h.includes("var promos = {};") && !h.includes("promos.book"), "search cards open ride pages, no book cards");
+  assert.match(h, /kids, families and couples/);
+  const f = nodes(h).filter((x) => x["@type"] === "FAQPage"); assert.equal(f.length, 1, "one FAQPage");
+  const vis = [...h.match(/<div class="rtt-lp__faq rtt-hx__faq">([\s\S]*?)<\/div><\/section>/)[1].matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)];
+  assert.equal(f[0].mainEntity.length, vis.length);
+  f[0].mainEntity.forEach((q, i) => { assert.equal(q.name, vis[i][1].replace(/&#39;/g, "'").replace(/&amp;/g, "&")); assert.equal(q.acceptedAnswer.text, vis[i][2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")); });
+  assert.equal(nodes(h).filter((x) => x["@type"] === "CollectionPage").length, 1, "one CollectionPage");
+  const rides = nodes(h).find((x) => x["@id"] === SITE + "/christmas-train-rides#rides");
+  assert.equal(rides.numberOfItems, T.uniq.length); assert.ok(rides.itemListElement.every((x) => x.url.startsWith(SITE + "/christmas-")));
+  const { def, ref } = ids(h); for (const r of ref) if (r.includes("/christmas-train-rides#")) assert.ok(def.has(r), "dangling " + r);
+  const bal = (x, tag) => (x.match(new RegExp(`<${tag}\\b`, "g")) || []).length - (x.match(new RegExp(`</${tag}>`, "g")) || []).length;
+  for (const tag of ["section", "details", "div", "article"]) assert.equal(bal(h, tag), bal(HUB, tag), tag + " balanced");
+  assert.equal(TR.trHubLayer(h, T), h, "idempotent");
+  for (const m of h.matchAll(/<script id="(rtt-[^"]*)">([\s\S]*?)<\/script>/g)) new Function(m[2]);
+  ok("train hub like the kids' page");
+}
+
+/* 6h. only ride pages link to railroads: guides send ticket links to the ride's page, ride pages keep theirs */
+{
+  const g = await TR.trGuideLayer(GUIDE.replace("<p>Intro.</p>", `<p>Intro. <a href="https://example-railroad.test/polar" target="_blank" rel="noopener">Get tickets<span class="rtt-sr">(opens in a new tab)</span></a> and a source: <a href="https://www.american-rails.com/x.html">American-Rails</a>. <a href="https://www.amazon.com/dp/B0BLJG8VKL">Book</a></p>`).replace("</article>", "</article>").replace(/^([\s\S]*<body[^>]*>)/, "$1<main>").replace("</body>", "</main></body>"), "new-york", T, null);
+  const main = g.slice(g.indexOf("<main"), g.lastIndexOf("</main>"));
+  const out = [...main.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(out, ["https://www.amazon.com/dp/B0BLJG8VKL"], "only the book's link stays: " + out.join(" "));
+  assert.ok(main.includes(`<a href="${DATA.trains[0].page}">Dates and tickets</a>`) && main.includes("American-Rails") && !main.includes("rtt-pe-ride__book"));
+  const rp = TR.trRidePage(GUIDE, DATA.trains[0], T, "2026-12-02", deps, null);
+  assert.ok(/href="https:\/\/adirondackrr\.com/.test(rp) || rp.includes('data-tr-book'), "the ride's page keeps its ticket link");
+  ok("outbound links only on ride pages");
+}
+
 /* 6f. below the globe: organized, collapsible, nothing removed */
 {
   const page = `<main><section class="xn-map" id="map">globe</section><section class="xn-browse" id="other-countries"><h2 class="xn-browse__h">Christmas events by country</h2><h3 class="xn-grp">Europe <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/croatia">Croatia</a></li></ul><h3 class="xn-grp">The Americas <span class="xn-grp__n">(1 countries)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><a class="xn-row" href="/christmas-events/canada">Canada</a></li></ul></section><article class="rtt-lp rtt-xn2"><section aria-labelledby="xn-more-h"><h2 class="xn-sec-h" id="xn-more-h">More</h2></section><section class="xn-qa" id="faq"><h2>Q</h2></section><section class="xn-az" id="all-cities"><h2 class="xn-sec-h">A to Z</h2><h3 class="xn-grp">Europe</h3><details class="xn-az__c" id="az-hr"><summary>Croatia</summary><div class="xn-az__in"><a href="/christmas-events/zagreb-hr">Zagreb</a></div></details></section><section class="xn-kx"><h2>Keep exploring</h2></section><section class="xn-mx"><h2>Merry Christmas</h2></section></article></main></body>`;
