@@ -233,3 +233,32 @@ Every count a city page states follows the cards it shows (`pageCountsOf`, the s
 - The intro's "With kids / whole family / as a couple" lines each name one of the page's events.
 - 80 thin pages got hand-written openings (MD_INTRO, "hand-written openings for the 80 city pages").
 - `mdDropSoonHead` also removes story subsections whose text is "undefined" (Celina, Rockwall).
+
+## France (Dec 1 2026): the format in French
+
+94 French city pages are switched on: 82 in French (`noel-avec-les-enfants-<ville>`) and the 12 English pages paired
+with French ones (`christmas-in-<city>-with-kids`). 70 have a today page; the 24 with fewer than 4 events are in
+`MD_NO_WK`. The 15 French pages with no events this season stay as they are.
+
+- **One switch for the language.** `mdIsFr` (the path `noel-avec-les-enfants-…`) sets `MD_FR` for one render
+  (`runHealer`, `mdWeekendPage`, `mdMarkdown`, through `mdWithLang`). Every piece of the format that writes words asks
+  `F(english, french)`; dates and times follow (`mdShort` "24 déc.", `mdDay` "sam. 5 déc.", `mdLong`
+  "mardi 1er décembre 2026", `frTime` "14 h 30"). `frA`/`frDe` put the right preposition on a city ("au Havre", "du Mans",
+  "d’Angers").
+- **Written in French, not translated word for word:** the opening (`mdIntroFr`, `mdFrHook`), the who-it-is-for lines
+  ("Avec les enfants", "En famille", "En amoureux"), "Comment utiliser ce guide", the found box (`mdFoundBoxFr`), the
+  couples questions (`mdCouplesFaqFr`), the weekly email, the card buttons (`MD_CTA_HEAD_FR`, `MD_CTA_TAG_FR`), the
+  weather and what to wear (`mdWearFr`, °C), the today page and the plain-text copy.
+- **French search phrasing** (`mdAudienceFr`): title "Marché(s) de Noël <Ville> 2026 : N sorties en famille" when the city
+  has a Christmas market, otherwise "Que faire à Noël à <Ville> en 2026 ? N sorties en famille" (with "et en amoureux"
+  when it fits in 65 characters); H1 "Noël à <Ville> : que faire avec les enfants, en famille et en amoureux (2026)";
+  description "N sorties de Noël vérifiées à <Ville> en 2026, dont F gratuites : marchés de Noël, illuminations…". The
+  today page: "Que faire ce week-end à <Ville> ? Sorties de Noël 2026". `<html lang="fr-FR">` and `og:locale fr_FR`.
+- **The page scripts in French** (`worker/src/fr-client.js`): `MD_JS_FR`, `MD_RAIL_FR`, `MD_WK_JS_FR` are the English
+  scripts with every phrase swapped; a swap that no longer matches fails at load and in the tests.
+- **Pairs:** the English and French today pages point at each other (`mdWkHreflang`, from the city pages' hreflang);
+  the event pages' "Retour aux sorties de Noël à <Ville>" button follows the language of the page the reader came from.
+- **Links:** "Encore plus de Noël" goes to the France guide, the city's Christmas Eve masses (`/messes-de-noel-france/<ville>-fr`)
+  when that page exists, and the live globe. English France pages link "Christmas events across France".
+- **Images:** French card text ("Noël à Paris", "Noël aujourd’hui et ce week-end"), files `christmas-events-<slug>-2026`
+  and `-today-this-weekend-2026` in R2, rows in D1 with `lang` fr-FR / en-FR.

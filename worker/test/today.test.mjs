@@ -660,3 +660,30 @@ console.log(`${n} today-page tests passed`);
   if (M.mdSmallHook(one, "Smallville", "2026-12-20") !== null) throw new Error("small hook: past events are not named");
   console.log("ok small-city hook");
 }
+
+// France (Dec 1 2026): the city format in French
+{
+  if (!M.mdIsFr("", "/christmas-events/noel-avec-les-enfants-paris") || M.mdIsFr("", "/christmas-events/christmas-in-paris-with-kids")) throw new Error("fr: page language");
+  M.mdWithLang(true, () => {
+    if (M.mdLong("2026-12-01") !== "mardi 1er décembre 2026") throw new Error("fr: long date " + M.mdLong("2026-12-01"));
+    if (M.mdShort("2026-12-24") !== "24 déc." || M.mdDay("2026-12-05") !== "sam. 5 déc.") throw new Error("fr: short dates");
+    if (M.frTime("14:30") !== "14 h 30" || M.frTime("09:00") !== "9 h") throw new Error("fr: times");
+    const w = M.mdCtaWhen({ d: [["2026-12-02", "", "", ""]] }, "2026-12-01");
+    if (!w || w.b !== "Demain" || w.t !== "Demain, 2 déc.") throw new Error("fr: cta when " + JSON.stringify(w));
+    if (M.mdCtaShort("Le calendrier à histoires") === "Le calendrier") throw new Error("fr: a name is never cut at « à »");
+  });
+  if (M.mdLong("2026-12-01") !== "Tuesday, December 1, 2026") throw new Error("fr: the language goes back after the render");
+  if (M.frA("Le Havre") !== "au Havre" || M.frA("Paris") !== "à Paris" || M.frDe("Angers") !== "d’Angers" || M.frDe("Le Mans") !== "du Mans" || M.frDe("Haguenau") !== "de Haguenau") throw new Error("fr: prepositions");
+  const s = M.mdSumTextFr({ tom: false, city: "Paris", at: "à Paris", n0: 54, fr0: 11, fin: 0, next: null, incl: ["A", "B"], label: "This weekend", wn: 79, wfr: 19 });
+  if (s !== "54 sorties de Noël au programme aujourd’hui à Paris, dont 11 gratuites. Ouvert toute la journée : A et B. Et pour la suite : ce week-end, 79 autres sorties, dont 19 gratuites.") throw new Error("fr: summary " + s);
+  // the page scripts: every English word swapped
+  const FS = M.mdFrScripts();
+  for (const [k, js] of [["md", FS.md], ["wk", FS.wk], ["rail", FS.rail]]) for (const w of ["Happening now", "Open today", "Last date", "Watch live", "Add to my plan", "Updated ", "Nothing on our list", "See everything on"]) if (js.includes(w)) throw new Error(`fr: ${k} script still says "${w}"`);
+  if (!FS.md.includes("function mdSumTextFr(")) throw new Error("fr: summary in the page");
+  // the today pages of a translated pair point at each other
+  const links = '<link rel="alternate" hreflang="en-FR" href="https://www.rallytakesthetrain.com/christmas-events/christmas-in-paris-with-kids"><link rel="alternate" hreflang="fr-FR" href="https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-paris"><link rel="alternate" hreflang="x-default" href="https://www.rallytakesthetrain.com/christmas-events/christmas-in-paris-with-kids">';
+  const hl = M.mdWkHreflang(links, "/christmas-events/noel-avec-les-enfants-paris");
+  if ((hl.match(/\/this-weekend"/g) || []).length !== 3) throw new Error("fr: today page hreflang " + hl);
+  if (M.mdWkHreflang(links.replace(/christmas-in-paris-with-kids/g, "christmas-in-nowhere-with-kids"), "/christmas-events/noel-avec-les-enfants-paris") !== "") throw new Error("fr: no hreflang without a pair");
+  console.log("ok France in French");
+}
