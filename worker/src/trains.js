@@ -344,7 +344,8 @@ function trLink(t) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}
 /* ---------- state guide (/blog/christmas-train-ride-<state>) ---------- */
 /* Dec 1 2026 (owner, Search Console test): the New York train guide is the site's busiest New York page and did not
    link the New York City events guide; a state guide can name its big-city events page here */
-var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"] };
+var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"],
+  "illinois": ["/christmas-events/chicago-il", "Christmas events in Chicago for kids and families"] };
 function trTitleState(sn, c) {
   const opts = c.licensed
     ? [`${sn} Christmas Train Rides ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & More`]

@@ -4080,7 +4080,7 @@ var MD_INTRO = {
     hook: "Christmas in Los Angeles trades real snow for sparkle, and then makes its own anyway. There’s {a:nightly-snowfall-at-the-grove-los-angeles-ca|snow falling every night at The Grove}, {a:l-a-zoo-lights-los-angeles-ca|L.A. Zoo Lights}, {a:pershing-square-holiday-ice-rink-los-angeles-ca|skating in Pershing Square} and {a:north-pole-railway-at-travel-town-los-angeles-ca|a North Pole train ride at Travel Town}.",
   },
   "/christmas-events/chicago-il": {
-    hook: "Chicago does Christmas big and bundled up. There’s {a:christkindlmarket-chicago-il|the Christkindlmarket in Daley Plaza}, {a:zoolights-presented-by-invesco-and-comed-chicago-il|ZooLights at Lincoln Park Zoo}, {a:mccormick-tribune-ice-rink-chicago-il|skating in Millennium Park} and {a:cta-holiday-train-and-holiday-bus-chicago-il|the CTA Holiday Train} rolling through the neighborhoods.",
+    hook: "Chicago does Christmas big and bundled up. There’s {a:christkindlmarket-chicago-il|the Christkindlmarket in Daley Plaza}, {a:zoolights-presented-by-invesco-and-comed-chicago-il|ZooLights at Lincoln Park Zoo}, {a:mccormick-tribune-ice-rink-chicago-il|skating in Millennium Park} and {a:cta-holiday-train-and-holiday-bus-chicago-il|the CTA Holiday Train} rolling through the neighborhoods. Just north of the city, <a href=\"/christmas-events/lightscape-at-chicago-botanic-garden-glencoe-il\">Lightscape at the Chicago Botanic Garden</a> lights up Glencoe, and the Polar Express and Santa trains near Chicago are in our <a href=\"/blog/christmas-train-ride-illinois\">Illinois Christmas train rides guide</a>.",
   },
   "/christmas-events/houston-tx": {
     hook: "Houston’s Christmas season runs warm and bright. There’s {a:galaxy-lights-at-space-center-houston-tx|Galaxy Lights at Space Center Houston}, {a:txu-energy-presents-zoo-lights-houston-tx|Zoo Lights}, {a:ice-rink-at-discovery-green-houston-tx|skating at Discovery Green} and {a:holiday-train-on-the-hermann-park-railroad-houston-tx|a holiday train circling Hermann Park}.",
@@ -4878,6 +4878,12 @@ var MD_SEO = {
       (n, f, yr) => `Christmas in NYC ${yr}: ${n} Events for Kids & Families`,
       (n, f, yr) => `Christmas in NYC ${yr}: Events for Kids & Families`],
     h: (yr) => `Christmas in New York City${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
+  },
+  "/christmas-events/chicago-il": {
+    t: [(n, f, yr) => `Christmas in Chicago ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}`,
+      (n, f, yr) => `Christmas in Chicago ${yr}: ${n} Events for Kids & Families`,
+      (n, f, yr) => `Christmas in Chicago ${yr}: Events for Kids & Families`],
+    h: (yr) => `Christmas in Chicago${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
   },
 };
 function mdAudience(html) {
