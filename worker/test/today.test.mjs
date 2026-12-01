@@ -687,3 +687,12 @@ console.log(`${n} today-page tests passed`);
   if (M.mdWkHreflang(links.replace(/christmas-in-paris-with-kids/g, "christmas-in-nowhere-with-kids"), "/christmas-events/noel-avec-les-enfants-paris") !== "") throw new Error("fr: no hreflang without a pair");
   console.log("ok France in French");
 }
+
+// France publish date (Dec 1 2026): the page's own datePublished, never the book's
+{
+  const h = '<link rel="canonical" href="https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-paris"/><meta itemprop="datePublished" content="2026-11-18T23:36:04-0800"/><script type="application/ld+json">{"@graph":[{"@type":"BlogPosting","url":"https://www.rallytakesthetrain.com/christmas-events/noel-avec-les-enfants-paris","datePublished":"2026-11-19T07:45:00.000Z"},{"@type":"Book","isbn":"1","datePublished":"2022-11-05"}]}</script>';
+  const o = M.mdPubDate(h, "/christmas-events/noel-avec-les-enfants-paris");
+  if ((o.match(/2026-11-30T19:00:00Z/g) || []).length !== 2 || !o.includes('"2022-11-05"')) throw new Error("pub date " + o);
+  if (M.mdPubDate(h, "/christmas-events/denver-co") !== h) throw new Error("pub date: other pages untouched");
+  console.log("ok France publish date");
+}
