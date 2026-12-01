@@ -675,7 +675,7 @@ console.log(`${n} today-page tests passed`);
   if (M.mdLong("2026-12-01") !== "Tuesday, December 1, 2026") throw new Error("fr: the language goes back after the render");
   if (M.frA("Le Havre") !== "au Havre" || M.frA("Paris") !== "à Paris" || M.frDe("Angers") !== "d’Angers" || M.frDe("Le Mans") !== "du Mans" || M.frDe("Haguenau") !== "de Haguenau") throw new Error("fr: prepositions");
   const s = M.mdSumTextFr({ tom: false, city: "Paris", at: "à Paris", n0: 54, fr0: 11, fin: 0, next: null, incl: ["A", "B"], label: "This weekend", wn: 79, wfr: 19 });
-  if (s !== "54 sorties de Noël au programme aujourd’hui à Paris, dont 11 gratuites. Ouvert toute la journée : A et B. Et pour la suite : ce week-end, 79 autres sorties, dont 19 gratuites.") throw new Error("fr: summary " + s);
+  if (s !== "54 sorties de Noël au programme aujourd’hui à Paris, dont 11 gratuites. À voir aussi aujourd’hui\u00a0: A et B. Ce week-end\u00a0: 79 sorties, dont 19 gratuites.") throw new Error("fr: summary " + s);
   // the page scripts: every English word swapped
   const FS = M.mdFrScripts();
   for (const [k, js] of [["md", FS.md], ["wk", FS.wk], ["rail", FS.rail]]) for (const w of ["Happening now", "Open today", "Last date", "Watch live", "Add to my plan", "Updated ", "Nothing on our list", "See everything on"]) if (js.includes(w)) throw new Error(`fr: ${k} script still says "${w}"`);
