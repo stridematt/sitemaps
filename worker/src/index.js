@@ -1708,6 +1708,9 @@ for (const p of MD_NO_WK_DE) MD_NO_WK.add(p);
 /* Dec 1 2026: Austria (de-AT: "Jänner", Christkind and Krampus), same German format. */
 var MD_PAGES_AT = ["/christmas-events/weihnachten-mit-kindern-graz", "/christmas-events/weihnachten-mit-kindern-innsbruck", "/christmas-events/weihnachten-mit-kindern-linz", "/christmas-events/weihnachten-mit-kindern-salzburg", "/christmas-events/weihnachten-mit-kindern-wien"];
 for (const p of MD_PAGES_AT) MD_PAGES.add(p);
+/* Dec 1 2026: Switzerland (de-CH: ss for ß, Samichlaus and Christkind, Swiss card labels), same German format. */
+var MD_PAGES_CH = ["/christmas-events/weihnachten-mit-kindern-basel", "/christmas-events/weihnachten-mit-kindern-bern", "/christmas-events/weihnachten-mit-kindern-luzern", "/christmas-events/weihnachten-mit-kindern-st-gallen", "/christmas-events/weihnachten-mit-kindern-zuerich"];
+for (const p of MD_PAGES_CH) MD_PAGES.add(p);
 function mdHasWk(base) { return MD_PAGES.has(base) && !MD_NO_WK.has(base); }
 var MD_MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var MD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -3161,7 +3164,7 @@ function mdDeTypes(html) {
    vom 17.") go; history stays ("seit 2023", "1434"). Sentences are split the German way: "17. Dezember" and "z. B."
    do not end a sentence. Visible text and the FAQ data get the same treatment so they keep matching. */
 var DE_NOTE = /bei (?:unserer|der) Recherche|(?:nennen?|nennt) (?:die|keine der) Quellen|(?:in den|laut den) (?:geprüften |verfügbaren )?Quellen|die Quellen? (?:nennt|nennen)|Broschüre|Pressemitteilung|laut Übersicht|Übersicht (?:der|aller) [^.]* von 20\d\d|\(Stand \d|macht die Seite keine Angaben|nennt die Seite nicht|wird nicht genannt\.|sind hier nicht bestätigt|ist hier nicht bestätigt/;
-var DE_STALE = /\b(?:201[5-9]|202[0-5])\b/, DE_DETAIL = /Euro|€|\bUhr\b|\blief\b|kostete|\blagen?\b|\bvom \d|bis zum|geöffnet|öffnete|eröffnete|Eintritt|\bfand\b|statt\b|besuchte|Gäste|Besucher|\bgab es\b|\bgab\b|Programm|\bwaren\b|\bwar\b|\bstand\b|\bhatte\b|\bnennt\b|zählte|Ausgabe/;
+var DE_STALE = /\b(?:201[5-9]|202[0-5])\b/, DE_DETAIL = /Euro|€|Franken|CHF|\bUhr\b|\blief\b|kostete|\blagen?\b|\bvom \d|bis zum|geöffnet|öffnete|eröffnete|Eintritt|\bfand\b|statt\b|besuchte|Gäste|Besucher|\bgab es\b|\bgab\b|Programm|\bwaren\b|\bwar\b|\bstand\b|\bhatte\b|\bnennt\b|zählte|Ausgabe/;
 function deSentences(t) {
   const out = []; let cur = "";
   const parts = t.split(/(?<=[.!?])(\s+)/);
