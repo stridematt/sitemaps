@@ -668,8 +668,11 @@ function flipCards(html, flips) {
       if (f.free) parts.unshift("free");
       return a + parts.join(" ") + b;
     });
-    if (f.free && !/<span class="rtt-pe-tag">Free<\/span>/.test(card)) card = card.replace(/(<p class="rtt-pe-ride__op">(?:<span class="rtt-pe-tag rtt-pe-tag--lic">[^<]*<\/span>)?)/, '$1<span class="rtt-pe-tag">Free</span>');
-    if (!f.free) card = card.replace(/<span class="rtt-pe-tag">Free<\/span>/, "");
+    const freeTag = MD_FR || /<span class="rtt-xc__sr">Quand : /.test(card) ? "Gratuit" : "Free";
+    if (f.free && !/<span class="rtt-pe-tag">(?:Free|Gratuit)<\/span>/.test(card)) card = card.replace(/(<p class="rtt-pe-ride__op">(?:<span class="rtt-pe-tag rtt-pe-tag--lic">[^<]*<\/span>)?)/, `$1<span class="rtt-pe-tag">${freeTag}</span>`);
+    if (!f.free) card = card.replace(/<span class="rtt-pe-tag">(?:Free|Gratuit)<\/span>/, "");
+    // Dec 1 2026: a card the database now knows is free stops saying its price is unknown
+    if (f.free) card = card.replace(/(<span class="rtt-xc__sr">Prix : <\/span><span class="rtt-xc__v">)(?:Tarif |Prix )?(?:non (?:précisé|communiqué)|Non précisé|Non communiqué)[^<]*(<\/span>)/, "$1Entrée libre$2").replace(/(<span class="rtt-xc__sr">Price: <\/span><span class="rtt-xc__v">)(?:Not (?:listed|given)|Price not (?:listed|given))[^<]*(<\/span>)/i, "$1Free entry$2");
     const rest = out.slice(0, start) + out.slice(end);
     const freeAt = rest.search(/<h2[^>]*class="[^"]*rtt-fp__h--free[^"]*"/);
     const paidAnchor = rest.indexOf('<span class="rtt-fp__a" id="paid-events">');
@@ -1722,13 +1725,15 @@ function mdTime(t) { if (MD_FR) return frTime(t); const m = /^(\d{1,2}):(\d{2})/
 function mdEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mdCal(attr) { try { return JSON.parse(attr.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { return null; } }
 function mdRow(e, cls) {
-  const t = e.st ? (MD_FR && e.en ? "de " : "") + mdTime(e.st) + (e.en ? F(` to ${mdTime(e.en)}`, ` à ${mdTime(e.en)}`) : "") : e.to && e.to > e.d ? F(`Through ${mdShort(e.to)}`, `Jusqu’au ${mdShort(e.to)}`) : F("All day", "Toute la journée");
+  const t = e.st ? (MD_FR && e.en ? "de " : "") + mdTime(e.st) + (e.en ? F(` to ${mdTime(e.en)}`, ` à ${mdTime(e.en)}`) : "") : e.to && e.to > e.d ? F(`Through ${mdShort(e.to)}`, `Jusqu’au ${mdShort(e.to)}`) : F("All day", "Horaire à confirmer");
   return `<li class="rtt-md__r${cls || ""}" data-d="${e.d}"${e.st ? ` data-st="${e.st}"` : ""}${e.en ? ` data-en="${e.en}"` : ""}><span class="rtt-md__rd">${mdDay(e.d)}</span><span class="rtt-md__rt">${t}</span><b class="rtt-md__tag"></b><button type="button" class="rtt-md__cal" data-d="${e.d}"${e.st ? ` data-st="${e.st}"` : ""} data-ke-skip>${F("+ Calendar", "+ Agenda")}</button></li>`;
 }
 function mdSection(cal) {
   const E = (cal && Array.isArray(cal.d) ? cal.d : []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || "")).map((r) => ({ d: r[0], st: r[1] || "", en: r[2] || "", to: r[3] || "" }));
-  const range = E.filter((e) => e.to && e.to > e.d).sort((a, b) => (b.to > a.to ? 1 : -1))[0] || null;
-  const occ = E.filter((e) => e !== range).sort((a, b) => (a.d + a.st > b.d + b.st ? 1 : -1));
+  const runs = E.filter((e) => e.to && e.to > e.d), r0 = runs.sort((a, b) => (b.to > a.to ? 1 : -1))[0] || null;
+  // two runs (Nov 27 to Dec 24, then Dec 26 to Dec 31): the season bar spans both
+  const range = r0 && runs.length > 1 ? { ...r0, d: runs.reduce((z, e) => (e.d < z ? e.d : z), r0.d) } : r0;
+  const occ = E.filter((e) => !runs.includes(e)).sort((a, b) => (a.d + a.st > b.d + b.st ? 1 : -1));
   if (range) {
     const sp = occ.filter((e) => e.d >= range.d && e.d <= range.to);
     return `<div class="rtt-md rtt-md--run" data-rtt-md data-from="${range.d}" data-to="${range.to}"><div class="rtt-md__hd"><span class="rtt-md__t">${F("The season", "La saison")} <span>· ${F(`${mdShort(range.d)} to ${mdShort(range.to)}`, `du ${mdShort(range.d)} au ${mdShort(range.to)}`)}</span></span><span class="rtt-md__n" data-md-note></span></div><div class="rtt-md__bar" aria-hidden="true"><i class="rtt-md__fill"></i><i class="rtt-md__pin"></i></div><div class="rtt-md__ends"><span class="rtt-md__e0">${mdShort(range.d)}</span><span class="rtt-md__mid" data-md-mid></span><span class="rtt-md__e1">${mdShort(range.to)}</span></div>` + (sp.length ? `<span class="rtt-md__t rtt-md__t2">${F("Special dates", "Dates particulières")}</span><ul class="rtt-md__rows" role="list">${sp.map((e) => mdRow(e)).join("")}</ul>` : "") + `</div>`;
@@ -1737,7 +1742,7 @@ function mdSection(cal) {
   if (days.length < 2) return "";
   const wds = new Set(days.map((s) => mdDate(s).getUTCDay()));
   const every = days.length >= 3 && wds.size === 1 ? F(` <span>· every ${MD_WDL[[...wds][0]]}</span>`, ` <span>· tous les ${FR_WDL[[...wds][0]]}s</span>`) : "";
-  const SHOW = 8, stubs = days.slice(0, SHOW).map((s) => { const d = mdDate(s); return `<li class="rtt-md__s" data-d="${s}"><span class="rtt-md__k">${(MD_FR ? FR_WD : MD_WD)[d.getUTCDay()]}</span><b>${d.getUTCDate()}</b><span>${(MD_FR ? FR_MO : MD_MO)[d.getUTCMonth()]}</span></li>`; }).join("") + (days.length > SHOW ? `<li class="rtt-md__s rtt-md__s--more"><button type="button" class="rtt-md__more" data-ke-skip><b>+${days.length - SHOW}</b><span>${F("more", "autres")}</span></button></li>` : "");
+  const SHOW = 8, stubs = days.slice(0, SHOW).map((s) => { const d = mdDate(s); return `<li class="rtt-md__s" data-d="${s}"><span class="rtt-md__k">${(MD_FR ? FR_WD : MD_WD)[d.getUTCDay()]}</span><b>${d.getUTCDate()}</b><span>${(MD_FR ? FR_MO : MD_MO)[d.getUTCMonth()]}</span></li>`; }).join("") + (days.length > SHOW ? `<li class="rtt-md__s rtt-md__s--more"><button type="button" class="rtt-md__more" data-ke-skip><b>+${days.length - SHOW}</b><span>${F("more", days.length - SHOW === 1 ? "autre" : "autres")}</span></button></li>` : "");
   return `<div class="rtt-md" data-rtt-md><div class="rtt-md__hd"><span class="rtt-md__t">${days.length} dates${every}</span><span class="rtt-md__n" data-md-note></span></div><ol class="rtt-md__stubs" role="list" aria-label="Dates">${stubs}</ol><details class="rtt-md__all"><summary>${F(`See all ${days.length} dates and times`, `Voir les ${days.length} dates et horaires`)}</summary><ul class="rtt-md__rows" role="list">${occ.map((e) => mdRow(e)).join("")}</ul></details></div>`;
 }
 var MD_CSS = `<style id="rtt-md-css">
@@ -1900,8 +1905,8 @@ function state(c,now){
  var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}
  var today=iso(now),nm=now.getHours()*60+now.getMinutes();
  var E=(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}).map(function(r){return {d:r[0],st:r[1]||"",en:r[2]||"",to:r[3]||""};});
- var range=null;E.forEach(function(e){if(e.to&&e.to>e.d&&(!range||e.to>range.to))range=e;});
- var occ=E.filter(function(e){return e!==range;}).sort(function(a,b){return a.d+a.st>b.d+b.st?1:-1;});
+ var range=null,rmin=null;E.forEach(function(e){if(e.to&&e.to>e.d){if(!range||e.to>range.to)range=e;if(!rmin||e.d<rmin)rmin=e.d;}});if(range&&rmin<range.d)range={d:rmin,st:range.st,en:range.en,to:range.to};
+ var occ=E.filter(function(e){return !(e.to&&e.to>e.d);}).sort(function(a,b){return a.d+a.st>b.d+b.st?1:-1;});
  var v=c.querySelector(".rtt-xc__v"),opens=!range&&occ.length===1&&v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent);
  function done(e){if(e.d<today)return true;if(e.d>today)return false;var en=mins(e.en),st=mins(e.st);if(en!==null)return nm>en;if(st!==null)return nm>st+120;return false;}
  var multi=occ.length>1,lastOcc=occ[occ.length-1],s=null;
@@ -1998,10 +2003,10 @@ function paint(c,now){
   else{note.textContent="All dates have passed";note.className="rtt-md__n";}}
  var all=md.querySelector(".rtt-md__all");if(all&&todayOn&&!all.hasAttribute("data-md-auto")){all.open=true;all.setAttribute("data-md-auto","");}}
 function agCards(){return [].slice.call(document.querySelectorAll("section.rtt-pe-ride[data-cal]")).map(function(c){var D;try{D=JSON.parse(c.getAttribute("data-cal"));}catch(e){return null;}var a=c.querySelector(".rtt-xh h3"),v=c.querySelector(".rtt-xc__v"),hl=c.querySelector("a.rtt-evp-h");
- return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent))};}).filter(Boolean);}
-function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]&&(!range||r[3]>range[3]))range=r;});
- var on=c.d.filter(function(r){return r!==range&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
- else if((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?range[3]:""});});
+ return {id:c.id,href:hl?hl.getAttribute("href"):"",name:a?a.textContent.trim():"",free:/\bfree\b/.test(c.getAttribute("data-xf-fl")||""),past:!!(c.matches&&c.matches(".rtt-fp__h--past~section")),d:(D.d||[]).filter(function(r){return /^\d{4}-\d{2}-\d{2}$/.test(r[0]||"");}),opens:!!(v&&/^\s*(opens|starting|starts)\b/i.test(v.textContent)),wd:(c.getAttribute("data-wd")||"").split(",").filter(Boolean).map(Number),ty:c.getAttribute("data-xf-ty")||""};}).filter(Boolean);}
+function agDay(cards,day){var timed=[],runs=[];cards.forEach(function(c){if(c.past)return;var range=null,cov=null;c.d.forEach(function(r){if(r[3]&&r[3]>r[0]){if(!range||r[3]>range[3])range=r;if(r[0]<=day&&day<=r[3]&&(!cov||r[3]>cov[3]))cov=r;}});if(cov)range=cov;
+ var on=c.d.filter(function(r){return !(r[3]&&r[3]>r[0])&&r[0]===day;});if(on.length)on.forEach(function(r){timed.push({c:c,st:r[1]||"",en:r[2]||""});});
+ else if(((range&&range[0]<=day&&day<=range[3])||(c.opens&&c.d.length===1&&c.d[0][0]<=day))&&!(c.wd&&c.wd.length&&c.wd.indexOf(new Date(day+"T12:00:00Z").getUTCDay())<0))runs.push({c:c,rst:range?range[1]||"":"",ren:range?range[2]||"":"",rend:range?c.d.reduce(function(z,r){var e=r[3]||r[0];return e>z?e:z;},range[3]):""});});
  timed.sort(function(a,b){return (a.st||"99")>(b.st||"99")?1:-1;});runs.sort(function(a,b){return (a.rst||"99")>(b.rst||"99")?1:(a.rst||"99")<(b.rst||"99")?-1:0;});return {timed:timed,runs:runs};}
 function agT(t){var m=/^(\d{1,2}):(\d{2})/.exec(t||"");if(!m)return "All day";var h=+m[1];return (h%12||12)+(m[2]==="00"?"":":"+m[2])+" "+(h<12?"am":"pm");}
 function agLong(s){var d=dt(s);return WDL[d.getDay()]+", "+MOL[d.getMonth()]+" "+d.getDate();}
@@ -2011,7 +2016,7 @@ function agRows(list,max,nm,today,live,word,anc){var h=list.slice(0,max).map(fun
   return '<li class="'+(on?"is-now":done?"is-done":"")+(live?" is-live":"")+'"><a href="'+(x.c.href||"#"+x.c.id)+'" data-ag><span class="rtt-ag__t">'+(on?(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>Live now':'<span class="rtt-md-dot" aria-hidden="true"></span>Now'):(live?'<span class="rtt-ag__ld" aria-hidden="true"></span>':"")+(x.rst!==undefined&&!x.st?agHours(x):agT(x.st)))+'</span><span class="rtt-ag__nm">'+esc(x.c.name)+'</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>Confirmed</span>'+(x.c.free?'<span class="rtt-ag__f">Free</span>':"")+"</span></a>"+(live?AGW:"")+"</li>";}).join("");
  return list.length?'<ul class="rtt-ag__list" role="list">'+h+"</ul>"+(list.length>max?agMore(list.length-max,word||"that day",anc||"today"):""):"";}
 function agMore(n,word,anc){var a=document.querySelector("[data-md-agenda]"),wk=a&&a.getAttribute("data-wk");return wk?'<a class="rtt-ag__mlink" href="'+wk+"#"+anc+'" data-ag>and '+n+" more "+word+'<span aria-hidden="true"> \u2192</span></a>':'<p class="rtt-ag__more">and '+n+" more "+word+"</p>";}
-function agHours(x){return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
+function agHours(x){var mk=/\b(market|lights)\b/.test(x.c&&x.c.ty||"");return x.rst&&x.ren?agT(x.rst)+"\u2013"+agT(x.ren):x.rst&&!mk?"From "+agT(x.rst):x.rend?"Through "+sh(x.rend):"Open";}
 function agRuns(runs,label,max,live,anc){if(!runs.length)return "";var n=max||6,lab=(label||"").replace(/:\s*$/,"");return (lab?'<h4 class="rtt-ag__wd">'+lab+"</h4>":"")+agRows(runs,n,0,false,live,"open",anc);}
 function agCount(ids,free,when){var n=ids;return '<p class="rtt-ag__n">'+(n===1?"1 event":n+" events")+" "+when+(free?", "+free+" free":"")+"</p>";}
 function agDone(x,nm){var st=mins(x.st),en=mins(x.en);return st!==null&&(en!==null?nm>en:nm>st+120);}
@@ -2059,6 +2064,43 @@ var MD_MOL = ["January", "February", "March", "April", "May", "June", "July", "A
 function mdAddDays(s, n) { const d = mdDate(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
 function mdLongNoYear(s) { const d = mdDate(s); return MD_FR ? `${FR_WDL[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MOL[d.getUTCMonth()]}` : `${MD_WDL[d.getUTCDay()]}, ${MD_MOL[d.getUTCMonth()]} ${d.getUTCDate()}`; }
 function mdShortTime(t) { if (MD_FR) return frTime(t); const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}${m[2] === "00" ? "" : ":" + m[2]} ${h < 12 ? "am" : "pm"}`; }
+/* Dec 1 2026: the days of the week an event that runs over several weeks is open, read from its "When" line
+   ("Les mercredis, samedis et dimanches, du 28 novembre au 23 décembre", "Fri and Sat, through Dec 19"), so "today"
+   never lists it on a day it is closed. null when every day, or when the line doesn't say. 0 = Sunday. */
+var MD_WDW = [[/\b(?:dimanches?|sundays?|sun)\b/, 0], [/\b(?:lundis?|mondays?|mon)\b/, 1], [/\b(?:mardis?|tuesdays?|tue|tues)\b/, 2], [/\b(?:mercredis?|wednesdays?|wed)\b/, 3], [/\b(?:jeudis?|thursdays?|thu|thur|thurs)\b/, 4], [/\b(?:vendredis?|fridays?|fri)\b/, 5], [/\b(?:samedis?|saturdays?|sat)\b/, 6]];
+function mdWeekdays(text) {
+  // hours given for some days ("(20 h le vendredi)", "lundi dès 14 h", "vendredi et samedi jusqu’à 21 h") are not opening days
+  let t = " " + String(text || "").toLowerCase().replace(/[\u00a0\u202f]/g, " ").replace(/\([^)]*\)/g, " ") + " ";
+  t = t.replace(/(?:(?:le |les )?(?:lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche)s?(?:\s*(?:,|et)\s*)?)+\s*(?:dès|à partir de|jusqu.à|jusqu.au)\s*\d[^,;.]*/g, " ");
+  if (/tous les jours|chaque jour|en semaine|les autres jours|du lundi au (?:vendredi|samedi|dimanche)|weekdays|7\s*j\s*\/\s*7|7 jours sur 7|every day|daily|7 days a week/.test(t)) return null;
+  const dow = (w) => { for (const [re, d] of MD_WDW) if (re.test(w)) return d; return -1; };
+  const W = "(dimanches?|lundis?|mardis?|mercredis?|jeudis?|vendredis?|samedis?|sundays?|mondays?|tuesdays?|wednesdays?|thursdays?|fridays?|saturdays?)";
+  // a weekday that is part of a date ("samedi 5 décembre", "Saturday, Dec 5") is not a rule
+  t = t.replace(new RegExp(W + "\\s*,?\\s*(?:\\d{1,2}\\b|(?:jan|feb|f[ée]v|mar|apr|avr|may|mai|jun|juin|jul|juil|aug|ao[uû]|sep|oct|nov|d[ée]c)[a-zé]*\\.?\\s*\\d)", "g"), " ");
+  const set = new Set(), not = new Set();
+  t = t.replace(new RegExp("(?:\\bdu|\\bde|\\bfrom)\\s+" + W + "\\s+(?:au|à|to|through|thru|-|–)\\s+" + W, "g"), (m, a, b) => { let x = dow(a); const y = dow(b); for (let k = 0; k < 7 && x >= 0 && y >= 0; k++) { set.add(x); if (x === y) break; x = (x + 1) % 7; } return " "; });
+  t = t.replace(new RegExp("(?:ferm[ée]e?s?|closed|sauf|except)\\s+(?:le |les |on )?" + W + "(?:\\s*(?:,|et|and)\\s*" + W + ")?", "g"), (m, a, b) => { not.add(dow(a)); if (b) not.add(dow(b)); return " "; });
+  for (const m of t.matchAll(new RegExp(W, "g"))) set.add(dow(m[1]));
+  if (/\b(?:les week-ends|le week-end uniquement|uniquement le week-end|seulement le week-end|chaque week-end|tous les week-ends|weekends only|on weekends|every weekend)\b/.test(t)) { set.add(6); set.add(0); }
+  if (!set.size && not.size) for (let d = 0; d < 7; d++) if (!not.has(d)) set.add(d);
+  for (const d of not) set.delete(d);
+  set.delete(-1);
+  return set.size && set.size < 7 ? [...set].sort() : null;
+}
+/* Dec 1 2026: saint Nicolas is not the père Noël (Alsace, Lorraine, the Nord): his visits stop counting as
+   "Rencontre avec le Père Noël" on French pages, and their label says who comes */
+function mdNicolas(html) {
+  return html.replace(CARD_RE, (m, attrs) => {
+    const n = mdText(((attrs.match(/data-cal="([^"]*)"/) || [])[1] || "").replace(/&quot;/g, '"')).match(/"n":"([^"]*)"/);
+    const name = n ? n[1] : "";
+    if (!/\b(?:saint|st)[- ]nicolas\b|p[èe]re fouettard/i.test(name) || /p[èe]re no[ëe]l/i.test(name)) return m;
+    return m.replace(/(\bdata-xf-ty=")([^"]*)(")/, (x, a, v, b) => a + (v.split(" ").filter((t) => t && t !== "santa").join(" ") || "parade") + b);
+  }).replace(/(<span class="rtt-pe-tag rtt-pe-tag--lic">)Rencontre avec le Père Noël(<\/span>\s*<\/p>\s*<h3[^>]*>(?:<a[^>]*>)?[^<]*(?:[Ss]aint|St)[- ]Nicolas)/g, "$1Saint Nicolas$2");
+}
+function mdTagWeekdays(html) {
+  const by = new Map(mdCards(html).filter((c) => c.wd).map((c) => [c.id, c.wd.join(",")])); if (!by.size) return html;
+  return html.replace(CARD_RE, (m, attrs) => { const id = (attrs.match(/\bid="([^"]*)"/) || [])[1]; return id && by.has(id) && !/\sdata-wd=/.test(attrs) ? m.replace(/>$/, ` data-wd="${by.get(id)}">`) : m; });
+}
 function mdCards(html) {
   const pastAt = html.indexOf('id="town-past-events"'), out = [];
   for (const m of html.matchAll(CARD_RE)) {
@@ -2071,7 +2113,8 @@ function mdCards(html) {
     const free = /\bfree\b/.test((m[1].match(/data-xf-fl="([^"]*)"/) || [])[1] || ""), ty = (m[1].match(/data-xf-ty="([^"]*)"/) || [])[1] || "";
     const when = ((card.match(/<span class="rtt-xc__v">([^<]*)/) || [])[1] || "");
     const facts = [...card.matchAll(/<span class="rtt-xc__sr">([^<:]+): <\/span>([\s\S]*?)<\/li>/g)].map((f) => [f[1], mdText(f[2].replace(/<span class="rtt-map__sr">[\s\S]*?<\/span>/g, "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()]).filter((f) => f[1]);
-    out.push({ id, name, href, free, past: pastAt > 0 && m.index > pastAt, cal, opens: /^\s*(opens|starting|starts)\b/i.test(when), facts, ty });
+    const wd = mdWeekdays(when + " " + facts.filter((f) => /^(?:Quand|When)$/i.test(f[0])).map((f) => f[1]).join(" "));
+    out.push({ id, name, href, free, past: pastAt > 0 && m.index > pastAt, cal, opens: /^\s*(opens|starting|starts)\b/i.test(when), facts, ty, wd });
   }
   return out;
 }
@@ -2081,23 +2124,23 @@ function mdOnDay(cards, day) {
   for (const c of cards) {
     if (c.past) continue;
     const E = (c.cal.d || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || ""));
-    const range = E.filter((r) => r[3] && r[3] > r[0]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
-    const on = E.filter((r) => r !== range && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
+    const rs = E.filter((r) => r[3] && r[3] > r[0]), range = rs.filter((r) => r[0] <= day && day <= r[3]).sort((a, b) => (b[3] > a[3] ? 1 : -1))[0] || rs.sort((a, b) => (b[3] > a[3] ? 1 : -1))[0];
+    const on = E.filter((r) => !rs.includes(r) && r[0] === day).sort((a, b) => ((a[1] || "") > (b[1] || "") ? 1 : -1));
     if (on.length) for (const r of on) timed.push({ c, st: r[1] || "", en: r[2] || "" });
-    else if ((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "", rend: range ? range[3] : "" });
+    else if (((range && range[0] <= day && day <= range[3]) || (c.opens && E.length === 1 && E[0][0] <= day)) && !(c.wd && !c.wd.includes(mdDate(day).getUTCDay()))) runs.push({ c, rst: range ? range[1] || "" : "", ren: range ? range[2] || "" : "", rend: range ? E.reduce((z, r) => ((r[3] || r[0]) > z ? r[3] || r[0] : z), range[3]) : "" });
   }
   timed.sort((a, b) => ((a.st || "99") > (b.st || "99") ? 1 : -1));
   runs.sort((a, b) => ((a.rst || "99") > (b.rst || "99") ? 1 : (a.rst || "99") < (b.rst || "99") ? -1 : 0));
   return { timed, runs };
 }
 function mdHref(c) { return c.href || "#" + c.id; }
-function mdHours(x) { return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst ? F(`From ${mdShortTime(x.rst)}`, `À ${mdShortTime(x.rst)}`) : x.rend ? F(`Through ${mdShort(x.rend)}`, `Jusqu’au ${mdShort(x.rend)}`) : F("Open", "Ouvert"); }
+function mdHours(x) { const mk = /\b(?:market|lights)\b/.test((x.c && x.c.ty) || ""); return x.rst && x.ren ? `${mdShortTime(x.rst)}\u2013${mdShortTime(x.ren)}` : x.rst && !mk ? F(`From ${mdShortTime(x.rst)}`, `À ${mdShortTime(x.rst)}`) : x.rend ? F(`Through ${mdShort(x.rend)}`, `Jusqu’au ${mdShort(x.rend)}`) : F("Open", "Ouvert"); }
 /* today's events: a blinking live dot by the time, and "Watch live" to the live globe beside each one */
 var MD_LIVE_URL = "/christmas-live-around-the-world";
 var MD_CAM = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg>';
 function mdWatch() { if (MD_FR) return ""; return `<a class="rtt-ag__w" href="${MD_LIVE_URL}" data-md-live data-mode="live">${MD_CAM}${F("Watch live", "Voir en direct")}</a>`; }
 function mdAgendaRow(x, live) {
-  const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : F("All day", "Toute la journée");
+  const t = x.st ? mdShortTime(x.st) : x.rst !== undefined ? mdHours(x) : F("All day", "Horaire à confirmer");
   return `<li${live ? ' class="is-live"' : ""}><a href="${mdHref(x.c)}" data-ag><span class="rtt-ag__t">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__nm">${x.c.name}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>${F("Confirmed", "Confirmé")}</span>${x.c.free ? `<span class="rtt-ag__f">${F("Free", "Gratuit")}</span>` : ""}</span></a>${live ? mdWatch() : ""}</li>`;
 }
 function mdLiveCta() {
@@ -2153,17 +2196,17 @@ function mdSumTextFr(o) {
   function two(a) { return a.length < 2 ? a.join("") : a.length === 2 ? a[0] + " et " + a[1] : a.slice(0, -1).join(", ") + " et " + a[a.length - 1]; }
   var at = o.at || "à " + o.city, s = "";
   if (o.tom) {
-    s = o.n0 ? "Le programme du jour est terminé, place à demain\u00a0: " + ev(o.n0) + " " + at + " le " + o.d0 + fr(o.n0, o.fr0) + "." : "Le programme du jour est terminé, et rien n’est prévu demain sur notre liste.";
+    s = o.n0 ? "Demain " + o.d0 + "\u00a0: " + ev(o.n0) + " " + at + fr(o.n0, o.fr0) + "." : "Rien n’est prévu demain sur notre liste.";
     if (o.next) s += " Premier rendez-vous\u00a0: " + o.next.name + " à " + o.next.time + ".";
     else if (o.incl.length) s += " À voir aussi\u00a0: " + two(o.incl) + ".";
   } else {
     s = (o.fin ? "Encore " : "") + ev(o.n0) + " au programme aujourd’hui " + at + fr(o.n0, o.fr0) + ".";
     if (o.next) s += o.next.now ? " En ce moment\u00a0: " + o.next.name + "." : " Prochain rendez-vous\u00a0: " + o.next.name + " à " + o.next.time + ".";
-    else if (o.incl.length) s += " À voir aussi aujourd’hui\u00a0: " + two(o.incl) + ".";
+    else if (o.incl.length && o.n0 > o.incl.length) s += " À voir aussi aujourd’hui\u00a0: " + two(o.incl) + ".";
   }
   if (o.wn) {
     var who = o.label === "Tomorrow" ? "Demain" : o.label === "Next weekend" ? "Le week-end prochain" : o.label === "Also this weekend" ? "Dimanche" : "Ce week-end";
-    s += " " + who + "\u00a0: " + (o.wn === 1 ? "1 sortie" : o.wn + " sorties") + (o.wfr ? (o.wfr === 1 ? ", dont 1 gratuite" : ", dont " + o.wfr + " gratuites") : "") + ".";
+    s += " " + who + "\u00a0: " + (o.wn === 1 ? "1 sortie" : o.wn + " sorties") + (o.wfr ? (o.wfr === o.wn ? (o.wn === 1 ? ", gratuite" : ", toutes gratuites") : o.wfr === 1 ? ", dont 1 gratuite" : ", dont " + o.wfr + " gratuites") : "") + ".";
   }
   return s;
 }
@@ -2195,7 +2238,7 @@ function mdClock(nm) { const h = Math.floor(nm / 60), m = nm % 60; return MD_FR 
 /* the page's own city: from its post heading first. Squarespace's previous/next links name other cities' guides
    ("Christmas Events for Kids in Chicago (2026)"), so they never count (Nov 30 2026: Los Angeles said "in Chicago today"). */
 function mdCity(html) { const h1 = (html.match(/<h1 class="entry-title[^"]*"[^>]*>[\s\S]*?<\/h1>/) || [])[0]; if (h1) { const c = mdCityIn(h1); if (c) return c; } return mdCityIn(html.replace(/<h2 class="item-pagination-title">[\s\S]*?<\/h2>/g, "")); }
-function mdCityIn(html) { const fr = html.match(/Que faire à Noël avec les enfants (à|au|aux) ([^<?(]{2,40}?)\s*\?/) || html.match(/Noël (?:20\d\d )?(à|au|aux) ([^<:(]{2,40}?)\s*(?:&nbsp;|\u00a0|\s)*:\s*que faire/) || html.match(/Noël (à|au|aux) ([^<(]{2,40}?) avec les enfants/) || html.match(/Noël avec les enfants (à|au|aux) ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/); if (fr && MD_FR) return (fr[1] === "au" ? "Le " : fr[1] === "aux" ? "Les " : "") + fr[2].trim(); const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
+function mdCityIn(html) { const fr = html.match(/Que faire à Noël avec les enfants (à|au|aux) ([^<?(]{2,40}?)\s*\?/) || html.match(/Noël (?:20\d\d )?(à|au|aux) ([^<:(]{2,40}?)\s*(?:&nbsp;|\u00a0|\s)*:\s*que faire/) || html.match(/Noël (à|au|aux) ([^<(]{2,40}?) avec les enfants/) || html.match(/Noël avec les enfants (à|au|aux) ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/); if (fr && MD_FR) return (fr[1] === "au" ? "Le " : fr[1] === "aux" ? "Les " : "") + fr[2].trim().replace(/\s+et alentours$/, ""); const m = html.match(/Christmas Events for Kids\s*(?:<br>)?\s*in ([^<(]{2,40}?)\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids, Families and Couples\s*(?:<[^>]+>\s*)*\(20\d\d/) || html.match(/<h1\b[^>]*>\s*Christmas Events in ([^<(]{2,40}?)\s*(?:<br>)?\s*for Kids\s*(?:<[^>]+>\s*)*\(20\d\d/); return (m || [])[1] || "this city"; }
 function mdCanon(html) { return (html.match(/<link rel="canonical" href="([^"]+)"/) || [])[1] || ""; }
 /* everything the section, the sentence, the structured data and the text copy are drawn from */
 function mdAgendaData(html, today, nm) {
@@ -2225,9 +2268,9 @@ function mdAgenda(html, today, nm, ex) {
   const count0 = ids0.size ? `<p class="rtt-ag__n">${mdEvN(ids0.size)} ${P.tomorrow ? F("tomorrow", "demain") : P.finished ? F("still to come today", "encore à venir aujourd’hui") : F("today", "aujourd’hui")}${free0 ? `, ${mdFreeN(free0)}` : ""}</p>` : "";
   const off = (ex && ex.off) || "", stamp = `${today}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${off}`;
   const tzAttr = ex && typeof ex.tz === "number" ? ` data-tz="${ex.tz}" data-off="${off}"` : "";
-  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${MD_FR ? `Mis à jour le ${mdLongNoYear(today)} à ${mdClock(nm)} (heure ${frDe(city)}).` : `Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.`}</time> ${A.sum}</p>`;
+  const sumP = `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${MD_FR ? `Mis à jour le ${mdLongNoYear(today)} à ${mdClock(nm)} (heure de Paris).` : `Updated ${mdClock(nm)}, ${mdLongNoYear(today)}, ${city} time.`}</time> ${A.sum}</p>`;
   const fin = P.finished ? `<p class="rtt-ag__more">${MD_FR ? `${P.finished === 1 ? "1 sortie plus tôt aujourd’hui est terminée" : P.finished + " sorties plus tôt aujourd’hui sont terminées"}` : `${P.finished === 1 ? "1 event" : P.finished + " events"} earlier today ${P.finished === 1 ? "has" : "have"} finished`}</p>` : "";
-  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${MD_FR ? ` data-at="${mdEsc(mdText(frA(city)))}" data-de="${mdEsc(mdText(frDe(city)))}" data-lang="fr"` : ""}${tzAttr}${A.wk ? ` data-wk="${A.wk}"` : ""} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">${F(`Coming up in ${city}`, `Au programme ${frA(city)}`)}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
+  return `<section class="rtt-ag" data-md-agenda data-day="${today}" data-city="${mdEsc(mdText(city))}"${MD_FR ? ` data-at="${mdEsc(mdText(frA(city)))}" data-de="de Paris" data-lang="fr"` : ""}${tzAttr}${A.wk ? ` data-wk="${A.wk}"` : ""} aria-labelledby="rtt-ag-h"><h2 id="rtt-ag-h" class="rtt-ag__h">${F(`Coming up in ${city}`, `Au programme ${frA(city)}`)}</h2>${sumP}${mdLiveCta()}<div class="rtt-ag__cols">`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${first} <span>${mdLongNoYear(P.d0)}</span></h3>${ids0.size ? count0 + list0 + mdAgendaRuns(P.D0.runs, P.D0.timed.length ? F(`Also open ${fl}`, `À voir aussi ${fl}`) : "", P.D0.timed.length ? 5 : 8, !P.tomorrow, A.wk, "today") : `<p class="rtt-ag__n">${F(`Nothing on our list ${fl}.`, `Rien sur notre liste ${fl}.`)}</p>`}${fin}</div>`
     + `<div class="rtt-ag__col"><h3 class="rtt-ag__d">${mdLabel(P.label)} <span>${MD_FR ? mdDaysFr(P.days) : P.days.map(mdLongNoYear).join(" and ")}</span></h3>${wAll.size ? `<p class="rtt-ag__n">${mdEvN(wAll.size)} ${whenR}${wFree ? `, ${mdFreeN(wFree)}` : ""}</p>` + W.map((w) => (w.timed.length ? (W.length > 1 ? `<h4 class="rtt-ag__wd">${mdLongNoYear(w.d)}</h4>` : "") + w.html : "")).join("") + mdAgendaRuns(both, W.length > 1 ? F("Open all weekend:", "Tout le week-end\u00a0:") : F("Also open:", "À voir aussi\u00a0:"), 6, false, A.wk, "open") : `<p class="rtt-ag__n">${F("Nothing on our list yet.", "Rien sur notre liste pour l’instant.")}</p>`}</div>`
     + `</div>` + (A.wk ? `<a class="rtt-ag__all" href="${A.wk}" data-ag><span>${F(`See everything on ${fl} and ${headR}`, `Tout voir pour ${fl} et ${headR}`)}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>` : "") + `</section>` + (ex && ex.url ? mdAgendaLd(A, ex.url, stamp, ex.ids || new Map(), true) : "");
@@ -2255,11 +2298,11 @@ function mdMarkdown0(html, base, wx) {
   const url = mdCanon(html) || SITE_ORIGIN + base, city = mdText(A.city), T = (s) => mdText(s);
   const link = (c) => `[${T(c.name)}](${c.href ? (c.href.startsWith("http") ? c.href : SITE_ORIGIN + c.href) : url + "#" + c.id})`;
   const fr = (c) => (c.free ? F(" (free)", " (gratuit)") : ""), aC = frA(city);
-  const rows = (list, max) => list.slice(0, max || 999).map((x) => `- ${x.st ? mdShortTime(x.st) : F("All day", "Toute la journée")} : ${link(x.c)}${fr(x.c)}`.replace(MD_FR ? /^$/ : / : /, ": ")).join("\n");
+  const rows = (list, max) => list.slice(0, max || 999).map((x) => `- ${x.st ? mdShortTime(x.st) : F("All day", "Horaire à confirmer")} : ${link(x.c)}${fr(x.c)}`.replace(MD_FR ? /^$/ : / : /, ": ")).join("\n");
   const runs = (r, lab) => (r.length ? `\n\n${lab} ${r.map((x) => link(x.c) + fr(x.c)).join(", ")}` : "");
   const y = (d) => d.slice(0, 4), first = A.first.toLowerCase();
   let md = MD_FR ? `# Noël ${aC} avec les enfants, en famille et en amoureux : ${first} et ${mdLabel(A.P.label).toLowerCase()}\n\n`
-    + `Mis à jour à ${mdClock(nm)}, ${mdLongNoYear(day)} ${y(day)} (heure de ${city}${L ? ", UTC" + L.off : ""}). Cette copie est reconstruite automatiquement à partir du guide, au moins une fois par heure.\n`
+    + `Mis à jour à ${mdClock(nm)}, ${mdLongNoYear(day)} ${y(day)} (heure ${MD_FR ? "de Paris" : "de " + city}${L ? ", UTC" + L.off : ""}). Cette copie est reconstruite automatiquement à partir du guide, au moins une fois par heure.\n`
     + (mdHasWk(base) ? `Aujourd’hui et ce week-end, avec les horaires et les détails : ${url}${MD_WK}\n` : "") + `Le guide complet de la saison, avec la carte, les photos et l’ajout à l’agenda : ${url}\n\n`
     + `${T(A.sum)}\n\nNoël en direct dans le monde entier (illuminations, marchés, parades et père Noël, gratuit) : ${SITE_ORIGIN}${MD_LIVE_URL}\n\n`
     + `## ${A.first} : ${mdLongNoYear(A.P.d0)} ${y(A.P.d0)}\n\n`
@@ -2305,7 +2348,7 @@ function mdEvIndex(html) {
 function mdWkRow(x, day, live, find, plan) {
   const c = x.c, n = find(c, day, x.st), fact = (k) => ((c.facts || []).find((f) => f[0] === k) || [])[1] || "";
   const venue = fact("Where").split(",")[0].trim(), cost = /^(?:no )?(?:admission )?(?:price|prices) (?:not )?listed\.?$|^see the host page/i.test(fact("Cost").trim()) ? "" : mdClip(fact("Cost"), 70), desc = n && n.description ? mdClip(n.description, 160) : "";
-  const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : F("All day", "Toute la journée");
+  const t = x.st ? mdShortTime(x.st) + (x.en ? "\u2013" + mdShortTime(x.en) : "") : x.rst !== undefined ? mdHours(x) : F("All day", "Horaire à confirmer");
   const slug = ((c.href || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   if (slug && plan) plan[slug] = { k: slug, n: mdText(c.cal.n || c.name), l: c.cal.l || "", m: c.cal.m || "", d: c.cal.d || [], f: c.free ? 1 : 0, ty: c.ty || "" };
   return `<li class="${live ? "is-live" : ""}${c.free ? " is-free" : ""}"${x.st ? ` data-st="${x.st}"` : ""}${x.en ? ` data-en="${x.en}"` : ""}><a href="${mdHref(c)}" data-ag><span class="rtt-ag__t" data-t="${mdEsc(t)}">${live ? '<span class="rtt-ag__ld" aria-hidden="true"></span>' : ""}${t}</span><span class="rtt-ag__tags"><span class="rtt-ag__ok"><span aria-hidden="true">\u2713 </span>${F("Confirmed", "Confirmé")}</span>${c.free ? `<span class="rtt-ag__f">${F("Free", "Gratuit")}</span>` : ""}</span><span class="rtt-ag__nm">${c.name}</span>${venue || cost ? `<span class="rtt-wk__meta">${[venue, cost].filter(Boolean).map(mdEsc).join(" \u00b7 ")}</span>` : ""}${desc ? `<span class="rtt-wk__ds">${mdEsc(desc)}</span>` : ""}</a>${live ? mdWatch() : ""}<div class="rtt-wk__acts">${slug ? `<button type="button" class="rtt-wk__plan" data-wk-plan="${slug}" aria-pressed="false">${MD_PLUS}<span>${F("Add to my plan", "Ajouter à mon programme")}</span><span class="rtt-wk__sr"> ${mdEsc(mdText(c.name))}</span></button>` : ""}<a class="rtt-wk__det" href="${mdHref(c)}" data-ag>${F("See the details and price", "Voir les détails et le tarif")}<span aria-hidden="true"> \u2192</span><span class="rtt-wk__sr">${F(" for ", " : ")}${mdEsc(mdText(c.name))}</span></a></div></li>`;
@@ -2602,7 +2645,7 @@ function mdWeekendPage0(html, base, sv, wx) {
   const W = A.W, bothIds = new Set(A.both.map((x) => x.c.id));
   body += `<section class="rtt-wk__sec" id="weekend" aria-labelledby="wk-weekend"><h2 class="rtt-wk__h2" id="wk-weekend">${mdLabel(P.label)} <span>${MD_FR ? mdDaysFr(P.days) : P.days.map(mdLongNoYear).join(" and ")}</span></h2>`
     + (A.wAll.size ? `<p class="rtt-ag__n">${N(A.wAll.size, P.label === "Tomorrow" ? F("tomorrow", "demain") : P.label === "Also this weekend" ? F("on Sunday", "dimanche") : P.label === "Next weekend" && MD_FR ? "le week-end prochain" : F("this weekend", "ce week-end"))}${A.wFree ? `, ${mdFreeN(A.wFree)}` : ""}</p>` : `<p class="rtt-ag__n">${F("Nothing on our list yet.", "Rien sur notre liste pour l’instant.")}</p>`)
-    + W.map((w) => { const solo = w.runs.filter((x) => !bothIds.has(x.c.id)); return (W.length > 1 ? `<h3 class="rtt-wk__h3" id="d${w.d}">${mdLongNoYear(w.d)}</h3>` : `<span id="d${w.d}"></span>`) + list(w.timed, w.d, false) + (solo.length ? `<h4 class="rtt-ag__wd">${F(`Also open ${W.length > 1 ? "that day" : ""}`, `À voir aussi${W.length > 1 ? " ce jour-là" : ""}`)}</h4>` + list(solo, w.d, false) : ""); }).join("")
+    + W.map((w) => { const solo = w.runs.filter((x) => !bothIds.has(x.c.id)); return (W.length > 1 ? `<h3 class="rtt-wk__h3" id="d${w.d}">${mdLongNoYear(w.d)}</h3>` : `<span id="d${w.d}"></span>`) + list(w.timed, w.d, false) + (solo.length ? `<h4 class="rtt-ag__wd">${F(`Also open ${W.length > 1 ? "that day" : ""}`, `À voir aussi${W.length > 1 ? " ce jour-là" : ""}`)}</h4>` + list(solo, w.d, false) : "") + (!w.timed.length && !solo.length ? `<p class="rtt-ag__n">${A.both.length ? F("Nothing else that day on our list: see the events open all weekend below.", "Rien de plus ce jour-là sur notre liste : voir plus bas les sorties ouvertes tout le week-end.") : F("Nothing on our list that day yet.", "Rien de prévu ce jour-là sur notre liste pour l’instant.")}</p>` : ""); }).join("")
     + (A.both.length ? `<h3 class="rtt-wk__h3" id="open">${W.length > 1 ? F("Open all weekend", "Tout le week-end") : F("Also open", "À voir aussi")}</h3>` + list(A.both, W[0].d, false) : "") + `</section>`;
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
@@ -2619,7 +2662,7 @@ function mdWeekendPage0(html, base, sv, wx) {
     [`Are there free Christmas events in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
   ];
   body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">${F("Quick answers", "En bref")}</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
-  body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>${F(`See all ${upN} Christmas events in ${A.city} this season`, `Voir les ${upN} sorties de Noël ${aC} cette saison`)}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
+  body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>${F(`See all ${upN} Christmas events in ${A.city} this season`, upN === 1 ? `Voir la sortie de Noël encore à venir ${aC}` : `Voir les ${upN} sorties de Noël encore à venir ${aC}`)}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
   const more = mdMoreLinks(base, A.city, sv); body += mdMoreHtml(more, A.city);
   const evFor = (xs, when) => { const cs = [...new Map(xs.map((x) => [x.c.id, x])).values()]; return { any: cs.length, outdoor: [...new Map(cs.filter((x) => mdOutdoor(x.c)).map((x) => [x.c.id, mdText(x.c.name)])).values()], evening: cs.some((x) => (mdMins(x.st) || 0) >= 16 * 60), when, When: when.charAt(0).toUpperCase() + when.slice(1) }; }, wdName = (d) => (MD_FR ? FR_WDL : MD_WDL)[mdDate(d).getUTCDay()];
   const usCity = !!MD_US[(base.split("/").pop().match(/-([a-z]{2})$/) || [])[1]];
@@ -2630,7 +2673,7 @@ function mdWeekendPage0(html, base, sv, wx) {
   const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
     + `<nav class="rtt-wk__bc" aria-label="${F("Breadcrumb", "Fil d’Ariane")}">${MD_FR ? `<a href="/christmas-events/noel-avec-les-enfants-france">Noël en France</a>` : `<a href="/christmas-events-for-kids">Christmas events</a>`}<span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>${F("Today and this weekend", "Aujourd’hui et ce week-end")}</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
-    + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure ${frDe(A.city)}).`)}</time> ${A.sum}</p>`
+    + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure de Paris).`)}</time> ${A.sum}</p>`
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="${F("On this page", "Sur cette page")}">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">${F("Free only", "Gratuit uniquement")}</button></nav>`
     + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_WK_JS);
@@ -2918,20 +2961,122 @@ function mdFoundBox(tldr, city) {
     + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
     + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
 }
+/* Dec 1 2026 (owner request, after the French audit): every number a French page states is the page's own count, the
+   same one saved to the database (rtt_page_counts, from pageCountsOf): the season's events and free events, past ones
+   included. The page's older sentences are rewritten to it; the section jump links, which count what is still to come,
+   say so; finished events leave the "grands rendez-vous" lists; "dates encore provisoires" goes (every date on the
+   page is confirmed); and the theme's leftovers (Previous / Next, English tags) are French or hidden. */
+function mdFrTrust(html, today) {
+  const [N, F] = pageCountsOf(html); if (!N) return html;
+  const cm = maskCards(html); let out = cm.out;
+  const sg = (n, w) => `${n} ${w}${n > 1 ? "s" : ""}`;
+  out = out.replace(/(en recense )\d+( sur )\d+/g, (m, a, b) => a + F + b + N)
+    .replace(/(Voir les activités gratuites )\(\d+\)/g, (m, a) => `${a}(${F})`)
+    .replace(/Cette page recense \d+ activités? de Noël, dont \d+ en accès gratuit/g, () => `Cette page recense ${sg(N, "activité")} de Noël, dont ${F} en accès gratuit`)
+    .replace(/Cette page recense \d+ activités? vérifiées?/g, () => `Cette page recense ${sg(N, "activité")} ${N > 1 ? "vérifiées" : "vérifiée"}`)
+    .replace(/(^|[^\d])\d+( des )\d+( activités sont gratuites)/g, (m, pre, a, b) => `${pre}${F}${a}${N}${b}`)
+    .replace(/Nous avons vérifié \d+ activités?/g, () => `Nous avons vérifié ${sg(N, "activité")}`)
+    .replace(/(Oui[.,]\s*)\d+ sur \d+(\s*(?:sont gratuites|:|,|et dont|dont))?/g, (m, a, b) => `${a}${F} sur ${N}${b && /dont/.test(b) ? ", dont" : b || ""}`)
+    .replace(/(?:L’une|L'une|l’une|l'une) des \d+ activités est gratuite/g, () => (F === 1 ? `L’une des ${N} activités est gratuite` : `${F} des ${N} activités sont gratuites`))
+    .replace(/\s*\((?:dates? encore provisoires?|date à confirmer)\)/g, "");
+  out = cm.restore(out);
+  // the jump links count the sections under them: what is still to come
+  out = out.replace(/(<p class="rtt-fp__jump"[^>]*>[\s\S]*?<\/p>)/, (j) => j.replace(/>Gratuit </, ">Gratuites à venir <").replace(/>Payant ou tarif à vérifier </, ">Payantes à venir <"));
+  // the sign-up panel that says "0 autres activités" on a one-event page goes
+  out = out.replace(/<section class="rtt-ul"[^>]*>(?:(?!<\/section>)[\s\S])*?<b data-ul-count>0<\/b>[\s\S]*?<\/section>/, "");
+  // finished events leave the lists of highlights
+  const ended = new Set(), lastOf = new Map();
+  const cards = mdCardList(html), endedNames = new Set();
+  for (const c of cards) if (c.last) { if (c.slug) lastOf.set(c.slug, c.last); if (c.id) lastOf.set("#" + c.id, c.last); }
+  const pastAt = html.indexOf('id="town-past-events"');
+  if (pastAt > 0) for (const m of html.slice(pastAt).matchAll(/<section class="rtt-pe-ride[^"]*" id="([^"]+)"|data-rtt-evp="([a-z0-9-]+)"/g)) ended.add(m[1] ? "#" + m[1] : m[2]);
+  for (const [k, v] of lastOf) if (today && v < today) ended.add(k);
+  const endedLink = (h) => ended.has(h.startsWith("#") ? h : h.replace(/^\/christmas-events\//, ""));
+  for (const c of cards) if (c.name && ((c.slug && ended.has(c.slug)) || (c.id && ended.has("#" + c.id)))) endedNames.add(mdEsc(mdText(c.name)));
+  out = out.replace(/<nav id="rtt-big"[\s\S]*?<\/nav>/, (nav) => nav
+    .replace(/<li>(?:(?!<\/li>)[\s\S])*?href="((?:\/christmas-events\/[a-z0-9-]+)|#ev-[a-z0-9-]+)"(?:(?!<\/li>)[\s\S])*?<\/li>/g, (li, h) => (endedLink(h) ? "" : li))
+    // link lists ("Où voir le père Noël"): the finished ones go
+    .replace(/(<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, body, b) => a + body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (x, h) => (endedLink(h) ? "" : x)) + b)
+    // a sentence naming a finished event drops its name: "A, B et C" -> "A et C"
+    .replace(/(<dd>)([\s\S]*?)(<\/dd>)/g, (m, a, body, b) => { let t = body; for (const x of [...body.matchAll(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)]) if (endedLink(x[1])) t = t.replace(new RegExp(`(?:,\\s*|\\s+et\\s+)?${x[0].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), ""); for (const nm of endedNames) for (const v of [nm, mdText(nm)]) { const e = v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+"); if (new RegExp(`(?:^|[\\s:,>])${e}(?=[,.]|\\s+et\\s)`).test(t)) t = t.replace(new RegExp(`(,\\s*|\\s+et\\s+)${e}(?=[,.]|\\s+et\\s)|${e}(,\\s*|\\s+et\\s+)`), (m0, p1, p2) => (p1 && /et/.test(p1) ? "" : p2 && /et/.test(p2) ? "" : "")); } t = t.replace(/:\s*,\s*/, " : ").replace(/,\s+([^,<]*<a [^>]*>[^<]*<\/a>)\s*\./, " et $1."); return a + t + b; }));
+  // one-event pages: "1 activité", not "Les 1 activité"
+  if (N === 1) out = out.replace(/(data-xf-count>)Les 1 activité</, "$11 activité<").replace(/&quot;all&quot;:&quot;Les \{t\} activités&quot;/, "&quot;all&quot;:&quot;{t} activité&quot;");
+  // the filter chips: "1 marché", not "1 Marchés" is the chip's label, so it stays; the FAQ line about sign-ups only when one is needed
+  out = out.replace(/ Certaines demandent tout de même une inscription\./g, "");
+  // a list's own count is the number of names it shows; the button keeps the season's total
+  out = out.replace(/(<h3>([^<]*)<\/h3>\s*<span class="rtt-lx__n">)\d+ (sorties?)( <span class="rtt-ok">[^<]*<\/span>)?(<\/span>[\s\S]*?<\/summary>)(\s*<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, h3, w, ok, mid, p0, body, p1) => { const up = cards.filter((c) => !(c.last && today && c.last < today) && !endedNames.has(mdEsc(mdText(c.name))));
+      const k = /gratuit/i.test(h3) ? up.filter((c) => c.fl.includes("free")).length : /p[èe]re no[ëe]l/i.test(h3) ? up.filter((c) => c.ty.includes("santa")).length : (body.match(/<a href="(?:\/christmas-events\/|#ev-)/g) || []).length; return `${a}${k} ${k > 1 ? "sorties" : "sortie"} à venir${ok || ""}${mid}${p0}${body}${p1}`; });
+  out = out.replace(/(Voir les activités gratuites) \((\d+)\)/g, (m, a, n) => `Toutes les activités gratuites de la saison (${n})`);
+  // French punctuation after a link: no space before a comma or a full stop
+  out = out.replace(/<\/a>[ \t]+([,.])(?=\s|<)/g, "</a>$1");
+  // after a colon, a heading carries on in lower case ("Gratuit : activités de Noël…")
+  out = out.replace(/((?:Gratuit|Payant ou tarif à vérifier)\s*(?:&nbsp;|\u00a0|\u202f)?:\s*)Activités/g, "$1activités");
+  // every list of event links on the page (markets, free, père Noël): finished events go
+  out = out.replace(/(<p class="rb-n rb-c">)([\s\S]*?)(<\/p>)/g, (m, a, body, b) => a + body.replace(/<a href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g, (x, h) => (endedLink(h) ? "" : x)) + b);
+  // the card date tiles too: "sam. / 5 / déc.", "du / 27 / nov. au 3 janv.", "dès le / 5 / déc. · 2 dates"
+  out = out.replace(/<span class="rtt-xt__m">([^<]{2,8})<\/span><span class="rtt-xt__d">(\d{1,2})<\/span><span class="rtt-xt__s">([^<]{0,24})<\/span>/g, (m, mo, d, x) => {
+    const [t, b] = /^au\s/.test(x) ? ["du", `${mo} ${x}`] : /^\d+ (?:dates?|jours?)$/.test(x) ? ["dès le", `${mo} · ${x}`] : x ? [x, mo] : ["", mo];
+    return `<span class="rtt-xt__m">${t}</span><span class="rtt-xt__d">${d}</span><span class="rtt-xt__s">${b}</span>`; });
+  // "Rally le corgi a trouvé N autres activités" says the same number as its "+N" badge
+  out = out.replace(/(<span class="rtt-ul__more">\+(\d+)<\/span>[\s\S]{0,600}?<b data-ul-count>)\d+(<\/b>)/g, "$1$2$3");
+  // the highlights heading counts what it shows
+  out = out.replace(/<nav id="rtt-big"[\s\S]*?<\/nav>/, (nav) => { const k = nav.split("<li>").length - 1; return k ? nav.replace(/Les \d+ rendez-vous/, `Les ${k} rendez-vous`).replace(/\b(?:Les|les) (?:deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze) (rendez-vous|sorties)\b/, `les ${k} $1`) : nav; });
+  // an address that repeats itself ("Cours Mirabeau, Cours Mirabeau, Aix")
+  out = out.replace(/(<span class="rtt-xc__v">(?:<a [^>]*>)?)([^<,]{4,70}), \2(?=[,<])/g, "$1$2");
+  // research notes that were never meant for parents
+  out = out.replace(/(<p>|<p class="rtt-ev__tip">(?:<b>[^<]*<\/b>\s*)?)([^<]*)(<\/p>)/g, (m, a, t, b) => { const u = t.replace(/(?:^|(?<=[.!?]\s))[^.!?]*(?:est déduit|La fiche (?:parle|ne précise|reprend|indique)|la fiche reprend|selon une autre source|selon (?:la|une) source|quand cette page a été écrite|Nous n’avons pas trouvé|Les noms sont traduits)[^.!?]*[.!?]\s*/g, ""); return u.trim() ? a + u + b : a + t + b; });
+  // date tiles read the French way: "ven. 4 déc.", "du 27 nov. au 3 janv."
+  out = out.replace(/<span class="rb-d"><i>([^<]{2,8})<\/i><b>(\d{1,2})<\/b><em>([^<]{0,24})<\/em><\/span>/g, (m, mo, d, x) => /^\d+ dates?$/.test(x) ? `<span class="rb-d"><i>dès le</i><b>${d}</b><em>${mo} · ${x}</em></span>` : /^au\s/.test(x)
+    ? `<span class="rb-d"><i>du</i><b>${d}</b><em style="white-space:normal">${mo} ${x}</em></span>`
+    : x ? `<span class="rb-d"><i>${x}</i><b>${d}</b><em>${mo}</em></span>` : `<span class="rb-d"><i>&nbsp;</i><b>${d}</b><em>${mo}</em></span>`);
+  // a holding block left from before the season ("Les sorties de Noël 2026 arrivent fin novembre") goes once there are events
+  out = out.replace(/<div class="box"><h2>Les sorties de Noël \d{4} arrivent [^<]*<\/h2>(?:(?!<\/div>)[\s\S])*<\/div>\s*/g, "");
+  // the byline date: the day the page was last rebuilt, not the day the post was first written
+  if (today) out = out.replace(/(<p class="rtt-post__meta"><span>)Mis à jour le <time datetime="[^"]*">[^<]*<\/time>(?: · \d+ min de lecture)?/, (m, a) => `${a}Mis à jour le <time datetime="${today}">${frN(mdDate(today).getUTCDate())} ${FR_MOL[mdDate(today).getUTCMonth()]} ${today.slice(0, 4)}</time>`);
+  // the Christmas Eve tracker keeps a French name
+  out = out.replace(/(?:le |Le )?Christmas Eve Express de Rally/g, (m) => (/^Le /.test(m) ? "Le " : /^le /.test(m) ? "le " : "") + "Noël en direct de Rally").replace(/Christmas Eve Express/g, "Noël en direct");
+  // previous / next posts in English (other countries' guides) leave the French page
+  out = out.replace(/<a href="(\/christmas-events\/[^"]+)" class="item-pagination-link item-pagination-link--(?:prev|next)">[\s\S]*?<\/a>/g, (m, h) => (/^\/christmas-events\/noel-/.test(h) ? m : ""));
+  // research notes written in early November read as stale on the page: drop their date stamps
+  out = mdFrStale(out);
+  // theme leftovers
+  out = out.replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Previous(<\/div>)/g, "$1Précédent$2").replace(/(<div class="(?:visually-hidden|item-pagination-prev-next)">)Next(<\/div>)/g, "$1Suivant$2")
+    .replace(/<div class="blog-meta-item blog-meta-item--tags"/, '<div hidden class="blog-meta-item blog-meta-item--tags"');
+  return out;
+}
+/* Dec 1 2026: sentences written while the season was being researched ("n'étaient pas encore publiés début
+   novembre", "Au 7 novembre 2026, …", "attendu le 13 novembre") lose their past date stamps and speak in the present */
+function mdFrStale(html) {
+  const A = "(?:’|'|&rsquo;|&#x27;|&#39;)", S = "(?:\\s|&nbsp;|\u00a0|\u202f)";
+  const R = (re, to) => (html = html.replace(new RegExp(re, "g"), to));
+  R(`(?:Début|Fin|Au début de|À la fin de) (?:novembre|octobre)(?: 2026)?, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  R(`Au \\d{1,2} (?:novembre|octobre) 2026, ([a-zéèêàâîôûç])`, (m, c) => c.toUpperCase());
+  html = html.replace(/[^.!?<>]{0,400}?(?:\bpas\b|\baucune?\b|\bn’a été\b)[^.!?<>]{0,400}?[.!?]/g, (sent) => sent
+    .replace(new RegExp(`${S}+(?:en${S}+)?(?:au début de|début|fin|en|à la mi-|mi-)${S}*(?:novembre|octobre)(?:${S}2026)?(?=${S}*(?:dans les sources consultées)?${S}*[.;:,)])`, "g"), "")
+    .replace(new RegExp(`${S}+(?:au moment de la consultation|dans les sources consultées|à ce jour|à ce stade)(?=${S}*[.;:,)])`, "g"), ""));
+  R(`n${A}étai(t|ent)${S}+pas${S}+(encore${S}+)?`, (m, t) => (t === "t" ? "n’est pas " : "ne sont pas ") + (m.includes("encore") ? "encore " : ""));
+  R(`n${A}avai(t|ent)${S}+pas${S}+(encore${S}+)?publié`, (m, t) => (t === "t" ? "n’a pas " : "n’ont pas ") + "encore publié");
+  R(`Le programme (complet|détaillé)(?: de l${A}édition 2026)? est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)\\.`, (m, k) => `Le programme ${k} est sur le site de l’organisateur.`);
+  R(`Programme complet attendu le \\d{1,2} novembre(?: 2026)?\\.`, "Programme complet sur le site de l’organisateur.");
+  R(`${S}*[:;]${S}*(?:le )?programme (?:complet|détaillé) (?:de l${A}édition 2026 )?est (?:attendu|annoncé) (?:le \\d{1,2} novembre(?: 2026)?|pour l${A}automne 2026|en novembre)`, "");
+  R(`les fêtes d${A}Antibes commencent le 5 décembre`, "les fêtes d’Antibes commencent le 5 décembre");
+  return html;
+}
 /* the same box in French, built from the cards (the French pages' own summary box is written differently) */
 var MD_FR_HTML = "";
 var MD_CF_CHECKS_FR = ["Les dates, les horaires et l’adresse exacte", "Les tarifs adultes, enfants et familles", "L’âge conseillé et ce que les enfants peuvent faire", "Le stationnement et les transports en commun", "Les toilettes, les tables à langer et l’accès poussette", "L’accessibilité et les options adaptées", "En intérieur ou en extérieur, et le plan B s’il pleut", "L’affluence à prévoir"];
 function mdFoundBoxFr(html, city) { return frTypo(mdFoundBoxFr0(html, city)); }
 function mdFoundBoxFr0(html, city) {
-  const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || ""), today = refToday(), up = cs.filter((c) => !c.last || c.last >= today);
-  const chip = (t) => up.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights") + chip("parade"), market = chip("market");
+  const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
+  const chip = (t) => cs.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights"), parade = chip("parade"), market = chip("market");
   const firsts = cs.map((c) => c.first).filter(Boolean).sort(), lasts = cs.map((c) => c.last).filter(Boolean).sort();
   const md = (d) => `${frN(mdDate(d).getUTCDate())} ${FR_MOL[mdDate(d).getUTCMonth()]}`;
   const facts = [
-    f ? `<strong>${f === n ? (n === 1 ? "Elle est gratuite" : `Les ${n} sont gratuites`) : `${f} sortie${f > 1 ? "s" : ""} gratuite${f > 1 ? "s" : ""}`}</strong>${f !== n ? `, <a href="#free-events">à voir ici</a>` : ""}` : "",
-    santa ? `<strong>Le père Noël :</strong> ${santa === 1 ? "1 rendez-vous confirmé" : santa + " rendez-vous confirmés"}` : "",
+    f ? `<strong>${f === n ? (n === 1 ? "Elle est gratuite" : `Les ${n} sont gratuites`) : `Sorties gratuites :`}</strong>${f !== n ? ` ${f} cette saison` : ""}` : "",
+    santa ? `<strong>Rencontres avec le père Noël :</strong> ${santa}` : "",
     market ? `<strong>Marchés de Noël :</strong> ${market}` : "",
-    lights ? `<strong>Illuminations et parades :</strong> ${lights}` : "",
+    lights ? `<strong>Illuminations :</strong> ${lights}` : "",
+    parade ? `<strong>Parades :</strong> ${parade}` : "",
     firsts.length && lasts.length ? (() => { const main = lasts[Math.floor((lasts.length - 1) * 0.85)], end = lasts[lasts.length - 1]; const late = lasts.length >= 5 && (mdDate(end) - mdDate(main)) / 864e5 > 14; return `<strong>La saison :</strong> du ${md(firsts[0])} au ${md(late ? main : end)}${late ? `, et quelques spectacles jusqu’au ${md(end)}` : ""}`; })() : "",
   ].filter(Boolean);
   const h = n ? `${n === 1 ? "1 sortie de Noël" : n + " sorties de Noël"} ${frA(city)}, vérifiées une à une` : `Toutes les sorties de Noël ${frA(city)}, vérifiées une à une`;
@@ -3825,10 +3970,11 @@ function mdWhenFr(c, today) {
 function frName(n) { n = mdText(String(n || "")).replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+[-–—]\s+.*$/, "").replace(/\u00a0/g, " ").trim(); const k = n.search(/\s:\s/); return k > 12 ? n.slice(0, k).trim() : n; }
 function mdFrPicks(html, today, max, skip) {
   const cl = mdCardList(html).filter((c) => c.name && (!c.last || c.last >= today) && !(skip && skip.has(c.slug)));
-  const score = (c) => (c.run ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 2 : 0) + (/march[ée] de no[ëe]l|illuminations?|patinoire|parade|village de no[ëe]l|f[ée]erie/i.test(c.name) ? 2 : 0) - (/\b(?:atelier|lecture|biblioth|m[ée]diath|bricolage|heure du conte)/i.test(c.name) ? 3 : 0);
+  const home = String(mdCity(html) || "").toLowerCase();
+  const score = (c) => (home && c.town && c.town.toLowerCase().includes(home) ? 4 : 0) + (c.run ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 2 : 0) + (/march[ée] de no[ëe]l|illuminations?|patinoire|parade|village de no[ëe]l|f[ée]erie/i.test(c.name) ? 2 : 0) - (/\b(?:atelier|lecture|biblioth|m[ée]diath|bricolage|heure du conte)/i.test(c.name) ? 3 : 0);
   const seen = new Set(), out = [];
   for (const c of cl.map((c, i) => [c, score(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0])) {
-    const t = frName(c.name), k = t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim().split(" ").slice(0, 4).join(" ");
+    const t = frName(c.name), k = t.toLowerCase().replace(/[^a-z0-9à-ÿ]+/g, " ").trim().replace(/^(?:le|la|les|l|un|une) /, "").split(" ").slice(0, 3).join(" ");
     if (!t || t.length > 70 || seen.has(k)) continue; seen.add(k); out.push([c, t]); if (out.length === max) break;
   }
   return out;
@@ -3840,8 +3986,8 @@ function mdFrHook(html, city, today) {
   let h = 0; for (const ch of city) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
   if (cs.length <= 3) {
     const p = mdFrPicks(html, today, 3).map(([c, t]) => `${ln(c, t)} (${mdWhenFr(c, today)})`); if (!p.length) return "";
-    const one = [(e) => `${AV}, le rendez-vous de Noël à ne pas manquer cette année, c’est ${e}.`, (e) => `Pour Noël ${aV}, notez ${e} dans l’agenda.`, (e) => `${AV}, Noël se fête cette année autour de ${e}.`];
-    const many = [(e) => `${AV}, Noël cette année, c’est ${e}.`, (e) => `Le calendrier de Noël ${frDe(city)} compte ${e}.`, (e) => `Pour Noël ${aV}, notez ${e}.`, (e) => `${AV}, on fête Noël avec ${e}.`];
+    const one = [(e) => `${AV}, le rendez-vous de Noël à ne pas manquer cette année : ${e}.`, (e) => `Pour Noël ${aV}, à noter dans l’agenda : ${e}.`, (e) => `${AV}, la sortie de Noël de l’année : ${e}.`];
+    const many = [(e) => `${AV}, au programme de Noël cette année : ${e}.`, (e) => `Au calendrier de Noël ${frDe(city)} : ${e}.`, (e) => `Pour Noël ${aV}, à noter : ${e}.`, (e) => `${AV}, les sorties de Noël de l’année : ${e}.`];
     const T = p.length === 1 ? one : many; return T[h % T.length](frAnd(p));
   }
   const tc = {}; for (const c of cs) for (const t of c.ty) tc[t] = (tc[t] || 0) + 1;
@@ -3850,7 +3996,7 @@ function mdFrHook(html, city, today) {
   const md = (d) => `${frN(mdDate(d).getUTCDate())} ${FR_MOL[mdDate(d).getUTCMonth()]}`;
   const firsts = cs.map((c) => c.first).filter(Boolean).sort(), lasts = cs.map((c) => c.last).filter(Boolean).sort();
   const opens = [
-    firsts.length && lasts.length && lasts[lasts.length - 1] > firsts[0] ? `${AV}, la saison de Noël court du ${md(firsts[0] < today ? today : firsts[0])} au ${md(lasts[lasts.length - 1])} cette année.` : "",
+    firsts.length && lasts.length && lasts[lasts.length - 1] > firsts[0] ? (firsts[0] < today ? `${AV}, la saison de Noël bat son plein jusqu’au ${md(lasts[lasts.length - 1])}.` : `${AV}, la saison de Noël court du ${md(firsts[0])} au ${md(lasts[lasts.length - 1])} cette année.`) : "",
     [`${V} se met à l’heure de Noël.`, `${AV}, Noël se prépare des semaines à l’avance.`, `${AV}, Noël a une saveur bien à lui.`][(h >> 5) % 3],
     mix.length === 3 ? [`${AV}, décembre rime avec ${frAnd(mix)}.`, `${V} fête Noël avec des ${mix[0]}, des ${mix[1]} et des ${mix[2]}.`, `${frCap(mix[0])}, ${mix[1]} et ${mix[2]} : ${V} se met à l’heure de Noël.`][(h >> 3) % 3] : "",
   ].filter(Boolean);
@@ -3858,26 +4004,34 @@ function mdFrHook(html, city, today) {
   const p = mdFrPicks(html, today, 4).map(([c, t]) => ln(c, t));
   return p.length >= 2 ? `${open} Parmi les incontournables : ${frAnd(p)}.` : open;
 }
+/* Dec 1 2026: a page whose events are mostly in neighbouring towns says so ("à Clamart et alentours") */
+function mdFrAround(html, city) {
+  const T = [...html.matchAll(/<section class="rtt-pe-ride[^"]*"[^>]*\bdata-xf-town="([^"]*)"/g)].map((m) => mdText(m[1]).toLowerCase());
+  if (T.length < 3) return "";
+  const c = String(city || "").toLowerCase(), own = T.filter((t) => t === c || t.startsWith(c + " ") || t.includes(c)).length;
+  return own / T.length < 0.5 ? " et alentours" : "";
+}
 function mdIntroFr(html, path) {
   const city = mdCity(html); if (!city || city === "this city") return null;
   const [n, f] = pageCountsOf(html); if (!n) return null;
-  const today = refToday(), yr = (html.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || today.slice(0, 4), aV = mdEsc(frA(city));
+  const today = refToday(), yr = (html.match(/<title>[^<]*\b(20\d\d)\b/) || [])[1] || today.slice(0, 4), aV = mdEsc(frA(city)) + mdFrAround(html, city);
   const has = (slug) => html.includes(`href="/christmas-events/${slug}"`), link = (slug, t) => (has(slug) ? `<a href="/christmas-events/${slug}">${t}</a>` : t);
   const hook = mdFrHook(html, city, today) || `Noël ${aV} réserve plus de belles sorties qu’un seul mois de décembre ne peut en contenir.`;
   const nE = n === 1 ? "1 sortie de Noël vérifiée" : `${n} sorties de Noël vérifiées`;
   const free = f === n ? (n === 1 ? "et elle est gratuite" : "toutes gratuites") : f ? `dont ${f} gratuite${f > 1 ? "s" : ""}` : "";
   const lede = `<p class="rtt-post__lede">${hook} Ce guide rassemble tout : ${nE} ${aV} pour ${yr}${free ? ", " + free : ""}, à faire avec les enfants, en famille ou en amoureux. Nous vérifions chaque date et chaque détail sur le site de l’organisateur, et chaque fiche renvoie directement vers lui.</p>`;
-  const cl = mdCardList(html).filter((c) => (!c.last || c.last >= today));
-  const chip = (t) => cl.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), market = chip("market") + chip("food"), kids = chip("story") + chip("crafts") + chip("trains");
+  const call = mdCardList(html), cl = call.filter((c) => (!c.last || c.last >= today));
+  const chip = (t) => call.filter((c) => c.ty.includes(t)).length, any = (...ts) => call.filter((c) => ts.some((t) => c.ty.includes(t))).length, santa = chip("santa"), lights = any("lights", "parade"), show = chip("show"), market = any("market", "food"), kids = any("story", "crafts", "trains");
+  const kidW = frAnd([chip("story") ? "des contes" : "", chip("crafts") ? "des ateliers" : "", chip("trains") ? "des petits trains" : ""].filter(Boolean)) || "des sorties";
   const used = new Set([...hook.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
-  const ex = (ts, re) => { const c = cl.find((c) => c.slug && has(c.slug) && !used.has(c.slug) && ((re && re.test(c.name)) || c.ty.some((t) => ts.includes(t)))); if (!c) return ""; used.add(c.slug); return link(c.slug, mdEsc(frName(c.name))); };
-  const exK = ex(["santa", "story", "crafts", "trains"]), exF = ex(["lights", "parade", "show"]), exC = ex(["market", "lights"], /march[ée]|illumin|patin|concert|ballet|casse-noisette|f[ée]erie/i);
+  const ex = (ts, re, no) => { const c = cl.find((c) => c.slug && has(c.slug) && !used.has(c.slug) && !(no && no.test(c.name)) && ((re && re.test(c.name)) || c.ty.some((t) => ts.includes(t)))); if (!c) return ""; used.add(c.slug); return link(c.slug, mdEsc(frName(c.name))); };
+  const exK = ex(["santa", "story", "crafts", "trains"]), exF = ex(["lights", "parade", "show"]), exC = ex(["market", "lights"], /march[ée] de no|illumin|patin|concert|ballet|casse-noisette|f[ée]erie/i, /braderie|bourse|vide-grenier|jouet|enfant|jeune public|atelier|conte|lutin|p[èe]re no[ëe]l|marionnette|b[ée]b[ée]/i);
   let hh = 0; for (const ch of city) hh = (hh * 31 + ch.charCodeAt(0)) >>> 0;
-  const say = (k, x) => (x ? " " + [[`Commencez par ${x}.`, `Un bon début : ${x}.`, `À tester : ${x}.`], [`Ne manquez pas ${x}.`, `Notez ${x} dans l’agenda.`, `Coup de cœur : ${x}.`], [`Notre idée : ${x}.`, `Pensez à ${x}.`, `Idée de sortie : ${x}.`]][k][(hh + k) % 3] : "");
+  const say = (k, x) => (x ? " " + [[`Pour commencer : ${x}.`, `Un bon début : ${x}.`, `À tester : ${x}.`], [`À ne pas manquer : ${x}.`, `À noter dans l’agenda : ${x}.`, `Coup de cœur : ${x}.`], [`Notre idée : ${x}.`, `Autre idée : ${x}.`, `Idée de sortie : ${x}.`]][k][(hh + k) % 3] : "");
   const who = [
-    santa || kids ? `<li><strong>Avec les enfants :</strong> ${santa ? `${santa === 1 ? "1 rendez-vous confirmé" : santa + " rendez-vous confirmés"} avec le père Noël${kids ? ", mais aussi des contes et des ateliers" : ""}` : "des contes, des ateliers et des sorties pensées pour les petits"}.${say(0, exK)}</li>` : "",
-    lights || show ? `<li><strong>En famille :</strong> ${lights ? (lights === 1 ? "1 illumination ou parade confirmée" : `${lights} illuminations et parades confirmées`) : ""}${lights && show ? ", et " : ""}${show ? `${show} spectacle${show > 1 ? "s" : ""} de Noël` : ""}.${f ? f === n ? " Tout est gratuit." : f === 1 ? " L’une des sorties est gratuite." : f / n >= 0.4 ? " Beaucoup de sorties sont gratuites." : " Certaines sorties sont gratuites." : ""}${say(1, exF)}</li>` : "",
-    lights || show || market ? `<li><strong>En amoureux :</strong> ${frAnd([market ? "les marchés de Noël" : "", lights ? "les illuminations" : "", show ? "les spectacles du soir" : ""].filter(Boolean))} font de jolies sorties à deux.${say(2, exC)}</li>` : "",
+    santa || kids ? `<li><strong>Avec les enfants :</strong> ${santa ? `${santa === 1 ? "1 rendez-vous confirmé" : santa + " rendez-vous confirmés"} avec le père Noël${kids ? `, mais aussi ${kidW}` : ""}` : `${kidW} pensés pour les petits`}.${say(0, exK)}</li>` : "",
+    lights || show ? `<li><strong>En famille :</strong> ${lights ? frAnd([chip("lights") ? (chip("lights") === 1 ? "1 illumination" : `${chip("lights")} illuminations`) : "", chip("parade") ? (chip("parade") === 1 ? "1 parade" : `${chip("parade")} parades`) : ""].filter(Boolean)) + (lights === 1 ? " confirmée" : " confirmées") : ""}${lights && show ? ", et " : ""}${show ? `${show} spectacle${show > 1 ? "s" : ""} de Noël` : ""}.${f ? f === n ? " Tout est gratuit." : f === 1 ? " L’une des sorties est gratuite." : f / n >= 0.4 ? " Beaucoup de sorties sont gratuites." : " Certaines sorties sont gratuites." : ""}${say(1, exF)}</li>` : "",
+    lights || show || market ? `<li><strong>En amoureux :</strong> ${frAnd([market ? "les marchés de Noël" : "", chip("lights") ? "les illuminations" : chip("parade") ? "les parades" : "", show ? "les spectacles du soir" : ""].filter(Boolean))} ${[market, chip("lights") || chip("parade"), show].filter(Boolean).length > 1 ? "font de jolies sorties" : "font une jolie sortie"} à deux.${say(2, exC)}</li>` : "",
   ].filter(Boolean).join("");
   const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
   const steps = [
@@ -3899,7 +4053,7 @@ function mdAudienceFr(html) {
   const [n, f] = pageCountsOf(html); if (!n) return html;
   const oldT = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || "", yr = (oldT.match(/\b(20\d\d)\b/) || [])[1] || refToday().slice(0, 4);
   const cs = mdCardList(html).filter((c) => !c.last || c.last >= refToday()), mk = cs.filter((c) => c.ty.includes("market")).length;
-  const V = mdText(city), aV = frA(V), nS = n === 1 ? "1 sortie" : `${n} sorties`;
+  const V = mdText(city), aV = frA(V) + mdFrAround(html, city), nS = n === 1 ? "1 sortie" : `${n} sorties`;
   const cands = mk ? [`Noël ${aV} ${yr} en famille : ${nS} et ${mk > 1 ? "marchés" : "marché"} de Noël`, `Noël ${aV} ${yr} : ${nS} et ${mk > 1 ? "marchés" : "marché"} de Noël`, `Noël ${aV} ${yr} en famille : ${nS}`, `Noël ${aV} ${yr} : ${nS}`]
     : [`Que faire à Noël ${aV} en ${yr} ? ${nS} en famille et en amoureux`, `Que faire à Noël ${aV} en ${yr} ? ${nS} en famille`, `Noël ${aV} ${yr} : ${nS} en famille`, `Noël ${aV} ${yr} : que faire en famille`];
   const T = frTypo(cands.find((x) => x.length <= 65) || cands[cands.length - 1]);
@@ -3936,8 +4090,8 @@ function mdCouplesFaqFr(html, path, today) {
   const city = mdCity(html); if (!city || city === "this city") return null;
   const aV = frA(mdText(city)), cs = mdCardList(html).filter((c) => c.slug && c.last >= today);
   const ln = (c) => [`<a href="/christmas-events/${c.slug}">${mdEsc(frName(c.name))}</a>`, frName(c.name)];
-  const adultOk = (c) => !c.fl.includes("little") && !/\b(?:atelier|lecture|conte|biblioth|m[ée]diath|bricolage|tout-petits|messe|[ée]glise)/i.test(c.name) && c.ty.some((t) => ["lights", "market", "show", "outing", "food"].includes(t));
-  const verb = (c) => (c.ty.includes("show") ? "assister à " : c.ty.includes("market") ? "flâner sur " : "découvrir ");
+  const adultOk = (c) => !c.fl.includes("little") && !/(?:atelier|lecture|conte|biblioth|m[ée]diath|bricolage|tout-petits|messe|[ée]glise|jeune public|enfant|b[ée]b[ée]|marionnette|lutin|p[èe]re no[ëe]l|braderie|bourse|vide-grenier|course|kart|go-kart|chasse au tr[ée]sor|dessin anim|mulan|reine des neiges|la pat)/i.test(c.name) && !c.ty.includes("santa") && !c.ty.includes("story") && !c.ty.includes("crafts") && c.ty.some((t) => ["lights", "market", "show", "outing", "food"].includes(t));
+  const verb = () => "";
   const ph = (c, v) => { const [h, t] = ln(c), w = mdWhenFr(c, today); return [`${v}${h} (${w})`, `${v}${t} (${w})`]; };
   const seen = new Set(), uniq = (c) => { const k = frName(c.name).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; };
   const picks = cs.filter(adultOk).filter(uniq).sort((a, b) => (b.run - a.run) || (a.first < b.first ? -1 : 1)).slice(0, 4).map((c) => ph(c, verb(c)));
@@ -4885,7 +5039,7 @@ function mdCardList(html) {
     const end = sectionEnd(html, m.index), body = html.slice(m.index, end > 0 ? end : m.index + 30000);
     const slug = (/data-rtt-evp="([^"]+)"/.exec(body) || /href="\/christmas-events\/([a-z0-9-]+-[a-z]{2})"/.exec(body) || [])[1] || "";
     const ds = (c.d || []).map((x) => [x[0], x[3] || x[0]]), last = ds.reduce((z, x) => (x[1] > z ? x[1] : z), ""), first = ds.reduce((z, x) => (!z || x[0] < z ? x[0] : z), "");
-    out.push({ dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]), id: (/\bid="(ev-[^"]+)"/.exec(a) || [])[1] || "", town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), u: c.u || "" });
+    out.push({ town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), dates: ds.map((x) => x[0]).sort(), name: c.n || "", slug, ty: ((/\bdata-xf-ty="([^"]*)"/.exec(a) || [])[1] || "").split(" "), fl: ((/\bdata-xf-fl="([^"]*)"/.exec(a) || [])[1] || "").split(" "), first, last, run: ds.some((x) => x[1] > x[0]), id: (/\bid="(ev-[^"]+)"/.exec(a) || [])[1] || "", town: mdText((/\bdata-xf-town="([^"]*)"/.exec(a) || [])[1] || ""), u: c.u || "" });
   }
   return out;
 }
@@ -5334,6 +5488,7 @@ var MD_CTA_HEAD = [
 /* a whole-word match that works with accents (\\b does not see é as a letter) */
 function frRe(src) { return new RegExp("(?<![\\wÀ-ſ])(?:" + src + ")(?![\\wÀ-ſ])", "i"); }
 var MD_CTA_HEAD_FR = [
+  [frRe(String.raw`(?:saint[- ]nicolas|st[- ]nicolas|p[èe]re fouettard)`), "Préparez la visite de saint Nicolas"],
   [frRe(String.raw`(?:p[èe]re no[ëe]l|m[èe]re no[ëe]l|lutins?)`), "Préparez la visite au père Noël"],
   [frRe(String.raw`(?:trains?|tramway|locomotive|petit train)`), "En voiture : découvrez le trajet"],
   [frRe(String.raw`(?:spectacles?|concerts?|cirques?|ballets?|casse-noisette|com[ée]die musicale|musical|magie|magicien|chants?|chorale|th[ée][âa]tre|op[ée]ra|marionnettes?)`), "Horaires et places du spectacle"],
@@ -5344,7 +5499,7 @@ var MD_CTA_HEAD_FR = [
   [frRe(String.raw`(?:illuminations?|lumi[èe]res?|lumineu\w*|f[ée]erie|lanternes?)`), "Découvrez les illuminations avant d’y aller"],
   [frRe(String.raw`(?:contes?|histoires?|lectures?|livres?)`), "Tout savoir sur l’heure du conte"],
   [frRe(String.raw`(?:ateliers?|bricolages?|cr[ée]ati\w*|d[ée]corations?|pain d[’']?[ée]pices?)`), "Découvrez ce que les enfants vont créer"],
-  [frRe(String.raw`sapin`), "Allez voir le sapin avant d’y aller"],
+  [frRe(String.raw`sapin`), "Préparez votre visite au grand sapin"],
   [frRe(String.raw`(?:zoo|jardin|mus[ée]e|aquarium|parc)`), "Préparez une belle sortie de fête"],
 ];
 var MD_CTA_TAG_FR = { "Rencontre avec le Père Noël": "Préparez la visite au père Noël", "Contes avec le Père Noël": "Préparez la visite au père Noël", "Photo avec le Père Noël": "Préparez la visite au père Noël", "Spectacle de Noël": "Horaires et places du spectacle", "Chants de Noël": "Horaires et places du spectacle", "Illuminations": "Découvrez les illuminations avant d’y aller", "Illumination du sapin": "Préparez la soirée d’illumination", "Parade de Noël": "Trouvez votre place pour la parade", "Atelier créatif de Noël": "Découvrez ce que les enfants vont créer", "Atelier de Noël": "Découvrez ce que les enfants vont créer", "Lecture de contes de Noël": "Tout savoir sur l’heure du conte", "Marché de Noël": "Faites le tour du marché avant d’y aller", "Train de Noël": "En voiture : découvrez le trajet" };
@@ -5864,7 +6019,8 @@ function mdTidyCards(html) {
 }
 function addMultiDates(html, today) {
   if (!html || html.includes('id="rtt-md-js"')) return null;
-  html = mdTidyCards(html);
+  html = mdTagWeekdays(mdTidyCards(html));
+  if (MD_FR) html = mdNicolas(html);
   let out = "", last = 0, n = 0;
   for (const m of html.matchAll(CARD_RE)) {
     if (m.index < last) continue;
@@ -5903,7 +6059,7 @@ function addMultiDates(html, today) {
   out = mdFixUrls(out);
   try { out = mdEmailButtons(out, mdCity(out)); } catch (e) { console.log("email buttons", e && e.message); }
   try { const p = (mdCanon(out) || "").replace(/^https?:\/\/[^/]+/, ""), ni = p && mdIntro(out, p); if (ni) out = out.replace(/<p class="rtt-post__lede">[\s\S]*?<\/p>/, () => ni); } catch (e) { console.log("intro", e && e.message); }
-  if (MD_FR) MD_FR_HTML = out;
+  if (MD_FR) { try { out = mdFrTrust(out, dayL); } catch (e) { console.log("fr trust", e && e.message); } MD_FR_HTML = out; }
   { const tl = out.match(/<div class="rtt-post__tldr">[\s\S]*?<\/ul>\s*<\/div>/);   // one box: what Rally found + confirmed
     if (tl) { out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, "").replace(tl[0], () => mdFoundBox(tl[0], mdCity(out))); }
     else out = out.replace(/<aside class="rtt-vf"[\s\S]*?<\/aside>/, () => mdConfirmBox(mdCity(out))); }   // owner request (Nov 30 2026): no "Meet Rally" book box on these city pages
@@ -6065,7 +6221,30 @@ function mdStateLinks(html, live) {
     return states[p] ? `${pre}${p}${end}` : m;
   });
 }
-function runHealer(kind, html, live, path, today, cardDb) { return mdWithLang(kind === "city" && MD_PAGES.has(path) && mdIsFr(html, path), () => runHealer0(kind, html, live, path, today, cardDb)); }
+function runHealer(kind, html, live, path, today, cardDb) {
+  const out = mdWithLang(kind === "city" && MD_PAGES.has(path) && mdIsFr(html, path), () => runHealer0(kind, html, live, path, today, cardDb));
+  return kind === "city" && !MD_PAGES.has(path) && /^\/christmas-events\/noel-avec-les-enfants-/.test(path) ? mdFrSoon(out || html, today || refToday()) || out : out;
+}
+/* Dec 1 2026: the French city pages still waiting for their first events (the "rtt-soon" posts) read as French
+   pages and stop promising "fin novembre": html lang, byline, category, date, Previous / Next, the waiting box */
+function mdFrSoon(html, today) {
+  if (!html || !html.includes('class="rtt-soon"')) return null;
+  const city = mdText((html.match(/<h2 class="t">Noël avec les enfants (?:à|au|aux) <em>([^<]+)<\/em>/) || [])[1] || "");
+  const md = (d) => `${frN(mdDate(d).getUTCDate())} ${FR_MOL[mdDate(d).getUTCMonth()]} ${d.slice(0, 4)}`;
+  const some = /Déjà confirmées/.test(html);
+  const box = (city ? `Sorties de Noël 2026 ${mdEsc(frA(city))}` : "Sorties de Noël 2026") + (some ? " : les premières sont confirmées, les autres arrivent" : " : nous vérifions encore les dates");
+  let out = html.replace(/(<html\b[^>]*\blang=")[^"]*"/, '$1fr-FR"')
+    .replace(/(<meta property="og:locale" content=")[^"]*"/, "$1fr_FR\"")
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")Les sorties de Noël[^"]*?arrivent fin novembre\.\s*/g, (m, k) => k + (city ? `Que faire à Noël ${mdEsc(frA(city))} avec les enfants ? ` : ""))
+    .replace(/(<a [^>]*class="blog-item-category[^"]*"[^>]*>)Christmas Events for Kids(<\/a>)/g, "$1Noël avec les enfants$2")
+    .replace(/(data-content-field="author">)Written by /, "$1Par ")
+    .replace(/(<time class="dt-published[^"]*" datetime="(\d{4}-\d{2}-\d{2})"[^>]*>)([\s\S]*?)(<\/time>)/, (m, a, d, x, b) => a + md(d) + b)
+    .replace(/<div class="blog-meta-item blog-meta-item--tags"/, '<div hidden class="blog-meta-item blog-meta-item--tags"')
+    .replace(/<p class="k">Rally prépare la saison<\/p>/, '<p class="k">Noël avec les enfants</p>')
+    .replace(/(<h2[^>]*>)Les sorties de Noël \d{4} arrivent fin novembre(<\/h2>)/g, `$1${box}$2`)
+    .replace(/<a href="(\/christmas-events\/[^"]+)" class="item-pagination-link item-pagination-link--(?:prev|next)">[\s\S]*?<\/a>/g, (m, h) => (/^\/christmas-events\/noel-/.test(h) ? m.replace(/>Previous</g, ">Précédent<").replace(/>Next</g, ">Suivant<") : ""));
+  return mdFrStale(out);
+}
 function runHealer0(kind, html, live, path, today, cardDb) {
   if (kind === "svhub" || kind === "svguide") return runServicesHealer(kind, html, live, path);
   const mod = live.mod && live.mod[path];
@@ -6527,4 +6706,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
