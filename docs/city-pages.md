@@ -155,6 +155,21 @@ Each page gets the same four-size set as an event page, in the Canva event-card 
 - Images: 3,744 files (500 city sets, 436 today sets), uploaded to R2 in batches of 80 from the
   `r2-upload-tmp` branch; 936 D1 rows from one `INSERT … SELECT`.
 
+## Wave 6 (Nov 30 2026): every other US city
+
+- The remaining 805 US city pages with at least one event this season are switched on in `MD_PAGES` (1,967 cities),
+  from Winnetka, IL to Yacolt, WA. Still out: Washington, DC (a guide page), Middleburg, FL (its two-town name makes a
+  title over 65 characters), and 11 city pages with no events this season.
+- 733 of them have fewer than 4 events, so they are in `MD_NO_WK` (797 in all) and get no today page; the 72 with four
+  or more have one.
+- Small pages opened on the stock line, since `mdAutoHook` needs two good picks. `mdSmallHook` now steps in: it names
+  every upcoming event on the page (up to three), each with its own date, after one of ten openings picked for the
+  city. A card without its own event page is named but not linked. No wave 6 page opens on the stock line.
+- Images: 3,508 files (805 city sets, 72 today sets), uploaded to R2 in batches of 80 from the `r2-upload-w6` branch;
+  877 D1 rows from one `INSERT … SELECT`.
+- Everything else from Nov 30 applies to these pages as to every `/christmas-events/` page: the phone layer (`mdPerf`),
+  the top bar (`mdTopBar`), the Cyber Week bar removal (`mdCyberOff`) and the ad-note fix (`mdAdNoteFix`).
+
 ## Link audit (Nov 30 2026)
 
 All 662 city pages and their today pages were rendered and every internal link (16,834 addresses) was checked
