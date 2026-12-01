@@ -6322,7 +6322,9 @@ __name(healed, "healed");
 // Google's full-screen "vignette" ad grabs clicks on internal links; when it is slow or blocked the
 // click seems to do nothing. Language switch links (Lire en français / Read in English) opt out.
 function noVignette(html) {
-  return String(html).replace(/<a\b(?=[^>]*\shreflang=)(?![^>]*data-google-interstitial)/g, '<a data-google-interstitial="false"');
+  // page markup only: never touch scripts, styles or comments (their text must stay byte for byte)
+  return String(html).split(/(<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->)/i).map((part, i) => i % 2 ? part
+    : part.replace(/<a\b(?=[^>]*\shreflang=)(?![^>]*data-google-interstitial)/g, '<a data-google-interstitial="false"')).join("");
 }
 __name(noVignette, "noVignette");
 var REL_PROP = /(\.rel\s*=\s*)(['"])alternate\2/g;
@@ -6358,11 +6360,7 @@ function tag(origin, entry) {
     element(el) {
       el.setAttribute("lang", entry.lang);
     }
-  }).on("head script", scriptCleaner()).on("body a[hreflang]", {
-    element(el) {
-      if (!el.hasAttribute("data-google-interstitial")) el.setAttribute("data-google-interstitial", "false");
-    }
-  }).on("head link[hreflang]", {
+  }).on("head script", scriptCleaner()).on("head link[hreflang]", {
     element(el) {
       el.remove();
     }
