@@ -1705,6 +1705,9 @@ var MD_PAGES_DE = ["/christmas-events/weihnachten-mit-kindern-aachen", "/christm
 var MD_NO_WK_DE = ["/christmas-events/weihnachten-mit-kindern-cuxhaven", "/christmas-events/weihnachten-mit-kindern-emden", "/christmas-events/weihnachten-mit-kindern-lingen", "/christmas-events/weihnachten-mit-kindern-luenen", "/christmas-events/weihnachten-mit-kindern-neumuenster", "/christmas-events/weihnachten-mit-kindern-nordhorn", "/christmas-events/weihnachten-mit-kindern-offenburg", "/christmas-events/weihnachten-mit-kindern-reutlingen", "/christmas-events/weihnachten-mit-kindern-rothenburg-ob-der-tauber"];
 for (const p of MD_PAGES_DE) MD_PAGES.add(p);
 for (const p of MD_NO_WK_DE) MD_NO_WK.add(p);
+/* Dec 1 2026: Austria (de-AT: "Jänner", Christkind and Krampus), same German format. */
+var MD_PAGES_AT = ["/christmas-events/weihnachten-mit-kindern-graz", "/christmas-events/weihnachten-mit-kindern-innsbruck", "/christmas-events/weihnachten-mit-kindern-linz", "/christmas-events/weihnachten-mit-kindern-salzburg", "/christmas-events/weihnachten-mit-kindern-wien"];
+for (const p of MD_PAGES_AT) MD_PAGES.add(p);
 function mdHasWk(base) { return MD_PAGES.has(base) && !MD_NO_WK.has(base); }
 var MD_MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 var MD_WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -1718,6 +1721,11 @@ var MD_FR = false;
    German. MD_DE is set like MD_FR; F(english, french, german) picks the page's language. */
 var MD_DE = false, MD_LOC = "en-US";
 function F(en, fr, de) { return MD_FR ? fr : MD_DE && de !== undefined ? de : en; }
+var DE_MO_AT = ["Jän.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."], DE_MOL_AT = ["Jänner", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+function deMo() { return MD_LOC === "de-AT" ? DE_MO_AT : DE_MO; }
+function deMol() { return MD_LOC === "de-AT" ? DE_MOL_AT : DE_MOL; }
+/* who brings the presents: the Weihnachtsmann in Germany, the Christkind in Austria, the Samichlaus in Switzerland */
+function deSanta(k) { const c = MD_LOC === "de-AT" ? 1 : MD_LOC === "de-CH" ? 2 : 0; return { mit: ["mit Nikolaus oder Weihnachtsmann", "mit Nikolaus, Krampus oder Christkind", "mit dem Samichlaus oder dem Christkind"], und: ["Nikolaus und Weihnachtsmann", "Nikolaus, Krampus und Christkind", "Samichlaus und Christkind"], one: ["Weihnachtsmann", "Nikolaus", "Samichlaus"] }[k][c]; }
 var DE_MO = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."];
 var DE_MOL = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 var DE_WD = ["So.", "Mo.", "Di.", "Mi.", "Do.", "Fr.", "Sa."];
@@ -1729,7 +1737,7 @@ var DE_CH = new Set(["zuerich", "luzern", "st-gallen", "basel", "bern", "wintert
 var DE_KNOWN = new Set(["weihnachten-mit-kindern-michelstadt", "weihnachten-mit-kindern-deutschland", "weihnachten-mit-kindern-oesterreich", "weihnachten-mit-kindern-schweiz"]);
 function deCountry(base) { const c = String(base || "").split("/").pop().replace(/^weihnachten-mit-kindern-/, ""); return DE_AT.has(c) ? "AT" : DE_CH.has(c) ? "CH" : "DE"; }
 var DE_HUB = { DE: ["/christmas-events/weihnachten-mit-kindern-deutschland", "Weihnachten in Deutschland", "Überall in Deutschland", "/weihnachtszuege-deutschland", "Weihnachtszüge in Deutschland"], AT: ["/christmas-events/weihnachten-mit-kindern-oesterreich", "Weihnachten in Österreich", "Überall in Österreich", "/weihnachtszuege-oesterreich", "Weihnachtszüge in Österreich"], CH: ["/christmas-events/weihnachten-mit-kindern-schweiz", "Weihnachten in der Schweiz", "In der ganzen Schweiz", "/weihnachtszuege-schweiz", "Weihnachtszüge in der Schweiz"] };
-function mdLangOf(html, path) { return mdIsFr(html, path) ? "fr" : mdIsDe(html, path) ? "de" : ""; }
+function mdLangOf(html, path) { return mdIsFr(html, path) ? "fr" : mdIsDe(html, path) ? "de-" + deCountry(path || mdCanon(html || "")) : ""; }
 var FR_MO = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 var FR_MOL = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
 var FR_WD = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
@@ -1739,13 +1747,13 @@ function frTime(t) { const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) retur
 function mdIsFr(html, path) { return /^\/christmas-events\/noel-avec-les-enfants-/.test(path || "") || /"inLanguage":"fr/.test(html || "") && /\/christmas-events\/noel-avec-les-enfants-/.test(mdCanon(html || "")); }
 /* run fn with MD_FR set for this page, and always put it back */
 function mdWithLang(lang, fn) {   // lang: "fr", "de", true (= French, older callers) or falsy (English)
-  const w = [MD_FR, MD_DE, MD_LOC]; MD_FR = lang === true || lang === "fr"; MD_DE = lang === "de"; MD_LOC = MD_FR ? "fr-FR" : MD_DE ? "de-DE" : "en-US";
-  try { return fn(); } finally { [MD_FR, MD_DE, MD_LOC] = w; }
+  const w = [MD_FR, MD_DE, MD_LOC]; MD_FR = lang === true || lang === "fr"; MD_DE = /^de/.test(lang || ""); MD_LOC = MD_FR ? "fr-FR" : MD_DE ? (lang === "de" ? "de-DE" : lang) : "en-US";
+  try { const r = fn(); return MD_LOC === "de-CH" && typeof r === "string" ? r.replace(/ß/g, "ss") : r; } finally { [MD_FR, MD_DE, MD_LOC] = w; }
 }
 function mdDate(s) { const a = String(s).split("-"); return new Date(Date.UTC(+a[0], +a[1] - 1, +a[2])); }
-function mdShort(s) { const d = mdDate(s); if (MD_DE) return `${d.getUTCDate()}. ${DE_MO[d.getUTCMonth()]}`; return MD_FR ? `${frN(d.getUTCDate())} ${FR_MO[d.getUTCMonth()]}` : `${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
-function mdDay(s) { const d = mdDate(s); if (MD_DE) return `${DE_WD[d.getUTCDay()]}, ${d.getUTCDate()}. ${DE_MO[d.getUTCMonth()]}`; return MD_FR ? `${FR_WD[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MO[d.getUTCMonth()]}` : `${MD_WD[d.getUTCDay()]}, ${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
-function mdLong(s) { const d = mdDate(s); if (MD_DE) return `${DE_WDL[d.getUTCDay()]}, ${d.getUTCDate()}. ${DE_MOL[d.getUTCMonth()]} ${d.getUTCFullYear()}`; return MD_FR ? `${FR_WDL[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MOL[d.getUTCMonth()]} ${d.getUTCFullYear()}` : `${MD_WDL[d.getUTCDay()]}, ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; }
+function mdShort(s) { const d = mdDate(s); if (MD_DE) return `${d.getUTCDate()}. ${deMo()[d.getUTCMonth()]}`; return MD_FR ? `${frN(d.getUTCDate())} ${FR_MO[d.getUTCMonth()]}` : `${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdDay(s) { const d = mdDate(s); if (MD_DE) return `${DE_WD[d.getUTCDay()]}, ${d.getUTCDate()}. ${deMo()[d.getUTCMonth()]}`; return MD_FR ? `${FR_WD[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MO[d.getUTCMonth()]}` : `${MD_WD[d.getUTCDay()]}, ${MD_MO[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdLong(s) { const d = mdDate(s); if (MD_DE) return `${DE_WDL[d.getUTCDay()]}, ${d.getUTCDate()}. ${deMol()[d.getUTCMonth()]} ${d.getUTCFullYear()}`; return MD_FR ? `${FR_WDL[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MOL[d.getUTCMonth()]} ${d.getUTCFullYear()}` : `${MD_WDL[d.getUTCDay()]}, ${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][d.getUTCMonth()]} ${d.getUTCDate()}, ${d.getUTCFullYear()}`; }
 function mdTime(t) { if (MD_FR) return frTime(t); if (MD_DE) return deTime(t); const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}:${m[2]}\u00a0${h < 12 ? "am" : "pm"}`; }
 function mdEsc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function mdCal(attr) { try { return JSON.parse(attr.replace(/&quot;/g, '"').replace(/&#x27;|&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&")); } catch (e) { return null; } }
@@ -2088,7 +2096,7 @@ function mdLive(isPast) {
    engines see what's on today and this weekend; the page script redraws it in the visitor's own date and time. ---- */
 var MD_MOL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 function mdAddDays(s, n) { const d = mdDate(s); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-function mdLongNoYear(s) { const d = mdDate(s); if (MD_DE) return `${DE_WDL[d.getUTCDay()]}, ${d.getUTCDate()}. ${DE_MOL[d.getUTCMonth()]}`; return MD_FR ? `${FR_WDL[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MOL[d.getUTCMonth()]}` : `${MD_WDL[d.getUTCDay()]}, ${MD_MOL[d.getUTCMonth()]} ${d.getUTCDate()}`; }
+function mdLongNoYear(s) { const d = mdDate(s); if (MD_DE) return `${DE_WDL[d.getUTCDay()]}, ${d.getUTCDate()}. ${deMol()[d.getUTCMonth()]}`; return MD_FR ? `${FR_WDL[d.getUTCDay()]} ${frN(d.getUTCDate())} ${FR_MOL[d.getUTCMonth()]}` : `${MD_WDL[d.getUTCDay()]}, ${MD_MOL[d.getUTCMonth()]} ${d.getUTCDate()}`; }
 function mdShortTime(t) { if (MD_FR) return frTime(t); if (MD_DE) return deTime(t); const m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; const h = +m[1]; return `${h % 12 || 12}${m[2] === "00" ? "" : ":" + m[2]} ${h < 12 ? "am" : "pm"}`; }
 /* Dec 1 2026: the days of the week an event that runs over several weeks is open, read from its "When" line
    ("Les mercredis, samedis et dimanches, du 28 novembre au 23 décembre", "Fri and Sat, through Dec 19"), so "today"
@@ -2256,7 +2264,7 @@ function mdSumTextDe(o) {
   }
   return s;
 }
-function mdDaysDe(ds) { if (ds.length === 2 && ds[0].slice(5, 7) === ds[1].slice(5, 7)) { const a = mdDate(ds[0]), b = mdDate(ds[1]); return `${DE_WDL[a.getUTCDay()]}, ${a.getUTCDate()}. und ${DE_WDL[b.getUTCDay()]}, ${b.getUTCDate()}. ${DE_MOL[b.getUTCMonth()]}`; } return ds.map(mdLongNoYear).join(" und "); }
+function mdDaysDe(ds) { if (ds.length === 2 && ds[0].slice(5, 7) === ds[1].slice(5, 7)) { const a = mdDate(ds[0]), b = mdDate(ds[1]); return `${DE_WDL[a.getUTCDay()]}, ${a.getUTCDate()}. und ${DE_WDL[b.getUTCDay()]}, ${b.getUTCDate()}. ${deMol()[b.getUTCMonth()]}`; } return ds.map(mdLongNoYear).join(" und "); }
 /* "à Paris", "au Havre", "aux Sables-d’Olonne"; "de Paris", "d’Angers", "du Havre" */
 function frA(c) { c = String(c || ""); if (MD_DE) return "in " + c; return /^Le /.test(c) ? "au " + c.slice(3) : /^Les /.test(c) ? "aux " + c.slice(4) : "à " + c; }
 function frDe(c) { c = String(c || ""); if (MD_DE) return c; return /^Le /.test(c) ? "du " + c.slice(3) : /^Les /.test(c) ? "des " + c.slice(4) : /^(?:[AEIOUYÉÈÊÂÎÔ]|H(?!aguenau))/.test(c) ? "d’" + c : "de " + c; }
@@ -3117,7 +3125,9 @@ function mdFoundBox(tldr, city) {
    hour, a rink filed as a light trail) get the category the name says, and the label on the card follows its
    category, so filters, counts and labels agree. Only strong name signals move a card. */
 var DE_TY_LABEL = { market: "Weihnachtsmarkt", show: "Weihnachtstheater", story: "Weihnachtliche Vorlesestunde", crafts: "Weihnachtsbasteln", santa: "Nikolaus & Weihnachtsmann", lights: "Lichterglanz", parade: "Weihnachtsumzug", outing: "Familienangebot zu Weihnachten", trains: "Weihnachtszug", food: "Weihnachtliches Essen" };
-var DE_LABEL_TY = { "Weihnachtsmarkt mit Kinderprogramm": "market", "Weihnachtsmarkt": "market", "Weihnachtstheater": "show", "Weihnachtsvorstellung": "show", "Weihnachtssingen": "show", "Weihnachtliche Vorlesestunde": "story", "Geschichten": "story", "Weihnachtsbasteln": "crafts", "Basteln": "crafts", "Backen": "crafts", "Nikolaus & Weihnachtsmann": "santa", "Nikolaus und Weihnachtsmann": "santa", "Vorlesen mit dem Nikolaus": "santa", "Frühstück mit dem Weihnachtsmann": "santa", "Lichterpfad": "lights", "Lichter": "lights", "Lichterglanz": "lights", "Adventsbeleuchtung": "lights", "Weihnachtsumzug": "parade", "Umzug": "parade", "Familienangebot zu Weihnachten": "outing", "Ausflug": "outing", "Eislaufen": "outing", "Weihnachtszug": "trains" };
+var DE_TY_LABEL_AT = { market: "Christkindlmarkt", show: "Kindertheater", story: "Märchen & Geschichten", santa: "Besuch vom Nikolo", lights: "Lichterpfad", parade: "Weihnachtsumzug", outing: "Familienangebot zu Weihnachten", trains: "Weihnachtszug", crafts: "Weihnachtsbasteln", food: "Weihnachtliches Essen" };
+var DE_TY_LABEL_CH = { market: "Weihnachtsmarkt", show: "Weihnachtsvorstellung", story: "Geschichten", santa: "Samichlaus", lights: "Lichter", parade: "Chlausumzug", outing: "Ausflug", trains: "Weihnachtszug", crafts: "Basteln", food: "Backen" };
+var DE_LABEL_TY = { "Kindertheater": "show", "Besuch vom Nikolo": "santa", "Christkindlmarkt mit Kinderprogramm": "market", "Christkindlmarkt": "market", "Weihnachtsmusik für Kinder": "show", "Märchen & Geschichten": "story", "Rund ums Christkind": "santa", "Samichlaus": "santa", "Chlausumzug": "parade", "Weihnachtsmarkt mit Kinderprogramm": "market", "Weihnachtsmarkt": "market", "Weihnachtstheater": "show", "Weihnachtsvorstellung": "show", "Weihnachtssingen": "show", "Weihnachtliche Vorlesestunde": "story", "Geschichten": "story", "Weihnachtsbasteln": "crafts", "Basteln": "crafts", "Backen": "crafts", "Nikolaus & Weihnachtsmann": "santa", "Nikolaus und Weihnachtsmann": "santa", "Vorlesen mit dem Nikolaus": "santa", "Frühstück mit dem Weihnachtsmann": "santa", "Lichterpfad": "lights", "Lichter": "lights", "Lichterglanz": "lights", "Adventsbeleuchtung": "lights", "Weihnachtsumzug": "parade", "Umzug": "parade", "Familienangebot zu Weihnachten": "outing", "Ausflug": "outing", "Eislaufen": "outing", "Weihnachtszug": "trains" };
 function mdDeNameTy(name) {
   const n = String(name || "").toLowerCase();
   if (/(?:weihnachts|advents|christkindl?e?s?|christ|winter|nikolaus|lichter|kunsthandwerker|kinder\w*|sternschnuppen|nostalgie|mittelalter\w*|wald)markt|weihnachtsmärkte|weihnachtsdorf|weihnachtsrummel|budenzauber|winterwelt\b|winterland\b|weihnachtszeit (?:am|auf|im|an)\b/.test(n) && !/basteln|werkstatt|lesung|vorlese|konzert|theater|singen/.test(n)) return "market";
@@ -3140,7 +3150,7 @@ function mdDeTypes(html) {
     // the visible label: keep it when it already belongs to the card's category, else the category's own label
     out = out.replace(/(<p class="rtt-pe-ride__op">)<span class="rtt-pe-tag(?: rtt-pe-tag--\w+)?">([^<]*)<\/span>/, (m, a, lab) => {
       if (lab === "Kostenlos") return m;
-      const lt = DE_LABEL_TY[lab.replace(/&amp;/g, "&")], next = label || (lt && lt !== ty && DE_TY_LABEL[ty]) || null;
+      const TL = MD_LOC === "de-AT" ? DE_TY_LABEL_AT : MD_LOC === "de-CH" ? DE_TY_LABEL_CH : DE_TY_LABEL, lt = DE_LABEL_TY[lab.replace(/&amp;/g, "&")], next = (label && (TL[ty] || label)) || (lt && lt !== ty && TL[ty]) || null;
       return next ? `${a}<span class="rtt-pe-tag">${mdEsc(next)}</span>` : m;
     });
     return out;
@@ -3307,10 +3317,10 @@ function mdFoundBoxDe(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
   const chip = (t) => cs.filter((c) => c.ty.includes(t)).length, santa = chip("santa"), lights = chip("lights"), parade = chip("parade"), market = chip("market");
   const firsts = cs.map((c) => c.first).filter(Boolean).sort(), lasts = cs.map((c) => c.last).filter(Boolean).sort();
-  const md = (d) => `${mdDate(d).getUTCDate()}. ${DE_MOL[mdDate(d).getUTCMonth()]}`;
+  const md = (d) => `${mdDate(d).getUTCDate()}. ${deMol()[mdDate(d).getUTCMonth()]}`;
   const facts = [
     f ? `<strong>${f === n ? (n === 1 ? "Er ist kostenlos" : `Alle ${n} sind kostenlos`) : "Kostenlose Ausflüge:"}</strong>${f !== n ? ` ${f} in dieser Saison` : ""}` : "",
-    santa ? `<strong>Nikolaus und Weihnachtsmann:</strong> ${santa}` : "",
+    santa ? `<strong>${deSanta("und")}:</strong> ${santa}` : "",
     market ? `<strong>Weihnachtsmärkte:</strong> ${market}` : "",
     lights ? `<strong>Lichterglanz:</strong> ${lights}` : "",
     parade ? `<strong>Umzüge:</strong> ${parade}` : "",
@@ -4292,13 +4302,13 @@ function mdIntroDe(html, path) {
   const exK = ex(["santa", "story", "crafts", "trains"]), exF = ex(["lights", "parade", "show"]), exC = ex(["market", "lights"], /weihnachtsmarkt|christkindl|lichter|eislauf|eisbahn|konzert|ballett|nussknacker/i, /kinder|basteln|vorlese|nikolaus|weihnachtsmann|puppen|baby/i);
   const say = (k, x) => (x ? " " + [[`Ein guter Anfang: ${x}.`, `Zum Einstieg: ${x}.`, `Unser Tipp: ${x}.`], [`Nicht verpassen: ${x}.`, `Gleich vormerken: ${x}.`, `Unser Liebling: ${x}.`], [`Unsere Idee: ${x}.`, `Noch eine Idee: ${x}.`, `Ausflugsidee: ${x}.`]][k][(hh + k) % 3] : "");
   const who = [
-    santa || kids ? `<li><strong>Mit Kindern:</strong> ${santa ? `${santa === 1 ? "1 bestätigter Termin" : santa + " bestätigte Termine"} mit Nikolaus oder Weihnachtsmann${kids ? `, dazu ${kidW}` : ""}` : `${kidW} für die Kleinen`}.${say(0, exK)}</li>` : "",
+    santa || kids ? `<li><strong>Mit Kindern:</strong> ${santa ? `${santa === 1 ? "1 bestätigter Termin" : santa + " bestätigte Termine"} ${deSanta("mit")}${kids ? `, dazu ${kidW}` : ""}` : `${kidW} für die Kleinen`}.${say(0, exK)}</li>` : "",
     lights || show ? `<li><strong>Als Familie:</strong> ${lights ? deAnd([chip("lights") ? (chip("lights") === 1 ? "1 Lichterspektakel" : `${chip("lights")} Lichterspektakel`) : "", chip("parade") ? (chip("parade") === 1 ? "1 Umzug" : `${chip("parade")} Umzüge`) : ""].filter(Boolean)) : ""}${lights && show ? " und " : ""}${show ? `${show} ${show > 1 ? "Weihnachtsaufführungen" : "Weihnachtsaufführung"}` : ""}.${f ? f === n ? " Alles ist kostenlos." : f === 1 ? " Einer der Ausflüge ist kostenlos." : f / n >= 0.4 ? " Viele Ausflüge sind kostenlos." : " Einige Ausflüge sind kostenlos." : ""}${say(1, exF)}</li>` : "",
     lights || show || market ? `<li><strong>Zu zweit:</strong> ${deAnd([market ? "die Weihnachtsmärkte" : "", chip("lights") ? "der Lichterglanz" : chip("parade") ? "die Umzüge" : "", show ? "die Abendvorstellungen" : ""].filter(Boolean))} ${[market, chip("lights") || chip("parade"), show].filter(Boolean).length > 1 ? "sind schöne Ausflüge" : "ist ein schöner Ausflug"} für zwei.${say(2, exC)}</li>` : "",
   ].filter(Boolean).join("");
   const wk = path + "/this-weekend", hasFind = html.includes('id="find"'), hasPlan = html.includes('id="planner"'), hasMail = html.includes('id="weekly-emails"');
   const steps = [
-    hasFind ? `<li class="rtt-how__f"><strong><a href="#find">Nutzt die Filter</a></strong>, um nur zu sehen, was zu euch passt: Weihnachtsmann, kostenlos, Vorlesen oder am Wochenende, oder wählt einen Ort für Ausflüge in eurer Nähe.</li>` : "",
+    hasFind ? `<li class="rtt-how__f"><strong><a href="#find">Nutzt die Filter</a></strong>, um nur zu sehen, was zu euch passt: ${deSanta("one")}, kostenlos, Vorlesen oder am Wochenende, oder wählt einen Ort für Ausflüge in eurer Nähe.</li>` : "",
     mdHasWk(path) ? `<li><strong><a href="${wk}">Seht, was heute und am Wochenende los ist</a></strong>, mit Uhrzeiten, Wetter und dem, was ihr anziehen solltet.</li>` : "",
     `<li><strong>Öffnet einen Ausflug</strong> für Fotos, Preise, Uhrzeiten und Anfahrt, und speichert ihn mit einem Tipp in eurem Kalender.</li>`,
     hasPlan ? `<li><strong><a href="#planner">Seht die ganze Saison auf einen Blick</a></strong> im Weihnachtskalender, vom ersten Lichterglanz bis zur letzten Vorstellung.</li>` : "",
@@ -4422,7 +4432,7 @@ function mdAudienceFr(html) {
 }
 /* the couples questions, in French ("idées de sorties en amoureux à Noël") */
 function mdWhenDe(c, today) {
-  const md = (d) => `${mdDate(d).getUTCDate()}. ${DE_MOL[mdDate(d).getUTCMonth()]}`;
+  const md = (d) => `${mdDate(d).getUTCDate()}. ${deMol()[mdDate(d).getUTCMonth()]}`;
   if (c.run) return c.first > today ? `vom ${md(c.first)} bis ${md(c.last)}` : `bis ${md(c.last)}`;
   const up = (c.dates || []).filter((d) => d >= today), nx = up[0] || c.first;
   return "am " + md(nx) + (up.length > 1 ? " und weiteren Terminen" : "");
@@ -6227,7 +6237,7 @@ function mdCtaShort(name) {
 function mdCtaWhen(cal, today) {
   if (!today || !cal || !Array.isArray(cal.d)) return null;
   const dt = (s) => new Date(s + "T12:00:00Z"), add = (s, k) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + k); return d.toISOString().slice(0, 10); };
-  const lab = (s) => { const d = dt(s); if (MD_DE) return d.getUTCDate() + ". " + DE_MO[d.getUTCMonth()]; return MD_FR ? frN(d.getUTCDate()) + " " + FR_MO[d.getUTCMonth()] : MD_MON[d.getUTCMonth()] + " " + d.getUTCDate(); };
+  const lab = (s) => { const d = dt(s); if (MD_DE) return d.getUTCDate() + ". " + deMo()[d.getUTCMonth()]; return MD_FR ? frN(d.getUTCDate()) + " " + FR_MO[d.getUTCMonth()] : MD_MON[d.getUTCMonth()] + " " + d.getUTCDate(); };
   const rows = cal.d.filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || ""));
   const runs = rows.filter((r) => r[3] && r[3] > r[0]), days = rows.filter((r) => !(r[3] && r[3] > r[0])).map((r) => r[0]).sort();
   const run = runs.find((r) => r[0] <= today && today <= r[3]);
