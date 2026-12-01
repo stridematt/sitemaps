@@ -1,6 +1,6 @@
 {
  "today": "2026-11-30",
- "sitemap_urls": 37712,
+ "sitemap_urls": 38148,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
@@ -1168,11 +1168,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/abington-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/addison-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/addison-tx/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/aiea-hi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/akron-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/alabaster-al/this-weekend",
    "unreachable"
   ],
   [
@@ -1200,8 +1216,12 @@
    "unreachable"
   ],
   [
+   "/christmas-events/algonquin-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/allen-tx/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/allendale-mi/this-weekend",
@@ -1213,7 +1233,23 @@
   ],
   [
    "/christmas-events/alpharetta-ga/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/altamonte-springs-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/amarillo-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/american-canyon-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/ames-ia/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/anaheim-ca/this-weekend",
@@ -1224,15 +1260,39 @@
    "unreachable"
   ],
   [
+   "/christmas-events/andover-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/ann-arbor-mi/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/anna-tx/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/annapolis-md/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/apache-junction-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/apex-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/appleton-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/arcadia-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/archdale-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -1248,6 +1308,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/arlington-wa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/arrival-and-sint-festival-in-zandvoort-intocht-en-sintfestival-zandvoort-nl",
    "no event dates"
   ],
@@ -1260,6 +1324,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/asbury-park-nj/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/asheville-nc/this-weekend",
    "unreachable"
   ],
@@ -1269,7 +1337,7 @@
   ],
   [
    "/christmas-events/athens-ga/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/atlanta-ga/this-weekend",
@@ -1280,7 +1348,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/auburn-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/auburn-hills-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/auburn-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/auburndale-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -1289,7 +1369,7 @@
   ],
   [
    "/christmas-events/aurora-co/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/aurora-il/this-weekend",
@@ -1297,6 +1377,14 @@
   ],
   [
    "/christmas-events/austin-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/aventura-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/avon-in/this-weekend",
    "unreachable"
   ],
   [
@@ -1309,7 +1397,27 @@
   ],
   [
    "/christmas-events/baraboo-wi/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bardstown-ky/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/barnegat-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bartlett-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bartlett-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bartow-fl/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/baton-rouge-la/this-weekend",
@@ -1317,6 +1425,10 @@
   ],
   [
    "/christmas-events/battle-creek-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/battle-ground-wa/this-weekend",
    "unreachable"
   ],
   [
@@ -1332,7 +1444,35 @@
    "unreachable"
   ],
   [
+   "/christmas-events/beech-grove-in/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bel-air-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/belen-nm/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bellevue-ne/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/bellevue-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/beloit-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bensenville-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bentonville-ar/this-weekend",
    "unreachable"
   ],
   [
@@ -1344,7 +1484,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/bethel-park-pa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/bethesda-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bettendorf-ia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/beverly-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/big-bear-lake-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -1357,6 +1513,10 @@
   ],
   [
    "/christmas-events/bismarck-nd/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/blacksburg-va/this-weekend",
    "unreachable"
   ],
   [
@@ -1380,11 +1540,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/bogart-ga/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/boise-id/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/bolingbrook-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/bonita-springs-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bonner-springs-ks/this-weekend",
    "unreachable"
   ],
   [
@@ -1397,6 +1569,10 @@
   ],
   [
    "/christmas-events/boston-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bothell-wa/this-weekend",
    "unreachable"
   ],
   [
@@ -1436,6 +1612,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/brentwood-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/brick-nj/this-weekend",
    "unreachable"
   ],
@@ -1460,6 +1640,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/brookfield-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/brooklyn-ny/this-weekend",
    "unreachable"
   ],
@@ -1468,7 +1652,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/broomfield-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/brownsburg-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/brownstown-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/brownsville-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/buckeye-az/this-weekend",
    "unreachable"
   ],
   [
@@ -1476,11 +1676,47 @@
    "unreachable"
   ],
   [
+   "/christmas-events/buffalo-grove-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/buffalo-ny/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/burien-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/burleson-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/burlington-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/burnsville-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/byron-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/camarillo-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cambridge-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/camden-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cameron-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1489,6 +1725,10 @@
   ],
   [
    "/christmas-events/canton-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/canton-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -1501,6 +1741,26 @@
   ],
   [
    "/christmas-events/carlsbad-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/carmel-by-the-sea-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/carmel-in/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/carmichael-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/carnegie-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/carol-stream-il/this-weekend",
    "unreachable"
   ],
   [
@@ -1520,7 +1780,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/casselberry-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/castle-pines-co/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/castle-rock-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/castro-valley-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/catonsville-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cedar-falls-ia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cedar-hill-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1536,11 +1820,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/centerville-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/chadds-ford-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/chalmette-la/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/champaign-il/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/chandler-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/chanhassen-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/chapel-hill-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -1556,7 +1860,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/chaska-mn/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/chattanooga-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cheektowaga-ny/this-weekend",
    "unreachable"
   ],
   [
@@ -1576,6 +1888,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/chino-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/chino-hills-ca/this-weekend",
    "unreachable"
   ],
@@ -1589,6 +1905,14 @@
   ],
   [
    "/christmas-events/cincinnati-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/citrus-heights-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/claremont-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -1616,6 +1940,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/clinton-township-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/clovis-ca/this-weekend",
    "unreachable"
   ],
@@ -1625,6 +1953,14 @@
   ],
   [
    "/christmas-events/coeur-d-alene-id/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/college-park-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/college-station-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1656,7 +1992,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/commerce-city-co/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/concord-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/concord-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -1669,6 +2013,10 @@
   ],
   [
    "/christmas-events/coos-bay-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/coppell-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1688,6 +2036,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/corona-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/coronado-ca/this-weekend",
    "unreachable"
   ],
@@ -1704,11 +2056,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/cottage-grove-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/council-bluffs-ia/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/covina-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/covington-la/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/covington-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cranberry-township-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -1724,7 +2092,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/cumberland-md/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/cumming-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cupertino-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cypress-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/dallas-or/this-weekend",
    "unreachable"
   ],
   [
@@ -1740,7 +2124,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/dania-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/danville-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/danville-in/this-weekend",
    "unreachable"
   ],
   [
@@ -1780,11 +2172,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/decatur-ga/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/deer-park-tx/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/deerfield-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/dekalb-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/del-mar-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/delafield-wi/this-weekend",
    "unreachable"
   ],
   [
@@ -1793,6 +2201,10 @@
   ],
   [
    "/christmas-events/delano-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/delano-mn/this-weekend",
    "unreachable"
   ],
   [
@@ -1808,7 +2220,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/derby-ks/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/des-moines-ia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/des-moines-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/des-plaines-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/desoto-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1820,7 +2248,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/dothan-al/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/douglas-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/dover-de/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/downers-grove-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/doylestown-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/dublin-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/dublin-ga/this-weekend",
    "unreachable"
   ],
   [
@@ -1840,7 +2292,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/dunwoody-ga/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/durham-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/eagan-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/eatonton-ga/this-weekend",
    "unreachable"
   ],
   [
@@ -1852,11 +2316,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/edgewood-nm/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/edmonds-wa/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/edwardsville-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/el-cajon-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/el-dorado-hills-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -1873,6 +2349,14 @@
   ],
   [
    "/christmas-events/elizabethtown-ky/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/elk-grove-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/elk-river-mn/this-weekend",
    "unreachable"
   ],
   [
@@ -1896,6 +2380,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/ennis-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/escondido-ca/this-weekend",
    "unreachable"
   ],
@@ -1905,6 +2393,10 @@
   ],
   [
    "/christmas-events/eugene-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/eustis-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -1920,7 +2412,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/evergreen-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/ewa-beach-hi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/excelsior-springs-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fair-oaks-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -1940,7 +2444,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/fairview-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fallbrook-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/fargo-nd/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/faribault-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/farmers-branch-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -1953,6 +2473,14 @@
   ],
   [
    "/christmas-events/federal-way-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fernandina-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/findlay-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -1972,11 +2500,35 @@
    "unreachable"
   ],
   [
+   "/christmas-events/flower-mound-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/floyd-va/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/foley-al/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/folsom-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fontana-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/forest-grove-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/forney-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/forsyth-ga/this-weekend",
    "unreachable"
   ],
   [
@@ -2016,7 +2568,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/foxborough-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/framingham-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/frankfort-ky/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/franklin-in/this-weekend",
    "unreachable"
   ],
   [
@@ -2029,6 +2593,10 @@
   ],
   [
    "/christmas-events/frederick-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fremont-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2068,6 +2636,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/garden-city-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/garland-tx/this-weekend",
    "unreachable"
   ],
@@ -2104,7 +2676,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/gilroy-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/girdwood-ak/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/gladstone-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/glen-burnie-md/this-weekend",
    "unreachable"
   ],
   [
@@ -2116,11 +2700,35 @@
    "unreachable"
   ],
   [
+   "/christmas-events/glendale-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/glenview-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/gloucester-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/golden-co/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/goodlettsville-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/goose-creek-sc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/graham-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/grand-junction-co/this-weekend",
    "unreachable"
   ],
   [
@@ -2133,6 +2741,10 @@
   ],
   [
    "/christmas-events/grapevine-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/grayslake-il/this-weekend",
    "unreachable"
   ],
   [
@@ -2160,11 +2772,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/greensburg-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/greensburg-pa/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/greenville-sc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/greenwich-ct/this-weekend",
    "unreachable"
   ],
   [
@@ -2176,6 +2796,30 @@
    "unreachable"
   ],
   [
+   "/christmas-events/gresham-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/gretna-la/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/grosse-pointe-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/groveland-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/gulfport-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/gulfport-ms/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/gurnee-il/this-weekend",
    "unreachable"
   ],
@@ -2184,11 +2828,35 @@
    "unreachable"
   ],
   [
+   "/christmas-events/hammond-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/hampton-ga/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/hampton-pa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/hampton-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hanahan-sc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hanford-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/harker-heights-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/harlingen-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -2208,6 +2876,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/haverhill-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/havre-de-grace-md/this-weekend",
    "unreachable"
   ],
@@ -2216,7 +2888,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/helotes-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/hemet-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hempstead-ny/this-weekend",
    "unreachable"
   ],
   [
@@ -2232,6 +2912,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/hernando-ms/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/herndon-va/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/hialeah-fl/this-weekend",
    "unreachable"
   ],
@@ -2240,100 +2928,208 @@
    "unreachable"
   ],
   [
+   "/christmas-events/highland-park-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/highlands-ranch-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hillsboro-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hillsborough-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hingham-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hiram-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hoboken-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hoffman-estates-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/holland-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hollister-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/holly-springs-nc/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hollywood-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/holmes-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/homestead-fl/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/honolulu-hi/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hooksett-nh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hopkinsville-ky/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/hot-springs-ar/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/houma-la/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/houston-tx/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/howell-mi/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hudson-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hudson-wi/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/huntersville-nc/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/huntington-beach-ca/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/huntley-il/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/huntsville-al/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/hutchinson-ks/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/hutto-tx/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/hyattsville-md/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/independence-mo/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/indian-trail-nc/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/indianapolis-in/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/indio-ca/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/inverness-fl/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/iowa-city-ia/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/ipswich-ma/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/irvine-ca/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/irving-tx/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/isle-of-palms-sc/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/issaquah-wa/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/jackson-ms/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/jackson-nh/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/jacksonville-beach-fl/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/jacksonville-fl/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/janesville-wi/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/jefferson-city-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/jeffersonville-in/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/jersey-city-nj/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/johnstown-co/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/joliet-il/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/jonesboro-ar/this-weekend",
@@ -2341,7 +3137,27 @@
   ],
   [
    "/christmas-events/joplin-mo/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/julian-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/juneau-ak/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/jupiter-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/jurupa-valley-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kailua-hi/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/kalamazoo-mi/this-weekend",
@@ -2349,6 +3165,10 @@
   ],
   [
    "/christmas-events/kankakee-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kannapolis-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -2364,7 +3184,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kearney-ne/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/keizer-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/keller-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kenai-ak/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kendall-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -2376,11 +3212,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kenosha-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/kent-wa/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/kernersville-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/keystone-heights-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -2392,7 +3236,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kirtland-oh/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/kissimmee-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kittery-me/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/knightdale-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -2400,11 +3256,39 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kokomo-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/kyle-tx/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/la-crosse-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/la-grange-ky/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/la-mesa-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/la-porte-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/la-verne-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lady-lake-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lafayette-co/this-weekend",
    "unreachable"
   ],
   [
@@ -2416,7 +3300,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/laguna-beach-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/laguna-hills-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lake-charles-la/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lake-elsinore-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lake-forest-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2428,7 +3328,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/lake-orion-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lake-wales-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lake-zurich-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lakeland-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lakeside-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lakeville-mn/this-weekend",
    "unreachable"
   ],
   [
@@ -2436,7 +3356,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/lakewood-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lakewood-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lampasas-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -2445,6 +3373,10 @@
   ],
   [
    "/christmas-events/lancaster-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lancaster-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -2472,6 +3404,18 @@
    "unreachable"
   ],
   [
+   "/christmas-events/latrobe-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lawrence-ks/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lawrence-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lawton-ok/this-weekend",
    "unreachable"
   ],
@@ -2480,7 +3424,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/leander-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/leavenworth-ks/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/leavenworth-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lebanon-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lebanon-tn/this-weekend",
    "unreachable"
   ],
   [
@@ -2488,7 +3448,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/leesburg-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/leesburg-va/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lenexa-ks/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lenoir-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -2508,7 +3480,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/libertyville-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lincoln-ne/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/litchfield-park-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/little-elm-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -2524,7 +3508,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/livonia-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lockport-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/logan-ut/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lombard-il/this-weekend",
    "unreachable"
   ],
   [
@@ -2537,6 +3533,14 @@
   ],
   [
    "/christmas-events/longmont-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/longwood-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lorain-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2564,6 +3568,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/lynchburg-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lynn-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lynnwood-wa/this-weekend",
    "unreachable"
   ],
@@ -2577,6 +3589,10 @@
   ],
   [
    "/christmas-events/magnolia-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/malvern-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -2596,7 +3612,51 @@
    "unreachable"
   ],
   [
+   "/christmas-events/manitowoc-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/manlius-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/manteca-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/maple-grove-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/maple-valley-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/marana-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/marietta-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/marshall-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/martinsville-in/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/marysville-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/matthews-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mayfield-heights-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2608,11 +3668,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/mckinney-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mcminnville-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/mcpherson-ks/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/medford-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/media-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/medina-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2624,7 +3700,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/menlo-park-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/menomonee-falls-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mentor-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2648,6 +3732,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/mesquite-nv/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mesquite-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/metairie-la/this-weekend",
    "unreachable"
   ],
@@ -2657,6 +3749,14 @@
   ],
   [
    "/christmas-events/miami-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/miami-springs-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/middletown-de/this-weekend",
    "unreachable"
   ],
   [
@@ -2676,7 +3776,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/mililani-hi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mill-creek-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/millbrook-al/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/milledgeville-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/milton-wi/this-weekend",
    "unreachable"
   ],
   [
@@ -2720,7 +3836,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/monroe-wa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/monroeville-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/montclair-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2736,11 +3860,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/montpelier-vt/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/monument-co/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/moorpark-ca/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/moraga-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/moreno-valley-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2752,11 +3888,43 @@
    "unreachable"
   ],
   [
+   "/christmas-events/morrisville-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mount-airy-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mount-dora-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mount-horeb-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mount-juliet-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mount-laurel-nj/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/mount-pleasant-sc/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/mount-prospect-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/mountain-view-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mundelein-il/this-weekend",
    "unreachable"
   ],
   [
@@ -2765,6 +3933,10 @@
   ],
   [
    "/christmas-events/myrtle-beach-sc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/nacogdoches-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -2784,11 +3956,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/nashville-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/nashville-tn/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/natchitoches-la/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natick-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/national-city-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/neosho-mo/this-weekend",
    "unreachable"
   ],
   [
@@ -2800,7 +3988,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/new-berlin-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/new-braunfels-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/new-brunswick-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/new-castle-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -2816,6 +4016,18 @@
    "unreachable"
   ],
   [
+   "/christmas-events/new-port-richey-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/new-rochelle-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/new-smyrna-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/new-york-ny/this-weekend",
    "unreachable"
   ],
@@ -2824,7 +4036,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/newberg-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/newburyport-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/newnan-ga/this-weekend",
    "unreachable"
   ],
   [
@@ -2836,7 +4056,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/newton-ks/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/newton-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/newtown-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -2848,11 +4076,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/nolensville-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/norcross-ga/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/norfolk-va/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/north-bend-wa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/north-charleston-sc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/north-east-md/this-weekend",
    "unreachable"
   ],
   [
@@ -2864,7 +4108,39 @@
    "unreachable"
   ],
   [
+   "/christmas-events/north-port-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/northbrook-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/northville-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/norwalk-ct/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/norwood-ma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/novato-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/nutley-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oak-forest-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oak-harbor-wa/this-weekend",
    "unreachable"
   ],
   [
@@ -2897,31 +4173,51 @@
   ],
   [
    "/christmas-events/odessa-tx/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/oklahoma-city-ok/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/olathe-ks/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/oldsmar-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/olive-branch-ms/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/olympia-wa/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/omaha-ne/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/ontario-ca/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/orange-ca/this-weekend",
-   "gone"
+   "unreachable"
+  ],
+  [
+   "/christmas-events/orange-park-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/orangeburg-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oregon-city-or/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/organizer",
@@ -2929,7 +4225,7 @@
   ],
   [
    "/christmas-events/orland-park-il/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/orlando-fl/this-weekend",
@@ -2937,6 +4233,22 @@
   ],
   [
    "/christmas-events/ormond-beach-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oro-valley-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/ortonville-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oshkosh-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/oswego-il/this-weekend",
    "unreachable"
   ],
   [
@@ -2952,6 +4264,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/owings-mills-md/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/oxford-ms/this-weekend",
    "unreachable"
   ],
@@ -2961,6 +4277,10 @@
   ],
   [
    "/christmas-events/pacific-grove-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/painesville-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2984,11 +4304,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/palm-harbor-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/palm-springs-ca/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/palmdale-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/palmer-ak/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/palmetto-bay-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/panama-city-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/paramus-nj/this-weekend",
    "unreachable"
   ],
   [
@@ -3004,6 +4344,22 @@
    "unreachable"
   ],
   [
+   "/christmas-events/parma-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pasadena-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pasadena-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/paso-robles-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/pearland-tx/this-weekend",
    "unreachable"
   ],
@@ -3016,11 +4372,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/peoria-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/peoria-il/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/petaluma-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pflugerville-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -3036,7 +4400,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/pinecrest-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pittsboro-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pittsburg-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/pittsburgh-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/plainfield-in/this-weekend",
    "unreachable"
   ],
   [
@@ -3044,7 +4424,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/plant-city-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/plantation-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pleasant-hill-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/pleasanton-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/plymouth-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -3061,6 +4457,10 @@
   ],
   [
    "/christmas-events/port-arthur-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/port-jefferson-ny/this-weekend",
    "unreachable"
   ],
   [
@@ -3096,7 +4496,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/prairie-village-ks/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/prattville-al/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/prospect-heights-il/this-weekend",
    "unreachable"
   ],
   [
@@ -3116,7 +4524,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/puyallup-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/queen-creek-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/queens-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rahway-nj/this-weekend",
    "unreachable"
   ],
   [
@@ -3124,7 +4544,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/ramona-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/rancho-cucamonga-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rancho-palos-verdes-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3134,6 +4562,10 @@
   [
    "/christmas-events/reading-pa-duplicate-copy",
    "no event dates"
+  ],
+  [
+   "/christmas-events/redlands-ca/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/redmond-wa/this-weekend",
@@ -3152,11 +4584,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/renton-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/reston-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/revere-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/richardson-tx/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/richmond-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/richmond-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/riverhead-ny/this-weekend",
    "unreachable"
   ],
   [
@@ -3180,6 +4632,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/rochester-mn/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/rochester-ny/this-weekend",
    "unreachable"
   ],
@@ -3192,11 +4648,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/rockledge-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/rocklin-ca/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/rockport-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rockville-centre-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rockville-md/this-weekend",
    "unreachable"
   ],
   [
@@ -3209,6 +4677,22 @@
   ],
   [
    "/christmas-events/rogers-ar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rogers-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rohnert-park-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/romeoville-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/rosenberg-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -3240,11 +4724,31 @@
    "unreachable"
   ],
   [
+   "/christmas-events/safford-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/sahuarita-az/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/saint-charles-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/saint-cloud-mn/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/saint-george-ut/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/saint-joseph-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/saint-matthews-ky/this-weekend",
    "unreachable"
   ],
   [
@@ -3264,6 +4768,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/salisbury-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/salt-lake-city-ut/this-weekend",
    "unreachable"
   ],
@@ -3280,6 +4788,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/san-clemente-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/san-diego-ca/this-weekend",
    "unreachable"
   ],
@@ -3292,11 +4804,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/san-juan-capistrano-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/san-leandro-ca/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/san-marcos-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/san-marcos-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/san-mateo-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3308,7 +4832,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/san-tan-valley-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/sandy-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/sanford-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/sanger-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/santa-ana-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3336,6 +4876,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/sausalito-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/savannah-ga/this-weekend",
    "unreachable"
   ],
@@ -3348,7 +4892,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/scituate-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/scottsdale-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/seal-beach-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/searcy-ar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/seaside-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3368,6 +4928,18 @@
    "unreachable"
   ],
   [
+   "/christmas-events/selma-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/severna-park-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/shelbyville-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/shoreline-wa/this-weekend",
    "unreachable"
   ],
@@ -3384,7 +4956,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/silver-spring-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/silverton-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/simi-valley-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/simpsonville-ky/this-weekend",
    "unreachable"
   ],
   [
@@ -3464,7 +5048,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/snohomish-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/snoqualmie-wa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/solana-beach-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/somers-ct/this-weekend",
    "unreachable"
   ],
   [
@@ -3477,6 +5073,14 @@
   ],
   [
    "/christmas-events/south-bend-in/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/south-lyon-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/southaven-ms/this-weekend",
    "unreachable"
   ],
   [
@@ -3520,6 +5124,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/springville-ut/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/st-augustine-fl/this-weekend",
    "unreachable"
   ],
@@ -3532,11 +5140,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/stafford-va/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/stamford-ct/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/stanton-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/staten-island-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/sterling-heights-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/stockbridge-ga/this-weekend",
    "unreachable"
   ],
   [
@@ -3552,7 +5176,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/strongsville-oh/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/stuart-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/sudbury-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -3564,11 +5196,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/summerfield-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/summerville-sc/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/sunrise-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/surprise-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/swampscott-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -3585,6 +5229,14 @@
   ],
   [
    "/christmas-events/tampa-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/tarpon-springs-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/taylor-mi/this-weekend",
    "unreachable"
   ],
   [
@@ -3612,6 +5264,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/thomasville-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/thornton-co/this-weekend",
    "unreachable"
   ],
@@ -3636,6 +5292,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/towanda-ks/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/towson-md/this-weekend",
    "unreachable"
   ],
@@ -3644,11 +5304,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/tualatin-or/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/tucson-az/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/tulsa-ok/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/tustin-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/upland-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3668,6 +5340,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/valparaiso-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/vancouver-wa/this-weekend",
    "unreachable"
   ],
@@ -3677,6 +5353,10 @@
   ],
   [
    "/christmas-events/victoria-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/villa-park-il/this-weekend",
    "unreachable"
   ],
   [
@@ -3712,6 +5392,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/wantage-nj/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/wantagh-ny/this-weekend",
    "unreachable"
   ],
@@ -3720,7 +5404,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/warren-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/washington-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/washougal-wa/this-weekend",
    "unreachable"
   ],
   [
@@ -3752,7 +5444,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/wentzville-mo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/wesley-chapel-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/west-chester-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/west-dundee-il/this-weekend",
    "unreachable"
   ],
   [
@@ -3772,7 +5476,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/westfield-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/westland-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/westminster-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -3781,6 +5493,14 @@
   ],
   [
    "/christmas-events/westminster-sc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/westmont-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weston-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -3840,6 +5560,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/windsor-ct/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/winston-salem-nc/this-weekend",
    "unreachable"
   ],
@@ -3852,11 +5576,27 @@
    "unreachable"
   ],
   [
+   "/christmas-events/winter-park-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/woodbridge-va/this-weekend",
    "unreachable"
   ],
   [
+   "/christmas-events/woodbury-ct/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/woodbury-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/woodland-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/woodland-park-co/this-weekend",
    "unreachable"
   ],
   [
@@ -3869,6 +5609,10 @@
   ],
   [
    "/christmas-events/yakima-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/yonkers-ny/this-weekend",
    "unreachable"
   ],
   [
