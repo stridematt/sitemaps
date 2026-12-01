@@ -2833,12 +2833,42 @@ function mdWkHreflang(links, base) {
   }
   return self && n >= 2 ? out.join("") : "";
 }
+/* Dec 1 2026 (owner: every today page has the weather, as agreed for New York): the city's own coordinates come
+   from the page (og:latitude, set from its events by mdGeoHead) or, when the page has none, from the database's
+   places table (US-<state>/<city> for /christmas-events/<city>-<st>, FR/<city> for the France pages). Cached 30 days. */
+function mdPlaceId(path) {
+  const s = String(path || "").replace(/^\/christmas-events\//, "").replace(/\/.*$/, "");
+  let m = s.match(/^noel-avec-les-enfants-(.+)$/) || s.match(/^christmas-in-(.+)-with-kids$/); if (m) return "FR/" + m[1];
+  m = s.match(/^(.+)-([a-z]{2})$/); if (m) return `US-${m[2].toUpperCase()}/${m[1]}`;
+  if (s === "nyc") return "US-NY/new-york";
+  return "";
+}
+async function mdGeo(html, path, ctx, env) {
+  const g = (p) => parseFloat((String(html || "").match(new RegExp(`<meta property="og:${p}" content="([-\\d.]+)"`)) || [])[1]);
+  const la = g("latitude"), lo = g("longitude");
+  if (isFinite(la) && isFinite(lo) && (la || lo) && !(String(la) === MD_SITE_GEO[0] && !/\/christmas-events\/(?:new-york-ny|nyc)(?:\/|$)/.test(path))) return [la, lo];
+  const id = mdPlaceId(path); if (!id || !env || !env.EVENTS_DB) return null;
+  const key = `https://rtt-heal.internal/geo/${encodeURIComponent(id)}`;
+  try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); return j && j.ll; } } catch (e) { }
+  let ll = null;
+  try {
+    let r = await env.EVENTS_DB.prepare("SELECT lat, lng FROM places WHERE place_id = ? AND lat IS NOT NULL").bind(id).first();
+    if (!r) { const [c, slug] = id.split("/"); r = await env.EVENTS_DB.prepare("SELECT lat, lng FROM places WHERE kind = 'city' AND (slug = ? OR place_id LIKE ?) AND " + (c === "FR" ? "country_iso2 = 'FR'" : "subdivision_iso = ?") + " AND lat IS NOT NULL ORDER BY population DESC LIMIT 1").bind(...(c === "FR" ? [slug, "FR/" + slug + "%"] : [slug, c + "/" + slug + "%", c])).first(); }
+    if (!r) { const [c, slug] = id.split("/"); r = await env.EVENTS_DB.prepare("SELECT lat, lng FROM places WHERE kind IN ('city','district') AND (slug LIKE ? OR replace(lower(name),' ','-') LIKE ?) AND country_iso2 = ? " + (c === "FR" ? "" : "AND subdivision_iso = ? ") + "AND lat IS NOT NULL ORDER BY population DESC LIMIT 1").bind(...(c === "FR" ? [slug + "%", slug + "%", "FR"] : [slug + "%", slug + "%", "US", c])).first(); }
+    if (r && isFinite(r.lat) && isFinite(r.lng)) ll = [Number(r.lat), Number(r.lng)];
+  } catch (e) { ll = null; }
+  // last resort: the middle of the page's own events (their GeoCoordinates)
+  if (!ll) { const pts = [...String(html || "").matchAll(/"GeoCoordinates"\s*,\s*"latitude"\s*:\s*(-?\d+(?:\.\d+)?)\s*,\s*"longitude"\s*:\s*(-?\d+(?:\.\d+)?)/g)].map((m) => [Number(m[1]), Number(m[2])]).filter(([a, b]) => Math.abs(a) <= 90 && Math.abs(b) <= 180 && !(Math.abs(a - 40.7207559) < 1e-6));
+    if (pts.length) { const med = (xs) => { const v = [...xs].sort((x, y) => x - y), k = v.length >> 1; return v.length % 2 ? v[k] : (v[k - 1] + v[k]) / 2; }; ll = [med(pts.map((p) => p[0])), med(pts.map((p) => p[1]))]; } }
+  ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify({ ll }), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ll ? 2592000 : 86400}` } })).catch(() => { }));
+  return ll;
+}
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
   const h = await mdCityHtml(base, request, ctx, env);
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
-  let wx = null; if (h) { const g = (p) => parseFloat((h.html.match(new RegExp(`<meta property="og:${p}" content="([-\\d.]+)"`)) || [])[1]); try { wx = await mdForecast(g("latitude"), g("longitude"), ctx); } catch (e) { wx = null; } }
+  let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   let page = null; try { page = h ? mdWeekendPage(h.html, base, sv, wx) : null; } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
@@ -2847,7 +2877,7 @@ async function serveWeekend(base, path, request, ctx, env) {
 }
 async function serveMd(base, request, ctx, env) {
   const h = await mdCityHtml(base, request, ctx, env);
-  let wx = null; if (h) { const g = (p) => parseFloat((h.html.match(new RegExp(`<meta property="og:${p}" content="([-\\d.]+)"`)) || [])[1]); try { wx = await mdForecast(g("latitude"), g("longitude"), ctx); } catch (e) { wx = null; } }
+  let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   const md = h ? mdMarkdown(h.html, base, wx) : null;
   if (!md) return new Response("Not found", { status: 404 });
   return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}${mdHasWk(base) ? MD_WK : ""}>; rel="canonical"`, "x-rtt-md": h.status } });
@@ -6281,7 +6311,7 @@ async function healed(request, path, kind, live, ctx, env) {
   } catch (e) {
     out = null;
   }
-  const body = out || html;
+  const body = noVignette(out || html);
   if (kind === "city" && cardDb) ctx.waitUntil(savePageCounts(env, path, body, cardDb).catch((e) => console.log("page counts", e && e.message)));
   const ttl = kind === "city" && env && env.EVENTS_DB && !cardDb ? 120 : 3600;   // database check failed: retry soon
   ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })).catch(() => {
@@ -6289,6 +6319,12 @@ async function healed(request, path, kind, live, ctx, env) {
   return { html: body, status: out ? "healed" : "clean", headers: origin.headers };
 }
 __name(healed, "healed");
+// Google's full-screen "vignette" ad grabs clicks on internal links; when it is slow or blocked the
+// click seems to do nothing. Language switch links (Lire en français / Read in English) opt out.
+function noVignette(html) {
+  return String(html).replace(/<a\b(?=[^>]*\shreflang=)(?![^>]*data-google-interstitial)/g, '<a data-google-interstitial="false"');
+}
+__name(noVignette, "noVignette");
 var REL_PROP = /(\.rel\s*=\s*)(['"])alternate\2/g;
 var REL_ATTR = /(setAttribute\(\s*(['"])rel\2\s*,\s*)(['"])alternate\3/g;
 function disableScriptHreflang(code) {
@@ -6322,7 +6358,11 @@ function tag(origin, entry) {
     element(el) {
       el.setAttribute("lang", entry.lang);
     }
-  }).on("head script", scriptCleaner()).on("head link[hreflang]", {
+  }).on("head script", scriptCleaner()).on("body a[hreflang]", {
+    element(el) {
+      if (!el.hasAttribute("data-google-interstitial")) el.setAttribute("data-google-interstitial", "false");
+    }
+  }).on("head link[hreflang]", {
     element(el) {
       el.remove();
     }
@@ -6705,5 +6745,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+export { noVignette, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
