@@ -839,7 +839,15 @@ function trKidsAudience(html) {
 /* ---------- the kids' events page: no "Look inside the book" section (Dec 1 2026, Matt) ---------- */
 // The section, its page-turner script (which already skips when the section is missing) and the style block that only
 // styles it. Other pages keep their book preview.
+/* also the "Put Rally under the tree" buy band (Matt, Dec 1): <div class="xn-buy">…</div> */
+function trKidsNoBuy(html) {
+  const s = html.indexOf('<div class="xn-buy"'); if (s < 0) return html;
+  let depth = 0, e = -1;
+  for (const m of html.slice(s).matchAll(/<div\b|<\/div>/g)) { depth += m[0] === "</div>" ? -1 : 1; if (!depth) { e = s + m.index + m[0].length; break; } }
+  return e < 0 ? html : html.slice(0, s) + html.slice(e);
+}
 function trKidsNoBook(html) {
+  html = trKidsNoBuy(html);
   const i = html.indexOf('id="rtt-look-inside"'); if (i < 0) return html;
   const s = html.lastIndexOf("<section", i); if (s < 0) return html;
   let depth = 0, e = -1;
