@@ -13,6 +13,9 @@ www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang
   Lithuania, Slovenia, Estonia, Romania), then a native-speaker review of the live countries, then IndexNow.
 - **Tools for a country batch:** [tools/intl/README.md](tools/intl/README.md) (fetch raw pages, local render audit,
   live sweep, the language-layer generator).
+- **Christmas train pages (Dec 1 2026):** [docs/train-pages.md](docs/train-pages.md): every ride from one dataset
+  (`tools/trains/`, D1 `rtt_trains`), state guides in the city-page format, ride and state today pages built by the
+  Worker (`worker/src/trains.js`), train structured data, and the launch steps.
 - **City page format and today pages:** [docs/city-pages.md](docs/city-pages.md), [docs/today-pages.md](docs/today-pages.md).
 - **How changes ship:** branch → PR → CI (28 worker tests) → the owner merges → Cloudflare Workers Builds deploys the
   Worker within minutes. Agents never merge, force-push, delete branches, edit the Worker in the dashboard, or paste
