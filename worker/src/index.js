@@ -1609,7 +1609,11 @@ function explorerPage(html) {
   const b2 = out.lastIndexOf("</body>");
   out = out.slice(0, b2) + `<script data-cfasync="false" id="rtt-ex-js">${EX_JS}</script>` + out.slice(b2);
   const h2 = out.search(/<\/head>/i);
-  return out.slice(0, h2) + `<style id="rtt-ex-css">${EX_CSS}</style>` + out.slice(h2);
+  out = out.slice(0, h2) + `<style id="rtt-ex-css">${EX_CSS}</style>` + out.slice(h2);
+  /* No "Watch Christmas live" promo on explorer pages: the site-wide promo script exits when __rlpOn is already set. */
+  const ho = out.match(/<head\b[^>]*>/i);
+  if (ho) out = out.slice(0, ho.index + ho[0].length) + `<script data-cfasync="false" id="rtt-ex-nolive">window.__rlpOn=1</script>` + out.slice(ho.index + ho[0].length);
+  return out;
 }
 __name(explorerPage, "explorerPage");
 async function serveAsset(path, kv, method) {
