@@ -133,14 +133,19 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const r = await get(path);
     const out = await r.text();
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
-    const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
+    let before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
     const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"'));   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
+    // JSON data blocks are moved up into <head> on purpose (hoistLd, Googlebot's 2MB cutoff), so they are
+    // checked on their own (same count, every one parses) and the other scripts are compared in order
+    const isJ = ([attrs]) => /json/i.test(attrs);
+    assert.equal(after.filter(isJ).length, before.filter(isJ).length, path + ' json blocks');
+    after.filter(isJ).forEach(([, code]) => { if (code.trim()) JSON.parse(code); });
+    before = before.filter((x) => !isJ(x));
     let changed = 0;
-    after.forEach(([attrs, code], i) => {
-      if (/json/i.test(attrs)) { if (code.trim()) JSON.parse(code); return; } // data blocks may be healed; they must still parse
+    after.filter((x) => !isJ(x)).forEach(([attrs, code], i) => {
       if (code !== before[i][1]) {
         // a script whose only change is the live total in the site title is expected and not counted
         const tn = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1];
@@ -324,9 +329,15 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   // then the address-tap layer (goLayer) runs on every Christmas events page as it goes out
   const gl = (x) => mdRobots(goLayer(x, (h.match(/id="rtt-go-js" data-cfasync="false" data-l="([^"]*)"/) || [])[1] || '') || x);
   assert.equal(r.headers.get('x-rtt-go'), 'on');
-  if (want === null) assert.equal(h, gl(saved));
+  // JSON-LD blocks are moved into <head> on purpose (hoistLd): compare the page without them, then the blocks as a set
+  const LDR = /<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi;
+  const ldOf = (x) => (x.match(LDR) || []).sort().join('\n');
+  const noLd = (x) => x.replace(LDR, '');
+  const head = h.slice(0, h.indexOf('</head>'));
+  assert.equal((h.match(LDR) || []).length, (head.match(LDR) || []).length, 'every JSON-LD block is in <head>');
+  if (want === null) { assert.equal(noLd(h), noLd(gl(saved))); assert.equal(ldOf(h), ldOf(gl(saved))); }
   // the New York format script carries some functions' own source, which the bundle minifies: compare everything else
-  else { const noMd = (x) => x.replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, '').replace(/(datetime="\d{4}-\d{2}-\d{2}T)\d{2}:\d{2}/g, '$100:00').replace(/\b\d{1,2}:\d{2} (am|pm)\b/g, '0:00 $1').replace(/\d{1,2}(?:\u00a0| )h(?:\u00a0| )\d{2}/g, '0 h 00'); assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); const A1 = noMd(h); let B1 = noMd(M.mdPerf(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(gl(want)))))); if (A1 !== B1) B1 = noMd(M.mdPerf(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(gl(runHealer('city', saved, JSON.parse(liveText), '/christmas-events/denver-co', refToday())))))));   /* the page says the time of day: a minute can turn over between the two renders */ if (A1 !== B1) { let i = 0; while (i < A1.length && A1[i] === B1[i]) i++; console.log('city page differs at', i, '\n served:', JSON.stringify(A1.slice(i - 200, i + 200)), '\n expected:', JSON.stringify(B1.slice(i - 200, i + 200))); } assert.ok(A1 === B1, 'served city page matches runHealer'); }
+  else { const noMd = (x) => x.replace(/<script id="rtt-md-js">[\s\S]*?<\/script>/, '').replace(/(datetime="\d{4}-\d{2}-\d{2}T)\d{2}:\d{2}/g, '$100:00').replace(/\b\d{1,2}:\d{2} (am|pm)\b/g, '0:00 $1').replace(/\d{1,2}(?:\u00a0| )h(?:\u00a0| )\d{2}/g, '0 h 00'); assert.ok(['healed', 'hit'].includes(r.headers.get('x-rtt-counts')), r.headers.get('x-rtt-counts')); assert.equal(ldOf(h).length > 0, true); const A1 = noMd(noLd(h)); let B1 = noMd(noLd(M.mdPerf(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(gl(want))))))); if (A1 !== B1) B1 = noMd(noLd(M.mdPerf(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(gl(runHealer('city', saved, JSON.parse(liveText), '/christmas-events/denver-co', refToday()))))))));   /* the page says the time of day: a minute can turn over between the two renders */ if (A1 !== B1) { let i = 0; while (i < A1.length && A1[i] === B1[i]) i++; console.log('city page differs at', i, '\n served:', JSON.stringify(A1.slice(i - 200, i + 200)), '\n expected:', JSON.stringify(B1.slice(i - 200, i + 200))); } assert.ok(A1 === B1, 'served city page matches runHealer'); }
   const g = await get('/christmas-events/colorado');
   const gh = await g.text();
   assert.ok(['healed', 'hit'].includes(g.headers.get('x-rtt-counts')));
