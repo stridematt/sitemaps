@@ -447,17 +447,18 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(T3.list[0].free, false);
   ok("ride picker, sold-out days, and the free tag only for free rides");
 }
-// Ticket gate: the site's own email gate (same design as the city pages), reworded to train alerts; no second gate
+// Ticket gate: the event pages' "Next stop" gate (.rvg), worded for Christmas train alerts; never the site gate on top
 {
   const t0 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 1 && x.book);
   const h = TR.trRidePage(GUIDE, t0, T, "2026-12-02", deps, null);
-  assert.equal((h.match(/id="ke-gate"/g) || []).length, 0, "no gate markup of our own: the site gate clones #ke-gate-tpl");
-  assert.doesNotMatch(h, /data-ke-skip[^>]*data-pk-go|data-pk-go[^>]*data-ke-skip/, "ticket links stay gated");
+  assert.equal((h.match(/id="ke-gate"/g) || []).length, 0, "no second copy of the site gate");
+  assert.equal((h.match(/id="rtt-tr-gate-css"/g) || []).length, 1, "gate styles once");
+  assert.match(h, /\.rvg__sky\{/);
   const js = h.match(/<script id="rtt-tr-gate-js">([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(() => new Function(js), "gate script parses");
-  for (const k of ["christmas-train-alerts", "train ride ticket gate", "train_alert_signup", "Get Christmas train alerts", "__keGeo", "picked_day"]) assert.ok(js.includes(k), k);
-  assert.doesNotMatch(js.replace(/https?:[^"]+/g, ""), /[–—!]\s/, "no long dashes or exclamation marks in the copy");
+  for (const k of ["christmas-train-alerts", "train ride ticket gate", "train_alert_signup", "Get Christmas train alerts", "Next stop: ", "data-ke-skip", "picked_day", "49kh13v"]) assert.ok(js.includes(k), k);
+  assert.doesNotMatch(js.replace(/https?:[^"]+/g, ""), /[\u2013\u2014]|[a-z]!\s/, "no long dashes or exclamation marks in the copy");
   new Function(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1]);
-  ok("ticket gate: site gate reworded to train alerts, leads tagged");
+  ok("ticket gate: event-page design, train alerts copy, leads tagged");
 }
 console.log(`${n} train tests passed`);
