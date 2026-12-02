@@ -1,4 +1,5 @@
 import { trainsRoute, trainsLayer, trSitemapIndex } from "./trains.js";
+import { CITY_SEO, CITY_TOP, EV_IMP } from "./city-seo.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -4823,10 +4824,11 @@ function mdIntro(html, path) {
   const conf = all ? `We confirm every date and detail on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
     : ok ? `${ok} of them are confirmed for ${yr || "this season"} on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
     : "We check every date on the organizer’s own website, and every listing links straight there.";
-  const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
+  const most = mdMostSearched(html, path, hook, has, link);
+  const lede = `<p class="rtt-post__lede">${hook}${most} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
   const santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), trains = chip("trains"), market = chip("market") + chip("food");
   // Nov 30 2026: each line names one of this page's own events, so the box reads differently in every city
-  const usedS = new Set([...hook.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const usedS = new Set([...(hook + most).matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
   const cl = mdCardList(html).filter((c) => c.slug && c.name && has(c.slug) && (!c.last || c.last >= refToday())).map((c, i) => [c, mdPickScore(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
   const ex = (ts, re) => { const ok = (c) => !usedS.has(c.slug) && !(re && MD_HOOK_LOW.test(c.name)); const c = (re && cl.find((c) => ok(c) && re.test(c.name))) || cl.find((c) => ok(c) && c.ty.some((t) => ts.includes(t))); if (!c) return ""; usedS.add(c.slug); return link(c.slug, mdEsc(mdHookName(c.name) || c.name)); };
   const exK = ex(["santa", "story", "trains", "crafts"]), exF = ex(["lights", "parade", "show", "tree"]), exC = ex(["market", "lights"], /concert|ballet|nutcracker|\btea\b|carol|symphony|lights|market|stroll|candlelight|skat/i);
@@ -4893,6 +4895,30 @@ var MD_SEO = {
     h: (yr) => `Christmas in San Diego${yr ? ` ${yr}` : ""}: Events and Things to Do for Kids and Families`,
   },
 };
+/* Dec 1 2026 (owner, "our top 100 cities"): the 100 US city pages with the most Search Console impressions get the
+   title and main heading of the NYC / Chicago / San Diego test; city-seo.js says which wording each one keeps */
+function mdSeoAuto(p) {
+  const c = CITY_SEO[p]; if (!c) return null;
+  const C = c.n;
+  if (c.v === "events") return {
+    t: [(n, f, yr) => n > 1 ? `${C} Christmas Events ${yr}: ${n} Things to Do with Kids` : "", (n, f, yr) => `${C} Christmas Events ${yr}: Things to Do with Kids`, (n, f, yr) => `${C} Christmas Events ${yr} for Kids`],
+    h: (yr) => `Christmas in ${C}${yr ? ` ${yr}` : ""}: Events and Things to Do for Kids and Families`,
+  };
+  return {
+    t: [(n, f, yr) => n > 1 ? `Christmas in ${C} ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}` : "", (n, f, yr) => n > 1 ? `Christmas in ${C} ${yr}: ${n} Events for Kids & Families` : "",
+      (n, f, yr) => `Christmas in ${C} ${yr}: Events for Kids & Families`, (n, f, yr) => `Christmas in ${C} ${yr}: Events for Kids`],
+    h: (yr) => `Christmas in ${C}${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
+  };
+}
+/* the city's most searched upcoming events, from its own cards (impressions in city-seo.js), not already in the hook */
+function mdMostSearched(html, path, hook, has, link) {
+  if (!CITY_TOP.has(path)) return "";
+  const today = refToday(), inC = "-" + path.replace(/^\/christmas-events\//, "");
+  // events in the city itself first (a suburb's event can lead on searches for its own town)
+  const cs = mdCardList(html).filter((c) => c.slug && EV_IMP[c.slug] && has(c.slug) && (!c.last || c.last >= today) && !hook.includes(`/christmas-events/${c.slug}"`) && mdHookName(c.name) && !MD_HOOK_LOW.test(c.name))
+    .sort((a, b) => (b.slug.endsWith(inC) - a.slug.endsWith(inC)) || EV_IMP[b.slug] - EV_IMP[a.slug]).filter((c, i, a) => a.findIndex((x) => x.slug === c.slug) === i).slice(0, 3);
+  return cs.length >= 2 ? ` The ones people search for most this season: ${mdAnd(cs.map((c) => link(c.slug, mdEsc(mdHookName(c.name)))))}.` : "";
+}
 function mdAudience(html) {
   if (MD_FR) return mdAudienceFr(html);
   if (MD_DE) return mdAudienceDe(html);
@@ -4917,8 +4943,8 @@ function mdAudience(html) {
   let H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   // Dec 1 2026 (owner, Search Console test): a city can carry its own title and main heading, written for how people
   // search it ("christmas in new york 2026" sat on page 5 while the page title said "NYC Christmas Events")
-  { const ov = MD_SEO[(mdCanon(html).match(/\/christmas-events\/[a-z0-9-]+\/?$/) || [""])[0].replace(/\/$/, "")];
-    if (ov) { const t = ov.t.map((fn) => fn(n, f, yr).replace(/\s+/g, " ").trim()).find((x) => x.length <= 65); if (t) T = t; H = ov.h(yr); } }
+  { const cp = (mdCanon(html).match(/\/christmas-events\/[a-z0-9-]+\/?$/) || [""])[0].replace(/\/$/, ""), ov = MD_SEO[cp] || mdSeoAuto(cp);
+    if (ov) { const t = ov.t.map((fn) => fn(n, f, yr).replace(/\s+/g, " ").trim()).find((x) => x && x.length <= 65); if (t) T = t; H = ov.h(yr); } }
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -8308,4 +8334,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdSeoAuto, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
