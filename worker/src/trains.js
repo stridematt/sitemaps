@@ -1,3 +1,4 @@
+import { STATE_CITY } from "./city-seo.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
 //
@@ -345,7 +346,7 @@ function trLink(t) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}
 /* ---------- state guide (/blog/christmas-train-ride-<state>) ---------- */
 /* Dec 1 2026 (owner, Search Console test): the New York train guide is the site's busiest New York page and did not
    link the New York City events guide; a state guide can name its big-city events page here */
-var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"],
+var TR_CITY_EVENTS = { ...STATE_CITY, "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"],
   "illinois": ["/christmas-events/chicago-il", "Christmas events in Chicago for kids and families"] };
 function trTitleState(sn, c) {
   const opts = c.licensed
