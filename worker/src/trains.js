@@ -553,69 +553,38 @@ async function trGuideLayer(html, st, T, env) {
   return out;
 }
 
-/* ---------- the ticket gate: "Get Christmas train alerts" before the railroad's ticket page (Dec 2 2026, Matt) ---------- */
-// Same look as the Christmas events gate on the city pages (#ke-gate, styled by the site-wide #ke-gate-css), about train
-// alerts. Opens when someone taps Get tickets on a ride page and has not given an email anywhere on the site yet;
-// they can always go straight on to the tickets. The email goes to the same Zapier hook as the site's other forms with
-// list christmas-train-alerts, the ride, the railroad and the day and time they picked. GA4: train_gate_open,
-// train_alert_signup (and generate_lead on a first lead), train_gate_skip, train_gate_close.
-var TR_GATE_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";
+/* ---------- the ticket gate: the site's own email gate, about Christmas train alerts (Dec 2 2026, Matt) ---------- */
+// Every page already has the site-wide email gate (#ke-gate from #ke-gate-tpl, driven by rtt-site-v1.js): it opens on
+// an outside link in the page body, with the book flip-through, the stores and the story. On ride pages Get tickets is
+// such a link, so the gate is the same one the city pages use. This script only changes its words to train alerts
+// and tags the lead: list christmas-train-alerts, source "train ride ticket gate", the ride, railroad and the day and
+// time picked. GA4: train_alert_signup on submit (the gate's own ke_gate_* events still fire).
+var TR_GATE_COPY = {
+  eyebrow: "Free for train families",
+  h: "Get Christmas train alerts",
+  p: "Christmas trains sell out fast, and railroads add departures and release returned seats all season. We check them every day. Get free email alerts from Rally Takes the Train:",
+  s: ["New Christmas train dates and departures as railroads add them", "Returned seats on sold-out Santa and Polar Express trains", "First notice when 2027 Christmas train tickets go on sale"],
+  lbl: "It's free. Enter your email and the ticket link opens too.",
+  go: "Get train alerts",
+  okp: "You're on the list. We'll email you when Christmas trains near you add departures or release seats.",
+  cont: "Continue to the tickets",
+  back: "Back to the ride",
+  x: "Close and go back to the ride"
+};
 function trGate(t) {
-  const rr = trEsc(trClip(t.railroad, 40));
-  return `<div class="ke-gate" id="ke-gate" role="dialog" aria-modal="true" aria-labelledby="ke-gate-h" aria-describedby="ke-gate-p" hidden data-tr-gate data-ride="${trEsc(t.id)}" data-ride-name="${trEsc(trShortName(t))}" data-railroad="${trEsc(t.railroad)}" data-state="${trEsc(trStateName(t))}">
-<div class="ke-gate__card">
-<button class="ke-gate__x" type="button" id="ke-gate-x" aria-label="Close and go back to the ride">×</button>
-<div class="ke-gate__top"><div><p class="ke-gate__eyebrow">Free for train families</p><h2 class="ke-gate__h" id="ke-gate-h">Get Christmas train alerts</h2></div></div>
-<div id="ke-gate-ask">
-<p class="ke-gate__p" id="ke-gate-p">Christmas trains sell out fast, and railroads add departures and release returned seats all season. We check them every day. Get free email alerts from Rally Takes the Train:</p>
-<ul class="ke-gate__ul ke-gate__perks"><li>New Christmas train dates and departures as railroads add them</li><li>Returned seats on sold-out Santa and Polar Express trains</li><li>First notice when 2027 Christmas train tickets go on sale</li></ul>
-<form class="ke-gate__opt" id="ke-gate-form" novalidate>
-<label class="ke-gate__lbl" for="ke-gate-email">Your email</label>
-<div class="ke-gate__row"><input class="ke-gate__in" id="ke-gate-email" name="email" type="email" inputmode="email" autocomplete="email" required placeholder="you@example.com" aria-describedby="ke-gate-fine ke-gate-err" enterkeyhint="next"></div>
-<label class="ke-gate__clbl" for="ke-gate-city">Your town, for trains near you</label>
-<div class="ke-gate__row"><span class="ke-gate__cwrap"><input class="ke-gate__in ke-gate__in--city" id="ke-gate-city" name="city" type="text" autocomplete="address-level2" autocapitalize="words" enterkeyhint="send" placeholder="Your town" aria-describedby="ke-gate-chint"></span><button class="ke-gate__btn ke-gate__btn--go" type="submit" id="ke-gate-submit">Get train alerts</button></div>
-<p class="ke-gate__chint" id="ke-gate-chint">We use it to send the Christmas trains closest to you.</p>
-<p class="ke-gate__err" id="ke-gate-err" role="alert"></p>
-<p class="ke-gate__fine" id="ke-gate-fine">Unsubscribe anytime. We handle your data with care: we are a small, family-run website. Emails come from Rally Takes the Train, 5725 S Valley View Blvd 5 692569, Las Vegas, NV 89118, USA. <a href="/privacy">Privacy</a></p>
-</form>
-<button class="ke-gate__btn ke-gate__btn--ghost" type="button" id="ke-gate-skip">Go to ${rr} tickets without signing up</button>
-</div>
-<div class="ke-gate__ok" id="ke-gate-ok" hidden>
-<p class="ke-gate__p" id="ke-gate-okp" tabindex="-1">You're on the list. We'll email you when Christmas trains near you add departures or release seats.</p>
-<a class="ke-gate__btn ke-gate__btn--go" id="ke-gate-continue" href="${trEsc(t.book)}" target="_blank" rel="noopener">Continue to ${rr} tickets<span class="rtt-tr-sr"> (opens in a new tab)</span></a>
-<button class="ke-gate__btn ke-gate__btn--ghost" type="button" id="ke-gate-back">Back to the ride</button>
-</div>
-<div class="ke-gate__gift">
-<h3 class="ke-gate__gh">A Christmas train book for the ride home</h3>
-<p class="ke-gate__gp">Rally Takes the Train is a corgi's first train ride: an early wake-up, a seat by the window, a friendly conductor and the grand-paw-rents at the end of the line. Every page is hand-painted in watercolor by Leslie Dunn, and buying a copy is what keeps this guide free.</p>
-<a class="ke-gate__btn ke-gate__btn--amz" id="ke-gate-amz" href="https://www.amazon.com/gp/aws/cart/add.html?ASIN.1=B0BLJG8VKL&amp;Quantity.1=1&amp;AssociateTag=rallytakesthe-20" target="_blank" rel="noopener sponsored">Add Rally Takes the Train to your Amazon cart<span class="rtt-tr-sr"> (opens in a new tab)</span></a>
-</div>
-</div></div>
-<script id="rtt-tr-gate-js">(function(){var G=document.querySelector("[data-tr-gate]");if(!G)return;var HOOK=${JSON.stringify(TR_GATE_HOOK)},END=Date.parse("2026-12-25T00:00:00");
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
-function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);sessionStorage.setItem(k,v)}catch(e){return null}}
-function subd(){if(document.documentElement.classList.contains("ke-subd"))return true;return["rta-sub-v1","ke-unlocked-v1","ke-sub-v1","ke-sent-v1","rha-sub-v1"].some(function(k){return!!ls(k)})}
-function tr(n,p){try{window.gtag&&gtag("event",n,Object.assign({ride:G.getAttribute("data-ride"),page_path:location.pathname},p||{}))}catch(e){}}
-var $=function(id){return document.getElementById(id)},ask=$("ke-gate-ask"),ok=$("ke-gate-ok"),form=$("ke-gate-form"),em=$("ke-gate-email"),city=$("ke-gate-city"),err=$("ke-gate-err"),btn=$("ke-gate-submit"),href=null,pick={},last=null;
-function open(a){href=a.getAttribute("href");$("ke-gate-continue").setAttribute("href",href);var R=document.querySelector("[data-pk]"),d=R&&R.querySelector('.rtt-pk__day[aria-checked="true"]'),tm=R&&R.querySelector('.rtt-pk__time[aria-checked="true"]');pick={day:d?d.getAttribute("data-d"):"",time:tm?tm.getAttribute("data-hm"):""};
-last=document.activeElement;G.hidden=false;document.documentElement.style.overflow="hidden";setTimeout(function(){try{em.focus()}catch(e){}},50);tr("train_gate_open",pick)}
-function close(how){G.hidden=true;document.documentElement.style.overflow="";if(how)tr("train_gate_close",{how:how});try{last&&last.focus()}catch(e){}}
-function go(){if(href)window.open(href,"_blank","noopener")}
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-pk-go],a[data-pk-bar-go],a[data-tr-book]");if(!a||G.contains(a))return;if(Date.now()>END||subd()||ss("rtt-tg-skip"))return;e.preventDefault();e.stopPropagation();open(a)},true);
-$("ke-gate-x").addEventListener("click",function(){close("x")});$("ke-gate-back").addEventListener("click",function(){close("back")});
-G.addEventListener("mousedown",function(e){if(e.target===G)close("backdrop")});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!G.hidden)close("escape")});
-$("ke-gate-skip").addEventListener("click",function(){ss("rtt-tg-skip","1");tr("train_gate_skip",pick);go();close()});
-$("ke-gate-continue").addEventListener("click",function(){tr("train_gate_continue",pick);setTimeout(function(){close()},300)});
-form.addEventListener("submit",function(e){e.preventDefault();var v=(em.value||"").trim();if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){err.textContent="Please check your email address.";em.setAttribute("aria-invalid","true");em.focus();return}
-em.removeAttribute("aria-invalid");err.textContent="";btn.disabled=true;var id="tg-"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),b=new URLSearchParams(),q=new URLSearchParams(location.search);
-function add(k,x){if(x!==undefined&&x!==null&&x!=="")b.set(k,x)}
-add("email",v);add("city",(city.value||"").trim());add("list","christmas-train-alerts");add("subscribe","christmas-train-alerts");add("source","train ride ticket gate");add("lang","en");add("country","US");
-add("page",location.pathname);add("page_url",location.origin+location.pathname);add("page_title",document.title);add("page_type","train_ride");add("ride_id",G.getAttribute("data-ride"));add("ride",G.getAttribute("data-ride-name"));add("railroad",G.getAttribute("data-railroad"));add("state",G.getAttribute("data-state"));add("picked_day",pick.day);add("picked_time",pick.time);
-add("consent","Get free email alerts from Rally Takes the Train. Unsubscribe anytime.");add("privacy_policy",location.origin+"/privacy");add("lead_id",id);add("submitted_at",new Date().toISOString());add("referrer",document.referrer);add("user_agent",navigator.userAgent);
-["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","gbraid","wbraid","fbclid","ttclid"].forEach(function(k){add(k,q.get(k))});
-var done=false;function fin(){if(done)return;done=true;ls("rta-sub-v1",String(Date.now()));document.documentElement.classList.add("ke-subd");ask.hidden=true;ok.hidden=false;try{$("ke-gate-okp").focus()}catch(e){}
-var first=!ls("ke-lead-sent");if(first)ls("ke-lead-sent",String(Date.now()));tr("train_alert_signup",{lead_id:id,day:pick.day,time:pick.time,value:1,currency:"USD"});if(first)tr("generate_lead",{lead_source:"christmas_train_alerts",value:1,currency:"USD"})}
-try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true}).then(fin,fin)}catch(x){try{navigator.sendBeacon(HOOK,b)}catch(y){}fin()}setTimeout(fin,1800)});
+  const meta = { ride_id: t.id, ride: trShortName(t), railroad: t.railroad, state: trStateName(t), town: t.town || "" };
+  return `<script id="rtt-tr-gate-js">(function(){var C=${JSON.stringify(TR_GATE_COPY)},M=${JSON.stringify(meta).replace(/</g, "\\u003c")},n=0;
+function pick(){var R=document.querySelector("[data-pk]"),d=R&&R.querySelector('.rtt-pk__day[aria-checked="true"]'),t=R&&R.querySelector('.rtt-pk__time[aria-checked="true"]');return{day:d?d.getAttribute("data-d"):"",time:t?t.getAttribute("data-hm"):""}}
+function q(g,s){return g.querySelector(s)}
+function words(g){var e;if(e=q(g,".ke-gate__eyebrow"))e.textContent=C.eyebrow;if(e=q(g,"[data-ke-h]")||q(g,"#ke-gate-h"))e.textContent=C.h;if(e=q(g,"#ke-gate-p"))e.textContent=C.p;
+["s1","s2","s3"].forEach(function(k,i){var li=q(g,'[data-k="'+k+'"]');if(li)li.textContent=C.s[i]});[].forEach.call(g.querySelectorAll('.ke-gate__perks [data-k="s4"]'),function(x){x.remove()});
+if(e=q(g,".ke-gate__lbl"))e.textContent=C.lbl;if(e=q(g,"#ke-gate-submit"))e.textContent=C.go;if(e=q(g,"#ke-gate-okp"))e.textContent=C.okp;if(e=q(g,"#ke-gate-back"))e.textContent=C.back;if(e=q(g,"#ke-gate-x"))e.setAttribute("aria-label",C.x);
+if((e=q(g,"#ke-gate-continue"))&&e.firstChild)e.firstChild.textContent=C.cont;
+var ci=q(g,"#ke-gate-city");if(ci&&!ci.value&&M.town){ci.value=M.town;ci.classList.add("is-pre");if(e=q(g,"#ke-gate-chint"))e.textContent="We filled in the town where this train runs. You can change it to any city."}}
+function wrap(){var G=window.__keGeo;if(!G||G.__tr)return!!(G&&G.__tr);var orig=G.payload;G.payload=function(o){var b=orig.apply(this,arguments),p=pick();try{b.set("list","christmas-train-alerts");b.set("source","train ride ticket gate");b.set("page_type","train_ride");for(var k in M)b.set(k,M[k]);if(p.day)b.set("picked_day",p.day);if(p.time)b.set("picked_time",p.time)}catch(e){}
+try{window.gtag&&gtag("event","train_alert_signup",{ride:M.ride_id,day:p.day,time:p.time,value:1,currency:"USD"})}catch(e){}return b};G.__tr=1;return true}
+(function tick(){var g=document.getElementById("ke-gate"),w=wrap();if(g&&window.__keGateInit){words(g);g.setAttribute("data-tr-gate","1")}if((g&&window.__keGateInit&&w)||++n>80)return;setTimeout(tick,150)})();
+document.addEventListener("click",function(e){var g=document.getElementById("ke-gate");if(g&&e.target.closest&&e.target.closest("a[data-pk-go],a[data-pk-bar-go],a[data-tr-book]"))setTimeout(function(){words(g)},0)},true);
 })();</script>`;
 }
 
