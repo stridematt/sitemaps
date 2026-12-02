@@ -1679,7 +1679,7 @@ var FOLDS = [
   { open: /<section class="h rtt-plan rtt-plan--break\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "What’s on December 26 to 30", btn: "See the list", ad: 1 },
   { open: /<section class="h rtt-plan rtt-plan--calm\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "The sensory-friendly list", btn: "See the list", ad: 1 },
   // towns near the city
-  { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*Christmas events near )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: "Towns near New York City", btn: "See towns", count: /<a\b/g, unit: "towns" },
+  { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*Christmas events near )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: (vis) => "Towns near " + ((/Christmas events near ([^<]+?)\s*<\/h2>/i.exec(vis) || [])[1] || "here"), btn: "See towns", count: /<a\b/g, unit: "towns" },
 ];
 function foldPage(html) {
   let out = String(html);
@@ -1697,7 +1697,7 @@ function foldPage(html) {
     }
     if (body.replace(/<[^>]+>|\s/g, "").length < 40) continue;
     const ul = f.stop ? body.search(/<\/ul>/) : -1, n = f.count ? (body.slice(0, ul >= 0 ? ul : body.length).match(f.count) || []).length : 0;
-    out = out.slice(0, a) + vis + foldBar(f.label, f.btn, body, f.ad, n > 2 ? `${n} ${f.unit}` : "") + out.slice(z);
+    out = out.slice(0, a) + vis + foldBar(typeof f.label === "function" ? f.label(vis) : f.label, f.btn, body, f.ad, n > 2 ? `${n} ${f.unit}` : "") + out.slice(z);
   }
   // the Christmas-break and sensory-friendly sections sit above the past events, where people still reach them
   const past = out.search(/<span class="rtt-fp__a" id="past-events"><\/span>\s*<h2 id="town-past-events"/);

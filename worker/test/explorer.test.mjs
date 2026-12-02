@@ -48,6 +48,13 @@ t('long blocks fold under their heading; text and structured data stay in the pa
   for (const w of ['With our kids: Santa and trains all day long', 'Use the filters to narrow it down', 'Rockettes through January 4, with plenty more']) assert.ok(txt(out).includes(w));
   assert.equal(foldPage(out), out);
 });
+t('the towns fold names the page\'s own city', () => {
+  const towns = (c) => `<section class="h"><h2 id="near">Christmas events near ${c}</h2><ul><li><a href="/a">Alpha Town</a></li><li><a href="/b">Beta Village</a></li><li><a href="/c">Gamma City</a></li><li><a href="/d">Delta Park</a></li><li><a href="/e">Epsilon Heights</a></li></ul></section>`;
+  assert.match(foldPage(towns('Chicago')), /<span class="rtt-faqbox__q">Towns near Chicago<\/span>/);
+  const sf = foldPage(towns('St. Louis &amp; Clayton'));
+  assert.match(sf, /Towns near St\. Louis &amp; Clayton<\/span>/);
+  assert.ok(!foldPage(towns('Boston')).includes('New York'));
+});
 t('break and sensory sections move above the past events; the emails heading is level 2', () => {
   const sec = (k) => `<section class="h rtt-plan rtt-plan--${k} rtt-pz" id="rtt-${k}"><h2>${k}</h2><p class="rtt-plan__lede">x</p><div class="rtt-plan__cols"><p>Rockettes through January 4, with plenty more</p></div></section>`;
   const p = `<html><body><section class="rtt-pe-ride" id="ev-a"></section><span class="rtt-fp__a" id="past-events"></span> <h2 id="town-past-events">Past</h2><section class="rtt-pe-ride" id="ev-b"></section>${sec('break')}${sec('calm')}<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>Emails</h4></div></section></body></html>`;
