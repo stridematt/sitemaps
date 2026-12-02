@@ -141,7 +141,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     // JSON data blocks are moved up into <head> on purpose (hoistLd, Googlebot's 2MB cutoff), so they are
     // checked on their own (same count, every one parses) and the other scripts are compared in order
     const isJ = ([attrs]) => /json/i.test(attrs);
-    assert.equal(after.filter(isJ).length, before.filter(isJ).length, path + ' json blocks');
+    // ...and big @graph blocks are split into smaller ones (splitLd), so there may be more blocks; every one parses
+    assert.equal(after.filter(isJ).length >= before.filter(isJ).length, true, path + ' json blocks');
     after.filter(isJ).forEach(([, code]) => { if (code.trim()) JSON.parse(code); });
     before = before.filter((x) => !isJ(x));
     let changed = 0;
@@ -331,7 +332,7 @@ await t('city page: served as is when nothing is stale today, else healed exactl
   assert.equal(r.headers.get('x-rtt-go'), 'on');
   // JSON-LD blocks are moved into <head> on purpose (hoistLd): compare the page without them, then the blocks as a set
   const LDR = /<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi;
-  const ldOf = (x) => (x.match(LDR) || []).sort().join('\n');
+  const ldOf = (x) => (x.match(LDR) || []).flatMap((b) => { const t = b.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, ''); try { const j = JSON.parse(t); return Array.isArray(j['@graph']) ? j['@graph'].map((n) => JSON.stringify(n)) : [JSON.stringify(j)]; } catch (e) { return [t]; } }).sort().join('\n');
   const noLd = (x) => x.replace(LDR, '');
   const head = h.slice(0, h.indexOf('</head>'));
   assert.equal((h.match(LDR) || []).length, (head.match(LDR) || []).length, 'every JSON-LD block is in <head>');
