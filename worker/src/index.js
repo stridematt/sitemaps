@@ -3606,11 +3606,15 @@ root.addEventListener("click",function(ev){var b=ev.target.closest&&ev.target.cl
  try{if(window.gtag)window.gtag("event",on?"plan_remove":"plan_add",{event_slug:k,source:"weekend",city:CITY});}catch(e){}});
 paint();setInterval(paint,2000);document.addEventListener("visibilitychange",paint);
 tick();setInterval(tick,60000);})();</script>`;
-async function mdCityHtml(base, request, ctx, env) {
+async function mdCityHtml(base, request, ctx, env, livePath) {
   const live = await getLive(ctx, env);
   if (healerFor(base, live) !== "city") return null;
   const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }   // never a visitor's cookies: the result is shared
-  const h = await healed(new Request(new URL(base, request.url).toString(), { headers: hd }), base, "city", live, ctx, env);
+  // a moved page (livePath, e.g. NYC's new address) is read from where it lives now and healed as its old city
+  // (the today page and the .md copy included: healed() keys its cache by the old path, so reading the old post here
+  // would put the old copy into the cache the new page is served from)
+  const lp = livePath || MOVES.to.get(base) || "";
+  const h = await healed(new Request(new URL(lp || base, request.url).toString(), { headers: hd }), base, "city", live, ctx, env);
   return h && h.html ? h : null;
 }
 /* Dec 1 2026: a city page and its translation (Paris in English and in French) each have a today page; the two today
@@ -3675,12 +3679,12 @@ async function serveWeekend(base, path, request, ctx, env) {
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
 }
-async function serveMd(base, request, ctx, env) {
-  const h = await mdCityHtml(base, request, ctx, env);
+async function serveMd(base, request, ctx, env, livePath) {
+  const h = await mdCityHtml(base, request, ctx, env, livePath);
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
   const md = h ? mdMarkdown(h.html, base, wx) : null;
   if (!md) return new Response("Not found", { status: 404 });
-  return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${base}${mdHasWk(base) ? MD_WK : ""}>; rel="canonical"`, "x-rtt-md": h.status } });
+  return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "link": `<${SITE_ORIGIN}${livePath || base + (mdHasWk(base) ? MD_WK : "")}>; rel="canonical"`, "x-rtt-md": h.status } });
 }
 /* the sitemap says these pages change every day (they do: today's list) */
 /* Nov 30 2026: Squarespace fills sitemap0.xml to the 50,000-URL limit, so a today page added into it made Google
@@ -5255,6 +5259,14 @@ function mdAudience(html) {
   const fixLd = (x) => sw(sw(x, mdText(oldT), T), oH, H);
   head = head.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + (oT ? fixLd(j) : j) + y);
   body = body.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + (oT ? fixLd(j) : j) + y);
+  // Dec 2 2026: on a hand-written page, Squarespace's own Article data names both writers (it lists only Kelsey, as
+  // text) and carries the page's description, so it agrees with the BlogPosting and the visible byline
+  if (own) { const ownArt = (x, j) => { if (!/"@type"\s*:\s*"Article"/.test(j)) return x; try { const o = JSON.parse(j); if (o["@type"] !== "Article") return x;
+      o.author = [{ "@type": "Person", "@id": SITE_ORIGIN + "/#kelsey", name: "Kelsey Cecil", url: SITE_ORIGIN + "/our-story" }, { "@type": "Person", "@id": SITE_ORIGIN + "/#matt", name: "Matt Cecil", url: SITE_ORIGIN + "/our-story" }];
+      const dsc = OD || mdText((html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || ""); if (dsc) o.description = dsc;
+      return JSON.stringify(o).replace(/</g, "\\u003c"); } catch (e) { return x; } };
+    head = head.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + ownArt(j, j) + y);
+    body = body.replace(/(<script type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/g, (m, x, j, y) => x + ownArt(j, j) + y); }
   body = body.replace(H1, (m, x, t, y) => x + e(H) + y)
     .replace(/(<h[23][^>]*>)([^<]*?)Christmas events and activities for kids in /g, "$1$2Christmas events and activities in ")
     .replace(/(<h2\b[^>]*class="rtt-fp__h[^"]*"[^>]*>(?:(?!<\/h2>)[\s\S])*?) Christmas events for kids in /g, "$1 Christmas events in ")
@@ -8307,6 +8319,7 @@ async function serveLlms(path, request, ctx, env) {
     }
   }
   if (!text) return originFetch(request); try { text = healLlms(text, await getLive(ctx, env), await getServices(ctx)); } catch (e) { console.log("llms counts", e && e.message); }
+  try { text = rewriteMoves(text); } catch (e) { }   // Dec 2 2026: moved city pages (NYC) are listed at their new address
   return new Response(request.method === "HEAD" ? null : text, { headers: { ...LLMS_HEADERS, "x-rtt-llms": from } });
 }
 __name(serveLlms, "serveLlms");
@@ -8459,6 +8472,10 @@ async function handle(request, ctx, env) {
   if (path === "/ad-free") return serveAdFree(request);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx));
+  // Dec 2 2026: a moved city page (NYC) keeps its plain-text copy for AI readers at the new address; the old .md
+  // address serves the same copy, which names the new page as canonical
+  if (path.endsWith(".md")) { const p0 = path.slice(0, -3), op = MOVES.from.get(p0) || (MOVES.to.has(p0) ? p0 : ""), np = MOVES.to.get(op) || (MOVES.from.has(p0) ? p0 : "");
+    if (op && np && MD_PAGES.has(op)) return serveMd(op, request, ctx, env, np); }
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
