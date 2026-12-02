@@ -47,6 +47,10 @@
    [
     "Can I transfer Blackstone Valley Polar Express tickets?",
     "Yes. Sales are final with no refunds or exchanges, but you can give or sell tickets to another family through your Etix account."
+   ],
+   [
+    "Do babies need a ticket on the Blackstone Valley Polar Express?",
+    "Only infants 12 months and under ride on a lap, as a $10 upgrade on an adult ticket. Older children need their own seat."
    ]
   ],
   "teaser": "Rhode Island's Polar Express has run from Woonsocket's depot for over 25 years, with a Christmas Village stage show and small cars of 32 to 88 seats. Park in the free downtown lots; there is no depot parking.",
@@ -54,6 +58,7 @@
    "https://bvtcri.org/polar-express",
    "https://bvtcri.org/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Email the council two weeks ahead if you need the vegan or gluten-free cookie; asking on the train is too late."
  }
 }
