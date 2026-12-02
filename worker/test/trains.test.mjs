@@ -516,4 +516,16 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   new Function(h.match(/<script id="rtt-gf-js">([\s\S]*?)<\/script>/)[1]);
   ok("train gift guide age explorer");
 }
+// Accessibility: live region on the picker, arrow keys, a spoken state for every season day, full gift link names
+{
+  const t = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 2 && x.book);
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  assert.match(h, /data-pk-sum aria-live="polite"/);
+  assert.match(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1], /ArrowRight/);
+  assert.match(h, /<span class="rtt-tr-sr">\w+day \w+ \d+(, today)?: (trains run|sold out|already ran|no trains)<\/span>/);
+  assert.match(h, /<span class="rtt-tr-sr">Christmas train gifts for <\/span><span class="rtt-gf__n">5<\/span>/);
+  assert.ok(h.includes(".rtt-wk[data-tr-ride] *,.rtt-wk[data-tr-ride] *::before,.rtt-wk[data-tr-ride] *::after{animation-iteration-count:3!important}"), "motion on ride pages stops after three loops");
+  assert.doesNotMatch(h, /rvg-fall 6s linear infinite/, "gate snow falls once");
+  ok("ride page accessibility");
+}
 console.log(`${n} train tests passed`);
