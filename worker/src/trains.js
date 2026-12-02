@@ -978,37 +978,49 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 var TR_AMZ_TAG = "rallytakesthe-20";
 var TR_PEX_WATCH = `https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=${TR_AMZ_TAG}`;
 var TR_PEX_READ = `https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=${TR_AMZ_TAG}`;
-var TR_PX_CSS = `<style id="rtt-px-css">.rtt-px{margin:28px 0 0;padding:24px 22px 18px;border-radius:22px;color:#fff;background:radial-gradient(1.3px 1.3px at 8% 20%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 30% 12%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 74% 18%,#ffe9a8 50%,transparent 52%),radial-gradient(1px 1px at 92% 30%,#fff 50%,transparent 52%),linear-gradient(165deg,#0b1328,#1c2b4a 60%,#2b3f66)}
-.rtt-px .rtt-rp__eb{color:#f2c14e!important;margin:0 0 4px!important}
-.rtt-px__t{margin:0 0 6px!important;font:600 clamp(22px,3.2vw,28px)/1.15 "Fraunces",Georgia,serif!important;color:#fff!important}
-.rtt-px__lede{margin:0 0 16px!important;max-width:60ch;font:500 15.5px/1.55 "Nunito",sans-serif;color:rgba(255,255,255,.85)}
-.rtt-px__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.rtt-px__card{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(255,253,248,.96);color:#2b2622!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
-.rtt-px__card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(0,0,0,.7)}
-.rtt-px__ic{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:14px;background:#172235;color:#f2c14e}.rtt-px__ic svg{width:24px;height:24px}
-.rtt-px__b{display:flex;flex-direction:column;gap:3px;min-width:0}
-.rtt-px__eb{font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
-.rtt-px__h{font:600 18px/1.25 "Fraunces",Georgia,serif;color:#2b2622}
-.rtt-px__p{font:500 14px/1.5 "Nunito",sans-serif;color:#5f5650}
-.rtt-px__go{margin-top:6px;font:800 14px/1.3 "Nunito",sans-serif;color:#b8443a}
-.rtt-px__note{display:grid;grid-template-columns:52px 1fr;column-gap:14px;row-gap:6px;align-items:start;margin:0 0 14px!important;padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(242,193,78,.35)}
-.rtt-px__note img{grid-row:1/3;width:52px;height:52px;border-radius:50%;box-shadow:0 6px 14px -6px rgba(0,0,0,.6)}
-.rtt-px__note blockquote{margin:0!important;padding:0!important;border:0!important}
-.rtt-px__note blockquote p{margin:0!important;font:500 italic 17px/1.55 "Fraunces",Georgia,serif;color:#fff}
-.rtt-px__note a{color:#f2c14e!important;text-decoration:underline;text-underline-offset:3px}
-.rtt-px__note figcaption{margin:0;font:700 13px/1.4 "Nunito",sans-serif;color:rgba(255,255,255,.78)}
-.rtt-px__note figcaption a{display:inline-block;padding:4px 0}
-.rtt-px__disc{margin:12px 0 0!important;font:600 12px/1.4 "Nunito",sans-serif;color:rgba(255,255,255,.72)}
-.rtt-px a:focus-visible{outline:3px solid #f2c14e!important;outline-offset:3px!important}
-@media (max-width:640px){.rtt-px{padding:20px 16px 16px}.rtt-px__grid{grid-template-columns:1fr}}
+var TR_PX_BG = "https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1400/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F3bd0d064-2ab9-4f83-bda9-2819ad8db062%2FRally%2BTakes%2Bthe%2BTrain%2BHeader.png";
+// the same look as Rally's own house ads (rally-house-ad, the "book" slide): Kelsey's watercolor header behind a sea-blue
+// wash, a tilted card on the left, Fraunces headline with a coral italic, a gold italic line, white and outline pills
+var TR_PX_CSS = `<style id="rtt-px-css">
+.rtt-px{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:0;margin:28px 0 0;border-radius:22px;overflow:hidden;color:#fff;background:#1F4B5C;box-shadow:0 1px 0 rgba(43,38,34,.06),0 18px 40px -22px rgba(43,38,34,.45);font-family:Nunito,-apple-system,"Segoe UI",sans-serif;}
+.rtt-px__bg{position:absolute;inset:0;z-index:-2}
+.rtt-px__bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
+.rtt-px__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,40,52,.15) 0%,rgba(16,40,52,.55) 42%,rgba(16,40,52,.9) 70%)}
+.rtt-px__label{position:absolute;top:12px;right:16px;z-index:2;font:700 10px/1 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
+.rtt-px__art{display:flex;align-items:center;justify-content:center;padding:30px 18px 44px}
+.rtt-px__card{position:relative;width:min(300px,92%);margin:0!important;padding:22px 22px 18px;border-radius:6px 12px 12px 6px;background:#FDF9F2;color:#2B2622;transform:rotate(-4deg);box-shadow:-6px 0 0 -2px rgba(0,0,0,.14) inset,0 26px 40px -18px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.25)}
+.rtt-px__card img{position:absolute;top:-22px;right:-16px;width:62px;height:62px;border-radius:50%;box-shadow:0 8px 16px -6px rgba(0,0,0,.5);transform:rotate(6deg)}
+.rtt-px__card blockquote{margin:0!important;padding:0!important;border:0!important}
+.rtt-px__card blockquote p{margin:0!important;font:500 italic 16.5px/1.45 "Fraunces",Georgia,serif!important;color:#2B2622!important}
+.rtt-px__card blockquote a{color:#9A3229!important;text-decoration:underline;text-underline-offset:3px}
+.rtt-px__card figcaption{margin-top:12px;font:800 11px/1.4 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9A3229}
+.rtt-px__card figcaption a{display:block;width:max-content;margin-top:4px;padding:3px 0;color:#9A3229!important;letter-spacing:0;text-transform:none;font-size:13px}
+.rtt-px__copy{display:flex;flex-direction:column;gap:9px;padding:30px 26px 30px 6px;min-width:0}
+.rtt-px__eb{font:800 11.5px/1.3 "Nunito",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFD9CF}
+.rtt-px__h{margin:0!important;font:600 clamp(26px,3.4vw,38px)/1.04 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#fff!important}
+.rtt-px__h em{font-style:italic;font-weight:500;color:#FFB4A6}
+.rtt-px__sub{margin:0!important;max-width:46ch;font:500 15px/1.5 "Nunito",sans-serif;color:rgba(255,255,255,.92)}
+.rtt-px__gift{margin:0!important;font:500 italic 18px/1.25 "Fraunces",Georgia,serif;color:#FFD58A}
+.rtt-px__perks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0!important;padding:0!important;list-style:none;font:700 13px/1.3 "Nunito",sans-serif}
+.rtt-px__perks li{margin:0!important;padding:0!important}.rtt-px__perks li::before{display:none!important}
+.rtt-px__perks li:first-child{color:#FFD58A}
+.rtt-px__row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
+.rtt-px__cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px 10px 18px;border-radius:999px;background:#fff;color:#2B2622!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transition:transform .25s ease}
+.rtt-px__cta:hover{transform:translateY(-2px)}
+.rtt-px__cta svg{width:16px;height:16px}
+.rtt-px__cta--alt{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.rtt-px__disc{margin:2px 0 0!important;font:600 11px/1.4 "Nunito",sans-serif;color:rgba(255,255,255,.72)}
+.rtt-px a:focus-visible{outline:3px solid #FFD58A!important;outline-offset:3px!important}
+@media (max-width:640px){.rtt-px__label{display:none}.rtt-px{grid-template-columns:1fr}.rtt-px__bg::after{background:linear-gradient(180deg,rgba(16,40,52,.25) 0%,rgba(16,40,52,.75) 40%,rgba(16,40,52,.92) 70%)}.rtt-px__art{padding:34px 22px 8px}.rtt-px__copy{padding:16px 20px 24px}.rtt-px__row{flex-direction:column}.rtt-px__cta{justify-content:center;white-space:normal}}
+@media (prefers-reduced-motion:reduce){.rtt-px__cta{transition:none}}
 </style>`;
 function trPolarWatchRead(t) {
   if (!t.licensed) return "";
-  const nm = trShortName(t);
-  const card = (k, href, eb, h, p, cta, icon) => `<a class="rtt-px__card" href="${href}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="${k}"><span class="rtt-px__ic" aria-hidden="true">${icon}</span><span class="rtt-px__b"><span class="rtt-px__eb">${eb}</span><span class="rtt-px__h">${h}</span><span class="rtt-px__p">${p}</span><span class="rtt-px__go">${cta}<span aria-hidden="true"> →</span><span class="rtt-tr-sr"> (Amazon, opens in a new tab)</span></span></span></a>`;
-  const film = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>';
-  const book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>';
-  return `${TR_PX_CSS}<section class="rtt-px" aria-labelledby="tr-px"><p class="rtt-rp__eb rtt-px__top">Before you board</p><h2 class="rtt-px__t" id="tr-px">Make it a Polar Express Christmas</h2><p class="rtt-px__lede">${trEsc(nm)} follows the story, so it is twice as special when the kids already know it. Watch the film together the week before, and read the book at bedtime.</p><figure class="rtt-px__note"><img src="${TR_GATE_SEAL}" alt="" width="52" height="52" loading="lazy"><blockquote><p>My dad, Tom, who this website is built in memory of, read <a href="${TR_PEX_READ}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="read-note">The Polar Express</a> to me every Christmas Eve. Now we do the same with our son, Holden.</p></blockquote><figcaption>Kelsey, who wrote Rally Takes the Train for her parents. <a href="/our-story">Read our story</a></figcaption></figure><div class="rtt-px__grid">${card("watch", TR_PEX_WATCH, "Watch at home", "The Polar Express on Prime Video", "The 2004 film, ready for a pajamas-and-cocoa movie night before your train.", "Watch on Prime Video", film)}${card("read", TR_PEX_READ, "Read together", "The Polar Express by Chris Van Allsburg", "The picture book the ride is based on, in the 30th anniversary hardcover. Some railroads invite families to bring their own copy to read along on board.", "Get the book", book)}</div><p class="rtt-px__disc">As an Amazon Associate, Rally Takes the Train earns from qualifying purchases.</p></section><script id="rtt-px-js">(function(){var s=document.querySelector(".rtt-px");s&&s.addEventListener("click",function(e){var a=e.target.closest("a[data-px]");if(a)try{window.gtag&&gtag("event","polar_express_amazon_click",{item:a.getAttribute("data-px"),ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
+  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const out = (k, href, label, alt) => `<a class="rtt-px__cta${alt ? " rtt-px__cta--alt" : ""}" href="${href}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="${k}">${label}${arrow}<span class="rtt-tr-sr"> (Amazon, opens in a new tab)</span></a>`;
+  return `${TR_PX_CSS}<section class="rtt-px" aria-labelledby="tr-px"><div class="rtt-px__bg" aria-hidden="true"><img src="${TR_PX_BG}" alt="" decoding="async"></div><span class="rtt-px__label" aria-hidden="true">From Rally</span>
+<div class="rtt-px__art"><figure class="rtt-px__card"><img src="${TR_GATE_SEAL}" alt="" width="62" height="62" loading="lazy"><blockquote><p>My dad, Tom, who this website is built in memory of, read <a href="${TR_PEX_READ}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="read-note">The Polar Express</a> to me every Christmas Eve. Now we do the same with our son, Holden.</p></blockquote><figcaption>Kelsey, author of Rally Takes the Train <a href="/our-story">Read our story</a></figcaption></figure></div>
+<div class="rtt-px__copy"><p class="rtt-px__eb">Our Christmas Eve tradition</p><h2 class="rtt-px__h" id="tr-px">Read <em>The Polar Express</em> together</h2><p class="rtt-px__sub">Chris Van Allsburg's picture book is the story every Polar Express train ride follows. Watch the film the week before your ride, then save the book for Christmas Eve.</p><p class="rtt-px__gift">The story your train ride is built on.</p><ul class="rtt-px__perks" role="list"><li>Caldecott Medal winner</li><li>30th anniversary hardcover</li><li>The 2004 film on Prime Video</li></ul><div class="rtt-px__row">${out("read", TR_PEX_READ, "Get the book", false)}${out("watch", TR_PEX_WATCH, "Watch on Prime Video", true)}</div><p class="rtt-px__disc">As an Amazon Associate, Rally Takes the Train earns from qualifying purchases.</p></div></section><script id="rtt-px-js">(function(){var s=document.querySelector(".rtt-px");s&&s.addEventListener("click",function(e){var a=e.target.closest("a[data-px]");if(a)try{window.gtag&&gtag("event","polar_express_amazon_click",{item:a.getAttribute("data-px"),ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
 }
 /* ---------- the train gift guides: an age explorer (Matt, Dec 2 2026) ---------- */
 // "Have a train lover aged 1 to 10?" Each age is a gift tag that opens /gift-guides/best-christmas-train-gifts-for-N-year-olds.
