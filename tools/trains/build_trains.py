@@ -127,9 +127,26 @@ def parse_times(s):
     return sorted(set(out))
 
 
+def month_each_day(s):
+    """Repeat the month before bare days that continue a list, so "November 21 and 22, 27 to 29" and
+    "December 5 and 6, 12 and 13, and 18 to 20" read every day and range (the date regexes need a month on each)."""
+    cur, out, i = None, [], 0
+    for m in re.finditer(r'(' + MON_RE + r')\s+(?=\d)|((?:,|\band\b|&)\s*(?:and\s+)?)(\d{1,2})(?![\d:])(?!\s*(?:a\.?m|p\.?m|%|hours?|minutes?|mins?|years?|\$))|([;.]\s)', s, re.I):
+        if m.group(1):
+            cur = m.group(1)
+        elif m.group(5):
+            cur = None if m.group(5).startswith('.') else cur
+        elif cur and 1 <= int(m.group(4)) <= 31:
+            out.append(s[i:m.start(4)] + cur + ' ')
+            i = m.start(4)
+    out.append(s[i:])
+    return ''.join(out)
+
+
 def parse_dates(s):
     """Season text -> (sorted list of dates, weekday filter or None, ok flag)."""
     s = s.replace('–', ' to ').replace('—', ' to ').replace('&ndash;', ' to ')
+    s = month_each_day(s)
     days = set()
     listed = set()
     ranged = False
