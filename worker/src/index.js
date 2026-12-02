@@ -8462,6 +8462,17 @@ var RTT_REDIRECTS = {
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
 // slug, so the counts still find the event.
+// New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
+var RTT_NOINDEX = new Set([
+  "/christmas-events/union-square-holiday-market-new-york-ny",
+  "/christmas-events/columbus-circle-holiday-market-new-york-ny",
+  "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+]);
+function noindexPage(html) {
+  const h = String(html).replace(/<meta name="robots"[^>]*>/gi, "");
+  return h.replace(/<head([^>]*)>/i, '<head$1><meta name="robots" content="noindex, follow">');
+}
+__name(noindexPage, "noindexPage");
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
@@ -8773,6 +8784,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           let out = mdRobots(html);
           try { out = rewriteMoves(out); } catch (e) {}
           try { out = redirectLinks(out); } catch (e) {}
+          const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
+          if (noIdx) { try { out = noindexPage(out); } catch (e) {} }
           try { out = mdAdNoteFix(out); } catch (e) {}
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
@@ -8794,6 +8807,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           r.headers.delete("content-length");
           if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
           if (typeof aliasN === "number") r.headers.set("x-rtt-alias", String(aliasN));
+          if (noIdx) r.headers.set("x-robots-tag", "noindex, follow");
           return r;
         } catch (e) { return res; }
       }
@@ -8852,5 +8866,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { noindexPage, RTT_NOINDEX, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
