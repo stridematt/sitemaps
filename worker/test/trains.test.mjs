@@ -447,21 +447,17 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(T3.list[0].free, false);
   ok("ride picker, sold-out days, and the free tag only for free rides");
 }
-// Ticket gate: Christmas train alerts before the railroad's page, the city-page gate's markup, one per page
+// Ticket gate: the site's own email gate (same design as the city pages), reworded to train alerts; no second gate
 {
   const t0 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 1 && x.book);
   const h = TR.trRidePage(GUIDE, t0, T, "2026-12-02", deps, null);
-  assert.equal((h.match(/id="ke-gate"/g) || []).length, 1, "one gate");
-  assert.match(h, /<div class="ke-gate" id="ke-gate" role="dialog" aria-modal="true"[^>]* hidden data-tr-gate/);
-  assert.match(h, /<h2 class="ke-gate__h" id="ke-gate-h">Get Christmas train alerts<\/h2>/);
-  assert.ok(h.includes(`id="ke-gate-continue" href="${t0.book.replace(/&/g, "&amp;")}"`) || h.includes(`id="ke-gate-continue" href="${t0.book}"`), "continue goes to the railroad");
-  assert.match(h, /id="ke-gate-skip">Go to [^<]+ tickets without signing up<\/button>/);
+  assert.equal((h.match(/id="ke-gate"/g) || []).length, 0, "no gate markup of our own: the site gate clones #ke-gate-tpl");
+  assert.doesNotMatch(h, /data-ke-skip[^>]*data-pk-go|data-pk-go[^>]*data-ke-skip/, "ticket links stay gated");
   const js = h.match(/<script id="rtt-tr-gate-js">([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(() => new Function(js), "gate script parses");
-  assert.ok(js.includes("christmas-train-alerts") && js.includes("train_alert_signup"));
-  const gateHtml = h.slice(h.indexOf('id="ke-gate"'), h.indexOf('<script id="rtt-tr-gate-js">'));
-  assert.doesNotMatch(gateHtml, /[–—!]/, "no long dashes or exclamation marks in the gate");
+  for (const k of ["christmas-train-alerts", "train ride ticket gate", "train_alert_signup", "Get Christmas train alerts", "__keGeo", "picked_day"]) assert.ok(js.includes(k), k);
+  assert.doesNotMatch(js.replace(/https?:[^"]+/g, ""), /[–—!]\s/, "no long dashes or exclamation marks in the copy");
   new Function(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1]);
-  ok("ticket gate: train alerts, continue and skip to the railroad");
+  ok("ticket gate: site gate reworded to train alerts, leads tagged");
 }
 console.log(`${n} train tests passed`);
