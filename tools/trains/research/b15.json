@@ -1,0 +1,146 @@
+{
+"co-granby": {
+"s": "posted",
+"src": "https://moffatroadrailroadmuseum.org/",
+"p": [
+[
+"Under 3",
+0,
+"museum"
+],
+[
+"Family train ride",
+4,
+"per person, per ride"
+],
+[
+"Child (3-16) museum",
+4,
+""
+],
+[
+"Senior or military museum",
+7,
+""
+],
+[
+"Adult museum",
+10,
+""
+]
+]
+},
+"ct-east-windsor-storytime-trolley": {
+"s": "none",
+"src": "https://www.ct-trolley.org/"
+},
+"nj-allaire": {
+"s": "posted",
+"src": "https://njmt.org/special-events",
+"d": {
+"11-27": "11:00 16:00",
+"11-28": "11:00 16:00",
+"11-29": "11:00 16:00",
+"12-05": "11:00 16:00",
+"12-06": "11:00 16:00",
+"12-20": "11:00 16:00",
+"12-12": "11:00 16:00 18:00 19:30",
+"12-19": "11:00 16:00 18:00 19:30"
+},
+"p": [
+[
+"Train ticket",
+7,
+"per person"
+]
+],
+"m": 30
+},
+"nc-aberdeen": {
+"s": "none",
+"src": "https://www.acwr.com/entertainment"
+},
+"nd-duluth": {
+"s": "posted",
+"src": "https://duluthtrains.com/event/christmas-city-express/",
+"r": "Nov 27 - Dec 20, 2026",
+"p": [
+[
+"Coach child",
+38,
+"from"
+],
+[
+"Coach adult",
+42,
+"from"
+],
+[
+"Dome car, any age",
+52,
+"from"
+]
+],
+"f": "Plus a $5 fee.",
+"m": 90
+},
+"pa-strasburg": {
+"s": "none",
+"src": "https://www.strasburgrailroad.com/"
+},
+"wv-cass": {
+"s": "posted",
+"src": "https://mountainrailwv.com/train-rides/christmas-at-cass/",
+"d": {
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-18": "",
+"12-19": "",
+"12-20": ""
+},
+"p": [
+[
+"Infant (3 and under, ticket required)",
+0,
+""
+],
+[
+"Child (4-11), coach",
+45,
+"$50 caboose"
+],
+[
+"Military or veteran, coach",
+51,
+"$56 caboose"
+],
+[
+"Senior (65+), coach",
+53,
+"$58 caboose"
+],
+[
+"Adult (12-64), coach",
+55,
+"$60 caboose"
+]
+],
+"m": 60
+},
+"sc-north-myrtle-beach": {
+"s": "none",
+"src": "https://www.nmb.us/433/The-Great-Christmas-Light-Show"
+},
+"ks-baldwin-city": {
+"s": "none",
+"src": "https://ottawanorthernrailroad.com/"
+},
+"tx-grapevine": {
+"s": "none",
+"src": "https://www.grapevinetexasusa.com/"
+}
+}
