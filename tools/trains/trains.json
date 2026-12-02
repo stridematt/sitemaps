@@ -5230,6 +5230,8 @@
    "dates": [
     "2026-11-20",
     "2026-11-22",
+    "2026-11-27",
+    "2026-11-29",
     "2026-12-04",
     "2026-12-06",
     "2026-12-11",
@@ -5289,12 +5291,22 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/north-pole-express-at-essex-steam-train-ct",
+   "sched_src": "https://essexsteamtrain.com/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-20": [
      "14:00",
      "16:00"
     ],
     "2026-11-22": [
+     "14:00",
+     "16:00"
+    ],
+    "2026-11-27": [
+     "14:00",
+     "16:00"
+    ],
+    "2026-11-29": [
      "14:00",
      "16:00"
     ],
@@ -5331,9 +5343,7 @@
      "16:00"
     ]
    },
-   "sched_src": "https://essexsteamtrain.com/",
-   "sched_checked": "2026-12-02",
-   "departures": 20
+   "departures": 24
   },
   {
    "about": [
@@ -5463,8 +5473,8 @@
    ],
    "dates": [],
    "exact": false,
-   "start": "2026-12-03",
-   "end": "2026-12-06",
+   "start": "2026-11-21",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "An evening round trip with a stop at Santa's Workshop",
@@ -6787,7 +6797,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-27",
-   "end": "2026-12-13",
+   "end": "2026-12-24",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour, no layover",
@@ -9610,14 +9620,18 @@
     "18:00"
    ],
    "dates": [
+    "2026-12-02",
+    "2026-12-04",
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
-   "start": "2026-12-05",
-   "end": "2026-12-13",
+   "start": "2026-12-02",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-06:00",
    "length": "About two hours, including time at the North Pole",
@@ -9658,7 +9672,31 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/iowa/north-pole-express-mount-pleasant",
+   "tiers": [
+    [
+     "18 months and under",
+     0.0,
+     ""
+    ],
+    [
+     "Ticket",
+     35.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.mcrr.org/north-pole-express-tickets/",
+   "sched_checked": "2026-12-02",
    "sched": {
+    "2026-12-02": [
+     "10:00",
+     "12:00",
+     "18:00"
+    ],
+    "2026-12-04": [
+     "10:00",
+     "12:00",
+     "18:00"
+    ],
     "2026-12-05": [
      "10:00",
      "12:00",
@@ -9678,23 +9716,19 @@
      "10:00",
      "12:00",
      "18:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "12:00",
+     "18:00"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "12:00",
+     "18:00"
     ]
    },
-   "tiers": [
-    [
-     "18 months and under",
-     0.0,
-     ""
-    ],
-    [
-     "Ticket",
-     35.0,
-     ""
-    ]
-   ],
-   "sched_src": "https://www.mcrr.org/north-pole-express-tickets/",
-   "sched_checked": "2026-12-02",
-   "departures": 12
+   "departures": 24
   },
   {
    "about": [
@@ -9723,6 +9757,8 @@
     "2026-11-27",
     "2026-11-28",
     "2026-11-29",
+    "2026-12-01",
+    "2026-12-03",
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
@@ -9773,6 +9809,8 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/iowa/santa-express-boone",
+   "sched_src": "https://bsvrr.com/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-27": [
      "10:30",
@@ -9785,6 +9823,16 @@
      "18:00"
     ],
     "2026-11-29": [
+     "10:30",
+     "15:30",
+     "18:00"
+    ],
+    "2026-12-01": [
+     "10:30",
+     "15:30",
+     "18:00"
+    ],
+    "2026-12-03": [
      "10:30",
      "15:30",
      "18:00"
@@ -9835,9 +9883,7 @@
      "18:00"
     ]
    },
-   "departures": 36,
-   "sched_src": "https://bsvrr.com/",
-   "sched_checked": "2026-12-02"
+   "departures": 42
   },
   {
    "about": [
@@ -11357,11 +11403,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "A short ride through the museum village, plus activities",
@@ -11391,20 +11439,6 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/maine/north-pole-express-boothbay",
-   "sched": {
-    "2026-12-05": [
-     "10:45"
-    ],
-    "2026-12-06": [
-     "10:45"
-    ],
-    "2026-12-12": [
-     "10:45"
-    ],
-    "2026-12-13": [
-     "10:45"
-    ]
-   },
    "tiers": [
     [
      "Museum member",
@@ -11419,7 +11453,27 @@
    ],
    "sched_src": "https://railwayvillage.org/north-pole-express/",
    "sched_checked": "2026-12-02",
-   "departures": 4
+   "sched": {
+    "2026-12-05": [
+     "10:45"
+    ],
+    "2026-12-06": [
+     "10:45"
+    ],
+    "2026-12-12": [
+     "10:45"
+    ],
+    "2026-12-13": [
+     "10:45"
+    ],
+    "2026-12-19": [
+     "10:45"
+    ],
+    "2026-12-20": [
+     "10:45"
+    ]
+   },
+   "departures": 6
   },
   {
    "about": [
@@ -11776,6 +11830,10 @@
     "2026-11-27",
     "2026-11-28",
     "2026-11-29",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
@@ -11825,6 +11883,8 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/maine/kringle-flyer-unity",
+   "sched_src": "https://bmlrail.com/ride-the-train",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-27": [
      "10:00",
@@ -11841,6 +11901,34 @@
      "16:00"
     ],
     "2026-11-29": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "15:00",
+     "16:00"
+    ],
+    "2026-12-01": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "15:00",
+     "16:00"
+    ],
+    "2026-12-02": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "15:00",
+     "16:00"
+    ],
+    "2026-12-03": [
+     "10:00",
+     "11:00",
+     "12:00",
+     "15:00",
+     "16:00"
+    ],
+    "2026-12-04": [
      "10:00",
      "11:00",
      "12:00",
@@ -11904,9 +11992,7 @@
      "16:00"
     ]
    },
-   "departures": 55,
-   "sched_src": "https://bmlrail.com/ride-the-train",
-   "sched_checked": "2026-12-02"
+   "departures": 75
   },
   {
    "about": [
@@ -12195,8 +12281,8 @@
    "times": [],
    "dates": [],
    "exact": false,
-   "start": "2026-12-04",
-   "end": "2026-12-06",
+   "start": "2026-11-21",
+   "end": "2026-12-24",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour",
@@ -12323,6 +12409,8 @@
     "2026-12-06",
     "2026-12-12",
     "2026-12-13",
+    "2026-12-19",
+    "2026-12-20",
     "2026-12-24"
    ],
    "exact": true,
@@ -12365,6 +12453,45 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/maryland/santa-trains-walkersville",
+   "tiers": [
+    [
+     "Coach child (2-12)",
+     28.0,
+     ""
+    ],
+    [
+     "Coach senior (55+)",
+     29.0,
+     ""
+    ],
+    [
+     "Coach adult",
+     30.0,
+     ""
+    ],
+    [
+     "Parlor car (2+)",
+     50.0,
+     ""
+    ],
+    [
+     "Private caboose (up to 15)",
+     500.0,
+     ""
+    ],
+    [
+     "Private caboose XL (up to 20)",
+     600.0,
+     ""
+    ],
+    [
+     "Lounge car (up to 20)",
+     850.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://wsrr.org/train-fares/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-27": [
      "11:00",
@@ -12408,6 +12535,18 @@
      "14:00",
      "16:00"
     ],
+    "2026-12-19": [
+     "11:00",
+     "13:30",
+     "14:00",
+     "16:00"
+    ],
+    "2026-12-20": [
+     "11:00",
+     "13:30",
+     "14:00",
+     "16:00"
+    ],
     "2026-12-24": [
      "11:00",
      "13:30",
@@ -12415,46 +12554,7 @@
      "16:00"
     ]
    },
-   "tiers": [
-    [
-     "Coach child (2-12)",
-     28.0,
-     ""
-    ],
-    [
-     "Coach senior (55+)",
-     29.0,
-     ""
-    ],
-    [
-     "Coach adult",
-     30.0,
-     ""
-    ],
-    [
-     "Parlor car (2+)",
-     50.0,
-     ""
-    ],
-    [
-     "Private caboose (up to 15)",
-     500.0,
-     ""
-    ],
-    [
-     "Private caboose XL (up to 20)",
-     600.0,
-     ""
-    ],
-    [
-     "Lounge car (up to 20)",
-     850.0,
-     ""
-    ]
-   ],
-   "sched_src": "https://wsrr.org/train-fares/",
-   "sched_checked": "2026-12-02",
-   "departures": 32
+   "departures": 40
   },
   {
    "about": [
@@ -12662,7 +12762,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-20",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour 30 minutes",
@@ -13237,11 +13337,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 90 minutes",
@@ -13289,38 +13391,6 @@
    },
    "geo_src": "event",
    "page": "/christmas-events/santa-train-at-the-coopersville-and-marne-railway-mi",
-   "sched": {
-    "2026-11-28": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ],
-    "2026-11-29": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ],
-    "2026-12-05": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ],
-    "2026-12-06": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ],
-    "2026-12-12": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ],
-    "2026-12-13": [
-     "11:00",
-     "13:30",
-     "16:00"
-    ]
-   },
    "tiers": [
     [
      "Infant under 1 (no seat)",
@@ -13355,7 +13425,49 @@
    ],
    "sched_src": "https://mitrain.net/train-rides/santa-train/",
    "sched_checked": "2026-12-02",
-   "departures": 18
+   "sched": {
+    "2026-11-28": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-11-29": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-05": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-06": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-12": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-13": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-19": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ],
+    "2026-12-20": [
+     "11:00",
+     "13:30",
+     "16:00"
+    ]
+   },
+   "departures": 24
   },
   {
    "about": [
@@ -13528,11 +13640,13 @@
     "2026-11-28",
     "2026-11-29",
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-06",
+   "end": "2026-12-13",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour 15 minutes: 15 minutes each way and a 45-minute stop",
@@ -13583,31 +13697,6 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
-   "sched": {
-    "2026-11-28": [
-     "10:00",
-     "11:30"
-    ],
-    "2026-11-29": [
-     "10:00",
-     "11:30"
-    ],
-    "2026-12-05": [
-     "10:00",
-     "11:30"
-    ],
-    "2026-12-06": [
-     "10:00",
-     "11:30"
-    ]
-   },
-   "departures": 8,
-   "sold_dates": [
-    "2026-11-28",
-    "2026-11-29",
-    "2026-12-05",
-    "2026-12-06"
-   ],
    "tiers": [
     [
      "Toddler (0-2)",
@@ -13641,7 +13730,42 @@
     ]
    ],
    "sched_src": "https://southernmichiganrailroad.com/santa-express.html",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "sched": {
+    "2026-11-28": [
+     "10:00",
+     "11:30"
+    ],
+    "2026-11-29": [
+     "10:00",
+     "11:30"
+    ],
+    "2026-12-05": [
+     "10:00",
+     "11:30"
+    ],
+    "2026-12-06": [
+     "10:00",
+     "11:30"
+    ],
+    "2026-12-12": [
+     "10:00",
+     "11:30"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "11:30"
+    ]
+   },
+   "sold_dates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "departures": 12
   },
   {
    "about": [
@@ -13668,7 +13792,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-27",
-   "end": "2026-12-06",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-06:00",
    "length": "About 90 minutes in all, with a 30-minute train ride",
@@ -14282,11 +14406,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-06:00",
    "length": "A short caboose ride plus museum activities",
@@ -14340,9 +14466,17 @@
     "2026-12-13": [
      "10:00",
      "10:30"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "10:30"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "10:30"
     ]
    },
-   "departures": 8
+   "departures": 12
   },
   {
    "about": [
@@ -15111,11 +15245,13 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-19"
    ],
    "exact": true,
    "start": "2026-11-27",
-   "end": "2026-12-12",
+   "end": "2026-12-19",
    "dated": true,
    "tz": "-07:00",
    "length": "About 1 hour 30 minutes",
@@ -15153,6 +15289,20 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/montana/north-pole-adventure-train-lewistown",
+   "tiers": [
+    [
+     "12 months and under",
+     0.0,
+     ""
+    ],
+    [
+     "Ticket",
+     80.0,
+     "per person"
+    ]
+   ],
+   "sched_src": "https://montanadinnertrain.com/north-pole-train",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-27": [
      "17:00",
@@ -15177,23 +15327,17 @@
     "2026-12-12": [
      "17:00",
      "19:30"
+    ],
+    "2026-12-18": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-19": [
+     "17:00",
+     "19:30"
     ]
    },
-   "departures": 12,
-   "tiers": [
-    [
-     "12 months and under",
-     0.0,
-     ""
-    ],
-    [
-     "Ticket",
-     80.0,
-     "per person"
-    ]
-   ],
-   "sched_src": "https://montanadinnertrain.com/north-pole-train",
-   "sched_checked": "2026-12-02"
+   "departures": 16
   },
   {
    "about": [
@@ -15305,7 +15449,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-13",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-08:00",
    "length": "About 1 hour, always at night",
@@ -15372,11 +15516,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-08:00",
    "length": "About 20 minutes",
@@ -15424,21 +15570,6 @@
    },
    "geo_src": "event",
    "page": "/christmas-events/santa-train-carson-city-nv",
-   "sched": {
-    "2026-12-05": [
-     "10:00"
-    ],
-    "2026-12-06": [
-     "10:00"
-    ],
-    "2026-12-12": [
-     "10:00"
-    ],
-    "2026-12-13": [
-     "10:00"
-    ]
-   },
-   "departures": 4,
    "tiers": [
     [
      "Lap rider (3 and under)",
@@ -15452,7 +15583,28 @@
     ]
    ],
    "sched_src": "https://www.carsonrailroadmuseum.org/santa-train/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "sched": {
+    "2026-12-05": [
+     "10:00"
+    ],
+    "2026-12-06": [
+     "10:00"
+    ],
+    "2026-12-12": [
+     "10:00"
+    ],
+    "2026-12-13": [
+     "10:00"
+    ],
+    "2026-12-19": [
+     "10:00"
+    ],
+    "2026-12-20": [
+     "10:00"
+    ]
+   },
+   "departures": 6
   },
   {
    "about": [
@@ -15768,13 +15920,8 @@
     "16:30",
     "19:00"
    ],
-   "dates": [
-    "2026-11-21",
-    "2026-11-27",
-    "2026-11-28",
-    "2026-12-26"
-   ],
-   "exact": true,
+   "dates": [],
+   "exact": false,
    "start": "2026-11-21",
    "end": "2026-12-26",
    "dated": true,
@@ -15814,31 +15961,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/nevada/santas-reindeer-flyer-ely",
-   "sched": {
-    "2026-11-21": [
-     "13:00",
-     "16:30",
-     "19:00"
-    ],
-    "2026-11-27": [
-     "13:00",
-     "16:30",
-     "19:00"
-    ],
-    "2026-11-28": [
-     "13:00",
-     "16:30",
-     "19:00"
-    ],
-    "2026-12-26": [
-     "13:00",
-     "16:30",
-     "19:00"
-    ]
-   },
-   "departures": 12,
    "sched_src": "https://nnry.com/train-rides/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -15993,7 +16118,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-27",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 60 to 80 minutes",
@@ -16097,7 +16222,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-02",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour",
@@ -16693,15 +16818,10 @@
     "09:30",
     "18:30"
    ],
-   "dates": [
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-12",
-    "2026-12-13"
-   ],
-   "exact": true,
-   "start": "2026-12-05",
-   "end": "2026-12-13",
+   "dates": [],
+   "exact": false,
+   "start": "2026-11-21",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "Just under 2 hours with the Ringoes layover",
@@ -16739,27 +16859,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/santa-express-flemington",
-   "sched": {
-    "2026-12-05": [
-     "09:30",
-     "18:30"
-    ],
-    "2026-12-06": [
-     "09:30",
-     "18:30"
-    ],
-    "2026-12-12": [
-     "09:30",
-     "18:30"
-    ],
-    "2026-12-13": [
-     "09:30",
-     "18:30"
-    ]
-   },
-   "departures": 8,
    "sched_src": "https://www.blackriverrailroad.com/train-rides/santa-express-train/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -16910,7 +17012,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-28",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "35 to 75 minutes, depending on the train",
@@ -18805,7 +18907,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-06",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "About 70 minutes, including two stage performances and the train ride",
@@ -18853,7 +18955,6 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-spencer-nc",
-   "departures": 0,
    "tiers": [
     [
      "Standard coach child (2-12)",
@@ -18897,7 +18998,8 @@
     ]
    ],
    "sched_src": "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -19264,11 +19366,12 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-13",
+   "end": "2026-12-19",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour",
@@ -19316,6 +19419,8 @@
    },
    "geo_src": "zip",
    "page": "/christmas-events/santa-express-new-hope-valley-railway-new-hill-nc",
+   "sched_src": "https://www.triangletrain.com/schedule/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-12-05": [
      "09:30",
@@ -19344,11 +19449,16 @@
      "12:30",
      "14:15",
      "15:45"
+    ],
+    "2026-12-19": [
+     "09:30",
+     "11:00",
+     "12:30",
+     "14:15",
+     "15:45"
     ]
    },
-   "departures": 20,
-   "sched_src": "https://www.triangletrain.com/schedule/",
-   "sched_checked": "2026-12-02"
+   "departures": 25
   },
   {
    "about": [
@@ -19372,7 +19482,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-12-10",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 50 minutes in family class",
@@ -19402,9 +19512,9 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen",
-   "departures": 0,
    "sched_src": "https://www.acwr.com/entertainment",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -19431,7 +19541,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-12-03",
-   "end": "2026-12-05",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "About 25 minutes, a 2-mile round trip",
@@ -19469,9 +19579,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/jingle-bell-trolley-asheville",
-   "departures": 0,
    "sched_src": "https://craggymountainline.com/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -20316,11 +20426,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 40 minutes",
@@ -20358,21 +20470,6 @@
    },
    "geo_src": "zip",
    "page": "/christmas-train-rides/ohio/santa-train-mount-perry",
-   "sched": {
-    "2026-12-05": [
-     "13:00"
-    ],
-    "2026-12-06": [
-     "13:00"
-    ],
-    "2026-12-12": [
-     "13:00"
-    ],
-    "2026-12-13": [
-     "13:00"
-    ]
-   },
-   "departures": 4,
    "tiers": [
     [
      "Child 2 and under",
@@ -20392,7 +20489,28 @@
    ],
    "fee_note": "A new toy or food donation gets a discount.",
    "sched_src": "https://zwsr.org/events/santa-train",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "sched": {
+    "2026-12-05": [
+     "13:00"
+    ],
+    "2026-12-06": [
+     "13:00"
+    ],
+    "2026-12-12": [
+     "13:00"
+    ],
+    "2026-12-13": [
+     "13:00"
+    ],
+    "2026-12-19": [
+     "13:00"
+    ],
+    "2026-12-20": [
+     "13:00"
+    ]
+   },
+   "departures": 6
   },
   {
    "about": [
@@ -20417,11 +20535,13 @@
    ],
    "dates": [
     "2026-12-05",
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13"
    ],
    "exact": true,
    "start": "2026-12-05",
-   "end": "2026-12-06",
+   "end": "2026-12-13",
    "dated": true,
    "tz": "-05:00",
    "length": "About 10 minutes in a caboose, then cocoa and Santa",
@@ -20468,9 +20588,15 @@
     ],
     "2026-12-06": [
      "11:00"
+    ],
+    "2026-12-12": [
+     "11:00"
+    ],
+    "2026-12-13": [
+     "11:00"
     ]
    },
-   "departures": 2
+   "departures": 4
   },
   {
    "about": [
@@ -21883,17 +22009,9 @@
     "15:00",
     "17:00"
    ],
-   "dates": [
-    "2026-11-27",
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-12",
-    "2026-12-13",
-    "2026-12-19",
-    "2026-12-20"
-   ],
-   "exact": true,
-   "start": "2026-11-27",
+   "dates": [],
+   "exact": false,
+   "start": "2026-11-21",
    "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
@@ -21932,53 +22050,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-express-west-chester",
-   "sched": {
-    "2026-11-27": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-05": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-06": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-12": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-13": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-19": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ],
-    "2026-12-20": [
-     "11:00",
-     "13:00",
-     "15:00",
-     "17:00"
-    ]
-   },
-   "departures": 28,
    "sched_src": "https://wcrailroad.com/santas-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -21999,15 +22073,10 @@
    "station": "Boyertown Station, Boyertown",
    "season": "November 21 and 22, 27 to 29; December 5 and 6, 12 and 13, and 19 to 24, 2026; several departures a day",
    "times": [],
-   "dates": [
-    "2026-12-05",
-    "2026-12-06",
-    "2026-12-12",
-    "2026-12-13"
-   ],
-   "exact": true,
-   "start": "2026-12-05",
-   "end": "2026-12-13",
+   "dates": [],
+   "exact": false,
+   "start": "2026-11-21",
+   "end": "2026-12-24",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour, out and back",
@@ -22045,15 +22114,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-polar-bear-express-boyertown",
-   "sched": {
-    "2026-12-05": [],
-    "2026-12-06": [],
-    "2026-12-12": [],
-    "2026-12-13": []
-   },
-   "departures": 4,
    "sched_src": "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -22258,11 +22321,13 @@
     "2026-12-05",
     "2026-12-06",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour",
@@ -22292,6 +22357,8 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-trains-kutztown",
+   "sched_src": "https://allentownandauburnrr.com/santa-trains/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-28": [
      "10:00",
@@ -22328,11 +22395,21 @@
      "12:00",
      "14:00",
      "16:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "12:00",
+     "14:00",
+     "16:00"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "12:00",
+     "14:00",
+     "16:00"
     ]
    },
-   "departures": 24,
-   "sched_src": "https://allentownandauburnrr.com/santa-trains/",
-   "sched_checked": "2026-12-02"
+   "departures": 32
   },
   {
    "about": [
@@ -22775,6 +22852,8 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
     "2026-12-22",
     "2026-12-23"
    ],
@@ -22818,6 +22897,8 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-express-new-freedom",
+   "sched_src": "https://northerncentralrailway.com/holidays-at-northern-central-railway/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-12-05": [
      "10:00",
@@ -22855,6 +22936,18 @@
      "17:00",
      "18:00"
     ],
+    "2026-12-19": [
+     "10:00",
+     "15:00",
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "15:00",
+     "17:00",
+     "18:00"
+    ],
     "2026-12-22": [
      "10:00",
      "15:00",
@@ -22868,9 +22961,7 @@
      "18:00"
     ]
    },
-   "departures": 32,
-   "sched_src": "https://northerncentralrailway.com/holidays-at-northern-central-railway/",
-   "sched_checked": "2026-12-02"
+   "departures": 40
   },
   {
    "about": [
@@ -22902,11 +22993,13 @@
     "2026-12-06",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-18",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour 30 minutes on Santa’s Surprise Train; about 2 hours on the Polar Bear Express",
@@ -22936,6 +23029,8 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/middletown-and-hummelstown-railroad-holiday-trains",
+   "sched_src": "https://www.mhrailroad.com/special-event-schedule/",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-28": [
      "13:00",
@@ -22971,11 +23066,19 @@
      "13:00",
      "17:00",
      "18:00"
+    ],
+    "2026-12-19": [
+     "13:00",
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-20": [
+     "13:00",
+     "17:00",
+     "18:00"
     ]
    },
-   "departures": 21,
-   "sched_src": "https://www.mhrailroad.com/special-event-schedule/",
-   "sched_checked": "2026-12-02"
+   "departures": 27
   },
   {
    "about": [
@@ -24433,7 +24536,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-27",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 2 hours in all; the trolley ride is about 35 minutes",
@@ -24481,9 +24584,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
-   "departures": 0,
    "sched_src": "https://pa-trolley.org/series/santa-trolley/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -24742,11 +24845,13 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-11",
-    "2026-12-12"
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-19"
    ],
    "exact": true,
    "start": "2026-12-04",
-   "end": "2026-12-12",
+   "end": "2026-12-19",
    "dated": true,
    "tz": "-05:00",
    "length": "About 90 minutes to 2 hours",
@@ -24784,6 +24889,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro",
+   "fee_note": "Plus a $2 fee per ticket.",
+   "sched_src": "https://www.scrm.org/santas-twilight-express",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-12-04": [
      "18:00"
@@ -24796,12 +24904,15 @@
     ],
     "2026-12-12": [
      "18:00"
+    ],
+    "2026-12-18": [
+     "18:00"
+    ],
+    "2026-12-19": [
+     "18:00"
     ]
    },
-   "departures": 4,
-   "fee_note": "Plus a $2 fee per ticket.",
-   "sched_src": "https://www.scrm.org/santas-twilight-express",
-   "sched_checked": "2026-12-02"
+   "departures": 6
   },
   {
    "about": [
@@ -25378,9 +25489,9 @@
    ],
    "dates": [],
    "exact": false,
-   "start": null,
-   "end": null,
-   "dated": false,
+   "start": "2026-12-05",
+   "end": "2026-12-22",
+   "dated": true,
    "tz": "-06:00",
    "length": "Less than an hour",
    "minutes": 60,
@@ -25417,7 +25528,6 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano",
-   "departures": 0,
    "tiers": [
     [
      "Mistletoe Class (coach)",
@@ -25431,7 +25541,8 @@
     ]
    ],
    "sched_src": "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -26138,13 +26249,10 @@
    "times": [
     "18:00"
    ],
-   "dates": [
-    "2026-11-27",
-    "2026-11-28"
-   ],
-   "exact": true,
+   "dates": [],
+   "exact": false,
    "start": "2026-11-27",
-   "end": "2026-11-28",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-06:00",
    "length": "A loop through the light displays",
@@ -26174,15 +26282,6 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/christmas-train-alvin",
-   "sched": {
-    "2026-11-27": [
-     "18:00"
-    ],
-    "2026-11-28": [
-     "18:00"
-    ]
-   },
-   "departures": 2,
    "tiers": [
     [
      "Age 2 and under",
@@ -26201,7 +26300,8 @@
     ]
    ],
    "sched_src": "https://thechristmastrain.com/train-tickets/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -27718,7 +27818,7 @@
    "dates": [],
    "exact": false,
    "start": "2026-11-20",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-08:00",
    "length": "About 75 minutes",
@@ -27756,7 +27856,6 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/washington/steam-into-christmas-the-holiday-timber-train-elbe",
-   "departures": 0,
    "tiers": [
     [
      "Coach child (2-14)",
@@ -27775,7 +27874,8 @@
     ]
    ],
    "sched_src": "https://mtrainierrailroad.com/steam-into-christmas/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "departures": 0
   },
   {
    "about": [
@@ -28683,11 +28783,12 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-18",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-19",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-06:00",
    "length": "About 2 hours: a 25-minute ride out, an hour at Santa's Workshop and a 15-minute ride back",
@@ -28735,6 +28836,8 @@
    },
    "geo_src": "event",
    "page": "/christmas-events/daytime-christmas-trains-at-east-troy-railroad-museum-wi",
+   "sched_src": "https://www.easttroyrr.org/christmas-trains.html",
+   "sched_checked": "2026-12-02",
    "sched": {
     "2026-11-28": [
      "17:00"
@@ -28765,11 +28868,12 @@
     ],
     "2026-12-19": [
      "17:00"
+    ],
+    "2026-12-20": [
+     "17:00"
     ]
    },
-   "departures": 10,
-   "sched_src": "https://www.easttroyrr.org/christmas-trains.html",
-   "sched_checked": "2026-12-02"
+   "departures": 11
   },
   {
    "about": [

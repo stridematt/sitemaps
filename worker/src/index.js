@@ -8447,6 +8447,12 @@ __name(serveLlms, "serveLlms");
 var RTT_REDIRECTS = {
   // two pages for the San Diego Zoo's Jungle Bells split "jungle bells san diego zoo" at 10 and 11; this one had Dec 18 wrong
   "/christmas-events/jungle-bells-san-diego-ca": "/christmas-events/jungle-bells-at-the-san-diego-zoo-ca",
+  // event page and train-ride page for the same ride: keep the train-ride page (Matt, 2026-12-02)
+  "/christmas-events/holiday-nostalgia-rides-new-york-ny": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
+  "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny": "/christmas-train-rides/new-york/polar-express-train-ride-calverton",
+  "/christmas-events/santa-express-at-black-river-and-western-railroad-flemington-nj": "/christmas-train-rides/new-jersey/santa-express-flemington",
+  // two event pages for Pine Creek's Santa Claus Express; keep the Wall Township one
+  "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
 };
 var SITEMAP_FIX = [
   "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/sitemap/fix.json",
