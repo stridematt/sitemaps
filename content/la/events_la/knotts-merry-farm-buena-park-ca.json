@@ -1,0 +1,215 @@
+{
+ "slug": "knotts-merry-farm-buena-park-ca",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-buena-park-knotts-merry-farm",
+ "survey": {
+  "event_name": "Knott's Merry Farm",
+  "start_date": "2026-11-20",
+  "end_date": "2027-01-03",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.sixflags.com/knotts/events/merry-farm",
+  "ticket_link": "https://www.sixflags.com/knotts/events/merry-farm",
+  "venue_name": "Knott's Berry Farm",
+  "venue_city": "Buena Park",
+  "venue_state": "CA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Knott's Berry Farm",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Knott's Merry Farm",
+  "title": "Knott's Merry Farm 2026 | Buena Park",
+  "description": "Knott's Merry Farm 2026: Nov 20 to Jan 3, Knott's Berry Farm, Buena Park. Ticketed.",
+  "where_short": "Knott's Berry Farm, Buena Park",
+  "when_long": "Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)",
+  "when_short": "Nov 20 to Jan 3",
+  "cost_short": "Ticketed",
+  "ages_short": "All ages",
+  "about": [
+   "From November 20 to January 3, Knott's dresses the whole park for Christmas, and the shows, the light displays and most rides come with regular admission. The two we'd plan the day around: the ice show starring Snoopy and the Peanuts gang, and Santa's Christmas Cabin, where kids meet Santa over cookies and hot chocolate.",
+   "Ghost Town becomes a Christmas Crafts Village with local artisans, glass blowers and chainsaw carvers, Calico has a Snow and Glow moment set to music, and the whole park lights up together once a night. Santa's Cabin opens about 30 minutes after the park does."
+  ],
+  "ld_description": "From November 20 to January 3, Knott's dresses the whole park for Christmas, and the shows, the light displays and most rides come with regular admission. The two we'd plan the day around: the ice show starring Snoopy and the Peanuts gang, and Santa's Christmas Cabin, where kids meet Santa over cookies and hot chocolate. Ghost Town becomes a Christmas Crafts Village with local artisans, glass blowers and chainsaw carvers, Calico has a Snow and Glow moment set to music, and the whole park lights up together once a night. Santa's Cabin opens about 30 minutes after the park does.",
+  "schedule_note": "Dates and times come from Knott's Berry Farm's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Included with park admission (tickets from $65 online); food, drinks and some holiday experiences cost extra"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Knott's Berry Farm",
+    "name": "Knott's Berry Farm",
+    "street": "8039 Beach Blvd",
+    "city": "Buena Park",
+    "zip": "90620"
+   }
+  ],
+  "locations_note": "",
+  "tip": "Show times change by day, so check the Knott's app for the ice show before you go and plan the rest around it.",
+  "faq": [
+   [
+    "When is Knott's Merry Farm in 2026?",
+    "Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)."
+   ],
+   [
+    "Where is Knott's Merry Farm?",
+    "Knott's Berry Farm, 8039 Beach Blvd, Buena Park, CA 90620."
+   ],
+   [
+    "How much does Knott's Merry Farm cost?",
+    "Included with park admission (tickets from $65 online); food, drinks and some holiday experiences cost extra."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "url": "/christmas-events/los-angeles-ca",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "California",
+   "url": "/christmas-events/california"
+  },
+  "filter": {
+   "ty": "theme park santa",
+   "fl": "weekend",
+   "town": "Buena Park"
+  },
+  "hero_sub": "From November 20 to January 3, Knott's dresses the whole park for Christmas, and the shows, the light displays and most rides come with regular admission.",
+  "card": {
+   "tag": "Holiday event",
+   "date_badge": [
+    "Nov",
+    "20",
+    "to Jan 3"
+   ],
+   "when": "Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)",
+   "where": "Knott's Berry Farm, Buena Park",
+   "cost": "Ticketed",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Buena Park, CA",
+  "hero_chips": [
+   "Nov 20 to Jan 3",
+   "Ticketed",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Knott's Berry Farm.",
+  "card_pills": [
+   "Holiday event"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)",
+    ""
+   ],
+   [
+    "where",
+    "Knott's Berry Farm",
+    "8039 Beach Blvd, Buena Park"
+   ],
+   [
+    "cost",
+    "Ticketed",
+    "Included with park admission (tickets from $65 online); food, drinks and some holiday experiences cost extra"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Knott's Berry Farm"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Knott's Berry Farm.",
+  "organizer_url": "https://www.sixflags.com/knotts/events/merry-farm",
+  "dates_list": [
+   [
+    "November 20, 2026 to January 3, 2027",
+    "Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+    "tag": "Holiday train",
+    "name": "North Pole Railway at Travel Town",
+    "when": "Nov 27 to Dec 24",
+    "where": "Griffith Park",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/l-a-zoo-lights-los-angeles-ca",
+    "tag": "Holiday lights",
+    "name": "L.A. Zoo Lights",
+    "when": "Nov 20 to Jan 10",
+    "where": "Griffith Park",
+    "near": "From $19"
+   },
+   {
+    "url": "/christmas-events/enchanted-forest-of-light-la-canada-flintridge-ca",
+    "tag": "Holiday lights",
+    "name": "Enchanted Forest of Light",
+    "when": "Nov 22 to Jan 9",
+    "where": "Descanso Gardens",
+    "near": "Ticketed"
+   }
+  ],
+  "nearby_h": "More Christmas events around Los Angeles",
+  "quick": [
+   [
+    "When is Knott's Merry Farm in 2026?",
+    "Knott's Merry Farm runs Friday, November 20, 2026 to Sunday, January 3, 2027 (during park hours)."
+   ],
+   [
+    "Where is Knott's Merry Farm?",
+    "Knott's Merry Farm is at Knott's Berry Farm, 8039 Beach Blvd, Buena Park, CA 90620."
+   ],
+   [
+    "How much does Knott's Merry Farm cost?",
+    "Included with park admission (tickets from $65 online); food, drinks and some holiday experiences cost extra. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Knott's Merry Farm good for kids?",
+    "Yes. Show times change by day, so check the Knott's app for the ice show before you go and plan the rest around it."
+   ],
+   [
+    "Who runs Knott's Merry Farm?",
+    "Knott's Merry Farm is run by Knott's Berry Farm. Rally Takes the Train checked these details on Knott's Berry Farm's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.sixflags.com/knotts/events/merry-farm",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.sixflags.com/knotts/events/merry-farm",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": false
+  }
+ }
+}

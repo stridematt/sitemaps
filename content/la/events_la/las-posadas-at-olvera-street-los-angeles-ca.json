@@ -1,0 +1,216 @@
+{
+ "slug": "las-posadas-at-olvera-street-los-angeles-ca",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-los-angeles-las-posadas-at-olvera-street",
+ "survey": {
+  "event_name": "Las Posadas at Olvera Street",
+  "start_date": "2026-12-16",
+  "end_date": "2026-12-24",
+  "start_time": "18:30",
+  "end_time": "",
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.olveraevents.com/olvera-street-las-posadas",
+  "ticket_link": "https://www.olveraevents.com/olvera-street-las-posadas",
+  "venue_name": "Olvera Street, El Pueblo de Los Angeles",
+  "venue_city": "Los Angeles",
+  "venue_state": "CA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Olvera Street Events",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Las Posadas at Olvera Street",
+  "title": "Las Posadas at Olvera Street 2026 | LA",
+  "description": "Las Posadas at Olvera Street 2026: Dec 16 to Dec 24, Olvera Street, El Pueblo de Los Angeles, Los Angeles. Free.",
+  "where_short": "Olvera Street, El Pueblo de Los Angeles, Los Angeles",
+  "when_long": "Nightly, Wednesday, December 16 to Thursday, December 24, 2026; children's piñata 6:30 pm, procession 7:15 pm",
+  "when_short": "Dec 16 to Dec 24",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "Las Posadas has been part of Olvera Street since 1930, and it's the most moving free thing we know of in Los Angeles at Christmas. Every night from December 16 to 24, a candlelit procession follows Mary and Joseph from shop to shop asking for shelter, singing the old songs, until they're finally let in.",
+   "Each night starts with a children's piñata in the plaza at 6:30 pm, and the procession begins at 7:15 pm in front of the Avila Adobe, the oldest house in Los Angeles. On Christmas Eve, a live Mary and Joseph walk the procession. Union Station is right across Alameda Street, so the Metro is the easy way in."
+  ],
+  "ld_description": "Las Posadas has been part of Olvera Street since 1930, and it's the most moving free thing we know of in Los Angeles at Christmas. Every night from December 16 to 24, a candlelit procession follows Mary and Joseph from shop to shop asking for shelter, singing the old songs, until they're finally let in. Each night starts with a children's piñata in the plaza at 6:30 pm, and the procession begins at 7:15 pm in front of the Avila Adobe, the oldest house in Los Angeles. On Christmas Eve, a live Mary and Joseph walk the procession. Union Station is right across Alameda Street, so the Metro is the easy way in.",
+  "schedule_note": "Dates and times come from Olvera Street Events's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Olvera Street, El Pueblo de Los Angeles",
+    "name": "Olvera Street, El Pueblo de Los Angeles",
+    "street": "125 Paseo de la Plaza",
+    "city": "Los Angeles",
+    "zip": "90012"
+   }
+  ],
+  "locations_note": "",
+  "tip": "Eat early, because most Olvera Street restaurants close around 7 pm. Kids 3 to 12 can join the piñata, so get to the plaza before 6:30.",
+  "faq": [
+   [
+    "When is Las Posadas at Olvera Street in 2026?",
+    "Nightly, Wednesday, December 16 to Thursday, December 24, 2026; children's piñata 6:30 pm, procession 7:15 pm."
+   ],
+   [
+    "Where is Las Posadas at Olvera Street?",
+    "Olvera Street, Avila Adobe, 125 Paseo de la Plaza, Los Angeles, CA 90012."
+   ],
+   [
+    "How much does Las Posadas at Olvera Street cost?",
+    "Free."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "url": "/christmas-events/los-angeles-ca",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "California",
+   "url": "/christmas-events/california"
+  },
+  "filter": {
+   "ty": "culture santa",
+   "fl": "free",
+   "town": "Los Angeles"
+  },
+  "hero_sub": "Las Posadas has been part of Olvera Street since 1930, and it's the most moving free thing we know of in Los Angeles at Christmas.",
+  "card": {
+   "tag": "Christmas tradition",
+   "date_badge": [
+    "Dec",
+    "16",
+    "to Dec 24"
+   ],
+   "when": "Nightly, Wednesday, December 16 to Thursday, December 24, 2026; children's piñata 6:30 pm, procession 7:15 pm",
+   "where": "Olvera Street, El Pueblo de Los Angeles, Los Angeles",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Los Angeles, CA",
+  "hero_chips": [
+   "Dec 16 to Dec 24",
+   "Free",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Olvera Street Events.",
+  "card_pills": [
+   "Christmas tradition"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly, Wednesday, December 16 to Thursday, December 24, 2026",
+    "children's piñata 6:30 pm, procession 7:15 pm"
+   ],
+   [
+    "where",
+    "Olvera Street, El Pueblo de Los Angeles",
+    "125 Paseo de la Plaza, Los Angeles"
+   ],
+   [
+    "cost",
+    "Free",
+    "Free"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Olvera Street Events"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Olvera Street Events.",
+  "organizer_url": "https://www.olveraevents.com/olvera-street-las-posadas",
+  "dates_list": [
+   [
+    "December 16, 2026 to December 24, 2026",
+    "children's piñata 6:30 pm, procession 7:15 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+    "tag": "Holiday train",
+    "name": "North Pole Railway at Travel Town",
+    "when": "Nov 27 to Dec 24",
+    "where": "Griffith Park",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/l-a-zoo-lights-los-angeles-ca",
+    "tag": "Holiday lights",
+    "name": "L.A. Zoo Lights",
+    "when": "Nov 20 to Jan 10",
+    "where": "Griffith Park",
+    "near": "From $19"
+   },
+   {
+    "url": "/christmas-events/enchanted-forest-of-light-la-canada-flintridge-ca",
+    "tag": "Holiday lights",
+    "name": "Enchanted Forest of Light",
+    "when": "Nov 22 to Jan 9",
+    "where": "Descanso Gardens",
+    "near": "Ticketed"
+   }
+  ],
+  "nearby_h": "More Christmas events around Los Angeles",
+  "quick": [
+   [
+    "When is Las Posadas at Olvera Street in 2026?",
+    "Las Posadas at Olvera Street runs Nightly, Wednesday, December 16 to Thursday, December 24, 2026; children's piñata 6:30 pm, procession 7:15 pm."
+   ],
+   [
+    "Where is Las Posadas at Olvera Street?",
+    "Las Posadas at Olvera Street is at Olvera Street, Avila Adobe, 125 Paseo de la Plaza, Los Angeles, CA 90012."
+   ],
+   [
+    "How much does Las Posadas at Olvera Street cost?",
+    "Free. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Las Posadas at Olvera Street good for kids?",
+    "Yes. Eat early, because most Olvera Street restaurants close around 7 pm. Kids 3 to 12 can join the piñata, so get to the plaza before 6:30."
+   ],
+   [
+    "Who runs Las Posadas at Olvera Street?",
+    "Las Posadas at Olvera Street is run by Olvera Street Events. Rally Takes the Train checked these details on Olvera Street Events's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.olveraevents.com/olvera-street-las-posadas",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.olveraevents.com/olvera-street-las-posadas",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "price": 0
+   },
+   "isAccessibleForFree": true
+  }
+ }
+}

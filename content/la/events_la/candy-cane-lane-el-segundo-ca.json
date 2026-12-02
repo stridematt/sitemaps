@@ -1,0 +1,216 @@
+{
+ "slug": "candy-cane-lane-el-segundo-ca",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-el-segundo-candy-cane-lane",
+ "survey": {
+  "event_name": "Candy Cane Lane in El Segundo",
+  "start_date": "2026-12-12",
+  "end_date": "2026-12-23",
+  "start_time": "17:00",
+  "end_time": "",
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.elsegundo.gov/our-city/candy-cane-lane-in-el-segundo-information-for-visitors",
+  "ticket_link": "https://www.elsegundo.gov/our-city/candy-cane-lane-in-el-segundo-information-for-visitors",
+  "venue_name": "Candy Cane Lane",
+  "venue_city": "El Segundo",
+  "venue_state": "CA",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "City of El Segundo",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Candy Cane Lane in El Segundo",
+  "title": "Candy Cane Lane in El Segundo 2026 | El Segundo",
+  "description": "Candy Cane Lane in El Segundo 2026: Dec 12 to Dec 23, Candy Cane Lane, El Segundo. Free.",
+  "where_short": "Candy Cane Lane, El Segundo",
+  "when_long": "Nightly, Saturday, December 12 to Wednesday, December 23, 2026, 5 to 10 pm; Santa arrives at 7 pm on December 12",
+  "when_short": "Dec 12 to Dec 23",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "The block of East Acacia Avenue that inspired the Eddie Murphy movie, and in our opinion the best neighborhood lights in Los Angeles County. This is its 76th year, and the street is walking only from 5 to 10 pm every night from December 12 to 23.",
+   "Santa arrives at the kickoff at 7 pm on Saturday, December 12. Parking around the block is closed to visitors, so use the free shuttle from Recreation Park or the El Segundo Public Library, which runs 4:30 to 10 pm every night of the season."
+  ],
+  "ld_description": "The block of East Acacia Avenue that inspired the Eddie Murphy movie, and in our opinion the best neighborhood lights in Los Angeles County. This is its 76th year, and the street is walking only from 5 to 10 pm every night from December 12 to 23. Santa arrives at the kickoff at 7 pm on Saturday, December 12. Parking around the block is closed to visitors, so use the free shuttle from Recreation Park or the El Segundo Public Library, which runs 4:30 to 10 pm every night of the season.",
+  "schedule_note": "Dates and times come from City of El Segundo's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Candy Cane Lane",
+    "name": "Candy Cane Lane",
+    "street": "1200 E Acacia Ave",
+    "city": "El Segundo",
+    "zip": "90245"
+   }
+  ],
+  "locations_note": "",
+  "tip": "Take the shuttle and come on a weeknight. The homeowners turn the lights off at 10 pm, so aim to arrive by 8.",
+  "faq": [
+   [
+    "When is Candy Cane Lane in El Segundo in 2026?",
+    "Nightly, Saturday, December 12 to Wednesday, December 23, 2026, 5 to 10 pm; Santa arrives at 7 pm on December 12."
+   ],
+   [
+    "Where is Candy Cane Lane in El Segundo?",
+    "Candy Cane Lane, 1200 block of E Acacia Ave, El Segundo, CA 90245."
+   ],
+   [
+    "How much does Candy Cane Lane in El Segundo cost?",
+    "Free."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "url": "/christmas-events/los-angeles-ca",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "California",
+   "url": "/christmas-events/california"
+  },
+  "filter": {
+   "ty": "lights",
+   "fl": "free",
+   "town": "El Segundo"
+  },
+  "hero_sub": "The block of East Acacia Avenue that inspired the Eddie Murphy movie, and in our opinion the best neighborhood lights in Los Angeles County.",
+  "card": {
+   "tag": "Christmas lights",
+   "date_badge": [
+    "Dec",
+    "12",
+    "to Dec 23"
+   ],
+   "when": "Nightly, Saturday, December 12 to Wednesday, December 23, 2026, 5 to 10 pm; Santa arrives at 7 pm on December 12",
+   "where": "Candy Cane Lane, El Segundo",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · El Segundo, CA",
+  "hero_chips": [
+   "Dec 12 to Dec 23",
+   "Free",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by City of El Segundo.",
+  "card_pills": [
+   "Christmas lights"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Nightly, Saturday, December 12 to Wednesday, December 23, 2026, 5 to 10 pm",
+    "Santa arrives at 7 pm on December 12"
+   ],
+   [
+    "where",
+    "Candy Cane Lane",
+    "1200 E Acacia Ave, El Segundo"
+   ],
+   [
+    "cost",
+    "Free",
+    "Free"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "City of El Segundo"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with City of El Segundo.",
+  "organizer_url": "https://www.elsegundo.gov/our-city/candy-cane-lane-in-el-segundo-information-for-visitors",
+  "dates_list": [
+   [
+    "December 12, 2026 to December 23, 2026",
+    "Santa arrives at 7 pm on December 12"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+    "tag": "Holiday train",
+    "name": "North Pole Railway at Travel Town",
+    "when": "Nov 27 to Dec 24",
+    "where": "Griffith Park",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/l-a-zoo-lights-los-angeles-ca",
+    "tag": "Holiday lights",
+    "name": "L.A. Zoo Lights",
+    "when": "Nov 20 to Jan 10",
+    "where": "Griffith Park",
+    "near": "From $19"
+   },
+   {
+    "url": "/christmas-events/enchanted-forest-of-light-la-canada-flintridge-ca",
+    "tag": "Holiday lights",
+    "name": "Enchanted Forest of Light",
+    "when": "Nov 22 to Jan 9",
+    "where": "Descanso Gardens",
+    "near": "Ticketed"
+   }
+  ],
+  "nearby_h": "More Christmas events around Los Angeles",
+  "quick": [
+   [
+    "When is Candy Cane Lane in El Segundo in 2026?",
+    "Candy Cane Lane in El Segundo runs Nightly, Saturday, December 12 to Wednesday, December 23, 2026, 5 to 10 pm; Santa arrives at 7 pm on December 12."
+   ],
+   [
+    "Where is Candy Cane Lane in El Segundo?",
+    "Candy Cane Lane in El Segundo is at Candy Cane Lane, 1200 block of E Acacia Ave, El Segundo, CA 90245."
+   ],
+   [
+    "How much does Candy Cane Lane in El Segundo cost?",
+    "Free. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Candy Cane Lane in El Segundo good for kids?",
+    "Yes. Take the shuttle and come on a weeknight. The homeowners turn the lights off at 10 pm, so aim to arrive by 8."
+   ],
+   [
+    "Who runs Candy Cane Lane in El Segundo?",
+    "Candy Cane Lane in El Segundo is run by City of El Segundo. Rally Takes the Train checked these details on City of El Segundo's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.elsegundo.gov/our-city/candy-cane-lane-in-el-segundo-information-for-visitors",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.elsegundo.gov/our-city/candy-cane-lane-in-el-segundo-information-for-visitors",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "price": 0
+   },
+   "isAccessibleForFree": true
+  }
+ }
+}

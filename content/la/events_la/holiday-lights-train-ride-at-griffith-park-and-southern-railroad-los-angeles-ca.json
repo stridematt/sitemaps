@@ -1,0 +1,215 @@
+{
+ "slug": "holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-los-angeles-holiday-lights-train-ride-griffith-park",
+ "survey": {
+  "event_name": "Holiday Lights Train Ride at Griffith Park & Southern Railroad",
+  "start_date": "2026-11-21",
+  "end_date": "2027-01-03",
+  "start_time": "17:00",
+  "end_time": "",
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+  "ticket_link": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+  "venue_name": "Griffith Park & Southern Railroad",
+  "venue_city": "Los Angeles",
+  "venue_state": "CA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Griffith Park Train Rides",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Holiday Lights Train Ride at Griffith Park & Southern Railroad",
+  "title": "Holiday Lights Train Ride at Griffith Park & Southern Railroad",
+  "description": "Holiday Lights Train Ride at Griffith Park & Southern Railroad 2026: Nov 21 to Jan 3, Griffith Park & Southern Railroad, Los Angeles. Ticketed.",
+  "where_short": "Griffith Park & Southern Railroad, Los Angeles",
+  "when_long": "Saturday, November 21, 2026 to Sunday, January 3, 2027; Monday to Thursday 5 to 8 pm, Friday to Sunday 5 to 9 pm; closed Nov 26, Dec 24, Dec 25 and Dec 31",
+  "when_short": "Nov 21 to Jan 3",
+  "cost_short": "Ticketed",
+  "ages_short": "All ages",
+  "about": [
+   "This is the Griffith Park Christmas train people mean when they search for it: the little train on the east side of the park, by the pony rides, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights. It has been running since 1948, and the holiday ride is one of the cheapest Christmas outings in Los Angeles.",
+   "Trains leave about every 20 minutes from 5 pm, with the last train at 8 pm Monday to Thursday and 9 pm Friday to Sunday, from November 21 through January 3. It's closed Thanksgiving, December 24, 25 and 31. Heavy rain or high wind can close it, so check their Instagram on a wet night."
+  ],
+  "ld_description": "This is the Griffith Park Christmas train people mean when they search for it: the little train on the east side of the park, by the pony rides, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights. It has been running since 1948, and the holiday ride is one of the cheapest Christmas outings in Los Angeles. Trains leave about every 20 minutes from 5 pm, with the last train at 8 pm Monday to Thursday and 9 pm Friday to Sunday, from November 21 through January 3. It's closed Thanksgiving, December 24, 25 and 31. Heavy rain or high wind can close it, so check their Instagram on a wet night.",
+  "schedule_note": "Dates and times come from Griffith Park Train Rides's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "From $10 a person; 18 months and under ride free with a paid adult"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Griffith Park & Southern Railroad",
+    "name": "Griffith Park & Southern Railroad",
+    "street": "4400 Crystal Springs Dr",
+    "city": "Los Angeles",
+    "zip": "90027"
+   }
+  ],
+  "locations_note": "",
+  "tip": "Santa isn't part of this ride, so pair it with the North Pole Railway at Travel Town or Zoo Lights on the same night if your kids want him. Go on a weeknight for the shortest line.",
+  "faq": [
+   [
+    "When is Holiday Lights Train Ride at Griffith Park & Southern Railroad in 2026?",
+    "Saturday, November 21, 2026 to Sunday, January 3, 2027; Monday to Thursday 5 to 8 pm, Friday to Sunday 5 to 9 pm; closed Nov 26, Dec 24, Dec 25 and Dec 31."
+   ],
+   [
+    "Where is Holiday Lights Train Ride at Griffith Park & Southern Railroad?",
+    "Griffith Park & Southern Railroad, 4400 Crystal Springs Dr, Los Angeles, CA 90027."
+   ],
+   [
+    "How much does Holiday Lights Train Ride at Griffith Park & Southern Railroad cost?",
+    "From $10 a person; 18 months and under ride free with a paid adult."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "url": "/christmas-events/los-angeles-ca",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "California",
+   "url": "/christmas-events/california"
+  },
+  "filter": {
+   "ty": "trains lights",
+   "fl": "weekend",
+   "town": "Los Angeles"
+  },
+  "hero_sub": "This is the Griffith Park Christmas train people mean when they search for it: the little train on the east side of the park, by the pony rides, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights.",
+  "card": {
+   "tag": "Holiday train",
+   "date_badge": [
+    "Nov",
+    "21",
+    "to Jan 3"
+   ],
+   "when": "Saturday, November 21, 2026 to Sunday, January 3, 2027; Monday to Thursday 5 to 8 pm, Friday to Sunday 5 to 9 pm; closed Nov 26, Dec 24, Dec 25 and Dec 31",
+   "where": "Griffith Park & Southern Railroad, Los Angeles",
+   "cost": "Ticketed",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Los Angeles, CA",
+  "hero_chips": [
+   "Nov 21 to Jan 3",
+   "Ticketed",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Griffith Park Train Rides.",
+  "card_pills": [
+   "Holiday train"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, November 21, 2026 to Sunday, January 3, 2027",
+    "Monday to Thursday 5 to 8 pm, Friday to Sunday 5 to 9 pm"
+   ],
+   [
+    "where",
+    "Griffith Park & Southern Railroad",
+    "4400 Crystal Springs Dr, Los Angeles"
+   ],
+   [
+    "cost",
+    "Ticketed",
+    "From $10 a person; 18 months and under ride free with a paid adult"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Griffith Park Train Rides"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with Griffith Park Train Rides.",
+  "organizer_url": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+  "dates_list": [
+   [
+    "November 21, 2026 to January 3, 2027",
+    "closed Nov 26, Dec 24, Dec 25 and Dec 31"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+    "tag": "Holiday train",
+    "name": "North Pole Railway at Travel Town",
+    "when": "Nov 27 to Dec 24",
+    "where": "Griffith Park",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/l-a-zoo-lights-los-angeles-ca",
+    "tag": "Holiday lights",
+    "name": "L.A. Zoo Lights",
+    "when": "Nov 20 to Jan 10",
+    "where": "Griffith Park",
+    "near": "From $19"
+   },
+   {
+    "url": "/christmas-events/enchanted-forest-of-light-la-canada-flintridge-ca",
+    "tag": "Holiday lights",
+    "name": "Enchanted Forest of Light",
+    "when": "Nov 22 to Jan 9",
+    "where": "Descanso Gardens",
+    "near": "Ticketed"
+   }
+  ],
+  "nearby_h": "More Christmas events around Los Angeles",
+  "quick": [
+   [
+    "When is Holiday Lights Train Ride at Griffith Park & Southern Railroad in 2026?",
+    "Holiday Lights Train Ride at Griffith Park & Southern Railroad runs Saturday, November 21, 2026 to Sunday, January 3, 2027; Monday to Thursday 5 to 8 pm, Friday to Sunday 5 to 9 pm; closed Nov 26, Dec 24, Dec 25 and Dec 31."
+   ],
+   [
+    "Where is Holiday Lights Train Ride at Griffith Park & Southern Railroad?",
+    "Holiday Lights Train Ride at Griffith Park & Southern Railroad is at Griffith Park & Southern Railroad, 4400 Crystal Springs Dr, Los Angeles, CA 90027."
+   ],
+   [
+    "How much does Holiday Lights Train Ride at Griffith Park & Southern Railroad cost?",
+    "From $10 a person; 18 months and under ride free with a paid adult. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Holiday Lights Train Ride at Griffith Park & Southern Railroad good for kids?",
+    "Yes. Santa isn't part of this ride, so pair it with the North Pole Railway at Travel Town or Zoo Lights on the same night if your kids want him. Go on a weeknight for the shortest line."
+   ],
+   [
+    "Who runs Holiday Lights Train Ride at Griffith Park & Southern Railroad?",
+    "Holiday Lights Train Ride at Griffith Park & Southern Railroad is run by Griffith Park Train Rides. Rally Takes the Train checked these details on Griffith Park Train Rides's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": false
+  }
+ }
+}

@@ -1,0 +1,215 @@
+{
+ "slug": "a-christmas-carol-at-a-noise-within-pasadena-ca",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-pasadena-a-christmas-carol-at-a-noise-within",
+ "survey": {
+  "event_name": "A Christmas Carol at A Noise Within",
+  "start_date": "2026-11-28",
+  "end_date": "2026-12-24",
+  "start_time": "14:00",
+  "end_time": "",
+  "timezone": "America/Los_Angeles",
+  "website": "https://www.anoisewithin.org/play/a-christmas-carol-5/",
+  "ticket_link": "https://www.anoisewithin.org/play/a-christmas-carol-5/",
+  "venue_name": "A Noise Within",
+  "venue_city": "Pasadena",
+  "venue_state": "CA",
+  "venue_country": "United States",
+  "cost": "Paid",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "A Noise Within",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "A Christmas Carol at A Noise Within",
+  "title": "A Christmas Carol at A Noise Within 2026 | Pasadena",
+  "description": "A Christmas Carol at A Noise Within 2026: Nov 28 to Dec 24, A Noise Within, Pasadena. Ticketed.",
+  "where_short": "A Noise Within, Pasadena",
+  "when_long": "Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)",
+  "when_short": "Nov 28 to Dec 24",
+  "cost_short": "Ticketed",
+  "ages_short": "Families",
+  "about": [
+   "The Christmas Carol we'd pick for a first family theater trip in Los Angeles. A Noise Within's version is full of music, and the company publishes a family guide so you can prepare kids for the ghosts before you go.",
+   "It runs November 28 through December 24 in east Pasadena, with weekend matinees. The season includes a teen night on December 5 and audio-described performances for patrons who are blind or have low vision."
+  ],
+  "ld_description": "The Christmas Carol we'd pick for a first family theater trip in Los Angeles. A Noise Within's version is full of music, and the company publishes a family guide so you can prepare kids for the ghosts before you go. It runs November 28 through December 24 in east Pasadena, with weekend matinees. The season includes a teen night on December 5 and audio-described performances for patrons who are blind or have low vision.",
+  "schedule_note": "Dates and times come from A Noise Within's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Ticketed; prices on A Noise Within's site"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "A Noise Within",
+    "name": "A Noise Within",
+    "street": "3352 E Foothill Blvd",
+    "city": "Pasadena",
+    "zip": "91107"
+   }
+  ],
+  "locations_note": "",
+  "tip": "Read the theater's family guide together the night before, so the Ghost of Christmas Yet to Come is a familiar face rather than a surprise.",
+  "faq": [
+   [
+    "When is A Christmas Carol at A Noise Within in 2026?",
+    "Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)."
+   ],
+   [
+    "Where is A Christmas Carol at A Noise Within?",
+    "A Noise Within, 3352 E Foothill Blvd, Pasadena, CA 91107."
+   ],
+   [
+    "How much does A Christmas Carol at A Noise Within cost?",
+    "Ticketed; prices on A Noise Within's site."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "Los Angeles",
+    "url": "/christmas-events/los-angeles-ca",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "California",
+   "url": "/christmas-events/california"
+  },
+  "filter": {
+   "ty": "shows",
+   "fl": "weekend",
+   "town": "Pasadena"
+  },
+  "hero_sub": "The Christmas Carol we'd pick for a first family theater trip in Los Angeles.",
+  "card": {
+   "tag": "Holiday show",
+   "date_badge": [
+    "Nov",
+    "28",
+    "to Dec 24"
+   ],
+   "when": "Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)",
+   "where": "A Noise Within, Pasadena",
+   "cost": "Ticketed",
+   "ages": "Families",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · Pasadena, CA",
+  "hero_chips": [
+   "Nov 28 to Dec 24",
+   "Ticketed",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by A Noise Within.",
+  "card_pills": [
+   "Holiday show"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)",
+    ""
+   ],
+   [
+    "where",
+    "A Noise Within",
+    "3352 E Foothill Blvd, Pasadena"
+   ],
+   [
+    "cost",
+    "Ticketed",
+    "Ticketed; prices on A Noise Within's site"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "A Noise Within"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details and any sign-up are with A Noise Within.",
+  "organizer_url": "https://www.anoisewithin.org/play/a-christmas-carol-5/",
+  "dates_list": [
+   [
+    "November 28, 2026 to December 24, 2026",
+    "Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+    "tag": "Holiday train",
+    "name": "North Pole Railway at Travel Town",
+    "when": "Nov 27 to Dec 24",
+    "where": "Griffith Park",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/l-a-zoo-lights-los-angeles-ca",
+    "tag": "Holiday lights",
+    "name": "L.A. Zoo Lights",
+    "when": "Nov 20 to Jan 10",
+    "where": "Griffith Park",
+    "near": "From $19"
+   },
+   {
+    "url": "/christmas-events/enchanted-forest-of-light-la-canada-flintridge-ca",
+    "tag": "Holiday lights",
+    "name": "Enchanted Forest of Light",
+    "when": "Nov 22 to Jan 9",
+    "where": "Descanso Gardens",
+    "near": "Ticketed"
+   }
+  ],
+  "nearby_h": "More Christmas events around Los Angeles",
+  "quick": [
+   [
+    "When is A Christmas Carol at A Noise Within in 2026?",
+    "A Christmas Carol at A Noise Within runs Saturday, November 28 to Thursday, December 24, 2026 (matinees and evenings)."
+   ],
+   [
+    "Where is A Christmas Carol at A Noise Within?",
+    "A Christmas Carol at A Noise Within is at A Noise Within, 3352 E Foothill Blvd, Pasadena, CA 91107."
+   ],
+   [
+    "How much does A Christmas Carol at A Noise Within cost?",
+    "Ticketed; prices on A Noise Within's site. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is A Christmas Carol at A Noise Within good for kids?",
+    "Yes. Read the theater's family guide together the night before, so the Ghost of Christmas Yet to Come is a familiar face rather than a surprise."
+   ],
+   [
+    "Who runs A Christmas Carol at A Noise Within?",
+    "A Christmas Carol at A Noise Within is run by A Noise Within. Rally Takes the Train checked these details on A Noise Within's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://www.anoisewithin.org/play/a-christmas-carol-5/",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://www.anoisewithin.org/play/a-christmas-carol-5/",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": false
+  }
+ }
+}
