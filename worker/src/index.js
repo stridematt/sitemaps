@@ -7826,6 +7826,22 @@ function runHealer0(kind, html, live, path, today, cardDb) {
 }
 __name(runHealer, "runHealer");
 var BUILD = "dev";
+/* Dec 1 2026 (peak season, Google traffic to /christmas-events/ fell): two thirds of the 5,209 city pages list
+   fewer than 5 events, 2,381 fewer than 3. Those thin pages ask search engines not to index them ("noindex, follow":
+   their links to event pages still count). The count is the page's live event count (tools/truth/live.json, the
+   same number the page shows), so a city flips back to indexable by itself once it reaches THIN_MIN events. */
+var THIN_MIN = 3;
+function thinNoindex(html, live, path) {
+  const c = live && live.pages && live.pages[path];
+  if (!c || !(Number(c[0]) < THIN_MIN)) return html;
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  let head = html.slice(0, a);
+  if (/<meta name="robots" content="[^"]*noindex/i.test(head)) return html;
+  if (/<meta name="robots"[^>]*>/i.test(head)) head = head.replace(/<meta name="robots" content="([^"]*)"\s*\/?>/i, (m, v) => `<meta name="robots" content="noindex, follow${v ? ", " + v : ""}">`);
+  else head += '<meta name="robots" content="noindex, follow">\n';
+  return head + html.slice(a);
+}
+__name(thinNoindex, "thinNoindex");
 async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
   const key = `https://rtt-heal.internal${path}?d=${today}&v=${encodeURIComponent(live.generated || "")}&b=${BUILD}`;
@@ -7848,7 +7864,7 @@ async function healed(request, path, kind, live, ctx, env) {
   } catch (e) {
     out = null;
   }
-  const body = noVignette(out || html);
+  const body = kind === "city" ? thinNoindex(noVignette(out || html), live, path) : noVignette(out || html);
   if (kind === "city" && cardDb) ctx.waitUntil(savePageCounts(env, path, body, cardDb).catch((e) => console.log("page counts", e && e.message)));
   const ttl = kind === "city" && env && env.EVENTS_DB && !cardDb ? 120 : 3600;   // database check failed: retry soon
   ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })).catch(() => {
@@ -8162,7 +8178,7 @@ async function handle(request, ctx, env) {
         headers.set("cache-control", "private, no-store");
         headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
         if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
-        const resp = new Response(out || html, { status: 200, headers });
+        const resp = new Response(kind === "city" ? thinNoindex(out || html, live, path) : (out || html), { status: 200, headers });
         const r = entry ? tag(resp, entry) : forBrowser(resp);
         r.headers.set("cache-control", "private, no-store");
         return r;
@@ -8293,5 +8309,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
