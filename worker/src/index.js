@@ -7849,7 +7849,7 @@ async function healed(request, path, kind, live, ctx, env) {
   } catch (e) {
     out = null;
   }
-  const body = hoistLd(noVignette(out || html));
+  const body = kind === "city" ? hoistLd(noVignette(out || html)) : noVignette(out || html);
   if (kind === "city" && cardDb) ctx.waitUntil(savePageCounts(env, path, body, cardDb).catch((e) => console.log("page counts", e && e.message)));
   const ttl = kind === "city" && env && env.EVENTS_DB && !cardDb ? 120 : 3600;   // database check failed: retry soon
   ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })).catch(() => {
@@ -8163,7 +8163,7 @@ async function handle(request, ctx, env) {
         headers.set("cache-control", "private, no-store");
         headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
         if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
-        const resp = new Response(hoistLd(out || html), { status: 200, headers });
+        const resp = new Response(kind === "city" ? hoistLd(out || html) : (out || html), { status: 200, headers });
         const r = entry ? tag(resp, entry) : forBrowser(resp);
         r.headers.set("cache-control", "private, no-store");
         return r;
