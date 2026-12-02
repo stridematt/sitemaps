@@ -1376,8 +1376,8 @@ function escapeXml(s) {
 __name(escapeXml, "escapeXml");
 /* ---- Dec 2 2026: city pages moving to the per-state collections (/new-york-events/new-york-city/best-christmas-activities).
    The events database (pages, kind='city') says which city pages are gone and which live page replaced each one (same
-   place and language). A gone city page answers 410 with a short "moved" note that links to the hub, never to the new
-   page (no redirect, by design). Every link on the site to a moved page is pointed at its new address, and the new page
+   place and language). A gone city page with a replacement answers 301 to it (Matt, Dec 2: keep the rankings); one with no
+   replacement answers 410 with a short "moved" note that links to the hub. Every link on the site to a moved page is pointed at its new address, and the new page
    is healed exactly like the old one (same counts key), so the hub counts carry on unchanged. ---- */
 var MOVES = { at: 0, gone: new Set(), to: new Map(), from: new Map() };
 var MOVES_TTL = 300000;
@@ -1409,6 +1409,10 @@ function movedPage(method) {
   return new Response(method === "HEAD" ? null : MOVED_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex", "x-rtt-moved": "1" } });
 }
 __name(movedPage, "movedPage");
+function movedRedirect(to, du, method) {
+  return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-moved": "301" } });
+}
+__name(movedRedirect, "movedRedirect");
 /* ---- Dec 2 2026: shared scripts and styles out of the page (NYC pilot). Large inline <script> and <style> blocks are
    moved into files named by their content (/rtt/s/<hash>.js|.css, stored in KV rtt-page-assets, cached for a year by
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
@@ -8729,7 +8733,10 @@ var index_default = {
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(du.pathname, env && env.RTT_ASSETS, request.method);
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
-{ const mv = await loadMoves(env); if (mv.gone.has(normPath(du.pathname))) return movedPage(request.method); }
+{ const mv = await loadMoves(env), gp = normPath(du.pathname);
+        // a moved city page sends readers and its rankings to the page that replaced it (Matt, 2026-12-02);
+        // a city page with no replacement still answers 410
+        if (mv.gone.has(gp)) { const to = mv.to.get(gp); return to ? movedRedirect(to, du, request.method) : movedPage(request.method); } }
       // Dec 2 2026 (Matt: "caching the finished page for everyone, signed-in Squarespace users included"): building the
       // NYC page (Squarespace, heal, explorer, weather, sprite, files) took about 1.3 s per request. Every visitor now
       // gets the finished page from this edge's cache, rebuilt at most every 5 minutes and on every deploy (BUILD).
@@ -8845,5 +8852,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
