@@ -47,6 +47,10 @@
    [
     "Which car is best for a wheelchair on the Cape Cod Polar Express?",
     "First class, which takes wheelchairs of any size and has accessible restrooms in two cars. Book a First Class Wheelchair ticket."
+   ],
+   [
+    "When do the Cape Cod Polar Express trains leave?",
+    "At 2 pm on select matinee dates, and at 4:30 and 7 pm, with a 6 pm train on some Thursdays, from Buzzards Bay on select days November 22 to December 23."
    ]
   ],
   "teaser": "Cape Cod's Polar Express leaves Buzzards Bay for a 90-minute trip north to a secret North Pole, with seats from double-decker rows to booths upstairs in a dome car. The 2 pm matinees cost less and suit toddlers.",
@@ -54,6 +58,7 @@
    "https://www.capetrain.com/rides/the-polar-express-train-ride/",
    "https://www.capetrain.com/about/polar-express-frequently-asked-questions/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Keep the whole party in one class and one reservation; two classes ride in two different cars, and seats cannot be changed at the depot."
  }
 }
