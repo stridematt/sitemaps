@@ -1,0 +1,216 @@
+{
+ "slug": "union-square-holiday-market-new-york-ny",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-new-york-union-square-holiday-market",
+ "survey": {
+  "event_name": "Union Square Holiday Market",
+  "start_date": "2026-11-12",
+  "end_date": "2026-12-24",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://urbanspacemarkets.com/pages/union-square",
+  "ticket_link": "https://urbanspacemarkets.com/pages/union-square",
+  "venue_name": "Union Square Park",
+  "venue_city": "New York",
+  "venue_state": "NY",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Urbanspace",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Union Square Holiday Market",
+  "title": "Union Square Holiday Market 2026 | NYC",
+  "description": "Union Square Holiday Market 2026: Nov 12 to Dec 24, Union Square Park, Manhattan. Free to walk, about 200 vendors.",
+  "where_short": "Union Square Park, Manhattan",
+  "when_long": "Thursday, November 12 to Thursday, December 24, 2026; Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm",
+  "when_short": "Nov 12 to Dec 24",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "Union Square is the market we’d send you to for gifts made by real people, and walking it costs nothing. Urbanspace sets up the open-air market in Union Square Park from November 12 to Christmas Eve, with about 200 vendors of local crafts and food.",
+   "It’s open 11 am to 8 pm Sunday to Wednesday, 11 am to 9 pm Thursday and Friday, and 10 am to 9 pm Saturday. The 4, 5, 6, L, N, Q, R and W trains all stop at 14 St-Union Sq, right at the edge of the market."
+  ],
+  "ld_description": "Union Square is the market we’d send you to for gifts made by real people, and walking it costs nothing. Urbanspace sets up the open-air market in Union Square Park from November 12 to Christmas Eve, with about 200 vendors of local crafts and food. It’s open 11 am to 8 pm Sunday to Wednesday, 11 am to 9 pm Thursday and Friday, and 10 am to 9 pm Saturday. The 4, 5, 6, L, N, Q, R and W trains all stop at 14 St-Union Sq, right at the edge of the market.",
+  "schedule_note": "Dates and times come from Urbanspace's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free to walk; vendors sell gifts and food"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Union Square Park",
+    "name": "Union Square Park",
+    "street": "Broadway and E 14th St",
+    "city": "New York",
+    "zip": "10003"
+   }
+  ],
+  "locations_note": "",
+  "tip": "The last day is December 24, so finish your Union Square shopping before Christmas. Weekday afternoons are easier with a stroller than Saturday evenings.",
+  "faq": [
+   [
+    "When is Union Square Holiday Market in 2026?",
+    "Thursday, November 12 to Thursday, December 24, 2026; Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm."
+   ],
+   [
+    "Where is Union Square Holiday Market?",
+    "Union Square Park, Broadway and E 14th St, New York, NY 10003."
+   ],
+   [
+    "How much does Union Square Holiday Market cost?",
+    "Free to walk; vendors sell gifts and food."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "New York City",
+    "url": "/new-york-events/new-york-city/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "New York",
+   "url": "/christmas-events/new-york"
+  },
+  "filter": {
+   "ty": "market food",
+   "fl": "free weekend",
+   "town": "New York"
+  },
+  "hero_sub": "Union Square is the market we’d send you to for gifts made by real people, and walking it costs nothing.",
+  "card": {
+   "tag": "Christmas event",
+   "date_badge": [
+    "Nov",
+    "12",
+    "to Dec 24"
+   ],
+   "when": "Thursday, November 12 to Thursday, December 24, 2026; Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm",
+   "where": "Union Square Park, Manhattan",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · New York, NY",
+  "hero_chips": [
+   "Nov 12 to Dec 24",
+   "Free",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Urbanspace.",
+  "card_pills": [
+   "Christmas event"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Thursday, November 12 to Thursday, December 24, 2026",
+    "Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm"
+   ],
+   [
+    "where",
+    "Union Square Park",
+    "Broadway and E 14th St, New York"
+   ],
+   [
+    "cost",
+    "Free",
+    "Free to walk; vendors sell gifts and food"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Urbanspace"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details are with Urbanspace.",
+  "organizer_url": "https://urbanspacemarkets.com/pages/union-square",
+  "dates_list": [
+   [
+    "November 12, 2026 to December 24, 2026",
+    "Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+    "tag": "Holiday event",
+    "name": "The Origami Holiday Tree",
+    "when": "Nov 23 to Jan 15",
+    "where": "New York",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/lightscape-brooklyn-ny",
+    "tag": "Holiday lights",
+    "name": "Lightscape",
+    "when": "Nov 20 to Jan 3",
+    "where": "Brooklyn",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/dyker-heights-christmas-lights-tour-brooklyn-ny",
+    "tag": "Holiday lights",
+    "name": "Dyker Heights Christmas Lights",
+    "when": "Dec",
+    "where": "Brooklyn",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More free Christmas events around New York City",
+  "quick": [
+   [
+    "When is Union Square Holiday Market in 2026?",
+    "Union Square Holiday Market runs Thursday, November 12 to Thursday, December 24, 2026; Sunday to Wednesday 11 am to 8 pm, Thursday and Friday 11 am to 9 pm, Saturday 10 am to 9 pm."
+   ],
+   [
+    "Where is Union Square Holiday Market?",
+    "Union Square Holiday Market is at Union Square Park, Broadway and E 14th St, New York, NY 10003."
+   ],
+   [
+    "How much does Union Square Holiday Market cost?",
+    "Free to walk; vendors sell gifts and food. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Union Square Holiday Market good for kids?",
+    "Yes. Union Square Holiday Market is for all ages. The last day is December 24, so finish your Union Square shopping before Christmas. Weekday afternoons are easier with a stroller than Saturday evenings."
+   ],
+   [
+    "Who runs Union Square Holiday Market?",
+    "Union Square Holiday Market is run by Urbanspace. Rally Takes the Train checked these details on Urbanspace's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://urbanspacemarkets.com/pages/union-square",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://urbanspacemarkets.com/pages/union-square",
+    "price": 0,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": true
+  }
+ }
+}

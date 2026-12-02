@@ -1,0 +1,216 @@
+{
+ "slug": "columbus-circle-holiday-market-new-york-ny",
+ "status": "listed",
+ "plan": "free",
+ "checked": "2026-12-02",
+ "published": "2026-12-02",
+ "lang": "en-US",
+ "source_card": "ev-new-york-columbus-circle-holiday-market",
+ "survey": {
+  "event_name": "Columbus Circle Holiday Market",
+  "start_date": "2026-12-01",
+  "end_date": "2026-12-31",
+  "start_time": "",
+  "end_time": "",
+  "timezone": "America/New_York",
+  "website": "https://urbanspacemarkets.com/pages/columbus-circle",
+  "ticket_link": "https://urbanspacemarkets.com/pages/columbus-circle",
+  "venue_name": "Columbus Circle",
+  "venue_city": "New York",
+  "venue_state": "NY",
+  "venue_country": "United States",
+  "cost": "Free",
+  "currency": "USD",
+  "availability": "Available",
+  "audience": "Families with kids",
+  "languages": "English",
+  "organizer_name": "Urbanspace",
+  "public_contact": "",
+  "phone": ""
+ },
+ "page": {
+  "h1": "Columbus Circle Holiday Market",
+  "title": "Columbus Circle Holiday Market 2026 | NYC",
+  "description": "Columbus Circle Holiday Market 2026: Dec 1 to 31 at the southwest corner of Central Park. Free to walk, gifts and food.",
+  "where_short": "Columbus Circle, Manhattan",
+  "when_long": "Tuesday, December 1 to Thursday, December 31, 2026; Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm",
+  "when_short": "Dec 1 to Dec 31",
+  "cost_short": "Free",
+  "ages_short": "All ages",
+  "about": [
+   "This is the smaller market at the southwest corner of Central Park, and we like pairing it with a walk in the park. Urbanspace runs it from December 1 to 31, 2026, with gifts and food stalls right at the park entrance.",
+   "It’s open 11 am to 7 pm Monday to Thursday and 10 am to 8 pm Friday to Sunday. The A, B, C, D and 1 trains stop at 59 St-Columbus Circle."
+  ],
+  "ld_description": "This is the smaller market at the southwest corner of Central Park, and we like pairing it with a walk in the park. Urbanspace runs it from December 1 to 31, 2026, with gifts and food stalls right at the park entrance. It’s open 11 am to 7 pm Monday to Thursday and 10 am to 8 pm Friday to Sunday. The A, B, C, D and 1 trains stop at 59 St-Columbus Circle.",
+  "schedule_note": "Dates and times come from Urbanspace's own site. Check there before you go, since hosts sometimes change plans.",
+  "price_rows": [
+   [
+    "Admission",
+    "Free to walk; vendors sell gifts and food"
+   ]
+  ],
+  "price_note": "Rally Takes the Train doesn't sell tickets.",
+  "locations": [
+   {
+    "area": "Columbus Circle",
+    "name": "Columbus Circle",
+    "street": "Central Park West and W 59th St",
+    "city": "New York",
+    "zip": "10019"
+   }
+  ],
+  "locations_note": "",
+  "tip": "It runs through December 31, which makes it one of the few markets still open in Christmas week. Check Urbanspace’s hours page before going on Christmas Day itself.",
+  "faq": [
+   [
+    "When is Columbus Circle Holiday Market in 2026?",
+    "Tuesday, December 1 to Thursday, December 31, 2026; Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm."
+   ],
+   [
+    "Where is Columbus Circle Holiday Market?",
+    "Columbus Circle at Central Park West and W 59th St, New York, NY 10019."
+   ],
+   [
+    "How much does Columbus Circle Holiday Market cost?",
+    "Free to walk; vendors sell gifts and food."
+   ]
+  ],
+  "cities": [
+   {
+    "name": "New York City",
+    "url": "/new-york-events/new-york-city/best-christmas-activities",
+    "primary": true
+   }
+  ],
+  "state": {
+   "name": "New York",
+   "url": "/christmas-events/new-york"
+  },
+  "filter": {
+   "ty": "market food",
+   "fl": "free weekend",
+   "town": "New York"
+  },
+  "hero_sub": "This is the smaller market at the southwest corner of Central Park, and we like pairing it with a walk in the park.",
+  "card": {
+   "tag": "Christmas event",
+   "date_badge": [
+    "Dec",
+    "1",
+    "to Dec 31"
+   ],
+   "when": "Tuesday, December 1 to Thursday, December 31, 2026; Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm",
+   "where": "Columbus Circle, Manhattan",
+   "cost": "Free",
+   "ages": "All ages",
+   "link_small": "dates, prices and directions"
+  },
+  "eyebrow": "Christmas event · New York, NY",
+  "hero_chips": [
+   "Dec 1 to Dec 31",
+   "Free",
+   "Confirmed on the host's site"
+  ],
+  "by": "Hosted by Urbanspace.",
+  "card_pills": [
+   "Christmas event"
+  ],
+  "facts2": [
+   [
+    "when",
+    "Tuesday, December 1 to Thursday, December 31, 2026",
+    "Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm"
+   ],
+   [
+    "where",
+    "Columbus Circle",
+    "Central Park West and W 59th St, New York"
+   ],
+   [
+    "cost",
+    "Free",
+    "Free to walk; vendors sell gifts and food"
+   ]
+  ],
+  "table": [
+   [
+    "Host",
+    "Urbanspace"
+   ]
+  ],
+  "register_label": "See dates and details",
+  "booking_line": "Details are with Urbanspace.",
+  "organizer_url": "https://urbanspacemarkets.com/pages/columbus-circle",
+  "dates_list": [
+   [
+    "December 1, 2026 to December 31, 2026",
+    "Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm"
+   ]
+  ],
+  "kids_do": [],
+  "on_site": [],
+  "nearby_events": [
+   {
+    "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+    "tag": "Holiday event",
+    "name": "The Origami Holiday Tree",
+    "when": "Nov 23 to Jan 15",
+    "where": "New York",
+    "near": "Free"
+   },
+   {
+    "url": "/christmas-events/lightscape-brooklyn-ny",
+    "tag": "Holiday lights",
+    "name": "Lightscape",
+    "when": "Nov 20 to Jan 3",
+    "where": "Brooklyn",
+    "near": "Ticketed"
+   },
+   {
+    "url": "/christmas-events/dyker-heights-christmas-lights-tour-brooklyn-ny",
+    "tag": "Holiday lights",
+    "name": "Dyker Heights Christmas Lights",
+    "when": "Dec",
+    "where": "Brooklyn",
+    "near": "Free"
+   }
+  ],
+  "nearby_h": "More free Christmas events around New York City",
+  "quick": [
+   [
+    "When is Columbus Circle Holiday Market in 2026?",
+    "Columbus Circle Holiday Market runs Tuesday, December 1 to Thursday, December 31, 2026; Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm."
+   ],
+   [
+    "Where is Columbus Circle Holiday Market?",
+    "Columbus Circle Holiday Market is at Columbus Circle at Central Park West and W 59th St, New York, NY 10019."
+   ],
+   [
+    "How much does Columbus Circle Holiday Market cost?",
+    "Free to walk; vendors sell gifts and food. Rally Takes the Train doesn't sell tickets."
+   ],
+   [
+    "Is Columbus Circle Holiday Market good for kids?",
+    "Yes. Columbus Circle Holiday Market is for all ages. It runs through December 31, which makes it one of the few markets still open in Christmas week. Check Urbanspace’s hours page before going on Christmas Day itself."
+   ],
+   [
+    "Who runs Columbus Circle Holiday Market?",
+    "Columbus Circle Holiday Market is run by Urbanspace. Rally Takes the Train checked these details on Urbanspace's own website on December 2, 2026. Check there before you go, since hosts sometimes change plans."
+   ]
+  ],
+  "quick_missing": [
+   "parking"
+  ],
+  "ld_extra": {
+   "sameAs": "https://urbanspacemarkets.com/pages/columbus-circle",
+   "offers": {
+    "@type": "Offer",
+    "url": "https://urbanspacemarkets.com/pages/columbus-circle",
+    "price": 0,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   },
+   "isAccessibleForFree": true
+  }
+ }
+}
