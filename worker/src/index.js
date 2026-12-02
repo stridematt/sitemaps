@@ -7834,34 +7834,10 @@ function hoistLd(html) {
   if (h < 0) return s;
   const re = /<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi;
   const moved = [];
-  const rest = s.slice(h).replace(re, (m) => { moved.push(splitLd(m)); return ""; });
+  const rest = s.slice(h).replace(re, (m) => { moved.push(m); return ""; });
   if (!moved.length) return s;
   return s.slice(0, h) + moved.join("") + rest;
 }
-// Google skips a JSON-LD block that is too large: San Diego's 386KB events block gave "No items detected"
-// while Phoenix's 164KB block gave 75 items (Rich Results Test, Dec 1 2026). Split an @graph block over
-// LD_CHUNK into several blocks of whole nodes, each with the same @context; ids still link across blocks.
-var LD_CHUNK = 100000;
-function splitLd(tag) {
-  const open = tag.slice(0, tag.indexOf(">") + 1), text = tag.slice(open.length, tag.length - 9);
-  if (text.length <= LD_CHUNK) return tag;
-  let j;
-  try { j = JSON.parse(text); } catch (e) { return tag; }
-  if (!j || !Array.isArray(j["@graph"]) || JSON.stringify(j) !== text) return tag;
-  const extra = Object.keys(j).filter((k) => k !== "@context" && k !== "@graph");
-  if (extra.length) return tag;
-  const chunks = [];
-  let cur = [], size = 0;
-  for (const node of j["@graph"]) {
-    const n = JSON.stringify(node).length + 1;
-    if (cur.length && size + n > LD_CHUNK) { chunks.push(cur); cur = []; size = 0; }
-    cur.push(node); size += n;
-  }
-  if (cur.length) chunks.push(cur);
-  const tagOpen = open.replace(/\sid=["'][^"']*["']/i, "");
-  return chunks.map((g, i) => (i ? tagOpen : open) + JSON.stringify({ "@context": j["@context"], "@graph": g }) + "</script>").join("");
-}
-__name(splitLd, "splitLd");
 __name(hoistLd, "hoistLd");
 async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
