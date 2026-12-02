@@ -10,6 +10,8 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/christmas-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/img/events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/event-image-sitemap*", zone_name = "rallytakesthetrain.com" },
+  # per-state collections (one route per state as it launches)
+  { pattern = "www.rallytakesthetrain.com/new-york-events/*", zone_name = "rallytakesthetrain.com" },
 ]
 
 # Every page request is handed to rtt-hreflang first, so counts, hreflang tags and the edge cache keep working.
