@@ -17,6 +17,10 @@ t('a page with event cards gets the styles in <head>, the script last in <body>,
   assert.match(out, /<script data-cfasync="false" id="rtt-ex-js">[\s\S]*<\/script><\/body><\/html>$/);
   assert.ok(out.includes("var EVERY_N=6, SLOT='3196233182'") && !out.includes('EVERY_N=2'));
 });
+t('the "Watch Christmas live" promo is switched off first thing in <head>', () => {
+  const out = explorerPage(page);
+  assert.ok(out.startsWith('<html><head><script data-cfasync="false" id="rtt-ex-nolive">window.__rlpOn=1</script><title>'));
+});
 t('a page without event cards is left alone', () => {
   const p = '<html><head></head><body><p>hi</p></body></html>';
   assert.equal(explorerPage(p), p);
