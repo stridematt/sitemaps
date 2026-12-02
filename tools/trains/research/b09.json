@@ -1,0 +1,259 @@
+{
+"mo-st-louis": {
+"s": "posted",
+"src": "https://www.stlpolarexpressride.com/",
+"r": "11-13 to 12-30",
+"f": "$5.00 fee"
+},
+"mo-branson": {
+"s": "posted",
+"src": "https://bransontrain.com/the-polar-express/",
+"r": "11-12 to 01-02",
+"p": [
+[
+"Deluxe Coach Class",
+39,
+"from; up to $71"
+],
+[
+"First Class",
+51,
+"from; up to $84"
+],
+[
+"Deluxe Coach Dome",
+51,
+"from; up to $84"
+],
+[
+"First Class Dome",
+61,
+"from; up to $94"
+]
+],
+"f": "$14 fee per adult ticket and $7 per child ticket",
+"m": 75
+},
+"mo-jackson": {
+"s": "posted",
+"src": "https://www.slimrr.com/online-reservations",
+"r": "11-28 to 12-23",
+"x": [
+"all"
+],
+"p": [
+[
+"Under 2",
+0,
+""
+],
+[
+"Kids (2-12)",
+20,
+""
+],
+[
+"Adults",
+28,
+""
+]
+]
+},
+"nv-carson-polar": {
+"s": "none",
+"src": "https://vtrailway.com/train-excursions/polar-express/",
+"m": 60
+},
+"nh-conway-day": {
+"s": "posted",
+"src": "https://www.conwayscenic.com/excursions/santas-holiday-express/",
+"r": "11-27 to January",
+"p": [
+[
+"Toddler (3 and under), coach",
+0,
+""
+],
+[
+"Child (4-12), coach",
+21,
+""
+],
+[
+"Adult (13+), coach",
+27,
+""
+],
+[
+"Child, first class",
+26,
+""
+],
+[
+"Adult, first class",
+39,
+""
+],
+[
+"Child, dome",
+45,
+""
+],
+[
+"Adult, dome",
+53,
+""
+]
+],
+"m": 70
+},
+"nh-lincoln-day": {
+"s": "posted",
+"src": "https://gsscenic.com/santa-trains/",
+"r": "11-27 to 12-23",
+"m": 60
+},
+"nh-conway-evening": {
+"s": "posted",
+"src": "https://www.journeytothenorthpole.org/ticketlevels",
+"d": {
+"11-27": "16:30 19:10",
+"11-28": "16:30 19:10",
+"11-29": "16:30",
+"12-04": "16:30 19:10",
+"12-05": "16:30 19:10",
+"12-06": "16:30",
+"12-10": "16:30 19:10",
+"12-11": "16:30 19:10",
+"12-12": "16:30 19:10",
+"12-13": "16:30",
+"12-18": "16:30 19:10",
+"12-19": "16:30 19:10",
+"12-20": "16:30",
+"12-22": "16:30 19:10",
+"12-23": "16:30 19:10"
+},
+"p": [
+[
+"Coach seat",
+75,
+""
+],
+[
+"First Class seat",
+90,
+""
+],
+[
+"Upper Dome seat",
+105,
+""
+]
+]
+},
+"nh-lincoln-evening": {
+"s": "posted",
+"src": "https://www.journeytothenorthpole.org/ticketlevels",
+"d": {
+"11-27": "16:30 19:10",
+"11-28": "16:30 19:10",
+"12-04": "16:30 19:10",
+"12-05": "16:30 19:10",
+"12-06": "16:30",
+"12-11": "16:30 19:10",
+"12-12": "16:30 19:10",
+"12-13": "16:30",
+"12-18": "16:30 19:10",
+"12-19": "16:30 19:10",
+"12-20": "16:30",
+"12-22": "16:30",
+"12-23": "16:30"
+},
+"p": [
+[
+"Coach seat",
+75,
+""
+],
+[
+"First Class seat",
+90,
+""
+],
+[
+"Premier seat (Lincoln only)",
+95,
+""
+],
+[
+"Presidential seat (Lincoln only)",
+105,
+""
+]
+]
+},
+"nj-whippany": {
+"s": "none",
+"src": "https://whippanythepolarexpressride.com/"
+},
+"nj-phillipsburg": {
+"s": "posted",
+"src": "https://877trainride.com/polarexpress.htm",
+"d": {
+"11-27": "18:00 20:00",
+"11-28": "14:00 16:00 18:00 20:00",
+"11-29": "14:00 16:00 18:00",
+"12-04": "18:00 20:00",
+"12-05": "14:00 16:00 18:00 20:00",
+"12-06": "14:00 16:00 18:00",
+"12-11": "18:00 20:00",
+"12-12": "14:00 16:00 18:00 20:00",
+"12-13": "14:00 16:00 18:00",
+"12-18": "18:00 20:00",
+"12-19": "14:00 16:00 18:00 20:00",
+"12-20": "14:00 16:00 18:00"
+},
+"p": [
+[
+"Children",
+38,
+""
+],
+[
+"Adults",
+48,
+""
+]
+],
+"m": 90,
+"note": "page lists 2, 4, 6 and 8 (pm)"
+},
+"ny-kingston": {
+"s": "posted",
+"src": "https://catskillmountainrailroad.com/event/the-polar-express/",
+"r": "11-13 to 12-30",
+"p": [
+[
+"Off-peak child",
+38,
+""
+],
+[
+"Off-peak adult",
+48,
+""
+],
+[
+"Peak child",
+48,
+""
+],
+[
+"Peak adult",
+58,
+""
+]
+],
+"m": 90
+}
+}
