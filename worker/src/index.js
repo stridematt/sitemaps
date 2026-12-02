@@ -1407,7 +1407,13 @@ var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
 var EXT_SEEN = new Set();
 var ASSET_PREFIX = "/rtt/s/";
-var EXT_JS_TYPE = /^(?:|text\/javascript|application\/javascript|application\/x-javascript|module)$/i;
+// plain JavaScript, a module, or a script Cloudflare's Rocket Loader already retyped ("<key>-text/javascript"; it keeps
+// that type on the file, so Rocket Loader still runs it in its turn)
+var EXT_JS_TYPE = /^(?:|text\/javascript|application\/javascript|application\/x-javascript|module|[0-9a-f]{24}-text\/javascript)$/i;
+// pictures embedded as base64 (e.g. Rally, the train and its wheels in the night-sky header): their own cached files
+var EXT_IMG_MIN = 2000;
+var EXT_IMG_EXT = { webp: "webp", png: "png", jpeg: "jpg", jpg: "jpg", gif: "gif" };
+var EXT_IMG_TYPE = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", gif: "image/gif" };
 async function extHash(text) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(d)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -1426,8 +1432,35 @@ function extRelUrl(css) {
   return false;
 }
 __name(extRelUrl, "extRelUrl");
+async function extStore(kv, k, value) {
+  if (EXT_SEEN.has(k)) return true;
+  try {
+    const have = await kv.get(k, { cacheTtl: 3600, type: "arrayBuffer" });
+    if (have === null) await kv.put(k, value, { expirationTtl: EXT_TTL });
+    EXT_SEEN.add(k);
+    return true;
+  } catch (e) { console.log("asset store", k, e && e.message); return false; }
+}
+__name(extStore, "extStore");
+async function externalizeImages(html, kv) {
+  const found = new Map();
+  for (const m of String(html).matchAll(/data:image\/(webp|png|jpe?g|gif);base64,([A-Za-z0-9+\/]+={0,2})/g)) if (m[2].length >= EXT_IMG_MIN) found.set(m[0], m);
+  if (!found.size) return { html, images: 0 };
+  const url = new Map();
+  await Promise.all([...found.values()].map(async (m) => {
+    try {
+      const ext = EXT_IMG_EXT[m[1]], h = await extHash(m[2]), bin = Uint8Array.from(atob(m[2]), (c) => c.charCodeAt(0));
+      if (await extStore(kv, h + "." + ext, bin)) url.set(m[0], ASSET_PREFIX + h + "." + ext);
+    } catch (e) { console.log("asset image", e && e.message); }
+  }));
+  if (!url.size) return { html, images: 0 };
+  return { html: String(html).replace(/data:image\/(?:webp|png|jpe?g|gif);base64,[A-Za-z0-9+\/]+={0,2}/g, (d) => url.get(d) || d), images: url.size };
+}
+__name(externalizeImages, "externalizeImages");
 async function externalize(html, kv) {
   if (!kv || !html) return { html, moved: 0 };
+  const im = await externalizeImages(html, kv);
+  html = im.html;
   const jobs = [];
   // one left-to-right scan: whatever starts first wins, so a script whose text contains "<svg" or "<!--" is taken
   // whole, and a <style> inside an svg, noscript, template, textarea or comment is never reached
@@ -1458,34 +1491,28 @@ async function externalize(html, kv) {
       }
       return all;
     });
-  if (!jobs.length) return { html, moved: 0 };
+  if (!jobs.length) return { html, moved: 0, images: im.images };
   const hashes = await Promise.all(jobs.map((j) => extHash(j.body)));
   // store each file before the page that points at it goes out (once per file per isolate)
-  const fresh = jobs.map((j, i) => [j, hashes[i] + "." + j.ext]).filter(([, k]) => !EXT_SEEN.has(k));
   const failed = new Set();
-  await Promise.all(fresh.map(async ([j, k]) => {
-    try {
-      const have = await kv.get(k, { cacheTtl: 3600 });
-      if (have === null) await kv.put(k, j.body, { expirationTtl: EXT_TTL });
-      EXT_SEEN.add(k);
-    } catch (e) { failed.add(k); console.log("asset store", k, e && e.message); }
-  }));
+  await Promise.all(jobs.map(async (j, i) => { const k = hashes[i] + "." + j.ext; if (!(await extStore(kv, k, j.body))) failed.add(k); }));
   let moved = 0;
   jobs.forEach((j, i) => {
     const k = hashes[i] + "." + j.ext;
     // a file that could not be stored stays inline, exactly as it was
     out = out.replace(j.ph, () => { if (failed.has(k)) return j.orig; moved++; return j.tag(hashes[i]); });
   });
-  return { html: out, moved };
+  return { html: out, moved, images: im.images };
 }
 __name(externalize, "externalize");
 async function serveAsset(path, kv, method) {
-  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css)$/);
+  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
-  const body = await kv.get(m[1] + "." + m[2], { cacheTtl: 86400 });
+  const img = EXT_IMG_TYPE[m[2]];
+  const body = await kv.get(m[1] + "." + m[2], { cacheTtl: 86400, type: img ? "arrayBuffer" : "text" });
   if (body === null) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   return new Response(method === "HEAD" ? null : body, { headers: {
-    "content-type": m[2] === "js" ? "text/javascript; charset=utf-8" : "text/css; charset=utf-8",
+    "content-type": img || (m[2] === "js" ? "text/javascript; charset=utf-8" : "text/css; charset=utf-8"),
     "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
 }
 __name(serveAsset, "serveAsset");
@@ -8395,11 +8422,11 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // the live page: a way back to the city or today page the reader came from
           if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
-            try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved; } catch (e) { console.log("externalize", e && e.message); }
+            try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0); } catch (e) { console.log("externalize", e && e.message); }
           }
           const r = new Response(out, res);
           r.headers.delete("content-length");
-          if (typeof extMoved === "number") r.headers.set("x-rtt-ext", String(extMoved));
+          if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
           return r;
         } catch (e) { return res; }
       }

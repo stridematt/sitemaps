@@ -49,4 +49,28 @@ await t('a block that cannot be stored stays inline, unchanged', async () => {
   assert.equal(moved, 0);
   assert.equal(html, page);
 });
+await t('Rocket Loader scripts move and keep their type, so Rocket Loader still runs them', async () => {
+  EXT_SEEN.clear();
+  const p = `<script type="c3c997b8bbed1c9342ea9656-text/javascript" id="x">${big('window.B=2;')}</script>`;
+  const { html, moved } = await externalize(p, kv);
+  assert.equal(moved, 1);
+  assert.match(html, /^<script type="c3c997b8bbed1c9342ea9656-text\/javascript" id="x" src="\/rtt\/s\/[0-9a-f]{24}\.js"><\/script>$/);
+});
+await t('pictures embedded as base64 become their own image files, inside scripts too', async () => {
+  EXT_SEEN.clear();
+  const png = Buffer.alloc(3000, 7).toString('base64');
+  const p = `<script>${big(`var a='<image href="data:image/webp;base64,${png}"/>';`)}</script><img src="data:image/png;base64,${png}"><img src="data:image/gif;base64,R0lGOD">`;
+  const { html, images } = await externalize(p, kv);
+  assert.equal(images, 2, 'one webp and one png; the tiny gif stays');
+  assert.ok(!html.includes(png), 'no base64 left in the page');
+  assert.match(html, /<img src="\/rtt\/s\/[0-9a-f]{24}\.png">/);
+  assert.ok(html.includes('data:image/gif;base64,R0lGOD'));
+  const file = [...store.keys()].find((k) => k.endsWith('.webp'));
+  assert.ok(file, 'webp stored');
+  const js = [...store.entries()].find(([k, v]) => k.endsWith('.js') && String(v).includes('<image href="/rtt/s/'));
+  assert.ok(js, 'the script file points at the image file');
+  const r = await serveAsset('/rtt/s/' + file, kv, 'GET');
+  assert.equal(r.headers.get('content-type'), 'image/webp');
+  assert.equal(Buffer.from(await r.arrayBuffer()).toString('base64'), png);
+});
 console.log(n, 'passed');
