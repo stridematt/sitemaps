@@ -127,6 +127,11 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(ev["@id"], url + "#event", "the page's own Event id stays");
   assert.ok(ev.organizer["@id"] && nodes(h).some((x) => x["@id"] === ev.organizer["@id"] && x["@type"] === "Organization"));
   assert.ok(nodes(h).some((x) => x["@type"] === "TouristTrip") && nodes(h).some((x) => x["@type"] === "BreadcrumbList"));
+  assert.doesNotMatch(h, /rtt-tr__story/, "no story, no story block");
+  const st = { ...t, story: { lede: "L", sections: [{ h: "Park at the museum lot", p: ["First paragraph.", "Second."] }, { h: "Pick a car", p: ["Cars."] }], qa: [], teaser: "T" } };
+  const hs = TR.trEventLayer(EV, st, T);
+  assert.ok(hs.includes('class="rtt-wk rtt-tr__story" data-tr-ride="ny-rush"') && hs.includes("Park at the museum lot") && hs.includes("Second."), "the story's sections show on the event page");
+  assert.ok(hs.indexOf("rtt-tr__story") < hs.indexOf('class="rvx-faq"') && !hs.includes("rtt-rp-acc-js"), "inside the train block, before the FAQ, with no section ads");
   ok("event page layer");
 }
 

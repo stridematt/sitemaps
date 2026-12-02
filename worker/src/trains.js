@@ -1359,6 +1359,15 @@ ${trNextUp()}
 }
 
 /* ---------- a ride's event page (/christmas-events/<event>) ---------- */
+// A ride with its own event page keeps that page's intro and FAQ; the hand-written story adds its "Good to know"
+// sections there too (Matt, Dec 2 2026), as the same collapsible cards the ride pages use. No section ads here: the
+// event page already carries its own.
+function trEventStory(t, nm) {
+  if (!t.story || !(t.story.sections || []).length) return "";
+  return `${TR_RP_CSS}<style id="rtt-tr-story-css">.rtt-tr__story{margin:26px 0 0}.rtt-tr__story .rtt-wk__sec{margin:12px 0 0;padding:16px 18px 14px;border-radius:18px;background:#fbf8f2}
+.rtt-tr__story .rtt-wk__h2{margin:0 0 4px!important;padding:0!important;font:600 clamp(19px,3vw,23px)/1.25 "Fraunces",Georgia,serif!important;color:#2b2622!important;letter-spacing:0!important;text-transform:none!important}
+.rtt-tr__story .rtt-wk__a{margin:0 0 10px!important;font:400 16px/1.6 "Nunito",sans-serif!important;color:#4a423c!important}</style><div class="rtt-wk rtt-tr__story" data-tr-ride="${trEsc(t.id)}">${trStoryHtml(t.story, nm)}</div>`;
+}
 function trEventLayer(html, t, T) {
   const url = TR_SITE + t.page, day = trLocal(t.tz).day, sn = trStateName(t), nm = trShortName(t);
   let out = html;
@@ -1373,7 +1382,7 @@ function trEventLayer(html, t, T) {
 <dl class="rtt-tr__facts">${[["Railroad", trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)], ["Price", trEsc(t.price)], ["Best ages", trEsc(t.best_ages)]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${runs.length ? `<div class="rtt-tr__cal" aria-label="Running days">${runs.slice(0, 30).map((d) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}</i></span>`).join("")}</div>` : ""}
 ${t.book ? `<a class="rtt-tr__book" href="${trEsc(t.book)}" target="_blank" rel="noopener" data-tr-book>Check dates and tickets with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
-${trPolarWatchRead(t)}
+${trEventStory(t, nm)}${trPolarWatchRead(t)}
 ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-tr__list" role="list">${near.map(([x, d]) => trRow(x, day, { miles: d, withState: x.st !== t.st })).join("")}</ul>` : ""}
 <a class="rtt-tr__all" href="${trGuideUrl(t.state)}"><span>All ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span aria-hidden="true">→</span></a>
 </section>`;
