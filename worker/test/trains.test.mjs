@@ -579,4 +579,18 @@ document.querySelectorAll(".rtt-house-ad");})();`;
   assert.doesNotMatch(JSON.stringify(TR.TR_PEX_SLIDE), /[–—!]/, "no long dashes or exclamation marks");
   ok("Polar Express rides: our house ad, book slide then gifts");
 }
+// A ride its operator has postponed: no departures, a plain notice, no "Confirmed", EventPostponed in the schema
+{
+  const base = T.uniq.find((x) => x.page.startsWith("/christmas-train-rides/") && x.exact && (x.dates || []).length);
+  const p = { ...base, status: "postponed", status_note: "The operator has postponed this ride and plans to return next year.", status_source: "https://example-railroad.test/news",
+    orig_start: base.start, orig_end: base.end, dates: [], times: [], sched: {}, exact: false, dated: false, start: null, end: null, sched_checked: undefined, tiers: [] };
+  const h = TR.trRidePage(GUIDE, p, T, "2026-12-02", deps, null);
+  assert.match(h, /<title>[^<]*2026: Postponed<\/title>/);
+  assert.ok(h.includes('class="rtt-tr__off" role="note"') && h.includes("<b>Postponed for 2026.</b> The operator has postponed"));
+  const tags = h.match(/<div class="rtt-ride-tags">([\s\S]*?)<\/div>/)[1];
+  assert.ok(!tags.includes("rtt-tr__tag--ok") && tags.includes("rtt-tr__tag--post"), "no Confirmed tag, a Postponed tag: " + tags);
+  const ev = nodes(h).find((x) => x["@type"] === "Event" && x["@id"].endsWith("#event"));
+  assert.equal(ev.eventStatus, "https://schema.org/EventPostponed"); assert.ok(ev.startDate.startsWith(base.start)); assert.ok(!ev.subEvent);
+  ok("postponed ride");
+}
 console.log(`${n} train tests passed`);
