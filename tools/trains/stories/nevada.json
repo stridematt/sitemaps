@@ -46,6 +46,10 @@
    [
     "When should we get to the Carson City depot for the Polar Express?",
     "At least 45 minutes before departure, at 4650 Eastgate Siding Road. The train leaves on time and late riders are not refunded."
+   ],
+   [
+    "Does the V&T Polar Express run in bad weather?",
+    "Yes. The V&T Railway's diesel train heads to the North Pole rain or shine, always after dark."
    ]
   ],
   "teaser": "Nevada's Polar Express runs at night from Carson City on the revived Virginia & Truckee, with a North Pole that gets new lights every year. Coach is sold by the two-person bench; VIP groups can take part of a 1904 private car.",
@@ -54,6 +58,7 @@
    "https://vtrailway.com/history/",
    "https://vtrailway.com/history/equipment-2/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
  }
 }
