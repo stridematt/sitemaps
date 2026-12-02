@@ -46,6 +46,10 @@
    [
     "Can a wheelchair ride in first class on the OKC Polar Express?",
     "No. The 1954 first class cars are too narrow, so wheelchair spaces are in Car 4, the Aurora Borealis, reached by a platform lift."
+   ],
+   [
+    "Do babies ride free on the Oklahoma City Polar Express?",
+    "Yes, under two on a lap, but add a free infant ticket with the child's name at checkout. They get a bell from Santa but no cocoa or cookie."
    ]
   ],
   "teaser": "Oklahoma City's Polar Express rolls out of the Oklahoma Railway Museum through December 31, with first class in restored 1954 Canadian National cars. Add the $6 parking pass when you buy tickets.",
@@ -53,6 +57,7 @@
    "https://okcthepolarexpressride.com/faq/",
    "https://www.oklahomarailwaymuseum.org/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Add the $6 parking pass while you buy tickets; the confirmation email is the pass at the museum lot."
  }
 }
