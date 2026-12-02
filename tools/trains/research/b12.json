@@ -1,0 +1,219 @@
+{
+"oh-wellington": {
+"s": "none",
+"src": "https://www.lwvry.org/train-rides"
+},
+"oh-lebanon": {
+"s": "posted",
+"src": "https://lebanonrr.com/holiday-special-events/north-pole-express/",
+"p": [
+[
+"Coach Class",
+40,
+"from"
+],
+[
+"Deluxe Class",
+50,
+"from"
+]
+],
+"m": 75
+},
+"oh-nelsonville": {
+"s": "posted",
+"src": "https://www.hvsry.org/train-rides/santa/",
+"r": "Nov 28 - Dec 20, 2026",
+"p": [
+[
+"Under 3 (on lap)",
+0,
+""
+],
+[
+"Child (3-12)",
+21,
+""
+],
+[
+"Senior (60+) or military",
+22,
+""
+],
+[
+"Adult (13+)",
+26,
+""
+]
+],
+"m": 120
+},
+"oh-findlay": {
+"s": "posted",
+"src": "https://www.nworrp.org/north-pole-express.html",
+"r": "Nov 20 - Dec 27, 2026",
+"p": [
+[
+"Child (12 and under)",
+3,
+""
+],
+[
+"Adult",
+5,
+""
+]
+]
+},
+"ok-okc": {
+"s": "none",
+"src": "https://okcthepolarexpressride.com/scheduling-tickets/"
+},
+"or-hood-river": {
+"s": "posted",
+"src": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+"r": "Nov 20, 2026 - Jan 2, 2027",
+"p": [
+[
+"Standard child",
+49,
+"booth, no table"
+],
+[
+"Parlor child",
+59,
+"table for up to 4"
+],
+[
+"Premium child",
+69,
+"tabletop, souvenir"
+],
+[
+"Standard adult",
+79,
+"booth, no table"
+],
+[
+"Parlor adult",
+89,
+"table for up to 4"
+],
+[
+"Premium adult",
+99,
+"tabletop, souvenir"
+],
+[
+"VIP child",
+99,
+"booth table, souvenir"
+],
+[
+"VIP adult",
+109,
+"booth table, souvenir"
+]
+],
+"m": 90
+},
+"or-portland": {
+"s": "posted",
+"src": "https://orhf.org/holiday-express/",
+"d": {
+"11-27": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"11-28": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"11-29": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-05": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-06": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-12": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-13": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-19": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-20": "10:00 11:30 13:00 14:30 16:00 17:30 19:00",
+"12-04": "16:00 17:30 19:00",
+"12-11": "16:00 17:30 19:00",
+"12-18": "16:00 17:30 19:00",
+"12-21": "16:00 17:30 19:00",
+"12-22": "14:30 16:00 17:30 19:00",
+"12-23": "14:30 16:00 17:30 19:00",
+"12-26": "11:30 13:00 14:30 16:00 17:30 19:00",
+"12-27": "11:30 13:00 14:30 16:00 17:30 19:00"
+},
+"p": [
+[
+"Infant (under 3, on lap)",
+0,
+""
+],
+[
+"Child (3-13)",
+25,
+""
+],
+[
+"Senior (65+) or military",
+32,
+""
+],
+[
+"Adult (14+)",
+35,
+""
+],
+[
+"Family pass (2 adults, 2 children)",
+105,
+""
+]
+],
+"f": "Service charges apply to each ticket."
+},
+"or-garibaldi": {
+"s": "posted",
+"src": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
+"r": "Nov 27 - Dec 23, 2026",
+"p": [
+[
+"Infant on lap",
+0,
+""
+],
+[
+"Child, covered outdoor car",
+23,
+"$27 on peak dates"
+],
+[
+"Child, indoor car",
+32,
+"$38 on peak dates"
+],
+[
+"Adult, covered outdoor car",
+33,
+"$37 on peak dates"
+],
+[
+"Adult, indoor car",
+42,
+"$48 on peak dates"
+],
+[
+"Caboose rental",
+500,
+"$600 on peak dates"
+]
+],
+"m": 60
+},
+"pa-newhope": {
+"s": "none",
+"src": "https://www.newhoperailroad.com/santas-north-pole-express-train/",
+"m": 60
+},
+"pa-colebrookdale": {
+"s": "none",
+"src": "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
+"m": 60
+}
+}
