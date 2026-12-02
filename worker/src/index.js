@@ -5075,7 +5075,11 @@ function mdSmallHook(html, city, today) {
   const T = pick.length === 1 ? MD_SMALL_ONE : MD_SMALL_MANY;
   return T[h % T.length](C, mdAnd(pick)).replace(/^./, (x) => x.toUpperCase());
 }
+/* Dec 2 2026 (owner request): a page can carry its own hand-written intro (<p class="rtt-post__lede" data-own>, first
+   NYC, written by Matt and Kelsey). The template intro, "who it's for" box and description then leave it alone. */
+function mdOwnCopy(html) { return /<p class="rtt-post__lede"[^>]*\sdata-own\b/.test(html); }
 function mdIntro(html, path) {
+  if (mdOwnCopy(html)) return null;
   if (MD_FR) return mdIntroFr(html, path);
   if (MD_DE) return mdIntroDe(html, path);
   if (MD_NL) return mdIntroNl(html, path);
@@ -5185,7 +5189,7 @@ function mdAudience(html) {
   let head = html.slice(0, a), body = html.slice(a);
   head = head.replace(/<title>[^<]*<\/title>/, `<title>${e(T)}</title>`)
     .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + e(T))
-    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, k) => k + e(D))
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, k) => (mdOwnCopy(html) ? m : k + e(D)))
     .replace(/(<meta itemprop="headline" content=")[^"]*/, (m, k) => k + e(H));
   // structured data: the page's own headline and name
   const sw = (x, a, b) => (a && a.length > 8 ? x.split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)) : x);
@@ -8602,5 +8606,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdOwnCopy, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
