@@ -979,6 +979,89 @@ function trGifts(t) {
   const tags = Array.from({ length: 10 }, (_, i) => i + 1).map((n) => `<li><a class="rtt-gf__tag" href="${TR_GIFT_URL(n)}" data-gift-age="${n}"><span class="rtt-tr-sr">Christmas train gifts for </span><span class="rtt-gf__n">${n}</span><span class="rtt-gf__l"> ${n === 1 ? "year old" : "year olds"}</span></a></li>`).join("");
   return `<section class="rtt-gf" aria-labelledby="tr-gifts"><div class="rtt-gf__bow" aria-hidden="true"></div><p class="rtt-rp__eb rtt-gf__eb">Rally's train gift guides</p><h2 class="rtt-gf__h" id="tr-gifts">Have a train lover aged 1 to 10?</h2><p class="rtt-gf__p">Pick their age for the Christmas train gifts we'd put under the tree for them, from first wooden trains to sets they can build and run themselves.</p><ul class="rtt-gf__ages" role="list">${tags}</ul></section><script id="rtt-gf-js">(function(){var g=document.querySelector(".rtt-gf");g&&g.addEventListener("click",function(e){var a=e.target.closest("a[data-gift-age]");if(a)try{window.gtag&&gtag("event","gift_guide_click",{age:+a.getAttribute("data-gift-age"),place:"train_ride",ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
 }
+/* ---------- internal links between rides and the events around them (Matt, Dec 2 2026) ---------- */
+// 1. A ride page: "Make a day of it near <town>": live Christmas event pages within 25 miles of the depot that are on
+//    while the train runs (the ones on a train day first), and the city guides around it. From the events database,
+//    one query per ride per day, cached.
+// 2. Every other Christmas event page: "Christmas trains near <city>": the rides within 60 miles of the event.
+var TR_DAYOUT_SQL = `SELECT pg.slug, COALESCE(pg.title, e.canonical_name) AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st,
+  p.lat, p.lng, ed.start_date, ed.end_date, ed.is_free
+FROM editions ed
+JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live' AND pg.lang = 'en-US'
+JOIN events_v3 e ON e.event_id = ed.event_id
+JOIN places p ON p.place_id = e.place_id
+WHERE ed.season = ?1 AND ed.end_date >= ?2 AND ed.start_date <= ?3
+  AND p.lat BETWEEN ?4 AND ?5 AND p.lng BETWEEN ?6 AND ?7
+LIMIT 300`;
+var TR_EVPLACE_SQL = `SELECT p.lat, p.lng, p.name AS city, substr(p.subdivision_iso, 4) AS st
+FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id
+WHERE pg.slug = ?1 AND pg.kind = 'event' AND pg.lang = 'en-US' LIMIT 1`;
+async function trDayOut(env, t, T) {
+  if (!env || !env.EVENTS_DB || t.lat == null) return null;
+  const day = trLocal(t.tz).day, end = t.end && t.end > day ? t.end : trAddDays(day, 21);
+  const key = `https://rtt-trains.internal/dayout/${t.id}/${day}`;
+  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  let rows = [];
+  try { rows = (await env.EVENTS_DB.prepare(TR_DAYOUT_SQL).bind(TR_YEAR, day, end, t.lat - 0.4, t.lat + 0.4, t.lng - 0.5, t.lng + 0.5).all()).results || []; }
+  catch (e) { console.log("day out", e && e.message); return null; }
+  const out = { ev: trDayOutPick(t, T, rows, day) };
+  try { await caches.default.put(key, new Response(JSON.stringify(out), { headers: { "content-type": "application/json", "cache-control": "public, max-age=21600" } })); } catch (e) { }
+  return out;
+}
+// events within 25 miles, not train rides (those have their own list), the ones on a train day first, then nearest
+function trDayOutPick(t, T, rows, day) {
+  const runs = (t.exact && t.dates ? t.dates : []).filter((d) => d >= day && !(t.sold_dates || []).includes(d));
+  const own = t.event ? String(t.event).split("/").pop() : "", seen = new Set();
+  return rows.map((x) => ({ ...x, d: trMiles(t, { lat: +x.lat, lng: +x.lng }) }))
+    .filter((x) => x.slug && x.name && x.d <= 25 && x.slug !== own && !T.byPage.has(`/christmas-events/${x.slug}`) && !seen.has(x.slug) && seen.add(x.slug))
+    .map((x) => { const both = runs.filter((d) => d >= x.start_date && d <= x.end_date); return { slug: x.slug, name: x.name, city: x.city || "", st: x.st || "", d: Math.round(x.d), start: x.start_date, end: x.end_date, free: !!x.is_free, both: both.slice(0, 3), nboth: both.length }; })
+    .sort((a, b) => (b.nboth > 0) - (a.nboth > 0) || a.d - b.d).slice(0, 4);
+}
+// the city guides around a ride (city_near turned around), nearest first
+function trRideCities(T, t) {
+  if (!T._rideCities) { const m = new Map(); for (const [path, list] of Object.entries(T.cityNear || {})) for (const [id, d] of list) { if (!m.has(id)) m.set(id, []); m.get(id).push([path, d]); } T._rideCities = m; }
+  return (T._rideCities.get(t.id) || []).filter(([, d]) => d <= 40).sort((a, b) => a[1] - b[1]).slice(0, 4);
+}
+function trCityName(path) { const leaf = String(path).split("/").pop().replace(/-[a-z]{2}$/, ""); return leaf.split("-").map((w) => w ? w[0].toUpperCase() + w.slice(1) : w).join(" "); }
+function trDayOutHtml(t, T, out, day) {
+  const ev = (out && out.ev) || [], cities = trRideCities(T, t);
+  if (!ev.length && !cities.length) return "";
+  const where = t.town || trStateName(t);
+  const when = (x) => x.nboth ? `On train day${x.nboth > 1 ? "s" : ""} ${x.both.map((d) => `${WDN[trWd(d)].slice(0, 3)} ${trDateShort(d)}`).join(", ")}${x.nboth > 3 ? " and more" : ""}` : x.start === x.end ? trDateShort(x.start) : `${trDateShort(x.start < day ? day : x.start)} to ${trDateShort(x.end)}`;
+  const cards = ev.map((x) => `<li><a class="rtt-rp__nc" href="/christmas-events/${trEsc(x.slug)}"><span class="rtt-rp__mi"><b>${Math.max(1, x.d)}</b>${x.d === 1 ? "mile" : "miles"}</span><span class="rtt-rp__nb"><span class="rtt-rp__nt">${trEsc(trClip(x.name, 70))}</span><span class="rtt-rp__nm">${trEsc([x.city && x.st ? `${x.city}, ${x.st}` : x.city, when(x)].filter(Boolean).join(" · "))}</span>${x.free || x.nboth ? `<span class="rtt-tr__tags">${x.nboth ? '<span class="rtt-tr__tag rtt-tr__tag--wk">Same day as the train</span>' : ""}${x.free ? '<span class="rtt-tr__tag">Free</span>' : ""}</span>` : ""}</span><span class="rtt-rp__ng" aria-hidden="true">→</span></a></li>`).join("");
+  const chips = cities.map(([p, d]) => `<a class="rtt-tr__chip" href="${trEsc(p)}">Christmas events in ${trEsc(trCityName(p))}${d >= 5 ? ` <b>${Math.round(d / 5) * 5} mi</b>` : ""}</a>`).join("");
+  const nb = ev.filter((x) => x.nboth).length;
+  const peek = ev.length ? `${trPlural(ev.length, "Christmas event")} within 25 miles${nb ? `, ${nb} on a train day` : ""}` : `Christmas events in ${cities.map(([p]) => trCityName(p)).slice(0, 3).join(", ")}`;
+  return trAcc("dayout", "rtt-rp__nearsec", "tr-dayout", `Make a day of it near ${trEsc(where)}`, trEsc(peek),
+    `${ev.length ? `<p class="rtt-rp__lvp rtt-rp__dop">Pair the train with something else Christmassy nearby. Events on the same day as a train run come first.</p><ul class="rtt-rp__near" role="list">${cards}</ul>` : ""}${chips ? `<p class="rtt-rp__dop2">Every Christmas event around ${trEsc(where)}:</p><div class="rtt-tr__chips">${chips}</div>` : ""}`);
+}
+// every other Christmas event page: the Christmas trains within 60 miles of the event
+async function trEventNearLayer(html, path, T, env) {
+  if (!env || !env.EVENTS_DB || /id="rtt-tr-(?:city|event|evnear)"/.test(html)) return null;
+  const slug = path.split("/").pop(), key = `https://rtt-trains.internal/evplace/${slug}`;
+  let pl = null;
+  try { const hit = await caches.default.match(key); if (hit) pl = await hit.json(); } catch (e) { }
+  if (!pl) {
+    try { pl = (await env.EVENTS_DB.prepare(TR_EVPLACE_SQL).bind(slug).first()) || { none: 1 }; } catch (e) { return null; }
+    try { await caches.default.put(key, new Response(JSON.stringify(pl), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } })); } catch (e) { }
+  }
+  if (!pl || pl.none || pl.lat == null) return null;
+  return trEventNearHtml(html, pl, T);
+}
+function trEventNearHtml(html, pl, T) {
+  const me = { lat: +pl.lat, lng: +pl.lng };
+  const near = T.uniq.filter((t) => t.lat != null && trDayState(t, trLocal(t.tz).day) !== "ended").map((t) => [t, trMiles(me, t)]).filter(([, d]) => d <= 60).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  if (!near.length) return null;
+  const day = trLocal(near[0][0].tz).day, city = pl.city || "here";
+  const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-evnear" aria-labelledby="tr-evnear"><h2 class="rtt-tr__h2" id="tr-evnear">Christmas trains near ${trEsc(city)}</h2>
+<p class="rtt-tr__lede">Make it a Christmas day out: ${near.length === 1 ? "this Christmas train runs" : `these ${trNum(near.length)} Christmas trains run`} within an hour or so.</p>
+<ul class="rtt-tr__list" role="list">${near.map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
+<a class="rtt-tr__all rtt-tr__all--ghost" href="${trGuideUrl(near[0][0].state)}"><span>Every Christmas train in ${trEsc(trStateName(near[0][0]))}</span><span aria-hidden="true">→</span></a></section>`;
+  const at = html.search(/<section class="rvx-(?:faq|more)\b|<div class="rvx-more\b|<h2[^>]*id="faq"|<[a-z]+[^>]*id="weekly-emails"/);
+  if (at < 0) return null;
+  return html.slice(0, at) + block + html.slice(at);
+}
+
 /* ---------- ride page sections (Dec 2 2026, Matt: more genuine, better designed) ---------- */
 function trNearCard(x, day, miles, withState) {
   const mi = isFinite(miles) ? Math.max(5, Math.round(miles / 5) * 5) : null;
@@ -1050,6 +1133,7 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 @media (max-width:640px){.rtt-gf{padding:22px 16px 18px}.rtt-gf__ages{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.rtt-gf__bow{display:none}.rtt-gf__h{padding-right:0}.rtt-gf__p{max-width:none}.rtt-gf{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),linear-gradient(160deg,#b8443a,#8f2d27)}}
 .rtt-wk[data-tr-ride] a:focus-visible,.rtt-wk[data-tr-ride] button:focus-visible,.rtt-wk[data-tr-ride] summary:focus-visible{outline:3px solid #b8443a!important;outline-offset:3px!important}
 .rtt-rp__livesec a:focus-visible,.rtt-rp__livesec summary:focus-visible,.rtt-gf a:focus-visible{outline-color:#f2c14e!important}
+.rtt-rp__dop{margin:0 0 4px!important;color:#5f5650!important}.rtt-rp__dop2{margin:16px 0 0!important;font:800 13px/1.3 "Nunito",sans-serif;color:#6b5b4b}
 .rtt-rp__tip{position:relative;margin:14px 0 0;padding:16px 20px 16px 22px;border-radius:16px;background:#fff6d9;border:1px dashed #e6c25b;transform:rotate(-.4deg)}
 .rtt-rp__tip b{display:block;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6410}
 .rtt-rp__tip p{margin:4px 0 0!important;font:600 15.5px/1.55 "Nunito",sans-serif;color:#3d3631}
@@ -1089,7 +1173,7 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 @media (max-width:640px){.rtt-rp__sum{padding:16px}.rtt-rp__body,.rtt-rp__st .rtt-rp__body{padding:0 16px 16px}.rtt-rp__dot{flex-basis:30px;height:30px;font-size:13px}.rtt-rp__peek{-webkit-line-clamp:2}.rtt-rp__qgrid,.rtt-rp__mgrid,.rtt-rp__near{grid-template-columns:1fr}.rtt-tr__live{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font-size:16.5px!important}.rtt-rp__more{padding:16px}.rtt-wk[data-tr-ride] .rtt-ag__sum{font-size:17px!important}}
 </style>`;
 /* ---------- a ride's own page (rides without an event page) ---------- */
-function trRidePage(guideHtml, t, T, day, deps, img) {
+function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const url = TR_SITE + t.page, sn = trStateName(t), nm = trShortName(t), st = trStatus(t, day);
   // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
   // fewer than two other rides falls back to the nearest rides across state lines
@@ -1125,6 +1209,7 @@ ${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad
 ${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nm) : (t.about || []).slice(1).length ? trNotes(nm, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${trGifts(t)}
+${trDayOutHtml(t, T, out, day)}
 ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul>`) : ""}
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", "Tree lightings, markets, parades and Santa, filmed this week", `<p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
 ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", trPlural(faq.length, "question") + " families ask", `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
@@ -2158,7 +2243,8 @@ async function trainsRoute(request, ctx, env, deps) {
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
     const guide = await trFetchGuide(st, request); if (!guide) return null;
     const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (isWk ? null : await trImage(env, `trains/${st}`));
-    const page = trDiet(isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img));
+    const dayOut = isWk ? null : await trDayOut(env, t, T);
+    const page = trDiet(isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img, dayOut));
     if (!page) return null;
     ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
     return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": isWk ? "weekend" : "ride" } });
@@ -2185,6 +2271,7 @@ async function trainsLayer(request, res, ctx, env) {
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
+      else if (isEv && !T.cityNear[path] && !T.cityPages.has(path.split("/").pop())) { out = await trEventNearLayer(html, path, T, env); kind = "evnear"; }
     } catch (e) { console.log("trains layer", kind, e && e.message); out = null; }
     const r = new Response(out || html, res);
     r.headers.delete("content-length");
@@ -2199,5 +2286,6 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
+export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }

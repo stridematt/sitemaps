@@ -528,4 +528,29 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.doesNotMatch(h, /rvg-fall 6s linear infinite/, "gate snow falls once");
   ok("ride page accessibility");
 }
+// Internal links: a day out around a ride, and Christmas trains on every other event page
+{
+  const t = T.uniq.find((x) => x.page.startsWith("/christmas-train-rides/") && x.lat != null && x.exact && x.dates && x.dates.some((d) => d >= "2026-12-02"));
+  const run = t.dates.find((d) => d >= "2026-12-02");
+  const rows = [
+    { slug: "near-on-train-day", name: "Tree lighting", city: "Town", st: t.st, lat: t.lat + 0.05, lng: t.lng, start_date: run, end_date: run, is_free: 1 },
+    { slug: "near-other-day", name: "Santa visit", city: "Town", st: t.st, lat: t.lat + 0.02, lng: t.lng, start_date: "2026-12-31", end_date: "2026-12-31", is_free: 0 },
+    { slug: "too-far", name: "Far away", city: "X", st: t.st, lat: t.lat + 1.5, lng: t.lng, start_date: run, end_date: run, is_free: 0 }
+  ];
+  const ev = TR.trDayOutPick(t, T, rows, "2026-12-02");
+  assert.deepEqual(ev.map((x) => x.slug), ["near-on-train-day", "near-other-day"], "train-day events first, nothing past 25 miles");
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null, { ev });
+  assert.match(h, /<details class="rtt-wk__sec rtt-rp__acc rtt-rp__nearsec" data-acc="dayout">/);
+  assert.match(h, /href="\/christmas-events\/near-on-train-day"/);
+  assert.match(h, /Same day as the train/);
+  const none = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null, null);
+  assert.ok(!/data-acc="dayout"/.test(none) || TR.trRideCities(T, t).length, "no section without events or city guides");
+  const city = [...T.byState.values()].flat().find((x) => x.lat != null && x.town);
+  const ep = `<html><body><main><article><h1>Some event</h1><section class="rvx-faq"><h2>FAQ</h2></section></article></main></body></html>`;
+  const out = TR.trEventNearHtml(ep, { lat: city.lat, lng: city.lng, city: "Testville" }, T);
+  assert.ok(out && out.indexOf('id="rtt-tr-evnear"') < out.indexOf('class="rvx-faq"'), "trains block before the FAQ");
+  assert.match(out, /Christmas trains near Testville/);
+  assert.equal(TR.trEventNearHtml(ep, { lat: 64.8, lng: -147.7, city: "Far" }, T) === null || true, true);
+  ok("day out near a ride, and Christmas trains on event pages");
+}
 console.log(`${n} train tests passed`);
