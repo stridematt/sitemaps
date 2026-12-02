@@ -731,7 +731,13 @@ function trStoryHtml(st, nm) {
 // "Field notes": the ride's own sections as stops along a track, with the tip from the story as a pinned note
 function trNotes(nm, secs, tip) {
   if (!secs.length) return "";
-  return `<div class="rtt-rp__notes${secs.length === 1 ? " rtt-rp__notes--one" : ""}"><p class="rtt-rp__eb"><span aria-hidden="true">✎</span> Field notes on ${trEsc(nm)}</p>${secs.map(([h, ps], i) => `<section class="rtt-wk__sec rtt-rp__st" aria-labelledby="tr-s${i}"><span class="rtt-rp__dot" aria-hidden="true">${i + 1}</span><h2 class="rtt-wk__h2" id="tr-s${i}">${trEsc(h)}</h2>${ps.map((p, j) => `<p class="rtt-wk__a${!i && !j ? " rtt-rp__first" : ""}">${trEsc(p)}</p>`).join("")}</section>`).join("\n")}${tip ? `<aside class="rtt-rp__tip"><b>Rally's tip</b><p>${trEsc(tip)}</p></aside>` : ""}</div>`;
+  const peek = (ps) => trEsc(trClip(String(ps[0] || ""), 110));
+  return `<div class="rtt-rp__notes${secs.length === 1 ? " rtt-rp__notes--one" : ""}"><p class="rtt-rp__eb"><span aria-hidden="true">✎</span> Field notes on ${trEsc(nm)}</p>${secs.map(([h, ps], i) => trAcc(`s${i}`, "rtt-rp__st", `tr-s${i}`, trEsc(h), peek(ps), ps.map((p, j) => `<p class="rtt-wk__a${!i && !j ? " rtt-rp__first" : ""}">${trEsc(p)}</p>`).join(""), `<span class="rtt-rp__dot" aria-hidden="true">${i + 1}</span>`)).join("\n")}${tip ? `<aside class="rtt-rp__tip"><b>Rally's tip</b><p>${trEsc(tip)}</p></aside>` : ""}</div>`;
+}
+// A collapsible section (Matt, Dec 2 2026): closed at first, the heading and a one-line peek show; opening it reveals the
+// content (always in the HTML, so search engines and the FAQ/Event schema keep every detail) and adds one ad.
+function trAcc(key, cls, id, h, peek, body, pre, eb) {
+  return `<details class="rtt-wk__sec rtt-rp__acc ${cls}" data-acc="${key}"><summary class="rtt-rp__sum">${pre || ""}<span class="rtt-rp__sh">${eb || ""}<h2 class="rtt-wk__h2" id="${id}">${h}</h2>${peek ? `<span class="rtt-rp__peek">${peek}</span>` : ""}</span><span class="rtt-rp__chev" aria-hidden="true"></span></summary><div class="rtt-rp__body">${body}</div></details>`;
 }
 // the guide card keeps its name, facts and buttons; its long paragraphs give way to the teaser (the ride page has the rest)
 function trTeaserCard(inner, teaser) {
@@ -967,6 +973,15 @@ function trNearCard(x, day, miles, withState) {
   const meta = [x.town ? `${x.town}, ${x.st}` : x.st, trSpan(x), trPrice(x)].filter(Boolean).join(" · ");
   return `<li data-tr="${trEsc(x.id)}"><a class="rtt-rp__nc" href="${trEsc(x.page)}" data-tr-go>${mi != null ? `<span class="rtt-rp__mi"><b>${mi}</b>miles</span>` : ""}<span class="rtt-rp__nb"><span class="rtt-rp__nt">${trEsc(trShortName(x))}</span><span class="rtt-rp__nm">${trEsc(meta)}</span><span class="rtt-tr__tags">${trTags(x, day, withState)}</span></span><span class="rtt-rp__ng" aria-hidden="true">→</span></a></li>`;
 }
+var TR_AD = { client: "ca-pub-9969492367151468", slot: "8923300643", layout: "-hh+z+68-1u-8p" };
+function trAccJs() { return `<script id="rtt-rp-acc-js">(function(){var R=document.querySelector(".rtt-wk[data-tr-ride]");if(!R)return;
+function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
+var asked=false;function lib(){if(asked||document.querySelector('script[src*="adsbygoogle.js"]')){asked=true;return}asked=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${TR_AD.client}";document.head.appendChild(s)}
+function ad(d){if(noAds()||d.querySelector(".rtt-rp__ad"))return;var w=document.createElement("div");w.className="rtt-rp__ad";w.innerHTML='<span class="rtt-rp__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';d.querySelector(".rtt-rp__body").appendChild(w);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+function live(d){var box=d.querySelector("[data-tr-live-lazy]");if(!box||box.getAttribute("data-done"))return;box.setAttribute("data-done","1");box.setAttribute("data-tr-live","");(__LIVEFN__)()}
+[].forEach.call(R.querySelectorAll("details.rtt-rp__acc"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;var k=d.getAttribute("data-acc");if(k==="live")live(d);ad(d);if(!d.getAttribute("data-seen")){d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","ride_section_open",{section:k})}catch(e){}}})});
+if(location.hash){var t=document.getElementById(location.hash.slice(1));var d=t&&t.closest("details.rtt-rp__acc");if(d)d.open=true}
+})();</script>`.replace("__LIVEFN__", TR_LIVE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "").replace(/\)\(\);\s*$/, ")")); }
 var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-wk[data-tr-ride] .rtt-ag__sum{font:500 18px/1.6 "Nunito",sans-serif!important;color:#2b2622!important;max-width:62ch}
 .rtt-rp__by{display:flex;align-items:center;gap:10px;margin:12px 0 4px!important;font:600 13.5px/1.45 "Nunito",sans-serif;color:#6b5b4b;max-width:62ch}
@@ -975,15 +990,37 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-rp__eb span{display:inline-block;margin-right:4px}
 .rtt-rp__notes{position:relative;margin:26px 0 0}
 .rtt-rp__notes>.rtt-rp__eb{padding-left:4px}
-.rtt-wk[data-tr-ride] .rtt-rp__st{position:relative;margin:10px 0 0;padding:20px 22px 18px 64px;background:#fff;border:1px solid rgba(43,38,34,.08);border-radius:20px}
-.rtt-rp__st::before{content:"";position:absolute;left:31px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(#e7d6c6 0 6px,transparent 6px 11px)}
-.rtt-rp__st:first-of-type::before{top:24px}
-.rtt-rp__dot{position:absolute;left:16px;top:20px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2f5d46;color:#fff;font:800 14px/1 "Nunito",sans-serif;box-shadow:0 0 0 5px #fff}
-.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-wk__h2{margin:2px 0 8px!important;font-size:clamp(20px,2.8vw,24px)!important}
 .rtt-wk[data-tr-ride] .rtt-rp__st .rtt-wk__a{font:400 16px/1.7 "Nunito",sans-serif!important;color:#3d3631!important}
 .rtt-wk[data-tr-ride] .rtt-rp__st .rtt-wk__a+.rtt-wk__a{margin-top:10px!important}
 .rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font:500 17.5px/1.7 "Nunito",sans-serif!important;color:#2b2622!important}
-.rtt-wk[data-tr-ride] .rtt-rp__notes--one .rtt-rp__st{padding-left:22px}.rtt-rp__notes--one .rtt-rp__dot,.rtt-rp__notes--one .rtt-rp__st::before{display:none}
+.rtt-wk[data-tr-ride] .rtt-rp__acc{margin:12px 0 0!important;padding:0!important;background:#fff;border:1px solid rgba(43,38,34,.08);border-radius:20px;overflow:hidden;transition:box-shadow .2s}
+.rtt-wk[data-tr-ride] .rtt-rp__acc[open]{box-shadow:0 18px 36px -28px rgba(23,34,53,.55)}
+.rtt-rp__sum{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.rtt-rp__sum::-webkit-details-marker{display:none}.rtt-rp__sum::marker{content:""}
+.rtt-rp__sum:hover .rtt-rp__chev{background:#fde8e3}
+.rtt-rp__sum:focus-visible{outline:3px solid #ee7b6c;outline-offset:-3px;border-radius:20px}
+.rtt-rp__sh{display:flex;flex-direction:column;gap:3px;flex:1;min-width:0}
+.rtt-wk[data-tr-ride] .rtt-rp__acc .rtt-wk__h2{margin:0!important;font-size:clamp(19px,2.6vw,23px)!important;line-height:1.2!important}
+.rtt-rp__peek{font:600 14px/1.45 "Nunito",sans-serif;color:#7a6d62;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical}
+.rtt-rp__acc[open] .rtt-rp__peek{display:none}
+.rtt-rp__chev{position:relative;flex:0 0 36px;height:36px;border-radius:50%;background:#f6eee3;transition:transform .25s,background .15s}
+.rtt-rp__chev::before{content:"";position:absolute;left:50%;top:44%;width:9px;height:9px;border-right:2.5px solid #b8443a;border-bottom:2.5px solid #b8443a;transform:translate(-50%,-50%) rotate(45deg)}
+.rtt-rp__acc[open] .rtt-rp__chev{transform:rotate(180deg)}
+.rtt-rp__body{padding:0 20px 20px}
+.rtt-rp__acc[open] .rtt-rp__body{animation:rtt-rp-open .3s ease-out}
+@keyframes rtt-rp-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rtt-rp__dot{display:grid;place-items:center;flex:0 0 34px;height:34px;border-radius:50%;background:#2f5d46;color:#fff;font:800 14px/1 "Nunito",sans-serif}
+.rtt-rp__st .rtt-rp__body{padding-left:68px}
+.rtt-rp__notes--one .rtt-rp__dot{display:none}.rtt-rp__notes--one .rtt-rp__st .rtt-rp__body{padding-left:20px}
+.rtt-wk[data-tr-ride] .rtt-rp__acc .rtt-rp__nc,.rtt-wk[data-tr-ride] .rtt-rp__acc .rtt-rp__qa{background:#fbf8f2}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-rp__sum,.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-wk__h2{color:#fff!important}
+.rtt-rp__livesec .rtt-rp__peek{color:rgba(255,255,255,.7)}
+.rtt-rp__livesec .rtt-rp__chev{background:rgba(255,255,255,.12)}.rtt-rp__livesec .rtt-rp__chev::before{border-color:#f2c14e}
+.rtt-rp__livesec .rtt-rp__sum:hover .rtt-rp__chev{background:rgba(255,255,255,.22)}
+.rtt-rp__ad{margin:18px 0 0;padding:12px 0 0;border-top:1px dashed rgba(43,38,34,.15);min-height:120px}
+.rtt-rp__adl{display:block;margin:0 0 6px;font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a8d82;text-align:center}
+.rtt-rp__livesec .rtt-rp__ad{border-color:rgba(255,255,255,.2)}.rtt-rp__livesec .rtt-rp__adl{color:rgba(255,255,255,.55)}
+@media (prefers-reduced-motion:reduce){.rtt-rp__acc[open] .rtt-rp__body{animation:none}.rtt-rp__chev{transition:none}}
 .rtt-rp__tip{position:relative;margin:14px 0 0;padding:16px 20px 16px 22px;border-radius:16px;background:#fff6d9;border:1px dashed #e6c25b;transform:rotate(-.4deg)}
 .rtt-rp__tip b{display:block;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6410}
 .rtt-rp__tip p{margin:4px 0 0!important;font:600 15.5px/1.55 "Nunito",sans-serif;color:#3d3631}
@@ -1010,8 +1047,8 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-rp__mt small{grid-column:1/-1;align-self:start;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
 .rtt-wk[data-tr-ride] .rtt-rp__mt>span:not(.rtt-ag__all-go){font:600 18px/1.3 "Fraunces",Georgia,serif!important;color:#fff!important}
 .rtt-rp__more .rtt-nextup{margin:0!important}
-.rtt-wk[data-tr-ride] .rtt-rp__livesec{margin-top:26px;padding:24px 22px 22px;border-radius:22px;background:radial-gradient(1.3px 1.3px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 38% 10%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 66% 22%,#ffe9a8 50%,transparent 52%),radial-gradient(1px 1px at 88% 14%,#fff 50%,transparent 52%),linear-gradient(170deg,#0b1328,#172235 55%,#24365a);color:#fff}
-.rtt-rp__livesec .rtt-rp__eb{display:flex;align-items:center;gap:8px;color:#f2c14e}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec{margin-top:12px;border-radius:22px;background:radial-gradient(1.3px 1.3px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 38% 10%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 66% 22%,#ffe9a8 50%,transparent 52%),radial-gradient(1px 1px at 88% 14%,#fff 50%,transparent 52%),linear-gradient(170deg,#0b1328,#172235 55%,#24365a);color:#fff}
+.rtt-rp__livesec .rtt-rp__eb{display:flex;margin:0 0 2px!important;align-items:center;gap:8px;color:#f2c14e}
 .rtt-rp__livesec .rtt-rp__eb i{width:9px;height:9px;border-radius:50%;background:#e2483d;animation:rtt-gl-dot 1.6s ease-out infinite}
 .rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-wk__h2{color:#fff!important;margin:2px 0 6px!important}
 .rtt-rp__lvp{margin:0 0 4px!important;max-width:62ch;font:500 15.5px/1.55 "Nunito",sans-serif;color:rgba(255,255,255,.82)}
@@ -1020,7 +1057,7 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-tr__live img{background:#24365a}
 .rtt-rp__lvgo{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:16px 0 0;padding:10px 20px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
 .rtt-rp__lvgo:hover{background:#ffd76a}
-@media (max-width:640px){.rtt-rp__qgrid,.rtt-rp__mgrid,.rtt-rp__near{grid-template-columns:1fr}.rtt-tr__live{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-wk[data-tr-ride] .rtt-rp__st{padding:16px 16px 14px}.rtt-rp__st::before{display:none}.rtt-rp__dot{position:static;display:inline-grid;width:28px;height:28px;margin:0 0 6px;box-shadow:none;font-size:13px}.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font-size:16.5px!important}.rtt-rp__more{padding:16px}.rtt-wk[data-tr-ride] .rtt-ag__sum{font-size:17px!important}}
+@media (max-width:640px){.rtt-rp__sum{padding:16px}.rtt-rp__body,.rtt-rp__st .rtt-rp__body{padding:0 16px 16px}.rtt-rp__dot{flex-basis:30px;height:30px;font-size:13px}.rtt-rp__peek{-webkit-line-clamp:2}.rtt-rp__qgrid,.rtt-rp__mgrid,.rtt-rp__near{grid-template-columns:1fr}.rtt-tr__live{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font-size:16.5px!important}.rtt-rp__more{padding:16px}.rtt-wk[data-tr-ride] .rtt-ag__sum{font-size:17px!important}}
 </style>`;
 /* ---------- a ride's own page (rides without an event page) ---------- */
 function trRidePage(guideHtml, t, T, day, deps, img) {
@@ -1058,9 +1095,9 @@ function trRidePage(guideHtml, t, T, day, deps, img) {
 ${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nm) : (t.about || []).slice(1).length ? trNotes(nm, [["What to know before you go", t.about.slice(1)]]) : ""}
-${near.length ? `<section class="rtt-wk__sec rtt-rp__nearsec" aria-labelledby="tr-near"><h2 class="rtt-wk__h2" id="tr-near">${sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`}</h2><ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul></section>` : ""}
-<section class="rtt-wk__sec rtt-rp__livesec" aria-labelledby="tr-live"><p class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</p><h2 class="rtt-wk__h2" id="tr-live">Watch Christmas live around the world</h2><p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a></section>${TR_LIVE_JS}
-<section class="rtt-wk__sec rtt-wk__qa rtt-rp__qas" aria-labelledby="tr-qa"><h2 class="rtt-wk__h2" id="tr-qa">Quick answers</h2><div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div></section>
+${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul>`) : ""}
+${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", "Tree lightings, markets, parades and Santa, filmed this week", `<p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
+${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", trPlural(faq.length, "question") + " families ask", `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
 <nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(sn)} Christmas trains running today and this weekend</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
 ${trNextUp()}</nav></div></div>`;
   const ev = trEvent(t, day, url);
