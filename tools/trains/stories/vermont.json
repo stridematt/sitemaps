@@ -46,6 +46,10 @@
    [
     "Can I volunteer as an elf at the Burlington Polar Express?",
     "Yes. The foundation needs hundreds of elves on December 5 and 6, individually or as school and company groups. Volunteers no longer receive tickets."
+   ],
+   [
+    "Is the Burlington Polar Express wheelchair accessible?",
+    "Yes. The Vermont Children's Trust Foundation asks families who need special services to email it ahead with their train, and posts accessible parking details."
    ]
   ],
   "teaser": "Vermont's Burlington Polar Express is a 20-minute ride to Union Station, where children walk through hundreds of cheering elves to hear the story and meet Santa. One weekend only, and sold out for 2026.",
@@ -53,7 +57,8 @@
    "https://vtchildrenstrust.org/polar-expresstm-train-ride",
    "https://vtchildrenstrust.org/about-vctf"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "No tickets left? The foundation still needs volunteer elves on December 5 and 6 to line the entrance to Union Station when the train pulls in."
  },
  "vt-white-river-junction": {
   "lede": "There is no Polar Express in White River Junction this Christmas. The White River Rotary Club, which has run its licensed ride for almost 20 years with the Green Mountain Railroad, has postponed the 2026 season, saying it could not put on an event of the quality families expect. The club plans to return in 2027, so this page is for planning next year, and for finding another ride this December.",
@@ -92,6 +97,10 @@
    [
     "Are there bathrooms on the White River Junction Polar Express?",
     "No. There are no restrooms on the train, so use the station's before boarding. The ride is about 45 minutes."
+   ],
+   [
+    "Do babies need a ticket on the White River Junction Polar Express?",
+    "When it runs, babies under one ride free on a lap; a baby in a car seat carrier needs its own ticket."
    ]
   ],
   "teaser": "Postponed for 2026: the White River Rotary Club is not running its Polar Express this year and plans to return in 2027. Burlington's Vermont ride is sold out, so check other New England rides.",
@@ -99,6 +108,7 @@
    "https://hartfordvtpolarexpress.com/",
    "https://hartfordvtpolarexpress.com/index.php/faqs/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Check the Rotary's site in late 2027 for dates; past seasons have sold out."
  }
 }
