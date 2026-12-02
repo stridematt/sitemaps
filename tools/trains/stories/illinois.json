@@ -1,0 +1,60 @@
+{
+ "il-monticello": {
+  "lede": "The Monticello Railway Museum runs its Polar Express from the Wabash Depot at 200 E. Livingston Street in downtown Monticello, not from the main museum grounds, over four weekends ending December 4 to 6. The 2026 trains are sold out, and coach seats here have gone in under 10 minutes for several years running, so this page is as much about getting tickets next year as riding this one.",
+  "sections": [
+   {
+    "h": "How to actually get tickets",
+    "p": [
+     "Tickets are sold only online, never by phone or at the depot, and they usually go on sale on a summer weekend morning; in 2026 sales were set for Saturday, September 12 at 8 am. The museum's own advice is the best there is: be online before the minute sales open, have a card ready with enough balance, and decide your date, a backup or two, your class and your head count beforehand. Tickets in an abandoned cart reappear after 8 minutes.",
+     "There is no wait list. Many families wait to tell the children until the tickets are bought, so nobody is disappointed if the sale goes badly. Tickets can change hands only at face value or less under Illinois law, and the museum will transfer them properly if the seller contacts its ticket office; it does not distribute paper tickets in advance, so anyone selling a physical ticket is a red flag."
+    ]
+   },
+   {
+    "h": "Coach, special coach, or an Illinois Central diner",
+    "p": [
+     "Coach is $48 a rider and special coach is $60 with a Polar Express mug to keep. They ride in separate cars, so buy every ticket in the group in the same class. Deluxe is $340 for a table of four in one of two restored Illinois Central dining cars, Nos. 4110 and 4112, ten tables each, with low lights, table decorations, mugs, juice boxes, water and candy.",
+     "For a big family there is the Illinois Central business car No. 7: its Presidential Room holds 8 for $800, and the observation lounge holds 12 for $1,500 with a storybook and a teddy bear for the group. Book both and the party can use the corridor between them. The museum asks parents to think about whether a child is ready for a fancy-restaurant setting before booking the premium cars. Under-twos ride free on a lap."
+    ]
+   },
+   {
+    "h": "On the night",
+    "p": [
+     "Tickets are not mailed. Pick them up at the Wabash Depot from 3:30 pm on your day, and arrive at least 30 minutes before departure; seats are assigned. Across the parking lot, the Wabash Center has games for kids, a photo spot, snacks and drinks for sale, and Santa's Gift Shop, which makes it a good place to spend the wait.",
+     "The ride is about an hour round trip. The conductor punches tickets, the story is read on the way, and Santa boards at the North Pole to hand each child a bell on the way back. The trains run in bad weather; only if Illinois State Police close the highways does the museum refund."
+    ]
+   },
+   {
+    "h": "Who runs it",
+    "p": [
+     "The museum began with three Illinois Wesleyan students in 1966 who tried to save the Burlington's steam excursions, failed, and decided to run their own trains. Monticello offered them a stretch of abandoned Illinois Terminal interurban right of way, and the museum is still volunteer run, which is why it asks for ticket questions by email rather than phone. Monticello sits midway between Champaign and Decatur on Interstate 72, and the Best Western Gateway Inn and the Foster Inn are both within about two miles of the depot."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Are there still tickets for the Monticello Polar Express in 2026?",
+    "No. The 2026 trains are sold out and the museum keeps no wait list. Tickets for next year usually go on sale online on a summer weekend."
+   ],
+   [
+    "Where does the Monticello Railway Museum Polar Express board?",
+    "At the Wabash Depot, 200 E. Livingston Street in downtown Monticello, not at the main museum site. Tickets are picked up there from 3:30 pm on the day."
+   ],
+   [
+    "What is Deluxe Class on the Monticello Polar Express?",
+    "A table for four in a restored Illinois Central dining car, $340, with a mug for each passenger plus juice boxes, water and candy during the ride. Partial tables are not sold."
+   ],
+   [
+    "Can I resell Monticello Polar Express tickets?",
+    "Only at face value or less, as Illinois law requires. Have the seller contact the museum's ticket office so the transfer is recorded and the tickets are honored."
+   ]
+  ],
+  "teaser": "Central Illinois's Polar Express boards at the Wabash Depot downtown, with deluxe tables in restored Illinois Central diners. It is sold out for 2026; coach seats usually go in under 10 minutes, so plan for next year's summer sale.",
+  "sources": [
+   "https://www.mrym.org/polar-express",
+   "https://www.mrym.org/polar-deluxe",
+   "https://www.mrym.org/polar-private",
+   "https://www.mrym.org/history"
+  ],
+  "checked": "2026-12-02"
+ }
+}
