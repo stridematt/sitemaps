@@ -106,7 +106,29 @@
     t.setAttribute('data-ad-done', '');
     adAfter(at);
   }, true);
+  // the "Watch on Christmas Live" and weekly-email links are kept once in <template id="rtt-ex-tpl"> (see explorerPage)
+  // and added to a card the first time it opens
+  var tpl = d.getElementById('rtt-ex-tpl');
+  function extras(e) {
+    if (e.x || !tpl || !tpl.content) return; e.x = 1;
+    var c = e.c, lv = tpl.content.querySelector('a.rtt-mdl'), al = tpl.content.querySelector('a.rtt-alc-go');
+    if (lv && !c.querySelector('[data-md-live]')) {
+      var a = lv.cloneNode(true), mode = e.past ? 'recap' : e.live ? 'live' : 'preview';
+      a.className = 'rtt-mdl rtt-mdl--' + mode; a.setAttribute('data-mode', mode);
+      var t = a.querySelector('.rtt-mdl__t'), s = a.querySelector('.rtt-mdl__s');
+      if (t) t.textContent = mode === 'live' ? 'Watch live now' : mode === 'recap' ? 'Watch the recap' : 'Watch what to expect';
+      if (s) s.textContent = mode === 'live' ? 'Christmas is happening live around the world' : 'On Rally\u2019s Christmas Live globe';
+      var at = c.querySelector(':scope > [data-rtt-md]') || c.querySelector(':scope > .rtt-xc');
+      if (at) at.parentNode.insertBefore(a, at.nextSibling);
+    }
+    if (al && !c.querySelector('a.rtt-alc-go')) {
+      var m = al.cloneNode(true); m.setAttribute('data-al-ev', c.id.replace(/^ev-/, ''));
+      var sh = c.querySelector(':scope > .rtt-shc');
+      if (sh) c.insertBefore(m, sh); else c.appendChild(m);
+    }
+  }
   function toggle(e, open, user) {
+    if (open) extras(e);
     e.c.classList.toggle('ex-open', open); e.row.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && user) cardAd(e);
     if (open && user) { try { history.replaceState(null, '', '#' + e.c.id); } catch (x) {} try { w.dispatchEvent(new Event('resize')); } catch (x) {} }

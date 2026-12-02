@@ -25,4 +25,13 @@ t('a page without event cards is left alone', () => {
   const p = '<html><head></head><body><p>hi</p></body></html>';
   assert.equal(explorerPage(p), p);
 });
+const cards = `<html><head></head><body>` + ['a', 'b', 'c'].map((k) => `<section class="rtt-pe-ride" id="ev-${k}"><ul class="rtt-xc"><li>x</li></ul>\n  <a class="rtt-mdl rtt-mdl--preview" href="/christmas-live-around-the-world" data-md-live data-mode="preview"><span class="rtt-mdl__t">Watch what to expect</span></a><a class="rtt-pe-ride__book" href="/christmas-events/${k}">See</a><a class="rtt-alc-go" href="#weekly-emails" data-al-ev="${k}"><span>Emails</span></a><button type="button" class="rtt-shc" data-sh-ev="${k}">Share</button></section>`).join('') + `</body></html>`;
+t('the live and email links leave every card and are kept once in a template for the explorer', () => {
+  const out = explorerPage(cards);
+  assert.equal((out.match(/class="rtt-mdl /g) || []).length, 1);
+  assert.equal((out.match(/class="rtt-alc-go"/g) || []).length, 1);
+  assert.match(out, /<template id="rtt-ex-tpl"><a class="rtt-mdl [^>]*>[\s\S]*?<\/a><a class="rtt-alc-go"[\s\S]*?<\/a><\/template><script data-cfasync="false" id="rtt-ex-js">/);
+  for (const k of ['a', 'b', 'c']) assert.ok(out.includes(`href="/christmas-events/${k}"`) && out.includes(`data-sh-ev="${k}"`));
+  assert.ok(EX_JS.includes("getElementById('rtt-ex-tpl')"));
+});
 console.log(n, 'passed');
