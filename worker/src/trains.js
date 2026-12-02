@@ -376,7 +376,8 @@ section.rtt-pe-ride.is-hid{display:none!important}
 
 /* ---------- pieces of markup ---------- */
 function trTags(t, day, withState) {
-  const st = trStatus(t, day), out = [`<span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span>`];
+  // "Confirmed" only when we have checked this season's dates against the railroad (or the ride has a verified page)
+  const st = trStatus(t, day), out = t.sched_checked || t.event || t.museum_verified ? [`<span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span>`] : [];
   if (st.k) out.push(`<span class="rtt-tr__tag rtt-tr__tag--${st.k}">${st.l}</span>`);
   if (t.licensed) out.push(`<span class="rtt-tr__tag rtt-tr__tag--lic">Licensed Polar Express</span>`);
   else if (t.santa) out.push(`<span class="rtt-tr__tag">Santa on board</span>`);
@@ -732,7 +733,7 @@ function trStoryHtml(st, nm) {
 function trNotes(nm, secs, tip) {
   if (!secs.length) return "";
   const peek = (ps) => trEsc(trClip(String(ps[0] || ""), 110));
-  return `<div class="rtt-rp__notes${secs.length === 1 ? " rtt-rp__notes--one" : ""}"><p class="rtt-rp__eb"><span aria-hidden="true">✎</span> Field notes on ${trEsc(nm)}</p>${secs.map(([h, ps], i) => trAcc(`s${i}`, "rtt-rp__st", `tr-s${i}`, trEsc(h), peek(ps), ps.map((p, j) => `<p class="rtt-wk__a${!i && !j ? " rtt-rp__first" : ""}">${trEsc(p)}</p>`).join(""), `<span class="rtt-rp__dot" aria-hidden="true">${i + 1}</span>`)).join("\n")}${tip ? `<aside class="rtt-rp__tip"><b>Rally's tip</b><p>${trEsc(tip)}</p></aside>` : ""}</div>`;
+  return `<div class="rtt-rp__notes${secs.length === 1 ? " rtt-rp__notes--one" : ""}"><p class="rtt-rp__eb">Good to know about ${trEsc(nm)}</p>${secs.map(([h, ps], i) => trAcc(`s${i}`, "rtt-rp__st", `tr-s${i}`, trEsc(h), peek(ps), ps.map((p, j) => `<p class="rtt-wk__a${!i && !j ? " rtt-rp__first" : ""}">${trEsc(p)}</p>`).join(""), `<span class="rtt-rp__dot" aria-hidden="true">${i + 1}</span>`)).join("\n")}${tip ? `<aside class="rtt-rp__tip"><b>Rally's tip</b><p>${trEsc(tip)}</p></aside>` : ""}</div>`;
 }
 // A collapsible section (Matt, Dec 2 2026): closed at first, the heading and a one-line peek show; opening it reveals the
 // content (always in the HTML, so search engines and the FAQ/Event schema keep every detail) and adds one ad.
@@ -984,7 +985,7 @@ var TR_AD = { client: "ca-pub-9969492367151468", slot: "8923300643", layout: "-h
 function trAccJs() { return `<script id="rtt-rp-acc-js">(function(){var R=document.querySelector(".rtt-wk[data-tr-ride]");if(!R)return;
 function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
 var asked=false;function lib(){if(asked||document.querySelector('script[src*="adsbygoogle.js"]')){asked=true;return}asked=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${TR_AD.client}";document.head.appendChild(s)}
-function ad(d){if(noAds()||d.querySelector(".rtt-rp__ad"))return;var w=document.createElement("div");w.className="rtt-rp__ad";w.innerHTML='<span class="rtt-rp__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';d.querySelector(".rtt-rp__body").appendChild(w);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+function ad(d){if(noAds()||d.querySelector(".rtt-rp__ad")||R.querySelectorAll(".rtt-rp__ad").length>=2)return;var w=document.createElement("div");w.className="rtt-rp__ad";w.innerHTML='<span class="rtt-rp__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';d.querySelector(".rtt-rp__body").appendChild(w);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
 function live(d){var box=d.querySelector("[data-tr-live-lazy]");if(!box||box.getAttribute("data-done"))return;box.setAttribute("data-done","1");box.setAttribute("data-tr-live","");(__LIVEFN__)()}
 [].forEach.call(R.querySelectorAll("details.rtt-rp__acc"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;var k=d.getAttribute("data-acc");if(k==="live")live(d);ad(d);if(!d.getAttribute("data-seen")){d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","ride_section_open",{section:k})}catch(e){}}})});
 if(location.hash){var t=document.getElementById(location.hash.slice(1));var d=t&&t.closest("details.rtt-rp__acc");if(d)d.open=true}

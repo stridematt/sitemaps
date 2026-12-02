@@ -400,7 +400,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /<p class="rtt-ag__sum">A hand-written lede about this ride\.<\/p>/);
   assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2>/);
   assert.match(h, /<div class="rtt-rp__body"><p class="rtt-wk__a rtt-rp__first">Steam, built in 1910\.<\/p>/);
-  assert.match(h, /Field notes on /);
+  assert.match(h, /Good to know about /);
   assert.match(h, /class="rtt-rp__by"/, "family byline");
   assert.match(h, /<nav class="rtt-rp__more"[\s\S]*id="rtt-next-up"[\s\S]*<\/nav>/, "next up card inside keep exploring");
   assert.doesNotMatch(h, /What to know before you go/, "the story replaces the guide card text");
