@@ -1,0 +1,245 @@
+{
+"co-royalgorge": {
+"s": "posted",
+"src": "https://royalgorgeroute.com/product/santa-express/",
+"r": "11-19 to 12-30",
+"p": [
+[
+"Coach, child (1-12), non-peak",
+104,
+""
+],
+[
+"Coach, adult, non-peak",
+109,
+""
+],
+[
+"Coach, child (1-12), peak",
+114,
+""
+],
+[
+"Coach, adult, peak",
+124,
+""
+],
+[
+"Deluxe, child, non-peak",
+124,
+""
+],
+[
+"Deluxe, adult, non-peak",
+129,
+""
+],
+[
+"Deluxe, child, peak",
+134,
+""
+],
+[
+"Deluxe, adult, peak",
+144,
+""
+],
+[
+"Vista Dome, child, non-peak",
+134,
+""
+],
+[
+"Vista Dome, adult, non-peak",
+139,
+""
+],
+[
+"Vista Dome, child, peak",
+144,
+""
+],
+[
+"Vista Dome, adult, peak",
+154,
+""
+]
+],
+"f": "Prices do not include fees, dining or gratuity.",
+"m": 90
+},
+"ct-essex": {
+"s": "none",
+"src": "https://essexsteamtrain.com/"
+},
+"ct-easthaven": {
+"s": "posted",
+"src": "https://shorelinetrolley.org/events/",
+"d": {
+"11-29": "11:00",
+"12-05": "11:00",
+"12-06": "11:00",
+"12-12": "11:00",
+"12-13": "11:00",
+"12-19": "11:00",
+"12-20": "11:00"
+}
+},
+"ct-danbury": {
+"s": "none",
+"src": "https://www.danburyrail.org/"
+},
+"de-santa": {
+"s": "posted",
+"src": "https://wwrr.com/schedule/",
+"d": {
+"12-05": "12:30 14:00 15:30",
+"12-06": "12:30 14:00 15:30",
+"12-12": "12:30 14:00 15:30",
+"12-13": "12:30 14:00",
+"12-19": "12:30 14:00 15:30",
+"12-20": "12:30 14:00 15:30",
+"12-24": "10:30 12:30 14:00 15:30"
+}
+},
+"de-lights": {
+"s": "posted",
+"src": "https://wwrr.com/schedule/",
+"d": {
+"12-03": "17:30 19:00 20:30",
+"12-04": "17:30 19:00 20:30",
+"12-05": "17:30 19:00 20:30",
+"12-06": "17:30 19:00 20:30",
+"12-10": "17:30 19:00 20:30",
+"12-11": "17:30 19:00 20:30",
+"12-17": "17:30 19:00 20:30",
+"12-19": "17:30 19:00 20:30",
+"12-20": "17:30 19:00 20:30",
+"12-23": "17:30 19:00 20:30",
+"12-12": "19:00 20:30",
+"12-13": "17:30 19:00",
+"12-18": "19:00 20:30",
+"12-26": "17:30 19:00",
+"12-27": "17:30 19:00",
+"12-28": "17:30 19:00",
+"12-29": "17:30 19:00",
+"12-30": "17:30 19:00",
+"12-31": "17:30 19:00"
+}
+},
+"de-yorklyn-holiday-trains": {
+"s": "posted",
+"src": "https://auburnheights.org/visit/holiday-trains/",
+"d": {
+"12-05": "15:00 18:00",
+"12-06": "13:00 16:00"
+},
+"p": [
+[
+"General admission, 13 and up (pre-registered)",
+25,
+"$30 at the entrance"
+],
+[
+"General admission, 12 and under (pre-registered)",
+15,
+""
+],
+[
+"Infants",
+0,
+""
+]
+]
+},
+"fl-parrish": {
+"s": "posted",
+"src": "https://www.frrm.org/north-pole-express/",
+"r": "11-27 to 12-22",
+"m": 225
+},
+"fl-clewiston": {
+"s": "posted",
+"src": "https://sugarexpress.com/santa-express-clewiston/",
+"p": [
+[
+"Child, Deluxe Coach (4-14)",
+50,
+""
+],
+[
+"Adult, Deluxe Coach (15+)",
+60,
+""
+],
+[
+"Open Air Car",
+60,
+""
+],
+[
+"First Class Tavern seat",
+95,
+""
+],
+[
+"First Class Observation seat",
+105,
+""
+],
+[
+"First Class Palmdale family package (seats four)",
+340,
+""
+],
+[
+"Private Clewiston Car (up to 14)",
+1800,
+""
+]
+],
+"m": 120
+},
+"fl-sebring-santa-express": {
+"s": "posted",
+"src": "https://sugarexpress.com/santa-express-sebring/",
+"p": [
+[
+"Child, Deluxe Coach",
+50,
+""
+],
+[
+"Adult, Deluxe Coach",
+60,
+""
+],
+[
+"Open Air Car",
+60,
+""
+],
+[
+"First Class Bay Biscayne Tavern (21+)",
+95,
+""
+],
+[
+"First Class Observation seat",
+105,
+""
+],
+[
+"First Class Palmdale family package (seats four)",
+340,
+""
+],
+[
+"Private Clewiston Car",
+1800,
+""
+]
+],
+"m": 120
+}
+}

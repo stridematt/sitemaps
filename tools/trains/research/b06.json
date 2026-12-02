@@ -1,0 +1,232 @@
+{
+"in-reindeer-run": {
+"s": "posted",
+"src": "https://www.indianarailexperience.org/reindeer-run/",
+"d": {
+"11-27": "16:15 18:00 19:45",
+"11-28": "11:45 13:30 15:15 17:00",
+"11-29": "11:45 13:30 15:15"
+},
+"p": [
+[
+"Deluxe Coach, child",
+17,
+""
+],
+[
+"Deluxe Coach, adult",
+30,
+""
+],
+[
+"Family Package (seats four)",
+85,
+""
+],
+[
+"Silver Diner private table (seats four)",
+225,
+""
+]
+],
+"m": 60
+},
+"in-noblesville": {
+"s": "posted",
+"src": "https://nickelplateexpress.com/train-rides/reindeer-express/",
+"p": [
+[
+"Standard, group of 2 (3 and up)",
+95,
+""
+],
+[
+"Diamond Class private table for 2",
+142,
+""
+],
+[
+"Standard, group of 4",
+180,
+""
+],
+[
+"Platinum Class private table for 4",
+210,
+""
+],
+[
+"Diamond Class private table for 4",
+284,
+""
+],
+[
+"Private caboose (up to 20)",
+800,
+""
+]
+],
+"m": 75
+},
+"in-north-judson": {
+"s": "posted",
+"src": "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
+"d": {
+"11-21": "10:00 12:00 14:00 16:00 18:00",
+"11-28": "10:00 12:00 14:00 16:00 18:00",
+"12-05": "10:00 12:00 14:00 16:00 18:00",
+"12-12": "10:00 12:00 14:00 16:00 18:00",
+"12-19": "10:00 12:00 14:00 16:00 18:00"
+},
+"p": [
+[
+"Toddlers (0-2)",
+0,
+""
+],
+[
+"Economy coach, child (3-15)",
+20,
+""
+],
+[
+"Economy coach, adult (16+)",
+25,
+""
+],
+[
+"Coach, child (3-15)",
+25,
+""
+],
+[
+"Coach, adult (16+)",
+30,
+""
+]
+],
+"f": "Plus a booking fee.",
+"m": 60
+},
+"in-hesston": {
+"s": "none",
+"src": "https://hesston.org/ccx"
+},
+"ia-mount-pleasant": {
+"s": "posted",
+"src": "https://www.mcrr.org/north-pole-express-tickets/",
+"p": [
+[
+"18 months and under",
+0,
+""
+],
+[
+"Ticket",
+35,
+""
+]
+]
+},
+"ks-abilene": {
+"s": "posted",
+"src": "https://asvrr.org/rides/category/series/2026-the-cowtown-santa-express/abilene-smoky-valley-railroad/",
+"d": {
+"12-04": "16:00",
+"12-05": "10:00 12:00 14:00",
+"12-06": "14:00 16:00",
+"12-11": "16:00",
+"12-12": "14:00",
+"12-13": "14:00 16:00",
+"12-18": "16:00 18:00",
+"12-19": "14:00 16:00 18:00",
+"12-20": "16:00 18:00",
+"12-21": "14:00 16:00 18:00",
+"12-22": "14:00 16:00 18:00",
+"12-23": "14:00 16:00 18:00"
+},
+"note": "remaining departures listed on the series page",
+"p": [
+[
+"Ticket",
+35,
+"$35 to $41"
+]
+]
+},
+"ky-stearns": {
+"s": "none",
+"src": "https://stearnsthepolarexpressride.com/book-now"
+},
+"ky-new-haven-day": {
+"s": "posted",
+"src": "https://kyrail.org/train-rides/8/",
+"d": {
+"12-05": "11:30 14:30",
+"12-06": "11:30 14:30",
+"12-12": "11:30 14:30",
+"12-13": "14:30",
+"12-19": "11:30 14:30",
+"12-20": "14:30"
+},
+"p": [
+[
+"Adult (13+)",
+28,
+""
+],
+[
+"Child (2-12)",
+28,
+""
+]
+],
+"m": 90
+},
+"ky-new-haven-evening": {
+"s": "posted",
+"src": "https://kyrail.org/train-rides/9/",
+"d": {
+"12-05": "17:30",
+"12-06": "17:30",
+"12-12": "17:30",
+"12-13": "17:30",
+"12-19": "17:30",
+"12-20": "17:30"
+},
+"p": [
+[
+"Adult (13+)",
+28,
+""
+],
+[
+"Child (2-12)",
+28,
+""
+]
+]
+},
+"ky-bardstown": {
+"s": "posted",
+"src": "https://www.kydinnertrain.com/train-rides/north-pole-express/",
+"p": [
+[
+"Children (5-12)",
+69,
+""
+],
+[
+"Adults (13+)",
+89,
+""
+],
+[
+"Private table for two, per person",
+158,
+""
+]
+],
+"m": 105
+}
+}
