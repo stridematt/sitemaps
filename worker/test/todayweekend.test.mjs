@@ -24,4 +24,10 @@ t('the agenda goes right after the intro box (nested sections counted)', () => {
   assert.ok(h.slice(0, at).endsWith('<section class="inner"></section></section>'));
   assert.equal(mdAfterOwnBox(page(true).replace(' rtt-how--own', '')), -1);
 });
+t('own page: the Article data names both writers and carries the description', () => {
+  const p = page(true).replace('</head>', '<script type="application/ld+json">{"url":"x","author":"Kelsey Cecil","@context":"http://schema.org","@type":"Article"}</script></head>');
+  const j = JSON.parse([...mdAudience(p).matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]).find((x) => x.includes('"Article"')));
+  assert.deepEqual(j.author.map((a) => a.name), ['Kelsey Cecil', 'Matt Cecil']);
+  assert.ok(j.description && j.description.length > 20);
+});
 console.log(n, 'passed');
