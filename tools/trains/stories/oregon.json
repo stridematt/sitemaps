@@ -47,6 +47,10 @@
    [
     "Can I get a refund on Mount Hood Railroad Polar Express tickets?",
     "Only if you added trip protection, which allows a full refund minus service fees up to 24 hours before departure."
+   ],
+   [
+    "Is there food at the Hood River Polar Express?",
+    "Yes. The Kailea Coffee Company cart and the Solstice Wood Fire Pizza cart are at the depot, and you may bring your own snacks and drinks on board, but no alcohol."
    ]
   ],
   "teaser": "Oregon's Polar Express leaves Hood River for a 90-minute trip through the valley, running into January. Park at the Portway Avenue overflow lot and allow extra time for I-84 construction from Portland.",
@@ -54,6 +58,7 @@
    "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
    "https://www.mthoodrr.com/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
  }
 }
