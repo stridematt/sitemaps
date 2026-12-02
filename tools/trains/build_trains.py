@@ -618,6 +618,35 @@ def write_sql(rides):
     open(os.path.join(HERE, 'seed.sql'), 'w').write('\n'.join(lines) + '\n')
 
 
+def apply_stories(rides, states=None):
+    """Hand-written ride stories (tools/trains/stories/<state>.json, keyed by ride id) and state weekend notes
+    (tools/trains/state_notes.json, keyed by state slug). Rides without a story keep the guide card text."""
+    S = {}
+    import glob
+    for f in sorted(glob.glob(os.path.join(HERE, 'stories', '*.json'))):
+        try:
+            S.update(json.load(open(f, encoding='utf-8')))
+        except Exception as e:
+            print(f'skipping {f}: {e}', file=sys.stderr)
+    for r in rides:
+        st = S.get(r['id'])
+        if st:
+            r['story'] = st
+        else:
+            r.pop('story', None)
+    if states is not None:
+        try:
+            N = json.load(open(os.path.join(HERE, 'state_notes.json'), encoding='utf-8'))
+        except Exception:
+            N = {}
+        for k, v in states.items():
+            if isinstance(v, dict):
+                if N.get(k):
+                    v['note'] = N[k]
+                else:
+                    v.pop('note', None)
+
+
 def apply_schedules(rides):
     """Every departure, price tier and sold-out date from the railroads' pages (schedules.json, built by schedules.py
     from the Firecrawl research). The guide's own dates stand where the research found none."""
@@ -698,6 +727,7 @@ def main():
                        'last': max((r['end'] for r in rs if r['end']), default=None),
                        'low': min((r['price_low'] for r in rs if r['price_low'] is not None), default=None),
                        'title': guides[s]['title']}
+    apply_stories(rides, by_state)
     out = {
         'generated': dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%MZ'), 'season': SEASON,
         'total': {'trains': len(uniq), 'states': sum(1 for v in by_state.values() if v['trains']),

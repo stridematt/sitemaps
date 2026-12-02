@@ -390,4 +390,28 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(card(TR.trAddNextUp(hdr)), 1, "header link does not count");
   ok("Next up: find a Christmas event near you, once per train page");
 }
+// Ride stories: the story replaces the guide-card text on the ride page, the card gets the teaser, the state note shows
+{
+  const t0 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/"));
+  const story = { lede: "A hand-written lede about this ride.", sections: [{ h: "The engine up front", p: ["Steam, built in 1910."] }], qa: [["Which car is best?", "The open car."]], teaser: "A two-sentence teaser for the guide." };
+  const t1 = { ...t0, story };
+  const T2 = { ...T, byPage: new Map([...T.byPage, [t1.page, t1]]), list: T.list.map((x) => (x === t0 ? t1 : x)), uniq: T.uniq.map((x) => (x === t0 ? t1 : x)), byState: new Map([...T.byState].map(([k, v]) => [k, v.map((x) => (x === t0 ? t1 : x))])) };
+  const h = TR.trRidePage(GUIDE, t1, T2, "2026-12-02", deps, null);
+  assert.match(h, /<p class="rtt-ag__sum">A hand-written lede about this ride\.<\/p>/);
+  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a">Steam, built in 1910\.<\/p>/);
+  assert.doesNotMatch(h, /What to know before you go/, "the story replaces the guide card text");
+  const faqNode = nodes(h).find((x) => x["@type"] === "FAQPage");
+  assert.deepEqual(faqNode.mainEntity.map((q) => q.name), ["Which car is best?"]);
+  assert.equal(nodes(h).find((x) => x["@type"] === "Event").description, story.lede);
+  // the card on the state guide: one teaser paragraph, short paragraphs kept
+  const inner = `<h3>Name</h3><p>Short line</p><p>${"Long guide text. ".repeat(5)}</p><p>${"More guide text. ".repeat(5)}</p>`;
+  const c = TR.trTeaserCard(inner, story.teaser);
+  assert.equal((c.match(/rtt-pe-ride__teaser/g) || []).length, 1); assert.match(c, /<p>Short line<\/p>/); assert.doesNotMatch(c, /Long guide text/);
+  // state note on the weekend page
+  const saved = TR.trState.data; TR.trState.data = { ...saved, states: { ...(saved.states || {}), "new-york": { note: { h: "Planning a New York train weekend", p: ["Pair Utica with Old Forge."] } } } };
+  const wk = TR.trWeekendPage(GUIDE, "new-york", T, deps, null);
+  TR.trState.data = saved;
+  assert.match(wk, /id="tr-note">Planning a New York train weekend<\/h2><p class="rtt-wk__a">Pair Utica with Old Forge\.<\/p>/);
+  ok("ride stories, guide teasers and state notes");
+}
 console.log(`${n} train tests passed`);
