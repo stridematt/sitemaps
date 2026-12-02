@@ -250,11 +250,12 @@ async function sitemap(env, page) {
     return xml(s + "</sitemapindex>\n");
   }
   if (page > pages) return new Response("Not found", { status: 404 });
-  const { results } = await env.EVENTS_DB.prepare("SELECT slug, file FROM rtt_event_images ORDER BY slug LIMIT ? OFFSET ?")
+  // a city page that moved (pages.status 'gone') is left out: it answers 410
+  const { results } = await env.EVENTS_DB.prepare("SELECT i.slug, i.file FROM rtt_event_images i LEFT JOIN pages p ON p.slug=i.slug AND p.kind='city' WHERE p.status IS NULL OR p.status<>'gone' ORDER BY i.slug LIMIT ? OFFSET ?")
     .bind(PAGE_SIZE, (page - 1) * PAGE_SIZE).all();
   let s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n';
   for (const r of results) {
-    s += `  <url><loc>${SITE_ORIGIN}/christmas-events/${esc(r.slug)}</loc>`;
+    s += `  <url><loc>${SITE_ORIGIN}${/^[a-z0-9-]+-events\//.test(r.slug) ? "/" : "/christmas-events/"}${esc(r.slug)}</loc>`;
     for (const k of ["16x9", "4x3", "1x1", "social"]) s += `<image:image><image:loc>${esc(imgUrl(r.file, k))}</image:loc></image:image>`;
     s += "</url>\n";
   }
@@ -306,6 +307,9 @@ export default {
       if (sm && req.method === "GET") return await sitemap(env, sm[1] ? parseInt(sm[1], 10) : 0);
       const ev = p.match(/^\/christmas-events\/([a-z0-9-]+)\/?$/);
       if (ev) return await eventPage(req, env, ev[1]);
+      // city pages in the per-state collections (Dec 2 2026): /<state>-events/<city>/<topic>, image row slug = the path
+      const st = p.match(/^\/([a-z0-9-]+-events\/[a-z0-9-]+\/[a-z0-9-]+)\/?$/);
+      if (st) return await eventPage(req, env, st[1]);
     } catch (e) {
       console.log("rtt-images", e && e.message);
     }
