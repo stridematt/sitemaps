@@ -3755,7 +3755,10 @@ function mdLd(html, ids, mod) {
       if (!range && occ.length < 2) { out.push(n); continue; }
       const off = ((String(n.startDate || "").match(/T\d{2}:\d{2}(?::\d{2})?([+-]\d{2}:\d{2})$/) || [])[1]) || offAny;
       const at = (d, t) => (t ? `${d}T${t.length === 5 ? t + ":00" : t}${off}` : d);
-      const one = (r, i) => { const e = { ...n }; if (i > 0) e["@id"] = `${n["@id"] || n.url}-${r[0].replace(/-/g, "")}${r[1] ? r[1].replace(":", "") : ""}`; e.startDate = at(r[0], r[1]); e.endDate = r[2] ? at(r[0], r[2]) : r[1] ? at(r[0], r[1]) : r[0]; if (!r[2] && r[1]) delete e.endDate; if (e["@id"]) { ids.set(`${c.id}|${r[0]}|${r[1] || ""}`, e["@id"]); if (!ids.has(`${c.id}|${r[0]}`)) ids.set(`${c.id}|${r[0]}`, e["@id"]); } return e; };
+      // Dec 2 2026 (page weight): a date's copy keeps the event's first sentence and points at the full event, instead
+      // of repeating the whole description on every date (NYC: 145 entries, 445 KB of structured data)
+      const short = String(n.description || "").replace(/^(.{40,300}?[.!?])\s[\s\S]*$/, "$1");
+      const one = (r, i) => { const e = { ...n }; if (i > 0) { e["@id"] = `${n["@id"] || n.url}-${r[0].replace(/-/g, "")}${r[1] ? r[1].replace(":", "") : ""}`; if (n.description) e.description = short; if (n["@id"]) e.superEvent = { "@id": n["@id"] }; } e.startDate = at(r[0], r[1]); e.endDate = r[2] ? at(r[0], r[2]) : r[1] ? at(r[0], r[1]) : r[0]; if (!r[2] && r[1]) delete e.endDate; if (e["@id"]) { ids.set(`${c.id}|${r[0]}|${r[1] || ""}`, e["@id"]); if (!ids.has(`${c.id}|${r[0]}`)) ids.set(`${c.id}|${r[0]}`, e["@id"]); } return e; };
       if (range) {
         const e = { ...n }; if (e["@id"]) ids.set(c.id, e["@id"]); e.startDate = range[1] ? at(range[0], range[1]) : range[0]; e.endDate = range[2] ? at(range[3], range[2]) : range[3]; out.push(e);
         occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1]).forEach((r) => out.push(one(r, 1)));
@@ -8607,6 +8610,20 @@ var index_default = {
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(du.pathname, env && env.RTT_ASSETS, request.method);
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env); if (mv.gone.has(normPath(du.pathname))) return movedPage(request.method); }
+      // Dec 2 2026 (owner: faster first paint): building the NYC page (heal, explorer, weather, sprite, externalize) took
+      // 1.7-3 s per request. Signed-out visitors (cachePlan: no member or cart cookies, no preview) get the finished page
+      // from this edge's cache, rebuilt at most every 5 minutes and on every deploy (BUILD) or page move (MOVES.at).
+      const fp = normPath(du.pathname), fplan = EXT_PAGES.has(fp) && request.method === "GET" ? cachePlan(request) : null;
+      if (fplan && !new URL(fplan.url).search) {
+        const fk = `https://rtt-page.internal${fp}?b=${BUILD}&m=${MOVES.at}&t=${Math.floor(Date.now() / 300000)}`;
+        try { const hit = await caches.default.match(fk); if (hit) { const hr = new Response(hit.body, hit); hr.headers.set("cache-control", "no-cache"); hr.headers.set("x-rtt-page", "hit"); return hr; } } catch (e) { }
+        const fres = await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
+        if (fres.status !== 200 || !(fres.headers.get("content-type") || "").includes("text/html")) return fres;
+        const fbody = await fres.text(), keep = new Response(fbody, fres), stored = new Response(fbody, { status: 200, headers: fres.headers });
+        stored.headers.delete("set-cookie"); stored.headers.set("cache-control", "public, max-age=300");
+        ctx.waitUntil(caches.default.put(fk, stored).catch(() => { }));
+        keep.headers.set("x-rtt-page", "miss"); return keep;
+      }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
@@ -8704,5 +8721,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdLd, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
