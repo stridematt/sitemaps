@@ -47,6 +47,10 @@
    [
     "Do you get off the train at the North Pole in Stearns?",
     "No. Passengers stay aboard. Santa boards at the North Pole and walks through each car on the way back to give every passenger a sleigh bell."
+   ],
+   [
+    "Is there food at the Big South Fork Polar Express?",
+    "Yes. The Whistlestop Restaurant inside the Stearns Depot serves hot food; arrive about 90 minutes early if you want to eat before the train."
    ]
   ],
   "teaser": "Kentucky's Polar Express leaves the Stearns Depot on the old coal-country Kentucky & Tennessee line, with value-night coach seats from $25. Come early for dinner at the Whistlestop Restaurant inside the depot.",
@@ -55,6 +59,7 @@
    "https://stearnsthepolarexpressride.com/what-to-expect/",
    "https://bsfsry.com/information/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Book a Value night: coach is $25 instead of $55 for exactly the same ride, and arrive 90 minutes early if you want dinner at the Whistlestop Restaurant in the depot."
  }
 }
