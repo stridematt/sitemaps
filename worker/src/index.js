@@ -1,5 +1,4 @@
 import { trainsRoute, trainsLayer, trSitemapIndex } from "./trains.js";
-import { CITY_SEO, CITY_TOP, EV_IMP } from "./city-seo.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -4075,13 +4074,13 @@ function mdDropElement(html, openRe, tag) {
    MD_INTRO holds the hand-written opening line for each city; cities without one get the plain version. */
 var MD_INTRO = {
   "/christmas-events/new-york-ny": {
-    hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block. The other boroughs add their own: <a href="/christmas-events/lightscape-at-brooklyn-botanic-garden-ny">Lightscape at Brooklyn Botanic Garden</a>, <a href="/christmas-events/holiday-lights-at-the-bronx-zoo-ny">Holiday Lights at the Bronx Zoo</a> and <a href="/christmas-events/winter-wonder-at-queens-botanical-garden-ny">Winter Wonder at Queens Botanical Garden</a>, with more in our <a href="/christmas-events/brooklyn-ny">Brooklyn</a>, <a href="/christmas-events/bronx-ny">Bronx</a>, <a href="/christmas-events/queens-ny">Queens</a> and <a href="/christmas-events/staten-island-ny">Staten Island</a> guides.',
+    hook: 'Christmas in New York is pure magic, and a lot to take in. There’s {a:the-rink-at-rockefeller-center-ice-skating-new-york-ny|skating under the tree at Rockefeller Center}, {a:macys-santaland-at-herald-square-new-york-ny|Santa at Macy’s}, {a:bank-of-america-winter-village-at-bryant-park-new-york-ny|the holiday shops at Bryant Park}, and a light show on what feels like every other block.',
   },
   "/christmas-events/los-angeles-ca": {
     hook: "Christmas in Los Angeles trades real snow for sparkle, and then makes its own anyway. There’s {a:nightly-snowfall-at-the-grove-los-angeles-ca|snow falling every night at The Grove}, {a:l-a-zoo-lights-los-angeles-ca|L.A. Zoo Lights}, {a:pershing-square-holiday-ice-rink-los-angeles-ca|skating in Pershing Square} and {a:north-pole-railway-at-travel-town-los-angeles-ca|a North Pole train ride at Travel Town}.",
   },
   "/christmas-events/chicago-il": {
-    hook: "Chicago does Christmas big and bundled up. There’s {a:christkindlmarket-chicago-il|the Christkindlmarket in Daley Plaza}, {a:zoolights-presented-by-invesco-and-comed-chicago-il|ZooLights at Lincoln Park Zoo}, {a:mccormick-tribune-ice-rink-chicago-il|skating in Millennium Park} and {a:cta-holiday-train-and-holiday-bus-chicago-il|the CTA Holiday Train} rolling through the neighborhoods. Just north of the city, <a href=\"/christmas-events/lightscape-at-chicago-botanic-garden-glencoe-il\">Lightscape at the Chicago Botanic Garden</a> lights up Glencoe, and the Polar Express and Santa trains near Chicago are in our <a href=\"/blog/christmas-train-ride-illinois\">Illinois Christmas train rides guide</a>.",
+    hook: "Chicago does Christmas big and bundled up. There’s {a:christkindlmarket-chicago-il|the Christkindlmarket in Daley Plaza}, {a:zoolights-presented-by-invesco-and-comed-chicago-il|ZooLights at Lincoln Park Zoo}, {a:mccormick-tribune-ice-rink-chicago-il|skating in Millennium Park} and {a:cta-holiday-train-and-holiday-bus-chicago-il|the CTA Holiday Train} rolling through the neighborhoods.",
   },
   "/christmas-events/houston-tx": {
     hook: "Houston’s Christmas season runs warm and bright. There’s {a:galaxy-lights-at-space-center-houston-tx|Galaxy Lights at Space Center Houston}, {a:txu-energy-presents-zoo-lights-houston-tx|Zoo Lights}, {a:ice-rink-at-discovery-green-houston-tx|skating at Discovery Green} and {a:holiday-train-on-the-hermann-park-railroad-houston-tx|a holiday train circling Hermann Park}.",
@@ -4096,7 +4095,7 @@ var MD_INTRO = {
     hook: "San Antonio may be the most magical place in Texas at Christmas. There’s {a:holiday-lights-on-the-river-walk-san-antonio-tx|the River Walk lit end to end}, {a:ford-holiday-boat-caroling-on-the-san-antonio-river-walk-tx|carols on a river boat}, {a:zoo-lights-powered-by-cps-energy-san-antonio-tx|Zoo Lights} and {a:la-gran-tamalada-at-historic-market-square-san-antonio-tx|tamales at Market Square}.",
   },
   "/christmas-events/san-diego-ca": {
-    hook: "San Diego celebrates Christmas by the water. There’s {a:san-diego-bay-parade-of-lights-ca|the Bay Parade of Lights}, {a:jungle-bells-at-the-san-diego-zoo-ca|Jungle Bells at the San Diego Zoo}, {a:christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca|Christmas in Old Town} and {a:swiss-winter-village-at-liberty-station-san-diego-ca|a Swiss winter village at Liberty Station}. Around the county, the <a href=\"/christmas-events/lightshow-spectacular-coronado-ca\">Lightshow Spectacular at the Hotel del Coronado</a> runs free every night, <a href=\"/christmas-events/christmas-at-gaylord-pacific-ice-featuring-a-charlie-brown-chula-vista-ca\">ICE at Gaylord Pacific</a> fills Chula Vista, and the <a href=\"/christmas-events/75th-escondido-christmas-parade-on-grand-avenue-ca\">Escondido Christmas Parade</a> and <a href=\"/christmas-events/oceanside-harbor-parade-of-lights-ca\">Oceanside Harbor Parade of Lights</a> bring parades to North County, with more in our <a href=\"/christmas-events/coronado-ca\">Coronado</a>, <a href=\"/christmas-events/chula-vista-ca\">Chula Vista</a>, <a href=\"/christmas-events/escondido-ca\">Escondido</a>, <a href=\"/christmas-events/oceanside-ca\">Oceanside</a> and <a href=\"/christmas-events/carlsbad-ca\">Carlsbad</a> guides.",
+    hook: "San Diego celebrates Christmas by the water. There’s {a:san-diego-bay-parade-of-lights-ca|the Bay Parade of Lights}, {a:jungle-bells-at-the-san-diego-zoo-ca|Jungle Bells at the San Diego Zoo}, {a:christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca|Christmas in Old Town} and {a:swiss-winter-village-at-liberty-station-san-diego-ca|a Swiss winter village at Liberty Station}.",
   },
   "/christmas-events/dallas-tx": {
     hook: "Dallas goes all in on Christmas. There’s {a:holiday-at-the-arboretum-the-12-days-of-christmas-one-final-chorus-dallas-tx|the 12 Days of Christmas at the Dallas Arboretum}, {a:dallas-zoo-lights-tx|Dallas Zoo Lights}, {a:trains-at-northpark-dallas-tx|the model trains at NorthPark} and {a:santaland-at-galleria-dallas-tx|Santaland at the Galleria}.",
@@ -4824,11 +4823,10 @@ function mdIntro(html, path) {
   const conf = all ? `We confirm every date and detail on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
     : ok ? `${ok} of them are confirmed for ${yr || "this season"} on the organizer’s own website${chkS ? ` (last checked ${chkS})` : ""}, and every listing links straight there.`
     : "We check every date on the organizer’s own website, and every listing links straight there.";
-  const most = mdMostSearched(html, path, hook, has, link);
-  const lede = `<p class="rtt-post__lede">${hook}${most} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
+  const lede = `<p class="rtt-post__lede">${hook} This guide puts it all in one place: ${cE} in ${C}${yr ? " for " + yr : ""}${free ? ", " + free : ""}, picked for kids, for the whole family and for a night out together. ${conf}</p>`;
   const santa = chip("santa"), lights = chip("lights") + chip("parade"), show = chip("show"), trains = chip("trains"), market = chip("market") + chip("food");
   // Nov 30 2026: each line names one of this page's own events, so the box reads differently in every city
-  const usedS = new Set([...(hook + most).matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
+  const usedS = new Set([...hook.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)].map((m) => m[1]));
   const cl = mdCardList(html).filter((c) => c.slug && c.name && has(c.slug) && (!c.last || c.last >= refToday())).map((c, i) => [c, mdPickScore(c), i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).map((x) => x[0]);
   const ex = (ts, re) => { const ok = (c) => !usedS.has(c.slug) && !(re && MD_HOOK_LOW.test(c.name)); const c = (re && cl.find((c) => ok(c) && re.test(c.name))) || cl.find((c) => ok(c) && c.ty.some((t) => ts.includes(t))); if (!c) return ""; usedS.add(c.slug); return link(c.slug, mdEsc(mdHookName(c.name) || c.name)); };
   const exK = ex(["santa", "story", "trains", "crafts"]), exF = ex(["lights", "parade", "show", "tree"]), exC = ex(["market", "lights"], /concert|ballet|nutcracker|\btea\b|carol|symphony|lights|market|stroll|candlelight|skat/i);
@@ -4873,52 +4871,6 @@ function mdSameName(base) {
   if (!MD_SAME) { const c = {}; for (const p of MD_PAGES) { const m = /\/christmas-events\/([a-z0-9-]+)-[a-z]{2}$/.exec(p); if (m) c[m[1]] = (c[m[1]] || 0) + 1; } MD_SAME = new Set(Object.keys(c).filter((k) => c[k] > 1)); }
   return MD_SAME.has(base);
 }
-/* per-city title and main heading, tried in order until one fits in 65 characters; the count stays the live one */
-var MD_SEO = {
-  "/christmas-events/new-york-ny": {
-    t: [(n, f, yr) => `Christmas in NYC ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}`,
-      (n, f, yr) => `Christmas in NYC ${yr}: ${n} Events for Kids & Families`,
-      (n, f, yr) => `Christmas in NYC ${yr}: Events for Kids & Families`],
-    h: (yr) => `Christmas in New York City${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
-  },
-  "/christmas-events/chicago-il": {
-    t: [(n, f, yr) => `Christmas in Chicago ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}`,
-      (n, f, yr) => `Christmas in Chicago ${yr}: ${n} Events for Kids & Families`,
-      (n, f, yr) => `Christmas in Chicago ${yr}: Events for Kids & Families`],
-    h: (yr) => `Christmas in Chicago${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
-  },
-  // San Diego already ranks about 6 for "christmas events san diego", so the title keeps that phrase and adds the
-  // "things to do" searches it misses (positions 18 to 20)
-  "/christmas-events/san-diego-ca": {
-    t: [(n, f, yr) => `San Diego Christmas Events ${yr}: ${n} Things to Do with Kids`,
-      (n, f, yr) => `San Diego Christmas Events ${yr}: Things to Do with Kids`],
-    h: (yr) => `Christmas in San Diego${yr ? ` ${yr}` : ""}: Events and Things to Do for Kids and Families`,
-  },
-};
-/* Dec 1 2026 (owner, "our top 100 cities"): the 100 US city pages with the most Search Console impressions get the
-   title and main heading of the NYC / Chicago / San Diego test; city-seo.js says which wording each one keeps */
-function mdSeoAuto(p) {
-  const c = CITY_SEO[p]; if (!c) return null;
-  const C = c.n;
-  if (c.v === "events") return {
-    t: [(n, f, yr) => n > 1 ? `${C} Christmas Events ${yr}: ${n} Things to Do with Kids` : "", (n, f, yr) => `${C} Christmas Events ${yr}: Things to Do with Kids`, (n, f, yr) => `${C} Christmas Events ${yr} for Kids`],
-    h: (yr) => `Christmas in ${C}${yr ? ` ${yr}` : ""}: Events and Things to Do for Kids and Families`,
-  };
-  return {
-    t: [(n, f, yr) => n > 1 ? `Christmas in ${C} ${yr}: ${n} Events for Kids & Families${f ? ` (${f} Free)` : ""}` : "", (n, f, yr) => n > 1 ? `Christmas in ${C} ${yr}: ${n} Events for Kids & Families` : "",
-      (n, f, yr) => `Christmas in ${C} ${yr}: Events for Kids & Families`, (n, f, yr) => `Christmas in ${C} ${yr}: Events for Kids`],
-    h: (yr) => `Christmas in ${C}${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
-  };
-}
-/* the city's most searched upcoming events, from its own cards (impressions in city-seo.js), not already in the hook */
-function mdMostSearched(html, path, hook, has, link) {
-  if (!CITY_TOP.has(path)) return "";
-  const today = refToday(), inC = "-" + path.replace(/^\/christmas-events\//, "");
-  // events in the city itself first (a suburb's event can lead on searches for its own town)
-  const cs = mdCardList(html).filter((c) => c.slug && EV_IMP[c.slug] && has(c.slug) && (!c.last || c.last >= today) && !hook.includes(`/christmas-events/${c.slug}"`) && mdHookName(c.name) && !MD_HOOK_LOW.test(c.name))
-    .sort((a, b) => (b.slug.endsWith(inC) - a.slug.endsWith(inC)) || EV_IMP[b.slug] - EV_IMP[a.slug]).filter((c, i, a) => a.findIndex((x) => x.slug === c.slug) === i).slice(0, 3);
-  return cs.length >= 2 ? ` The ones people search for most this season: ${mdAnd(cs.map((c) => link(c.slug, mdEsc(mdHookName(c.name)))))}.` : "";
-}
 function mdAudience(html) {
   if (MD_FR) return mdAudienceFr(html);
   if (MD_DE) return mdAudienceDe(html);
@@ -4940,11 +4892,7 @@ function mdAudience(html) {
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
   const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${MD_EU_EN[cp[2]] || cp[2].toUpperCase()}` : city;
-  let H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
-  // Dec 1 2026 (owner, Search Console test): a city can carry its own title and main heading, written for how people
-  // search it ("christmas in new york 2026" sat on page 5 while the page title said "NYC Christmas Events")
-  { const cp = (mdCanon(html).match(/\/christmas-events\/[a-z0-9-]+\/?$/) || [""])[0].replace(/\/$/, ""), ov = MD_SEO[cp] || mdSeoAuto(cp);
-    if (ov) { const t = ov.t.map((fn) => fn(n, f, yr).replace(/\s+/g, " ").trim()).find((x) => x && x.length <= 65); if (t) T = t; H = ov.h(yr); } }
+  const H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -8334,4 +8282,4 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdSeoAuto, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
