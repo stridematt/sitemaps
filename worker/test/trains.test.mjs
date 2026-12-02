@@ -470,6 +470,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
     assert.doesNotMatch(g, /undefined|NaN|From Free|>null</, t.id + " no junk");
     assert.doesNotMatch(g, /[\u2013\u2014]/, t.id + " no long dashes");
     if (t.exact && t.dates && t.dates.some((d) => d >= "2026-12-02") && !t.sold_out) assert.match(g, /Next train/, t.id + " next train");
+    assert.match(g, /class="rtt-gl__live" href="\/christmas-live-around-the-world\?/, t.id + " live link");
+    assert.match(g, /<canvas class="rtt-gl__eng"/, t.id + " Rally's train");
   }
   ok("ride at a glance: boarding pass, season strip and cards on every ride page");
 }

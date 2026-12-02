@@ -776,6 +776,22 @@ function trPageCss(deps) { return (deps && deps.css) || ""; }
 // One look answers what parents ask first: when is the next train, how many chances are left, who runs it, where to
 // park, what the ticket buys, what it costs and the fine print. The season strip shows every running day at once.
 // Everything comes from the ride's own data; nothing is invented (a destination only when the railroad names one).
+var TR_LIVE = "/christmas-live-around-the-world?utm_source=site&utm_medium=train-ride&utm_campaign=christmas-live";
+// Rally's own Christmas train from the Christmas Live globe (rally-train.js, RallyTrain.draw), loaded only when the
+// boarding pass comes near the screen so the page stays light. Until it loads, the little SVG train stands in.
+var TR_GL_JS = `<script id="rtt-gl-js">(function(){var P=document.querySelector(".rtt-gl__pass"),C=P&&P.querySelector(".rtt-gl__eng");if(!P||!C||!window.IntersectionObserver)return;
+var SRC="https://rally-social.billowing-wave-c5de.workers.dev/rally-train.js?v=2",RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,vis=false,run=false,x=0,dir=1,hold=0,last=0;
+function size(){var r=C.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);C.width=Math.round(r.width*d);C.height=Math.round(r.height*d);return{w:r.width,h:r.height,d:d}}
+function frame(now){if(!vis){run=false;return}var z=size(),c=C.getContext("2d"),rail=z.w/20+1,s=Math.max(.6,Math.min(1.3,(z.h-rail)/48)),lo=20*s+2,hi=z.w-27*s-2,dt=Math.min(.05,(now-(last||now))/1000);last=now;
+if(!x)x=(lo+hi)/2;if(!RM){if(hold>0)hold-=dt;else{x+=dir*z.w*.11*dt;if(x>hi){x=hi;dir=-1;hold=1.2}if(x<lo){x=lo;dir=1;hold=1.2}}}
+c.setTransform(z.d,0,0,z.d,0,0);c.clearRect(0,0,z.w,z.h);try{RallyTrain.draw(x,z.h-rail-12*s,dir>0?0:Math.PI,s,0,c)}catch(e){return}
+if(RM)return;requestAnimationFrame(frame)}
+function go(){if(run||!window.RallyTrain||!RallyTrain.ready())return;run=true;P.classList.add("has-rally");last=0;requestAnimationFrame(frame)}
+function wait(n){if(window.RallyTrain&&RallyTrain.ready())return go();if(n<40)setTimeout(function(){wait(n+1)},100)}
+var asked=false;new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(!vis)return;if(window.RallyTrain)return wait(0);if(asked)return;asked=true;var t=document.createElement("script");t.src=SRC;t.async=true;t.onload=function(){wait(0)};document.head.appendChild(t)},{rootMargin:"300px"}).observe(P);
+P.querySelector(".rtt-gl__live")&&P.querySelector(".rtt-gl__live").addEventListener("click",function(){try{window.gtag&&gtag("event","train_live_click",{place:"boarding_pass"})}catch(e){}});
+C.parentNode.addEventListener("click",function(){try{window.gtag&&gtag("event","train_live_click",{place:"rally_train"})}catch(e){}});
+})();</script>`;
 var TR_GL_I = {
   pin: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
   gift: '<rect x="3.5" y="9" width="17" height="11.5" rx="1.6"/><path d="M2.5 7h19v3.5h-19zM12 7v13.5M12 7c-1.4-2.8-4.6-3.6-5.2-1.8C6.3 6.8 9.2 7.3 12 7zm0 0c1.4-2.8 4.6-3.6 5.2-1.8.5 1.6-2.4 2.1-5.2 1.8z"/>',
@@ -857,13 +873,13 @@ function trGlance(t, day, opts) {
 <div class="rtt-gl__pass"><div class="rtt-gl__main"><p class="rtt-gl__k">Christmas ${TR_YEAR} <i aria-hidden="true">·</i> Boarding pass</p>
 <p class="rtt-gl__rr">${t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="noopener">${trEsc(rr)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(rr)}</p>
 <div class="rtt-gl__route"><div class="rtt-gl__end"><span>From</span><b>${trEsc(town || "The depot")}</b>${street ? `<small>${trEsc(trClip(street, 48))}</small>` : ""}</div>
-<div class="rtt-gl__track" aria-hidden="true"><svg viewBox="0 0 120 24"><path d="M2 18h116" stroke="currentColor" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><g transform="translate(46 2)"><rect x="0" y="5" width="18" height="10" rx="2"/><rect x="18" y="1" width="10" height="14" rx="2"/><rect x="3" y="0" width="5" height="6" rx="1"/><circle cx="5" cy="17" r="3"/><circle cx="21" cy="17" r="3"/></g></svg></div>
+<a class="rtt-gl__track" href="${trEsc(TR_LIVE)}" aria-label="Rally the corgi on his Christmas train. Watch Christmas happen live around the world"><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 18h116" stroke="currentColor" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/><g transform="translate(46 2)"><rect x="0" y="5" width="18" height="10" rx="2"/><rect x="18" y="1" width="10" height="14" rx="2"/><rect x="3" y="0" width="5" height="6" rx="1"/><circle cx="5" cy="17" r="3"/><circle cx="21" cy="17" r="3"/></g></svg><canvas class="rtt-gl__eng" aria-hidden="true"></canvas></a>
 <div class="rtt-gl__end rtt-gl__end--to"><span>${pole ? "To" : "The ride"}</span><b>${pole ? "The North Pole" : trEsc(lenShort || t.tag || "Round trip")}</b>${pole && lenShort ? `<small>${trEsc(lenShort)}</small>` : !pole && lenShort && t.tag ? `<small>${trEsc(t.tag)}</small>` : ""}</div></div>
-${feats.length ? `<ul class="rtt-gl__feat" role="list">${feats.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}</div>
+${feats.length ? `<ul class="rtt-gl__feat" role="list">${feats.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}<a class="rtt-gl__live" href="${trEsc(TR_LIVE)}"><i aria-hidden="true"></i><span>Watch Christmas happen live with Rally</span><b aria-hidden="true">→</b></a></div>
 <div class="rtt-gl__stub">${stub}<span class="rtt-gl__bar" aria-hidden="true"></span></div></div>
 ${strip}
 <div class="rtt-gl__grid">${cards.join("")}</div>${opts.after || ""}
-<p class="rtt-gl__ok">${trGlI("check")}<span>Checked against ${trEsc(rr)}'s own page${checked ? ` on ${trEsc(checked)}` : ""}. Seats sell fast in December.</span></p></section>`;
+<p class="rtt-gl__ok">${trGlI("check")}<span>Checked against ${trEsc(rr)}'s own page${checked ? ` on ${trEsc(checked)}` : ""}. Seats sell fast in December.</span></p></section>${TR_GL_JS}`;
 }
 var TR_GL_CSS = `<style id="rtt-gl-css">
 .rtt-gl{--gl-ink:#2b2622;--gl-mute:#6b5b4b;--gl-coral:#ee7b6c;--gl-red:#b8443a;--gl-pine:#2f5d46;--gl-night:#172235;--gl-gold:#f2c14e;--gl-cream:#fffdf8}
@@ -876,17 +892,22 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 .rtt-gl__rr{margin:0 0 16px!important;font:600 clamp(21px,3.2vw,27px)/1.15 "Fraunces",Georgia,serif;color:var(--gl-ink)}
 .rtt-gl__rr a{color:inherit!important;text-decoration:none!important;background:linear-gradient(var(--gl-coral),var(--gl-coral)) 0 100%/100% 2px no-repeat;padding-bottom:2px}
 .rtt-gl__rr a:hover{background-size:100% 100%;color:#fff!important}
-.rtt-gl__route{display:grid;grid-template-columns:minmax(0,1fr) 120px minmax(0,1fr);align-items:center;gap:8px}
+.rtt-gl__route{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,190px) minmax(0,1fr);align-items:end;gap:10px}
 .rtt-gl__end span{display:block;font:800 11px/1.2 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gl-mute)}
 .rtt-gl__end b{display:block;margin-top:3px;font:600 20px/1.15 "Fraunces",Georgia,serif;color:var(--gl-ink)}
 .rtt-gl__end small{display:block;margin-top:3px;font:600 13px/1.35 "Nunito",sans-serif;color:var(--gl-mute)}
 .rtt-gl__end--to{text-align:right}
-.rtt-gl__track{color:var(--gl-coral)}.rtt-gl__track svg{display:block;width:100%;height:auto}.rtt-gl__track g{fill:var(--gl-red)}
+.rtt-gl__track{position:relative;display:block;height:64px;color:var(--gl-coral)!important;text-decoration:none!important}.rtt-gl__track svg{position:absolute;left:0;right:0;bottom:0;display:block;width:100%;height:auto}.rtt-gl__track g{fill:var(--gl-red)}.rtt-gl__eng{position:absolute;inset:0;width:100%;height:100%;display:block}.has-rally .rtt-gl__track g{display:none}.rtt-gl__track:focus-visible{outline:3px solid var(--gl-coral);outline-offset:4px;border-radius:12px}
 .rtt-gl__track g{animation:rtt-gl-chug 5s ease-in-out infinite alternate}
 @keyframes rtt-gl-chug{from{transform:translate(8px,2px)}to{transform:translate(84px,2px)}}
 .rtt-gl__feat{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0!important;padding:0!important;list-style:none}
 .rtt-gl__feat li{margin:0!important;padding:5px 11px!important;border-radius:999px;background:#f6eee3;font:700 13px/1.3 "Nunito",sans-serif;color:var(--gl-ink)}
 .rtt-gl__feat li::before{display:none!important}
+.rtt-gl__live{display:inline-flex;align-items:center;gap:9px;min-height:40px;margin:14px 0 0;padding:7px 16px 7px 13px;border-radius:999px;background:var(--gl-night);border:2px solid var(--gl-gold);color:#fff!important;font:800 14px/1.25 "Nunito",sans-serif;text-decoration:none!important;box-shadow:0 8px 18px -12px rgba(23,34,53,.9);transition:transform .15s}
+.rtt-gl__live:hover{transform:translateY(-1px)}
+.rtt-gl__live i{width:9px;height:9px;flex:0 0 auto;border-radius:50%;background:#e2483d;box-shadow:0 0 0 0 rgba(226,72,61,.6);animation:rtt-gl-dot 1.6s ease-out infinite}
+.rtt-gl__live b{color:var(--gl-gold)}
+@keyframes rtt-gl-dot{0%{box-shadow:0 0 0 0 rgba(226,72,61,.6)}100%{box-shadow:0 0 0 9px rgba(226,72,61,0)}}
 .rtt-gl__stub{position:relative;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:24px 20px 20px 24px;background:radial-gradient(1.2px 1.2px at 20% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 70% 30%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 40% 80%,#ffe9a8 50%,transparent 52%),linear-gradient(160deg,#172235,#24365a);color:#fff;border-left:2px dashed rgba(255,253,248,.55)}
 .rtt-gl__stub::before,.rtt-gl__stub::after{content:"";position:absolute;left:-13px;width:24px;height:24px;border-radius:50%;background:#fbf8f2}
 .rtt-gl__stub::before{top:-12px}.rtt-gl__stub::after{bottom:-12px}
@@ -928,8 +949,8 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 .rtt-gl__more--q{background:#f6eee3;color:var(--gl-ink)!important}.rtt-gl__more--q:hover{background:#efe2d1}
 .rtt-gl__ok{display:flex;align-items:center;gap:8px;margin:14px 0 0!important;font:700 13.5px/1.4 "Nunito",sans-serif;color:var(--gl-pine)}
 .rtt-gl__ok .rtt-gl__i{width:22px;height:22px;padding:3px;border-radius:50%;background:#e3efe7}
-@media (max-width:720px){.rtt-gl__pass{grid-template-columns:1fr}.rtt-gl__stub{border-left:0;border-top:2px dashed rgba(255,253,248,.55);padding:20px 22px}.rtt-gl__stub::before,.rtt-gl__stub::after{top:-13px;left:auto}.rtt-gl__stub::before{left:-12px}.rtt-gl__stub::after{right:-12px;bottom:auto}.rtt-gl__main{padding:22px 18px 18px}.rtt-gl__route{grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr)}.rtt-gl__end b{font-size:17px}.rtt-gl__grid{grid-template-columns:1fr}.rtt-gl__bar{display:none}.rtt-gl__strip{grid-template-columns:repeat(7,minmax(0,1fr))}}
-@media (prefers-reduced-motion:reduce){.rtt-gl__track g{animation:none;transform:translate(46px,2px)}}
+@media (max-width:720px){.rtt-gl__pass{grid-template-columns:1fr}.rtt-gl__stub{border-left:0;border-top:2px dashed rgba(255,253,248,.55);padding:20px 22px}.rtt-gl__stub::before,.rtt-gl__stub::after{top:-13px;left:auto}.rtt-gl__stub::before{left:-12px}.rtt-gl__stub::after{right:-12px;bottom:auto}.rtt-gl__main{padding:22px 18px 18px}.rtt-gl__route{grid-template-columns:minmax(0,1fr) 96px minmax(0,1fr)}.rtt-gl__track{height:54px}.rtt-gl__end b{font-size:17px}.rtt-gl__grid{grid-template-columns:1fr}.rtt-gl__bar{display:none}.rtt-gl__strip{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.rtt-gl__track g{animation:none;transform:translate(46px,2px)}.rtt-gl__live i{animation:none}}
 </style>`;
 
 /* ---------- a ride's own page (rides without an event page) ---------- */
