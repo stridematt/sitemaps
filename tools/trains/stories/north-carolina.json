@@ -1,0 +1,59 @@
+{
+ "nc-brysoncity": {
+  "lede": "The Great Smoky Mountains Railroad runs its Polar Express out of the depot in downtown Bryson City, on the old Murphy Branch that convicts blasted through these mountains in the 1880s. It is about an hour and 15 minutes round trip through the quiet wilderness to the North Pole, with the film's soundtrack playing, cocoa and a treat while the story is read, and Santa boarding to give every child a silver sleigh bell.",
+  "sections": [
+   {
+    "h": "Four ways to ride, and they really are different",
+    "p": [
+     "This railroad sells the Polar Express in four classes, and the choice is mostly about seating. Coach is sold seat by seat, so your section may be shared with another family; the cars have windows that open, ceiling fans and heat, and infants need their own seat. Crown is sold in sections of two or four, with plush seats, big picture windows and climate control, and the cocoa comes in a souvenir tumbler.",
+     "Premium Crown is the one to look at if your kids love the movie. These are classic cars with restored wooden interiors that the railroad says resemble the train in the film, sold as tables of four, with windows that open, the tumbler, a cookie and a surprise treat. First Class has plush furniture and big windows at tables of two or four, cocoa in a ceramic Polar Express mug, a cookie, a surprise treat and one tote per reservation. In the table and section classes, a child under two rides free on a lap, one per adult ticket. The listed prices already include the historic preservation fee and ticket fee; peak nights, steam trips and Christmas Eve can cost more."
+    ]
+   },
+   {
+    "h": "The line itself",
+    "p": [
+     "The Murphy Branch of the Western North Carolina Railroad pushed 116 miles west from Asheville after 1880, giving mountain families their first easy way out of these landlocked hills. It was hard, dangerous work: the engineer Capt. J. W. Wilson took it over the steep Balsams, at 3,100 feet then the highest railroad in the eastern United States, and through the 836-foot Cowee Tunnel. The line was built by convict labor, and 19 prisoners drowned in the Tuckasegee River near the tunnel when their raft capsized.",
+     "By the early 1900s passenger business was so good that four trains a day ran between Asheville and Murphy. Today the same line carries the Polar Express out of Bryson City."
+    ]
+   },
+   {
+    "h": "Getting there and getting on",
+    "p": [
+     "Bryson City is a small mountain town, so give yourself time. The railroad suggests arriving an hour before departure. Tickets are emailed, and you simply show them on your phone; there is no need to print them. Paid all-day parking is across the street from the depot at 45 Mitchell Street, with limited accessible spaces; the town's two-hour street parking is too short for a Polar Express night.",
+     "Coming from Gatlinburg, the railroad says to allow two to two and a half hours, and longer on holiday weekends. Trains run in winter weather. If the state closes Interstate 40 or Highway 74, call reservations at 1-800-872-4681 about rescheduling, which is offered for a small fee."
+    ]
+   },
+   {
+    "h": "Good to know",
+    "p": [
+     "Every car has restrooms, but only one has a wheelchair-accessible restroom, and special event trains may not carry the railroad's lift car, so call reservations before you book if anyone in your group uses a wheelchair; golf cart boarding help is available for anyone who cannot walk or stand for long. Pets cannot ride, apart from trained service dogs, and coolers and picnic baskets are not allowed on board. Child fares in coach are for ages 2 to 12; 13 and up pay the adult fare."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Which car should we pick on the Bryson City Polar Express?",
+    "Premium Crown if your kids love the film: restored wooden cars that look like the movie train, at tables of four. First Class adds a ceramic mug and a tote. Coach is the lowest price, sold by the seat, and your section may be shared."
+   ],
+   [
+    "Do babies need a ticket on the Great Smoky Mountains Railroad Polar Express?",
+    "In Coach every infant needs a seat, which is free for under two. In Crown, Premium Crown and First Class, one child under two can ride free on a lap for each adult ticket."
+   ],
+   [
+    "Where do we park for the Polar Express in Bryson City?",
+    "In the paid all-day lot across from the depot at 45 Mitchell Street. Street parking in town is limited to two hours."
+   ],
+   [
+    "Does the Bryson City Polar Express run in snow?",
+    "Yes, trains run through winter weather. If I-40 or Highway 74 is closed, call 1-800-872-4681 to reschedule for a small fee."
+   ]
+  ],
+  "teaser": "A Polar Express on the 1880s Murphy Branch out of downtown Bryson City, with a silver sleigh bell for every child. Book Premium Crown for the restored wooden cars that look like the movie train.",
+  "sources": [
+   "https://gsmr.com/the-polar-express/",
+   "https://gsmr.com/faq/",
+   "https://gsmr.com/history/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
