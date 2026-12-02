@@ -1,5 +1,7 @@
 # Christmas train pages
 
+> Research and uniqueness standard for every ride page, and the record of the December 2, 2026 work: [train-ride-pages-playbook.md](train-ride-pages-playbook.md).
+
 Every Christmas train ride on the site, from one dataset, in the New York city-page format. Built Dec 1 2026.
 
 The Search Console data that shaped this (last 30 days on Dec 1 2026):
