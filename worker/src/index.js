@@ -2,6 +2,7 @@ import { trainsRoute, trainsLayer, trSitemapIndex } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
+import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
 import { nlMdJs, nlRail, nlWkJs } from "./nl-client.js";
@@ -1595,6 +1596,22 @@ function aliasPage(html, oldPath) {
   return { html: out.slice(0, e) + RTTP_DEF(oldPath) + out.slice(e), scripts: n };
 }
 __name(aliasPage, "aliasPage");
+/* Event explorer (Dec 2 2026, NYC pilot, same page list as the asset files): compact rows that open the full card,
+   soonest first, past last, one filter panel (src/explorer/). Cards and structured data stay whole in the page. With
+   rows instead of 950 px cards, the between-events ad goes every EX_AD_EVERY rows instead of every 2 cards. */
+var EX_AD_EVERY = 6;
+function explorerPage(html) {
+  if (!/<section\b[^>]*class="[^"]*\brtt-pe-ride\b/.test(html)) return html;
+  let out = String(html);
+  const h = out.search(/<\/head>/i), b = out.lastIndexOf("</body>");
+  if (h < 0 || b < 0) return html;
+  out = out.replace(/var EVERY_N=2, SLOT='3196233182'/g, `var EVERY_N=${EX_AD_EVERY}, SLOT='3196233182'`);
+  const b2 = out.lastIndexOf("</body>");
+  out = out.slice(0, b2) + `<script data-cfasync="false" id="rtt-ex-js">${EX_JS}</script>` + out.slice(b2);
+  const h2 = out.search(/<\/head>/i);
+  return out.slice(0, h2) + `<style id="rtt-ex-css">${EX_CSS}</style>` + out.slice(h2);
+}
+__name(explorerPage, "explorerPage");
 async function serveAsset(path, kv, method) {
   const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
@@ -8514,6 +8531,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             var extIcons = 0;
             try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + extIcons; } catch (e) { console.log("externalize", e && e.message); }
@@ -8580,5 +8598,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
