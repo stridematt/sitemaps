@@ -398,7 +398,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const T2 = { ...T, byPage: new Map([...T.byPage, [t1.page, t1]]), list: T.list.map((x) => (x === t0 ? t1 : x)), uniq: T.uniq.map((x) => (x === t0 ? t1 : x)), byState: new Map([...T.byState].map(([k, v]) => [k, v.map((x) => (x === t0 ? t1 : x))])) };
   const h = TR.trRidePage(GUIDE, t1, T2, "2026-12-02", deps, null);
   assert.match(h, /<p class="rtt-ag__sum">A hand-written lede about this ride\.<\/p>/);
-  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a">Steam, built in 1910\.<\/p>/);
+  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a rtt-rp__first">Steam, built in 1910\.<\/p>/);
+  assert.match(h, /Field notes on /);
+  assert.match(h, /class="rtt-rp__by"/, "family byline");
+  assert.match(h, /<nav class="rtt-rp__more"[\s\S]*id="rtt-next-up"[\s\S]*<\/nav>/, "next up card inside keep exploring");
   assert.doesNotMatch(h, /What to know before you go/, "the story replaces the guide card text");
   const faqNode = nodes(h).find((x) => x["@type"] === "FAQPage");
   assert.deepEqual(faqNode.mainEntity.map((q) => q.name), ["Which car is best?"]);
@@ -470,7 +473,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
     assert.doesNotMatch(g, /undefined|NaN|From Free|>null</, t.id + " no junk");
     assert.doesNotMatch(g, /[\u2013\u2014]/, t.id + " no long dashes");
     if (t.exact && t.dates && t.dates.some((d) => d >= "2026-12-02") && !t.sold_out) assert.match(g, /Next train/, t.id + " next train");
+    assert.match(g, /class="rtt-gl__live" href="\/christmas-live-around-the-world\?/, t.id + " live link");
+    assert.match(g, /<canvas class="rtt-gl__eng"/, t.id + " Rally's train");
   }
   ok("ride at a glance: boarding pass, season strip and cards on every ride page");
+}
+// More Christmas trains: the same state first; Watch Christmas live on every ride page
+{
+  const st = [...T.byState.entries()].find(([, v]) => v.filter((x) => x.page.startsWith("/christmas-train-rides/")).length >= 3);
+  const t = st[1].find((x) => x.page.startsWith("/christmas-train-rides/"));
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  const sec = h.slice(h.indexOf('id="tr-near"'), h.indexOf('id="tr-live"'));
+  assert.match(sec, new RegExp(`More Christmas trains in ${TR.trStateName ? "" : ""}`));
+  const ids = [...sec.matchAll(/data-tr="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length >= 2 && ids.every((id) => T.uniq.find((x) => x.id === id).state === t.state), "same-state rides");
+  assert.match(h, /<div class="rtt-tr__live" data-tr-live><\/div>/);
+  assert.match(h, /id="rtt-tr-live-js"/);
+  assert.equal((h.match(/data-tr-live>/g) || []).length, 1);
+  ok("more Christmas trains in the same state, and Watch Christmas live");
 }
 console.log(`${n} train tests passed`);
