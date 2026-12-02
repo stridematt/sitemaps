@@ -560,6 +560,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.includes('href="https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=rallytakesthe-20" target="_blank" rel="sponsored nofollow noopener" data-ke-skip'));
   assert.ok(h.includes("https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=rallytakesthe-20"));
   assert.match(h, /As an Amazon Associate, Rally Takes the Train earns from qualifying purchases\./);
+  assert.match(h, /My dad, Tom, who this website is built in memory of, read <a [^>]*>The Polar Express<\/a> to me every Christmas Eve\. Now we do the same with our son, Holden\./);
+  assert.ok(h.includes('<a href="/our-story">Read our story</a>'));
   const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
   assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /class="rtt-px"/, "only on licensed rides");
   ok("Polar Express rides: watch and read");
