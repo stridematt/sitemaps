@@ -1361,6 +1361,41 @@ function escapeXml(s) {
   return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
 __name(escapeXml, "escapeXml");
+/* ---- Dec 2 2026: city pages moving to the per-state collections (/new-york-events/new-york-city/best-christmas-activities).
+   The events database (pages, kind='city') says which city pages are gone and which live page replaced each one (same
+   place and language). A gone city page answers 410 with a short "moved" note that links to the hub, never to the new
+   page (no redirect, by design). Every link on the site to a moved page is pointed at its new address, and the new page
+   is healed exactly like the old one (same counts key), so the hub counts carry on unchanged. ---- */
+var MOVES = { at: 0, gone: new Set(), to: new Map(), from: new Map() };
+var MOVES_TTL = 300000;
+async function loadMoves(env) {
+  if (!env || !env.EVENTS_DB || Date.now() - MOVES.at < MOVES_TTL) return MOVES;
+  MOVES.at = Date.now();
+  try {
+    const [g, m] = await Promise.all([
+      env.EVENTS_DB.prepare(`SELECT path FROM pages WHERE kind='city' AND status='gone' AND path IS NOT NULL`).all(),
+      env.EVENTS_DB.prepare(`SELECT g.path old, l.path new FROM pages g JOIN pages l ON l.kind='city' AND l.status='live' AND l.role='main'
+        AND l.place_id=g.place_id AND l.lang=g.lang AND l.path IS NOT NULL WHERE g.kind='city' AND g.status='gone' AND g.place_id IS NOT NULL AND g.path IS NOT NULL`).all()
+    ]);
+    const gone = new Set((g.results || []).map((r) => r.path)), to = new Map(), from = new Map();
+    for (const r of m.results || []) if (r.old !== r.new && !gone.has(r.new)) { to.set(r.old, r.new); from.set(r.new, r.old); }
+    MOVES = { at: MOVES.at, gone, to, from };
+  } catch (e) { console.log("moves", e && e.message); }
+  return MOVES;
+}
+__name(loadMoves, "loadMoves");
+// links to a moved city page, in markup, JSON-LD and sitemaps, relative or absolute
+function rewriteMoves(text, mv) {
+  mv = mv || MOVES;
+  if (!mv.to.size || !text) return text;
+  return String(text).replace(/\/christmas-events\/[a-z0-9-]+(?=["'#?<\s\\),&]|$)/g, (p) => mv.to.get(p) || p);
+}
+__name(rewriteMoves, "rewriteMoves");
+var MOVED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>This page has moved | Rally Takes the Train</title><style>body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fbf8f3;color:#1f2a37}main{max-width:560px;margin:12vh auto;padding:0 24px;text-align:center}h1{font-size:28px;margin:0 0 12px}p{font-size:17px;line-height:1.55;margin:0 0 24px}a.btn{display:inline-block;background:#b3261e;color:#fff;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px}</style></head><body><main><h1>This page has moved</h1><p>Our Christmas events guide for this city has a new home. Find it, and every other city, in the guide.</p><a class="btn" href="/christmas-events-for-kids">Christmas events for kids</a></main></body></html>`;
+function movedPage(method) {
+  return new Response(method === "HEAD" ? null : MOVED_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex", "x-rtt-moved": "1" } });
+}
+__name(movedPage, "movedPage");
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -8126,7 +8161,7 @@ async function handle(request, ctx, env) {
   if (path === STATUS_PATH) return schedulerStatus(env || {});
   if (path === "/ad-free") return serveAdFree(request);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
-  if (isSitemapPath(path)) return serveSitemap(path, request, ctx);
+  if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx));
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
@@ -8141,7 +8176,9 @@ async function handle(request, ctx, env) {
       }
     });
   }
-  const entry = method === "GET" ? index.byPath.get(path) : null;
+  // a moved city's new page is healed (and counted) under its old address until the counts job knows the new one
+  const hp = MOVES.from.get(path) || path;
+  const entry = method === "GET" ? index.byPath.get(hp) : null;
   if (method === "GET" && cachePlan(request)) {
     let live, kind;
     if (isServicesPath(path)) {
@@ -8149,10 +8186,10 @@ async function handle(request, ctx, env) {
       kind = servicesHealerFor(path, live);
     } else {
       live = await getLive(ctx, env);
-      kind = healerFor(path, live);
+      kind = healerFor(hp, live);
     }
     if (kind) {
-      const h = await healed(request, path, kind, live, ctx, env);
+      const h = await healed(request, hp, kind, live, ctx, env);
       if (h.resp) return forBrowser(h.resp);
       const resp = new Response(h.html, { status: 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-counts": h.status } });
       if (kind === "hub" && live.countSource) resp.headers.set("x-rtt-count-source", live.countSource);
@@ -8163,7 +8200,7 @@ async function handle(request, ctx, env) {
     // Signed-in visitors and shoppers with a cart (Squarespace cookies) skip the shared cache, but they
     // must still get the healed counts. Heal their own origin copy and never cache it.
     const live = isServicesPath(path) ? await getServices(ctx) : await getLive(ctx, env);
-    const kind = isServicesPath(path) ? servicesHealerFor(path, live) : healerFor(path, live);
+    const kind = isServicesPath(path) ? servicesHealerFor(path, live) : healerFor(hp, live);
     if (kind) {
       const origin = await fetch(request);
       if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
@@ -8172,13 +8209,13 @@ async function handle(request, ctx, env) {
         let cardDb = null;
         if (kind === "city") { try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; } }
         if (cardDb && cardDb.renames && cardDb.renames.size) html = renameSlugs(html, cardDb.renames);
-        try { out = runHealer(kind, html, live, path, refToday(), cardDb); } catch (e) { out = null; }
+        try { out = runHealer(kind, html, live, hp, refToday(), cardDb); } catch (e) { out = null; }
         const headers = new Headers(origin.headers);
         headers.delete("content-length");
         headers.set("cache-control", "private, no-store");
         headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
         if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
-        const resp = new Response(kind === "city" ? thinNoindex(out || html, live, path) : (out || html), { status: 200, headers });
+        const resp = new Response(kind === "city" ? thinNoindex(out || html, live, hp) : (out || html), { status: 200, headers });
         const r = entry ? tag(resp, entry) : forBrowser(resp);
         r.headers.set("cache-control", "private, no-store");
         return r;
@@ -8195,6 +8232,18 @@ async function handle(request, ctx, env) {
   return tag(origin, entry);
 }
 __name(handle, "handle");
+// sitemaps: a moved city page is listed at its new address only
+async function moveXml(resp) {
+  if (!MOVES.to.size || !resp || resp.status !== 200 || !/xml/.test(resp.headers.get("content-type") || "")) return resp;
+  let x = await resp.text();
+  x = rewriteMoves(x);
+  const seen = new Set();
+  x = x.replace(/\s*<url>\s*<loc>([^<]*)<\/loc>[\s\S]*?<\/url>/g, (b, loc) => seen.has(loc) ? "" : (seen.add(loc), b));
+  const r = new Response(x, resp);
+  r.headers.delete("content-length");
+  return r;
+}
+__name(moveXml, "moveXml");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -8224,6 +8273,7 @@ var index_default = {
       // the train sitemap), before the file bypass below.
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
+{ const mv = await loadMoves(env); if (mv.gone.has(normPath(du.pathname))) return movedPage(request.method); }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
@@ -8241,10 +8291,11 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           }
           const html = await res.text();
           let out = mdRobots(html);
+          try { out = rewriteMoves(out); } catch (e) {}
           try { out = mdAdNoteFix(out); } catch (e) {}
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
-          if (/^\/christmas-events\//.test(new URL(req.url).pathname)) { try { out = mdPerf(out); } catch (e) {} }
+          if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
@@ -8309,5 +8360,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
