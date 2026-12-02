@@ -35,3 +35,7 @@ section.rtt-pe-ride.ex-open>.ex-row{margin:-4px 0 10px;padding:0 0 12px;border-b
 section.ex-open>.ex-row .ex-ch{transform:rotate(225deg);margin-top:4px}
 section.ex-past .ex-n{font-weight:700;color:#6f655d}
 @media (max-width:600px){.ex{padding:14px 12px 12px;border-radius:14px}.ex-row{gap:10px;padding:10px}.ex-d{width:50px}.ex-n{font-size:15.5px}.ex-t{font-size:12px;padding:4px 8px}}
+.ex-ad{margin:16px 0 18px!important;padding:12px 0 0!important;border-top:1px solid #eadfcd;min-height:140px}
+.ex-ad .rtt-ad__label{display:flex!important;justify-content:space-between;align-items:center;margin:0 0 8px!important;font:700 11px/1.2 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#8a7f77!important}
+.ex-ad .rtt-af-link{font-size:11px!important;letter-spacing:.04em;text-transform:none;color:#8a7f77!important;text-decoration:underline}
+.ex-ad:has(ins[data-ad-status="unfilled"]){display:none!important}
