@@ -228,6 +228,20 @@
     var t = d.getElementById(id), f = t && t.closest ? t.closest('details.rtt-fold:not([open])') : null;
     if (f) { f.open = true; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30); }
   }
+  // the kids' weather box (kidsWeather) carries data-until; a tab left open past it (7 pm, midnight, the hourly
+  // forecast) swaps in the current box from the page, quietly, when the visitor is looking
+  var kwxBusy = false;
+  function kwxCheck() {
+    var kb = d.querySelector('.rtt-kwx[data-until]'); if (!kb || kwxBusy || d.hidden) return;
+    var u = Date.parse(kb.getAttribute('data-until')); if (!(u < Date.now())) return;
+    kwxBusy = true;
+    fetch(location.pathname, { credentials: 'same-origin' }).then(function (r) { return r.text(); }).then(function (t) {
+      var m = t.match(/<span class="rtt-kwx"[\s\S]*?<span class="rtt-kwx__src">[\s\S]*?<\/span><\/span>/); if (!m) return;
+      var x = d.createElement('div'); x.innerHTML = m[0]; var nb = x.firstElementChild;
+      if (nb && nb.getAttribute('data-until') !== kb.getAttribute('data-until')) kb.parentNode.replaceChild(nb, kb);
+    }).catch(function () {}).then(function () { kwxBusy = false; });
+  }
+  setInterval(kwxCheck, 120000); d.addEventListener('visibilitychange', kwxCheck); w.addEventListener('pageshow', kwxCheck);
   w.addEventListener('hashchange', openHash); openHash();
   w.addEventListener('hashchange', openFold); openFold();
   // the gift guide box (added by another script after load) goes right under the green "Organizers run these
