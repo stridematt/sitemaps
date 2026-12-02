@@ -9,7 +9,7 @@
  "survey": {
   "event_name": "Saks Fifth Avenue Holiday Light Show and Windows",
   "start_date": "2026-11-23",
-  "end_date": "2026-12-31",
+  "end_date": "2027-01-03",
   "start_time": "",
   "end_time": "",
   "timezone": "America/New_York",
@@ -31,17 +31,17 @@
  "page": {
   "h1": "Saks Fifth Avenue Holiday Light Show and Windows",
   "title": "Saks Fifth Avenue Light Show and Windows 2026 | NYC",
-  "description": "Saks Fifth Avenue holiday light show and windows 2026: nightly from Nov 23 at 611 Fifth Ave, across from Rockefeller Center. Free.",
+  "description": "Saks Fifth Avenue holiday light show 2026: every 10 minutes from sundown, Nov 23 to Jan 3, at 611 Fifth Ave across from Rockefeller Center. Free.",
   "where_short": "Saks Fifth Avenue, Manhattan",
-  "when_long": "Nightly from Monday, November 23, 2026 (Saks hasn’t published this season’s showtimes)",
-  "when_short": "Nightly from Nov 23",
+  "when_long": "Nightly from Monday, November 23, 2026 to Sunday, January 3, 2027, every 10 minutes from sundown",
+  "when_short": "Nov 23 to Jan 3",
   "cost_short": "Free",
   "ages_short": "All ages",
   "about": [
    "On a December night in Midtown, our favorite free five minutes is standing across from Saks. The store’s facade at 611 Fifth Avenue lights up in time with music, and its six central windows tell an animated story of a holiday journey through New York City. The show and windows were unveiled on Monday, November 23, 2026.",
-   "Saks hasn’t printed this season’s showtimes. Last season the show ran every 10 minutes from 5 to 11 pm into the first week of January. It faces Rockefeller Center across Fifth Avenue, so it pairs perfectly with the tree."
+   "Since the unveiling, the show has played every 10 minutes from sundown, and it runs through January 3, 2027. Saks hasn’t posted a nightly finish time; last season the shows ran until 11 pm. It faces Rockefeller Center across Fifth Avenue, so it pairs perfectly with the tree."
   ],
-  "ld_description": "On a December night in Midtown, our favorite free five minutes is standing across from Saks. The store’s facade at 611 Fifth Avenue lights up in time with music, and its six central windows tell an animated story of a holiday journey through New York City. The show and windows were unveiled on Monday, November 23, 2026. Saks hasn’t printed this season’s showtimes. Last season the show ran every 10 minutes from 5 to 11 pm into the first week of January. It faces Rockefeller Center across Fifth Avenue, so it pairs perfectly with the tree.",
+  "ld_description": "On a December night in Midtown, our favorite free five minutes is standing across from Saks. The store’s facade at 611 Fifth Avenue lights up in time with music, and its six central windows tell an animated story of a holiday journey through New York City. The show and windows were unveiled on Monday, November 23, 2026. Since the unveiling, the show has played every 10 minutes from sundown, and it runs through January 3, 2027. Saks hasn’t posted a nightly finish time; last season the shows ran until 11 pm. It faces Rockefeller Center across Fifth Avenue, so it pairs perfectly with the tree.",
   "schedule_note": "Dates and times come from Saks Fifth Avenue's own site. Check there before you go, since hosts sometimes change plans.",
   "price_rows": [
    [
@@ -64,7 +64,7 @@
   "faq": [
    [
     "When is Saks Fifth Avenue Holiday Light Show and Windows in 2026?",
-    "Nightly from Monday, November 23, 2026 (Saks hasn’t published this season’s showtimes)."
+    "Nightly from Monday, November 23, 2026 to Sunday, January 3, 2027, every 10 minutes from sundown."
    ],
    [
     "Where is Saks Fifth Avenue Holiday Light Show and Windows?",
@@ -97,9 +97,9 @@
    "date_badge": [
     "Nov",
     "23",
-    "nightly"
+    "to Jan 3"
    ],
-   "when": "Nightly from Monday, November 23, 2026 (Saks hasn’t published this season’s showtimes)",
+   "when": "Nightly from Monday, November 23, 2026 to Sunday, January 3, 2027, every 10 minutes from sundown",
    "where": "Saks Fifth Avenue, Manhattan",
    "cost": "Free",
    "ages": "All ages",
@@ -107,7 +107,7 @@
   },
   "eyebrow": "Christmas event · New York, NY",
   "hero_chips": [
-   "Nightly from Nov 23",
+   "Nov 23 to Jan 3",
    "Free",
    "Confirmed on the host's site"
   ],
@@ -118,8 +118,8 @@
   "facts2": [
    [
     "when",
-    "Nightly from Monday, November 23, 2026 (Saks hasn’t published this season’s showtimes)",
-    "Nightly after dark; Saks hasn’t published this season’s showtimes"
+    "Nightly from Monday, November 23, 2026 to Sunday, January 3, 2027, every 10 minutes from sundown",
+    "Every 10 minutes from sundown, nightly"
    ],
    [
     "where",
@@ -143,8 +143,8 @@
   "organizer_url": "https://www.saksfifthavenue.com",
   "dates_list": [
    [
-    "November 23, 2026 to December 31, 2026",
-    "Nightly after dark; Saks hasn’t published this season’s showtimes"
+    "November 23, 2026 to January 3, 2027",
+    "Every 10 minutes from sundown, nightly"
    ]
   ],
   "kids_do": [],
@@ -179,7 +179,7 @@
   "quick": [
    [
     "When is Saks Fifth Avenue Holiday Light Show and Windows in 2026?",
-    "Saks Fifth Avenue Holiday Light Show and Windows runs Nightly from Monday, November 23, 2026 (Saks hasn’t published this season’s showtimes)."
+    "Saks Fifth Avenue Holiday Light Show and Windows runs Nightly from Monday, November 23, 2026 to Sunday, January 3, 2027, every 10 minutes from sundown."
    ],
    [
     "Where is Saks Fifth Avenue Holiday Light Show and Windows?",

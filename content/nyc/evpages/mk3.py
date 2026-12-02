@@ -18,9 +18,9 @@ SPEC={
  'columbus-circle-holiday-market':dict(slug='columbus-circle-holiday-market-new-york-ny',when_short='Dec 1 to Dec 31',street='Central Park West and W 59th St',
    hours='Monday to Thursday 11 am to 7 pm, Friday to Sunday 10 am to 8 pm',ty='market food',
    title='Columbus Circle Holiday Market 2026 | NYC',desc='Columbus Circle Holiday Market 2026: Dec 1 to 31 at the southwest corner of Central Park. Free to walk, gifts and food.'),
- 'saks-fifth-avenue-holiday-light-show-and-windows':dict(slug='saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny',when_short='Nightly from Nov 23',street='611 Fifth Ave',
-   hours='Nightly after dark; Saks hasn’t published this season’s showtimes',ty='lights',
-   title='Saks Fifth Avenue Light Show and Windows 2026 | NYC',desc='Saks Fifth Avenue holiday light show and windows 2026: nightly from Nov 23 at 611 Fifth Ave, across from Rockefeller Center. Free.'),
+ 'saks-fifth-avenue-holiday-light-show-and-windows':dict(slug='saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny',when_short='Nov 23 to Jan 3',street='611 Fifth Ave',
+   hours='Every 10 minutes from sundown, nightly',ty='lights',
+   title='Saks Fifth Avenue Light Show and Windows 2026 | NYC',desc='Saks Fifth Avenue holiday light show 2026: every 10 minutes from sundown, Nov 23 to Jan 3, at 611 Fifth Ave across from Rockefeller Center. Free.'),
 }
 for k,s in SPEC.items():
     c=C[k]; e=copy.deepcopy(T); p=e['page']; sv=e['survey']
