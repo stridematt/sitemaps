@@ -6912,23 +6912,24 @@ function mdAddCouplesFaq(html, path, today) {
    A small train rides a track under the header as the page scrolls; dots are the page's sections, the red runs as far
    as you have read, and the bar names the next stop and jumps there when tapped. Nothing shows without JavaScript. */
 var MD_RAIL = `<style id="rtt-rail-css">
-.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:42px;background:rgba(255,253,248,.94);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translateY(-120%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s linear .32s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
-.rhj.is-on{transform:none;visibility:visible;transition:transform .32s cubic-bezier(.2,.8,.2,1),visibility 0s}
-.rhj__next{display:flex;align-items:center;gap:9px;width:100%;height:40px;margin:0;padding:0 6vw;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
-.rhj__k{flex:none;font-size:13px;font-weight:700;color:#6b625b}
+.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:48px;background:rgba(255,253,248,.96);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translate3d(0,-100%,0);opacity:0;visibility:hidden;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .45s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rhj.is-on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
+.rhj__next{display:flex;align-items:center;gap:8px;width:100%;height:45px;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.rhj__k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
 .rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#6b625b}
 .rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
 .rhj__go:empty{display:none}
 .rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
 .rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
-.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0))}
+.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
 .rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+.rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
 .rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
-.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28)}
+.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
 .header--menu-open .rhj{display:none}
-.rhj--f .rhj__next{padding-right:calc(6vw + 92px)}
-.rhj__f{position:absolute;right:6vw;top:7px;display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 12px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
+.rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
 .rhj--f .rhj__go{background:transparent;padding:5px 4px;color:#b8443a}
 .rhj__f:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
 @keyframes rttXfHi{0%{box-shadow:0 0 0 0 rgba(194,70,63,.55)}100%{box-shadow:0 0 0 18px rgba(194,70,63,0)}}
@@ -6937,8 +6938,8 @@ var MD_RAIL = `<style id="rtt-rail-css">
 /* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
    how far along you are, and every section as a stop you can click on the line */
 @media (min-width:861px){
-  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:30px;border-radius:18px;border:1px solid rgba(43,38,34,.08);background:rgba(255,253,248,.95);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate(-50%,-160%)}
-  .rhj.is-on{transform:translate(-50%,0)}
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:0;border-radius:0 0 18px 18px;border:1px solid rgba(43,38,34,.08);border-top:0;background:rgba(255,253,248,.97);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate3d(-50%,-100%,0)}
+  .rhj.is-on{transform:translate3d(-50%,0,0)}
   .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
   .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
   .rhj__n{font-size:18px}
@@ -6955,7 +6956,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   .rhj__stop:hover{transform:scale(1.35)}
   .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
   .rhj__stop:hover::after{opacity:1}
-  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
 }
 /* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
 .rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
@@ -6974,7 +6975,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
 .rhj__off:hover{color:#fffdf8}
 .rhj__ta button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 @media (min-width:861px){.rhj__tip{left:var(--tip-x,50%);right:auto;width:340px;margin-left:-170px}}
-@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on{transition:none}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on,.rhj__fill,.rhj__train,.rhj__stop{transition:none}}
 </style><script id="rtt-rail-js">(function(){
  function init(){
   if(!window.matchMedia||document.querySelector('nav.rhj'))return;
@@ -6992,7 +6993,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
      browser's first jump, so land on it again once the page has loaded */
   if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
-    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?112:64);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
+    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?84:66);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
       ['wheel','touchstart','keydown','mousedown'].forEach(function(k){window.addEventListener(k,function(){moved=true},{passive:true,once:true})});
       land();window.addEventListener('load',function(){[200,900,2000,3500].forEach(function(t){setTimeout(land,t)})})}}
   /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
@@ -7006,7 +7007,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
   var fx=document.getElementById('find');
   if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span>';
     fb.addEventListener('click',function(e){e.preventDefault();try{seen.Filters=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','city_rail_filters',{page_path:location.pathname})}catch(x){}
-      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?100:52),behavior:still?'auto':'smooth'});
+      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?72:58),behavior:still?'auto':'smooth'});
       fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
     rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
   document.body.appendChild(rail);rail.inert=true;
@@ -7049,12 +7050,12 @@ var MD_RAIL = `<style id="rtt-rail-css">
     for(var i=0;i<dots.length;i++)dots[i].style.left=(i/(dots.length-1)*100)+'%'}
   function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
     try{if(typeof gtag==='function')gtag('event','city_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
-    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?100:52),behavior:still?'auto':'smooth'})}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?72:58),behavior:still?'auto':'smooth'})}
   function paint(){raf=0;
     var y=window.pageYOffset,vh=window.innerHeight,hb=below();
     if(stale||!pos)measure();
     if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
-    var line=y+hb+(innerWidth>860?130:80);   /* just under the bar (taller on computers) */
+    var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
     var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
     var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
     rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
@@ -7064,7 +7065,7 @@ var MD_RAIL = `<style id="rtt-rail-css">
     if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
     if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
     var on=y>pos.start&&(y+vh)<pos.foot+120;
-    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?100:52))+'px':''}
+    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
   }
   function fresh(){stale=true;req()}
   function req(){if(!raf)raf=requestAnimationFrame(paint)}
