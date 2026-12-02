@@ -400,9 +400,6 @@ function trPickAudience(list, day) {
 function trLink(t) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a>${t.town ? ` in ${trEsc(t.town)}` : ""}`; }
 
 /* ---------- state guide (/blog/christmas-train-ride-<state>) ---------- */
-/* Dec 1 2026 (owner, Search Console test): the New York train guide is the site's busiest New York page and did not
-   link the New York City events guide; a state guide can name its big-city events page here */
-var TR_CITY_EVENTS = { "new-york": ["/christmas-events/new-york-ny", "Christmas events in New York City for kids and families"] };
 function trTitleState(sn, c) {
   const opts = c.licensed
     ? [`${sn} Christmas Train Rides ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & More`]
@@ -444,7 +441,6 @@ ${wkList.length ? `<h2 class="rtt-tr__h2" id="tr-wk">Running this weekend <span>
 <a class="rtt-tr__all" href="${trWkUrl(st)}"><span>Christmas trains in ${trEsc(sn)} today and this weekend</span><span aria-hidden="true">→</span></a>
 ${U && U.length ? `<h2 class="rtt-tr__h2" id="tr-line">Just over the state line</h2><div class="rtt-tr__chips">${U.map(([o, k]) => `<a class="rtt-tr__chip" href="${trGuideUrl(o)}">${trEsc(TR_STATE_NAMES[T0(o)] || o)} <b>${k}</b></a>`).join("")}</div>` : ""}
 <a class="rtt-tr__all rtt-tr__all--ghost" href="${TR_HUB}"><span>Christmas trains in every state</span><span aria-hidden="true">→</span></a>
-${TR_CITY_EVENTS[st] ? `<a class="rtt-tr__all rtt-tr__all--ghost" href="${TR_CITY_EVENTS[st][0]}"><span>${trEsc(TR_CITY_EVENTS[st][1])}</span><span aria-hidden="true">→</span></a>` : ""}
 </section>`;
 }
 var TR_GUIDE_JS = `<script id="rtt-tr-js">(function(){var r=document.getElementById("rtt-tr-guide");if(!r)return;var n=r.querySelector("[data-tr-n]");
