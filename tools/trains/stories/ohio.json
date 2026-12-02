@@ -47,6 +47,10 @@
    [
     "What is the cheapest Polar Express ticket at the Dennison Depot?",
     "Coach on a downtime train, Thursday or Sunday at 8 pm, for $55 plus the $4 ticket fee."
+   ],
+   [
+    "Can we rent a whole car on the Dennison Polar Express?",
+    "Yes. A 28-seat first class car is $3,000 and a 44-seat one $4,000, and coach cars for 60 or 72 run $3,750 to $4,800; private compartments for six are $595 plus a $10 fee."
    ]
   ],
   "teaser": "Ohio's Polar Express runs two long weekends from the Dennison Depot, a WWII canteen and National Historic Landmark, with local children as elves. Deluxe and first class wait indoors and board first.",
@@ -54,6 +58,7 @@
    "https://dennisondepot.org/events/polar-express/",
    "https://dennisondepot.org/about/historic-landmark/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Pay the few dollars more for Deluxe on a cold night: Deluxe and First Class wait in the warm First Class Waiting Room and board first."
  }
 }
