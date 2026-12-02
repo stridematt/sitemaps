@@ -1,0 +1,223 @@
+{
+"ny-utica": {
+"s": "posted",
+"src": "https://adirondackrr.com/utica/polar-express/",
+"p": [
+[
+"Child (2-12), coach",
+39,
+""
+],
+[
+"Adult (13+), coach",
+47,
+""
+],
+[
+"Child, first class",
+58,
+""
+],
+[
+"Adult, first class",
+68,
+""
+]
+],
+"m": 120
+},
+"ny-medina": {
+"s": "posted",
+"src": "https://medinarailroadmuseum.org/the-polar-express/",
+"p": [
+[
+"Lap infant (under 2)",
+0,
+""
+],
+[
+"Coach Class",
+49,
+""
+],
+[
+"First Class",
+65,
+""
+]
+],
+"f": "Plus fees.",
+"m": 75
+},
+"ny-calverton": {
+"s": "none",
+"src": "https://northforktrolley.com/polarexpress/",
+"m": 90
+},
+"ny-corinth": {
+"s": "posted",
+"src": "https://corinthtrain.com/train-rides/the-candy-cane-express/",
+"p": [
+[
+"Infant under 1 (lap)",
+0,
+""
+],
+[
+"Lap child (1-3)",
+16,
+"$18 in some cars"
+],
+[
+"Child (12 and under), standard coach",
+30,
+""
+],
+[
+"Adult (13+), standard coach",
+40,
+""
+],
+[
+"Child, lounge car",
+35,
+""
+],
+[
+"Adult, lounge car",
+45,
+""
+],
+[
+"Child, first class",
+40,
+""
+],
+[
+"Adult, first class",
+50,
+""
+],
+[
+"First Class private table (4)",
+200,
+""
+],
+[
+"Locomotive cab ride",
+200,
+""
+],
+[
+"Private caboose (up to 15)",
+890,
+""
+]
+],
+"m": 60
+},
+"nj-cape-may-county": {
+"s": "none",
+"src": "https://www.seashorelines.org/the-santa-express"
+},
+"nj-woodstown": {
+"s": "posted",
+"src": "https://woodstowncentral.com/santa-claus-special",
+"p": [
+[
+"Per ticket",
+45,
+"from"
+]
+],
+"m": 60
+},
+"nm-lamy": {
+"s": "posted",
+"src": "https://www.skyrailway.com/train-rides/pablos-holiday-express/",
+"p": [
+[
+"Lap child (2 and under)",
+0,
+""
+],
+[
+"Local child (3-12)",
+29,
+""
+],
+[
+"Child (3-12)",
+34,
+""
+],
+[
+"Local adult",
+59,
+""
+],
+[
+"Adult",
+64,
+""
+]
+],
+"m": 60
+},
+"ny-gowanda": {
+"s": "posted",
+"src": "https://nylerailroad.com/train-rides/santa-express/",
+"p": [
+[
+"Infant (2 and under)",
+0,
+""
+],
+[
+"Child (3-12)",
+20,
+""
+],
+[
+"Senior (62+)",
+22,
+""
+],
+[
+"Adult (13-61)",
+24,
+""
+],
+[
+"Table for 4",
+88,
+"per table"
+]
+],
+"m": 60
+},
+"ny-rush": {
+"s": "posted",
+"src": "https://rochestertrainrides.com/",
+"d": {
+"12-04": "",
+"12-05": "",
+"12-11": "",
+"12-12": ""
+},
+"x": [
+"all"
+],
+"p": [
+[
+"Ticket",
+28,
+""
+]
+]
+},
+"ks-wichita": {
+"s": "none",
+"src": "https://www.wichita.gov/656/Watsons-Christmas-Express"
+}
+}
