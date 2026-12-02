@@ -5201,7 +5201,8 @@ function mdTodayDesc(html, short) {
     const when = P.tomorrow ? "tomorrow" : "today", next = P.D0.timed[0], top = next ? mdText(mdHookName(next.c.name) || next.c.name) : "";
     const wk = A.wAll.size ? ` Plus ${A.wAll.size} ${P.label === "Next weekend" ? "next weekend" : P.label === "Tomorrow" ? "tomorrow" : "this weekend"}.` : "";
     const head = `Christmas events in ${short} ${when}, ${mdLongNoYear(P.d0)}: ${n0} on${A.free0 ? `, ${A.free0} free` : ""}`;
-    for (const x of [`${head}, including ${top}.${wk}`, `${head}.${wk}`, `${head}.`]) if (x.length <= 160 && !/including \.$/.test(x)) return x;
+    const who = " for kids, families and couples", wkW = wk ? wk.replace(/\.$/, `,${who}.`) : "";
+    for (const x of [`${head}, including ${top}.${wkW}`, `${head}.${wkW}`, `${head}${who}.`, `${head}, including ${top}.${wk}`, `${head}.${wk}`, `${head}.`]) if (x.length <= 160 && !/including \.$/.test(x)) return x;
   } catch (e) { }
   return "";
 }
@@ -5222,13 +5223,16 @@ function mdAudience(html) {
   // same-name cities (Norwalk, CT and Norwalk, CA) carry the state in the title too, so no two titles match
   { const cp0 = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []); if (cp0[1] && mdSameName(cp0[1]) && !/,\s*[A-Z]{2}$/.test(short) && !short.includes(",")) short = `${short}, ${MD_EU_EN[cp0[2]] || cp0[2].toUpperCase()}`; }
   const own = mdOwnCopy(html);
-  let T = own ? `${short} Christmas Events Today & This Weekend for Kids${yr ? ` (${yr})` : ""}` : `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
-  if (own && T.length > 65) T = `${short} Christmas Events Today & This Weekend${yr ? ` (${yr})` : ""}`;
-  if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
-  if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
+  // owner (Dec 2 2026): not just kids. The title names everyone the page is for; Google cuts long titles by width, so a
+  // long city name drops "This", then the couples, before the audience goes
+  let T = own ? `${short} Christmas Events Today & This Weekend: Kids, Families, Couples` : `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  if (own && T.length > 66) T = `${short} Christmas Events Today & Weekend: Kids, Families, Couples`;
+  if (own && T.length > 66) T = `${short} Christmas Events Today & This Weekend: Kids & Families`;
+  if (!own && T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  if (!own && T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
   const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${MD_EU_EN[cp[2]] || cp[2].toUpperCase()}` : city;
-  const H = own ? `Christmas Events in ${hcity} Today and This Weekend${yr ? ` (${yr})` : ""}` : `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  const H = own ? `Christmas Events in ${hcity} Today and This Weekend for Kids, Families and Couples${yr ? ` (${yr})` : ""}` : `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet

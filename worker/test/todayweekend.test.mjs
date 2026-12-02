@@ -7,8 +7,8 @@ const page = (own) => `<html><head><title>NYC Christmas Events for Kids 2026: 53
 t('an extra class on the lede still counts as hand-written', () => assert.ok(mdOwnCopy(page(true))));
 t('own page: title and main heading say today and this weekend', () => {
   const o = mdAudience(page(true));
-  assert.match(o, /<title>NYC Christmas Events Today &amp; This Weekend for Kids \(2026\)<\/title>/);
-  assert.match(o, /<h1 class="entry-title">Christmas Events in New York City Today and This Weekend \(2026\)<\/h1>/);
+  assert.match(o, /<title>NYC Christmas Events Today &amp; This Weekend: Kids, Families, Couples<\/title>/);
+  assert.match(o, /<h1 class="entry-title">Christmas Events in New York City Today and This Weekend for Kids, Families and Couples \(2026\)<\/h1>/);
 });
 t('other pages keep the kids, families and couples title', () => {
   const o = mdAudience(page(false));
