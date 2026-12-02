@@ -1,0 +1,59 @@
+{
+ "nv-carson-polar": {
+  "lede": "The V&T Railway runs Nevada's Polar Express from its Carson City depot at 4650 Eastgate Siding Road, on the revived Virginia & Truckee, the Queen of the Short Lines that carried Comstock silver from 1869 until its last original train in 1950. The diesel-hauled round trip takes an hour, always after dark, to a North Pole the railway redecorates with new lights every year.",
+  "sections": [
+   {
+    "h": "Benches come in pairs; the VIP cars do not",
+    "p": [
+     "Coach seating is two-person benches sold whole, so a family of three needs two benches. Classic coach cars hold about 70 people each. Deluxe coach, the newest option, has plush red bench seats and fewer passengers per car, also sold as whole benches.",
+     "The VIP choices are where this railway is different. The Parlor Car Sitting Room sells individual Victorian-style seats. A VIP private table seats four in a historic dining car. The Family Lounge puts a group of up to 12 in part of the Ardelle Mae, a restored 1904 Bangor and Aroostook private car with wooden sides; lap babies do not count toward the 12. The VIP Private Room takes a party of 15. Every VIP ticket gets cocoa in a keepsake ceramic mug and a large Christmas cookie."
+    ]
+   },
+   {
+    "h": "A live show, so stay in your seat",
+    "p": [
+     "The ride is a fully staged performance with costumed actors, music and narration, and the railway asks riders to stay seated and keep their voices down during it. Storybooks are on board for anyone who has not read it, and the conductor will sign your own copy; the depot sells them if you do not have one. Cocoa and treats come to your seat, with gluten-free options, and Santa hands every rider a silver bell.",
+     "Children under two ride free on a lap. Everyone two and up needs a ticket, and buying together in one transaction is what keeps a group seated together, though the railway cannot guarantee it."
+    ]
+   },
+   {
+    "h": "Leave the stroller in the car",
+    "p": [
+     "The aisles and doors are narrow and there is no storage on board, so strollers, large diaper bags, wheelchairs and walkers stay at the depot or in your car. Wheelchair ramps are on site; contact the railway before you arrive and staff will help with boarding.",
+     "Tickets can be collected at the depot 30 minutes before departure, but the railway wants you there at least 45 minutes ahead, and the train does not wait. It runs rain or shine. There are no discounts on this event, including for groups, and no alcohol is allowed."
+    ]
+   },
+   {
+    "h": "Make a weekend of Carson City",
+    "p": [
+     "Several Carson City hotels offer Polar Express room rates; ask each hotel directly. The Nevada State Railroad Museum is a few minutes from the depot and is full of preserved Nevada locomotives and cars, a good daytime stop before an evening train. In other seasons the railway runs trains between Carson City and Virginia City and between Virginia City and Gold Hill on the old Comstock line. Tickets usually go on sale in September."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Do you have to buy a whole bench on the Carson City Polar Express?",
+    "Yes, in classic and deluxe coach. Each bench seats two and half benches are not sold. VIP parlor seats are sold individually."
+   ],
+   [
+    "What is the Ardelle Mae on the V&T Railway Polar Express?",
+    "A restored 1904 Bangor and Aroostook wooden-sided private car. The VIP Family Lounge seats one group of up to 12 in part of it, with cocoa in ceramic mugs."
+   ],
+   [
+    "Can I bring a stroller on the V&T Polar Express?",
+    "No. Strollers, large bags, wheelchairs and walkers stay at the depot or in your car because the aisles and doors are narrow. Ramps and boarding help are available if you call ahead."
+   ],
+   [
+    "When should we get to the Carson City depot for the Polar Express?",
+    "At least 45 minutes before departure, at 4650 Eastgate Siding Road. The train leaves on time and late riders are not refunded."
+   ]
+  ],
+  "teaser": "Nevada's Polar Express runs at night from Carson City on the revived Virginia & Truckee, with a North Pole that gets new lights every year. Coach is sold by the two-person bench; VIP groups can take part of a 1904 private car.",
+  "sources": [
+   "https://vtrailway.com/train-excursions/polar-express/",
+   "https://vtrailway.com/history/",
+   "https://vtrailway.com/history/equipment-2/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
