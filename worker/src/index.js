@@ -1418,7 +1418,7 @@ __name(movedRedirect, "movedRedirect");
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
-var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities"]);
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/christmas-events/los-angeles-ca"]);
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
@@ -8467,6 +8467,13 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/union-square-holiday-market-new-york-ny",
   "/christmas-events/columbus-circle-holiday-market-new-york-ny",
   "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+  // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
+  "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
+  "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
+  "/christmas-events/candy-cane-lane-el-segundo-ca",
+  "/christmas-events/a-christmas-carol-at-a-noise-within-pasadena-ca",
+  "/christmas-events/debbie-allens-hot-chocolate-nutcracker-redondo-beach-ca",
+  "/christmas-events/santa-cares-sensory-friendly-santa-at-citadel-outlets-commerce-ca",
 ]);
 function noindexPage(html) {
   const h = String(html).replace(/<meta name="robots"[^>]*>/gi, "");
