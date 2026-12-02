@@ -478,4 +478,18 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   }
   ok("ride at a glance: boarding pass, season strip and cards on every ride page");
 }
+// More Christmas trains: the same state first; Watch Christmas live on every ride page
+{
+  const st = [...T.byState.entries()].find(([, v]) => v.filter((x) => x.page.startsWith("/christmas-train-rides/")).length >= 3);
+  const t = st[1].find((x) => x.page.startsWith("/christmas-train-rides/"));
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  const sec = h.slice(h.indexOf('id="tr-near"'), h.indexOf('id="tr-live"'));
+  assert.match(sec, new RegExp(`More Christmas trains in ${TR.trStateName ? "" : ""}`));
+  const ids = [...sec.matchAll(/data-tr="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(ids.length >= 2 && ids.every((id) => T.uniq.find((x) => x.id === id).state === t.state), "same-state rides");
+  assert.match(h, /<div class="rtt-tr__live" data-tr-live><\/div>/);
+  assert.match(h, /id="rtt-tr-live-js"/);
+  assert.equal((h.match(/data-tr-live>/g) || []).length, 1);
+  ok("more Christmas trains in the same state, and Watch Christmas live");
+}
 console.log(`${n} train tests passed`);

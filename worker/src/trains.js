@@ -987,17 +987,17 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-rp__tip{position:relative;margin:14px 0 0;padding:16px 20px 16px 22px;border-radius:16px;background:#fff6d9;border:1px dashed #e6c25b;transform:rotate(-.4deg)}
 .rtt-rp__tip b{display:block;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6410}
 .rtt-rp__tip p{margin:4px 0 0!important;font:600 15.5px/1.55 "Nunito",sans-serif;color:#3d3631}
-.rtt-rp__near{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px;margin:12px 0 0!important;padding:0!important;list-style:none!important}
-.rtt-rp__near li{margin:0!important;padding:0!important}.rtt-rp__near li::before{display:none!important;content:none!important}
-.rtt-rp__nc{position:relative;display:flex;flex-direction:column;gap:10px;height:100%;padding:16px;border-radius:18px;background:#fff;border:1px solid rgba(43,38,34,.08);color:#2b2622!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.rtt-rp__near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0!important;padding:0!important;list-style:none!important}
+.rtt-rp__near li{display:flex;margin:0!important;padding:0!important}.rtt-rp__near li:last-child:nth-child(odd){grid-column:1/-1}.rtt-rp__near li::before{display:none!important;content:none!important}
+.rtt-rp__nc{position:relative;display:flex;align-items:flex-start;gap:14px;flex:1;padding:16px;border-radius:18px;background:#fff;border:1px solid rgba(43,38,34,.08);color:#2b2622!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
 .rtt-rp__nc:hover{transform:translateY(-2px);box-shadow:0 14px 28px -20px rgba(23,34,53,.6)}
 .rtt-rp__mi{display:grid;place-content:center;width:58px;height:58px;flex:0 0 auto;border-radius:50%;background:radial-gradient(1px 1px at 30% 25%,#fff 50%,transparent 52%),linear-gradient(160deg,#172235,#24365a);color:rgba(255,255,255,.75);font:800 10px/1.1 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;text-align:center}
 .rtt-rp__mi b{display:block;font:600 21px/1 "Fraunces",Georgia,serif;letter-spacing:0;color:#f2c14e}
-.rtt-rp__nb{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rtt-rp__nb{display:flex;flex-direction:column;gap:3px;min-width:0;padding-right:34px}
 .rtt-rp__nt{font:600 17.5px/1.25 "Fraunces",Georgia,serif}
 .rtt-rp__nm{font:600 13px/1.4 "Nunito",sans-serif;color:#6b5b4b}
 .rtt-rp__nb .rtt-tr__tags{margin-top:6px}
-.rtt-rp__ng{position:absolute;right:16px;top:30px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fde8e3;color:#b8443a;font-weight:800}
+.rtt-rp__ng{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fde8e3;color:#b8443a;font-weight:800}
 .rtt-rp__qgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0 0}
 .rtt-rp__qa:last-child:nth-child(odd){grid-column:1/-1}
 .rtt-rp__qa{position:relative;padding:16px 18px 16px 52px;border-radius:18px;background:#fff;border:1px solid rgba(43,38,34,.08)}
@@ -1010,12 +1010,26 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-rp__mt small{grid-column:1/-1;align-self:start;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
 .rtt-wk[data-tr-ride] .rtt-rp__mt>span:not(.rtt-ag__all-go){font:600 18px/1.3 "Fraunces",Georgia,serif!important;color:#fff!important}
 .rtt-rp__more .rtt-nextup{margin:0!important}
-@media (max-width:640px){.rtt-rp__qgrid,.rtt-rp__mgrid{grid-template-columns:1fr}.rtt-wk[data-tr-ride] .rtt-rp__st{padding:16px 16px 14px}.rtt-rp__st::before{display:none}.rtt-rp__dot{position:static;display:inline-grid;width:28px;height:28px;margin:0 0 6px;box-shadow:none;font-size:13px}.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font-size:16.5px!important}.rtt-rp__more{padding:16px}.rtt-wk[data-tr-ride] .rtt-ag__sum{font-size:17px!important}}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec{margin-top:26px;padding:24px 22px 22px;border-radius:22px;background:radial-gradient(1.3px 1.3px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 38% 10%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 66% 22%,#ffe9a8 50%,transparent 52%),radial-gradient(1px 1px at 88% 14%,#fff 50%,transparent 52%),linear-gradient(170deg,#0b1328,#172235 55%,#24365a);color:#fff}
+.rtt-rp__livesec .rtt-rp__eb{display:flex;align-items:center;gap:8px;color:#f2c14e}
+.rtt-rp__livesec .rtt-rp__eb i{width:9px;height:9px;border-radius:50%;background:#e2483d;animation:rtt-gl-dot 1.6s ease-out infinite}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-wk__h2{color:#fff!important;margin:2px 0 6px!important}
+.rtt-rp__lvp{margin:0 0 4px!important;max-width:62ch;font:500 15.5px/1.55 "Nunito",sans-serif;color:rgba(255,255,255,.82)}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-tr__live a{color:#fff!important}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-tr__live i{color:rgba(255,255,255,.65)}
+.rtt-wk[data-tr-ride] .rtt-rp__livesec .rtt-tr__live img{background:#24365a}
+.rtt-rp__lvgo{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin:16px 0 0;padding:10px 20px;border-radius:999px;background:#f2c14e;color:#172235!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-rp__lvgo:hover{background:#ffd76a}
+@media (max-width:640px){.rtt-rp__qgrid,.rtt-rp__mgrid,.rtt-rp__near{grid-template-columns:1fr}.rtt-tr__live{grid-template-columns:repeat(3,minmax(0,1fr))}.rtt-wk[data-tr-ride] .rtt-rp__st{padding:16px 16px 14px}.rtt-rp__st::before{display:none}.rtt-rp__dot{position:static;display:inline-grid;width:28px;height:28px;margin:0 0 6px;box-shadow:none;font-size:13px}.rtt-wk[data-tr-ride] .rtt-rp__st .rtt-rp__first{font-size:16.5px!important}.rtt-rp__more{padding:16px}.rtt-wk[data-tr-ride] .rtt-ag__sum{font-size:17px!important}}
 </style>`;
 /* ---------- a ride's own page (rides without an event page) ---------- */
 function trRidePage(guideHtml, t, T, day, deps, img) {
   const url = TR_SITE + t.page, sn = trStateName(t), nm = trShortName(t), st = trStatus(t, day);
-  const near = T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 3);
+  // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
+  // fewer than two other rides falls back to the nearest rides across state lines
+  const inState = (T.byState.get(t.state) || []).filter((x) => x !== t && x.page !== t.page).map((x) => [x, trMiles(t, x)]).sort((a, b) => a[1] - b[1]).slice(0, 6);
+  const sameState = inState.length >= 2;
+  const near = sameState ? inState : T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
   const tail = ` ${TR_YEAR}: Dates & Tickets`;
   const titles = [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
@@ -1044,7 +1058,8 @@ function trRidePage(guideHtml, t, T, day, deps, img) {
 ${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nm) : (t.about || []).slice(1).length ? trNotes(nm, [["What to know before you go", t.about.slice(1)]]) : ""}
-${near.length ? `<section class="rtt-wk__sec rtt-rp__nearsec" aria-labelledby="tr-near"><h2 class="rtt-wk__h2" id="tr-near">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul></section>` : ""}
+${near.length ? `<section class="rtt-wk__sec rtt-rp__nearsec" aria-labelledby="tr-near"><h2 class="rtt-wk__h2" id="tr-near">${sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`}</h2><ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul></section>` : ""}
+<section class="rtt-wk__sec rtt-rp__livesec" aria-labelledby="tr-live"><p class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</p><h2 class="rtt-wk__h2" id="tr-live">Watch Christmas live around the world</h2><p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a></section>${TR_LIVE_JS}
 <section class="rtt-wk__sec rtt-wk__qa rtt-rp__qas" aria-labelledby="tr-qa"><h2 class="rtt-wk__h2" id="tr-qa">Quick answers</h2><div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div></section>
 <nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(sn)} Christmas trains running today and this weekend</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
 ${trNextUp()}</nav></div></div>`;
