@@ -1,0 +1,58 @@
+{
+ "ok-okc": {
+  "lede": "Oklahoma City's Polar Express boards at the Oklahoma Railway Museum, 3400 NE Grand Boulevard, from November 20 to December 31, and from November on the museum opens only for the ride. The hour-long show rolls through the woods and neighborhoods around the museum, and first class rides in 1954 Canadian National cars that crossed Canada for VIA Rail before the museum bought them in 2020.",
+  "sections": [
+   {
+    "h": "The Canadian cars are the reason to upgrade",
+    "p": [
+     "Coach is classic golden-age coaches decorated for Christmas, $62 for adults and $54 for children 2 to 11 on value dates, $67 and $60 on standard dates, and $76 and $68 on premium dates. First class is the 1954 Canadian Car & Foundry cars, restored, with overstuffed reclining seats, legroom, big windows and a ceramic mug for every passenger: $79 and $74, $85 and $78, or $92 and $86. On a value night the step up costs $17 per adult.",
+     "Prices include fees and tax. You choose your exact seats from a chart at checkout, so look at it closely. The show is the same on every date; only the price changes with demand."
+    ]
+   },
+   {
+    "h": "Buy the $6 parking pass with the tickets",
+    "p": [
+     "Every car needs a $6 parking pass for the museum lot, best bought in the same order as the tickets; your confirmation is the pass. Accessible parking is closer to the boarding area, and a family member with mobility needs can be dropped at the station while someone else parks.",
+     "The time on your ticket is when boarding begins. Rail Events, which stages the ride, asks you to arrive about an hour before it; the box office closes at that time and late arrivals cannot board. There is no outdoor North Pole set in 2026; Santa boards during the show to give out the first gift of Christmas."
+    ]
+   },
+   {
+    "h": "A sensory friendly afternoon",
+    "p": [
+     "The sensory friendly train runs Sunday, December 13 at 1:30 pm, with softer sound, few sudden effects, limited strobe and flashing light and the regular car lights on. Because it is an afternoon train, it also suits children who struggle with a late night.",
+     "The train has a mobile lift on the platform and wheelchair space in Car 4, the Aurora Borealis. The first class cars are too narrow for wheelchair seating, and the train has no accessible restroom, though the grounds do. Children under two ride free on a lap with a named infant ticket. Tickets are not refundable, but names can be changed before the event."
+    ]
+   },
+   {
+    "h": "The museum the rest of the year",
+    "p": [
+     "From January to October the Oklahoma Railway Museum opens Thursday to Saturday and runs train rides on the first and third Saturdays. It also hosts Joy Rails rail-bike tours that pedal north and east through the neighborhoods and past Lincoln Park Golf Course, run by an independent company."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "What is First Class on the Oklahoma City Polar Express?",
+    "Restored 1954 Canadian National cars with overstuffed reclining seats, large windows and a ceramic mug for each passenger, from $79 for adults on value dates."
+   ],
+   [
+    "How much is parking for the Polar Express in Oklahoma City?",
+    "$6 per car at the Oklahoma Railway Museum lot, 3400 NE Grand Boulevard. Buy the pass with your tickets."
+   ],
+   [
+    "When is the sensory friendly Polar Express in Oklahoma City?",
+    "Sunday, December 13 at 1:30 pm, with softer audio, limited strobe effects and normal car lighting."
+   ],
+   [
+    "Is first class on the OKC Polar Express wheelchair accessible?",
+    "No. Wheelchair space is in Car 4, the Aurora Borealis, a coach car reached by a lift on the platform."
+   ]
+  ],
+  "teaser": "Oklahoma City's Polar Express rolls out of the Oklahoma Railway Museum through December 31, with first class in restored 1954 Canadian National cars. Add the $6 parking pass when you buy tickets.",
+  "sources": [
+   "https://okcthepolarexpressride.com/faq/",
+   "https://www.oklahomarailwaymuseum.org/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
