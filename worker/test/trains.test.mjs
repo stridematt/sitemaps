@@ -398,7 +398,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const T2 = { ...T, byPage: new Map([...T.byPage, [t1.page, t1]]), list: T.list.map((x) => (x === t0 ? t1 : x)), uniq: T.uniq.map((x) => (x === t0 ? t1 : x)), byState: new Map([...T.byState].map(([k, v]) => [k, v.map((x) => (x === t0 ? t1 : x))])) };
   const h = TR.trRidePage(GUIDE, t1, T2, "2026-12-02", deps, null);
   assert.match(h, /<p class="rtt-ag__sum">A hand-written lede about this ride\.<\/p>/);
-  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a rtt-rp__first">Steam, built in 1910\.<\/p>/);
+  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2>/);
+  assert.match(h, /<div class="rtt-rp__body"><p class="rtt-wk__a rtt-rp__first">Steam, built in 1910\.<\/p>/);
   assert.match(h, /Field notes on /);
   assert.match(h, /class="rtt-rp__by"/, "family byline");
   assert.match(h, /<nav class="rtt-rp__more"[\s\S]*id="rtt-next-up"[\s\S]*<\/nav>/, "next up card inside keep exploring");
@@ -487,9 +488,32 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(sec, new RegExp(`More Christmas trains in ${TR.trStateName ? "" : ""}`));
   const ids = [...sec.matchAll(/data-tr="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(ids.length >= 2 && ids.every((id) => T.uniq.find((x) => x.id === id).state === t.state), "same-state rides");
-  assert.match(h, /<div class="rtt-tr__live" data-tr-live><\/div>/);
-  assert.match(h, /id="rtt-tr-live-js"/);
-  assert.equal((h.match(/data-tr-live>/g) || []).length, 1);
+  assert.match(h, /<div class="rtt-tr__live" data-tr-live-lazy><\/div>/, "live tiles load when the section opens");
+  assert.equal((h.match(/data-tr-live-lazy>/g) || []).length, 1);
   ok("more Christmas trains in the same state, and Watch Christmas live");
+}
+// Collapsible sections: closed at first, content and schema in the HTML, an ad only when opened
+{
+  const t = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.book);
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  const acc = [...h.matchAll(/<details class="rtt-wk__sec rtt-rp__acc[^"]*" data-acc="([^"]+)">/g)].map((m) => m[1]);
+  assert.ok(acc.includes("qa") && acc.includes("live"), "qa and live are collapsible");
+  assert.doesNotMatch(h, /<details[^>]* open/, "all closed at start");
+  assert.doesNotMatch(h.replace(/<script[\s\S]*?<\/script>/g, ""), /<ins class="adsbygoogle"/, "no ad in the HTML until opened");
+  const js = h.match(/<script id="rtt-rp-acc-js">([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => new Function(js));
+  for (const k of ["8923300643", "-hh+z+68-1u-8p", "ca-pub-9969492367151468", "rtt-adfree", "data-tr-live"]) assert.ok(js.includes(k), k);
+  const faqNode = nodes(h).find((x) => x["@type"] === "FAQPage");
+  for (const q of faqNode.mainEntity) assert.ok(h.includes(q.acceptedAnswer.text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;")) || h.includes(q.acceptedAnswer.text), "answer text stays in the HTML");
+  ok("collapsible sections: closed, schema kept, ad on open");
+}
+// Train gift guides: an age explorer, 1 to 10, each age to its guide
+{
+  const t = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/"));
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  for (let n = 1; n <= 10; n++) assert.ok(h.includes(`href="/gift-guides/best-christmas-train-gifts-for-${n}-year-olds" data-gift-age="${n}"`), "age " + n);
+  assert.match(h, /Have a train lover aged 1 to 10\?/);
+  new Function(h.match(/<script id="rtt-gf-js">([\s\S]*?)<\/script>/)[1]);
+  ok("train gift guide age explorer");
 }
 console.log(`${n} train tests passed`);
