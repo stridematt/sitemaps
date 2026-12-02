@@ -47,6 +47,10 @@
    [
     "Can the Chehalis-Centralia Polar Express accommodate food allergies?",
     "Yes. The railroad can provide non-dairy, vegan and gluten-free options if you note them in the comments when you book."
+   ],
+   [
+    "How much is the Chehalis Polar Express?",
+    "Regular coach is $69 a seat at tables of four. First class in the 1920s business car is sold as private spaces: the Parlor for six or seven and the Dining Room for eight."
    ]
   ],
   "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
@@ -54,6 +58,7 @@
    "https://steamtrainride.com/the-polar-express/",
    "https://steamtrainride.com/about-our-history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
  }
 }
