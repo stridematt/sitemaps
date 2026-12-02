@@ -1554,6 +1554,47 @@ async function spriteIcons(html) {
   return { html: out, icons: n };
 }
 __name(spriteIcons, "spriteIcons");
+/* Moved city pages (Dec 2 2026): page scripts decide "this is a city page" (between-event ads, top banner, city data
+   keyed by slug, analytics page type) by testing the address against /christmas-events/... On a moved page those
+   tests failed. Only those tests are pointed at the page's old address, through window.__rttP; scripts that build
+   links, share URLs or report the address keep the real one. */
+var RTTP_DEF = (oldPath) => `<script data-cfasync="false">window.__rttOld=${JSON.stringify(oldPath)};window.__rttP=function(v){var r=location.pathname,o=window.__rttOld;if(v===undefined)return o;var n=function(x){return String(x).replace(/\\/+$/,"")};return n(v)===n(r)?(/\\/$/.test(v)?o+"/":o):v};</script>`;
+function aliasPathChecks(js) {
+  if (!/christmas-events/.test(js) || !/location\.pathname/.test(js)) return js;
+  // regex literals that mention christmas-events (not -for-kids, which is a real page)
+  const RE = String.raw`\/(?:[^\/\\\n\[]|\\.|\[(?:[^\]\\\n]|\\.)*\])*christmas-events(?!-for-kids)(?:[^\/\\\n\[]|\\.|\[(?:[^\]\\\n]|\\.)*\])*\/[gimsuy]*`;
+  let out = js;
+  out = out.replace(new RegExp(`(${RE})\\.test\\(\\s*location\\.pathname\\s*\\)`, "g"), "$1.test(window.__rttP())");
+  out = out.replace(new RegExp(`location\\.pathname(\\.match\\(\\s*${RE}\\s*\\))`, "g"), "window.__rttP()$1");
+  // a variable holding the address, tested later: only those tests see the old address
+  const vars = new Set([...out.matchAll(/\b(?:var|let|const)?\s*([A-Za-z_$][\w$]*)\s*=\s*location\.pathname\b/g)].map((m) => m[1]));
+  for (const v of vars) {
+    const ve = v.replace(/\$/g, "\\$");
+    out = out.replace(new RegExp(`(${RE})\\.test\\(\\s*${ve}\\s*\\)`, "g"), `$1.test(window.__rttP(${v}))`);
+    out = out.replace(new RegExp(`(^|[^\\w$.])${ve}(\\.match\\(\\s*${RE}\\s*\\))`, "gm"), `$1window.__rttP(${v})$2`);
+  }
+  return out;
+}
+__name(aliasPathChecks, "aliasPathChecks");
+function aliasPage(html, oldPath) {
+  const scan = /<script\b([^>]*)>([\s\S]*?)<\/script>|<!--[\s\S]*?-->|<(?:style|svg|noscript|template|textarea)\b[\s\S]*?<\/(?:style|svg|noscript|template|textarea)>/gi;
+  let n = 0;
+  let out = String(html).replace(scan, (all, attrs, body) => {
+    if (attrs === undefined || /\ssrc\s*=/i.test(attrs)) return all;
+    const type = (extAttr(attrs, "type") || "").trim();
+    if (!EXT_JS_TYPE.test(type)) return all;
+    const b = aliasPathChecks(body);
+    if (b === body) return all;
+    n++;
+    return `<script${attrs}>${b}</script>`;
+  });
+  if (!n) return { html, scripts: 0 };
+  const h = out.search(/<head\b[^>]*>/i);
+  if (h < 0) return { html, scripts: 0 };
+  const e = out.indexOf(">", h) + 1;
+  return { html: out.slice(0, e) + RTTP_DEF(oldPath) + out.slice(e), scripts: n };
+}
+__name(aliasPage, "aliasPage");
 async function serveAsset(path, kv, method) {
   const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
@@ -8470,6 +8511,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
           if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
+          { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
+            if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
             var extIcons = 0;
             try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
@@ -8478,6 +8521,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const r = new Response(out, res);
           r.headers.delete("content-length");
           if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
+          if (typeof aliasN === "number") r.headers.set("x-rtt-alias", String(aliasN));
           return r;
         } catch (e) { return res; }
       }
@@ -8536,5 +8580,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
