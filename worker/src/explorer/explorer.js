@@ -127,8 +127,38 @@
       if (sh) c.insertBefore(m, sh); else c.appendChild(m);
     }
   }
+  // Dec 2 2026 (Matt: simpler, more engaging cards, no emoji): an opened card reads top to bottom as status line,
+  // the story, the parent tip, the facts, the season, one main button, a row of three small actions, the live link
+  // and the small print. Only the layout on screen changes; the card's HTML (what search engines read) is untouched.
+  function tidy(e) {
+    var c = e.c; if (e.t) return; e.t = 1;
+    var q = function (s) { return c.querySelector(':scope > ' + s); };
+    var xh = q('.rtt-xh'), xd = q('details.rtt-xd'), book = q('a.rtt-pe-ride__book');
+    [].forEach.call(c.querySelectorAll(':scope > .rtt-xc > li'), function (li) {
+      var s = li.querySelector('.rtt-xc__sr'); if (!s || li.querySelector('.ex-k')) return;
+      var k = d.createElement('span'); k.className = 'ex-k'; k.setAttribute('aria-hidden', 'true');
+      k.textContent = s.textContent.replace(/[:\s]+$/, ''); li.insertBefore(k, li.firstChild);
+    });
+    if (xd) {
+      xd.open = true; xd.classList.add('ex-story');
+      if (xh) xh.parentNode.insertBefore(xd, xh.nextSibling);
+      var tb = xd.querySelector('.rtt-ev__tip > b'); if (tb) tb.textContent = tb.textContent.replace(/:\s*$/, '');
+      var dl = xd.querySelector('.rtt-xd__b > dl');
+      if (dl) {
+        dl.classList.add('ex-fine');
+        [].forEach.call(dl.querySelectorAll('dt'), function (dt) { if (/^\s*address\s*$/i.test(dt.textContent)) { dt.classList.add('ex-dup'); if (dt.nextElementSibling) dt.nextElementSibling.classList.add('ex-dup'); } });
+      }
+    }
+    var acts = d.createElement('div'); acts.className = 'ex-acts';
+    ['.rtt-cal', 'a.rtt-alc-go', 'button.rtt-shc'].forEach(function (s) { var el = q(s); if (el) acts.appendChild(el); });
+    var lbl = function (el, t) { if (el && !el.querySelector('.ex-lbl')) { var l = d.createElement('span'); l.className = 'ex-lbl'; l.setAttribute('aria-hidden', 'true'); l.textContent = t; el.appendChild(l); } };
+    lbl(acts.querySelector('button.rtt-shc'), 'Share'); lbl(acts.querySelector('a.rtt-alc-go'), 'Weekly picks');
+    if (acts.children.length) { if (book) book.parentNode.insertBefore(acts, book.nextSibling); else c.appendChild(acts); }
+    var lv = q('a.rtt-mdl'); if (lv) { if (acts.parentNode) acts.parentNode.insertBefore(lv, acts.nextSibling); else c.appendChild(lv); }
+    var fine = xd && xd.querySelector('dl.ex-fine'); if (fine) c.appendChild(fine);
+  }
   function toggle(e, open, user) {
-    if (open) extras(e);
+    if (open) { extras(e); try { tidy(e); } catch (x) {} }
     e.c.classList.toggle('ex-open', open); e.row.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && user) cardAd(e);
     if (open && user) { try { history.replaceState(null, '', '#' + e.c.id); } catch (x) {} try { w.dispatchEvent(new Event('resize')); } catch (x) {} }
