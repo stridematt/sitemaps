@@ -1345,6 +1345,18 @@ function cachePlan(request) {
   return { url: changed ? url.toString() : request.url };
 }
 __name(cachePlan, "cachePlan");
+/* the shared finished page (explorer pages): who may get it, and the cookie-free request it is built from */
+var SHARED_SKIP_COOKIES = /(?:^|;\s*)(?:Locked|SQ_LANGUAGE_SESSION)=/i;
+function sharedPageRequest(request, path) {
+  if (request.method !== "GET" || !EXT_PAGES.has(path)) return null;
+  if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
+  const url = new URL(request.url);
+  for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
+  if (url.search) return null;
+  const headers = new Headers(request.headers); headers.delete("cookie");
+  return { path, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
+}
+__name(sharedPageRequest, "sharedPageRequest");
 function originFetch(request) {
   const plan = cachePlan(request);
   if (!plan) return fetch(request);
@@ -8696,6 +8708,23 @@ var index_default = {
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(du.pathname, env && env.RTT_ASSETS, request.method);
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env); if (mv.gone.has(normPath(du.pathname))) return movedPage(request.method); }
+      // Dec 2 2026 (Matt: "caching the finished page for everyone, signed-in Squarespace users included"): building the
+      // NYC page (Squarespace, heal, explorer, weather, sprite, files) took about 1.3 s per request. Every visitor now
+      // gets the finished page from this edge's cache, rebuilt at most every 5 minutes and on every deploy (BUILD).
+      // It is always built as a signed-out visitor (no cookies), so nothing personal is ever stored, and signed-in
+      // visitors get the same healed page (counts, today) as everyone else; their account, cart and ad-free state are
+      // all applied in the browser. Only a language or site-lock cookie, a preview link or an unknown query skips it.
+      { const fr = sharedPageRequest(request, normPath(du.pathname));
+        if (fr) {
+          const fk = `https://rtt-page.internal${fr.path}?b=${BUILD}&t=${Math.floor(Date.now() / 300000)}`;
+          try { const hit = await caches.default.match(fk); if (hit) { const hr = new Response(hit.body, hit); hr.headers.set("cache-control", "no-cache"); hr.headers.set("x-rtt-page", "hit"); return hr; } } catch (e) { }
+          const fres = await discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx));
+          if (fres.status !== 200 || !(fres.headers.get("content-type") || "").includes("text/html")) return fres;
+          const fbody = await fres.text(), keep = new Response(fbody, fres), stored = new Response(fbody, { status: 200, headers: fres.headers });
+          keep.headers.delete("set-cookie"); stored.headers.delete("set-cookie"); stored.headers.set("cache-control", "public, max-age=300");
+          ctx.waitUntil(caches.default.put(fk, stored).catch(() => { }));
+          keep.headers.set("cache-control", "no-cache"); keep.headers.set("x-rtt-page", "miss"); return keep;
+        } }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
       async function discover(req, res) {
@@ -8793,5 +8822,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
