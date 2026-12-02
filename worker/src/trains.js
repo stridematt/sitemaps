@@ -553,38 +553,67 @@ async function trGuideLayer(html, st, T, env) {
   return out;
 }
 
-/* ---------- the ticket gate: the site's own email gate, about Christmas train alerts (Dec 2 2026, Matt) ---------- */
-// Every page already has the site-wide email gate (#ke-gate from #ke-gate-tpl, driven by rtt-site-v1.js): it opens on
-// an outside link in the page body, with the book flip-through, the stores and the story. On ride pages Get tickets is
-// such a link, so the gate is the same one the city pages use. This script only changes its words to train alerts
-// and tags the lead: list christmas-train-alerts, source "train ride ticket gate", the ride, railroad and the day and
-// time picked. GA4: train_alert_signup on submit (the gate's own ke_gate_* events still fire).
-var TR_GATE_COPY = {
-  eyebrow: "Free for train families",
-  h: "Get Christmas train alerts",
-  p: "Christmas trains sell out fast, and railroads add departures and release returned seats all season. We check them every day. Get free email alerts from Rally Takes the Train:",
-  s: ["New Christmas train dates and departures as railroads add them", "Returned seats on sold-out Santa and Polar Express trains", "First notice when 2027 Christmas train tickets go on sale"],
-  lbl: "It's free. Enter your email and the ticket link opens too.",
-  go: "Get train alerts",
-  okp: "You're on the list. We'll email you when Christmas trains near you add departures or release seats.",
-  cont: "Continue to the tickets",
-  back: "Back to the ride",
-  x: "Close and go back to the ride"
-};
+/* ---------- the ticket gate: the event pages' "Next stop" gate, about Christmas train alerts (Dec 2 2026, Matt) ---------- */
+// Same design as the gate on verified event pages (.rvg, "Next stop: friscosquare.com"): night sky with falling snow, the
+// Rally seal, email and city, one coral button that continues to the railroad, a skip link, and a thank-you screen
+// that opens the tickets. Copy is about Christmas train alerts. The ticket links carry data-ke-skip so the site-wide
+// link gate never opens on top of this one. Leads: same Zapier hook as every Rally form, list christmas-train-alerts,
+// source "train ride ticket gate", with the ride, railroad, state, town and the day and time picked.
+// Readers already unlocked (ke-unlocked-v1) or who skipped this visit go straight to the railroad.
+var TR_GATE_CSS = `.rvg *, .rvg ::before, .rvg ::after{box-sizing:border-box;}.rvg{position:fixed;inset:0px;z-index:100000;display:grid;place-items:center;padding:16px;background:rgba(11, 19, 40, 0.62);backdrop-filter:blur(3px);opacity:0;transition:opacity 0.2s;}.rvg.on{opacity:1;}.rvg[hidden]{display:none;}.rvg__c{position:relative;width:min(460px, 100%);max-height:calc(-32px + 100vh);overflow:auto;scrollbar-width:none;border-radius:26px;background:rgb(255, 253, 248);box-shadow:rgba(11, 19, 40, 0.8) 0px 40px 80px -30px;font-family:Nunito, -apple-system, sans-serif;color:rgb(43, 38, 34);transform:translateY(14px) scale(0.98);transition:transform 0.25s cubic-bezier(0.2, 0.85, 0.3, 1.15);}.rvg.on .rvg__c{transform:none;}.rvg__sky{position:relative;height:118px;border-radius:26px 26px 0px 0px;overflow:hidden;background:radial-gradient(1.4px 1.4px at 10% 22%, rgb(255, 255, 255) 50%, transparent 52%), radial-gradient(1px 1px at 24% 60%, rgb(255, 255, 255) 50%, transparent 52%), radial-gradient(1.6px 1.6px at 41% 18%, rgb(255, 233, 168) 50%, transparent 52%), radial-gradient(1px 1px at 58% 44%, rgb(255, 255, 255) 50%, transparent 52%), radial-gradient(1.4px 1.4px at 72% 14%, rgb(255, 255, 255) 50%, transparent 52%), radial-gradient(1px 1px at 88% 52%, rgb(255, 255, 255) 50%, transparent 52%), linear-gradient(rgb(11, 19, 40), rgb(23, 34, 53) 55%, rgb(44, 67, 104));}.rvg__sky::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-46px;height:80px;border-radius:50%;background:rgb(255, 253, 248);}.rvg__sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:rgb(255, 255, 255);opacity:0.8;animation:rvg-fall 6s linear infinite;}.rvg__seal{position:absolute;left:50%;top:40px;z-index:2;width:104px;margin-left:-52px;filter:drop-shadow(rgba(23, 34, 53, 0.35) 0px 10px 14px);}.rvg__x{position:absolute;top:12px;right:12px;z-index:3;width:36px;height:36px;border:0px;border-radius:50%;background:rgba(255, 255, 255, 0.14);color:rgb(255, 255, 255);font:400 24px / 1 sans-serif;cursor:pointer;}.rvg__x:hover{background:rgba(255, 255, 255, 0.26);}.rvg__b{padding:46px 26px 22px;text-align:center;}.rvg__k{margin:0px 0px 6px;font-size:12px;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:rgb(168, 61, 51);}.rvg__h{margin:0px 0px 8px;font-family:Fraunces, Georgia, serif;font-weight:600;font-size:26px;line-height:1.15;color:rgb(43, 38, 34);}.rvg__p{margin:0px 0px 16px;font-size:16px;line-height:1.5;color:rgb(95, 86, 80);}.rvg form{display:grid;gap:10px;text-align:left;}.rvg label.rvg__l{font-size:13px;font-weight:800;color:rgb(43, 38, 34);margin-bottom:-4px;}.rvg input[type="email"], .rvg input[type="text"]{width:100%;padding:13px 14px;border:1.5px solid rgb(231, 201, 181);border-radius:14px;background:rgb(255, 255, 255);font:600 16px Nunito, sans-serif;color:rgb(43, 38, 34);}.rvg input:focus{outline:rgba(238, 123, 108, 0.45) solid 3px;outline-offset:1px;border-color:rgb(238, 123, 108);}.rvg__go{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:4px;padding:15px 18px;border:0px;border-radius:999px;background:rgb(238, 123, 108);color:rgb(43, 38, 34);font:800 17px Nunito, sans-serif;cursor:pointer;box-shadow:rgba(238, 123, 108, 0.95) 0px 12px 26px -14px;transition:background 0.15s, transform 0.15s;}.rvg__go:hover{background:rgb(224, 102, 91);transform:translateY(-1px);}.rvg__go[disabled]{opacity:0.7;cursor:default;}.rvg__go svg{width:20px;height:20px;}.rvg__err{min-height:0px;margin:0px;color:rgb(168, 61, 51);font-size:14px;font-weight:700;}.rvg__fine{margin:6px 0px 0px;font-size:12.5px;line-height:1.45;color:rgb(122, 111, 104);text-align:center;}.rvg__fine a{color:rgb(168, 61, 51);}.rvg__skip{display:block;margin:12px auto 0px;border:0px;background:none;color:rgb(95, 86, 80);font:700 14px Nunito, sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}.rvg__ok{display:none;}.rvg.done .rvg__ask{display:none;}.rvg.done .rvg__ok{display:block;}.rvg__ok a.rvg__go{text-decoration:none;}@keyframes rvg-fall{0%{transform:translateY(-10px)}100%{transform:translateY(130px)}}@media (prefers-reduced-motion:reduce){.rvg,.rvg__c{transition:none}.rvg__sky i{animation:none}}`;
+var TR_GATE_SEAL = "https://images.squarespace-cdn.com/content/6219161966192064132104f7/54ecfe13-584a-4a3d-bbeb-8bad727ce1a8/Rally+Takes+The+Train+Christmas.png?format=300w";
 function trGate(t) {
-  const meta = { ride_id: t.id, ride: trShortName(t), railroad: t.railroad, state: trStateName(t), town: t.town || "" };
-  return `<script id="rtt-tr-gate-js">(function(){var C=${JSON.stringify(TR_GATE_COPY)},M=${JSON.stringify(meta).replace(/</g, "\\u003c")},n=0;
+  const meta = { ride_id: t.id, ride: trShortName(t), railroad: t.railroad || "", state: trStateName(t), town: t.town || "" };
+  const J = (o) => JSON.stringify(o).replace(/</g, "\\u003c");
+  return `<style id="rtt-tr-gate-css">${TR_GATE_CSS}</style><script id="rtt-tr-gate-js">(function(){var M=${J(meta)},SEAL=${J(TR_GATE_SEAL)},HOOK="https://hooks.zapier.com/hooks/catch/29219243/49kh13v/",KEY="ke-unlocked-v1",SEL="a[data-pk-go],a[data-pk-bar-go],a[data-tr-book]",T0=Date.now();
+function ga(n,p){try{window.gtag&&gtag("event",n,Object.assign({ride:M.ride_id},p||{}))}catch(e){}}
+function unlocked(){var sk=null;try{sk=sessionStorage.getItem("ke-skip")}catch(e){}var v=null;try{v=localStorage.getItem(KEY)}catch(e){}return!!v||!!sk||/(?:^|; )ke-unlocked-v1=/.test(document.cookie)||document.documentElement.getAttribute("data-ke-gate")==="off"}
+function host(u){try{return new URL(u).hostname.replace(/^www\\./,"")}catch(e){return u}}
 function pick(){var R=document.querySelector("[data-pk]"),d=R&&R.querySelector('.rtt-pk__day[aria-checked="true"]'),t=R&&R.querySelector('.rtt-pk__time[aria-checked="true"]');return{day:d?d.getAttribute("data-d"):"",time:t?t.getAttribute("data-hm"):""}}
-function q(g,s){return g.querySelector(s)}
-function words(g){var e;if(e=q(g,".ke-gate__eyebrow"))e.textContent=C.eyebrow;if(e=q(g,"[data-ke-h]")||q(g,"#ke-gate-h"))e.textContent=C.h;if(e=q(g,"#ke-gate-p"))e.textContent=C.p;
-["s1","s2","s3"].forEach(function(k,i){var li=q(g,'[data-k="'+k+'"]');if(li)li.textContent=C.s[i]});[].forEach.call(g.querySelectorAll('.ke-gate__perks [data-k="s4"]'),function(x){x.remove()});
-if(e=q(g,".ke-gate__lbl"))e.textContent=C.lbl;if(e=q(g,"#ke-gate-submit"))e.textContent=C.go;if(e=q(g,"#ke-gate-okp"))e.textContent=C.okp;if(e=q(g,"#ke-gate-back"))e.textContent=C.back;if(e=q(g,"#ke-gate-x"))e.setAttribute("aria-label",C.x);
-if((e=q(g,"#ke-gate-continue"))&&e.firstChild)e.firstChild.textContent=C.cont;
-var ci=q(g,"#ke-gate-city");if(ci&&!ci.value&&M.town){ci.value=M.town;ci.classList.add("is-pre");if(e=q(g,"#ke-gate-chint"))e.textContent="We filled in the town where this train runs. You can change it to any city."}}
-function wrap(){var G=window.__keGeo;if(!G||G.__tr)return!!(G&&G.__tr);var orig=G.payload;G.payload=function(o){var b=orig.apply(this,arguments),p=pick();try{b.set("list","christmas-train-alerts");b.set("source","train ride ticket gate");b.set("page_type","train_ride");for(var k in M)b.set(k,M[k]);if(p.day)b.set("picked_day",p.day);if(p.time)b.set("picked_time",p.time)}catch(e){}
-try{window.gtag&&gtag("event","train_alert_signup",{ride:M.ride_id,day:p.day,time:p.time,value:1,currency:"USD"})}catch(e){}return b};G.__tr=1;return true}
-(function tick(){var g=document.getElementById("ke-gate"),w=wrap();if(g&&window.__keGateInit){words(g);g.setAttribute("data-tr-gate","1")}if((g&&window.__keGateInit&&w)||++n>80)return;setTimeout(tick,150)})();
-document.addEventListener("click",function(e){var g=document.getElementById("ke-gate");if(g&&e.target.closest&&e.target.closest("a[data-pk-go],a[data-pk-bar-go],a[data-tr-book]"))setTimeout(function(){words(g)},0)},true);
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function skipKe(){[].forEach.call(document.querySelectorAll(SEL),function(a){a.setAttribute("data-ke-skip","")})}skipKe();document.addEventListener("DOMContentLoaded",skipKe);
+var gate=null,pend=null,lastF=null,ARW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+function build(){gate=document.createElement("div");gate.className="rvg";gate.hidden=true;gate.setAttribute("data-ke-skip","");gate.setAttribute("data-tr-gate","");
+gate.innerHTML='<div class="rvg__c" role="dialog" aria-modal="true" aria-labelledby="rvg-h"><div class="rvg__sky" aria-hidden="true"></div><button type="button" class="rvg__x" aria-label="Close">&times;</button><img class="rvg__seal" src="'+SEAL+'" alt="" style="border-radius:50%">'+
+'<div class="rvg__b"><div class="rvg__ask"><p class="rvg__k"></p><h2 class="rvg__h" id="rvg-h">Get Christmas train alerts</h2><p class="rvg__p"></p>'+
+'<form novalidate><label class="rvg__l" for="rvg-e">Your email</label><input id="rvg-e" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required>'+
+'<label class="rvg__l" for="rvg-c">Your town</label><input id="rvg-c" type="text" autocomplete="address-level2" value="'+esc(M.town)+'">'+
+'<p class="rvg__err" role="alert"></p><button type="submit" class="rvg__go"><span></span>'+ARW+'</button>'+
+'<p class="rvg__fine">Free. Christmas train alerts until Christmas, and you can unsubscribe anytime. <a href="/privacy" target="_blank" rel="noopener">Privacy policy</a></p></form>'+
+'<button type="button" class="rvg__skip">No thanks, just open the tickets</button></div>'+
+'<div class="rvg__ok" role="status"><p class="rvg__k">You’re on the list</p><h2 class="rvg__h">Merry Christmas from Rally</h2><p class="rvg__p">We’ll email you when Christmas trains near you add departures or release seats. Every link on Rally Takes the Train is now open on this device.</p><a class="rvg__go" target="_blank" rel="noopener"><span></span>'+ARW+'</a></div></div></div>';
+var sky=gate.querySelector(".rvg__sky");for(var i=0;i<18;i++){var f=document.createElement("i");f.style.left=Math.random()*100+"%";f.style.top=(-Math.random()*20)+"px";f.style.animationDuration=(4+Math.random()*5)+"s";f.style.animationDelay=(-Math.random()*6)+"s";f.style.width=f.style.height=(2+Math.random()*2.5)+"px";sky.appendChild(f)}
+document.body.appendChild(gate);
+gate.querySelector(".rvg__x").addEventListener("click",function(){ga("train_gate_close",{method:"x"});closeG()});
+gate.addEventListener("click",function(e){if(e.target===gate){ga("train_gate_close",{method:"backdrop"});closeG()}});
+gate.addEventListener("keydown",function(e){if(e.key==="Escape"){ga("train_gate_close",{method:"escape"});closeG();return}if(e.key!=="Tab")return;var f=[].filter.call(gate.querySelectorAll("input,button,a[href]"),function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+gate.querySelector(".rvg__skip").addEventListener("click",function(){ga("train_gate_skip",{});try{sessionStorage.setItem("ke-skip","1")}catch(e){}var h=pend;closeG();if(h){var w=window.open(h,"_blank");if(w){try{w.opener=null}catch(x){}}else location.href=h}});
+gate.querySelector("form").addEventListener("submit",submitG)}
+function openG(href){if(!gate)build();pend=href;lastF=document.activeElement;var h=host(href),org=M.railroad||h;
+gate.classList.remove("done");gate.querySelector(".rvg__ask .rvg__k").textContent="Next stop: "+h;
+gate.querySelector(".rvg__ask .rvg__p").textContent="Christmas trains sell out fast. Get free alerts when railroads add departures or release returned seats, and first notice when 2027 tickets go on sale. Then we’ll open "+h+".";
+gate.querySelector(".rvg__ask .rvg__go span").textContent="Continue to "+org+" tickets";
+var g=gate.querySelector(".rvg__go");g.disabled=false;
+gate.hidden=false;requestAnimationFrame(function(){gate.classList.add("on")});document.documentElement.style.overflow="hidden";
+setTimeout(function(){var i=gate.querySelector("#rvg-e");if(i)i.focus()},80);var p=pick();ga("train_gate_open",{link:h,day:p.day,time:p.time})}
+function closeG(){if(!gate)return;gate.classList.remove("on");setTimeout(function(){gate.hidden=true},200);document.documentElement.style.overflow="";try{lastF&&lastF.focus()}catch(e){}}
+function submitG(e){e.preventDefault();var f=e.target,em=f.querySelector("#rvg-e"),ci=f.querySelector("#rvg-c"),er=f.querySelector(".rvg__err"),bt=f.querySelector(".rvg__go"),v=(em.value||"").trim();
+if(!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(v)){er.textContent="Please enter a valid email address.";em.setAttribute("aria-invalid","true");em.focus();return}
+em.removeAttribute("aria-invalid");er.textContent="";bt.disabled=true;bt.querySelector("span").textContent="One moment…";
+var cv=(ci&&ci.value||"").trim(),p=pick(),b=null;
+try{b=window.__keGeo?window.__keGeo.payload({email:v,city:cv,lang:"en",country:"US",state:M.state,source:"train ride ticket gate",list:"christmas-train-alerts",event:pend||"",friend:false}):null}catch(x){b=null}
+if(!b){b=new URLSearchParams();b.set("email",v);b.set("city",cv);b.set("lang","en");b.set("country","US");b.set("page",location.pathname);b.set("page_url",location.href.split("#")[0]);b.set("event_link",pend||"");b.set("submitted_at",new Date().toISOString());var q=new URLSearchParams(location.search);["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid"].forEach(function(k){if(q.get(k))b.set(k,q.get(k))})}
+b.set("list","christmas-train-alerts");b.set("source","train ride ticket gate");b.set("subscribe","christmas-train-alerts");b.set("gate_version","tr-rvg-1");b.set("page_type","train_ride");for(var k in M)b.set(k,M[k]);b.set("picked_day",p.day);b.set("picked_time",p.time);b.set("ms",String(Date.now()-T0));
+var first=true;try{first=!localStorage.getItem("rta-sub-v1")}catch(x){}
+var fired=false;function done(){if(fired)return;fired=true;
+try{localStorage.setItem(KEY,"email");localStorage.setItem("rta-sub-v1","1")}catch(x){}try{document.cookie=KEY+"=email;path=/;max-age=31536000;SameSite=Lax"}catch(x){}
+try{document.dispatchEvent(new CustomEvent("ke:unlocked",{detail:"email"}))}catch(x){}
+ga("train_alert_signup",{day:p.day,time:p.time,value:1,currency:"USD"});if(first)ga("generate_lead",{lead_source:"train_ticket_gate",value:1,currency:"USD"});
+var ok=gate.querySelector(".rvg__ok"),go=ok.querySelector("a");go.href=pend;go.querySelector("span").textContent="Open "+(M.railroad?M.railroad+" tickets":host(pend));
+go.addEventListener("click",function(){ga("train_gate_continue",{});setTimeout(closeG,150)},{once:true});
+gate.classList.add("done");setTimeout(function(){go.focus()},60)}
+try{fetch(HOOK,{method:"POST",mode:"no-cors",body:b,keepalive:true}).then(done,done)}catch(x){done()}setTimeout(done,2500)}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(SEL);if(!a||e.defaultPrevented||e.button>0||e.metaKey||e.ctrlKey||e.shiftKey||unlocked())return;e.preventDefault();e.stopPropagation();openG(a.href)},true);
 })();</script>`;
 }
 
