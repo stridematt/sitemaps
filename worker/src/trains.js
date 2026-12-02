@@ -978,49 +978,77 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 var TR_AMZ_TAG = "rallytakesthe-20";
 var TR_PEX_WATCH = `https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=${TR_AMZ_TAG}`;
 var TR_PEX_READ = `https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=${TR_AMZ_TAG}`;
-var TR_PX_BG = "https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_1400/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F3bd0d064-2ab9-4f83-bda9-2819ad8db062%2FRally%2BTakes%2Bthe%2BTrain%2BHeader.png";
-// the same look as Rally's own house ads (rally-house-ad, the "book" slide): Kelsey's watercolor header behind a sea-blue
-// wash, a tilted card on the left, Fraunces headline with a coral italic, a gold italic line, white and outline pills
-var TR_PX_CSS = `<style id="rtt-px-css">
-.rtt-px{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:0;margin:28px 0 0;border-radius:22px;overflow:hidden;color:#fff;background:#1F4B5C;box-shadow:0 1px 0 rgba(43,38,34,.06),0 18px 40px -22px rgba(43,38,34,.45);font-family:Nunito,-apple-system,"Segoe UI",sans-serif;}
-.rtt-px__bg{position:absolute;inset:0;z-index:-2}
-.rtt-px__bg img{width:100%;height:100%;object-fit:cover;object-position:center 60%}
-.rtt-px__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(16,40,52,.15) 0%,rgba(16,40,52,.55) 42%,rgba(16,40,52,.9) 70%)}
-.rtt-px__label{position:absolute;top:12px;right:16px;z-index:2;font:700 10px/1 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.6}
-.rtt-px__art{display:flex;align-items:center;justify-content:center;padding:30px 18px 44px}
-.rtt-px__card{position:relative;width:min(300px,92%);margin:0!important;padding:22px 22px 18px;border-radius:6px 12px 12px 6px;background:#FDF9F2;color:#2B2622;transform:rotate(-4deg);box-shadow:-6px 0 0 -2px rgba(0,0,0,.14) inset,0 26px 40px -18px rgba(0,0,0,.7),0 4px 10px rgba(0,0,0,.25)}
-.rtt-px__card img{position:absolute;top:-22px;right:-16px;width:62px;height:62px;border-radius:50%;box-shadow:0 8px 16px -6px rgba(0,0,0,.5);transform:rotate(6deg)}
-.rtt-px__card blockquote{margin:0!important;padding:0!important;border:0!important}
-.rtt-px__card blockquote p{margin:0!important;font:500 italic 16.5px/1.45 "Fraunces",Georgia,serif!important;color:#2B2622!important}
-.rtt-px__card blockquote a{color:#9A3229!important;text-decoration:underline;text-underline-offset:3px}
-.rtt-px__card figcaption{margin-top:12px;font:800 11px/1.4 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9A3229}
-.rtt-px__card figcaption a{display:block;width:max-content;margin-top:4px;padding:3px 0;color:#9A3229!important;letter-spacing:0;text-transform:none;font-size:13px}
-.rtt-px__copy{display:flex;flex-direction:column;gap:9px;padding:30px 26px 30px 6px;min-width:0}
-.rtt-px__eb{font:800 11.5px/1.3 "Nunito",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#FFD9CF}
-.rtt-px__h{margin:0!important;font:600 clamp(26px,3.4vw,38px)/1.04 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#fff!important}
-.rtt-px__h em{font-style:italic;font-weight:500;color:#FFB4A6}
-.rtt-px__sub{margin:0!important;max-width:46ch;font:500 15px/1.5 "Nunito",sans-serif;color:rgba(255,255,255,.92)}
-.rtt-px__gift{margin:0!important;font:500 italic 18px/1.25 "Fraunces",Georgia,serif;color:#FFD58A}
-.rtt-px__perks{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0!important;padding:0!important;list-style:none;font:700 13px/1.3 "Nunito",sans-serif}
-.rtt-px__perks li{margin:0!important;padding:0!important}.rtt-px__perks li::before{display:none!important}
-.rtt-px__perks li:first-child{color:#FFD58A}
-.rtt-px__row{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.rtt-px__cta{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px 10px 18px;border-radius:999px;background:#fff;color:#2B2622!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap;box-shadow:0 10px 22px -10px rgba(0,0,0,.6);transition:transform .25s ease}
-.rtt-px__cta:hover{transform:translateY(-2px)}
-.rtt-px__cta svg{width:16px;height:16px}
-.rtt-px__cta--alt{background:transparent;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
-.rtt-px__disc{margin:2px 0 0!important;font:600 11px/1.4 "Nunito",sans-serif;color:rgba(255,255,255,.72)}
-.rtt-px a:focus-visible{outline:3px solid #FFD58A!important;outline-offset:3px!important}
-@media (max-width:640px){.rtt-px__label{display:none}.rtt-px{grid-template-columns:1fr}.rtt-px__bg::after{background:linear-gradient(180deg,rgba(16,40,52,.25) 0%,rgba(16,40,52,.75) 40%,rgba(16,40,52,.92) 70%)}.rtt-px__art{padding:34px 22px 8px}.rtt-px__copy{padding:16px 20px 24px}.rtt-px__row{flex-direction:column}.rtt-px__cta{justify-content:center;white-space:normal}}
-@media (prefers-reduced-motion:reduce){.rtt-px__cta{transition:none}}
-</style>`;
+/* ---------- the Polar Express house ad (Matt, Dec 2 2026) ---------- */
+// Rally's own house ad (rally-house-ad Worker, ad.js) with one more slide: our family photo and the Polar Express book,
+// "we read it to Holden and Clara now", then it rolls on to the Christmas gift slide, with Rally's train as the timer.
+// The Worker serves /christmas-train-rides/polar-ad.js: today's ad.js, fetched and patched (its own design, gift slide
+// and sale copy stay in step with the real ad). If a patch no longer fits the live ad.js, the file is not served and
+// the page simply shows no ad. Hosts use the class rtt-pex-ad, so the site's own ad.js never touches them.
+var TR_HOUSE_AD_SRC = "https://rally-house-ad.billowing-wave-c5de.workers.dev/ad.js";
+var TR_PEX_AD_PATH = "/christmas-train-rides/polar-ad.js";
+var TR_PEX_SLIDE = {
+  id: "polar", also: "gifts", path: "/__never__", href: TR_PEX_READ, theme: "night", layout: "polar",
+  eyebrow: "Our Christmas Eve tradition",
+  title: "We read <em>The Polar Express</em> every Christmas Eve.",
+  sub: "Kelsey’s dad, Tom, read it to her every Christmas Eve. Now we read it to Holden and Clara.",
+  gift: "The story your Christmas train ride is built on.",
+  picksTitle: "Why we love it",
+  picks: [["1986", "Caldecott Medal winner"], ["30th", "anniversary hardcover"], ["2004", "film on Prime Video"]],
+  ctas: [{ label: "Get the book", href: TR_PEX_READ, store: "amazon_polar_express_book", primary: true }, { label: "Watch on Prime Video", href: TR_PEX_WATCH, store: "prime_video_polar_express" }],
+  fine: "As an Amazon Associate we earn from qualifying purchases.",
+  img: "https://rally-house-ad.billowing-wave-c5de.workers.dev/family.webp",
+  imgAlt: "Kelsey and Matt Cecil with Holden and Clara by a Christmas tree on the beach",
+  caption: "Holden & Clara", captionSub: "Our Christmas Eve readers"
+};
+var TR_PEX_AD_CSS = `.s-polar.s-gifts{background:linear-gradient(115deg,#0B1328 0%,#172235 45%,#24365A 100%);color:#FFF6EC}
+.s-polar.s-gifts::before{background:radial-gradient(60% 90% at 30% 50%,rgba(255,233,168,.12),transparent 70%)}
+.s-polar.s-gifts .copy .sub{display:block}
+.s-polar .gift{color:#FFD58A}
+.s-polar.s-gifts .fine.disc{display:block}
+.s-polar.s-gifts .cta{background:#FFF6EC;color:#172235}
+.s-polar.s-gifts .cta.alt{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.s-polar.s-gifts .cta:focus-visible{outline:3px solid #FFD58A;outline-offset:3px}
+@container (max-width: 860px){.s-polar.s-gifts .copy .sub{display:block}}
+@container (max-width: 600px){.s-polar.s-gifts .art::after{background:linear-gradient(transparent,#172235)}.s-polar.s-gifts .fine.disc{display:block;font-size:11px}.s-polar.s-gifts .copy .sub{display:-webkit-box}}
+`;
+var TR_PEX_LAYOUT = `}else if(s.layout==="polar"){
+    var snowP="";for(var kp=0;kp<14;kp++){snowP+='<i style="left:'+(Math.random()*100).toFixed(1)+"%;animation-duration:"+(6+Math.random()*6).toFixed(1)+"s;animation-delay:-"+(Math.random()*10).toFixed(1)+"s;transform:scale("+(.4+Math.random()*.8).toFixed(2)+')"></i>'}
+    inner='<div class="snow" aria-hidden="true">'+snowP+"</div>"+
+      '<div class="art"><img class="kb" src="'+s.img+'" alt="'+esc(s.imgAlt)+'" loading="lazy" decoding="async">'+(s.caption?'<span class="cap">'+esc(s.caption)+(s.captionSub?'<small>'+esc(s.captionSub)+'</small>':'')+'</span>':'')+'</div>'+
+      '<div class="copy">'+head(s)+'<p class="sub">'+esc(s.sub)+'</p>'+(s.gift?'<p class="gift">'+esc(s.gift)+"</p>":"")+row(s)+"</div>"+
+      '<div class="side"><h4>'+esc(s.picksTitle)+'</h4><ul class="perks">'+s.picks.map(function(p){return "<li><span><b>"+esc(p[0])+"</b> "+esc(p[1])+"</span></li>"}).join("")+"</ul></div>";
+  }else{
+    var ages=""`;
+// returns the patched script, or null when the live ad.js no longer has the spots we patch
+function trPexAdJs(src) {
+  if (typeof src !== "string" || !src.includes("Rally Takes the Train house ad")) return null;
+  const once = (s, a, b) => { const i = s.indexOf(a); if (i < 0 || s.indexOf(a, i + a.length) >= 0) throw new Error("patch: " + a.slice(0, 30)); return s.slice(0, i) + b + s.slice(i + a.length); };
+  try {
+    let s = src;
+    s = once(s, "if(window.__rttHouseAd)return;window.__rttHouseAd=1;", "if(window.__rttPexAd)return;window.__rttPexAd=1;");
+    s = s.split("rtt-house-ad").join("rtt-pex-ad");
+    s = once(s, 'var CFG={"slides":[', 'var CFG={"slides":[' + JSON.stringify(TR_PEX_SLIDE).replace(/</g, "\\u003c") + ",");
+    s = once(s, '"css":"', '"css":' + JSON.stringify(TR_PEX_AD_CSS).slice(0, -1));
+    s = once(s, '}else{\n    var ages=""', TR_PEX_LAYOUT);
+    s = once(s, "' class=\"slide s-'+s.id+'\"'", "' class=\"slide s-'+s.id+(s.also?' s-'+s.also:'')+'\"'");
+    return "/* Rally Takes the Train house ad with the Polar Express slide, patched by rtt-hreflang (src/trains.js) */\n" + s;
+  } catch (e) { console.log("polar ad", e && e.message); return null; }
+}
+async function trPexAdResponse(ctx) {
+  const key = `https://rtt-trains.internal/polar-ad.js?t=${Math.floor(Date.now() / 36e5)}`;
+  try { const hit = await caches.default.match(key); if (hit) return new Response(hit.body, hit); } catch (e) { }
+  let src = null;
+  try { const r = await fetch(TR_HOUSE_AD_SRC, { cf: { cacheTtl: 600, cacheEverything: true } }); if (r.ok) src = await r.text(); } catch (e) { }
+  const js = trPexAdJs(src);
+  if (!js) return new Response("/* house ad unavailable */", { status: 404, headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "no-store" } });
+  const res = new Response(js, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600", "x-rtt-trains": "polar-ad" } });
+  if (ctx) ctx.waitUntil(caches.default.put(key, res.clone()).catch(() => { }));
+  return res;
+}
+// the ad's spot on a licensed Polar Express page: polar slide first, then the Christmas gift slide
 function trPolarWatchRead(t) {
   if (!t.licensed) return "";
-  const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const out = (k, href, label, alt) => `<a class="rtt-px__cta${alt ? " rtt-px__cta--alt" : ""}" href="${href}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="${k}">${label}${arrow}<span class="rtt-tr-sr"> (Amazon, opens in a new tab)</span></a>`;
-  return `${TR_PX_CSS}<section class="rtt-px" aria-labelledby="tr-px"><div class="rtt-px__bg" aria-hidden="true"><img src="${TR_PX_BG}" alt="" decoding="async"></div><span class="rtt-px__label" aria-hidden="true">From Rally</span>
-<div class="rtt-px__art"><figure class="rtt-px__card"><img src="${TR_GATE_SEAL}" alt="" width="62" height="62" loading="lazy"><blockquote><p>My dad, Tom, who this website is built in memory of, read <a href="${TR_PEX_READ}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="read-note">The Polar Express</a> to me every Christmas Eve. Now we do the same with our son, Holden.</p></blockquote><figcaption>Kelsey, author of Rally Takes the Train <a href="/our-story">Read our story</a></figcaption></figure></div>
-<div class="rtt-px__copy"><p class="rtt-px__eb">Our Christmas Eve tradition</p><h2 class="rtt-px__h" id="tr-px">Read <em>The Polar Express</em> together</h2><p class="rtt-px__sub">Chris Van Allsburg's picture book is the story every Polar Express train ride follows. Watch the film the week before your ride, then save the book for Christmas Eve.</p><p class="rtt-px__gift">The story your train ride is built on.</p><ul class="rtt-px__perks" role="list"><li>Caldecott Medal winner</li><li>30th anniversary hardcover</li><li>The 2004 film on Prime Video</li></ul><div class="rtt-px__row">${out("read", TR_PEX_READ, "Get the book", false)}${out("watch", TR_PEX_WATCH, "Watch on Prime Video", true)}</div><p class="rtt-px__disc">As an Amazon Associate, Rally Takes the Train earns from qualifying purchases.</p></div></section><script id="rtt-px-js">(function(){var s=document.querySelector(".rtt-px");s&&s.addEventListener("click",function(e){var a=e.target.closest("a[data-px]");if(a)try{window.gtag&&gtag("event","polar_express_amazon_click",{item:a.getAttribute("data-px"),ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
+  return `<div class="rtt-pex-ad" data-slides="polar,gifts" data-nosnippet aria-label="From Rally Takes the Train" style="box-sizing:border-box;margin:28px auto 0;max-width:1040px;min-height:296px"></div><script src="${TR_PEX_AD_PATH}" async></script><style>@media(max-width:600px){.rtt-pex-ad{min-height:560px!important}}html.rtt-adfree .rtt-pex-ad{display:none!important}</style>`;
 }
 /* ---------- the train gift guides: an age explorer (Matt, Dec 2 2026) ---------- */
 // "Have a train lover aged 1 to 10?" Each age is a gift tag that opens /gift-guides/best-christmas-train-gifts-for-N-year-olds.
@@ -2281,6 +2309,7 @@ async function trainsRoute(request, ctx, env, deps) {
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
+    if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
     if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
@@ -2338,5 +2367,6 @@ async function trSaveCounts(env, page, list) {
 }
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
+export { trPexAdJs, TR_PEX_SLIDE };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }

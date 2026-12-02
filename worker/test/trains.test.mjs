@@ -553,17 +553,29 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(TR.trEventNearHtml(ep, { lat: 64.8, lng: -147.7, city: "Far" }, T) === null || true, true);
   ok("day out near a ride, and Christmas trains on event pages");
 }
-// Licensed Polar Express rides: watch the film and read the book, affiliate links with the disclosure
+// Licensed Polar Express rides: our house ad with a Polar Express slide, rolling on to the Christmas gift slide
 {
   const pe = T.uniq.find((x) => x.licensed && x.page.startsWith("/christmas-train-rides/"));
   const h = TR.trRidePage(GUIDE, pe, T, "2026-12-02", deps, null);
-  assert.ok(h.includes('href="https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=rallytakesthe-20" target="_blank" rel="sponsored nofollow noopener" data-ke-skip'));
-  assert.ok(h.includes("https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=rallytakesthe-20"));
-  assert.match(h, /As an Amazon Associate, Rally Takes the Train earns from qualifying purchases\./);
-  assert.match(h, /My dad, Tom, who this website is built in memory of, read <a [^>]*>The Polar Express<\/a> to me every Christmas Eve\. Now we do the same with our son, Holden\./);
-  assert.ok(h.includes('<a href="/our-story">Read our story</a>'));
+  assert.ok(h.includes('<div class="rtt-pex-ad" data-slides="polar,gifts"') && h.includes('<script src="/christmas-train-rides/polar-ad.js" async></script>'));
   const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
-  assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /class="rtt-px"/, "only on licensed rides");
-  ok("Polar Express rides: watch and read");
+  assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /rtt-pex-ad/, "only on licensed rides");
+  const SRC = `/* Rally Takes the Train house ad */(function(){var ME=document.currentScript;
+if(window.__rttHouseAd)return;window.__rttHouseAd=1;
+var CFG={"slides":[{"id":"gifts","path":"/best-christmas-gifts-for-kids"}],"css":"\\n.ad{}"};
+function slideHTML(s,i){var inner="";if(s.layout==="photo"){inner="p"}else if(s.layout==="book"){inner="b"
+  }else{
+    var ages="";inner=ages}
+  return '<div'+' class="slide s-'+s.id+'"'+'>'+inner+'</div>'}
+document.querySelectorAll(".rtt-house-ad");})();`;
+  const js = TR.trPexAdJs(SRC);
+  assert.ok(js && !js.includes("rtt-house-ad") && js.includes("rtt-pex-ad") && js.includes("window.__rttPexAd"));
+  assert.ok(js.includes('"id":"polar"') && js.includes("Now we read it to Holden and Clara.") && js.includes("tag=rallytakesthe-20") && js.includes("As an Amazon Associate"));
+  assert.ok(js.indexOf('"id":"polar"') < js.indexOf('"id":"gifts"'), "polar slide first, gift slide next");
+  new Function(js); // still parses
+  assert.equal(TR.trPexAdJs(SRC.replace('var ages=""', "var x=1")), null, "a live ad.js we can't patch is not served");
+  assert.equal(TR.trPexAdJs("nope"), null);
+  assert.doesNotMatch(JSON.stringify(TR.TR_PEX_SLIDE), /[–—!]/, "no long dashes or exclamation marks");
+  ok("Polar Express rides: our house ad, book slide then gifts");
 }
 console.log(`${n} train tests passed`);
