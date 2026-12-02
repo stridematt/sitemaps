@@ -4,7 +4,8 @@ New York (`/christmas-events/new-york-ny`) is the model. Everything on it was bu
 (`worker/src/index.js`) and the rtt-images Worker (`images-worker/src/index.js`) on top of the Squarespace page,
 so a city gets the same upgrade without anyone rewriting its Squarespace page. This file lists what New York has,
 what every city already gets, and the steps to roll it out to one more city. The today page has its own playbook:
-[today-pages.md](today-pages.md).
+[today-pages.md](today-pages.md). For the full researched, hand-written standard (New York City, Dec 2 2026), see
+[city-flagship-playbook.md](city-flagship-playbook.md).
 
 ## What every city page already gets (no action)
 
