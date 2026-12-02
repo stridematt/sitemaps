@@ -110,3 +110,8 @@ section.ex-past .ex-n{font-weight:700;color:#6f655d}
 .ex-c .ex-acts .rtt-cal__b:has(.ex-lbl)>span:not(.ex-lbl){display:none!important}
 .ex-c .ex-acts .rtt-cal__b .ex-lbl{display:inline!important}
 }
+.ex-c ul.rtt-xc .ex-k{color:#6f604f;font-size:12px}
+.ex-c .ex-fine dt{color:#6f604f}
+.ex-c .ex-story .rtt-ev__tip b{font-size:12px}
+.rtt-post .rtt-cta__b{font-size:12px!important}
+.rtt-plan .rtt-plan__k,.rtt-hist .rtt-hist__k{font-size:12px!important}
