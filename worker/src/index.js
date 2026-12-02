@@ -3412,9 +3412,21 @@ function mdSitemap(xml, day) {
     if (out.includes(SITE_ORIGIN + MD_WK_SITEMAP + "<")) return out;
     return out.replace(/<\/sitemapindex>\s*$/, `  <sitemap>\n    <loc>${SITE_ORIGIN}${MD_WK_SITEMAP}</loc>\n    <lastmod>${day}</lastmod>\n  </sitemap>\n</sitemapindex>\n`);
   }
-  // a today page that an older build put in a Squarespace file comes out again
-  for (const p of MD_PAGES) out = out.replace(new RegExp(`\\s*<url>\\s*<loc>${(SITE_ORIGIN + p + MD_WK).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?</url>`), "");
-  for (const p of MD_PAGES) out = out.replace(new RegExp(`(<loc>${(SITE_ORIGIN + p).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}</loc>[\\s\\S]*?)</url>`), (all, a) => a.replace(/<changefreq>[^<]*<\/changefreq>/, "<changefreq>daily</changefreq>").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`) + "</url>");
+  // One pass over the file. The old code ran two regex scans of the whole 50,000-URL file per city page
+  // (about 2,000 scans once MD_PAGES passed 1,000), which hit the Worker CPU limit: Error 1102 on
+  // /sitemap0.xml from Nov 30, 2026, and Search Console "Couldn't fetch".
+  // A today page that an older build put in a Squarespace file comes out again (first copy of each);
+  // the first entry of each city page gets changefreq daily and today's lastmod.
+  const wk = new Set(), pg = new Set(), doneWk = new Set(), donePg = new Set();
+  for (const p of MD_PAGES) { wk.add(SITE_ORIGIN + p + MD_WK); pg.add(SITE_ORIGIN + p); }
+  out = out.replace(/\s*<url>\s*<loc>([^<]*)<\/loc>[\s\S]*?<\/url>/g, (block, loc) => {
+    if (wk.has(loc) && !doneWk.has(loc)) { doneWk.add(loc); return ""; }
+    if (pg.has(loc) && !donePg.has(loc)) {
+      donePg.add(loc);
+      return block.replace(/<changefreq>[^<]*<\/changefreq>/, "<changefreq>daily</changefreq>").replace(/<lastmod>[^<]*<\/lastmod>/, `<lastmod>${day}</lastmod>`);
+    }
+    return block;
+  });
   return out;
 }
 function mdTodaySitemap(day) {
