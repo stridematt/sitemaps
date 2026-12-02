@@ -522,8 +522,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
   assert.match(h, /data-pk-sum aria-live="polite"/);
   assert.match(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1], /ArrowRight/);
-  assert.match(h, /<span class="rtt-tr-sr">\w+day \w+ \d+(, today)?: (trains run|sold out|already ran|no trains)<\/span>/);
-  assert.match(h, /<span class="rtt-tr-sr">Christmas train gifts for <\/span><span class="rtt-gf__n">5<\/span>/);
+  assert.match(h, /<p class="rtt-tr-sr">[^<]* on \d+ days? in 2026[^<]*\.<\/p><ol class="rtt-gl__strip" aria-hidden="true">/, "the strip is read as one sentence about this ride");
+  assert.match(h, /aria-label="Christmas train gift guides by age"/); assert.match(h, /aria-label="Christmas train gifts for 5 year olds"><span class="rtt-gf__n">5<\/span><span class="rtt-gf__l" data-l="year olds"><\/span>/);
   for (const id of ["rtt-gl-css", "rtt-rp-css", "rtt-tr-gate-css", "rtt-pk-css", "rtt-tr-css"]) { const m = h.match(new RegExp(`<style id="${id}">([\\s\\S]*?)<\\/style>`)); if (m) assert.doesNotMatch(m[1], /animation:[^;}]*infinite/, id + ": no endless motion"); }
   assert.doesNotMatch(h, /rvg-fall 6s linear infinite/, "gate snow falls once");
   ok("ride page accessibility");
@@ -558,7 +558,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const pe = T.uniq.find((x) => x.licensed && x.page.startsWith("/christmas-train-rides/"));
   const h = TR.trRidePage(GUIDE, pe, T, "2026-12-02", deps, null);
   assert.ok(h.includes('<div class="rtt-pex-ad" data-slides="polar,gifts"') && h.includes('<script src="/christmas-train-rides/polar-ad.js" async></script>'));
-  assert.match(h, /THE POLAR EXPRESS&trade; is a trademark of Warner Bros\. Entertainment Inc\. The book is by Chris Van Allsburg\..* runs this ride under license\./);
+  assert.match(h, /THE POLAR EXPRESS\u2122 is a trademark of Warner Bros\. Entertainment Inc\. .* ride under license, and .* train retells Chris Van Allsburg's book\./);
   const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
   assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /rtt-pex-ad/, "only on licensed rides");
   const SRC = `/* Rally Takes the Train house ad */(function(){var ME=document.currentScript;
