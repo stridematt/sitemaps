@@ -569,7 +569,8 @@ var TR_DIET = [
   ['id="rtt-city-num"', "city counter: /christmas-events/<city> only"],
   ['id="rtt-plan-loader"', "plan loader: /christmas-events pages only"],
   ['id="rtt-vt-loader"', "view loader: /christmas-events pages only"],
-  ['id="rtt-prefill"', "organizer form prefill: the verify and list forms only"]
+  ['id="rtt-prefill"', "organizer form prefill: the verify and list forms only"],
+  ['id="rtt-org-l10n"', "organizer pages in every language: localizes the verify and list forms; elsewhere it only adds ?cc= to the one footer link, and the form page detects the country itself"]
 ];
 function trDiet(html) {
   if (!html) return html;
