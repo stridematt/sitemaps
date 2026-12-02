@@ -414,4 +414,18 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(wk, /id="tr-note">Planning a New York train weekend<\/h2><p class="rtt-wk__a">Pair Utica with Old Forge\.<\/p>/);
   ok("ride stories, guide teasers and state notes");
 }
+// Lighter train pages: site-wide blocks that do nothing here are left out; ld+json and everything else stays
+{
+  const keep = '<script>window.keepMe=1</script><style>.keep{}</style><script type="application/ld+json">{"@context":"https://schema.org","x":"window.RTT_TG=(function(){"}</script>';
+  const drop = TR.TR_DIET.map(([sig]) => sig.startsWith("id=") ? `<script ${sig} type="text/javascript">var x=1</script>` : sig.startsWith(".") ? `<style>${sig};inset:0}</style>` : `<script>${sig} var y=2;</script>`).join("");
+  const page = `<html><head>${drop}${keep}</head><body><div data-current-styles="{\n${" ".repeat(2000)}&quot;a&quot;: 1\n${" ".repeat(2000)}}"></div></body></html>`;
+  const out = TR.trDiet(page);
+  const noLd = out.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, "");
+  for (const [sig] of TR.TR_DIET) assert.ok(!noLd.includes(sig), "dropped: " + sig);
+  assert.ok(out.includes("window.keepMe=1") && out.includes(".keep{}"), "other blocks kept");
+  assert.match(out, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","x":"window\.RTT_TG=\(function\(\)\{"\}<\/script>/, "ld+json never touched");
+  assert.ok(!/ {2}/.test(out.match(/data-current-styles="([^"]*)"/)[1]), "header styles unpadded");
+  assert.equal(TR.trDiet(out), out, "idempotent");
+  ok("lighter train pages: dead site-wide blocks left out, structured data untouched");
+}
 console.log(`${n} train tests passed`);
