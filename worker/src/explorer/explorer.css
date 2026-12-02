@@ -42,3 +42,10 @@ section.ex-past .ex-n{font-weight:700;color:#6f655d}
 /* The site-wide rtt-perf rule gives every card content-visibility:auto with a 1000px placeholder. Explorer rows are
    ~80px, so the browser skipped painting most of them (blank boxes after the first event). Rows are cheap: draw them. */
 .ex-on section.rtt-pe-ride{content-visibility:visible;contain-intrinsic-size:none}
+
+/* folded blocks (foldPage): same bar as the FAQs, its own button words */
+.rtt-fold{margin:14px 0 6px}
+.rtt-fold .rtt-faqbox__go::before{content:attr(data-o)}
+.rtt-fold[open] .rtt-faqbox__go::before{content:"Close"}
+.rtt-fold>.rtt-fold__b{margin-top:14px}
+.rtt-fold>.rtt-fold__b>:first-child{margin-top:0}
