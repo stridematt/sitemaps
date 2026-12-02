@@ -428,4 +428,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(TR.trDiet(out), out, "idempotent");
   ok("lighter train pages: dead site-wide blocks left out, structured data untouched");
 }
+// Pick your Christmas train: days, the first open day's departures, the ticket button, and sold-out days disabled
+{
+  const t0 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 1 && x.book);
+  const h = TR.trRidePage(GUIDE, t0, T, "2026-12-02", deps, null);
+  assert.match(h, /<section class="rtt-pk" id="tr-pick" data-pk/);
+  const days = (h.match(/class="rtt-pk__day"/g) || []).length;
+  assert.ok(days >= 1, "day buttons");
+  assert.equal((h.match(/class="rtt-pk__day" role="radio" aria-checked="true"/g) || []).length, 1, "one day chosen at load");
+  assert.match(h, new RegExp(`<a class="rtt-pk__btn" href="${t0.book.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" target="_blank" rel="noopener" data-tr-book data-pk-go>`));
+  assert.match(h, /id="rtt-pk-js"/);
+  assert.doesNotMatch(h, /Every 2026 departure/, "the picker replaces the old calendar");
+  const sold = { ...t0, sold_dates: [t0.dates.find((d) => d >= "2026-12-02")] };
+  const h2 = TR.trRidePage(GUIDE, sold, T, "2026-12-02", deps, null);
+  assert.match(h2, /data-d="[^"]+"[^>]* disabled><b>[^<]+<\/b><span>[^<]+<\/span><em>Sold out<\/em>/);
+  // a ride whose price only says little ones ride free is not tagged free
+  const T3 = TR.trIndex({ ...DATA, trains: DATA.trains.map((x, i) => i === 0 ? { ...x, free: true, price: "Fares on the operator's site; children 2 and under free" } : x) }, null);
+  assert.equal(T3.list[0].free, false);
+  ok("ride picker, sold-out days, and the free tag only for free rides");
+}
 console.log(`${n} train tests passed`);
