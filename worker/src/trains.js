@@ -991,7 +991,7 @@ var TR_PEX_SLIDE = {
   eyebrow: "Our Christmas Eve tradition",
   title: "We read <em>The Polar Express</em> every Christmas Eve.",
   sub: "Kelsey’s dad, Tom, read it to her every Christmas Eve. Now we read it to Holden and Clara.",
-  gift: "The story your Christmas train ride is built on.",
+  gift: "Chris Van Allsburg\u2019s story, the one every official train ride is built on.",
   picksTitle: "Why we love it",
   picks: [["1986", "Caldecott Medal winner"], ["30th", "anniversary hardcover"], ["2004", "film on Prime Video"]],
   ctas: [{ label: "Get the book", href: TR_PEX_READ, store: "amazon_polar_express_book", primary: true }, { label: "Watch on Prime Video", href: TR_PEX_WATCH, store: "prime_video_polar_express" }],
@@ -1048,7 +1048,9 @@ async function trPexAdResponse(ctx) {
 // the ad's spot on a licensed Polar Express page: polar slide first, then the Christmas gift slide
 function trPolarWatchRead(t) {
   if (!t.licensed) return "";
-  return `<div class="rtt-pex-ad" data-slides="polar,gifts" data-nosnippet aria-label="From Rally Takes the Train" style="box-sizing:border-box;margin:28px auto 0;max-width:1040px;min-height:296px"></div><script src="${TR_PEX_AD_PATH}" async></script><style>@media(max-width:600px){.rtt-pex-ad{min-height:560px!important}}html.rtt-adfree .rtt-pex-ad{display:none!important}</style>`;
+  // a plain-text credit under the ad: the book's author, Warner Bros.' trademark, and who runs this ride under license
+  const by = t.railroad ? ` ${trEsc(t.railroad)} runs this ride under license.` : "";
+  return `<div class="rtt-pex-ad" data-slides="polar,gifts" data-nosnippet aria-label="From Rally Takes the Train" style="box-sizing:border-box;margin:28px auto 0;max-width:1040px;min-height:296px"></div><script src="${TR_PEX_AD_PATH}" async></script><p class="rtt-pex-tm">THE POLAR EXPRESS&trade; is a trademark of Warner Bros. Entertainment Inc. The book is by Chris Van Allsburg.${by} Rally Takes the Train is an independent family guide and is not affiliated with Warner Bros.</p><style>@media(max-width:600px){.rtt-pex-ad{min-height:560px!important}}html.rtt-adfree .rtt-pex-ad{display:none!important}.rtt-pex-tm{max-width:1040px;margin:10px auto 0!important;font:400 13px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}</style>`;
 }
 /* ---------- the train gift guides: an age explorer (Matt, Dec 2 2026) ---------- */
 // "Have a train lover aged 1 to 10?" Each age is a gift tag that opens /gift-guides/best-christmas-train-gifts-for-N-year-olds.

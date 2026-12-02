@@ -558,6 +558,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const pe = T.uniq.find((x) => x.licensed && x.page.startsWith("/christmas-train-rides/"));
   const h = TR.trRidePage(GUIDE, pe, T, "2026-12-02", deps, null);
   assert.ok(h.includes('<div class="rtt-pex-ad" data-slides="polar,gifts"') && h.includes('<script src="/christmas-train-rides/polar-ad.js" async></script>'));
+  assert.match(h, /THE POLAR EXPRESS&trade; is a trademark of Warner Bros\. Entertainment Inc\. The book is by Chris Van Allsburg\..* runs this ride under license\./);
   const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
   assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /rtt-pex-ad/, "only on licensed rides");
   const SRC = `/* Rally Takes the Train house ad */(function(){var ME=document.currentScript;
