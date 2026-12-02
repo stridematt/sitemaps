@@ -552,6 +552,37 @@ async function trGuideLayer(html, st, T, env) {
   return out;
 }
 
+/* ---------- lighter train pages (Dec 2 2026): drop site-wide code that does nothing on a train page ---------- */
+// The Squarespace code injection carries scripts and styles for other sections into every page. On the train pages
+// (hub, state guides, by-state, ride and this-weekend pages) the Worker leaves out the blocks below. Each one either
+// returns on its first line unless the address is another section's, or belongs to a season that has ended; each
+// signature matches exactly one block. Structured data (ld+json) is never touched.
+var TR_DIET = [
+  ["window.RTT_TG=(function(){", "Thanksgiving remembrance strings (the announcement bar has its own fallback)"],
+  [".rh-tg{position:fixed", "Thanksgiving overlay styles"],
+  ["Book ads between events (Nov 26, 2026)", "book ad cards: runs only on /christmas-events/<city>"],
+  ["var P='/christmas-events/',G=[", "language and hreflang for /christmas-events/ and the foreign-language pages"],
+  ["!=='/ad-free')return;", "ad-free pass sales page: returns unless /ad-free"],
+  ["if(!window.__rbf26){window.__rbf26=!0;", "Black Friday 2026 popup: November 28 only"],
+  ["if(!/^\\/ad-free\\/?$/.test(location.pathname))return;var END", "ad-free sale banner: returns unless /ad-free"],
+  ["var m=location.pathname.match(/^\\/christmas-events\\/([^\\/]+)\\/?$/);", "state and country tags: /christmas-events/<page> only"],
+  ['id="rtt-city-num"', "city counter: /christmas-events/<city> only"],
+  ['id="rtt-plan-loader"', "plan loader: /christmas-events pages only"],
+  ['id="rtt-vt-loader"', "view loader: /christmas-events pages only"],
+  ['id="rtt-prefill"', "organizer form prefill: the verify and list forms only"]
+];
+function trDiet(html) {
+  if (!html) return html;
+  let out = html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+    if (/ld\+json/i.test(attrs)) return m;
+    for (const [sig] of TR_DIET) if (m.includes(sig)) return "";
+    return m;
+  });
+  // the header's style settings arrive padded with thousands of spaces per line (a Squarespace quirk)
+  out = out.replace(/(data-current-styles=")([^"]*)"/g, (m, a, v) => a + v.replace(/\s+/g, " ") + '"');
+  return out;
+}
+
 /* ---------- hand-written ride stories and state notes (tools/trains/stories.json, state_notes.json) ---------- */
 // A ride's story is written by Rally from the railroad's own pages: a lede, a few sections in the writer's own headings,
 // the questions people really ask about that ride, and a two-sentence teaser for the state guide's card.
@@ -1669,7 +1700,7 @@ async function trainsRoute(request, ctx, env, deps) {
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
     const guide = await trFetchGuide(st, request); if (!guide) return null;
     const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (isWk ? null : await trImage(env, `trains/${st}`));
-    const page = isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img);
+    const page = trDiet(isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img));
     if (!page) return null;
     ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
     return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": isWk ? "weekend" : "ride" } });
@@ -1689,10 +1720,10 @@ async function trainsLayer(request, res, ctx, env) {
     const html = await res.text();
     let out = null, kind = "";
     try {
-      if (isBy) { out = trAddNextUp(trByStateLayer(html, T)); kind = "bystate"; }
+      if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (g) { out = await trGuideLayer(html, g[1], T, env); kind = "guide"; }
-      else if (isHub) { out = trAddNextUp(trHubLayer(html, T)); kind = "hub"; }
+      else if (g) { out = trDiet(await trGuideLayer(html, g[1], T, env)); kind = "guide"; }
+      else if (isHub) { out = trDiet(trAddNextUp(trHubLayer(html, T))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
@@ -1710,5 +1741,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
