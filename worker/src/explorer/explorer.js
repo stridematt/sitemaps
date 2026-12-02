@@ -35,7 +35,7 @@
       if (ed && sd <= today && ed >= today) { // a run of days that includes today
         if (!next || next > today || (next === today && !ongoing)) { next = today; nextT = st; endT = et; ongoing = true; until = ed; }
       } else if (sd >= today && (!next || sd < next || (sd === next && !ongoing && mins(st) < mins(nextT)))) { next = sd; nextT = st; endT = et; ongoing = false; until = ed; }
-      if (sd === today || (ed && sd <= today && ed >= today)) { var a = mins(st), b = mins(et); if (a >= 0 && (b < 0 ? nowMin >= a && nowMin < a + 120 : nowMin >= a && nowMin < b)) live = true; else if (a < 0 && ed) live = true; }
+      if (sd === today || (ed && sd <= today && ed >= today)) { var a = mins(st), b = mins(et); if (a >= 0 && (b < 0 ? nowMin >= a && nowMin < a + 120 : nowMin >= a && nowMin < b)) live = true; }
     });
     var fl = ' ' + (c.getAttribute('data-xf-fl') || '') + ' ', ty = ' ' + (c.getAttribute('data-xf-ty') || '') + ' ';
     var h = c.querySelector('h3'), name = (cal.n || (h && h.textContent) || '').trim();
@@ -61,11 +61,12 @@
     var tile = e.past ? '<span class="ex-d ex-d--past"><b>' + md(e.last).split(' ')[1] + '</b>' + md(e.last).split(' ')[0] + '</span>'
       : e.ongoing ? '<span class="ex-d ex-d--on"><b>Now</b>' + (e.until ? 'to ' + md(e.until) : 'open') + '</span>'
       : '<span class="ex-d"><b>' + md(e.next).split(' ')[1] + '</b>' + dw(e.next) + ' ' + md(e.next).split(' ')[0] + '</span>';
-    var when = e.past ? 'Ended ' + md(e.last) : e.next === today ? (e.nextT ? 'Today ' + clock(e.nextT) + (e.endT ? '–' + clock(e.endT) : '') : 'Today') : e.ongoing ? (e.nextT ? 'Open ' + clock(e.nextT) + (e.endT ? '–' + clock(e.endT) : '') : 'Open daily') : (e.nextT ? clock(e.nextT) : '');
+    var hrs = e.nextT ? clock(e.nextT) + (e.endT ? '–' + clock(e.endT) : '') : '';
+    var when = e.past ? 'Ended ' + md(e.last) : e.ongoing ? (hrs ? 'Open ' + hrs : '') : e.next === today ? 'Today' + (hrs ? ' ' + hrs : '') : hrs;
     var price = e.free ? '<span class="ex-t ex-t--free">Free</span>' : (e.cost ? '<span class="ex-t">' + esc((e.cost.match(/\$\s?\d[\d,.]*/) || ['Tickets'])[0].replace(/\s/g, '')) + (/\bfrom\b|\$[\d.]+\s*(?:–|-|to)/i.test(e.cost) ? '+' : '') + '</span>' : '<span class="ex-t">Tickets</span>');
     var row = d.createElement('button');
     row.type = 'button'; row.className = 'ex-row'; row.setAttribute('aria-expanded', 'false'); row.setAttribute('aria-controls', id);
-    row.innerHTML = tile + '<span class="ex-m"><span class="ex-n">' + esc(e.name) + '</span><span class="ex-s">' + (e.live ? '<i class="ex-live" aria-hidden="true"></i>Happening now · ' : '') + esc([when, e.place].filter(Boolean).join(' · ')) + '</span></span>' + (e.past ? '' : price) + '<span class="ex-ch" aria-hidden="true"></span>';
+    row.innerHTML = tile + '<span class="ex-m"><span class="ex-n">' + esc(e.name) + '</span><span class="ex-s">' + (e.live ? '<i class="ex-live" aria-hidden="true"></i>On now · ' : '') + esc([when, e.place].filter(Boolean).join(' · ')) + '</span></span>' + (e.past ? '' : price) + '<span class="ex-ch" aria-hidden="true"></span>';
     row.addEventListener('click', function () { toggle(e, !c.classList.contains('ex-open'), true); });
     c.insertBefore(row, c.firstChild);
     e.row = row;
