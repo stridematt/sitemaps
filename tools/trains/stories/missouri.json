@@ -47,6 +47,10 @@
    [
     "Is the St. Louis Union Station Polar Express cookie allergy friendly?",
     "Yes. It is a Homefree gluten-free chocolate chip cookie made in a facility free of peanuts, tree nuts, eggs, dairy, soy, wheat and sesame."
+   ],
+   [
+    "Is there a sensory friendly Polar Express in St. Louis?",
+    "Yes, on Monday, November 23 and Tuesday, December 1 at 4:30, 6:00 and 7:15 pm in the Grand Rapids and Northern Lights cars, with lower lights and music."
    ]
   ],
   "teaser": "St. Louis rides from Union Station to a North Pole just north of the Arch, with seats from $20 Holiday Saver seats to a glass-roofed dome. November riders get a free Wheel Park ride, and the cookie is allergy friendly.",
@@ -55,7 +59,8 @@
    "https://stlpolarexpressride.com/the-polar-express-train-ride-",
    "https://www.stlpolarexpressride.com/faq"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Ride in November if you can: every November rider gets a free ticket to one Wheel Park attraction at Union Station."
  },
  "mo-branson": {
   "lede": "Branson Scenic Railway runs The Polar Express from its depot at 206 E. Main Street in downtown Branson, on select dates from November 12 to January 2, so it keeps running into the new year. The train rides the old White River Railway, the Ozarks line finished in 1905 that the town of Branson grew up around, for an hour and fifteen minutes through the woods and neighborhoods around downtown.",
@@ -105,6 +110,10 @@
    [
     "Can I cancel Branson Polar Express tickets?",
     "Yes, until 60 days before departure, less $14 per adult and $7 per child. After that they are non-refundable, but you can reschedule within the season for $6 a ticket by phone."
+   ],
+   [
+    "Do babies need a ticket on the Branson Polar Express?",
+    "Lap infants under two pay $8 in any class. Everyone else needs a seat, chosen from the seating chart at checkout."
    ]
   ],
   "teaser": "Branson's Polar Express leaves the downtown depot on the 1905 White River line and runs into January, with dome cars upstairs. Value nights early in the season cost nearly a third less than peak nights.",
@@ -112,6 +121,7 @@
    "https://bransontrain.com/the-polar-express/",
    "https://bransontrain.com/history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Decide early. Tickets can be cancelled for a refund until 60 days before departure, and after that they cannot."
  }
 }
