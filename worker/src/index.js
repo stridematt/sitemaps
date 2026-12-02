@@ -1683,6 +1683,19 @@ function foldPage(html) {
     const ul = f.stop ? body.search(/<\/ul>/) : -1, n = f.count ? (body.slice(0, ul >= 0 ? ul : body.length).match(f.count) || []).length : 0;
     out = out.slice(0, a) + vis + foldBar(f.label, f.btn, body, f.ad, n > 2 ? `${n} ${f.unit}` : "") + out.slice(z);
   }
+  // the Christmas-break and sensory-friendly sections sit above the past events, where people still reach them
+  const past = out.search(/<span class="rtt-fp__a" id="past-events"><\/span>\s*<h2 id="town-past-events"/);
+  if (past > 0) {
+    let moved = "";
+    for (const re of [/<section class="h rtt-plan rtt-plan--break\b[^"]*"[^>]*>/, /<section class="h rtt-plan rtt-plan--calm\b[^"]*"[^>]*>/]) {
+      const m = re.exec(out); if (!m || m.index < past) continue;
+      const e = elEnd(out, m.index, "section"); if (e < 0) continue;
+      moved += out.slice(m.index, e) + "\n"; out = out.slice(0, m.index) + out.slice(e);
+    }
+    if (moved) out = out.slice(0, past) + moved + out.slice(past);
+  }
+  // the weekly-emails box is a section of its own: its heading is level 2 for screen readers (it was an h4 after an h2)
+  out = out.replace(/(id="weekly-emails"[^>]*>\s*<div class="rtt-alc__p">\s*)<h4>/, '$1<h4 role="heading" aria-level="2">');
   // the perfect-day plans all start closed
   out = out.replace(/(<details class="rtt-pl__d" data-plan="[a-z]+") open>/g, "$1>");
   // the "keep the Christmas magic going" link list
