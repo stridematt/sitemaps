@@ -1,0 +1,10105 @@
+{
+"season": 2026,
+"checked": "2026-12-02",
+"stats": {
+"rides": 261,
+"researched": 117,
+"from_research": 49,
+"from_guides": 126,
+"departures": 2702
+},
+"rides": {
+"al-calera-npe": {
+"sched": {
+"2026-11-13": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-14": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-15": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-20": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-21": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-22": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-27": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-28": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-29": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-04": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-05": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-06": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-11": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-12": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-13": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-18": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-19": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-20": [
+"17:00",
+"18:30",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Coach",
+30.0,
+"Frisco, Long Island, C&NW-B; ages 2+"
+],
+[
+"Entertainment Coach",
+40.0,
+"C&NW-A; ages 2+"
+],
+[
+"First Class",
+50.0,
+"Silver Maple, Santa Fe; ages 2+"
+],
+[
+"Premium Table Car",
+250.0,
+"per table, up to four passengers"
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.hodrrm.org/north-pole-express",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 54
+},
+"al-calera-day": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"13:00"
+],
+"2026-12-12": [
+"10:00",
+"13:00"
+],
+"2026-12-19": [
+"10:00",
+"13:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 45,
+"range": null,
+"boards": null,
+"source": "https://www.hodrrm.org/christmas-at-the-station",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 6
+},
+"al-huntsville-santa": {
+"sched": {
+"2026-12-05": [
+"12:00",
+"13:30",
+"15:00"
+],
+"2026-12-12": [
+"12:00",
+"13:30",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://narm.info/christmas-season-train-rides/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 6
+},
+"al-huntsville-northstar": {
+"sched": {
+"2026-12-04": [
+"17:45",
+"19:45"
+],
+"2026-12-05": [
+"17:45",
+"19:45"
+],
+"2026-12-11": [
+"17:45",
+"19:45"
+],
+"2026-12-12": [
+"17:45",
+"19:45"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://narm.info/christmas-season-train-rides/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 8
+},
+"al-silverhill-arctic": {
+"sched": {
+"2026-11-27": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-11-28": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-11-29": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-04": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-05": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-06": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-11": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-12": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-13": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-16": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-17": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-18": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-19": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-20": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-21": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-22": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-23": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+],
+"2026-12-24": [
+"16:20",
+"16:50",
+"17:20",
+"17:50",
+"18:20",
+"18:50",
+"19:20",
+"19:50",
+"20:20"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.tickettailor.com/events/waleswest/2373254",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 162
+},
+"ak-anchorage": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"15:00"
+],
+"2026-12-12": [
+"10:00",
+"15:00"
+],
+"2026-12-19": [
+"10:00",
+"15:00"
+],
+"2026-12-21": [
+"10:00",
+"15:00"
+]
+},
+"sold": [
+"2026-12-05",
+"2026-12-12",
+"2026-12-19",
+"2026-12-21"
+],
+"tiers": [
+[
+"Adults",
+92.0,
+""
+],
+[
+"Kids (2-11)",
+46.0,
+""
+],
+[
+"Infants with a seat (0-23 months)",
+46.0,
+""
+],
+[
+"Infants on a lap (0-23 months)",
+0.0,
+""
+]
+],
+"fee": "A service fee will be added to ticket prices at checkout.",
+"minutes": 150,
+"range": null,
+"boards": null,
+"source": "https://www.alaskarailroad.com/ride-a-train/event-trains/holiday-train",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 8
+},
+"az-williams": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": "Prices do not include tax.",
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.thetrain.com/events/polar-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"az-clarkdale": {
+"sched": {
+"2026-11-27": [],
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-01": [],
+"2026-12-02": [],
+"2026-12-03": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-07": [],
+"2026-12-08": [],
+"2026-12-09": [],
+"2026-12-10": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-14": [],
+"2026-12-15": [],
+"2026-12-16": [],
+"2026-12-17": [],
+"2026-12-18": [],
+"2026-12-19": [],
+"2026-12-20": [],
+"2026-12-21": [],
+"2026-12-22": [],
+"2026-12-23": [],
+"2026-12-24": []
+},
+"sold": [],
+"tiers": [
+[
+"Adult",
+60.0,
+"Nov 27 to Dec 23"
+],
+[
+"Child (2-10)",
+40.0,
+"Nov 27 to Dec 23"
+],
+[
+"Caboose charter (6 people)",
+700.0,
+""
+],
+[
+"Adult, Christmas Eve",
+70.0,
+"Dec 24"
+],
+[
+"Child (2-10), Christmas Eve",
+50.0,
+"Dec 24"
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://verdecanyonrr.com/magical-christmas-journey/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 27
+},
+"az-scottsdale": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"General admission",
+15.0,
+"ages 3 and older"
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.therailroadpark.com/event/holiday-lights/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"az-mesa": {
+"sched": {
+"2026-12-11": [
+"17:00"
+],
+"2026-12-13": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.mesasantaexpress.com/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 2
+},
+"az-yuma": {
+"sched": {
+"2026-12-18": [
+"17:00"
+],
+"2026-12-19": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://christmasatthecrossing.com/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 2
+},
+"ar-springdale": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ar-vanburen": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ar-eureka": {
+"sched": {
+"2026-12-19": [
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.esnarailway.com/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 1
+},
+"ca-sacramento": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach Class",
+80.0,
+"$80 to $85 per passenger"
+],
+[
+"First Class",
+100.0,
+"$100 to $110 per passenger"
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.californiarailroad.museum/events/polar-express",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ca-jamestown": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach seating",
+85.0,
+"per person"
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.railtown1897.org/events/polar",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ca-perris": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": "unreachable",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ca-campo": {
+"sched": {
+"2026-11-27": [
+"17:00",
+"19:00"
+],
+"2026-11-28": [
+"17:00",
+"19:00"
+],
+"2026-11-29": [
+"15:00",
+"17:00"
+],
+"2026-12-04": [
+"17:00",
+"19:00"
+],
+"2026-12-05": [
+"17:00",
+"19:00"
+],
+"2026-12-06": [
+"15:00",
+"17:00"
+],
+"2026-12-11": [
+"17:00",
+"19:00"
+],
+"2026-12-12": [
+"17:00",
+"19:00"
+],
+"2026-12-13": [
+"15:00",
+"17:00"
+],
+"2026-12-18": [
+"17:00",
+"19:00"
+],
+"2026-12-19": [
+"17:00",
+"19:00"
+],
+"2026-12-20": [
+"15:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child (1-17)",
+15.0,
+"from"
+],
+[
+"Adult (18+)",
+30.0,
+"from"
+],
+[
+"Child First Class",
+35.0,
+"from"
+],
+[
+"Adult First Class",
+50.0,
+"from"
+],
+[
+"Private car charter (up to 20)",
+1500.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": "Campo Depot",
+"source": "https://psrm.org/npl/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 24
+},
+"ca-niles": {
+"sched": {
+"2026-11-20": [
+"16:30",
+"19:30"
+],
+"2026-11-21": [
+"16:30",
+"19:30"
+],
+"2026-11-22": [
+"16:30",
+"19:30"
+],
+"2026-11-23": [
+"16:30",
+"19:30"
+],
+"2026-11-28": [
+"16:30",
+"19:30"
+],
+"2026-11-29": [
+"16:30",
+"19:30"
+],
+"2026-12-02": [
+"16:30",
+"19:30"
+],
+"2026-12-04": [
+"16:30",
+"19:30"
+],
+"2026-12-05": [
+"16:30",
+"19:30"
+],
+"2026-12-06": [
+"16:30",
+"19:30"
+],
+"2026-12-09": [
+"16:30",
+"19:30"
+],
+"2026-12-11": [
+"16:30",
+"19:30"
+],
+"2026-12-12": [
+"16:30",
+"19:30"
+],
+"2026-12-13": [
+"16:30",
+"19:30"
+],
+"2026-12-16": [
+"16:30",
+"19:30"
+],
+"2026-12-18": [
+"16:30",
+"19:30"
+],
+"2026-12-19": [
+"16:30",
+"19:30"
+],
+"2026-12-20": [
+"16:30",
+"19:30"
+],
+"2026-12-21": [
+"16:30",
+"19:30"
+],
+"2026-12-23": [
+"16:30",
+"19:30"
+],
+"2026-12-27": [
+"16:30",
+"19:30"
+],
+"2026-12-28": [
+"16:30",
+"19:30"
+],
+"2026-12-29": [
+"16:30",
+"19:30"
+],
+"2026-12-30": [
+"16:30",
+"19:30"
+]
+},
+"sold": [
+"2026-11-20",
+"2026-11-21",
+"2026-11-22",
+"2026-11-23",
+"2026-11-28",
+"2026-11-29",
+"2026-12-02",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-09",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-16",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-23",
+"2026-12-27",
+"2026-12-28",
+"2026-12-29",
+"2026-12-30"
+],
+"tiers": [
+[
+"General seating (3+)",
+40.0,
+""
+],
+[
+"First class dome (3+)",
+70.0,
+""
+],
+[
+"First class parlor (3+)",
+70.0,
+""
+],
+[
+"Caboose rental",
+850.0,
+"flat fee"
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.ncry.org/ride/train-of-lights/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 48
+},
+"ca-santacruz": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Adult",
+58.25,
+""
+],
+[
+"Child",
+38.11,
+""
+],
+[
+"Adult first class",
+74.15,
+""
+],
+[
+"Child first class",
+48.71,
+""
+],
+[
+"Private charter (up to 40)",
+3000.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": "In front of the Merry Go Round, Santa Cruz Beach Boardwalk",
+"source": "https://roaringcamp.com/holiday-lights/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ca-irvine": {
+"sched": {
+"2026-11-27": [
+"04:00",
+"10:00"
+],
+"2026-11-28": [
+"04:00",
+"10:00"
+],
+"2026-11-29": [
+"04:00",
+"10:00"
+],
+"2026-12-01": [
+"04:00",
+"10:00"
+],
+"2026-12-02": [
+"04:00",
+"10:00"
+],
+"2026-12-03": [
+"04:00",
+"10:00"
+],
+"2026-12-04": [
+"04:00",
+"10:00"
+],
+"2026-12-05": [
+"04:00",
+"10:00"
+],
+"2026-12-06": [
+"04:00",
+"10:00"
+],
+"2026-12-07": [
+"04:00",
+"10:00"
+],
+"2026-12-08": [
+"04:00",
+"10:00"
+],
+"2026-12-09": [
+"04:00",
+"10:00"
+],
+"2026-12-10": [
+"04:00",
+"10:00"
+],
+"2026-12-11": [
+"04:00",
+"10:00"
+],
+"2026-12-12": [
+"04:00",
+"10:00"
+],
+"2026-12-13": [
+"04:00",
+"10:00"
+],
+"2026-12-14": [
+"04:00",
+"10:00"
+],
+"2026-12-15": [
+"04:00",
+"10:00"
+],
+"2026-12-16": [
+"04:00",
+"10:00"
+],
+"2026-12-17": [
+"04:00",
+"10:00"
+],
+"2026-12-18": [
+"04:00",
+"10:00"
+],
+"2026-12-19": [
+"04:00",
+"10:00"
+],
+"2026-12-20": [
+"04:00",
+"10:00"
+],
+"2026-12-21": [
+"04:00",
+"10:00"
+],
+"2026-12-22": [
+"04:00",
+"10:00"
+],
+"2026-12-23": [
+"04:00",
+"10:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"10 am to 2 pm departures",
+22.0,
+"per ticket"
+],
+[
+"4 pm departures",
+32.0,
+""
+],
+[
+"5 pm departures",
+37.0,
+""
+],
+[
+"6 pm departures",
+37.0,
+""
+],
+[
+"7 pm departures",
+32.0,
+""
+],
+[
+"8 pm departures",
+27.0,
+""
+]
+],
+"fee": "$5.00 per Christmas Train ticket",
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.irvineparkrailroad.com/events/christmas-train/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 52
+},
+"ca-napa": {
+"sched": {
+"2026-12-21": [],
+"2026-12-22": [],
+"2026-12-23": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 3
+},
+"ca-willits": {
+"sched": {
+"2026-12-01": [],
+"2026-12-02": [],
+"2026-12-03": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-07": [],
+"2026-12-08": [],
+"2026-12-09": [],
+"2026-12-10": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-14": [],
+"2026-12-15": [],
+"2026-12-16": [],
+"2026-12-17": [],
+"2026-12-18": [],
+"2026-12-19": [],
+"2026-12-20": [],
+"2026-12-21": [],
+"2026-12-22": [],
+"2026-12-23": [],
+"2026-12-24": [],
+"2026-12-25": [],
+"2026-12-26": [],
+"2026-12-27": [],
+"2026-12-28": [],
+"2026-12-29": [],
+"2026-12-30": [],
+"2026-12-31": []
+},
+"sold": [
+"2026-12-01",
+"2026-12-07",
+"2026-12-08",
+"2026-12-09",
+"2026-12-10",
+"2026-12-14",
+"2026-12-24",
+"2026-12-25"
+],
+"tiers": [
+[
+"Per person",
+89.45,
+"from"
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://www.skunktrain.com/trains/magical-christmas-train/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 31
+},
+"ca-portola": {
+"sched": {
+"2026-12-05": [
+"16:00",
+"17:00"
+],
+"2026-12-11": [
+"16:00",
+"17:00"
+],
+"2026-12-12": [
+"16:00",
+"17:00"
+],
+"2026-12-18": [
+"16:00",
+"17:00"
+],
+"2026-12-19": [
+"16:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 10
+},
+"ca-truckee": {
+"sched": {
+"2026-11-28": [
+"11:00"
+],
+"2026-12-05": [
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"ca-wsac": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Ticket",
+89.75,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.riverfoxtrain.com/trains/magical-christmas-train/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ca-ranchocordova": {
+"sched": {
+"2026-12-05": [
+"10:30"
+],
+"2026-12-06": [
+"10:30"
+],
+"2026-12-12": [
+"10:30"
+],
+"2026-12-13": [
+"10:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 240,
+"range": null,
+"boards": null,
+"source": "https://www.svlsrm.org/schedule.php",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 4
+},
+"ca-losgatos": {
+"sched": {
+"2026-12-14": [
+"18:00",
+"21:00"
+],
+"2026-12-15": [
+"18:00",
+"21:00"
+],
+"2026-12-16": [
+"18:00",
+"21:00"
+],
+"2026-12-17": [
+"18:00",
+"21:00"
+],
+"2026-12-18": [
+"18:00",
+"21:00"
+],
+"2026-12-19": [
+"18:00",
+"21:00"
+],
+"2026-12-20": [
+"18:00",
+"21:00"
+],
+"2026-12-21": [
+"18:00",
+"21:00"
+],
+"2026-12-22": [
+"18:00",
+"21:00"
+],
+"2026-12-23": [
+"18:00",
+"21:00"
+],
+"2026-12-26": [
+"18:00",
+"21:00"
+],
+"2026-12-27": [
+"18:00",
+"21:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Train",
+10.0,
+""
+],
+[
+"Carousel",
+6.0,
+""
+],
+[
+"Train and carousel combo",
+15.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.bjwrr.org/holiday-train",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 24
+},
+"ca-fishcamp": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Adults (13+)",
+63.6,
+""
+],
+[
+"Children (3-12)",
+31.8,
+""
+],
+[
+"Infants (2 and under, lap)",
+0.0,
+""
+],
+[
+"First Class Caboose (3+)",
+132.5,
+""
+],
+[
+"First Class Cupola (3+)",
+159.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://ymsprr.com/holiday-magic-train/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-golden": {
+"sched": {
+"2026-11-06": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-07": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-08": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-09": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-10": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-11": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-12": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-13": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-14": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-15": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-16": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-17": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-18": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-19": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-20": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-21": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-22": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-23": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-24": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-25": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-26": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-27": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-28": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-29": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-30": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-01": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-02": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-03": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-04": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-05": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-06": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-07": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-08": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-09": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-10": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-11": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-12": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-13": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-14": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-15": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-16": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-17": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-18": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-19": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-20": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-21": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-22": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-23": [
+"17:00",
+"18:30",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Standard seating, ages 2-15",
+80.0,
+"per person"
+],
+[
+"Standard seating, 16 and older",
+100.0,
+"per person"
+],
+[
+"Lap riders under 2",
+0.0,
+""
+],
+[
+"First Class (table of four)",
+475.0,
+"per table"
+],
+[
+"First Class preferred viewing (table of four)",
+505.0,
+"per table"
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://coloradorailroadmuseum.org/polar-express/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 144
+},
+"co-durango": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": "8% Historic Preservation Fee",
+"minutes": 65,
+"range": null,
+"boards": null,
+"source": "https://durangotrain.com/events/the-polar-express-train-ride/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-georgetown-night": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://www.georgetownlooprr.com/winter-holiday-trains/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-georgetown-day": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.georgetownlooprr.com/winter-holiday-trains/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-leadville": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"All ages",
+80.0,
+"from"
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://leadvillerailroad.com/train-rides/holidayexpress/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-royalgorge": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach, child (1-12), non-peak",
+104.0,
+""
+],
+[
+"Coach, adult, non-peak",
+109.0,
+""
+],
+[
+"Coach, child (1-12), peak",
+114.0,
+""
+],
+[
+"Coach, adult, peak",
+124.0,
+""
+],
+[
+"Deluxe, child, non-peak",
+124.0,
+""
+],
+[
+"Deluxe, adult, non-peak",
+129.0,
+""
+],
+[
+"Deluxe, child, peak",
+134.0,
+""
+],
+[
+"Deluxe, adult, peak",
+144.0,
+""
+],
+[
+"Vista Dome, child, non-peak",
+134.0,
+""
+],
+[
+"Vista Dome, adult, non-peak",
+139.0,
+""
+],
+[
+"Vista Dome, child, peak",
+144.0,
+""
+],
+[
+"Vista Dome, adult, peak",
+154.0,
+""
+]
+],
+"fee": "Prices do not include fees, dining or gratuity.",
+"minutes": 90,
+"range": "11-19 to 12-30",
+"boards": null,
+"source": "https://royalgorgeroute.com/product/santa-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"co-antonito": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-06": [
+"10:00",
+"13:00",
+"15:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Coach adult (11+)",
+25.0,
+""
+],
+[
+"Coach child (2-10)",
+15.0,
+""
+],
+[
+"Deluxe adult (11+)",
+50.0,
+""
+],
+[
+"Deluxe child (2-10)",
+35.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": "Chama Depot",
+"source": "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 8
+},
+"co-granby": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ct-essex": {
+"sched": {
+"2026-11-20": [
+"14:00",
+"16:00"
+],
+"2026-11-22": [
+"14:00",
+"16:00"
+],
+"2026-12-04": [
+"14:00",
+"16:00"
+],
+"2026-12-06": [
+"14:00",
+"16:00"
+],
+"2026-12-11": [
+"14:00",
+"16:00"
+],
+"2026-12-13": [
+"14:00",
+"16:00"
+],
+"2026-12-18": [
+"14:00",
+"16:00"
+],
+"2026-12-20": [
+"14:00",
+"16:00"
+],
+"2026-12-22": [
+"14:00",
+"16:00"
+],
+"2026-12-23": [
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://essexsteamtrain.com/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 20
+},
+"ct-thomaston-santa": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach seat (group of 2)",
+70.0,
+""
+],
+[
+"Santa's Lounge",
+80.0,
+""
+],
+[
+"Naugatuck Lounge",
+80.0,
+""
+],
+[
+"Hi-Level Coach (group of 2)",
+140.0,
+""
+],
+[
+"Premium Coach (group of 2)",
+140.0,
+""
+],
+[
+"Sky Lounge (group of 2)",
+210.0,
+""
+],
+[
+"Lower Lounge (16-person private)",
+1600.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.rmne.org/excursions/santa-express",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ct-thomaston-lights": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach seat (group of 2)",
+70.0,
+""
+],
+[
+"Santa's Lounge",
+80.0,
+""
+],
+[
+"Naugatuck Lounge",
+80.0,
+""
+],
+[
+"Hi-Level Coach (group of 2)",
+140.0,
+""
+],
+[
+"Premium Coach (group of 2)",
+140.0,
+""
+],
+[
+"Sky Lounge (group of 2)",
+210.0,
+""
+],
+[
+"Lower Lounge (16-person private)",
+1600.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.rmne.org/excursions/northern-lights-limited",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ct-easthaven": {
+"sched": {
+"2026-11-29": [
+"11:00"
+],
+"2026-12-05": [
+"11:00"
+],
+"2026-12-06": [
+"11:00"
+],
+"2026-12-12": [
+"11:00"
+],
+"2026-12-13": [
+"11:00"
+],
+"2026-12-19": [
+"11:00"
+],
+"2026-12-20": [
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://shorelinetrolley.org/events/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 7
+},
+"ct-danbury": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.danburyrail.org/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ct-east-windsor-winterfest": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ct-east-windsor-storytime-trolley": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"de-santa": {
+"sched": {
+"2026-12-05": [
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-06": [
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-12": [
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-13": [
+"12:30",
+"14:00"
+],
+"2026-12-19": [
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-20": [
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-24": [
+"10:30",
+"12:30",
+"14:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://wwrr.com/schedule/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 21
+},
+"de-lights": {
+"sched": {
+"2026-12-03": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-04": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-05": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-06": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-10": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-11": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-12": [
+"19:00",
+"20:30"
+],
+"2026-12-13": [
+"17:30",
+"19:00"
+],
+"2026-12-17": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-18": [
+"19:00",
+"20:30"
+],
+"2026-12-19": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-20": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-23": [
+"17:30",
+"19:00",
+"20:30"
+],
+"2026-12-26": [
+"17:30",
+"19:00"
+],
+"2026-12-27": [
+"17:30",
+"19:00"
+],
+"2026-12-28": [
+"17:30",
+"19:00"
+],
+"2026-12-29": [
+"17:30",
+"19:00"
+],
+"2026-12-30": [
+"17:30",
+"19:00"
+],
+"2026-12-31": [
+"17:30",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://wwrr.com/schedule/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 48
+},
+"de-yorklyn-holiday-trains": {
+"sched": {
+"2026-12-05": [
+"15:00",
+"18:00"
+],
+"2026-12-06": [
+"13:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"General admission, 13 and up (pre-registered)",
+25.0,
+"$30 at the entrance"
+],
+[
+"General admission, 12 and under (pre-registered)",
+15.0,
+""
+],
+[
+"Infants",
+0.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://auburnheights.org/visit/holiday-trains/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 4
+},
+"fl-parrish": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 225,
+"range": "11-27 to 12-22",
+"boards": null,
+"source": "https://www.frrm.org/north-pole-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"fl-clewiston": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Child, Deluxe Coach (4-14)",
+50.0,
+""
+],
+[
+"Adult, Deluxe Coach (15+)",
+60.0,
+""
+],
+[
+"Open Air Car",
+60.0,
+""
+],
+[
+"First Class Tavern seat",
+95.0,
+""
+],
+[
+"First Class Observation seat",
+105.0,
+""
+],
+[
+"First Class Palmdale family package (seats four)",
+340.0,
+""
+],
+[
+"Private Clewiston Car (up to 14)",
+1800.0,
+""
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://sugarexpress.com/santa-express-clewiston/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"fl-sebring-santa-express": {
+"sched": {
+"2026-12-06": [
+"10:00",
+"13:00",
+"16:00"
+],
+"2026-12-18": [
+"10:00",
+"13:00",
+"16:00"
+],
+"2026-12-19": [
+"10:00",
+"13:00",
+"16:00"
+],
+"2026-12-20": [
+"10:00",
+"13:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child, Deluxe Coach",
+50.0,
+""
+],
+[
+"Adult, Deluxe Coach",
+60.0,
+""
+],
+[
+"Open Air Car",
+60.0,
+""
+],
+[
+"First Class Bay Biscayne Tavern (21+)",
+95.0,
+""
+],
+[
+"First Class Observation seat",
+105.0,
+""
+],
+[
+"First Class Palmdale family package (seats four)",
+340.0,
+""
+],
+[
+"Private Clewiston Car",
+1800.0,
+""
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://sugarexpress.com/santa-express-sebring/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 12
+},
+"fl-williston": {
+"sched": {
+"2026-11-27": [
+"18:30"
+],
+"2026-11-28": [
+"18:30"
+],
+"2026-12-04": [
+"18:30"
+],
+"2026-12-05": [
+"18:30"
+],
+"2026-12-11": [
+"18:30"
+],
+"2026-12-12": [
+"18:30"
+],
+"2026-12-13": [
+"18:30"
+],
+"2026-12-18": [
+"18:30"
+],
+"2026-12-19": [
+"18:30"
+],
+"2026-12-20": [
+"18:30"
+],
+"2026-12-21": [
+"18:30"
+],
+"2026-12-22": [
+"18:30"
+],
+"2026-12-23": [
+"18:30"
+],
+"2026-12-26": [
+"18:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Ages 3-9 (advance)",
+12.99,
+"$15 at the gate"
+],
+[
+"Ages 10 and up (advance)",
+19.99,
+"$25 at the gate"
+],
+[
+"Children 2 and under",
+0.0,
+""
+],
+[
+"Fast-Pass add-on",
+10.0,
+""
+]
+],
+"fee": "Plus third-party ticket fees.",
+"minutes": 20,
+"range": null,
+"boards": null,
+"source": "https://www.kirbyfarm.com/the-christmas-express",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 14
+},
+"fl-milton-santa-express": {
+"sched": {
+"2026-12-19": [
+"10:00",
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://wfrm.org/event/santa-express-2/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 2
+},
+"ga-blueridge": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 60,
+"range": "11-27 to 12-24",
+"boards": null,
+"source": "https://brscenic.com/holiday-special-rides/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ga-stonemountain": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": "11-07 to 01-03, weekends and holidays",
+"boards": null,
+"source": "https://stonemountainpark.com/activity/festivals-events/stone-mountain-christmas/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ga-duluth-santa-arrives-by-train": {
+"sched": {
+"2026-11-21": [
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"ga-kingsland": {
+"sched": {
+"2026-11-27": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-11-28": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-05": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-12": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-18": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-19": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-20": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-21": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-22": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-23": [
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-24": [
+"12:00",
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Open air car, adult (13+)",
+24.5,
+""
+],
+[
+"Open air car, child (3-12)",
+12.5,
+""
+],
+[
+"Lap riders 2 and under",
+0.0,
+""
+],
+[
+"Locomotive cab ride (up to 2)",
+75.0,
+""
+],
+[
+"Cupola caboose (up to 10)",
+350.0,
+""
+],
+[
+"Bay window caboose (up to 25)",
+475.0,
+""
+]
+],
+"fee": "Plus tax and fees.",
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://thegeorgiatrain.com/santa-train-ride/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 42
+},
+"ga-cordele": {
+"sched": {
+"2026-12-11": [
+"15:30",
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-12": [
+"15:30",
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-18": [
+"15:30",
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-19": [
+"15:30",
+"17:00",
+"18:30",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.samshortline.com/cordeleholidaytrain",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 16
+},
+"ga-candycane": {
+"sched": {
+"2026-12-04": [
+"10:00"
+],
+"2026-12-05": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child coach (2-12)",
+31.99,
+""
+],
+[
+"Senior 62+ or military",
+38.99,
+""
+],
+[
+"Adult coach",
+41.99,
+""
+],
+[
+"Deluxe (beverage and snack, table seating)",
+51.99,
+""
+],
+[
+"Premium (lunch and drinks, 16+)",
+91.99,
+""
+],
+[
+"Chairman's Class (lunch, 18+)",
+121.99,
+""
+]
+],
+"fee": "Plus tax and handling.",
+"minutes": 330,
+"range": null,
+"boards": null,
+"source": "https://www.samshortline.com/candycaneexpress",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 2
+},
+"ga-plains": {
+"sched": {
+"2026-11-28": [
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child coach (2-12)",
+33.99,
+""
+],
+[
+"Senior 62+ or military",
+40.99,
+""
+],
+[
+"Adult coach",
+43.99,
+""
+],
+[
+"Deluxe",
+53.99,
+""
+],
+[
+"Premium",
+93.99,
+""
+],
+[
+"Chairman's Class",
+123.99,
+""
+]
+],
+"fee": "Plus tax and handling.",
+"minutes": 330,
+"range": null,
+"boards": null,
+"source": "https://www.samshortline.com/plainschristmaslighting",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"ga-nashville-santa-train": {
+"sched": {
+"2026-12-12": [
+"08:30",
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-13": [
+"08:30",
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-19": [
+"08:30",
+"11:00",
+"13:30",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child, coach (2-18)",
+37.0,
+"under 2 free"
+],
+[
+"Senior 65+, coach",
+47.0,
+""
+],
+[
+"Military or first responder, coach",
+47.0,
+""
+],
+[
+"Adult, coach (19-64)",
+49.0,
+""
+],
+[
+"Child, club car",
+37.0,
+""
+],
+[
+"Adult, club car",
+49.0,
+""
+],
+[
+"Caboose (up to 8)",
+455.0,
+""
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 12
+},
+"ga-savannah": {
+"sched": {
+"2026-12-12": [
+"10:00"
+]
+},
+"sold": [
+"2026-12-12"
+],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://chsgeorgia.org/event/savannah-santa-train-2026/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"hi-ewa": {
+"sched": {
+"2026-11-27": [
+"18:50",
+"19:00"
+],
+"2026-11-28": [
+"18:50",
+"19:00"
+],
+"2026-12-04": [
+"18:50",
+"19:00"
+],
+"2026-12-05": [
+"18:50",
+"19:00"
+],
+"2026-12-11": [
+"18:50",
+"19:00"
+],
+"2026-12-12": [
+"18:50",
+"19:00"
+],
+"2026-12-18": [
+"18:50",
+"19:00"
+],
+"2026-12-19": [
+"18:50",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://fareharbor.com/embeds/book/hawaiianrailway/items/765161/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 16
+},
+"id-rexburg": {
+"sched": {
+"2026-12-01": [
+"17:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.rexburg.org/page/christmas-in-rexburg",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"id-reardan": {
+"sched": {
+"2026-12-12": [
+"10:00",
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.inlandnwrailmuseum.com/events/santa-train-rides-2026-12-12-10-00",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 2
+},
+"il-monticello": {
+"sched": {
+"2026-11-13": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-14": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-15": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-20": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-21": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-22": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-27": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-28": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-29": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-04": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-05": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-06": [
+"17:00",
+"18:30",
+"20:00"
+]
+},
+"sold": [
+"2026-11-13",
+"2026-11-14",
+"2026-11-15",
+"2026-11-20",
+"2026-11-21",
+"2026-11-22",
+"2026-11-27",
+"2026-11-28",
+"2026-11-29",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06"
+],
+"tiers": [
+[
+"Coach (2 and up)",
+48.0,
+"per rider"
+],
+[
+"Special Coach (2 and up)",
+60.0,
+"per rider"
+],
+[
+"Deluxe (table of four)",
+340.0,
+"per table"
+],
+[
+"Private Presidential Room (up to 8)",
+800.0,
+""
+],
+[
+"Private Observation Lounge (up to 12)",
+1500.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": "11-13 to 12-06, Fri to Sun",
+"boards": null,
+"source": "https://www.mrym.org/polar-express",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 36
+},
+"il-monticello-lunch": {
+"sched": {
+"2026-12-12": [
+"10:00"
+],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [
+[
+"Coach Class",
+27.0,
+""
+],
+[
+"Coach Class Plus",
+37.0,
+""
+],
+[
+"Dining Car Experience",
+200.0,
+""
+],
+[
+"Private Car Experience",
+750.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://www.eventbrite.com/e/lunch-with-santa-on-the-train-by-make-it-monticello-tickets-1998786822191",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 2
+},
+"il-union": {
+"sched": {
+"2026-12-05": [
+"11:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.irm.org/event/happy-holiday-railway/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"il-southelgin": {
+"sched": {
+"2026-12-04": [
+"17:30",
+"18:35",
+"19:40"
+],
+"2026-12-05": [
+"10:30",
+"11:35",
+"12:40",
+"13:45",
+"15:25",
+"16:30",
+"17:35",
+"18:40"
+],
+"2026-12-06": [
+"10:30",
+"11:35",
+"12:40",
+"13:45",
+"15:25",
+"16:30",
+"17:35",
+"18:40"
+],
+"2026-12-11": [
+"17:30",
+"18:35",
+"19:40"
+],
+"2026-12-12": [
+"10:30",
+"12:40",
+"13:45",
+"15:25",
+"16:30",
+"17:35",
+"18:40"
+],
+"2026-12-13": [
+"10:30",
+"11:35",
+"12:40",
+"13:45",
+"15:25",
+"18:40"
+],
+"2026-12-18": [
+"17:30",
+"18:35",
+"19:40"
+],
+"2026-12-19": [
+"10:30",
+"11:35",
+"12:40",
+"13:45",
+"15:25",
+"16:30",
+"17:35",
+"18:40"
+],
+"2026-12-20": [
+"10:30",
+"13:45",
+"15:25",
+"16:30",
+"17:35",
+"18:40"
+]
+},
+"sold": [
+"2026-12-04",
+"2026-12-11",
+"2026-12-18"
+],
+"tiers": [
+[
+"Ticket",
+45.0,
+"per person"
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://foxtrolley.org/visit/special-events/santas-trolley-express/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 52
+},
+"il-wheaton": {
+"sched": {
+"2026-12-11": [
+"09:45"
+]
+},
+"sold": [
+"2026-12-11"
+],
+"tiers": [],
+"fee": null,
+"minutes": 195,
+"range": null,
+"boards": null,
+"source": "https://www.eventbrite.com/e/santa-express-train-2-friday-december-11-at-945a-tickets-2000637363209",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"in-french-lick": {
+"sched": {
+"2026-12-04": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-05": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-06": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-11": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-12": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-13": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-18": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-19": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-20": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-21": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-22": [
+"14:30",
+"17:30",
+"19:30"
+],
+"2026-12-23": [
+"14:30",
+"17:30",
+"19:30"
+]
+},
+"sold": [
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://frenchlicktrain.com/events/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 36
+},
+"in-pleasant-lake": {
+"sched": {
+"2026-12-05": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-06": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-12": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-13": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-19": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-20": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-21": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+],
+"2026-12-22": [
+"12:00",
+"14:15",
+"16:30",
+"18:45"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Deluxe Coach",
+35.0,
+""
+],
+[
+"Cocktail Class (21+)",
+69.0,
+""
+],
+[
+"Pullman Lounge",
+115.0,
+""
+],
+[
+"Family Package (seats 4)",
+135.0,
+""
+],
+[
+"Private Pullman Booth (seats 2)",
+145.0,
+""
+],
+[
+"Cocktail Class Table (seats 4)",
+270.0,
+""
+],
+[
+"First Class Table (seats 4)",
+275.0,
+""
+],
+[
+"Christmas Kitchen Private Table (seats 4)",
+395.0,
+""
+],
+[
+"Lawton Park Private Car (seats 28)",
+1500.0,
+""
+],
+[
+"Centlivre Park Private Car (seats 28)",
+1700.0,
+""
+]
+],
+"fee": "Prices do not include processing fees.",
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.indianarailexperience.org/christmas-trains/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 32
+},
+"in-reindeer-run": {
+"sched": {
+"2026-11-27": [
+"16:15",
+"18:00",
+"19:45"
+],
+"2026-11-28": [
+"11:45",
+"13:30",
+"15:15",
+"17:00"
+],
+"2026-11-29": [
+"11:45",
+"13:30",
+"15:15"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Deluxe Coach, child",
+17.0,
+""
+],
+[
+"Deluxe Coach, adult",
+30.0,
+""
+],
+[
+"Family Package (seats four)",
+85.0,
+""
+],
+[
+"Silver Diner private table (seats four)",
+225.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://www.indianarailexperience.org/reindeer-run/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 10
+},
+"in-noblesville": {
+"sched": {
+"2026-11-14": [],
+"2026-11-15": [],
+"2026-11-16": [],
+"2026-11-17": [],
+"2026-11-18": [],
+"2026-11-19": [],
+"2026-11-20": [],
+"2026-11-21": [],
+"2026-11-22": [],
+"2026-11-23": [],
+"2026-11-24": [],
+"2026-11-25": [],
+"2026-11-26": [],
+"2026-11-27": [],
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-11-30": [],
+"2026-12-01": [],
+"2026-12-02": [],
+"2026-12-03": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-07": [],
+"2026-12-08": [],
+"2026-12-09": [],
+"2026-12-10": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-14": [],
+"2026-12-15": [],
+"2026-12-16": [],
+"2026-12-17": [],
+"2026-12-18": [],
+"2026-12-19": [],
+"2026-12-20": [],
+"2026-12-21": [],
+"2026-12-22": [],
+"2026-12-23": []
+},
+"sold": [],
+"tiers": [
+[
+"Standard, group of 2 (3 and up)",
+95.0,
+""
+],
+[
+"Diamond Class private table for 2",
+142.0,
+""
+],
+[
+"Standard, group of 4",
+180.0,
+""
+],
+[
+"Platinum Class private table for 4",
+210.0,
+""
+],
+[
+"Diamond Class private table for 4",
+284.0,
+""
+],
+[
+"Private caboose (up to 20)",
+800.0,
+""
+]
+],
+"fee": null,
+"minutes": 75,
+"range": null,
+"boards": null,
+"source": "https://nickelplateexpress.com/train-rides/reindeer-express/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 40
+},
+"in-north-judson": {
+"sched": {
+"2026-11-21": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-11-28": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-05": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-12": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-19": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Toddlers (0-2)",
+0.0,
+""
+],
+[
+"Economy coach, child (3-15)",
+20.0,
+""
+],
+[
+"Economy coach, adult (16+)",
+25.0,
+""
+],
+[
+"Coach, child (3-15)",
+25.0,
+""
+],
+[
+"Coach, adult (16+)",
+30.0,
+""
+]
+],
+"fee": "Plus a booking fee.",
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 25
+},
+"in-hesston": {
+"sched": {
+"2026-12-05": [
+"12:00",
+"16:00"
+],
+"2026-12-06": [
+"12:00",
+"16:00"
+],
+"2026-12-12": [
+"12:00",
+"16:00"
+],
+"2026-12-13": [
+"12:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://hesston.org/ccx",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 8
+},
+"in-indianapolis": {
+"sched": {
+"2026-11-27": [
+"10:00"
+],
+"2026-11-28": [
+"10:00"
+],
+"2026-11-29": [
+"10:00"
+],
+"2026-11-30": [
+"10:00"
+],
+"2026-12-01": [
+"10:00"
+],
+"2026-12-02": [
+"10:00"
+],
+"2026-12-03": [
+"10:00"
+],
+"2026-12-04": [
+"10:00"
+],
+"2026-12-05": [
+"10:00"
+],
+"2026-12-06": [
+"10:00"
+],
+"2026-12-07": [
+"10:00"
+],
+"2026-12-08": [
+"10:00"
+],
+"2026-12-09": [
+"10:00"
+],
+"2026-12-10": [
+"10:00"
+],
+"2026-12-11": [
+"10:00"
+],
+"2026-12-12": [
+"10:00"
+],
+"2026-12-13": [
+"10:00"
+],
+"2026-12-14": [
+"10:00"
+],
+"2026-12-15": [
+"10:00"
+],
+"2026-12-16": [
+"10:00"
+],
+"2026-12-17": [
+"10:00"
+],
+"2026-12-18": [
+"10:00"
+],
+"2026-12-19": [
+"10:00"
+],
+"2026-12-20": [
+"10:00"
+],
+"2026-12-21": [
+"10:00"
+],
+"2026-12-22": [
+"10:00"
+],
+"2026-12-23": [
+"10:00"
+],
+"2026-12-24": [
+"10:00"
+],
+"2026-12-25": [
+"10:00"
+],
+"2026-12-26": [
+"10:00"
+],
+"2026-12-27": [
+"10:00"
+],
+"2026-12-28": [
+"10:00"
+],
+"2026-12-29": [
+"10:00"
+],
+"2026-12-30": [
+"10:00"
+],
+"2026-12-31": [
+"10:00"
+],
+"2027-01-01": [
+"10:00"
+],
+"2027-01-02": [
+"10:00"
+],
+"2027-01-03": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 38
+},
+"ia-mount-pleasant": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"12:00",
+"18:00"
+],
+"2026-12-06": [
+"10:00",
+"12:00",
+"18:00"
+],
+"2026-12-12": [
+"10:00",
+"12:00",
+"18:00"
+],
+"2026-12-13": [
+"10:00",
+"12:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"18 months and under",
+0.0,
+""
+],
+[
+"Ticket",
+35.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.mcrr.org/north-pole-express-tickets/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 12
+},
+"ia-boone": {
+"sched": {
+"2026-11-27": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-11-28": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-11-29": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-04": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-05": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-06": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-11": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-12": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-13": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-18": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-19": [
+"10:30",
+"15:30",
+"18:00"
+],
+"2026-12-20": [
+"10:30",
+"15:30",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 36
+},
+"ia-hawarden": {
+"sched": {
+"2026-12-05": [],
+"2026-12-06": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"ks-abilene": {
+"sched": {
+"2026-12-04": [
+"16:00"
+],
+"2026-12-05": [
+"10:00",
+"12:00",
+"14:00"
+],
+"2026-12-06": [
+"14:00",
+"16:00"
+],
+"2026-12-11": [
+"16:00"
+],
+"2026-12-12": [
+"14:00"
+],
+"2026-12-13": [
+"14:00",
+"16:00"
+],
+"2026-12-18": [
+"16:00",
+"18:00"
+],
+"2026-12-19": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-20": [
+"16:00",
+"18:00"
+],
+"2026-12-21": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-22": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-23": [
+"14:00",
+"16:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Ticket",
+35.0,
+"$35 to $41"
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://asvrr.org/rides/category/series/2026-the-cowtown-santa-express/abilene-smoky-valley-railroad/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 26
+},
+"ks-abilene-christmas-dinner": {
+"sched": {
+"2026-12-05": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"ks-wichita": {
+"sched": {
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-18": [],
+"2026-12-19": [],
+"2026-12-20": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.wichita.gov/656/Watsons-Christmas-Express",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 11
+},
+"ks-baldwin-city": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ky-stearns": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://stearnsthepolarexpressride.com/book-now",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ky-new-haven-day": {
+"sched": {
+"2026-12-05": [
+"11:30",
+"14:30"
+],
+"2026-12-06": [
+"11:30",
+"14:30"
+],
+"2026-12-12": [
+"11:30",
+"14:30"
+],
+"2026-12-13": [
+"14:30"
+],
+"2026-12-19": [
+"11:30",
+"14:30"
+],
+"2026-12-20": [
+"14:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Adult (13+)",
+28.0,
+""
+],
+[
+"Child (2-12)",
+28.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://kyrail.org/train-rides/8/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 10
+},
+"ky-new-haven-evening": {
+"sched": {
+"2026-12-05": [
+"17:30"
+],
+"2026-12-06": [
+"17:30"
+],
+"2026-12-12": [
+"17:30"
+],
+"2026-12-13": [
+"17:30"
+],
+"2026-12-19": [
+"17:30"
+],
+"2026-12-20": [
+"17:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Adult (13+)",
+28.0,
+""
+],
+[
+"Child (2-12)",
+28.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://kyrail.org/train-rides/9/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 6
+},
+"ky-new-haven-brunch-with-santa": {
+"sched": {
+"2026-12-13": [
+"09:45"
+],
+"2026-12-20": [
+"09:45"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Child (2 and up)",
+58.0,
+""
+],
+[
+"Adult",
+73.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://kyrail.org/train-rides/10/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 2
+},
+"ky-versailles": {
+"sched": {
+"2026-11-28": [
+"11:00",
+"14:00"
+],
+"2026-12-05": [
+"11:00",
+"14:00"
+],
+"2026-12-06": [
+"11:00",
+"14:00"
+],
+"2026-12-12": [
+"11:00",
+"14:00"
+],
+"2026-12-13": [
+"11:00",
+"14:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.bluegrassrailroad.com/santas-holiday-express",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 10
+},
+"ky-bardstown": {
+"sched": {
+"2026-11-22": [
+"11:00",
+"16:00"
+],
+"2026-11-29": [
+"11:00",
+"16:00"
+],
+"2026-12-06": [
+"11:00",
+"16:00"
+],
+"2026-12-13": [
+"11:00",
+"16:00"
+],
+"2026-12-19": [
+"11:00",
+"16:00"
+],
+"2026-12-20": [
+"11:00",
+"16:00"
+],
+"2026-12-23": [
+"11:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Children (5-12)",
+69.0,
+""
+],
+[
+"Adults (13+)",
+89.0,
+""
+],
+[
+"Private table for two, per person",
+158.0,
+""
+]
+],
+"fee": null,
+"minutes": 105,
+"range": null,
+"boards": null,
+"source": "https://www.kydinnertrain.com/train-rides/north-pole-express/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 14
+},
+"la-new-orleans": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.nolathepolarexpressride.com/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"la-city-park": {
+"sched": {
+"2026-11-27": [],
+"2026-12-07": [],
+"2026-12-14": [],
+"2026-12-24": [],
+"2026-12-31": [],
+"2027-01-01": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"la-cringles": {
+"sched": {
+"2026-11-28": [
+"09:15"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.eventbrite.com/e/the-cringles-christmas-express-tickets-1992188879567",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 1
+},
+"me-portland": {
+"sched": {
+"2026-11-20": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-11-21": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-11-22": [
+"13:30",
+"14:45",
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-11-27": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-11-28": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-11-29": [
+"13:30",
+"14:45",
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-04": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-05": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-06": [
+"13:30",
+"14:45",
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-10": [
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-11": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-12": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-13": [
+"13:30",
+"14:45",
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-17": [
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-18": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-19": [
+"14:45",
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-20": [
+"13:30",
+"14:45",
+"16:00",
+"17:15",
+"18:30"
+],
+"2026-12-21": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-22": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-23": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-26": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-27": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+],
+"2026-12-28": [
+"16:00",
+"17:15",
+"18:30",
+"19:45"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Lap child (all classes)",
+5.0,
+""
+],
+[
+"Coach",
+35.0,
+"per person"
+],
+[
+"Coach, premium departures",
+40.0,
+""
+],
+[
+"First Class",
+65.0,
+"per person"
+],
+[
+"First Class, premium departures",
+70.0,
+""
+],
+[
+"Presidential Class",
+105.0,
+"per person"
+],
+[
+"Presidential Class, premium departures",
+110.0,
+""
+]
+],
+"fee": null,
+"minutes": 50,
+"range": null,
+"boards": null,
+"source": "https://mainenarrowgauge.org/polarexpress/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 101
+},
+"me-boothbay": {
+"sched": {
+"2026-12-05": [
+"10:45"
+],
+"2026-12-06": [
+"10:45"
+],
+"2026-12-12": [
+"10:45"
+],
+"2026-12-13": [
+"10:45"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Museum member",
+17.0,
+""
+],
+[
+"Standard (3 and older)",
+21.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": "12-05 to 12-20",
+"boards": null,
+"source": "https://railwayvillage.org/north-pole-express/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 4
+},
+"me-kennebunkport-santa": {
+"sched": {
+"2026-11-28": [
+"10:00",
+"11:00",
+"13:00",
+"14:00",
+"15:00",
+"16:00"
+],
+"2026-12-09": [
+"13:00",
+"14:00",
+"15:00"
+],
+"2026-12-10": [
+"14:00",
+"15:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Children 2 and under",
+0.0,
+""
+],
+[
+"Per person",
+25.0,
+""
+]
+],
+"fee": null,
+"minutes": 30,
+"range": null,
+"boards": null,
+"source": "https://trolleymuseum.org/event/santas-magical-trolley-ride-2/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 12
+},
+"me-kennebunkport-prelude": {
+"sched": {
+"2026-12-04": [
+"17:00"
+],
+"2026-12-05": [
+"17:00"
+],
+"2026-12-06": [
+"17:00"
+],
+"2026-12-11": [
+"17:00"
+],
+"2026-12-12": [
+"17:00"
+],
+"2026-12-13": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Lap children 2 and under",
+0.0,
+""
+],
+[
+"Per person",
+15.0,
+""
+]
+],
+"fee": null,
+"minutes": 25,
+"range": null,
+"boards": null,
+"source": "https://trolleymuseum.org/event/christmas-prelude-trolley-rides-2/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 6
+},
+"me-alna": {
+"sched": {
+"2026-12-12": [
+"10:00",
+"10:40",
+"11:20",
+"12:00",
+"12:40",
+"13:20",
+"14:00"
+],
+"2026-12-19": [
+"10:00",
+"10:40",
+"11:20",
+"12:00",
+"12:40",
+"13:20",
+"14:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Children 3 and under",
+0.0,
+""
+],
+[
+"Youth (4-15), coach",
+9.75,
+""
+],
+[
+"Adult, coach",
+19.75,
+""
+],
+[
+"Christmas giftcar seat (with family gift)",
+20.25,
+""
+],
+[
+"Heated caboose seat",
+25.25,
+""
+]
+],
+"fee": null,
+"minutes": 75,
+"range": null,
+"boards": null,
+"source": "https://wwfry.org/all-activities/christmas/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 14
+},
+"me-unity": {
+"sched": {
+"2026-11-27": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-11-28": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-11-29": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-05": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-06": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-12": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-13": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-19": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-20": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-21": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+],
+"2026-12-22": [
+"10:00",
+"11:00",
+"12:00",
+"15:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 55
+},
+"md-baltimore": {
+"sched": {
+"2026-11-28": [
+"14:30",
+"21:30"
+],
+"2026-11-29": [
+"14:30",
+"21:30"
+],
+"2026-12-05": [
+"14:30",
+"21:30"
+],
+"2026-12-06": [
+"14:30",
+"21:30"
+],
+"2026-12-12": [
+"14:30",
+"21:30"
+],
+"2026-12-13": [
+"14:30",
+"21:30"
+],
+"2026-12-19": [
+"14:30",
+"21:30"
+],
+"2026-12-20": [
+"14:30",
+"21:30"
+],
+"2026-12-21": [
+"14:30",
+"21:30"
+],
+"2026-12-22": [
+"14:30",
+"21:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Member child, Nov 28-29",
+45.0,
+""
+],
+[
+"Child, Nov 28-29",
+50.0,
+""
+],
+[
+"Child, Dec 5-6",
+55.0,
+""
+],
+[
+"Child, Dec 12-22",
+60.0,
+""
+],
+[
+"Adult, Nov 28-29",
+60.0,
+""
+],
+[
+"Adult, Dec 5-6",
+65.0,
+""
+],
+[
+"Adult, Dec 12-22",
+70.0,
+""
+],
+[
+"Silver Class, Nov 28-29",
+80.0,
+""
+],
+[
+"Silver Class, Dec 19-22",
+95.0,
+""
+],
+[
+"Gold Class child",
+105.0,
+"$110 Dec 19-22"
+],
+[
+"Gold Class adult",
+115.0,
+"$120 Dec 19-22"
+],
+[
+"Gold Class booth",
+120.0,
+"$125 Dec 19-22"
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://nationalrailroad.org/events/polar-express-4/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 20
+},
+"md-ellicott-city-train-garden": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"md-cumberland": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Coach Class",
+40.0,
+""
+],
+[
+"First Class",
+90.0,
+""
+],
+[
+"Paducah Club lounge seat",
+110.0,
+""
+],
+[
+"Table Class, 2-top",
+153.0,
+""
+],
+[
+"Table Class, 4-top",
+305.0,
+""
+],
+[
+"Paducah Club, 4-top",
+375.0,
+""
+],
+[
+"Dome Class, 4-top",
+555.0,
+""
+],
+[
+"Dome Class, 8-top",
+1070.0,
+""
+]
+],
+"fee": "$5 heritage fee",
+"minutes": 60,
+"range": "11-21 to 12-24",
+"boards": null,
+"source": "https://wmsr.com/the-polar-express-train-ride",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"md-walkersville": {
+"sched": {
+"2026-11-27": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-11-28": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-11-29": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-12-05": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-12-06": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-12-12": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-12-13": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+],
+"2026-12-24": [
+"11:00",
+"13:30",
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Coach child (2-12)",
+28.0,
+""
+],
+[
+"Coach senior (55+)",
+29.0,
+""
+],
+[
+"Coach adult",
+30.0,
+""
+],
+[
+"Parlor car (2+)",
+50.0,
+""
+],
+[
+"Private caboose (up to 15)",
+500.0,
+""
+],
+[
+"Private caboose XL (up to 20)",
+600.0,
+""
+],
+[
+"Lounge car (up to 20)",
+850.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://wsrr.org/train-fares/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 32
+},
+"md-walkersville-christmas-lights-train": {
+"sched": {
+"2026-12-04": [
+"18:00"
+],
+"2026-12-11": [
+"18:00"
+],
+"2026-12-18": [
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://wsrr.org/train-fares/",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 3
+},
+"md-colesville": {
+"sched": {
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-19": [],
+"2026-12-20": [],
+"2026-12-22": [],
+"2026-12-23": []
+},
+"sold": [],
+"tiers": [
+[
+"Children 2 and under",
+0.0,
+""
+],
+[
+"Per person",
+15.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.dctrolley.org/calendar",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 10
+},
+"ma-buzzards-bay": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Babe in arms",
+10.0,
+"with a paying adult"
+],
+[
+"Child (3-12), Standard, matinee",
+54.0,
+""
+],
+[
+"Adult (13+), Standard, matinee",
+64.0,
+""
+],
+[
+"Child, Standard",
+69.0,
+""
+],
+[
+"Adult, Standard",
+79.0,
+""
+],
+[
+"Child, First Class, matinee",
+89.0,
+""
+],
+[
+"Adult, First Class, matinee",
+99.0,
+""
+],
+[
+"Child, First Class",
+104.0,
+""
+],
+[
+"Adult, First Class",
+114.0,
+""
+],
+[
+"Deluxe 4-top table, matinee",
+390.0,
+""
+],
+[
+"Premium 4-top table, matinee",
+435.0,
+""
+],
+[
+"Deluxe 4-top table",
+440.0,
+""
+],
+[
+"Premium 4-top table",
+535.0,
+""
+],
+[
+"Premium 6-top table, matinee",
+695.0,
+""
+],
+[
+"Premium 6-top table",
+795.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://www.capetrain.com/rides/the-polar-express-train-ride/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ma-carver": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Holiday Express (general admission, diesel)",
+38.15,
+""
+],
+[
+"Pajama Express (first class, steam)",
+68.15,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://tickets.edaville.com/wonderland",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ma-adams": {
+"sched": {
+"2026-11-27": [
+"11:30",
+"17:00"
+],
+"2026-11-29": [
+"11:30",
+"17:00"
+],
+"2026-12-05": [
+"11:30",
+"17:00"
+],
+"2026-12-06": [
+"11:30",
+"17:00"
+],
+"2026-12-13": [
+"11:30",
+"17:00"
+],
+"2026-12-19": [
+"11:30",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.berkshiretrains.org/tickets",
+"status": "none",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 12
+},
+"ma-shelburne-falls": {
+"sched": {
+"2026-11-27": [
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"mi-owosso": {
+"sched": {
+"2026-11-20": [
+"17:00"
+],
+"2026-11-21": [
+"10:00",
+"17:00"
+],
+"2026-11-22": [
+"10:00",
+"17:00"
+],
+"2026-11-27": [
+"17:00"
+],
+"2026-11-28": [
+"10:00",
+"17:00"
+],
+"2026-11-29": [
+"10:00",
+"17:00"
+],
+"2026-12-04": [
+"17:00"
+],
+"2026-12-05": [
+"10:00",
+"17:00"
+],
+"2026-12-06": [
+"10:00",
+"17:00"
+],
+"2026-12-11": [
+"17:00"
+],
+"2026-12-12": [
+"10:00",
+"17:00"
+],
+"2026-12-13": [
+"10:00",
+"17:00"
+],
+"2026-12-18": [
+"17:00"
+],
+"2026-12-19": [
+"10:00",
+"17:00"
+],
+"2026-12-20": [
+"10:00",
+"17:00"
+]
+},
+"sold": [
+"2026-11-20",
+"2026-11-21",
+"2026-11-22",
+"2026-11-27",
+"2026-11-28",
+"2026-11-29",
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20"
+],
+"tiers": [
+[
+"Coach Class seat",
+85.0,
+""
+],
+[
+"Cocoa Class (2 seats at a shared table)",
+250.0,
+"$480 for a private table of 4"
+],
+[
+"Claus Club (table of 4)",
+550.0,
+""
+],
+[
+"Caboose (12 seats)",
+3200.0,
+""
+]
+],
+"fee": "9% of the total purchase",
+"minutes": 285,
+"range": null,
+"boards": null,
+"source": "https://michigansteamtrain.com/north-pole-express/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 25
+},
+"mi-coopersville": {
+"sched": {
+"2026-11-28": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-11-29": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-05": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-06": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-12": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-13": [
+"11:00",
+"13:30",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Infant under 1 (no seat)",
+0.0,
+""
+],
+[
+"Coach child (1-12)",
+33.0,
+""
+],
+[
+"Coach (13+)",
+38.0,
+""
+],
+[
+"Premium child (1-12)",
+47.0,
+""
+],
+[
+"Wheelchair seat",
+47.0,
+""
+],
+[
+"Premium (13+)",
+49.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": "weekends between Thanksgiving and Christmas",
+"boards": null,
+"source": "https://mitrain.net/train-rides/santa-train/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 18
+},
+"mi-flint": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": "unreachable",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"mi-coldwater": {
+"sched": {
+"2026-12-05": [
+"13:00",
+"16:00"
+],
+"2026-12-06": [
+"13:00",
+"16:00"
+],
+"2026-12-12": [
+"13:00",
+"16:00"
+],
+"2026-12-13": [
+"13:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"mi-clinton": {
+"sched": {
+"2026-11-28": [
+"10:00",
+"11:30"
+],
+"2026-11-29": [
+"10:00",
+"11:30"
+],
+"2026-12-05": [
+"10:00",
+"11:30"
+],
+"2026-12-06": [
+"10:00",
+"11:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"mn-duluth": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Child (3 and up; 2 and under free)",
+38.0,
+""
+],
+[
+"Adult coach",
+42.0,
+""
+],
+[
+"Dome car (all ages)",
+52.0,
+""
+]
+],
+"fee": "$5.00 fee",
+"minutes": 90,
+"range": "11-27 to 12-20",
+"boards": null,
+"source": "https://duluthtrains.com/event/christmas-city-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"mn-duluth-christmas-tree-train": {
+"sched": {
+"2026-11-28": [
+"09:00",
+"13:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"mn-duluth-julebyen-express": {
+"sched": {
+"2026-12-05": [
+"09:00",
+"15:00"
+],
+"2026-12-06": [
+"09:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"mn-minneapolis": {
+"sched": {
+"2026-11-28": [
+"12:00",
+"15:30"
+],
+"2026-11-29": [
+"12:00",
+"15:30"
+],
+"2026-12-05": [
+"12:00",
+"15:30"
+],
+"2026-12-06": [
+"12:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"mn-minneapolis-santas-storytime-trolley": {
+"sched": {
+"2026-11-28": [
+"17:00",
+"18:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"mn-minneapolis-vinternatt": {
+"sched": {
+"2026-12-05": [
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"mn-excelsior-christmas-in-excelsior": {
+"sched": {
+"2026-11-27": [
+"12:00",
+"16:00"
+],
+"2026-11-28": [
+"12:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"mn-st-paul": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"10:30"
+],
+"2026-12-06": [
+"10:00",
+"10:30"
+],
+"2026-12-12": [
+"10:00",
+"10:30"
+],
+"2026-12-13": [
+"10:00",
+"10:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"mn-st-paul-night-trains": {
+"sched": {
+"2026-11-07": [
+"15:00"
+],
+"2026-11-14": [
+"15:00"
+],
+"2026-11-21": [
+"15:00"
+],
+"2026-11-27": [
+"15:00"
+],
+"2026-11-28": [
+"15:00"
+],
+"2026-12-05": [
+"15:00"
+],
+"2026-12-12": [
+"15:00"
+],
+"2026-12-18": [
+"15:00"
+],
+"2026-12-19": [
+"15:00"
+],
+"2026-12-21": [
+"15:00"
+],
+"2026-12-26": [
+"15:00"
+],
+"2026-12-28": [
+"15:00"
+],
+"2027-01-01": [
+"15:00"
+],
+"2027-01-02": [
+"15:00"
+],
+"2027-01-09": [
+"15:00"
+],
+"2027-01-16": [
+"15:00"
+],
+"2027-01-23": [
+"15:00"
+],
+"2027-01-30": [
+"15:00"
+],
+"2027-02-06": [
+"15:00"
+],
+"2027-02-13": [
+"15:00"
+],
+"2027-02-20": [
+"15:00"
+],
+"2027-02-27": [
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 22
+},
+"ms-gulfport": {
+"sched": {
+"2026-12-06": [
+"17:30"
+],
+"2026-12-10": [
+"17:30"
+],
+"2026-12-13": [
+"17:30"
+],
+"2026-12-17": [
+"17:30"
+],
+"2026-12-20": [
+"17:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 5
+},
+"ms-gulfport-holiday-lights": {
+"sched": {
+"2026-12-04": [
+"17:30"
+],
+"2026-12-05": [
+"17:30"
+],
+"2026-12-11": [
+"17:30"
+],
+"2026-12-12": [
+"17:30"
+],
+"2026-12-18": [
+"17:30"
+],
+"2026-12-19": [
+"17:30"
+],
+"2026-12-26": [
+"17:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 7
+},
+"mo-st-louis": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": "$5.00 fee",
+"minutes": null,
+"range": "11-13 to 12-30",
+"boards": null,
+"source": "https://www.stlpolarexpressride.com/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"mo-branson": {
+"sched": {
+"2026-11-12": [],
+"2027-01-02": []
+},
+"sold": [],
+"tiers": [
+[
+"Deluxe Coach Class",
+39.0,
+"from; up to $71"
+],
+[
+"First Class",
+51.0,
+"from; up to $84"
+],
+[
+"Deluxe Coach Dome",
+51.0,
+"from; up to $84"
+],
+[
+"First Class Dome",
+61.0,
+"from; up to $94"
+]
+],
+"fee": "$14 fee per adult ticket and $7 per child ticket",
+"minutes": 75,
+"range": "11-12 to 01-02",
+"boards": null,
+"source": "https://bransontrain.com/the-polar-express/",
+"status": "posted",
+"from": "guide",
+"checked": "2026-12-02",
+"departures": 2
+},
+"mo-jackson": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Under 2",
+0.0,
+""
+],
+[
+"Kids (2-12)",
+20.0,
+""
+],
+[
+"Adults",
+28.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": "11-28 to 12-23",
+"boards": null,
+"source": "https://www.slimrr.com/online-reservations",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"mo-monett": {
+"sched": {
+"2026-12-20": [
+"12:00",
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"mo-kansas-city": {
+"sched": {
+"2026-11-20": [
+"10:00"
+],
+"2027-01-04": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"mt-lewistown": {
+"sched": {
+"2026-11-27": [
+"17:00",
+"19:30"
+],
+"2026-11-28": [
+"17:00",
+"19:30"
+],
+"2026-12-04": [
+"17:00",
+"19:30"
+],
+"2026-12-05": [
+"17:00",
+"19:30"
+],
+"2026-12-11": [
+"17:00",
+"19:30"
+],
+"2026-12-12": [
+"17:00",
+"19:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"ne-grand-island": {
+"sched": {
+"2026-11-21": [
+"09:00",
+"11:00",
+"13:00"
+],
+"2026-11-28": [
+"09:00",
+"11:00",
+"13:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"nv-carson-polar": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://vtrailway.com/train-excursions/polar-express/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nv-carson-museum": {
+"sched": {
+"2026-12-05": [
+"10:00"
+],
+"2026-12-06": [
+"10:00"
+],
+"2026-12-12": [
+"10:00"
+],
+"2026-12-13": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"nv-boulder-day": {
+"sched": {
+"2026-11-28": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-11-29": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-05": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-06": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-12": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-13": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-19": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-20": [
+"09:30",
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 40
+},
+"nv-boulder-evening": {
+"sched": {
+"2026-11-28": [
+"17:00",
+"19:00"
+],
+"2026-11-29": [
+"17:00",
+"19:00"
+],
+"2026-12-05": [
+"17:00",
+"19:00"
+],
+"2026-12-06": [
+"17:00",
+"19:00"
+],
+"2026-12-12": [
+"17:00",
+"19:00"
+],
+"2026-12-13": [
+"17:00",
+"19:00"
+],
+"2026-12-19": [
+"17:00",
+"19:00"
+],
+"2026-12-20": [
+"17:00",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 16
+},
+"nv-ely": {
+"sched": {
+"2026-11-21": [
+"13:00",
+"16:30",
+"19:00"
+],
+"2026-11-27": [
+"13:00",
+"16:30",
+"19:00"
+],
+"2026-11-28": [
+"13:00",
+"16:30",
+"19:00"
+],
+"2026-12-26": [
+"13:00",
+"16:30",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"nv-virginia-city": {
+"sched": {
+"2026-11-27": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-11-28": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-04": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-05": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-11": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-12": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-18": [
+"17:00",
+"18:30",
+"20:00"
+],
+"2026-12-19": [
+"17:00",
+"18:30",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 24
+},
+"nh-conway-day": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Toddler (3 and under), coach",
+0.0,
+""
+],
+[
+"Child (4-12), coach",
+21.0,
+""
+],
+[
+"Adult (13+), coach",
+27.0,
+""
+],
+[
+"Child, first class",
+26.0,
+""
+],
+[
+"Adult, first class",
+39.0,
+""
+],
+[
+"Child, dome",
+45.0,
+""
+],
+[
+"Adult, dome",
+53.0,
+""
+]
+],
+"fee": null,
+"minutes": 70,
+"range": "11-27 to January",
+"boards": null,
+"source": "https://www.conwayscenic.com/excursions/santas-holiday-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nh-lincoln-day": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 60,
+"range": "11-27 to 12-23",
+"boards": null,
+"source": "https://gsscenic.com/santa-trains/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nh-conway-evening": {
+"sched": {
+"2026-11-27": [
+"16:30",
+"19:10"
+],
+"2026-11-28": [
+"16:30",
+"19:10"
+],
+"2026-11-29": [
+"16:30"
+],
+"2026-12-04": [
+"16:30",
+"19:10"
+],
+"2026-12-05": [
+"16:30",
+"19:10"
+],
+"2026-12-06": [
+"16:30"
+],
+"2026-12-10": [
+"16:30",
+"19:10"
+],
+"2026-12-11": [
+"16:30",
+"19:10"
+],
+"2026-12-12": [
+"16:30",
+"19:10"
+],
+"2026-12-13": [
+"16:30"
+],
+"2026-12-18": [
+"16:30",
+"19:10"
+],
+"2026-12-19": [
+"16:30",
+"19:10"
+],
+"2026-12-20": [
+"16:30"
+],
+"2026-12-22": [
+"16:30",
+"19:10"
+],
+"2026-12-23": [
+"16:30",
+"19:10"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Coach seat",
+75.0,
+""
+],
+[
+"First Class seat",
+90.0,
+""
+],
+[
+"Upper Dome seat",
+105.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.journeytothenorthpole.org/ticketlevels",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 26
+},
+"nh-lincoln-evening": {
+"sched": {
+"2026-11-27": [
+"16:30",
+"19:10"
+],
+"2026-11-28": [
+"16:30",
+"19:10"
+],
+"2026-12-04": [
+"16:30",
+"19:10"
+],
+"2026-12-05": [
+"16:30",
+"19:10"
+],
+"2026-12-06": [
+"16:30"
+],
+"2026-12-11": [
+"16:30",
+"19:10"
+],
+"2026-12-12": [
+"16:30",
+"19:10"
+],
+"2026-12-13": [
+"16:30"
+],
+"2026-12-18": [
+"16:30",
+"19:10"
+],
+"2026-12-19": [
+"16:30",
+"19:10"
+],
+"2026-12-20": [
+"16:30"
+],
+"2026-12-22": [
+"16:30"
+],
+"2026-12-23": [
+"16:30"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Coach seat",
+75.0,
+""
+],
+[
+"First Class seat",
+90.0,
+""
+],
+[
+"Premier seat (Lincoln only)",
+95.0,
+""
+],
+[
+"Presidential seat (Lincoln only)",
+105.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.journeytothenorthpole.org/ticketlevels",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 21
+},
+"nj-whippany": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://whippanythepolarexpressride.com/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nj-phillipsburg": {
+"sched": {
+"2026-11-27": [
+"18:00",
+"20:00"
+],
+"2026-11-28": [
+"14:00",
+"16:00",
+"18:00",
+"20:00"
+],
+"2026-11-29": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-04": [
+"18:00",
+"20:00"
+],
+"2026-12-05": [
+"14:00",
+"16:00",
+"18:00",
+"20:00"
+],
+"2026-12-06": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-11": [
+"18:00",
+"20:00"
+],
+"2026-12-12": [
+"14:00",
+"16:00",
+"18:00",
+"20:00"
+],
+"2026-12-13": [
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-18": [
+"18:00",
+"20:00"
+],
+"2026-12-19": [
+"14:00",
+"16:00",
+"18:00",
+"20:00"
+],
+"2026-12-20": [
+"14:00",
+"16:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [
+[
+"Children",
+38.0,
+""
+],
+[
+"Adults",
+48.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://877trainride.com/polarexpress.htm",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 36
+},
+"nj-flemington": {
+"sched": {
+"2026-12-05": [
+"09:30",
+"18:30"
+],
+"2026-12-06": [
+"09:30",
+"18:30"
+],
+"2026-12-12": [
+"09:30",
+"18:30"
+],
+"2026-12-13": [
+"09:30",
+"18:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"nj-wayne": {
+"sched": {
+"2026-12-05": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"nj-cape-may-county": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://www.seashorelines.org/the-santa-express",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nj-woodstown": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Per ticket",
+45.0,
+"from"
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://woodstowncentral.com/santa-claus-special",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nj-allaire": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nm-lamy": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Lap child (2 and under)",
+0.0,
+""
+],
+[
+"Local child (3-12)",
+29.0,
+""
+],
+[
+"Child (3-12)",
+34.0,
+""
+],
+[
+"Local adult",
+59.0,
+""
+],
+[
+"Adult",
+64.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://www.skyrailway.com/train-rides/pablos-holiday-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"nm-chama": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"13:00",
+"15:00"
+],
+"2026-12-06": [
+"10:00",
+"13:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"ny-kingston": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Off-peak child",
+38.0,
+""
+],
+[
+"Off-peak adult",
+48.0,
+""
+],
+[
+"Peak child",
+48.0,
+""
+],
+[
+"Peak adult",
+58.0,
+""
+]
+],
+"fee": null,
+"minutes": 90,
+"range": "11-13 to 12-30",
+"boards": null,
+"source": "https://catskillmountainrailroad.com/event/the-polar-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-utica": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Child (2-12), coach",
+39.0,
+""
+],
+[
+"Adult (13+), coach",
+47.0,
+""
+],
+[
+"Child, first class",
+58.0,
+""
+],
+[
+"Adult, first class",
+68.0,
+""
+]
+],
+"fee": null,
+"minutes": 120,
+"range": null,
+"boards": null,
+"source": "https://adirondackrr.com/utica/polar-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-medina": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Lap infant (under 2)",
+0.0,
+""
+],
+[
+"Coach Class",
+49.0,
+""
+],
+[
+"First Class",
+65.0,
+""
+]
+],
+"fee": "Plus fees.",
+"minutes": 75,
+"range": null,
+"boards": null,
+"source": "https://medinarailroadmuseum.org/the-polar-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-calverton": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": 90,
+"range": null,
+"boards": null,
+"source": "https://northforktrolley.com/polarexpress/",
+"status": "none",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-corinth": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Infant under 1 (lap)",
+0.0,
+""
+],
+[
+"Lap child (1-3)",
+16.0,
+"$18 in some cars"
+],
+[
+"Child (12 and under), standard coach",
+30.0,
+""
+],
+[
+"Adult (13+), standard coach",
+40.0,
+""
+],
+[
+"Child, lounge car",
+35.0,
+""
+],
+[
+"Adult, lounge car",
+45.0,
+""
+],
+[
+"Child, first class",
+40.0,
+""
+],
+[
+"Adult, first class",
+50.0,
+""
+],
+[
+"First Class private table (4)",
+200.0,
+""
+],
+[
+"Locomotive cab ride",
+200.0,
+""
+],
+[
+"Private caboose (up to 15)",
+890.0,
+""
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://corinthtrain.com/train-rides/the-candy-cane-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-arcade": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ny-milford": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ny-rush": {
+"sched": {
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-11": [],
+"2026-12-12": []
+},
+"sold": [
+"2026-12-04",
+"2026-12-05",
+"2026-12-11",
+"2026-12-12"
+],
+"tiers": [
+[
+"Ticket",
+28.0,
+""
+]
+],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": "https://rochestertrainrides.com/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-02",
+"departures": 4
+},
+"ny-rush-holly-trolley": {
+"sched": {
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"ny-gowanda": {
+"sched": {},
+"sold": [],
+"tiers": [
+[
+"Infant (2 and under)",
+0.0,
+""
+],
+[
+"Child (3-12)",
+20.0,
+""
+],
+[
+"Senior (62+)",
+22.0,
+""
+],
+[
+"Adult (13-61)",
+24.0,
+""
+],
+[
+"Table for 4",
+88.0,
+"per table"
+]
+],
+"fee": null,
+"minutes": 60,
+"range": null,
+"boards": null,
+"source": "https://nylerailroad.com/train-rides/santa-express/",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-02",
+"departures": 0
+},
+"ny-oldforge": {
+"sched": {
+"2026-11-27": [
+"10:00"
+],
+"2026-11-28": [
+"10:00"
+],
+"2026-11-29": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"ny-thendara-santa-train": {
+"sched": {
+"2026-11-27": [
+"13:00",
+"15:00"
+],
+"2026-11-28": [
+"13:00",
+"15:00"
+],
+"2026-11-29": [
+"13:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"ny-tupper-lake-christmas-train": {
+"sched": {
+"2026-11-21": [
+"12:00",
+"15:00",
+"18:00"
+],
+"2026-11-22": [
+"12:00",
+"15:00",
+"18:00"
+],
+"2026-11-27": [
+"12:00",
+"15:00",
+"18:00"
+],
+"2026-11-28": [
+"12:00",
+"15:00",
+"18:00"
+],
+"2026-11-29": [
+"12:00",
+"15:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 15
+},
+"ny-arkville": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ny-nyc": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-brysoncity": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-spencer": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-tweetsie": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-denton-country-christmas-train": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-newhill": {
+"sched": {
+"2026-12-05": [
+"09:30",
+"11:00",
+"12:30",
+"14:15",
+"15:45"
+],
+"2026-12-06": [
+"09:30",
+"11:00",
+"12:30",
+"14:15",
+"15:45"
+],
+"2026-12-12": [
+"09:30",
+"11:00",
+"12:30",
+"14:15",
+"15:45"
+],
+"2026-12-13": [
+"09:30",
+"11:00",
+"12:30",
+"14:15",
+"15:45"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 20
+},
+"nc-aberdeen": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nc-asheville": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"nd-duluth": {
+"sched": {
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-19": [],
+"2026-12-20": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"oh-dennison": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"oh-cvsr": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"oh-orrville": {
+"sched": {
+"2026-11-28": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-04": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-05": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-11": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-12": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-18": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+],
+"2026-12-19": [
+"11:00",
+"13:00",
+"15:00",
+"17:00",
+"18:00",
+"19:00",
+"19:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 49
+},
+"oh-wellington": {
+"sched": {
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"oh-sugarcreek": {
+"sched": {
+"2026-12-09": [
+"05:00",
+"09:00"
+],
+"2026-12-11": [
+"05:00",
+"09:00"
+],
+"2026-12-12": [
+"05:00",
+"09:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"oh-lebanon": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"oh-nelsonville": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"oh-mount-perry-santa-train": {
+"sched": {
+"2026-12-05": [
+"13:00"
+],
+"2026-12-06": [
+"13:00"
+],
+"2026-12-12": [
+"13:00"
+],
+"2026-12-13": [
+"13:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"oh-bellevue": {
+"sched": {
+"2026-12-05": [
+"11:00"
+],
+"2026-12-06": [
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"oh-findlay": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ok-okc": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ok-muskogee": {
+"sched": {
+"2026-12-04": [
+"17:30"
+],
+"2026-12-05": [
+"17:30"
+],
+"2026-12-06": [
+"17:30"
+],
+"2026-12-11": [
+"17:30"
+],
+"2026-12-12": [
+"17:30"
+],
+"2026-12-13": [
+"17:30"
+],
+"2026-12-18": [
+"17:30"
+],
+"2026-12-19": [
+"17:30"
+],
+"2026-12-20": [
+"17:30"
+],
+"2026-12-25": [
+"17:30"
+],
+"2026-12-26": [
+"17:30"
+],
+"2026-12-27": [
+"17:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"ok-yukon": {
+"sched": {
+"2026-12-31": [
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"or-hood-river": {
+"sched": {
+"2026-11-20": [],
+"2027-01-02": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"or-portland": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"or-garibaldi": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"or-garibaldi-tree-lighting": {
+"sched": {
+"2026-11-27": [
+"17:00",
+"17:30",
+"18:00",
+"19:15",
+"19:45"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 5
+},
+"or-lebanon": {
+"sched": {
+"2026-11-21": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-11-22": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-11-28": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-11-29": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-06": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-11": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-12": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-13": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-18": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-19": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-21": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-22": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-23": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+],
+"2026-12-24": [
+"11:00",
+"13:00",
+"15:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 56
+},
+"or-lebanon-grouchy-christmas": {
+"sched": {
+"2026-12-20": [
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"or-mcewen": {
+"sched": {
+"2026-12-11": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-12": [
+"11:00",
+"13:30",
+"16:00"
+],
+"2026-12-13": [
+"11:00",
+"13:30",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 9
+},
+"pa-strasburg": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"pa-newhope": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"pa-westchester": {
+"sched": {
+"2026-11-27": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-05": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-06": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-12": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-13": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-19": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-20": [
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 28
+},
+"pa-colebrookdale": {
+"sched": {
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"pa-colebrookdale-night": {
+"sched": {
+"2026-12-11": [
+"17:00",
+"20:00"
+],
+"2026-12-18": [
+"17:00",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"pa-reading-santa-claus-special": {
+"sched": {
+"2026-12-24": [
+"10:30",
+"13:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"pa-kutztown": {
+"sched": {
+"2026-11-28": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+],
+"2026-11-29": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+],
+"2026-12-05": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+],
+"2026-12-06": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+],
+"2026-12-12": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+],
+"2026-12-13": [
+"10:00",
+"12:00",
+"14:00",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 24
+},
+"pa-kempton": {
+"sched": {
+"2026-12-05": [
+"11:00"
+],
+"2026-12-06": [
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"pa-kempton-mrs-claus-bakery": {
+"sched": {
+"2026-12-04": [
+"16:30",
+"17:15",
+"18:00",
+"18:45"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"pa-stewartstown": {
+"sched": {
+"2026-11-28": [
+"10:00",
+"12:45",
+"14:30",
+"18:00"
+],
+"2026-11-29": [
+"10:00",
+"12:45",
+"14:30",
+"18:00"
+],
+"2026-12-05": [
+"10:00",
+"12:45",
+"14:30",
+"18:00"
+],
+"2026-12-06": [
+"10:00",
+"12:45",
+"14:30",
+"18:00"
+],
+"2026-12-20": [
+"10:00",
+"12:45",
+"14:30",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 20
+},
+"pa-muddycreekforks": {
+"sched": {
+"2026-12-05": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+],
+"2026-12-06": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+],
+"2026-12-12": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+],
+"2026-12-13": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+],
+"2026-12-19": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+],
+"2026-12-20": [
+"11:30",
+"13:30",
+"15:30",
+"17:00",
+"17:30",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 36
+},
+"pa-newfreedom": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-06": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-11": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-12": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-13": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-18": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-22": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+],
+"2026-12-23": [
+"10:00",
+"15:00",
+"17:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 32
+},
+"pa-middletown": {
+"sched": {
+"2026-11-28": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-11-29": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-12-05": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-12-06": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-12-12": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-12-13": [
+"13:00",
+"17:00",
+"18:00"
+],
+"2026-12-18": [
+"13:00",
+"17:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 21
+},
+"pa-williamsgrove": {
+"sched": {
+"2026-12-05": [
+"17:00"
+],
+"2026-12-12": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"pa-jimthorpe": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"pa-tamaqua-santa-claus-special": {
+"sched": {
+"2026-12-05": [
+"10:30",
+"13:00",
+"15:30"
+],
+"2026-12-06": [
+"10:30",
+"13:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"pa-minersville-santa-claus-special": {
+"sched": {
+"2026-12-12": [
+"10:30",
+"13:00",
+"15:30"
+],
+"2026-12-13": [
+"10:30",
+"13:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"pa-steamtown": {
+"sched": {
+"2026-12-06": [
+"10:15",
+"12:30",
+"14:15",
+"16:00"
+],
+"2026-12-12": [
+"10:15",
+"12:30",
+"14:15",
+"16:00"
+],
+"2026-12-13": [
+"10:15",
+"12:30",
+"14:15",
+"16:00"
+],
+"2026-12-19": [
+"10:15",
+"12:30",
+"14:15",
+"16:00"
+],
+"2026-12-20": [
+"10:15",
+"12:30",
+"14:15",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 20
+},
+"pa-pittston-santa-claus-special": {
+"sched": {
+"2026-12-22": [
+"10:30",
+"13:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"pa-tunkhannock-santa-claus-special": {
+"sched": {
+"2026-11-28": [
+"10:30",
+"13:00",
+"15:30"
+],
+"2026-11-29": [
+"10:30",
+"13:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"pa-honesdale": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"pa-ebt": {
+"sched": {
+"2026-11-27": [
+"11:00",
+"19:00"
+],
+"2026-11-29": [
+"11:00",
+"19:00"
+],
+"2026-12-04": [
+"11:00",
+"19:00"
+],
+"2026-12-06": [
+"11:00",
+"19:00"
+],
+"2026-12-11": [
+"11:00",
+"19:00"
+],
+"2026-12-13": [
+"11:00",
+"19:00"
+],
+"2026-12-18": [
+"11:00",
+"19:00"
+],
+"2026-12-20": [
+"11:00",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 16
+},
+"pa-rockhill-santas-trolley": {
+"sched": {
+"2026-12-05": [
+"10:00"
+],
+"2026-12-12": [
+"10:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"pa-hollidaysburg": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"pa-bellefonte": {
+"sched": {
+"2026-12-13": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-19": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+],
+"2026-12-20": [
+"10:00",
+"12:00",
+"14:00",
+"16:00",
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 15
+},
+"pa-titusville": {
+"sched": {
+"2026-11-28": [
+"13:00"
+],
+"2026-11-29": [
+"13:00"
+],
+"2026-12-05": [
+"13:00"
+],
+"2026-12-06": [
+"13:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"pa-trolley": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"ri-woonsocket": {
+"sched": {
+"2026-11-06": [],
+"2026-11-07": [],
+"2026-11-08": [],
+"2026-11-13": [],
+"2026-11-14": [],
+"2026-11-15": [],
+"2026-11-20": [],
+"2026-11-21": [],
+"2026-11-22": [],
+"2026-11-27": [],
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": [],
+"2026-12-18": [],
+"2026-12-19": [],
+"2026-12-20": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 21
+},
+"sc-winnsboro-day": {
+"sched": {
+"2026-12-05": [
+"10:00",
+"11:00",
+"12:00",
+"14:00",
+"15:00"
+],
+"2026-12-12": [
+"10:00",
+"11:00",
+"12:00",
+"14:00",
+"15:00"
+],
+"2026-12-19": [
+"10:00",
+"11:00",
+"12:00",
+"14:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 15
+},
+"sc-winnsboro-twilight": {
+"sched": {
+"2026-12-04": [
+"18:00"
+],
+"2026-12-05": [
+"18:00"
+],
+"2026-12-11": [
+"18:00"
+],
+"2026-12-12": [
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 4
+},
+"sc-north-myrtle-beach": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"sd-hill-city": {
+"sched": {
+"2026-11-25": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-11-27": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-11-28": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-05": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-06": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-12": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-13": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-19": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-20": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-23": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2026-12-24": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+],
+"2027-01-02": [
+"11:00",
+"12:45",
+"14:30",
+"16:15"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 48
+},
+"tn-chattanooga": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tn-chattanooga-christmas-dinner-train": {
+"sched": {
+"2026-11-06": [
+"18:45"
+],
+"2027-01-03": [
+"18:45"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"tn-chattanooga-holiday-lights-train": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tn-delano-hiwassee-holiday": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tn-knoxville": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tn-nashville": {
+"sched": {
+"2026-11-28": [
+"09:00",
+"12:30",
+"16:00"
+],
+"2026-12-05": [
+"09:00",
+"12:30",
+"16:00"
+],
+"2026-12-12": [
+"09:00",
+"12:30",
+"16:00"
+],
+"2026-12-19": [
+"09:00",
+"12:30",
+"16:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"tx-galveston": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tx-palestine": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"tx-grapevine": {
+"sched": {
+"2026-12-03": [],
+"2026-12-30": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"tx-bertram": {
+"sched": {
+"2026-11-28": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+],
+"2026-11-29": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+],
+"2026-12-05": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+],
+"2026-12-06": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+],
+"2026-12-12": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+],
+"2026-12-13": [
+"08:30",
+"12:00",
+"15:30",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 24
+},
+"tx-alvin": {
+"sched": {
+"2026-11-27": [
+"18:00"
+],
+"2026-11-28": [
+"18:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"tx-sanantonio": {
+"sched": {
+"2026-12-05": [
+"17:30",
+"20:00"
+],
+"2026-12-06": [
+"17:30",
+"20:00"
+],
+"2026-12-12": [
+"17:30",
+"20:00"
+],
+"2026-12-13": [
+"17:30",
+"20:00"
+],
+"2026-12-19": [
+"17:30",
+"20:00"
+],
+"2026-12-20": [
+"17:30",
+"20:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"tx-denison": {
+"sched": {
+"2026-12-05": [
+"11:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"ut-heber": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"vt-burlington": {
+"sched": {
+"2026-12-05": [],
+"2026-12-06": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 2
+},
+"vt-white-river-junction": {
+"sched": {
+"2026-12-12": [
+"10:00",
+"11:30",
+"13:00",
+"14:30",
+"16:00",
+"17:30",
+"19:00"
+],
+"2026-12-13": [
+"10:00",
+"11:30",
+"13:00",
+"14:30",
+"16:00",
+"17:30",
+"19:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 14
+},
+"vt-chester": {
+"sched": {
+"2026-12-19": [
+"09:00",
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+],
+"2026-12-20": [
+"09:00",
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 10
+},
+"vt-bellows-falls": {
+"sched": {
+"2026-11-28": [
+"09:00",
+"11:00",
+"13:00",
+"15:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 5
+},
+"va-staunton": {
+"sched": {
+"2026-11-29": [
+"10:00",
+"11:00"
+],
+"2026-12-01": [
+"10:00",
+"11:00"
+],
+"2026-12-06": [
+"10:00",
+"11:00"
+],
+"2026-12-08": [
+"10:00",
+"11:00"
+],
+"2026-12-13": [
+"10:00",
+"11:00"
+],
+"2026-12-15": [
+"10:00",
+"11:00"
+],
+"2026-12-20": [
+"10:00",
+"11:00"
+],
+"2026-12-22": [
+"10:00",
+"11:00"
+],
+"2026-12-23": [
+"10:00",
+"11:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 18
+},
+"va-louisa": {
+"sched": {
+"2026-11-29": [],
+"2026-12-01": [],
+"2026-12-06": [],
+"2026-12-08": [],
+"2026-12-13": [],
+"2026-12-15": [],
+"2026-12-20": [],
+"2026-12-22": [],
+"2026-12-23": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 9
+},
+"va-vre": {
+"sched": {
+"2026-12-12": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+},
+"va-ashland": {
+"sched": {
+"2026-12-05": [
+"08:47",
+"17:47"
+],
+"2026-12-06": [
+"08:47",
+"17:47"
+],
+"2026-12-12": [
+"08:47",
+"17:47"
+],
+"2026-12-13": [
+"08:47",
+"17:47"
+],
+"2026-12-19": [
+"08:47",
+"17:47"
+],
+"2026-12-20": [
+"08:47",
+"17:47"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"va-alexandria": {
+"sched": {
+"2026-12-07": [
+"13:30",
+"16:30"
+],
+"2026-12-14": [
+"13:30",
+"16:30"
+],
+"2026-12-17": [
+"13:30",
+"16:30"
+],
+"2026-12-21": [
+"13:30",
+"16:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"wa-chehalis": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"wa-elbe": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"wa-north-bend": {
+"sched": {
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-12": [],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 6
+},
+"wa-snoqualmie": {
+"sched": {
+"2026-12-04": [
+"09:00"
+],
+"2026-12-11": [
+"09:00"
+],
+"2026-12-18": [
+"09:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 3
+},
+"wa-yacolt": {
+"sched": {
+"2026-11-28": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-11-29": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-05": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-06": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-12": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-13": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-19": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+],
+"2026-12-20": [
+"09:00",
+"11:00",
+"13:00",
+"15:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 32
+},
+"wa-reardan": {
+"sched": {
+"2026-12-12": [
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+],
+"2026-12-19": [
+"11:00",
+"12:30",
+"14:00",
+"15:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 8
+},
+"wv-romney": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"wv-cass": {
+"sched": {},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "season",
+"checked": null,
+"departures": 0
+},
+"wi-green-bay": {
+"sched": {
+"2026-11-20": [],
+"2026-11-21": [],
+"2026-11-22": [],
+"2026-11-27": [],
+"2026-11-28": [],
+"2026-11-29": [],
+"2026-12-04": [],
+"2026-12-05": [],
+"2026-12-06": [],
+"2026-12-11": [],
+"2026-12-12": [],
+"2026-12-13": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 12
+},
+"wi-north-freedom": {
+"sched": {
+"2026-11-28": [
+"10:00",
+"11:30",
+"13:00",
+"14:30"
+],
+"2026-11-29": [
+"10:00",
+"11:30",
+"13:00",
+"14:30"
+],
+"2026-12-05": [
+"10:00",
+"11:30",
+"13:00",
+"14:30"
+],
+"2026-12-06": [
+"10:00",
+"11:30",
+"13:00",
+"14:30"
+],
+"2026-12-12": [
+"10:00",
+"11:30",
+"13:00",
+"14:30"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 20
+},
+"wi-east-troy": {
+"sched": {
+"2026-11-28": [
+"17:00"
+],
+"2026-11-29": [
+"17:00"
+],
+"2026-12-04": [
+"17:00"
+],
+"2026-12-05": [
+"17:00"
+],
+"2026-12-06": [
+"17:00"
+],
+"2026-12-11": [
+"17:00"
+],
+"2026-12-12": [
+"17:00"
+],
+"2026-12-13": [
+"17:00"
+],
+"2026-12-18": [
+"17:00"
+],
+"2026-12-19": [
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 10
+},
+"wi-trego": {
+"sched": {
+"2026-11-14": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-11-15": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-11-21": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-11-22": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-11-28": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-11-29": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-05": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-06": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-12": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-13": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-19": [
+"11:00",
+"14:00",
+"17:00"
+],
+"2026-12-20": [
+"11:00",
+"14:00",
+"17:00"
+]
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 36
+},
+"wy-cheyenne": {
+"sched": {
+"2026-11-21": []
+},
+"sold": [],
+"tiers": [],
+"fee": null,
+"minutes": null,
+"range": null,
+"boards": null,
+"source": null,
+"status": null,
+"from": "guide",
+"checked": null,
+"departures": 1
+}
+}
+}

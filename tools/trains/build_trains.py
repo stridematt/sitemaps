@@ -618,6 +618,40 @@ def write_sql(rides):
     open(os.path.join(HERE, 'seed.sql'), 'w').write('\n'.join(lines) + '\n')
 
 
+def apply_schedules(rides):
+    """Every departure, price tier and sold-out date from the railroads' pages (schedules.json, built by schedules.py
+    from the Firecrawl research). The guide's own dates stand where the research found none."""
+    try:
+        S = json.load(open(os.path.join(HERE, 'schedules.json')))['rides']
+    except Exception:
+        return
+    for r in rides:
+        s = S.get(r.get('dup_of') or r['id'])
+        if not s:
+            continue
+        sched = s.get('sched') or {}
+        if sched:
+            r['sched'] = sched
+            r['dates'] = sorted(sched)
+            ts = sorted({t for v in sched.values() for t in v})
+            r['times'] = ts if ts else r.get('times') or []
+            r['exact'] = True
+            r['dated'] = True
+            r['start'], r['end'] = r['dates'][0], r['dates'][-1]
+        if s.get('sold'):
+            r['sold_dates'] = s['sold']
+            if sched and set(s['sold']) >= set(sched):
+                r['sold_out'] = True
+        if s.get('tiers'):
+            r['tiers'] = s['tiers']
+        for k, v in (('fee_note', s.get('fee')), ('sched_src', s.get('source')), ('sched_checked', s.get('checked'))):
+            if v:
+                r[k] = v
+        if s.get('minutes') and not r.get('minutes'):
+            r['minutes'] = int(s['minutes'])
+        r['departures'] = s.get('departures') or 0
+
+
 def main():
     only = None
     if '--states' in sys.argv:
@@ -652,6 +686,7 @@ def main():
             list(ex.map(museum_address, rides))
     geocode_missing(rides)
     assign_pages(rides)
+    apply_schedules(rides)
     uniq = [r for r in rides if not r.get('also_in')]
     by_state = {}
     for s in states:
@@ -668,7 +703,8 @@ def main():
         'total': {'trains': len(uniq), 'states': sum(1 for v in by_state.values() if v['trains']),
                   'licensed': sum(r['licensed'] for r in uniq), 'santa': sum(r['santa'] for r in uniq),
                   'steam': sum(r['steam'] for r in uniq), 'with_event_page': sum(1 for r in uniq if r['event']),
-                  'dated': sum(1 for r in uniq if r['dated'])},
+                  'dated': sum(1 for r in uniq if r['dated']),
+                  'departures': sum(r.get('departures') or 0 for r in uniq)},
         'states': by_state,
         'trains': rides,
         'city_near': city_near(rides),
