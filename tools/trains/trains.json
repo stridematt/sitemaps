@@ -9,7 +9,7 @@
   "steam": 25,
   "with_event_page": 44,
   "dated": 250,
-  "departures": 2702
+  "departures": 3207
  },
  "states": {
   "alabama": {
@@ -3471,7 +3471,9 @@
      "17:00"
     ]
    },
-   "departures": 10
+   "departures": 10,
+   "sched_src": "https://wplives.org/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -3556,7 +3558,9 @@
      "11:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "sched_src": "https://tdrrs.org/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -4924,7 +4928,36 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/colorado/christmas-trains-and-family-train-ride-granby",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Under 3",
+     0.0,
+     "museum"
+    ],
+    [
+     "Family train ride",
+     4.0,
+     "per person, per ride"
+    ],
+    [
+     "Child (3-16) museum",
+     4.0,
+     ""
+    ],
+    [
+     "Senior or military museum",
+     7.0,
+     ""
+    ],
+    [
+     "Adult museum",
+     10.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://moffatroadrailroadmuseum.org/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -5557,7 +5590,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/storytime-trolley-with-santa-and-elf-east-windsor",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.ct-trolley.org/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -9554,7 +9589,9 @@
      "18:00"
     ]
    },
-   "departures": 36
+   "departures": 36,
+   "sched_src": "https://bsvrr.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -9789,7 +9826,7 @@
    "dated": true,
    "tz": "-06:00",
    "length": "About two hours",
-   "minutes": null,
+   "minutes": 120,
    "included": "A prime rib dinner from Broadway Station of Herington on the Smoky Valley Limited dinner train, with Santa and Mrs. Claus, and a stop at the Hoffman Mill and General Store in Enterprise",
    "price": "Fares on the operator's site",
    "price_low": null,
@@ -9828,7 +9865,16 @@
      "17:00"
     ]
    },
-   "departures": 1
+   "departures": 1,
+   "tiers": [
+    [
+     "Dinner train ticket",
+     90.49,
+     "prime rib dinner"
+    ]
+   ],
+   "sched_src": "https://asvrr.org/event/dinner-train-a-tase-of-christmas-with-the-clauses-broadway-station/abilene-smoky-valley-railroad/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -9977,7 +10023,9 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/kansas/santa-rocket-if-it-returns-baldwin-city",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://ottawanorthernrailroad.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -11610,7 +11658,9 @@
      "16:00"
     ]
    },
-   "departures": 55
+   "departures": 55,
+   "sched_src": "https://bmlrail.com/ride-the-train",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -13247,7 +13297,7 @@
    "price_high": 20.0,
    "free": false,
    "tickets": "On sale now; seats left on every weekend, but several departures and both private cabooses are booked as of November 2, 2026",
-   "sold_out": false,
+   "sold_out": true,
    "few_left": false,
    "best_ages": "Best for ages 1 to 6",
    "ages": [
@@ -13305,7 +13355,47 @@
      "11:30"
     ]
    },
-   "departures": 8
+   "departures": 8,
+   "sold_dates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "tiers": [
+    [
+     "Toddler (0-2)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-15)",
+     15.0,
+     ""
+    ],
+    [
+     "Senior (65+)",
+     15.0,
+     ""
+    ],
+    [
+     "Adult (16-64)",
+     20.0,
+     ""
+    ],
+    [
+     "Private Conrail caboose (up to 8)",
+     150.0,
+     ""
+    ],
+    [
+     "Private DWP caboose (up to 10)",
+     175.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://southernmichiganrailroad.com/santa-express.html",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -13463,7 +13553,22 @@
      "13:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Child, coach",
+     30.0,
+     "plus processing fees"
+    ],
+    [
+     "Adult, coach",
+     40.0,
+     "plus processing fees"
+    ]
+   ],
+   "fee_note": "Dome car upgrade $15. Trees from $44.95, wreaths $35.95. Plus processing fees.",
+   "sched_src": "https://duluthtrains.com/event/treetrain/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -13541,7 +13646,41 @@
      "15:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "tiers": [
+    [
+     "Child 2 and under, coach",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-13), coach",
+     15.0,
+     "$20 on Saturday"
+    ],
+    [
+     "Adult, coach",
+     20.0,
+     "$25 on Saturday"
+    ],
+    [
+     "Infant (0-2), dome",
+     15.0,
+     ""
+    ],
+    [
+     "Child (3-13), dome",
+     20.0,
+     "$25 on Saturday"
+    ],
+    [
+     "Adult, dome",
+     30.0,
+     "$35 on Saturday"
+    ]
+   ],
+   "sched_src": "https://duluthtrains.com/event/julebyen-express-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -13629,7 +13768,16 @@
      "15:30"
     ]
    },
-   "departures": 8
+   "departures": 8,
+   "tiers": [
+    [
+     "Fare",
+     5.0,
+     "tickets sold on the day only"
+    ]
+   ],
+   "sched_src": "https://trolleyride.org/special-events/como-harriet/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -13773,7 +13921,16 @@
      "18:00"
     ]
    },
-   "departures": 1
+   "departures": 1,
+   "tiers": [
+    [
+     "Fare",
+     6.0,
+     "tickets sold on the day only"
+    ]
+   ],
+   "sched_src": "https://trolleyride.org/special-events/como-harriet/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -14260,7 +14417,16 @@
      "17:30"
     ]
    },
-   "departures": 7
+   "departures": 7,
+   "tiers": [
+    [
+     "Admission, any age",
+     25.0,
+     "per person"
+    ]
+   ],
+   "sched_src": "https://traintastic.com/events/holiday-lights/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -14592,7 +14758,9 @@
      "16:00"
     ]
    },
-   "departures": 3
+   "departures": 3,
+   "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -14765,7 +14933,21 @@
      "19:30"
     ]
    },
-   "departures": 12
+   "departures": 12,
+   "tiers": [
+    [
+     "12 months and under",
+     0.0,
+     ""
+    ],
+    [
+     "Ticket",
+     80.0,
+     "per person"
+    ]
+   ],
+   "sched_src": "https://montanadinnertrain.com/north-pole-train",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -14838,7 +15020,22 @@
      "13:00"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "tiers": [
+    [
+     "Child, Stuhr member",
+     30.0,
+     ""
+    ],
+    [
+     "Child, non-member",
+     40.0,
+     ""
+    ]
+   ],
+   "fee_note": "Plus a 10% fee.",
+   "sched_src": "https://stuhrmuseum.org/north-pole-express-tickets/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -14995,7 +15192,21 @@
      "10:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "tiers": [
+    [
+     "Lap rider (3 and under)",
+     0.0,
+     ""
+    ],
+    [
+     "Seat (age 4+)",
+     10.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.carsonrailroadmuseum.org/santa-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -15140,7 +15351,21 @@
      "15:30"
     ]
    },
-   "departures": 40
+   "departures": 40,
+   "tiers": [
+    [
+     "Museum member",
+     6.0,
+     ""
+    ],
+    [
+     "Per person",
+     12.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.boulderrailroadmuseum.org/santatrain/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -15258,7 +15483,21 @@
      "19:00"
     ]
    },
-   "departures": 16
+   "departures": 16,
+   "tiers": [
+    [
+     "Child (3+)",
+     30.0,
+     ""
+    ],
+    [
+     "Adult",
+     35.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.boulderrailroadmuseum.org/north-pole-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -15295,7 +15534,7 @@
    "dated": true,
    "tz": "-08:00",
    "length": "A round trip to the North Pole",
-   "minutes": null,
+   "minutes": 90,
    "included": "Letters to Santa, singing with elves, hot chocolate and cookies, the story of Santa's Reindeer Flyer, and Santa greeting every passenger with a keepsake",
    "price": "From $20; adult, child 4 to 12 and group fares",
    "price_low": 20.0,
@@ -15351,7 +15590,9 @@
      "19:00"
     ]
    },
-   "departures": 12
+   "departures": 12,
+   "sched_src": "https://nnry.com/train-rides/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -15476,7 +15717,9 @@
      "20:00"
     ]
    },
-   "departures": 24
+   "departures": 24,
+   "sched_src": "https://www.virginiatruckee.com/theme-trains-events/holiday-train-o-lights/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -16268,7 +16511,9 @@
      "18:30"
     ]
    },
-   "departures": 8
+   "departures": 8,
+   "sched_src": "https://www.blackriverrailroad.com/train-rides/santa-express-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -16337,7 +16582,9 @@
      "15:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "sched_src": "https://www.tristaterail.org/santatrain",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -16476,15 +16723,29 @@
    "railroad_url": "https://njmt.org/",
    "station": "Pine Creek Railroad, Allaire State Park, Wall Township",
    "season": "Weekends from late November through December in past years; 2026 dates not posted yet",
-   "times": [],
-   "dates": [],
-   "exact": false,
-   "start": null,
-   "end": null,
-   "dated": false,
+   "times": [
+    "11:00",
+    "16:00",
+    "18:00",
+    "19:30"
+   ],
+   "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "start": "2026-11-27",
+   "end": "2026-12-20",
+   "dated": true,
    "tz": "-05:00",
    "length": "A short ride through the woods",
-   "minutes": null,
+   "minutes": 30,
    "included": "A short train ride with Santa talking to every child",
    "price": "Not posted for 2026",
    "price_low": null,
@@ -16528,7 +16789,54 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
-   "departures": 0
+   "departures": 20,
+   "sched": {
+    "2026-11-27": [
+     "11:00",
+     "16:00"
+    ],
+    "2026-11-28": [
+     "11:00",
+     "16:00"
+    ],
+    "2026-11-29": [
+     "11:00",
+     "16:00"
+    ],
+    "2026-12-05": [
+     "11:00",
+     "16:00"
+    ],
+    "2026-12-06": [
+     "11:00",
+     "16:00"
+    ],
+    "2026-12-12": [
+     "11:00",
+     "16:00",
+     "18:00",
+     "19:30"
+    ],
+    "2026-12-19": [
+     "11:00",
+     "16:00",
+     "18:00",
+     "19:30"
+    ],
+    "2026-12-20": [
+     "11:00",
+     "16:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Train ticket",
+     7.0,
+     "per person"
+    ]
+   ],
+   "sched_src": "https://njmt.org/special-events",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -16657,7 +16965,7 @@
    "dated": true,
    "tz": "-07:00",
    "length": "A short round trip from Chama to Dalton and back",
-   "minutes": null,
+   "minutes": 30,
    "included": "An onboard visit with Santa, hot chocolate, a holiday cookie and a candy cane",
    "price": "Coach $25 adults (11 and up) and $15 children 2 to 10; Deluxe $50 and $35; under 2 free on a lap",
    "price_low": 15.0,
@@ -16703,7 +17011,36 @@
      "15:00"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "tiers": [
+    [
+     "Infant (under 2)",
+     0.0,
+     ""
+    ],
+    [
+     "Coach child (2-10)",
+     15.0,
+     ""
+    ],
+    [
+     "Coach adult (11+)",
+     25.0,
+     ""
+    ],
+    [
+     "Deluxe child (2-10)",
+     35.0,
+     ""
+    ],
+    [
+     "Deluxe adult (11+)",
+     50.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17180,10 +17517,29 @@
    "railroad_url": "https://www.aarailroad.com/",
    "station": "Arcade and Attica depot, Arcade",
    "season": "November 21 to December 20, 2026",
-   "times": [],
-   "dates": [],
-   "exact": false,
-   "start": "2026-11-21",
+   "times": [
+    "10:00",
+    "11:00",
+    "13:30",
+    "14:30",
+    "17:00",
+    "18:00"
+   ],
+   "dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "start": "2026-12-04",
    "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
@@ -17225,7 +17581,67 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santas-wonderland-express-arcade",
-   "departures": 0
+   "departures": 34,
+   "sched": {
+    "2026-12-04": [
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-05": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ],
+    "2026-12-06": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ],
+    "2026-12-10": [
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-11": [
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-12": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ],
+    "2026-12-17": [
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-18": [
+     "17:00",
+     "18:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "11:00",
+     "13:30",
+     "14:30"
+    ]
+   },
+   "sched_src": "https://www.aarailroad.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17245,10 +17661,19 @@
    "railroad_url": "https://www.cooperstowntrain.com/",
    "station": "Milford Depot, Milford",
    "season": "November 27 to December 20, 2026",
-   "times": [],
-   "dates": [],
-   "exact": false,
-   "start": "2026-11-27",
+   "times": [
+    "11:00"
+   ],
+   "dates": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "start": "2026-12-05",
    "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
@@ -17287,7 +17712,29 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-claus-express-milford",
-   "departures": 0
+   "departures": 6,
+   "sched": {
+    "2026-12-05": [
+     "11:00"
+    ],
+    "2026-12-06": [
+     "11:00"
+    ],
+    "2026-12-12": [
+     "11:00"
+    ],
+    "2026-12-13": [
+     "11:00"
+    ],
+    "2026-12-19": [
+     "11:00"
+    ],
+    "2026-12-20": [
+     "11:00"
+    ]
+   },
+   "sched_src": "https://www.cooperstowntrain.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17702,7 +18149,31 @@
      "15:00"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "tiers": [
+    [
+     "Child",
+     15.0,
+     ""
+    ],
+    [
+     "Military",
+     18.0,
+     ""
+    ],
+    [
+     "Senior",
+     20.0,
+     ""
+    ],
+    [
+     "Adult",
+     22.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://adirondackrr.com/thendara/santa-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17804,7 +18275,31 @@
      "18:00"
     ]
    },
-   "departures": 15
+   "departures": 15,
+   "tiers": [
+    [
+     "Child (2-12)",
+     20.0,
+     ""
+    ],
+    [
+     "Military or first responder",
+     22.0,
+     "with ID"
+    ],
+    [
+     "Senior (62+)",
+     25.0,
+     ""
+    ],
+    [
+     "Adult",
+     30.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://adirondackrr.com/tupper-lakes-adirondack-christmas-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17865,7 +18360,9 @@
    },
    "geo_src": "zip",
    "page": "/christmas-train-rides/new-york/santas-silver-sleigh-in-the-catskills-arkville",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://durr.org/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -17990,7 +18487,52 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/polar-express-train-ride-bryson-city",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Infant (0-23 months)",
+     0.0,
+     ""
+    ],
+    [
+     "Coach child (2-12)",
+     33.52,
+     ""
+    ],
+    [
+     "Coach adult (13+)",
+     50.85,
+     ""
+    ],
+    [
+     "Crown Class 2-seat section",
+     115.0,
+     "$57.50 a seat"
+    ],
+    [
+     "First Class 2-top table",
+     143.88,
+     "$71.94 a seat"
+    ],
+    [
+     "Crown Class 4-seat section",
+     230.0,
+     ""
+    ],
+    [
+     "Premium Crown 4-top table",
+     264.64,
+     ""
+    ],
+    [
+     "First Class 4-top table",
+     287.76,
+     ""
+    ]
+   ],
+   "fee_note": "All-in prices include the historic preservation fee and ticket fee.",
+   "sched_src": "https://gsmr.com/the-polar-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18065,7 +18607,51 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-spencer-nc",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Standard coach child (2-12)",
+     45.5,
+     "$48.50 peak"
+    ],
+    [
+     "Standard coach adult",
+     51.75,
+     "$56.75 peak"
+    ],
+    [
+     "Deluxe coach child (2-12)",
+     59.5,
+     "$64.50 peak"
+    ],
+    [
+     "Deluxe coach adult",
+     66.0,
+     "$71 peak"
+    ],
+    [
+     "First Class 2-top table",
+     158.0,
+     "$168 peak"
+    ],
+    [
+     "First Class 4-top table",
+     316.0,
+     "$336 peak"
+    ],
+    [
+     "Parlor Class 4-top table",
+     429.0,
+     "$439 peak"
+    ],
+    [
+     "First Class 6-top table",
+     474.0,
+     "$504 peak"
+    ]
+   ],
+   "sched_src": "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18088,10 +18674,31 @@
    "times": [
     "17:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "exact": true,
    "start": "2026-11-27",
-   "end": "2026-12-23",
+   "end": "2026-12-30",
    "dated": true,
    "tz": "-05:00",
    "length": "A reserved 20-minute train ride plus the evening in the park",
@@ -18129,7 +18736,88 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/tweetsie-christmas-blowing-rock",
-   "departures": 0
+   "departures": 20,
+   "sched": {
+    "2026-11-27": [
+     "17:00"
+    ],
+    "2026-11-28": [
+     "17:00"
+    ],
+    "2026-11-29": [
+     "17:00"
+    ],
+    "2026-12-04": [
+     "17:00"
+    ],
+    "2026-12-05": [
+     "17:00"
+    ],
+    "2026-12-06": [
+     "17:00"
+    ],
+    "2026-12-11": [
+     "17:00"
+    ],
+    "2026-12-12": [
+     "17:00"
+    ],
+    "2026-12-13": [
+     "17:00"
+    ],
+    "2026-12-18": [
+     "17:00"
+    ],
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-20": [
+     "17:00"
+    ],
+    "2026-12-21": [
+     "17:00"
+    ],
+    "2026-12-22": [
+     "17:00"
+    ],
+    "2026-12-23": [
+     "17:00"
+    ],
+    "2026-12-26": [
+     "17:00"
+    ],
+    "2026-12-27": [
+     "17:00"
+    ],
+    "2026-12-28": [
+     "17:00"
+    ],
+    "2026-12-29": [
+     "17:00"
+    ],
+    "2026-12-30": [
+     "17:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Toddler (2 and under)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-12)",
+     45.0,
+     ""
+    ],
+    [
+     "Adult (13+)",
+     65.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://tweetsie.com/special-events/tweetsie-christmas",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18153,14 +18841,32 @@
     "16:30",
     "21:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "exact": true,
    "start": "2026-11-27",
-   "end": "2026-12-06",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
    "length": "One lap of the park's 1.5-mile track",
-   "minutes": null,
+   "minutes": 30,
    "included": "One train ride past Christmas lights, a live nativity, a military tribute and dancing elves, plus the lighted pathway, museums, tram rides and live entertainment; Santa visits at the depot, with photos extra",
    "price": "Fares on the operator's site",
    "price_low": null,
@@ -18186,7 +18892,102 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/country-christmas-train-denton",
-   "departures": 0
+   "departures": 34,
+   "sched": {
+    "2026-11-27": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-11-28": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-11-29": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-04": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-05": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-06": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-10": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-11": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-12": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-13": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-17": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-18": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-19": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-20": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-21": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-22": [
+     "16:30",
+     "21:00"
+    ],
+    "2026-12-23": [
+     "16:30",
+     "21:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Age 4 and under",
+     0.0,
+     ""
+    ],
+    [
+     "Child (5-17)",
+     10.0,
+     "$5 on discount Sundays"
+    ],
+    [
+     "Senior (65+) or military",
+     20.0,
+     ""
+    ],
+    [
+     "Adult (18-64)",
+     25.0,
+     "$15 on discount Sundays"
+    ]
+   ],
+   "fee_note": "Gates open 4:30 pm; last train 9 pm. Bring cash in case the card readers are down.",
+   "sched_src": "https://dentonfarmpark.com/country-christmas-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18299,7 +19100,9 @@
      "15:45"
     ]
    },
-   "departures": 20
+   "departures": 20,
+   "sched_src": "https://www.triangletrain.com/schedule/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18353,7 +19156,9 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.acwr.com/entertainment",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18418,7 +19223,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/north-carolina/jingle-bell-trolley-asheville",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://craggymountainline.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18490,7 +19297,27 @@
     "2026-12-19": [],
     "2026-12-20": []
    },
-   "departures": 8
+   "departures": 8,
+   "tiers": [
+    [
+     "Coach child",
+     38.0,
+     "from"
+    ],
+    [
+     "Coach adult",
+     42.0,
+     "from"
+    ],
+    [
+     "Dome car, any age",
+     52.0,
+     "from"
+    ]
+   ],
+   "fee_note": "Plus a $5 fee.",
+   "sched_src": "https://duluthtrains.com/event/christmas-city-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18516,8 +19343,17 @@
     "18:00",
     "20:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
+   ],
+   "exact": true,
    "start": "2026-12-03",
    "end": "2026-12-13",
    "dated": true,
@@ -18557,7 +19393,104 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/ohio/polar-express-train-ride-dennison",
-   "departures": 0
+   "departures": 24,
+   "sched": {
+    "2026-12-03": [
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-04": [
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-05": [
+     "14:00",
+     "16:00",
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-06": [
+     "14:00",
+     "16:00",
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-10": [
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-11": [
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-12": [
+     "14:00",
+     "16:00",
+     "18:00",
+     "20:00"
+    ],
+    "2026-12-13": [
+     "14:00",
+     "16:00",
+     "18:00",
+     "20:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Downtime coach",
+     55.0,
+     ""
+    ],
+    [
+     "Standard coach",
+     60.0,
+     ""
+    ],
+    [
+     "Prime time coach",
+     65.0,
+     ""
+    ],
+    [
+     "Downtime deluxe",
+     66.0,
+     ""
+    ],
+    [
+     "Standard deluxe",
+     70.0,
+     ""
+    ],
+    [
+     "Prime time deluxe",
+     74.0,
+     ""
+    ],
+    [
+     "Downtime first class",
+     75.0,
+     ""
+    ],
+    [
+     "Standard first class",
+     80.0,
+     ""
+    ],
+    [
+     "Prime time first class",
+     85.0,
+     ""
+    ],
+    [
+     "First class private compartment (up to 6)",
+     595.0,
+     ""
+    ]
+   ],
+   "fee_note": "Plus a $4 fee.",
+   "sched_src": "https://dennisondepot.org/events/polar-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18634,7 +19567,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/north-pole-adventure-independence-oh",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.cvsr.org/excursions/north-pole-adventure/north-pole-adventure",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -18854,7 +19789,9 @@
     "2026-12-12": [],
     "2026-12-13": []
    },
-   "departures": 6
+   "departures": 6,
+   "sched_src": "https://www.lwvry.org/train-rides",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19002,7 +19939,21 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/ohio/north-pole-express-lebanon",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Coach Class",
+     40.0,
+     "from"
+    ],
+    [
+     "Deluxe Class",
+     50.0,
+     "from"
+    ]
+   ],
+   "sched_src": "https://lebanonrr.com/holiday-special-events/north-pole-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19068,7 +20019,31 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/ohio/santa-train-nelsonville",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Under 3 (on lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-12)",
+     21.0,
+     ""
+    ],
+    [
+     "Senior (60+) or military",
+     22.0,
+     ""
+    ],
+    [
+     "Adult (13+)",
+     26.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.hvsry.org/train-rides/santa/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19151,7 +20126,27 @@
      "13:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "tiers": [
+    [
+     "Child 2 and under",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-13)",
+     4.0,
+     ""
+    ],
+    [
+     "Adult (14+)",
+     7.0,
+     ""
+    ]
+   ],
+   "fee_note": "A new toy or food donation gets a discount.",
+   "sched_src": "https://zwsr.org/events/santa-train",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19293,7 +20288,21 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/ohio/north-pole-express-findlay",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Child (12 and under)",
+     3.0,
+     ""
+    ],
+    [
+     "Adult",
+     5.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.nworrp.org/north-pole-express.html",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19371,7 +20380,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://okcthepolarexpressride.com/scheduling-tickets/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19610,7 +20621,51 @@
     "2026-11-20": [],
     "2027-01-02": []
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Standard child",
+     49.0,
+     "booth, no table"
+    ],
+    [
+     "Parlor child",
+     59.0,
+     "table for up to 4"
+    ],
+    [
+     "Premium child",
+     69.0,
+     "tabletop, souvenir"
+    ],
+    [
+     "Standard adult",
+     79.0,
+     "booth, no table"
+    ],
+    [
+     "Parlor adult",
+     89.0,
+     "table for up to 4"
+    ],
+    [
+     "Premium adult",
+     99.0,
+     "tabletop, souvenir"
+    ],
+    [
+     "VIP child",
+     99.0,
+     "booth table, souvenir"
+    ],
+    [
+     "VIP adult",
+     109.0,
+     "booth table, souvenir"
+    ]
+   ],
+   "sched_src": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19631,10 +20686,34 @@
    "station": "Oregon Rail Heritage Center, Portland",
    "season": "Fridays to Sundays, November 27 to December 20, plus December 21 to 23 and December 26 and 27, 2026; departures from 10:00 am to 7:00 pm, evenings only on weekdays",
    "times": [
-    "10:00"
+    "10:00",
+    "11:30",
+    "13:00",
+    "14:30",
+    "16:00",
+    "17:30",
+    "19:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "exact": true,
    "start": "2026-11-27",
    "end": "2026-12-27",
    "dated": true,
@@ -19674,7 +20753,168 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/oregon/holiday-express-portland",
-   "departures": 0
+   "departures": 95,
+   "sched": {
+    "2026-11-27": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-11-28": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-11-29": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-04": [
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-05": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-06": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-11": [
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-12": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-18": [
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-21": [
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-22": [
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-23": [
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-26": [
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ],
+    "2026-12-27": [
+     "11:30",
+     "13:00",
+     "14:30",
+     "16:00",
+     "17:30",
+     "19:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Infant (under 3, on lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-13)",
+     25.0,
+     ""
+    ],
+    [
+     "Senior (65+) or military",
+     32.0,
+     ""
+    ],
+    [
+     "Adult (14+)",
+     35.0,
+     ""
+    ],
+    [
+     "Family pass (2 adults, 2 children)",
+     105.0,
+     ""
+    ]
+   ],
+   "fee_note": "Service charges apply to each ticket.",
+   "sched_src": "https://orhf.org/holiday-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19736,7 +20976,41 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/oregon/candy-cane-express-garibaldi",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Infant on lap",
+     0.0,
+     ""
+    ],
+    [
+     "Child, covered outdoor car",
+     23.0,
+     "$27 on peak dates"
+    ],
+    [
+     "Child, indoor car",
+     32.0,
+     "$38 on peak dates"
+    ],
+    [
+     "Adult, covered outdoor car",
+     33.0,
+     "$37 on peak dates"
+    ],
+    [
+     "Adult, indoor car",
+     42.0,
+     "$48 on peak dates"
+    ],
+    [
+     "Caboose rental",
+     500.0,
+     "$600 on peak dates"
+    ]
+   ],
+   "sched_src": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19815,7 +21089,36 @@
      "19:45"
     ]
    },
-   "departures": 5
+   "departures": 5,
+   "tiers": [
+    [
+     "Infant (2 and under)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-12), outdoor car",
+     26.0,
+     ""
+    ],
+    [
+     "Child (3-12), indoor car",
+     32.0,
+     ""
+    ],
+    [
+     "Adult (13+), outdoor car",
+     34.0,
+     ""
+    ],
+    [
+     "Adult (13+), indoor car",
+     40.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://oregoncoastscenic.org/train-rides/tree-lighting-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -19983,7 +21286,31 @@
      "18:00"
     ]
    },
-   "departures": 56
+   "departures": 56,
+   "tiers": [
+    [
+     "Toddler",
+     0.0,
+     ""
+    ],
+    [
+     "Senior",
+     22.0,
+     ""
+    ],
+    [
+     "Child",
+     24.0,
+     ""
+    ],
+    [
+     "Adult",
+     29.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://santiamexcursions.com/all-rides/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20055,7 +21382,9 @@
      "16:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "sched_src": "https://santiamexcursions.com/all-rides/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20142,7 +21471,9 @@
      "16:00"
     ]
    },
-   "departures": 9
+   "departures": 9,
+   "sched_src": "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20214,7 +21545,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.strasburgrailroad.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20276,7 +21609,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.newhoperailroad.com/santas-north-pole-express-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20395,7 +21730,9 @@
      "17:00"
     ]
    },
-   "departures": 28
+   "departures": 28,
+   "sched_src": "https://wcrailroad.com/santas-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20468,7 +21805,9 @@
     "2026-12-12": [],
     "2026-12-13": []
    },
-   "departures": 4
+   "departures": 4,
+   "sched_src": "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20546,7 +21885,9 @@
      "20:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "sched_src": "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20620,7 +21961,26 @@
      "15:30"
     ]
    },
-   "departures": 3
+   "departures": 3,
+   "tiers": [
+    [
+     "Child 2 and under",
+     0.0,
+     "free ticket required"
+    ],
+    [
+     "Child (3-12), standard coach",
+     9.0,
+     ""
+    ],
+    [
+     "Adult, standard coach",
+     25.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.rbmnrr-passenger.com/santa-reading",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20724,7 +22084,9 @@
      "16:00"
     ]
    },
-   "departures": 24
+   "departures": 24,
+   "sched_src": "https://allentownandauburnrr.com/santa-trains/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20799,7 +22161,26 @@
      "11:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Age 2 and under",
+     2.0,
+     ""
+    ],
+    [
+     "Child (3-11)",
+     18.0,
+     ""
+    ],
+    [
+     "Adult",
+     18.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://kemptontrain.com/santa-claus-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -20980,7 +22361,16 @@
      "18:00"
     ]
    },
-   "departures": 20
+   "departures": 20,
+   "tiers": [
+    [
+     "Tickets",
+     19.0,
+     "$19 to $67 by seat"
+    ]
+   ],
+   "sched_src": "https://stewartstownrailroadco.com/events/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21232,7 +22622,9 @@
      "18:00"
     ]
    },
-   "departures": 32
+   "departures": 32,
+   "sched_src": "https://northerncentralrailway.com/holidays-at-northern-central-railway/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21335,7 +22727,9 @@
      "18:00"
     ]
    },
-   "departures": 21
+   "departures": 21,
+   "sched_src": "https://www.mhrailroad.com/special-event-schedule/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21435,14 +22829,32 @@
     "13:00",
     "15:30"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24"
+   ],
+   "exact": true,
    "start": "2026-11-27",
-   "end": "2026-12-06",
+   "end": "2026-12-24",
    "dated": true,
    "tz": "-05:00",
    "length": "80-minute round trip",
-   "minutes": null,
+   "minutes": 80,
    "included": "A visit from Santa and his elves, who talk with the children and hand out small treats",
    "price": "From $9, depending on age and seating",
    "price_low": 9.0,
@@ -21486,7 +22898,143 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
-   "departures": 0
+   "departures": 51,
+   "sched": {
+    "2026-11-27": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-11-28": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-11-29": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-11-30": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-04": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-05": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-06": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-11": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-12": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-13": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-18": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-19": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-20": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-21": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-22": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-23": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ],
+    "2026-12-24": [
+     "10:30",
+     "13:00",
+     "15:30"
+    ]
+   },
+   "tiers": [
+    [
+     "Child (2 and under)",
+     0.0,
+     "any seat"
+    ],
+    [
+     "Child (3-12), standard coach",
+     9.0,
+     ""
+    ],
+    [
+     "Child, crown class",
+     10.0,
+     ""
+    ],
+    [
+     "Child, vista dome",
+     21.0,
+     ""
+    ],
+    [
+     "Adult, standard coach",
+     25.0,
+     ""
+    ],
+    [
+     "Adult, crown class",
+     27.0,
+     ""
+    ],
+    [
+     "Adult, vista dome",
+     35.0,
+     ""
+    ],
+    [
+     "Child, first class lounge",
+     45.0,
+     "snack and drink included"
+    ],
+    [
+     "Adult, first class lounge",
+     54.0,
+     "snack and drink included"
+    ]
+   ],
+   "sched_src": "https://www.lgsry.com/holiday-trains",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21566,7 +23114,26 @@
      "15:30"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "tiers": [
+    [
+     "Child 2 and under",
+     0.0,
+     "free ticket required"
+    ],
+    [
+     "Child (3-12), standard coach",
+     9.0,
+     ""
+    ],
+    [
+     "Adult, standard coach",
+     25.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.rbmnrr-passenger.com/santa-tamaqua",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21646,7 +23213,26 @@
      "15:30"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "tiers": [
+    [
+     "Child 2 and under",
+     0.0,
+     "free ticket required"
+    ],
+    [
+     "Child (3-12), standard coach",
+     9.0,
+     ""
+    ],
+    [
+     "Adult, standard coach",
+     25.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.rbmnrr-passenger.com/santa-minersville",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21743,7 +23329,9 @@
      "16:00"
     ]
    },
-   "departures": 20
+   "departures": 20,
+   "sched_src": "https://www.theironhorsesociety.org/santa",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21817,7 +23405,26 @@
      "15:30"
     ]
    },
-   "departures": 3
+   "departures": 3,
+   "tiers": [
+    [
+     "Child 2 and under",
+     0.0,
+     "free ticket required"
+    ],
+    [
+     "Child (3-12), standard coach",
+     9.0,
+     ""
+    ],
+    [
+     "Adult, standard coach",
+     25.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.rbmnrr-passenger.com/santa-pittston",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21897,7 +23504,9 @@
      "15:30"
     ]
    },
-   "departures": 6
+   "departures": 6,
+   "sched_src": "https://www.rbmnrr-passenger.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -21963,7 +23572,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-christmas-tree-express-honesdale",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://thestourbridgeline.net/excursions",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22071,7 +23682,36 @@
      "19:00"
     ]
    },
-   "departures": 16
+   "departures": 16,
+   "tiers": [
+    [
+     "Under 2 (lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (2-12), coach",
+     22.0,
+     ""
+    ],
+    [
+     "Child (2-12), caboose",
+     26.0,
+     ""
+    ],
+    [
+     "Adult (13+), coach",
+     28.0,
+     ""
+    ],
+    [
+     "Adult (13+), caboose",
+     32.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://eastbroadtop.com/events/christmas-coal-country/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22145,7 +23785,21 @@
      "10:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Under 2",
+     0.0,
+     ""
+    ],
+    [
+     "Ticket",
+     5.0,
+     "rain, snow or shine"
+    ]
+   ],
+   "sched_src": "https://rockhilltrolley.org/santas-trolley-at-the-rockhill-trolley-museum/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22167,12 +23821,28 @@
    "season": "November 27 to 29, December 5 and 6, 11 to 13, and 18 to 20, 2026; departures between 10:00 am and 6:30 pm, with evening trains December 11 and 18",
    "times": [
     "10:00",
+    "11:30",
+    "12:00",
+    "13:00",
+    "13:30",
+    "15:00",
+    "16:30",
+    "17:00",
     "18:30"
    ],
-   "dates": [],
-   "exact": false,
-   "start": "2026-11-27",
-   "end": "2026-12-18",
+   "dates": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "start": "2026-12-05",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour round trip",
@@ -22210,7 +23880,80 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-express-hollidaysburg",
-   "departures": 0
+   "departures": 26,
+   "sched": {
+    "2026-12-05": [
+     "12:00",
+     "13:30",
+     "15:00"
+    ],
+    "2026-12-06": [
+     "12:00",
+     "13:30",
+     "15:00"
+    ],
+    "2026-12-11": [
+     "17:00",
+     "18:30"
+    ],
+    "2026-12-12": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-13": [
+     "12:00",
+     "13:30",
+     "15:00",
+     "16:30"
+    ],
+    "2026-12-18": [
+     "17:00",
+     "18:30"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "11:30",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-20": [
+     "12:00",
+     "13:30",
+     "15:00",
+     "16:30"
+    ]
+   },
+   "tiers": [
+    [
+     "Under 2",
+     0.0,
+     ""
+    ],
+    [
+     "Youth",
+     24.0,
+     ""
+    ],
+    [
+     "Senior",
+     28.0,
+     ""
+    ],
+    [
+     "Adult",
+     32.0,
+     ""
+    ],
+    [
+     "First Class",
+     49.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://everettrailroad.com/excursions/santa-express-train-ride/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22297,7 +24040,21 @@
      "18:00"
     ]
    },
-   "departures": 15
+   "departures": 15,
+   "tiers": [
+    [
+     "Child",
+     18.0,
+     ""
+    ],
+    [
+     "Adult",
+     25.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://bellefontetrain.org/candycane",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22380,7 +24137,31 @@
      "13:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "tiers": [
+    [
+     "Child (1-12)",
+     21.0,
+     "under 1 free in coach"
+    ],
+    [
+     "Senior (60+)",
+     25.0,
+     ""
+    ],
+    [
+     "Adult",
+     27.0,
+     ""
+    ],
+    [
+     "First Class, any age",
+     47.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://octrr.org/special-events-tours/santa-trains/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22454,7 +24235,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://pa-trolley.org/series/santa-trolley/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22553,7 +24336,42 @@
     "2026-12-19": [],
     "2026-12-20": []
    },
-   "departures": 21
+   "departures": 21,
+   "tiers": [
+    [
+     "Lap infant (12 months and under)",
+     10.0,
+     "added to an adult ticket"
+    ],
+    [
+     "First class child (12 and under)",
+     75.0,
+     "up to $104 by date"
+    ],
+    [
+     "First class adult",
+     77.0,
+     "up to $110 by date"
+    ],
+    [
+     "Premium child",
+     107.0,
+     "up to $134 by date"
+    ],
+    [
+     "Premium adult",
+     112.0,
+     "up to $138 by date"
+    ],
+    [
+     "Platinum Prancer car, all ages",
+     117.0,
+     "up to $143 by date"
+    ]
+   ],
+   "fee_note": "Plus an $8 fee.",
+   "sched_src": "https://bvtcri.org/polar-express",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22648,7 +24466,10 @@
      "15:00"
     ]
    },
-   "departures": 15
+   "departures": 15,
+   "fee_note": "Plus a $2 fee per ticket.",
+   "sched_src": "https://www.scrm.org/santas-north-pole-express",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22731,7 +24552,10 @@
      "18:00"
     ]
    },
-   "departures": 4
+   "departures": 4,
+   "fee_note": "Plus a $2 fee per ticket.",
+   "sched_src": "https://www.scrm.org/santas-twilight-express",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22795,7 +24619,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santa-express-train-ride-north-myrtle-beach",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://www.nmb.us/433/The-Great-Christmas-Light-Show",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -22951,7 +24777,46 @@
      "16:15"
     ]
    },
-   "departures": 48
+   "departures": 48,
+   "tiers": [
+    [
+     "1 and under",
+     0.0,
+     ""
+    ],
+    [
+     "Child (2-12)",
+     33.0,
+     ""
+    ],
+    [
+     "Adult",
+     50.0,
+     ""
+    ],
+    [
+     "First Class, 1 and under",
+     25.0,
+     ""
+    ],
+    [
+     "First Class child (2-12)",
+     60.0,
+     ""
+    ],
+    [
+     "Spiked! (21+)",
+     73.0,
+     "adults only"
+    ],
+    [
+     "First Class adult",
+     83.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://1880train.com/events/holiday-express",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23023,7 +24888,41 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Infant under 1 (lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Traditional, day",
+     38.0,
+     "age 1+"
+    ],
+    [
+     "Traditional, evening",
+     45.0,
+     "age 1+"
+    ],
+    [
+     "Elves & Bells private table, day",
+     100.0,
+     "1-2 guests; $145 for 3, $175 for 4"
+    ],
+    [
+     "Santa's Private Car, day",
+     190.0,
+     "1-2 guests; $205 for 3, $240 for 4"
+    ],
+    [
+     "Santa's Private Car, evening",
+     230.0,
+     "1-2 guests; $240 for 3, $280 for 4"
+    ]
+   ],
+   "sched_src": "https://www.tvrail.com/train-rides/north-pole-limited/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23097,7 +24996,37 @@
      "18:45"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Dining car table for 1-2",
+     280.0,
+     "per table"
+    ],
+    [
+     "Pullman section (2)",
+     360.0,
+     "per table"
+    ],
+    [
+     "Dining car table for 3",
+     375.0,
+     "per table"
+    ],
+    [
+     "Dining car table for 4",
+     450.0,
+     "per table"
+    ],
+    [
+     "B&O private car #98 (up to 8)",
+     2600.0,
+     "per car"
+    ]
+   ],
+   "fee_note": "Ages 10 and up.",
+   "sched_src": "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23162,7 +25091,21 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/holiday-lights-train-chattanooga",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Child (2-12)",
+     17.0,
+     ""
+    ],
+    [
+     "Adult (13+)",
+     26.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.tvrail.com/train-rides/holiday-christmas-light-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23228,7 +25171,21 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Mistletoe Class (coach)",
+     30.0,
+     "age 1+"
+    ],
+    [
+     "Holly Class (premium, ornament)",
+     45.0,
+     "age 1+"
+    ]
+   ],
+   "sched_src": "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23253,10 +25210,21 @@
     "12:30",
     "15:45"
    ],
-   "dates": [],
-   "exact": false,
-   "start": "2026-11-27",
-   "end": "2026-12-13",
+   "dates": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "exact": true,
+   "start": "2026-12-05",
+   "end": "2026-12-23",
    "dated": true,
    "tz": "-06:00",
    "length": "About 2 hours",
@@ -23304,7 +25272,59 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/christmas-lantern-express-knoxville-tn",
-   "departures": 0
+   "departures": 28,
+   "sched": {
+    "2026-12-05": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-06": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-12": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-13": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-18": [
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-19": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-20": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-21": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-22": [
+     "09:15",
+     "12:30",
+     "15:45"
+    ],
+    "2026-12-23": [
+     "09:15",
+     "12:30"
+    ]
+   },
+   "sched_src": "https://www.threeriversrambler.com/christmastix",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23397,7 +25417,9 @@
      "16:00"
     ]
    },
-   "departures": 12
+   "departures": 12,
+   "sched_src": "https://www.tcry.org/train-rides",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23473,7 +25495,21 @@
    },
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-galveston-tx",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Child, car 5",
+     30.0,
+     "plus fees"
+    ],
+    [
+     "Adult, car 5",
+     35.0,
+     "plus fees"
+    ]
+   ],
+   "sched_src": "https://galvestonrrmuseum.org/event/the-polar-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23539,7 +25575,72 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-palestine",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Coach child (2-12), value dates",
+     20.0,
+     ""
+    ],
+    [
+     "Coach adult, value dates",
+     40.0,
+     ""
+    ],
+    [
+     "Coach child, standard dates",
+     30.0,
+     "$40 premium dates"
+    ],
+    [
+     "Coach adult, standard dates",
+     50.0,
+     "$60 premium dates"
+    ],
+    [
+     "First Class child",
+     50.0,
+     "$60 premium dates"
+    ],
+    [
+     "First Class adult",
+     70.0,
+     "$80 premium dates"
+    ],
+    [
+     "Deluxe First Class child",
+     60.0,
+     "$70 premium dates"
+    ],
+    [
+     "Deluxe First Class adult",
+     80.0,
+     "$90 premium dates"
+    ],
+    [
+     "Dome child",
+     75.0,
+     "$85 premium dates"
+    ],
+    [
+     "Dome adult",
+     95.0,
+     "$105 premium dates"
+    ],
+    [
+     "Presidential car child",
+     75.0,
+     "$85 premium dates"
+    ],
+    [
+     "Presidential car adult",
+     95.0,
+     "$105 premium dates"
+    ]
+   ],
+   "fee_note": "Plus a $3 fee. An adult with a lap child (under 2) is $10 more.",
+   "sched_src": "https://texasstaterailroad.net/the-polar-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23621,7 +25722,9 @@
     "2026-12-03": [],
     "2026-12-30": []
    },
-   "departures": 2
+   "departures": 2,
+   "sched_src": "https://www.grapevinetexasusa.com/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23747,7 +25850,26 @@
      "19:00"
     ]
    },
-   "departures": 24
+   "departures": 24,
+   "tiers": [
+    [
+     "Lap child (under 3)",
+     12.0,
+     ""
+    ],
+    [
+     "Coach",
+     57.0,
+     "per ticket"
+    ],
+    [
+     "Lounge",
+     67.0,
+     "per ticket"
+    ]
+   ],
+   "sched_src": "https://www.austinsteamtrain.org/north-pole-flyer-info-2/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -23780,7 +25902,7 @@
    "dated": true,
    "tz": "-06:00",
    "length": "A loop through the light displays",
-   "minutes": null,
+   "minutes": 30,
    "included": "The train ride; the Great Elf Show, letters to Santa, a Lost Toys hunt and the lakeside walking trail are free with admission",
    "price": "Train tickets $12.50 standard, $15 peak",
    "price_low": 12.5,
@@ -23814,7 +25936,26 @@
      "18:00"
     ]
    },
-   "departures": 2
+   "departures": 2,
+   "tiers": [
+    [
+     "Age 2 and under",
+     0.0,
+     ""
+    ],
+    [
+     "Ticket (3+), regular dates",
+     12.5,
+     "online"
+    ],
+    [
+     "Ticket (3+), peak dates",
+     15.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://thechristmastrain.com/train-tickets/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24014,9 +26155,46 @@
     "17:00",
     "19:30"
    ],
-   "dates": [],
-   "exact": false,
-   "start": "2026-11-19",
+   "dates": [
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "exact": true,
+   "start": "2026-11-16",
    "end": "2026-12-30",
    "dated": true,
    "tz": "-07:00",
@@ -24055,7 +26233,212 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/utah/north-pole-express-heber-city",
-   "departures": 0
+   "departures": 92,
+   "sched": {
+    "2026-11-16": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-17": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-18": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-19": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-20": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-21": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-23": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-24": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-25": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-27": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-28": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-11-30": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-01": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-02": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-03": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-04": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-05": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-07": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-08": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-09": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-10": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-11": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-12": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-14": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-15": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-16": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-17": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-18": [
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-19": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-21": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-22": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-23": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-26": [
+     "11:30",
+     "14:00",
+     "17:00",
+     "19:30"
+    ],
+    "2026-12-28": [
+     "14:00",
+     "17:00"
+    ],
+    "2026-12-29": [
+     "14:00",
+     "17:00"
+    ],
+    "2026-12-30": [
+     "14:00",
+     "17:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Coach (car 4966)",
+     50.0,
+     "any age"
+    ],
+    [
+     "Coach (car 803)",
+     55.0,
+     "any age"
+    ],
+    [
+     "Coach (cars 801, 802)",
+     70.0,
+     "any age"
+    ],
+    [
+     "Luxury observation car",
+     100.0,
+     ""
+    ],
+    [
+     "Luxury parlor car",
+     130.0,
+     ""
+    ],
+    [
+     "Lounge seat",
+     140.0,
+     ""
+    ],
+    [
+     "Table for 4",
+     320.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://hebervalleyrr.antix.io/event/northpoleexpress",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24116,7 +26499,9 @@
     "2026-12-05": [],
     "2026-12-06": []
    },
-   "departures": 2
+   "departures": 2,
+   "sched_src": "https://vtchildrenstrust.org/polar-expresstm-train-ride",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24201,7 +26586,27 @@
      "19:00"
     ]
    },
-   "departures": 14
+   "departures": 14,
+   "tiers": [
+    [
+     "Child 1 and under (lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Regular (no table)",
+     45.0,
+     ""
+    ],
+    [
+     "Premium (table seat)",
+     50.0,
+     ""
+    ]
+   ],
+   "fee_note": "A handling fee is added at checkout.",
+   "sched_src": "https://hartfordvtpolarexpress.com/index.php/buy-your-tickets-here/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24280,7 +26685,9 @@
      "17:00"
     ]
    },
-   "departures": 10
+   "departures": 10,
+   "sched_src": "https://www.yourplaceinvermont.com/okemo-valley-holiday-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24472,7 +26879,31 @@
      "11:00"
     ]
    },
-   "departures": 18
+   "departures": 18,
+   "tiers": [
+    [
+     "Coach",
+     50.0,
+     ""
+    ],
+    [
+     "Upper dome",
+     60.0,
+     ""
+    ],
+    [
+     "Table seating",
+     65.0,
+     ""
+    ],
+    [
+     "Holiday Spirits (21+)",
+     75.0,
+     "adults only"
+    ]
+   ],
+   "sched_src": "https://www.virginiascenicrailway.com/experiences/santa-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24555,7 +26986,26 @@
     "2026-12-22": [],
     "2026-12-23": []
    },
-   "departures": 9
+   "departures": 9,
+   "tiers": [
+    [
+     "Coach",
+     50.0,
+     ""
+    ],
+    [
+     "Table seating",
+     65.0,
+     ""
+    ],
+    [
+     "Holiday Spirits (21+)",
+     75.0,
+     "adults only"
+    ]
+   ],
+   "sched_src": "https://www.virginiascenicrailway.com/experiences/santa-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24592,7 +27042,7 @@
    "price_high": 6.0,
    "free": false,
    "tickets": "Online only, on Eventbrite, from Monday, November 30, at 10:00 am",
-   "sold_out": false,
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; everyone needs a ticket, infants included",
    "ages": null,
@@ -24614,7 +27064,19 @@
    "sched": {
     "2026-12-12": []
    },
-   "departures": 1
+   "departures": 1,
+   "sold_dates": [
+    "2026-12-12"
+   ],
+   "tiers": [
+    [
+     "Ticket",
+     10.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.vre.org/events/santa-trains/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24784,7 +27246,16 @@
      "16:30"
     ]
    },
-   "departures": 8
+   "departures": 8,
+   "tiers": [
+    [
+     "Ticket",
+     29.99,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.whistlestophobbies.com/annual-santa-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24809,8 +27280,24 @@
     "16:30",
     "19:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
    "start": "2026-11-14",
    "end": "2026-12-20",
    "dated": true,
@@ -24850,7 +27337,113 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/washington/polar-express-train-ride-chehalis",
-   "departures": 0
+   "departures": 45,
+   "sched": {
+    "2026-11-14": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-11-15": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-11-21": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-11-22": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-11-28": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-11-29": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-04": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-05": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-06": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-11": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-12": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-13": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-18": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-19": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ],
+    "2026-12-20": [
+     "14:00",
+     "16:30",
+     "19:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Child 2 and under (lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Regular coach",
+     69.0,
+     "per person"
+    ],
+    [
+     "Two staterooms (up to 4)",
+     260.0,
+     ""
+    ],
+    [
+     "Parlor (up to 6)",
+     390.0,
+     ""
+    ],
+    [
+     "Dining room (up to 8)",
+     520.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://steamtrainride.com/the-polar-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24917,7 +27510,26 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/washington/steam-into-christmas-the-holiday-timber-train-elbe",
-   "departures": 0
+   "departures": 0,
+   "tiers": [
+    [
+     "Coach child (2-14)",
+     38.0,
+     "$44 on peak dates"
+    ],
+    [
+     "Coach adult",
+     48.0,
+     "$54 on peak dates"
+    ],
+    [
+     "First Class 4-top table",
+     256.0,
+     "$275 on peak dates"
+    ]
+   ],
+   "sched_src": "https://mtrainierrailroad.com/steam-into-christmas/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -24943,12 +27555,15 @@
     "2026-11-29",
     "2026-12-05",
     "2026-12-06",
+    "2026-12-07",
     "2026-12-12",
-    "2026-12-13"
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ],
    "exact": true,
    "start": "2026-11-28",
-   "end": "2026-12-13",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-08:00",
    "length": "About 2 hours, including about an hour at the museum campus",
@@ -25001,10 +27616,22 @@
     "2026-11-29": [],
     "2026-12-05": [],
     "2026-12-06": [],
+    "2026-12-07": [],
     "2026-12-12": [],
-    "2026-12-13": []
+    "2026-12-13": [],
+    "2026-12-19": [],
+    "2026-12-20": []
    },
-   "departures": 6
+   "departures": 9,
+   "tiers": [
+    [
+     "North Pole Limited",
+     39.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://trainmuseum.org/upcoming-events/santa/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25083,7 +27710,16 @@
      "09:00"
     ]
    },
-   "departures": 3
+   "departures": 3,
+   "tiers": [
+    [
+     "Ticket",
+     39.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://trainmuseum.org/upcoming-events/santa/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25219,7 +27855,9 @@
      "15:00"
     ]
    },
-   "departures": 32
+   "departures": 32,
+   "sched_src": "https://tickets.bycx.org/tickets/Christmas",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25303,7 +27941,9 @@
      "15:30"
     ]
    },
-   "departures": 8
+   "departures": 8,
+   "sched_src": "https://www.inlandnwrailmuseum.com/events/santa-train-rides-2026-12-12-10-00",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25368,7 +28008,9 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/west-virginia/north-pole-express-romney",
-   "departures": 0
+   "departures": 0,
+   "sched_src": "https://potomaceagle.com/excursions/north-pole-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25393,10 +28035,20 @@
     "13:00",
     "15:00"
    ],
-   "dates": [],
-   "exact": false,
+   "dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
    "start": "2026-12-04",
-   "end": "2026-12-06",
+   "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
    "length": "About 1 hour round trip",
@@ -25434,7 +28086,83 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/west-virginia/christmas-at-cass",
-   "departures": 0
+   "departures": 27,
+   "sched": {
+    "2026-12-04": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-05": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-06": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-11": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-12": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-13": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-18": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-19": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ],
+    "2026-12-20": [
+     "11:00",
+     "13:00",
+     "15:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Infant (3 and under, ticket required)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (4-11), coach",
+     45.0,
+     "$50 caboose"
+    ],
+    [
+     "Military or veteran, coach",
+     51.0,
+     "$56 caboose"
+    ],
+    [
+     "Senior (65+), coach",
+     53.0,
+     "$58 caboose"
+    ],
+    [
+     "Adult (12-64), coach",
+     55.0,
+     "$60 caboose"
+    ]
+   ],
+   "sched_src": "https://mountainrailwv.com/train-rides/christmas-at-cass/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25475,7 +28203,7 @@
    "dated": true,
    "tz": "-06:00",
    "length": "A show in the museum's Lenfestey Center, then the train ride",
-   "minutes": null,
+   "minutes": 105,
    "included": "The Hot Chocolate Dance, hot chocolate and a cookie, a reading of the book, and a ride with characters, the Northern Lights and polar bears re-created inside the train",
    "price": "2026 fares by car: Northern Lights $35; Glacier Gulch $50; Arctic Circle tables $70; Spirit of the Season tables $70, lounge $75; every rider needs a ticket, lap children included",
    "price_low": 50.0,
@@ -25523,7 +28251,36 @@
     "2026-12-12": [],
     "2026-12-13": []
    },
-   "departures": 12
+   "departures": 12,
+   "tiers": [
+    [
+     "Northern Lights",
+     35.0,
+     "all ages"
+    ],
+    [
+     "Glacier Gulch",
+     50.0,
+     "all ages"
+    ],
+    [
+     "Arctic Circle table",
+     70.0,
+     "all ages"
+    ],
+    [
+     "Spirit of the Season table",
+     70.0,
+     "all ages"
+    ],
+    [
+     "Spirit of the Season lounge",
+     75.0,
+     "all ages"
+    ]
+   ],
+   "sched_src": "https://nationalrrmuseum.org/the-polar-express-train-ride/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25628,7 +28385,26 @@
      "14:30"
     ]
    },
-   "departures": 20
+   "departures": 20,
+   "tiers": [
+    [
+     "Infant (2 and under)",
+     0.0,
+     ""
+    ],
+    [
+     "Child (3-15), coach",
+     18.0,
+     ""
+    ],
+    [
+     "Adult (16+), coach",
+     30.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://www.midcontinent.org/santa-express/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25745,7 +28521,9 @@
      "17:00"
     ]
    },
-   "departures": 10
+   "departures": 10,
+   "sched_src": "https://www.easttroyrr.org/christmas-trains.html",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
@@ -25886,7 +28664,21 @@
      "17:00"
     ]
    },
-   "departures": 36
+   "departures": 36,
+   "tiers": [
+    [
+     "Child (2-12)",
+     40.0,
+     ""
+    ],
+    [
+     "Adult (13+)",
+     50.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://spoonertrainride.com/train-rides/santa-pizza-train/",
+   "sched_checked": "2026-12-02"
   },
   {
    "about": [
