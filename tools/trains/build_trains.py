@@ -181,7 +181,8 @@ def price_range(s):
     group += [float(x.replace(',', '')) for x in re.findall(r'\$\s?(\d[\d,]*)[^;$]{0,30}(?:for up to|per (?:table|car|group)|private)', s or '', re.I)]
     seat = [n for n in nums if n not in group]
     nums = seat or nums
-    free = bool(re.search(r'\bfree\b(?! on a lap| for (?:kids |children )?under| under| ages? [0-9])', s or '', re.I)) and not nums
+    # free only when the price says so up front ("Free", "Free admission"), not "children 2 and under free"
+    free = bool(re.match(r'\s*free\b', s or '', re.I)) and not nums
     return (min(nums) if nums else (0 if free else None), max(nums) if nums else (0 if free else None), free)
 
 
