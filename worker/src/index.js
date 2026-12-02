@@ -7826,19 +7826,6 @@ function runHealer0(kind, html, live, path, today, cardDb) {
 }
 __name(runHealer, "runHealer");
 var BUILD = "dev";
-// Googlebot reads only the first 2MB of a page's HTML (Search Central, 2026). Big city pages run 2-3.3MB and
-// their events JSON-LD sat past that line, so Google saw it cut mid-string ("Missing '}'", no Events found).
-// Move every JSON-LD block from the body into the end of <head> (about 430KB in), leaving its text untouched.
-function hoistLd(html) {
-  const s = String(html), h = s.indexOf("</head>");
-  if (h < 0) return s;
-  const re = /<script\b[^>]*type=["']?application\/ld\+json["']?[^>]*>[\s\S]*?<\/script>/gi;
-  const moved = [];
-  const rest = s.slice(h).replace(re, (m) => { moved.push(m); return ""; });
-  if (!moved.length) return s;
-  return s.slice(0, h) + moved.join("") + rest;
-}
-__name(hoistLd, "hoistLd");
 async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
   const key = `https://rtt-heal.internal${path}?d=${today}&v=${encodeURIComponent(live.generated || "")}&b=${BUILD}`;
@@ -7861,7 +7848,7 @@ async function healed(request, path, kind, live, ctx, env) {
   } catch (e) {
     out = null;
   }
-  const body = kind === "city" ? hoistLd(noVignette(out || html)) : noVignette(out || html);
+  const body = noVignette(out || html);
   if (kind === "city" && cardDb) ctx.waitUntil(savePageCounts(env, path, body, cardDb).catch((e) => console.log("page counts", e && e.message)));
   const ttl = kind === "city" && env && env.EVENTS_DB && !cardDb ? 120 : 3600;   // database check failed: retry soon
   ctx.waitUntil(caches.default.put(key, new Response(body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${ttl}` } })).catch(() => {
@@ -8175,7 +8162,7 @@ async function handle(request, ctx, env) {
         headers.set("cache-control", "private, no-store");
         headers.set("x-rtt-counts", out ? "healed-private" : "clean-private");
         if (kind === "hub" && live.countSource) headers.set("x-rtt-count-source", live.countSource);
-        const resp = new Response(kind === "city" ? hoistLd(out || html) : (out || html), { status: 200, headers });
+        const resp = new Response(out || html, { status: 200, headers });
         const r = entry ? tag(resp, entry) : forBrowser(resp);
         r.headers.set("cache-control", "private, no-store");
         return r;
