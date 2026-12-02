@@ -1,5 +1,5 @@
-// City pages moved to the per-state collections: 410 for the old page, links pointed at the new one. Run: node test/moves.test.mjs
-import { rewriteMoves, loadMoves, movedPage, moveXml, mdAgenda } from '../src/index.js';
+// City pages moved to the per-state collections: 301 from the old page (410 when nothing replaced it), links pointed at the new one. Run: node test/moves.test.mjs
+import W, { rewriteMoves, loadMoves, movedPage, moveXml, mdAgenda } from '../src/index.js';
 import assert from 'node:assert/strict';
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -22,7 +22,12 @@ await t('links to the moved page point at the new one; other pages and event slu
   assert.ok(o.includes('/christmas-events/brooklyn-ny"'));
   assert.ok(!o.includes(OLD + '"') && !o.includes(OLD + '#'));
 });
-await t('the old page answers 410 with a link to the hub and none to the new page', async () => {
+await t('the old page answers 301 to the new page, keeping the query', async () => {
+  const r = await W.fetch(new Request('https://www.rallytakesthetrain.com' + OLD + '/?utm_source=x'), env, { waitUntil() {} });
+  assert.equal(r.status, 301);
+  assert.equal(r.headers.get('location'), 'https://www.rallytakesthetrain.com' + NEW + '?utm_source=x');
+});
+await t('a gone page with no replacement answers 410 with a link to the hub', async () => {
   const r = movedPage('GET'); const h = await r.text();
   assert.equal(r.status, 410);
   assert.ok(h.includes('href="/christmas-events-for-kids"'));
