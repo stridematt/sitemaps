@@ -47,6 +47,10 @@
    [
     "Is the Maine Narrow Gauge Polar Express wheelchair accessible?",
     "Only the Silver Bell car, which has a lift and four accessible seats at the coach price. All other cars need one or two steps."
+   ],
+   [
+    "What cookie is served on the Portland Polar Express?",
+    "A snickerdoodle from Two Fat Cats Bakery in Portland, with hot chocolate. A lactose-free cocoa is available if you ask Maine Narrow Gauge ahead."
    ]
   ],
   "teaser": "Portland's Polar Express rides Maine's two-foot narrow gauge from Ocean Gateway, with coach benches facing into the car and restored first class coaches. Pick a train after sunset if you want the North Pole lights.",
@@ -54,6 +58,7 @@
    "https://mainenarrowgauge.org/polarexpress/",
    "https://mainenarrowgauge.org/mission-history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Book a train after dark if the lights matter to you; the daylight matinees skip the illuminated North Pole, though they suit toddlers better."
  }
 }
