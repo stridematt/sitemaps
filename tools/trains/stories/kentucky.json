@@ -1,0 +1,60 @@
+{
+ "ky-stearns": {
+  "lede": "Big South Fork Scenic Railway runs its Polar Express out of the Stearns Depot on Henderson Street, in the old coal company town of Stearns, on the historic Kentucky & Tennessee Railway line. It is an hour round trip in heated coaches of 40 to 54 seats through Daniel Boone National Forest country, and on value nights a coach seat costs $25.",
+  "sections": [
+   {
+    "h": "Pick the night by price, the car by seat",
+    "p": [
+     "Prices change with demand, not with what you get. Value nights are $25 in coach and $45 in first class, standard nights $45 and $60, and premium nights $55 and $70. The ride is the same on all of them, so a value night is the easy saving if your dates are flexible.",
+     "Every seat is assigned, and parties that want to sit together have to buy together. Coach cars mix upholstered benches for two with tables for four, and tables are sold only in fours. First class gets reserved seats in assigned cars, cocoa in a ceramic mug to keep, a special cookie, and its own chefs, who walk you to your seats."
+    ]
+   },
+   {
+    "h": "Stearns is on Eastern time, and far from everywhere",
+    "p": [
+     "The depot is a little over two hours from Lexington, under two from Knoxville and about three from Louisville or Nashville, and the railroad runs on Eastern time. Arrive about 45 minutes early to collect tickets at will call inside the depot; they cannot be picked up ahead, and they are not mailed. About 20 minutes before departure you line up at the boarding point on your ticket, and the train leaves on time.",
+     "If you want dinner first, the railroad suggests arriving an hour and a half early for the Whistlestop Restaurant in the depot. The wait is easy to fill: there is a Polar Express gift shop, a local artisan shop and an activity area where kids can color or write a letter to Santa. Parking is free; the farthest spaces are about 200 yards out, so bring rain gear if the sky looks wet."
+    ]
+   },
+   {
+    "h": "Babies, strollers and the restroom",
+    "p": [
+     "Children two and under ride free on a lap, but they must be held: no car seats or carriers on the train. If you need a car seat for your baby, buy the baby a ticket. Strollers stay at the depot, where staff keep an eye on them but do not take responsibility.",
+     "There are restrooms on the train, though not in every car, so take everyone before boarding rather than walking through cars mid-story. The coaches are heated; some of the depot area is open to the weather, so coats go over the pajamas. Nobody gets off at the North Pole: Santa boards there and walks every car with the silver bell on the way back."
+    ]
+   },
+   {
+    "h": "Coal town history at the depot",
+    "p": [
+     "Stearns grew from the coal company that produced its first load at Barthell in 1903 and earned the town the name Empire of the South. In the rest of the year the same railroad runs three-hour trips down the Kentucky & Tennessee line to the old Blue Heron mining camp in the Big South Fork National River and Recreation Area.",
+     "Special event tickets are final, with no refunds for weather or changed plans, and discounts do not apply. The Polar Express site notes that exchanges must be made at least 24 hours before departure, but warns that sold-out dates leave little room to move. Large motorized scooters will not fit aboard; mention any wheelchair when you buy, because space is limited."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "How much is the Polar Express in Stearns, Kentucky?",
+    "Coach is $25 on value nights, $45 on standard nights and $55 on premium nights; first class is $45, $60 and $70. The ride is the same whichever price tier you pick."
+   ],
+   [
+    "When should we get to the Big South Fork Polar Express?",
+    "About 45 minutes before departure, on Eastern time, to pick up tickets at will call in the Stearns Depot. Come 90 minutes early if you want to eat at the depot's Whistlestop Restaurant."
+   ],
+   [
+    "Can I bring a car seat for my baby on the Stearns Polar Express?",
+    "Only if the baby has a ticket. Children two and under ride free but must be held on a lap, and strollers stay at the depot."
+   ],
+   [
+    "Do you get off the train at the North Pole in Stearns?",
+    "No. Passengers stay aboard. Santa boards at the North Pole and walks through each car on the way back to give every passenger a sleigh bell."
+   ]
+  ],
+  "teaser": "Kentucky's Polar Express leaves the Stearns Depot on the old coal-country Kentucky & Tennessee line, with value-night coach seats from $25. Come early for dinner at the Whistlestop Restaurant inside the depot.",
+  "sources": [
+   "https://stearnsthepolarexpressride.com/",
+   "https://stearnsthepolarexpressride.com/what-to-expect/",
+   "https://bsfsry.com/information/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
