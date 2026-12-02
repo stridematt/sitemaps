@@ -398,7 +398,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const T2 = { ...T, byPage: new Map([...T.byPage, [t1.page, t1]]), list: T.list.map((x) => (x === t0 ? t1 : x)), uniq: T.uniq.map((x) => (x === t0 ? t1 : x)), byState: new Map([...T.byState].map(([k, v]) => [k, v.map((x) => (x === t0 ? t1 : x))])) };
   const h = TR.trRidePage(GUIDE, t1, T2, "2026-12-02", deps, null);
   assert.match(h, /<p class="rtt-ag__sum">A hand-written lede about this ride\.<\/p>/);
-  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a">Steam, built in 1910\.<\/p>/);
+  assert.match(h, /<h2 class="rtt-wk__h2" id="tr-s0">The engine up front<\/h2><p class="rtt-wk__a rtt-rp__first">Steam, built in 1910\.<\/p>/);
+  assert.match(h, /Field notes on /);
+  assert.match(h, /class="rtt-rp__by"/, "family byline");
+  assert.match(h, /<nav class="rtt-rp__more"[\s\S]*id="rtt-next-up"[\s\S]*<\/nav>/, "next up card inside keep exploring");
   assert.doesNotMatch(h, /What to know before you go/, "the story replaces the guide card text");
   const faqNode = nodes(h).find((x) => x["@type"] === "FAQPage");
   assert.deepEqual(faqNode.mainEntity.map((q) => q.name), ["Which car is best?"]);
