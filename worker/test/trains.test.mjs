@@ -524,7 +524,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1], /ArrowRight/);
   assert.match(h, /<span class="rtt-tr-sr">\w+day \w+ \d+(, today)?: (trains run|sold out|already ran|no trains)<\/span>/);
   assert.match(h, /<span class="rtt-tr-sr">Christmas train gifts for <\/span><span class="rtt-gf__n">5<\/span>/);
-  assert.ok(h.includes(".rtt-wk[data-tr-ride] *,.rtt-wk[data-tr-ride] *::before,.rtt-wk[data-tr-ride] *::after{animation-iteration-count:3!important}"), "motion on ride pages stops after three loops");
+  for (const id of ["rtt-gl-css", "rtt-rp-css", "rtt-tr-gate-css", "rtt-pk-css", "rtt-tr-css"]) { const m = h.match(new RegExp(`<style id="${id}">([\\s\\S]*?)<\\/style>`)); if (m) assert.doesNotMatch(m[1], /animation:[^;}]*infinite/, id + ": no endless motion"); }
   assert.doesNotMatch(h, /rvg-fall 6s linear infinite/, "gate snow falls once");
   ok("ride page accessibility");
 }

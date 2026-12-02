@@ -1048,7 +1048,6 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-gf__n{font:600 28px/1 "Fraunces",Georgia,serif;color:#b8443a}
 .rtt-gf__l{font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b5b4b;text-align:center}
 @media (max-width:640px){.rtt-gf{padding:22px 16px 18px}.rtt-gf__ages{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.rtt-gf__bow{display:none}.rtt-gf__h{padding-right:0}.rtt-gf__p{max-width:none}.rtt-gf{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),linear-gradient(160deg,#b8443a,#8f2d27)}}
-.rtt-wk[data-tr-ride] *,.rtt-wk[data-tr-ride] *::before,.rtt-wk[data-tr-ride] *::after{animation-iteration-count:3!important}
 .rtt-wk[data-tr-ride] a:focus-visible,.rtt-wk[data-tr-ride] button:focus-visible,.rtt-wk[data-tr-ride] summary:focus-visible{outline:3px solid #b8443a!important;outline-offset:3px!important}
 .rtt-rp__livesec a:focus-visible,.rtt-rp__livesec summary:focus-visible,.rtt-gf a:focus-visible{outline-color:#f2c14e!important}
 .rtt-rp__tip{position:relative;margin:14px 0 0;padding:16px 20px 16px 22px;border-radius:16px;background:#fff6d9;border:1px dashed #e6c25b;transform:rotate(-.4deg)}
