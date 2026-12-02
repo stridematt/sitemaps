@@ -1,5 +1,5 @@
 // City pages moved to the per-state collections: 410 for the old page, links pointed at the new one. Run: node test/moves.test.mjs
-import { rewriteMoves, loadMoves, movedPage, moveXml } from '../src/index.js';
+import { rewriteMoves, loadMoves, movedPage, moveXml, mdAgenda } from '../src/index.js';
 import assert from 'node:assert/strict';
 let n = 0;
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
@@ -36,5 +36,13 @@ await t('sitemaps list the moved page once, at its new address', async () => {
   assert.equal((o.match(/<url>/g) || []).length, 2);
   assert.ok(!o.includes(OLD + '<'));
   assert.ok(o.includes('boston-ma'));
+});
+
+// Dec 2 2026: only cities move. The moved city's today page stays at the old address, and links to it say so.
+const card = '<section class="rtt-pe-ride" id="ev-a" data-cal="{&quot;n&quot;:&quot;Santa A&quot;,&quot;d&quot;:[[&quot;2026-12-05&quot;,&quot;10:00&quot;,&quot;12:00&quot;]]}" data-xf-ty="santa" data-xf-fl=" free "><h3>Santa A</h3></section>';
+const cityPage = `<html><head><title>NYC Christmas Events</title><link rel="canonical" href="https://www.rallytakesthetrain.com${NEW}"></head><body><h1 class="entry-title">Christmas Events for Kids in New York City (2026)</h1><script type="application/ld+json">{"startDate":"2026-12-05T10:00:00-05:00"}</script>${card}</body></html>`;
+await t('the city page links its today page at the old address', async () => {
+  const ag = mdAgenda(cityPage, '2026-12-02', 14 * 60, {}) || '';
+  assert.ok(ag.includes(`href="${OLD}/this-weekend"`) && !ag.includes(`${NEW}/this-weekend`));
 });
 console.log(n, 'passed');
