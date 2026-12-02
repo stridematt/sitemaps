@@ -360,4 +360,34 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(e.eventSchedule.some((s) => s.startTime === "10:00:00"));
   console.log("ok departures, times and price tiers");
 }
+// Next up: every train page links the kids' events page exactly once in its content (Dec 2 2026)
+{
+  const KIDS = /href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-events-for-kids\/?"/g;
+  const mainOf = (h) => { const a = h.search(/<main[\s>]/), b = h.lastIndexOf("</main>"); return a >= 0 && b > a ? h.slice(a, b) : h; };
+  const kidsIn = (h) => (mainOf(h).match(KIDS) || []).length;
+  const card = (h) => (h.match(/id="rtt-next-up"/g) || []).length;
+  const wrap = (h) => h.replace(/^([\s\S]*<body[^>]*>)/, "$1<main>").replace("</body>", "</main></body>");
+  const ridePg = TR.trRidePage(GUIDE, T.list.find((x) => T.byPage.get(x.page) === x) || T.list[0], T, "2026-12-02", deps, null);
+  const wkPg = TR.trWeekendPage(GUIDE, "new-york", T, deps, null);
+  const guidePg = await TR.trGuideLayer(wrap(GUIDE), "new-york", T, null);
+  for (const [nm, h] of [["ride", ridePg], ["weekend", wkPg], ["guide", guidePg]]) {
+    assert.ok(h, nm + " page built");
+    assert.equal(card(h), 1, nm + ": one Next up card");
+    assert.equal(kidsIn(h), 1, nm + ": the kids' page linked once in the content");
+    assert.match(h, /Next up<\/span><span class="rtt-nextup__t">Find a Christmas event near you/);
+    assert.doesNotMatch(h.match(/<section class="rtt-nextup"[\s\S]*?<\/section>/)[0], /[–—!]/, nm + ": no long dashes or exclamation marks");
+  }
+  // the guide card sits after the post, before the tags row
+  const g2 = await TR.trGuideLayer(wrap(GUIDE.replace("</article>", '<div class="blog-meta-item blog-meta-item--tags">tags</div></article>')), "new-york", T, null);
+  assert.ok(g2.indexOf('id="rtt-next-up"') < g2.indexOf("blog-meta-item--tags"), "card before the tags");
+  // a page whose content already links the kids' page gets no card; running twice adds nothing
+  const linked = wrap(SHELL('<p><a href="/christmas-events-for-kids">Christmas events</a></p>'));
+  assert.equal(TR.trAddNextUp(linked), linked, "no duplicate where the content already links it");
+  const once = TR.trAddNextUp(wrap(SHELL("<p>Trains.</p>")));
+  assert.equal(card(once), 1); assert.equal(TR.trAddNextUp(once), once, "idempotent");
+  // a link only in the header or footer (outside <main>) still gets the card
+  const hdr = SHELL("<p>x</p>").replace(/(<body[^>]*>)/, '$1<header><a href="/christmas-events-for-kids">Christmas Events</a></header><main>').replace("</body>", "</main></body>");
+  assert.equal(card(TR.trAddNextUp(hdr)), 1, "header link does not count");
+  ok("Next up: find a Christmas event near you, once per train page");
+}
 console.log(`${n} train tests passed`);
