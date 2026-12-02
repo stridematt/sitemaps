@@ -133,14 +133,19 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const r = await get(path);
     const out = await r.text();
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
-    const before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
+    let before = inlineScripts(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
     const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"'));   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
+    // JSON data blocks are moved up into <head> on purpose (hoistLd, Googlebot's 2MB cutoff), so they are
+    // checked on their own (same count, every one parses) and the other scripts are compared in order
+    const isJ = ([attrs]) => /json/i.test(attrs);
+    assert.equal(after.filter(isJ).length, before.filter(isJ).length, path + ' json blocks');
+    after.filter(isJ).forEach(([, code]) => { if (code.trim()) JSON.parse(code); });
+    before = before.filter((x) => !isJ(x));
     let changed = 0;
-    after.forEach(([attrs, code], i) => {
-      if (/json/i.test(attrs)) { if (code.trim()) JSON.parse(code); return; } // data blocks may be healed; they must still parse
+    after.filter((x) => !isJ(x)).forEach(([attrs, code], i) => {
       if (code !== before[i][1]) {
         // a script whose only change is the live total in the site title is expected and not counted
         const tn = (code.match(/Christmas Events for Kids Near Me 2026: ([\d,]+\+?) Events/) || [])[1];
