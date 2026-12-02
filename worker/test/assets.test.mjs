@@ -14,16 +14,16 @@ const page = `<html><head><style id="a-css" media="screen">${big('.a{color:red}'
 <script type="module" async>${big('import("/x.js");')}</script>
 <script src="/ext.js"></script></head><body>
 <svg><style>${big('.s{}')}</style></svg><noscript><style>${big('.n{}')}</style></noscript>
-<!-- <script>${big('commented()')}</script> --><p>Body text</p><script>${big('document.write("x")')}</script></body></html>`;
+<!-- <script>${big('commented()')}</script> --><p>Body text</p><script>${big('var icon="<svg viewBox=0><path/></svg>"; var c="<!-- x -->";')}</script><script>${big('document.write("x")')}</script></body></html>`;
 
 await t('large scripts and styles become files, in place, with the same attributes', async () => {
   const { html, moved } = await externalize(page, kv);
-  assert.equal(moved, 5, 'absolute https: and data: urls move');
+  assert.equal(moved, 6, 'absolute https: and data: urls move; a script with <svg> or <!-- in its text moves');
   assert.match(html, /<link rel="stylesheet" href="\/rtt\/s\/[0-9a-f]{24}\.css" id="a-css" media="screen">/);
   assert.match(html, /<script data-cfasync="false" src="\/rtt\/s\/[0-9a-f]{24}\.js"><\/script>/, 'async dropped: an inline script ran in place');
   assert.match(html, /<script type="module" async src="\/rtt\/s\/[0-9a-f]{24}\.js"><\/script>/, 'module keeps its attributes');
   assert.ok(html.indexOf('/rtt/s/') < html.indexOf('<p>Body text</p>') && html.lastIndexOf('/rtt/s/') > html.indexOf('<p>Body text</p>'), 'order kept');
-  assert.equal(store.size, 5);
+  assert.equal(store.size, 6);
 });
 await t('structured data, JSON, small blocks, relative CSS urls, SVG, noscript and comments stay inline', async () => {
   const { html } = await externalize(page, kv);
