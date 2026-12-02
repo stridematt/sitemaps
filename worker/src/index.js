@@ -8455,6 +8455,21 @@ var RTT_REDIRECTS = {
   // two event pages for Pine Creek's Santa Claus Express; keep the Wall Township one
   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
 };
+// Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
+// crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
+// slug, so the counts still find the event.
+var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
+function redirectLinks(html) {
+  if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
+  let out = html;
+  for (const k of RTT_REDIRECT_KEYS) {
+    if (!out.includes(k)) continue;
+    const to = RTT_REDIRECTS[k], esc = k.replace(/[.*+?^${}()|[\]\\/]/g, "\\$&");
+    out = out.replace(new RegExp('(href=["\']|"(?:url|item)"\\s*:\\s*")((?:https://www\\.rallytakesthetrain\\.com)?)' + esc + '/?(?=["\'#?])', "g"), (m, a, host) => a + host + to);
+  }
+  return out;
+}
+__name(redirectLinks, "redirectLinks");
 var SITEMAP_FIX = [
   "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/sitemap/fix.json",
   "https://sitemaps.rallytakesthetrain.com/tools/sitemap/fix.json"
@@ -8750,6 +8765,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const html = await res.text();
           let out = mdRobots(html);
           try { out = rewriteMoves(out); } catch (e) {}
+          try { out = redirectLinks(out); } catch (e) {}
           try { out = mdAdNoteFix(out); } catch (e) {}
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
@@ -8829,5 +8845,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
