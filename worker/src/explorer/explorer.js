@@ -71,8 +71,25 @@
     c.insertBefore(row, c.firstChild);
     e.row = row;
   });
+  // an in-feed ad inside a card the first time a visitor opens it, between the facts and "The season" (Dec 2 2026,
+  // AdSense unit 8923300643, fluid). Only where Google's ad script is on the page (never for Ad-Free pass holders),
+  // at most CARD_ADS per visit, and it hides itself when Google has nothing to show.
+  var CARD_ADS = 8, cardAds = 0;
+  function cardAd(e) {
+    if (e.ad || cardAds >= CARD_ADS || e.past) return;
+    if (!d.querySelector('script[src*="adsbygoogle.js"]')) return;
+    var at = e.c.querySelector(':scope > .rtt-xc'); if (!at) return;
+    var box = d.createElement('aside');
+    box.className = 'rtt-ad ex-ad'; box.setAttribute('aria-label', 'Advertisement');
+    box.innerHTML = '<p class="rtt-ad__label">Advertisement<a class="rtt-af-link" href="/ad-free">Hide ads for $1 →</a></p>' +
+      '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="ca-pub-9969492367151468" data-ad-slot="8923300643"></ins>';
+    at.parentNode.insertBefore(box, at.nextSibling);
+    e.ad = 1; cardAds++;
+    try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (x) {}
+  }
   function toggle(e, open, user) {
     e.c.classList.toggle('ex-open', open); e.row.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open && user) cardAd(e);
     if (open && user) { try { history.replaceState(null, '', '#' + e.c.id); } catch (x) {} try { w.dispatchEvent(new Event('resize')); } catch (x) {} }
     if (!open && user && location.hash === '#' + e.c.id) { try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {} }
     try { if (open && w.gtag) w.gtag('event', 'explorer_open', { event_name_rtt: e.name.slice(0, 90) }); } catch (x) {}
