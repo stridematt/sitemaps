@@ -162,6 +162,7 @@ function trNextRun(t, day) { if (t.exact && t.dates) return t.dates.find((d) => 
 function trWeekend(day) { const w = trWd(day); if (w === 6) return [day, trAddDays(day, 1)]; if (w === 0) return [day]; return [trAddDays(day, 6 - w), trAddDays(day, 7 - w)]; }
 function trRunsOn(t, days) { return days.filter((d) => trDayState(t, d) === "runs"); }
 function trStatus(t, day) {
+  if (t.status === "postponed" || t.status === "cancelled") return { k: "post", l: `${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}` };
   const s = trDayState(t, day);
   if (s === "ended") return { k: "ended", l: "Season over" };
   if (t.sold_out) return { k: "sold", l: "Sold out" };
@@ -275,6 +276,12 @@ function trEvent(t, day, url, eventId) {
   if (t.start) ev.startDate = trIso(t.start, first && first[0] === t.start && first[1] || (t.exact && t.times && t.times[0]) || null, t.tz);
   if (t.end) ev.endDate = t.end;
   if (!ev.startDate && t.ev_start) ev.startDate = t.ev_start;
+  // a ride that is not running this season says so, with the dates that had been announced (schema.org eventStatus)
+  if (t.status === "postponed" || t.status === "cancelled") {
+    ev.eventStatus = t.status === "postponed" ? "https://schema.org/EventPostponed" : "https://schema.org/EventCancelled";
+    if (!ev.startDate && t.orig_start) ev.startDate = trIso(t.orig_start, null, t.tz);
+    if (!ev.endDate && t.orig_end) ev.endDate = t.orig_end;
+  }
   if (t.minutes) ev.duration = `PT${Math.floor(t.minutes / 60) ? Math.floor(t.minutes / 60) + "H" : ""}${t.minutes % 60 ? (t.minutes % 60) + "M" : ""}`;
   const off = trOffer(t, day); if (off) ev.offers = off;
   if (t.image) ev.image = [t.image];
@@ -341,7 +348,7 @@ var TR_CSS = `<style id="rtt-tr-css">.rtt-tr__day em{display:block;font-style:no
 .rtt-tr__tags{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .rtt-tr__tag{display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.02em;background:#f3ede4;color:#5a4636}
 .rtt-tr__tag--ok{background:#e4f1e8;color:#1f6b45}.rtt-tr__tag--today,.rtt-tr__tag--wk{background:#fde8d4;color:#8a3b12}
-.rtt-tr__tag--sold,.rtt-tr__tag--ended{background:#f1e4e2;color:#8c2f26}.rtt-tr__tag--few{background:#fff3cf;color:#6b4e00}.rtt-tr__tag--lic{background:#e8ecf7;color:#2b3d73}
+.rtt-tr__tag--sold,.rtt-tr__tag--ended,.rtt-tr__tag--post{background:#f1e4e2;color:#8c2f26}.rtt-tr__tag--few{background:#fff3cf;color:#6b4e00}.rtt-tr__tag--lic{background:#e8ecf7;color:#2b3d73}
 .rtt-tr__all{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:14px 18px;border-radius:999px;background:#b8443a;color:#fff!important;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
 .rtt-tr__all:hover{background:#9c3830}
 .rtt-tr__all--ghost{background:#fff;color:#2b2622!important;border:2px solid rgba(43,38,34,.16)}.rtt-tr__all--ghost:hover{background:#fff;border-color:#2b2622}
@@ -377,7 +384,7 @@ section.rtt-pe-ride.is-hid{display:none!important}
 /* ---------- pieces of markup ---------- */
 function trTags(t, day, withState) {
   // "Confirmed" only when we have checked this season's dates against the railroad (or the ride has a verified page)
-  const st = trStatus(t, day), out = t.sched_checked || t.event || t.museum_verified ? [`<span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span>`] : [];
+  const st = trStatus(t, day), out = !t.status && (t.sched_checked || t.event || t.museum_verified) ? [`<span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span>`] : [];
   if (st.k) out.push(`<span class="rtt-tr__tag rtt-tr__tag--${st.k}">${st.l}</span>`);
   if (t.licensed) out.push(`<span class="rtt-tr__tag rtt-tr__tag--lic">Licensed Polar Express</span>`);
   else if (t.santa) out.push(`<span class="rtt-tr__tag">Santa on board</span>`);
@@ -1327,12 +1334,13 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const sameState = inState.length >= 2;
   const near = sameState ? inState : T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 3);
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
-  const tail = ` ${TR_YEAR}: Dates & Tickets`;
-  const titles = [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
+  const off = t.status === "postponed" || t.status === "cancelled";
+  const tail = off ? ` ${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}` : ` ${TR_YEAR}: Dates & Tickets`;
+  const titles = off ? [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}`, `${nm}${tail}`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`] : [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
   const title = titles.find((x) => x.length <= 65) || titles[3];
-  const descs = [`${nm} in ${t.town}, ${t.st}, ${TR_YEAR}: ${trSpan(t) || "dates"}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for kids, families and couples.`,
+  const descs = off && t.status_note ? [`${nm} in ${t.town}, ${t.st}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`] : [`${nm} in ${t.town}, ${t.st}, ${TR_YEAR}: ${trSpan(t) || "dates"}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for kids, families and couples.`,
     `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. Dates, tickets and tips for families.`];
-  const desc = descs.find((x) => x.length <= 160) || trClip(descs[1], 158);
+  const desc = descs.find((x) => x.length <= 160) || trClip(descs[descs.length - 1], 158);
   const faq = t.story && t.story.qa && t.story.qa.length ? t.story.qa : trFaq(t, day);
   const facts = [["Railroad", t.railroad_url ? `<a href="${trEsc(t.railroad_url)}" target="_blank" rel="noopener">${trEsc(t.railroad)}</a>` : trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)],
     ["Price", trEsc(t.price)], ["Tickets", trEsc(t.tickets)], ["Best ages", trEsc(t.best_ages)], ["What's included", trEsc(t.included)]].filter((x) => x[1]);
@@ -1347,12 +1355,12 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const prices = tiers.length ? `<h2 class="rtt-wk__h2" id="tr-prices">${TR_YEAR} ticket prices</h2><table class="rtt-tr__px"><thead><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${tiers.map(([l, pr, n]) => `<tr><th scope="row">${trEsc(l)}${n ? `<small>${trEsc(n)}</small>` : ""}</th><td>${+pr === 0 ? "Free" : "$" + (+pr % 1 ? (+pr).toFixed(2) : +pr)}</td></tr>`).join("")}</tbody></table>${t.fee_note ? `<p class="rtt-tr__note">${trEsc(t.fee_note)}</p>` : ""}` : "";
   const body = `${trPageCss(deps)}${TR_CSS}${TR_GL_CSS}${TR_RP_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span>${trEsc(nm)}</span></nav>
-<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>
+<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
 <div class="rtt-ride-tags">${trTags(t, day)}</div>
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
-${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
+${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
+${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${trPolarWatchRead(t)}${trGifts(t, nmB)}
 ${trDayOutHtml(t, T, out, day)}

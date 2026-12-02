@@ -628,7 +628,7 @@ def write_sql(rides):
              r['railroad_url'], r['museum'], r['page'], (r['event'] or '').replace('/christmas-events/', '') or None, r['station'], r['lat'],
              r['lng'], r['licensed'], r['santa'], r['steam'], r['evening'], r['dinner'], r['sensory'], r['free'], r['price_low'],
              r['price_high'], r['minutes'], (r['ages'] or [None, None])[0], (r['ages'] or [None, None])[1], r['start'], r['end'],
-             r['dated'], r['sold_out'], r['few_left'], r['book'], r['season'], r['price'], r['tickets'], r['tz'], 'live', r.get('dup_of')]
+             r['dated'], r['sold_out'], r['few_left'], r['book'], r['season'], r['price'], r['tickets'], r['tz'], r.get('status') or 'live', r.get('dup_of')]
         lines.append(f"INSERT INTO rtt_trains ({','.join(cols)}) VALUES ({','.join(sql_str(x) for x in v)});")
         for d in r['dates']:
             for t in (r['times'] or [None]):
@@ -663,6 +663,31 @@ def apply_stories(rides, states=None):
                     v['note'] = N[k]
                 else:
                     v.pop('note', None)
+
+
+def apply_status(rides):
+    """Rides that are not running this season (status.json, keyed by ride id, written from the operator's own page).
+    A postponed ride keeps its page, loses its departures, and keeps the announced dates as orig_start/orig_end so
+    the Event schema can say EventPostponed instead of listing trains that will not run."""
+    try:
+        S = json.load(open(os.path.join(HERE, 'status.json'), encoding='utf-8'))
+    except Exception:
+        return
+    for r in rides:
+        s = S.get(r.get('dup_of') or r['id'])
+        if not s or s.get('status') not in ('postponed', 'cancelled'):
+            continue
+        r['status'] = s['status']
+        r['status_note'], r['status_source'], r['status_checked'] = s.get('note'), s.get('source'), s.get('checked')
+        r['orig_start'], r['orig_end'] = r.get('start'), r.get('end')
+        r.update({'dates': [], 'times': [], 'sched': {}, 'exact': False, 'dated': False, 'start': None, 'end': None,
+                  'departures': 0, 'sold_out': False, 'few_left': False, 'tiers': []})
+        r.pop('sold_dates', None)
+        r.pop('sched_checked', None)
+        if s.get('season'):
+            r['season'] = s['season']
+        if s.get('tickets'):
+            r['tickets'] = s['tickets']
 
 
 def apply_schedules(rides):
@@ -734,6 +759,7 @@ def main():
     geocode_missing(rides)
     assign_pages(rides)
     apply_schedules(rides)
+    apply_status(rides)
     uniq = [r for r in rides if not r.get('also_in')]
     by_state = {}
     for s in states:
