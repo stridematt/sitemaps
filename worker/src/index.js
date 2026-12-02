@@ -1647,8 +1647,8 @@ var FOLDS = [
   // the biggest events: heading and intro stay, the picks and the link lists fold
   { open: /<nav id="rtt-big"[^>]*>/, tag: "nav", keep: /<h2[\s\S]*?<\/h2>\s*<p\b[^>]*>[\s\S]*?<\/p>/, label: "Our top picks this season", btn: "See the picks", count: /<li\b/g, unit: "picks", stop: /<ul\b/ },
   // Christmas break and sensory-friendly lists: kicker, heading and intro stay
-  { open: /<section class="h rtt-plan rtt-plan--break"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "What’s on December 26 to 30", btn: "See the list", ad: 1 },
-  { open: /<section class="h rtt-plan rtt-plan--calm"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "The sensory-friendly list", btn: "See the list", ad: 1 },
+  { open: /<section class="h rtt-plan rtt-plan--break\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "What’s on December 26 to 30", btn: "See the list", ad: 1 },
+  { open: /<section class="h rtt-plan rtt-plan--calm\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "The sensory-friendly list", btn: "See the list", ad: 1 },
   // towns near the city
   { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*Christmas events near )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: "Towns near New York City", btn: "See towns", count: /<a\b/g, unit: "towns" },
 ];

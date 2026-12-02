@@ -37,7 +37,7 @@ t('the live and email links leave every card and are kept once in a template for
 t('long blocks fold under their heading; text and structured data stay in the page', () => {
   const ld = '<script type="application/ld+json">{"@graph":[]}</script>';
   const p = `<html><head>${ld}</head><body><section class="rtt-how rtt-how--own" data-own><ul class="rtt-how__who"><li>With our kids: Santa and trains all day long</li></ul><h2 id="rtt-how-h" class="rtt-how__h">How we’d use this guide</h2><ol class="rtt-how__steps"><li>Use the filters to narrow it down</li></ol></section>`
-    + `<section class="h rtt-plan rtt-plan--break" id="rtt-break"><p class="rtt-plan__k">Christmas break</p><h2 id="rtt-break-h">Dec 26 to 30</h2><p class="rtt-plan__lede">The week after Christmas.</p><div class="rtt-plan__cols"><div class="rtt-plan__g"><h3>Shows</h3><ul><li>Rockettes through January 4, with plenty more</li></ul></div></div></section>`
+    + `<section class="h rtt-plan rtt-plan--break rtt-pz" id="rtt-break"><p class="rtt-plan__k">Christmas break</p><h2 id="rtt-break-h">Dec 26 to 30</h2><p class="rtt-plan__lede">The week after Christmas.</p><div class="rtt-plan__cols"><div class="rtt-plan__g"><h3>Shows</h3><ul><li>Rockettes through January 4, with plenty more</li></ul></div></div></section>`
     + `<section class="h rtt-plan" id="rtt-days"><details class="rtt-pl__d" data-plan="kids" open><summary>x</summary><p>plan</p></details></section></body></html>`;
   const out = foldPage(p);
   assert.ok(out.includes(ld));
