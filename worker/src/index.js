@@ -1396,6 +1396,94 @@ function movedPage(method) {
   return new Response(method === "HEAD" ? null : MOVED_HTML, { status: 410, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300", "x-robots-tag": "noindex", "x-rtt-moved": "1" } });
 }
 __name(movedPage, "movedPage");
+/* ---- Dec 2 2026: shared scripts and styles out of the page (NYC pilot). Large inline <script> and <style> blocks are
+   moved into files named by their content (/rtt/s/<hash>.js|.css, stored in KV rtt-page-assets, cached for a year by
+   browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
+   HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
+   JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities"]);
+var EXT_MIN = 1500;
+var EXT_MAX_BLOCKS = 200;
+var EXT_TTL = 60 * 60 * 24 * 45;
+var EXT_SEEN = new Set();
+var ASSET_PREFIX = "/rtt/s/";
+var EXT_JS_TYPE = /^(?:|text\/javascript|application\/javascript|application\/x-javascript|module)$/i;
+async function extHash(text) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+__name(extHash, "extHash");
+function extAttr(attrs, name) {
+  const m = attrs.match(new RegExp("\\s" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i"));
+  return m ? (m[1] ?? m[2] ?? m[3] ?? "") : null;
+}
+__name(extAttr, "extAttr");
+// a url() or @import that is relative to the page (not absolute, root-relative, data: or #fragment)
+function extRelUrl(css) {
+  const abs = (u) => /^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(u.trim());
+  for (const m of css.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)]*))\s*\)/gi)) if (!abs(m[1] ?? m[2] ?? m[3] ?? "")) return true;
+  for (const m of css.matchAll(/@import\s+(?:url\()?\s*["']?([^"')\s;]+)/gi)) if (!abs(m[1])) return true;
+  return false;
+}
+__name(extRelUrl, "extRelUrl");
+async function externalize(html, kv) {
+  if (!kv || !html) return { html, moved: 0 };
+  const parts = String(html).split(/(<svg\b[\s\S]*?<\/svg>|<noscript\b[\s\S]*?<\/noscript>|<template\b[\s\S]*?<\/template>|<textarea\b[\s\S]*?<\/textarea>|<!--[\s\S]*?-->)/i);
+  const jobs = [];
+  for (let i = 0; i < parts.length; i += 2) {
+    parts[i] = parts[i].replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body) => {
+      if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN || /\ssrc\s*=/i.test(attrs)) return all;
+      const type = (extAttr(attrs, "type") || "").trim();
+      if (!EXT_JS_TYPE.test(type)) return all;
+      const j = { body, orig: all, ext: "js", ph: "\u0000EXT" + jobs.length + "\u0000" };
+      // an inline classic script ignores async/defer; the file must too, so it still runs in place
+      const keep = /^module$/i.test(type) ? attrs : attrs.replace(/\s(?:async|defer)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, "");
+      j.tag = (h) => `<script${keep} src="${ASSET_PREFIX}${h}.js"></script>`;
+      jobs.push(j);
+      return j.ph;
+    }).replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi, (all, attrs, body) => {
+      if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN) return all;
+      // relative url()/@import would resolve against the file, not the page: leave those inline
+      if (extRelUrl(body)) return all;
+      const id = extAttr(attrs, "id"), media = extAttr(attrs, "media");
+      const j = { body, orig: all, ext: "css", ph: "\u0000EXT" + jobs.length + "\u0000" };
+      j.tag = (h) => `<link rel="stylesheet" href="${ASSET_PREFIX}${h}.css"${id != null ? ` id="${id}"` : ""}${media != null ? ` media="${media}"` : ""}>`;
+      jobs.push(j);
+      return j.ph;
+    });
+  }
+  if (!jobs.length) return { html, moved: 0 };
+  let out = parts.join("");
+  const hashes = await Promise.all(jobs.map((j) => extHash(j.body)));
+  // store each file before the page that points at it goes out (once per file per isolate)
+  const fresh = jobs.map((j, i) => [j, hashes[i] + "." + j.ext]).filter(([, k]) => !EXT_SEEN.has(k));
+  const failed = new Set();
+  await Promise.all(fresh.map(async ([j, k]) => {
+    try {
+      const have = await kv.get(k, { cacheTtl: 3600 });
+      if (have === null) await kv.put(k, j.body, { expirationTtl: EXT_TTL });
+      EXT_SEEN.add(k);
+    } catch (e) { failed.add(k); console.log("asset store", k, e && e.message); }
+  }));
+  let moved = 0;
+  jobs.forEach((j, i) => {
+    const k = hashes[i] + "." + j.ext;
+    // a file that could not be stored stays inline, exactly as it was
+    out = out.replace(j.ph, () => { if (failed.has(k)) return j.orig; moved++; return j.tag(hashes[i]); });
+  });
+  return { html: out, moved };
+}
+__name(externalize, "externalize");
+async function serveAsset(path, kv, method) {
+  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css)$/);
+  if (!m || !kv) return new Response("Not found", { status: 404 });
+  const body = await kv.get(m[1] + "." + m[2], { cacheTtl: 86400 });
+  if (body === null) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
+  return new Response(method === "HEAD" ? null : body, { headers: {
+    "content-type": m[2] === "js" ? "text/javascript; charset=utf-8" : "text/css; charset=utf-8",
+    "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
+}
+__name(serveAsset, "serveAsset");
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -8272,6 +8360,7 @@ var index_default = {
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
+      if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(du.pathname, env && env.RTT_ASSETS, request.method);
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env); if (mv.gone.has(normPath(du.pathname))) return movedPage(request.method); }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
@@ -8300,8 +8389,12 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
           if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
+          if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved; } catch (e) { console.log("externalize", e && e.message); }
+          }
           const r = new Response(out, res);
           r.headers.delete("content-length");
+          if (typeof extMoved === "number") r.headers.set("x-rtt-ext", String(extMoved));
           return r;
         } catch (e) { return res; }
       }
@@ -8360,5 +8453,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

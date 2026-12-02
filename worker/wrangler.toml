@@ -49,6 +49,11 @@ database_id = "b02b08f8-ba97-419f-ab1c-a9c658365e96"
 [triggers]
 crons = ["*/10 * * * *"]
 
+# Page assets (Dec 2 2026): shared scripts and styles moved out of big pages, served at /rtt/s/<hash>.js|.css.
+[[kv_namespaces]]
+binding = "RTT_ASSETS"
+id = "df3c9020f76545b790ac4ba5d31d6147"
+
 [[kv_namespaces]]
 binding = "SCHEDULER_KV"
 id = "3cc6bc64dfd847d78c6203888a132b40"
