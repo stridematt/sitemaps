@@ -250,7 +250,8 @@ async function sitemap(env, page) {
     return xml(s + "</sitemapindex>\n");
   }
   if (page > pages) return new Response("Not found", { status: 404 });
-  const { results } = await env.EVENTS_DB.prepare("SELECT slug, file FROM rtt_event_images ORDER BY slug LIMIT ? OFFSET ?")
+  // a city page that moved (pages.status 'gone') is left out: it answers 410
+  const { results } = await env.EVENTS_DB.prepare("SELECT i.slug, i.file FROM rtt_event_images i LEFT JOIN pages p ON p.slug=i.slug AND p.kind='city' WHERE p.status IS NULL OR p.status<>'gone' ORDER BY i.slug LIMIT ? OFFSET ?")
     .bind(PAGE_SIZE, (page - 1) * PAGE_SIZE).all();
   let s = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n';
   for (const r of results) {
