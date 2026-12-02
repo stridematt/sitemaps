@@ -1,5 +1,5 @@
 // Event explorer wiring (the client script is checked in a real browser). Run: node test/explorer.test.mjs
-import { explorerPage } from '../src/index.js';
+import { explorerPage, foldPage } from '../src/index.js';
 import { EX_JS, EX_CSS } from '../src/explorer/explorer-assets.js';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
@@ -33,5 +33,19 @@ t('the live and email links leave every card and are kept once in a template for
   assert.match(out, /<template id="rtt-ex-tpl"><a class="rtt-mdl [^>]*>[\s\S]*?<\/a><a class="rtt-alc-go"[\s\S]*?<\/a><\/template><script data-cfasync="false" id="rtt-ex-js">/);
   for (const k of ['a', 'b', 'c']) assert.ok(out.includes(`href="/christmas-events/${k}"`) && out.includes(`data-sh-ev="${k}"`));
   assert.ok(EX_JS.includes("getElementById('rtt-ex-tpl')"));
+});
+t('long blocks fold under their heading; text and structured data stay in the page', () => {
+  const ld = '<script type="application/ld+json">{"@graph":[]}</script>';
+  const p = `<html><head>${ld}</head><body><section class="rtt-how rtt-how--own" data-own><ul class="rtt-how__who"><li>With our kids: Santa and trains all day long</li></ul><h2 id="rtt-how-h" class="rtt-how__h">How we’d use this guide</h2><ol class="rtt-how__steps"><li>Use the filters to narrow it down</li></ol></section>`
+    + `<section class="h rtt-plan rtt-plan--break rtt-pz" id="rtt-break"><p class="rtt-plan__k">Christmas break</p><h2 id="rtt-break-h">Dec 26 to 30</h2><p class="rtt-plan__lede">The week after Christmas.</p><div class="rtt-plan__cols"><div class="rtt-plan__g"><h3>Shows</h3><ul><li>Rockettes through January 4, with plenty more</li></ul></div></div></section>`
+    + `<section class="h rtt-plan" id="rtt-days"><details class="rtt-pl__d" data-plan="kids" open><summary>x</summary><p>plan</p></details></section></body></html>`;
+  const out = foldPage(p);
+  assert.ok(out.includes(ld));
+  assert.match(out, /<section class="rtt-how rtt-how--own" data-own><h2 id="rtt-how-h"[^>]*>How we’d use this guide<\/h2><details class="rtt-faqbox rtt-fold">/);
+  assert.match(out, /<p class="rtt-plan__lede">The week after Christmas.<\/p><details class="rtt-faqbox rtt-fold" data-open-ad><summary>[\s\S]*?<\/summary><div class="rtt-fold__b"><div data-ad-after class="rtt-plan__cols">/);
+  assert.ok(!/data-plan="kids" open/.test(out));
+  const txt = (x) => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  for (const w of ['With our kids: Santa and trains all day long', 'Use the filters to narrow it down', 'Rockettes through January 4, with plenty more']) assert.ok(txt(out).includes(w));
+  assert.equal(foldPage(out), out);
 });
 console.log(n, 'passed');

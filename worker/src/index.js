@@ -1625,6 +1625,57 @@ async function kidsWeather(html, geoPath, ctx, env) {
   const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + KWX_CSS + out.slice(h);
   return out;
 }
+/* Dec 2 2026 (Matt: "as much collapsed as possible to drive engagement, everything still readable by Google and in
+   schema"): on explorer pages each long block keeps its heading (and its one-line intro) on screen, and the rest sits
+   in the same "Looking for an answer?"-style bar the FAQs use (details.rtt-faqbox). Everything stays in the HTML,
+   so search engines read it; structured data is untouched. Bars marked ad open with one ad (data-open-ad). */
+function elEnd(html, start, tag) {
+  const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi"); re.lastIndex = start; let depth = 0, t;
+  while ((t = re.exec(html))) { depth += t[1] ? -1 : 1; if (!depth) return t.index + t[0].length; }
+  return -1;
+}
+function foldBar(label, open, body, ad, chip) {
+  const go = `<span class="rtt-faqbox__go" data-o="${open}"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>`;
+  const b = ad ? body.replace(/^(\s*<(?!details\b)[a-z0-9]+\b)/i, "$1 data-ad-after") : body;
+  return `<details class="rtt-faqbox rtt-fold"${ad ? " data-open-ad" : ""}><summary><span class="rtt-faqbox__q">${label}</span>${chip ? `<span class="rtt-faqbox__n">${chip}</span>` : ""}${go}</summary><div class="rtt-fold__b">${b}</div></details>`;
+}
+var FOLDS = [
+  // "How we'd use this guide": the heading stays, who it's for and the steps fold
+  { open: /<section class="rtt-how\b[^"]*"[^>]*>/, tag: "section", head: "h2", label: "Who this guide is for, and how to use it", btn: "Read it" },
+  // Coming up today and this weekend: heading, the summary line and the live link stay
+  { open: /<section class="rtt-ag\b[^"]*"[^>]*>/, tag: "section", keep: [/<a class="rtt-ag__cta"[\s\S]*?<\/a>/, /<p class="rtt-ag__sum"[\s\S]*?<\/p>/], label: "What’s on today and this weekend", btn: "See the list" },
+  // the biggest events: heading and intro stay, the picks and the link lists fold
+  { open: /<nav id="rtt-big"[^>]*>/, tag: "nav", keep: /<h2[\s\S]*?<\/h2>\s*<p\b[^>]*>[\s\S]*?<\/p>/, label: "Our top picks this season", btn: "See the picks", count: /<li\b/g, unit: "picks", stop: /<ul\b/ },
+  // Christmas break and sensory-friendly lists: kicker, heading and intro stay
+  { open: /<section class="h rtt-plan rtt-plan--break\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "What’s on December 26 to 30", btn: "See the list", ad: 1 },
+  { open: /<section class="h rtt-plan rtt-plan--calm\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "The sensory-friendly list", btn: "See the list", ad: 1 },
+  // towns near the city
+  { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*Christmas events near )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: "Towns near New York City", btn: "See towns", count: /<a\b/g, unit: "towns" },
+];
+function foldPage(html) {
+  let out = String(html);
+  for (const f of FOLDS) {
+    const m = f.open.exec(out); if (!m || out.slice(m.index, m.index + 3000).includes("rtt-fold")) continue;
+    const a = m.index + m[0].length, end = elEnd(out, m.index, f.tag); if (end < 0) continue;
+    const z = out.lastIndexOf("</", end - 1), inner = out.slice(a, z);
+    let vis, body;
+    if (f.head) {
+      const h = new RegExp(`<${f.head}\\b[^>]*>[\\s\\S]*?<\\/${f.head}>`).exec(inner); if (!h) continue;
+      vis = h[0]; body = inner.slice(0, h.index) + inner.slice(h.index + h[0].length);
+    } else {
+      const k = [].concat(f.keep).map((r) => r.exec(inner)).filter(Boolean)[0]; if (!k) continue;
+      const cut = k.index + k[0].length; vis = inner.slice(0, cut); body = inner.slice(cut);
+    }
+    if (body.replace(/<[^>]+>|\s/g, "").length < 40) continue;
+    const ul = f.stop ? body.search(/<\/ul>/) : -1, n = f.count ? (body.slice(0, ul >= 0 ? ul : body.length).match(f.count) || []).length : 0;
+    out = out.slice(0, a) + vis + foldBar(f.label, f.btn, body, f.ad, n > 2 ? `${n} ${f.unit}` : "") + out.slice(z);
+  }
+  // the perfect-day plans all start closed
+  out = out.replace(/(<details class="rtt-pl__d" data-plan="[a-z]+") open>/g, "$1>");
+  // the "keep the Christmas magic going" link list
+  out = out.replace(/<p class="rtt-more-links\b[^"]*">[\s\S]*?<\/p>/, (p) => p.includes("rtt-fold") ? p : foldBar("Keep the Christmas magic going", "See more", p, 0, ""));
+  return out;
+}
 function explorerPage(html) {
   if (!/<section\b[^>]*class="[^"]*\brtt-pe-ride\b/.test(html)) return html;
   let out = String(html);
@@ -1634,6 +1685,7 @@ function explorerPage(html) {
   /* Dec 2 2026 (Matt: new sections must not make the page heavier): the "Watch on Christmas Live" link and the
      "weekly email" link are the same in every card and only show once a card is opened. One copy of each goes in a
      <template>; the explorer adds them to a card when it opens. About 50 KB and ~800 elements less on NYC. */
+  try { out = foldPage(out); } catch (e) { console.log("fold", e && e.message); }
   let tplLive = "", tplMail = "";
   out = out.replace(/<section\b[^>]*class="[^"]*\brtt-pe-ride\b[^"]*"[\s\S]*?<\/section>/g, (card) => card
     .replace(/\s*<a class="rtt-mdl\b[^"]*"[\s\S]*?<\/a>/, (m) => { if (!tplLive) tplLive = m.trim(); return ""; })
@@ -8712,5 +8764,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
