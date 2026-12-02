@@ -1,0 +1,60 @@
+{
+ "la-new-orleans": {
+  "lede": "New Orleans boards The Polar Express inside Union Passenger Terminal at 1001 Loyola Avenue, the city's Amtrak station, from December 11 to 31 except Christmas Day. Departures run through the daytime, from 10 am into the evening, and the train loops through the Amtrak yard and Mid City while a cast performs the story in every car.",
+  "sections": [
+   {
+    "h": "A show on rails, not a sightseeing trip",
+    "p": [
+     "Rail Events Productions, which stages the ride here, says it plainly: this is not a scenic trip. The route stays mostly inside the Amtrak facility and Mid City, changes direction a few times, and all the attention is inside the car. Car hosts punch golden tickets, dancing chefs serve cocoa and Walker's Shortbread, everyone reads Chris Van Allsburg's book, and characters lead carols. There is no outdoor North Pole set in 2026; Santa comes aboard partway through to give each guest a silver sleigh bell.",
+     "Because trains run from 10 am, a family can ride before lunch or nap time instead of after dark. Older children hoping for snowy woods out the window should know the view is a rail yard and city streets."
+    ]
+   },
+   {
+    "h": "Choose a weekday morning and use the code",
+    "p": [
+     "There is one class, coach, and you choose your exact seats at checkout from a seating chart. Price is set by demand: value departures are $78 for adults and $69.50 for children 2 to 11, premium departures $99.25 and $90.50, with fees and tax included. The show is identical either way.",
+     "Rail Events is offering $10 off each ticket with code SILVERBELL10 on the 10 am, noon and 2 pm trains on December 14 to 17 and December 28 to 31. On a value departure, that is the lowest price on offer. Active-duty military and first responders can also get $5 off with ID."
+    ]
+   },
+   {
+    "h": "Getting in and out of Union Passenger Terminal",
+    "p": [
+     "Arrive about an hour before the time on your ticket, which is when boarding begins rather than when the train leaves. Check in at the Polar Express box office inside the terminal; it closes at the listed time, and late arrivals cannot board even if the rest of the family is already on. The whole visit takes about two hours.",
+     "There is no event parking, so you find your own near the station; the organizer points to Amtrak's parking information for the terminal. Boarding and getting off happen on an unheated platform, so bring a jacket to wear over the pajamas."
+    ]
+   },
+   {
+    "h": "Sensory friendly morning and accessibility",
+    "p": [
+     "The sensory friendly train runs Friday, December 18 at 10 am, with softer sound, few sudden effects, limited strobe and flashing light, and normal car lighting. The terminal and train are wheelchair accessible by a mobile lift on the platform, with wheelchair spaces in some coaches and, unlike some Polar Express trains, accessible restrooms on board. Choose the wheelchair space and companion seats at checkout.",
+     "Tickets are not refundable, but names can be changed before the event, and a date change can be requested for the whole order if seats exist. Children under two ride free on a lap with a named free infant ticket."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Where does the New Orleans Polar Express leave from?",
+    "New Orleans Union Passenger Terminal, 1001 Loyola Avenue. Check in at the Polar Express box office inside the terminal about an hour before your showtime."
+   ],
+   [
+    "Is there a discount code for the Polar Express in New Orleans?",
+    "Yes. Code SILVERBELL10 takes $10 off each ticket on the 10 am, noon and 2 pm departures on December 14 to 17 and December 28 to 31."
+   ],
+   [
+    "Is the New Orleans Polar Express a scenic ride?",
+    "No. The train runs mostly inside the Amtrak facility and Mid City, and the organizer says the focus is the live show inside the car."
+   ],
+   [
+    "When is the sensory friendly Polar Express in New Orleans?",
+    "Friday, December 18 at 10 am, with softer audio, limited strobe effects and normal car lighting."
+   ]
+  ],
+  "teaser": "Louisiana's Polar Express boards inside Union Passenger Terminal from December 11 to 31, with daytime trains and a cast performing in every car. Code SILVERBELL10 takes $10 off morning and early afternoon trains on set dates.",
+  "sources": [
+   "https://www.nolathepolarexpressride.com/faqs/",
+   "https://www.nolathepolarexpressride.com/theride/",
+   "https://www.nolathepolarexpressride.com/scheduling-tickets/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
