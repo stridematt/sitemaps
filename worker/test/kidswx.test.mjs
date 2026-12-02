@@ -12,13 +12,39 @@ const wx = { properties: { meta: { updated_at: new Date(now).toISOString() }, ti
 await t('the weather box names the city, the day and what to dress the kids in', () => {
   const box = kidsWeatherHtml(page, wx, true);
   assert.ok(box && box.includes('here’s the weather in New York City so you know how to dress them'));
-  assert.match(box, /If you’re bringing the kids (today|tomorrow)/);
-  assert.match(box, /\d+°<span> \/ \d+°<\/span>/);
+  assert.match(box, /If you’re bringing the kids (today|this afternoon or tonight|tomorrow)/);
+  assert.match(box, /\d+°<span> (\/ \d+°|now · \d+° tonight)<\/span>/);
   assert.ok(box.includes('Dress the kids') && box.includes('MET Norway'));
 });
 await t('no forecast: no box', () => { assert.equal(kidsWeatherHtml(page, null, true), null); });
 await t('a page without its own intro is left alone', async () => {
   const p = page.replace(' data-own', '');
   assert.equal(await kidsWeather(p, '/christmas-events/new-york-ny', { waitUntil() {} }, {}), p);
+});
+// the same forecast read at three times of day in New York (UTC-5): 10 am, 3 pm and 9 pm
+const at = (h) => { const d = new Date(now); d.setUTCHours(h + 5, 0, 0, 0); return d.getTime(); };
+const real = Date.now;
+await t('morning: today, high and low; good until noon', () => {
+  Date.now = () => at(10); try {
+    const box = kidsWeatherHtml(page, wx, true);
+    assert.ok(box.includes('bringing the kids today,'));
+    assert.match(box, /\d+°<span> \/ \d+°<\/span>/);
+    assert.equal(Date.parse(box.match(/data-until="([^"]+)"/)[1]), at(11));
+  } finally { Date.now = real; }
+});
+await t('afternoon: the temperature now and tonight, not a "high" for a day that is half over; good until 7 pm or the next forecast', () => {
+  Date.now = () => at(15); try {
+    const box = kidsWeatherHtml(page, wx, true);
+    assert.ok(box.includes('bringing the kids this afternoon or tonight,'));
+    assert.match(box, /\d+°<span> now · \d+° tonight<\/span>/);
+    assert.equal(Date.parse(box.match(/data-until="([^"]+)"/)[1]), at(16));
+  } finally { Date.now = real; }
+});
+await t('evening: tomorrow; good until midnight at the latest', () => {
+  Date.now = () => at(21); try {
+    const box = kidsWeatherHtml(page, wx, true);
+    assert.ok(box.includes('bringing the kids tomorrow,'));
+    assert.ok(Date.parse(box.match(/data-until="([^"]+)"/)[1]) <= at(22));
+  } finally { Date.now = real; }
 });
 console.log(n, 'passed');
