@@ -49,3 +49,6 @@ section.ex-past .ex-n{font-weight:700;color:#6f655d}
 .rtt-fold[open] .rtt-faqbox__go::before{content:"Close"}
 .rtt-fold>.rtt-fold__b{margin-top:14px}
 .rtt-fold>.rtt-fold__b>:first-child{margin-top:0}
+/* inside the top-picks box (#rtt-big), whose own summary styles would make the bar a dark button */
+#rtt-big details.rtt-fold>summary{justify-content:flex-start!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#2b2622!important;box-shadow:none!important;font:inherit!important}
+#rtt-big details.rtt-fold>summary::after{content:none!important;display:none!important}
