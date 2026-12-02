@@ -4095,7 +4095,7 @@ var MD_INTRO = {
     hook: "San Antonio may be the most magical place in Texas at Christmas. There’s {a:holiday-lights-on-the-river-walk-san-antonio-tx|the River Walk lit end to end}, {a:ford-holiday-boat-caroling-on-the-san-antonio-river-walk-tx|carols on a river boat}, {a:zoo-lights-powered-by-cps-energy-san-antonio-tx|Zoo Lights} and {a:la-gran-tamalada-at-historic-market-square-san-antonio-tx|tamales at Market Square}.",
   },
   "/christmas-events/san-diego-ca": {
-    hook: "San Diego celebrates Christmas by the water. There’s {a:san-diego-bay-parade-of-lights-ca|the Bay Parade of Lights}, {a:jungle-bells-at-the-san-diego-zoo-ca|Jungle Bells at the San Diego Zoo}, {a:christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca|Christmas in Old Town} and {a:swiss-winter-village-at-liberty-station-san-diego-ca|a Swiss winter village at Liberty Station}. Around the county, the <a href=\"/christmas-events/lightshow-spectacular-coronado-ca\">Lightshow Spectacular at the Hotel del Coronado</a> runs free every night, <a href=\"/christmas-events/christmas-at-gaylord-pacific-ice-featuring-a-charlie-brown-chula-vista-ca\">ICE at Gaylord Pacific</a> fills Chula Vista, and the <a href=\"/christmas-events/75th-escondido-christmas-parade-on-grand-avenue-ca\">Escondido Christmas Parade</a> and <a href=\"/christmas-events/oceanside-harbor-parade-of-lights-ca\">Oceanside Harbor Parade of Lights</a> bring parades to North County, with more in our <a href=\"/christmas-events/coronado-ca\">Coronado</a>, <a href=\"/christmas-events/chula-vista-ca\">Chula Vista</a>, <a href=\"/christmas-events/escondido-ca\">Escondido</a>, <a href=\"/christmas-events/oceanside-ca\">Oceanside</a> and <a href=\"/christmas-events/carlsbad-ca\">Carlsbad</a> guides.",
+    hook: "San Diego celebrates Christmas by the water. There’s {a:san-diego-bay-parade-of-lights-ca|the Bay Parade of Lights}, {a:jungle-bells-at-the-san-diego-zoo-ca|Jungle Bells at the San Diego Zoo}, {a:christmas-in-old-town-at-fiesta-de-reyes-san-diego-ca|Christmas in Old Town} and {a:swiss-winter-village-at-liberty-station-san-diego-ca|a Swiss winter village at Liberty Station}.",
   },
   "/christmas-events/dallas-tx": {
     hook: "Dallas goes all in on Christmas. There’s {a:holiday-at-the-arboretum-the-12-days-of-christmas-one-final-chorus-dallas-tx|the 12 Days of Christmas at the Dallas Arboretum}, {a:dallas-zoo-lights-tx|Dallas Zoo Lights}, {a:trains-at-northpark-dallas-tx|the model trains at NorthPark} and {a:santaland-at-galleria-dallas-tx|Santaland at the Galleria}.",
@@ -4884,13 +4884,6 @@ var MD_SEO = {
       (n, f, yr) => `Christmas in Chicago ${yr}: ${n} Events for Kids & Families`,
       (n, f, yr) => `Christmas in Chicago ${yr}: Events for Kids & Families`],
     h: (yr) => `Christmas in Chicago${yr ? ` ${yr}` : ""}: Events for Kids, Families and Couples`,
-  },
-  // San Diego already ranks about 6 for "christmas events san diego", so the title keeps that phrase and adds the
-  // "things to do" searches it misses (positions 18 to 20)
-  "/christmas-events/san-diego-ca": {
-    t: [(n, f, yr) => `San Diego Christmas Events ${yr}: ${n} Things to Do with Kids`,
-      (n, f, yr) => `San Diego Christmas Events ${yr}: Things to Do with Kids`],
-    h: (yr) => `Christmas in San Diego${yr ? ` ${yr}` : ""}: Events and Things to Do for Kids and Families`,
   },
 };
 function mdAudience(html) {
