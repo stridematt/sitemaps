@@ -46,6 +46,10 @@
    [
     "Can I resell Monticello Polar Express tickets?",
     "Only at face value or less, as Illinois law requires. Have the seller contact the museum's ticket office so the transfer is recorded and the tickets are honored."
+   ],
+   [
+    "What else is there to do at the Monticello Polar Express?",
+    "The Wabash Center across the parking lot from the depot has kids' games, a seasonal photo spot, snacks and drinks for sale, and Santa's Gift Shop."
    ]
   ],
   "teaser": "Central Illinois's Polar Express boards at the Wabash Depot downtown, with deluxe tables in restored Illinois Central diners. It is sold out for 2026; coach seats usually go in under 10 minutes, so plan for next year's summer sale.",
@@ -55,6 +59,7 @@
    "https://www.mrym.org/polar-private",
    "https://www.mrym.org/history"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Set a reminder for next summer's sale and have your dates, backups and card ready before it opens; coach seats here have gone in under ten minutes."
  }
 }
