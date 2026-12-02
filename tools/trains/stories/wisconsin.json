@@ -46,6 +46,10 @@
    [
     "How long is the Polar Express at the National Railroad Museum?",
     "About 105 minutes: 30 minutes of pre-show in the Lenfestey Center and 75 minutes for the show, train ride and Santa."
+   ],
+   [
+    "How much is the Green Bay Polar Express?",
+    "Northern Lights is $35, Glacier Gulch $50, Arctic Circle and Spirit of the Season tables $70, and Spirit of the Season lounge seats $75. Everyone, including lap babies, needs a ticket."
    ]
   ],
   "teaser": "Wisconsin's Polar Express starts beside Big Boy No. 4017 in the National Railroad Museum's Lenfestey Center, and your car decides how you meet Santa. Sold out for 2026; tickets go on sale in summer through TicketStar.",
@@ -54,6 +58,7 @@
    "https://nationalrrmuseum.org/about-the-museum/",
    "https://nationalrrmuseum.org/union-pacific-4017-big-boy/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "For an unhurried visit with Santa, book Arctic Circle or Spirit of the Season, where he stays on board instead of meeting you in the depot."
  }
 }
