@@ -47,6 +47,10 @@
    [
     "When is the sensory friendly Polar Express in New Orleans?",
     "Friday, December 18 at 10 am, with softer audio, limited strobe effects and normal car lighting."
+   ],
+   [
+    "Do babies ride free on the New Orleans Polar Express?",
+    "Children under two ride free on a lap, but you must add a free infant ticket with the child's name. They get a bell but no cocoa or cookie."
    ]
   ],
   "teaser": "Louisiana's Polar Express boards inside Union Passenger Terminal from December 11 to 31, with daytime trains and a cast performing in every car. Code SILVERBELL10 takes $10 off morning and early afternoon trains on set dates.",
@@ -55,6 +59,7 @@
    "https://www.nolathepolarexpressride.com/theride/",
    "https://www.nolathepolarexpressride.com/scheduling-tickets/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Use code SILVERBELL10 on a 10 am, noon or 2 pm train on December 14 to 17 or 28 to 31 for $10 off each ticket."
  }
 }
