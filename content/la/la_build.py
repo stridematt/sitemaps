@@ -52,7 +52,7 @@ EVS = [
   host=("A Noise Within", "https://www.anoisewithin.org/play/a-christmas-carol-5/"),
   d=[["2026-11-28", "14:00", "", "2026-12-24"]],
   paras=["The Christmas Carol we'd pick for a first family theater trip in Los Angeles. A Noise Within's version is full of music, and the company publishes a family guide so you can prepare kids for the ghosts before you go.",
-         "It runs November 28 through December 24 in east Pasadena, with weekend matinees. The season includes a teen night on December 5 and audio-described performances for patrons who are blind or have low vision."],
+         "It runs November 28 through December 24 in east Pasadena, with weekend matinees. The show runs 1 hour 45 minutes with a 15-minute intermission. December 19 at 2 pm has audio description, and December 19 and 20 at 2 pm have closed captioning."],
   tip="Read the theater's family guide together the night before, so the Ghost of Christmas Yet to Come is a familiar face rather than a surprise."),
  dict(slug="debbie-allens-hot-chocolate-nutcracker-redondo-beach-ca", id="redondo-beach-hot-chocolate-nutcracker",
   name="Debbie Allen's Hot Chocolate Nutcracker", town="Redondo Beach", free=False, tag="Holiday show", ty="shows", fl="weekend",
@@ -165,33 +165,33 @@ ID = {"kidspace": "pasadena-winter-frolic", "gpsr": "los-angeles-holiday-lights-
       "santacares": "commerce-santa-cares-at-citadel-outlets", "sensitive": "los-angeles-sensitive-santa-at-we-rock-the-spectrum-northridge", "harbor": "san-pedro-harbor-glow-at-west-harbor",
       "nighttales": "los-angeles-nighttales", "decor": "pasadena-decorating-places", "tinker": "palos-verdes-estates-tinker-bell-s-neverland", "valencia": "valencia-holiday-in-the-park-at-six"}
 
-KIDS = [stop("10 am", L(ID["kidspace"], "Winter Frolic at Kidspace"), "Kidspace opens at 10. Its Winter Frolic is the closest thing to snow little Angelenos will get: a no-ice sock skating rink ($6), ice-block forts and a snow family to dress. It's next to the Rose Bowl in Pasadena."),
+KIDS = [stop("10 am", L(ID["kidspace"], "Winter Frolic at Kidspace"), "Kidspace opens at 10 and is closed Mondays. Its Winter Frolic is the closest thing to snow little Angelenos will get: a no-ice sock skating rink ($6), frost-free ice blocks for building forts and a life-size Snow Family to dress up. It's next to the Rose Bowl in Pasadena."),
         stop("2 pm", "Nap in the car", "Drive about 20 minutes over to Griffith Park. This is the gap where little ones sleep and the big ones get a snack."),
-        stop("5 pm", L(ID["gpsr"], "The Griffith Park holiday train"), "Be in line for the first train at 5. It loops a mile of track through tunnels of lights, trains leave about every 20 minutes, and tickets start at $10."),
+        stop("5 pm", L(ID["gpsr"], "The Griffith Park holiday train"), "Buy tickets online the day before, because it sells out most weekend nights and there's no ticket line to stand in that way. It's a 10-minute loop on a mile of track through the lights, trains leave about every 20 minutes, and tickets start at $10."),
         stop("6:30 pm", L(ID["zoo"], "L.A. Zoo Lights"), "Five minutes up Zoo Drive. Tickets start at $19, parking is free, and the box office is open 5:45 to 8:45 pm on event nights. It's closed some nights, including Dec 1, 7, 14, 15 and 16, so check the date.")]
 KIDS_X = ("Want Santa too? Swap Zoo Lights for the " + L(ID["npr"], "North Pole Railway at Travel Town") +
-          ", on the same road in Griffith Park through December 24. It's the most-searched Christmas train in LA, so book ahead.")
-FAM = [stop("2 pm", L(ID["carol"], "A Christmas Carol at A Noise Within"), "A matinee works for every age at the table. It's in east Pasadena, with music all the way through, and the theater has a family guide to prepare kids for the ghosts."),
-       stop("5:30 pm", L(ID["descanso"], "Enchanted Forest of Light"), "About 20 minutes west at Descanso Gardens. A one-mile walk of light installations, open 5:30 to 10 pm; under 2 free. Grandparents can rest on the benches along the way."),
+          ", on the same road in Griffith Park through December 24. Book it ahead.")
+FAM = [stop("2 pm", L(ID["carol"], "A Christmas Carol at A Noise Within"), "A 2 pm show gets everyone out by 4. It runs 1 hour 45 minutes with a 15-minute intermission, it's full of music, and the theater publishes a family guide to prepare kids for the ghosts."),
+       stop("5:30 pm", L(ID["descanso"], "Enchanted Forest of Light"), "About 20 minutes west at Descanso Gardens. A one-mile walk of light installations, open 5:30 to 10 pm, on a route the garden says works for strollers, wheelchairs and walkers. Kids 2 and under are free; book ahead, because popular nights sell out."),
        stop("After", "Dinner in Montrose or La Cañada", "Both are five minutes from Descanso and much quieter than anywhere in the city on a December night.")]
 FAM_X = ("With younger cousins, trade the play for " + L(ID["bobbaker"], "Bob Baker's Nutcracker") +
-         " at the Sierra Madre Playhouse: the marionettes are LA history, and there are 52 performances through January 3.")
+         " at the Sierra Madre Playhouse: the marionettes are LA history, and the run goes into January.")
 DATE = [stop("4 pm", L(ID["pershing"], "Skate at Pershing Square"), "The outdoor rink in the middle of Downtown, open through January 3."),
         stop("6:30 pm", L(ID["posadas"], "Las Posadas on Olvera Street"), "From December 16 to 24 only. Take the Metro two stops to Union Station, then walk across Alameda. The procession starts at 7:15 pm at the Avila Adobe; it's free."),
         stop("8 pm", L(ID["sparkle"], "Sparkle DTLA"), "Back Downtown for the light show at The Bloc, nightly through December 31, on the hour from 5 to 9 pm. Then dinner.")]
-DATE_X = ("Our free version: walk " + L(ID["candy"], "Candy Cane Lane in El Segundo") + " (December 12 to 23, 5 to 10 pm, free shuttle), then the beach in Manhattan Beach. Total cost: nothing.")
+DATE_X = ("Our free version: walk " + L(ID["candy"], "Candy Cane Lane in El Segundo") + " (December 12 to 23, 5 to 10 pm, free shuttle), then walk out on the Manhattan Beach Pier ten minutes south. Total cost: nothing.")
 SEC_DAYS = ('<section class="h rtt-plan" id="rtt-days" aria-labelledby="rtt-days-h"><p class="rtt-plan__k">Our perfect day</p>'
   '<h2 id="rtt-days-h">Our perfect Christmas day in Los Angeles, three ways</h2>'
-  '<p class="rtt-plan__lede">Los Angeles is too big to wing at Christmas. These are the three days we’d actually plan: one with our kids, one with the grandparents and cousins, and one just the two of us. Each keeps the driving short and puts every stop in order, with the times that make it work.</p>'
-  + plan("kids", "With the kids", "Sock skating, the Griffith Park train and Zoo Lights", "A Pasadena morning and a Griffith Park evening, with the nap in the middle. Best on a weekday.", KIDS, KIDS_X, True)
-  + plan("family", "With the whole family", "A Christmas Carol, then a forest of lights", "For the day the grandparents are in town: one sit-down show and one easy walk, both in the foothills.", FAM, FAM_X)
-  + plan("date", "Just the two of us", "Skating, Las Posadas and the lights Downtown", "Book the sitter. Everything is Downtown or one Metro stop away, so you can park once.", DATE, DATE_X) + '</section>')
+  '<p class="rtt-plan__lede">Los Angeles is too big to wing at Christmas. The freeways decide your day before you do, so each of these three plans stays in one corner of the county: Pasadena and Griffith Park with the kids, the foothills with the grandparents, and Downtown for the two of you. Stops are in driving order, with times.</p>'
+  + plan("kids", "With the kids", "Sock skating, the Griffith Park train and Zoo Lights", "A Pasadena morning and a Griffith Park evening, with the nap in the middle. Best Tuesday to Thursday: Kidspace is closed Mondays and the train is calmest midweek.", KIDS, KIDS_X, True)
+  + plan("family", "With the whole family", "A Christmas Carol, then a forest of lights", "For the cousins-and-grandparents day: everyone gets a seat for the show, then a paved walk under the lights.", FAM, FAM_X)
+  + plan("date", "Just the two of us", "Skating, Las Posadas and the lights Downtown", "Book the sitter. Park once Downtown and let the Metro do the rest: Olvera Street is two stops away.", DATE, DATE_X) + '</section>')
 
 def li(k, label, text): return f'<li>{L(ID[k], label)} <span>{text}</span></li>'
 def groups(gs, cls): return "".join(f'<div class="{cls}"><h3>{h}</h3><ul>{"".join(items)}</ul></div>' for h, items in gs)
 BREAK_DAYS = [("Saturday, December 26 to Wednesday, December 30", [
    li("decor", "Decorating Places at Kidspace", "Special days December 28, 29 and 30."),
-   li("gpsr", "Griffith Park holiday train", "Every night that week (it's closed only Dec 31), 5 to 8 pm, 9 pm on Saturday and Sunday."),
+   li("gpsr", "Griffith Park holiday train", "Every night that week from the 26th to the 30th, 5 to 8 pm, and until 9 pm on Saturday and Sunday. It closes December 31."),
    li("zoo", "L.A. Zoo Lights", "Open every night December 26 to 30; closed December 31."),
  ])]
 BREAK_WEEK = [("Lights and snow", [
@@ -200,30 +200,31 @@ BREAK_WEEK = [("Lights and snow", [
    li("sparkle", "Sparkle DTLA", "on the hour 5 to 9 pm through December 31"), li("harbor", "Harbor Glow in San Pedro", "through January 3")]),
   ("Skating", [li("pershing", "Pershing Square rink", "through January 3"), li("kings", "LA Kings Holiday Ice at L.A. Live", "through January 3"),
    li("frost", "Frost on Fifth in Santa Monica", "through January 18"), li("swiss", "Swiss Winter Village on the Santa Monica Pier", "through January 3")]),
-  ("Shows", [li("ballet", "Los Angeles Ballet's Nutcracker", "at the Dolby, into Christmas week"), li("bobbaker", "Bob Baker's Nutcracker", "through January 3")]),
+  ("Shows", [li("ballet", "Los Angeles Ballet's Nutcracker", "at the Dolby on December 26 (2 and 7:30 pm) and December 27 (2 pm); the 26th at 2 pm is a relaxed, sensory-friendly show"), li("bobbaker", "Bob Baker's Nutcracker", "through January 3")]),
   ("Theme parks and big days out", [li("universal", "Holidays at Universal Studios Hollywood", "through January 3"), li("disney", "Holidays at the Disneyland Resort", "through January 6"),
    li("knotts", "Knott's Merry Farm", "through January 3"), li("valencia", "Holiday in the Park at Six Flags Magic Mountain", "through January 3"), li("kidspace", "Winter Frolic at Kidspace", "through January 10")])]
 SEC_BREAK = ('<section class="h rtt-plan rtt-plan--break" id="rtt-break" aria-labelledby="rtt-break-h"><p class="rtt-plan__k">Christmas break</p>'
   '<h2 id="rtt-break-h">Things to do in Los Angeles with kids December 26 to 30, 2026</h2>'
-  '<p class="rtt-plan__lede">The week after Christmas is when the kids are home and everyone needs to get out of the house. Here’s what on this page is still going from Saturday, December 26 to Wednesday, December 30. Lots of LA’s Christmas lights stay on into January, so this week is a good time to catch the ones you missed.</p>'
+  '<p class="rtt-plan__lede">School’s out, the relatives are still here, and the afternoons are usually mild. Here’s what on this page is still running from Saturday, December 26 to Wednesday, December 30, day-specific things first. Lots of LA’s Christmas lights stay on into January, so this week is a good time to catch the ones you missed.</p>'
   '<div class="rtt-plan__cols">' + groups(BREAK_DAYS, "rtt-plan__g rtt-plan__g--day") + '</div><h3 class="rtt-plan__sub">Open all week</h3><div class="rtt-plan__cols">' + groups(BREAK_WEEK, "rtt-plan__g") + '</div>'
   '<p class="rtt-plan__note">Closed days to know: Zoo Lights and the Griffith Park train are both closed December 31, and Enchanted Forest of Light is closed Christmas Day.</p></section>')
 CALM = [("Made for sensory needs", [
-   li("zoo", "Sensory-Inclusive Zoo Lights", "Tuesday, December 8: smaller crowds, quieter music and you can leave and come back in."),
+   li("zoo", "Sensory-Inclusive Zoo Lights", "Tuesday, December 8, 6 to 10 pm: smaller crowds, quieter music, and you can leave and come back in. Free KultureCity sensory bags with noise-canceling headphones and fidgets, while they last, and Santa is there that night."),
    li("sensitive", "Sensitive Santa at We Rock the Spectrum", "Saturday, December 12, 10 am to 3 pm in Northridge; free, registration required."),
    li("santacares", "Santa Cares at Citadel Outlets", "Sunday, December 13, 9 am to noon, by reservation, before the mall gets busy.")]),
   ("Calmer by design", [
-   li("gpsr", "Griffith Park holiday train", "a short outdoor loop, and weeknights at 5 pm are the quietest."),
-   li("kidspace", "Winter Frolic at Kidspace", "timed entry keeps the museum from getting packed; go at 10 am."),
+   li("gpsr", "Griffith Park holiday train", "a 10-minute outdoor loop. Lines peak 5 to 7 pm every night, so go after 7 on a weeknight with tickets bought online. The antique cars need an 8-inch step up and can't take a wheelchair."),
+   li("ballet", "Los Angeles Ballet's relaxed Nutcracker", "Saturday, December 26 at 2 pm at the Dolby: a relaxed, sensory-friendly performance."),
+   li("kidspace", "Winter Frolic at Kidspace", "much of the museum is outdoors, so there's room to step away; go at the 10 am opening."),
    li("candy", "Candy Cane Lane", "walking only, no cars, and quieter on weeknights right at 5 pm."),
-   li("carol", "A Christmas Carol at A Noise Within", "audio-described performances, and a family guide to prepare kids for the ghosts.")])]
+   li("carol", "A Christmas Carol at A Noise Within", "a family guide to prepare kids for the ghosts, closed captioning on December 19 and 20 at 2 pm, and audio description on December 19 at 2 pm.")])]
 SEC_CALM = ('<section class="h rtt-plan rtt-plan--calm" id="rtt-calm" aria-labelledby="rtt-calm-h"><p class="rtt-plan__k">Sensory-friendly</p>'
   '<h2 id="rtt-calm-h">Sensory-friendly Christmas in Los Angeles</h2>'
   '<p class="rtt-plan__lede">For kids who find crowds, noise and flashing lights hard. These are the Los Angeles events that hold a quiet session, plus the ones we’d pick because they’re short, outdoors or easy to leave.</p>'
   '<div class="rtt-plan__cols">' + groups(CALM, "rtt-plan__g") + '</div></section>')
 
 # ---------- trains ----------
-TR = [("la", "In Griffith Park", "Three Christmas trains, ten minutes apart", True, "Griffith Park is LA's train park. Start here, and if you have a train-crazy kid, you can do two in one night.",
+TR = [("la", "In Griffith Park", "Two Christmas trains and two everyday ones", True, "Griffith Park is LA's train park. Travel Town and the Griffith Park & Southern Railroad are a few minutes' drive apart, so a train-crazy kid can do both Christmas trains in one evening.",
    [("Holiday Lights Train Ride at Griffith Park & Southern Railroad", "Griffith Park", E_ := "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca", "Nov 21 to Jan 3", "A mile of track through tunnels of lights, from $10."),
     ("North Pole Railway at Travel Town", "Griffith Park", "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca", "Nov 27 to Dec 24", "Santa, cocoa and a train to the North Pole at the train museum."),
     ("Griffith Park & Southern Railroad", "Griffith Park", "/museums/griffith-park-and-southern-railroad-los-angeles-california", "Open daily", "The everyday ride, 1948 to now: tunnel, Western town, pony rides."),
@@ -232,7 +233,7 @@ TR = [("la", "In Griffith Park", "Three Christmas trains, ten minutes apart", Tr
    [("Holiday Lights Train at Wilson Park", "Torrance", "/christmas-events/holiday-lights-train-at-wilson-park-torrance-ca", "Dec 18 and 19", "Two nights only, $10 a rider, riders 32 inches and up."),
     ("The Polar Express at the Southern California Railway Museum", "Perris", "/christmas-events/the-polar-express-train-ride-perris-ca", "Nov 11 to Dec 31", "LA's nearest licensed Polar Express."),
     ("Train of Lights at Irvine Park Railroad", "Orange", "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca", "Nov 27 to Dec 23", "Santa's Village and a train through the park.")]),
-  ("far", "Worth a weekend", "Further out in California", False, "If you're already heading north or into the mountains.",
+  ("far", "Worth a weekend", "Further out in California", False, "For a trip away: one near San Diego, one by Yosemite and one on the coast.",
    [("North Pole Limited", "Campo", "/christmas-events/north-pole-limited-campo-ca", "Nov 27 to Dec 20", "East of San Diego."),
     ("Holiday Magic Train", "Fish Camp", "/christmas-train-rides/california/holiday-magic-train-fish-camp", "Nov 20 to Dec 30", "By Yosemite."),
     ("Santa Cruz Holiday Lights Train", "Santa Cruz", "/christmas-train-rides/california/santa-cruz-holiday-lights-train", "Nov 27 to Dec 23", "On the Central Coast.")])]
@@ -246,11 +247,11 @@ def tgroup(g):
 NT = sum(len(g[5]) for g in TR)
 SEC_TR = ('<section class="h rtt-plan rtt-plan--train" id="rtt-trains" aria-labelledby="rtt-trains-h"><p class="rtt-plan__k">Christmas trains</p>'
   '<h2 id="rtt-trains-h">Christmas train rides in and near Los Angeles</h2>'
-  f'<p class="rtt-plan__lede">We named our book after a corgi who rides the train, so yes, we take Christmas trains seriously. Here are {NT} train rides and train museums in and near Los Angeles, grouped by how far you have to go.</p>'
+  f'<p class="rtt-plan__lede">Rally is a corgi who rides the train, so every city we cover gets a trains section, and Los Angeles has more than most people expect: two little railroads in Griffith Park, a live-steam club in Torrance, and Polar Express and Santa trains a drive away. Here are {NT}, sorted by drive time.</p>'
   + "".join(tgroup(g) for g in TR) +
   '<p class="rtt-pl__x">Comparing Polar Express rides? Our guide lines them all up: <a href="/blog/christmas-train-ride-california">Christmas train rides in California</a>.</p></section>')
 
-css = json.load(open('/home/claude/nyc/payload_plan.json'))['css'] + "\n" + json.load(open('/home/claude/nyc/payload_trains.json'))['css']
+css = json.load(open('/home/claude/nyc/payload_plan.json'))['css'] + "\n" + json.load(open('/home/claude/nyc/payload_trains.json'))['css'] + "\nsection.h.rtt-plan b>a,section.h.rtt-plan .rtt-tr__n a{display:inline-block;min-height:24px;line-height:24px}"
 
 # ---------- schema additions ----------
 def ref(cid): return {"@id": f"{PAGE}#event-{cid}"}
