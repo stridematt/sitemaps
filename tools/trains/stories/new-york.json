@@ -47,6 +47,10 @@
    [
     "Does the Kingston Polar Express have sensory friendly seating?",
     "Yes, a limited number of seats with softer sound and lighting, plus the staffed Hudson car for passengers with autism or hearing impairments. Book them by phone with reservations."
+   ],
+   [
+    "How much is the Kingston Polar Express?",
+    "Off-peak trains are $48 for adults and $38 for children; peak trains are $58 and $48. Ulster County and Kingston residents can get $10 off each regular ticket."
    ]
   ],
   "teaser": "The Hudson Valley's Polar Express leaves Kingston on the old Ulster & Delaware for about 70 minutes in 1950s coaches. Ulster County residents save $10 a ticket, and there are no restrooms on board.",
@@ -54,7 +58,8 @@
    "https://catskillmountainrailroad.com/event/the-polar-express/",
    "https://catskillmountainrailroad.com/history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Ulster County and Kingston residents should email proof of address before booking for $10 off every ticket."
  },
  "ny-utica": {
   "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours.",
@@ -104,6 +109,10 @@
    [
     "What is the refund policy for the Adirondack Railroad Polar Express?",
     "Refunds to your card cost 10% at least 7 days ahead and 30% after that. Or take a full-value ride credit, good for a year. Reschedules need 48 hours' notice."
+   ],
+   [
+    "How much is the Utica Polar Express?",
+    "Coach is $47 for adults and $39 for children 2 to 12; first class, with table seating and a mug, is $68 and $58. Children under two ride free."
    ]
   ],
   "teaser": "Utica's Polar Express opens with a scene in Union Station's lobby before boarding for the trip north on the Adirondack line. Tickets go on sale April 1 and families sit together only on one reservation.",
@@ -111,7 +120,8 @@
    "https://adirondackrr.com/utica/polar-express/",
    "https://adirondackrr.com/history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking."
  },
  "ny-medina": {
   "lede": "Western New York's Polar Express leaves the Medina Railroad Museum at 530 West Avenue, which is housed in the New York Central's 300-foot freight house of 1905, the building where four of the 22 freight doors once shipped Heinz pickles. The round trip takes an hour to an hour and a quarter, out into the countryside to a North Pole where Santa is waiting.",
@@ -160,6 +170,10 @@
    [
     "Can we bring our own cookie on the Medina Polar Express?",
     "Yes, if someone has a known allergy, you may bring your own water and cookie."
+   ],
+   [
+    "How long is the Medina Polar Express?",
+    "An hour to an hour and a quarter round trip from the Medina Railroad Museum at 530 West Avenue. Pick up tickets at will call from an hour before departure."
    ]
   ],
   "teaser": "Western New York's Polar Express leaves Medina's 1905 New York Central freight house for about an hour in the countryside. First class adds a table, a mug and whipped cream; the cars cannot take wheelchairs.",
@@ -168,7 +182,8 @@
    "https://medinarailroadmuseum.org/museum-history/",
    "https://medinarailroadmuseum.org/miniature-train-layout/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Book adjacent seats for your whole party; the museum may cancel bookings scattered around a car."
  },
  "ny-calverton": {
   "lede": "Long Island's Polar Express is the one that is not a train. North Fork Trolley carries families in vintage trolleys from its Trolley Station inside Scott's Pointe, 5835 Middle Country Road in Calverton, to a North Pole where everyone gets off for the show, cocoa and a visit from Santa. The whole trip is about an hour from boarding, and an hour and a half with check-in.",
@@ -218,6 +233,10 @@
    [
     "Are there bathrooms on the Calverton Polar Express trolley?",
     "No. Restrooms are at the Trolley Depot and at the North Pole stop."
+   ],
+   [
+    "Where is the Polar Express on Long Island?",
+    "At the North Fork Trolley's Trolley Station inside Scott's Pointe, 5835 Middle Country Road in Calverton. Parking is free."
    ]
   ],
   "teaser": "Long Island's Polar Express rides vintage trolleys from Scott's Pointe in Calverton to a North Pole where families get off for the show and Santa. Parents with infants can follow in their own car.",
@@ -226,6 +245,7 @@
    "https://northforktrolley.com/polarexpress/faq.php",
    "https://northforktrolley.com/polarexpress/tickets.php"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Driving with a baby? A parent with an infant can follow the trolley to the North Pole by car; ask for the vehicle ticket at check-in."
  }
 }
