@@ -192,7 +192,14 @@
     var e = c && ev.filter(function (x) { return x.c === c; })[0];
     if (e) { e.c.classList.remove('ex-x'); toggle(e, true, false); setTimeout(function () { e.c.scrollIntoView({ block: 'start' }); }, 30); }
   }
+  // a link into folded content (a section in a closed bar) opens the bar first
+  function openFold() {
+    var id = decodeURIComponent((location.hash || '').slice(1)); if (!id) return;
+    var t = d.getElementById(id), f = t && t.closest ? t.closest('details.rtt-fold:not([open])') : null;
+    if (f) { f.open = true; setTimeout(function () { t.scrollIntoView({ block: 'start' }); }, 30); }
+  }
   w.addEventListener('hashchange', openHash); openHash();
+  w.addEventListener('hashchange', openFold); openFold();
   // the gift guide box (added by another script after load) goes right under the green "Organizers run these
   // events" box, not between the explorer and the events (Matt, Dec 2 2026)
   (function () {
