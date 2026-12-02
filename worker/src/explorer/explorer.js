@@ -152,5 +152,19 @@
     if (e) { e.c.classList.remove('ex-x'); toggle(e, true, false); setTimeout(function () { e.c.scrollIntoView({ block: 'start' }); }, 30); }
   }
   w.addEventListener('hashchange', openHash); openHash();
+  // the gift guide box (added by another script after load) goes right under the green "Organizers run these
+  // events" box, not between the explorer and the events (Matt, Dec 2 2026)
+  (function () {
+    var place = function () {
+      var g = d.querySelector('.rtt-ad-gifts'), c = d.querySelector('.rtt-conf');
+      if (!g || !c) return false;
+      if (c.nextElementSibling !== g) c.parentNode.insertBefore(g, c.nextSibling);
+      return true;
+    };
+    if (place() || !w.MutationObserver) return;
+    var mo = new MutationObserver(function () { if (place()) mo.disconnect(); });
+    mo.observe(d.body, { childList: true, subtree: true });
+    setTimeout(function () { mo.disconnect(); }, 20000);
+  })();
   d.documentElement.classList.add('ex-on');
 })(window, document);
