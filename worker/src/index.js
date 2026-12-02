@@ -6883,12 +6883,14 @@ function mdCouplesFaq(html, path, today) {
   const fp = [...freeRun.filter(uniq).slice(0, 2), ...freeDay.filter(uniq).slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
   const C = mdText(city), qa = [];
   const list = (xs, k) => mdAnd(xs.map((x) => x[k]));
+  // Dec 2 2026 (owner request): on a hand-written page (NYC) Matt and Kelsey answer the date-night questions themselves
+  const own = mdOwnCopy(html), dn = own ? "Date night is one of our favorite parts of Christmas. " : "", fd = own ? "Some of the best Christmas dates cost nothing at all. " : "";
   if (picks.length >= 2) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
-    `For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. Every date is checked on the organizer’s website, and each name links to the details.`,
-    `For a Christmas date in ${C}, ${list(picks, 1)}. Every date is checked on the organizer's website.`]);
+    `${dn}For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. ${own ? "We check every date on the organizer’s website" : "Every date is checked on the organizer’s website"}, and each name links to the details.`,
+    `${dn}For a Christmas date in ${C}, ${list(picks, 1)}. ${own ? "We check every date on the organizer's website." : "Every date is checked on the organizer's website."}`]);
   if (fp.length >= 2) qa.push([`What are some free Christmas date ideas in ${C}?`,
-    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.${html.includes('id="free-events"') ? ' <a href="#free-events">See every free event</a>.' : ""}`,
-    `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
+    `${fd}${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.${html.includes('id="free-events"') ? ' <a href="#free-events">See every free event</a>.' : ""}`,
+    `${fd}${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
   return qa.length ? qa : null;
 }
 function mdAddCouplesFaq(html, path, today) {
@@ -7452,11 +7454,22 @@ function mdShortWhen(c, today) {
   const up = (c.dates || []).filter((d) => d >= today), nx = up[0] || c.first;
   return nx ? md(nx) + (up.length > 1 ? " and later dates" : "") : "";
 }
+var FAQ_VOICE = {
+  santa: "Santa is the first thing we plan around when we take our kids out in December.",
+  lights: "Lights are the easiest Christmas evening out, with the kids or just the two of us.",
+  shows: "When the whole family is together, a holiday show is the outing we’d book.",
+  eve: "The days around Christmas are when we need plans most, with school out and family in town.",
+  story: "A short story time is just right for little ones, especially on a weekday afternoon.",
+  tickets: "Here’s how we’d plan it.",
+  free: "Free events are where we start when we plan a Christmas outing.",
+  train: "Christmas trains are kind of our thing here at Rally Takes the Train.",
+  confirm: "We do this part ourselves, so you don’t have to."
+};
 function mdFaqLocal(html, today) {
   if (!html.includes('class="rtt-post__faq"')) return null;
   today = today || refToday();
   const city = mdCity(html); if (!city || city === "this city") return null;
-  const C = mdEsc(mdText(city));
+  const C = mdEsc(mdText(city)), own = mdOwnCopy(html);
   const all = mdCardList(html), up = all.filter((c) => c.name && c.id && (!c.last || c.last >= today));
   if (!up.length) return null;
   const [N, F] = pageCountsOf(html), T = N - F;
@@ -7580,6 +7593,9 @@ function mdFaqLocal(html, today) {
     }
     if (a === undefined) return m;
     if (a === null || !a) { ldSet(q, null); return ""; }
+    // Dec 2 2026 (owner request): a hand-written page (NYC, by Matt and Kelsey) answers in their voice: one line
+    // from them, then the same live facts and links
+    if (own && FAQ_VOICE[key]) { const t0 = String(a).replace(/Rally Takes the Train’s /g, "our "); a = /^Yes\.\s/.test(t0) ? t0.replace(/^Yes\.\s+/, `Yes. ${FAQ_VOICE[key]} `) : `${FAQ_VOICE[key]} ${t0}`; }
     a = a.replace(/\s+/g, " ").trim();
     ldSet(q, mdText(a.replace(/<[^>]+>/g, "")));
     return `<details><summary>${q}</summary><p>${a}</p></details>`;
