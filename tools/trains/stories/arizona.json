@@ -47,6 +47,10 @@
    [
     "Is the Williams Polar Express wheelchair accessible?",
     "Not every historic car is. Note your needs at checkout and contact Grand Canyon Railway at least 7 days ahead so it can arrange seating."
+   ],
+   [
+    "Can we stay overnight for the Williams Polar Express?",
+    "Yes. Grand Canyon Railway's Polar Express package adds a night at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is from 3 pm, and the railway suggests arriving around 4 pm for the 5:30 train."
    ]
   ],
   "teaser": "Arizona's licensed Polar Express, in 1923 Pullman coaches out of the 1908 Williams depot. Book seats in pairs and come 90 minutes early for Santa in the Polar Room and Mrs. Claus's story time.",
@@ -57,6 +61,7 @@
    "https://www.thetrain.com/the-train/train-depots/",
    "https://www.thetrain.com/events/ultimate-polar-express/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
  }
 }
