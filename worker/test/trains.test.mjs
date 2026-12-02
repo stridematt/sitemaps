@@ -248,6 +248,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const G = JSON.parse(h.match(/id="xm-data">([\s\S]*?)<\/script>/)[1]);
   assert.equal(G.r[0][13], ""); assert.equal(G.r[0][16], u.page);
   assert.equal(G.r.length, T.uniq.filter((t) => t.lat != null).length, "every ride is in the search");
+  assert.equal(G.r[0][0], "The Polar Express Train Ride", "names in title case"); assert.equal(G.r[0].length, 20, "next departures, status and price for the cards");
   assert.ok(h.includes("pg: a[16]") && h.includes("var url = r.pg ||") && !h.includes("esc(r.tix)") && h.includes("var promos = {};") && !h.includes("promos.book"), "search cards open ride pages, no book cards");
   assert.match(h, /kids, families and couples/);
   const f = nodes(h).filter((x) => x["@type"] === "FAQPage"); assert.equal(f.length, 1, "one FAQPage");

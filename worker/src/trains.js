@@ -766,26 +766,108 @@ function trHubSearchData(html, T) {
   let G; try { G = JSON.parse(m[2]); } catch (e) { return html; }
   if (!G || !Array.isArray(G.r)) return html;
   const byKey = new Map(T.list.map((t) => [`${t.guide}#${t.anchor}`, t])), seen = new Set();
-  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.page; } return x; });
+  const day = trLocal("-05:00").day, wk = trWeekend(day);
+  // for the cards: the next departures (exact dates), today's status and the starting price
+  const extra = (t) => {
+    const d = trLocal(t.tz).day, ds = trDayState(t, d);
+    const nx = t.exact && t.dates ? t.dates.filter((x) => x >= d).slice(0, 5) : [];
+    const stt = t.sold_out ? "sold" : ds === "ended" ? "ended" : ds === "runs" ? "today" : trRunsOn(t, wk).length ? "wk" : "";
+    const fr = t.free ? "Free" : t.price_low != null ? `From ${trMoney(t.price_low)}` : "";
+    return [nx, stt, fr];
+  };
+  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); } return x; });
   for (const t of T.uniq) {
     if (seen.has(t.id) || t.lat == null) continue;
     const tags = [t.santa && "santa", (t.free || (t.price_low != null && t.price_low <= 30)) && "u30", t.minutes && t.minutes <= 60 && "short", t.end && t.end >= `${TR_YEAR}-12-26` && "after", t.licensed && "lic", t.steam && "steam", t.sold_out && "soldout", t.sensory && "sensory"].filter(Boolean).join(",");
-    G.r.push([trShortName(t), (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "Dates coming", trPrice(t) || "See the ride's page", t.free ? 0 : t.price_low ?? null, tags, t.guide.replace(/^\/blog\//, ""), t.anchor.replace(/^ride-/, ""), "", t.railroad || "", t.length || "", t.page]);
+    G.r.push([trShortName(t), (t.town || "").split(" to ")[0], t.st, t.lat, t.lng, t.start || "", t.end || "", trSpan(t) || t.season || "Dates coming", trPrice(t) || "See the ride's page", t.free ? 0 : t.price_low ?? null, tags, t.guide.replace(/^\/blog\//, ""), t.anchor.replace(/^ride-/, ""), "", t.railroad || "", t.length || "", t.page, ...extra(t)]);
   }
   return html.replace(re, (all, a, b, c) => a + JSON.stringify(G).replace(/</g, "\\u003c") + c);
 }
 // the search script: cards open the ride's page (no railroad button), no book and shop cards between results
 function trHubSearchJs(html) {
   const before = html;
-  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16] }")
+  let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '' }")
     .replace("var url = '/blog/' + r.slug + '#ride-' + r.key", "var url = r.pg || ('/blog/' + r.slug + '#ride-' + r.key)")
     .replace(/<a class="xm-btn xm-btn--ghost" href="' \+ esc\(r\.tix\) \+ '"[^']*'[^;]*?\(opens in a new tab\)<\/span><\/a>/, "")
     .replace(">Dates and tips<span class=\"rtt-sr\"> for ", ">Dates, times and tickets<span class=\"rtt-sr\"> for ");
   const promo = out.replace("var promos = { book: $('xm-promo-book').innerHTML, shop: $('xm-promo-shop').innerHTML };", "var promos = {};")
     .replace(/html\.push\('<li class="xm-promo xm-promo--(?:book|shop)">' \+ promos\.(?:book|shop) \+ '<\/li>'\)/g, "0");
   if (promo !== out && !/promos\.(book|shop)/.test(promo)) out = promo.replace(/\s*<template id="xm-promo-(?:book|shop)">[\s\S]*?<\/template>/g, "");
+  // the result cards: the 2026 design (status, next departures, price, one link), replacing the ticket-stub cards
+  const at = out.indexOf("function card(r) {");
+  if (at > 0) {
+    let d = 0, end = -1;
+    for (let i = out.indexOf("{", at); i < out.length; i++) { const ch = out[i]; if (ch === "{") d++; else if (ch === "}") { d--; if (!d) { end = i + 1; break; } } }
+    if (end > 0 && /xm-card/.test(out.slice(at, end))) out = out.slice(0, at) + TR_CARD_FN + out.slice(end);
+    out = out.replace(/grid\.querySelectorAll\('\.xm-card'\)/g, "grid.querySelectorAll('.tc')");
+    if (out.includes(TR_CARD_FN)) out = out.replace("</head>", TR_CARD_CSS + "</head>");
+  }
   return out === before ? html : out;
 }
+var TR_CARD_FN = `function card(r) {
+    var url = r.pg || ('/blog/' + r.slug + '#ride-' + r.key), t = r.tags, now = new Date(), td = now.getFullYear() + '-' + ('0' + (now.getMonth() + 1)).slice(-2) + '-' + ('0' + now.getDate()).slice(-2);
+    var WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], st = r.stt, lab;
+    function md(s) { var p = s.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]); }
+    if (st === 'today') lab = 'Running today'; else if (st === 'wk') lab = 'This weekend'; else if (st === 'sold') lab = 'Sold out'; else if (st === 'ended') lab = 'Season over';
+    else if (r.start && r.start > td) { lab = 'Starts ' + md(r.start); st = 'soon'; } else if (r.start) { lab = 'In season'; st = 'on'; } else { lab = 'Dates coming'; st = 'tba'; }
+    var top = '<div class="tc__top"><span class="tc__st tc__st--' + st + '">' + lab + '</span>' + (r.d != null ? '<span class="tc__mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>' + (r.d < 1 ? 'Under 1 mi' : Math.round(r.d).toLocaleString() + ' mi') + '</span>' : '') + '</div>';
+    var dates = '';
+    if (r.nx && r.nx.length) { dates = '<div class="tc__dates" aria-label="Next departures">' + r.nx.slice(0, 4).map(function (s) { var p = s.split('-'), dt = new Date(+p[0], +p[1] - 1, +p[2]); return '<span class="tc__d' + (s === td ? ' tc__d--now' : '') + '"><b>' + (s === td ? 'Today' : WD[dt.getDay()]) + '</b>' + (+p[2]) + '<small>' + MON[+p[1] - 1] + '</small></span>'; }).join('') + (r.nx.length > 4 ? '<span class="tc__d tc__d--more">+ more</span>' : '') + '</div>'; }
+    else dates = '<p class="tc__when"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>' + esc(r.when) + '</p>';
+    var tg = '';
+    if (t.indexOf('lic') > -1) tg += '<span class="tc__t tc__t--lic">Polar Express</span>';
+    if (t.indexOf('santa') > -1) tg += '<span class="tc__t">Santa on board</span>';
+    if (t.indexOf('steam') > -1) tg += '<span class="tc__t">Steam</span>';
+    if (t.indexOf('short') > -1) tg += '<span class="tc__t">An hour or less</span>';
+    if (t.indexOf('after') > -1) tg += '<span class="tc__t">After Christmas</span>';
+    if (t.indexOf('sensory') > -1) tg += '<span class="tc__t">Sensory-friendly</span>';
+    var price = r.fr || (r.price && r.price.length < 18 ? r.price : 'Prices on the ride page');
+    return '<li class="tc tc--' + st + (t.indexOf('lic') > -1 ? ' tc--lic' : '') + ' is-new">' + top +
+      '<h3 class="tc__h"><a href="' + url + '">' + esc(r.ev) + '</a></h3><p class="tc__where">' + esc(r.town) + ', ' + esc(r.st) + (r.op ? '<span aria-hidden="true"> &middot; </span>' + esc(r.op) : '') + '</p>' +
+      dates + (tg ? '<div class="tc__tags">' + tg + '</div>' : '') +
+      '<div class="tc__foot"><span class="tc__price"><small>Tickets</small>' + esc(price) + '</span><span class="tc__go" aria-hidden="true">Times and tickets<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></li>';
+  }`;
+var TR_CARD_CSS = `<style id="rtt-tr-cards-css">
+.rtt-xm .xm-grid{gap:18px!important}
+.rtt-xm .tc{position:relative;display:flex;flex-direction:column;gap:10px;min-width:0;margin:0;padding:18px 18px 16px;border-radius:22px;background:#fff;border:1px solid rgba(43,38,34,.09);box-shadow:0 1px 2px rgba(43,38,34,.05),0 14px 30px -24px rgba(43,38,34,.55);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;list-style:none}
+.rtt-xm .tc::marker{content:none}
+.rtt-xm .tc:hover{transform:translateY(-3px);border-color:rgba(224,102,91,.45);box-shadow:0 2px 4px rgba(43,38,34,.05),0 22px 40px -24px rgba(43,38,34,.6)}
+.rtt-xm .tc--lic{background:linear-gradient(180deg,#fffaf0 0,#fff 90px)}
+.rtt-xm .tc--lic::before{content:"";position:absolute;left:18px;right:18px;top:0;height:3px;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#d99a2b,#f2c14e)}
+.rtt-xm .tc--ended,.rtt-xm .tc--sold{opacity:.72}
+.rtt-xm .tc__top{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+.rtt-xm .tc__st{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:#f3eee6;color:#5f5650;font:800 12px/1.2 "Nunito",sans-serif;letter-spacing:.02em}
+.rtt-xm .tc__st--today{background:#e2f3e8;color:#1d6a41}
+.rtt-xm .tc__st--today::before{content:"";width:7px;height:7px;border-radius:50%;background:#26a35a;box-shadow:0 0 0 0 rgba(38,163,90,.5);animation:tc-pulse 1.8s infinite}
+.rtt-xm .tc__st--wk{background:#fde7e2;color:#a83d33}
+.rtt-xm .tc__st--soon{background:#eef3fb;color:#2d4f86}
+.rtt-xm .tc__st--sold,.rtt-xm .tc__st--ended{background:#eceae7;color:#6b625b}
+@keyframes tc-pulse{70%{box-shadow:0 0 0 7px rgba(38,163,90,0)}100%{box-shadow:0 0 0 0 rgba(38,163,90,0)}}
+.rtt-xm .tc__mi{display:inline-flex;align-items:center;gap:4px;font:800 13px/1 "Nunito",sans-serif;color:#2b2622;white-space:nowrap}
+.rtt-xm .tc__mi svg,.rtt-xm .tc__when svg{width:15px;height:15px;fill:none;stroke:#e0665b;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rtt-xm .tc__h{margin:2px 0 0!important;font:600 21px/1.2 "Fraunces",Georgia,serif!important;letter-spacing:-.01em;color:#2b2622!important}
+.rtt-xm .tc__h a{color:inherit!important;text-decoration:none!important;background:none!important}
+.rtt-xm .tc__h a::after{content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
+.rtt-xm .tc__h a:focus-visible{outline:none}.rtt-xm .tc__h a:focus-visible::after{outline:3px solid #ee7b6c;outline-offset:2px}
+.rtt-xm .tc__where{margin:-4px 0 0!important;font:600 14px/1.4 "Nunito",sans-serif!important;color:#6b625b!important;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rtt-xm .tc__dates{display:flex;gap:6px;flex-wrap:wrap}
+.rtt-xm .tc__d{display:flex;flex-direction:column;align-items:center;min-width:48px;padding:6px 6px 5px;border-radius:12px;background:#fbf5ea;border:1px solid rgba(43,38,34,.07);font:600 18px/1 "Fraunces",Georgia,serif;color:#2b2622}
+.rtt-xm .tc__d b{margin-bottom:3px;font:800 10px/1 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#a83d33}
+.rtt-xm .tc__d small{margin-top:3px;font:700 10px/1 "Nunito",sans-serif;color:#6b625b;text-transform:uppercase;letter-spacing:.06em}
+.rtt-xm .tc__d--now{background:#2b2622;color:#fff;border-color:#2b2622}.rtt-xm .tc__d--now b{color:#f2c14e}.rtt-xm .tc__d--now small{color:rgba(255,255,255,.7)}
+.rtt-xm .tc__d--more{justify-content:center;font:800 12px/1.2 "Nunito",sans-serif;color:#6b625b;background:transparent;border-style:dashed}
+.rtt-xm .tc__when{display:flex;align-items:center;gap:7px;margin:0!important;font:700 14.5px/1.4 "Nunito",sans-serif!important;color:#2b2622!important}
+.rtt-xm .tc__tags{display:flex;flex-wrap:wrap;gap:6px}
+.rtt-xm .tc__t{padding:3px 9px;border-radius:999px;background:#f6f1ea;color:#5f5650;font:700 12px/1.4 "Nunito",sans-serif}
+.rtt-xm .tc__t--lic{background:#fff1cf;color:#7a5200}
+.rtt-xm .tc__foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:12px;border-top:1px solid rgba(43,38,34,.08)}
+.rtt-xm .tc__price{font:800 16px/1.2 "Nunito",sans-serif;color:#2b2622}
+.rtt-xm .tc__price small{display:block;margin-bottom:2px;font:800 10.5px/1 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#8a7f76}
+.rtt-xm .tc__go{display:inline-flex;align-items:center;gap:6px;padding:10px 14px;border-radius:999px;background:#2b2622;color:#fff;font:800 13.5px/1 "Nunito",sans-serif;white-space:nowrap;transition:background .18s}
+.rtt-xm .tc__go svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+.rtt-xm .tc:hover .tc__go{background:#e0665b}.rtt-xm .tc:hover .tc__go svg{transform:translateX(3px)}
+@media (prefers-reduced-motion:reduce){.rtt-xm .tc,.rtt-xm .tc__go svg{transition:none}.rtt-xm .tc__st--today::before{animation:none}}
+</style>`;
 // the hero and the how-it-works steps: the audience, live numbers, and where tickets come from now
 function trHubCopy(html, T, c, nS) {
   return html
