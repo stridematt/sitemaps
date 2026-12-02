@@ -3792,6 +3792,19 @@ function mdConfirmBox(city) {
 }
 /* where the "Coming up" card goes: right under the Top picks box (nav#rtt-big), owner request Nov 30 2026; if a page
    has no Top picks box, just above the filters as before */
+/* Dec 2 2026 (owner request): hand-written city pages (data-own, first NYC) go after the "today" and "this
+   weekend" searches the today pages used to win: the agenda sits under the intro box and says so in its heading;
+   the title, main heading and description say "today and this weekend" (mdAudience). */
+function mdAfterOwnBox(html) {
+  const st = html.search(/<section class="rtt-how rtt-how--own"/); if (st < 0) return -1;
+  const re = /<(\/?)section\b[^>]*>/g; re.lastIndex = st; let depth = 0, m;
+  while ((m = re.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) return m.index + m[0].length; }
+  return -1;
+}
+function mdTodayHead(ag) {
+  const nxt = /<h3 class="rtt-ag__d">Next weekend\b/.test(ag);
+  return ag.replace(/(<h2 class="rtt-ag__h"[^>]*>)Coming up in ([^<]+)(<\/h2>)/, (m, a, c, b) => `${a}Christmas events in ${c} today and ${nxt ? "next" : "this"} weekend${b}`);
+}
 function mdAfterTopPicks(html) {
   const st = html.indexOf('<nav id="rtt-big"');
   if (st >= 0) { const re = /<(\/?)nav\b[^>]*>/g; re.lastIndex = st; let depth = 0, m; while ((m = re.exec(html))) { depth += m[1] ? -1 : 1; if (!depth) return m.index + m[0].length; } }
@@ -5102,7 +5115,7 @@ function mdSmallHook(html, city, today) {
 }
 /* Dec 2 2026 (owner request): a page can carry its own hand-written intro (<p class="rtt-post__lede" data-own>, first
    NYC, written by Matt and Kelsey). The template intro, "who it's for" box and description then leave it alone. */
-function mdOwnCopy(html) { return /<p class="rtt-post__lede"[^>]*\sdata-own\b/.test(html); }
+function mdOwnCopy(html) { return /<p class="rtt-post__lede(?: [^"]*)?"[^>]*\sdata-own\b/.test(html); }
 function mdIntro(html, path) {
   if (mdOwnCopy(html)) return null;
   if (MD_FR) return mdIntroFr(html, path);
@@ -5178,6 +5191,20 @@ function mdSameName(base) {
   if (!MD_SAME) { const c = {}; for (const p of MD_PAGES) { const m = /\/christmas-events\/([a-z0-9-]+)-[a-z]{2}$/.exec(p); if (m) c[m[1]] = (c[m[1]] || 0) + 1; } MD_SAME = new Set(Object.keys(c).filter((k) => c[k] > 1)); }
   return MD_SAME.has(base);
 }
+/* a hand-written page's description is today's list: "Christmas events in NYC today, Wednesday, December 2: 15 on,
+   7 free, including … Plus 31 this weekend." Falls back to the page's own description. */
+function mdTodayDesc(html, short) {
+  try {
+    const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+    const A = mdAgendaData(html, day, nm); if (!A) return "";
+    const P = A.P, n0 = A.ids0.size; if (!n0 && !A.wAll.size) return "";
+    const when = P.tomorrow ? "tomorrow" : "today", next = P.D0.timed[0], top = next ? mdText(mdHookName(next.c.name) || next.c.name) : "";
+    const wk = A.wAll.size ? ` Plus ${A.wAll.size} ${P.label === "Next weekend" ? "next weekend" : P.label === "Tomorrow" ? "tomorrow" : "this weekend"}.` : "";
+    const head = `Christmas events in ${short} ${when}, ${mdLongNoYear(P.d0)}: ${n0} on${A.free0 ? `, ${A.free0} free` : ""}`;
+    for (const x of [`${head}, including ${top}.${wk}`, `${head}.${wk}`, `${head}.`]) if (x.length <= 160 && !/including \.$/.test(x)) return x;
+  } catch (e) { }
+  return "";
+}
 function mdAudience(html) {
   if (MD_FR) return mdAudienceFr(html);
   if (MD_DE) return mdAudienceDe(html);
@@ -5194,12 +5221,14 @@ function mdAudience(html) {
   // titles stay 65 characters or fewer: drop the count, then "Families", before a long city name is cut
   // same-name cities (Norwalk, CT and Norwalk, CA) carry the state in the title too, so no two titles match
   { const cp0 = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []); if (cp0[1] && mdSameName(cp0[1]) && !/,\s*[A-Z]{2}$/.test(short) && !short.includes(",")) short = `${short}, ${MD_EU_EN[cp0[2]] || cp0[2].toUpperCase()}`; }
-  let T = `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  const own = mdOwnCopy(html);
+  let T = own ? `${short} Christmas Events Today & This Weekend for Kids${yr ? ` (${yr})` : ""}` : `${short} Christmas Events ${yr}: ${n} for Kids, Families & Couples`.replace(/\s+/g, " ");
+  if (own && T.length > 65) T = `${short} Christmas Events Today & This Weekend${yr ? ` (${yr})` : ""}`;
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids, Families & Couples`.replace(/\s+/g, " ");
   if (T.length > 65) T = `${short} Christmas Events ${yr} for Kids & Couples`.replace(/\s+/g, " ");
   // two city pages with the same name (Concord, CA and Concord, NC) get the state in their main heading
   const cp = (mdCanon(html).match(/\/christmas-events\/([a-z0-9-]+)-([a-z]{2})\/?$/) || []), hcity = cp[1] && mdSameName(cp[1]) && !city.includes(",") ? `${city}, ${MD_EU_EN[cp[2]] || cp[2].toUpperCase()}` : city;
-  const H = `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
+  const H = own ? `Christmas Events in ${hcity} Today and This Weekend${yr ? ` (${yr})` : ""}` : `Christmas Events in ${hcity} for Kids, Families and Couples${yr ? ` (${yr})` : ""}`;
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -5209,12 +5238,13 @@ function mdAudience(html) {
   let D = "";
   for (let k = Math.min(tops.length, 3); k >= 1 && !D; k--) for (const x of [`${lead}, including ${mdAnd(tops.slice(0, k))}, for kids, families and couples.`, `${lead}, including ${mdAnd(tops.slice(0, k))}.`]) if (!D && x.length <= 160) D = x;
   if (!D) { D = `${lead}: ${kinds} for kids, families and couples. Every date checked.`; if (D.length > 160) D = D.replace(" Every date checked.", ""); }
+  const OD = own ? mdTodayDesc(html, short) : "";
   const e = mdEsc, oT = mdEsc(mdText(oldT)), oH = mdText(oldH.replace(/<br\s*\/?>/g, " ")).replace(/\s+/g, " ").trim();
   const a = html.indexOf("</head>"); if (a < 0) return html;
   let head = html.slice(0, a), body = html.slice(a);
   head = head.replace(/<title>[^<]*<\/title>/, `<title>${e(T)}</title>`)
     .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + e(T))
-    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, k) => (mdOwnCopy(html) ? m : k + e(D)))
+    .replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description"|itemprop="description") content=")[^"]*/g, (m, k) => (own ? (OD ? k + e(OD) : m) : k + e(D)))
     .replace(/(<meta itemprop="headline" content=")[^"]*/, (m, k) => k + e(H));
   // structured data: the page's own headline and name
   const sw = (x, a, b) => (a && a.length > 8 ? x.split(JSON.stringify(a).slice(1, -1)).join(JSON.stringify(b).slice(1, -1)) : x);
@@ -7892,7 +7922,10 @@ function addMultiDates(html, today) {
   try { out = mdFreshDates(out, dayL, L ? `${dayL}T${String(Math.floor(nmL / 60)).padStart(2, "0")}:00${L.off}` : `${dayL}T00:00:00Z`); } catch (e) { console.log("fresh dates", e && e.message); }
   const canon = mdCanon(out), mdPath = canon ? canon.replace(/^https?:\/\/[^/]+/, "") + ".md" : "";
   if (mdPath) out = out.replace("</head>", `<link rel="alternate" type="text/markdown" href="${mdPath}" title="${F("Today’s list as plain text", "La liste du jour en texte brut", "Die Liste von heute als reiner Text", "De lijst van vandaag als platte tekst", "La lista di oggi in testo semplice", "La lista de hoy en texto plano", "A lista de hoje em texto simples")}">\n</head>`);
-  if (today && !out.includes("data-md-agenda")) { try { const ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out); if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
+  if (today && !out.includes("data-md-agenda")) { try { let ag = mdAgenda(out, dayL, L ? L.mins : null, { off: L ? L.off : "", tz: L ? L.tz : undefined, url: canon, ids }), at = mdAfterTopPicks(out);
+      // Dec 2 2026 (owner request): a hand-written page leads with today and this weekend, right under its intro box
+      if (ag && mdOwnCopy(out)) { ag = mdTodayHead(ag); const ob = mdAfterOwnBox(out); if (ob > 0) at = ob; }
+      if (ag && at > 0) out = out.slice(0, at) + ag + out.slice(at); } catch (e) { console.log("md agenda", e && e.message); } }
   try { out = mdCollapseLinks(out); } catch (e) { console.log("collapse links", e && e.message); }
   try { out = mdCardCta(out, dayL); } catch (e) { console.log("card cta", e && e.message); }
   try { out = mdDateLinks(out); } catch (e) { console.log("date links", e && e.message); }
@@ -8632,5 +8665,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdOwnCopy, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
