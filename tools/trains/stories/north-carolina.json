@@ -46,6 +46,10 @@
    [
     "Does the Bryson City Polar Express run in snow?",
     "Yes, trains run through winter weather. If I-40 or Highway 74 is closed, Great Smoky Mountains Railroad will reschedule your trip for a small fee."
+   ],
+   [
+    "How long is the Bryson City Polar Express?",
+    "About an hour and 15 minutes round trip from the Bryson City depot; the railroad suggests arriving an hour before departure."
    ]
   ],
   "teaser": "A Polar Express on the 1880s Murphy Branch out of downtown Bryson City, with a silver sleigh bell for every child. Book Premium Crown for the restored wooden cars that look like the movie train.",
@@ -54,7 +58,8 @@
    "https://gsmr.com/faq/",
    "https://gsmr.com/history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Skip Bryson City's two-hour street parking and use the all-day lot across from the depot at 45 Mitchell Street; the evening outlasts the meters."
  },
  "nc-spencer": {
   "lede": "The N.C. Transportation Museum in Spencer, halfway between Charlotte and Greensboro off I-85, keeps the whole Polar Express on its own 60-acre grounds: a live scene as the train pulls in, a ride to a North Pole where you get off to watch Santa, and a finish at Candy Cane Lane, all in about 70 minutes. Two trains, A and B, run side by side from 2:30 to 8:30 pm through December 23.",
@@ -104,6 +109,10 @@
    [
     "Is there ASL interpretation on the NC Polar Express?",
     "Yes, in the Donner car on Train A on December 14 and 15 at 4:45 and 7:45 pm. Book that car on those trains."
+   ],
+   [
+    "Is museum admission included with the Spencer Polar Express?",
+    "No. The event runs after the N.C. Transportation Museum's regular hours, so admission is separate if you visit earlier in the day."
    ]
   ],
   "teaser": "North Carolina's museum Polar Express runs entirely on the museum's 60-acre grounds, with a stop where everyone steps off to watch Santa at the North Pole. The 2:30 and 3:15 trains are never peak priced.",
@@ -111,6 +120,7 @@
    "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
    "https://www.nctransportationmuseum.org/polar-express-faq"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Take the 2:30 or 3:15 train: those departures are never peak priced, and the show is the same."
  }
 }
