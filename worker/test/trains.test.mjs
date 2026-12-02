@@ -461,4 +461,16 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   new Function(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1]);
   ok("ticket gate: event-page design, train alerts copy, leads tagged");
 }
+// The ride at a glance: boarding pass with the next train, the season strip and the cards; every ride page renders it cleanly
+{
+  for (const t of T.uniq.filter((x) => x.page.startsWith("/christmas-train-rides/"))) {
+    const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null); if (!h) continue;
+    const g = h.slice(h.indexOf('class="rtt-wk__sec rtt-gl"'), h.indexOf('class="rtt-gl__ok"'));
+    assert.ok(g.length > 200, t.id + " glance");
+    assert.doesNotMatch(g, /undefined|NaN|From Free|>null</, t.id + " no junk");
+    assert.doesNotMatch(g, /[\u2013\u2014]/, t.id + " no long dashes");
+    if (t.exact && t.dates && t.dates.some((d) => d >= "2026-12-02") && !t.sold_out) assert.match(g, /Next train/, t.id + " next train");
+  }
+  ok("ride at a glance: boarding pass, season strip and cards on every ride page");
+}
 console.log(`${n} train tests passed`);
