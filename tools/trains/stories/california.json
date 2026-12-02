@@ -48,6 +48,10 @@
    [
     "Do toddlers need a ticket for the Polar Express in Jamestown?",
     "Not if they are under two and ride on an adult's lap. Everyone two and older needs an $85 ticket."
+   ],
+   [
+    "Is there food at the Railtown 1897 Polar Express?",
+    "Only the hot chocolate and Walker's Shortbread treat on board. No food is sold at the event and outside food is not allowed on the train, so eat in Jamestown or Sonora before or after."
    ]
   ],
   "teaser": "Gold Country's Polar Express on the Sierra Railway, Friday to Sunday through December 20. After the ride a lighted path leads to the 1897 roundhouse, where Santa visits with each child.",
@@ -56,7 +60,8 @@
    "https://railtown1897.org/visit/general-information",
    "https://railtown1897.org/visit/excursion-train-rides"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Line up together as one group. Seats are first come in sections of four, and the line leaders seat you in the order you arrive."
  },
  "ca-sacramento": {
   "lede": "The California State Railroad Museum runs The Polar Express from the Central Pacific Passenger Station at 930 Front Street in Old Sacramento, with vintage locomotives from its own collection pulling seven very different cars. Trains run most days from November 13 to December 21 at 3:30, 5:00, 6:30 and 8:00 pm, for about an hour out to the North Pole and back.",
@@ -106,6 +111,10 @@
    [
     "Is the California State Railroad Museum Polar Express good for kids with sensory needs?",
     "The museum offers free sensory bags and a social narrative, but there is a loud train horn, short strobe bursts in the station and ringing bells on board, so prepare your child for those moments."
+   ],
+   [
+    "Can I get a refund on Sacramento Polar Express tickets?",
+    "No. All sales are final, but the California State Railroad Museum Foundation gives a tax letter for the full amount if you donate unused tickets back at least 48 hours before departure."
    ]
   ],
   "teaser": "Sacramento's Polar Express leaves Old Sacramento with seven different cars, from loveseat coaches to an enclosed sleigh car and a 1920s observation car. The station is unheated, so dress warm, and Santa waits in the Eagle Theater after the ride.",
@@ -113,7 +122,8 @@
    "https://www.californiarailroad.museum/events/polar-express",
    "https://californiarailroad.museum/visit/excursion-train-rides"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Pre-book Polar Express parking on the museum's page or use the I Street lot under I-5; Old Sacramento's street meters run out in 90 minutes or less."
  },
  "ca-perris": {
   "lede": "Rail Events Productions now stages its Southern California Polar Express in one place: the Southern California Railway Museum at 2201 South A Street in Perris, started in 1956 by young rail fans trying to save Los Angeles's Red Cars from the scrapyard. It runs most nights from November 11 to December 31, except Christmas Day, and from November 9 until January 4 the museum grounds open only to Polar Express ticket holders.",
@@ -163,6 +173,10 @@
    [
     "Is there a sensory friendly Polar Express in Southern California?",
     "Yes. On November 24 at 4:00 and 6:00 pm in Perris, with softer sound, limited strobe and flashing effects and normal car lighting."
+   ],
+   [
+    "How much is parking at the Southern California Railway Museum Polar Express?",
+    "$6 per car, bought with your tickets; the confirmation is your parking pass at 2201 South A Street in Perris."
    ]
   ],
   "teaser": "The Polar Express at the Perris railway museum, with seats you pick at checkout facing the cast in the middle of the car. Value nights cost about a third less than Premium for the same show.",
@@ -171,6 +185,7 @@
    "https://socalrailway.org/scrm-events/polar-express/",
    "https://socalrailway.org/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Pick a Value night: the show is identical on every price tier, and every seat faces the cast in the middle of the car."
  }
 }
