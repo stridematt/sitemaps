@@ -274,6 +274,15 @@ list in `.github/workflows/worker.yml`. Merging to `main` deploys.
 - **Browser tool limits**: no literal `<` in scripts, replace `= ? & %` in output, and fetch from the site's own
   tab (cross-origin fails).
 - **Counts depend on `data-rtt-evp`**, not the visible link. Repoint hrefs freely, but keep the marker.
+- **Stock phrases repeat across cards** (LA): "See the host page for prices" sat on 11 cards, and a page-wide
+  replace changed all 11. Cut the card's own `<section id="ev-...">` out first and replace inside that slice only.
+- **Secondhand sources slip in** (LA): one card cited the tourism board's performance count. Re-read every card for
+  "lists", "according to" or a tourism board, and swap in the host's own facts.
+- **Check sensory claims on the host page.** The Griffith Park train's own FAQ said 5 to 7 pm is its peak every night,
+  the opposite of our "5 pm is quietest" tip; the same check found LA Ballet's relaxed Nutcracker and the Zoo's
+  KultureCity bags, both now in `#rtt-calm`.
+- **Uniqueness check before saving**: compare each planner section with the last flagship city using 6-word phrases.
+  Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
 ---
 
