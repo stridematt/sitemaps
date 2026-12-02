@@ -2877,7 +2877,8 @@ function mdAgendaData(html, today, nm) {
   const city = mdCity(html), P = mdAgendaPlan(today, nm, cards), first = P.tomorrow ? F("Tomorrow", "Demain", "Morgen", "Morgen", "Domani", "Mañana", "Amanhã") : F("Today", "Aujourd’hui", "Heute", "Vandaag", "Oggi", "Hoy", "Hoje");
   const ids0 = new Map(); [...P.D0.timed, ...P.D0.runs].forEach((x) => ids0.set(x.c.id, x.c));
   const free0 = [...ids0.values()].filter((c) => c.free).length;
-  const cpath = mdCanon(html) ? mdCanon(html).replace(/^https?:\/\/[^/]+/, "") : "", wk = cpath && !MD_NO_WK.has(cpath) ? cpath + MD_WK : "";
+  // Dec 2 2026 (owner): a moved city (NYC) keeps its today page at the old address; only cities move, not today pages
+  const cpath0 = mdCanon(html) ? mdCanon(html).replace(/^https?:\/\/[^/]+/, "") : "", cpath = MOVES.from.get(cpath0) || cpath0, wk = cpath && !MD_NO_WK.has(cpath) ? cpath + MD_WK : "";
   const W = P.days.map((d) => ({ d, ...mdAgendaDay(cards, d, 6, wk) }));
   const wAll = new Map(); W.forEach((w) => [...w.timed, ...w.runs].forEach((x) => wAll.set(x.c.id, x.c)));
   const wFree = [...wAll.values()].filter((c) => c.free).length;
@@ -3450,7 +3451,7 @@ function mdWeekendPage(html, base, sv, wx) { return mdWithLang(mdLangOf(html, ba
 function mdWeekendPage0(html, base, sv, wx) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
-  const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = canon + MD_WK, cityT = mdText(A.city);
+  const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = (MOVES.to.has(base) ? SITE_ORIGIN + base : canon) + MD_WK, cityT = mdText(A.city);
   const stamp = `${day}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${L ? L.off : ""}`;
   const short = (((html.match(/<title>([^<]*?) Christmas Events/) || [])[1]) || cityT).trim();
   const first = A.first, fl = first.toLowerCase(), liveToday = !P.tomorrow;
