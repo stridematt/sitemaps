@@ -1,5 +1,5 @@
 // Hand-written city pages go after "today" and "this weekend" searches. Run: node test/todayweekend.test.mjs
-import { mdAudience, mdTodayHead, mdAfterOwnBox, mdOwnCopy } from '../src/index.js';
+import { mdAudience, mdTodayHead, mdAfterOwnBox, mdOwnCopy, mdCity } from '../src/index.js';
 import assert from 'node:assert/strict';
 let n = 0;
 const t = (name, fn) => { fn(); n++; console.log('ok  ', name); };
@@ -29,5 +29,8 @@ t('own page: the Article data names both writers and carries the description', (
   const j = JSON.parse([...mdAudience(p).matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]).find((x) => x.includes('"Article"')));
   assert.deepEqual(j.author.map((a) => a.name), ['Kelsey Cecil', 'Matt Cecil']);
   assert.ok(j.description); // today's list when there is one, else the page's own description
+});
+t('the city is still read as the city after the H1 says today and this weekend', () => {
+  assert.equal(mdCity(mdAudience(page(true))), 'New York City');
 });
 console.log(n, 'passed');
