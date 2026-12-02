@@ -6883,12 +6883,14 @@ function mdCouplesFaq(html, path, today) {
   const fp = [...freeRun.filter(uniq).slice(0, 2), ...freeDay.filter(uniq).slice(0, 4 - Math.min(2, freeRun.length))].slice(0, 4).map((c) => phrase(c, "{a}"));
   const C = mdText(city), qa = [];
   const list = (xs, k) => mdAnd(xs.map((x) => x[k]));
+  // Dec 2 2026 (owner request): on a hand-written page (NYC) Matt and Kelsey answer the date-night questions themselves
+  const own = mdOwnCopy(html), dn = own ? "Date night is one of our favorite parts of Christmas. " : "", fd = own ? "Some of the best Christmas dates cost nothing at all. " : "";
   if (picks.length >= 2) qa.push([`What are the most romantic Christmas things to do in ${C}?`,
-    `For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. Every date is checked on the organizer’s website, and each name links to the details.`,
-    `For a Christmas date in ${C}, ${list(picks, 1)}. Every date is checked on the organizer's website.`]);
+    `${dn}For a Christmas date in ${mdEsc(C)}, ${list(picks, 0)}. ${own ? "We check every date on the organizer’s website" : "Every date is checked on the organizer’s website"}, and each name links to the details.`,
+    `${dn}For a Christmas date in ${C}, ${list(picks, 1)}. ${own ? "We check every date on the organizer's website." : "Every date is checked on the organizer's website."}`]);
   if (fp.length >= 2) qa.push([`What are some free Christmas date ideas in ${C}?`,
-    `${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.${html.includes('id="free-events"') ? ' <a href="#free-events">See every free event</a>.' : ""}`,
-    `${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
+    `${fd}${list(fp, 0).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.${html.includes('id="free-events"') ? ' <a href="#free-events">See every free event</a>.' : ""}`,
+    `${fd}${list(fp, 1).replace(/^./, (x) => x.toUpperCase())} are ${fp.length === 2 ? "both" : "all"} free, and most look their best after dark.`]);
   return qa.length ? qa : null;
 }
 function mdAddCouplesFaq(html, path, today) {
