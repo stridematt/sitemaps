@@ -1600,6 +1600,31 @@ __name(aliasPage, "aliasPage");
    soonest first, past last, one filter panel (src/explorer/). Cards and structured data stay whole in the page. With
    rows instead of 950 px cards, the between-events ad goes every EX_AD_EVERY rows instead of every 2 cards. */
 var EX_AD_EVERY = 6;
+/* Dec 2 2026 (owner request): on a hand-written city page, the "With our kids" line ends with today's weather and
+   what to dress the kids in, the same forecast (MET Norway, cached 1 hour) and advice as the today pages. After 7 pm
+   local time it shows tomorrow. No forecast: the line is left as it is. */
+var KWX_CSS = '<style id="rtt-kwx-css">.rtt-kwx{display:block;margin:10px 0 2px;padding:12px 14px;border-radius:12px;background:#f4f8fd;border:1px solid #dbe6f3;font:400 15px/1.5 "Nunito",sans-serif;color:#2c2a27}.rtt-kwx__h{display:block;font-weight:700;margin:0 0 6px}.rtt-kwx__row{display:flex;align-items:center;gap:10px;margin:0 0 6px}.rtt-kwx__row svg{width:40px;height:40px;flex:none}.rtt-kwx__t{font:700 22px/1 "Fraunces",Georgia,serif;color:#1f2a44}.rtt-kwx__t span{font-size:15px;color:#6b6259;font-weight:600}.rtt-kwx__s{color:#4b5563;font-size:14px}.rtt-kwx__wear{display:block}.rtt-kwx__wear i{font-style:normal;font-weight:800;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:#3d6fb0;margin-right:6px}.rtt-kwx__tip{display:block;margin-top:4px;color:#4b5563;font-size:14px}.rtt-kwx__src{display:block;margin-top:6px;font-size:12px;color:#8a8178}.rtt-kwx a{color:#a8443a}</style>';
+function kidsWeatherHtml(html, wx, us) {
+  const L = mdLocalNow(html); if (!L || !wx) return null;
+  const late = L.mins >= 19 * 60, day = late ? mdAddDays(L.day, 1) : L.day, when = late ? "tomorrow" : "today";
+  const d = mdWxDay(wx, L.tz, day); if (!d) return null;
+  const U = mdWxUnits(us), w = mdWear(d, us, null, false);
+  const city = mdText(mdCity(html) || "the city"), rain = d.mm >= 0.25 ? `, ${d.sym && /snow|sleet/.test(d.sym.icon) ? "snow" : "rain"} ${U.p(d.mm)}` : "";
+  return `<span class="rtt-kwx" data-kwx="${day}"><span class="rtt-kwx__h">If you’re bringing the kids ${when}, here’s the weather in ${mdEsc(city)} so you know how to dress them.</span>`
+    + `<span class="rtt-kwx__row">${mdWxIcon(d.sym ? d.sym.icon : "cloud")}<span><span class="rtt-kwx__t">${U.t(d.hi)}<span> / ${U.t(d.lo)}</span></span><br><span class="rtt-kwx__s">${mdEsc(d.sym ? d.sym.label : "")}${rain}${d.feels !== null && d.feels < d.lo - 1 ? `, feels like ${U.t(d.feels)}` : ""}</span></span></span>`
+    + `<span class="rtt-kwx__wear"><i>Dress the kids</i>${mdShopHtml(w.kids)}</span>`
+    + w.tips.map((t) => `<span class="rtt-kwx__tip">${mdShopHtml(t)}</span>`).join("")
+    + `<span class="rtt-kwx__src">Forecast from <a href="https://www.yr.no/" target="_blank" rel="noopener">MET Norway (yr.no)</a>, updated every hour. <a href="${MD_OUTFITS}">See the warm Christmas outfits we like for kids</a>.</span></span>`;
+}
+async function kidsWeather(html, geoPath, ctx, env) {
+  if (!mdOwnCopy(html) || !/<li><strong>With our kids:<\/strong>/.test(html) || html.includes('class="rtt-kwx"')) return html;
+  let wx = null; try { const ll = await mdGeo(html, geoPath, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; }
+  const box = kidsWeatherHtml(html, wx, true); if (!box) return html;
+  const i = html.indexOf("<li><strong>With our kids:</strong>"), j = html.indexOf("</li>", i); if (i < 0 || j < 0) return html;
+  let out = html.slice(0, j) + box + html.slice(j);
+  const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + KWX_CSS + out.slice(h);
+  return out;
+}
 function explorerPage(html) {
   if (!/<section\b[^>]*class="[^"]*\brtt-pe-ride\b/.test(html)) return html;
   let out = String(html);
@@ -8540,6 +8565,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
+            try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
             var extIcons = 0;
             try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + extIcons; } catch (e) { console.log("externalize", e && e.message); }
@@ -8606,5 +8632,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdOwnCopy, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdOwnCopy, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
