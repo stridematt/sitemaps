@@ -507,4 +507,13 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   for (const q of faqNode.mainEntity) assert.ok(h.includes(q.acceptedAnswer.text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;")) || h.includes(q.acceptedAnswer.text), "answer text stays in the HTML");
   ok("collapsible sections: closed, schema kept, ad on open");
 }
+// Train gift guides: an age explorer, 1 to 10, each age to its guide
+{
+  const t = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/"));
+  const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
+  for (let n = 1; n <= 10; n++) assert.ok(h.includes(`href="/gift-guides/best-christmas-train-gifts-for-${n}-year-olds" data-gift-age="${n}"`), "age " + n);
+  assert.match(h, /Have a train lover aged 1 to 10\?/);
+  new Function(h.match(/<script id="rtt-gf-js">([\s\S]*?)<\/script>/)[1]);
+  ok("train gift guide age explorer");
+}
 console.log(`${n} train tests passed`);

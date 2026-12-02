@@ -967,6 +967,13 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 @media (prefers-reduced-motion:reduce){.rtt-gl__track g{animation:none;transform:translate(46px,2px)}.rtt-gl__live i{animation:none}}
 </style>`;
 
+/* ---------- the train gift guides: an age explorer (Matt, Dec 2 2026) ---------- */
+// "Have a train lover aged 1 to 10?" Each age is a gift tag that opens /gift-guides/best-christmas-train-gifts-for-N-year-olds.
+var TR_GIFT_URL = (n) => `/gift-guides/best-christmas-train-gifts-for-${n}-year-olds`;
+function trGifts(t) {
+  const tags = Array.from({ length: 10 }, (_, i) => i + 1).map((n) => `<li><a class="rtt-gf__tag" href="${TR_GIFT_URL(n)}" data-gift-age="${n}"><span class="rtt-gf__n">${n}</span><span class="rtt-gf__l">${n === 1 ? "year old" : "years old"}</span></a></li>`).join("");
+  return `<section class="rtt-gf" aria-labelledby="tr-gifts"><div class="rtt-gf__bow" aria-hidden="true"></div><p class="rtt-rp__eb rtt-gf__eb">Rally's train gift guides</p><h2 class="rtt-gf__h" id="tr-gifts">Have a train lover aged 1 to 10?</h2><p class="rtt-gf__p">Pick their age for the Christmas train gifts we'd put under the tree for them, from first wooden trains to sets they can build and run themselves.</p><ul class="rtt-gf__ages" role="list">${tags}</ul></section><script id="rtt-gf-js">(function(){var g=document.querySelector(".rtt-gf");g&&g.addEventListener("click",function(e){var a=e.target.closest("a[data-gift-age]");if(a)try{window.gtag&&gtag("event","gift_guide_click",{age:+a.getAttribute("data-gift-age"),place:"train_ride",ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
+}
 /* ---------- ride page sections (Dec 2 2026, Matt: more genuine, better designed) ---------- */
 function trNearCard(x, day, miles, withState) {
   const mi = isFinite(miles) ? Math.max(5, Math.round(miles / 5) * 5) : null;
@@ -1021,6 +1028,21 @@ var TR_RP_CSS = `<style id="rtt-rp-css">
 .rtt-rp__adl{display:block;margin:0 0 6px;font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9a8d82;text-align:center}
 .rtt-rp__livesec .rtt-rp__ad{border-color:rgba(255,255,255,.2)}.rtt-rp__livesec .rtt-rp__adl{color:rgba(255,255,255,.55)}
 @media (prefers-reduced-motion:reduce){.rtt-rp__acc[open] .rtt-rp__body{animation:none}.rtt-rp__chev{transition:none}}
+.rtt-gf{position:relative;margin:28px 0 0;padding:26px 24px 24px;border-radius:22px;overflow:hidden;color:#fff;background:linear-gradient(90deg,transparent calc(100% - 74px),#f2c14e calc(100% - 74px),#f2c14e calc(100% - 56px),transparent calc(100% - 56px)),repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),linear-gradient(160deg,#b8443a,#8f2d27)}
+.rtt-gf>*{position:relative;z-index:1}
+.rtt-gf__bow{position:absolute!important;right:33px;top:-4px;width:64px;height:46px;z-index:0!important;background:radial-gradient(circle at 50% 50%,#e0a82e 0 7px,transparent 8px),radial-gradient(ellipse 15px 11px at 30% 50%,#f2c14e 98%,transparent),radial-gradient(ellipse 15px 11px at 70% 50%,#f2c14e 98%,transparent)}
+.rtt-gf__eb,.rtt-gf .rtt-rp__eb{color:#ffe6a6!important;margin:0 0 4px!important}
+.rtt-gf__h{margin:0 0 6px!important;padding-right:90px;font:600 clamp(23px,3.4vw,30px)/1.15 "Fraunces",Georgia,serif!important;color:#fff!important}
+.rtt-gf__p{margin:0 0 16px!important;max-width:min(58ch,calc(100% - 90px));font:500 15.5px/1.55 "Nunito",sans-serif;color:rgba(255,255,255,.9)}
+.rtt-gf__ages{position:relative;z-index:2!important;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:0!important;padding:0!important;list-style:none!important}
+.rtt-gf__ages li{margin:0!important;padding:0!important}.rtt-gf__ages li::before{display:none!important;content:none!important}
+.rtt-gf__tag{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;padding:20px 4px 10px;border-radius:10px 10px 14px 14px;background:#fffdf8;color:#2b2622!important;text-decoration:none!important;box-shadow:0 10px 18px -12px rgba(0,0,0,.6);transform:rotate(var(--r,0deg));transition:transform .15s}
+.rtt-gf__ages li:nth-child(odd) .rtt-gf__tag{--r:-2deg}.rtt-gf__ages li:nth-child(even) .rtt-gf__tag{--r:2deg}
+.rtt-gf__tag::before{content:"";position:absolute;top:7px;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:#b8443a;box-shadow:inset 0 0 0 2px #fffdf8,0 0 0 1.5px #e0a82e}
+.rtt-gf__tag:hover,.rtt-gf__tag:focus-visible{transform:rotate(0) translateY(-3px) scale(1.04)}
+.rtt-gf__n{font:600 28px/1 "Fraunces",Georgia,serif;color:#b8443a}
+.rtt-gf__l{font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#6b5b4b;text-align:center}
+@media (max-width:640px){.rtt-gf{padding:22px 16px 18px}.rtt-gf__ages{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.rtt-gf__bow{display:none}.rtt-gf__h{padding-right:0}.rtt-gf__p{max-width:none}.rtt-gf{background:repeating-linear-gradient(135deg,rgba(255,255,255,.06) 0 14px,transparent 14px 28px),linear-gradient(160deg,#b8443a,#8f2d27)}}
 .rtt-rp__tip{position:relative;margin:14px 0 0;padding:16px 20px 16px 22px;border-radius:16px;background:#fff6d9;border:1px dashed #e6c25b;transform:rotate(-.4deg)}
 .rtt-rp__tip b{display:block;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8a6410}
 .rtt-rp__tip p{margin:4px 0 0!important;font:600 15.5px/1.55 "Nunito",sans-serif;color:#3d3631}
@@ -1095,6 +1117,7 @@ function trRidePage(guideHtml, t, T, day, deps, img) {
 ${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nm) : (t.about || []).slice(1).length ? trNotes(nm, [["What to know before you go", t.about.slice(1)]]) : ""}
+${trGifts(t)}
 ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul>`) : ""}
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", "Tree lightings, markets, parades and Santa, filmed this week", `<p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
 ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", trPlural(faq.length, "question") + " families ask", `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
