@@ -1631,8 +1631,16 @@ function explorerPage(html) {
   const h = out.search(/<\/head>/i), b = out.lastIndexOf("</body>");
   if (h < 0 || b < 0) return html;
   out = out.replace(/var EVERY_N=2, SLOT='3196233182'/g, `var EVERY_N=${EX_AD_EVERY}, SLOT='3196233182'`);
+  /* Dec 2 2026 (Matt: new sections must not make the page heavier): the "Watch on Christmas Live" link and the
+     "weekly email" link are the same in every card and only show once a card is opened. One copy of each goes in a
+     <template>; the explorer adds them to a card when it opens. About 50 KB and ~800 elements less on NYC. */
+  let tplLive = "", tplMail = "";
+  out = out.replace(/<section\b[^>]*class="[^"]*\brtt-pe-ride\b[^"]*"[\s\S]*?<\/section>/g, (card) => card
+    .replace(/\s*<a class="rtt-mdl\b[^"]*"[\s\S]*?<\/a>/, (m) => { if (!tplLive) tplLive = m.trim(); return ""; })
+    .replace(/\s*<a class="rtt-alc-go"[\s\S]*?<\/a>/, (m) => { if (!tplMail) tplMail = m.trim(); return ""; }));
+  const tpl = tplLive || tplMail ? `<template id="rtt-ex-tpl">${tplLive}${tplMail}</template>` : "";
   const b2 = out.lastIndexOf("</body>");
-  out = out.slice(0, b2) + `<script data-cfasync="false" id="rtt-ex-js">${EX_JS}</script>` + out.slice(b2);
+  out = out.slice(0, b2) + tpl + `<script data-cfasync="false" id="rtt-ex-js">${EX_JS}</script>` + out.slice(b2);
   const h2 = out.search(/<\/head>/i);
   out = out.slice(0, h2) + `<style id="rtt-ex-css">${EX_CSS}</style>` + out.slice(h2);
   /* No "Watch Christmas live" promo on explorer pages: the site-wide promo script exits when __rlpOn is already set. */
