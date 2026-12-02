@@ -137,7 +137,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
     const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"'));   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
-    assert.equal(after.length, before.length, path);
+    const isJ0 = ([attrs]) => /json/i.test(attrs);
+    assert.equal(after.filter((x) => !isJ0(x)).length, before.filter((x) => !isJ0(x)).length, path);
     // JSON data blocks are moved up into <head> on purpose (hoistLd, Googlebot's 2MB cutoff), so they are
     // checked on their own (same count, every one parses) and the other scripts are compared in order
     const isJ = ([attrs]) => /json/i.test(attrs);
