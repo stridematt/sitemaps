@@ -1428,32 +1428,37 @@ function extRelUrl(css) {
 __name(extRelUrl, "extRelUrl");
 async function externalize(html, kv) {
   if (!kv || !html) return { html, moved: 0 };
-  const parts = String(html).split(/(<svg\b[\s\S]*?<\/svg>|<noscript\b[\s\S]*?<\/noscript>|<template\b[\s\S]*?<\/template>|<textarea\b[\s\S]*?<\/textarea>|<!--[\s\S]*?-->)/i);
   const jobs = [];
-  for (let i = 0; i < parts.length; i += 2) {
-    parts[i] = parts[i].replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, (all, attrs, body) => {
-      if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN || /\ssrc\s*=/i.test(attrs)) return all;
-      const type = (extAttr(attrs, "type") || "").trim();
-      if (!EXT_JS_TYPE.test(type)) return all;
-      const j = { body, orig: all, ext: "js", ph: "\u0000EXT" + jobs.length + "\u0000" };
-      // an inline classic script ignores async/defer; the file must too, so it still runs in place
-      const keep = /^module$/i.test(type) ? attrs : attrs.replace(/\s(?:async|defer)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, "");
-      j.tag = (h) => `<script${keep} src="${ASSET_PREFIX}${h}.js"></script>`;
-      jobs.push(j);
-      return j.ph;
-    }).replace(/<style\b([^>]*)>([\s\S]*?)<\/style>/gi, (all, attrs, body) => {
-      if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN) return all;
-      // relative url()/@import would resolve against the file, not the page: leave those inline
-      if (extRelUrl(body)) return all;
-      const id = extAttr(attrs, "id"), media = extAttr(attrs, "media");
-      const j = { body, orig: all, ext: "css", ph: "\u0000EXT" + jobs.length + "\u0000" };
-      j.tag = (h) => `<link rel="stylesheet" href="${ASSET_PREFIX}${h}.css"${id != null ? ` id="${id}"` : ""}${media != null ? ` media="${media}"` : ""}>`;
-      jobs.push(j);
-      return j.ph;
+  // one left-to-right scan: whatever starts first wins, so a script whose text contains "<svg" or "<!--" is taken
+  // whole, and a <style> inside an svg, noscript, template, textarea or comment is never reached
+  let out = String(html).replace(/<script\b([^>]*)>([\s\S]*?)<\/script>|<style\b([^>]*)>([\s\S]*?)<\/style>|<!--[\s\S]*?-->|<(svg|noscript|template|textarea)\b[\s\S]*?<\/\5>/gi,
+    (all, sAttrs, sBody, cAttrs, cBody) => {
+      if (sAttrs !== undefined) {
+        const attrs = sAttrs, body = sBody;
+        if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN || /\ssrc\s*=/i.test(attrs)) return all;
+        const type = (extAttr(attrs, "type") || "").trim();
+        if (!EXT_JS_TYPE.test(type)) return all;
+        const j = { body, orig: all, ext: "js", ph: "\u0000EXT" + jobs.length + "\u0000" };
+        // an inline classic script ignores async/defer; the file must too, so it still runs in place
+        const keep = /^module$/i.test(type) ? attrs : attrs.replace(/\s(?:async|defer)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?/gi, "");
+        j.tag = (h) => `<script${keep} src="${ASSET_PREFIX}${h}.js"></script>`;
+        jobs.push(j);
+        return j.ph;
+      }
+      if (cAttrs !== undefined) {
+        const attrs = cAttrs, body = cBody;
+        if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN) return all;
+        // relative url()/@import would resolve against the file, not the page: leave those inline
+        if (extRelUrl(body)) return all;
+        const id = extAttr(attrs, "id"), media = extAttr(attrs, "media");
+        const j = { body, orig: all, ext: "css", ph: "\u0000EXT" + jobs.length + "\u0000" };
+        j.tag = (h) => `<link rel="stylesheet" href="${ASSET_PREFIX}${h}.css"${id != null ? ` id="${id}"` : ""}${media != null ? ` media="${media}"` : ""}>`;
+        jobs.push(j);
+        return j.ph;
+      }
+      return all;
     });
-  }
   if (!jobs.length) return { html, moved: 0 };
-  let out = parts.join("");
   const hashes = await Promise.all(jobs.map((j) => extHash(j.body)));
   // store each file before the page that points at it goes out (once per file per isolate)
   const fresh = jobs.map((j, i) => [j, hashes[i] + "." + j.ext]).filter(([, k]) => !EXT_SEEN.has(k));
