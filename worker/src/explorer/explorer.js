@@ -46,13 +46,20 @@
   });
   var sortKey = function (e) { return e.past ? '9' + (9999 - (+e.last.replace(/-/g, '').slice(2) || 0)) : (e.ongoing ? '1' : '2') + e.next + pad(Math.max(0, mins(e.nextT)) / 60 | 0) + pad(Math.max(0, mins(e.nextT)) % 60); };
   // soonest first inside each list (Free, Ticketed and paid), past events last; the lists and their headings stay put
-  var lists = [];
-  ev.forEach(function (e) { var p = e.c.parentNode; if (lists.indexOf(p) < 0) lists.push(p); });
-  lists.forEach(function (p) {
-    var mine = ev.filter(function (e) { return e.c.parentNode === p; });
-    var anchor = mine[mine.length - 1].c.nextSibling;
-    mine.slice().sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : a.i - b.i; })
-      .forEach(function (e) { p.insertBefore(e.c, anchor); });
+  // A list is a run of cards under one heading: a new parent or an <h2> between two cards starts a new one, so cards
+  // never leave their section (on NYC every card shares one parent; sorting them together emptied Free and Paid).
+  var lists = [], cur = null;
+  ev.forEach(function (e) {
+    var brk = !cur || cur.p !== e.c.parentNode;
+    if (!brk) for (var n = cur.last.nextElementSibling; n && n !== e.c; n = n.nextElementSibling) if (n.tagName === 'H2') { brk = true; break; }
+    if (brk) { cur = { p: e.c.parentNode, items: [] }; lists.push(cur); }
+    cur.items.push(e); cur.last = e.c;
+  });
+  lists.forEach(function (l) {
+    var mark = d.createComment('ex'); l.p.insertBefore(mark, l.items[0].c);
+    l.items.slice().sort(function (a, b) { return sortKey(a) < sortKey(b) ? -1 : sortKey(a) > sortKey(b) ? 1 : a.i - b.i; })
+      .forEach(function (e) { l.p.insertBefore(e.c, mark); });
+    l.p.removeChild(mark);
   });
   // a row on top of each card; the card's own content stays in the page and opens in place
   ev.forEach(function (e) {
