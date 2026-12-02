@@ -1,0 +1,217 @@
+{
+"az-mesa": {
+"s": "none",
+"src": "https://www.mesasantaexpress.com/"
+},
+"ar-springdale": {
+"s": "none",
+"src": "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+},
+"ar-vanburen": {
+"s": "none",
+"src": "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+},
+"ar-eureka": {
+"s": "none",
+"src": "https://www.esnarailway.com/"
+},
+"ca-perris": {
+"s": "unreachable"
+},
+"ca-napa": {
+"s": "none",
+"src": "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/"
+},
+"ca-willits": {
+"s": "posted",
+"src": "https://www.skunktrain.com/trains/magical-christmas-train/",
+"d": {
+"12-01": "",
+"12-02": "",
+"12-03": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-07": "",
+"12-08": "",
+"12-09": "",
+"12-10": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-14": "",
+"12-15": "",
+"12-16": "",
+"12-17": "",
+"12-18": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": "",
+"12-23": "",
+"12-24": "",
+"12-25": "",
+"12-26": "",
+"12-27": "",
+"12-28": "",
+"12-29": "",
+"12-30": "",
+"12-31": ""
+},
+"x": [
+"12-01",
+"12-07",
+"12-08",
+"12-09",
+"12-10",
+"12-14",
+"12-24",
+"12-25"
+],
+"p": [
+[
+"Per person",
+89.45,
+"from"
+]
+],
+"m": 120
+},
+"ca-fishcamp": {
+"s": "posted",
+"src": "https://ymsprr.com/holiday-magic-train/",
+"d": {},
+"p": [
+[
+"Adults (13+)",
+63.6,
+""
+],
+[
+"Children (3-12)",
+31.8,
+""
+],
+[
+"Infants (2 and under, lap)",
+0,
+""
+],
+[
+"First Class Caboose (3+)",
+132.5,
+""
+],
+[
+"First Class Cupola (3+)",
+159,
+""
+]
+],
+"m": 60
+},
+"co-golden": {
+"s": "posted",
+"src": "https://coloradorailroadmuseum.org/polar-express/",
+"d": {
+"11-06": "",
+"11-07": "",
+"11-08": "",
+"11-09": "",
+"11-10": "",
+"11-11": "",
+"11-12": "",
+"11-13": "",
+"11-14": "",
+"11-15": "",
+"11-16": "",
+"11-17": "",
+"11-18": "",
+"11-19": "",
+"11-20": "",
+"11-21": "",
+"11-22": "",
+"11-23": "",
+"11-24": "",
+"11-25": "",
+"11-26": "",
+"11-27": "",
+"11-28": "",
+"11-29": "",
+"11-30": "",
+"12-01": "",
+"12-02": "",
+"12-03": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-07": "",
+"12-08": "",
+"12-09": "",
+"12-10": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-14": "",
+"12-15": "",
+"12-16": "",
+"12-17": "",
+"12-18": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": "",
+"12-23": ""
+},
+"p": [
+[
+"Standard seating, ages 2-15",
+80,
+"per person"
+],
+[
+"Standard seating, 16 and older",
+100,
+"per person"
+],
+[
+"Lap riders under 2",
+0,
+""
+],
+[
+"First Class (table of four)",
+475,
+"per table"
+],
+[
+"First Class preferred viewing (table of four)",
+505,
+"per table"
+]
+]
+},
+"co-durango": {
+"s": "posted",
+"src": "https://durangotrain.com/events/the-polar-express-train-ride/",
+"d": {},
+"f": "8% Historic Preservation Fee",
+"m": 65
+},
+"co-georgetown-night": {
+"s": "none",
+"src": "https://www.georgetownlooprr.com/winter-holiday-trains/",
+"m": 60
+},
+"co-georgetown-day": {
+"s": "none",
+"src": "https://www.georgetownlooprr.com/winter-holiday-trains/"
+},
+"az-williams": {
+"s": "posted",
+"src": "https://www.thetrain.com/events/polar-express/",
+"d": {},
+"f": "Prices do not include tax.",
+"m": 90
+}
+}

@@ -1,0 +1,168 @@
+{
+"pa-reading-santa-claus-special": {
+"s": "posted",
+"src": "https://www.rbmnrr-passenger.com/santa-reading",
+"p": [
+[
+"Child 2 and under",
+0,
+"free ticket required"
+],
+[
+"Child (3-12), standard coach",
+9,
+""
+],
+[
+"Adult, standard coach",
+25,
+""
+]
+],
+"m": 80
+},
+"pa-tamaqua-santa-claus-special": {
+"s": "posted",
+"src": "https://www.rbmnrr-passenger.com/santa-tamaqua",
+"p": [
+[
+"Child 2 and under",
+0,
+"free ticket required"
+],
+[
+"Child (3-12), standard coach",
+9,
+""
+],
+[
+"Adult, standard coach",
+25,
+""
+]
+],
+"m": 80
+},
+"pa-minersville-santa-claus-special": {
+"s": "posted",
+"src": "https://www.rbmnrr-passenger.com/santa-minersville",
+"p": [
+[
+"Child 2 and under",
+0,
+"free ticket required"
+],
+[
+"Child (3-12), standard coach",
+9,
+""
+],
+[
+"Adult, standard coach",
+25,
+""
+]
+],
+"m": 80
+},
+"pa-pittston-santa-claus-special": {
+"s": "posted",
+"src": "https://www.rbmnrr-passenger.com/santa-pittston",
+"p": [
+[
+"Child 2 and under",
+0,
+"free ticket required"
+],
+[
+"Child (3-12), standard coach",
+9,
+""
+],
+[
+"Adult, standard coach",
+25,
+""
+]
+],
+"m": 80
+},
+"pa-tunkhannock-santa-claus-special": {
+"s": "none",
+"src": "https://www.rbmnrr-passenger.com/"
+},
+"pa-newfreedom": {
+"s": "none",
+"src": "https://northerncentralrailway.com/holidays-at-northern-central-railway/"
+},
+"pa-steamtown": {
+"s": "posted",
+"src": "https://www.theironhorsesociety.org/santa",
+"m": 120
+},
+"pa-ebt": {
+"s": "posted",
+"src": "https://eastbroadtop.com/events/christmas-coal-country/",
+"p": [
+[
+"Under 2 (lap)",
+0,
+""
+],
+[
+"Child (2-12), coach",
+22,
+""
+],
+[
+"Child (2-12), caboose",
+26,
+""
+],
+[
+"Adult (13+), coach",
+28,
+""
+],
+[
+"Adult (13+), caboose",
+32,
+""
+]
+],
+"m": 60
+},
+"pa-bellefonte": {
+"s": "posted",
+"src": "https://bellefontetrain.org/candycane",
+"p": [
+[
+"Child",
+18,
+""
+],
+[
+"Adult",
+25,
+""
+]
+],
+"m": 60
+},
+"pa-rockhill-santas-trolley": {
+"s": "posted",
+"src": "https://rockhilltrolley.org/santas-trolley-at-the-rockhill-trolley-museum/",
+"p": [
+[
+"Under 2",
+0,
+""
+],
+[
+"Ticket",
+5,
+"rain, snow or shine"
+]
+]
+}
+}

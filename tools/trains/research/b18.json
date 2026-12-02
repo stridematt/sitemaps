@@ -1,0 +1,132 @@
+{
+"ca-truckee": {
+"s": "none",
+"src": "https://tdrrs.org/"
+},
+"nv-carson-museum": {
+"s": "posted",
+"src": "https://www.carsonrailroadmuseum.org/santa-train/",
+"p": [
+[
+"Lap rider (3 and under)",
+0,
+""
+],
+[
+"Seat (age 4+)",
+10,
+""
+]
+],
+"m": 20
+},
+"nv-boulder-day": {
+"s": "posted",
+"src": "https://www.boulderrailroadmuseum.org/santatrain/",
+"p": [
+[
+"Museum member",
+6,
+""
+],
+[
+"Per person",
+12,
+""
+]
+],
+"m": 40
+},
+"nv-boulder-evening": {
+"s": "posted",
+"src": "https://www.boulderrailroadmuseum.org/north-pole-express/",
+"p": [
+[
+"Child (3+)",
+30,
+""
+],
+[
+"Adult",
+35,
+""
+]
+],
+"m": 90
+},
+"nv-virginia-city": {
+"s": "posted",
+"src": "https://www.virginiatruckee.com/theme-trains-events/holiday-train-o-lights/"
+},
+"nj-wayne": {
+"s": "posted",
+"src": "https://www.tristaterail.org/santatrain",
+"x": [
+"12-05"
+],
+"m": 60
+},
+"nc-newhill": {
+"s": "none",
+"src": "https://www.triangletrain.com/schedule/"
+},
+"oh-mount-perry-santa-train": {
+"s": "posted",
+"src": "https://zwsr.org/events/santa-train",
+"p": [
+[
+"Child 2 and under",
+0,
+""
+],
+[
+"Child (3-13)",
+4,
+""
+],
+[
+"Adult (14+)",
+7,
+""
+]
+],
+"f": "A new toy or food donation gets a discount.",
+"m": 40
+},
+"or-garibaldi-tree-lighting": {
+"s": "posted",
+"src": "https://oregoncoastscenic.org/train-rides/tree-lighting-train/",
+"p": [
+[
+"Infant (2 and under)",
+0,
+""
+],
+[
+"Child (3-12), outdoor car",
+26,
+""
+],
+[
+"Child (3-12), indoor car",
+32,
+""
+],
+[
+"Adult (13+), outdoor car",
+34,
+""
+],
+[
+"Adult (13+), indoor car",
+40,
+""
+]
+],
+"m": 165
+},
+"or-mcewen": {
+"s": "none",
+"src": "https://www.sumptervalleyrailroad.org/special-events/christmastrains"
+}
+}

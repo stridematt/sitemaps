@@ -1,0 +1,339 @@
+{
+"tx-palestine": {
+"s": "posted",
+"src": "https://texasstaterailroad.net/the-polar-express/",
+"p": [
+[
+"Coach child (2-12), value dates",
+20,
+""
+],
+[
+"Coach adult, value dates",
+40,
+""
+],
+[
+"Coach child, standard dates",
+30,
+"$40 premium dates"
+],
+[
+"Coach adult, standard dates",
+50,
+"$60 premium dates"
+],
+[
+"First Class child",
+50,
+"$60 premium dates"
+],
+[
+"First Class adult",
+70,
+"$80 premium dates"
+],
+[
+"Deluxe First Class child",
+60,
+"$70 premium dates"
+],
+[
+"Deluxe First Class adult",
+80,
+"$90 premium dates"
+],
+[
+"Dome child",
+75,
+"$85 premium dates"
+],
+[
+"Dome adult",
+95,
+"$105 premium dates"
+],
+[
+"Presidential car child",
+75,
+"$85 premium dates"
+],
+[
+"Presidential car adult",
+95,
+"$105 premium dates"
+]
+],
+"f": "Plus a $3 fee. An adult with a lap child (under 2) is $10 more.",
+"m": 60
+},
+"ut-heber": {
+"s": "posted",
+"src": "https://hebervalleyrr.antix.io/event/northpoleexpress",
+"d": {
+"11-16": "17:00 19:30",
+"11-17": "17:00 19:30",
+"11-18": "17:00 19:30",
+"11-19": "17:00 19:30",
+"11-20": "17:00 19:30",
+"11-21": "11:30 14:00 17:00 19:30",
+"11-23": "17:00 19:30",
+"11-24": "17:00 19:30",
+"11-25": "17:00 19:30",
+"11-27": "11:30 14:00 17:00 19:30",
+"11-28": "11:30 14:00 17:00 19:30",
+"11-30": "17:00 19:30",
+"12-01": "17:00 19:30",
+"12-02": "17:00 19:30",
+"12-03": "17:00 19:30",
+"12-04": "17:00 19:30",
+"12-05": "11:30 14:00 17:00 19:30",
+"12-07": "17:00 19:30",
+"12-08": "17:00 19:30",
+"12-09": "17:00 19:30",
+"12-10": "17:00 19:30",
+"12-11": "17:00 19:30",
+"12-12": "11:30 14:00 17:00 19:30",
+"12-14": "17:00 19:30",
+"12-15": "17:00 19:30",
+"12-16": "17:00 19:30",
+"12-17": "17:00 19:30",
+"12-18": "17:00 19:30",
+"12-19": "11:30 14:00 17:00 19:30",
+"12-21": "11:30 14:00 17:00 19:30",
+"12-22": "11:30 14:00 17:00 19:30",
+"12-23": "11:30 14:00 17:00 19:30",
+"12-26": "11:30 14:00 17:00 19:30",
+"12-28": "14:00 17:00",
+"12-29": "14:00 17:00",
+"12-30": "14:00 17:00"
+},
+"p": [
+[
+"Coach (car 4966)",
+50,
+"any age"
+],
+[
+"Coach (car 803)",
+55,
+"any age"
+],
+[
+"Coach (cars 801, 802)",
+70,
+"any age"
+],
+[
+"Luxury observation car",
+100,
+""
+],
+[
+"Luxury parlor car",
+130,
+""
+],
+[
+"Lounge seat",
+140,
+""
+],
+[
+"Table for 4",
+320,
+""
+]
+],
+"m": 90
+},
+"vt-burlington": {
+"s": "none",
+"src": "https://vtchildrenstrust.org/polar-expresstm-train-ride"
+},
+"va-louisa": {
+"s": "posted",
+"src": "https://www.virginiascenicrailway.com/experiences/santa-express/",
+"r": "Nov 28 - Dec 23, 2026",
+"p": [
+[
+"Coach",
+50,
+""
+],
+[
+"Table seating",
+65,
+""
+],
+[
+"Holiday Spirits (21+)",
+75,
+"adults only"
+]
+],
+"m": 60
+},
+"va-vre": {
+"s": "posted",
+"src": "https://www.vre.org/events/santa-trains/",
+"d": {
+"12-12": ""
+},
+"x": [
+"12-12"
+],
+"p": [
+[
+"Ticket",
+10,
+""
+]
+]
+},
+"wa-chehalis": {
+"s": "posted",
+"src": "https://steamtrainride.com/the-polar-express/",
+"d": {
+"11-14": "",
+"11-15": "",
+"11-21": "",
+"11-22": "",
+"11-28": "",
+"11-29": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-18": "",
+"12-19": "",
+"12-20": ""
+},
+"p": [
+[
+"Child 2 and under (lap)",
+0,
+""
+],
+[
+"Regular coach",
+69,
+"per person"
+],
+[
+"Two staterooms (up to 4)",
+260,
+""
+],
+[
+"Parlor (up to 6)",
+390,
+""
+],
+[
+"Dining room (up to 8)",
+520,
+""
+]
+],
+"m": 75
+},
+"wa-elbe": {
+"s": "posted",
+"src": "https://mtrainierrailroad.com/steam-into-christmas/",
+"p": [
+[
+"Coach child (2-14)",
+38,
+"$44 on peak dates"
+],
+[
+"Coach adult",
+48,
+"$54 on peak dates"
+],
+[
+"First Class 4-top table",
+256,
+"$275 on peak dates"
+]
+],
+"m": 75
+},
+"wa-north-bend": {
+"s": "posted",
+"src": "https://trainmuseum.org/upcoming-events/santa/",
+"d": {
+"11-28": "",
+"11-29": "",
+"12-05": "",
+"12-06": "",
+"12-07": "",
+"12-12": "",
+"12-13": "",
+"12-19": "",
+"12-20": ""
+},
+"p": [
+[
+"North Pole Limited",
+39,
+""
+]
+],
+"m": 120
+},
+"wv-romney": {
+"s": "none",
+"src": "https://potomaceagle.com/excursions/north-pole-express/",
+"m": 75
+},
+"wi-green-bay": {
+"s": "posted",
+"src": "https://nationalrrmuseum.org/the-polar-express-train-ride/",
+"d": {
+"11-20": "",
+"11-21": "",
+"11-22": "",
+"11-27": "",
+"11-28": "",
+"11-29": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": ""
+},
+"p": [
+[
+"Northern Lights",
+35,
+"all ages"
+],
+[
+"Glacier Gulch",
+50,
+"all ages"
+],
+[
+"Arctic Circle table",
+70,
+"all ages"
+],
+[
+"Spirit of the Season table",
+70,
+"all ages"
+],
+[
+"Spirit of the Season lounge",
+75,
+"all ages"
+]
+],
+"m": 105
+}
+}

@@ -1,0 +1,152 @@
+{
+"or-lebanon": {
+"s": "posted",
+"src": "https://santiamexcursions.com/all-rides/",
+"p": [
+[
+"Toddler",
+0,
+""
+],
+[
+"Senior",
+22,
+""
+],
+[
+"Child",
+24,
+""
+],
+[
+"Adult",
+29,
+""
+]
+]
+},
+"or-lebanon-grouchy-christmas": {
+"s": "posted",
+"src": "https://santiamexcursions.com/all-rides/"
+},
+"pa-colebrookdale-night": {
+"s": "posted",
+"src": "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
+"m": 90
+},
+"pa-middletown": {
+"s": "none",
+"src": "https://www.mhrailroad.com/special-event-schedule/"
+},
+"tn-nashville": {
+"s": "posted",
+"src": "https://www.tcry.org/train-rides",
+"x": [
+"12-19"
+]
+},
+"wa-reardan": {
+"s": "posted",
+"src": "https://www.inlandnwrailmuseum.com/events/santa-train-rides-2026-12-12-10-00"
+},
+"mn-minneapolis": {
+"s": "posted",
+"src": "https://trolleyride.org/special-events/como-harriet/",
+"p": [
+[
+"Fare",
+5,
+"tickets sold on the day only"
+]
+]
+},
+"mn-minneapolis-vinternatt": {
+"s": "posted",
+"src": "https://trolleyride.org/special-events/como-harriet/",
+"p": [
+[
+"Fare",
+6,
+"tickets sold on the day only"
+]
+]
+},
+"ms-gulfport-holiday-lights": {
+"s": "posted",
+"src": "https://traintastic.com/events/holiday-lights/",
+"p": [
+[
+"Admission, any age",
+25,
+"per person"
+]
+]
+},
+"nv-ely": {
+"s": "none",
+"src": "https://nnry.com/train-rides/",
+"m": 90
+},
+"pa-stewartstown": {
+"s": "posted",
+"src": "https://stewartstownrailroadco.com/events/",
+"p": [
+[
+"Tickets",
+19,
+"$19 to $67 by seat"
+]
+]
+},
+"ks-abilene-christmas-dinner": {
+"s": "posted",
+"src": "https://asvrr.org/event/dinner-train-a-tase-of-christmas-with-the-clauses-broadway-station/abilene-smoky-valley-railroad/",
+"p": [
+[
+"Dinner train ticket",
+90.49,
+"prime rib dinner"
+]
+],
+"m": 120
+},
+"va-staunton": {
+"s": "posted",
+"src": "https://www.virginiascenicrailway.com/experiences/santa-express/",
+"p": [
+[
+"Coach",
+50,
+""
+],
+[
+"Upper dome",
+60,
+""
+],
+[
+"Table seating",
+65,
+""
+],
+[
+"Holiday Spirits (21+)",
+75,
+"adults only"
+]
+],
+"m": 60
+},
+"wa-snoqualmie": {
+"s": "posted",
+"src": "https://trainmuseum.org/upcoming-events/santa/",
+"p": [
+[
+"Ticket",
+39,
+""
+]
+],
+"m": 120
+}
+}

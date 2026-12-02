@@ -344,4 +344,20 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("happening today near you");
 }
 
+// 6j: every departure from the schedule research: counts, subEvents per time, sold-out days, price tiers
+{
+  const r = { id: "x", name: "Test Express", town: "Town", st: "NY", tz: "-05:00", page: "/christmas-train-rides/new-york/test", railroad: "RR", book: "https://rr.example/tix",
+    exact: true, dates: ["2026-12-05", "2026-12-06"], start: "2026-12-05", end: "2026-12-06", sched: { "2026-12-05": ["10:00", "13:00"], "2026-12-06": ["10:00"] }, sold_dates: ["2026-12-06"],
+    tiers: [["Child", 20, ""], ["Adult", 30, ""], ["Parking", 5, ""]], minutes: 60 };
+  const c = TR.trCounts([r], "2026-12-01");
+  assert.equal(c.departures, 3); assert.equal(c.departuresLeft, 3);
+  const e = TR.trEvent(r, "2026-12-01", "https://x" + r.page);
+  assert.equal(e.subEvent.length, 3);
+  assert.equal(e.subEvent[1].startDate, "2026-12-05T13:00:00-05:00");
+  assert.equal(e.subEvent[2].offers.availability, "https://schema.org/SoldOut");
+  assert.equal(e.offers.offers.length, 2, "add-ons are not ticket tiers");
+  assert.equal(e.offers.lowPrice, 20); assert.equal(e.offers.highPrice, 30);
+  assert.ok(e.eventSchedule.some((s) => s.startTime === "10:00:00"));
+  console.log("ok departures, times and price tiers");
+}
 console.log(`${n} train tests passed`);

@@ -1,0 +1,272 @@
+{
+"pa-jimthorpe": {
+"s": "posted",
+"src": "https://www.lgsry.com/holiday-trains",
+"d": {
+"11-27": "10:30 13:00 15:30",
+"11-28": "10:30 13:00 15:30",
+"11-29": "10:30 13:00 15:30",
+"11-30": "10:30 13:00 15:30",
+"12-04": "10:30 13:00 15:30",
+"12-05": "10:30 13:00 15:30",
+"12-06": "10:30 13:00 15:30",
+"12-11": "10:30 13:00 15:30",
+"12-12": "10:30 13:00 15:30",
+"12-13": "10:30 13:00 15:30",
+"12-18": "10:30 13:00 15:30",
+"12-19": "10:30 13:00 15:30",
+"12-20": "10:30 13:00 15:30",
+"12-21": "10:30 13:00 15:30",
+"12-22": "10:30 13:00 15:30",
+"12-23": "10:30 13:00 15:30",
+"12-24": "10:30 13:00 15:30"
+},
+"p": [
+[
+"Child (2 and under)",
+0,
+"any seat"
+],
+[
+"Child (3-12), standard coach",
+9,
+""
+],
+[
+"Child, crown class",
+10,
+""
+],
+[
+"Child, vista dome",
+21,
+""
+],
+[
+"Adult, standard coach",
+25,
+""
+],
+[
+"Adult, crown class",
+27,
+""
+],
+[
+"Adult, vista dome",
+35,
+""
+],
+[
+"Child, first class lounge",
+45,
+"snack and drink included"
+],
+[
+"Adult, first class lounge",
+54,
+"snack and drink included"
+]
+],
+"m": 80
+},
+"pa-honesdale": {
+"s": "none",
+"src": "https://thestourbridgeline.net/excursions",
+"m": 120
+},
+"pa-hollidaysburg": {
+"s": "posted",
+"src": "https://everettrailroad.com/excursions/santa-express-train-ride/",
+"d": {
+"12-05": "12:00 13:30 15:00",
+"12-06": "12:00 13:30 15:00",
+"12-11": "17:00 18:30",
+"12-12": "10:00 11:30 13:00 15:00",
+"12-13": "12:00 13:30 15:00 16:30",
+"12-18": "17:00 18:30",
+"12-19": "10:00 11:30 13:00 15:00",
+"12-20": "12:00 13:30 15:00 16:30"
+},
+"p": [
+[
+"Under 2",
+0,
+""
+],
+[
+"Youth",
+24,
+""
+],
+[
+"Senior",
+28,
+""
+],
+[
+"Adult",
+32,
+""
+],
+[
+"First Class",
+49,
+""
+]
+],
+"m": 60
+},
+"pa-trolley": {
+"s": "none",
+"src": "https://pa-trolley.org/series/santa-trolley/"
+},
+"ri-woonsocket": {
+"s": "posted",
+"src": "https://bvtcri.org/polar-express",
+"r": "Nov 6 - Dec 20, 2026",
+"p": [
+[
+"Lap infant (12 months and under)",
+10,
+"added to an adult ticket"
+],
+[
+"First class child (12 and under)",
+75,
+"up to $104 by date"
+],
+[
+"First class adult",
+77,
+"up to $110 by date"
+],
+[
+"Premium child",
+107,
+"up to $134 by date"
+],
+[
+"Premium adult",
+112,
+"up to $138 by date"
+],
+[
+"Platinum Prancer car, all ages",
+117,
+"up to $143 by date"
+]
+],
+"f": "Plus an $8 fee.",
+"m": 90
+},
+"tn-chattanooga": {
+"s": "posted",
+"src": "https://www.tvrail.com/train-rides/north-pole-limited/",
+"r": "Nov 13 - Dec 23, 2026",
+"p": [
+[
+"Infant under 1 (lap)",
+0,
+""
+],
+[
+"Traditional, day",
+38,
+"age 1+"
+],
+[
+"Traditional, evening",
+45,
+"age 1+"
+],
+[
+"Elves & Bells private table, day",
+100,
+"1-2 guests; $145 for 3, $175 for 4"
+],
+[
+"Santa's Private Car, day",
+190,
+"1-2 guests; $205 for 3, $240 for 4"
+],
+[
+"Santa's Private Car, evening",
+230,
+"1-2 guests; $240 for 3, $280 for 4"
+]
+],
+"m": 75
+},
+"tn-chattanooga-holiday-lights-train": {
+"s": "posted",
+"src": "https://www.tvrail.com/train-rides/holiday-christmas-light-train/",
+"r": "Dec 26, 2026 - Jan 10, 2027",
+"p": [
+[
+"Child (2-12)",
+17,
+""
+],
+[
+"Adult (13+)",
+26,
+""
+]
+],
+"m": 65
+},
+"tn-delano-hiwassee-holiday": {
+"s": "posted",
+"src": "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
+"r": "Dec 5 - 22, 2026",
+"p": [
+[
+"Mistletoe Class (coach)",
+30,
+"age 1+"
+],
+[
+"Holly Class (premium, ornament)",
+45,
+"age 1+"
+]
+],
+"m": 60
+},
+"tn-knoxville": {
+"s": "posted",
+"src": "https://www.threeriversrambler.com/christmastix",
+"d": {
+"12-05": "09:15 12:30 15:45",
+"12-06": "09:15 12:30 15:45",
+"12-12": "09:15 12:30 15:45",
+"12-13": "09:15 12:30 15:45",
+"12-19": "09:15 12:30 15:45",
+"12-20": "09:15 12:30 15:45",
+"12-21": "09:15 12:30 15:45",
+"12-22": "09:15 12:30 15:45",
+"12-18": "12:30 15:45",
+"12-23": "09:15 12:30"
+},
+"m": 120
+},
+"tx-galveston": {
+"s": "posted",
+"src": "https://galvestonrrmuseum.org/event/the-polar-express/",
+"r": "Nov 13 - Dec 23, 2026",
+"p": [
+[
+"Child, car 5",
+30,
+"plus fees"
+],
+[
+"Adult, car 5",
+35,
+"plus fees"
+]
+],
+"m": 60
+}
+}

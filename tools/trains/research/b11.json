@@ -1,0 +1,298 @@
+{
+"ny-arcade": {
+"s": "posted",
+"src": "https://www.aarailroad.com/",
+"d": {
+"12-04": "17:00 18:00",
+"12-10": "17:00 18:00",
+"12-11": "17:00 18:00",
+"12-17": "17:00 18:00",
+"12-18": "17:00 18:00",
+"12-05": "10:00 11:00 13:30 14:30",
+"12-06": "10:00 11:00 13:30 14:30",
+"12-12": "10:00 11:00 13:30 14:30",
+"12-13": "10:00 11:00 13:30 14:30",
+"12-19": "10:00 11:00 13:30 14:30",
+"12-20": "10:00 11:00 13:30 14:30"
+}
+},
+"ny-milford": {
+"s": "posted",
+"src": "https://www.cooperstowntrain.com/",
+"d": {
+"12-05": "11:00",
+"12-06": "11:00",
+"12-12": "11:00",
+"12-13": "11:00",
+"12-19": "11:00",
+"12-20": "11:00"
+}
+},
+"ny-arkville": {
+"s": "none",
+"src": "https://durr.org/"
+},
+"nc-brysoncity": {
+"s": "posted",
+"src": "https://gsmr.com/the-polar-express/",
+"p": [
+[
+"Infant (0-23 months)",
+0,
+""
+],
+[
+"Coach child (2-12)",
+33.52,
+""
+],
+[
+"Coach adult (13+)",
+50.85,
+""
+],
+[
+"Crown Class 2-seat section",
+115,
+"$57.50 a seat"
+],
+[
+"First Class 2-top table",
+143.88,
+"$71.94 a seat"
+],
+[
+"Crown Class 4-seat section",
+230,
+""
+],
+[
+"Premium Crown 4-top table",
+264.64,
+""
+],
+[
+"First Class 4-top table",
+287.76,
+""
+]
+],
+"f": "All-in prices include the historic preservation fee and ticket fee.",
+"m": 75
+},
+"nc-spencer": {
+"s": "posted",
+"src": "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
+"r": "Nov 6 - Dec 23, 2026",
+"p": [
+[
+"Standard coach child (2-12)",
+45.5,
+"$48.50 peak"
+],
+[
+"Standard coach adult",
+51.75,
+"$56.75 peak"
+],
+[
+"Deluxe coach child (2-12)",
+59.5,
+"$64.50 peak"
+],
+[
+"Deluxe coach adult",
+66,
+"$71 peak"
+],
+[
+"First Class 2-top table",
+158,
+"$168 peak"
+],
+[
+"First Class 4-top table",
+316,
+"$336 peak"
+],
+[
+"Parlor Class 4-top table",
+429,
+"$439 peak"
+],
+[
+"First Class 6-top table",
+474,
+"$504 peak"
+]
+],
+"m": 60
+},
+"nc-tweetsie": {
+"s": "posted",
+"src": "https://tweetsie.com/special-events/tweetsie-christmas",
+"d": {
+"11-27": "",
+"11-28": "",
+"11-29": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-18": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": "",
+"12-23": "",
+"12-26": "",
+"12-27": "",
+"12-28": "",
+"12-29": "",
+"12-30": ""
+},
+"p": [
+[
+"Toddler (2 and under)",
+0,
+""
+],
+[
+"Child (3-12)",
+45,
+""
+],
+[
+"Adult (13+)",
+65,
+""
+]
+]
+},
+"nc-denton-country-christmas-train": {
+"s": "posted",
+"src": "https://dentonfarmpark.com/country-christmas-train/",
+"d": {
+"11-27": "",
+"11-28": "",
+"11-29": "",
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-10": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-17": "",
+"12-18": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": "",
+"12-23": ""
+},
+"p": [
+[
+"Age 4 and under",
+0,
+""
+],
+[
+"Child (5-17)",
+10,
+"$5 on discount Sundays"
+],
+[
+"Senior (65+) or military",
+20,
+""
+],
+[
+"Adult (18-64)",
+25,
+"$15 on discount Sundays"
+]
+],
+"f": "Gates open 4:30 pm; last train 9 pm. Bring cash in case the card readers are down.",
+"m": 30
+},
+"nc-asheville": {
+"s": "none",
+"src": "https://craggymountainline.com/"
+},
+"oh-dennison": {
+"s": "posted",
+"src": "https://dennisondepot.org/events/polar-express/",
+"d": {
+"12-03": "18:00 20:00",
+"12-04": "18:00 20:00",
+"12-10": "18:00 20:00",
+"12-11": "18:00 20:00",
+"12-05": "14:00 16:00 18:00 20:00",
+"12-06": "14:00 16:00 18:00 20:00",
+"12-12": "14:00 16:00 18:00 20:00",
+"12-13": "14:00 16:00 18:00 20:00"
+},
+"p": [
+[
+"Downtime coach",
+55,
+""
+],
+[
+"Standard coach",
+60,
+""
+],
+[
+"Prime time coach",
+65,
+""
+],
+[
+"Downtime deluxe",
+66,
+""
+],
+[
+"Standard deluxe",
+70,
+""
+],
+[
+"Prime time deluxe",
+74,
+""
+],
+[
+"Downtime first class",
+75,
+""
+],
+[
+"Standard first class",
+80,
+""
+],
+[
+"Prime time first class",
+85,
+""
+],
+[
+"First class private compartment (up to 6)",
+595,
+""
+]
+],
+"f": "Plus a $4 fee."
+},
+"oh-cvsr": {
+"s": "posted",
+"src": "https://www.cvsr.org/excursions/north-pole-adventure/north-pole-adventure",
+"r": "Nov 13 - Dec 22, 2026",
+"m": 90
+}
+}

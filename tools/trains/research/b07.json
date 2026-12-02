@@ -1,0 +1,284 @@
+{
+"ky-new-haven-brunch-with-santa": {
+"s": "posted",
+"src": "https://kyrail.org/train-rides/10/",
+"d": {
+"12-13": "09:45",
+"12-20": "09:45"
+},
+"p": [
+[
+"Child (2 and up)",
+58,
+""
+],
+[
+"Adult",
+73,
+""
+]
+]
+},
+"ky-versailles": {
+"s": "none",
+"src": "https://www.bluegrassrailroad.com/santas-holiday-express"
+},
+"la-new-orleans": {
+"s": "none",
+"src": "https://www.nolathepolarexpressride.com/"
+},
+"la-cringles": {
+"s": "posted",
+"src": "https://www.eventbrite.com/e/the-cringles-christmas-express-tickets-1992188879567",
+"d": {
+"11-28": ""
+},
+"note": "9 am to 6:30 pm, Picayune MS"
+},
+"me-portland": {
+"s": "posted",
+"src": "https://mainenarrowgauge.org/polarexpress/",
+"d": {
+"11-20": "16:00 17:15 18:30 19:45",
+"11-21": "14:45 16:00 17:15 18:30 19:45",
+"11-22": "13:30 14:45 16:00 17:15 18:30",
+"11-27": "14:45 16:00 17:15 18:30 19:45",
+"11-28": "14:45 16:00 17:15 18:30 19:45",
+"11-29": "13:30 14:45 16:00 17:15 18:30",
+"12-04": "16:00 17:15 18:30 19:45",
+"12-05": "14:45 16:00 17:15 18:30 19:45",
+"12-06": "13:30 14:45 16:00 17:15 18:30",
+"12-10": "16:00 17:15 18:30",
+"12-11": "16:00 17:15 18:30 19:45",
+"12-12": "14:45 16:00 17:15 18:30 19:45",
+"12-13": "13:30 14:45 16:00 17:15 18:30",
+"12-17": "16:00 17:15 18:30",
+"12-18": "16:00 17:15 18:30 19:45",
+"12-19": "14:45 16:00 17:15 18:30 19:45",
+"12-20": "13:30 14:45 16:00 17:15 18:30",
+"12-21": "16:00 17:15 18:30 19:45",
+"12-22": "16:00 17:15 18:30 19:45",
+"12-23": "16:00 17:15 18:30 19:45",
+"12-26": "16:00 17:15 18:30 19:45",
+"12-27": "16:00 17:15 18:30 19:45",
+"12-28": "16:00 17:15 18:30 19:45"
+},
+"p": [
+[
+"Lap child (all classes)",
+5,
+""
+],
+[
+"Coach",
+35,
+"per person"
+],
+[
+"Coach, premium departures",
+40,
+""
+],
+[
+"First Class",
+65,
+"per person"
+],
+[
+"First Class, premium departures",
+70,
+""
+],
+[
+"Presidential Class",
+105,
+"per person"
+],
+[
+"Presidential Class, premium departures",
+110,
+""
+]
+],
+"m": 50
+},
+"me-boothbay": {
+"s": "posted",
+"src": "https://railwayvillage.org/north-pole-express/",
+"r": "12-05 to 12-20",
+"p": [
+[
+"Museum member",
+17,
+""
+],
+[
+"Standard (3 and older)",
+21,
+""
+]
+]
+},
+"me-kennebunkport-santa": {
+"s": "posted",
+"src": "https://trolleymuseum.org/event/santas-magical-trolley-ride-2/",
+"d": {
+"11-28": "10:00 11:00 13:00 14:00 15:00 16:00",
+"12-09": "13:00 14:00 15:00",
+"12-10": "14:00 15:00 16:00"
+},
+"p": [
+[
+"Children 2 and under",
+0,
+""
+],
+[
+"Per person",
+25,
+""
+]
+],
+"m": 30
+},
+"me-kennebunkport-prelude": {
+"s": "posted",
+"src": "https://trolleymuseum.org/event/christmas-prelude-trolley-rides-2/",
+"d": {
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": ""
+},
+"p": [
+[
+"Lap children 2 and under",
+0,
+""
+],
+[
+"Per person",
+15,
+""
+]
+],
+"m": 25
+},
+"me-alna": {
+"s": "posted",
+"src": "https://wwfry.org/all-activities/christmas/",
+"d": {
+"12-12": "10:00 10:40 11:20 12:00 12:40 13:20 14:00",
+"12-19": "10:00 10:40 11:20 12:00 12:40 13:20 14:00"
+},
+"p": [
+[
+"Children 3 and under",
+0,
+""
+],
+[
+"Youth (4-15), coach",
+9.75,
+""
+],
+[
+"Adult, coach",
+19.75,
+""
+],
+[
+"Christmas giftcar seat (with family gift)",
+20.25,
+""
+],
+[
+"Heated caboose seat",
+25.25,
+""
+]
+],
+"m": 75
+},
+"md-baltimore": {
+"s": "posted",
+"src": "https://nationalrailroad.org/events/polar-express-4/",
+"d": {
+"11-28": "",
+"11-29": "",
+"12-05": "",
+"12-06": "",
+"12-12": "",
+"12-13": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": ""
+},
+"p": [
+[
+"Member child, Nov 28-29",
+45,
+""
+],
+[
+"Child, Nov 28-29",
+50,
+""
+],
+[
+"Child, Dec 5-6",
+55,
+""
+],
+[
+"Child, Dec 12-22",
+60,
+""
+],
+[
+"Adult, Nov 28-29",
+60,
+""
+],
+[
+"Adult, Dec 5-6",
+65,
+""
+],
+[
+"Adult, Dec 12-22",
+70,
+""
+],
+[
+"Silver Class, Nov 28-29",
+80,
+""
+],
+[
+"Silver Class, Dec 19-22",
+95,
+""
+],
+[
+"Gold Class child",
+105,
+"$110 Dec 19-22"
+],
+[
+"Gold Class adult",
+115,
+"$120 Dec 19-22"
+],
+[
+"Gold Class booth",
+120,
+"$125 Dec 19-22"
+]
+],
+"m": 120
+}
+}
