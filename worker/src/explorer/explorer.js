@@ -86,14 +86,26 @@
     if (e.ad || cardAds >= CARD_ADS || e.past) return;
     if (!d.querySelector('script[src*="adsbygoogle.js"]')) return;
     var at = e.c.querySelector(':scope > .rtt-xc'); if (!at) return;
+    adAfter(at); e.ad = 1; cardAds++;
+  }
+  function adAfter(at) {
     var box = d.createElement('aside');
     box.className = 'rtt-ad ex-ad'; box.setAttribute('aria-label', 'Advertisement');
     box.innerHTML = '<p class="rtt-ad__label">Advertisement<a class="rtt-af-link" href="/ad-free">Hide ads for $1 →</a></p>' +
       '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="ca-pub-9969492367151468" data-ad-slot="8923300643"></ins>';
     at.parentNode.insertBefore(box, at.nextSibling);
-    e.ad = 1; cardAds++;
     try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (x) {}
   }
+  // sections that open on tap (the history, the FAQs: <details data-open-ad>) show one ad the first time they open,
+  // after the element marked data-ad-after (Matt, Dec 2 2026)
+  d.addEventListener('toggle', function (x) {
+    var t = x.target;
+    if (!t.open || !t.hasAttribute || !t.hasAttribute('data-open-ad') || t.hasAttribute('data-ad-done')) return;
+    if (!d.querySelector('script[src*="adsbygoogle.js"]')) return;
+    var at = t.querySelector('[data-ad-after]'); if (!at) return;
+    t.setAttribute('data-ad-done', '');
+    adAfter(at);
+  }, true);
   function toggle(e, open, user) {
     e.c.classList.toggle('ex-open', open); e.row.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (open && user) cardAd(e);
