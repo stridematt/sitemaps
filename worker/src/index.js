@@ -1505,6 +1505,55 @@ async function externalize(html, kv) {
   return { html: out, moved, images: im.images };
 }
 __name(externalize, "externalize");
+/* Icon sprite (Dec 2 2026, NYC pilot): an inline <svg> icon repeated 3 or more times is defined once in a hidden
+   sprite and each copy becomes <svg …><use href="#ri-…"/></svg>. The copy keeps its size, class, style and aria
+   attributes; drawing attributes (viewBox, fill, stroke, …) move to the shared definition, so it draws the same and
+   currentColor still follows the text colour. Icons with a <title>, an id or a class inside are left alone (page CSS
+   and scripts cannot reach inside a <use>). Scripts, styles, comments, noscript and template text are never touched. */
+var SPRITE_MIN_LEN = 150, SPRITE_MIN_COUNT = 3;
+var SPRITE_KEEP = /^(?:width|height|class|style|role|focusable|aria-[a-z-]+|data-[a-z0-9-]+|tabindex)$/i;
+function svgAttrs(attrs) {
+  const out = [];
+  for (const m of attrs.matchAll(/([a-zA-Z_:][-a-zA-Z0-9_:.]*)(?:\s*=\s*("[^"]*"|'[^']*'|[^\s"'>]+))?/g)) out.push([m[1], m[2] == null ? null : m[2]]);
+  return out;
+}
+__name(svgAttrs, "svgAttrs");
+async function spriteIcons(html) {
+  const counts = new Map();
+  const scan = /<script\b[\s\S]*?<\/script>|<style\b[\s\S]*?<\/style>|<!--[\s\S]*?-->|<(?:noscript|template|textarea)\b[\s\S]*?<\/(?:noscript|template|textarea)>|<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi;
+  for (const m of String(html).matchAll(scan)) {
+    if (m[1] === undefined) continue;
+    const all = m[0], inner = m[2];
+    if (all.length < SPRITE_MIN_LEN || /<svg\b|<title\b|\sid\s*=|\sclass\s*=|\shref\s*=|xlink:href/i.test(inner) || /\sid\s*=/i.test(m[1])) continue;
+    counts.set(all, (counts.get(all) || 0) + 1);
+  }
+  const ids = new Map(), defs = [];
+  for (const [all, n] of counts) {
+    if (n < SPRITE_MIN_COUNT) continue;
+    const m = all.match(/^<svg\b([^>]*)>([\s\S]*?)<\/svg>$/i);
+    const id = "ri-" + (await extHash(all)).slice(0, 10);
+    const keep = [], draw = [];
+    let viewBox = null, par = null;
+    for (const [k, v] of svgAttrs(m[1])) {
+      if (/^viewbox$/i.test(k)) viewBox = v; else if (/^preserveaspectratio$/i.test(k)) par = v;
+      else if (/^xmlns(?::|$)/i.test(k)) continue;
+      else if (SPRITE_KEEP.test(k)) keep.push(v == null ? k : `${k}=${v}`);
+      else draw.push(v == null ? k : `${k}=${v}`);
+    }
+    defs.push(`<symbol id="${id}"${viewBox ? ` viewBox=${viewBox}` : ""}${par ? ` preserveAspectRatio=${par}` : ""}>${draw.length ? `<g ${draw.join(" ")}>${m[2]}</g>` : m[2]}</symbol>`);
+    ids.set(all, `<svg${keep.length ? " " + keep.join(" ") : ""}><use href="#${id}"/></svg>`);
+  }
+  if (!ids.size) return { html, icons: 0 };
+  let n = 0;
+  let out = String(html).replace(scan, (all, a) => { if (a === undefined) return all; const r = ids.get(all); if (!r) return all; n++; return r; });
+  const sprite = `<svg aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">${defs.join("")}</svg>`;
+  const b = out.search(/<body\b[^>]*>/i);
+  if (b < 0) return { html, icons: 0 };
+  const e = out.indexOf(">", b) + 1;
+  out = out.slice(0, e) + sprite + out.slice(e);
+  return { html: out, icons: n };
+}
+__name(spriteIcons, "spriteIcons");
 async function serveAsset(path, kv, method) {
   const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
@@ -8422,7 +8471,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // the live page: a way back to the city or today page the reader came from
           if (new URL(req.url).pathname.replace(/\/+$/, "") === "/christmas-live-around-the-world" && !out.includes('id="rtt-live-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_LIVE_BACK + out.slice(b); }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
-            try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0); } catch (e) { console.log("externalize", e && e.message); }
+            var extIcons = 0;
+            try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
+            try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + extIcons; } catch (e) { console.log("externalize", e && e.message); }
           }
           const r = new Response(out, res);
           r.headers.delete("content-length");
@@ -8485,5 +8536,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
