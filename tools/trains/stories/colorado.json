@@ -1,0 +1,60 @@
+{
+ "co-durango": {
+  "lede": "In Durango the Polar Express is pulled by steam out of the downtown depot of the Durango & Silverton, a railroad the Denver & Rio Grande built in 1881 to haul gold and silver ore out of the San Juan Mountains. The railroad calls it its most popular event of the year: about an hour on the train, cocoa and a treat while the book is read, a light show at the North Pole, and Santa walking every coach on the way home.",
+  "sections": [
+   {
+    "h": "A mining railroad that became a Christmas tradition",
+    "p": [
+     "The Denver & Rio Grande founded Durango in 1880, reached it on August 5, 1881, and had track over the mountains to Silverton by July 1882. It was promoted as a scenic route from the start, but it was built for ore: the railroad estimates more than $300 million in precious metals has come down this line. It survived floods, slides, two world wars and a near abandonment in 1947, starred in Hollywood westerns, and is now a National Historic Landmark.",
+     "That history is why this Polar Express feels different: you ride a vintage steam train on the narrow gauge line that carried the San Juan ore, out of the same downtown depot."
+    ]
+   },
+   {
+    "h": "Choosing your car",
+    "p": [
+     "Every car is heated and decorated, every child gets a bell, and everyone gets cocoa and a cookie from the car's chefs. The difference is the seating. Standard class has forward-facing padded seats, two people to a seat, so a family of four sits in two rows. Deluxe has plush seats that flip over so your group can face each other, and the cocoa comes in a ceramic Polar Express mug you take home, with one souvenir tote per reservation. Premium first class seats you at tables and chairs in a car with its own Christmas theme, with the same mug and tote.",
+     "If the kids want to look at each other and at you during the story, deluxe or first class is worth it. If they mostly want to press their faces to the window for the North Pole lights, standard does the job. Certain dates and car types sell out first, but the railroad says it often has seats even on the same day, so check before you give up."
+    ]
+   },
+   {
+    "h": "Timing the night",
+    "p": [
+     "Plan on two hours in all for a round trip of about an hour. The railroad asks you to arrive no earlier than 30 minutes before your departure, and to be at the depot at least 20 minutes before so you see the show on the platform as the train steams in. Final boarding is 10 minutes before departure. At the North Pole you watch thousands of lights and wave to Santa and his elves from the warm coach, then Santa and the elves ride back with you.",
+     "Dress for both: pajamas, as in the story, with layers and snow boots for the wait outside. You will want the coat on the platform and off on the train. Restrooms are in most coaches, and there are family-size portable restrooms next to the railroad's museum by the depot."
+    ]
+   },
+   {
+    "h": "Before you book",
+    "p": [
+     "Downtown parking is in the railroad's lot on College Drive, next to McDonald's, for $6 a car, and there is public parking and city transit too. The railroad's wheelchair-friendly coach, with a hydraulic lift and an accessible restroom, runs on the Polar Express. This is an alcohol-free event.",
+     "Read the fine print before you pay: Polar Express tickets are non-refundable within 60 days of departure, and changes inside 60 days carry a fee unless you are upgrading to a more expensive car or date. An 8% historic preservation fee is added to fares. The railroad points winter drivers to Colorado's road conditions page, so check it before you drive in."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Durango Polar Express a real steam train?",
+    "Yes. The Durango & Silverton runs the Polar Express with a vintage steam train from its downtown Durango depot."
+   ],
+   [
+    "What is the difference between standard, deluxe and first class on the Durango Polar Express?",
+    "Standard has forward-facing seats for two. Deluxe has seats that flip so your group faces each other, plus a take-home ceramic mug and a tote per reservation. First class has tables and chairs, themed decor, the mug and the tote."
+   ],
+   [
+    "When should we arrive for the Polar Express in Durango?",
+    "No earlier than 30 minutes before departure, and at least 20 minutes before so you see the pre-boarding show as the train steams in. Final boarding is 10 minutes before departure."
+   ],
+   [
+    "Can I get a refund on Durango Polar Express tickets?",
+    "Not within 60 days of departure. Changes inside 60 days have a service fee, which is waived if you upgrade to a more expensive car or date."
+   ]
+  ],
+  "teaser": "A steam-hauled Polar Express on the old Denver & Rio Grande line out of downtown Durango, with a show on the platform as the train steams in. Pick deluxe or first class if you want your group facing each other.",
+  "sources": [
+   "https://durangotrain.com/events/the-polar-express-train-ride/",
+   "https://durangotrain.com/the-polar-express-faqs/",
+   "https://durangotrain.com/history/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
