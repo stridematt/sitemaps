@@ -546,8 +546,28 @@ async function trGuideLayer(html, st, T, env) {
   out = trNoOutbound(out, list.concat(T.list));
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
+  out = trAddNextUp(out);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GUIDE_JS + out.slice(b);
   return out;
+}
+
+/* ---------- "Next up: Find a Christmas event near you" on every train page (Dec 2 2026, Matt) ---------- */
+// One card per page that links the kids' events page. A page that already links it in its content (the hub, the by-state
+// page) gets no card, so the link is never repeated; ride pages drop their old "Christmas events" item for the card.
+var TR_NEXT_UP_CSS = `<style id="rtt-next-up-css">.rtt-nextup{margin:28px 0;padding:0}.rtt-nextup__go{display:block;padding:20px 22px;border-radius:18px;background:#fff7ec;border:2px solid #f3d3a8;color:#3b2412;text-decoration:none!important;transition:transform .15s ease,box-shadow .15s ease}.rtt-nextup__go:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(59,36,18,.12)}.rtt-nextup__eb{display:block;margin:0 0 4px;font:800 13px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#b4441a}.rtt-nextup__t{display:block;margin:0;font:800 24px/1.25 "Nunito",sans-serif;color:#3b2412}.rtt-nextup__d{display:block;margin:6px 0 0;font:500 16px/1.5 "Nunito",sans-serif;color:#5a4030}.rtt-nextup__arr{margin-left:6px}</style>`;
+function trNextUp() {
+  return `${TR_NEXT_UP_CSS}<section class="rtt-nextup" id="rtt-next-up" aria-label="Next up"><a class="rtt-nextup__go" href="/christmas-events-for-kids"><span class="rtt-nextup__eb">Next up</span><span class="rtt-nextup__t">Find a Christmas event near you<span class="rtt-nextup__arr" aria-hidden="true">→</span></span><span class="rtt-nextup__d">Santa visits, tree lightings, parades, markets and shows in your town, with dates, times and what's free.</span></a></section>`;
+}
+// the content between <main ...> and </main>, or the whole page when there is no <main>
+function trMainOf(html) { const a = html.search(/<main[\s>]/), b = html.lastIndexOf("</main>"); return a >= 0 && b > a ? html.slice(a, b) : html; }
+const TR_KIDS_HREF = /href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-events-for-kids\/?"/;
+// adds the card once: never on a page that has it, never where the content already links the kids' page
+function trAddNextUp(html) {
+  if (!html || html.includes('id="rtt-next-up"') || TR_KIDS_HREF.test(trMainOf(html))) return html;
+  const card = trNextUp();
+  for (const m of ['<div class="blog-meta-item blog-meta-item--tags"', '<div class="blog-item-comments']) { const i = html.indexOf(m); if (i > 0) return html.slice(0, i) + card + html.slice(i); }
+  const e = html.lastIndexOf("</main>"); if (e > 0) return html.slice(0, e) + card + html.slice(e);
+  return html;
 }
 
 /* ---------- page shell for pages built here ---------- */
@@ -593,10 +613,10 @@ ${(t.about || []).slice(1).length ? `<section class="rtt-wk__sec" aria-labelledb
 ${near.length ? `<section class="rtt-wk__sec" aria-labelledby="tr-near"><h2 class="rtt-wk__h2" id="tr-near">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-tr__list" role="list">${near.map(([x, d]) => trRow(x, day, { miles: d, withState: x.st !== t.st })).join("")}</ul></section>` : ""}
 <section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="tr-qa"><h2 class="rtt-wk__h2" id="tr-qa">Quick answers</h2>${faq.map(([q, a]) => `<h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p>`).join("")}</section>
 <a class="rtt-ag__all rtt-wk__guide" href="${trGuideUrl(t.state)}"><span>See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a>
+${trNextUp()}
 <section class="rtt-wk__more" aria-labelledby="tr-more"><h2 class="rtt-wk__h2" id="tr-more">More Christmas near ${trEsc(t.town || sn)}</h2><ul class="rtt-wk__mlist" role="list">
 <li><a href="${trWkUrl(t.state)}"><span class="rtt-wk__mk">This weekend</span><span class="rtt-wk__mt">Christmas trains in ${trEsc(sn)} today and this weekend</span><span class="rtt-wk__md">Which trains run today, Saturday and Sunday.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
 <li><a href="${TR_HUB}"><span class="rtt-wk__mk">Every state</span><span class="rtt-wk__mt">Christmas train rides near you</span><span class="rtt-wk__md">${T.uniq.length} rides in ${new Set(T.uniq.map((x) => x.st)).size} states, with the closest to you first.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
-<li><a href="/christmas-events-for-kids"><span class="rtt-wk__mk">Christmas events</span><span class="rtt-wk__mt">Christmas events for kids, families and couples</span><span class="rtt-wk__md">Santa, lights, markets and shows in every city.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
 <li><a href="/christmas-live-around-the-world"><span class="rtt-wk__mk">Watch live</span><span class="rtt-wk__mt">Watch Christmas live around the world</span><span class="rtt-wk__md">Free videos from Christmas events everywhere, on a globe.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
 </ul></section></div></div>`;
   const ev = trEvent(t, day, url);
@@ -640,6 +660,7 @@ ${wkRows.filter(([d]) => d !== day).map(([d, x]) => `<section class="rtt-wk__sec
 ${inSeason.length ? `<section class="rtt-wk__sec" aria-labelledby="tr-season"><h2 class="rtt-wk__h2" id="tr-season">In season on select days</h2><p class="rtt-wk__a">These railroads list a season, not every running day. Check the railroad's calendar before you go.</p><ul class="rtt-tr__list" role="list">${inSeason.map((t) => trRow(t, day)).join("")}</ul></section>` : ""}
 <section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="tr-qa"><h2 class="rtt-wk__h2" id="tr-qa">Quick answers</h2>${qa.map(([q, a]) => `<h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p>`).join("")}</section>
 <a class="rtt-ag__all rtt-wk__guide" href="${trGuideUrl(st)}"><span>See all ${trPlural(list.length, "Christmas train")} in ${trEsc(sn)} this season</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a>
+${trNextUp()}
 <section class="rtt-wk__more" aria-labelledby="tr-more"><h2 class="rtt-wk__h2" id="tr-more">More Christmas in ${trEsc(sn)}</h2><ul class="rtt-wk__mlist" role="list">
 <li><a href="/christmas-events/${trEsc(st)}"><span class="rtt-wk__mk">Christmas events</span><span class="rtt-wk__mt">Christmas events in ${trEsc(sn)}</span><span class="rtt-wk__md">Santa, lights, markets and shows, city by city.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
 <li><a href="${TR_HUB}"><span class="rtt-wk__mk">Every state</span><span class="rtt-wk__mt">Christmas train rides near you</span><span class="rtt-wk__md">The closest Christmas trains to you, in every state.</span><span class="rtt-wk__mgo" aria-hidden="true">→</span></a></li>
@@ -1646,10 +1667,10 @@ async function trainsLayer(request, res, ctx, env) {
     const html = await res.text();
     let out = null, kind = "";
     try {
-      if (isBy) { out = trByStateLayer(html, T); kind = "bystate"; }
+      if (isBy) { out = trAddNextUp(trByStateLayer(html, T)); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
       else if (g) { out = await trGuideLayer(html, g[1], T, env); kind = "guide"; }
-      else if (isHub) { out = trHubLayer(html, T); kind = "hub"; }
+      else if (isHub) { out = trAddNextUp(trHubLayer(html, T)); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
@@ -1667,5 +1688,5 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
-export { trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
