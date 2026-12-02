@@ -1,56 +1,55 @@
 {
  "az-williams": {
-  "lede": "Grand Canyon Railway has run its Polar Express out of Williams for 25 years, and it is the big one: up to 3,000 people on the property on a busy night, trains at 5:30 and 7:30 pm, and a 1908 Santa Fe depot right behind the railway's hotel. You ride in restored 1923 Harriman-style Pullman coaches, the only cars in the fleet with windows that open, out into the nighttime wilderness to the North Pole, where Santa and his reindeer are waiting.",
+  "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
   "sections": [
    {
-    "h": "The cars are the oldest thing on the railroad",
+    "h": "Book seats in pairs",
     "p": [
-     "Pullman built these Harriman-style coaches in 1923 for commuter service around San Francisco Bay. Grand Canyon Railway ran them every day until about 2006, then kept a set restored for the Polar Express and other special trains. Each car seats 80 to 88 on bench seats, two people to a bench, so book in even numbers if you want the family to sit together. There is a box at checkout to ask to be seated with another reservation, and the reservations line can try to help, though the railway does not promise it.",
-     "There is one class of service on the Polar Express. Every car has a restroom and luggage racks up near the ceiling for coats and bags, and the cars are heated, so dress the kids in layers. Holiday pajamas are encouraged."
+     "The coaches are Harriman-style cars Pullman built in 1923 for commuter trains around San Francisco Bay. Grand Canyon Railway ran them every day until about 2006 and now keeps a set for The Polar Express. Seating is on benches for two, 80 to 88 people to a car, so a family of three will be split across a bench unless it books four seats or gets lucky.",
+     "Checkout has a box to ask to sit near another reservation, which helps when grandparents book separately, but the railway does not promise it. There is only one class on this train. Every car is heated and has a restroom and overhead racks for coats."
     ]
    },
    {
-    "h": "Get there early, because the depot is half the night",
+    "h": "The depot does more than the train",
     "p": [
-     "The railway asks train-only families to arrive about an hour and a half before departure. Will call opens at noon inside the depot, next to the Fred Harvey Restaurant, and the person who paid needs photo ID to collect the tickets. Boarding starts 15 minutes before the train leaves.",
-     "That early arrival is worth it. Santa poses for pictures in the Polar Room from 3:30 to 9:30 pm, Mrs. Claus reads stories from 4:30, and kids can stand on the Naughty or Nice Meter. Elves and the Hobo wander the platform all evening, and if you are near the Hobo's campsite about 45 minutes before your train, you may catch him sharing his hobo wisdom. Park strollers outside under the depot's covered areas; there is very little room for them between the cars."
+     "The railway asks families to arrive about 90 minutes before departure, and the extra time pays off for the kids. Santa takes photos in the Polar Room from 3:30 to 9:30 pm, Mrs. Claus reads stories from 4:30, and there is a Naughty or Nice Meter to stand on. Elves and the Hobo work the platform all evening; the Hobo's campsite is the place to be about 45 minutes before your train.",
+     "Will call opens at noon inside the depot next to the Fred Harvey Restaurant, and whoever paid needs photo ID. Boarding starts 15 minutes before departure. Leave the stroller under the covered areas outside, because there is no room for it between the seats."
     ]
    },
    {
-    "h": "Bring the book",
+    "h": "What happens on board",
     "p": [
-     "Grand Canyon Railway encourages families to bring their own copy of Chris Van Allsburg's The Polar Express and read along while the story is told on board, over hot chocolate and chocolate chip cookies. The cocoa and cookies are not dairy, gluten or nut free, so bring your own treats if anyone needs them. No alcohol is allowed on the train; the Fred Harvey Restaurant and Spenser's Pub serve it before or after.",
-     "The whole ride takes about 90 minutes, with a little over an hour on the train. The sun is down before the 5:30 departure, so even the early train is a night ride."
+     "The story is read aloud as the train rolls, with hot chocolate and a chocolate chip cookie. The railway invites families to bring their own copy of Chris Van Allsburg's book to follow along. The cocoa and cookie are not free of dairy, gluten or nuts, so pack your own if that matters. No alcohol is allowed on the train.",
+     "Both departures run after sunset in December, so even the 5:30 is a night ride. The whole evening on the platform and train runs about 90 minutes, a little over an hour of it moving. Pajamas are welcome, and layers make more sense than coats in a warm car."
     ]
    },
    {
-    "h": "Making a trip of it",
+    "h": "If you are driving up from Phoenix",
     "p": [
-     "Williams is about 40 minutes from Flagstaff's airport and about two hours from Phoenix Sky Harbor. The Polar Express package adds a night at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train; you check in from 3 pm and get your train and meal tickets at the front desk, and the railway suggests arriving around 4 pm if you are on the 5:30 train. On Polar Express nights the restaurant serves its full buffet, with holiday desserts, from 3:30 to 9:30 pm.",
-     "Parking is free around the hotel and depot, east of Grand Canyon Boulevard and west of the hotel, but leave a few extra minutes to find a space. The depot itself was built by the Santa Fe in 1908 and is the oldest poured-concrete building in Arizona.",
-     "For a private night, the Ultimate Polar Express puts your group in its own first-class historic car of 22 to 32 seats with a private chef, carols and a bar for the grown-ups, and Santa rides the whole way back from the North Pole with you. It is a charter, starting at $5,500, booked through the railway's VIP rail concierge."
+     "Williams is about two hours north of Phoenix Sky Harbor and 40 minutes west of Flagstaff's airport, so most families stay the night. The Polar Express package covers a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is at 3 pm, tickets come from the front desk, and the railway suggests getting there around 4 pm for the 5:30 train.",
+     "Parking is free around the hotel and depot, but allow a few minutes to find a space on a full night. The depot is the oldest poured-concrete building in Arizona. Groups who want a car to themselves can charter the Ultimate Polar Express, a first-class historic car for 22 to 32 people with a private chef and Santa riding back with you, from $5,500 through the railway's rail concierge."
     ]
    }
   ],
   "qa": [
    [
-    "How early should we get to the Grand Canyon Railway Polar Express?",
-    "About an hour and a half before your train if you are collecting tickets at will call, which opens at noon in the Williams depot. Boarding starts 15 minutes before departure."
+    "How early should we get to the Polar Express in Williams?",
+    "About 90 minutes before your train. Will call opens at noon in the Williams depot, Santa's Polar Room opens at 3:30 pm, and boarding starts 15 minutes before departure."
    ],
    [
-    "Can we sit together on the Polar Express in Williams?",
-    "Seats are benches for two, so book in even numbers. You can ask to be seated with another reservation at checkout or by calling 1-888-848-3511, but the railway cannot guarantee it."
+    "Can our family sit together on the Grand Canyon Railway Polar Express?",
+    "Seats are two-person benches, so book an even number of seats. You can ask at checkout to sit near another reservation, but Grand Canyon Railway cannot guarantee it."
    ],
    [
     "Are Grand Canyon Railway Polar Express tickets refundable?",
-    "Reservations made on or after August 10, 2026 are refunded in full up to 14 days before departure and 50% within 14 days; earlier bookings follow the policy in place when they were made. Changes must be made at least 7 days before arrival."
+    "Bookings made on or after August 10, 2026 get a full refund up to 14 days before departure and 50% inside 14 days. Changes must be made at least 7 days before arrival."
    ],
    [
-    "Is the Polar Express in Williams wheelchair accessible?",
-    "Not every historic car is accessible. Note what you need at checkout and call 1-800-843-8724 at least 7 days before your trip so the railway can arrange it."
+    "Is the Williams Polar Express wheelchair accessible?",
+    "Not every historic car is. Note your needs at checkout and contact Grand Canyon Railway at least 7 days ahead so it can arrange seating."
    ]
   ],
-  "teaser": "Arizona's licensed Polar Express, in restored 1923 Pullman coaches out of the 1908 Williams depot. Come 90 minutes early for Santa in the Polar Room, Mrs. Claus's story time and the Naughty or Nice Meter.",
+  "teaser": "Arizona's licensed Polar Express, in 1923 Pullman coaches out of the 1908 Williams depot. Book seats in pairs and come 90 minutes early for Santa in the Polar Room and Mrs. Claus's story time.",
   "sources": [
    "https://www.thetrain.com/events/polar-express/",
    "https://www.thetrain.com/plan/polar-faqs/",
