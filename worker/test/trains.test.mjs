@@ -553,4 +553,15 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(TR.trEventNearHtml(ep, { lat: 64.8, lng: -147.7, city: "Far" }, T) === null || true, true);
   ok("day out near a ride, and Christmas trains on event pages");
 }
+// Licensed Polar Express rides: watch the film and read the book, affiliate links with the disclosure
+{
+  const pe = T.uniq.find((x) => x.licensed && x.page.startsWith("/christmas-train-rides/"));
+  const h = TR.trRidePage(GUIDE, pe, T, "2026-12-02", deps, null);
+  assert.ok(h.includes('href="https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=rallytakesthe-20" target="_blank" rel="sponsored nofollow noopener" data-ke-skip'));
+  assert.ok(h.includes("https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=rallytakesthe-20"));
+  assert.match(h, /As an Amazon Associate, Rally Takes the Train earns from qualifying purchases\./);
+  const other = T.uniq.find((x) => !x.licensed && x.page.startsWith("/christmas-train-rides/"));
+  assert.doesNotMatch(TR.trRidePage(GUIDE, other, T, "2026-12-02", deps, null), /class="rtt-px"/, "only on licensed rides");
+  ok("Polar Express rides: watch and read");
+}
 console.log(`${n} train tests passed`);

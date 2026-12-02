@@ -972,6 +972,37 @@ var TR_GL_CSS = `<style id="rtt-gl-css">
 @media (prefers-reduced-motion:reduce){.rtt-gl__track g{animation:none;transform:translate(46px,2px)}.rtt-gl__live i{animation:none}}
 </style>`;
 
+/* ---------- licensed Polar Express rides: watch the film and read the book (Matt, Dec 2 2026) ---------- */
+// Amazon Associates links (tag rallytakesthe-20), marked sponsored, never behind the email gate, with the disclosure
+// Amazon requires next to the links.
+var TR_AMZ_TAG = "rallytakesthe-20";
+var TR_PEX_WATCH = `https://www.amazon.com/gp/video/detail/B002NZTZ8S?tag=${TR_AMZ_TAG}`;
+var TR_PEX_READ = `https://www.amazon.com/Polar-Express-anniversary-Chris-Allsburg/dp/0544580141?tag=${TR_AMZ_TAG}`;
+var TR_PX_CSS = `<style id="rtt-px-css">.rtt-px{margin:28px 0 0;padding:24px 22px 18px;border-radius:22px;color:#fff;background:radial-gradient(1.3px 1.3px at 8% 20%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 30% 12%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 74% 18%,#ffe9a8 50%,transparent 52%),radial-gradient(1px 1px at 92% 30%,#fff 50%,transparent 52%),linear-gradient(165deg,#0b1328,#1c2b4a 60%,#2b3f66)}
+.rtt-px .rtt-rp__eb{color:#f2c14e!important;margin:0 0 4px!important}
+.rtt-px__t{margin:0 0 6px!important;font:600 clamp(22px,3.2vw,28px)/1.15 "Fraunces",Georgia,serif!important;color:#fff!important}
+.rtt-px__lede{margin:0 0 16px!important;max-width:60ch;font:500 15.5px/1.55 "Nunito",sans-serif;color:rgba(255,255,255,.85)}
+.rtt-px__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rtt-px__card{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:rgba(255,253,248,.96);color:#2b2622!important;text-decoration:none!important;transition:transform .15s,box-shadow .15s}
+.rtt-px__card:hover{transform:translateY(-2px);box-shadow:0 14px 28px -18px rgba(0,0,0,.7)}
+.rtt-px__ic{display:grid;place-items:center;flex:0 0 46px;height:46px;border-radius:14px;background:#172235;color:#f2c14e}.rtt-px__ic svg{width:24px;height:24px}
+.rtt-px__b{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rtt-px__eb{font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
+.rtt-px__h{font:600 18px/1.25 "Fraunces",Georgia,serif;color:#2b2622}
+.rtt-px__p{font:500 14px/1.5 "Nunito",sans-serif;color:#5f5650}
+.rtt-px__go{margin-top:6px;font:800 14px/1.3 "Nunito",sans-serif;color:#b8443a}
+.rtt-px__disc{margin:12px 0 0!important;font:600 12px/1.4 "Nunito",sans-serif;color:rgba(255,255,255,.72)}
+.rtt-px a:focus-visible{outline:3px solid #f2c14e!important;outline-offset:3px!important}
+@media (max-width:640px){.rtt-px{padding:20px 16px 16px}.rtt-px__grid{grid-template-columns:1fr}}
+</style>`;
+function trPolarWatchRead(t) {
+  if (!t.licensed) return "";
+  const nm = trShortName(t);
+  const card = (k, href, eb, h, p, cta, icon) => `<a class="rtt-px__card" href="${href}" target="_blank" rel="sponsored nofollow noopener" data-ke-skip data-px="${k}"><span class="rtt-px__ic" aria-hidden="true">${icon}</span><span class="rtt-px__b"><span class="rtt-px__eb">${eb}</span><span class="rtt-px__h">${h}</span><span class="rtt-px__p">${p}</span><span class="rtt-px__go">${cta}<span aria-hidden="true"> →</span><span class="rtt-tr-sr"> (Amazon, opens in a new tab)</span></span></span></a>`;
+  const film = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/></svg>';
+  const book = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>';
+  return `${TR_PX_CSS}<section class="rtt-px" aria-labelledby="tr-px"><p class="rtt-rp__eb rtt-px__top">Before you board</p><h2 class="rtt-px__t" id="tr-px">Make it a Polar Express Christmas</h2><p class="rtt-px__lede">${trEsc(nm)} follows the story, so it is twice as special when the kids already know it. Watch the film together the week before, and read the book at bedtime.</p><div class="rtt-px__grid">${card("watch", TR_PEX_WATCH, "Watch at home", "The Polar Express on Prime Video", "The 2004 film, ready for a pajamas-and-cocoa movie night before your train.", "Watch on Prime Video", film)}${card("read", TR_PEX_READ, "Read together", "The Polar Express by Chris Van Allsburg", "The picture book the ride is based on, in the 30th anniversary hardcover. Some railroads invite families to bring their own copy to read along on board.", "Get the book", book)}</div><p class="rtt-px__disc">As an Amazon Associate, Rally Takes the Train earns from qualifying purchases.</p></section><script id="rtt-px-js">(function(){var s=document.querySelector(".rtt-px");s&&s.addEventListener("click",function(e){var a=e.target.closest("a[data-px]");if(a)try{window.gtag&&gtag("event","polar_express_amazon_click",{item:a.getAttribute("data-px"),ride:${JSON.stringify(t.id)}})}catch(x){}})})();</script>`;
+}
 /* ---------- the train gift guides: an age explorer (Matt, Dec 2 2026) ---------- */
 // "Have a train lover aged 1 to 10?" Each age is a gift tag that opens /gift-guides/best-christmas-train-gifts-for-N-year-olds.
 var TR_GIFT_URL = (n) => `/gift-guides/best-christmas-train-gifts-for-${n}-year-olds`;
@@ -1208,7 +1239,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
 ${pick}${pick ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${t.story ? trStoryHtml(t.story, nm) : (t.about || []).slice(1).length ? trNotes(nm, [["What to know before you go", t.about.slice(1)]]) : ""}
-${trGifts(t)}
+${trPolarWatchRead(t)}${trGifts(t)}
 ${trDayOutHtml(t, T, out, day)}
 ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st)).join("")}</ul>`) : ""}
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", "Tree lightings, markets, parades and Santa, filmed this week", `<p class="rtt-rp__lvp">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe, and on Christmas Eve Rally rides his train around the whole world live.</p><div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
@@ -1293,6 +1324,7 @@ function trEventLayer(html, t, T) {
 <dl class="rtt-tr__facts">${[["Railroad", trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)], ["Price", trEsc(t.price)], ["Best ages", trEsc(t.best_ages)]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${runs.length ? `<div class="rtt-tr__cal" aria-label="Running days">${runs.slice(0, 30).map((d) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}</i></span>`).join("")}</div>` : ""}
 ${t.book ? `<a class="rtt-tr__book" href="${trEsc(t.book)}" target="_blank" rel="noopener" data-tr-book>Check dates and tickets with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
+${trPolarWatchRead(t)}
 ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.town || sn)}</h2><ul class="rtt-tr__list" role="list">${near.map(([x, d]) => trRow(x, day, { miles: d, withState: x.st !== t.st })).join("")}</ul>` : ""}
 <a class="rtt-tr__all" href="${trGuideUrl(t.state)}"><span>All ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${trEsc(sn)}</span><span aria-hidden="true">→</span></a>
 </section>`;
