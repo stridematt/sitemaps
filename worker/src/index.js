@@ -7452,11 +7452,22 @@ function mdShortWhen(c, today) {
   const up = (c.dates || []).filter((d) => d >= today), nx = up[0] || c.first;
   return nx ? md(nx) + (up.length > 1 ? " and later dates" : "") : "";
 }
+var FAQ_VOICE = {
+  santa: "Santa is the first thing we plan around when we take our kids out in December.",
+  lights: "Lights are the easiest Christmas evening out, with the kids or just the two of us.",
+  shows: "When the whole family is together, a holiday show is the outing we’d book.",
+  eve: "The days around Christmas are when we need plans most, with school out and family in town.",
+  story: "A short story time is just right for little ones, especially on a weekday afternoon.",
+  tickets: "Here’s how we’d plan it.",
+  free: "Free events are where we start when we plan a Christmas outing.",
+  train: "Christmas trains are kind of our thing here at Rally Takes the Train.",
+  confirm: "We do this part ourselves, so you don’t have to."
+};
 function mdFaqLocal(html, today) {
   if (!html.includes('class="rtt-post__faq"')) return null;
   today = today || refToday();
   const city = mdCity(html); if (!city || city === "this city") return null;
-  const C = mdEsc(mdText(city));
+  const C = mdEsc(mdText(city)), own = mdOwnCopy(html);
   const all = mdCardList(html), up = all.filter((c) => c.name && c.id && (!c.last || c.last >= today));
   if (!up.length) return null;
   const [N, F] = pageCountsOf(html), T = N - F;
@@ -7580,6 +7591,9 @@ function mdFaqLocal(html, today) {
     }
     if (a === undefined) return m;
     if (a === null || !a) { ldSet(q, null); return ""; }
+    // Dec 2 2026 (owner request): a hand-written page (NYC, by Matt and Kelsey) answers in their voice: one line
+    // from them, then the same live facts and links
+    if (own && FAQ_VOICE[key]) { const t0 = String(a).replace(/Rally Takes the Train’s /g, "our "); a = /^Yes\.\s/.test(t0) ? t0.replace(/^Yes\.\s+/, `Yes. ${FAQ_VOICE[key]} `) : `${FAQ_VOICE[key]} ${t0}`; }
     a = a.replace(/\s+/g, " ").trim();
     ldSet(q, mdText(a.replace(/<[^>]+>/g, "")));
     return `<details><summary>${q}</summary><p>${a}</p></details>`;
