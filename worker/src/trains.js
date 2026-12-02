@@ -779,12 +779,13 @@ function trPageCss(deps) { return (deps && deps.css) || ""; }
 var TR_LIVE = "/christmas-live-around-the-world?utm_source=site&utm_medium=train-ride&utm_campaign=christmas-live";
 // Rally's own Christmas train from the Christmas Live globe (rally-train.js, RallyTrain.draw), loaded only when the
 // boarding pass comes near the screen so the page stays light. Until it loads, the little SVG train stands in.
+// Rally always faces the destination (the North Pole): he rides left to right, pauses, fades and starts again.
 var TR_GL_JS = `<script id="rtt-gl-js">(function(){var P=document.querySelector(".rtt-gl__pass"),C=P&&P.querySelector(".rtt-gl__eng");if(!P||!C||!window.IntersectionObserver)return;
-var SRC="https://rally-social.billowing-wave-c5de.workers.dev/rally-train.js?v=2",RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,vis=false,run=false,x=0,dir=1,hold=0,last=0;
+var SRC="https://rally-social.billowing-wave-c5de.workers.dev/rally-train.js?v=2",RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,vis=false,run=false,x=0,fade=1,hold=0,last=0;
 function size(){var r=C.getBoundingClientRect(),d=Math.min(2,window.devicePixelRatio||1);C.width=Math.round(r.width*d);C.height=Math.round(r.height*d);return{w:r.width,h:r.height,d:d}}
 function frame(now){if(!vis){run=false;return}var z=size(),c=C.getContext("2d"),rail=z.w/20+1,s=Math.max(.6,Math.min(1.3,(z.h-rail)/48)),lo=20*s+2,hi=z.w-27*s-2,dt=Math.min(.05,(now-(last||now))/1000);last=now;
-if(!x)x=(lo+hi)/2;if(!RM){if(hold>0)hold-=dt;else{x+=dir*z.w*.11*dt;if(x>hi){x=hi;dir=-1;hold=1.2}if(x<lo){x=lo;dir=1;hold=1.2}}}
-c.setTransform(z.d,0,0,z.d,0,0);c.clearRect(0,0,z.w,z.h);try{RallyTrain.draw(x,z.h-rail-12*s,dir>0?0:Math.PI,s,0,c)}catch(e){return}
+if(!x)x=RM?hi:lo;var al=1;if(!RM){if(hold>0){hold-=dt;if(hold<.5)al=Math.max(0,hold/.5);if(hold<=0){x=lo;fade=0}}else{x+=z.w*.11*dt;if(x>=hi){x=hi;hold=1.6}}if(fade<1){fade=Math.min(1,fade+dt*2.5);al=fade}}
+c.setTransform(z.d,0,0,z.d,0,0);c.clearRect(0,0,z.w,z.h);c.globalAlpha=al;try{RallyTrain.draw(x,z.h-rail-12*s,0,s,0,c)}catch(e){return}c.globalAlpha=1;
 if(RM)return;requestAnimationFrame(frame)}
 function go(){if(run||!window.RallyTrain||!RallyTrain.ready())return;run=true;P.classList.add("has-rally");last=0;requestAnimationFrame(frame)}
 function wait(n){if(window.RallyTrain&&RallyTrain.ready())return go();if(n<40)setTimeout(function(){wait(n+1)},100)}
