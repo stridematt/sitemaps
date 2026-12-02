@@ -47,6 +47,10 @@
    [
     "Is the French Lick Scenic Railway Polar Express wheelchair accessible?",
     "Yes, with a lift for standard-size wheelchairs and a transfer chair. Only cars 1710, 7001 and 7002 take wheelchairs, so contact the railroad before you buy."
+   ],
+   [
+    "Where do you park for the French Lick Polar Express?",
+    "In the Blue Lot, reached from Monon Street. Guests at the French Lick and West Baden hotels can take the hotel bus to the railway entrance."
    ]
   ],
   "teaser": "Southern Indiana's licensed Polar Express, 75 minutes through the woods with a choice of bi-level coaches, upper-deck seats or a Vista-Dome table. Trains leave on Eastern time to the minute.",
@@ -56,6 +60,7 @@
    "https://frenchlicktrain.com/about/",
    "https://frenchlicktrain.com/events/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Set your clock to Eastern time if you drive in from Evansville or western Indiana; the train leaves at the printed time and doors shut five minutes before."
  }
 }
