@@ -47,6 +47,10 @@
    [
     "When is the sensory friendly Polar Express in Galveston?",
     "Tuesday, December 15, 2026, on the 5:30 and 7:15 pm trains, in a dedicated railcar."
+   ],
+   [
+    "Can we stay overnight for the Galveston Polar Express?",
+    "The museum offers packages with the Tremont House downtown, the Holiday Inn Resort Galveston, which includes transport to the museum and breakfast for four, and The San Luis Resort."
    ]
   ],
   "teaser": "Galveston's Polar Express starts with an award-winning opening scene in the old Santa Fe Union Station before an hour's ride to the North Pole. Code Jingle1123 brings Car 5 seats down to $35 and $30.",
@@ -54,7 +58,8 @@
    "https://galvestonrrmuseum.org/event/the-polar-express/",
    "https://galvestonrrmuseum.org/about-us/our-history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Use code Jingle1123 for Car 5 seats at $35 for adults and $30 for children, plus fees."
  },
  "tx-palestine": {
   "lede": "The Texas State Railroad runs East Texas's Polar Express from its Victorian-style Palestine depot at 789 Park Road 70, on the line prison crews began in 1881 and finished to Palestine in 1909, now the official state railroad of Texas. The round trip takes about an hour, and in 2026 the train is pulled by a diesel locomotive.",
@@ -104,6 +109,10 @@
    [
     "Can I cancel Texas State Railroad Polar Express tickets?",
     "Yes, up to 30 days before departure, for a refund minus $20 per ticket. Within 30 days, tickets are forfeited."
+   ],
+   [
+    "Is the Texas State Railroad Polar Express wheelchair accessible?",
+    "One coach is ADA compliant and must be booked by phone with the reservations desk. Walkers and wheelchairs, but not motorized chairs, ride only in that car."
    ]
   ],
   "teaser": "East Texas's Polar Express leaves the Palestine depot of the Texas State Railroad, a line prison crews began in 1881, with seats from $20 child coach fares to Presidential couches. Collect boarding passes at least 15 minutes before departure.",
@@ -112,6 +121,7 @@
    "https://texasstaterailroad.net/on-the-rails/",
    "https://texasstaterailroad.net/at-the-depot/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Pick up boarding passes at least 15 minutes before departure; later than that, you are moved to another train for $20 a ticket."
  }
 }
