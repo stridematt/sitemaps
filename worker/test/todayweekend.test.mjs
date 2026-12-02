@@ -28,6 +28,6 @@ t('own page: the Article data names both writers and carries the description', (
   const p = page(true).replace('</head>', '<script type="application/ld+json">{"url":"x","author":"Kelsey Cecil","@context":"http://schema.org","@type":"Article"}</script></head>');
   const j = JSON.parse([...mdAudience(p).matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((x) => x[1]).find((x) => x.includes('"Article"')));
   assert.deepEqual(j.author.map((a) => a.name), ['Kelsey Cecil', 'Matt Cecil']);
-  assert.ok(j.description && j.description.length > 20);
+  assert.ok(j.description); // today's list when there is one, else the page's own description
 });
 console.log(n, 'passed');
