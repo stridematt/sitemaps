@@ -56,5 +56,63 @@
    "https://durangotrain.com/history/"
   ],
   "checked": "2026-12-02"
+ },
+ "co-golden": {
+  "lede": "At the Colorado Railroad Museum in Golden, The Polar Express is a show in three acts: a cabaret and the Hot Chocolate number in a heated pavilion, a coal-fired steam engine rolling out of the dark beside the 15-acre railyard, then a ride to the North Pole and a visit with Santa. Shows start at 5:00, 6:30 and 8:00 pm, daily from November 27 to December 23, and the museum says it has sold out ahead every year since 2020.",
+  "sections": [
+   {
+    "h": "The story is told before you board",
+    "p": [
+     "Most of the storytelling happens in the Polar Express Pavilion. Families sit at tables for a 30-minute pre-show of carols, then at showtime the cast performs the Hot Chocolate song and dance, cocoa and cookies come out, and the story is acted out on stage. After that you walk outside to wait trackside for the train, and the conductor calls all aboard.",
+     "The time on your ticket is when the main show begins, not when the train leaves. Arrive 30 to 45 minutes early to catch the pre-show, but not more than an hour early, because check-in cannot hold guests before then. Check-in is across from the main driveway gate, not at the Depot Store, which is now the exit. Expect the whole evening to take two to two and a half hours."
+    ]
+   },
+   {
+    "h": "Standard seats or a table of four",
+    "p": [
+     "Standard seating is $100 for ages 16 and up and $80 for ages 2 to 15. Buy every ticket for your group in one order and the museum seats you together in the pavilion and on the train; staff assign coach seats after purchase because the two standard coaches hold different numbers. First class is sold only as a table of four, $475, in the center of the pavilion and at your own table in a parlor car, and each table takes home four ceramic mugs, an ornament, a copy of the book and a first class silver bell.",
+     "New for 2026, First Class Preferred Viewing, $505 a table, puts you closest to the stage and seats you on the train directly facing the North Pole. Everyone else can stand at the window when the train stops there. Up to two lap riders under two come free with a first class table. Shows before Thanksgiving are 10% off."
+    ]
+   },
+   {
+    "h": "Dress for a Colorado night outside",
+    "p": [
+     "You will spend 10 to 15 minutes outdoors waiting for the train, and there can be a short wait to see Santa afterward. The pavilion is heated, but the museum warns that wind and snow can beat it, and each car's heat can vary on the ride. Put boots and a jacket over the pajamas. The event runs in rain and snow, so leave extra driving time on a stormy night.",
+     "There are no restrooms on the moving train. Use the ones by the pavilion and depot before you go outside. The cookies contain wheat and the cocoa contains milk; the museum offers a cookie substitute if you mention it when you buy, and you can bring your own treat or cocoa."
+    ]
+   },
+   {
+    "h": "Refunds only with travel protection",
+    "p": [
+     "Without the travel protection option at checkout, tickets are not refundable. With it, you can cancel for a full refund up to 24 hours before showtime. Exchanges for another date are free with enough notice, until the show sells out. You can hand tickets to friends, but tell the museum the new owner's name and email; tickets are virtual, and the museum warns that fake ones have been sold.",
+     "This is the museum founded by Robert W. Richardson, who started collecting Colorado's narrow gauge cars in the late 1940s as the mountain railroads shut down, and moved his collection from Alamosa to Golden in 1958. Parking at 17155 W. 44th Avenue is free. Wheelchair seating, including on the moving train, must be bought as accessible seating; the two first class cars have a wide platform and end door for access."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "How long is the Polar Express at the Colorado Railroad Museum?",
+    "Plan on two to two and a half hours. The show in the heated pavilion comes first, then a short outdoor wait, the steam train ride to the North Pole and a visit with Santa."
+   ],
+   [
+    "When should we arrive for the Polar Express in Golden?",
+    "30 to 45 minutes before the showtime on your ticket, which is when the main show starts. Do not come more than an hour early; check-in cannot admit you before then."
+   ],
+   [
+    "What do First Class tickets include at the Golden Polar Express?",
+    "A table of four in the center of the pavilion and in a parlor car on the train, plus four ceramic mugs, an ornament, a copy of the book and a first class silver bell. Preferred Viewing tables sit closest to the stage and face the North Pole."
+   ],
+   [
+    "Can I get a refund on Colorado Railroad Museum Polar Express tickets?",
+    "Only if you bought travel protection, which allows a full refund up to 24 hours before showtime. Otherwise you can exchange for another date while seats remain, or transfer the tickets."
+   ]
+  ],
+  "teaser": "Golden's Polar Express is a three-act night: a cabaret and Hot Chocolate show in a heated pavilion, a coal-fired steam train to the North Pole, then a personal visit with Santa. It has sold out ahead every year since 2020.",
+  "sources": [
+   "https://coloradorailroadmuseum.org/polar-express/",
+   "https://coloradorailroadmuseum.org/polar-express/faq/",
+   "https://coloradorailroadmuseum.org/museum-history/"
+  ],
+  "checked": "2026-12-02"
  }
 }
