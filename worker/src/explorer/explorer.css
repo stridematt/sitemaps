@@ -91,3 +91,27 @@ section.ex-past .ex-n{font-weight:700;color:#6f655d}
 .ex-c .ex-fine .ex-dup{display:none!important}
 .ex-c .rtt-xd__sp,.ex-c .rtt-shc__sp{display:none!important}
 @media (max-width:560px){.ex-c .ex-acts>*{flex-basis:100%}.ex-c .ex-story .rtt-xd__b>p{font-size:16.5px!important}}
+
+/* Dec 2 2026: phone and accessibility pass (WCAG 2.2 AA) */
+.ex .ex-q{box-sizing:border-box!important;max-width:100%!important}
+.ex-d{color:#5f564e;font-size:12px}
+.ex-d--past{opacity:1;color:#6b625a}.ex-d--past b{color:#5f564e}
+.rtt-post .rtt-ag .rtt-ag__cta-l{background:#c8281e!important;font-size:12px!important}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__f,.rtt-post.rtt-post .rtt-ag .rtt-ag__ok,.rtt-post .rtt-ag time,.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w{font-size:12px!important}
+#rtt-big .rb-d i,#rtt-big .rb-d em,#rtt-big .rb-m u,#rtt-big .rb-k{font-size:12px!important}
+.rtt-post a:focus-visible,.rtt-post button:focus-visible,.rtt-post summary:focus-visible,.rtt-post select:focus-visible,.rtt-post input:focus-visible,.ex a:focus-visible,.ex button:focus-visible{outline:3px solid #b8443a!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){.rtt-post *,.rtt-post *::before,.rtt-post *::after,.ex *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+.ex-c .ex-acts .rtt-cal__b .ex-lbl{display:none}
+@media (max-width:560px){
+.ex-c.ex-open ul.rtt-xc{grid-template-columns:1fr}
+.ex-c .ex-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ex-c .ex-acts .rtt-cal:has(.rtt-cal__m:not([hidden])){grid-column:1/-1}
+.ex-c .ex-acts .rtt-cal__b,.ex-c .ex-acts a.rtt-alc-go,.ex-c .ex-acts button.rtt-shc{flex-direction:column!important;gap:4px!important;min-height:64px!important;padding:8px 6px!important;border-radius:16px!important;font-size:12.5px!important;text-align:center}
+.ex-c .ex-acts .rtt-cal__b:has(.ex-lbl)>span:not(.ex-lbl){display:none!important}
+.ex-c .ex-acts .rtt-cal__b .ex-lbl{display:inline!important}
+}
+.ex-c ul.rtt-xc .ex-k{color:#6f604f;font-size:12px}
+.ex-c .ex-fine dt{color:#6f604f}
+.ex-c .ex-story .rtt-ev__tip b{font-size:12px}
+.rtt-post .rtt-cta__b{font-size:12px!important}
+.rtt-plan .rtt-plan__k,.rtt-hist .rtt-hist__k{font-size:12px!important}

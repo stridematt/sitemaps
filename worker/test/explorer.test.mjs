@@ -48,4 +48,14 @@ t('long blocks fold under their heading; text and structured data stay in the pa
   for (const w of ['With our kids: Santa and trains all day long', 'Use the filters to narrow it down', 'Rockettes through January 4, with plenty more']) assert.ok(txt(out).includes(w));
   assert.equal(foldPage(out), out);
 });
+t('break and sensory sections move above the past events; the emails heading is level 2', () => {
+  const sec = (k) => `<section class="h rtt-plan rtt-plan--${k} rtt-pz" id="rtt-${k}"><h2>${k}</h2><p class="rtt-plan__lede">x</p><div class="rtt-plan__cols"><p>Rockettes through January 4, with plenty more</p></div></section>`;
+  const p = `<html><body><section class="rtt-pe-ride" id="ev-a"></section><span class="rtt-fp__a" id="past-events"></span> <h2 id="town-past-events">Past</h2><section class="rtt-pe-ride" id="ev-b"></section>${sec('break')}${sec('calm')}<section class="rtt-alc rtt-alc--end" id="weekly-emails" data-al-src="page_end"><div class="rtt-alc__p"><h4>Emails</h4></div></section></body></html>`;
+  const out = foldPage(p);
+  assert.ok(out.indexOf('id="rtt-break"') < out.indexOf('id="past-events"') && out.indexOf('id="rtt-calm"') < out.indexOf('id="past-events"'));
+  assert.ok(out.indexOf('id="rtt-break"') < out.indexOf('id="rtt-calm"'));
+  assert.equal((out.match(/id="rtt-break"/g) || []).length, 1);
+  assert.ok(out.includes('<h4 role="heading" aria-level="2">Emails</h4>'));
+  assert.equal(foldPage(out), out);
+});
 console.log(n, 'passed');

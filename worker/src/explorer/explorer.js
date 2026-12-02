@@ -153,6 +153,10 @@
     ['.rtt-cal', 'a.rtt-alc-go', 'button.rtt-shc'].forEach(function (s) { var el = q(s); if (el) acts.appendChild(el); });
     var lbl = function (el, t) { if (el && !el.querySelector('.ex-lbl')) { var l = d.createElement('span'); l.className = 'ex-lbl'; l.setAttribute('aria-hidden', 'true'); l.textContent = t; el.appendChild(l); } };
     lbl(acts.querySelector('button.rtt-shc'), 'Share'); lbl(acts.querySelector('a.rtt-alc-go'), 'Weekly picks');
+    // phones show short labels under the icons; the full words stay the accessible names
+    var cb = acts.querySelector('.rtt-cal__b'); if (cb) { if (!cb.getAttribute('aria-label')) cb.setAttribute('aria-label', (cb.textContent || 'Add to calendar').trim()); lbl(cb, 'Calendar'); }
+    var al = acts.querySelector('a.rtt-alc-go'); if (al && !al.getAttribute('aria-label')) al.setAttribute('aria-label', 'Get weekly emails of the best Christmas events');
+    var sb = acts.querySelector('button.rtt-shc'); if (sb && !sb.getAttribute('aria-label')) { var st = sb.querySelector('.rtt-shc__t b'); sb.setAttribute('aria-label', st ? st.textContent : 'Share'); }
     if (acts.children.length) { if (book) book.parentNode.insertBefore(acts, book.nextSibling); else c.appendChild(acts); }
     var lv = q('a.rtt-mdl'); if (lv) { if (acts.parentNode) acts.parentNode.insertBefore(lv, acts.nextSibling); else c.appendChild(lv); }
     var fine = xd && xd.querySelector('dl.ex-fine'); if (fine) c.appendChild(fine);
