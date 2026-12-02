@@ -1,0 +1,59 @@
+{
+ "ma-buzzards-bay": {
+  "lede": "Cape Cod Central Railroad runs The Polar Express from the Buzzards Bay depot at 70 Main Street, a mile down Main Street from the rotary by the canal bridges. The train heads north to a North Pole whose location the railroad keeps secret, about 90 minutes out and back, on select days from November 22 to December 23.",
+  "sections": [
+   {
+    "h": "Five classes in very different cars",
+    "p": [
+     "Standard class, $64 to $79 for adults and $54 to $69 for children 3 to 12, is in rows on a double-decker car, two seats on one side of the aisle and three on the other, reached by stairs. First class, $99 to $114, seats groups of four facing each other or in a row in single-level cars, every group at a window, with a reusable Polar Express tumbler for each paid ticket but no table.",
+     "The table classes are sold only as whole tables. Deluxe, $390 to $440 for four, puts you at padded dining chairs in a restored 1937 car or at booths on the lower level of a dome car, four steps down. Premium, $435 to $535 for four or $695 to $795 for six, is booth seating upstairs in the dome under panoramic windows, six steps up, with a ceramic mug for each paid ticket. Each of the two dome cars has only one table for six. Book every ticket in one class and one reservation, or your party will be split between cars."
+    ]
+   },
+   {
+    "h": "The 2 pm matinee costs less for a reason",
+    "p": [
+     "On select dates a 2 pm matinee runs at $15 less per seat in standard and first class, and less per table. The railroad is upfront that the North Pole is then seen in daylight, without the evening lights; everything else is the same. For toddlers who need an early dinner and bedtime, it is the train to book. Evening trains leave at 4:30 and 7, with a 6 pm train on some Thursdays.",
+     "Children under three ride as babe-in-arms for $10 with a paying adult, and still get a golden ticket, bell, cookie and cocoa, but not the tumbler or mug."
+    ]
+   },
+   {
+    "h": "At the Buzzards Bay depot",
+    "p": [
+     "Arrive 45 to 60 minutes early. Will call opens two hours before the first train of the day; give the name on the reservation and you get boarding passes with your seats. Seats are assigned several days ahead and cannot be changed at the depot, so make any request to sit near friends on separate bookings in advance. Boarding starts 30 minutes before departure, and the train will not wait.",
+     "The depot has parking, the ticket office, a gift shop with official merchandise, a Letters to Santa station and restrooms. Any seats left unsold go on sale at the depot on the day, first come, first served."
+    ]
+   },
+   {
+    "h": "Changes, food and wheelchairs",
+    "p": [
+     "Tickets are non-refundable. To reschedule, contact the reservations office at least four days before your trip. Walker's Shortbread and hot chocolate are served, and the cookies are not guaranteed nut free; you can bring your own treat and the dancing chefs will deliver it to your child. This is not a dining train, so eat before or after.",
+     "A lift serves the first class and deluxe cars. First class takes wheelchairs of any size, and two first class cars have accessible restrooms; book a First Class Wheelchair ticket. The two deluxe cars each take up to two wheelchairs no wider than 26 inches, with no accessible restroom. Standard and premium seating both involve stairs."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "How long is the Cape Cod Central Polar Express?",
+    "About 90 minutes from departure to return, from the Buzzards Bay depot at 70 Main Street. Allow extra time for parking, will call and the gift shop."
+   ],
+   [
+    "What is the cheapest Polar Express ticket on Cape Cod?",
+    "A child's standard class seat on a 2 pm matinee, $54. Matinees cost less because the North Pole is seen in daylight."
+   ],
+   [
+    "Can we sit together on the Cape Cod Polar Express?",
+    "Yes, if everyone is on one reservation in the same class of service. Different classes ride in different cars, and seats cannot be changed at the depot."
+   ],
+   [
+    "Which car is best for a wheelchair on the Cape Cod Polar Express?",
+    "First class, which takes wheelchairs of any size and has accessible restrooms in two cars. Book a First Class Wheelchair ticket."
+   ]
+  ],
+  "teaser": "Cape Cod's Polar Express leaves Buzzards Bay for a 90-minute trip north to a secret North Pole, with seats from double-decker rows to booths upstairs in a dome car. The 2 pm matinees cost less and suit toddlers.",
+  "sources": [
+   "https://www.capetrain.com/rides/the-polar-express-train-ride/",
+   "https://www.capetrain.com/about/polar-express-frequently-asked-questions/"
+  ],
+  "checked": "2026-12-02"
+ }
+}
