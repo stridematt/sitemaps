@@ -47,6 +47,10 @@
    [
     "Is the Baltimore Polar Express good for children with sensory needs?",
     "Yes. The museum offers social narratives, a sensory map, take-home sensory kits with earplugs, loaner headphones and a dim, character-free Sensory Station."
+   ],
+   [
+    "Is there food at the Baltimore Polar Express?",
+    "Yes, at the Candy Cane Cafe in the museum's North Pole after the ride, which also sells s'mores kits for the open fire. Outside food is not allowed."
    ]
   ],
   "teaser": "Baltimore's Polar Express is a two-hour evening at the birthplace of American railroading, ending at a North Pole with crafts, model trains and s'mores. Park at 1100 James Street and enter on Arlington, not Pratt.",
@@ -54,7 +58,8 @@
    "https://nationalrailroad.org/events/polar-express-4/",
    "https://nationalrailroad.org/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "Park at 1100 James Street and walk in through the North Car Shop on Arlington Street; the museum's Pratt Street front door is not the event entrance."
  },
  "md-cumberland": {
   "lede": "Western Maryland Scenic Railroad runs The Polar Express from its depot at 13 Canal Street in Cumberland, on the old Western Maryland Railway's Connellsville Extension, from November 21 right through Christmas Eve. The ride is an hour, the train is climate controlled, and the seats run all the way from a $40 coach seat to an eight-person table in a dome car.",
@@ -104,6 +109,10 @@
    [
     "When should we arrive for the Polar Express at Cumberland?",
     "40 to 45 minutes before departure, to park, pick up golden tickets and visit the gift shop. A free weekend shuttle runs around downtown Cumberland."
+   ],
+   [
+    "Where can we stay for the Cumberland Polar Express?",
+    "The Fairfield Inn & Suites is a three-minute walk from the station and offers special rates, and the Wills Hotel is about five minutes away in downtown Cumberland."
    ]
   ],
   "teaser": "Western Maryland's Polar Express leaves downtown Cumberland through Christmas Eve, with seats from a $40 coach chair to an eight-top in the dome car. Late 8:30 pm coach trains help on sold-out peak nights.",
@@ -112,6 +121,7 @@
    "https://wmsr.com/faqs-polar-express-train-ride",
    "https://wmsr.com/our-history"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
  }
 }
