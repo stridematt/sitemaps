@@ -8903,15 +8903,18 @@ async function bingEventsSitemap(request, ctx, head, headers) {
   if (!evg.flag || !lstate.data) return new Response("Not ready", { status: 503, headers: { "retry-after": "120", "cache-control": "no-cache" } });
   const key = `https://rtt-hreflang.internal${BING_EVENTS_SITEMAP}?g=${evg.flag.set.size}&b=${BUILD}`;
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "bing events" } }); } catch (e) { }
-  const raw = { "x-rtt-raw": "1" };
-  const idx = await (await fetch(SITE_ORIGIN + "/sitemap.xml", { headers: raw })).text();
+  // the same request the sitemap route makes (the visitor's own headers, no cookie): a bare worker request is refused
+  const raw = new Headers(request.headers); raw.delete("cookie"); raw.set("x-rtt-raw", "1");
+  const get = async (p) => { const r = await fetch(new Request(SITE_ORIGIN + p, { method: "GET", headers: raw }), { cf: { cacheTtl: 600, cacheEverything: true } }); return r.status === 200 ? r.text() : ""; };
+  const fix = await loadSitemapFix(ctx), dead = new Set((fix && fix.remove) || []);
+  const idx = await get("/sitemap.xml");
   const files = [...idx.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((p) => SITEMAP_FILE.test(p));
   const held = [], seen = new Set();
   for (const f of files.length ? files : ["/sitemap.xml"]) {
-    const t = await (await fetch(SITE_ORIGIN + f, { headers: raw })).text();
-    dropHeldFromSitemap(t, held);
+    dropHeldFromSitemap(await get(f), held);
   }
-  const list = held.filter((p) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);
+  const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
+  if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
   const note = `bing events ${list.length}`;
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=3600", "x-rtt-sitemap": note } })).catch(() => { }));
