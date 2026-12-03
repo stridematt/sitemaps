@@ -670,6 +670,105 @@ function trTidyGuide(html) {
       .replace(/<div class="rtt-pf__buy">[\s\S]*?<\/a>\s*<\/div>/g, "");
   }).join("");
 }
+/* ---------- state guide drop-downs with an ad when opened, and the train gift guides (Dec 3 2026, Matt) ---------- */
+// The reference sections after the rides (which train to pick, drive times, the state's notes) fold into drop-downs,
+// and so do the sources. Each heading stays in the page (inside its summary) for search and the table of contents.
+// The first time a drop-down opens it gets one in-feed AdSense unit, at most 3 a page, none for ad-free visitors.
+// The "Have a train lover aged 1 to 10?" gift guides from the ride pages sit after the rides.
+function trFoldPeek(body) {
+  const p = /<p\b[^>]*>([\s\S]*?)<\/p>/.exec(body);
+  const t = p ? p[1].replace(/<[^>]+>/g, "").replace(/&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim() : "";
+  if (t) return trClip(t, 120);
+  const rows = (body.match(/<tr\b/g) || []).length;
+  return rows > 1 ? `A table, ${rows - 1} rows` : "";
+}
+function trFold(key, h2, body) {
+  const pk = trFoldPeek(body);
+  return `<details class="rtt-fold" data-fold="${trEsc(key)}"><summary class="rtt-fold__sum">${h2}${pk ? `<span class="rtt-fold__peek">${trEsc(pk)}</span>` : ""}<span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body">${body}</div></details>`;
+}
+function trGuideGifts(st, sn) {
+  const tags = Array.from({ length: 10 }, (_, i) => i + 1).map((n) => `<li><a class="rtt-gf__tag" href="${TR_GIFT_URL(n)}" data-gift-age="${n}" aria-label="Christmas train gifts for ${n === 1 ? "1 year olds" : n + " year olds"}"><span class="rtt-gf__n">${n}</span><span class="rtt-gf__l" data-l="${n === 1 ? "year old" : "year olds"}"></span></a></li>`).join("");
+  return `<section class="rtt-gf" aria-labelledby="tr-gifts"><div class="rtt-gf__bow" aria-hidden="true"></div><p class="rtt-rp__eb rtt-gf__eb">Rally's train gift guides for ${trEsc(sn)} families</p><h2 class="rtt-gf__h" id="tr-gifts">Have a train lover aged 1 to 10?</h2><p class="rtt-gf__p">Pick an age. Each one has its own guide, from first wooden trains for the youngest riders to sets to build and run after your Christmas train ride in ${trEsc(sn)}.</p><ul class="rtt-gf__ages" role="list" aria-label="Christmas train gift guides by age">${tags}</ul></section><script id="rtt-gf-js">(function(){var g=document.querySelector(".rtt-gf");g&&g.addEventListener("click",function(e){var a=e.target.closest("a[data-gift-age]");if(a)try{window.gtag&&gtag("event","gift_guide_click",{age:+a.getAttribute("data-gift-age"),place:"state_guide",state:${JSON.stringify(st)}})}catch(x){}})})();</script>`;
+}
+var TR_GF_CSS = () => `<style id="rtt-gf-css">.rtt-gf .rtt-rp__eb{font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+${TR_RP_CSS.split("\n").filter((l) => /^\.rtt-gf|^@media[^{]*\{\.rtt-gf/.test(l)).join("\n")}
+.rtt-gf a:focus-visible{outline-color:#f2c14e!important}</style>`;
+var TR_FOLD_CSS = `<style id="rtt-fold-css">
+.rtt-post details.rtt-fold{margin:22px 0 0!important;padding:0!important;background:#fff;border:1px solid rgba(43,38,34,.1);border-radius:20px;overflow:hidden;transition:box-shadow .2s}
+.rtt-post details.rtt-fold[open]{box-shadow:0 18px 36px -28px rgba(23,34,53,.55)}
+.rtt-post .rtt-fold__sum{position:relative;display:block;padding:18px 58px 16px 20px;cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
+.rtt-post .rtt-fold__sum::-webkit-details-marker{display:none}.rtt-post .rtt-fold__sum::marker{content:""}
+.rtt-post .rtt-fold__sum:hover{background:#fffaf2}
+.rtt-post .rtt-fold__sum:focus-visible{outline:3px solid #b8443a;outline-offset:-3px;border-radius:20px}
+.rtt-post .rtt-fold__sum h2{margin:0!important;padding:0!important;font-size:clamp(20px,2.8vw,25px)!important;line-height:1.2!important}
+.rtt-post .rtt-fold__peek{display:block;margin:6px 0 0;font:500 14.5px/1.5 "Nunito",sans-serif;color:#6b5f55}
+.rtt-post details.rtt-fold[open] .rtt-fold__peek{display:none}
+.rtt-fold__chev{position:absolute;right:18px;top:20px;width:30px;height:30px;border-radius:50%;background:#152033;transition:transform .25s}
+.rtt-fold__chev::before{content:"";position:absolute;left:10px;top:8px;width:8px;height:8px;border:solid #f2c14e;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+details.rtt-fold[open] .rtt-fold__chev{transform:rotate(180deg)}
+.rtt-post .rtt-fold__body{padding:4px 20px 20px;animation:rtt-fold-open .3s ease-out}
+.rtt-post .rtt-fold__body::after{content:"";display:table;clear:both}
+@keyframes rtt-fold-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.rtt-post .rtt-post__box details.rtt-fold{margin:0 0 10px!important;background:transparent;border:0;border-radius:0;box-shadow:none!important}
+.rtt-post .rtt-post__box .rtt-fold__sum{padding:4px 44px 4px 0}.rtt-post .rtt-post__box .rtt-fold__sum:hover{background:transparent}
+.rtt-post .rtt-post__box .rtt-fold__chev{top:2px;right:0;width:26px;height:26px}.rtt-post .rtt-post__box .rtt-fold__chev::before{left:8.5px;top:6.5px}
+.rtt-post .rtt-post__box .rtt-fold__body{padding:6px 0 0}
+.rtt-fold__ad{margin:20px 0 0;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(180deg,#fbf5ea,#fff);border:1px dashed rgba(43,38,34,.18);min-height:140px;animation:rtt-fold-open .4s ease-out}
+.rtt-fold__adl{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b5f55}
+.rtt-fold__adl::before,.rtt-fold__adl::after{content:"";flex:0 1 38px;height:1px;background:rgba(43,38,34,.18)}
+.rtt-post__faq details>.rtt-fold__ad{margin:6px 0 14px}
+@media (max-width:560px){.rtt-post .rtt-fold__sum{padding:16px 52px 14px 16px}.rtt-post .rtt-fold__body{padding:2px 16px 16px}.rtt-fold__chev{right:14px;top:16px}}
+@media (prefers-reduced-motion:reduce){.rtt-post .rtt-fold__body,.rtt-fold__ad{animation:none}.rtt-fold__chev{transition:none}}
+</style>`;
+var TR_FOLD_JS = () => `<script id="rtt-fold-js">(function(){
+function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
+var asked=false,n=0,MAX=3,faq=false;
+function lib(){if(asked||document.querySelector('script[src*="adsbygoogle.js"]')){asked=true;return}asked=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${TR_AD.client}";document.head.appendChild(s)}
+function ad(box,isFaq){if(noAds()||n>=MAX||box.querySelector(".rtt-fold__ad")||(isFaq&&faq))return;n++;if(isFaq)faq=true;var w=document.createElement("aside");w.className="rtt-fold__ad";w.setAttribute("aria-label","Advertisement");w.innerHTML='<span class="rtt-fold__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';box.appendChild(w);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+function seen(d,k){if(d.getAttribute("data-seen"))return;d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","guide_section_open",{section:k})}catch(e){}}
+[].forEach.call(document.querySelectorAll("details.rtt-fold"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;seen(d,d.getAttribute("data-fold"));ad(d.querySelector(".rtt-fold__body"),false)})});
+[].forEach.call(document.querySelectorAll(".rtt-post__faq details"),function(d){d.addEventListener("toggle",function(){if(d.open)ad(d,true)})});
+function openTo(h){if(!h)return;var t=document.getElementById(h);var d=t&&t.closest("details.rtt-fold");if(d&&!d.open){d.open=true}}
+openTo(location.hash.slice(1));window.addEventListener("hashchange",function(){openTo(location.hash.slice(1))});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))},true);
+})();</script>`;
+function trGuideFolds(html, sn, st) {
+  if (!html || html.includes('class="rtt-fold"')) return html;
+  let out = html;
+  // the reference sections between the last ride and "rally" (the book's own section): which to pick, drive times, notes
+  const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)];
+  const stop = out.search(/<h2 id="(?:rally|faq)"/);
+  let gifts = false;
+  if (rides.length && stop > 0) {
+    const last = rides[rides.length - 1], from = last.index + last[0].length;
+    if (from < stop) {
+      const seg = out.slice(from, stop);
+      const parts = seg.split(/(?=<h2 id="[^"]+")/);
+      const head = parts[0].startsWith("<h2") ? "" : parts.shift();
+      const folded = parts.map((p) => {
+        const m = /^(<h2 id="([^"]+)"[^>]*>[\s\S]*?<\/h2>)([\s\S]*)$/.exec(p); if (!m) return p;
+        // only reference sections fold; sections about more rides or events (CPKC Holiday Train, "more" rides) stay open
+        if (!/^which-|^drive-times$|notes$/.test(m[2])) return p;
+        // printables and the "more for train families" box stay open, after the drop-down
+        const cut = m[3].search(/<div class="rtt-(?:free|route-more)"/);
+        const body = cut >= 0 ? m[3].slice(0, cut) : m[3], rest = cut >= 0 ? m[3].slice(cut) : "";
+        return trFold(m[2], m[1], body.trim()) + rest;
+      }).join("");
+      out = out.slice(0, from) + head + trGuideGifts(st, sn) + folded + out.slice(stop);
+      gifts = true;
+    }
+  }
+  if (!gifts && !out.includes('class="rtt-gf"')) { const f = out.indexOf('<h2 id="faq"'); if (f > 0) { out = out.slice(0, f) + trGuideGifts(st, sn) + out.slice(f); gifts = true; } }
+  // sources
+  out = out.replace(/<p class="rtt-post__box-k">Sources<\/p>\s*(<ul>[\s\S]*?<\/ul>)/, (m, ul) => {
+    const n = (ul.match(/<li\b/g) || []).length;
+    return `<details class="rtt-fold" data-fold="sources"><summary class="rtt-fold__sum"><p class="rtt-post__box-k" style="margin:0">Sources (${n})</p><span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body">${ul}</div></details>`;
+  });
+  if (!out.includes('class="rtt-fold"')) return out;
+  out = out.replace("</head>", TR_FOLD_CSS + (gifts ? TR_GF_CSS() : "") + "</head>");
+  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_FOLD_JS() + out.slice(b);
+  return out;
+}
 /* ---------- "Make a day of it": internal links from each state guide (Dec 3 2026, Matt) ---------- */
 // The state's Christmas events guide and its biggest town guides (near the trains first), the train museum guide and
 // the railroads' own museum pages, and Christmas Live. Built from trains.json state_links (counts from the counts job).
@@ -825,6 +924,7 @@ async function trGuideLayer(html, st, T, env) {
   out = out.replace(/(<script id="rtt-cmp-js">[\s\S]*?<\/script>)/, (m) => m + trDayOutLinks(st, list, T.links && T.links[st]));
   out = out.replace(/(<div class="rtt-route-facts">\s*<p class="rtt-route-facts__k">[^<]*<\/p>\s*<dl>)[\s\S]*?(<\/dl>)/, (m, a, b) => a + trGlanceFacts(st, list, day, T.byId) + b);
   out = trTidyGuide(out);
+  out = trGuideFolds(out, TR_STATE_NAMES[list[0].st] || st, st);
   out = trNoOutbound(out, list.concat(T.list));
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
