@@ -1,15 +1,50 @@
 {
  "today": "2026-12-02",
- "sitemap_urls": 38660,
+ "sitemap_urls": 38652,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31182,
+ "event_pages_listed": 31176,
  "count_mismatch": [
+  [
+   "/christmas-events/austin-tx",
+   72,
+   78
+  ],
+  [
+   "/christmas-events/chicago-il",
+   101,
+   102
+  ],
+  [
+   "/christmas-events/dallas-tx",
+   51,
+   54
+  ],
   [
    "/christmas-events/new-york-ny",
    50,
    57
+  ],
+  [
+   "/christmas-events/philadelphia-pa",
+   28,
+   41
+  ],
+  [
+   "/christmas-events/phoenix-az",
+   28,
+   38
+  ],
+  [
+   "/christmas-events/san-antonio-tx",
+   76,
+   79
+  ],
+  [
+   "/christmas-events/san-diego-ca",
+   73,
+   77
   ]
  ],
  "uncounted_city_pages": [
@@ -24,6 +59,12 @@
    "2026-12-13",
    "/christmas-events/nashville-tn",
    "41st Annual Dickens of a Christmas"
+  ],
+  [
+   "/christmas-events/57th-annual-tree-lighting-at-lbj-state-park-stonewall-tx",
+   "2026-12-20",
+   "/christmas-events/san-antonio-tx",
+   "57th Annual Tree Lighting at LBJ State Park"
   ],
   [
    "/christmas-events/74th-annual-winter-park-christmas-parade-fl",
@@ -314,6 +355,12 @@
    "Christmas on the River in Downtown Parkville"
   ],
   [
+   "/christmas-events/christmas-parade-gainesville-tx",
+   "2026-12-03",
+   "/christmas-events/dallas-tx",
+   "Christmas Parade"
+  ],
+  [
    "/christmas-events/christmas-tree-lighting-at-danat-al-ain-resort-ae",
    "2026-12-05",
    "/christmas-events/al-ain-ae",
@@ -488,6 +535,12 @@
    "Fly me to the moon"
   ],
   [
+   "/christmas-events/fredericksburgs-christmas-nights-of-lights-tx",
+   "2027-01-05",
+   "/christmas-events/san-antonio-tx",
+   "Fredericksburg's Christmas Nights of Lights"
+  ],
+  [
    "/christmas-events/garbeo-cosmico-zaragoza-es",
    "2026-12-27",
    "/christmas-events/navidad-con-ninos-zaragoza",
@@ -528,6 +581,18 @@
    "2026-12-27",
    "/christmas-events/anaheim-ca",
    "Hikari: A Festival of Lights"
+  ],
+  [
+   "/christmas-events/holiday-at-the-arboretum-dallas-tx",
+   "2027-01-03",
+   "/christmas-events/dallas-tx",
+   "Holiday at the Arboretum"
+  ],
+  [
+   "/christmas-events/holiday-magic-bryan-tx",
+   "2026-12-03",
+   "/christmas-events/houston-tx",
+   "Holiday Magic"
   ],
   [
    "/christmas-events/holiday-nights-at-sunset-walk-kissimmee-fl",
@@ -662,6 +727,12 @@
    "Let's Quiz! Weihnachtsedition (Christmas Edition)"
   ],
   [
+   "/christmas-events/light-the-night-christmas-parade-fredericksburg-tx",
+   "2026-12-04",
+   "",
+   "Light the Night Christmas Parade"
+  ],
+  [
    "/christmas-events/light-up-sanford-fl",
    "2026-12-04",
    "/christmas-events/sanford-fl",
@@ -782,6 +853,12 @@
    "Navidad en Villaverde"
   ],
   [
+   "/christmas-events/nederland-lighted-parade-tx",
+   "2026-12-08",
+   "/christmas-events/houston-tx",
+   "Nederland Lighted Parade"
+  ],
+  [
    "/christmas-events/neguko-haur-jaia-olentzero-eta-mari-domingirekin-bilbao-es",
    "2026-12-20",
    "/christmas-events/navidad-con-ninos-bilbao",
@@ -890,12 +967,6 @@
    "Navidad en Plaza del Caribe"
   ],
   [
-   "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
-   "2026-12-12",
-   "/christmas-events/detroit-mi",
-   "Santa Express at the Southern Michigan Railroad"
-  ],
-  [
    "/christmas-events/santa-in-the-cabin-at-the-scout-cabin-hudson-oh",
    "2026-12-05",
    "/christmas-events/hudson-oh",
@@ -906,12 +977,6 @@
    "2026-12-12",
    "/christmas-events/christmas-in-leuven-with-kids",
    "Santa Reads in the Crane (Der Weihnachtsmann liest im Kran)"
-  ],
-  [
-   "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
-   "2026-12-20",
-   "/christmas-events/pittsburgh-pa",
-   "Santa Trolley at the Pennsylvania Trolley Museum"
   ],
   [
    "/christmas-events/santas-cottage-at-birkdale-village-huntersville-nc",
@@ -1090,14 +1155,14 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 68,
-  "United States": 56,
+  "United States": 60,
   "Belgium": 25,
   "Portugal": 7,
   "Argentina": 6,
   "Cyprus": 4,
   "Germany": 4,
   "Puerto Rico": 3,
-  "?": 2,
+  "?": 3,
   "United Arab Emirates": 1,
   "Hungary": 1,
   "Switzerland": 1
@@ -1122,6 +1187,16 @@
    "/christmas-events/christmas-craft-workshop-for-children-with-kim-jenkinson-at-shankill-dublin-ie",
    "/christmas-events/dublin-ie",
    "Christmas Craft Workshop for Children with Kim Jenkinson at Shankill Library"
+  ],
+  [
+   "/christmas-events/holiday-magic-brookfield-il",
+   "/christmas-events/chicago-il",
+   "Holiday Magic at Brookfield Zoo Chicago"
+  ],
+  [
+   "/christmas-events/jungle-bells-san-diego-ca",
+   "/christmas-events/san-diego-ca",
+   "Jungle Bells at the San Diego Zoo"
   ],
   [
    "/christmas-events/oneiroupoli-drama-gr",
@@ -6164,11 +6239,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
+   "unreachable"
+  ],
+  [
    "/christmas-events/santa-fe-nm/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/santa-rosa-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
    "unreachable"
   ],
   [
