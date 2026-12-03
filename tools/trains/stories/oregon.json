@@ -1,0 +1,64 @@
+{
+ "or-hood-river": {
+  "lede": "Mount Hood Railroad runs Oregon's Polar Express from its depot in Hood River, a century-old short line through the Hood River Valley's orchards and forests, on select days from November 20 to January 2. The round trip takes about 90 minutes, with a festive welcome in the depot before boarding and a layover at Pine Grove, and the drive from Portland on I-84 is the part to plan.",
+  "sections": [
+   {
+    "h": "Park at 113 Portway Avenue, not the depot",
+    "p": [
+     "On Polar Express days every family goes straight to the overflow lot at 113 Portway Avenue in Hood River and rides a shuttle to the depot. Pay for parking when you book; it saves time on arrival. Double-check your map app: the railroad warns that a town called Mt. Angel has a similar street address and sends people the wrong way.",
+     "There is I-84 construction in 2026, so anyone driving east from Portland should leave early and check traffic and weather; the railroad suggests Highway 14 on the Washington side as an alternative if I-84 is slow. Arrive 45 to 60 minutes before departure for the shuttle, will call and the pre-show in the depot."
+    ]
+   },
+   {
+    "h": "Four kinds of seat",
+    "p": [
+     "Standard is booth seating without a table, $59 to $79 for adults and $49 to $69 for children 2 to 12. Parlor puts you in chairs at a table for up to four, $69 to $89 and $59 to $79, and is the only class that can take a wheelchair. Premium has comfortable seats with a tabletop and a Polar Express tumbler to keep, $79 to $99 and $69 to $89. VIP is a booth at a table for four with a ceramic mug, $89 to $109 and $79 to $99. Each price range runs from value to peak days.",
+     "Seats are sold one at a time and assigned by the railroad. In VIP and Parlor, a party of fewer than four may share a table with strangers, so book in fours if you want it to yourselves. Lap children up to two are $10."
+    ]
+   },
+   {
+    "h": "Coffee and wood-fired pizza at the depot",
+    "p": [
+     "Before boarding you can get coffee from the Kailea Coffee Company cart or pizza from the Solstice Wood Fire Pizza cart at the depot, and you can pre-order a gift basket from The Fruit Company when you book. You may bring your own snacks and drinks on board, but no alcohol. On the train everyone gets cocoa and a cookie, and Santa and his elves come through on the way back to give each child a bell from the sleigh.",
+     "Restrooms on board are limited, and a staff member may walk you to one during a pause in the show."
+    ]
+   },
+   {
+    "h": "Refunds only with trip protection",
+    "p": [
+     "Without trip protection, tickets cannot be refunded or rescheduled. With it, you can cancel up to 24 hours before departure for a full refund minus service fees. If the railroad cannot run, you get a full refund or a new date.",
+     "Wheelchairs up to 27 inches wide board by lift into the Parlor cars; electric wheelchairs cannot be loaded, and the train's restroom doors are too narrow for wheelchairs. Note any boarding help you need, such as with a walker, in the comments when booking. Pets are not allowed, and the railroad warns of a $100 fine and possibly not reboarding after the Pine Grove layover."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Where do you park for the Mount Hood Railroad Polar Express?",
+    "At the overflow lot at 113 Portway Avenue in Hood River, with a shuttle to the depot. Pay for parking when you book, and make sure your map is not sending you to Mt. Angel."
+   ],
+   [
+    "How long is the Hood River Polar Express?",
+    "About 90 minutes round trip. Arrive 45 to 60 minutes early for the shuttle, will call and the pre-show in the depot."
+   ],
+   [
+    "Which class on the Mount Hood Railroad Polar Express takes wheelchairs?",
+    "Only Parlor, for wheelchairs up to 27 inches wide, loaded by lift. Electric wheelchairs cannot be loaded."
+   ],
+   [
+    "Can I get a refund on Mount Hood Railroad Polar Express tickets?",
+    "Only if you added trip protection, which allows a full refund minus service fees up to 24 hours before departure."
+   ],
+   [
+    "Is there food at the Hood River Polar Express?",
+    "Yes. The Kailea Coffee Company cart and the Solstice Wood Fire Pizza cart are at the depot, and you may bring your own snacks and drinks on board, but no alcohol."
+   ]
+  ],
+  "teaser": "Oregon's Polar Express leaves Hood River for a 90-minute trip through the valley, running into January. Park at the Portway Avenue overflow lot and allow extra time for I-84 construction from Portland.",
+  "sources": [
+   "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+   "https://www.mthoodrr.com/about/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
+ }
+}
