@@ -674,6 +674,8 @@ function trTidyGuide(html) {
 // The reference sections after the rides (which train to pick, drive times, the state's notes) fold into drop-downs,
 // and so do the sources. Each heading stays in the page (inside its summary) for search and the table of contents.
 // The first time a drop-down opens it gets one in-feed AdSense unit, at most 3 a page, none for ad-free visitors.
+// Its card is marked rtt-ad so the site-wide auto ad note leaves it alone (the card has its own label). If the unit
+// was pushed before AdSense was ready it is pushed once more after 4 seconds.
 // The "Have a train lover aged 1 to 10?" gift guides from the ride pages sit after the rides.
 function trFoldPeek(body) {
   const p = /<p\b[^>]*>([\s\S]*?)<\/p>/.exec(body);
@@ -724,7 +726,7 @@ var TR_FOLD_JS = () => `<script id="rtt-fold-js">(function(){
 function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
 var asked=false,n=0,MAX=3,faq=false;
 function lib(){if(asked||document.querySelector('script[src*="adsbygoogle.js"]')){asked=true;return}asked=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${TR_AD.client}";document.head.appendChild(s)}
-function ad(box,isFaq){if(noAds()||n>=MAX||box.querySelector(".rtt-fold__ad")||(isFaq&&faq))return;n++;if(isFaq)faq=true;var w=document.createElement("aside");w.className="rtt-fold__ad";w.setAttribute("aria-label","Advertisement");w.innerHTML='<span class="rtt-fold__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';box.appendChild(w);lib();try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
+function ad(box,isFaq){if(noAds()||n>=MAX||box.querySelector(".rtt-fold__ad")||(isFaq&&faq))return;n++;if(isFaq)faq=true;var w=document.createElement("aside");w.className="rtt-fold__ad rtt-ad";w.setAttribute("aria-label","Advertisement");w.innerHTML='<span class="rtt-fold__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';box.appendChild(w);lib();var go=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}};go();setTimeout(function(){var i=w.querySelector("ins");if(i&&!i.getAttribute("data-adsbygoogle-status"))go()},4000)}
 function seen(d,k){if(d.getAttribute("data-seen"))return;d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","guide_section_open",{section:k})}catch(e){}}
 [].forEach.call(document.querySelectorAll("details.rtt-fold"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;seen(d,d.getAttribute("data-fold"));ad(d.querySelector(".rtt-fold__body"),false)})});
 [].forEach.call(document.querySelectorAll(".rtt-post__faq details"),function(d){d.addEventListener("toggle",function(){if(d.open)ad(d,true)})});
