@@ -1,6 +1,6 @@
 // The hub finder links moved city pages at their new address and lists every flagship city under "Near you".
 import assert from "node:assert/strict";
-import { hubFlagshipData, hubFlagshipJs, hubAuditLd, HUB_AUDIT_INTRO, EXT_PAGES } from "../src/index.js";
+import { hubFlagshipData, hubFlagshipJs, hubAuditLd, hubAuditIntro, EXT_PAGES } from "../src/index.js";
 const mv = { to: new Map([["/christmas-events/chicago-il", "/illinois-events/chicago/best-christmas-activities"], ["/christmas-events/new-york-ny", "/new-york-events/new-york-city/best-christmas-activities"]]) };
 const D = hubFlagshipData({ c: [], p: [] }, mv);
 assert.equal(D.mv["chicago-il"], "/illinois-events/chicago/best-christmas-activities");
@@ -44,8 +44,8 @@ assert.ok(top.includes("Newly updated and fact-checked city guides") && top.incl
 assert.ok(rest.includes("<li>US</li>") && rest.includes("<li>Akron</li>"));
 const none = run([{ name: "London", url: "/christmas-events/london" }]);
 assert.ok(!none.includes("fact-checked") && none.startsWith('<h3 class="xn-grp">Near you</h3>'));   // no audited city: the old words
-assert.ok(HUB_AUDIT_INTRO.includes('<time datetime="2026-12-01">') && HUB_AUDIT_INTRO.includes('<time datetime="2026-12-03">') && HUB_AUDIT_INTRO.includes('href="/our-story"') && HUB_AUDIT_INTRO.includes('href="/how-we-verify-christmas-events"'));
-assert.ok(!/[–—!]/.test(HUB_AUDIT_INTRO));
+assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-03">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));
+assert.ok(!/[–—!]/.test(hubAuditIntro()));
 // structured data: Matt and Kelsey as author and reviewer, reviewed Dec 3 2026; nothing removed
 const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": "https://www.rallytakesthetrain.com/christmas-events-for-kids#page", name: "x", author: { "@id": "https://www.rallytakesthetrain.com/#kelsey" }, dateModified: "2026-11-10T02:30:00-08:00" }, { "@type": "Person", "@id": "https://www.rallytakesthetrain.com/#kelsey", name: "Kelsey Lizee Cecil" }] };
 const page = `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
