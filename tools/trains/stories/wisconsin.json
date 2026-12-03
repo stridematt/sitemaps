@@ -1,0 +1,64 @@
+{
+ "wi-green-bay": {
+  "lede": "Wisconsin's Polar Express happens at the National Railroad Museum at 2285 South Broadway in Green Bay, the only railroad museum designated by Congress, and the show starts in the Lenfestey Center, the hall that holds Union Pacific Big Boy No. 4017. It runs 40 shows over four weekends, November 20 to December 13, and the 2026 tickets are sold out; in 2025 they sold out in under three hours.",
+  "sections": [
+   {
+    "h": "The story is told in the museum first",
+    "p": [
+     "Doors open 30 minutes before your show. You walk through the museum to the Lenfestey Center, where you can look at the full-size trains, play reindeer games, browse the Festival of Trees decorated by local businesses, shop the show-only gifts and take a photo with the conductor or engineer. At showtime, be seated: the Hot Chocolate Dance comes down the aisle, waiters bring cocoa and a cookie, and the book is read aloud. Then the conductor calls all aboard and leads everyone outside to the depot.",
+     "The museum is clear about what the ride is and is not: the windows show cold dark forests, the hobo, the Northern Lights and polar bears in the Arctic Circle, not holiday decorations, and the story continues inside the car. Plan on about 105 minutes in all. The museum suggests the show suits children who can stay engaged for about 90 minutes."
+    ]
+   },
+   {
+    "h": "Your car decides how you meet Santa",
+    "p": [
+     "Ticket prices and the Santa visit both depend on the car. Northern Lights, $35, is general seating for 154 in a 1960s two-level coach; Santa waves from the train and children visit him in the depot afterward. Glacier Gulch, $50, is first class for 62 in a 1920s single-level coach; Santa moves through the car speaking briefly to each child, and families can also visit him in the depot.",
+     "The premium cars keep Santa on board for an unhurried visit and do not go to the depot. Arctic Circle is table seating for 48 in a 1920s dining car, $70, sold in blocks of four. Spirit of the Season, a 1939 dinette and observation car, has 24 table seats at $70, also in fours, and 20 lounge seats at $75. Everyone of every age needs a ticket, including babies on a lap."
+    ]
+   },
+   {
+    "h": "How tickets sell",
+    "p": [
+     "In 2026 tickets went on sale on Saturday, July 25 at 10 am, through TicketStar only, online or by phone, never at the museum; the museum picked a Saturday for families who struggled to buy on weekdays. Buyers wait in a virtual queue, and the museum suggests a computer rather than a phone, with a firewall that lets TicketStar's checkout through. You can buy up to 20 tickets, 10 per cart. Have several dates and times in mind, because premium cars and popular times go first. Tickets arrive by email around mid-September.",
+     "There is no wait list and no pre-sale, and the museum does not add shows. Sales are final with no exchanges; refunds are only for cancelled shows. The event is a fundraiser for the museum's education programs."
+    ]
+   },
+   {
+    "h": "Glacier Gulch for wheelchairs",
+    "p": [
+     "Northern Lights, Arctic Circle and Spirit of the Season are not accessible; buy accessible tickets in Glacier Gulch. On show days the rest of the museum closes an hour before the day's first show, so visit the collection, including Big Boy and the museum's 70-plus pieces of rolling stock, on another day or an earlier hour. More than 80 volunteers and actors work every show."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Can I still get Green Bay Polar Express tickets for 2026?",
+    "No, 2026 is sold out and there is no wait list. Tickets are sold only through TicketStar in summer; in 2026 the sale opened July 25, and in 2025 tickets sold out in under three hours."
+   ],
+   [
+    "Which car is best on the National Railroad Museum Polar Express?",
+    "For time with Santa, Arctic Circle or Spirit of the Season, where Santa stays on board to visit. Northern Lights is the lowest price, $35, with a Santa visit in the depot after the ride."
+   ],
+   [
+    "Do babies need a ticket for the Polar Express in Green Bay?",
+    "Yes. Everyone needs a ticket, including children who sit on a lap."
+   ],
+   [
+    "How long is the Polar Express at the National Railroad Museum?",
+    "About 105 minutes: 30 minutes of pre-show in the Lenfestey Center and 75 minutes for the show, train ride and Santa."
+   ],
+   [
+    "How much is the Green Bay Polar Express?",
+    "Northern Lights is $35, Glacier Gulch $50, Arctic Circle and Spirit of the Season tables $70, and Spirit of the Season lounge seats $75. Everyone, including lap babies, needs a ticket."
+   ]
+  ],
+  "teaser": "Wisconsin's Polar Express starts beside Big Boy No. 4017 in the National Railroad Museum's Lenfestey Center, and your car decides how you meet Santa. Sold out for 2026; tickets go on sale in summer through TicketStar.",
+  "sources": [
+   "https://nationalrrmuseum.org/the-polar-express-train-ride/",
+   "https://nationalrrmuseum.org/about-the-museum/",
+   "https://nationalrrmuseum.org/union-pacific-4017-big-boy/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "For an unhurried visit with Santa, book Arctic Circle or Spirit of the Season, where he stays on board instead of meeting you in the depot."
+ }
+}
