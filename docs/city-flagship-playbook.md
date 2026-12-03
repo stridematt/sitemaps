@@ -435,6 +435,7 @@ A card without an event page is invisible to the counts, and passes no authority
 | heal cache key includes a 10-minute bucket | the page refreshes every 10 minutes | automatic for `EXT_PAGES` |
 | `sharedPageRequest` cache | one cached finished page for everyone, signed-in included (`x-rtt-page: hit/miss`) | automatic for `EXT_PAGES` |
 | `RTT_NOINDEX` | holds new event pages out of Google | add/remove paths |
+| `keepFlagshipIndexable` | a city page in `EXT_PAGES` is **never** sent with a noindex (header or meta), whatever the origin, the thin-page rule or `RTT_NOINDEX` say (`test/flagship.test.mjs`) | nothing beyond adding the path to `EXT_PAGES`. Never put a city page in `RTT_NOINDEX`; only its new event pages go there |
 | `RTT_REDIRECTS` | merged duplicate pages | add pairs |
 
 After changing explorer code, rebuild the assets: `node worker/scripts/build_explorer.mjs`. Add any new test to the
