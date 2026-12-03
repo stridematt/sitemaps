@@ -104,6 +104,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide: links to the state's Christmas events, town guides, train museums and Christmas Live");
 }
 
+/* 1d. state guide drop-downs (an ad on first open) and the train gift guides (Dec 3 2026) */
+{
+  const sec = (id, h, p) => `<h2 id="${id}">${h}</h2><p>${p}</p><div class="rtt-clear"></div>`;
+  const tail = sec("which-one", "Which New York Train to Pick", "Utica is the licensed ride.") + sec("drive-times", "How Far", "Typical drive times.") + `<div class="rtt-free" role="region"><p>Free to print</p></div>` + sec("ny-more", "More New York trains", "Another ride.") + sec("ny-notes", "New York Details", "Book early.") + `<h2 id="rally">Rally</h2><p>Book.</p><div class="rtt-post__box"> <p class="rtt-post__box-k">Sources</p> <ul><li>A</li><li>B</li></ul> <p class="rtt-pe-fine">Fine print.</p></div>`;
+  const G4 = GUIDE.replace(/(<\/section>)(?![\s\S]*<section class="rtt-pe-ride")/, `$1${tail}`);
+  const h = await TR.trGuideLayer(G4, "new-york", T, null);
+  for (const k of ["which-one", "drive-times", "ny-notes", "sources"]) assert.match(h, new RegExp(`<details class="rtt-fold" data-fold="${k}">`), k);
+  assert.ok(!/data-fold="ny-more"/.test(h) && !/data-fold="rally"/.test(h), "ride sections and the book section stay open");
+  assert.match(h, /<summary class="rtt-fold__sum"><h2 id="drive-times">How Far<\/h2><span class="rtt-fold__peek">Typical drive times\.<\/span>/, "the heading stays in the summary");
+  assert.ok(h.indexOf('data-fold="drive-times"') < h.indexOf('class="rtt-free"'), "printables stay open after the drop-down");
+  assert.match(h, /Sources \(2\)/); assert.match(h, /<p class="rtt-pe-fine">Fine print\.<\/p>/);
+  assert.equal((h.match(/class="rtt-gf"/g) || []).length, 1, "one gift guide banner");
+  assert.ok(h.indexOf('class="rtt-gf"') < h.indexOf('data-fold="which-one"'), "after the rides");
+  assert.match(h, /id="rtt-fold-js"[\s\S]*data-ad-slot="8923300643"/); assert.match(h, /rtt-adfree/, "no ad for ad-free visitors");
+  ok("state guide: reference sections and sources fold, an ad on first open, the gift guides");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
