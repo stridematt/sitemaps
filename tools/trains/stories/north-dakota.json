@@ -1,0 +1,65 @@
+{
+ "nd-duluth": {
+  "lede": "The North Shore Scenic Railroad's Christmas City Express starts with a storybook performance inside the Lake Superior Railroad Museum in Duluth, Minnesota, with a reading of the Christmas City Express story, carolers and a visit from Santa, then a 30-minute train ride toward Lake Superior's shore with music, lights, hot chocolate and cookies. It runs on weekends through December 20, 2026: Fridays 4:15 to 7:15 pm, Saturdays 3:15 to 7:15 pm and Sundays 3:15 to 6:15 pm. Coach starts at $42 for adults and $38 for children 3 and up.",
+  "sections": [
+   {
+    "h": "Prices",
+    "p": [
+     "Coach starts at $42 for adults and $38 for children 3 and up; 2 and under are free. SkyView Domecar seats, booth seating under an 85-foot glass dome, start at $52 for everyone, including babies. Saturdays add $5 a ticket. Space is very limited; if any is left, tickets go on sale at 3:00 pm on the day at the railroad's ticket office."
+    ]
+   },
+   {
+    "h": "What to expect",
+    "p": [
+     "About 90 minutes from arrival to finish, built for shorter attention spans and recommended for children under 10. Bring a letter for Santa; include your return address and you will get a reply by mail. Local musicians play before and after each show, with a different group most nights.",
+     "The railroad says the event is created with shorter attention spans in mind, a good fit for children under 10, though adults enjoy it too. The museum is not open for general touring during the show times."
+    ]
+   },
+   {
+    "h": "Access and the museum",
+    "p": [
+     "The story performance is accessible, but the train is not; boarding takes about four steps up, and people with limited mobility should allow extra time to walk from parking. Your ticket includes about 20 minutes in the museum after the show. The museum closes early on show days, so for a full visit come earlier in the day or the next day before 3:00 pm for half-price admission."
+    ]
+   },
+   {
+    "h": "Bentleyville",
+    "p": [
+     "The Bentleyville shuttle train is not running this year. The Christmas City Express passes Bentleyville but does not stop; the railroad says it is not far to walk from the depot before or after your show."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Christmas City Express in 2026?",
+    "Weekends through December 20, 2026: Fridays 4:15 to 7:15 pm, Saturdays 3:15 to 7:15 pm, Sundays 3:15 to 6:15 pm."
+   ],
+   [
+    "How much is the Christmas City Express?",
+    "Coach from $42 for adults and $38 for children 3 and up; domecar from $52. Add $5 on Saturdays."
+   ],
+   [
+    "How long is the Christmas City Express?",
+    "About 90 minutes in all, including a 30-minute train ride."
+   ],
+   [
+    "Is Santa at the Christmas City Express?",
+    "Yes. Santa is part of the show; bring a letter for him."
+   ],
+   [
+    "Is the Christmas City Express wheelchair accessible?",
+    "The performance is, but the train is not."
+   ],
+   [
+    "Can I buy Christmas City Express tickets on the day?",
+    "If space remains, from 3:00 pm on the day at the North Shore Scenic Railroad ticket office."
+   ]
+  ],
+  "teaser": "A storybook show with Santa, then a 30-minute lights train to Lake Superior in Duluth, from $38 for kids. Weekends to December 20.",
+  "sources": [
+   "https://duluthtrains.com/event/christmas-city-express/",
+   "https://duluthtrains.com/"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://duluthtrains.com/event/christmas-city-express/"
+ }
+}
