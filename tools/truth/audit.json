@@ -1,10 +1,10 @@
 {
  "today": "2026-12-03",
- "sitemap_urls": 38650,
+ "sitemap_urls": 38635,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31176,
+ "event_pages_listed": 31177,
  "count_mismatch": [
   [
    "/christmas-events/austin-tx",
@@ -12,9 +12,24 @@
    77
   ],
   [
+   "/christmas-events/boston-ma",
+   26,
+   34
+  ],
+  [
+   "/christmas-events/charlotte-nc",
+   34,
+   41
+  ],
+  [
    "/christmas-events/chicago-il",
    100,
    101
+  ],
+  [
+   "/christmas-events/columbus-oh",
+   35,
+   42
   ],
   [
    "/christmas-events/dallas-tx",
@@ -22,14 +37,59 @@
    53
   ],
   [
+   "/christmas-events/denver-co",
+   40,
+   49
+  ],
+  [
+   "/christmas-events/detroit-mi",
+   31,
+   39
+  ],
+  [
+   "/christmas-events/el-paso-tx",
+   8,
+   14
+  ],
+  [
    "/christmas-events/houston-tx",
    48,
    49
   ],
   [
+   "/christmas-events/indianapolis-in",
+   30,
+   38
+  ],
+  [
+   "/christmas-events/jacksonville-fl",
+   35,
+   44
+  ],
+  [
+   "/christmas-events/las-vegas-nv",
+   28,
+   36
+  ],
+  [
+   "/christmas-events/louisville-ky",
+   36,
+   45
+  ],
+  [
+   "/christmas-events/nashville-tn",
+   28,
+   36
+  ],
+  [
    "/christmas-events/new-york-ny",
    49,
    56
+  ],
+  [
+   "/christmas-events/oklahoma-city-ok",
+   27,
+   33
   ],
   [
    "/christmas-events/philadelphia-pa",
@@ -50,6 +110,21 @@
    "/christmas-events/san-diego-ca",
    73,
    77
+  ],
+  [
+   "/christmas-events/san-francisco-ca",
+   43,
+   50
+  ],
+  [
+   "/christmas-events/san-jose-ca",
+   44,
+   52
+  ],
+  [
+   "/christmas-events/seattle-wa",
+   50,
+   57
   ]
  ],
  "uncounted_city_pages": [
@@ -570,12 +645,6 @@
    "Haurtxoko de Aiete: Mari Domingi-ren bisita"
   ],
   [
-   "/christmas-events/henderson-winterfest-nv",
-   "2026-12-03",
-   "/christmas-events/las-vegas-nv",
-   "Henderson WinterFest"
-  ],
-  [
    "/christmas-events/hikari-a-festival-of-lights-anaheim-ca",
    "2026-12-27",
    "/christmas-events/anaheim-ca",
@@ -936,12 +1005,6 @@
    "Rocket City Trash Pandas Christmas Light Show (Not Happening in 2026)"
   ],
   [
-   "/christmas-events/san-jose-holiday-lights-san-jose-ca",
-   "2027-01-01",
-   "/christmas-events/san-jose-ca",
-   "San Jose Holiday Lights"
-  ],
-  [
    "/christmas-events/san-juan-donde-vive-la-navidad-parque-luis-munoz-marin-pr",
    "2027-01-03",
    "/christmas-events/navidad-con-ninos-san-juan-pr",
@@ -1142,7 +1205,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 68,
-  "United States": 60,
+  "United States": 58,
   "Belgium": 22,
   "Portugal": 7,
   "Argentina": 6,
@@ -1174,6 +1237,11 @@
    "/christmas-events/christmas-craft-workshop-for-children-with-kim-jenkinson-at-shankill-dublin-ie",
    "/christmas-events/dublin-ie",
    "Christmas Craft Workshop for Children with Kim Jenkinson at Shankill Library"
+  ],
+  [
+   "/christmas-events/henderson-winterfest-nv",
+   "/christmas-events/las-vegas-nv",
+   "Henderson WinterFest"
   ],
   [
    "/christmas-events/jungle-bells-san-diego-ca",
@@ -3310,11 +3378,11 @@
   ],
   [
    "/christmas-events/inverness-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/iowa-city-ia/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/ipswich-ma/this-weekend",
@@ -3322,43 +3390,43 @@
   ],
   [
    "/christmas-events/irvine-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/irving-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/isle-of-palms-sc/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/issaquah-wa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jackson-ms/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jackson-nh/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jacksonville-beach-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jacksonville-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/janesville-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jefferson-city-mo/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jeffersontown-ky/this-weekend",
@@ -3366,27 +3434,27 @@
   ],
   [
    "/christmas-events/jeffersonville-in/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jersey-city-nj/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/johnson-city-tn/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/johnstown-co/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/joliet-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jonesboro-ar/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/joplin-mo/this-weekend",
@@ -3398,35 +3466,35 @@
   ],
   [
    "/christmas-events/juneau-ak/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jupiter-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/jurupa-valley-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kailua-hi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kalamazoo-mi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kankakee-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kannapolis-nc/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kansas-city-ks/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kansas-city-mo/this-weekend",
@@ -3434,11 +3502,11 @@
   ],
   [
    "/christmas-events/katy-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kearney-ne/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/keizer-or/this-weekend",
@@ -3446,11 +3514,11 @@
   ],
   [
    "/christmas-events/keller-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kenai-ak/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kendall-fl/this-weekend",
@@ -3458,19 +3526,19 @@
   ],
   [
    "/christmas-events/kenner-la/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kennesaw-ga/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kennett-square-pa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kenosha-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kent-wa/this-weekend",
@@ -3510,127 +3578,127 @@
   ],
   [
    "/christmas-events/kerst-met-kinderen-arnhem/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-breda/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-brugge/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-delft/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-den-bosch/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-den-haag/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-deventer/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-dordrecht/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-ede/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-eindhoven/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-enschede/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-gent/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-groningen/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-haarlem/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-haarlemmermeer/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-heerlen/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-helmond/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-hengelo/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-hilversum/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-leeuwarden/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-leiden/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-lelystad/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-leuven/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-maastricht/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-nijmegen/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-oss/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-purmerend/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-rotterdam/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-schiedam/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-sittard-geleen/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-tilburg/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-utrecht/this-weekend",
@@ -3638,51 +3706,51 @@
   ],
   [
    "/christmas-events/kerst-met-kinderen-venlo/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-westland/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-zaanstad/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-zoetermeer/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kerst-met-kinderen-zwolle/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/keystone-heights-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/killeen-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kirkland-wa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kirtland-oh/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kissimmee-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kittery-me/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/knightdale-nc/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/knoxville-tn/this-weekend",
@@ -3690,59 +3758,59 @@
   ],
   [
    "/christmas-events/kokomo-in/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/kyle-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/la-crosse-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/la-grange-ky/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/la-mesa-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/la-porte-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/la-verne-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lady-lake-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lafayette-co/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lafayette-in/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lafayette-la/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/laguna-beach-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/laguna-hills-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-charles-la/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-elsinore-ca/this-weekend",
@@ -3750,39 +3818,39 @@
   ],
   [
    "/christmas-events/lake-forest-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-forest-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-geneva-wi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-orion-mi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-oswego-or/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-wales-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lake-zurich-il/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lakeland-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lakeside-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lakeville-mn/this-weekend",
@@ -3790,11 +3858,11 @@
   ],
   [
    "/christmas-events/lakeway-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lakewood-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lakewood-co/this-weekend",
@@ -3802,39 +3870,39 @@
   ],
   [
    "/christmas-events/lampasas-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lancaster-ca/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lancaster-pa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lancaster-tx/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lansdale-pa/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/lansing-mi/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/laplace-la/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/largo-fl/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/las-cruces-nm/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/las-vegas-nv/this-weekend",
@@ -5358,7 +5426,7 @@
   ],
   [
    "/christmas-events/noel-avec-les-enfants-saint-quentin/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/noel-avec-les-enfants-schengen/this-weekend",
@@ -5518,7 +5586,7 @@
   ],
   [
    "/christmas-events/olathe-ks/this-weekend",
-   "unreachable"
+   "gone"
   ],
   [
    "/christmas-events/oldsmar-fl/this-weekend",
