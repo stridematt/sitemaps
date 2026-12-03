@@ -138,6 +138,26 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide flow: no book, rides fold their facts, planner folds, day out after the rides");
 }
 
+/* 1f. state guide usability round: a/an, last checked, no short version, ride photo, seats nearby, calendar, calculator, jump bar */
+{
+  const extra = `<p>Riding a Ohio train? A Oregon one too.</p><div class="rtt-post__tldr"><p class="rtt-post__tldr-k">The short version</p><ul><li>x</li></ul></div><nav class="rtt-route-crumb" aria-label="Breadcrumb"><a href="/">All</a></nav><figure class="rtt-smap"><svg viewBox="0 0 10 10" role="img" aria-label="Map of New York"><a href="#ride-utica"><circle/></a></svg></figure><h2 id="faq">FAQ</h2><p class="rtt-pe-fine">Checked against each railroad&rsquo;s own pages on <time datetime="2026-11-02">November 2, 2026</time>.</p>`;
+  const G6 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${extra}`);
+  const D6 = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, sched_checked: "2026-12-02", tiers: [["Adult", 40, ""], ["Child", 30, ""]] } : x) };
+  const env = { EVENTS_DB: { prepare: () => ({ bind: (slug) => ({ first: async () => slug === "trains/ride/ny-utica" ? { file: "utica-train", alt: "The Utica Polar Express at the depot" } : null }) }) } };
+  const h = await TR.trGuideLayer(G6, "new-york", TR.trIndex(D6, null), env);
+  assert.match(h, /Riding an Ohio train\? An Oregon one too\./, "a/an before vowel state names");
+  assert.match(h, /own pages on <time datetime="2026-12-02">December 2, 2026<\/time>/, "the real last-checked date");
+  assert.ok(!/class="rtt-post__tldr"/.test(h) && !/rtt-route-crumb/.test(h), "the short version and the second breadcrumb are gone");
+  assert.match(h, /role="group" aria-label="Map of New York"/, "a map with links is a group");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-lat="[^"]+"[^>]*><figure class="rtt-ride-ph"><img src="[^"]*utica-train-16x9\.jpg" alt="The Utica Polar Express at the depot"/, "the ride's photo");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-arcade"[\s\S]*?<p class="rtt-ride-alt"><b>Sold out\.<\/b> Still has seats nearby: <a href="\/christmas-[a-z-]+\/[a-z-]+/, "a sold-out ride points at one with seats");
+  assert.match(h, /<tr data-tr-cmp="sold"[\s\S]*?<a class="rtt-cmp__alt" href="\/christmas-[^"]+" data-tr-go>Try /, "and so does its board row");
+  assert.match(h, /<a class="rtt-ride-cal" href="data:text\/calendar;charset=utf-8,BEGIN%3AVCALENDAR[^"]+" download="[^"]+\.ics"/, "add to calendar");
+  assert.match(h, /<tr data-tr-cmp="[^"]+" data-f="[^"]*" data-pa="40" data-pk="30"/); assert.match(h, /class="rtt-cmp__st" data-st="a"/); assert.match(h, /Sort by distance from me/);
+  const jb = (/<nav class="rtt-jump" aria-label="Jump to a section">[\s\S]*?<\/nav>/.exec(h) || [""])[0]; assert.ok(jb.includes('href="#compare"') && jb.includes('href="#faq"'), "the jump bar");
+  ok("state guide usability: a/an, checked date, photo, seats nearby, calendar, family price, distance sort, jump bar");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
