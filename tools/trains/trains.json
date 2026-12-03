@@ -19137,7 +19137,7 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/polar-express-train-ride-calverton",
-   "sched_src": "https://northforktrolley.com/polarexpress/",
+   "sched_src": "https://northforktrolley.com/polarexpress/images/PEX-2026-calendar.png",
    "sched_checked": "2026-12-02",
    "departures": 0,
    "story": {
@@ -19210,7 +19210,34 @@
     "addressRegion": "NY",
     "addressCountry": "US"
    },
-   "station_address_src": "https://northforktrolley.com/polarexpress/faq.php"
+   "station_address_src": "https://northforktrolley.com/polarexpress/faq.php",
+   "tiers": [
+    [
+     "Value child (2 to 6)",
+     55.0,
+     "matinee"
+    ],
+    [
+     "Value adult",
+     65.0,
+     "matinee"
+    ],
+    [
+     "Standard",
+     65.0,
+     "ages 2 and up"
+    ],
+    [
+     "Premium",
+     75.0,
+     "ages 2 and up"
+    ],
+    [
+     "VIP",
+     94.0,
+     "ages 2 and up"
+    ]
+   ]
   },
   {
    "about": [

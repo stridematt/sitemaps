@@ -2443,7 +2443,12 @@ INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-medina',2026,0,'Lap infant (under 2)',0.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-medina',2026,1,'Coach Class',49.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-medina',2026,2,'First Class',65.0,NULL);
-INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('ny-calverton',2026,'season','https://northforktrolley.com/polarexpress/','2026-12-02',NULL,90,NULL,NULL,0);
+INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('ny-calverton',2026,'season','https://northforktrolley.com/polarexpress/images/PEX-2026-calendar.png','2026-12-02',NULL,90,NULL,NULL,0);
+INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,0,'Value child (2 to 6)',55.0,'matinee');
+INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,1,'Value adult',65.0,'matinee');
+INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,2,'Standard',65.0,'ages 2 and up');
+INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,3,'Premium',75.0,'ages 2 and up');
+INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-calverton',2026,4,'VIP',94.0,'ages 2 and up');
 INSERT INTO rtt_train_schedule (train_id, season, source, source_url, checked_at, fee_note, minutes, season_range, boards_at, departures) VALUES ('ny-corinth',2026,'season','https://corinthtrain.com/train-rides/the-candy-cane-express/','2026-12-02',NULL,60,NULL,NULL,0);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-corinth',2026,0,'Infant under 1 (lap)',0.0,NULL);
 INSERT INTO rtt_train_offers (train_id, season, ord, label, price, note) VALUES ('ny-corinth',2026,1,'Lap child (1-3)',16.0,'$18 in some cars');
