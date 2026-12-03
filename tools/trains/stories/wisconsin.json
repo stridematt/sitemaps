@@ -60,5 +60,187 @@
   ],
   "checked": "2026-12-02",
   "tip": "For an unhurried visit with Santa, book Arctic Circle or Spirit of the Season, where he stays on board instead of meeting you in the depot."
+ },
+ "wi-east-troy": {
+  "lede": "The East Troy Railroad Museum's Christmas Trains leave the East Troy Depot, 2002 Church Street, for Santa's Workshop, which this year is in the Castle building at the Salvation Army Camp. Daytime trains run December 5, 6, 12, 13, 19 and 20, 2026, at 9:00, 10:30 am, noon, 1:30 and 3:00 pm, about two hours in all. Adults are $41 on Sundays and $43 on Saturdays; children 3 to 14 are $36 and $39. Santa's Special Evening Trains run Fridays and Saturdays at 5:00 pm.",
+  "sections": [
+   {
+    "h": "Daytime trains",
+    "p": [
+     "The trip is about 25 minutes out on a heated electric train, around an hour at Santa's Workshop, where children meet Mr. and Mrs. Claus for photos and there are games in a Grand Hall, and a 15 minute ride back, when an elf gives every child and toddler a gift. Hot chocolate and cookies come from an onsite kitchen, and food from The Elegant Farmer is for sale upstairs. There is no 3:00 pm train on December 5. Infants under 3 need a ticket, $13 on Sundays and $16 on Saturdays."
+    ]
+   },
+   {
+    "h": "Evening trains",
+    "p": [
+     "Santa's Special Evening Trains ride the First Class Art Deco dining cars, with cookies and hot chocolate, and adults get one drink, a shot of Baileys or peppermint schnapps or a beer. Children and toddlers get a holiday book and a stuffed animal on the return trip. They leave at 5:00 pm on December 4, 11, 12, 18 and 19. Fares are $69 for adults, $59 for children and $49 for infants on Fridays, and $79, $72 and $53 on Saturdays."
+    ]
+   },
+   {
+    "h": "Tickets",
+    "p": [
+     "Online reservations are required, every rider needs a ticket, and tickets wait at will call. All sales are final, with no refunds or exchanges, whatever the conditions. Buy your whole group in one order to sit together. Members get lower fares. We could not check how many seats are left, because tickets are sold through Etix, which we could not read."
+    ]
+   },
+   {
+    "h": "Other choices",
+    "p": [
+     "The Wisconsin Great Northern's Santa Pizza Train in Trego still had online seats at 5:00 pm on December 5 and 19. Mid-Continent Railway Museum's Santa Express in North Freedom was sold out."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When are the East Troy Christmas Trains in 2026?",
+    "Daytime trains December 5, 6, 12, 13, 19 and 20 at 9:00, 10:30, noon, 1:30 and 3:00; evening trains at 5:00 pm on December 4, 11, 12, 18 and 19."
+   ],
+   [
+    "How much are East Troy Christmas Train tickets?",
+    "Daytime: adults $41 Sunday or $43 Saturday, children $36 or $39, infants $13 or $16. Evening trains cost more."
+   ],
+   [
+    "Where is Santa's Workshop on the East Troy train?",
+    "At the Castle building at the Salvation Army Camp, a new location this year."
+   ],
+   [
+    "Can I get a refund on East Troy Christmas Train tickets?",
+    "No. All sales are final."
+   ],
+   [
+    "Are there bathrooms on the East Troy Christmas Trains?",
+    "There are restrooms at the East Troy Depot and at Santa's Workshop."
+   ]
+  ],
+  "teaser": "A heated electric train to Santa's Workshop in East Troy, two hours in all, children $36 to $39. Evening trains add a dining car.",
+  "sources": [
+   "https://www.easttroyrr.org/daytime-christmas-trains1.html",
+   "https://www.easttroyrr.org/santas-special-evening-trains.html",
+   "https://www.easttroyrr.org/christmas-trains.html",
+   "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://www.easttroyrr.org/daytime-christmas-trains1.html"
+ },
+ "wi-north-freedom": {
+  "lede": "Mid-Continent Railway Museum's Santa Express in North Freedom is sold out for 2026. Its booking calendar showed the remaining dates, December 5, 6 and 12, as unavailable, and the museum's Holiday Flyer, its hot chocolate train without Santa, was also sold out on December 5. If you already have tickets, the notes below cover the day; if not, see the other Wisconsin choices.",
+  "sections": [
+   {
+    "h": "What the ride is",
+    "p": [
+     "A 55-minute, seven-mile round trip on a former Chicago and North Western branch line in the Baraboo Hills, in early 1900s coaches heated by steam or coal stoves and pulled by a diesel. Santa visits each family at their seat and elves give children a small gift. Tickets include the museum's display buildings, with nearly 40 restored cars and locomotives, and a self-guided tour pamphlet. Coach was $30 for ages 16 and up and $18 for ages 3 to 15; children 2 and under ride free. There is no hot chocolate or snack on this train.",
+     "The museum suggests allowing about an extra hour beyond the ride for the self-guided tour of its displays and the gift shop, before or after the train."
+    ]
+   },
+   {
+    "h": "If you have tickets",
+    "p": [
+     "The museum is at E8948 Museum Road, North Freedom. Trains run in any weather; arrive at least 20 minutes early and allow extra driving time in snow. Seats are not assigned. Coach temperatures vary with distance from the stoves and doors, so dress in layers. The depot, gift shop and restrooms are heated, but the display buildings are not. Food and drink are not allowed on the train, except water and infant formula. The museum grounds are open 9:30 am to 5:00 pm."
+    ]
+   },
+   {
+    "h": "Refunds",
+    "p": [
+     "With 14 days' notice you can get a 75 percent cash refund or a full refund to a gift card. As of December 3, fewer than 14 days remain before every 2026 Santa Express date, so contact the museum about any change. Groups of 20 or more book directly with the museum rather than online."
+    ]
+   },
+   {
+    "h": "Other choices",
+    "p": [
+     "The East Troy Railroad Museum runs Daytime Christmas Trains on December 5, 6, 12, 13, 19 and 20 to Santa's Workshop, about two hours in all, adults $41 to $43 and children $36 to $39. In Trego, the Wisconsin Great Northern's Santa Pizza Train still had online seats on its 5:00 pm trains on December 5 and 19."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Mid-Continent Santa Express sold out?",
+    "Yes. December 5, 6 and 12 were all unavailable when checked."
+   ],
+   [
+    "How long is the Santa Express at Mid-Continent?",
+    "55 minutes, a seven-mile round trip."
+   ],
+   [
+    "How much was the Mid-Continent Santa Express?",
+    "$30 for ages 16 and up, $18 for ages 3 to 15; 2 and under free."
+   ],
+   [
+    "Is there hot chocolate on the Santa Express?",
+    "No. Hot chocolate is served on the Holiday Flyer, which has no Santa."
+   ],
+   [
+    "Are the Mid-Continent train cars heated?",
+    "Yes, by steam or coal-fired stoves, though temperatures vary by seat."
+   ]
+  ],
+  "teaser": "Sold out for 2026: Mid-Continent's 55-minute Santa train in the Baraboo Hills. East Troy and Trego still have options.",
+  "sources": [
+   "https://www.midcontinent.org/train-ride-information/santa-express/",
+   "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/?branding=yes",
+   "https://fareharbor.com/embeds/book/midcontinent/items/423590/?full-items=yes&flow=1146953",
+   "https://www.easttroyrr.org/daytime-christmas-trains1.html",
+   "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
+  ],
+  "checked": "2026-12-03"
+ },
+ "wi-trego": {
+  "lede": "The Wisconsin Great Northern Railroad's Santa Pizza Train is a 2-hour ride from N6639 Dilly Lake Road, Trego, with a personal pizza cooked on board, a first drink, a visit with Santa in his private car for photos, and a cookie and hot chocolate on the way back. Adults are $50 and children 2 to 12 are $40. December 12 and 13 were sold out when this page was checked. Online, only the 5:00 pm trains on Saturdays, December 5 and 19, could be booked; the 11:00 am and 2:00 pm trains said call to book.",
+  "sections": [
+   {
+    "h": "Dates and times",
+    "p": [
+     "Trains run Saturdays and Sundays, December 5 and 6 and 19 and 20, at 11:00 am and 2:00 pm, with a 5:00 pm train on the Saturdays. The railroad says this train consistently sells out very early. For the daytime trains, the booking page directs you to phone the railroad.",
+     "The 5:00 pm train runs until about 7:00 pm. Because it is the only one still open online, families who can do an evening ride have the best chance; for the earlier trains, call the railroad's office."
+    ]
+   },
+   {
+    "h": "Seating",
+    "p": [
+     "A family of up to five books a private dining compartment, and there is a compartment for six. Larger groups, or anyone booking individual tickets, sit at adjacent tables in a traditional open dining car.",
+     "When booking online you choose compartments by party size: one compartment for 1 to 5 people, two for 6 to 10, three for 11 to 15, and so on, or a single six-person compartment. Then you complete the pizza choice for each person."
+    ]
+   },
+   {
+    "h": "The food",
+    "p": [
+     "Each paying passenger picks pepperoni, sausage, cheese or gluten-free pizza, cooked fresh in the onboard kitchen and brought hot to your table. Drinks are water, Pepsi, Diet Pepsi, Mountain Dew, 7-Up or root beer. On the return trip everyone gets a holiday cookie and hot chocolate."
+    ]
+   },
+   {
+    "h": "Other choices",
+    "p": [
+     "The East Troy Railroad Museum runs Christmas Trains to Santa's Workshop on December 5, 6, 12, 13, 19 and 20, about two hours with a gift for every child. Mid-Continent Railway Museum's Santa Express in North Freedom was sold out."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Santa Pizza Train in 2026?",
+    "December 5, 6, 19 and 20 at 11:00 am and 2:00 pm, plus 5:00 pm on December 5 and 19. December 12 and 13 are sold out."
+   ],
+   [
+    "How much is the Santa Pizza Train?",
+    "$50 for adults 13 and up and $40 for children 2 to 12."
+   ],
+   [
+    "How long is the Santa Pizza Train?",
+    "2 hours."
+   ],
+   [
+    "What pizza is on the Santa Pizza Train?",
+    "Pepperoni, sausage, cheese or gluten-free, one per paying passenger."
+   ],
+   [
+    "Do we get our own compartment on the Santa Pizza Train?",
+    "Yes, families of up to six get a private dining compartment."
+   ]
+  ],
+  "teaser": "Pizza, Santa in his private car and cocoa on a 2-hour train in Trego, $40 kids. Online seats left only on two 5 pm trains.",
+  "sources": [
+   "https://spoonertrainride.com/train-rides/santa-pizza-train/",
+   "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com",
+   "https://www.easttroyrr.org/daytime-christmas-trains1.html"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
  }
 }
