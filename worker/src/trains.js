@@ -1392,6 +1392,8 @@ ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(fa
 ${trNextUp()}</nav></div></div>`;
   const ev = trEvent(t, day, url);
   if (img) ev.image = img.objs;
+  // each departure shows the ride's card images too (Google lists image for every Event)
+  if (img && ev.subEvent) for (const s of ev.subEvent) s.image = img.objs.map((o) => o.url);
   const g = [ev, trPlace(t), trRailroad(t), trTrip(t, url),
     { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", isPartOf: { "@id": TR_SITE + "/#website" }, mainEntity: { "@id": url + "#event" }, about: { "@id": url + "#event" },
       breadcrumb: { "@id": url + "#trains-breadcrumb" }, lastReviewed: (trState.data && trState.data.generated || "").slice(0, 10) || undefined, reviewedBy: { "@id": TR_ORG }, publisher: { "@id": TR_ORG },
@@ -1517,7 +1519,8 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
       // each departure points at the page's own location (the ride-page station node is not on event pages)
       if (ev.location && typeof ev.location === "object" && !Array.isArray(ev.location) && !ev.location["@id"]) ev.location["@id"] = url + "#place";
       const locRef = ev.location && ev.location["@id"] ? { "@id": ev.location["@id"] } : null;
-      if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent.map((s) => ({ ...s, location: locRef || s.location }));
+      const evImgs = [].concat(ev.image || []).map((i) => typeof i === "string" ? i : i && (i.url || i.contentUrl)).filter(Boolean);
+      if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent.map((s) => ({ ...s, location: locRef || s.location, ...(evImgs.length && !s.image ? { image: evImgs } : {}) }));
       if (mine.eventSchedule && !ev.eventSchedule) ev.eventSchedule = mine.eventSchedule;
       // the page's Event is the whole ride season: an event page saved for one departure (Perris showed Nov 24 only)
       // or with an end before its start takes the season from the ride data
