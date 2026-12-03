@@ -1645,11 +1645,20 @@ function kidsWeatherHtml(html, wx, us) {
     + w.tips.map((t) => `<span class="rtt-kwx__tip">${mdShopHtml(t)}</span>`).join("")
     + `<span class="rtt-kwx__src">Forecast from <a href="https://www.yr.no/" target="_blank" rel="noopener">MET Norway (yr.no)</a>, updated every hour. <a href="${MD_OUTFITS}">See the warm Christmas outfits we like for kids</a>.</span></span>`;
 }
+/* Dec 2 2026: why the box was or was not added on the last call (sent as the x-rtt-kwx header on explorer pages) */
+var KWX_WHY = "";
 async function kidsWeather(html, geoPath, ctx, env) {
-  if (!mdOwnCopy(html) || !/<li><strong>With our kids:<\/strong>/.test(html) || html.includes('class="rtt-kwx"')) return html;
-  let wx = null; try { const ll = await mdGeo(html, geoPath, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; }
-  const box = kidsWeatherHtml(html, wx, true); if (!box) return html;
-  const i = html.indexOf("<li><strong>With our kids:</strong>"), j = html.indexOf("</li>", i); if (i < 0 || j < 0) return html;
+  KWX_WHY = "";
+  if (!mdOwnCopy(html)) { KWX_WHY = "no-own-copy"; return html; }
+  if (!/<li><strong>With our kids:<\/strong>/.test(html)) { KWX_WHY = "no-kids-line"; return html; }
+  if (html.includes('class="rtt-kwx"')) { KWX_WHY = "already"; return html; }
+  let wx = null, ll = null; try { ll = await mdGeo(html, geoPath, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { KWX_WHY = "error:" + String(e && e.message || e).slice(0, 60); wx = null; }
+  if (!ll) { KWX_WHY = KWX_WHY || "no-geo"; return html; }
+  if (!wx) { KWX_WHY = KWX_WHY || "no-forecast"; return html; }
+  let box = null; try { box = kidsWeatherHtml(html, wx, true); } catch (e) { KWX_WHY = "html-error:" + String(e && e.message || e).slice(0, 60); return html; }
+  if (!box) { KWX_WHY = mdLocalNow(html) ? "no-forecast-day" : "no-local-time"; return html; }
+  const i = html.indexOf("<li><strong>With our kids:</strong>"), j = html.indexOf("</li>", i); if (i < 0 || j < 0) { KWX_WHY = "no-slot"; return html; }
+  KWX_WHY = "ok";
   let out = html.slice(0, j) + box + html.slice(j);
   const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + KWX_CSS + out.slice(h);
   return out;
@@ -8825,6 +8834,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const r = new Response(out, res);
           r.headers.delete("content-length");
           if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
+          if (typeof extMoved === "string" && KWX_WHY) r.headers.set("x-rtt-kwx", KWX_WHY.replace(/[^\x20-\x7e]/g, "?"));
           if (typeof aliasN === "number") r.headers.set("x-rtt-alias", String(aliasN));
           if (noIdx) r.headers.set("x-robots-tag", "noindex, follow");
           return r;
