@@ -1470,12 +1470,12 @@ function trEventStory(t, nm) {
 .rtt-tr__story .rtt-wk__h2{margin:0 0 4px!important;padding:0!important;font:600 clamp(19px,3vw,23px)/1.25 "Fraunces",Georgia,serif!important;color:#2b2622!important;letter-spacing:0!important;text-transform:none!important}
 .rtt-tr__story .rtt-wk__a{margin:0 0 10px!important;font:400 16px/1.6 "Nunito",sans-serif!important;color:#4a423c!important}</style><div class="rtt-wk rtt-tr__story" data-tr-ride="${trEsc(t.id)}">${trStoryHtml(t.story, nm)}</div>`;
 }
-// Every ImageObject Rally publishes (its own cards and photos on rallytakesthetrain.com or its Squarespace CDN) says how
-// it may be used: Google's Image Metadata report asks for license and acquireLicensePage.
+// Every image card Rally makes (rallytakesthetrain.com/img/) says how it may be used: Google's Image Metadata report asks
+// for license and acquireLicensePage. Photos on the Squarespace CDN can be the organizer's, so Rally claims nothing there.
 function trImgLicense(o) {
   if (Array.isArray(o)) { o.forEach(trImgLicense); return; }
   if (!o || typeof o !== "object") return;
-  if (o["@type"] === "ImageObject" && /^https:\/\/(?:www\.rallytakesthetrain\.com|images\.squarespace-cdn\.com|static1\.squarespace\.com)\//.test(o.contentUrl || o.url || "") && !o.license) {
+  if (o["@type"] === "ImageObject" && /^https:\/\/www\.rallytakesthetrain\.com\/img\//.test(o.contentUrl || o.url || "") && !o.license) {
     o.license = `${TR_SITE}/terms-of-use`; if (!o.acquireLicensePage) o.acquireLicensePage = `${TR_SITE}/terms-of-use`;
   }
   for (const k in o) if (o[k] && typeof o[k] === "object") trImgLicense(o[k]);
