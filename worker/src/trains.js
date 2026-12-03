@@ -1512,6 +1512,11 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
     try {
       const j = JSON.parse(bodyLd), g = j["@graph"] || [j];
       const ev = g.find((n) => n["@type"] === "Event"); if (!ev) return m;
+      // a breadcrumb step saved with the city page's whole title ("Christmas Events for Kids in Cumberland, MD 2026:
+      // Polar Train") is shown as the city's name
+      for (const bc of g.filter((n) => n["@type"] === "BreadcrumbList")) for (const it of bc.itemListElement || []) {
+        const c = /^Christmas Events for Kids in ([^,:]+?)(?:,\s*[A-Z]{2})?\s+\d{4}\b/.exec(it.name || ""); if (c) it.name = c[1].trim();
+      }
       const mine = trEvent(t, day, url, ev["@id"] || url + "#event");
       ev.organizer = { "@id": trRailroadId(t) };
       if (!ev.duration && mine.duration) ev.duration = mine.duration;
