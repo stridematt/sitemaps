@@ -121,6 +121,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide: reference sections and sources fold, an ad on first open, the gift guides");
 }
 
+/* 1e. state guide flow: the book out, rides fold their facts, the planner folds, "Make a day of it" after the rides */
+{
+  const book = `<section class="rtt-s1" id="rtt-look-inside"><div><h2>Read Rally first</h2></div></section><figure>\n<img src="https://res.cloudinary.com/hxoymedx/x.png" alt=""><figcaption>Rally</figcaption></figure><figure class="rtt-art rtt-art--left"><img src="a.png" alt=""></figure>`;
+  const plan = `<div class="rtt-plan" id="planner"><p class="rtt-plan__k">Plan your date</p><p class="rtt-plan__h" id="plan-h">When each New York Christmas train runs</p><p class="rtt-plan__p">Utica has the longest season.</p><ul><li>bar</li></ul><form class="rtt-plan__find" action="/christmas-train-rides"><input name="q"></form> </div>`;
+  const tail = `<!--rtt-bf-row--><a class="rtt-bf-row" href="/gift-guides/best-black-friday-gifts-for-kids">Black Friday, live today</a><!--/rtt-bf-row--><h2 id="rally">Rally's book</h2><p>My mom.</p><div class="rtt-route-more"><p>More</p></div><aside class="rtt-pf" aria-label="About the book"><div class="rtt-pf__more">Explore the book</div></aside>`;
+  const links = { "new-york": { events: ["/christmas-events/new-york", 812, 301, 140], cities: [], museums: [], museum_count: 0 } };
+  const G5 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${book}${plan}`).replace(/(<\/section>)(?![\s\S]*<section class="rtt-pe-ride")/, `$1${tail}`).replace("<nav", '<nav><li><a href="#rally">Rally</a></li></nav><nav');
+  const h = await TR.trGuideLayer(G5, "new-york", TR.trIndex({ ...DATA, state_links: links }, null), null);
+  assert.ok(!/rtt-look-inside|Read Rally first|hxoymedx\/x\.png|class="rtt-art|id="rally"|href="#rally"|class="rtt-pf"|Black Friday, live today/.test(h), "the book and the Black Friday row are gone");
+  assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details><div class="rtt-plan rtt-plan--find"><form class="rtt-plan__find"/, "the planner folds, its town search stays open");
+  const rides = h.match(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g) || [];
+  assert.ok(rides.length >= 3 && rides.every((r) => /<h3[\s\S]*<details class="rtt-fold rtt-fold--ride" data-fold="ride"><summary[\s\S]*<dl>[\s\S]*<\/details>[\s\S]*rtt-ride-cta/.test(r)), "every ride: heading open, facts in a drop-down, the ticket link after it");
+  assert.ok(h.lastIndexOf('<section class="rtt-pe-ride"') < h.indexOf('id="day-out"') && h.indexOf('id="day-out"') < h.indexOf('class="rtt-gf"'), "Make a day of it after the rides, then the gift guides");
+  assert.match(h, /<div class="rtt-route-more"><p>More<\/p><\/div>/, "the more-for-families box stays");
+  ok("state guide flow: no book, rides fold their facts, planner folds, day out after the rides");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
