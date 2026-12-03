@@ -80,6 +80,33 @@ def indexable(path):
 
 
 
+def flagship_paths(html_for=None):
+    """Flagship city pages (EXT_PAGES in the Worker) and every page they link to on our own site.
+
+    New event pages (a flagship's cards) are not in tools/sqsp/ids.json or live.json, and Squarespace's own sitemap
+    takes a day or more to list them (sitemap0.xml is full at 50,000 URLs, so they land in a later file). Listing them
+    here lets the Worker serve them in /sitemap-new-pages.xml until Squarespace does. Pages still held out of Google
+    (RTT_NOINDEX) fail the indexable() check below, so they are only added once they are released.
+    """
+    src = open(os.path.join(ROOT, 'worker', 'src', 'index.js'), encoding='utf-8').read()
+    m = re.search(r'var EXT_PAGES = new Set\(\[([^\]]*)\]\)', src)
+    pages = re.findall(r'"(/[^"]+)"', m.group(1)) if m else []
+    fetch = html_for or (lambda path: OPENER.open(urllib.request.Request(SITE + path, headers={**HDR}), timeout=40).read().decode('utf-8', 'ignore'))
+    out = set(pages)
+    for page in pages:
+        try:
+            body = fetch(page)
+        except Exception as e:
+            log(f'flagship {page}: {e}')
+            continue
+        body = re.sub(r'<script[\s\S]*?</script>', '', body)
+        for href in re.findall(r'href="(?:https://www\.rallytakesthetrain\.com)?(/(?:christmas-events|christmas-train-rides|museums|[a-z-]+-events)/[^"#?]+)(?:[#?][^"]*)?"', body):
+            href = html.unescape(href).rstrip('/')
+            if not href.endswith(('.md', '.xml', '.txt')):
+                out.add(href)
+    return out
+
+
 def raw_sitemap(tries=6):
     """Squarespace's own sitemap (the Worker passes it through untouched with x-rtt-raw).
     Past 50,000 URLs Squarespace serves /sitemap.xml as an index of sitemap0.xml, sitemap1.xml, ...
@@ -191,6 +218,12 @@ def main():
         lj = json.load(open(live, encoding='utf-8'))
         want.update(lj.get('guides', {}))
         want.update(lj.get('pages', {}))
+    try:
+        fp = flagship_paths()
+        log(f'flagship pages and their links: {len(fp):,}')
+        want.update(fp)
+    except Exception as e:
+        log(f'could not read the flagship pages: {e}')
     for sec, *_ in L.EVE_SECTIONS:
         try:
             for slug, t, e in L.collection(sec):

@@ -434,7 +434,13 @@ Moved to **section 0** at the top of this file: it is the first step for every f
 11. **Schema alignment** (4.1): every Event has times matching its card, an offer with a real URL, the free flag, a
     full address and the event page as `url`. Prices filled where the host publishes one (4.2).
 12. **Free section**: every free card is between `h2.rtt-fp__h--free` and `#paid-events`, and the free count matches.
-13. **Page weight**: HTML under 2 MB (Google reads the first 2 MB); icons go through the sprite (`x-rtt-ext` third
+13. **Sitemaps**: the city page and every event page it links are in a sitemap. Squarespace's `sitemap0.xml` is full
+    at 50,000 URLs and Squarespace lists new pages a day or more late, so `tools/sitemap/build_fix.py` (hreflang
+    workflow, every 3 hours) adds every flagship page in `EXT_PAGES`, and every page it links, to
+    `/sitemap-new-pages.xml` until Squarespace lists them. Pages in `RTT_NOINDEX` stay out until released, then
+    appear within one run. Check: fetch `/sitemap.xml`, then search `sitemap0.xml`, `sitemap1.xml`,
+    `sitemap-new-pages.xml`, `sitemap-today-pages.xml` and `sitemap-train-pages.xml` for each path.
+14. **Page weight**: HTML under 2 MB (Google reads the first 2 MB); icons go through the sprite (`x-rtt-ext` third
     number is the sprite count).
 
 ---
