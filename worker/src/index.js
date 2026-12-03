@@ -8876,9 +8876,14 @@ function noDeadline(html) {
   return o;
 }
 __name(noDeadline, "noDeadline");
-async function deadlineFix(resp) {
+/* Dec 3 2026: a coming-soon city page the counts job has not read is not served as a city page, so thinNoindex never
+   sees it (Ponce PR). Any /christmas-events/<page> that still shows its coming-soon box gets the googlebot noindex here. */
+var SOON_PATH = /^\/christmas-events\/[a-z0-9-]+\/?$/;
+async function deadlineFix(resp, path) {
   if (!resp || resp.status !== 200 || !resp.body || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = noDeadline(t);
+  const t = await resp.text();
+  let out = noDeadline(t);
+  if (path && SOON_PATH.test(path) && soonPage(out)) out = googleNoindex(out);
   const headers = new Headers(resp.headers);
   if (out !== t) headers.delete("content-length");
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
@@ -8908,7 +8913,7 @@ var index_default = {
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
-    try { return await deadlineFix(out); } catch (e) { return out; }
+    try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
     try {

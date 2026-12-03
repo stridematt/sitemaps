@@ -22,3 +22,14 @@ for (const f of ["/home/claude/dl/v_noel-avec-les-enfants-annemasse.html", "/hom
   n++;
 }
 console.log(`ok December 1 deadline text replaced\n${n} passed`);
+{
+  const soon = '<html><head><title>x</title></head><body><div class="rtt-soon"><div class="box">Pronto</div></div><section class="rtt-pe-ride" id="ev-a"></section></body></html>';
+  const H = { status: 200, headers: { "content-type": "text/html" } };
+  const a = await (await deadlineFix(new Response(soon, H), "/christmas-events/navidad-con-ninos-ponce-pr")).text();
+  assert.ok(a.includes('<meta name="googlebot" content="noindex, follow">'));   // uncounted coming-soon page
+  const b = await (await deadlineFix(new Response(soon, H), "/texas-events/houston/best-christmas-activities")).text();
+  assert.ok(!b.includes("googlebot"));                                         // only /christmas-events/<page>
+  const c = await (await deadlineFix(new Response(a, H), "/christmas-events/navidad-con-ninos-ponce-pr")).text();
+  assert.equal((c.match(/name="googlebot"/g) || []).length, 1);                 // idempotent
+  console.log("ok uncounted coming-soon pages out of Google\n3 passed");
+}
