@@ -273,3 +273,24 @@ INSERT INTO audit(at, actor, role, action, target, detail)
          '{"to":"/nevada-events/las-vegas/best-christmas-activities","place_id":"US-NV/las-vegas"}');
 SELECT path, status, folder FROM pages WHERE place_id='US-NV/las-vegas' AND kind='city';
 
+
+-- Detroit
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/detroit-mi' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'michigan-events/detroit/best-christmas-activities', 'city', 'en', 'Detroit', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-MI/detroit',
+         'michigan-events', '/michigan-events/detroit/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/michigan-events/detroit/best-christmas-activities');
+UPDATE pages SET city_path='/michigan-events/detroit/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/detroit-mi';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/michigan-events/detroit/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/detroit-mi'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/detroit-mi',
+         '{"to":"/michigan-events/detroit/best-christmas-activities","place_id":"US-MI/detroit"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-MI/detroit' AND kind='city';
+
