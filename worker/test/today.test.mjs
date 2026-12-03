@@ -194,7 +194,7 @@ test("city page confirmed box", () => {
   assert.match(out, /<h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all Testville Christmas events<\/h2>/);
   assert.match(out, /<details class="rtt-conf__x"><summary><span>See the details parents ask about most<\/span><span class="rtt-conf__n">8<\/span><\/summary>/);
   assert.ok(!/<details class="rtt-conf__x" open/.test(out), "the checklist starts folded");
-  assert.ok(out.includes('href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
+  assert.ok(out.includes('href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>'));
 });
 
 // City page: the "Coming up" card sits right under the Top picks box
