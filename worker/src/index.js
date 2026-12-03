@@ -75,10 +75,33 @@ function hubFlagshipData(D, mv) {
 __name(hubFlagshipData, "hubFlagshipData");
 /* The words above the audited cities, written by Matt and Kelsey (Dec 3 2026). Same for every visitor and for Google. */
 function hubAuditIntro() { return HUB_AUDIT_INTRO; }
-var HUB_AUDIT_INTRO = `<h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
-<p class="xn-note">We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our corgi, Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
-<p class="xn-note">We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. We checked every event’s dates, days of the week, prices and links against its source, fixed what was wrong, and corrected events that had ended or were missing. Each event card links to its host, so you can confirm the details before you go.</p>
-<p class="xn-note">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a>. Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a>.</p>`.replace(/\n/g, "");
+var HUB_AUDIT_INTRO = `<style>
+.xn-aud{margin:6px 0 22px;padding:22px 22px 18px;border:2px solid #f2c14e;border-radius:22px;background:#fffdf7;box-shadow:0 16px 34px -26px rgba(36,57,47,.6);color:#2b2622;font:500 16px/1.6 "Nunito",-apple-system,"Segoe UI",sans-serif}
+.xn-aud__top{display:flex;gap:16px;align-items:center;margin:0 0 12px}
+.xn-aud__pics{position:relative;flex:0 0 84px;height:84px}
+.xn-aud__rally{display:block;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px -8px rgba(36,57,47,.55)}
+.xn-aud__book{position:absolute;right:-10px;bottom:-6px;width:38px;height:auto;border-radius:4px;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(36,57,47,.6)}
+.xn-aud__badge{display:inline-block;margin:0 0 6px;padding:4px 11px;border-radius:999px;background:#24392f;color:#fffdf7;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.xn-aud h3.xn-grp{margin:0!important;font:600 clamp(21px,4.4vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#24392f!important;letter-spacing:0!important;text-transform:none!important}
+.xn-aud p{margin:0 0 12px}
+.xn-aud a{color:#b8443a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+.xn-aud__checks{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.xn-aud__checks li{padding:6px 12px 6px 30px;border-radius:999px;background:#eef3ef;color:#24392f;font:700 14px/1.3 "Nunito",sans-serif;position:relative}
+.xn-aud__checks li:before{content:"";position:absolute;left:11px;top:50%;width:11px;height:6px;margin-top:-5px;border-left:2.5px solid #2f7a52;border-bottom:2.5px solid #2f7a52;transform:rotate(-45deg)}
+.xn-aud__report{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fdebe7;color:#5a2620}
+.xn-aud__by{margin:0!important;font-size:14px;color:#6b6259}
+@media (max-width:520px){.xn-aud{padding:18px 16px 14px}.xn-aud__top{align-items:flex-start}.xn-aud__pics{flex-basis:64px;height:64px}.xn-aud__rally{width:64px;height:64px}.xn-aud__book{width:30px;right:-8px}}
+</style>
+<section class="xn-aud" aria-labelledby="xn-checked">
+<div class="xn-aud__top"><div class="xn-aud__pics"><img class="xn-aud__rally" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_168/v1791347217/Rally_The_Real_Corgi.jpg" width="84" height="84" loading="lazy" decoding="async" alt="Kelsey Cecil with Rally, the family corgi"><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_80/v1791348614/Rally_Takes_The_Train.jpg" width="38" height="48" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a></div>
+<div><p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3></div></div>
+<p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Here is more on <a href="/our-story">our story</a>. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. For every event we checked:</p>
+<ul class="xn-aud__checks" role="list"><li>Dates</li><li>Days of the week</li><li>Prices</li><li>Links against the source</li></ul>
+<p>Each event card links to its host, so you can confirm the details before you go.</p>
+<p class="xn-aud__report">If you find anything wrong, or need to report an event that is not safe for families, please email <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>.</p>
+<p class="xn-aud__by">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a> · Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a></p>
+</section>`.replace(/\n/g, "");
 var HUB_NEAR_OLD = `h += '<h3 class="xn-grp">Near you</h3><ul class="xn-list" role="list">' + placeRow(gc, '', 'Your country') + t2.map(function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); }).join('') + '</ul>';`;
 var HUB_FX_JS = [
   ["p.page = pick(p.pages); p.url = BASE + p.page.s;",
