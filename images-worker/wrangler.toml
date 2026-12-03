@@ -17,6 +17,12 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/texas-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/arizona-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/pennsylvania-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/ohio-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/florida-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/north-carolina-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/indiana-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/tennessee-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/washington-events/*", zone_name = "rallytakesthetrain.com" },
 ]
 
 # Every page request is handed to rtt-hreflang first, so counts, hreflang tags and the edge cache keep working.

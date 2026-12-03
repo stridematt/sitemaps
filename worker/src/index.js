@@ -1463,7 +1463,7 @@ __name(movedRedirect, "movedRedirect");
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
-var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities"]);
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities", "/ohio-events/columbus/best-christmas-activities", "/florida-events/jacksonville/best-christmas-activities", "/california-events/san-jose/best-christmas-activities", "/north-carolina-events/charlotte/best-christmas-activities", "/california-events/san-francisco/best-christmas-activities", "/indiana-events/indianapolis/best-christmas-activities", "/tennessee-events/nashville/best-christmas-activities", "/washington-events/seattle/best-christmas-activities"]);
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
@@ -8546,6 +8546,9 @@ var RTT_REDIRECTS = {
 // slug, so the counts still find the event.
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 3 2026: new Philadelphia event pages, noindexed until Matt reviews them
+  "/christmas-events/boathouse-row-holiday-lights-philadelphia-pa",
+  "/christmas-events/holidays-at-peddlers-village-lahaska-pa",
   // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
   "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
   "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
