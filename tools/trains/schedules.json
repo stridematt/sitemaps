@@ -7462,12 +7462,38 @@
 "ny-calverton": {
 "sched": {},
 "sold": [],
-"tiers": [],
+"tiers": [
+[
+"Value child (2 to 6)",
+55.0,
+"matinee"
+],
+[
+"Value adult",
+65.0,
+"matinee"
+],
+[
+"Standard",
+65.0,
+"ages 2 and up"
+],
+[
+"Premium",
+75.0,
+"ages 2 and up"
+],
+[
+"VIP",
+94.0,
+"ages 2 and up"
+]
+],
 "fee": null,
 "minutes": 90,
 "range": null,
 "boards": null,
-"source": "https://northforktrolley.com/polarexpress/",
+"source": "https://northforktrolley.com/polarexpress/images/PEX-2026-calendar.png",
 "status": "none",
 "from": "season",
 "checked": "2026-12-02",

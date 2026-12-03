@@ -302,7 +302,9 @@ function trEvent(t, day, url, eventId) {
   const off = trOffer(t, day); if (off) ev.offers = off;
   if (t.image) ev.image = [t.image];
   const sch = trSchedules(t); if (sch) ev.eventSchedule = sch;
-  if (runs.length > 1) ev.subEvent = runs.slice(0, 200).map(([d, hm, sold]) => {
+  // the next 30 departures as dated events (Google's Rich Results Test stopped reading a page whose structured data
+  // carried 67 departures, 120 KB, Golden on Dec 2 2026; the full season is still in eventSchedule and on the page)
+  if (runs.length > 1) ev.subEvent = runs.slice(0, 30).map(([d, hm, sold]) => {
     const o = sold ? trOffer(t, day, true) : off;
     return { "@type": "Event", "@id": `${id}-${d}${hm ? "-" + hm.replace(":", "") : ""}`, name: `${t.name}, ${trDateLong(d)}${hm ? " at " + trTime(hm) : ""}`,
       description: trClip(`${t.name} in ${t.town}, ${t.st}: one departure of the ${TR_YEAR} season. ${trLede(t) || ""}`, 200),
@@ -1393,7 +1395,7 @@ ${trNextUp()}</nav></div></div>`;
   const ev = trEvent(t, day, url);
   if (img) ev.image = img.objs;
   // each departure shows the ride's card images too (Google lists image for every Event)
-  if (img && ev.subEvent) for (const s of ev.subEvent) s.image = img.objs.map((o) => o.url);
+  if (img && ev.subEvent) for (const s of ev.subEvent) s.image = [img.objs[2].url];
   const g = [ev, trPlace(t), trRailroad(t), trTrip(t, url),
     { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", isPartOf: { "@id": TR_SITE + "/#website" }, mainEntity: { "@id": url + "#event" }, about: { "@id": url + "#event" },
       breadcrumb: { "@id": url + "#trains-breadcrumb" }, lastReviewed: (trState.data && trState.data.generated || "").slice(0, 10) || undefined, reviewedBy: { "@id": TR_ORG }, publisher: { "@id": TR_ORG },
@@ -1468,12 +1470,12 @@ function trEventStory(t, nm) {
 .rtt-tr__story .rtt-wk__h2{margin:0 0 4px!important;padding:0!important;font:600 clamp(19px,3vw,23px)/1.25 "Fraunces",Georgia,serif!important;color:#2b2622!important;letter-spacing:0!important;text-transform:none!important}
 .rtt-tr__story .rtt-wk__a{margin:0 0 10px!important;font:400 16px/1.6 "Nunito",sans-serif!important;color:#4a423c!important}</style><div class="rtt-wk rtt-tr__story" data-tr-ride="${trEsc(t.id)}">${trStoryHtml(t.story, nm)}</div>`;
 }
-// Every ImageObject Rally publishes (its own cards and photos on rallytakesthetrain.com or its Squarespace CDN) says how
-// it may be used: Google's Image Metadata report asks for license and acquireLicensePage.
+// Every image card Rally makes (rallytakesthetrain.com/img/) says how it may be used: Google's Image Metadata report asks
+// for license and acquireLicensePage. Photos on the Squarespace CDN can be the organizer's, so Rally claims nothing there.
 function trImgLicense(o) {
   if (Array.isArray(o)) { o.forEach(trImgLicense); return; }
   if (!o || typeof o !== "object") return;
-  if (o["@type"] === "ImageObject" && /^https:\/\/(?:www\.rallytakesthetrain\.com|images\.squarespace-cdn\.com|static1\.squarespace\.com)\//.test(o.contentUrl || o.url || "") && !o.license) {
+  if (o["@type"] === "ImageObject" && /^https:\/\/www\.rallytakesthetrain\.com\/img\//.test(o.contentUrl || o.url || "") && !o.license) {
     o.license = `${TR_SITE}/terms-of-use`; if (!o.acquireLicensePage) o.acquireLicensePage = `${TR_SITE}/terms-of-use`;
   }
   for (const k in o) if (o[k] && typeof o[k] === "object") trImgLicense(o[k]);
@@ -1522,10 +1524,12 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
       if (!ev.duration && mine.duration) ev.duration = mine.duration;
       ev.audience = mine.audience;
       // each departure points at the page's own location (the ride-page station node is not on event pages)
-      if (ev.location && typeof ev.location === "object" && !Array.isArray(ev.location) && !ev.location["@id"]) ev.location["@id"] = url + "#place";
-      const locRef = ev.location && ev.location["@id"] ? { "@id": ev.location["@id"] } : null;
+      // the page's place (an object, or the first of a list) gets an @id the departures can point at
+      const loc0 = Array.isArray(ev.location) ? ev.location[0] : ev.location;
+      if (loc0 && typeof loc0 === "object" && !loc0["@id"] && loc0["@type"]) loc0["@id"] = url + "#place";
+      const locRef = loc0 && loc0["@id"] ? { "@id": loc0["@id"] } : null;
       const evImgs = [].concat(ev.image || []).map((i) => typeof i === "string" ? i : i && (i.url || i.contentUrl)).filter(Boolean);
-      if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent.map((s) => ({ ...s, location: locRef || s.location, ...(evImgs.length && !s.image ? { image: evImgs } : {}) }));
+      if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent.map((s) => ({ ...s, location: locRef || s.location, ...(evImgs.length && !s.image ? { image: [evImgs[evImgs.length - 1]] } : {}) }));
       if (mine.eventSchedule && !ev.eventSchedule) ev.eventSchedule = mine.eventSchedule;
       // the page's Event is the whole ride season: an event page saved for one departure (Perris showed Nov 24 only)
       // or with an end before its start takes the season from the ride data
