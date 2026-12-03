@@ -1,0 +1,66 @@
+{
+ "in-french-lick": {
+  "lede": "French Lick Scenic Railway runs southern Indiana's only licensed Polar Express from its station at 8594 W. State Road 56, a 75-minute trip through the woods and through a tunnel to the North Pole. Every remaining 2026 departure, December 4 to 23, shows sold out, so what follows is how to choose and book well for next season, and what to expect if you already hold tickets.",
+  "sections": [
+   {
+    "h": "Four ways to sit, in very different cars",
+    "p": [
+     "This railroad mixes old and new equipment, and your class decides which. Lower coach puts you either in the bi-level cars, about 80 to a car on padded benches with general seating, or downstairs in the DMU commuter cars, which have high-back assigned seats and the accessible seating. In the bi-levels a group has to board together to sit together.",
+     "Upper coach is the top deck of the DMU cars, over 100 seats, with a higher view, about 13 steps up, sold in sections of four. First class is tables of four in cars 1710, 1720 and the lower level of 1740, with a ceramic mug to keep. Dome class is the top of 1740, a Northern Pacific Vista-Dome, tables of four under glass with a 360 degree view, the mug and an extra gift. Prices run by date: coach $45 to $55, upper $55 to $65, first $70 to $80 and dome $105 to $115."
+    ]
+   },
+   {
+    "h": "The train leaves on Eastern time, exactly",
+    "p": [
+     "The railroad makes this point more than once, and it is easy to get wrong: French Lick is on Eastern time, an hour ahead of Evansville and western Indiana. A 5:30 train leaves at 5:30 Eastern, doors close 5 minutes before, and a missed train gets no refund or exchange. Arrive at least an hour early to collect tickets at will call, use the restroom and let the kids loose in the activities tent with its giant dry-erase board and wooden train sets.",
+     "From Indianapolis, do not follow the shortest route your phone offers; the railroad warns it winds through the back roads of Orange County. Park in the Blue Lot off Monon Street. Guests at the French Lick and West Baden hotels can take the hotel bus to the railway entrance; tell the driver your train time."
+    ]
+   },
+   {
+    "h": "On board",
+    "p": [
+     "Each coach is decorated and lit with color-changing lights timed to the show. The conductor punches tickets, dancing chefs bring hot chocolate and a cookie, everyone reads the book, and Santa boards with a silver sleigh bell for each guest; on the way back, elves lead carols. There are restrooms on the train, but go before you board so you do not miss part of the show. There is no professional photographer, so take your own pictures, quickly, because Santa keeps a tight schedule.",
+     "The cookies are nut free; the cocoa contains dairy. Tell reservations, the will call booth and your car's crew about allergies, and bring your own treat if needed. Under-twos ride free on a lap, and the railroad asks you to leave car seats at home."
+    ]
+   },
+   {
+    "h": "The railroad behind it",
+    "p": [
+     "French Lick Scenic Railway is the Indiana Railway Museum, founded in 1961 at Westport with one small engine and three coaches. It moved to French Lick in 1978, when the Southern Railway deeded it sixteen miles of track, and today it runs about twenty-five miles toward Jasper. The line's Burton Tunnel, 2,200 feet long and built in 1907, was dug from both ends; look closely and you can see where the two halves did not quite line up.",
+     "Tickets are non-refundable and non-exchangeable. Only Horizon Adventure Ticketing, powered by Etix, sells them, so a ticket in a stranger's name from a reseller may not get you on. If roads are closed by snow and the railroad cancels, ticket holders get a full refund."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Can I still get Polar Express tickets in French Lick for 2026?",
+    "Every remaining departure from December 4 to 23 shows sold out. Tickets are sold only through the railroad's Horizon Adventure Ticketing site on Etix, and the railroad advises booking as early in the year as you can."
+   ],
+   [
+    "What is Dome Class on the French Lick Polar Express?",
+    "Tables of four in the upper dome of car 1740, a Northern Pacific Vista-Dome with a 360 degree view, with a cookie selection, a souvenir ceramic mug and a special gift for each guest. It costs $105 to $115 a seat depending on the date."
+   ],
+   [
+    "What time zone is the French Lick Polar Express on?",
+    "Eastern time. If you are driving from Evansville or western Indiana, the train leaves an hour earlier on your clock. Doors close 5 minutes before departure."
+   ],
+   [
+    "Is the French Lick Scenic Railway Polar Express wheelchair accessible?",
+    "Yes, with a lift for standard-size wheelchairs and a transfer chair. Only cars 1710, 7001 and 7002 take wheelchairs, so contact the railroad before you buy."
+   ],
+   [
+    "Where do you park for the French Lick Polar Express?",
+    "In the Blue Lot, reached from Monon Street. Guests at the French Lick and West Baden hotels can take the hotel bus to the railway entrance."
+   ]
+  ],
+  "teaser": "Southern Indiana's licensed Polar Express, 75 minutes through the woods with a choice of bi-level coaches, upper-deck seats or a Vista-Dome table. Trains leave on Eastern time to the minute.",
+  "sources": [
+   "https://frenchlicktrain.com/the-polar-express-tm-train-ride/tickets-please/",
+   "https://frenchlicktrain.com/the-polar-express-tm-train-ride/the-polar-express-faqs/",
+   "https://frenchlicktrain.com/about/",
+   "https://frenchlicktrain.com/events/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Set your clock to Eastern time if you drive in from Evansville or western Indiana; the train leaves at the printed time and doors shut five minutes before."
+ }
+}
