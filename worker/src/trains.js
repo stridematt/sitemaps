@@ -305,9 +305,10 @@ function trEvent(t, day, url, eventId) {
   // a postponed or cancelled ride lists no departures (the train database can still hold the old ones)
   const offSeason = t.status === "postponed" || t.status === "cancelled";
   const sch = offSeason ? null : trSchedules(t); if (sch) ev.eventSchedule = sch;
-  // the next 30 departures as dated events (Google's Rich Results Test stopped reading a page whose structured data
-  // carried 67 departures, 120 KB, Golden on Dec 2 2026; the full season is still in eventSchedule and on the page)
-  if (runs.length > 1 && !offSeason) ev.subEvent = runs.slice(0, 30).map(([d, hm, sold]) => {
+  // the next 10 departures as dated events. With more, Google's Rich Results Test gives up on the whole page when the
+  // live-video block (24 VideoObjects, added in the browser) is there too: Golden with 15+ departures showed "No items
+  // detected", with 8 it read everything (Dec 2 2026). The full season is in eventSchedule and on the page.
+  if (runs.length > 1 && !offSeason) ev.subEvent = runs.slice(0, 10).map(([d, hm, sold]) => {
     const o = sold ? trOffer(t, day, true) : off;
     return { "@type": "Event", "@id": `${id}-${d}${hm ? "-" + hm.replace(":", "") : ""}`, name: `${t.name}, ${trDateLong(d)}${hm ? " at " + trTime(hm) : ""}`,
       description: trClip(`${t.name} in ${t.town}, ${t.st}: one departure of the ${TR_YEAR} season. ${trLede(t) || ""}`, 200),
