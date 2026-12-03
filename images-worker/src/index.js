@@ -49,6 +49,9 @@ function imageObjects(row) {
     creator: { "@type": "Organization", name: "Rally Takes the Train", url: SITE_ORIGIN },
     creditText: "Rally Takes the Train",
     copyrightNotice: "© 2026 Rally Takes the Train",
+    // Google's Image Metadata report: how the image may be used (Dec 2 2026)
+    license: SITE_ORIGIN + "/terms-of-use",
+    acquireLicensePage: SITE_ORIGIN + "/terms-of-use",
     ...(k === "16x9" ? { representativeOfPage: true } : {}),
   }));
 }
