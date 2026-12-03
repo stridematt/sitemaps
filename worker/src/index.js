@@ -8748,12 +8748,42 @@ async function moveXml(resp) {
   return r;
 }
 __name(moveXml, "moveXml");
+/* Dec 2 2026 (Matt: "the city pages we are building that are new and directed by me never have noindex"): a flagship
+   page (EXT_PAGES, and every new city page Matt directs goes there) is always indexable. Whatever the origin, the thin
+   page rule or RTT_NOINDEX would say, the final response for these paths has no noindex in the X-Robots-Tag header or in
+   the robots meta. Google saw a noindex header on the new LA page at 5:07 pm on Dec 2, during its move. */
+function flagshipIndexable(html) {
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  const head = html.slice(0, a).replace(/<meta name="robots" content="([^"]*)"\s*\/?>/gi, (m, v) => {
+    const keep = v.split(",").map((x) => x.trim()).filter((x) => x && !/^(noindex|none)$/i.test(x));
+    return keep.length ? `<meta name="robots" content="${keep.join(", ")}">` : "";
+  });
+  return head + html.slice(a);
+}
+__name(flagshipIndexable, "flagshipIndexable");
+async function keepFlagshipIndexable(resp, path) {
+  if (!resp || !EXT_PAGES.has(normPath(path))) return resp;
+  const xr = resp.headers.get("x-robots-tag") || "";
+  const html = /text\/html/.test(resp.headers.get("content-type") || "") && resp.body;
+  if (!/noindex|none/i.test(xr) && !html) return resp;
+  const headers = new Headers(resp.headers);
+  if (/noindex|none/i.test(xr)) headers.delete("x-robots-tag");
+  if (!html) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = flagshipIndexable(t);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(keepFlagshipIndexable, "keepFlagshipIndexable");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
   },
   async fetch(request, env, ctx) {
+    const res = await index_default.serve(request, env, ctx);
+    try { return await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { return res; }
+  },
+  async serve(request, env, ctx) {
     try {
       const vm = env && env.CF_VERSION_METADATA;
       if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10);
@@ -8902,5 +8932,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { minText, noindexPage, RTT_NOINDEX, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
