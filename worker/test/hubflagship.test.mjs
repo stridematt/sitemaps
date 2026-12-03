@@ -5,7 +5,8 @@ const mv = { to: new Map([["/christmas-events/chicago-il", "/illinois-events/chi
 const D = hubFlagshipData({ c: [], p: [] }, mv);
 assert.equal(D.mv["chicago-il"], "/illinois-events/chicago/best-christmas-activities");
 assert.ok(D.fx.includes("/california-events/los-angeles/best-christmas-activities"));
-assert.equal(D.fx.length, EXT_PAGES.size + 10);   // + the 10 batch 5 cities, audited on publish (Dec 3 2026)
+assert.equal(D.fx.length, new Set(D.fx).size);   // no duplicates, whether or not batch 5 is in EXT_PAGES yet
+for (const c of ["florida-events/miami", "wisconsin-events/milwaukee", "texas-events/plano", "virginia-events/richmond", "florida-events/west-palm-beach", "new-mexico-events/albuquerque", "arizona-events/tucson", "florida-events/sarasota", "ohio-events/akron", "florida-events/tampa"]) assert.ok(D.fx.includes("/" + c + "/best-christmas-activities") && D.au.includes("/" + c + "/best-christmas-activities"), c);
 for (const u of EXT_PAGES) assert.ok(D.au.includes(u));
 assert.ok(D.au.includes("/florida-events/miami/best-christmas-activities"));
 const src = "p.page = pick(p.pages); p.url = BASE + p.page.s;\nesc(pg ? BASE + pg.s : p.url)\nt2 = gc.list.slice().sort(function (a, b) { return (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, 2);";
