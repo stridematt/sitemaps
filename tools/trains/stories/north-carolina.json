@@ -1,0 +1,73 @@
+{
+ "nc-spencer": {
+  "lede": "The N.C. Transportation Museum in Spencer, halfway between Charlotte and Greensboro off I-85, keeps the whole Polar Express on its own 60-acre grounds: a live scene as the train pulls in, a ride to a North Pole where you get off to watch Santa, and a finish at Candy Cane Lane, all in about 70 minutes. Two trains, A and B, run side by side from 2:30 to 8:30 pm through December 23.",
+  "sections": [
+   {
+    "h": "Train A or Train B, and which car",
+    "p": [
+     "Both trains give the same show; they differ in cars. Each has standard coach (padded seats, cocoa in a paper cup, a cookie, the bell and a golden ticket), deluxe coach (the same seats, but cocoa in a keepsake tumbler and an extra treat) and first class (tables for two, four or six, cocoa in a ceramic mug and the treat). Only Train A has the Parlor car: tables of four, the mug, and a hardbound copy of the book signed by Santa for each table. Prices start at $45.50 with fees included; North Carolina sales tax is added at checkout.",
+     "Every car has a name. On Train A, Holly, Clarice and Comet are first class, Donner, Blitzen and Rudolph deluxe, and Jingle standard; on Train B, Cupid and Mistletoe are first class, Noel, North Star, St. Nick and Sugarplum deluxe, and Olive and Peppermint standard. Everyone two and up needs a seat. At tables you buy every seat, used or not, with one lap child under two per paying adult."
+    ]
+   },
+   {
+    "h": "Go early: the 2:30 and 3:15 trains are never peak",
+    "p": [
+     "Peak pricing applies to the busiest times, but the 2:30 and 3:15 departures are never peak. Arrive 45 minutes before your train to park and find your line; at the Barber Junction Visitor Center, queues are set up by car name and stewards scan your printed or phone tickets. You can come earlier for photos with Santa in Candy Cane Lane by the Gift Station. Trains do not wait, and there are no refunds or exchanges.",
+     "Food trucks sell kettle corn, hot dogs and burgers, and fire pits around the grounds sell s'mores kits. Museum admission is not included because the event runs after hours, and on Polar Express days the museum suggests keeping small children away from the Bob Julian Roundhouse if you visit earlier, because a key scene happens there."
+    ]
+   },
+   {
+    "h": "You step off at the North Pole",
+    "p": [
+     "Here passengers leave the train at the North Pole to watch Santa present the first gift of Christmas, then reboard, and every passenger gets the silver bell before getting off at Candy Cane Lane. That means two outdoor performances. Wear closed-toe shoes with grippy soles and dress for the weather; the museum warns that very cold nights make the cars cooler even with the heat on.",
+     "Use the restrooms with changing stations next to the visitor center before boarding: those on the train are limited and the North Pole has none. Strollers and car seats are not allowed on the train; there is stroller parking, and car seats should stay in the car."
+    ]
+   },
+   {
+    "h": "Wheelchairs, ASL and a free-ticket hotel deal",
+    "p": [
+     "Only two cars take wheelchairs, by lift: Jingle on Train A and Noel on Train B, for chairs up to 30 inches wide. Wheelchairs cannot be unloaded at the North Pole, so the train is positioned to give that car the best view. ASL interpretation is offered in the Donner car on Train A on December 14 and 15 at 4:45 and 7:45 pm, with the interpreter also at boarding and the North Pole. Sensory materials are on the museum's site.",
+     "Families coming from farther away can earn free standard class tickets by booking a stay in a participating Rowan County hotel through the county's tourism website; sales and deadlines are set each season. The museum itself has what it calls the largest operational roundhouse in the country."
+    ]
+   },
+   {
+    "h": "The roundhouse in the story",
+    "p": [
+     "Spencer Shops opened in August 1896 as Southern Railway's main repair shop between Washington and Atlanta, on about 300 acres of farmland between Salisbury and the Yadkin River. At its peak more than 3,000 people worked there, and the town of Spencer was incorporated in 1905 to house them.",
+     "The Bob Julian Roundhouse, where part of the Polar Express story plays out, went up in 1924 to replace the original 1896 roundhouse: 37 stalls, each 106 feet deep, around a 100-foot turntable, big enough for Southern's largest steam engines. It is named for Robert Julian, who started at Spencer in 1897, a year after it opened, and spent 20 years as roundhouse foreman. If you visit the museum on a non-event day, that is the building to walk through with older children."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "What is the difference between Train A and Train B at the NC Transportation Museum Polar Express?",
+    "The show is the same. Train A has the only Parlor car, with tables of four and a signed book per table. Both trains have standard, deluxe and first class cars."
+   ],
+   [
+    "Do you get off the train at the North Pole in Spencer?",
+    "Yes. Passengers step off to watch Santa present the first gift of Christmas, then reboard and receive a silver bell before getting off at Candy Cane Lane."
+   ],
+   [
+    "Which Spencer Polar Express cars are wheelchair accessible?",
+    "Only the Jingle car on Train A and the Noel car on Train B, by lift, for chairs up to 30 inches wide. Wheelchairs cannot be unloaded at the North Pole."
+   ],
+   [
+    "Is there ASL interpretation on the NC Polar Express?",
+    "Yes, in the Donner car on Train A on December 14 and 15 at 4:45 and 7:45 pm. Book that car on those trains."
+   ],
+   [
+    "Is museum admission included with the Spencer Polar Express?",
+    "No. The event runs after the N.C. Transportation Museum's regular hours, so admission is separate if you visit earlier in the day."
+   ]
+  ],
+  "teaser": "North Carolina's museum Polar Express runs entirely on the museum's 60-acre grounds, with a stop where everyone steps off to watch Santa at the North Pole. The 2:30 and 3:15 trains are never peak priced.",
+  "sources": [
+   "https://www.nctransportationmuseum.org/the-polar-express-train-ride/",
+   "https://www.nctransportationmuseum.org/polar-express-faq",
+   "https://www.nctransportationmuseum.org/bob-julian-roundhouse-turntable/",
+   "https://www.nctransportationmuseum.org/learn/spencer-shops-130th-anniversary/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Take the 2:30 or 3:15 train: those departures are never peak priced, and the show is the same."
+ }
+}
