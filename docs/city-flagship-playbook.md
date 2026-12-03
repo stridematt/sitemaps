@@ -6,6 +6,9 @@ event by event and written in Matt and Kelsey's voice, and every event has its o
 follow, full schema, and links into the train, today and hub pages. It updates itself every 10 minutes, and collapsed
 sections keep it short to scroll.
 
+Los Angeles (`/california-events/los-angeles/best-christmas-activities`) was the second, on Dec 2, 2026. Everything
+Matt had to point out on LA is written into this file, so the third city should need no corrections.
+
 Use this file to bring any city to that standard. It covers the research standard, the sections, the writing rules,
 the schema, event pages, internal links, the Worker switches, QA, and every mistake we hit on New York, so the next
 city doesn't repeat them.
@@ -13,6 +16,67 @@ city doesn't repeat them.
 Related playbooks: [city-pages.md](city-pages.md) (what every city gets), [today-pages.md](today-pages.md),
 [train-pages.md](train-pages.md), [train-ride-pages-playbook.md](train-ride-pages-playbook.md),
 [international.md](international.md).
+
+---
+
+## 0. URL architecture: build the city in its per-state collection first
+
+**This comes before any research or writing.** LA was first rebuilt at its old address and had to be moved afterwards
+("you didn't build it in the new blog with the new link structure"). Every flagship city lives in its state's own
+collection:
+
+| Page | Address | Notes |
+|---|---|---|
+| Flagship city page | `/<state>-events/<city>/best-christmas-activities` | NYC: `/new-york-events/new-york-city/best-christmas-activities`; LA: `/california-events/los-angeles/best-christmas-activities` |
+| State collection | `/<state>-events` | one Squarespace blog per state, e.g. `/california-events` (collection id `6b10b06e80df1229cf5218ff`) |
+| Old city page | `/christmas-events/<city>-<st>` | stays in Squarespace, but the Worker answers **301** to the new address once the database move is in |
+| Today page | `/christmas-events/<city>-<st>/this-weekend` | **does not move**; keep linking it at this address |
+| Event pages | `/christmas-events/<event-slug>` | do not move |
+| State guide | `/christmas-events/<state>` | breadcrumb level 3 of the city page |
+
+`<state>` is the full state name, lowercase and hyphenated (`new-york`, `california`). `<city>` is the city name
+without the state code (`los-angeles`, `new-york-city`).
+
+### 0.1 Steps (in this order)
+
+1. **Make the state collection** if it doesn't exist. In Squarespace: Pages, *Not Linked*, +, Blog, side-by-side
+   layout. Title "<State> Events", URL slug `<state>-events`.
+   - The URL slug field adds its own leading slash: typing `/california-events` gave `//california-events`. Press End
+     and Backspace to fix it.
+   - The page name came out as "California EventsBlog": fix it in the page settings.
+   - Settings: turn on "hide category and tag pages from search".
+   - Code injection: copy the events collection's **Page Header** and **Post Blog Item** code into the new collection,
+     replacing every `6ae8c64da7d5c013a6eb8e11` (the events collection id) with the new collection's id. The CSS is
+     scoped by collection id, so without this the page has no styling.
+   - **Delete the sample posts** Squarespace adds: back each one up, then `DELETE /api/content-items/<id>`. Setting
+     `workflowState: 2` through the API returns 200 but does not stick, and a live sample post shows up as the city
+     page's "next post" link. Check `/<state>-events?format=json` lists only real posts.
+2. **Make the post**: `POST /api/content-items` into the new collection with urlId `<city>/best-christmas-activities`.
+   Copy from the old post: layout, title, excerpt, SEO title and description, post code injection, featured image
+   (`systemDataId` and friends) and **social image** (`seoData.seoImageId`; without it the page has no `og:image` and
+   shares show no picture). No tags or categories. Set **`publishOn` to the old post's date**, or Squarespace's own
+   Article schema says the move date while our BlogPosting says the original. Inside the stored HTML, rewrite the
+   page's own old path to the new one (`/christmas-events/<old>(?![a-z0-9/-])`) and leave the today page
+   (`/<old>/this-weekend`) alone.
+3. **Database move**: copy `tools/moves/los-angeles.sql` to `tools/moves/<city>.sql` and change the paths, `place_id`
+   and folder. It marks the old `pages` row `gone`, adds the new row (`kind city`, `role main`, `folder
+   <state>-events`), repoints events' `city_path` and `page_listings`, and writes an audit row. The directory's
+   `/api/city-move` only accepts the old folders, so this is run by Matt:
+   `npx wrangler d1 execute rally-events --remote --file tools/moves/<city>.sql`. Within 5 minutes the Worker 301s the
+   old address and rewrites every link to it across the site (hub, state guide, home page, train guide, today page,
+   sitemap).
+4. **Worker** (`worker/src/index.js`, PR, merged by Matt): add the new path to `EXT_PAGES` (explorer cards, folds,
+   live weather, icon sprite, shared cache). Add any new event pages' paths to `RTT_NOINDEX` (section 5).
+5. **Images Worker**: add `{ pattern = "www.rallytakesthetrain.com/<state>-events/*", zone_name = "rallytakesthetrain.com" }`
+   to `images-worker/wrangler.toml` and deploy it by hand: `cd images-worker && npx wrangler deploy` (it is not on
+   Workers Builds).
+6. **Check**:
+   - `curl -sI https://www.rallytakesthetrain.com/christmas-events/<city>-<st>` → `301` to the new address.
+   - The new page: `200`, canonical and `og:url` are the new address, an `og:image` is present, and the
+     BreadcrumbList is Home › Christmas Events for Kids › <State> › <City> with the new URL last.
+   - The hub, the state guide, the home page, the train guide and the today page all link the new address (fetch each
+     and search for it); the sitemap lists it once.
+   - No link anywhere on the page still points at the old city path (the today page path is fine).
 
 ---
 
@@ -142,6 +206,36 @@ A card should give, in this order:
 Dates live in `data-cal` (`{n,l,u,m,d:[[date,start,end,endDate]]}`); everything live (today, this weekend, ends soon)
 is computed from it, so get it right.
 
+### 3.4 Page design: match New York exactly (Matt checks this first)
+
+Open the NYC page beside the new city and compare section by section. On LA Matt had to point out each of these, so
+check them all before saying the page is done.
+
+**Must be there, collapsed the same way as NYC:**
+
+| Piece | Markup | Notes |
+|---|---|---|
+| "Who this guide is for" box | `<details class="rtt-faqbox rtt-fold">` with `<span class="rtt-faqbox__q">Who this guide is for, and how to use it</span>` and a `ul.rtt-how__who` inside `div.rtt-fold__b` | written in the city's own voice: with our kids, the grandparents, date night. Not copied from NYC |
+| History | `section.h.rtt-hist` → `p.rtt-hist__k` ("A little Christmas history"), `h2`, `p.rtt-hist__lede`, then `details.rtt-hist__d data-open-ad` whose `summary` holds year chips (`span.rtt-hist__y0`) and `span.rtt-hist__go`; the body is `div.rtt-hist__body` with `h3 data-y="<year>"` per era | the style block `<style id="rtt-hist-css">` must be on the page once |
+| FAQ (bottom, and any per-event FAQ) | `h2#faq`, then `<details class="rtt-faqbox" data-open-ad>` with `summary` = `span.rtt-faqbox__q` ("Looking for an answer?"), `span.rtt-faqbox__n` ("19 questions", the real count) and `span.rtt-faqbox__go`; inside it the existing `div.rtt-post__faq` | the style block `<style id="rtt-faqbox-css">` once. Never leave a FAQ list open |
+| Sources | `<details class="rtt-src">` at the very end of the page with an `ol` of links | the history section's citations; collapsed |
+| Planner sections | `#rtt-big`, `#rtt-days`, `#rtt-trains`, `#rtt-break`, `#rtt-calm` | section 3.2 |
+| Live weather | `span.rtt-kwx` added by the Worker | if it is missing, read the `x-rtt-kwx` response header: it says why (for example `already`, which was a bug where text inside a script looked like an existing box) |
+
+**Must not be there** (all were on LA's first build and had to be removed):
+
+- The bottom banner image, `figure.rtt-shareimg` ("Christmas events in <City> for kids, the 2026 guide from Rally
+  Takes the Train"). The social image is set in the post's settings instead (step 0.1.2).
+- The organizer pitch: the "Event hosts: free events are listed first… Inquire about the #1 spot" line
+  (`p.rtt-hostline`) **and** the "For event hosts / Put your event first on this page" box. The box's class is
+  `rtt-host x-feat`, so search for `<aside class="rtt-host` without the closing quote, or you will miss it.
+- Town headings that link nowhere, `p.rtt-fp__town` ("Christmas events in Altadena" and so on). NYC has none.
+- Squarespace's "next post" link to a sample post (step 0.1.1).
+- Any template leftover text, or a visible price damaged by the `$1` bug (section 8).
+
+Minimum text size is 12px everywhere; the Worker's `minText` enforces it for the known label classes, so a new label
+class may need adding to `MIN_TEXT_SEL`.
+
 ---
 
 ## 4. Schema (structured data)
@@ -159,6 +253,61 @@ Rule from Matt: **never reduce structured data if it could hurt AI search.** Add
 
 Check after every save: every `<script type="application/ld+json">` parses, and there are no duplicate `@id`s
 (`node tools/qa-city.mjs`).
+
+### 4.1 Make the schema match the page (check every event)
+
+Matt's rule: don't cut structured data, but it must be fully aligned with the page, accurate and complete. On LA a
+full check found these, all fixed from data we already had. Run the same check on every city:
+
+- **Times**: each event's `startDate` **and** `endDate` carry the time shown on the card (`data-cal` start and end).
+  19 LA events had a date-only `endDate` while the card showed "11 am to 1 pm"; 5 had no start time at all. Use the
+  city's offset (`-08:00` for LA in winter, `-05:00` for New York).
+- **Offers on every event**: `Offer` with `price` (0 when free) or `AggregateOffer` with `lowPrice`/`highPrice` when
+  the card gives a range; `priceCurrency`, `availability`, and a **real** `url` (never `""`). The URL is the host's own
+  ticket or event page, never a listing site, and it must belong to the same host as the card's link (two Grove
+  cards pointed at The Americana at Brand).
+- **`isAccessibleForFree`** on every event, matching the card.
+- **Addresses**: `streetAddress` and `postalCode` on every venue. Take them from the event page's schema, else verify
+  them (city or venue site, Wikipedia infobox). Leave a field out rather than guess.
+- **`url` = the event page**, also for verified cards (LA's two verified cards pointed at `#ev-...` anchors).
+- **`description`, `performer`, `typicalAgeRange`**: fill from the event page's schema when missing; the Worker's
+  per-date nodes copy the base node, so fixing the base node fixes them all.
+- **Page-level**: BlogPosting `description` and the SEO description must not feature an event that has passed (LA's
+  said "Hollywood Christmas Parade Nov 29" on Dec 2). Squarespace's Article `datePublished` must match the
+  BlogPosting's (fix `publishOn`). Every FAQ question must be visible on the page, word for word.
+
+Quick way to run it: fetch the live page and every event page it links (from the Mac shell, 2 at a time, retry 429s
+slowly), then compare each city Event node with its card's `data-cal` and with its event page's Event node. The
+stored post holds one node per card; the Worker adds the per-date nodes, so the post has fewer Events than the live
+page (LA: 86 stored, 101 served).
+
+### 4.2 Prices: find the real one, and "no price listed" is not "free"
+
+Cards that said "see the host page for prices" lose the price in the schema and tell the parent nothing. For each:
+1. Read the host's info page with WebFetch (free). Prices are often **not** there.
+2. Read the **ticket page** (1 Firecrawl credit): tscheckout, sharpseating, arts-people, zentix, Fever, Eventbrite,
+   box-office carts (`cart.<theatre>.com`), FareHarbor. These list the real prices.
+3. Firecrawl search (2 credits) for parades, light shows and mall events to confirm "free" from an official listing
+   (the city, the county, the venue's own event page).
+4. Write the card's Cost line in plain words ("$40 to $58; ages 2 to 18 half price; lap seats under 2 $10") and the
+   matching `Offer`/`AggregateOffer`.
+5. Mark an event **free only when the host says so**. When nothing official gives a price (theme parks "included with
+   admission", Santa photo packages, resale-only shows), leave it ticketed with the host link and list it for Matt.
+
+LA: 21 events fixed for 34 credits; 8 had no published price.
+
+### 4.3 When an event turns out to be free
+
+Free and paid placement is decided by the events directory, not by the page alone:
+1. Update the card: Cost "Free", add `free` to `data-xf-fl`, add `<span class="rtt-pe-tag">Free</span>`.
+2. Update the **event page's** schema too (`offers.price` 0, `isAccessibleForFree: true`) and its visible Cost line.
+3. Reset the directory's copy: Matt runs `npx wrangler d1 execute rally-events --remote --command "UPDATE events SET
+   detail_at=NULL WHERE slug IN ('<slug>', ...)"`, then **trigger the re-read right away** from the directory tab:
+   `fetch('/api/backfill',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({n:50})})`.
+   Don't wait for the 15-minute schedule; check `GET /api/detail?slug=<slug>` shows `is_free: 1`.
+4. **Move the card into the free section of the stored post**, in date order (between `h2.rtt-fp__h--free` and
+   `<span class="rtt-fp__a" id="paid-events">`). The Worker only moves a card when the directory disagrees with the
+   card's own flag, so a card already flagged free stays wherever the post has it.
 
 ---
 
@@ -201,6 +350,18 @@ A card without an event page is invisible to the counts, and passes no authority
   other to `RTT_REDIRECTS`. `redirectLinks()` then points every link and schema `url` straight at the kept page, while
   `data-rtt-evp` keeps the old slug so the counts stay right.
 - **Moved city pages** answer **301** to the new page (a gone page with no replacement still answers 410).
+- **Trains, all of them**: every train ride within about 150 miles, the state's "Christmas trains this weekend" page
+  (`/christmas-train-rides/<state>/this-weekend`), the dedicated ride page as well as the event page when both exist
+  (LA: The Polar Express in Perris), the state train guide, and the train museum pages near the city
+  (`/museums/...-<state>`) plus the state museum list (`/museums/train-museums-<state>`). Open each museum page first:
+  Fillmore & Western's says it has closed, so it was left out.
+- **Nearby towns**: a "Closer to <City>" paragraph linking every city page within about an hour that has events,
+  grouped by area (LA: Orange County, Inland Empire, LA County, Ventura County; 27 links). Take the list and event
+  counts from `tools/truth/live.json` (`cities`: count, then coordinates); skip pages with no events. The statewide
+  "Looking further afield" list sorted by population is not enough on its own.
+- **Every link must return 200 directly.** Test all internal links (from the Mac shell, a few at a time; our site
+  answers 429 when hit fast, so retry those slowly). Point redirecting links at the final page
+  (`/verify-your-christmas-event` → `/christmas-events/organizer`).
 
 ---
 
@@ -223,26 +384,9 @@ list in `.github/workflows/worker.yml`. Merging to `main` deploys.
 
 ---
 
-## 7b. Moving a city to its per-state collection (do this first, before any other build step)
+## 7b. Moving a city to its per-state collection
 
-Every flagship lives at `/<state>-events/<city>/best-christmas-activities` (NYC: `/new-york-events/new-york-city/...`,
-LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
-1. **Collection**: if the state has none, add a Blog page (side-by-side layout) under *Not Linked*, title
-   "<State> Events", slug `<state>-events`. Copy the events collection's Page Header and Post Blog Item code injection
-   into it with `6ae8c64da7d5c013a6eb8e11` replaced by the new collection id (the CSS is scoped by collection id), and turn
-   on "hide category and tag pages from search". Delete the sample posts Squarespace adds with
-   `DELETE /api/content-items/<id>` (back them up first). Setting `workflowState: 2` through the API returns 200 but does
-   not stick, and a live sample post becomes the flagship's "next post" link.
-2. **Post**: POST `/api/content-items` into the new collection with urlId `<city>/best-christmas-activities`, copying
-   the old post's layout, title, excerpt, SEO title and description, post code injection, featured image
-   (`systemDataId` and friends) and social image (`seoData.seoImageId`; without it the page has no `og:image`), with no
-   tags or categories. Set `publishOn` to the old post's date, or Squarespace's own Article schema says the move date
-   while our BlogPosting says the original. Rewrite the page's own old path to the new one
-   (`/christmas-events/<old>(?![a-z0-9/-])`), leaving its today page (`/<old>/this-weekend`) alone.
-3. **Database**: the SQL file (step above) marks the old row gone and adds the new live row; the Worker then 301s the
-   old address and rewrites every link to it (within 5 minutes).
-4. **Worker**: put the new path in `EXT_PAGES`; add `/<state>-events/*` to `images-worker/wrangler.toml` and deploy it
-   with `npx wrangler deploy` from `images-worker/` (it is not on Workers Builds).
+Moved to **section 0** at the top of this file: it is the first step for every flagship city, not a Worker detail.
 
 ## 8. Editing the stored Squarespace post (safely)
 
@@ -254,7 +398,17 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
 - Large payloads: build them in the workspace, push to a `content/<city>-*` branch, and `fetch` the raw GitHub URL from
   the admin tab. Never paste large HTML through the browser tool.
 - Stored text uses `&#x27;` for apostrophes and `’` in copy; match both when replacing.
-- After saving, check the served page. The shared cache holds a page for up to 5 minutes.
+- After saving, check the served page. The shared cache holds a page for up to 5 minutes; add `?nc=<time>` to skip
+  it when checking.
+- **Find a card by its heading link** (`class="rtt-evp-h" href="/christmas-events/<slug>"`), then take the
+  `<section class="rtt-pe-ride` before it and the `</section>` after it. Starting from the first link to the event
+  can land in the intro, and slicing from there corrupted the whole page in a dry run (16 copies of every card).
+- **Never insert text with a replacement string.** `String.replace(x, "…$19.99…")` reads `$1` as a placeholder:
+  "$19.99" became "9.99" on LA. Pass a function: `replace(x, () => text)`.
+- **Validate before every PUT**: card count unchanged, every JSON-LD block parses, Event count as expected, no nested
+  `<span class="rtt-xc__sr">` inside a card's `rtt-xc__v`. Abort the save if any check fails.
+- Edit the stored post in the admin tab (`rally-takes-the-train-site.squarespace.com`); its own origin also serves the
+  public pages without the Worker, so event pages can be fetched there too.
 
 ---
 
@@ -273,10 +427,19 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
    after the first request. Page weight was about 172 KB gzipped for 60 cards.
 7. **Database and hubs**: `GET /api/city-page?path=<path>` is live; the hub, state guide, home page and sitemap link it.
 8. **Search Console** after 1 to 2 weeks: the city's queries, its train queries and its biggest event names.
+9. **Address and indexing**: old address 301s to the new one; canonical, `og:url` and breadcrumb use the new one; an
+   `og:image` (1200×630) is present; the page is indexable and new event pages are noindexed until Matt reviews them.
+10. **Design against NYC** (3.4): "Who this guide is for", history, FAQ and sources collapsed; no banner image, no
+    organizer pitch, no unlinked town headings, no "next post" to a sample post; weather box showing.
+11. **Schema alignment** (4.1): every Event has times matching its card, an offer with a real URL, the free flag, a
+    full address and the event page as `url`. Prices filled where the host publishes one (4.2).
+12. **Free section**: every free card is between `h2.rtt-fp__h--free` and `#paid-events`, and the free count matches.
+13. **Page weight**: HTML under 2 MB (Google reads the first 2 MB); icons go through the sprite (`x-rtt-ext` third
+    number is the sprite count).
 
 ---
 
-## 10. Mistakes we made on New York (don't repeat them)
+## 10. Mistakes we made on New York and Los Angeles (don't repeat them)
 
 - **Date conflicts across pages** (Macy's parade, Flemington). Fix every page that states the date, including URL-encoded
   calendar links, and note which source won.
@@ -306,18 +469,21 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
   and so on in the inserted text as placeholders. "$19.99" became "9.99" and "$10" became "0" on five cards. Always
   pass a function (`replace(x, () => text)`), and before saving check that no card has a nested
   `<span class="rtt-xc__sr">` inside its own `rtt-xc__v`.
-- **Free versus paid comes from the directory.** The Worker moves a card to the free or paid section by the directory's
-  `is_free`, which the detail backfill reads once from the event page's own schema (offers price 0 or
-  `isAccessibleForFree`). When an event turns out to be free, fix the event page's schema too, then have Matt run
-  `npx wrangler d1 execute rally-events --remote --command "UPDATE events SET detail_at=NULL WHERE slug='<slug>'"` so
-  the next 15-minute run re-reads it.
-- **"No price listed" is not "free".** Prices usually sit on the ticket page, not the info page: tscheckout,
-  sharpseating, arts-people, zentix, Fever, Eventbrite and box-office carts all list them. Mark an event free only when
-  the host says so; otherwise give the real price or range (`AggregateOffer`) or leave it ticketed with the link.
+- **Free versus paid comes from the directory** (LA): changing a card to free is four steps, including the event
+  page, a directory reset with `/api/backfill`, and moving the card in the post. See section 4.3.
+- **"No price listed" is not "free"** (LA): prices are usually on the ticket page; mark free only when the host
+  says so. See section 4.2.
 - **Check that each card's links belong to its host.** Both Grove cards and their event pages sent readers to The
   Americana at Brand. Compare the host link, the `data-cal` link and the schema offer URL on every card.
 - **Find a card by its heading link** (`class="rtt-evp-h" href="/christmas-events/<slug>"`), not the first link to the
   event: the intro links some events before their card, and slicing from there corrupted the page in a dry run.
+- **Built at the old address** (LA): the whole page was rebuilt at `/christmas-events/los-angeles-ca` and had to be
+  moved. Do section 0 first.
+- **Design gaps against NYC** (LA): history, FAQ and sources were open lists instead of collapsed boxes; a banner
+  image, the organizer pitch and unlinked town headings were on the page. Section 3.4 lists them all.
+- **Missing sharing image after the move** (LA): the new post had no `seoImageId`.
+- **A free event filed as paid**: Port of LA's Holidays by the Sea said "See the host page for prices"; the host says
+  free. Section 4.3.
 - **Uniqueness check before saving**: compare each planner section with the last flagship city using 6-word phrases.
   Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
@@ -325,12 +491,17 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
 
 ## 11. The routine for one city (in order)
 
+0. **Address first**: build or move the city into `/<state>-events/<city>/best-christmas-activities` (section 0),
+   with its collection, code injection, social image, database move, `EXT_PAGES` and images-worker route.
 1. Inventory: directory brief, live cards, Search Console, train data (section 2.1). Write the gap list.
 2. Research the gaps against the coverage checklist (2.2), cheaply (2.4). Import new events to the directory.
-3. Write the new cards and the four planner sections (perfect days, Christmas break, sensory, trains) in voice (3).
-4. Build the JSON-LD additions (4). Save the post with a backup (8).
+3. Write the new cards and the four planner sections (perfect days, Christmas break, sensory, trains) in voice (3),
+   plus the "Who this guide is for" box, and match NYC's design piece by piece (3.4).
+4. Build the JSON-LD additions (4), then run the alignment check (4.1) and fill prices (4.2). Save the post with a
+   backup and the pre-save checks (8).
 5. Build, publish (noindex) and link the event pages for every card without one (5).
-6. Internal links in and out, and merge duplicates (6).
+6. Internal links in and out, all train pages and museums, the nearby-towns paragraph, and merge duplicates (6).
+   Test every link for a direct 200.
 7. Worker: add the path to `EXT_PAGES`, check that the `FOLDS` labels name the city, then test and open a PR (7).
 8. QA (9). Fix and re-check.
 9. Release the new event pages from `RTT_NOINDEX` once Matt has reviewed them.
