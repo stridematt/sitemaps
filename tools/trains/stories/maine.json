@@ -1,0 +1,64 @@
+{
+ "me-portland": {
+  "lede": "Maine Narrow Gauge runs The Polar Express on two-foot track, the tiny rail system Maine built for its remote towns in the late 1800s, from Portland's Ocean Gateway terminal. It is a 50-minute round trip in nine decorated historic coaches, the railroad's biggest fundraiser, and 29,000 people rode it in 2025.",
+  "sections": [
+   {
+    "h": "Ten named cars, three ways to sit",
+    "p": [
+     "Each car has a name and a class, and the seats are nothing like a normal train. Coach cars (North Pole, Caribou Crossing, Wolf Pack, Believe and Glacier Gulch) have long wooden benches running along the walls, facing into the car, and seating is open. Coach is $35, or $40 on peak trains.",
+     "First class, $65 or $70, puts you in a restored turn-of-the-century car (Arctic Circle, Northern Lights, Tannenbaum or Silver Bell) on reserved individual padded chairs, with a ceramic mug to keep. Presidential class, $105 or $110, is the 18-seat Golden Ticket car with cushioned armchairs, the mug, and for every group of four a copy of the book signed by Santa. Lap children two and under are $5 in any class and must be booked ahead."
+    ]
+   },
+   {
+    "h": "Matinee or night",
+    "p": [
+     "Weekend trains start as early as 1:30 pm and the last leaves at 7:45. The railroad is honest about the trade: on the daylight matinees the North Pole and the lit displays along the way are not illuminated, though everything else is the same. A matinee is the better pick for small children who need an early dinner and bedtime. If the lights are the point, choose a later departure that runs after dark.",
+     "Peak trains, marked on the schedule and mostly the 5:15 and 6:30 on Saturdays and the week before Christmas, cost $5 more. There are no trains on December 24 and 25, and the season runs on to December 28."
+    ]
+   },
+   {
+    "h": "Be on board when the clock hits departure",
+    "p": [
+     "There is no will call and no check-in: bring the emailed ticket on your phone and it is checked on the train. The railroad asks you to be at the terminal 30 minutes before and ready to board 20 minutes before. The train leaves exactly on time, and a missed train gets no refund, exchange or voucher, even for parking trouble or illness. Tickets cannot be refunded, exchanged or transferred at all unless the railroad cancels.",
+     "Maine Narrow Gauge does not have its own parking. There is free street parking and several lots within a short walk of Ocean Gateway. The terminal has the gift shop and restrooms. The train runs in rain and snow."
+    ]
+   },
+   {
+    "h": "Snickerdoodles, a lactose-free cocoa and one accessible car",
+    "p": [
+     "The cookie is a snickerdoodle from Two Fat Cats Bakery in Portland; it contains wheat, dairy and eggs and is made where nuts are stored. A lactose-free hot chocolate is available if you ask the railroad ahead. Santa boards at the North Pole and walks through every car, but with this many riders he cannot stop for individual photos.",
+     "Silver Bell is the only car with step-free access, by a wheelchair lift, and has four accessible seats priced as coach; every other car has one or two steps. The railroad is volunteer staffed and runs the Polar Express to keep Maine's two-foot gauge equipment running."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "What is the difference between coach and first class on the Maine Narrow Gauge Polar Express?",
+    "Coach has open seating on long wooden benches along the walls, facing inward, for $35 to $40. First class has reserved padded individual seats in a restored early 1900s car plus a ceramic mug, for $65 to $70."
+   ],
+   [
+    "Are the North Pole lights on during Portland Polar Express matinees?",
+    "No. On daylight matinees the North Pole and the lit displays along the route are not illuminated. Everything else, including Santa and the cocoa, is the same."
+   ],
+   [
+    "Is there will call for the Polar Express in Portland, Maine?",
+    "No. Tickets are emailed, and you show them on your phone or on paper when they are checked on the train."
+   ],
+   [
+    "Is the Maine Narrow Gauge Polar Express wheelchair accessible?",
+    "Only the Silver Bell car, which has a lift and four accessible seats at the coach price. All other cars need one or two steps."
+   ],
+   [
+    "What cookie is served on the Portland Polar Express?",
+    "A snickerdoodle from Two Fat Cats Bakery in Portland, with hot chocolate. A lactose-free cocoa is available if you ask Maine Narrow Gauge ahead."
+   ]
+  ],
+  "teaser": "Portland's Polar Express rides Maine's two-foot narrow gauge from Ocean Gateway, with coach benches facing into the car and restored first class coaches. Pick a train after sunset if you want the North Pole lights.",
+  "sources": [
+   "https://mainenarrowgauge.org/polarexpress/",
+   "https://mainenarrowgauge.org/mission-history/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Book a train after dark if the lights matter to you; the daylight matinees skip the illuminated North Pole, though they suit toddlers better."
+ }
+}
