@@ -1,11 +1,17 @@
 {
- "today": "2026-11-30",
- "sitemap_urls": 38148,
+ "today": "2026-12-02",
+ "sitemap_urls": 38660,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31172,
- "count_mismatch": [],
+ "event_pages_listed": 31181,
+ "count_mismatch": [
+  [
+   "/christmas-events/new-york-ny",
+   50,
+   57
+  ]
+ ],
  "uncounted_city_pages": [
   [
    "/christmas-events/navidad-con-ninos-ponce-pr",
@@ -252,12 +258,6 @@
    "2026-12-28",
    "/christmas-events/navidad-con-ninos-madrid",
    "Carillón de Navidad en la Plaza de España"
-  ],
-  [
-   "/christmas-events/cascanueces-san-petersburgo-teatro-luz-y-fuerza-santa-fe-ar",
-   "2026-12-01",
-   "/christmas-events/navidad-con-ninos-santa-fe-ar",
-   "El Cascanueces, Ballet Clásico de San Petersburgo"
   ],
   [
    "/christmas-events/christmas-in-larnaca-with-kids",
@@ -668,12 +668,6 @@
    "Light Up Sanford"
   ],
   [
-   "/christmas-events/lightscape-brooklyn-ny",
-   "2027-01-03",
-   "/christmas-events/new-york-ny",
-   "Lightscape"
-  ],
-  [
    "/christmas-events/lotta-kann-fast-alles-lotta-can-do-almost-anything-namur-be",
    "2026-12-02",
    "/christmas-events/christmas-in-namur-with-kids",
@@ -858,12 +852,6 @@
    "2026-12-29",
    "/christmas-events/navidad-con-ninos-zaragoza",
    "Pero, ¿qué me estás cantando? Kike Lera."
-  ],
-  [
-   "/christmas-events/pop-up-gingerbread-houses-las-vegas-nv",
-   "2026-12-01",
-   "/christmas-events/las-vegas-nv",
-   "Pop-up: Gingerbread Houses!"
   ],
   [
    "/christmas-events/raya-real-con-alegria-by-amazon-music-bilbao-es",
@@ -1102,10 +1090,10 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 68,
-  "United States": 58,
+  "United States": 56,
   "Belgium": 25,
-  "Argentina": 7,
   "Portugal": 7,
+  "Argentina": 6,
   "Cyprus": 4,
   "Germany": 4,
   "Puerto Rico": 3,
@@ -1161,7 +1149,7 @@
    "Tidings of Tradition: Christmas Tour 2026"
   ]
  ],
- "past_not_listed": 456,
+ "past_not_listed": 458,
  "other": [
   [
    "/christmas-events/abilene-tx/this-weekend",
@@ -1169,6 +1157,10 @@
   ],
   [
    "/christmas-events/abington-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/adamstown-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -1260,6 +1252,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/anderson-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/andover-ma/this-weekend",
    "unreachable"
   ],
@@ -1348,6 +1344,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/attleboro-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/auburn-ca/this-weekend",
    "unreachable"
   ],
@@ -1420,6 +1420,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/batavia-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/baton-rouge-la/this-weekend",
    "unreachable"
   ],
@@ -1433,6 +1437,10 @@
   ],
   [
    "/christmas-events/baytown-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/beaver-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -1512,6 +1520,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/birmingham-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bisbee-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/bismarck-nd/this-weekend",
    "unreachable"
   ],
@@ -1521,6 +1537,10 @@
   ],
   [
    "/christmas-events/bloomingdale-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/bloomington-in/this-weekend",
    "unreachable"
   ],
   [
@@ -1636,6 +1656,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/brockton-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/bronx-ny/this-weekend",
    "unreachable"
   ],
@@ -1700,6 +1724,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/burton-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/butler-pa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/byron-mi/this-weekend",
    "unreachable"
   ],
@@ -1737,6 +1769,10 @@
   ],
   [
    "/christmas-events/cape-coral-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cape-girardeau-mo/this-weekend",
    "unreachable"
   ],
   [
@@ -1872,6 +1908,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/cherry-hill-nj/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/chesapeake-va/this-weekend",
    "unreachable"
   ],
@@ -1896,8 +1936,56 @@
    "unreachable"
   ],
   [
+   "/christmas-events/christmas-in-bordeaux-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-colmar-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/christmas-in-cyprus-with-kids",
    "no event dates"
+  ],
+  [
+   "/christmas-events/christmas-in-lille-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-lyon-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-marseille-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-nancy-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-nantes-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-nice-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-paris-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-reims-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-strasbourg-with-kids/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/christmas-in-toulouse-with-kids/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/chula-vista-ca/this-weekend",
@@ -1924,6 +2012,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/clayton-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/clearwater-fl/this-weekend",
    "unreachable"
   ],
@@ -1936,7 +2028,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/clervaux-lu/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/cleveland-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/clifton-nj/this-weekend",
    "unreachable"
   ],
   [
@@ -1965,6 +2065,10 @@
   ],
   [
    "/christmas-events/collierville-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/collingswood-nj/this-weekend",
    "unreachable"
   ],
   [
@@ -2012,6 +2116,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/conyers-ga/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/coos-bay-or/this-weekend",
    "unreachable"
   ],
@@ -2032,6 +2140,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/cork-ie/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/cornelius-nc/this-weekend",
    "unreachable"
   ],
@@ -2045,6 +2157,10 @@
   ],
   [
    "/christmas-events/corpus-christi-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/corrales-nm/this-weekend",
    "unreachable"
   ],
   [
@@ -2244,6 +2360,18 @@
    "unreachable"
   ],
   [
+   "/christmas-events/diekirch-lu/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/differdange-lu/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/dippach-lu/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/doral-fl/this-weekend",
    "unreachable"
   ],
@@ -2264,6 +2392,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/downingtown-pa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/doylestown-pa/this-weekend",
    "unreachable"
   ],
@@ -2276,7 +2408,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/dublin-ie/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/dubuque-ia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/dudelange-lu/this-weekend",
    "unreachable"
   ],
   [
@@ -2297,6 +2437,10 @@
   ],
   [
    "/christmas-events/durham-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/duxbury-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -2376,11 +2520,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/englewood-fl/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/enid-ok/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/ennis-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/esch-sur-alzette-lu/this-weekend",
    "unreachable"
   ],
   [
@@ -2512,6 +2664,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/folly-beach-sc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/folsom-ca/this-weekend",
    "unreachable"
   ],
@@ -2565,6 +2721,14 @@
   ],
   [
    "/christmas-events/fort-worth-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fountain-hills-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/fowler-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2636,7 +2800,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/galway-ie/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/garden-city-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/garfield-heights-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -2645,6 +2817,10 @@
   ],
   [
    "/christmas-events/garner-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/garnich-lu/this-weekend",
    "unreachable"
   ],
   [
@@ -2741,6 +2917,10 @@
   ],
   [
    "/christmas-events/grapevine-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/grass-valley-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -2944,6 +3124,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/hilo-hi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/hingham-ma/this-weekend",
    "unreachable"
   ],
@@ -2957,6 +3141,10 @@
   ],
   [
    "/christmas-events/hoffman-estates-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/holiday-nostalgia-rides-new-york-ny",
    "unreachable"
   ],
   [
@@ -3116,11 +3304,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/jeffersontown-ky/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/jeffersonville-in/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/jersey-city-nj/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/johnson-city-tn/this-weekend",
    "unreachable"
   ],
   [
@@ -3204,6 +3400,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kenner-la/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/kennesaw-ga/this-weekend",
    "unreachable"
   ],
@@ -3221,6 +3421,182 @@
   ],
   [
    "/christmas-events/kernersville-nc/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-alkmaar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-almere/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-amersfoort/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-amstelveen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-amsterdam/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-antwerpen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-apeldoorn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-arnhem/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-breda/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-brugge/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-delft/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-den-bosch/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-den-haag/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-deventer/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-dordrecht/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-ede/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-eindhoven/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-enschede/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-gent/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-groningen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-haarlem/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-haarlemmermeer/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-heerlen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-helmond/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-hengelo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-hilversum/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leeuwarden/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leiden/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-lelystad/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-leuven/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-maastricht/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-nijmegen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-oss/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-purmerend/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-rotterdam/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-schiedam/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-sittard-geleen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-tilburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-utrecht/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-venlo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-westland/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-zaanstad/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-zoetermeer/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/kerst-met-kinderen-zwolle/this-weekend",
    "unreachable"
   ],
   [
@@ -3329,6 +3705,10 @@
   ],
   [
    "/christmas-events/lake-orion-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/lake-oswego-or/this-weekend",
    "unreachable"
   ],
   [
@@ -3484,6 +3864,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/lilburn-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/limerick-ie/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lincoln-ne/this-weekend",
    "unreachable"
   ],
@@ -3512,6 +3900,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/lock-haven-pa/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lockport-il/this-weekend",
    "unreachable"
   ],
@@ -3533,6 +3925,10 @@
   ],
   [
    "/christmas-events/longmont-co/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/longview-tx/this-weekend",
    "unreachable"
   ],
   [
@@ -3568,6 +3964,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/luxembourg-city-lu/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/lynchburg-va/this-weekend",
    "unreachable"
   ],
@@ -3580,11 +3980,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/macomb-township-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/macon-ga/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/madison-wi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/madisonville-la/this-weekend",
    "unreachable"
   ],
   [
@@ -3640,6 +4048,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/marietta-oh/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/marshall-tx/this-weekend",
    "unreachable"
   ],
@@ -3668,6 +4080,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/mchenry-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/mckinney-tx/this-weekend",
    "unreachable"
   ],
@@ -3677,6 +4093,10 @@
   ],
   [
    "/christmas-events/mcpherson-ks/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mechanicsburg-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -3756,6 +4176,18 @@
    "unreachable"
   ],
   [
+   "/christmas-events/middle-river-md/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/middleburg-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/middleton-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/middletown-de/this-weekend",
    "unreachable"
   ],
@@ -3773,6 +4205,10 @@
   ],
   [
    "/christmas-events/midlothian-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/milford-mi/this-weekend",
    "unreachable"
   ],
   [
@@ -3964,6 +4400,174 @@
    "unreachable"
   ],
   [
+   "/christmas-events/natal-com-criancas-almada/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-aveiro/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-barreiro/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-caldas-da-rainha/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-cascais/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-funchal/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-guimaraes/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-leiria/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-lisboa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-loures/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-moita/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-montijo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-oliveira-de-azemeis/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-palmela/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-paredes/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-porto/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-povoa-de-varzim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-santa-maria-da-feira/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-santo-tirso/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-setubal/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-sintra/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-torres-vedras/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-vila-franca-de-xira/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-vila-nova-de-famalicao/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natal-com-criancas-vila-nova-de-gaia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-bari/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-bergamo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-bologna/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-bolzano/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-busto-arsizio/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-como/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-firenze/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-genova/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-imola/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-lucca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-milano/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-napoli/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-roma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-torino/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-trento/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-venezia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/natale-con-i-bambini-verona/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/natchitoches-la/this-weekend",
    "unreachable"
   ],
@@ -3976,11 +4580,243 @@
    "unreachable"
   ],
   [
+   "/christmas-events/navidad-con-ninos-alicante/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-badalona/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barakaldo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-ciutat-vella/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-eixample/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-gracia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-horta-guinardo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-les-corts/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-nou-barris/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sant-andreu/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sant-marti/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sants-montjuic/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona-sarria-sant-gervasi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-barcelona/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-benalmadena/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-bilbao/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-caceres/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cadiz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cerdanyola-del-valles/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-cornella-de-llobregat/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-dos-hermanas/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-fuenlabrada/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-getxo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-gijon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-granada/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-granollers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-guadalajara-espana/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-jerez/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-la-laguna/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-la-linea-de-la-concepcion/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-las-rozas-de-madrid/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-leon-espana/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-lleida/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-arganzuela/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-centro/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-chamartin/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-hortaleza/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-matadero-conciertos/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-matadero/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-retiro/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid-usera/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-madrid/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-manresa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-murcia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-palma/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-pamplona/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-reus/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-salamanca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-san-sebastian/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-sevilla/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-tarragona/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-terrassa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-toledo/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-torrejon-de-ardoz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-valencia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-vitoria-gasteiz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/navidad-con-ninos-zaragoza/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/neosho-mo/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/new-albany-in/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/new-albany-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -4068,6 +4904,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/niederanven-lu/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/niles-il/this-weekend",
    "unreachable"
   ],
@@ -4076,7 +4916,431 @@
    "unreachable"
   ],
   [
+   "/christmas-events/noel-avec-les-enfants-aix-en-provence/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-amiens/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-angers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-annecy/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-arras/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-asnieres-sur-seine/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-aubervilliers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-avignon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-belfort/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bertrange/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-besancon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-beziers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bordeaux/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-boulaide/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-brest/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-brive-la-gaillarde/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-bruxelles/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-caen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-calais/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-cannes/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-charleroi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-clamart/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-clermont-ferrand/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-clervaux/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-colmar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-diekirch/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-differdange/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dijon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dippach/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dudelange/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-dunkerque/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-esch-sur-alzette/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-ettelbruck/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-frejus/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-garnich/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-grenoble/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-grevenmacher/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-hesperange/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-hyeres/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-kaerjeng/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-kaysersberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-kehlen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-la-roche-sur-yon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-la-rochelle/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-laval/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-le-havre/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-le-mans/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-liege/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lille/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lorient/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-luxembourg-ville/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-lyon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-mamer/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-marseille/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-mertert/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-metz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-montauban/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-montpellier/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-mulhouse/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-namur/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nancy/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nantes/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nice/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-niederanven/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-nord-luxembourg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-obernai/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-orleans/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-10e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-11e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-12e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-13e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-14e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-15e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-16e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-17e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-18e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-19e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-1er/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-3e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-4e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-5e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-6e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-7e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-8e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-9e/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-pau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-poitiers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-reims/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-remich/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rennes/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rosport-mompach/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-rouen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-saint-etienne/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-saint-maur-des-fosses/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-saint-quentin/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-schengen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-selestat/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-steinfort/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-strasbourg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-toulon/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-toulouse/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-tours/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-weiler-la-tour/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/nolensville-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/norco-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -4112,7 +5376,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/north-royalton-oh/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/northbrook-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/northern-luxembourg-lu/this-weekend",
    "unreachable"
   ],
   [
@@ -4172,7 +5444,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/oconomowoc-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/odessa-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/ogden-ut/this-weekend",
    "unreachable"
   ],
   [
@@ -4328,6 +5608,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/papillion-ne/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/paramus-nj/this-weekend",
    "unreachable"
   ],
@@ -4416,6 +5700,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/placerville-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/plainfield-in/this-weekend",
    "unreachable"
   ],
@@ -4444,6 +5732,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/plymouth-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/pocatello-id/this-weekend",
    "unreachable"
   ],
@@ -4456,7 +5748,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/pontiac-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/port-arthur-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/port-charlotte-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -4700,6 +6000,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/roseville-mn/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/roswell-ga/this-weekend",
    "unreachable"
   ],
@@ -4757,6 +6061,10 @@
   ],
   [
    "/christmas-events/salado-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/salem-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -4956,6 +6264,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/siler-city-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/silver-spring-md/this-weekend",
    "unreachable"
   ],
@@ -5132,6 +6444,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/st-charles-il/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/st-louis-mo/this-weekend",
    "unreachable"
   ],
@@ -5165,6 +6481,10 @@
   ],
   [
    "/christmas-events/stockton-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/stoneham-ma/this-weekend",
    "unreachable"
   ],
   [
@@ -5204,6 +6524,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/sun-prairie-wi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/sunrise-fl/this-weekend",
    "unreachable"
   ],
@@ -5237,6 +6561,10 @@
   ],
   [
    "/christmas-events/taylor-mi/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/taylors-falls-mn/this-weekend",
    "unreachable"
   ],
   [
@@ -5288,6 +6616,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/tombstone-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/tooele-ut/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/topeka-ks/this-weekend",
    "unreachable"
   ],
@@ -5301,6 +6637,10 @@
   ],
   [
    "/christmas-events/tri-cities-wa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/troy-mi/this-weekend",
    "unreachable"
   ],
   [
@@ -5368,6 +6708,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/vineland-nj/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/virginia-beach-va/this-weekend",
    "unreachable"
   ],
@@ -5392,6 +6736,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/walpole-ma/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/wantage-nj/this-weekend",
    "unreachable"
   ],
@@ -5408,6 +6756,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/warwick-ri/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/washington-pa/this-weekend",
    "unreachable"
   ],
@@ -5417,6 +6769,14 @@
   ],
   [
    "/christmas-events/wasilla-ak/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/waterford-ie/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/watertown-wi/this-weekend",
    "unreachable"
   ],
   [
@@ -5433,6 +6793,674 @@
   ],
   [
    "/christmas-events/wayne-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-aachen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-aalen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-annaberg-buchholz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-arnsberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-aschaffenburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-augsburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bamberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-basel/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bautzen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bayreuth/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bergheim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bergisch-gladbach/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-berlin/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bern/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bielefeld/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bocholt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bochum/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bonn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bottrop/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-brandenburg-an-der-havel/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-braunschweig/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bremen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-bremerhaven/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-celle/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-chemnitz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-coburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-cottbus/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-darmstadt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-delmenhorst/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dessau-rosslau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-detmold/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dinslaken/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dormagen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dorsten/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dortmund/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dresden/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-dueren/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-duesseldorf/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-duisburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-erfurt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-erlangen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-essen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-esslingen-am-neckar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-flensburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-frankfurt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-freiberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-freiburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-friedrichshafen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-fuerth/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-fulda/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-garbsen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gelsenkirchen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gengenbach/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gera/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-giessen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-goeppingen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-goerlitz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-goslar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gottingen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-graz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-greifswald/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-grevenbroich/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-gronau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-guetersloh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-halle/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hamburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hameln/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hamm/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hanau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hannover/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-heidelberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-heilbronn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-herford/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-herne/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-herten/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-hildesheim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-ingolstadt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-innsbruck/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-iserlohn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-jena/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-kaiserslautern/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-karlsruhe/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-kassel/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-kempten/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-kerpen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-kiel/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-koblenz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-koeln/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-konstanz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-krefeld/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-landshut/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-leipzig/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-lindau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-linz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-lippstadt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-ludwigsburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-luebeck/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-luedenscheid/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-lueneburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-luzern/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-magdeburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-mainz/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-mannheim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-marburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-marl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-meissen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-minden/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-moenchengladbach/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-moers/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-muelheim-an-der-ruhr/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-muenchen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-muenster/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neubrandenburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neuss/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neustadt-an-der-weinstrasse/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-neuwied/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-norderstedt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-nuernberg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-oberhausen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-offenbach-am-main/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-oldenburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-osnabruck/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-paderborn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-passau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-pforzheim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-plauen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-potsdam/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-quedlinburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-ratingen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-recklinghausen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-regensburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-remscheid/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-rheine/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-rosenheim/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-rostock/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-ruesselsheim-am-main/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-saarbrucken/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-salzburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-salzgitter/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-schweinfurt/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-schwerin/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-seiffen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-siegen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-solingen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-st-gallen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-stralsund/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-stuttgart/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-trier/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-troisdorf/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-tuebingen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-ulm/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-velbert/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-viersen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-villingen-schwenningen/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-weimar/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wernigerode/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wien/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wiesbaden/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wilhelmshaven/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-witten/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wolfsburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-worms/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wuerzburg/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-wuppertal/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-zuerich/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weihnachten-mit-kindern-zwickau/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/weiler-la-tour-lu/this-weekend",
    "unreachable"
   ],
   [
@@ -5492,6 +7520,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/westminster-md/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/westminster-sc/this-weekend",
    "unreachable"
   ],
@@ -5544,6 +7576,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/willoughby-oh/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/wilmette-il/this-weekend",
    "unreachable"
   ],
@@ -5561,6 +7597,10 @@
   ],
   [
    "/christmas-events/windsor-ct/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/winnetka-il/this-weekend",
    "unreachable"
   ],
   [
@@ -5589,6 +7629,10 @@
   ],
   [
    "/christmas-events/woodbury-mn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/woodinville-wa/this-weekend",
    "unreachable"
   ],
   [
@@ -5625,6 +7669,10 @@
   ],
   [
    "/christmas-events/yorkville-il/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/youngstown-oh/this-weekend",
    "unreachable"
   ],
   [
