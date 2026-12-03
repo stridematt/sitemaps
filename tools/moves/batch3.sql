@@ -294,3 +294,24 @@ INSERT INTO audit(at, actor, role, action, target, detail)
          '{"to":"/michigan-events/detroit/best-christmas-activities","place_id":"US-MI/detroit"}');
 SELECT path, status, folder FROM pages WHERE place_id='US-MI/detroit' AND kind='city';
 
+
+-- Louisville
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/louisville-ky' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'kentucky-events/louisville/best-christmas-activities', 'city', 'en', 'Louisville', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-KY/louisville',
+         'kentucky-events', '/kentucky-events/louisville/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/kentucky-events/louisville/best-christmas-activities');
+UPDATE pages SET city_path='/kentucky-events/louisville/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/louisville-ky';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/kentucky-events/louisville/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/louisville-ky'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/louisville-ky',
+         '{"to":"/kentucky-events/louisville/best-christmas-activities","place_id":"US-KY/louisville"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-KY/louisville' AND kind='city';
+
