@@ -8480,6 +8480,9 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/union-square-holiday-market-new-york-ny",
   "/christmas-events/columbus-circle-holiday-market-new-york-ny",
   "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+  // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
+  "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
+  "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
   "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
   "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
