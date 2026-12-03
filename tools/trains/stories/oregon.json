@@ -293,12 +293,13 @@
   "book": "https://santiamexcursions.com/all-rides/"
  },
  "or-mcewen": {
-  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. Check the date before you plan: the railroad's event page lists December 11 to 13, 2026, but its booking calendar sells only December 5 and 6, at 11:00 am and 1:30 pm, and both days were open when this page was checked.",
+  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The advertised December 11 to 13 trains could no longer be booked when this page was checked, but the booking calendar was selling an added weekend, December 5 and 6, at 11:00 am and 1:30 pm. Book those now.",
   "sections": [
    {
-    "h": "Which dates to trust",
+    "h": "Which dates you can still get",
     "p": [
-     "The ticket system is where you actually buy, and when this page was checked it offered the Long Run on Saturday, December 5 and Sunday, December 6 only, with both departures available each day. The railroad's events page still showed a Friday, December 11 departure at 4:00 pm through Sunday, December 13 at 1:30 pm. Book what the calendar offers, and contact the railroad if you were counting on the later weekend."
+     "The railroad's events page lists trains from Friday, December 11 at 4:00 pm through Sunday, December 13 at 1:30 pm. When we checked in early November, the Saturday 11:00 am train was down to its last seat, and on December 2 none of those three days could be booked online. The same booking item was instead selling Saturday, December 5 and Sunday, December 6, with both the 11:00 am and 1:30 pm departures available each day.",
+     "If you were hoping for the later weekend, contact the railroad to ask about cancellations; otherwise take the December 5 or 6 trains while they last."
     ]
    },
    {
@@ -324,7 +325,11 @@
   "qa": [
    [
     "When is the Sumpter Valley Christmas Train in 2026?",
-    "The booking calendar sells December 5 and 6, 2026, at 11:00 am and 1:30 pm, from the McEwen Depot near Baker City. The event page lists December 11 to 13, so book the dates the calendar offers."
+    "December 5 and 6, 2026, at 11:00 am and 1:30 pm were the dates still on sale when checked, from the McEwen Depot near Baker City. The December 11 to 13 trains could no longer be booked."
+   ],
+   [
+    "Is the Sumpter Valley Christmas Train sold out?",
+    "The December 11 to 13 trains could no longer be booked online on December 2, 2026. December 5 and 6 still had seats."
    ],
    [
     "How much is the Sumpter Valley Christmas Train?",
@@ -343,7 +348,7 @@
     "Yes, well-behaved pets on a lap or with a restraint."
    ]
   ],
-  "teaser": "A two-and-a-half-hour narrow-gauge Christmas train near Baker City with Santa and cocoa. The booking calendar sells December 5 and 6 only.",
+  "teaser": "A two-and-a-half-hour narrow-gauge Christmas train near Baker City with Santa and cocoa. The December 11 to 13 trains can no longer be booked; December 5 and 6 can.",
   "sources": [
    "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
    "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
