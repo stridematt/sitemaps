@@ -679,7 +679,7 @@ def apply_status(rides):
             continue
         r['status'] = s['status']
         r['status_note'], r['status_source'], r['status_checked'] = s.get('note'), s.get('source'), s.get('checked')
-        r['orig_start'], r['orig_end'] = r.get('start'), r.get('end')
+        r['orig_start'], r['orig_end'] = r.get('orig_start') or r.get('start'), r.get('orig_end') or r.get('end')  # safe to run twice
         r.update({'dates': [], 'times': [], 'sched': {}, 'exact': False, 'dated': False, 'start': None, 'end': None,
                   'departures': 0, 'sold_out': False, 'few_left': False, 'tiers': []})
         r.pop('sold_dates', None)

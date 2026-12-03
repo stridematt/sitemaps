@@ -309,7 +309,7 @@ def events_directory(hub, codes, extra, desc):
             counts[cd] += 1
             guides_by_code[cd].append((name, hr))
         for g in c['groups']:
-            cities = list(g['cities'])
+            cities = [a for a in g['cities'] if a]  # a city with no links would stop the whole upkeep run
             st = g['state']
             if st:
                 ab = US_ABBR.get(st[0].split('/')[-1], '').lower()

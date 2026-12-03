@@ -1151,7 +1151,7 @@
      {
       "h": "Come early and walk the yard",
       "p": [
-       "The museum sits in Chase, just east of Huntsville, around the old Chase depot, and the grounds are worth half an hour before your train. Look for caboose X3087, a steel bay-window caboose built for the Southern Railway in 1947, which now carries a QR code that plays a short video about it. On the north side of the depot a green waybill box holds brochures and the ride schedule. ALCo No. 484, a 1949 S-2 switcher that started life on the Lackawanna, is one of three historic ALCo diesels usually lined up by the depot, and kids are welcome to look as long as they stay off the track.",
+       "The museum sits in Chase, just east of Huntsville, around the old Chase depot, and the grounds are worth half an hour before your train. Look for caboose X3087, a steel bay-window caboose built for the Southern Railway in 1947, which now carries a QR code that plays a short video about it. On the north side of the depot a green waybill box holds brochures and the ride schedule. ALCo No. 484, a 1949 S-2 switcher that started life on the Lackawanna, is one of the historic ALCo diesels the museum keeps by the depot; look, take pictures, and stay off the track.",
        "Everyone you meet here is a volunteer. Nobody is paid to run this railroad, from the conductor to the person selling cocoa, so a thank you goes a long way."
       ]
      },
@@ -1292,7 +1292,7 @@
      {
       "h": "What a museum train is like at night",
       "p": [
-       "This is not a big tourist operation with a light show along the track. It is an all-volunteer museum running its own equipment on its own line out of Chase, so the charm is in the details: the hum of an ALCo diesel idling by the depot, conductors in uniform calling the stations, and steel coaches that rode the Pennsylvania Railroad seventy-odd years ago. For a child who loves trains more than tinsel, that is the better night out.",
+       "This is not a big tourist operation with a light show along the track. It is an all-volunteer museum running its own equipment on its own line out of Chase, so the charm is in the details: the sound of an ALCo diesel working past the depot and steel coaches that rode the Pennsylvania Railroad in the 1940s. For a child who loves trains more than tinsel, that is the better night out.",
        "Take a photo of the train at the platform before you board, while the coaches are lit and the platform is quiet. The museum asks visitors to follow its photo safety rules, which mostly come down to staying behind the platform edge and off the rails."
       ]
      },
@@ -1848,7 +1848,72 @@
    "fee_note": "Prices do not include tax.",
    "sched_src": "https://www.thetrain.com/events/polar-express/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
+    "sections": [
+     {
+      "h": "Book seats in pairs",
+      "p": [
+       "The coaches are Harriman-style cars Pullman built in 1923 for commuter trains around San Francisco Bay. Grand Canyon Railway ran them every day until about 2006 and now keeps a set for The Polar Express. Seating is on benches for two, 80 to 88 people to a car, so a family of three will be split across a bench unless it books four seats or gets lucky.",
+       "Checkout has a box to ask to sit near another reservation, which helps when grandparents book separately, but the railway does not promise it. There is only one class on this train. Every car is heated and has a restroom and overhead racks for coats."
+      ]
+     },
+     {
+      "h": "The depot does more than the train",
+      "p": [
+       "The railway asks families to arrive about 90 minutes before departure, and the extra time pays off for the kids. Santa takes photos in the Polar Room from 3:30 to 9:30 pm, Mrs. Claus reads stories from 4:30, and there is a Naughty or Nice Meter to stand on. Elves and the Hobo work the platform all evening; the Hobo's campsite is the place to be about 45 minutes before your train.",
+       "Will call opens at noon inside the depot next to the Fred Harvey Restaurant, and whoever paid needs photo ID. Boarding starts 15 minutes before departure. Leave the stroller under the covered areas outside, because there is no room for it between the seats."
+      ]
+     },
+     {
+      "h": "What happens on board",
+      "p": [
+       "The story is read aloud as the train rolls, with hot chocolate and a chocolate chip cookie. The railway invites families to bring their own copy of Chris Van Allsburg's book to follow along. The cocoa and cookie are not free of dairy, gluten or nuts, so pack your own if that matters. No alcohol is allowed on the train.",
+       "Both departures run after sunset in December, so even the 5:30 is a night ride. The whole evening on the platform and train runs about 90 minutes, a little over an hour of it moving. Pajamas are welcome, and layers make more sense than coats in a warm car."
+      ]
+     },
+     {
+      "h": "If you are driving up from Phoenix",
+      "p": [
+       "Williams is about two hours north of Phoenix Sky Harbor and 40 minutes west of Flagstaff's airport, so most families stay the night. The Polar Express package covers a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is at 3 pm, tickets come from the front desk, and the railway suggests getting there around 4 pm for the 5:30 train.",
+       "Parking is free around the hotel and depot, but allow a few minutes to find a space on a full night. The depot is the oldest poured-concrete building in Arizona. Groups who want a car to themselves can charter the Ultimate Polar Express, a first-class historic car for 22 to 32 people with a private chef and Santa riding back with you, from $5,500 through the railway's rail concierge."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How early should we get to the Polar Express in Williams?",
+      "About 90 minutes before your train. Will call opens at noon in the Williams depot, Santa's Polar Room opens at 3:30 pm, and boarding starts 15 minutes before departure."
+     ],
+     [
+      "Can our family sit together on the Grand Canyon Railway Polar Express?",
+      "Seats are two-person benches, so book an even number of seats. You can ask at checkout to sit near another reservation, but Grand Canyon Railway cannot guarantee it."
+     ],
+     [
+      "Are Grand Canyon Railway Polar Express tickets refundable?",
+      "Bookings made on or after August 10, 2026 get a full refund up to 14 days before departure and 50% inside 14 days. Changes must be made at least 7 days before arrival."
+     ],
+     [
+      "Is the Williams Polar Express wheelchair accessible?",
+      "Not every historic car is. Note your needs at checkout and contact Grand Canyon Railway at least 7 days ahead so it can arrange seating."
+     ],
+     [
+      "Can we stay overnight for the Williams Polar Express?",
+      "Yes. Grand Canyon Railway's Polar Express package adds a night at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is from 3 pm, and the railway suggests arriving around 4 pm for the 5:30 train."
+     ]
+    ],
+    "teaser": "Arizona's licensed Polar Express, in 1923 Pullman coaches out of the 1908 Williams depot. Book seats in pairs and come 90 minutes early for Santa in the Polar Room and Mrs. Claus's story time.",
+    "sources": [
+     "https://www.thetrain.com/events/polar-express/",
+     "https://www.thetrain.com/plan/polar-faqs/",
+     "https://www.thetrain.com/the-train/equipment/",
+     "https://www.thetrain.com/the-train/train-depots/",
+     "https://www.thetrain.com/events/ultimate-polar-express/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
+   }
   },
   {
    "about": [
@@ -2528,7 +2593,69 @@
    ],
    "sched_src": "https://www.californiarailroad.museum/events/polar-express",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "The California State Railroad Museum runs The Polar Express from the Central Pacific Passenger Station at 930 Front Street in Old Sacramento, with vintage locomotives from its own collection pulling seven very different cars. Trains run most days from November 13 to December 21 at 3:30, 5:00, 6:30 and 8:00 pm, for about an hour out to the North Pole and back.",
+    "sections": [
+     {
+      "h": "Seven cars, and the one you book decides the night",
+      "p": [
+       "Everyone gets the same story, cocoa, Walker's Shortbread treat and silver bell, but the cars could hardly be more different. The two coaches, the Katy and the Kris Kringle, have loveseats for four facing each other, two on a side, at $80 to $85 a seat. The Sleigh Ride Car is an enclosed gondola with clear plastic windows, sold by tables of four for $320 to $340 and the museum invites families to bring a blanket and bundle up.",
+       "First class costs $100 to $110 a seat and every passenger keeps a commemorative mug. The choice there is about the room: the Audubon dining car, named for its hand-painted copies of Audubon's birds, sold as tables of four for $400 to $440; the French Quarter lounge with wrought iron and a pink ceiling full of stars; the 1920s El Dorado observation car, split into a stained-glass Parlor and a Lounge of burgundy sofas; and the 1912 Noel Vodden, an Art Deco car with a cocoa bar. First class is limited and usually sells out first. Three of these, the El Dorado, French Quarter and Audubon, are the same first class cars the museum pulls on its daytime river excursions out of Old Sacramento the rest of the year."
+      ]
+     },
+     {
+      "h": "The station is cold, the train is warm",
+      "p": [
+       "The evening starts 35 minutes before departure with a short stage show in the passenger station, and you can use the time before that to shop the holiday store or mail a letter to Santa. The station is covered but open-sided and not heated, and the walk in from parking crosses packed granite and wooden boardwalks. Dress the kids in their warmest pajamas with real shoes and a coat they can take off once aboard.",
+       "Strollers cannot go on the train. Keep yours in the station until boarding, then leave it at the guarded stroller parking. There are no restrooms on the train, so use the State Parks restrooms in the station, which have changing tables, before you line up. After the ride, Santa visits with children in the Eagle Theater across the walkway."
+      ]
+     },
+     {
+      "h": "Parking in Old Sacramento",
+      "p": [
+       "Street meters in Old Sacramento run out after 90 minutes or less and are rarely free. The museum points families to the city lot on I Street between 2nd and 3rd, under Interstate 5, and to its own Polar Express parking reservations, which you can buy ahead. On a weekday departure, leave time for Sacramento rush hour.",
+       "The Amtrak station is two blocks away, which makes a Capitols train from the Bay Area a real option and turns the night into two train rides. Light Rail stops there too."
+      ]
+     },
+     {
+      "h": "If loud noise is hard for your child",
+      "p": [
+       "The museum is candid about the loud parts. The train horn sounds as the Polar Express arrives, the station show has short bursts of strobe light around announcements and boarding, and on board there is music, the horn and a lot of ringing bells. Free sensory bags can be checked out at the ticketing office at 930 Front Street, staff have sensory awareness training, and a social narrative you can read with your child is on the museum's page.",
+       "The cars themselves are not fully accessible, because of narrow historic doorways and steep steps. Crews will help passengers on and off if no wheelchair is needed during the trip; tell the event crew before boarding."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Which car is best on the Sacramento Polar Express?",
+      "It depends on the group. The Katy and Kris Kringle coaches seat families of four facing each other. The Sleigh Ride Car is an enclosed gondola sold by tables of four. First class cars, including the Audubon dining car and the 1920s El Dorado, come with a souvenir mug and sell out first."
+     ],
+     [
+      "Where do we park for the Polar Express in Old Sacramento?",
+      "In the city lot on I Street between 2nd and 3rd, under Interstate 5, or with the museum's Polar Express parking reservation. Street meters are limited to 90 minutes or less."
+     ],
+     [
+      "Can we bring a stroller on the Polar Express in Sacramento?",
+      "Not on the train. Keep it with you in the station, then leave it at the guarded stroller parking just before boarding."
+     ],
+     [
+      "Is the California State Railroad Museum Polar Express good for kids with sensory needs?",
+      "The museum offers free sensory bags and a social narrative, but there is a loud train horn, short strobe bursts in the station and ringing bells on board, so prepare your child for those moments."
+     ],
+     [
+      "Can I get a refund on Sacramento Polar Express tickets?",
+      "No. All sales are final, but the California State Railroad Museum Foundation gives a tax letter for the full amount if you donate unused tickets back at least 48 hours before departure."
+     ]
+    ],
+    "teaser": "Sacramento's Polar Express leaves Old Sacramento with seven different cars, from loveseat coaches to an enclosed sleigh car and a 1920s observation car. The station is unheated, so dress warm, and Santa waits in the Eagle Theater after the ride.",
+    "sources": [
+     "https://www.californiarailroad.museum/events/polar-express",
+     "https://californiarailroad.museum/visit/excursion-train-rides"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Pre-book Polar Express parking on the museum's page or use the I Street lot under I-5; Old Sacramento's street meters run out in 90 minutes or less."
+   }
   },
   {
    "about": [
@@ -2606,7 +2733,71 @@
    ],
    "sched_src": "https://www.railtown1897.org/events/polar",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Railtown 1897 runs The Polar Express on the old Sierra Railway out of Jamestown, the Gold Country line where Little House on the Prairie and Back to the Future III were filmed. Trains leave Friday to Sunday from November 27 to December 20 at 4:30, 6:00 and 7:30 pm, and the hour on board ends with a walk down a lighted path to the 1897 roundhouse, where Santa is waiting.",
+    "sections": [
+     {
+      "h": "The roundhouse visit comes after the ride",
+      "p": [
+       "Here the night does not end on the platform. The ticket also covers Railtown's grounds and the historic roundhouse, and after the carols on the way back into Jamestown Station you follow a lighted walkway to the roundhouse, where Santa and his elves have time for each child. On the train itself you glimpse Santa at the North Pole, then he boards with a silver sleigh bell for everyone.",
+       "Plan around that second stop. A 4:30 train leaves time for a proper roundhouse visit before dinner, while the 7:30 gets the darkest ride and the latest bedtime. The conductor will sign your copy of the book if you bring it."
+      ]
+     },
+     {
+      "h": "No reserved seats, so arrive and line up together",
+      "p": [
+       "Seating is first come, first served, and coach seats are grouped in clusters for four adults. A party of three or five should expect to share a section with another family. Line leaders walk each group from its boarding tent to the train, so a big group that wants to sit close together should arrive together and line up as one.",
+       "Railtown suggests arriving at least an hour early for parking, and it means it: departure times are exact, and a missed train cannot be taken later or refunded. Free parking is in two lots, one beside the depot and a larger one across the tracks. Strollers are parked in the ticket office."
+      ]
+     },
+     {
+      "h": "One ticket price, and no refunds",
+      "p": [
+       "Every seat is $85 with all fees included, and children who have not turned two ride free on a lap. All sales are final, with no refunds or exchanges. If you cannot go, the California State Railroad Museum Foundation will take the tickets back as a donation and send a tax letter for the full amount. Reselling tickets, even on Craigslist, gets them cancelled.",
+       "E-tickets arrive by email about a week before your date, and everyone collects a Golden Ticket at check-in."
+      ]
+     },
+     {
+      "h": "Bring warm layers, and eat before you come",
+      "p": [
+       "The train runs in wind and rain, and the walk from the car to the tent and from the train to the roundhouse is outdoors in a Sierra foothills December, so put warm shoes on under the pajamas. There are no restrooms on the train. The ride is about an hour, and the depot deck has permanent restrooms with changing tables, plus portable toilets around the park.",
+       "There is no food for sale at the event. The hot chocolate and a Walker's Shortbread treat come on board, and no other food or drink is allowed on the train. The cocoa contains milk and the cookies contain wheat and milk and may contain nuts, so plan dinner in Jamestown or Sonora before or after.",
+       "For a wheelchair, the Blitzen car has a lift. Choose the accessible seats link when you buy and Railtown's ticketing team will finish the booking with you; preboarding is available with one companion."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "What is included in a Jamestown Polar Express ticket?",
+      "The hour-long train ride, entry to Railtown 1897 to collect your Golden Ticket, and entry to the roundhouse, where Santa and his elves visit with children after the ride. Cocoa and a treat are served on board."
+     ],
+     [
+      "Can we pick our seats on the Railtown 1897 Polar Express?",
+      "No. Seating is first come, first served in sections for four adults. Groups that want to sit together should arrive and line up together."
+     ],
+     [
+      "Can I get a refund on Polar Express tickets at Railtown 1897?",
+      "No. All sales are final with no refunds or exchanges, and a missed train cannot be rebooked. Unused tickets can be donated back to the California State Railroad Museum Foundation for a tax letter."
+     ],
+     [
+      "Do toddlers need a ticket for the Polar Express in Jamestown?",
+      "Not if they are under two and ride on an adult's lap. Everyone two and older needs an $85 ticket."
+     ],
+     [
+      "Is there food at the Railtown 1897 Polar Express?",
+      "Only the hot chocolate and Walker's Shortbread treat on board. No food is sold at the event and outside food is not allowed on the train, so eat in Jamestown or Sonora before or after."
+     ]
+    ],
+    "teaser": "Gold Country's Polar Express on the Sierra Railway, Friday to Sunday through December 20. After the ride a lighted path leads to the 1897 roundhouse, where Santa visits with each child.",
+    "sources": [
+     "https://railtown1897.org/visit/events/polar",
+     "https://railtown1897.org/visit/general-information",
+     "https://railtown1897.org/visit/excursion-train-rides"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Line up together as one group. Seats are first come in sections of four, and the line leaders seat you in the order you arrive."
+   }
   },
   {
    "about": [
@@ -2686,7 +2877,70 @@
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-perris-ca",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Rail Events Productions now stages its Southern California Polar Express in one place: the Southern California Railway Museum at 2201 South A Street in Perris, started in 1956 by young rail fans trying to save Los Angeles's Red Cars from the scrapyard. It runs most nights from November 11 to December 31, except Christmas Day, and from November 9 until January 4 the museum grounds open only to Polar Express ticket holders.",
+    "sections": [
+     {
+      "h": "No outdoor North Pole this year, and why",
+      "p": [
+       "Rail Events Productions, which stages this ride, dropped the outdoor North Pole set for 2026. The company says families told it the show inside the train is what matters, so Santa now boards mid-show to give out the first gift of Christmas without lights and crowds outside pulling eyes to the windows. If your child has seen photos of a lit North Pole village from another year or another city, tell them before you go.",
+       "The other change is the location. Fillmore & Western in Fillmore no longer runs excursions, so Perris is the only Southern California stop. The route runs point to point through the neighborhoods around Perris and changes direction a few times during the hour, which the cast works into the show."
+      ]
+     },
+     {
+      "h": "Pick your seats like a theater, not a train",
+      "p": [
+       "There is one class of service, and you choose your exact seats at checkout, as you would on a plane. Every seat faces the middle of the car, theater in the round, where the conductor, dancing chefs and other characters perform. Because the train goes out and back on the same track, everyone rides forward half the way and backward the other half. If a child gets queasy riding backward, think about that before you pick.",
+       "Price depends only on the date and time. Value nights are $56.25 for adults and $49.25 for children 2 to 11, Standard nights $74.25 and $67.25, and Premium nights $88.25 and $81.25, all with fees included. The show is the same on all three, so a weeknight saves real money for a family of four. Parking is $6 a car and should be bought with the tickets. Active-duty military and first responders get $5 off each ticket, up to ten, with code HERO5 and ID at check-in."
+      ]
+     },
+     {
+      "h": "The box office closes at showtime",
+      "p": [
+       "The time on your ticket is when boarding begins, not when the train leaves, and Rail Events asks you to arrive about an hour before it to park and collect boarding passes. The box office shuts at showtime and nobody boards after that, even if the rest of the party is already on the train. Plan on about two hours at the museum in all.",
+       "Tickets are not refundable. You can ask to move the whole order to another date or train before your departure, if there are seats, and names can be changed through the support form in your confirmation email. Children under two ride free on a lap, but you must add a free infant ticket with the child's name; they get a bell from Santa but no cocoa or cookie."
+      ]
+     },
+     {
+      "h": "The sensory friendly train, and other help",
+      "p": [
+       "On November 24 at 4:00 and 6:00 pm a sensory friendly train runs the same show with softer sound, few sudden effects, little strobe or flashing light and the regular car lights left on. The platform is unheated, so bring coats over the pajamas for boarding and getting off.",
+       "The train has a mobile lift on the platform and wheelchair spaces in Car 4, the Aurora Borealis, with companion seats across the aisle; there is no accessible restroom on board, but there are on the grounds. An ASL interpreter can be arranged with at least four weeks' notice. Only trained service animals may ride, and no alcohol is sold or allowed anywhere at the event."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Is there a North Pole stop on the Perris Polar Express in 2026?",
+      "No outdoor North Pole set this year. Santa boards the train during the show to greet families and give each passenger the first gift of Christmas, a silver sleigh bell."
+     ],
+     [
+      "What is the difference between Value, Standard and Premium tickets for the Polar Express in Perris?",
+      "Only the date and time. The show is identical. Value nights are $56.25 adult and $49.25 child, Standard $74.25 and $67.25, Premium $88.25 and $81.25, fees included."
+     ],
+     [
+      "When should we arrive for the Southern California Polar Express?",
+      "About an hour before the showtime on your ticket. The box office closes at showtime and no one can board after it."
+     ],
+     [
+      "Is there a sensory friendly Polar Express in Southern California?",
+      "Yes. On November 24 at 4:00 and 6:00 pm in Perris, with softer sound, limited strobe and flashing effects and normal car lighting."
+     ],
+     [
+      "How much is parking at the Southern California Railway Museum Polar Express?",
+      "$6 per car, bought with your tickets; the confirmation is your parking pass at 2201 South A Street in Perris."
+     ]
+    ],
+    "teaser": "The Polar Express at the Perris railway museum, with seats you pick at checkout facing the cast in the middle of the car. Value nights cost about a third less than Premium for the same show.",
+    "sources": [
+     "https://socalthepolarexpressride.com/faqs/",
+     "https://socalrailway.org/scrm-events/polar-express/",
+     "https://socalrailway.org/about/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Pick a Value night: the show is identical on every price tier, and every seat faces the cast in the middle of the car."
+   }
   },
   {
    "about": [
@@ -8096,7 +8350,70 @@
    ],
    "sched_src": "https://www.mrym.org/polar-express",
    "sched_checked": "2026-12-02",
-   "departures": 36
+   "departures": 36,
+   "story": {
+    "lede": "The Monticello Railway Museum runs its Polar Express from the Wabash Depot at 200 E. Livingston Street in downtown Monticello, not from the main museum grounds, over four weekends ending December 4 to 6. The 2026 trains are sold out, and coach seats here have gone in under 10 minutes for several years running, so this page is as much about getting tickets next year as riding this one.",
+    "sections": [
+     {
+      "h": "How to actually get tickets",
+      "p": [
+       "Tickets are sold only online, never by phone or at the depot, and they usually go on sale on a summer weekend morning; in 2026 sales were set for Saturday, September 12 at 8 am. The museum's own advice is the best there is: be online before the minute sales open, have a card ready with enough balance, and decide your date, a backup or two, your class and your head count beforehand. Tickets in an abandoned cart reappear after 8 minutes.",
+       "There is no wait list. Many families wait to tell the children until the tickets are bought, so nobody is disappointed if the sale goes badly. Tickets can change hands only at face value or less under Illinois law, and the museum will transfer them properly if the seller contacts its ticket office; it does not distribute paper tickets in advance, so anyone selling a physical ticket is a red flag."
+      ]
+     },
+     {
+      "h": "Coach, special coach, or an Illinois Central diner",
+      "p": [
+       "Coach is $48 a rider and special coach is $60 with a Polar Express mug to keep. They ride in separate cars, so buy every ticket in the group in the same class. Deluxe is $340 for a table of four in one of two restored Illinois Central dining cars, Nos. 4110 and 4112, ten tables each, with low lights, table decorations, mugs, juice boxes, water and candy.",
+       "For a big family there is the Illinois Central business car No. 7: its Presidential Room holds 8 for $800, and the observation lounge holds 12 for $1,500 with a storybook and a teddy bear for the group. Book both and the party can use the corridor between them. The museum asks parents to think about whether a child is ready for a fancy-restaurant setting before booking the premium cars. Under-twos ride free on a lap."
+      ]
+     },
+     {
+      "h": "On the night",
+      "p": [
+       "Tickets are not mailed. Pick them up at the Wabash Depot from 3:30 pm on your day, and arrive at least 30 minutes before departure; seats are assigned. Across the parking lot, the Wabash Center has games for kids, a photo spot, snacks and drinks for sale, and Santa's Gift Shop, which makes it a good place to spend the wait.",
+       "The ride is about an hour round trip. The conductor punches tickets, the story is read on the way, and Santa boards at the North Pole to hand each child a bell on the way back. The trains run in bad weather; only if Illinois State Police close the highways does the museum refund."
+      ]
+     },
+     {
+      "h": "Who runs it",
+      "p": [
+       "The museum began with three Illinois Wesleyan students in 1966 who tried to save the Burlington's steam excursions, failed, and decided to run their own trains. Monticello offered them a stretch of abandoned Illinois Terminal interurban right of way, and the museum is still volunteer run, which is why it asks for ticket questions by email rather than phone. Monticello sits midway between Champaign and Decatur on Interstate 72, and the Best Western Gateway Inn and the Foster Inn are both within about two miles of the depot."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Are there still tickets for the Monticello Polar Express in 2026?",
+      "No. The 2026 trains are sold out and the museum keeps no wait list. Tickets for next year usually go on sale online on a summer weekend."
+     ],
+     [
+      "Where does the Monticello Railway Museum Polar Express board?",
+      "At the Wabash Depot, 200 E. Livingston Street in downtown Monticello, not at the main museum site. Tickets are picked up there from 3:30 pm on the day."
+     ],
+     [
+      "What is Deluxe Class on the Monticello Polar Express?",
+      "A table for four in a restored Illinois Central dining car, $340, with a mug for each passenger plus juice boxes, water and candy during the ride. Partial tables are not sold."
+     ],
+     [
+      "Can I resell Monticello Polar Express tickets?",
+      "Only at face value or less, as Illinois law requires. Have the seller contact the museum's ticket office so the transfer is recorded and the tickets are honored."
+     ],
+     [
+      "What else is there to do at the Monticello Polar Express?",
+      "The Wabash Center across the parking lot from the depot has kids' games, a seasonal photo spot, snacks and drinks for sale, and Santa's Gift Shop."
+     ]
+    ],
+    "teaser": "Central Illinois's Polar Express boards at the Wabash Depot downtown, with deluxe tables in restored Illinois Central diners. It is sold out for 2026; coach seats usually go in under 10 minutes, so plan for next year's summer sale.",
+    "sources": [
+     "https://www.mrym.org/polar-express",
+     "https://www.mrym.org/polar-deluxe",
+     "https://www.mrym.org/polar-private",
+     "https://www.mrym.org/history"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Set a reminder for next summer's sale and have your dates, backups and card ready before it opens; coach seats here have gone in under ten minutes."
+   }
   },
   {
    "about": [
@@ -8666,7 +8983,71 @@
    ],
    "sched_src": "https://frenchlicktrain.com/events/",
    "sched_checked": "2026-12-02",
-   "departures": 36
+   "departures": 36,
+   "story": {
+    "lede": "French Lick Scenic Railway runs southern Indiana's only licensed Polar Express from its station at 8594 W. State Road 56, a 75-minute trip through the woods and through a tunnel to the North Pole. Every remaining 2026 departure, December 4 to 23, shows sold out, so what follows is how to choose and book well for next season, and what to expect if you already hold tickets.",
+    "sections": [
+     {
+      "h": "Four ways to sit, in very different cars",
+      "p": [
+       "This railroad mixes old and new equipment, and your class decides which. Lower coach puts you either in the bi-level cars, about 80 to a car on padded benches with general seating, or downstairs in the DMU commuter cars, which have high-back assigned seats and the accessible seating. In the bi-levels a group has to board together to sit together.",
+       "Upper coach is the top deck of the DMU cars, over 100 seats, with a higher view, about 13 steps up, sold in sections of four. First class is tables of four in cars 1710, 1720 and the lower level of 1740, with a ceramic mug to keep. Dome class is the top of 1740, a Northern Pacific Vista-Dome, tables of four under glass with a 360 degree view, the mug and an extra gift. Prices run by date: coach $45 to $55, upper $55 to $65, first $70 to $80 and dome $105 to $115."
+      ]
+     },
+     {
+      "h": "The train leaves on Eastern time, exactly",
+      "p": [
+       "The railroad makes this point more than once, and it is easy to get wrong: French Lick is on Eastern time, an hour ahead of Evansville and western Indiana. A 5:30 train leaves at 5:30 Eastern, doors close 5 minutes before, and a missed train gets no refund or exchange. Arrive at least an hour early to collect tickets at will call, use the restroom and let the kids loose in the activities tent with its giant dry-erase board and wooden train sets.",
+       "From Indianapolis, do not follow the shortest route your phone offers; the railroad warns it winds through the back roads of Orange County. Park in the Blue Lot off Monon Street. Guests at the French Lick and West Baden hotels can take the hotel bus to the railway entrance; tell the driver your train time."
+      ]
+     },
+     {
+      "h": "On board",
+      "p": [
+       "Each coach is decorated and lit with color-changing lights timed to the show. The conductor punches tickets, dancing chefs bring hot chocolate and a cookie, everyone reads the book, and Santa boards with a silver sleigh bell for each guest; on the way back, elves lead carols. There are restrooms on the train, but go before you board so you do not miss part of the show. There is no professional photographer, so take your own pictures, quickly, because Santa keeps a tight schedule.",
+       "The cookies are nut free; the cocoa contains dairy. Tell reservations, the will call booth and your car's crew about allergies, and bring your own treat if needed. Under-twos ride free on a lap, and the railroad asks you to leave car seats at home."
+      ]
+     },
+     {
+      "h": "The railroad behind it",
+      "p": [
+       "French Lick Scenic Railway is the Indiana Railway Museum, founded in 1961 at Westport with one small engine and three coaches. It moved to French Lick in 1978, when the Southern Railway deeded it sixteen miles of track, and today it runs about twenty-five miles toward Jasper. The line's Burton Tunnel, 2,200 feet long and built in 1907, was dug from both ends; look closely and you can see where the two halves did not quite line up.",
+       "Tickets are non-refundable and non-exchangeable. Only Horizon Adventure Ticketing, powered by Etix, sells them, so a ticket in a stranger's name from a reseller may not get you on. If roads are closed by snow and the railroad cancels, ticket holders get a full refund."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Can I still get Polar Express tickets in French Lick for 2026?",
+      "Every remaining departure from December 4 to 23 shows sold out. Tickets are sold only through the railroad's Horizon Adventure Ticketing site on Etix, and the railroad advises booking as early in the year as you can."
+     ],
+     [
+      "What is Dome Class on the French Lick Polar Express?",
+      "Tables of four in the upper dome of car 1740, a Northern Pacific Vista-Dome with a 360 degree view, with a cookie selection, a souvenir ceramic mug and a special gift for each guest. It costs $105 to $115 a seat depending on the date."
+     ],
+     [
+      "What time zone is the French Lick Polar Express on?",
+      "Eastern time. If you are driving from Evansville or western Indiana, the train leaves an hour earlier on your clock. Doors close 5 minutes before departure."
+     ],
+     [
+      "Is the French Lick Scenic Railway Polar Express wheelchair accessible?",
+      "Yes, with a lift for standard-size wheelchairs and a transfer chair. Only cars 1710, 7001 and 7002 take wheelchairs, so contact the railroad before you buy."
+     ],
+     [
+      "Where do you park for the French Lick Polar Express?",
+      "In the Blue Lot, reached from Monon Street. Guests at the French Lick and West Baden hotels can take the hotel bus to the railway entrance."
+     ]
+    ],
+    "teaser": "Southern Indiana's licensed Polar Express, 75 minutes through the woods with a choice of bi-level coaches, upper-deck seats or a Vista-Dome table. Trains leave on Eastern time to the minute.",
+    "sources": [
+     "https://frenchlicktrain.com/the-polar-express-tm-train-ride/tickets-please/",
+     "https://frenchlicktrain.com/the-polar-express-tm-train-ride/the-polar-express-faqs/",
+     "https://frenchlicktrain.com/about/",
+     "https://frenchlicktrain.com/events/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Set your clock to Eastern time if you drive in from Evansville or western Indiana; the train leaves at the printed time and doors shut five minutes before."
+   }
   },
   {
    "about": [
@@ -10381,7 +10762,70 @@
    "page": "/christmas-train-rides/kentucky/polar-express-train-ride-on-the-big-south-fork-scenic-railway-stearns",
    "sched_src": "https://stearnsthepolarexpressride.com/book-now",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Big South Fork Scenic Railway runs its Polar Express out of the Stearns Depot on Henderson Street, in the old coal company town of Stearns, on the historic Kentucky & Tennessee Railway line. It is an hour round trip in heated coaches of 40 to 54 seats through Daniel Boone National Forest country, and on value nights a coach seat costs $25.",
+    "sections": [
+     {
+      "h": "Pick the night by price, the car by seat",
+      "p": [
+       "Prices change with demand, not with what you get. Value nights are $25 in coach and $45 in first class, standard nights $45 and $60, and premium nights $55 and $70. The ride is the same on all of them, so a value night is the easy saving if your dates are flexible.",
+       "Every seat is assigned, and parties that want to sit together have to buy together. Coach cars mix upholstered benches for two with tables for four, and tables are sold only in fours. First class gets reserved seats in assigned cars, cocoa in a ceramic mug to keep, a special cookie, and its own chefs, who walk you to your seats."
+      ]
+     },
+     {
+      "h": "Stearns is on Eastern time, and far from everywhere",
+      "p": [
+       "The depot is a little over two hours from Lexington, under two from Knoxville and about three from Louisville or Nashville, and the railroad runs on Eastern time. Arrive about 45 minutes early to collect tickets at will call inside the depot; they cannot be picked up ahead, and they are not mailed. About 20 minutes before departure you line up at the boarding point on your ticket, and the train leaves on time.",
+       "If you want dinner first, the railroad suggests arriving an hour and a half early for the Whistlestop Restaurant in the depot. The wait is easy to fill: there is a Polar Express gift shop, a local artisan shop and an activity area where kids can color or write a letter to Santa. Parking is free; the farthest spaces are about 200 yards out, so bring rain gear if the sky looks wet."
+      ]
+     },
+     {
+      "h": "Babies, strollers and the restroom",
+      "p": [
+       "Children two and under ride free on a lap, but they must be held: no car seats or carriers on the train. If you need a car seat for your baby, buy the baby a ticket. Strollers stay at the depot, where staff keep an eye on them but do not take responsibility.",
+       "There are restrooms on the train, though not in every car, so take everyone before boarding rather than walking through cars mid-story. The coaches are heated; some of the depot area is open to the weather, so coats go over the pajamas. Nobody gets off at the North Pole: Santa boards there and walks every car with the silver bell on the way back."
+      ]
+     },
+     {
+      "h": "Coal town history at the depot",
+      "p": [
+       "Stearns grew from the coal company that produced its first load at Barthell in 1903 and earned the town the name Empire of the South. In the rest of the year the same railroad runs three-hour trips down the Kentucky & Tennessee line to the old Blue Heron mining camp in the Big South Fork National River and Recreation Area.",
+       "Special event tickets are final, with no refunds for weather or changed plans, and discounts do not apply. The Polar Express site notes that exchanges must be made at least 24 hours before departure, but warns that sold-out dates leave little room to move. Large motorized scooters will not fit aboard; mention any wheelchair when you buy, because space is limited."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How much is the Polar Express in Stearns, Kentucky?",
+      "Coach is $25 on value nights, $45 on standard nights and $55 on premium nights; first class is $45, $60 and $70. The ride is the same whichever price tier you pick."
+     ],
+     [
+      "When should we get to the Big South Fork Polar Express?",
+      "About 45 minutes before departure, on Eastern time, to pick up tickets at will call in the Stearns Depot. Come 90 minutes early if you want to eat at the depot's Whistlestop Restaurant."
+     ],
+     [
+      "Can I bring a car seat for my baby on the Stearns Polar Express?",
+      "Only if the baby has a ticket. Children two and under ride free but must be held on a lap, and strollers stay at the depot."
+     ],
+     [
+      "Do you get off the train at the North Pole in Stearns?",
+      "No. Passengers stay aboard. Santa boards at the North Pole and walks through each car on the way back to give every passenger a sleigh bell."
+     ],
+     [
+      "Is there food at the Big South Fork Polar Express?",
+      "Yes. The Whistlestop Restaurant inside the Stearns Depot serves hot food; arrive about 90 minutes early if you want to eat before the train."
+     ]
+    ],
+    "teaser": "Kentucky's Polar Express leaves the Stearns Depot on the old coal-country Kentucky & Tennessee line, with value-night coach seats from $25. Come early for dinner at the Whistlestop Restaurant inside the depot.",
+    "sources": [
+     "https://stearnsthepolarexpressride.com/",
+     "https://stearnsthepolarexpressride.com/what-to-expect/",
+     "https://bsfsry.com/information/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Book a Value night: coach is $25 instead of $55 for exactly the same ride, and arrive 90 minutes early if you want dinner at the Whistlestop Restaurant in the depot."
+   }
   },
   {
    "about": [
@@ -10961,7 +11405,70 @@
    "page": "/christmas-train-rides/louisiana/polar-express-train-ride-new-orleans",
    "sched_src": "https://www.nolathepolarexpressride.com/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "New Orleans boards The Polar Express inside Union Passenger Terminal at 1001 Loyola Avenue, the city's Amtrak station, from December 11 to 31 except Christmas Day. Departures run through the daytime, from 10 am into the evening, and the train loops through the Amtrak yard and Mid City while a cast performs the story in every car.",
+    "sections": [
+     {
+      "h": "A show on rails, not a sightseeing trip",
+      "p": [
+       "Rail Events Productions, which stages the ride here, says it plainly: this is not a scenic trip. The route stays mostly inside the Amtrak facility and Mid City, changes direction a few times, and all the attention is inside the car. Car hosts punch golden tickets, dancing chefs serve cocoa and Walker's Shortbread, everyone reads Chris Van Allsburg's book, and characters lead carols. There is no outdoor North Pole set in 2026; Santa comes aboard partway through to give each guest a silver sleigh bell.",
+       "Because trains run from 10 am, a family can ride before lunch or nap time instead of after dark. Older children hoping for snowy woods out the window should know the view is a rail yard and city streets."
+      ]
+     },
+     {
+      "h": "Choose a weekday morning and use the code",
+      "p": [
+       "There is one class, coach, and you choose your exact seats at checkout from a seating chart. Price is set by demand: value departures are $78 for adults and $69.50 for children 2 to 11, premium departures $99.25 and $90.50, with fees and tax included. The show is identical either way.",
+       "Rail Events is offering $10 off each ticket with code SILVERBELL10 on the 10 am, noon and 2 pm trains on December 14 to 17 and December 28 to 31. On a value departure, that is the lowest price on offer. Active-duty military and first responders can also get $5 off with ID."
+      ]
+     },
+     {
+      "h": "Getting in and out of Union Passenger Terminal",
+      "p": [
+       "Arrive about an hour before the time on your ticket, which is when boarding begins rather than when the train leaves. Check in at the Polar Express box office inside the terminal; it closes at the listed time, and late arrivals cannot board even if the rest of the family is already on. The whole visit takes about two hours.",
+       "There is no event parking, so you find your own near the station; the organizer points to Amtrak's parking information for the terminal. Boarding and getting off happen on an unheated platform, so bring a jacket to wear over the pajamas."
+      ]
+     },
+     {
+      "h": "Sensory friendly morning and accessibility",
+      "p": [
+       "The sensory friendly train runs Friday, December 18 at 10 am, with softer sound, few sudden effects, limited strobe and flashing light, and normal car lighting. The terminal and train are wheelchair accessible by a mobile lift on the platform, with wheelchair spaces in some coaches and, unlike some Polar Express trains, accessible restrooms on board. Choose the wheelchair space and companion seats at checkout.",
+       "Tickets are not refundable, but names can be changed before the event, and a date change can be requested for the whole order if seats exist. Children under two ride free on a lap with a named free infant ticket."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Where does the New Orleans Polar Express leave from?",
+      "New Orleans Union Passenger Terminal, 1001 Loyola Avenue. Check in at the Polar Express box office inside the terminal about an hour before your showtime."
+     ],
+     [
+      "Is there a discount code for the Polar Express in New Orleans?",
+      "Yes. Code SILVERBELL10 takes $10 off each ticket on the 10 am, noon and 2 pm departures on December 14 to 17 and December 28 to 31."
+     ],
+     [
+      "Is the New Orleans Polar Express a scenic ride?",
+      "No. The train runs mostly inside the Amtrak facility and Mid City, and the organizer says the focus is the live show inside the car."
+     ],
+     [
+      "When is the sensory friendly Polar Express in New Orleans?",
+      "Friday, December 18 at 10 am, with softer audio, limited strobe effects and normal car lighting."
+     ],
+     [
+      "Do babies ride free on the New Orleans Polar Express?",
+      "Children under two ride free on a lap, but you must add a free infant ticket with the child's name. They get a bell but no cocoa or cookie."
+     ]
+    ],
+    "teaser": "Louisiana's Polar Express boards inside Union Passenger Terminal from December 11 to 31, with daytime trains and a cast performing in every car. Code SILVERBELL10 takes $10 off morning and early afternoon trains on set dates.",
+    "sources": [
+     "https://www.nolathepolarexpressride.com/faqs/",
+     "https://www.nolathepolarexpressride.com/theride/",
+     "https://www.nolathepolarexpressride.com/scheduling-tickets/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Use code SILVERBELL10 on a 10 am, noon or 2 pm train on December 14 to 17 or 28 to 31 for $10 off each ticket."
+   }
   },
   {
    "about": [
@@ -11376,7 +11883,69 @@
    ],
    "sched_src": "https://mainenarrowgauge.org/polarexpress/",
    "sched_checked": "2026-12-02",
-   "departures": 101
+   "departures": 101,
+   "story": {
+    "lede": "Maine Narrow Gauge runs The Polar Express on two-foot track, the tiny rail system Maine built for its remote towns in the late 1800s, from Portland's Ocean Gateway terminal. It is a 50-minute round trip in nine decorated historic coaches, the railroad's biggest fundraiser, and 29,000 people rode it in 2025.",
+    "sections": [
+     {
+      "h": "Ten named cars, three ways to sit",
+      "p": [
+       "Each car has a name and a class, and the seats are nothing like a normal train. Coach cars (North Pole, Caribou Crossing, Wolf Pack, Believe and Glacier Gulch) have long wooden benches running along the walls, facing into the car, and seating is open. Coach is $35, or $40 on peak trains.",
+       "First class, $65 or $70, puts you in a restored turn-of-the-century car (Arctic Circle, Northern Lights, Tannenbaum or Silver Bell) on reserved individual padded chairs, with a ceramic mug to keep. Presidential class, $105 or $110, is the 18-seat Golden Ticket car with cushioned armchairs, the mug, and for every group of four a copy of the book signed by Santa. Lap children two and under are $5 in any class and must be booked ahead."
+      ]
+     },
+     {
+      "h": "Matinee or night",
+      "p": [
+       "Weekend trains start as early as 1:30 pm and the last leaves at 7:45. The railroad is honest about the trade: on the daylight matinees the North Pole and the lit displays along the way are not illuminated, though everything else is the same. A matinee is the better pick for small children who need an early dinner and bedtime. If the lights are the point, choose a later departure that runs after dark.",
+       "Peak trains, marked on the schedule and mostly the 5:15 and 6:30 on Saturdays and the week before Christmas, cost $5 more. There are no trains on December 24 and 25, and the season runs on to December 28."
+      ]
+     },
+     {
+      "h": "Be on board when the clock hits departure",
+      "p": [
+       "There is no will call and no check-in: bring the emailed ticket on your phone and it is checked on the train. The railroad asks you to be at the terminal 30 minutes before and ready to board 20 minutes before. The train leaves exactly on time, and a missed train gets no refund, exchange or voucher, even for parking trouble or illness. Tickets cannot be refunded, exchanged or transferred at all unless the railroad cancels.",
+       "Maine Narrow Gauge does not have its own parking. There is free street parking and several lots within a short walk of Ocean Gateway. The terminal has the gift shop and restrooms. The train runs in rain and snow."
+      ]
+     },
+     {
+      "h": "Snickerdoodles, a lactose-free cocoa and one accessible car",
+      "p": [
+       "The cookie is a snickerdoodle from Two Fat Cats Bakery in Portland; it contains wheat, dairy and eggs and is made where nuts are stored. A lactose-free hot chocolate is available if you ask the railroad ahead. Santa boards at the North Pole and walks through every car, but with this many riders he cannot stop for individual photos.",
+       "Silver Bell is the only car with step-free access, by a wheelchair lift, and has four accessible seats priced as coach; every other car has one or two steps. The railroad is volunteer staffed and runs the Polar Express to keep Maine's two-foot gauge equipment running."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "What is the difference between coach and first class on the Maine Narrow Gauge Polar Express?",
+      "Coach has open seating on long wooden benches along the walls, facing inward, for $35 to $40. First class has reserved padded individual seats in a restored early 1900s car plus a ceramic mug, for $65 to $70."
+     ],
+     [
+      "Are the North Pole lights on during Portland Polar Express matinees?",
+      "No. On daylight matinees the North Pole and the lit displays along the route are not illuminated. Everything else, including Santa and the cocoa, is the same."
+     ],
+     [
+      "Is there will call for the Polar Express in Portland, Maine?",
+      "No. Tickets are emailed, and you show them on your phone or on paper when they are checked on the train."
+     ],
+     [
+      "Is the Maine Narrow Gauge Polar Express wheelchair accessible?",
+      "Only the Silver Bell car, which has a lift and four accessible seats at the coach price. All other cars need one or two steps."
+     ],
+     [
+      "What cookie is served on the Portland Polar Express?",
+      "A snickerdoodle from Two Fat Cats Bakery in Portland, with hot chocolate. A lactose-free cocoa is available if you ask Maine Narrow Gauge ahead."
+     ]
+    ],
+    "teaser": "Portland's Polar Express rides Maine's two-foot narrow gauge from Ocean Gateway, with coach benches facing into the car and restored first class coaches. Pick a train after sunset if you want the North Pole lights.",
+    "sources": [
+     "https://mainenarrowgauge.org/polarexpress/",
+     "https://mainenarrowgauge.org/mission-history/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Book a train after dark if the lights matter to you; the daylight matinees skip the illuminated North Pole, though they suit toddlers better."
+   }
   },
   {
    "about": [
@@ -12184,7 +12753,69 @@
    ],
    "sched_src": "https://nationalrailroad.org/events/polar-express-4/",
    "sched_checked": "2026-12-02",
-   "departures": 20
+   "departures": 20,
+   "story": {
+    "lede": "Baltimore's Polar Express runs at the museum that was the B&O Railroad Museum until July 2026 and is now the National Museum of Railroad History & Innovation, on the site where American railroading began. It is a two-hour evening on four weekends from November 28 to December 22: a live Hot Chocolate number, the train ride with Santa, then a North Pole of crafts, model trains and s'mores over an open fire.",
+    "sections": [
+     {
+      "h": "Four classes, and what each one buys you",
+      "p": [
+       "Every class rides in heated cars on padded seats and gets the show, cocoa, a sugar cookie and the bell. The difference is boarding order, seat choice and keepsakes. Bronze is general admission at $60 to $70 for adults and $50 to $60 for children, and museum members save 10% by entering their membership email as the offer code. Silver, $80 to $95, lets you pick your seats in family quads of two facing benches, bought in fours, and boards right after Gold.",
+       "Gold boards first with the best view of the pre-show, a mug for every paid ticket and a bag for the group. Gold booths, $120 to $125 a seat, are tables you choose, sold in fours; Gold individual seats are plush singles at $115 to $120 for adults. Mixing booths and single seats? Pick Booth 4 or Booth 5 and the museum will try to keep you together. Prices rise each weekend toward Christmas, so the November 28 and 29 trains are the least expensive."
+      ]
+     },
+     {
+      "h": "Use the event entrance on Arlington Street",
+      "p": [
+       "The Polar Express does not use the museum's front door at 901 W. Pratt Street. Free, secure event parking is at 1100 James Street, entered from Arlington Street, and the event entrance is through the North Car Shop off Arlington. With construction nearby, the museum asks drivers to approach on Lombard Street from MLK Boulevard. Anyone with mobility needs can be dropped at the top of the hill on Arlington by the event entrance.",
+       "The time on your ticket is when the doors open, not when the train leaves, and the evening runs about two hours from there."
+      ]
+     },
+     {
+      "h": "The North Pole comes after the ride",
+      "p": [
+       "After the train, the evening continues in the museum. Kids can get a photo with Santa, write him a letter, do holiday crafts and look at the model train layouts. The Candy Cane Cafe sells food and s'mores kits you toast over an open fire. Outside food is not allowed, so plan dinner around the cafe or after you leave.",
+       "Hero Boy and the Conductor greet you before boarding, and the Hot Chocolate song is performed live. The cookies contain wheat; the museum posts the full cookie and cocoa ingredients on its event page."
+      ]
+     },
+     {
+      "h": "Sensory kits, headphones and a quiet room",
+      "p": [
+       "The museum has prepared carefully for neurodivergent children. There are social narratives for children and for teens and adults to read before the visit, plus a sensory map. On the night you can pick up a take-home sensory kit with fidgets, visual schedule cards and earplugs at admissions or in the Roundhouse, borrow full-size headphones, and use a Sensory Station with dim light, soft landings and no costumed characters.",
+       "For mobility needs, buy Bronze Car A tickets; your party boards first. Tickets are not refundable, though ticket protection is offered at checkout, and exchanges through Etix must be made at least 48 hours ahead. Every guest two and up needs a ticket; under-twos are added as lap infants. The event runs rain or shine."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Where do we park for the Polar Express at the B&O Railroad Museum?",
+      "Free event parking is at 1100 James Street, entered from Arlington Street. The event entrance is the North Car Shop off Arlington Street, not the main museum entrance on Pratt Street."
+     ],
+     [
+      "What is the difference between Gold, Silver and Bronze on the Baltimore Polar Express?",
+      "Gold boards first, has the best view of the pre-show and includes a mug per ticket and a bag per group. Silver lets you pick family quad seats. Bronze is general admission and is the class for guests who need accessible seating."
+     ],
+     [
+      "What happens after the train at the National Museum of Railroad History & Innovation Polar Express?",
+      "You arrive at the museum's North Pole for photos with Santa, letters to Santa, holiday crafts, model train layouts and the Candy Cane Cafe, which sells s'mores kits."
+     ],
+     [
+      "Is the Baltimore Polar Express good for children with sensory needs?",
+      "Yes. The museum offers social narratives, a sensory map, take-home sensory kits with earplugs, loaner headphones and a dim, character-free Sensory Station."
+     ],
+     [
+      "Is there food at the Baltimore Polar Express?",
+      "Yes, at the Candy Cane Cafe in the museum's North Pole after the ride, which also sells s'mores kits for the open fire. Outside food is not allowed."
+     ]
+    ],
+    "teaser": "Baltimore's Polar Express is a two-hour evening at the birthplace of American railroading, ending at a North Pole with crafts, model trains and s'mores. Park at 1100 James Street and enter on Arlington, not Pratt.",
+    "sources": [
+     "https://nationalrailroad.org/events/polar-express-4/",
+     "https://nationalrailroad.org/about/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Park at 1100 James Street and walk in through the North Car Shop on Arlington Street; the museum's Pratt Street front door is not the event entrance."
+   }
   },
   {
    "about": [
@@ -12375,7 +13006,70 @@
    "fee_note": "$5 heritage fee",
    "sched_src": "https://wmsr.com/the-polar-express-train-ride",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Western Maryland Scenic Railroad runs The Polar Express from its depot at 13 Canal Street in Cumberland, on the old Western Maryland Railway's Connellsville Extension, from November 21 right through Christmas Eve. The ride is an hour, the train is climate controlled, and the seats run all the way from a $40 coach seat to an eight-person table in a dome car.",
+    "sections": [
+     {
+      "h": "Five classes, from a coach seat to the dome",
+      "p": [
+       "Coach is $40 and gets cocoa, a sugar cookie and the silver bell. First class, $90, adds a souvenir mug and an ornament. Table class puts the family at its own table, $153 for two or $305 for four, with the ornament but no mug. The Paducah Club is $110 a seat in its lounge or $375 for a table of four, and brings the mug, the ornament and one copy of the book per booking.",
+       "Dome class is the top of the line: $555 for a table of four or $1,070 for eight, up in one of the railroad's dome cars with the mug and ornament. Every ticket carries a $5 heritage fee that goes to keeping the locomotives and cars running. Children two and under ride free on a lap."
+      ]
+     },
+     {
+      "h": "Late trains and the steam question",
+      "p": [
+       "On peak dates the railroad adds 8:30 pm value departures, coach only, at $40 a seat. Check them when the earlier trains on a busy date are gone and your children can manage a late night.",
+       "The railroad's steam engine, No. 1309, is down for repairs. Western Maryland says it hopes to have her on some Polar Express trains but will not announce steam dates until the repairs are finished, so book expecting a diesel and count steam as a bonus."
+      ]
+     },
+     {
+      "h": "Downtown Cumberland on a Polar Express night",
+      "p": [
+       "Arrive 40 to 45 minutes before departure to park, collect your golden tickets and look around the gift shop. On weekends a free shuttle runs around downtown Cumberland, so you can park once and reach the station, shops, restaurants and the downtown Christmas tree. Families making a weekend of it can walk three minutes from the Fairfield Inn & Suites, which offers special rates, or stay at the new Wills Hotel about five minutes away.",
+       "The train runs in all weather unless a national weather emergency is declared, and there are several restrooms on board. Cocoa and sugar cookies are served; if anyone has an allergy you may carry your own substitutes aboard."
+      ]
+     },
+     {
+      "h": "Tickets turn into credit, not cash",
+      "p": [
+       "Polar Express tickets are not refundable, including for missed trains or bad weather. If you cancel, you get an in-house credit that never expires and can be used on the railroad's other trains, such as the Frostburg Flyer up Helmstetter's Curve to Frostburg, the winter brunch trains or the summer ice cream trains, but not on a future Polar Express.",
+       "Wheelchairs can be carried only in standard coach, boarding at the Cumberland depot, because the historic cars are not all accessible. Contact the ticket office before booking so it can plan for you."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How much is the Polar Express in Cumberland, Maryland?",
+      "Coach is $40, first class $90, table class $153 for two or $305 for four, the Paducah Club $110 a seat or $375 a table, and dome class $555 for four or $1,070 for eight. A $5 heritage fee is added."
+     ],
+     [
+      "Is the Western Maryland Scenic Railroad Polar Express pulled by steam?",
+      "Not for now. Steam engine No. 1309 is under repair, and the railroad will announce any steam dates only once repairs are complete."
+     ],
+     [
+      "What happens if I cancel my WMSR Polar Express tickets?",
+      "No refund, but you get an in-house credit that does not expire and can be used on the railroad's other trains, though not on a future Polar Express."
+     ],
+     [
+      "When should we arrive for the Polar Express at Cumberland?",
+      "40 to 45 minutes before departure, to park, pick up golden tickets and visit the gift shop. A free weekend shuttle runs around downtown Cumberland."
+     ],
+     [
+      "Where can we stay for the Cumberland Polar Express?",
+      "The Fairfield Inn & Suites is a three-minute walk from the station and offers special rates, and the Wills Hotel is about five minutes away in downtown Cumberland."
+     ]
+    ],
+    "teaser": "Western Maryland's Polar Express leaves downtown Cumberland through Christmas Eve, with seats from a $40 coach chair to an eight-top in the dome car. Late 8:30 pm coach trains help on sold-out peak nights.",
+    "sources": [
+     "https://wmsr.com/the-polar-express-train-ride",
+     "https://wmsr.com/faqs-polar-express-train-ride",
+     "https://wmsr.com/our-history"
+    ],
+    "checked": "2026-12-02",
+    "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
+   }
   },
   {
    "about": [
@@ -12879,7 +13573,69 @@
    ],
    "sched_src": "https://www.capetrain.com/rides/the-polar-express-train-ride/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Cape Cod Central Railroad runs The Polar Express from the Buzzards Bay depot at 70 Main Street, a mile down Main Street from the rotary by the canal bridges. The train heads north to a North Pole whose location the railroad keeps secret, about 90 minutes out and back, on select days from November 22 to December 23.",
+    "sections": [
+     {
+      "h": "Five classes in very different cars",
+      "p": [
+       "Standard class, $64 to $79 for adults and $54 to $69 for children 3 to 12, is in rows on a double-decker car, two seats on one side of the aisle and three on the other, reached by stairs. First class, $99 to $114, seats groups of four facing each other or in a row in single-level cars, every group at a window, with a reusable Polar Express tumbler for each paid ticket but no table.",
+       "The table classes are sold only as whole tables. Deluxe, $390 to $440 for four, puts you at padded dining chairs in a restored 1937 car or at booths on the lower level of a dome car, four steps down. Premium, $435 to $535 for four or $695 to $795 for six, is booth seating upstairs in the dome under panoramic windows, six steps up, with a ceramic mug for each paid ticket. Each of the two dome cars has only one table for six. Book every ticket in one class and one reservation, or your party will be split between cars."
+      ]
+     },
+     {
+      "h": "The 2 pm matinee costs less for a reason",
+      "p": [
+       "On select dates a 2 pm matinee runs at $15 less per seat in standard and first class, and less per table. The railroad is upfront that the North Pole is then seen in daylight, without the evening lights; everything else is the same. For toddlers who need an early dinner and bedtime, it is the train to book. Evening trains leave at 4:30 and 7, with a 6 pm train on some Thursdays.",
+       "Children under three ride as babe-in-arms for $10 with a paying adult, and still get a golden ticket, bell, cookie and cocoa, but not the tumbler or mug."
+      ]
+     },
+     {
+      "h": "At the Buzzards Bay depot",
+      "p": [
+       "Arrive 45 to 60 minutes early. Will call opens two hours before the first train of the day; give the name on the reservation and you get boarding passes with your seats. Seats are assigned several days ahead and cannot be changed at the depot, so make any request to sit near friends on separate bookings in advance. Boarding starts 30 minutes before departure, and the train will not wait.",
+       "The depot has parking, the ticket office, a gift shop with official merchandise, a Letters to Santa station and restrooms. Any seats left unsold go on sale at the depot on the day, first come, first served."
+      ]
+     },
+     {
+      "h": "Changes, food and wheelchairs",
+      "p": [
+       "Tickets are non-refundable. To reschedule, contact the reservations office at least four days before your trip. Walker's Shortbread and hot chocolate are served, and the cookies are not guaranteed nut free; you can bring your own treat and the dancing chefs will deliver it to your child. This is not a dining train, so eat before or after.",
+       "A lift serves the first class and deluxe cars. First class takes wheelchairs of any size, and two first class cars have accessible restrooms; book a First Class Wheelchair ticket. The two deluxe cars each take up to two wheelchairs no wider than 26 inches, with no accessible restroom. Standard and premium seating both involve stairs."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How long is the Cape Cod Central Polar Express?",
+      "About 90 minutes from departure to return, from the Buzzards Bay depot at 70 Main Street. Allow extra time for parking, will call and the gift shop."
+     ],
+     [
+      "What is the cheapest Polar Express ticket on Cape Cod?",
+      "A child's standard class seat on a 2 pm matinee, $54. Matinees cost less because the North Pole is seen in daylight."
+     ],
+     [
+      "Can we sit together on the Cape Cod Polar Express?",
+      "Yes, if everyone is on one reservation in the same class of service. Different classes ride in different cars, and seats cannot be changed at the depot."
+     ],
+     [
+      "Which car is best for a wheelchair on the Cape Cod Polar Express?",
+      "First class, which takes wheelchairs of any size and has accessible restrooms in two cars. Book a First Class Wheelchair ticket."
+     ],
+     [
+      "When do the Cape Cod Polar Express trains leave?",
+      "At 2 pm on select matinee dates, and at 4:30 and 7 pm, with a 6 pm train on some Thursdays, from Buzzards Bay on select days November 22 to December 23."
+     ]
+    ],
+    "teaser": "Cape Cod's Polar Express leaves Buzzards Bay for a 90-minute trip north to a secret North Pole, with seats from double-decker rows to booths upstairs in a dome car. The 2 pm matinees cost less and suit toddlers.",
+    "sources": [
+     "https://www.capetrain.com/rides/the-polar-express-train-ride/",
+     "https://www.capetrain.com/about/polar-express-frequently-asked-questions/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Keep the whole party in one class and one reservation; two classes ride in two different cars, and seats cannot be changed at the depot."
+   }
   },
   {
    "about": [
@@ -14886,7 +15642,70 @@
    "fee_note": "$5.00 fee",
    "sched_src": "https://www.stlpolarexpressride.com/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "St. Louis Union Station runs The Polar Express from its Train Park at 201 S. 18th Street, November 13 to December 30, with the North Pole just north of the Gateway Arch grounds. The ride itself is about 45 minutes, trains leave at 4:30, 6:00 and 7:15 pm with an 8:30 on some dates, and the seats run from $20 Holiday Saver seats to a glass-roofed dome car.",
+    "sections": [
+     {
+      "h": "Every car has a name, and a price to match",
+      "p": [
+       "Holiday Saver is the Arctic Circle car: seats facing into the middle of the car in rows of five, from about $20, sold in any number, and the first to sell out. Coach, in Silver Bells, Glacier Gulch and Grand Rapids, is forward-facing rows of two and two from $35. First class puts four seats around a table in Northern Lights, Caribou Crossing, North Pole or Flat Top Tunnel, sold only in fours from $45, with a souvenir mug and a digital photo.",
+       "The premium cars are Santa's Sleigh and Silver Chalet. Upstairs in the dome, from $115, you get a cushioned booth at a table under an all-glass roof, sold in fours. Downstairs in the lower lounge, from $100, it is armchairs in Silver Chalet, which you can book in any number, or couches in Santa's Sleigh, sold in fours. Premium adds the mug, the photo and a retail coupon. Prices climb in the week of Christmas and ease after it."
+      ]
+     },
+     {
+      "h": "Free rides that come with the ticket",
+      "p": [
+       "Union Station adds extras that change by month. Every November rider gets a free ticket to one Wheel Park attraction: the Wheel, the carousel, mini golf, or one of the three newest rides, the Wave Swinger, the Loco Motion coaster or the Flying Louie pirate ship. Weekday riders in December, Monday to Friday, get a free Elfie Express ticket.",
+       "St. Louis Union Station Hotel, a Curio Collection by Hilton, sells packages with the ride, and the station also runs Pancakes with Santa if you would rather start with breakfast."
+      ]
+     },
+     {
+      "h": "Times on the ticket and the $5 parking",
+      "p": [
+       "Each train has four times. For the 4:30, the event opens at 3:30, boarding starts at 4:00 and you are back at 5:15, and the later trains follow the same pattern. Doors close 10 minutes before departure and late arrivals cannot board. The station suggests arriving 45 minutes ahead to check in at the depot tent, take a family photo and enjoy the activities.",
+       "Park in the main Union Station lot off 18th Street. You prepay $5 by card on the way in, follow flaggers to the event area, and on the way out insert the entry ticket first, then the parking voucher. No cash is taken at the exit. Strollers stay in a secure area at the event entrance; children two and under ride free on a lap."
+      ]
+     },
+     {
+      "h": "An allergy-friendly cookie and quieter trains",
+      "p": [
+       "The cookie is a Homefree gluten-free chocolate chip cookie, made in a facility free of peanuts, tree nuts, eggs, dairy, soy, wheat and sesame, a real help for families managing food allergies. Sensory friendly trains run Monday, November 23 and Tuesday, December 1 at 4:30, 6:00 and 7:15 in the Grand Rapids and Northern Lights cars, with lower lights and music and quieter characters.",
+       "An EMT rides every train. For accessible seating, call the station's reservations line before booking, because not every historic car is fully accessible. Tickets are non-refundable and non-exchangeable, though agents will try to move you if another train has room."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Where is the North Pole on the St. Louis Polar Express?",
+      "Just north of the Gateway Arch grounds. The train leaves St. Louis Union Station, goes to the North Pole and returns, about 45 minutes in all."
+     ],
+     [
+      "What is the cheapest Polar Express ticket in St. Louis?",
+      "Holiday Saver, from about $20, in the Arctic Circle car with seats facing the middle of the car. It sells out first."
+     ],
+     [
+      "How much is parking for the St. Louis Polar Express?",
+      "$5 per car, prepaid by card when you enter the main Union Station lot off 18th Street. No cash is accepted."
+     ],
+     [
+      "Is the St. Louis Union Station Polar Express cookie allergy friendly?",
+      "Yes. It is a Homefree gluten-free chocolate chip cookie made in a facility free of peanuts, tree nuts, eggs, dairy, soy, wheat and sesame."
+     ],
+     [
+      "Is there a sensory friendly Polar Express in St. Louis?",
+      "Yes, on Monday, November 23 and Tuesday, December 1 at 4:30, 6:00 and 7:15 pm in the Grand Rapids and Northern Lights cars, with lower lights and music."
+     ]
+    ],
+    "teaser": "St. Louis rides from Union Station to a North Pole just north of the Arch, with seats from $20 Holiday Saver seats to a glass-roofed dome. November riders get a free Wheel Park ride, and the cookie is allergy friendly.",
+    "sources": [
+     "https://www.stlpolarexpressride.com/",
+     "https://stlpolarexpressride.com/the-polar-express-train-ride-",
+     "https://www.stlpolarexpressride.com/faq"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Ride in November if you can: every November rider gets a free ticket to one Wheel Park attraction at Union Station."
+   }
   },
   {
    "about": [
@@ -14980,7 +15799,69 @@
    "fee_note": "$14 fee per adult ticket and $7 per child ticket",
    "sched_src": "https://bransontrain.com/the-polar-express/",
    "sched_checked": "2026-12-02",
-   "departures": 2
+   "departures": 2,
+   "story": {
+    "lede": "Branson Scenic Railway runs The Polar Express from its depot at 206 E. Main Street in downtown Branson, on select dates from November 12 to January 2, so it keeps running into the new year. The train rides the old White River Railway, the Ozarks line finished in 1905 that the town of Branson grew up around, for an hour and fifteen minutes through the woods and neighborhoods around downtown.",
+    "sections": [
+     {
+      "h": "Up in the dome or down at a table",
+      "p": [
+       "There are five classes, and the dome is the reason to look closely. Coach is vintage golden-age coaches, seats sold in any number, and you may share a section. Deluxe coach adds a table, $51 to $71 for adults and $39 to $59 for children. First class is table and chairs in the lower level of the premium cars with a ceramic mug, $61 to $84 for adults.",
+       "Upstairs, Deluxe Coach Dome is coach seating in the upper level of a dome car, $61 to $84, and First Class Dome is a table up there with the mug, $71 to $94 for adults and $61 to $84 for children. In first class and both domes, seats are sold in pairs, and your table or section is shared unless you buy every seat in it, so a family of three or five should count seats before choosing. Taxes are added to all prices, and lap infants under two are $8 in any class."
+      ]
+     },
+     {
+      "h": "Value nights early in the season",
+      "p": [
+       "Every class is priced by date: value, standard or peak, with the same show on all three. The railroad itself suggests the value dates early in the season for the lowest prices. A value night in deluxe coach costs a family of two adults and two children $180 before tax; the same seats on a peak night cost $260.",
+       "You pick your exact seats from a chart at checkout. Groups of 20 or more are asked to book by phone."
+      ]
+     },
+     {
+      "h": "Parking downtown and the platform deadline",
+      "p": [
+       "The time on your ticket is showtime, when boarding begins; the ride itself is an hour and fifteen minutes and the whole visit about two hours. Arrive about 40 minutes early to park and check in at the depot. The boarding platform closes 10 minutes after showtime, and no one boards after that.",
+       "The railroad's lot is across the street next to the Starbucks at 201 E. Main, but it is small and tickets are checked at the gate. Overflow paid parking is on Sycamore Street across from the Branson Convention Center or in the Branson Landing garage. You can drop the family at the depot first. The platform is unheated, so coats over pajamas."
+      ]
+     },
+     {
+      "h": "Cancel early or not at all",
+      "p": [
+       "Polar Express tickets can be cancelled for a refund, less $14 per adult and $7 per child, until 60 days before departure. Inside 60 days they become non-refundable, with no exceptions for illness, weather or road closures, though you can move to another date this season for $6 a ticket. Changes are made by phone, not online.",
+       "Doorways fit wheelchairs up to 24 inches wide; wider chairs need a transfer to one of the railroad's chairs. There are wheelchair spaces with companion seats, but no accessible restroom on the train, only at the depot. Restrooms on board are limited, and staff may walk you to another car. No alcohol, pets or emotional support animals, and no firearms."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "What is First Class Dome on the Branson Polar Express?",
+      "Table seating in the upper level of a dome car with a ceramic mug, $71 to $94 for adults and $61 to $84 for children plus tax. Seats are sold in pairs and tables are shared unless you buy every seat."
+     ],
+     [
+      "How long is the Branson Scenic Railway Polar Express?",
+      "The train ride is an hour and fifteen minutes, and the whole visit about two hours. Arrive about 40 minutes before showtime."
+     ],
+     [
+      "Where do you park for the Polar Express in Branson?",
+      "In the railroad's small lot across from the depot at 201 E. Main Street, next to Starbucks, or in paid parking on Sycamore Street or the Branson Landing garage."
+     ],
+     [
+      "Can I cancel Branson Polar Express tickets?",
+      "Yes, until 60 days before departure, less $14 per adult and $7 per child. After that they are non-refundable, but you can reschedule within the season for $6 a ticket by phone."
+     ],
+     [
+      "Do babies need a ticket on the Branson Polar Express?",
+      "Lap infants under two pay $8 in any class. Everyone else needs a seat, chosen from the seating chart at checkout."
+     ]
+    ],
+    "teaser": "Branson's Polar Express leaves the downtown depot on the 1905 White River line and runs into January, with dome cars upstairs. Value nights early in the season cost nearly a third less than peak nights.",
+    "sources": [
+     "https://bransontrain.com/the-polar-express/",
+     "https://bransontrain.com/history/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Decide early. Tickets can be cancelled for a refund until 60 days before departure, and after that they cannot."
+   }
   },
   {
    "about": [
@@ -15489,7 +16370,69 @@
    "page": "/christmas-train-rides/nevada/polar-express-train-ride-carson-city",
    "sched_src": "https://vtrailway.com/train-excursions/polar-express/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "The V&T Railway runs Nevada's Polar Express from its Carson City depot at 4650 Eastgate Siding Road, on the revived Virginia & Truckee, the Queen of the Short Lines that carried Comstock silver from 1869 until its last original train in 1950. The diesel-hauled round trip takes an hour, always after dark, to a North Pole the railway redecorates with new lights every year.",
+    "sections": [
+     {
+      "h": "Benches come in pairs; the VIP cars do not",
+      "p": [
+       "Coach seating is two-person benches sold whole, so a family of three needs two benches. Classic coach cars hold about 70 people each. Deluxe coach, the newest option, has plush red bench seats and fewer passengers per car, also sold as whole benches.",
+       "The VIP choices are where this railway is different. The Parlor Car Sitting Room sells individual Victorian-style seats. A VIP private table seats four in a historic dining car. The Family Lounge puts a group of up to 12 in part of the Ardelle Mae, a restored 1904 Bangor and Aroostook private car with wooden sides; lap babies do not count toward the 12. The VIP Private Room takes a party of 15. Every VIP ticket gets cocoa in a keepsake ceramic mug and a large Christmas cookie."
+      ]
+     },
+     {
+      "h": "A live show, so stay in your seat",
+      "p": [
+       "The ride is a fully staged performance with costumed actors, music and narration, and the railway asks riders to stay seated and keep their voices down during it. Storybooks are on board for anyone who has not read it, and the conductor will sign your own copy; the depot sells them if you do not have one. Cocoa and treats come to your seat, with gluten-free options, and Santa hands every rider a silver bell.",
+       "Children under two ride free on a lap. Everyone two and up needs a ticket, and buying together in one transaction is what keeps a group seated together, though the railway cannot guarantee it."
+      ]
+     },
+     {
+      "h": "Leave the stroller in the car",
+      "p": [
+       "The aisles and doors are narrow and there is no storage on board, so strollers, large diaper bags, wheelchairs and walkers stay at the depot or in your car. Wheelchair ramps are on site; contact the railway before you arrive and staff will help with boarding.",
+       "Tickets can be collected at the depot 30 minutes before departure, but the railway wants you there at least 45 minutes ahead, and the train does not wait. It runs rain or shine. There are no discounts on this event, including for groups, and no alcohol is allowed."
+      ]
+     },
+     {
+      "h": "Make a weekend of Carson City",
+      "p": [
+       "Several Carson City hotels offer Polar Express room rates; ask each hotel directly. The Nevada State Railroad Museum is a few minutes from the depot and is full of preserved Nevada locomotives and cars, a good daytime stop before an evening train. In other seasons the railway runs trains between Carson City and Virginia City and between Virginia City and Gold Hill on the old Comstock line. Tickets usually go on sale in September."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Do you have to buy a whole bench on the Carson City Polar Express?",
+      "Yes, in classic and deluxe coach. Each bench seats two and half benches are not sold. VIP parlor seats are sold individually."
+     ],
+     [
+      "What is the Ardelle Mae on the V&T Railway Polar Express?",
+      "A restored 1904 Bangor and Aroostook wooden-sided private car. The VIP Family Lounge seats one group of up to 12 in part of it, with cocoa in ceramic mugs."
+     ],
+     [
+      "Can I bring a stroller on the V&T Polar Express?",
+      "No. Strollers, large bags, wheelchairs and walkers stay at the depot or in your car because the aisles and doors are narrow. Ramps and boarding help are available if you call ahead."
+     ],
+     [
+      "When should we get to the Carson City depot for the Polar Express?",
+      "At least 45 minutes before departure, at 4650 Eastgate Siding Road. The train leaves on time and late riders are not refunded."
+     ],
+     [
+      "Does the V&T Polar Express run in bad weather?",
+      "Yes. The V&T Railway's diesel train heads to the North Pole rain or shine, always after dark."
+     ]
+    ],
+    "teaser": "Nevada's Polar Express runs at night from Carson City on the revived Virginia & Truckee, with a North Pole that gets new lights every year. Coach is sold by the two-person bench; VIP groups can take part of a 1904 private car.",
+    "sources": [
+     "https://vtrailway.com/train-excursions/polar-express/",
+     "https://vtrailway.com/history/",
+     "https://vtrailway.com/history/equipment-2/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
+   }
   },
   {
    "about": [
@@ -16638,7 +17581,70 @@
    "page": "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
    "sched_src": "https://whippanythepolarexpressride.com/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "North Jersey's Polar Express boards at Whippany Station, 1 Railroad Plaza, on the Morristown & Erie Railway, for an hour-long show on rails through the woods and neighborhoods around Whippany. Rail Events Productions stages it, and the big choice here is which kind of car you ride: restored commuter coaches set up like a theater, or 1940s first class cars with reclining armchairs.",
+    "sections": [
+     {
+      "h": "Theater seats or armchairs",
+      "p": [
+       "Coach cars hold about 100 people in restored commuter coaches, three seats on one side of the aisle and two on the other, all turned to face the middle of the car so everyone can watch the cast. Coach is $67 for adults and $59 for children 2 to 11 on value dates, $79 and $70 on standard dates, and $91 and $82 on premium dates, fees and tax included.",
+       "First class is the other experience: 48 or 54 people in a restored 1940s coach, overstuffed reclining chairs two and two, big windows, more legroom, every seat facing forward, and a ceramic mug for each passenger. It costs $98 for adults and $90 for children on value and standard dates, and $109 and $101 on premium dates. First class costs the same on value and standard dates, so on a standard night the step up from coach is only $19 for an adult."
+      ]
+     },
+     {
+      "h": "Look past the sold-out weekends",
+      "p": [
+       "The organizer's own advice: many weekend dates fill soon after tickets go on sale in summer, and families who see their date gone often stop looking. November dates and weekdays have far more room, often well into the season. You choose your exact seats from a chart at checkout.",
+       "There is no outdoor North Pole set in 2026. Santa boards during the show to give each guest the first gift of Christmas, and car hosts, dancing chefs with cocoa and Walker's Shortbread, and carols fill the hour. This year's sensory friendly trains, with softer sound, limited strobe effects and normal lighting, ran on December 1; watch for them again next season."
+      ]
+     },
+     {
+      "h": "Parking costs $12, and it goes in the cart",
+      "p": [
+       "Every car needs a $12 parking pass, added to your order at checkout; the confirmation is the pass. The lot is a short walk from the station. Accessible parking is next to the station, and a family member with mobility needs can be dropped at the station while someone parks.",
+       "The time on your ticket is showtime, when boarding starts. Plan to arrive about an hour before it to park and check in, because nobody boards once the box office closes at showtime. Bring coats: the platform is unheated."
+      ]
+     },
+     {
+      "h": "Wheelchairs ride in coach",
+      "p": [
+       "The station and train are accessible by a mobile lift, with wheelchair spaces and companion seats in some coach cars. The 1940s first class cars are too narrow for wheelchairs, and there is no accessible restroom on the train, only in the station. Restrooms on board are limited, and staff may walk you to the nearest one in another car.",
+       "Tickets are not refundable, but names can be changed before the event through the link in your confirmation. Children under two ride free on a lap with a named free infant ticket; they get a bell but no cocoa or cookie."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "What is First Class on the Whippany Polar Express?",
+      "Seats in restored 1940s coaches with overstuffed reclining chairs two by two, large windows and a ceramic mug for each passenger. All first class seats face forward."
+     ],
+     [
+      "How much is parking for the Polar Express in Whippany?",
+      "$12 per car, added to your ticket order at checkout. The lot is a short walk from Whippany Station at 1 Railroad Plaza."
+     ],
+     [
+      "Can I get Whippany Polar Express tickets if weekends are sold out?",
+      "Often, yes. The organizer says November dates and weekdays keep good availability well into the season even when weekends sell out."
+     ],
+     [
+      "Is first class on the Whippany Polar Express wheelchair accessible?",
+      "No. The 1940s first class cars are too narrow, so wheelchair spaces are in select coach cars, reached by a lift on the platform."
+     ],
+     [
+      "Is there a sensory friendly Polar Express in Whippany?",
+      "Yes, this year on December 1 at 3:25 and 5:25 pm, with softer sound, limited strobe effects and normal car lighting. Watch for the dates again next season."
+     ]
+    ],
+    "teaser": "New Jersey's Polar Express boards at Whippany Station on the Morristown & Erie, with coach seats facing the cast or 1940s first class recliners. Weekdays and November dates stay open long after weekends sell out.",
+    "sources": [
+     "https://whippanythepolarexpressride.com/faq/",
+     "https://whippanythepolarexpressride.com/the-ride/",
+     "https://whippanythepolarexpressride.com/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "If your weekend is sold out, look at November and weekday trains; the organizer says those keep good availability well into the season."
+   }
   },
   {
    "about": [
@@ -16794,7 +17800,70 @@
    ],
    "sched_src": "https://877trainride.com/polarexpress.htm",
    "sched_checked": "2026-12-02",
-   "departures": 36
+   "departures": 36,
+   "story": {
+    "lede": "Delaware River Railroad Excursions has run The Polar Express from Lehigh Junction in Phillipsburg for over 20 years, which it says makes this the original Polar Express ride in the New York area. The 90-minute round trip runs Friday to Sunday from November 27 to December 20, with a reading of the book by Liam Neeson, and tickets are $48 for adults and $38 for children.",
+    "sections": [
+     {
+      "h": "Tickets go on sale July 1 at midnight",
+      "p": [
+       "This one sells out early. Sales open online at midnight on July 1, and the railroad sells only online, never by phone. Saturdays have four trains, at 2, 4, 6 and 8 pm; Fridays run at 6 and 8; Sundays at 2, 4 and 6. A 2 pm train is the gentle option for small children, and the 6 and 8 pm trains run after dark.",
+       "All sales are final, with no partial refunds if part of your group cannot come. If someone is sick, the railroad will try to move you to another train when seats exist. Bring the order confirmation on your phone to the ticket booth and collect the actual tickets before you board."
+      ]
+     },
+     {
+      "h": "Park in Lot B and take the shuttle",
+      "p": [
+       "Parking is the part to plan. On Polar Express nights the main lot by the ticket booth, Lot A on Market Street, is closed to parking. Free shuttles run from Lot B, by the free bridge, which is the railroad's largest lot and the one it recommends, and from Lot C on South Main Street across from Joe's Steak Shop, to the corner by Lot A. From the shuttle corner it is about an 850-foot walk up the street to the ticket booth.",
+       "The railroad says to allow at least 30 minutes just to park. Street parking along South Main Street is also an option. There is no station building; the ticket booth is at 38 Market Street."
+      ]
+     },
+     {
+      "h": "On board, and what to bring",
+      "p": [
+       "Car hosts punch golden tickets, dancing chefs bring hot chocolate and cookies, the soundtrack plays, and Santa comes through the train. The train has a gift car and a snack car with chips, candy, soda and water, and on Polar Express nights a food vendor at the station sells hot carnival-style food. You are welcome to bring your own food and drinks, just no alcohol.",
+       "Pajamas are part of the fun, but you will spend time outdoors walking from the shuttle and waiting at the booth, so bring real coats and shoes."
+      ]
+     },
+     {
+      "h": "Who runs the train",
+      "p": [
+       "The railroad is operated by the New York Susquehanna & Western Technical & Historical Society, a volunteer nonprofit formed in 1988 to preserve the history of the Susquehanna and New Jersey railroading. Its members, from mechanics to college professors, run the trains and keep its steam program going, and the Polar Express is one of its big events alongside the River Train, the Warren County Winery Train and the gem-panning Susquehanna Mining Company trips the rest of the year. The line follows the Delaware River south toward Riegelsville."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When do Phillipsburg Polar Express tickets go on sale?",
+      "At midnight on July 1, online only. The railroad says they sell out very quickly."
+     ],
+     [
+      "Where do we park for the Polar Express in Phillipsburg, NJ?",
+      "In Lot B by the free bridge, the largest lot, or Lot C on South Main Street, and take the free shuttle. The main lot by the ticket booth is closed to parking on Polar Express nights. Allow 30 minutes to park."
+     ],
+     [
+      "How much is the Delaware River Railroad Polar Express?",
+      "$48 for adults and $38 for children. All sales are final."
+     ],
+     [
+      "Can we bring food on the Phillipsburg Polar Express?",
+      "Yes, you may bring your own food and drinks, but no alcohol. A snack car sells chips, candy and drinks, and a food vendor at the station sells hot food."
+     ],
+     [
+      "When does the Phillipsburg Polar Express run?",
+      "Friday to Sunday, November 27 to December 20: Fridays at 6 and 8 pm, Saturdays at 2, 4, 6 and 8 pm, and Sundays at 2, 4 and 6 pm, from Lehigh Junction."
+     ]
+    ],
+    "teaser": "What its railroad calls the New York area's original Polar Express leaves Lehigh Junction in Phillipsburg for a 90-minute trip with Liam Neeson reading the book. Tickets go on sale July 1 at midnight, and parking is by shuttle from Lot B.",
+    "sources": [
+     "https://877trainride.com/polarexpress.htm",
+     "https://877trainride.com/parking.htm",
+     "https://877trainride.com/faq.html",
+     "https://877trainride.com/about.html"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Park in Lot B by the free bridge and take the shuttle; the lot by the ticket booth is closed to parking on Polar Express nights."
+   }
   },
   {
    "about": [
@@ -19846,7 +20915,69 @@
    ],
    "fee_note": "Plus a $4 fee.",
    "sched_src": "https://dennisondepot.org/events/polar-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Ohio's Polar Express leaves the Dennison Railroad Depot Museum, the World War II canteen where nearly 4,000 volunteers fed 1.3 million passing soldiers and now a National Historic Landmark. It runs only two long weekends, December 3 to 6 and 10 to 13, in vintage coaches, with local children as the elves and volunteers reading the story.",
+    "sections": [
+     {
+      "h": "First class and deluxe start in a warm waiting room",
+      "p": [
+       "Coach passengers are met by the conductor outside and board from the platform, so they wait in the weather. Deluxe and first class passengers wait inside the First Class Waiting Room, are collected by the conductor and board first, and each child aged 1 to 12 gets an engineer's cap and a wooden train whistle. First class adds tables or seat trays and another treat. On a cold December night in eastern Ohio, that indoor wait is a real difference for small children.",
+       "First class private compartments seat up to six for $595 plus a $10 fee, and whole cars can be rented, from a 28-seat first class car at $3,000 to a 72-seat coach at up to $4,800, with your own gifts for Santa to hand out. First class tickets are sold only by phone."
+      ]
+     },
+     {
+      "h": "Three price levels by night and hour",
+      "p": [
+       "Prime time (Friday at 6, Saturday at 6 or 8, Sunday at 6) is $65 coach, $74 deluxe and $85 first class. Standard times (Thursday at 6, Friday at 8, the Saturday and Sunday 2 and 4 pm trains) are $4 to $5 less: $60, $70 and $80. Downtime trains, Thursday and Sunday at 8 pm, are cheapest: $55, $66 and $75. Each ticket has a $4 non-refundable fee.",
+       "Every passenger from one year old needs a seat, so only babies under one ride on a lap. Buy the whole party in one order with one card to sit together; you cannot remove people or change the date after ordering. Groups of four usually face each other; a fifth person sits across the aisle."
+      ]
+     },
+     {
+      "h": "Gates close five minutes before the train",
+      "p": [
+       "The museum suggests arriving an hour early. Boarding starts half an hour before departure, and the gates close five minutes before, so arriving at the departure time means missing the train, with no refund. Tickets are mailed from October; orders in the last week are held at will call. Strollers go to the stroller parking by the depot, and car seats need their own paid seat because the vintage coaches have no seat belts.",
+       "Skip slippers, open-toed or heeled shoes, long scarves and curly elf shoes for boarding. At the North Pole you see Santa and his workshop through the window; nobody gets off. Santa boards and gives each child a jingle bell from his reindeer's harness."
+      ]
+     },
+     {
+      "h": "Before and after the train",
+      "p": [
+       "There are photo spots everywhere: the business car's observation deck, a sleigh, the soldiers at the depot entrance, a baggage cart full of presents and Bing's House decorated for Christmas. Kids can climb into a caboose and stand next to a big steam engine in the museum's outdoor collection. Gift shops are in the Whistle Stop Railway shop and across the street in the Streetside Center with local vendors, and the museum points families to Dennison Yard and Pangrazio's for dinner.",
+       "The vintage cars are not ADA compliant and lift space for wheelchairs is limited, so call the museum before booking. Trains run in any weather; tickets are final unless the museum or the railroad cancels."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Polar Express at the Dennison Depot in 2026?",
+      "December 3 to 6 and December 10 to 13, with Thursday and Friday trains at 6 and 8 pm and weekend trains at 2, 4, 6 and 8 pm."
+     ],
+     [
+      "What do First Class and Deluxe passengers get on the Dennison Polar Express?",
+      "They wait in the indoor First Class Waiting Room, board first with the conductor, and each child 1 to 12 gets an engineer's cap and wooden whistle. First class adds tables or trays and another treat."
+     ],
+     [
+      "Do babies need a ticket on the Dennison Polar Express?",
+      "Yes, from one year old every passenger needs a seat. A baby carrier also needs its own ticket, since the coaches have no seat belts."
+     ],
+     [
+      "What is the cheapest Polar Express ticket at the Dennison Depot?",
+      "Coach on a downtime train, Thursday or Sunday at 8 pm, for $55 plus the $4 ticket fee."
+     ],
+     [
+      "Can we rent a whole car on the Dennison Polar Express?",
+      "Yes. A 28-seat first class car is $3,000 and a 44-seat one $4,000, and coach cars for 60 or 72 run $3,750 to $4,800; private compartments for six are $595 plus a $10 fee."
+     ]
+    ],
+    "teaser": "Ohio's Polar Express runs two long weekends from the Dennison Depot, a WWII canteen and National Historic Landmark, with local children as elves. Deluxe and first class wait indoors and board first.",
+    "sources": [
+     "https://dennisondepot.org/events/polar-express/",
+     "https://dennisondepot.org/about/historic-landmark/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Pay the few dollars more for Deluxe on a cold night: Deluxe and First Class wait in the warm First Class Waiting Room and board first."
+   }
   },
   {
    "about": [
@@ -20754,7 +21885,68 @@
    "page": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
    "departures": 0,
    "sched_src": "https://okcthepolarexpressride.com/scheduling-tickets/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Oklahoma City's Polar Express boards at the Oklahoma Railway Museum, 3400 NE Grand Boulevard, from November 20 to December 31, and from November on the museum opens only for the ride. The hour-long show rolls through the woods and neighborhoods around the museum, and first class rides in 1954 Canadian National cars that crossed Canada for VIA Rail before the museum bought them in 2020.",
+    "sections": [
+     {
+      "h": "The Canadian cars are the reason to upgrade",
+      "p": [
+       "Coach is classic golden-age coaches decorated for Christmas, $62 for adults and $54 for children 2 to 11 on value dates, $67 and $60 on standard dates, and $76 and $68 on premium dates. First class is the 1954 Canadian Car & Foundry cars, restored, with overstuffed reclining seats, legroom, big windows and a ceramic mug for every passenger: $79 and $74, $85 and $78, or $92 and $86. On a value night the step up costs $17 per adult.",
+       "All prices already include fees and tax. Seats are picked from the car's seating chart when you check out, much like an airline booking, so study it before you click. The show never changes from one date to another; demand alone sets the price."
+      ]
+     },
+     {
+      "h": "Add the $6 parking pass at checkout",
+      "p": [
+       "The museum lot charges $6 a car, and the pass is easiest to add while you buy the tickets, since the confirmation email doubles as the pass. Placard holders park nearer the boarding area. If someone in your group walks with difficulty but has no placard, the driver can let them out at the station first and then go park.",
+       "Your ticket shows the showtime, which is when boarding begins rather than departure. Rail Events, the company that stages the Oklahoma City ride, wants families there roughly an hour ahead, because check-in shuts at showtime and latecomers are turned away. For 2026 there is no North Pole village outside the train; Santa comes into each car partway through the show with the first gift of Christmas."
+      ]
+     },
+     {
+      "h": "A sensory friendly afternoon",
+      "p": [
+       "The sensory friendly train runs Sunday, December 13 at 1:30 pm, with softer sound, few sudden effects, limited strobe and flashing light and the regular car lights on. Because it is an afternoon train, it also suits children who struggle with a late night.",
+       "Wheelchair users board by a platform lift and ride in Car 4, the Aurora Borealis, the coach with the designated spaces. The 1954 first class cars are too narrow for a chair, and none of the train's restrooms are accessible, though the museum grounds have accessible ones. A baby under two rides on a lap for free, but still needs a free infant ticket in the child's name. There are no refunds; the name on a ticket can be swapped before the event."
+      ]
+     },
+     {
+      "h": "The museum the rest of the year",
+      "p": [
+       "From January to October the Oklahoma Railway Museum opens Thursday to Saturday and runs train rides on the first and third Saturdays. It also hosts Joy Rails rail-bike tours that pedal north and east through the neighborhoods and past Lincoln Park Golf Course, run by an independent company."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "What do you get in First Class on the Oklahoma City Polar Express?",
+      "A seat in a restored 1954 Canadian National car with overstuffed recliners, big windows and a ceramic mug to keep, from $79 for adults on value dates."
+     ],
+     [
+      "What does parking cost at the Oklahoma City Polar Express?",
+      "A $6 pass per car for the Oklahoma Railway Museum lot at 3400 NE Grand Boulevard, best added when you buy tickets."
+     ],
+     [
+      "When is the sensory friendly Polar Express in Oklahoma City?",
+      "Sunday, December 13 at 1:30 pm, with softer audio, limited strobe effects and normal car lighting."
+     ],
+     [
+      "Can a wheelchair ride in first class on the OKC Polar Express?",
+      "No. The 1954 first class cars are too narrow, so wheelchair spaces are in Car 4, the Aurora Borealis, reached by a platform lift."
+     ],
+     [
+      "Do babies ride free on the Oklahoma City Polar Express?",
+      "Yes, under two on a lap, but add a free infant ticket with the child's name at checkout. They get a bell from Santa but no cocoa or cookie."
+     ]
+    ],
+    "teaser": "Oklahoma City's Polar Express rolls out of the Oklahoma Railway Museum through December 31, with first class in restored 1954 Canadian National cars. Add the $6 parking pass when you buy tickets.",
+    "sources": [
+     "https://okcthepolarexpressride.com/faq/",
+     "https://www.oklahomarailwaymuseum.org/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Add the $6 parking pass while you buy tickets; the confirmation email is the pass at the museum lot."
+   }
   },
   {
    "about": [
@@ -21037,7 +22229,69 @@
     ]
    ],
    "sched_src": "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Mount Hood Railroad runs Oregon's Polar Express from its depot in Hood River, a century-old short line through the Hood River Valley's orchards and forests, on select days from November 20 to January 2. The round trip takes about 90 minutes, with a festive welcome in the depot before boarding and a layover at Pine Grove, and the drive from Portland on I-84 is the part to plan.",
+    "sections": [
+     {
+      "h": "Park at 113 Portway Avenue, not the depot",
+      "p": [
+       "On Polar Express days every family goes straight to the overflow lot at 113 Portway Avenue in Hood River and rides a shuttle to the depot. Pay for parking when you book; it saves time on arrival. Double-check your map app: the railroad warns that a town called Mt. Angel has a similar street address and sends people the wrong way.",
+       "There is I-84 construction in 2026, so anyone driving east from Portland should leave early and check traffic and weather; the railroad suggests Highway 14 on the Washington side as an alternative if I-84 is slow. Arrive 45 to 60 minutes before departure for the shuttle, will call and the pre-show in the depot."
+      ]
+     },
+     {
+      "h": "Four kinds of seat",
+      "p": [
+       "Standard is booth seating without a table, $59 to $79 for adults and $49 to $69 for children 2 to 12. Parlor puts you in chairs at a table for up to four, $69 to $89 and $59 to $79, and is the only class that can take a wheelchair. Premium has comfortable seats with a tabletop and a Polar Express tumbler to keep, $79 to $99 and $69 to $89. VIP is a booth at a table for four with a ceramic mug, $89 to $109 and $79 to $99. Each price range runs from value to peak days.",
+       "Seats are sold one at a time and assigned by the railroad. In VIP and Parlor, a party of fewer than four may share a table with strangers, so book in fours if you want it to yourselves. Lap children up to two are $10."
+      ]
+     },
+     {
+      "h": "Coffee and wood-fired pizza at the depot",
+      "p": [
+       "Before boarding you can get coffee from the Kailea Coffee Company cart or pizza from the Solstice Wood Fire Pizza cart at the depot, and you can pre-order a gift basket from The Fruit Company when you book. You may bring your own snacks and drinks on board, but no alcohol. On the train everyone gets cocoa and a cookie, and Santa and his elves come through on the way back to give each child a bell from the sleigh.",
+       "Restrooms on board are limited, and a staff member may walk you to one during a pause in the show."
+      ]
+     },
+     {
+      "h": "Refunds only with trip protection",
+      "p": [
+       "Without trip protection, tickets cannot be refunded or rescheduled. With it, you can cancel up to 24 hours before departure for a full refund minus service fees. If the railroad cannot run, you get a full refund or a new date.",
+       "Wheelchairs up to 27 inches wide board by lift into the Parlor cars; electric wheelchairs cannot be loaded, and the train's restroom doors are too narrow for wheelchairs. Note any boarding help you need, such as with a walker, in the comments when booking. Pets are not allowed, and the railroad warns of a $100 fine and possibly not reboarding after the Pine Grove layover."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Where do you park for the Mount Hood Railroad Polar Express?",
+      "At the overflow lot at 113 Portway Avenue in Hood River, with a shuttle to the depot. Pay for parking when you book, and make sure your map is not sending you to Mt. Angel."
+     ],
+     [
+      "How long is the Hood River Polar Express?",
+      "About 90 minutes round trip. Arrive 45 to 60 minutes early for the shuttle, will call and the pre-show in the depot."
+     ],
+     [
+      "Which class on the Mount Hood Railroad Polar Express takes wheelchairs?",
+      "Only Parlor, for wheelchairs up to 27 inches wide, loaded by lift. Electric wheelchairs cannot be loaded."
+     ],
+     [
+      "Can I get a refund on Mount Hood Railroad Polar Express tickets?",
+      "Only if you added trip protection, which allows a full refund minus service fees up to 24 hours before departure."
+     ],
+     [
+      "Is there food at the Hood River Polar Express?",
+      "Yes. The Kailea Coffee Company cart and the Solstice Wood Fire Pizza cart are at the depot, and you may bring your own snacks and drinks on board, but no alcohol."
+     ]
+    ],
+    "teaser": "Oregon's Polar Express leaves Hood River for a 90-minute trip through the valley, running into January. Park at the Portway Avenue overflow lot and allow extra time for I-84 construction from Portland.",
+    "sources": [
+     "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+     "https://www.mthoodrr.com/about/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
+   }
   },
   {
    "about": [
@@ -21983,7 +23237,58 @@
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "departures": 0,
    "sched_src": "https://www.newhoperailroad.com/santas-north-pole-express-train/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "New Hope's Santa train runs on the old Reading Company branch out of Bucks County, in steel coaches the Reading bought for Philadelphia commuters between 1914 and 1932. It is an hour out and back to Lahaska from the 1891 station in the middle of town, with Santa and Mrs. Claus working through the cars, a roaming musician, cocoa and a cookie, and a sleigh bell for every child.",
+    "sections": [
+     {
+      "h": "Old Reading commuter cars, still doing the job",
+      "p": [
+       "Most of New Hope's coaches were built by Bethlehem Steel's Harlan and Hollingsworth yard in Wilmington, Delaware, for the Reading's suburban trains out of Reading Terminal. When they were new they replaced the Reading's wooden cars, seated 78 to 86 people, and had electric lights, which was a real step up at the time. Some of them ran this very branch in their working years, along with lines to Lansdale, Doylestown and Norristown. Riding one to see Santa is about as close as you can get to a 1920s Philadelphia commute.",
+       "The Santa train is pulled by one of the railroad's vintage diesels. The famous engine here is steam No. 40, a 2-8-0 Consolidation built by Baldwin in Philadelphia in December 1925. It hauled textile freight in the Carolinas for the Lancaster and Chester and then the Cliffside Railroad before Steam Trains Inc. brought it north in 1962 and on to New Hope when the group took over the northern end of the branch in 1966. If it is out on the property, it is worth a look."
+      ]
+     },
+     {
+      "h": "Choosing a class",
+      "p": [
+       "You pick a departure and a class when you book: coach, first class, private rooms, or the private caboose, which is the one to grab for a small group that wants the train to itself. Coach is first come, first served. New this year, Santa's Premium Train Ride adds reserved coach benches or first-class tables, unlimited cocoa, a longer visit with Santa and Mrs. Claus, and the New Hope Express Agent, who collects each child's letter on board. Children who hand one in get a reply by mail with a child's return ticket, which keeps the story going well past the ride.",
+       "Prices change by date, time, class and demand, and the busy weekends sell out. Kiosks at the station sell tickets, but same-day seats are not guaranteed, so book online."
+      ]
+     },
+     {
+      "h": "Before you ride",
+      "p": [
+       "The coaches are historic and do not meet ADA standards. There is a ramp to the high-level platform, and the railroad asks anyone with mobility needs to call ahead so it can plan how to help. Wear the Christmas pajamas, leave time for the Christmas shop in the old station, and remember that New Hope itself is busy in December, so give yourself time to park. Photo packages are sold separately on board."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Where does the New Hope Santa train go?",
+      "From New Hope Train Station to Lahaska and back, about 60 minutes round trip through Bucks County."
+     ],
+     [
+      "What is the difference between Santa's North Pole Express and Santa's Premium Train Ride at New Hope?",
+      "Both have Santa and Mrs. Claus, music, cocoa, a cookie and a sleigh bell. Premium adds reserved seats, unlimited cocoa, a longer Santa visit and a letter collected on board with a reply by mail."
+     ],
+     [
+      "Is the New Hope Railroad wheelchair accessible?",
+      "Not fully. The historic cars do not meet ADA standards, but there is a ramp to the high-level platform and the railroad will try to accommodate riders who call ahead."
+     ],
+     [
+      "Is the New Hope Santa train pulled by a steam engine?",
+      "It is pulled by one of the railroad's vintage diesels. Steam locomotive No. 40, a 1925 Baldwin, is the railroad's best-known engine."
+     ]
+    ],
+    "teaser": "An hour's ride from New Hope to Lahaska in 1920s Reading commuter coaches, with Santa, Mrs. Claus, cocoa and a sleigh bell for every child. Book the private caboose for a small group.",
+    "sources": [
+     "https://www.newhoperailroad.com/santas-north-pole-express-train/",
+     "https://www.newhoperailroad.com/the-coach-fleet/",
+     "https://www.newhoperailroad.com/steam-locomotive-40/",
+     "https://www.newhoperailroad.com/faq/"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -22052,7 +23357,58 @@
    "page": "/christmas-train-rides/pennsylvania/santas-express-west-chester",
    "sched_src": "https://wcrailroad.com/santas-express/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat.",
+    "sections": [
+     {
+      "h": "A fallen flag flying again",
+      "p": [
+       "At its height the Pennsylvania Railroad ran 24 passenger trains a day into West Chester. The Market Street station came down in 1968, SEPTA ran the last commuter trains in 1986, and the line sat quiet for nearly a decade until local rail fans talked the borough into reopening it. Today the West Chester Railroad is run by 4 States Railway Service, and the trip follows Chester Creek through woods that hide how close you are to the Philadelphia suburbs.",
+       "The equipment is a rail fan's mix. The passenger cars are former Reading Company multiple-unit commuter cars, Nos. 9107, 9109, 9114, 9117 and 9124, built by Harlan and Hollingsworth in Wilmington in 1931 and 1932 and later rebuilt as the Reading's Blueliners, which ran for SEPTA until 1990. Their motors and pantographs are gone, so a diesel pulls them: the roster includes a 1957 Baltimore and Ohio GP9, No. 6499, a 1969 Penn Central GP38, and two Canadian-built ALCo designs, a C424 and an RS-18u."
+      ]
+     },
+     {
+      "h": "The table car is the upgrade worth paying for",
+      "p": [
+       "Car 9107 is now the Table Car, right behind the locomotive, with twelve tables of four and far more legroom than coach. A live musician plays in that car for the whole trip, and Santa visits every table just as he does in coach. You may bring your own food and drinks into the Table Car, which makes it a good choice for a family with toddlers and snacks. Fares are $65 for adults, $55 for children and $20 for toddlers, against $40, $30 and $15 in coach.",
+       "Coach seats are sold to capacity and are first come, first served, and the railroad only seats a group together if it boards together."
+      ]
+     },
+     {
+      "h": "Getting there in time",
+      "p": [
+       "Bring the confirmation email printed out and trade it for tickets at the window, which opens about 30 minutes before the first train. At the holidays, tickets not picked up five minutes before departure can be sold to people waiting on the walk-up list, so give yourself twenty minutes or more to park and collect them. There are no restrooms on the train; portable ones are at West Chester and Glen Mills. Tickets are non-refundable."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How long is Santa's Express at West Chester?",
+      "About 75 minutes, from Market Street Station in West Chester to Glen Mills and back, with Santa on board the whole way."
+     ],
+     [
+      "What is the Table Car on the West Chester Railroad?",
+      "Former Reading commuter car 9107, fitted with twelve tables of four, a live musician for the whole trip and room to bring your own food. It costs more than coach."
+     ],
+     [
+      "Are there restrooms on the West Chester Santa train?",
+      "No. Portable restrooms are at the West Chester and Glen Mills stations."
+     ],
+     [
+      "What happens if we are late picking up tickets?",
+      "During the holidays, tickets not redeemed five minutes before departure may be sold to walk-ups. The railroad will try to put you on a later train if there is space."
+     ]
+    ],
+    "teaser": "Santa rides the whole 75 minutes down the Chester Creek Valley on a line that opened in 1858, in 1930s Reading commuter cars. The Table Car comes with its own musician.",
+    "sources": [
+     "https://wcrailroad.com/santas-express/",
+     "https://wcrailroad.com/history/",
+     "https://wcrailroad.com/equipment/",
+     "https://wcrailroad.com/faq/"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -22116,7 +23472,52 @@
    "page": "/christmas-train-rides/pennsylvania/santas-polar-bear-express-boyertown",
    "sched_src": "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
    "sched_checked": "2026-12-02",
-   "departures": 0
+   "departures": 0,
+   "story": {
+    "lede": "The Colebrookdale Railroad runs restored Edwardian-era coaches out of Boyertown into what it calls the Secret Valley, a wooded stretch of Berks County where Pennsylvania's iron industry was born. On Santa's Polar Bear Express, a one-hour round trip, Santa visits every car with a gift for each child and takes their Christmas letters.",
+    "sections": [
+     {
+      "h": "Iron country, seen from a parlor car",
+      "p": [
+       "This line was built to serve iron. The Colebrookdale corridor runs through the valley where the Potts family built some of the first furnaces and forges in Pennsylvania in the 1700s, and the line out of Pottstown passes Pottsgrove Manor, John Potts's 1752 house. A favorite bit of local railroad history: the Gable Brothers' gristmill beside the line burned down on December 3, 1877, apparently from a spark thrown by a Colebrookdale locomotive. The valley has changed so little that you could imagine it on a December day a century ago.",
+       "Despite the name, this is the railroad's own Santa ride, not the licensed Polar Express."
+      ]
+     },
+     {
+      "h": "Which car to book",
+      "p": [
+       "Colebrookdale names its cars, and they fall into three classes. First class is the Parlor Car and the Lounge Car, with a complimentary beer, wine or soda and dessert; on these one-hour trips, children are welcome in first class. Family class is the Dining Car and the Beaver Car, with butler-style table service from the snack menu, which suits a family that wants to sit around a table. Coach is the Deluxe Coach, the Diplomat, the Woodland and the Valhalla. In the Deluxe Coach, fares are $55 for adults and seniors, $45 for children 2 to 12 and $20 for toddlers under 2.",
+       "No meals are served on this trip, but there is an à la carte menu of snacks and drinks in every car."
+      ]
+     },
+     {
+      "h": "Arriving",
+      "p": [
+       "Come early. Cocoa and Christmas cookies are served free in the decorated train yard before you board, and tickets are held at will call, so plan on 30 minutes before departure. Parking is free in the main lot. Children get a railroad coloring book, crayons included, along with Santa's gift. The railroad's accessible car is under restoration this year, so if anyone in your group uses a wheelchair or scooter, call before you book. The train runs rain or shine."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Is Santa's Polar Bear Express the Polar Express?",
+      "No. It is the Colebrookdale Railroad's own Santa train, a one-hour round trip from Boyertown with Santa visiting every car."
+     ],
+     [
+      "Can children ride in first class on the Colebrookdale Santa train?",
+      "Yes. On the one-hour Santa's Polar Bear Express, all ages are welcome in the first-class Parlor and Lounge cars."
+     ],
+     [
+      "How early should we arrive at Boyertown station?",
+      "About 30 minutes before departure, to collect tickets at will call and have the free cocoa and cookies in the train yard."
+     ]
+    ],
+    "teaser": "A one-hour ride from Boyertown in restored Edwardian coaches through the valley where Pennsylvania's iron industry began, with Santa, a gift and a coloring book for every child.",
+    "sources": [
+     "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
+     "https://www.colebrookdalerailroad.com/history-2/"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -22196,7 +23597,52 @@
    },
    "departures": 4,
    "sched_src": "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. It runs on just two Friday nights, December 11 and 18.",
+    "sections": [
+     {
+      "h": "A story train, not a party train",
+      "p": [
+       "Most Santa trains are loud by design, with music and elves in the aisles. This one is the opposite. The point is the reading, and the long run through the woods of the Secret Valley after dark is what makes it feel like bedtime. The railroad says Santa may appear with a gift for every child, and younger riders can sit with him and get a coloring book from the crew. The cars, with their dark wood and soft light, do half the work.",
+       "Before boarding, the train yard is decorated and serves free cocoa and cookies, so arrive early and let the kids burn off some energy there."
+      ]
+     },
+     {
+      "h": "Booking it right",
+      "p": [
+       "On this longer evening trip the first-class Parlor and Lounge cars are for ages 13 and up, with an hors d'oeuvres plate, dessert and a drink. Families with children should book family class, the Dining Car or Beaver Car with butler-style table service, or coach in the Deluxe Coach, Diplomat, Woodland or Valhalla. No meals are served, but snacks and drinks are sold in every car, and outside food is not allowed, though a water bottle is fine.",
+       "The 5:00 pm departure is the better choice for younger children. The 8:00 pm train is the darker, sleepier run, and you will be back in Boyertown well past most bedtimes."
+      ]
+     },
+     {
+      "h": "A word on the line",
+      "p": [
+       "The Colebrookdale is an old iron-country branch, running through the valley where the Potts family built some of Pennsylvania's first furnaces and forges in the 1700s. At night you will not see the old mill sites or Pottsgrove Manor, but you will feel how deep into the country the line goes, which is the reason a 90-minute trip here feels longer and calmer than the miles suggest."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Can kids ride first class on 'Twas the Night Before Christmas?",
+      "No. On this 90-minute evening trip, the first-class Parlor and Lounge cars are for ages 13 and up. Families should book family class or coach."
+     ],
+     [
+      "Which departure is better for young children?",
+      "The 5:00 pm train. The 8:00 pm departure returns late."
+     ],
+     [
+      "Should kids wear pajamas?",
+      "Yes. The ride is built around a bedtime reading of 'Twas the Night Before Christmas, and pajamas are part of it."
+     ]
+    ],
+    "teaser": "Two Friday nights only: a 90-minute pajama ride out of Boyertown with Santa reading the poem in a heated Edwardian coach. Calm, dark and made for bedtime.",
+    "sources": [
+     "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
+     "https://www.colebrookdalerailroad.com/history-2/"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -22289,7 +23735,46 @@
     ]
    ],
    "sched_src": "https://www.rbmnrr-passenger.com/santa-reading",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Reading & Northern ends its Santa tour where its passenger trains begin, at Reading Outer Station on Pottsville Pike, running the Santa Claus Special every day from December 19 through Christmas Eve. It is an 80-minute round trip in heated coaches with holiday music and Santa stopping to see every child.",
+    "sections": [
+     {
+      "h": "The home station of a steam revival",
+      "p": [
+       "Reading Outer Station is where rail fans packed the platform in April 2022 to welcome Reading & Northern's steam engine No. 2102 back to life. The railroad rebuilt it from the frame up over nearly six years and $2.4 million, and the engine wears the old Reading Railroad black and gold again. The railroad says it is one of only four of its kind left and the only one that runs. The Santa trains are standard coach trips rather than steam excursions, but if your child is a train fan, this is the station where that story happened, and it is worth telling on the platform while you wait.",
+       "Reading & Northern is a working freight railroad as well as a passenger operator, which is part of the appeal: the track you ride is a real railroad, not a museum loop."
+      ]
+     },
+     {
+      "h": "Making it work the week before Christmas",
+      "p": [
+       "Departures are at 10:30 am, 1:00 pm and 3:30 pm on Saturday, December 19, through Thursday, December 24. The weekday dates are the gift here, since many schools are out and the trains are calmer than the weekend. On Christmas Eve, the 10:30 am train leaves the afternoon free for everything else the day holds.",
+       "All seats are standard coach: $25 for adults and $9 for children 3 to 12, and children 2 and under get a free ticket. Buy ahead online, bring the email confirmation, and pick up tickets at the station. Boarding starts 30 minutes before departure."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When does the Santa Claus Special run from Reading Outer Station?",
+      "Daily from Saturday, December 19, to Thursday, December 24, 2026, at 10:30 am, 1:00 pm and 3:30 pm."
+     ],
+     [
+      "How much is the Reading Santa train?",
+      "$25 for adults and $9 for children 3 to 12, all standard coach. Children 2 and under get a free ticket."
+     ],
+     [
+      "Is the Reading Santa train a steam train?",
+      "No, it is a coach trip. Reading Outer Station is home to the railroad's restored steam engine No. 2102, which runs on special excursions."
+     ]
+    ],
+    "teaser": "Reading & Northern's Santa train comes home to Reading Outer Station for the six days before Christmas, Christmas Eve included. An 80-minute ride in heated coaches with Santa visiting every child.",
+    "sources": [
+     "https://www.rbmnrr-passenger.com/santa-reading",
+     "https://www.rbmnrr-passenger.com/steam-program"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -23482,7 +24967,45 @@
     ]
    ],
    "sched_src": "https://www.rbmnrr-passenger.com/santa-tamaqua",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "For one weekend, December 5 and 6, Reading & Northern's Santa Claus Special leaves from the Tamaqua station on North Railroad Street, in the heart of Schuylkill County's coal country. Santa visits every child in heated coaches during an 80-minute round trip with holiday music.",
+    "sections": [
+     {
+      "h": "Coal country by rail",
+      "p": [
+       "Tamaqua grew up around anthracite and the railroads that hauled it, and Reading & Northern still runs freight and passenger trains through the region today. Through the year the railroad runs longer excursions from stations across the region to Jim Thorpe, so the Santa train is a short taste of a much bigger railroad.",
+       "If you want to make a weekend of it, the railroad's official flag stop, The Village at Houser's Crossing, is also in Tamaqua. It has trackside vacation homes and an RV site beside the line, and guests can board Reading & Northern trains to Jim Thorpe from its own private station. It is a rare chance for a train-loving family to fall asleep next to a working railroad."
+      ]
+     },
+     {
+      "h": "Tickets and timing",
+      "p": [
+       "Trains leave at 10:30 am, 1:00 pm and 3:30 pm both days. All seats are standard coach, $25 for adults and $9 for children 3 to 12. Children 2 and under ride free but need a ticket. Boarding begins 30 minutes before departure, and you pick up tickets at the station with your email confirmation. Tamaqua is the first full weekend of the tour, so it is the one to book if you want Santa done early in the month."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Tamaqua Santa train?",
+      "Saturday and Sunday, December 5 and 6, 2026, at 10:30 am, 1:00 pm and 3:30 pm from Tamaqua station, 18 North Railroad Street."
+     ],
+     [
+      "Do babies need a ticket on the Tamaqua Santa train?",
+      "Yes. Children 2 and under ride free, but they must have a ticket."
+     ],
+     [
+      "Can we stay overnight near the railroad in Tamaqua?",
+      "Yes. The Village at Houser's Crossing in Tamaqua is Reading & Northern's official flag stop, with trackside vacation homes and an RV site."
+     ]
+    ],
+    "teaser": "One weekend only, December 5 and 6, from the Tamaqua station in coal country: 80 minutes in heated coaches with Santa visiting every child.",
+    "sources": [
+     "https://www.rbmnrr-passenger.com/santa-tamaqua",
+     "https://www.rbmnrr-passenger.com/stations"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -23581,7 +25104,45 @@
     ]
    ],
    "sched_src": "https://www.rbmnrr-passenger.com/santa-minersville",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Minersville, just west of Pottsville, gets Reading & Northern's Santa Claus Special on the second weekend of December, the 12th and 13th. Trains leave the Minersville station on East Sunbury Street for an 80-minute round trip in heated coaches, with music and Santa coming down the aisle to every child.",
+    "sections": [
+     {
+      "h": "A small-town stop on a big railroad",
+      "p": [
+       "Reading & Northern runs its Santa train as a tour, moving it from town to town across eastern Pennsylvania through December. That is what makes the Minersville weekend fun: for two days a full passenger train pulls into a small Schuylkill County coal town, and it is a much smaller scene than Reading Outer Station in Christmas week.",
+       "The tour runs from Thanksgiving weekend to Christmas Eve: Tamaqua on December 5 and 6, Minersville on the 12th and 13th, then Pittston and Reading in the week before Christmas. If you miss Minersville, one of the others is not far."
+      ]
+     },
+     {
+      "h": "Plan your morning",
+      "p": [
+       "Departures are at 10:30 am, 1:00 pm and 3:30 pm on both days, and boarding starts 30 minutes before. All seats are standard coach: $25 for adults, $9 for children 3 to 12, and children 2 and under get a free ticket. Buy ahead online and bring your email confirmation to collect tickets at the station. Pottsville is a few minutes east if you want lunch or a walk around town before the 1:00 pm train."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Minersville Santa train?",
+      "Saturday and Sunday, December 12 and 13, 2026, at 10:30 am, 1:00 pm and 3:30 pm from Minersville station, 113 East Sunbury Street."
+     ],
+     [
+      "How long is the Minersville Santa train ride?",
+      "80 minutes round trip in heated coaches."
+     ],
+     [
+      "How much are tickets?",
+      "$25 for adults and $9 for children 3 to 12, all standard coach. Children 2 and under get a free ticket."
+     ]
+    ],
+    "teaser": "Reading & Northern's Santa train stops in Minersville on December 12 and 13. Smaller crowds than the big stations, same 80-minute ride with Santa.",
+    "sources": [
+     "https://www.rbmnrr-passenger.com/santa-minersville",
+     "https://www.rbmnrr-passenger.com/stations"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -23773,7 +25334,45 @@
     ]
    ],
    "sched_src": "https://www.rbmnrr-passenger.com/santa-pittston",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "In the Wyoming Valley between Scranton and Wilkes-Barre, Reading & Northern runs its Santa Claus Special from the Pittston station on North Main Street for four days, December 19 to 22. It is an 80-minute ride in heated coaches, and Santa visits every child on board.",
+    "sections": [
+     {
+      "h": "The northern end of the line",
+      "p": [
+       "Pittston is one of Reading & Northern's northern stations. Through the year the railroad runs excursions from here south to Jim Thorpe, down through the mountains toward the Lehigh Gorge, so the Santa train leaves from a station that knows long trips. For families in the Scranton and Wilkes-Barre area, it means a real railroad Christmas ride without driving down to the coal towns farther south.",
+       "The two weekdays, Monday and Tuesday, December 21 and 22, are the ones to watch. Many schools are already on break, and weekday trains tend to be calmer than Saturday."
+      ]
+     },
+     {
+      "h": "Tickets and boarding",
+      "p": [
+       "Departures are at 10:30 am, 1:00 pm and 3:30 pm each day, with boarding 30 minutes before. All seats are standard coach: $25 for adults and $9 for children 3 to 12, and children 2 and under get a free ticket. Buy online, bring the email confirmation and pick up your tickets at the station."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Pittston Santa train?",
+      "Saturday, December 19, to Tuesday, December 22, 2026, at 10:30 am, 1:00 pm and 3:30 pm from Pittston station, 718 North Main Street."
+     ],
+     [
+      "Is there a weekday Santa train near Scranton?",
+      "Yes. The Pittston Santa Claus Special runs on Monday and Tuesday, December 21 and 22, as well as the weekend."
+     ],
+     [
+      "How much is the Pittston Santa train?",
+      "$25 for adults and $9 for children 3 to 12. Children 2 and under get a free ticket."
+     ]
+    ],
+    "teaser": "Four days, December 19 to 22, from Pittston between Scranton and Wilkes-Barre, including two weekdays. 80 minutes in heated coaches with Santa.",
+    "sources": [
+     "https://www.rbmnrr-passenger.com/santa-pittston",
+     "https://www.rbmnrr-passenger.com/stations"
+    ],
+    "checked": "2026-12-02"
+   }
   },
   {
    "about": [
@@ -24720,7 +26319,69 @@
    ],
    "fee_note": "Plus an $8 fee.",
    "sched_src": "https://bvtcri.org/polar-express",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "The Blackstone Valley Polar Express has run from the historic depot at One Depot Square in Woonsocket for more than 25 years, produced by the nonprofit Blackstone Valley Tourism Council. It is a three-hour evening on weekends from November 6 to December 20: a stage show in an outdoor Christmas Village, then a 90-minute ride in cars of just 32 to 88 seats to view the North Pole and back.",
+    "sections": [
+     {
+      "h": "Small cars, and a seat for every taste",
+      "p": [
+       "The cars are small on purpose, so every family is close to the show. First class is $77 to $110 for adults and $75 to $104 for children 12 and under. Premium puts you in the Dasher car, 32 seats, or the Dancer car, 40 seats, with bigger seats and more legroom than first class, at $112 to $138 and $107 to $134. Platinum is the Prancer car, 56 seats at tables of four sold only as a whole table, with ceramic mugs, at $117 to $143 a seat; the council notes there are just 16 inches from seat back to table edge. Prices change by date, and every order adds an $8 processing fee.",
+       "Only infants 12 months and under can ride on a lap, as a $10 upgrade on an adult ticket, and they do not get cocoa or a cookie."
+      ]
+     },
+     {
+      "h": "The evening starts outside",
+      "p": [
+       "The check-in window opens an hour before the time on your ticket, and that time is when the stage show starts in the Christmas Village, not when the train leaves. Boarding begins about 15 minutes later, outdoors from the village, and the train leaves at the top of the hour. The village has photo backdrops, a three-dimensional Polar Express engine and elf house, gift shops, a family activity area and snack shacks selling popcorn, cotton candy, soft pretzels and churros.",
+       "Inside the depot there are Letters to Santa, a coloring zone and a gift shop, and after the ride you can stay for a photo with Santa. For the 6:30 show, the village opens at 5:30 but the depot only around 6, and the village closes after that train returns, so do it all before boarding. Pajamas are encouraged, but you are outdoors for a while, so dress for the weather."
+      ]
+     },
+     {
+      "h": "A Crumbl cookie, and a vegan one if you ask early",
+      "p": [
+       "The cookie is a custom Hot Chocolate cookie from Crumbl in Smithfield, with Swiss Miss cocoa. A vegan and gluten-free cookie from Under The Willow Bakery in Cumberland and a vegan hot chocolate are available in limited numbers, but only if you email the council with your date and count at least two weeks ahead; asking on the train is too late. Every child gets a silver bell, a golden ticket and a songbook.",
+       "Nobody gets off at the North Pole. It is 45 minutes out to view it and 45 minutes back, with the show going on in the car the whole way."
+      ]
+     },
+     {
+      "h": "Parking, transfers and the Comet car",
+      "p": [
+       "There is no parking at the depot this year. Use the free downtown lots: 50 High Street, a minute's walk; 170 Main Street, two minutes; 70 Main Street, five; or Market Square at 25 South Main Street, eight. Highway work in the area can add delays, and the train will not wait.",
+       "Sales are final and the train runs in any weather, but tickets can be transferred to another family through your Etix account. Nearly all trips sell out. The Comet car is the one with wheelchair seating, reached by a ramp for non-motorized chairs; doors and aisles are 20 inches wide, and a train-sized wheelchair is available for passengers who can transfer. Seats 3, 4, 7, 8, 9 and 10 are next to or in front of the wheelchair spaces."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How long is the Blackstone Valley Polar Express?",
+      "About three hours in all: a stage show in the outdoor Christmas Village, then a 90-minute round trip to view the North Pole, plus time for photos with Santa after."
+     ],
+     [
+      "Where do we park for the Woonsocket Polar Express?",
+      "In the free downtown lots at 50 High Street, 170 Main Street, 70 Main Street or Market Square. There is no parking at the depot."
+     ],
+     [
+      "Is there a gluten-free cookie on the Blackstone Valley Polar Express?",
+      "Yes, a vegan and gluten-free cookie and vegan cocoa, in limited numbers. Email the Blackstone Valley Tourism Council at least two weeks before your trip to request them."
+     ],
+     [
+      "Can I transfer Blackstone Valley Polar Express tickets?",
+      "Yes. Sales are final with no refunds or exchanges, but you can give or sell tickets to another family through your Etix account."
+     ],
+     [
+      "Do babies need a ticket on the Blackstone Valley Polar Express?",
+      "Only infants 12 months and under ride on a lap, as a $10 upgrade on an adult ticket. Older children need their own seat."
+     ]
+    ],
+    "teaser": "Rhode Island's Polar Express has run from Woonsocket's depot for over 25 years, with a Christmas Village stage show and small cars of 32 to 88 seats. Park in the free downtown lots; there is no depot parking.",
+    "sources": [
+     "https://bvtcri.org/polar-express",
+     "https://bvtcri.org/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Email the council two weeks ahead if you need the vegan or gluten-free cookie; asking on the train is too late."
+   }
   },
   {
    "about": [
@@ -25866,7 +27527,69 @@
     ]
    ],
    "sched_src": "https://galvestonrrmuseum.org/event/the-polar-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "The Galveston Railroad Museum runs The Polar Express from the old Galveston Union Station at 2602 Santa Fe Place, the Santa Fe Railway's island terminal, from November 13 to December 23. The ride is an hour round trip to the North Pole, the whole visit about two hours, and the museum's opening scene in the depot won the 2023 Polar Bell Award for Best Prologue from Rail Events and Warner Bros.",
+    "sections": [
+     {
+      "h": "The award-winning part happens before you board",
+      "p": [
+       "The evening begins inside the depot with a story performance before boarding, along with food, letters to Santa and photo spots. The museum suggests arriving an hour before departure to enjoy all of it; at the latest, be there 30 minutes ahead, because final boarding is 10 minutes before the train leaves and it leaves on time.",
+       "On the train, chefs serve hot chocolate and a cookie on the way to the North Pole, passengers stay aboard, and Santa walks through every car on the way back with a silver bell for each child. If your child might need extra support at that moment, the museum asks you to tell the chefs when you board. After the ride there are more photo spots, entertainment and the museum store."
+      ]
+     },
+     {
+      "h": "Car 5 at a lower price",
+      "p": [
+       "Coach is reserved seating in train-style rows, with cocoa and a cookie. First class seats you at a table for four with a special cookie and a souvenir mug, and has its own waiters and chefs; groups of two or six will share a table. The museum's chairman, John E. Bertini, is sponsoring special pricing in Car 5: $35 for adults and $30 for children plus fees with the code Jingle1123 at checkout.",
+       "Every child needs a ticket, either a lap ticket or a full seat. Tickets arrive by email with a QR code, so there is nothing to pick up. Changes cost $5 a ticket, but sales are final and dates sell out, so a different train may not be available."
+      ]
+     },
+     {
+      "h": "A sensory car on December 15",
+      "p": [
+       "On Tuesday, December 15, the 5:30 and 7:15 pm trains carry a dedicated sensory-friendly railcar for neurodiverse children and their families, with seats sponsored by donors. Strollers and baby carriers are not allowed on the train and stay at the depot at your own risk. Large wheelchairs and scooters cannot be carried, the Bonnie Brook car is not accessible, and the train has no accessible restroom, though the depot does; contact the museum ahead about accommodations.",
+       "The cookies are free of tree nuts and peanuts but made where nuts are handled. The train cannot take dietary requests, but you may bring your own cookie and cocoa and the chefs will serve them alongside everyone else's."
+      ]
+     },
+     {
+      "h": "The station, and a night on the island",
+      "p": [
+       "The station's first half was built in 1913 as Galveston's central passenger station and the headquarters of the Santa Fe's Gulf lines; the last passenger train left in 1967. It became the museum in 1982 on five acres of rail yard, then flooded completely in Hurricane Ike in 2008, railcars included, and has since recovered. Event parking is paid, sold online or at the gate.",
+       "The museum offers hotel packages with the Tremont House downtown near The Strand, the Holiday Inn Resort Galveston, whose package includes transport to the museum and breakfast for four, and The San Luis Resort. The food court at the depot sells snacks and light meals."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Is there a discount code for the Galveston Polar Express?",
+      "Yes. Code Jingle1123 gives special pricing in Car 5: $35 for adults and $30 for children, plus fees."
+     ],
+     [
+      "How long is the Galveston Railroad Museum Polar Express?",
+      "About two hours in all, including a story performance in the depot before boarding and a one-hour round trip to the North Pole."
+     ],
+     [
+      "Do babies need a ticket for the Polar Express in Galveston?",
+      "Yes. Every child needs a ticket, either a lap ticket or a full seat."
+     ],
+     [
+      "When is the sensory friendly Polar Express in Galveston?",
+      "Tuesday, December 15, 2026, on the 5:30 and 7:15 pm trains, in a dedicated railcar."
+     ],
+     [
+      "Can we stay overnight for the Galveston Polar Express?",
+      "The museum offers packages with the Tremont House downtown, the Holiday Inn Resort Galveston, which includes transport to the museum and breakfast for four, and The San Luis Resort."
+     ]
+    ],
+    "teaser": "Galveston's Polar Express starts with an award-winning opening scene in the old Santa Fe Union Station before an hour's ride to the North Pole. Code Jingle1123 brings Car 5 seats down to $35 and $30.",
+    "sources": [
+     "https://galvestonrrmuseum.org/event/the-polar-express/",
+     "https://galvestonrrmuseum.org/about-us/our-history/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Use code Jingle1123 for Car 5 seats at $35 for adults and $30 for children, plus fees."
+   }
   },
   {
    "about": [
@@ -25997,7 +27720,70 @@
    ],
    "fee_note": "Plus a $3 fee. An adult with a lap child (under 2) is $10 more.",
    "sched_src": "https://texasstaterailroad.net/the-polar-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "The Texas State Railroad runs East Texas's Polar Express from its Victorian-style Palestine depot at 789 Park Road 70, on the line prison crews began in 1881 and finished to Palestine in 1909, now the official state railroad of Texas. The round trip takes about an hour, and in 2026 the train is pulled by a diesel locomotive.",
+    "sections": [
+     {
+      "h": "From a $20 coach seat to a Presidential couch",
+      "p": [
+       "Coach is historic Pullman-style seating with flip-over seat backs for groups of two or four. It is the only class without a keepsake mug, and unlike the other cars it is not temperature controlled, so dress for the night. Coach is $40 for adults and $20 for children on value dates, $50 and $30 on standard dates, and $60 and $40 on premium dates. First class booths are $70 to $80 for adults with a mug; Deluxe First Class has tables with chairs and Lower Dome Deluxe First Class has booths, both $80 to $90.",
+       "Up top, the Dome car is $95 to $105 for adults, with upper-deck windows, steep steps and a narrow passage. The two Presidential cars cost the same for couches: Coach 1511, which has no access to its viewing platform during the ride, and Coach 42, whose tables with chairs, seated back to back, are $90 to $100. A $3 historic preservation fee is added to each ticket, and an adult with a lap child under two pays $10 more than an adult alone."
+      ]
+     },
+     {
+      "h": "Book in even numbers",
+      "p": [
+       "First class, dome and presidential seats are sold in even numbers, and a party that is not a multiple of four shares a table with strangers. Coach can be booked in odd numbers, but then someone may share a bench with a stranger, so the railroad recommends even numbers there too. Book the whole group on one confirmation; if you booked separately, call to link the reservations at least 72 hours before the trip, because seating is final on the day.",
+       "When you book you must confirm you are riding in Palestine. The railroad makes everyone acknowledge it is not the Galveston Polar Express or the Grapevine North Pole Express, and gives no refunds to people who booked the wrong one."
+      ]
+     },
+     {
+      "h": "The 15-minute deadline",
+      "p": [
+       "Check in at least 45 minutes before departure and collect boarding passes at the ticket window; tickets are not mailed. Anyone collecting passes later than 15 minutes before departure is moved to another train at the railroad's choice, for a $20 fee per ticket. The platform closes 10 minutes before departure. Missed trains are not refunded, though you can try to rebook in person within two hours of your original time, for the same fee.",
+       "The railroad suggests buying the book with your tickets; it comes gift-wrapped so your child can open it on board and read along with the cocoa chefs. Concessions are on the depot grounds; on the train there is only cocoa and cookies, and no non-dairy milk."
+      ]
+     },
+     {
+      "h": "Cancel more than 30 days out",
+      "p": [
+       "Tickets can be cancelled up to 30 days before departure for a refund minus $20 a ticket. Inside 30 days they are forfeited. Rescheduling costs $20 a ticket and is not allowed within 14 days of the original date.",
+       "One coach is ADA compliant and must be booked by phone with the reservations desk; walkers and wheelchairs, but not motorized chairs or scooters, are allowed only in that car, and passengers in the other cars must be able to walk to their seats. Before or after the ride, Roundhouse 1909 at the Palestine depot sells railroad and East Texas souvenirs."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How much is the Polar Express at Texas State Railroad?",
+      "Coach runs from $40 for adults and $20 for children on value dates. First class is $70 to $80, Deluxe and Lower Dome Deluxe $80 to $90, and the Dome and Presidential cars $90 to $105 for adults, plus a $3 preservation fee."
+     ],
+     [
+      "Is the Palestine Polar Express the same as the Galveston one?",
+      "No. The Texas State Railroad ride leaves from Palestine, and the railroad does not refund bookings made in the belief it was the Galveston Polar Express or the Grapevine North Pole Express."
+     ],
+     [
+      "What happens if we are late for the Palestine Polar Express?",
+      "Boarding passes must be collected at least 15 minutes before departure, or you are moved to another train for $20 a ticket. Missed trains are not refunded."
+     ],
+     [
+      "Can I cancel Texas State Railroad Polar Express tickets?",
+      "Yes, up to 30 days before departure, for a refund minus $20 per ticket. Within 30 days, tickets are forfeited."
+     ],
+     [
+      "Is the Texas State Railroad Polar Express wheelchair accessible?",
+      "One coach is ADA compliant and must be booked by phone with the reservations desk. Walkers and wheelchairs, but not motorized chairs, ride only in that car."
+     ]
+    ],
+    "teaser": "East Texas's Polar Express leaves the Palestine depot of the Texas State Railroad, a line prison crews began in 1881, with seats from $20 child coach fares to Presidential couches. Collect boarding passes at least 15 minutes before departure.",
+    "sources": [
+     "https://texasstaterailroad.net/the-polar-express/",
+     "https://texasstaterailroad.net/on-the-rails/",
+     "https://texasstaterailroad.net/at-the-depot/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Pick up boarding passes at least 15 minutes before departure; later than that, you are moved to another train for $20 a ticket."
+   }
   },
   {
    "about": [
@@ -26847,7 +28633,68 @@
    },
    "departures": 2,
    "sched_src": "https://vtchildrenstrust.org/polar-expresstm-train-ride",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Burlington's Polar Express is a short ride with a big finish. The Vermont Children's Trust Foundation runs it for one weekend, December 5 and 6, from the Wing Building lobby at the bottom of King Street to a North Pole that is really Union Station, about 20 minutes away by train. The 2026 trains are sold out, and all proceeds go to the foundation's work for Vermont children.",
+    "sections": [
+     {
+      "h": "The best part happens off the train",
+      "p": [
+       "Engineers welcome families into the south entrance of the Wing Building to wait for the train, and conductors board everyone for the ride to Union Station. On the way, chefs pour cocoa and hand out cookies while the conductors lead carols.",
+       "At the North Pole the children get off and walk through a crowd of volunteer elves into Union Station, where the story is read aloud while the book's pictures turn on a big screen. When the reader rings a sleigh bell, the sound grows from the back of the room until Santa appears and invites the children upstairs; he gives each child a bell from his sleigh on the way out. The whole trip, with 15 minutes of boarding, takes about an hour and a quarter."
+      ]
+     },
+     {
+      "h": "Hundreds of elves, and you can be one",
+      "p": [
+       "The welcome at Union Station is a receiving line of hundreds of volunteer elves outside the entrance, stretching the length of the train. Elves are asked to cheer, clap and make noise as the train pulls in, then kneel and whisper Merry Christmas to the smallest children, by name, from the name tags each child wears.",
+       "Tickets are no longer offered to volunteers, but the foundation still needs elves. Shifts in 2026 run Saturday, December 5 from 3:30 to 8 pm and Sunday, December 6 from 11:30 am to 4 pm and 3:30 to 8 pm, and school and company groups can sign up together. For a family that missed out on tickets, it is a way to be part of the night."
+      ]
+     },
+     {
+      "h": "Getting next year's tickets",
+      "p": [
+       "The ride sells out. The foundation sends ticket news to its mailing list in the spring, so join the list on its Polar Express page if you want a chance for next year. Children with food allergies should bring their own cocoa and cookies. The event is wheelchair accessible; the foundation asks families who need special services to email it by December 1 with the train they are riding, and posts accessible parking details.",
+       "After the ride, walk back to your car down Battery Street rather than the way you came, so you do not run into the children arriving for the next train. Pajamas are encouraged."
+      ]
+     },
+     {
+      "h": "Why it exists",
+      "p": [
+       "The Vermont Children's Trust Foundation, a nonprofit set up in 1991, raises private money for prevention programs: after-school programs, child care and preschool, literacy, parenting education, mentoring and teen centers. The Polar Express is its big annual fundraising event. Families who want to make a weekend of it can get a special rate at the Best Western Windjammer in South Burlington, with breakfast, an indoor pool and free parking."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Is the Burlington, Vermont Polar Express sold out?",
+      "Yes, the 2026 trains on December 5 and 6 are sold out. Join the Vermont Children's Trust Foundation mailing list for ticket news in the spring."
+     ],
+     [
+      "Where does the Burlington Polar Express start?",
+      "In the Wing Building lobby at the bottom of King Street, just south of Union Station. The train runs about 20 minutes to the North Pole, which is Union Station."
+     ],
+     [
+      "How long is the Polar Express in Burlington?",
+      "About an hour and a quarter in all, including 15 minutes of boarding, a 20-minute ride, the story at Union Station and a bell from Santa."
+     ],
+     [
+      "Can I volunteer as an elf at the Burlington Polar Express?",
+      "Yes. The foundation needs hundreds of elves on December 5 and 6, individually or as school and company groups. Volunteers no longer receive tickets."
+     ],
+     [
+      "Is the Burlington Polar Express wheelchair accessible?",
+      "Yes. The Vermont Children's Trust Foundation asks families who need special services to email it ahead with their train, and posts accessible parking details."
+     ]
+    ],
+    "teaser": "Vermont's Burlington Polar Express is a 20-minute ride to Union Station, where children walk through hundreds of cheering elves to hear the story and meet Santa. One weekend only, and sold out for 2026.",
+    "sources": [
+     "https://vtchildrenstrust.org/polar-expresstm-train-ride",
+     "https://vtchildrenstrust.org/about-vctf"
+    ],
+    "checked": "2026-12-02",
+    "tip": "No tickets left? The foundation still needs volunteer elves on December 5 and 6 to line the entrance to Union Station when the train pulls in."
+   }
   },
   {
    "about": [
@@ -26866,24 +28713,13 @@
    "railroad": "Rotary Club of White River Junction",
    "railroad_url": "https://hartfordvtpolarexpress.com/",
    "station": "The train station in White River Junction (town of Hartford)",
-   "season": "Saturday and Sunday, December 12 and 13, 2026; Saturday trains at 10:00 am, 11:30 am, 1:00, 2:30, 4:00, 5:30 and 7:00 pm, Sunday trains at 10:00 am, 11:30 am, 1:00, 2:30, 4:00 and 5:30 pm",
-   "times": [
-    "10:00",
-    "11:30",
-    "13:00",
-    "14:30",
-    "16:00",
-    "17:30",
-    "19:00"
-   ],
-   "dates": [
-    "2026-12-12",
-    "2026-12-13"
-   ],
-   "exact": true,
-   "start": "2026-12-12",
-   "end": "2026-12-13",
-   "dated": true,
+   "season": "Postponed for 2026; the White River Rotary Club plans to return in 2027",
+   "times": [],
+   "dates": [],
+   "exact": false,
+   "start": null,
+   "end": null,
+   "dated": false,
    "tz": "-05:00",
    "length": "About 45 minutes on the train; allow about 1 1/2 hours in all",
    "minutes": 120,
@@ -26892,7 +28728,7 @@
    "price_low": null,
    "price_high": null,
    "free": false,
-   "tickets": "Not on sale yet as of November 2, 2026; the Rotary's ticket page says pending; limit 8 per order",
+   "tickets": "No 2026 tickets: the ride is postponed. Check the Rotary's site in late 2027.",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; children 1 and under ride free on a lap",
@@ -26912,47 +28748,68 @@
    "image": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/vermont/polar-express-train-ride-white-river-junction",
-   "sched": {
-    "2026-12-12": [
-     "10:00",
-     "11:30",
-     "13:00",
-     "14:30",
-     "16:00",
-     "17:30",
-     "19:00"
-    ],
-    "2026-12-13": [
-     "10:00",
-     "11:30",
-     "13:00",
-     "14:30",
-     "16:00",
-     "17:30",
-     "19:00"
-    ]
-   },
-   "departures": 14,
-   "tiers": [
-    [
-     "Child 1 and under (lap)",
-     0.0,
-     ""
-    ],
-    [
-     "Regular (no table)",
-     45.0,
-     ""
-    ],
-    [
-     "Premium (table seat)",
-     50.0,
-     ""
-    ]
-   ],
+   "sched": {},
+   "departures": 0,
+   "tiers": [],
    "fee_note": "A handling fee is added at checkout.",
    "sched_src": "https://hartfordvtpolarexpress.com/index.php/buy-your-tickets-here/",
-   "sched_checked": "2026-12-02"
+   "status": "postponed",
+   "status_note": "The White River Rotary Club has postponed its 2026 Polar Express and plans to return in 2027.",
+   "status_source": "https://hartfordvtpolarexpress.com/",
+   "status_checked": "2026-12-02",
+   "orig_start": "2026-12-12",
+   "orig_end": "2026-12-13",
+   "story": {
+    "lede": "There is no Polar Express in White River Junction this Christmas. The White River Rotary Club, which has run its licensed ride for almost 20 years with the Green Mountain Railroad, has postponed the 2026 season, saying it could not put on an event of the quality families expect. The club plans to return in 2027, so this page is for planning next year, and for finding another ride this December.",
+    "sections": [
+     {
+      "h": "What the Rotary said",
+      "p": [
+       "On its Polar Express site the club calls it a difficult decision and thanks the volunteers who have made the ride happen in past years. It asks families to check back in late 2027 to book. Earlier listings showed trains on December 12 and 13, 2026; those are not running.",
+       "For a Polar Express in Vermont this year, the Burlington ride run by the Vermont Children's Trust Foundation was set for December 5 and 6 and is sold out, so look at the other licensed rides in New England on our state guides."
+      ]
+     },
+     {
+      "h": "How the White River Junction ride works",
+      "p": [
+       "When it runs, the train leaves the station in White River Junction, in the town of Hartford, for about 45 minutes. At the North Pole the book is read aloud, and Santa boards with a bell and a sugar cookie for every child; the cocoa comes in covered cups so it is not too hot. Allow about an hour and a half for parking, tickets, activities in the station and boarding.",
+       "There are no restrooms on the train, so use the station's first. The cars have some heat; the Rotary suggests layers under pajamas and boots for the walk. Strollers stay in the station, and the club recommends a baby carrier instead."
+      ]
+     },
+     {
+      "h": "Tickets, when they return",
+      "p": [
+       "Tickets have sold out in past years, so order early once the 2027 dates go up. Seats are sold by train car and assigned before the ride; buying in the same car is the best way to sit with friends, though not guaranteed. Tickets are picked up only at boarding time at the station.",
+       "Babies under one ride free on a lap; a baby in a car seat carrier needs a ticket. Children under 12 must ride with an adult or an older sibling. Tickets are non-refundable unless the Rotary or the railroad cancels, and transfers need the original buyer to send the new name and the purchase email. Families with food allergies should bring their own cocoa and cookie. Pets are not allowed."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Is the White River Junction Polar Express running in 2026?",
+      "No. The White River Rotary Club has postponed the 2026 season and plans to return in 2027. Check its site in late 2027 for dates."
+     ],
+     [
+      "Who runs the Polar Express in White River Junction, Vermont?",
+      "The White River Rotary Club, with the Green Mountain Railroad, from the station in White River Junction in the town of Hartford. It has run for almost 20 years."
+     ],
+     [
+      "Are there bathrooms on the White River Junction Polar Express?",
+      "No. There are no restrooms on the train, so use the station's before boarding. The ride is about 45 minutes."
+     ],
+     [
+      "Do babies need a ticket on the White River Junction Polar Express?",
+      "When it runs, babies under one ride free on a lap; a baby in a car seat carrier needs its own ticket."
+     ]
+    ],
+    "teaser": "Postponed for 2026: the White River Rotary Club is not running its Polar Express this year and plans to return in 2027. Burlington's Vermont ride is sold out, so check other New England rides.",
+    "sources": [
+     "https://hartfordvtpolarexpress.com/",
+     "https://hartfordvtpolarexpress.com/index.php/faqs/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Check the Rotary's site in late 2027 for dates; past seasons have sold out."
+   }
   },
   {
    "about": [
@@ -27789,7 +29646,69 @@
     ]
    ],
    "sched_src": "https://steamtrainride.com/the-polar-express/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "The Chehalis-Centralia Railroad & Museum runs Washington's Polar Express from its depot at 1101 SW Sylvenus Street in Chehalis, on former Milwaukee Road track, in 1920s coaches and a 1920s business car. Every 2026 departure is sold out, and tickets for 2027 go on sale September 1, 2027, online only, so mark the date.",
+    "sections": [
+     {
+      "h": "Everyone sits at a table",
+      "p": [
+       "Regular coach, $69 a seat, puts everyone at tables for four in 1920s coaches, and you choose your own seats. A party smaller than four can buy the empty seats to keep the table to itself; otherwise other riders fill them. The railroad warns that aisles and tables are very close together. Hot chocolate dancers and story characters work the aisle, and the chef serves a freshly baked chocolate peppermint cookie.",
+       "First class is the Spokane, Portland & Seattle Railway's business car No. 99, sold as private spaces: the Parlor at the rear, with overstuffed chairs and a 180-degree view for six or seven, and the Dining Room around a single table for eight, with flat fees listed this season of $498 and $664. Every passenger in the car gets a souvenir mug, with a tote bag for every four mugs. The railroad recommends the business car for children with sensory processing concerns."
+      ]
+     },
+     {
+      "h": "Dress for a 1950s level of heat",
+      "p": [
+       "The railroad is upfront: the equipment has limited heating by 1950s standards, so blankets, fuzzy pajamas and scarves are encouraged. The only restroom on the train is an RV-style portable toilet in the coach, and it is not accessible, so use the depot restrooms before boarding. Snacks and water are sold in the depot.",
+       "Strollers and infant car seats stay at the depot because there is no room on the train. Children two and under ride free on a lap. The trip takes 75 minutes, and caribou cross the tracks just before the train reaches the North Pole, where Santa and his elves board for the ride home."
+      ]
+     },
+     {
+      "h": "Ask for a non-dairy cocoa when you book",
+      "p": [
+       "The railroad can provide non-dairy, vegan and gluten-free options; note any dietary needs in the comment box when you buy. Arrive half an hour before departure, check in at the ticket counter for your boarding pass and golden ticket, and line up on the deck for the conductor.",
+       "Holiday trains cannot take wheelchairs or walkers, because doorways and aisles are too narrow; they can be left in the depot, and there are ramps to the depot and train and pre-boarding for anyone who needs help. Parking is a gravel lot with accessible spaces."
+      ]
+     },
+     {
+      "h": "All sales are final",
+      "p": [
+       "Tickets cannot be refunded, cancelled or moved to other dates. You can give them to another family, who must bring the transaction number matching the buyer's last name. Trains run Fridays in December at 4:30 and 7 pm and weekends at 2, 4:30 and 7 pm.",
+       "The railroad began in 1986, when Chehalis residents set out to restore a 1916 Baldwin logging locomotive, Cowlitz, Chehalis & Cascade No. 15, that had sat in a city park for 30 years. Passenger trains started in 1989. No. 15 needs specialized repairs and is not running, so the Polar Express is pulled by diesel No. 6; the steam engine is on display at the depot."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When do Chehalis Polar Express tickets go on sale for 2027?",
+      "September 1, 2027, online only. Every 2026 departure is sold out."
+     ],
+     [
+      "What is first class on the Chehalis-Centralia Polar Express?",
+      "Private spaces in the 1920s SP&S business car No. 99: the rear Parlor for six or seven, or the Dining Room for eight, each with souvenir mugs. The railroad recommends it for children with sensory processing concerns."
+     ],
+     [
+      "Is the Chehalis Polar Express train heated?",
+      "Only partly. The railroad says heating is limited by 1950s standards, so bring blankets and warm pajamas."
+     ],
+     [
+      "Can the Chehalis-Centralia Polar Express accommodate food allergies?",
+      "Yes. The railroad can provide non-dairy, vegan and gluten-free options if you note them in the comments when you book."
+     ],
+     [
+      "How much is the Chehalis Polar Express?",
+      "Regular coach is $69 a seat at tables of four. First class in the 1920s business car is sold as private spaces: the Parlor for six or seven and the Dining Room for eight."
+     ]
+    ],
+    "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
+    "sources": [
+     "https://steamtrainride.com/the-polar-express/",
+     "https://steamtrainride.com/about-our-history/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
+   }
   },
   {
    "about": [
@@ -28626,7 +30545,69 @@
     ]
    ],
    "sched_src": "https://nationalrrmuseum.org/the-polar-express-train-ride/",
-   "sched_checked": "2026-12-02"
+   "sched_checked": "2026-12-02",
+   "story": {
+    "lede": "Wisconsin's Polar Express happens at the National Railroad Museum at 2285 South Broadway in Green Bay, the only railroad museum designated by Congress, and the show starts in the Lenfestey Center, the hall that holds Union Pacific Big Boy No. 4017. It runs 40 shows over four weekends, November 20 to December 13, and the 2026 tickets are sold out; in 2025 they sold out in under three hours.",
+    "sections": [
+     {
+      "h": "The story is told in the museum first",
+      "p": [
+       "Doors open 30 minutes before your show. You walk through the museum to the Lenfestey Center, where you can look at the full-size trains, play reindeer games, browse the Festival of Trees decorated by local businesses, shop the show-only gifts and take a photo with the conductor or engineer. At showtime, be seated: the Hot Chocolate Dance comes down the aisle, waiters bring cocoa and a cookie, and the book is read aloud. Then the conductor calls all aboard and leads everyone outside to the depot.",
+       "The museum is clear about what the ride is and is not: the windows show cold dark forests, the hobo, the Northern Lights and polar bears in the Arctic Circle, not holiday decorations, and the story continues inside the car. Plan on about 105 minutes in all. The museum suggests the show suits children who can stay engaged for about 90 minutes."
+      ]
+     },
+     {
+      "h": "Your car decides how you meet Santa",
+      "p": [
+       "Ticket prices and the Santa visit both depend on the car. Northern Lights, $35, is general seating for 154 in a 1960s two-level coach; Santa waves from the train and children visit him in the depot afterward. Glacier Gulch, $50, is first class for 62 in a 1920s single-level coach; Santa moves through the car speaking briefly to each child, and families can also visit him in the depot.",
+       "The premium cars keep Santa on board for an unhurried visit and do not go to the depot. Arctic Circle is table seating for 48 in a 1920s dining car, $70, sold in blocks of four. Spirit of the Season, a 1939 dinette and observation car, has 24 table seats at $70, also in fours, and 20 lounge seats at $75. Everyone of every age needs a ticket, including babies on a lap."
+      ]
+     },
+     {
+      "h": "How tickets sell",
+      "p": [
+       "In 2026 tickets went on sale on Saturday, July 25 at 10 am, through TicketStar only, online or by phone, never at the museum; the museum picked a Saturday for families who struggled to buy on weekdays. Buyers wait in a virtual queue, and the museum suggests a computer rather than a phone, with a firewall that lets TicketStar's checkout through. You can buy up to 20 tickets, 10 per cart. Have several dates and times in mind, because premium cars and popular times go first. Tickets arrive by email around mid-September.",
+       "There is no wait list and no pre-sale, and the museum does not add shows. Sales are final with no exchanges; refunds are only for cancelled shows. The event is a fundraiser for the museum's education programs."
+      ]
+     },
+     {
+      "h": "Glacier Gulch for wheelchairs",
+      "p": [
+       "Northern Lights, Arctic Circle and Spirit of the Season are not accessible; buy accessible tickets in Glacier Gulch. On show days the rest of the museum closes an hour before the day's first show, so visit the collection, including Big Boy and the museum's 70-plus pieces of rolling stock, on another day or an earlier hour. More than 80 volunteers and actors work every show."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "Can I still get Green Bay Polar Express tickets for 2026?",
+      "No, 2026 is sold out and there is no wait list. Tickets are sold only through TicketStar in summer; in 2026 the sale opened July 25, and in 2025 tickets sold out in under three hours."
+     ],
+     [
+      "Which car is best on the National Railroad Museum Polar Express?",
+      "For time with Santa, Arctic Circle or Spirit of the Season, where Santa stays on board to visit. Northern Lights is the lowest price, $35, with a Santa visit in the depot after the ride."
+     ],
+     [
+      "Do babies need a ticket for the Polar Express in Green Bay?",
+      "Yes. Everyone needs a ticket, including children who sit on a lap."
+     ],
+     [
+      "How long is the Polar Express at the National Railroad Museum?",
+      "About 105 minutes: 30 minutes of pre-show in the Lenfestey Center and 75 minutes for the show, train ride and Santa."
+     ],
+     [
+      "How much is the Green Bay Polar Express?",
+      "Northern Lights is $35, Glacier Gulch $50, Arctic Circle and Spirit of the Season tables $70, and Spirit of the Season lounge seats $75. Everyone, including lap babies, needs a ticket."
+     ]
+    ],
+    "teaser": "Wisconsin's Polar Express starts beside Big Boy No. 4017 in the National Railroad Museum's Lenfestey Center, and your car decides how you meet Santa. Sold out for 2026; tickets go on sale in summer through TicketStar.",
+    "sources": [
+     "https://nationalrrmuseum.org/the-polar-express-train-ride/",
+     "https://nationalrrmuseum.org/about-the-museum/",
+     "https://nationalrrmuseum.org/union-pacific-4017-big-boy/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "For an unhurried visit with Santa, book Arctic Circle or Spirit of the Season, where he stays on board instead of meeting you in the depot."
+   }
   },
   {
    "about": [
