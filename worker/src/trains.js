@@ -2476,7 +2476,8 @@ async function trainsRoute(request, ctx, env, deps) {
     const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
     const guide = await trFetchGuide(st, request); if (!guide) return null;
-    const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (isWk ? null : await trImage(env, `trains/${st}`));
+    // a ride that had an event page keeps that page's image until it has its own train image
+    const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (!isWk && t.event ? await trImage(env, t.event.split("/").pop()) : null) || (isWk ? null : await trImage(env, `trains/${st}`));
     const dayOut = isWk ? null : await trDayOut(env, t, T);
     const page = trDiet(isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img, dayOut));
     if (!page) return null;
@@ -2520,7 +2521,32 @@ async function trSaveCounts(env, page, list) {
   try { const c = trCounts(list || [], trLocal("-05:00").day); await env.EVENTS_DB.prepare("INSERT OR REPLACE INTO rtt_train_counts (page, trains, licensed, running_today, running_weekend, at) VALUES (?,?,?,?,?,datetime('now'))").bind(page, c.trains, c.licensed, c.today, c.weekend).run(); } catch (e) { }
 }
 
+/* ---------- event page -> train page (Matt, Dec 2 2026) ---------- */
+// Every Christmas train has its own page under /christmas-train-rides/. A ride that also has an event page
+// (/christmas-events/...) is the same ride twice: the event page 301s to the train page, and every link to it on the
+// site points straight at the train page. The map comes from the ride data (event -> page), so a new ride needs no edit.
+function trEventMoves(T) {
+  if (!T) return null;
+  if (T._evMoves) return T._evMoves;
+  const m = new Map();
+  for (const t of T.list || []) if (t.event && t.page && t.event !== t.page && t.page.startsWith(TR_HUB + "/")) m.set(t.event, t.page);
+  T._evMoves = m;
+  return m;
+}
+async function trEventRedirect(path, ctx, env) {
+  if (!/^\/christmas-events\/[a-z0-9-]+\/?$/.test(path)) return null;
+  const T = await getTrains(ctx, env); const m = trEventMoves(T);
+  return m && m.get(path.replace(/\/$/, "")) || null;
+}
+async function trEventLinks(html, ctx, env) {
+  if (!html || !html.includes("/christmas-events/")) return html;
+  const T = await getTrains(ctx, env); const m = trEventMoves(T); if (!m || !m.size) return html;
+  return html.replace(/(href=["']|"(?:url|item|@id|sameAs|mainEntityOfPage)"\s*:\s*")((?:https:\/\/www\.rallytakesthetrain\.com)?)(\/christmas-events\/[a-z0-9-]+)\/?(?=["'#?])/g,
+    (all, a, host, p) => m.has(p) ? a + host + m.get(p) : all);
+}
+
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trPexAdJs, TR_PEX_SLIDE };
+export { trEventRedirect, trEventLinks, trEventMoves };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }

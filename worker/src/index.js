@@ -1,4 +1,4 @@
-import { trainsRoute, trainsLayer, trSitemapIndex } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -8874,6 +8874,9 @@ var index_default = {
       // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
       { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
         if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
+      // a Christmas train's event page 301s to its train page (Matt, Dec 2 2026; the map is the ride data's event -> page)
+      if (request.method === "GET" || request.method === "HEAD") { let trTo = null; try { trTo = await trEventRedirect(du.pathname, ctx, env); } catch (e) { trTo = null; }
+        if (trTo) return new Response(null, { status: 301, headers: { location: new URL(trTo, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-trains": "event-moved" } }); }
       // Site-wide route (www.rallytakesthetrain.com/*, Nov 30 2026): only pages are worked on. Squarespace's own
       // machinery (its API, uploaded files, scripts, the editor, cart, checkout and member area) and any file
       // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
@@ -8922,6 +8925,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           let out = mdRobots(html);
           try { out = rewriteMoves(out); } catch (e) {}
           try { out = redirectLinks(out); } catch (e) {}
+          try { out = await trEventLinks(out, ctx, env); } catch (e) {}
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
           if (noIdx) { try { out = noindexPage(out); } catch (e) {} }
           try { out = mdAdNoteFix(out); } catch (e) {}
