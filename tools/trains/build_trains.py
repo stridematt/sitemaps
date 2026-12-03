@@ -657,6 +657,8 @@ def apply_stories(rides, states=None):
         st = S.get(r['id'])
         if st:
             r['story'] = st
+            if st.get('book'):  # the operator moved its booking page; the story's link was checked on the same day
+                r['book'] = st['book']
         else:
             r.pop('story', None)
     if states is not None:
