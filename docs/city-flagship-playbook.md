@@ -60,8 +60,11 @@ without the state code (`los-angeles`, `new-york-city`).
 2. **Make the post**: `POST /api/content-items` into the new collection with urlId `<city>/best-christmas-activities`.
    Copy from the old post: layout, title, excerpt, SEO title and description, post code injection, featured image
    (`systemDataId` and friends) and **social image** (`seoData.seoImageId`; without it the page has no `og:image` and
-   shares show no picture). The POST ignores `seoData`: send a PUT straight after with the old post's `seoData`. No tags or categories. Set **`publishOn` to the old post's date**, or Squarespace's own
-   Article schema says the move date while our BlogPosting says the original. Inside the stored HTML, rewrite the
+   shares show no picture). The POST ignores `seoData`: send a PUT straight after with the old post's `seoData`. No tags or categories. Set **`publishOn` to today** (now) and the stored
+   BlogPosting **`datePublished` to the same moment**, with the city's UTC offset (`2026-12-02T23:17:00-06:00`). Both
+   must agree, or Squarespace's Article schema and our BlogPosting give Google two dates. Never keep the old post's
+   date: Chicago kept Nov 26 and Google showed it as "1 week ago" the day it launched (Matt, Dec 2). Set both again on
+   the day the rebuilt page goes live. Inside the stored HTML, rewrite the
    page's own old path to the new one (`/christmas-events/<old>(?![a-z0-9/-])`) and leave the today page
    (`/<old>/this-weekend`) alone.
 3. **Database move**: copy `tools/moves/los-angeles.sql` to `tools/moves/<city>.sql` and change the paths, `place_id`
@@ -518,7 +521,9 @@ Moved to **section 0** at the top of this file: it is the first step for every f
    after the first request. Page weight was about 172 KB gzipped for 60 cards.
 7. **Database and hubs**: `GET /api/city-page?path=<path>` is live; the hub, state guide, home page and sitemap link it.
 8. **Search Console** after 1 to 2 weeks: the city's queries, its train queries and its biggest event names.
-9. **Address and indexing**: old address 301s to the new one; canonical, `og:url` and breadcrumb use the new one; an
+9. **Dates**: `article:published_time` (Squarespace) and the BlogPosting `datePublished` are both the launch day, and
+   `dateModified` is today (the Worker sets it). Search the served page for `published_time` and `datePublished`.
+   **Address and indexing**: old address 301s to the new one; canonical, `og:url` and breadcrumb use the new one; an
    `og:image` (1200×630) is present; the page is indexable and new event pages are noindexed until Matt reviews them.
 10. **Design against NYC** (3.4): "Who this guide is for", history, FAQ and sources collapsed; no banner image, no
     organizer pitch, no unlinked town headings, no "next post" to a sample post; weather box showing.
