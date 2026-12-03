@@ -3862,6 +3862,9 @@ function slimCopy(n) {
   return e;
 }
 __name(slimCopy, "slimCopy");
+/* Dec 2 2026 (owner request, Chicago over Google's 2MB read): an event with more than this many dated performances
+   gets one Event node for the whole run instead of a node per date. */
+const LD_DATE_CAP = 8;
 function mdLd(html, ids, mod) {
   ids = ids || new Map();
   const cards = mdCards(html), byUrl = new Map();
@@ -3886,7 +3889,14 @@ function mdLd(html, ids, mod) {
       const one = (r, i) => { const e = i > 0 ? slimCopy(n) : { ...n }; if (i > 0) e["@id"] = `${n["@id"] || n.url}-${r[0].replace(/-/g, "")}${r[1] ? r[1].replace(":", "") : ""}`; e.startDate = at(r[0], r[1]); e.endDate = r[2] ? at(r[0], r[2]) : r[1] ? at(r[0], r[1]) : r[0]; if (!r[2] && r[1]) delete e.endDate; if (e["@id"]) { ids.set(`${c.id}|${r[0]}|${r[1] || ""}`, e["@id"]); if (!ids.has(`${c.id}|${r[0]}`)) ids.set(`${c.id}|${r[0]}`, e["@id"]); } return e; };
       if (range) {
         const e = { ...n }; if (e["@id"]) ids.set(c.id, e["@id"]); e.startDate = range[1] ? at(range[0], range[1]) : range[0]; e.endDate = range[2] ? at(range[3], range[2]) : range[3]; out.push(e);
-        occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1]).forEach((r) => out.push(one(r, 1)));
+        const inRun = occ.filter((r) => r[0] >= range[0] && r[0] <= range[3] && r[1]);
+        if (inRun.length <= LD_DATE_CAP) inRun.forEach((r) => out.push(one(r, 1)));
+      } else if (occ.length > LD_DATE_CAP) {
+        /* a long run (a daily Santa visit, a month of shows): one node from the first date to the last, no copy per
+           performance. Every date stays in the card and on the event's own page; day lists fall back to this @id. */
+        const f = occ[0], l = occ[occ.length - 1], e = { ...n };
+        e.startDate = at(f[0], f[1]); e.endDate = l[2] ? at(l[0], l[2]) : l[1] ? at(l[0], l[1]) : l[0];
+        if (e["@id"]) ids.set(c.id, e["@id"]); out.push(e);
       } else occ.forEach((r, i) => out.push(one(r, i)));
       changed = true;
     }
@@ -8954,5 +8964,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { mdLd, LD_DATE_CAP, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
