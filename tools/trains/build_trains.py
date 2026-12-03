@@ -573,6 +573,68 @@ def miles(a, b):
     return 2 * 3958.8 * math.asin(math.sqrt(x))
 
 
+# Dec 3 2026 (Matt): internal links from each state guide and ride card to the site's own Christmas pages: the state's
+# Christmas events guide and its biggest city guides near the trains, the state's train museum guide and the
+# railroads' museum pages, and Christmas Live. Counts come from the counts job (tools/truth/live.json).
+def state_links(rides, near, states):
+    try:
+        live = json.load(open(os.path.join(HERE, '..', 'truth', 'live.json')))
+    except Exception as e:
+        print('counts unavailable:', e, file=sys.stderr)
+        return {}
+    try:
+        urls = site_urls()
+    except Exception:
+        urls = set()
+    cities, sts = live.get('cities', {}), live.get('states', {})
+    # every ride's closest city guides (the inverse of city_near), within 25 miles
+    by_ride = {}
+    for path, lst in near.items():
+        for rid, d in lst:
+            if d <= 25 and path in cities:
+                by_ride.setdefault(rid, []).append((d, -cities[path][0], path))
+    for r in rides:
+        rid = r.get('dup_of') or r['id']
+        best = sorted(by_ride.get(rid, []))[:1]
+        if best:
+            d, n, path = best[0]
+            r['near_city'] = [path, cities[path][2], -n, d]
+        else:
+            r.pop('near_city', None)
+    out = {}
+    for s in states:
+        g = f'/christmas-events/{s}'
+        c = sts.get(g)
+        mine = [r for r in rides if r['state'] == s]
+        ids = {r.get('dup_of') or r['id'] for r in mine}
+        # city guides in the state, those near a train first, then by events
+        pool = {}
+        for path, lst in near.items():
+            v = cities.get(path)
+            if not v or v[4] != g or not v[0]:
+                continue
+            dmin = min((d for rid, d in lst if rid in ids), default=999)
+            pool[path] = (0 if dmin <= 25 else 1, -v[0], v[2], v[0])
+        for path, v in cities.items():
+            if isinstance(v, list) and len(v) > 4 and v[4] == g and v[0] and path not in pool:
+                pool[path] = (2, -v[0], v[2], v[0])
+        top = sorted(pool.items(), key=lambda kv: kv[1][:2])[:12]
+        mus = []
+        for r in mine:
+            m = r.get('museum')
+            if m and m not in [x[0] for x in mus]:
+                mus.append([m, re.sub(r'\s*\(.*?\)', '', r['railroad'] or '').strip() or r['town']])
+        mg = f'/museums/train-museums-{s}'
+        out[s] = {
+            'events': [g, c['events'], c['free'], c['cities_with_events']] if c else None,
+            'cities': [[path, v[2], v[3]] for path, v in top],
+            'museum_guide': mg if mg in urls else None,
+            'museums': mus[:10],
+            'museum_count': sum(1 for u in urls if u.startswith('/museums/') and u.endswith('-' + s) and not u.startswith('/museums/train-museums-')),
+        }
+    return out
+
+
 def city_near(rides):
     """The three closest Christmas trains (within 120 miles) to every U.S. city guide the counts job knows
     (tools/truth/live.json), from Census coordinates: the "Christmas trains near <city>" block on each city page."""
@@ -922,8 +984,10 @@ def main():
         'states': by_state,
         'trains': rides,
         'city_near': city_near(rides),
+        'state_links': None,
         'city_pages': us_city_pages(),
     }
+    out['state_links'] = state_links(rides, out['city_near'], states)
     if only:
         print(json.dumps(out['total']), file=sys.stderr)
         json.dump(out, open(os.path.join(HERE, 'trains.partial.json'), 'w'), indent=1, ensure_ascii=False)
