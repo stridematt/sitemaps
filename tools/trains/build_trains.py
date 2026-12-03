@@ -540,13 +540,11 @@ def geocode_missing(rides):
 
 
 def assign_pages(rides):
-    """Each ride's page: its event page when it has one (those already rank), else a page the Worker builds at
-    /christmas-train-rides/<state>/<ride>-<town>. Addresses are stable: the same ride keeps the same address."""
+    """Each ride's page is one the Worker builds at /christmas-train-rides/<state>/<ride>-<town>. Addresses are stable:
+    the same ride keeps the same address. Since Dec 2 2026 (Matt) a ride with an event page gets its train page too, and
+    the event page 301s to it (the Worker builds that redirect from r['event'] -> r['page'])."""
     used = set()
     for r in rides:
-        if r['event']:
-            r['page'] = r['event']
-            continue
         nm = re.sub(r'\u2122|\(.*?\)', '', r['name'])
         if r['railroad'] and ' at ' in nm:
             rr = re.sub(r'\s*\(.*?\)', '', r['railroad'])

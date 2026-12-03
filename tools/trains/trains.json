@@ -2126,7 +2126,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/holiday-lights-at-mccormick-stillman-railroad-park-scottsdale-az",
+   "page": "/christmas-train-rides/arizona/holiday-lights-scottsdale",
    "tiers": [
     [
      "General admission",
@@ -2340,7 +2340,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/holiday-express-pajama-train-springdale-ar",
+   "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "sched_checked": "2026-12-02",
    "departures": 0
@@ -2554,7 +2554,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
+   "page": "/christmas-train-rides/california/polar-express-train-ride-sacramento",
    "tiers": [
     [
      "Coach Class",
@@ -2867,7 +2867,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-perris-ca",
+   "page": "/christmas-train-rides/california/polar-express-train-ride-perris",
    "sched_checked": "2026-12-02",
    "departures": 0,
    "story": {
@@ -3016,7 +3016,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/north-pole-limited-campo-ca",
+   "page": "/christmas-train-rides/california/north-pole-limited-campo",
    "sched": {
     "2026-11-27": [
      "17:00",
@@ -3525,7 +3525,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
+   "page": "/christmas-train-rides/california/christmas-train-irvine-regional-park",
    "sched": {
     "2026-11-27": [
      "04:00",
@@ -4041,7 +4041,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/santa-train-on-the-truckee-river-railroad-ca",
+   "page": "/christmas-train-rides/california/santa-train-truckee",
    "sched": {
     "2026-11-28": [
      "11:00"
@@ -4564,7 +4564,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-golden-co",
+   "page": "/christmas-train-rides/colorado/polar-express-train-ride-golden",
    "sched": {
     "2026-11-06": [
      "17:00",
@@ -5654,7 +5654,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/north-pole-express-at-essex-steam-train-ct",
+   "page": "/christmas-train-rides/connecticut/north-pole-express-essex",
    "sched": {
     "2026-11-20": [
      "14:00",
@@ -5996,7 +5996,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/next-stop-santa-trolley-rides-east-haven-ct",
+   "page": "/christmas-train-rides/connecticut/next-stop-santa-east-haven",
    "sched": {
     "2026-11-29": [
      "11:00"
@@ -7332,7 +7332,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santa-and-mrs-santa-arrive-by-train-duluth-ga",
+   "page": "/christmas-train-rides/georgia/santa-and-mrs-santa-arrive-by-train-duluth",
    "sched": {
     "2026-11-21": [
      "11:00"
@@ -8354,7 +8354,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-at-monticello-railway-museum-il",
+   "page": "/christmas-train-rides/illinois/polar-express-train-ride-monticello",
    "sched": {
     "2026-11-13": [
      "17:00",
@@ -8591,7 +8591,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/lunch-with-santa-on-the-train-monticello-il",
+   "page": "/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello",
    "sched": {
     "2026-12-12": [
      "10:00"
@@ -9242,7 +9242,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/indiana-christmas-train-pleasant-lake-in",
+   "page": "/christmas-train-rides/indiana/indiana-christmas-train-pleasant-lake",
    "sched": {
     "2026-12-05": [
      "12:00",
@@ -10732,7 +10732,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/watsons-christmas-express-wichita-ks",
+   "page": "/christmas-train-rides/kansas/watsons-christmas-express-wichita",
    "sched": {
     "2026-11-28": [],
     "2026-11-29": [],
@@ -12772,7 +12772,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-baltimore-md",
+   "page": "/christmas-train-rides/maryland/polar-express-train-ride-baltimore",
    "sched": {
     "2026-11-28": [
      "14:30",
@@ -13021,7 +13021,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/holiday-train-garden-at-the-bando-ellicott-city-station-museum-md",
+   "page": "/christmas-train-rides/maryland/holiday-train-garden-ellicott-city",
    "departures": 0
   },
   {
@@ -13093,7 +13093,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
+   "page": "/christmas-train-rides/maryland/polar-express-train-ride-cumberland",
    "tiers": [
     [
      "Coach Class",
@@ -14287,7 +14287,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/santa-train-at-the-coopersville-and-marne-railway-mi",
+   "page": "/christmas-train-rides/michigan/santa-train-coopersville",
    "sched": {
     "2026-11-28": [
      "11:00",
@@ -14593,7 +14593,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
+   "page": "/christmas-train-rides/michigan/santa-express-clinton",
    "sched": {
     "2026-11-28": [
      "10:00",
@@ -15779,7 +15779,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-st-louis-mo",
+   "page": "/christmas-train-rides/missouri/polar-express-train-ride-st-louis",
    "fee_note": "$5.00 fee",
    "sched_src": "https://www.stlpolarexpressride.com/",
    "sched_checked": "2026-12-02",
@@ -16637,7 +16637,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/santa-train-carson-city-nv",
+   "page": "/christmas-train-rides/nevada/santa-train-carson-city",
    "sched": {
     "2026-12-05": [
      "10:00"
@@ -16758,7 +16758,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv",
+   "page": "/christmas-train-rides/nevada/santa-train-boulder-city",
    "sched": {
     "2026-11-28": [
      "09:30",
@@ -16914,7 +16914,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
+   "page": "/christmas-train-rides/nevada/north-pole-express-boulder-city",
    "sched": {
     "2026-11-28": [
      "17:00",
@@ -17113,7 +17113,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/electric-holiday-train-o-lights-virginia-city-nv",
+   "page": "/christmas-train-rides/nevada/electric-holiday-train-o-lights-virginia-city",
    "sched": {
     "2026-11-27": [
      "17:00",
@@ -17703,7 +17703,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
+   "page": "/christmas-train-rides/new-jersey/polar-express-train-ride-whippany",
    "sched_src": "https://whippanythepolarexpressride.com/",
    "sched_checked": "2026-12-02",
    "departures": 0,
@@ -18330,7 +18330,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
+   "page": "/christmas-train-rides/new-jersey/pine-creek-railroad-santa-trains-wall-township",
    "sched": {
     "2026-11-27": [
      "11:00",
@@ -18811,7 +18811,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-utica-ny",
+   "page": "/christmas-train-rides/new-york/polar-express-train-ride-utica",
    "tiers": [
     [
      "Child (2-12), coach",
@@ -20486,7 +20486,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-spencer-nc",
+   "page": "/christmas-train-rides/north-carolina/polar-express-train-ride-spencer",
    "tiers": [
     [
      "Standard coach child (2-12)",
@@ -21021,7 +21021,7 @@
     "addressCountry": "US"
    },
    "geo_src": "zip",
-   "page": "/christmas-events/santa-express-new-hope-valley-railway-new-hill-nc",
+   "page": "/christmas-train-rides/north-carolina/santa-express-new-hill",
    "sched": {
     "2026-12-05": [
      "09:30",
@@ -21587,7 +21587,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/north-pole-adventure-independence-oh",
+   "page": "/christmas-train-rides/ohio/north-pole-adventure-independence",
    "sched_src": "https://www.cvsr.org/excursions/north-pole-adventure/north-pole-adventure",
    "sched_checked": "2026-12-02",
    "departures": 0
@@ -22416,7 +22416,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
+   "page": "/christmas-train-rides/oklahoma/polar-express-train-ride-oklahoma-city",
    "sched_src": "https://okcthepolarexpressride.com/scheduling-tickets/",
    "sched_checked": "2026-12-02",
    "departures": 0,
@@ -23755,7 +23755,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
+   "page": "/christmas-train-rides/pennsylvania/christmas-trains-strasburg",
    "sched_src": "https://www.strasburgrailroad.com/",
    "sched_checked": "2026-12-02",
    "departures": 0
@@ -25316,7 +25316,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
+   "page": "/christmas-train-rides/pennsylvania/santa-claus-specials-jim-thorpe",
    "sched": {
     "2026-11-27": [
      "10:30",
@@ -26751,7 +26751,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
+   "page": "/christmas-train-rides/pennsylvania/santa-trolley-washington",
    "sched_src": "https://pa-trolley.org/series/santa-trolley/",
    "sched_checked": "2026-12-02",
    "departures": 0
@@ -27273,7 +27273,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/1880-train-holiday-express-hill-city-sd",
+   "page": "/christmas-train-rides/south-dakota/holiday-express-hill-city",
    "sched": {
     "2026-11-25": [
      "11:00",
@@ -27450,7 +27450,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/north-pole-limited-chattanooga-tn",
+   "page": "/christmas-train-rides/tennessee/north-pole-limited-chattanooga",
    "tiers": [
     [
      "Infant under 1 (lap)",
@@ -27826,7 +27826,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/christmas-lantern-express-knoxville-tn",
+   "page": "/christmas-train-rides/tennessee/christmas-lantern-express-knoxville",
    "sched": {
     "2026-12-05": [
      "09:15",
@@ -28049,7 +28049,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/the-polar-express-train-ride-galveston-tx",
+   "page": "/christmas-train-rides/texas/polar-express-train-ride-galveston",
    "tiers": [
     [
      "Child, car 5",
@@ -28610,7 +28610,7 @@
     "addressCountry": "US"
    },
    "geo_src": "town",
-   "page": "/christmas-events/santas-north-pole-express-grapevine-tx",
+   "page": "/christmas-train-rides/texas/santas-north-pole-express-grapevine",
    "sched": {
     "2026-12-03": [],
     "2026-12-30": []
@@ -28704,7 +28704,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/north-pole-flyer-bertram-tx",
+   "page": "/christmas-train-rides/texas/north-pole-flyer-bertram",
    "sched": {
     "2026-11-28": [
      "08:30",
@@ -30648,7 +30648,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
+   "page": "/christmas-train-rides/washington/north-pole-limited-north-bend",
    "sched": {
     "2026-11-28": [],
     "2026-11-29": [],
@@ -30842,7 +30842,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/chelatchie-prairie-railroad-christmas-special-yacolt-wa",
+   "page": "/christmas-train-rides/washington/christmas-santa-train-yacolt",
    "sched": {
     "2026-11-28": [
      "09:00",
@@ -31589,7 +31589,7 @@
     "addressCountry": "US"
    },
    "geo_src": "event",
-   "page": "/christmas-events/daytime-christmas-trains-at-east-troy-railroad-museum-wi",
+   "page": "/christmas-train-rides/wisconsin/christmas-trains-east-troy",
    "sched": {
     "2026-11-28": [
      "17:00"
