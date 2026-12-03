@@ -9089,13 +9089,17 @@ function evgRefresh(env) {
 }
 __name(evgRefresh, "evgRefresh");
 /* why an event page is held out of Google ("" = it stays), from the page and the two lists. Exported for the tests. */
+/* Dec 3 2026 (Matt, "the bigger move"): Google keeps only the event pages a flagship city guide links to. Every other
+   event page is held out of Google; the reason label says which kind it is. As a city is rebuilt as a flagship, its
+   event pages come back to Google on their own. */
 function evgReason(html, slug, d, today) {
-  if (!d || !d.counted || !d.flag || !d.listed) return "";
+  if (!d || !d.flag) return "";
   if (d.flag.set.has(slug)) return "";
   if ((html.match(/<section class="rvx-list\b/g) || []).length !== 1) return "";
   const end = (html.match(/"endDate":\s*"(\d{4}-\d\d-\d\d)/) || [])[1] || "";
   if (end && end < today) return "ended";
-  if (d.counted.has(slug)) return "";
+  if (!d.counted || !d.listed) return "not-flagship";
+  if (d.counted.has(slug)) return "not-flagship";
   return d.listed.has(slug) ? "copy" : "uncarded";
 }
 __name(evgReason, "evgReason");
@@ -9110,9 +9114,7 @@ async function eventNoGoogle(resp, path, env, ctx) {
   if (!evg.counted || !evg.flag || Date.now() - evg.at > 15 * 60 * 1e3) ctx.waitUntil(evgRefresh(env));   // never makes a reader wait: until the lists are in, pages pass unchanged
   const today = refToday();
   const tag = (v) => { const h = new Headers(resp.headers); h.set("x-rtt-google", v); return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h }); };
-  if (!evg.counted) return tag("open:no-list");
   if (!evg.flag) return tag("open:no-flagships");
-  if (evgStale(evg, today)) return tag("open:stale-list");
   const live = lstate.data;
   if (live && ((live.pages && live.pages[path.replace(/\/$/, "")]) || (live.guides && live.guides[path.replace(/\/$/, "")]))) return tag("index:city");
   const t = await resp.text();
