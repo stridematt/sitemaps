@@ -1,0 +1,188 @@
+{
+ "de-lights": {
+  "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most dates from December 3 to 31, 2026. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
+  "sections": [
+   {
+    "h": "Dates",
+    "p": [
+     "Holiday Lights trains run December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31. On December 12 there is no 5:30 pm train. Every date still had seats when this page was checked. The train is pulled by one of the railroad's historic first-generation diesels."
+    ]
+   },
+   {
+    "h": "Prices",
+    "p": [
+     "Coach is $20 for adults 13 to 59, $19 for seniors and $18 for children 2 to 12. Toddlers on a lap are free; if you bring a baby seat, book a free toddler seat for it. A private parlor car starts at $600 and a private caboose at $325."
+    ]
+   },
+   {
+    "h": "Tickets and seats",
+    "p": [
+     "Tickets bought online are held at the Greenbank Station ticket counter, 2201 Newport Gap Pike, Wilmington; give your last name to pick them up, because you need the paper tickets to board. Seats are assigned. To sit as a family of four, the booking page suggests picking two seats in one row and the two directly behind them. To sit with another group, tell the railroad at least 5 days ahead.",
+     "Cancellations and changes must be made by phone with the business office at least 48 hours before the day of your ride, and the office is closed on weekends and holidays, so plan the call for a weekday. The railroad says cancellation policies are strictly enforced."
+    ]
+   },
+   {
+    "h": "Want Santa",
+    "p": [
+     "Santa rides only the Santa Claus Special, on December 5, 6, 12, 13, 19, 20 and 24, a daytime train with coach at $29 for adults and $25 for children. On those days lights trains also run in the evening, so you can do both."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Holiday Lights Express in 2026?",
+    "December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31, 2026, at 5:30, 7:00 and 8:30 pm, from Greenbank Station, Wilmington."
+   ],
+   [
+    "How much is the Wilmington & Western Holiday Lights Express?",
+    "Coach is $20 for adults, $19 for seniors and $18 for children 2 to 12. Lap toddlers ride free."
+   ],
+   [
+    "Is Santa on the Holiday Lights Express?",
+    "No. Santa rides only the Santa Claus Special."
+   ],
+   [
+    "Are the Holiday Lights Express coaches heated?",
+    "Yes. The coaches are heated."
+   ],
+   [
+    "Does the Holiday Lights Express run after Christmas?",
+    "Yes, December 26 to 31."
+   ]
+  ],
+  "teaser": "An hour-long evening train in heated coaches covered in lights, $18 for kids, most nights December 3 to 31. No Santa.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes",
+   "https://fareharbor.com/embeds/book/wwrr/items/?full-items=yes&flow=1577843",
+   "https://wwrr.com/faqs/",
+   "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes"
+ },
+ "de-santa": {
+  "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
+  "sections": [
+   {
+    "h": "Prices",
+    "p": [
+     "Coach is $29 for adults 13 to 59, $28 for seniors 60 and up, and $25 for children 2 to 12. Children under 2 ride free. A private parlor car starts at $700, and private cabooses are also offered."
+    ]
+   },
+   {
+    "h": "Times",
+    "p": [
+     "Weekend trains leave at 12:30, 2:00 and 3:30 pm, except Sunday, December 13, which runs only at 12:30 and 2:00 pm. Christmas Eve has five departures: 10:30 am, 12:30, 2:00, 3:30 and 5:30 pm. The train is pulled by the railroad's historic first-generation diesel or one of its antique steam locomotives."
+    ]
+   },
+   {
+    "h": "Tickets and seats",
+    "p": [
+     "Tickets bought online are held at the Greenbank Station ticket counter, 2201 Newport Gap Pike, Wilmington; give your last name to pick them up, because you need the paper tickets to board. Seats are assigned. To sit as a family of four, the booking page suggests picking two seats in one row and the two directly behind them. To sit with another group, tell the railroad at least 5 days ahead.",
+     "Cancellations and changes must be made by phone with the business office at least 48 hours before the day of your ride, and the office is closed on weekends and holidays, so plan the call for a weekday. The railroad says cancellation policies are strictly enforced."
+    ]
+   },
+   {
+    "h": "Lights instead",
+    "p": [
+     "The railroad's Holiday Lights Express is a separate one-hour evening trip in heated coaches covered in lights, past trackside homes decorated for the season. Santa is not on that train; he rides only the Santa Claus Special. Coach is $20 for adults and $18 for children, on many evenings from December 3 to 31."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Wilmington & Western Santa Claus Special in 2026?",
+    "December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, and December 24 from 10:30 am, from Greenbank Station, 2201 Newport Gap Pike, Wilmington."
+   ],
+   [
+    "How much is the Santa Claus Special?",
+    "Coach is $29 for adults, $28 for seniors and $25 for children 2 to 12. Under 2 rides free."
+   ],
+   [
+    "How long is the Santa Claus Special?",
+    "60 to 65 minutes round trip."
+   ],
+   [
+    "Does Santa visit every child on the Wilmington & Western train?",
+    "Yes. Santa greets everyone on board and gives each child a treat."
+   ],
+   [
+    "Can I cancel Wilmington & Western tickets?",
+    "Only by phone, at least 48 hours before the day of your ride. The office is closed on weekends and holidays."
+   ]
+  ],
+  "teaser": "An hour on the Wilmington & Western with Santa greeting every child, $25 for kids, weekends in December and Christmas Eve.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes",
+   "https://fareharbor.com/embeds/book/wwrr/items/?full-items=yes&flow=1577843",
+   "https://wwrr.com/faqs/",
+   "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes"
+ },
+ "de-yorklyn-holiday-trains": {
+  "lede": "Holiday Trains at Auburn Heights is a two-day fundraiser at the Marshall Steam Museum, 3000 Creek Road, Hockessin, in Yorklyn: model train layouts decorated for the season, rides on the 1/8-scale Auburn Valley Railroad around the lit estate, a free photo with Santa in one of the museum's antique cars, and the decorated 1897 Marshall Mansion. It runs Saturday, December 5, 2026, from 3:00 to 6:00 pm and Sunday, December 6, from 1:00 to 4:00 pm.",
+  "sections": [
+   {
+    "h": "Tickets",
+    "p": [
+     "Pre-registration is $25 for ages 13 and up and $15 for children 12 and under; infants are free. At the entrance, adult tickets are $30. Advance sales end at noon on Friday, December 4, and the museum warns that tickets are limited. Members get 20 percent off only when they pre-register."
+    ]
+   },
+   {
+    "h": "What's there",
+    "p": [
+     "Operating model railroads in Gauge 1, N, HO, O and Standard gauge, the 1/8-scale train ride, Santa waiting in an antique automobile, the first floor of the mansion dressed for a Victorian Christmas, carols from the Olde Town Carolers and the University of Delaware's Vocal Point, hot chocolate and a food truck, and a Yuletide Market of local makers. Wine and beer from Dew Point Brewing are sold for adults."
+    ]
+   },
+   {
+    "h": "Saturday or Sunday",
+    "p": [
+     "Saturday runs 3:00 to 6:00 pm, so it reaches dark and the outdoor lighted displays are lit. Sunday runs 1:00 to 4:00 pm, an earlier afternoon. Both days have the same program: model trains, the train ride, Santa, the mansion, music and food."
+    ]
+   },
+   {
+    "h": "Getting there and parking",
+    "p": [
+     "The museum's GPS address is 3000 Creek Road, Hockessin; it sits along the Red Clay Creek in Yorklyn, about 15 minutes from Wilmington and 40 from Philadelphia by the museum's estimate. Parking is in the event lot across the street, with overflow inside the estate and accessible parking near the museum. The museum notes construction on site, so follow posted signs and staff directions. All proceeds go to the Friends of Auburn Heights and the museum."
+    ]
+   },
+   {
+    "h": "If you miss it",
+    "p": [
+     "The museum holds Merry Museum and Mansion Saturdays on the second and third Saturdays of December, 1:00 to 4:00 pm, with model trains, decorations and Santa. The museum closes for winter after December 19. For a full-size train, the Wilmington & Western Railroad's Santa Claus Special runs on December weekends from Greenbank Station in Wilmington."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is Holiday Trains at Auburn Heights in 2026?",
+    "Saturday, December 5, 3:00 to 6:00 pm, and Sunday, December 6, 1:00 to 4:00 pm, at the Marshall Steam Museum, 3000 Creek Road, Hockessin."
+   ],
+   [
+    "How much is Holiday Trains at Auburn Heights?",
+    "$25 for ages 13 and up and $15 for 12 and under if you pre-register; $30 for adults at the entrance. Infants are free."
+   ],
+   [
+    "Is there a train ride at Auburn Heights?",
+    "Yes, on the 1/8-scale Auburn Valley Railroad around the estate."
+   ],
+   [
+    "Is Santa at Holiday Trains at Auburn Heights?",
+    "Yes. A photo with Santa in an antique car is free."
+   ],
+   [
+    "When do advance tickets end?",
+    "At noon on Friday, December 4, while they last."
+   ]
+  ],
+  "teaser": "Model trains, a ride on a small-scale railroad and free Santa photos at a Victorian estate, December 5 and 6, $15 for kids.",
+  "sources": [
+   "https://auburnheights.org/visit/holiday-trains/",
+   "https://auburnheights.org/visit/",
+   "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes"
+  ],
+  "checked": "2026-12-03"
+ }
+}
