@@ -61,7 +61,7 @@ var US_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA
    dateModified of Dec 2 or Dec 3, 2026 on their own page; batch 5 (Miami, Milwaukee, Plano, Richmond, West Palm Beach,
    Albuquerque) was audited as it was published. Only cities listed here go under the "fact-checked" heading on the hub;
    a flagship added to EXT_PAGES later is listed under "Near you" until it is audited and added here. */
-var HUB_AUDITED_MORE = ["/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities"];
+var HUB_AUDITED_MORE = ["/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities"];
 function hubAudited() { return new Set([...EXT_PAGES, ...HUB_AUDITED_MORE]); }
 __name(hubAudited, "hubAudited");
 var HUB_AUDIT_FROM = "2026-12-01", HUB_AUDIT_TO = "2026-12-03";
