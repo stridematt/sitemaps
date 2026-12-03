@@ -8475,6 +8475,17 @@ var RTT_NOINDEX = new Set([
   "/christmas-events/debbie-allens-hot-chocolate-nutcracker-redondo-beach-ca",
   "/christmas-events/santa-cares-sensory-friendly-santa-at-citadel-outlets-commerce-ca",
 ]);
+/* Dec 2 2026 (Matt: playbook standard 13, 12px minimum text on phones): small labels set at 9 to 11.5px in the site CSS
+   (the "Updated · min read" line, Verified badges, book and gift captions, the Amazon note) are lifted to 12px on every page */
+var MIN_TEXT_SEL = [".rtt-post__meta", ".rtt-post__meta *", ".rb-more small", ".rb-more small *", ".rtt-host__k", ".rtt-bk__k", ".rtt-bk__d",
+  ".rtt-gg__rib", ".rtt-gg__k", ".rtt-au__k", ".rtt-gn__k", ".rtt-py__badge", ".rtt-py__k", ".rtt-kp__free", ".rtt-kp__k", ".rhj__k"];
+var MIN_TEXT_CSS = `<style id="rtt-min12">${MIN_TEXT_SEL.map((x) => "body " + x).join(",")}{font-size:12px!important}</style>`;
+function minText(html) {
+  if (html.includes('id="rtt-min12"') || !/class="(?:[^"]* )?(?:rtt-|rb-|rhj)/.test(html)) return html;
+  const h = html.indexOf("</head>"); if (h < 0) return html;
+  return html.slice(0, h) + MIN_TEXT_CSS + html.slice(h);
+}
+__name(minText, "minText");
 function noindexPage(html) {
   const h = String(html).replace(/<meta name="robots"[^>]*>/gi, "");
   return h.replace(/<head([^>]*)>/i, '<head$1><meta name="robots" content="noindex, follow">');
@@ -8796,6 +8807,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { out = mdAdNoteFix(out); } catch (e) {}
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
+          try { out = minText(out); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
@@ -8873,5 +8885,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { noindexPage, RTT_NOINDEX, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { minText, noindexPage, RTT_NOINDEX, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
