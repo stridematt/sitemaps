@@ -643,6 +643,37 @@ def write_sql(rides):
     open(os.path.join(HERE, 'seed.sql'), 'w').write('\n'.join(lines) + '\n')
 
 
+# Dec 3 2026: short, checkable notes for the state guides' comparison table, read from each ride's own story. Only
+# the parts about the ride itself are read: sections and questions about other rides ("Other choices", "If it is gone")
+# are skipped, and a note whose yes and no forms both match is dropped rather than guessed.
+OTHER_RIDE = re.compile(r'other|instead|nearby|alternative|if (?:you miss|it is gone|every train)|want (?:a|santa)|without santa|is santa on|lights instead|evening option|daytime option|a longer|shorter, cheaper|choice|still running|still to come|for next year|giving back|around the ride', re.I)
+# (key, label, a sentence must match, the same sentence must not match)
+NOTE_RULES = [
+    ('restroom_no', 'No restroom on the train', r'\bno (?:working )?(?:restrooms?|bathrooms?|toilets?)\b[^.]*\b(?:train|board)|(?:restrooms?|bathrooms?) on (?:the )?train (?:are|is) closed|onboard restrooms are closed', r'accessible|caboose|emergenc'),
+    ('restroom_yes', 'Restroom on board', r'restrooms? (?:are |is )?(?:available )?on board|toilets are available on board|restroom in each car|there are (?:several |five )?restrooms on (?:board|the train)|restrooms on the train', r'\bno\b|\bnot\b|emergenc|table cars'),
+    ('stroller_no', 'No strollers on board', r'strollers? (?:are|is) not (?:allowed|permitted)|leave (?:the |your )?strollers?|strollers stay|car seats and strollers are not allowed', None),
+    ('no_refund', 'No refunds', r'non-refundable|no refunds|all sales are final|sales are final', None),
+    ('santa_seat', 'Santa visits each family', r'santa (?:walks through|visits each|visits every|comes through|takes time to visit each|spends time with each|greets each|talks to every|calls each child|will be on every)|visit from santa at your seat|santa (?:on|at) (?:every|your) (?:ride|seat)', r'\bbook\b'),
+    ('no_santa', 'No Santa on this train', r'santa is not on this train|santa will not be on this train|does not feature a visit from santa|santa rides only|no santa on', None),
+]
+
+
+def ride_notes(st):
+    parts = [st.get('lede', '')]
+    for sec in st.get('sections') or []:
+        if not OTHER_RIDE.search(sec.get('h', '')):
+            parts += sec.get('p') or []
+    for q, a in st.get('qa') or []:
+        if not re.search(r'another|other|instead|near|alternative', q, re.I):
+            parts.append(a)
+    sents = [x for p in parts for x in re.split(r'(?<=[.;])\s+', p)]
+    hit = {k: any(re.search(yes, x, re.I) and not (no and re.search(no, x, re.I)) for x in sents) for k, _, yes, no in NOTE_RULES}
+    for a, b in (('restroom_no', 'restroom_yes'), ('santa_seat', 'no_santa')):
+        if hit[a] and hit[b]:
+            hit[a] = hit[b] = False
+    return [[k, label] for k, label, _, _ in NOTE_RULES if hit[k]]
+
+
 def apply_stories(rides, states=None):
     """Hand-written ride stories (tools/trains/stories/<state>.json, keyed by ride id) and state weekend notes
     (tools/trains/state_notes.json, keyed by state slug). Rides without a story keep the guide card text."""
@@ -657,10 +688,12 @@ def apply_stories(rides, states=None):
         st = S.get(r['id'])
         if st:
             r['story'] = st
+            r['notes'] = ride_notes(st)
             if st.get('book'):  # the operator moved its booking page; the story's link was checked on the same day
                 r['book'] = st['book']
         else:
             r.pop('story', None)
+            r.pop('notes', None)
     if states is not None:
         try:
             N = json.load(open(os.path.join(HERE, 'state_notes.json'), encoding='utf-8'))
