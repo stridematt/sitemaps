@@ -45,7 +45,8 @@ assert.ok(rest.includes("<li>US</li>") && rest.includes("<li>Akron</li>"));
 const none = run([{ name: "London", url: "/christmas-events/london" }]);
 assert.ok(!none.includes("fact-checked") && none.startsWith('<h3 class="xn-grp">Near you</h3>'));   // no audited city: the old words
 assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-03">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));
-assert.ok(!/[–—!]/.test(hubAuditIntro()));
+assert.ok(!/[–—!]/.test(hubAuditIntro().replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")));   // visible text: no dashes or exclamation marks
+assert.ok(hubAuditIntro().includes('href="mailto:hello@rallytakesthetrain.com"') && hubAuditIntro().includes('href="/corgi-childrens-book"'));
 // structured data: Matt and Kelsey as author and reviewer, reviewed Dec 3 2026; nothing removed
 const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": "https://www.rallytakesthetrain.com/christmas-events-for-kids#page", name: "x", author: { "@id": "https://www.rallytakesthetrain.com/#kelsey" }, dateModified: "2026-11-10T02:30:00-08:00" }, { "@type": "Person", "@id": "https://www.rallytakesthetrain.com/#kelsey", name: "Kelsey Lizee Cecil" }] };
 const page = `<script type="application/ld+json">${JSON.stringify(ld)}</script>`;
