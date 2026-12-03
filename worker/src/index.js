@@ -8385,13 +8385,18 @@ function thinNoindex(html, live, path) {
   const c = live && live.pages && live.pages[path];
   const thin = c && Number(c[0]) < THIN_MIN;
   if (!thin && !soonPage(html)) return html;
-  const a = html.indexOf("</head>"); if (a < 0) return html;
-  let head = html.slice(0, a);
-  if (/<meta name="robots" content="[^"]*noindex/i.test(head)) return html;
-  if (/<meta name="robots"[^>]*>/i.test(head)) head = head.replace(/<meta name="robots" content="([^"]*)"\s*\/?>/i, (m, v) => `<meta name="robots" content="noindex, follow${v ? ", " + v : ""}">`);
-  else head += '<meta name="robots" content="noindex, follow">\n';
-  return head + html.slice(a);
+  return googleNoindex(html);
 }
+/* Dec 3 2026 (Matt: "no index on Google" only): thin, coming-soon and this-weekend pages tell Googlebot alone not to
+   index them. Bing and the AI search that reads Bing's index keep them. Every visitor and crawler gets the same page;
+   only the googlebot meta is addressed to Google. An existing robots noindex (pages held for review) is left alone. */
+function googleNoindex(html) {
+  const a = html.indexOf("</head>"); if (a < 0) return html;
+  const head = html.slice(0, a);
+  if (/<meta name="(?:robots|googlebot)" content="[^"]*noindex/i.test(head)) return html;
+  return head + '<meta name="googlebot" content="noindex, follow">\n' + html.slice(a);
+}
+__name(googleNoindex, "googleNoindex");
 __name(thinNoindex, "thinNoindex");
 async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
@@ -8840,9 +8845,9 @@ __name(moveXml, "moveXml");
    the robots meta. Google saw a noindex header on the new LA page at 5:07 pm on Dec 2, during its move. */
 function flagshipIndexable(html) {
   const a = html.indexOf("</head>"); if (a < 0) return html;
-  const head = html.slice(0, a).replace(/<meta name="robots" content="([^"]*)"\s*\/?>/gi, (m, v) => {
+  const head = html.slice(0, a).replace(/<meta name="(robots|googlebot)" content="([^"]*)"\s*\/?>/gi, (m, nm, v) => {
     const keep = v.split(",").map((x) => x.trim()).filter((x) => x && !/^(noindex|none)$/i.test(x));
-    return keep.length ? `<meta name="robots" content="${keep.join(", ")}">` : "";
+    return keep.length ? `<meta name="${nm}" content="${keep.join(", ")}">` : "";
   });
   return head + html.slice(a);
 }
@@ -8860,6 +8865,20 @@ async function keepFlagshipIndexable(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(keepFlagshipIndexable, "keepFlagshipIndexable");
+/* Dec 3 2026 (manual action on /christmas-events/): the template "today and this weekend" page of every city
+   (/christmas-events/<city>/this-weekend) is held out of Google only (googlebot meta and header); Bing keeps it. */
+var WEEKEND_PATH = /^\/christmas-events\/[a-z0-9-]+\/this-weekend\/?$/;
+async function weekendNoGoogle(resp, path) {
+  if (!resp || resp.status !== 200 || !WEEKEND_PATH.test(path)) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(weekendNoGoogle, "weekendNoGoogle");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -8867,7 +8886,9 @@ var index_default = {
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
-    try { return await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { return res; }
+    let out = res;
+    try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
+    try { return await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
     try {
@@ -9022,5 +9043,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { soonPage, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { soonPage, googleNoindex, weekendNoGoogle, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
