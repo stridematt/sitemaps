@@ -130,5 +130,249 @@
   ],
   "checked": "2026-12-02",
   "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
+ },
+ "md-colesville": {
+  "lede": "Holly TrolleyFest at the National Capital Trolley Museum in Colesville is a ride on a historic streetcar along the museum's mile-long woodland railway, with Santa and Mrs. Claus waiting to greet visitors, a holiday model railroad, children's crafts, hot chocolate and treats. It runs Saturdays and Sundays through December 23, 2026, from 10:30 am to 5:00 pm. Admission is $15 a person and must be bought in advance.",
+  "sections": [
+   {
+    "h": "Tickets",
+    "p": [
+     "Children 2 and under are free. You buy a ticket for an admission time, and your trolley leaves 10 minutes after it. All sales are final, but you can exchange tickets if there is room by contacting the museum; unused tickets count as a donation. On some dates, museum members and Family and Friends passes are not accepted for this event, so check before relying on a membership.",
+     "Because rides are timed to your admission, buy for the time you actually plan to arrive; the event runs all afternoon on both weekend days, from the first rides at 10:30 am to closing at 5:00 pm. The model railroad display and crafts are there all day, so younger children can do those before or after the ride."
+    ]
+   },
+   {
+    "h": "What's there",
+    "p": [
+     "Besides the trolley ride and Santa and Mrs. Claus, there is a holiday model railroad display presented with the Washington, Virginia and Maryland Garden Railway Society, crafts for children, photo spots, hot chocolate and treats."
+    ]
+   },
+   {
+    "h": "Without Santa",
+    "p": [
+     "Holiday Woodland Rides, from 1:30 to 2:30 pm on the same days, are trolley rides without Santa or Mrs. Claus, another way to enjoy the event."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families with young children who want a short ride on a real streetcar and Santa without a long trip. It is near Washington, DC, so it works as a half-day outing for families in the capital region."
+    ]
+   },
+   {
+    "h": "Other Maryland choices",
+    "p": [
+     "The Walkersville Southern Railroad's Santa Train is a longer ride, 1 hour 10 minutes, with Santa visiting each family for photos and a gift, on December 5, 6, 12, 13, 19, 20 and 24; coach is $30 for adults and $28 for children 2 to 12. For a free stop with no ride, the Holiday Train Garden at the B&O Ellicott City Station Museum displays model trains through January 3."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is Holly TrolleyFest in 2026?",
+    "Saturdays and Sundays, November 28 through December 23, 2026, from 10:30 am to 5:00 pm, at the National Capital Trolley Museum."
+   ],
+   [
+    "How much is Holly TrolleyFest?",
+    "$15 a person; children 2 and under are free. Tickets must be bought in advance."
+   ],
+   [
+    "Is Santa at Holly TrolleyFest?",
+    "Yes. Santa and Mrs. Claus greet visitors."
+   ],
+   [
+    "Can I exchange Holly TrolleyFest tickets?",
+    "Sales are final, but you can exchange tickets if space allows by contacting the museum."
+   ],
+   [
+    "How long after my admission time does the trolley leave?",
+    "About 10 minutes after your ticketed admission time."
+   ]
+  ],
+  "teaser": "Streetcar rides through the woods with Santa and Mrs. Claus at the National Capital Trolley Museum, $15, weekends through December 23.",
+  "sources": [
+   "https://www.dctrolley.org/calendar",
+   "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
+   "https://www.howardcountymd.gov/holiday-train-garden"
+  ],
+  "checked": "2026-12-02"
+ },
+ "md-ellicott-city-train-garden": {
+  "lede": "The Holiday Train Garden at the B&O Ellicott City Station Museum, 3711 Maryland Avenue, is free: model trains set up through the museum, the oldest surviving railroad station in the United States, plus the year-round layout in the Freight House. It runs November 27, 2026 to January 3, 2027, during museum hours, Wednesday and Thursday 10:00 am to 3:00 pm and Friday to Sunday 10:00 am to 5:00 pm.",
+  "sections": [
+   {
+    "h": "What it is",
+    "p": [
+     "This is a model train display, not a train ride. Howard County Recreation and Parks sets up holiday train models throughout the museum, and the museum's permanent exhibit in the Freight House runs all year. It suits small children who love trains and a short indoor stop on a cold day."
+    ]
+   },
+   {
+    "h": "When to go",
+    "p": [
+     "The museum is closed Mondays and Tuesdays, and on Thanksgiving Day and December 25. Weekday hours end at 3:00 pm, so weekend afternoons give you the most time.",
+     "The display is in place on every open day from November 27 to January 3, including the week between Christmas and New Year, though the museum is closed on December 25 itself. The museum's phone line can confirm hours before a holiday visit, and guided tours of the station can be arranged through the county."
+    ]
+   },
+   {
+    "h": "About the museum",
+    "p": [
+     "The station was built in 1831 as the end of the first 13 miles of the Baltimore and Ohio Railroad. Admission to the museum is free, and it sits in historic Ellicott City, so you can combine the train garden with a walk through the old town."
+    ]
+   },
+   {
+    "h": "Want a ride too",
+    "p": [
+     "For a ride with Santa in Maryland, the Walkersville Southern Railroad's Santa Train runs on December 5, 6, 12, 13, 19, 20 and 24, and the National Capital Trolley Museum's Holly TrolleyFest in Colesville runs on weekends through December 23 with Santa and Mrs. Claus.",
+     "Walkersville's coach seats are $30 for adults and $28 for children, with trains at 11:00 am, 1:30 and 4:00 pm. Holly TrolleyFest is $15 a person, with tickets bought in advance for a set admission time and a streetcar ride along a mile-long woodland railway."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Holiday Train Garden in Ellicott City?",
+    "November 27, 2026 to January 3, 2027, Wednesday and Thursday 10 am to 3 pm and Friday to Sunday 10 am to 5 pm, at 3711 Maryland Avenue, Ellicott City."
+   ],
+   [
+    "How much is the Ellicott City Holiday Train Garden?",
+    "Free. Museum admission is free too."
+   ],
+   [
+    "Is there a train ride at the B&O Ellicott City Station Museum?",
+    "No. The Holiday Train Garden is a model train display."
+   ],
+   [
+    "Is the museum open on Christmas Day?",
+    "No. It is closed December 25, and on Mondays and Tuesdays."
+   ],
+   [
+    "Where is the B&O Ellicott City Station Museum?",
+    "At 3711 Maryland Avenue in historic Ellicott City, Maryland."
+   ]
+  ],
+  "teaser": "A free model train display in America's oldest surviving railroad station in Ellicott City, through January 3.",
+  "sources": [
+   "https://www.howardcountymd.gov/holiday-train-garden",
+   "https://www.howardcountymd.gov/ecborail",
+   "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
+   "https://www.dctrolley.org/calendar"
+  ],
+  "checked": "2026-12-02"
+ },
+ "md-walkersville-christmas-lights-train": {
+  "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings, December 4, 11 and 18, 2026, at 6:00 pm from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display. All three dates were bookable when this page was checked.",
+  "sections": [
+   {
+    "h": "Is Santa on it",
+    "p": [
+     "The listing for this train describes the lights tour and the vote, not a Santa visit. For Santa, book the railroad's Santa Train on December 5, 6, 12, 13, 19, 20 or 24, when Santa visits each family for photos and a gift.",
+     "Santa Train departures on Saturdays and Sundays are at 11:00 am, 1:30 and 4:00 pm, so families can do both in one weekend: the lights train on Friday evening and Santa on Saturday or Sunday."
+    ]
+   },
+   {
+    "h": "Seats and access",
+    "p": [
+     "Seating is unassigned, first come, first served. Coaches have bench seats, and two table cars have tables for four, booked as a whole table; the table cars have a restroom on board. Private cabooses, for up to 15 or 20, and a private lounge car are also sold. The historic table cars and cabooses are not wheelchair accessible; call the railroad to talk about your needs. Rides run rain, snow or shine."
+    ]
+   },
+   {
+    "h": "Prices and credits",
+    "p": [
+     "The booking page lists the same seat types as the Santa Train, including table cars for four, cabooses and the lounge car; prices are shown when you pick a date. Children under 2 ride free on a lap. Tickets are non-refundable, but coach and parlor car tickets cancelled at least 24 hours before departure earn a credit for the full price, less the handling fee, toward a future ride. Caboose and lounge car bookings need a week's notice for a credit. Check in at the ticket office at 34 West Pennsylvania Avenue, where tickets wait under your name."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families who want an evening outing to see the lights rather than a Santa visit, or who have already met Santa. The 6:00 pm start makes it a reasonable evening for school-age children."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Walkersville Christmas Lights Train in 2026?",
+    "Fridays, December 4, 11 and 18, 2026, at 6:00 pm, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
+   ],
+   [
+    "How long is the Christmas Lights Train?",
+    "About 1 hour and 10 minutes."
+   ],
+   [
+    "Is Santa on the Walkersville Christmas Lights Train?",
+    "The listing does not mention Santa. Book the Santa Train for a Santa visit."
+   ],
+   [
+    "What happens on the Christmas Lights Train?",
+    "The train passes homes decorated for the holidays and riders vote for their favorite display."
+   ],
+   [
+    "Can I book a table on the Christmas Lights Train?",
+    "Yes. Two table cars have tables for four, and you book the whole table."
+   ]
+  ],
+  "teaser": "A 70-minute Friday-night train in Walkersville past homes lit for Christmas, where riders vote for the best display. Three dates.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818",
+   "https://wsrr.org/train-fares/"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818"
+ },
+ "md-walkersville": {
+  "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. When this page was checked, the booking calendar still showed December 5, 6, 12, 13, 19 and 20 and Christmas Eve, December 24, as bookable. Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12.",
+  "sections": [
+   {
+    "h": "Times and prices",
+    "p": [
+     "Trains leave at 11:00 am, 1:30 and 4:00 pm on the weekend dates, and at 11:00 am on December 24. Parlor car seats are $50 for everyone 2 and up. Children under 2 ride free on a lap. Santa Train is not included in season passes."
+    ]
+   },
+   {
+    "h": "Seats and access",
+    "p": [
+     "Seating is unassigned, first come, first served. Coaches have bench seats, and two table cars have tables for four, booked as a whole table; the table cars have a restroom on board. Private cabooses, for up to 15 or 20, and a private lounge car are also sold. The historic table cars and cabooses are not wheelchair accessible; call the railroad to talk about your needs. Rides run rain, snow or shine."
+    ]
+   },
+   {
+    "h": "Tickets and credits",
+    "p": [
+     "Tickets are non-refundable, but coach and parlor car tickets cancelled at least 24 hours before departure earn a credit for the full price, less the handling fee, toward a future ride. Caboose and lounge car bookings need a week's notice for a credit. Check in at the ticket office at 34 West Pennsylvania Avenue, where tickets wait under your name.",
+     "Online tickets can usually be bought up to an hour before departure, and walk-ups are welcome for trains that are not sold out, though not guaranteed."
+    ]
+   },
+   {
+    "h": "Evening option",
+    "p": [
+     "On Fridays, December 4, 11 and 18, at 6:00 pm, the railroad runs a Christmas Lights Train past homes decorated for the holidays, where riders vote for their favorite display. It is the same 1 hour 10 minutes and uses the same seat types."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Walkersville Southern Santa Train in 2026?",
+    "December 5, 6, 12, 13, 19 and 20 at 11:00 am, 1:30 and 4:00 pm, and December 24 at 11:00 am, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
+   ],
+   [
+    "How much is the Walkersville Santa Train?",
+    "Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12. Parlor car seats are $50. Under 2 rides free on a lap."
+   ],
+   [
+    "How long is the Walkersville Santa Train?",
+    "About 1 hour and 10 minutes."
+   ],
+   [
+    "Is there a bathroom on the Walkersville train?",
+    "Yes, in the table cars. The cabooses have none."
+   ],
+   [
+    "Can I get a refund on Walkersville Southern tickets?",
+    "No refunds, but coach and parlor tickets cancelled 24 hours ahead earn a full credit, less the handling fee."
+   ]
+  ],
+  "teaser": "A 70-minute Santa train in Walkersville with photos and a gift for each family, $28 for kids. Weekend dates and Christmas Eve still bookable.",
+  "sources": [
+   "https://wsrr.org/train-fares/",
+   "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818"
  }
 }
