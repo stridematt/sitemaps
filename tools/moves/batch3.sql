@@ -231,3 +231,24 @@ INSERT INTO audit(at, actor, role, action, target, detail)
          '{"to":"/texas-events/el-paso/best-christmas-activities","place_id":"US-TX/el-paso"}');
 SELECT path, status, folder FROM pages WHERE place_id='US-TX/el-paso' AND kind='city';
 
+
+-- Boston
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/boston-ma' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'massachusetts-events/boston/best-christmas-activities', 'city', 'en', 'Boston', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-MA/boston',
+         'massachusetts-events', '/massachusetts-events/boston/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/massachusetts-events/boston/best-christmas-activities');
+UPDATE pages SET city_path='/massachusetts-events/boston/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/boston-ma';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/massachusetts-events/boston/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/boston-ma'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/boston-ma',
+         '{"to":"/massachusetts-events/boston/best-christmas-activities","place_id":"US-MA/boston"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-MA/boston' AND kind='city';
+
