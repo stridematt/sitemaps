@@ -2663,7 +2663,15 @@
    },
    "ev_name": "THE POLAR EXPRESS Train Ride",
    "ev_start": "2026-11-13T15:30:00-08:00",
-   "ev_end": "2026-12-21"
+   "ev_end": "2026-12-21",
+   "station_address": {
+    "streetAddress": "930 Front Street",
+    "addressLocality": "Sacramento",
+    "postalCode": "95814",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.californiarailroad.museum/visit/the-polar-express-train-ride"
   },
   {
    "about": [
