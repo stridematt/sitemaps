@@ -126,7 +126,8 @@ await t('page not in any cluster passes through byte for byte (plus the large-pr
 await t('tagged pages: every inline script still compiles; only the planned lines differ', async () => {
   const HUBFIX = [["cities: a[5], live: a[6], regs: [], list: []}", "cities: a[5], live: a[6], events: a[7] || 0, regs: [], list: []}"],
     ["plural(n, 'city', 'cities'), 'xn-cta--place');", "(x.events > 0 ? plural(x.events, 'event', 'events') : plural(n, 'city', 'cities')), 'xn-cta--place');"],
-    ["fillStyle = dim ? 'rgba(214,226,246,.14)' : 'rgba(214,226,246,.55)'", "fillStyle = dim ? 'rgba(170,176,186,.16)' : 'rgba(170,176,186,.62)'"]];
+    ["fillStyle = dim ? 'rgba(214,226,246,.14)' : 'rgba(214,226,246,.55)'", "fillStyle = dim ? 'rgba(170,176,186,.16)' : 'rgba(170,176,186,.62)'"],
+    ...M.HUB_FX_JS_LIST()];   // flagship cities under Near you, linked at their new address (hubFlagshipJs, test/hubflagship.test.mjs)
   // the results line the finder writes on load uses the live totals
   const sh = /setHead\('Christmas around the world', [^;]*?\);/;
   for (const [path, file] of Object.entries(pages)) {
