@@ -51,6 +51,32 @@ for (const n of ["The Gambia", "Gambia", "Sierra Leone", "Liberia", "Mauritius",
 for (const n of ["Cambodia", "Bangladesh", "Sri Lanka", "Pakistan", "Guam", "Vanuatu", "Samoa", "Tonga", "Papua New Guinea", "Solomon Islands", "Nepal", "Mongolia", "Laos", "Myanmar", "Brunei", "Macau", "Kazakhstan", "Uzbekistan", "Kyrgyzstan", "Northern Mariana Islands", "New Caledonia", "French Polynesia"]) GROUP[n] = "Asia and the Pacific";
 for (const n of ["Gibraltar", "Guernsey", "Jersey", "Isle of Man", "Czechia", "Armenia", "Georgia", "Moldova", "Belarus", "San Marino", "Faroe Islands", "Kosovo", "Russia"]) GROUP[n] = "Europe";
 var US_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
+/* Dec 2 2026 (Matt: "put all flagship pages we build here [Near you] and make sure it is the correct url not a redirect"):
+   the hub's finder links every city to /christmas-events/<slug>. A moved city page is linked at its new address (D.mv,
+   from the events database moves), and every flagship city page (EXT_PAGES) in the visitor's country is listed under
+   "Near you", biggest first, ahead of the other cities. */
+function hubFlagshipData(D, mv) {
+  mv = mv || MOVES;
+  const m = {};
+  for (const [o, n] of mv.to) if (o.startsWith("/christmas-events/")) m[o.slice(18)] = n;
+  D.mv = m; D.fx = [...EXT_PAGES];
+  return D;
+}
+__name(hubFlagshipData, "hubFlagshipData");
+var HUB_FX_JS = [
+  ["p.page = pick(p.pages); p.url = BASE + p.page.s;",
+    "p.page = pick(p.pages); p.url = (D.mv && D.mv[p.page.s]) || BASE + p.page.s; p.fx = !!(D.fx && D.fx.indexOf(p.url) > -1);"],
+  ["esc(pg ? BASE + pg.s : p.url)", "esc(pg ? ((D.mv && D.mv[pg.s]) || BASE + pg.s) : p.url)"],
+  ["t2 = gc.list.slice().sort(function (a, b) { return (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, 2);",
+    "var fxn = gc.list.filter(function (p) { return p.fx; }).length; t2 = gc.list.slice().sort(function (a, b) { return (b.fx ? 1 : 0) - (a.fx ? 1 : 0) || (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, Math.max(2, fxn));"]
+];
+function hubFlagshipJs(html) {
+  let out = html;
+  for (const [a, b] of HUB_FX_JS) if (out.includes(a)) out = out.split(a).join(b);
+  return out;
+}
+__name(hubFlagshipJs, "hubFlagshipJs");
+function HUB_FX_JS_LIST() { return HUB_FX_JS.map((x) => x.slice()); }
 function healHub(html, live, opts = {}) {
   if (!live || !live.total || !html.includes('id="xn-data"')) return null;
   const T = live.total;
@@ -120,11 +146,13 @@ function healHub(html, live, opts = {}) {
           r[4] = g.cities;
         }
       }
+      hubFlagshipData(D);
       const json = JSON.stringify(D).replace(/</g, "\\u003c");
       out = out.replace(dataRe, (_, a, __, b) => a + json + b);
     }
   }
   if (!mapped) return null;
+  out = hubFlagshipJs(out);
   out = out.replace(
     "cities: a[5], live: a[6], regs: [], list: []}",
     "cities: a[5], live: a[6], events: a[7] || 0, regs: [], list: []}"
@@ -8978,5 +9006,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
