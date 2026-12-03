@@ -1,11 +1,10 @@
 // Thin and coming-soon city pages send "noindex, follow"; pages with THIN_MIN+ events stay indexable.
 import assert from "node:assert/strict";
-import { thinNoindex, soonPage, THIN_MIN } from "../src/index.js";
+import { thinNoindex, soonPage } from "../src/index.js";
 const page = (body) => `<html><head><meta name="robots" content="max-image-preview:large"><title>x</title></head><body>${body}</body></html>`;
 const card = '<section class="rtt-pe-ride" id="ev-x"></section>';
 const ni = (h) => /<meta name="robots" content="noindex, follow/.test(h);
 let n = 0;
-assert.equal(THIN_MIN, 5); n++;
 const live = { pages: { "/a": [4, 1], "/b": [5, 2], "/c": [0, 0] } };
 assert.ok(ni(thinNoindex(page(card.repeat(4)), live, "/a"))); n++;          // 4 events
 assert.ok(!ni(thinNoindex(page(card.repeat(5)), live, "/b"))); n++;         // 5 events
