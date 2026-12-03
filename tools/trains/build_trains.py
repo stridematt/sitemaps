@@ -222,10 +222,13 @@ def ages(s):
     return (int(m.group(1)), int(m.group(2))) if m else None
 
 
-def parse_guide(state, html):
+def parse_guide(state, html, raw=None):
     abbr = STATES[state]
     rides = []
-    for sid, b in re.findall(r'<section class="rtt-pe-ride[^"]*" id="([^"]+)"[^>]*>(.*?)</section>', html, re.S):
+    cards = re.findall(r'<section class="rtt-pe-ride[^"]*" id="([^"]+)"[^>]*>(.*?)</section>', raw or '', re.S)
+    if not cards:
+        cards = re.findall(r'<section class="rtt-pe-ride[^"]*" id="([^"]+)"[^>]*>(.*?)</section>', html, re.S)
+    for sid, b in cards:
         h3 = text((re.search(r'<h3[^>]*>(.*?)</h3>', b, re.S) or [None, ''])[1])
         h3 = re.sub(r'\s*Museum Verified\s*$', '', h3)
         op = re.search(r'<p class="rtt-pe-ride__op">(.*?)</p>', b, re.S)
@@ -495,6 +498,10 @@ def museum_address(r):
     q = urllib.parse.unquote(m.group(1)).replace('+', ' ')
     parts = [p.strip() for p in q.split(',')]
     z = re.search(r'\b([A-Z]{2})\s+(\d{5})\b', q)
+    if z and z.group(1) != r['st']:
+        # a railroad page in another state is the wrong railroad (Carson City's V&T once matched Virginia City, MT)
+        r['museum'] = None
+        return
     if len(parts) >= 3 and z:
         r['museum_address'] = {'name': parts[0], 'streetAddress': parts[1] if len(parts) > 3 else None,
                                'addressLocality': parts[-2], 'addressRegion': z.group(1), 'postalCode': z.group(2),
@@ -690,6 +697,22 @@ def apply_status(rides):
             r['tickets'] = s['tickets']
 
 
+def apply_stations(rides):
+    """Boarding addresses checked on the railroads' own pages (stations.json). The railroad's office or museum
+    address is often in another town (Cape Cod Central's office is in Hyannis, its Polar Express boards in Buzzards
+    Bay), so the station address is kept apart and wins in the structured data."""
+    try:
+        S = json.load(open(os.path.join(HERE, 'stations.json')))['rides']
+    except Exception:
+        return
+    for r in rides:
+        s = S.get(r.get('dup_of') or r['id'])
+        if s and s.get('address'):
+            r['station_address'] = {**s['address'], 'addressRegion': r['st'], 'addressCountry': 'US'}
+            if s.get('source'):
+                r['station_address_src'] = s['source']
+
+
 def apply_schedules(rides):
     """Every departure, price tier and sold-out date from the railroads' pages (schedules.json, built by schedules.py
     from the Firecrawl research). The guide's own dates stand where the research found none."""
@@ -733,9 +756,19 @@ def main():
     with cf.ThreadPoolExecutor(8) as ex:
         for s, (st, h) in zip(states, ex.map(lambda s: get(f'{SITE}/blog/christmas-train-ride-{s}'), states)):
             pages[s] = h if st == 200 else ''
+        # The served guide is rewritten by the rtt-hreflang Worker (since Dec 1 2026 only ride pages link out, so the
+        # Operator link and the book button are gone from it). Read the ride cards from the guide as written in
+        # Squarespace (?format=json item body) so the railroad and ticket links are never lost; the served page is
+        # still used for its title and ItemList.
+        raws = {}
+        for s, (st, h) in zip(states, ex.map(lambda s: get(f'{SITE}/blog/christmas-train-ride-{s}?format=json'), states)):
+            try:
+                raws[s] = (json.loads(h).get('item') or {}).get('body') or '' if st == 200 else ''
+            except Exception:
+                raws[s] = ''
     rides, guides = [], {}
     for s in states:
-        rs = parse_guide(s, pages[s]) if pages[s] else []
+        rs = parse_guide(s, pages[s], raws.get(s)) if pages[s] else []
         if not rs:
             print('no rides parsed:', s, file=sys.stderr)
         t = re.search(r'<title>(.*?)</title>', pages[s], re.S)
@@ -759,6 +792,7 @@ def main():
     geocode_missing(rides)
     assign_pages(rides)
     apply_schedules(rides)
+    apply_stations(rides)
     apply_status(rides)
     uniq = [r for r in rides if not r.get('also_in')]
     by_state = {}

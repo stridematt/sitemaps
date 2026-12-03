@@ -202,8 +202,12 @@ function trPlural(n, one, many) { return `${n} ${n === 1 ? one : many || one + "
 /* ---------- structured data ---------- */
 var TR_ORG = TR_SITE + "/#org";
 function trRailroadId(t) { return t.museum ? TR_SITE + t.museum + "#railroad" : TR_SITE + t.page + "#railroad"; }
+// The boarding address: the station's own (stations.json), else the event page's, else the railroad's office or museum
+// address, but only when it is in the ride's own town (Cape Cod Central's office is in Hyannis, its ride boards in
+// Buzzards Bay; a street address in the wrong town is worse than none).
+function trSameTown(a, t) { const n = (s) => String(s || "").toLowerCase().replace(/[^a-z]/g, ""); const town = n(String(t.town || "").split(" to ")[0]); return !!a && (!town || n(a.addressLocality) === town || n(t.station).includes(n(a.addressLocality))); }
 function trAddress(t) {
-  const a = t.address || t.museum_address || null;
+  const a = t.station_address || t.address || (trSameTown(t.museum_address, t) ? t.museum_address : null);
   const out = { "@type": "PostalAddress", addressLocality: (a && a.addressLocality) || String(t.town || "").split(" to ")[0], addressRegion: t.st, addressCountry: "US" };
   if (a && a.streetAddress) out.streetAddress = a.streetAddress;
   if (a && a.postalCode) out.postalCode = a.postalCode;
@@ -230,6 +234,8 @@ function trRailroad(t) {
 }
 var TR_ADDON = /parking|snack|add-on|fast-pass|carousel|souvenir|cab ride|photo/i;
 function trOffer(t, day, soldDay) {
+  // a postponed or cancelled ride sells nothing: no offer, so no "in stock" for a train that is not running
+  if (t.status === "postponed" || t.status === "cancelled") return null;
   const avail = soldDay || t.sold_out ? "https://schema.org/SoldOut" : t.few_left ? "https://schema.org/LimitedAvailability" : trDayState(t, day) === "ended" ? "https://schema.org/SoldOut" : "https://schema.org/InStock";
   const url = t.book || TR_SITE + t.page, base = { priceCurrency: "USD", availability: avail, url, validFrom: `${TR_YEAR}-09-01` };
   const tiers = (t.tiers || []).filter((x) => x[1] != null && !TR_ADDON.test(x[0]));
@@ -239,8 +245,10 @@ function trOffer(t, day, soldDay) {
       offers: tiers.map(([label, price, note]) => ({ "@type": "Offer", name: label, price: +price, ...base, ...(note ? { description: note } : {}) })) };
   }
   if (t.free) return { "@type": "Offer", price: 0, ...base };
-  if (t.price_low == null) return t.book ? { "@type": "Offer", url: t.book, availability: avail, priceCurrency: "USD" } : null;
-  return { "@type": "AggregateOffer", lowPrice: t.price_low, highPrice: t.price_high ?? t.price_low, ...base };
+  if (t.price_low == null) return null; // an Offer without a price is flagged by Google; better none
+  // one known price is an Offer; a range only when the railroad gives a top price above the lowest
+  if (t.price_high == null || +t.price_high <= +t.price_low) return { "@type": "Offer", price: +t.price_low, ...base };
+  return { "@type": "AggregateOffer", lowPrice: +t.price_low, highPrice: +t.price_high, ...base };
 }
 function trAudience(t) {
   const a = [{ "@type": "PeopleAudience", audienceType: "Kids", ...(t.ages ? { suggestedMinAge: t.ages[0], suggestedMaxAge: t.ages[1] } : {}) }, { "@type": "PeopleAudience", audienceType: "Families" }];
@@ -254,12 +262,20 @@ function trEndIso(day, hm, t) { if (!hm || !t.minutes) return day; const [h, m] 
 var TR_TZ = { "-05:00": "America/New_York", "-06:00": "America/Chicago", "-07:00": "America/Denver", "-08:00": "America/Los_Angeles", "-09:00": "America/Anchorage", "-10:00": "Pacific/Honolulu" };
 var TR_WDS = ["https://schema.org/Sunday", "https://schema.org/Monday", "https://schema.org/Tuesday", "https://schema.org/Wednesday", "https://schema.org/Thursday", "https://schema.org/Friday", "https://schema.org/Saturday"];
 function trSchedules(t) {
-  const deps = trDeps(t); if (deps.length < 2) return null;
+  const deps = trDeps(t); if (deps.length < 3) return null;
   const by = new Map();
   for (const [d, hm] of deps) { const k = hm || ""; if (!by.has(k)) by.set(k, []); by.get(k).push(d); }
   const tz = t.st === "AZ" ? "America/Phoenix" : TR_TZ[t.tz] || "America/New_York";
   return [...by.entries()].map(([hm, ds]) => ({ "@type": "Schedule", startDate: ds[0], endDate: ds[ds.length - 1], byDay: [...new Set(ds.map((d) => TR_WDS[trWd(d)]))],
     repeatFrequency: "P1W", ...(hm ? { startTime: hm + ":00" } : {}), ...(hm && t.minutes ? { duration: `PT${t.minutes}M` } : {}), scheduleTimezone: tz }));
+}
+// Page titles always carry the town (and the state when it fits): 30+ rides are all "The Polar Express Train Ride",
+// and a title without the town is the same title on every one of them.
+function trTitleOpts(nm, t) {
+  const town = String(t.town || "").split(" to ")[0], st = t.st, sh = nm.replace(/\s+(?:at|on)\s+.*$/i, "");
+  const o = town ? [`${nm} ${town}, ${st} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${town} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${town}, ${st} ${TR_YEAR}: Dates & Tickets`, `${nm} ${town} ${TR_YEAR}: Dates & Tickets`,
+    `${sh} ${town}, ${st} ${TR_YEAR}: Dates & Tickets`, `${sh} ${town} ${TR_YEAR}: Dates & Tickets`, `${sh} ${town}, ${st} ${TR_YEAR}`] : [];
+  return [...o, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${trClip(sh, 45)} ${town} ${TR_YEAR}`.replace(/\s+/g, " ")];
 }
 function trEvent(t, day, url, eventId) {
   const id = eventId || url + "#event";
@@ -268,7 +284,7 @@ function trEvent(t, day, url, eventId) {
     "@type": "Event", "@id": id, name: t.name, url,
     description: trClip(trLede(t) || `${t.name} in ${t.town}, ${t.st}: a Christmas train ride for kids, families and couples.`, 300),
     eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    location: { "@id": TR_SITE + t.page + "#station" }, organizer: { "@id": trRailroadId(t) },
+    location: { "@id": TR_SITE + t.page + "#station" }, organizer: { "@id": trRailroadId(t) }, performer: { "@id": trRailroadId(t) },
     audience: trAudience(t), isAccessibleForFree: !!t.free, inLanguage: "en-US",
     keywords: [t.licensed ? "THE POLAR EXPRESS Train Ride" : null, t.santa ? "Santa train" : null, t.steam ? "steam train" : null, "Christmas train ride", `Christmas train ${t.town}`, `Christmas train near ${t.town}, ${t.st}`].filter(Boolean).join(", ")
   };
@@ -488,7 +504,9 @@ function trSetMeta(html, o) {
   }
   return out;
 }
-function trImgSet(file, alt) { const b = `${TR_SITE}/img/events/${file}`; return { social: b + ".jpg", wide: b + "-16x9.jpg", file, alt, objs: [["1x1", 1200, 1200], ["4x3", 1200, 900], ["16x9", 1200, 675]].map(([k, w, h]) => ({ "@type": "ImageObject", url: `${b}-${k}.jpg`, contentUrl: `${b}-${k}.jpg`, width: w, height: h, caption: alt, creditText: "Rally Takes the Train", copyrightNotice: `© ${TR_YEAR} Rally Takes the Train`, creator: { "@id": TR_ORG }, ...(k === "16x9" ? { representativeOfPage: true } : {}) })) }; }
+// image captions: no long dashes, and a season that crosses New Year says both years ("Nov 20, 2026 to Jan 2, 2027")
+function trAlt(s) { return String(s || "").replace(/\(([A-Z][a-z]{2} \d{1,2})\s*[\u2013\u2014-]\s*(Jan \d{1,2}), (\d{4})\)/, (m, a, b, y) => `(${a}, ${y} to ${b}, ${+y + 1})`).replace(/\s*[\u2013\u2014]\s*/g, " to "); }
+function trImgSet(file, alt) { alt = trAlt(alt); const b = `${TR_SITE}/img/events/${file}`; return { social: b + ".jpg", wide: b + "-16x9.jpg", file, alt, objs: [["1x1", 1200, 1200], ["4x3", 1200, 900], ["16x9", 1200, 675]].map(([k, w, h]) => ({ "@type": "ImageObject", url: `${b}-${k}.jpg`, contentUrl: `${b}-${k}.jpg`, width: w, height: h, caption: alt, creditText: "Rally Takes the Train", copyrightNotice: `© ${TR_YEAR} Rally Takes the Train`, license: `${TR_SITE}/terms-of-use`, acquireLicensePage: `${TR_SITE}/terms-of-use`, creator: { "@id": TR_ORG }, ...(k === "16x9" ? { representativeOfPage: true } : {}) })) }; }
 // image records (rtt_event_images) for train pages: slug trains/<state>, trains/<state>/this-weekend, trains/hub, trains/ride/<id>
 async function trImage(env, slug) {
   if (!env || !env.EVENTS_DB) return null;
@@ -508,7 +526,8 @@ function trGuideLd(url, st, list, day, img) {
     const ev = trEvent(t, day, TR_SITE + t.page, id);
     delete ev.subEvent;
     ev.sameAs = TR_SITE + t.page; ev.mainEntityOfPage = TR_SITE + t.page;
-    g.push(ev, trPlace(t), trRailroad(t));
+    if (ev.startDate) g.push(ev);
+    g.push(trPlace(t), trRailroad(t));
   }
   g.push({ "@type": "CollectionPage", "@id": url + "#trains", url, name: `Christmas Train Rides in ${sn} (${TR_YEAR})`, isPartOf: { "@id": TR_SITE + "/#website" },
     about: [{ "@type": "Thing", name: "Christmas train rides" }, { "@type": "State", name: sn }],
@@ -1336,8 +1355,8 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
   const off = t.status === "postponed" || t.status === "cancelled";
   const tail = off ? ` ${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}` : ` ${TR_YEAR}: Dates & Tickets`;
-  const titles = off ? [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}`, `${nm}${tail}`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`] : [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
-  const title = titles.find((x) => x.length <= 65) || titles[3];
+  const titles = !off ? trTitleOpts(nm, t) : [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}`, `${nm}${tail}`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
+  const title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
   const descs = off && t.status_note ? [`${nm} in ${t.town}, ${t.st}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`] : [`${nm} in ${t.town}, ${t.st}, ${TR_YEAR}: ${trSpan(t) || "dates"}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for kids, families and couples.`,
     `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. Dates, tickets and tips for families.`];
   const desc = descs.find((x) => x.length <= 160) || trClip(descs[descs.length - 1], 158);
@@ -1378,6 +1397,9 @@ ${trNextUp()}</nav></div></div>`;
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".rtt-ag__sum", ".rtt-wk__qa"] } },
     trBreadcrumb(url, [["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], [nm, t.page]]),
     { "@type": "FAQPage", "@id": url + "#qa", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
+  // an Event needs a start date (Google rejects one without); a ride whose railroad has not published its first date
+  // is described as a TouristTrip until it does
+  if (!ev.startDate) { g.splice(g.indexOf(ev), 1); const wp = g.find((n) => n["@type"] === "WebPage"), tr = g.find((n) => n["@type"] === "TouristTrip"); if (wp) { wp.mainEntity = { "@id": url + "#trip" }; wp.about = { "@id": url + "#trip" }; } if (tr) delete tr.subjectOf; }
   const ld = `<script type="application/ld+json" id="rtt-tr-ld">${trJson({ "@context": "https://schema.org", "@graph": g })}</script>`;
   return trShell(guideHtml, { title, desc, url, body, ld, img, robots: st.k === "ended" ? "index, follow" : "index, follow" }, deps);
 }
@@ -1445,8 +1467,8 @@ function trEventStory(t, nm) {
 function trEventLayer(html, t, T) {
   const url = TR_SITE + t.page, day = trLocal(t.tz).day, sn = trStateName(t), nm = trShortName(t);
   let out = html;
-  const titles = [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: Dates & Tickets`];
-  const title = titles.find((x) => x.length <= 65);
+  const titles = trTitleOpts(nm, t);
+  const title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
   if (title) out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${trEsc(title)}</title>`).replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + trEsc(title));
   const near = T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 4);
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
@@ -1475,7 +1497,17 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
       if (!ev.duration && mine.duration) ev.duration = mine.duration;
       ev.audience = mine.audience;
       if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent;
-      if (!ev.offers && mine.offers) ev.offers = mine.offers;
+      if (mine.eventSchedule && !ev.eventSchedule) ev.eventSchedule = mine.eventSchedule;
+      // the page's Event is the whole ride season: an event page saved for one departure (Perris showed Nov 24 only)
+      // or with an end before its start takes the season from the ride data
+      if (mine.startDate && mine.endDate) { ev.startDate = mine.startDate; ev.endDate = mine.endDate; }
+      if (mine.eventStatus) ev.eventStatus = mine.eventStatus;
+      ev.performer = mine.performer;
+      // the railroad's researched prices win over an event page offer with no price or a stale one
+      const pagePrice = (o) => o && (o.price != null || o.lowPrice != null);
+      const offs = [].concat(ev.offers || []);
+      if (mine.offers && (mine.offers.offers || !offs.length || !offs.every(pagePrice))) ev.offers = mine.offers;
+      else if (!mine.offers && offs.length && !offs.every(pagePrice)) delete ev.offers;
       if (ev.offers && t.sold_out) ev.offers.availability = "https://schema.org/SoldOut";
       ev.keywords = mine.keywords;
       const place = trPlace(t);
