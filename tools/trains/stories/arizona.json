@@ -63,5 +63,247 @@
   ],
   "checked": "2026-12-02",
   "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
+ },
+ "az-clarkdale": {
+  "lede": "Verde Canyon Railroad's The Magical Christmas Journey is a one-hour evening round trip from the depot at 300 N. Broadway, Clarkdale, through a lit tunnel onto Santa's Secret Tracks to a life-size North Pole village, where Santa boards for the ride back and gives every child a memento. It runs on select dates from November 27 to December 24, 2026; adults are $60 and children 2 to 10 are $40, or $70 and $50 on Christmas Eve.",
+  "sections": [
+   {
+    "h": "At the depot first",
+    "p": [
+     "Come early: the depot grounds are lit with luminarias and icicle lights, elves tell the story of Princess Noel and Flurry, the Christmas Eagle, and Flurry, a real bald eagle from Arizona's Liberty Wildlife, greets children and gives wing-flapping lessons. Children can put on eagle wings and walk through the miniature Bird's-Eye Village of 10 tiny houses around a musical tree, and Princess Noel signs copies of the storybook. Food, dinner and drinks are sold at the depot."
+    ]
+   },
+   {
+    "h": "On the train",
+    "p": [
+     "Coaches and open-air viewing cars are decorated inside and out, elves entertain, and car attendants serve seasonal drinks. At the North Pole, the train passes slowly by Santa's Workshop, Mrs. Claus' Bakery, the Reindeer Flight School, the Ugly Sweater Factory and the Naughty Kids' Coal Mine before Santa hops aboard."
+    ]
+   },
+   {
+    "h": "Tickets and extras",
+    "p": [
+     "Infants 1 and under ride free on a lap. A caboose charter for six is $700. The VIP Kids' Club, $25 per child, adds a video message from Santa and a bag at the depot with the storybook, a postcard to Santa, an eagle bracelet, a cookie kit and two Reindeer Bucks for purchases. A Holiday Stay, Play and Ride package pairs a night at Taawaki Inn Resort with breakfast, a holiday clubhouse and train tickets, booked by phone."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families with young children who want a short ride with a lot happening before it. The ride itself is an hour after dark, so the scenery is the lights rather than the canyon; come in daylight another time for the canyon views."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is The Magical Christmas Journey in 2026?",
+    "Select dates from November 27 to December 24, 2026, after dark, from the Verde Canyon Railroad depot, 300 N. Broadway, Clarkdale, Arizona."
+   ],
+   [
+    "How much is the Verde Canyon Christmas train?",
+    "$60 for adults and $40 for children 2 to 10, or $70 and $50 on Christmas Eve. Infants 1 and under ride free on a lap."
+   ],
+   [
+    "How long is The Magical Christmas Journey?",
+    "The train ride is about one hour round trip, with activities at the depot before."
+   ],
+   [
+    "Is there a real eagle at Verde Canyon Railroad?",
+    "Yes. Flurry, a live bald eagle, greets children at the depot."
+   ],
+   [
+    "What is the VIP Kids' Club?",
+    "A $25 add-on per child with a video message from Santa and a gift bag at the depot."
+   ]
+  ],
+  "teaser": "A one-hour night train to a life-size North Pole in Clarkdale, with a real bald eagle at the depot and Santa riding back, $40 for kids.",
+  "sources": [
+   "https://verdecanyonrr.com/magical-christmas-journey/",
+   "https://verdecanyonrr.com/plan-your-visit/faqs/"
+  ],
+  "checked": "2026-12-02"
+ },
+ "az-mesa": {
+  "lede": "The Mesa Santa Express is free: a decorated Valley Metro light rail car running down Main Street in downtown Mesa, where riders sing songs, eat cookies and meet Santa. It runs Friday to Sunday, December 11 to 13, 2026, from 5:00 to 9:00 pm, with a train every 30 minutes. There is no online booking; you collect a free commemorative ticket for a set ride time when you arrive.",
+  "sections": [
+   {
+    "h": "How tickets work",
+    "p": [
+     "Ticket handout starts at 4:00 pm each night at a table at the front of the Mesa Christmas Market, in the same parking area as the line. Your ticket has a ride time; come back to the staging area 15 minutes before it. Rides leave at 5:00, 5:30, 6:00, 6:30, 7:00, 7:30, 8:00, 8:30 and 9:00 pm. If the night's tickets are all handed out, a standby line fills any empty seats. Pajamas or your best outfit are both welcome.",
+     "The commemorative ticket is part of the experience; the conductor will look for it when you board."
+    ]
+   },
+   {
+    "h": "While you wait",
+    "p": [
+     "The Mesa Christmas Market has local vendors and hourly performances from 5:30 pm, the last at 8:30. Food trucks at the Jack Frost Food Truck Forest are across the parking lot. The Mesa Temple Christmas lights are across the street, and you can ride the light rail free to the Center Street station for ice skating.",
+     "The event is part of downtown Mesa's Merry Main Street holiday season."
+    ]
+   },
+   {
+    "h": "About it",
+    "p": [
+     "The Mesa Santa Express started in 2016 as a project of Mesa Urban Renewal and Arts Lab, a nonprofit, with Valley Metro providing the trains and staff and volunteers running the event. More than 44,000 people have ridden it free of charge. The organizers ask for donations to keep it going."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families who want a short, free Santa ride and do not mind collecting a ticket on the night and waiting for their time. Ticket handout starts at 4:00 pm, and once the night's tickets are gone, the standby line is the only way on. It runs three nights only."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Mesa Santa Express in 2026?",
+    "Friday to Sunday, December 11 to 13, 2026, from 5:00 to 9:00 pm, on Main Street in downtown Mesa near 440 E. Main Street."
+   ],
+   [
+    "How much is the Mesa Santa Express?",
+    "Free. Pick up a commemorative ticket at the event, starting at 4:00 pm each night."
+   ],
+   [
+    "How often does the Mesa Santa Express run?",
+    "Every 30 minutes from 5:00 to 9:00 pm."
+   ],
+   [
+    "What if the Mesa Santa Express tickets run out?",
+    "There is a standby line for empty seats on each ride."
+   ],
+   [
+    "Who runs the Mesa Santa Express?",
+    "Mesa Urban Renewal and Arts Lab, a nonprofit, with trains and staff from Valley Metro."
+   ]
+  ],
+  "teaser": "A free Santa ride on a decorated light rail car in downtown Mesa, December 11 to 13, every 30 minutes. Tickets are handed out from 4 pm.",
+  "sources": [
+   "https://www.mesasantaexpress.com/",
+   "https://www.mesasantaexpress.com/mesa-santa-express-schedule",
+   "https://www.mesasantaexpress.com/about"
+  ],
+  "checked": "2026-12-02"
+ },
+ "az-scottsdale": {
+  "lede": "Holiday Lights at McCormick-Stillman Railroad Park, 7301 E. Indian Bend Road, Scottsdale, runs nightly from 5:30 to 9:30 pm through December 30, 2026, except December 24 and 25. A $15 wristband covers a ride on the Paradise and Pacific Railroad through the lights and the carousel. The park says it sells out every year, and it cancelled the December 2 event for weather, so check its page on the day.",
+  "sections": [
+   {
+    "h": "Tickets",
+    "p": [
+     "Wristbands are $15 for ages 3 and up and free for children 2 and under; everyone who rides needs one. Tickets are sold online through the city's ActiveNet system, so create an account ahead to speed up checkout. Members get $5 off. For the cancelled December 2 night, the park asked ticket holders to email for a transfer or refund."
+    ]
+   },
+   {
+    "h": "Santa",
+    "p": [
+     "Santa is back for meet and greets on December 1, 5, 7, 11, 13 and 17, and every night from December 19 to 23. If Santa matters, pick one of those dates."
+    ]
+   },
+   {
+    "h": "Food and extras",
+    "p": [
+     "S'more Land has fires and music as the train passes; s'more kits are $8. Food and drinks are sold at Hartley's General Store and food trucks. The Model Railroad Building is open, and the park posts an extra entertainment schedule with characters and live acts on its event page.",
+     "Wristbands are required for entry as well as for the rides, so buy one for every rider 3 and up."
+    ]
+   },
+   {
+    "h": "About the park",
+    "p": [
+     "McCormick-Stillman Railroad Park is a 30-acre city park run by Scottsdale's Parks and Recreation Department. Besides the Paradise and Pacific Railroad, it has a 1950 Allan Herschell carousel, a 10,000 square foot Model Railroad Building, the Scottsdale Railroad Museum with historic cars and artifacts, and playgrounds, including a Western Town play structure."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families looking for an easy evening with a short train ride and a carousel rather than a long excursion, in a city park. For a longer Santa train in Arizona, Verde Canyon Railroad's Christmas ride in Clarkdale is an hour with Santa on board."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is Holiday Lights at McCormick-Stillman Railroad Park?",
+    "Nightly from November 27 to December 30, 2026, 5:30 to 9:30 pm, except December 24 and 25, at 7301 E. Indian Bend Road, Scottsdale."
+   ],
+   [
+    "How much is Holiday Lights at the Scottsdale railroad park?",
+    "$15 per person ages 3 and up, including train and carousel rides. Children 2 and under are free."
+   ],
+   [
+    "When is Santa at McCormick-Stillman Railroad Park?",
+    "December 1, 5, 7, 11, 13 and 17, and December 19 to 23, 2026."
+   ],
+   [
+    "Was Holiday Lights cancelled for weather?",
+    "The December 2 event was cancelled for weather; ticket holders can email the park for a transfer or refund."
+   ],
+   [
+    "Do babies need a wristband for Holiday Lights?",
+    "No. Children 2 and under are free."
+   ]
+  ],
+  "teaser": "Nightly lights and a train and carousel ride at Scottsdale's railroad park for $15, with Santa on select dates. It sells out every year.",
+  "sources": [
+   "https://www.therailroadpark.com/event/holiday-lights/",
+   "https://www.therailroadpark.com/"
+  ],
+  "checked": "2026-12-02"
+ },
+ "az-yuma": {
+  "lede": "Christmas at the Crossing is a two-night holiday festival at Colorado River State Historic Park, 201 N. 4th Avenue, Yuma, on Friday and Saturday, December 18 and 19, 2026, from 5:00 to 10:00 pm. A ride on the R.L. Jones Express Train through the lights is included, along with photos with Santa, story time and a kid zone. Tickets are $18 for adults and $15 for youth 3 and older; one ticket covers either night.",
+  "sections": [
+   {
+    "h": "What's included",
+    "p": [
+     "The Holiday Kid Zone is all included: the holiday train, photos with Santa, a teddy bear giveaway from Onvida Health while supplies last, inflatables, a maze and games in Jingle Village, balloon artists, face painting, a holiday craft station, letters to Santa, a 360 photo booth and Dino Nation. The only extras are food, drinks and shopping from vendors.",
+     "Live entertainment from local dance studios and musicians runs both nights, and the park is lit with thousands of holiday lights."
+    ]
+   },
+   {
+    "h": "Story times and shows",
+    "p": [
+     "Friday, December 18: Mrs. Claus story times at 5:30 and 7:00 pm and the Grinch at 6:30 and 8:45 pm, with music and dance performances between. Saturday, December 19: Mrs. Claus at 5:30 and 7:30 pm and Buddy the Elf at 7:00 and 8:45 pm, plus Christmas songs and dance groups.",
+     "Arrive by 5:00 pm on either night to catch the first music act and the first story time."
+    ]
+   },
+   {
+    "h": "Tickets",
+    "p": [
+     "General admission is $18 and youth admission, 3 and older, is $15. Early prices of $15 and $12 have ended. Tickets are non-refundable. The event is run by the Yuma Crossing National Heritage Area, and this is its third year."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "Families who want a festival evening with a short train ride, Santa and lots for children to do, all for one ticket price. The story times are a good anchor for younger children; plan your arrival around the one you want.",
+     "Your ticket is good for either night, so you can pick the evening with the story time or performance you want. The park is in downtown Yuma by the Colorado River."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is Christmas at the Crossing in Yuma in 2026?",
+    "Friday and Saturday, December 18 and 19, 2026, from 5:00 to 10:00 pm at Colorado River State Historic Park, 201 N. 4th Avenue, Yuma."
+   ],
+   [
+    "How much is Christmas at the Crossing?",
+    "$18 for general admission and $15 for youth 3 and older. Tickets are good for either night."
+   ],
+   [
+    "Is the train ride included at Christmas at the Crossing?",
+    "Yes. The R.L. Jones Express Train ride is included with admission."
+   ],
+   [
+    "Is Santa at Christmas at the Crossing?",
+    "Yes. Photos with Santa are included in the kid zone."
+   ],
+   [
+    "Can I get a refund on Christmas at the Crossing tickets?",
+    "No. Ticket sales are non-refundable."
+   ]
+  ],
+  "teaser": "A two-night Yuma festival with a holiday train ride, Santa photos and story times all included, $15 for kids, December 18 and 19.",
+  "sources": [
+   "https://christmasatthecrossing.com/",
+   "https://www.zeffy.com/en-US/ticketing/christmas-at-the-crossing-2"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://www.zeffy.com/en-US/ticketing/christmas-at-the-crossing-2"
  }
 }
