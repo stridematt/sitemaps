@@ -45,6 +45,12 @@ without the state code (`los-angeles`, `new-york-city`).
    - The URL slug field adds its own leading slash: typing `/california-events` gave `//california-events`. Press End
      and Backspace to fix it.
    - The page name came out as "California EventsBlog": fix it in the page settings.
+     Houston (Texas, Dec 2) came out as "Texas EventsBlog" with URL `/texas-eventsblog` too. Fix title, navigation
+     title and slug in the gear menu (General). On a Mac select a field with **Cmd+A**, not Ctrl+A, or the new text is
+     added to the old. `SaveCollectionSettings` answers 500 to a direct call, so do settings and both code boxes in the
+     dialog, set the code with `CodeMirror.setValue`, and press SAVE once at the end; then read it back with
+     `GetCollection` and compare it with Illinois (title, `urlId`, `categoryPagesSeoHidden`, `tagPagesSeoHidden`, both
+     codes with the collection id swapped).
    - Settings: turn on "hide category and tag pages from search".
    - The settings save through `POST /api/commondata/SaveCollectionSettings`; read a collection with
      `GET /api/commondata/GetCollection?collectionId=<id>` to compare it with California's.
@@ -611,6 +617,22 @@ Moved to **section 0** at the top of this file: it is the first step for every f
   Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
 ---
+
+### Houston (Dec 2): rebuilding a city that was never a flagship
+
+Houston had the old generic layout: the Worker's "How to use this guide" fold, no planned sections, a host box, a
+share image, town headings and "A story for the drive home". Rebuild it like this, in one save:
+- Keep the researched history and FAQ facts from the old `<div class="rtt-soon">` block (Tree of Light 1919, Will
+  Horwitz, Dickens 1974) and fold them into the new `rtt-hist` timeline; replace only the old history questions in
+  the FAQPage (match them by name) and keep the page FAQ.
+- Region classics that already have event pages in nearby towns (Moody Gardens, Dickens on The Strand, the Galveston
+  Polar Express, the Clear Lake boat parade, Market Street in Lights) become cards built from those pages' own Event
+  JSON-LD. Before naming a new card, search the page for an existing `href="#ev-..."` to it and use that id (the
+  boat parade was already linked as `#ev-kemah-christmas-boat-parade-on-clear`).
+- A card's Event node can sit under a dated `@id` (`...-20261212`); point it back at `#event-<card id>` and fix the
+  lists that name it.
+- Check every claim in the planned sections against the card it links (the first draft called a 1 hour 40 minute
+  play "one hour").
 
 ## 11. The routine for one city (in order)
 
