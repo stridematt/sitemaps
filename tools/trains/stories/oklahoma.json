@@ -59,5 +59,127 @@
   ],
   "checked": "2026-12-02",
   "tip": "Add the $6 parking pass while you buy tickets; the confirmation email is the pass at the museum lot."
+ },
+ "ok-muskogee": {
+  "lede": "The Depot Green Christmas Train in Muskogee is a short ride, about 8 minutes, through the lit Depot Green area, for $2 a person per ride. It runs Fridays, Saturdays and Sundays from December 4 to 27, 2026, 5:30 to 8:30 pm, leaving about every 15 minutes, except Christmas Eve and Christmas Day. The city lists no advance booking. Hot chocolate, popcorn and treats are for sale.",
+  "sections": [
+   {
+    "h": "Special nights",
+    "p": [
+     "Friday, December 4, is the Lights On Ceremony, 5:30 to 8:30 pm, with train rides and concessions. Sunday, December 6, is Reindeer Round Up, 4:30 to 8:30 pm, with live reindeer to meet, free to attend with $2 train rides. Friday, December 11, is Train Rides with Elliot, when dogs ride free and their people pay $2. Saturday, December 19, is Grinch Night, 6:00 to 8:00 pm, with photos with the Grinch."
+    ]
+   },
+   {
+    "h": "What to expect",
+    "p": [
+     "The city describes a festive train that welcomes all ages, on a short loop through the Depot Green area where riders look at the holiday lights. Each ride costs $2 a person, so you pay again for another ride. The city's listing does not mention Santa on the train; the special nights add reindeer on December 6 and the Grinch on December 19."
+    ]
+   },
+   {
+    "h": "Planning",
+    "p": [
+     "Muskogee Parks and Recreation runs the event; the parks office is at 837 East Okmulgee, Muskogee, and staffed 8:00 am to 5:00 pm on weekdays. Check the city's Depot Green Christmas page before you go for any weather changes, since the listing does not give a weather policy.",
+     "Rides start every 15 minutes from 5:30 pm and take about 8 minutes. The season has 11 operating evenings: Friday to Sunday, December 4 to 6, 11 to 13 and 18 to 20, plus Saturday and Sunday, December 26 and 27, since Christmas Day falls on a Friday."
+    ]
+   },
+   {
+    "h": "Other Oklahoma choice",
+    "p": [
+     "In Yukon, Christmas in the Park has the Santa Express Train, $5 a person, running nightly from 6:00 to 10:00 pm through December 31, weather permitting, through a free light display of 5 million lights at Chisholm Trail Park."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When does the Depot Green Christmas Train run in 2026?",
+    "Fridays, Saturdays and Sundays, December 4 to 27, 2026, 5:30 to 8:30 pm, except Christmas Eve and Christmas Day."
+   ],
+   [
+    "How much is the Depot Green Christmas Train?",
+    "$2 a person per ride."
+   ],
+   [
+    "How long is the Muskogee Christmas train ride?",
+    "About 8 minutes. Trains leave about every 15 minutes."
+   ],
+   [
+    "Can dogs ride the Depot Green Christmas Train?",
+    "On Friday, December 11, Train Rides with Elliot night, dogs ride free."
+   ],
+   [
+    "Are there reindeer at Depot Green?",
+    "Yes, at Reindeer Round Up on Sunday, December 6, 4:30 to 8:30 pm."
+   ],
+   [
+    "Do I need tickets in advance for the Depot Green train?",
+    "The city lists rides at $2 a person per ride and gives no advance booking."
+   ]
+  ],
+  "teaser": "An 8-minute, $2 Christmas train ride through the lights at Muskogee's Depot Green, Friday to Sunday nights through December 27.",
+  "sources": [
+   "https://www.muskogeeparks.org/events___festivals/depot_green_christmas.php",
+   "https://www.yukonforward.com/visit/christmas-in-the-park/faq"
+  ],
+  "checked": "2026-12-03"
+ },
+ "ok-yukon": {
+  "lede": "The Santa Express Train is the ride at Yukon's Christmas in the Park, a free light display of about 5 million lights and more than 500 displays at 2200 South Holly Avenue. The train picks up in Chisholm Trail Park, on the west side of the Oklahoma parking lot, and runs nightly from 6:00 to 10:00 pm through December 31, 2026, weather permitting. Rides are $5 a person. Seeing the lights, by car or on foot, is free.",
+  "sections": [
+   {
+    "h": "How the park works",
+    "p": [
+     "The lights are on nightly 6:00 to 11:00 pm from the Saturday before Thanksgiving through New Year's Eve. You can drive nearly three miles through the displays, walk the route, or see them from the Santa Express. Start a drive at NW 10th Street and Yukon Parkway, heading west in the right lane. The height limit for vehicles is 13 feet. Tune to 107.9 FM for Christmas in the Park radio; the animated tree broadcasts on 106.1 FM.",
+     "The train runs until 10:00 pm, an hour before the lights go off, so plan to board by then if riding is the point of your visit. The city says ride prices apply weather permitting, so on a stormy night the train may not run."
+    ]
+   },
+   {
+    "h": "Parking and shuttle",
+    "p": [
+     "Parking is around the event area, with accessible parking in the Oklahoma parking lot. A free shuttle runs from Yukon Middle School, with the first bus at 4:00 pm and the last drop-off at 10:00 pm, about every 15 minutes, though waits grow later in the evening."
+    ]
+   },
+   {
+    "h": "Food, skating and extras",
+    "p": [
+     "Carnival Eats and Treats runs a concession stand by the train depot in Chisholm Trail Park. There is ice skating; prices are on the Yukon Ice Rink website. Photo spots with characters and selfie stations are set up around the park. Donations are accepted at the exits and online, and they help pay for the display.",
+     "If you lose something in the park, found items go to the Yukon Police the next morning."
+    ]
+   },
+   {
+    "h": "Other Oklahoma choice",
+    "p": [
+     "In Muskogee, the Depot Green Christmas Train runs an 8-minute ride through the lights for $2 a person, Friday to Sunday evenings, 5:30 to 8:30 pm, through December 27, except Christmas Eve and Christmas Day."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "How much is the Santa Express Train at Yukon's Christmas in the Park?",
+    "$5 a person. The light display itself is free."
+   ],
+   [
+    "When does the Yukon Santa Express Train run?",
+    "Nightly from 6:00 to 10:00 pm through December 31, weather permitting."
+   ],
+   [
+    "Where do you board the Santa Express in Yukon?",
+    "In Chisholm Trail Park, on the west side of the Oklahoma parking lot."
+   ],
+   [
+    "Is Christmas in the Park in Yukon free?",
+    "Yes. Driving or walking through the lights is free; donations are welcome."
+   ],
+   [
+    "Is there a shuttle to Christmas in the Park?",
+    "Yes. A free shuttle runs from Yukon Middle School from 4:00 pm, with the last drop-off at 10:00 pm."
+   ]
+  ],
+  "teaser": "A $5 train ride through 5 million free lights at Yukon's Christmas in the Park, nightly 6 to 10 pm through December 31.",
+  "sources": [
+   "https://www.yukonforward.com/visit/christmas-in-the-park/faq",
+   "https://www.yukonchristmas.com/",
+   "https://www.muskogeeparks.org/events___festivals/depot_green_christmas.php"
+  ],
+  "checked": "2026-12-03"
  }
 }
