@@ -1463,7 +1463,7 @@ __name(movedRedirect, "movedRedirect");
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
-var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities"]);
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities"]);
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
