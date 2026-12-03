@@ -55,21 +55,65 @@ var US_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA
    the hub's finder links every city to /christmas-events/<slug>. A moved city page is linked at its new address (D.mv,
    from the events database moves), and every flagship city page (EXT_PAGES) in the visitor's country is listed under
    "Near you", biggest first, ahead of the other cities. */
+/* Dec 3 2026 (Matt): the flagship city guides audited and fact-checked between Dec 1 and Dec 3, 2026 (event dates and
+   weekdays, prices, links and structured data checked against each card and its source; broken prices fixed; past or
+   missing events corrected). The 25 newer EXT_PAGES were audited Dec 3; the 10 oldest (NYC to San Diego) each carry a
+   dateModified of Dec 2 or Dec 3, 2026 on their own page; batch 5 (Miami, Milwaukee, Plano, Richmond, West Palm Beach,
+   Albuquerque) was audited as it was published. Only cities listed here go under the "fact-checked" heading on the hub;
+   a flagship added to EXT_PAGES later is listed under "Near you" until it is audited and added here. */
+var HUB_AUDITED_MORE = ["/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities"];
+function hubAudited() { return new Set([...EXT_PAGES, ...HUB_AUDITED_MORE]); }
+__name(hubAudited, "hubAudited");
+var HUB_AUDIT_FROM = "2026-12-01", HUB_AUDIT_TO = "2026-12-03";
 function hubFlagshipData(D, mv) {
   mv = mv || MOVES;
   const m = {};
   for (const [o, n] of mv.to) if (o.startsWith("/christmas-events/")) m[o.slice(18)] = n;
-  D.mv = m; D.fx = [...EXT_PAGES];
+  D.mv = m; const au = hubAudited(); D.fx = [...new Set([...EXT_PAGES, ...au])]; D.au = [...au];
   return D;
 }
 __name(hubFlagshipData, "hubFlagshipData");
+/* The words above the audited cities, written by Matt and Kelsey (Dec 3 2026). Same for every visitor and for Google. */
+function hubAuditIntro() { return HUB_AUDIT_INTRO; }
+var HUB_AUDIT_INTRO = `<h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
+<p class="xn-note">We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our corgi, Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<p class="xn-note">We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. We checked every event’s dates, days of the week, prices and links against its source, fixed what was wrong, and corrected events that had ended or were missing. Each event card links to its host, so you can confirm the details before you go.</p>
+<p class="xn-note">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a>. Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a>.</p>`.replace(/\n/g, "");
+var HUB_NEAR_OLD = `h += '<h3 class="xn-grp">Near you</h3><ul class="xn-list" role="list">' + placeRow(gc, '', 'Your country') + t2.map(function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); }).join('') + '</ul>';`;
 var HUB_FX_JS = [
   ["p.page = pick(p.pages); p.url = BASE + p.page.s;",
     "p.page = pick(p.pages); p.url = (D.mv && D.mv[p.page.s]) || BASE + p.page.s; p.fx = !!(D.fx && D.fx.indexOf(p.url) > -1);"],
   ["esc(pg ? BASE + pg.s : p.url)", "esc(pg ? ((D.mv && D.mv[pg.s]) || BASE + pg.s) : p.url)"],
   ["t2 = gc.list.slice().sort(function (a, b) { return (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, 2);",
-    "var fxn = gc.list.filter(function (p) { return p.fx; }).length; t2 = gc.list.slice().sort(function (a, b) { return (b.fx ? 1 : 0) - (a.fx ? 1 : 0) || (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, Math.max(2, fxn));"]
+    "var fxn = gc.list.filter(function (p) { return p.fx; }).length; t2 = gc.list.slice().sort(function (a, b) { return (b.fx ? 1 : 0) - (a.fx ? 1 : 0) || (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, Math.max(2, fxn));"],
+  // audited cities under the fact-checked heading and byline; everything else (the country row, any city not audited) under "Near you"
+  [HUB_NEAR_OLD,
+    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD]
 ];
+/* The hub's CollectionPage names Matt and Kelsey as its authors and reviewers, with the Dec 3 2026 review date
+   (Dec 3 2026, Matt: EEAT for the fact-checked city guides). Adds to the stored structured data; removes nothing. */
+var RTT = "https://www.rallytakesthetrain.com";
+function hubAuditLd(html) {
+  return String(html).replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
+    if (!js.includes('"CollectionPage"') || !js.includes("/christmas-events-for-kids#page")) return all;
+    let J;
+    try { J = JSON.parse(js); } catch (e) { return all; }
+    const g = Array.isArray(J["@graph"]) ? J["@graph"] : null;
+    const pg = g && g.find((n) => n && n["@type"] === "CollectionPage" && String(n["@id"] || "").endsWith("/christmas-events-for-kids#page"));
+    if (!pg) return all;
+    const K = { "@id": RTT + "/#kelsey" }, MT = { "@id": RTT + "/#matt" };
+    const ids = (v) => (Array.isArray(v) ? v : v ? [v] : []).map((x) => x && x["@id"]);
+    const add = (k) => { const have = Array.isArray(pg[k]) ? pg[k].slice() : pg[k] ? [pg[k]] : []; for (const x of [K, MT]) if (!ids(have).includes(x["@id"])) have.push(x); pg[k] = have; };
+    add("author"); add("reviewedBy");
+    if (String(pg.lastReviewed || "") < HUB_AUDIT_TO) pg.lastReviewed = HUB_AUDIT_TO;
+    if (String(pg.dateModified || "").slice(0, 10) < HUB_AUDIT_TO) pg.dateModified = HUB_AUDIT_TO;
+    if (!g.some((n) => n && n["@id"] === MT["@id"])) g.push({ "@type": "Person", "@id": MT["@id"], name: "Matthew Cecil", alternateName: "Matt Cecil", url: RTT + "/our-story", spouse: K, description: "Kelsey Cecil's husband. Together they research and fact-check the Christmas event city guides on Rally Takes the Train." });
+    const k = g.find((n) => n && n["@id"] === K["@id"]);
+    if (k && !k.spouse) k.spouse = MT;
+    return o + JSON.stringify(J).replace(/<\//g, "<\\/") + c;
+  });
+}
+__name(hubAuditLd, "hubAuditLd");
 function hubFlagshipJs(html) {
   let out = html;
   for (const [a, b] of HUB_FX_JS) if (out.includes(a)) out = out.split(a).join(b);
@@ -153,6 +197,7 @@ function healHub(html, live, opts = {}) {
   }
   if (!mapped) return null;
   out = hubFlagshipJs(out);
+  out = hubAuditLd(out);
   out = out.replace(
     "cities: a[5], live: a[6], regs: [], list: []}",
     "cities: a[5], live: a[6], events: a[7] || 0, regs: [], list: []}"
@@ -9103,5 +9148,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { hubAuditLd, hubAuditIntro, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
