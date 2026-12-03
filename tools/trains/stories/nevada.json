@@ -60,5 +60,243 @@
   ],
   "checked": "2026-12-02",
   "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
+ },
+ "nv-boulder-day": {
+  "lede": "The Boulder City Santa Train is sold out for 2026: the Nevada State Railroad Museum in Boulder City says all its holiday trains are sold out. It is a ride in a vintage railroad car to Henderson and back, with holiday sing-alongs while Santa and his helpers walk through the train handing out candy canes and stopping for photos.",
+  "sections": [
+   {
+    "h": "What the ride was",
+    "p": [
+     "Trains ran on Saturdays and Sundays from November 28 to December 20, 2026, at 9:00 and 10:30 am, noon, 1:30 and 3:00 pm. Tickets were $12 a person, or $6 for museum members. The museum warned that spaces were limited.",
+     "Riders sang along to holiday songs on the way, and Santa's helpers came through the cars with him. It is a shorter, cheaper outing than the museum's evening North Pole Express, which adds a stop at Santa's Railyard."
+    ]
+   },
+   {
+    "h": "The museum the rest of the year",
+    "p": [
+     "The Nevada State Railroad Museum in Boulder City, 1000 Boulder City Parkway, runs its regular weekend train rides from September to June at 10:00 am, 11:30 am and 1:00 pm, $15 for adults and $6 for children, with veterans free with ID; museum admission is $5 for adults and free for children. The museum is open Thursday to Monday, 9:00 am to 4:00 pm. Members get discounts on the holiday trains."
+    ]
+   },
+   {
+    "h": "Other choices",
+    "p": [
+     "The museum's evening North Pole Express is sold out too. In northern Nevada, the Nevada State Railroad Museum in Carson City runs a 20-minute Santa Train every half hour on December 5 and 6, 12 and 13, and 19 and 20, at $10 a seat.",
+     "The Carson City train is a different museum in the same state system, with its own tickets, and it offers no member discount on its Santa Train. Its trains leave from 2180 S. Carson Street."
+    ]
+   },
+   {
+    "h": "For next year",
+    "p": [
+     "Both Boulder City holiday trains sold out this year. Sign up for the museum's newsletter on its website to hear when 2027 tickets go on sale, and book as soon as they do. Members pay $6 instead of $12 on the Santa Train and get $5 off the North Pole Express."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Boulder City Santa Train sold out?",
+    "Yes. The museum says all its 2026 holiday trains are sold out."
+   ],
+   [
+    "How much was the Boulder City Santa Train?",
+    "$12 a person, or $6 for museum members."
+   ],
+   [
+    "Where does the Boulder City Santa Train go?",
+    "From the Nevada State Railroad Museum in Boulder City to Henderson and back."
+   ],
+   [
+    "Are there regular train rides at the Boulder City railroad museum?",
+    "Yes. Weekend rides run September to June at 10:00 am, 11:30 am and 1:00 pm, $15 for adults and $6 for children."
+   ],
+   [
+    "When did the Boulder City Santa Train run?",
+    "Saturdays and Sundays from November 28 to December 20, 2026, at 9:00 and 10:30 am, noon, 1:30 and 3:00 pm."
+   ]
+  ],
+  "teaser": "Boulder City's Santa Train to Henderson and back is sold out for 2026. Carson City's $10 Santa Train runs three December weekends.",
+  "sources": [
+   "https://www.boulderrailroadmuseum.org/santatrain/",
+   "https://www.boulderrailroadmuseum.org/north-pole-express/",
+   "https://www.carsonrailroadmuseum.org/santa-train/"
+  ],
+  "checked": "2026-12-02"
+ },
+ "nv-boulder-evening": {
+  "lede": "The Boulder City North Pole Express is sold out for 2026; the Nevada State Railroad Museum says all its 2026 tickets are gone. It is a 90-minute evening: a 30-minute train ride with sing-alongs and a reading of The Night Before Christmas, then Santa's Railyard with hot chocolate, cookies, photos with Santa and a cotton snowball fight. The museum stresses that it is not a Polar Express event.",
+  "sections": [
+   {
+    "h": "What the evening was",
+    "p": [
+     "Trains left at 5:00 and 7:00 pm on Saturdays and Sundays from November 28 to December 20, 2026. Tickets were $30 for children 3 and up and $35 for adults, with $5 off for members. At Santa's Railyard there were games and activities, including a snowstorm and giant cotton snowballs.",
+     "The evening runs on music, treats and games from start to finish, and the museum describes the whole outing as about 90 minutes."
+    ]
+   },
+   {
+    "h": "The museum the rest of the year",
+    "p": [
+     "The Nevada State Railroad Museum in Boulder City, 1000 Boulder City Parkway, runs its regular weekend train rides from September to June at 10:00 am, 11:30 am and 1:00 pm, $15 for adults and $6 for children, with veterans free with ID; museum admission is $5 for adults and free for children. The museum is open Thursday to Monday, 9:00 am to 4:00 pm. Members get discounts on the holiday trains."
+    ]
+   },
+   {
+    "h": "Other choices",
+    "p": [
+     "The museum's daytime Santa Train is sold out too. The Nevada State Railroad Museum in Carson City runs a 20-minute, $10 Santa Train every half hour on December 5 and 6, 12 and 13, and 19 and 20.",
+     "The Carson City train is a different museum in the same state system, with its own tickets, and it offers no member discount on its Santa Train. Its trains leave from 2180 S. Carson Street."
+    ]
+   },
+   {
+    "h": "For next year",
+    "p": [
+     "Every Boulder City holiday train sold out this year, so sign up for the museum's newsletter to hear when 2027 tickets go on sale. The North Pole Express is the longer and pricier of the two Boulder City holiday trains; the daytime Santa Train is a simpler ride with Santa walking through the cars, at $12."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Boulder City North Pole Express sold out?",
+    "Yes. All 2026 tickets are sold out."
+   ],
+   [
+    "How much was the Boulder City North Pole Express?",
+    "$30 for children 3 and up and $35 for adults, with $5 off for members."
+   ],
+   [
+    "Is the Boulder City North Pole Express the Polar Express?",
+    "No. The museum says it is not a Polar Express event and does not follow the book."
+   ],
+   [
+    "How long is the Boulder City North Pole Express?",
+    "About 90 minutes, including a 30-minute train ride and time at Santa's Railyard."
+   ],
+   [
+    "What time did the Boulder City North Pole Express leave?",
+    "At 5:00 and 7:00 pm on Saturdays and Sundays from November 28 to December 20, 2026."
+   ]
+  ],
+  "teaser": "Boulder City's 90-minute evening with a train ride, Santa's Railyard and cotton snowballs is sold out for 2026.",
+  "sources": [
+   "https://www.boulderrailroadmuseum.org/north-pole-express/",
+   "https://www.boulderrailroadmuseum.org/santatrain/",
+   "https://www.carsonrailroadmuseum.org/santa-train/"
+  ],
+  "checked": "2026-12-02"
+ },
+ "nv-carson-museum": {
+  "lede": "The Nevada State Railroad Museum's Santa Train in Carson City is a short, low-cost ride: about 20 minutes, $10 a seat, with Santa visiting and a candy cane for every rider. It runs on the first three weekends of December, December 5 and 6, 12 and 13, and 19 and 20, 2026, with departures every 30 minutes from 10:00 am to 3:00 pm. The museum says it fills up quickly, so buy ahead.",
+  "sections": [
+   {
+    "h": "Tickets",
+    "p": [
+     "Seats are $10 for everyone 4 and older; children 3 and under ride free on a lap. There is no member discount on Santa Train tickets. Museum admission is separate: $10 for adults 18 and up, free for 17 and under and for members. Board 15 minutes before your departure.",
+     "Tickets are sold for a set departure time, so pick a slot and plan to arrive with time to park and board."
+    ]
+   },
+   {
+    "h": "What to do",
+    "p": [
+     "Every Santa Train ticket includes the ride, a visit with Santa and the chance to write a letter to Santa in the depot. With museum admission you can also see historic locomotives and cars decorated for the season in the Jacobsen Interpretive Center, more equipment in the Annex and the Carson City Model Railroad Association layout, and take a handcar ride if the weather allows."
+    ]
+   },
+   {
+    "h": "Before you go",
+    "p": [
+     "The museum is at 2180 S. Carson Street and is open Thursday to Monday, 9:00 am to 4:30 pm. Train rides on other days of the year run on select weekends and holidays, and are not included in museum admission. Tickets are sold through the museum's online checkout."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "With a 20-minute ride and departures every half hour, this is the easy choice for toddlers and preschoolers, or for a family that wants Santa without committing a whole evening. The museum calls it a long-standing tradition for Nevada families. In southern Nevada, the Boulder City museum's Santa Train and North Pole Express were both sold out when this page was checked, and the Virginia & Truckee's Train of Lights in Virginia City showed no seats left."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Carson City Santa Train in 2026?",
+    "Saturdays and Sundays, December 5 and 6, 12 and 13, and 19 and 20, 2026, every 30 minutes from 10:00 am to 3:00 pm, at 2180 S. Carson Street, Carson City."
+   ],
+   [
+    "How much is the Nevada State Railroad Museum Santa Train?",
+    "$10 a seat for ages 4 and up; 3 and under ride free on a lap. Museum admission is extra."
+   ],
+   [
+    "How long is the Carson City Santa Train?",
+    "About 20 minutes."
+   ],
+   [
+    "Is museum admission included with the Santa Train?",
+    "No. Admission is $10 for adults 18 and up and free for 17 and under."
+   ],
+   [
+    "What do kids get on the Carson City Santa Train?",
+    "A visit with Santa and a candy cane for every rider, plus a chance to write a letter to Santa in the depot."
+   ]
+  ],
+  "teaser": "A 20-minute, $10 Santa train at the Nevada State Railroad Museum in Carson City, every half hour on three December weekends.",
+  "sources": [
+   "https://www.carsonrailroadmuseum.org/santa-train/",
+   "https://www.carsonrailroadmuseum.org/santa-train-checkout/"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://www.carsonrailroadmuseum.org/santa-train-checkout/"
+ },
+ "nv-virginia-city": {
+  "lede": "The Virginia & Truckee's Electric Holiday Train of Lights in Virginia City is sold out: when this page was checked, the railroad's booking calendar said no tickets were available for any upcoming date, and all sales are final. It is a 50-minute evening ride in heated Pullman cars lit with thousands of LEDs along the 2.5-mile route to Santa's Village at Gold Hill.",
+  "sections": [
+   {
+    "h": "What the ride is",
+    "p": [
+     "The train leaves the 1870 depot at 166 F Street, pulled by a decorated diesel engine. On board you get hot chocolate or cider and fresh cookies, and every passenger receives a gift bag and a glow stick. At Gold Hill, Santa and his elves wait at Santa's Workshop, and Santa reads children's names from the platform. Tickets were $42 to $46. Parking across the street is free.",
+     "Before or after the ride, the railroad suggests a walk through Virginia City, where the boardwalk is lit up for the season and the shops and restaurants stay open. There is also a gift shop in the depot."
+    ]
+   },
+   {
+    "h": "If a seat opens",
+    "p": [
+     "The ticket page carried a note that a few tickets were available on December 5 at 6:30 pm, but its calendar showed every date sold out, so check the booking page directly if you are hoping for a seat. Check in at Will Call inside the depot at least 10 minutes before departure with your receipt, or the railroad may resell your seats. Seating is assigned and there are no cancellations or returns."
+    ]
+   },
+   {
+    "h": "Daytime trains",
+    "p": [
+     "The V&T also runs its regular diesel train seven times a day, a 35-minute round trip from the Virginia City depot to Gold Hill, at $19 for adults and $10 for children 5 to 12, with children 4 and under free. It is not a holiday train, but it covers the same route in daylight, and you can explore the decorated boardwalk shops in town before or after."
+    ]
+   },
+   {
+    "h": "Next year",
+    "p": [
+     "The railroad says the Train of Lights sells out every year. Book when 2027 tickets are released, and bring coats: the railroad reminds riders to dress warm."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Virginia City Train of Lights sold out?",
+    "Yes. When checked on December 2, 2026, the booking calendar showed no tickets for any upcoming date."
+   ],
+   [
+    "How much is the V&T Holiday Train of Lights?",
+    "$42 to $46 a ticket. All sales are final."
+   ],
+   [
+    "How long is the Virginia City Train of Lights?",
+    "About 50 minutes, to Santa's Village at Gold Hill and back."
+   ],
+   [
+    "Is there another V&T train in December?",
+    "Yes. The regular 35-minute diesel train runs to Gold Hill seven times a day, $19 for adults and $10 for children 5 to 12."
+   ],
+   [
+    "Where does the Virginia City Train of Lights leave from?",
+    "The Virginia City depot at 166 F Street, Virginia City, Nevada."
+   ]
+  ],
+  "teaser": "Virginia City's 50-minute lighted train to Santa's Workshop at Gold Hill is sold out. Daytime V&T trains still run.",
+  "sources": [
+   "https://www.virginiatruckee.com/theme-trains-events/holiday-train-o-lights/",
+   "https://tickets.virginiatruckee.com/event/book/10",
+   "https://www.virginiatruckee.com/schedule-fares/"
+  ],
+  "checked": "2026-12-02"
  }
 }
