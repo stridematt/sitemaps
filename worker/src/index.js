@@ -3907,7 +3907,7 @@ function mdConfirmBox(city) {
   return `<aside class="rtt-conf" aria-labelledby="rtt-conf-h"><div class="rtt-conf__top"><span class="rtt-conf__badge" aria-hidden="true">${MD_CHECK_SVG.replace('width="14" height="14"', 'width="22" height="22"')}</span><div><p class="rtt-conf__k">Researched and confirmed</p><h2 class="rtt-conf__h" id="rtt-conf-h">Rally Takes the Train has confirmed all ${city} Christmas events</h2></div></div>`
     + `<p class="rtt-conf__p">We researched every event and confirmed the details parents ask about most on the organizer’s own website, so you don’t have to. You can plan your Christmas with confidence.</p>`
     + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
+    + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></aside>`;
 }
 /* where the "Coming up" card goes: right under the Top picks box (nav#rtt-big), owner request Nov 30 2026; if a page
    has no Top picks box, just above the filters as before */
@@ -3950,7 +3950,7 @@ function mdFoundBox(tldr, city) {
     + (keep.length ? `<ul class="rtt-conf__f">${keep.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">We confirmed the details parents ask about most on each organizer’s own website, so you don’t have to${when ? `. Last checked <time datetime="${iso}">${when}</time>` : ""}.</p>`
     + `<details class="rtt-conf__x"><summary><span>See the details parents ask about most</span><span class="rtt-conf__n">${MD_CF_CHECKS.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/verify-your-christmas-event">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
+    + `<p class="rtt-conf__o">Organizers run these events, not Rally Takes the Train, and we publish what they tell us. Organizing one of these events? <a href="/christmas-events/organizer">Verify your listing</a> or <a href="/list-your-christmas-event">add it free</a>, and get free analytics for your event.</p></section>`;
 }
 /* Dec 1 2026 (owner request, after the French audit): every number a French page states is the page's own count, the
    same one saved to the database (rtt_page_counts, from pageCountsOf): the season's events and free events, past ones
@@ -4371,7 +4371,7 @@ function mdFoundBoxEs(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">De cada plan comprobamos en la web del organizador lo que más preguntan las familias. Tú solo tienes que elegir.</p>`
     + `<details class="rtt-conf__x"><summary><span>Qué comprobamos</span><span class="rtt-conf__n">${MD_CF_CHECKS_ES.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_ES.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Rally Takes the Train no organiza estos planes: publicamos lo que nos cuentan sus organizadores. ¿Organizas alguno? <a href="/verify-your-christmas-event">Verifica tu ficha</a> o <a href="/list-your-christmas-event">añádelo gratis</a> (páginas en inglés), con estadísticas gratis de tu evento.</p></section>`;
+    + `<p class="rtt-conf__o">Rally Takes the Train no organiza estos planes: publicamos lo que nos cuentan sus organizadores. ¿Organizas alguno? <a href="/christmas-events/organizer">Verifica tu ficha</a> o <a href="/list-your-christmas-event">añádelo gratis</a> (páginas en inglés), con estadísticas gratis de tu evento.</p></section>`;
 }
 var MD_CF_CHECKS_PT = ["Datas, horários e a morada exata", "Preços para adultos, crianças e famílias", "Idade recomendada e o que as crianças podem fazer", "Estacionamento e transportes públicos", "Casas de banho, fraldários e acesso com carrinho", "Acessibilidade e opções com poucos estímulos", "Interior ou exterior, e o que acontece se estiver mau tempo", "Quanta gente esperar"];
 function mdFoundBoxPt(html, city) {
@@ -4392,7 +4392,7 @@ function mdFoundBoxPt(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">Em cada evento verificámos no site do organizador o que as famílias mais perguntam. Só tem de escolher.</p>`
     + `<details class="rtt-conf__x"><summary><span>O que verificámos</span><span class="rtt-conf__n">${MD_CF_CHECKS_PT.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_PT.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">O Rally Takes the Train não organiza estes eventos: publicamos o que os organizadores nos dizem. Organiza algum? <a href="/verify-your-christmas-event">Verifique a sua ficha</a> ou <a href="/list-your-christmas-event">adicione-o grátis</a> (páginas em inglês), com estatísticas grátis do seu evento.</p></section>`;
+    + `<p class="rtt-conf__o">O Rally Takes the Train não organiza estes eventos: publicamos o que os organizadores nos dizem. Organiza algum? <a href="/christmas-events/organizer">Verifique a sua ficha</a> ou <a href="/list-your-christmas-event">adicione-o grátis</a> (páginas em inglês), com estatísticas grátis do seu evento.</p></section>`;
 }
 function mdFoundBoxIt(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
@@ -4412,7 +4412,7 @@ function mdFoundBoxIt(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">Per ogni evento controlliamo sul sito dell’organizzatore quello che i genitori chiedono più spesso. A voi resta solo da scegliere.</p>`
     + `<details class="rtt-conf__x"><summary><span>Cosa controlliamo</span><span class="rtt-conf__n">${MD_CF_CHECKS_IT.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_IT.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Rally Takes the Train non organizza questi eventi: pubblichiamo le informazioni date dagli organizzatori. Organizzate uno di questi eventi? <a href="/verify-your-christmas-event">Verificate la scheda</a> o <a href="/list-your-christmas-event">aggiungetelo gratis</a> (pagine in inglese), con statistiche gratuite per il vostro evento.</p></section>`;
+    + `<p class="rtt-conf__o">Rally Takes the Train non organizza questi eventi: pubblichiamo le informazioni date dagli organizzatori. Organizzate uno di questi eventi? <a href="/christmas-events/organizer">Verificate la scheda</a> o <a href="/list-your-christmas-event">aggiungetelo gratis</a> (pagine in inglese), con statistiche gratuite per il vostro evento.</p></section>`;
 }
 function mdFoundBoxNl(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
@@ -4432,7 +4432,7 @@ function mdFoundBoxNl(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">Voor elk uitje checken we op de website van de organisator wat ouders het vaakst willen weten. Jij hoeft alleen nog te kiezen.</p>`
     + `<details class="rtt-conf__x"><summary><span>Wat we checken</span><span class="rtt-conf__n">${MD_CF_CHECKS_NL.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_NL.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Rally Takes the Train organiseert deze uitjes niet: we publiceren wat de organisatoren vertellen. Organiseer je er zelf een? <a href="/verify-your-christmas-event">Bevestig je vermelding</a> of <a href="/list-your-christmas-event">voeg het gratis toe</a> (pagina’s in het Engels), met gratis statistieken voor je evenement.</p></section>`;
+    + `<p class="rtt-conf__o">Rally Takes the Train organiseert deze uitjes niet: we publiceren wat de organisatoren vertellen. Organiseer je er zelf een? <a href="/christmas-events/organizer">Bevestig je vermelding</a> of <a href="/list-your-christmas-event">voeg het gratis toe</a> (pagina’s in het Engels), met gratis statistieken voor je evenement.</p></section>`;
 }
 function mdFoundBoxDe(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
@@ -4452,7 +4452,7 @@ function mdFoundBoxDe(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">Für jeden Ausflug prüfen wir auf der Seite des Veranstalters, was Eltern am häufigsten wissen wollen. Ihr müsst nur noch auswählen.</p>`
     + `<details class="rtt-conf__x"><summary><span>Was wir prüfen</span><span class="rtt-conf__n">${MD_CF_CHECKS_DE.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_DE.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Rally Takes the Train veranstaltet diese Ausflüge nicht: Wir veröffentlichen, was die Veranstalter angeben. Ihr veranstaltet einen davon? <a href="/verify-your-christmas-event">Eintrag bestätigen</a> oder <a href="/list-your-christmas-event">kostenlos eintragen</a> (Seiten auf Englisch), mit kostenloser Statistik für eure Veranstaltung.</p></section>`;
+    + `<p class="rtt-conf__o">Rally Takes the Train veranstaltet diese Ausflüge nicht: Wir veröffentlichen, was die Veranstalter angeben. Ihr veranstaltet einen davon? <a href="/christmas-events/organizer">Eintrag bestätigen</a> oder <a href="/list-your-christmas-event">kostenlos eintragen</a> (Seiten auf Englisch), mit kostenloser Statistik für eure Veranstaltung.</p></section>`;
 }
 function mdFoundBoxFr0(html, city) {
   const [n, f] = pageCountsOf(html || ""), cs = mdCardList(html || "");
@@ -4472,7 +4472,7 @@ function mdFoundBoxFr0(html, city) {
     + (facts.length ? `<ul class="rtt-conf__f">${facts.map((l) => `<li>${l}</li>`).join("")}</ul>` : "")
     + `<p class="rtt-conf__p">Pour chaque sortie, nous vérifions sur le site de l’organisateur ce que les parents demandent le plus. Vous n’avez plus qu’à choisir.</p>`
     + `<details class="rtt-conf__x"><summary><span>Ce que nous vérifions</span><span class="rtt-conf__n">${MD_CF_CHECKS_FR.length}</span></summary><ul class="rtt-conf__l">${MD_CF_CHECKS_FR.map((c) => `<li>${MD_CHECK_SVG}<span>${c}</span></li>`).join("")}</ul></details>`
-    + `<p class="rtt-conf__o">Rally Takes the Train n’organise pas ces événements : nous publions les informations fournies par leurs organisateurs. Vous organisez l’un d’eux ? <a href="/verify-your-christmas-event">Revendiquez votre fiche</a> ou <a href="/list-your-christmas-event">ajoutez-le gratuitement</a>, avec des statistiques gratuites pour votre événement.</p></section>`;
+    + `<p class="rtt-conf__o">Rally Takes the Train n’organise pas ces événements : nous publions les informations fournies par leurs organisateurs. Vous organisez l’un d’eux ? <a href="/christmas-events/organizer">Revendiquez votre fiche</a> ou <a href="/list-your-christmas-event">ajoutez-le gratuitement</a>, avec des statistiques gratuites pour votre événement.</p></section>`;
 }
 /* owner request (Nov 30 2026): one email sign-up at the end of the page instead of one inside every event card;
    each card keeps a small button that jumps to it */
