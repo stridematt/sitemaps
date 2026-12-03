@@ -84,22 +84,22 @@ without the state code (`los-angeles`, `new-york-city`).
 
 A city is done when all of these are true. Check each one on the live page, not in the code.
 
-| # | Standard | New York result |
-|---|---|---|
-| 1 | Every Christmas event a family could go to in the city and its near towns has a card: the big famous ones, plus markets, lights, trains, Santa, shows, skating, parades, tree lightings, museums, zoo and garden lights, story times and church events. | 60 cards (53 at the start of Dec 2, 7 added) |
-| 2 | Every card links to its own event page (`data-rtt-evp`), so the counts include it and authority flows to it | 60 of 60 |
-| 3 | Every date on every card was checked on the host's own page this season, with a "checked" date | checked 2026-12-02 |
-| 4 | Three "perfect day" plans (kids / whole family / just the two of you) in walking order with times | `#rtt-days` |
-| 5 | The **Christmas break** list (Dec 26 to 30, what is actually open) | `#rtt-break` |
-| 6 | The **sensory-friendly** list (quiet hours, low-sensory sessions, calm alternatives) | `#rtt-calm` |
-| 7 | **Christmas trains** in and near the city, grouped by distance, linking every train ride and train-show page | `#rtt-trains`, 37 links |
-| 8 | Full JSON-LD: an Event node for each card, expanded per date when an event runs on set days; TouristTrip for each plan; ItemList for each list; FAQPage; BreadcrumbList | 179 Event nodes, 3 TouristTrip, 4 ItemList |
-| 9 | Links in from the hub, the state guide, the home page, the train guide and the today page; listed in the sitemap and the events directory | all |
-| 10 | Live: weather, "today", "this weekend" and past-event removal update without anyone touching the page | every 10 minutes |
-| 11 | As much as possible is collapsed, while Google still reads every word and every schema node | folds + explorer cards |
-| 12 | Fast: shared finished-page cache; large scripts and styles moved out of the HTML | 238 to 274 ms cached |
-| 13 | Phones and accessibility: no sideways scroll at 390px, 12px minimum text, 4.5:1 contrast, focus rings, reduced motion, labelled controls | passed |
-| 14 | No duplicates: one page per event; merged pages 301 to the kept page, and links point straight at it | 4 merged |
+| # | Standard | New York | Los Angeles |
+|---|---|---|---|
+| 1 | Every Christmas event a family could go to in the city and its near towns has a card: the big famous ones, plus markets, lights, trains, Santa, shows, skating, parades, tree lightings, museums, zoo and garden lights, story times and church events. | 60 cards (53 at the start of Dec 2, 7 added) | 85 cards, 40 free |
+| 2 | Every card links to its own event page (`data-rtt-evp`), so the counts include it and authority flows to it | 60 of 60 | 85 of 85 |
+| 3 | Every date on every card was checked on the host's own page this season, with a "checked" date | checked 2026-12-02 | checked 2026-12-02 |
+| 4 | Three "perfect day" plans (kids / whole family / just the two of you) in walking order with times | `#rtt-days` | `#rtt-days` |
+| 5 | The **Christmas break** list (Dec 26 to 30, what is actually open) | `#rtt-break` | `#rtt-break` (20) |
+| 6 | The **sensory-friendly** list (quiet hours, low-sensory sessions, calm alternatives) | `#rtt-calm` | `#rtt-calm` (8) |
+| 7 | **Christmas trains** in and near the city, grouped by distance, linking every train ride and train-show page | `#rtt-trains`, 37 links | `#rtt-trains`, 10 |
+| 8 | Full JSON-LD: an Event node for each card, expanded per date when an event runs on set days; TouristTrip for each plan; ItemList for each list; FAQPage; BreadcrumbList | 179 Event nodes, 3 TouristTrip, 4 ItemList | 101 Event nodes (86 stored), 3 TouristTrip, 4 ItemList |
+| 9 | Links in from the hub, the state guide, the home page, the train guide and the today page; listed in the sitemap and the events directory | all | all |
+| 10 | Live: weather, "today", "this weekend" and past-event removal update without anyone touching the page | every 10 minutes | every 10 minutes |
+| 11 | As much as possible is collapsed, while Google still reads every word and every schema node | folds + explorer cards | same |
+| 12 | Fast: shared finished-page cache; large scripts and styles moved out of the HTML | 238 to 274 ms cached | same cache |
+| 13 | Phones and accessibility: no sideways scroll at 390px, 12px minimum text, 4.5:1 contrast, focus rings, reduced motion, labelled controls | passed | passed |
+| 14 | No duplicates: one page per event; merged pages 301 to the kept page, and links point straight at it | 4 merged | none needed |
 
 ---
 
@@ -220,6 +220,7 @@ check them all before saying the page is done.
 | FAQ (bottom, and any per-event FAQ) | `h2#faq`, then `<details class="rtt-faqbox" data-open-ad>` with `summary` = `span.rtt-faqbox__q` ("Looking for an answer?"), `span.rtt-faqbox__n` ("19 questions", the real count) and `span.rtt-faqbox__go`; inside it the existing `div.rtt-post__faq` | the style block `<style id="rtt-faqbox-css">` once. Never leave a FAQ list open |
 | Sources | `<details class="rtt-src">` at the very end of the page with an `ol` of links | the history section's citations; collapsed |
 | Planner sections | `#rtt-big`, `#rtt-days`, `#rtt-trains`, `#rtt-break`, `#rtt-calm` | section 3.2 |
+| Towns near the city | stored as `<section class="h"><h2>Christmas events near <City></h2><p class="rb-n"><b>More <City> area towns:</b> <a…>Town, ST</a>, …</p></section>`, placed right before `<script data-fp-v="2">` (after the past events). The Worker folds it into "Towns near <City>" with a "<n> towns" chip | every city page with events within about 60 miles, alphabetical (NYC 54, LA 77). LA was missing it until the Dec 2 review. Section 6 says how to build the list |
 | Live weather | `span.rtt-kwx` added by the Worker | if it is missing, read the `x-rtt-kwx` response header: it says why (for example `already`, which was a bug where text inside a script looked like an existing box) |
 
 **Must not be there** (all were on LA's first build and had to be removed):
@@ -235,6 +236,59 @@ check them all before saying the page is done.
 
 Minimum text size is 12px everywhere; the Worker's `minText` enforces it for the known label classes, so a new label
 class may need adding to `MIN_TEXT_SEL`.
+
+### 3.5 Page anatomy: every section, in order, and who builds it
+
+Both flagships now have exactly this order (checked on the live pages, Dec 2). "Stored" means it is in the
+Squarespace post and you write it; "Worker" means `rtt-hreflang` adds or rewrites it on every request, so don't
+write it into the post. Headings in **bold** are the patterns to copy, with `<City>` swapped.
+
+| # | Section | Heading (`h2`) | Markup | Built by |
+|---|---|---|---|---|
+| 1 | Intro, live weather | (the post title is the `h1`) | `span.rtt-kwx` weather box | stored intro; Worker weather (`kidsWeather`) |
+| 2 | How to use the guide | "How we'd use this guide" (NYC) / "How to plan an LA Christmas with this guide" | `section.rtt-how.rtt-how--own`, `h2#rtt-how-h`, `ul.rtt-how__who` | stored; Worker folds it ("Who this guide is for, and how to use it") |
+| 3 | Today and this weekend | **Coming up in <City>** | `section.rtt-ag`, plus `script#rtt-ag-ld` (WebPage) | Worker (from the cards' `data-cal`) |
+| 4 | Top picks | **Biggest Christmas events and activities in <City>** | `nav#rtt-big` | stored; Worker folds the picks |
+| 5 | Perfect days | **Our perfect Christmas day in <City>, three ways** | `#rtt-days`, `details.rtt-pl__d[data-plan]` | stored (Worker closes every plan) |
+| 6 | Trains | **Christmas train rides in and near <City>** (add "and train shows" when there are any) | `#rtt-trains` | stored |
+| 7 | Count box | **<N> Christmas events in <City>, researched and confirmed** | `aside.rtt-conf` / `section.rtt-conf--found` | Worker (count from the cards) |
+| 8 | More events upsell | **Rally the corgi has <N> more <City> events researched for you.** | `section.rtt-ul` (template `rtt-ul-tpl`) | Worker; removed when the count is 0 |
+| 9 | Free events | **Free Christmas events in <City>** | `h2.rtt-fp__h--free`, then the free cards (`section.rtt-pe-ride`) in date order | stored cards; Worker moves cards whose free flag disagrees with the directory and turns them into explorer cards |
+| 10 | Book box | **Story time with Santa in <City>? Bring Rally home.** | `rtt-s1` | Worker (`trains.js`), inserted after the free cards |
+| 11 | Paid events | **Ticketed and paid Christmas events in <City>** | `span.rtt-fp__a#paid-events`, `h2#town-paid-events` | stored cards |
+| 12 | Christmas break | **Things to do in <City> with kids December 26 to 30, 2026** | `section.h.rtt-plan.rtt-plan--break`, `#rtt-break` | stored; Worker folds it and moves it above the past events |
+| 13 | Sensory-friendly | **Sensory-friendly (and accessible) Christmas events in <City>** | `section.h.rtt-plan.rtt-plan--calm`, `#rtt-calm` | stored; same as 12 |
+| 14 | Past events | **Past Christmas events in <City>** | `span.rtt-fp__a#past-events`, `h2#town-past-events` | Worker moves finished events here |
+| 15 | Towns near | **Christmas events near <City>** | `section.h` + `p.rb-n` (3.4) | stored; Worker folds it |
+| 16 | Search box and further afield | (no heading) | `p.rtt-xafter`, `form.rtt-xs`, "Looking further afield" and "Closer to <City>" paragraphs, the Christmas Eve services link (`p.cev-xl`) | stored |
+| 17 | History | **The story of Christmas in <City>** | `section.h.rtt-hist` (3.4) | stored |
+| 18 | History questions | **Questions about Christmas in <City>** | `h2#history-faq` | stored |
+| 19 | FAQ | **Christmas events in <City>: questions families ask** | `h2#faq`, `details.rtt-faqbox` | stored |
+| 20 | Sources | (no heading) | `details.rtt-src` | stored |
+
+The footer and the email box come from the site template. Every card has the explorer markup the Worker builds
+(`rtt-xh` header, `rtt-xc` facts, `rtt-xd` tip, `rtt-xf` filters, `rtt-lx` links, `rtt-md` multi-date strip); you
+store the plain card (3.3) and the Worker converts it, so never hand-write the explorer classes.
+
+**Verified cards** (LA has them, NYC doesn't yet): a host who verified their event through
+`/christmas-events/organizer` gets `section.rtt-pe-ride.rtt-pe-ride--verified` with a `span.rtt-pe-tag--ver` tag and
+`data-rvc-*` attributes. Their Event node's `url` is still the event page (4.1).
+
+**JSON-LD blocks**: the main graph holds the BlogPosting, BreadcrumbList, FAQPage and the Event nodes; the
+TouristTrip and ItemList nodes can sit in the main graph (NYC) or in a second block (LA). Either is fine as long as
+every block parses and no `@id` repeats. Lists and their `@id`s: `#events`, `#trip-kids`, `#trip-family`,
+`#trip-date`, `#list-christmas-break`, `#list-sensory-friendly`, `#christmas-trains`.
+
+**Response headers to read when checking** (GET the page; signed-out):
+
+| Header | Means | Good value |
+|---|---|---|
+| `x-rtt-page` | shared page cache | `hit` on the second request |
+| `x-rtt-counts` | counts rewritten from the truth file | `healed` |
+| `x-rtt-ext` | `<scripts and styles moved out>/<images>/<sprite icons>` | three numbers, third above 0 |
+| `x-rtt-kwx` | why the weather box was or wasn't added | `ok` |
+| `x-rtt-alias` | scripts rewritten for the moved address | a number |
+| `x-robots-tag` | only on `RTT_NOINDEX` pages | absent on the city page |
 
 ---
 
@@ -359,6 +413,10 @@ A card without an event page is invisible to the counts, and passes no authority
   grouped by area (LA: Orange County, Inland Empire, LA County, Ventura County; 27 links). Take the list and event
   counts from `tools/truth/live.json` (`cities`: count, then coordinates); skip pages with no events. The statewide
   "Looking further afield" list sorted by population is not enough on its own.
+- **The "Christmas events near <City>" section** (3.4, 3.5 #15) lists every town page within about 60 miles that
+  has events, alphabetical, as "Town, ST". Build it from `tools/truth/live.json` `cities` (entries with coordinates:
+  distance from the city; entries without coordinates: add the ones you know are within reach, like Anaheim, Irvine and
+  Long Beach for LA), then fetch every link for a 200 before saving.
 - **Every link must return 200 directly.** Test all internal links (from the Mac shell, a few at a time; our site
   answers 429 when hit fast, so retry those slowly). Point redirecting links at the final page
   (`/verify-your-christmas-event` → `/christmas-events/organizer`).
@@ -372,7 +430,7 @@ A card without an event page is invisible to the counts, and passes no authority
 | `MD_PAGES` | the standard city upgrades ([city-pages.md](city-pages.md)) | usually already on |
 | move in the database (`pages`, kind `city`) | per-state address, 301 from the old one, all links rewritten | `/api/city-move` only knows the old folders, so run a SQL file like `tools/moves/los-angeles.sql` with wrangler |
 | `EXT_PAGES` | explorer cards, folds, live weather, sprite icons, externalized scripts/styles, shared page cache | add the city path |
-| `FOLDS` | which sections collapse and their labels | **the "Towns near New York City" label is hard-coded**: make it read the city name before the second city goes on |
+| `FOLDS` | which sections collapse and their labels | nothing: the labels read the city from the page ("Towns near Los Angeles" comes from the `<h2>Christmas events near Los Angeles</h2>`). A new collapsible section needs a new `FOLDS` entry |
 | `kidsWeather` (+ `data-until`) | weather box: before noon today's high/low; noon to 7 pm "now and tonight"; after 7 pm tomorrow | needs the city's coordinates |
 | heal cache key includes a 10-minute bucket | the page refreshes every 10 minutes | automatic for `EXT_PAGES` |
 | `sharedPageRequest` cache | one cached finished page for everyone, signed-in included (`x-rtt-page: hit/miss`) | automatic for `EXT_PAGES` |
@@ -442,6 +500,8 @@ Moved to **section 0** at the top of this file: it is the first step for every f
     `sitemap-new-pages.xml`, `sitemap-today-pages.xml` and `sitemap-train-pages.xml` for each path.
 14. **Page weight**: HTML under 2 MB (Google reads the first 2 MB); icons go through the sprite (`x-rtt-ext` third
     number is the sprite count).
+15. **Same anatomy as the last flagship** (3.5): list the `h2`s of both live pages side by side; the new city has every
+    section in the same order, with the city name swapped. Read the response headers in the 3.5 table.
 
 ---
 
@@ -490,6 +550,8 @@ Moved to **section 0** at the top of this file: it is the first step for every f
 - **Missing sharing image after the move** (LA): the new post had no `seoImageId`.
 - **A free event filed as paid**: Port of LA's Holidays by the Sea said "See the host page for prices"; the host says
   free. Section 4.3.
+- **No "Christmas events near" section** (LA): the towns list was only in the "Closer to" paragraph. Compare the
+  `h2` list with NYC (QA 15); that is how it was found.
 - **Uniqueness check before saving**: compare each planner section with the last flagship city using 6-word phrases.
   Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
@@ -506,6 +568,7 @@ Moved to **section 0** at the top of this file: it is the first step for every f
 4. Build the JSON-LD additions (4), then run the alignment check (4.1) and fill prices (4.2). Save the post with a
    backup and the pre-save checks (8).
 5. Build, publish (noindex) and link the event pages for every card without one (5).
+   Check the page has every section in 3.5, in order.
 6. Internal links in and out, all train pages and museums, the nearby-towns paragraph, and merge duplicates (6).
    Test every link for a direct 200.
 7. Worker: add the path to `EXT_PAGES`, check that the `FOLDS` labels name the city, then test and open a PR (7).
