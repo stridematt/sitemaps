@@ -77,30 +77,34 @@ __name(hubFlagshipData, "hubFlagshipData");
 function hubAuditIntro() { return HUB_AUDIT_INTRO; }
 var HUB_AUDIT_INTRO = `<style>
 .xn-aud{margin:6px 0 22px;padding:22px 22px 18px;border:2px solid #f2c14e;border-radius:22px;background:#fffdf7;box-shadow:0 16px 34px -26px rgba(36,57,47,.6);color:#2b2622;font:500 16px/1.6 "Nunito",-apple-system,"Segoe UI",sans-serif}
-.xn-aud__top{display:flex;gap:16px;align-items:center;margin:0 0 12px}
-.xn-aud__pics{position:relative;flex:0 0 84px;height:84px}
-.xn-aud__rally{display:block;width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 6px 16px -8px rgba(36,57,47,.55)}
-.xn-aud__book{position:absolute;right:-10px;bottom:-6px;width:38px;height:auto;border-radius:4px;border:2px solid #fff;box-shadow:0 4px 10px -4px rgba(36,57,47,.6)}
+.xn-aud__grid{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.xn-aud__fig{position:relative;margin:0}
+.xn-aud__fig img.xn-aud__photo{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:18px;border:4px solid #fff;box-shadow:0 14px 28px -18px rgba(36,57,47,.7)}
+.xn-aud__fig figcaption{margin:8px 2px 0;font:700 13px/1.35 "Nunito",sans-serif;color:#6b6259;text-align:center}
+.xn-aud__book{position:absolute;right:-10px;top:-12px;width:50px;height:auto;border-radius:5px;border:2px solid #fff;box-shadow:0 6px 14px -6px rgba(36,57,47,.7);transform:rotate(6deg)}
 .xn-aud__badge{display:inline-block;margin:0 0 6px;padding:4px 11px;border-radius:999px;background:#24392f;color:#fffdf7;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.xn-aud h3.xn-grp{margin:0!important;font:600 clamp(21px,4.4vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#24392f!important;letter-spacing:0!important;text-transform:none!important}
+.xn-aud h3.xn-grp{margin:0 0 12px!important;font:600 clamp(21px,4.4vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#24392f!important;letter-spacing:0!important;text-transform:none!important}
 .xn-aud p{margin:0 0 12px}
 .xn-aud a{color:#b8443a;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 .xn-aud__checks{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .xn-aud__checks li{padding:6px 12px 6px 30px;border-radius:999px;background:#eef3ef;color:#24392f;font:700 14px/1.3 "Nunito",sans-serif;position:relative}
 .xn-aud__checks li:before{content:"";position:absolute;left:11px;top:50%;width:11px;height:6px;margin-top:-5px;border-left:2.5px solid #2f7a52;border-bottom:2.5px solid #2f7a52;transform:rotate(-45deg)}
+.xn-aud__promise{margin:0 0 12px;padding:12px 14px;border-left:4px solid #f2c14e;border-radius:0 12px 12px 0;background:#fff6dc;color:#24392f;font-weight:700}
 .xn-aud__report{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fdebe7;color:#5a2620}
 .xn-aud__by{margin:0!important;font-size:14px;color:#6b6259}
-@media (max-width:520px){.xn-aud{padding:18px 16px 14px}.xn-aud__top{align-items:flex-start}.xn-aud__pics{flex-basis:64px;height:64px}.xn-aud__rally{width:64px;height:64px}.xn-aud__book{width:30px;right:-8px}}
+@media (max-width:640px){.xn-aud{padding:18px 16px 14px}.xn-aud__grid{grid-template-columns:1fr;gap:14px}.xn-aud__fig img.xn-aud__photo{aspect-ratio:4/3}.xn-aud__book{width:42px;right:8px;top:-10px}}
 </style>
 <section class="xn-aud" aria-labelledby="xn-checked">
-<div class="xn-aud__top"><div class="xn-aud__pics"><img class="xn-aud__rally" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_fill,g_auto,ar_1:1,w_168/v1791347217/Rally_The_Real_Corgi.jpg" width="84" height="84" loading="lazy" decoding="async" alt="Kelsey Cecil with Rally, the family corgi"><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_80/v1791348614/Rally_Takes_The_Train.jpg" width="38" height="48" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a></div>
-<div><p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3></div></div>
+<div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
+<div class="xn-aud__body"><p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
 <p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Here is more on <a href="/our-story">our story</a>. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<p class="xn-aud__promise">We only include events in this guide that we would take our kids to.</p>
 <p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. For every event we checked:</p>
 <ul class="xn-aud__checks" role="list"><li>Dates</li><li>Days of the week</li><li>Prices</li><li>Links against the source</li></ul>
 <p>Each event card links to its host, so you can confirm the details before you go.</p>
 <p class="xn-aud__report">If you find anything wrong, or need to report an event that is not safe for families, please email <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>.</p>
 <p class="xn-aud__by">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a> · Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a></p>
+</div></div>
 </section>`.replace(/\n/g, "");
 var HUB_NEAR_OLD = `h += '<h3 class="xn-grp">Near you</h3><ul class="xn-list" role="list">' + placeRow(gc, '', 'Your country') + t2.map(function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); }).join('') + '</ul>';`;
 var HUB_FX_JS = [
@@ -131,8 +135,13 @@ function hubAuditLd(html) {
     if (String(pg.lastReviewed || "") < HUB_AUDIT_TO) pg.lastReviewed = HUB_AUDIT_TO;
     if (String(pg.dateModified || "").slice(0, 10) < HUB_AUDIT_TO) pg.dateModified = HUB_AUDIT_TO;
     if (!g.some((n) => n && n["@id"] === MT["@id"])) g.push({ "@type": "Person", "@id": MT["@id"], name: "Matthew Cecil", alternateName: "Matt Cecil", url: RTT + "/our-story", spouse: K, description: "Kelsey Cecil's husband. Together they research and fact-check the Christmas event city guides on Rally Takes the Train." });
+    const PH = { "@id": RTT + "/#cecil-family-photo" }, PU = RTT + "/img/events/matthew-and-kelsey-cecil-family-christmas-photo";
+    if (!g.some((n) => n && n["@id"] === PH["@id"])) g.push({ "@type": "ImageObject", "@id": PH["@id"], url: PU + "-3x4.jpg", contentUrl: PU + "-3x4.jpg", width: 1200, height: 1600, name: "Matthew and Kelsey Cecil with their kids", caption: "Matthew and Kelsey Cecil, the husband and wife who research the Rally Takes the Train Christmas event guides, with their kids", description: "Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach", thumbnail: { "@type": "ImageObject", url: PU + "-1x1.jpg", width: 1200, height: 1200 }, about: [MT, K], creator: { "@type": "Organization", name: "Rally Takes the Train", url: RTT }, creditText: "Rally Takes the Train", copyrightNotice: "© 2026 Rally Takes the Train", license: RTT + "/terms-of-use", acquireLicensePage: RTT + "/terms-of-use" });
+    const m = g.find((n) => n && n["@id"] === MT["@id"]);
+    if (m && !m.image) m.image = PH;
     const k = g.find((n) => n && n["@id"] === K["@id"]);
     if (k && !k.spouse) k.spouse = MT;
+    if (k && !k.image) k.image = PH;
     return o + JSON.stringify(J).replace(/<\//g, "<\\/") + c;
   });
 }

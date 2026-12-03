@@ -46,6 +46,7 @@ const none = run([{ name: "London", url: "/christmas-events/london" }]);
 assert.ok(!none.includes("fact-checked") && none.startsWith('<h3 class="xn-grp">Near you</h3>'));   // no audited city: the old words
 assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-03">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));
 assert.ok(!/[–—!]/.test(hubAuditIntro().replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")));   // visible text: no dashes or exclamation marks
+assert.ok(hubAuditIntro().includes('We only include events in this guide that we would take our kids to.') && hubAuditIntro().includes('/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg'));
 assert.ok(hubAuditIntro().includes('href="mailto:hello@rallytakesthetrain.com"') && hubAuditIntro().includes('href="/corgi-childrens-book"'));
 // structured data: Matt and Kelsey as author and reviewer, reviewed Dec 3 2026; nothing removed
 const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": "https://www.rallytakesthetrain.com/christmas-events-for-kids#page", name: "x", author: { "@id": "https://www.rallytakesthetrain.com/#kelsey" }, dateModified: "2026-11-10T02:30:00-08:00" }, { "@type": "Person", "@id": "https://www.rallytakesthetrain.com/#kelsey", name: "Kelsey Lizee Cecil" }] };
@@ -56,6 +57,7 @@ assert.deepEqual(cp.author.map((x) => x["@id"]), ["https://www.rallytakesthetrai
 assert.deepEqual(cp.reviewedBy.map((x) => x["@id"]), cp.author.map((x) => x["@id"]));
 assert.equal(cp.lastReviewed, "2026-12-03"); assert.equal(cp.dateModified, "2026-12-03"); assert.equal(cp.name, "x");
 assert.ok(J["@graph"].some((n) => n["@id"].endsWith("#matt") && n.name === "Matthew Cecil"));
+assert.ok(J["@graph"].some((n) => n["@id"].endsWith("#cecil-family-photo") && n["@type"] === "ImageObject" && n.width === 1200) && J["@graph"].find((n) => n["@id"].endsWith("#matt")).image["@id"].endsWith("#cecil-family-photo"));
 assert.equal(hubAuditLd(hubAuditLd(page)), hubAuditLd(page));   // runs twice, same result
 assert.equal(hubAuditLd("<script type=\"application/ld+json\">{\"@type\":\"WebPage\"}</script>"), "<script type=\"application/ld+json\">{\"@type\":\"WebPage\"}</script>");
 console.log("ok hub flagships\n2 passed");
