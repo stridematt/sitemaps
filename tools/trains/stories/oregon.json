@@ -29,6 +29,13 @@
      "Without trip protection, tickets cannot be refunded or rescheduled. With it, you can cancel up to 24 hours before departure for a full refund minus service fees. If the railroad cannot run, you get a full refund or a new date.",
      "Wheelchairs up to 27 inches wide board by lift into the Parlor cars; electric wheelchairs cannot be loaded, and the train's restroom doors are too narrow for wheelchairs. Note any boarding help you need, such as with a walker, in the comments when booking. Pets are not allowed, and the railroad warns of a $100 fine and possibly not reboarding after the Pine Grove layover."
     ]
+   },
+   {
+    "h": "A 1906 lumber line with a switchback",
+    "p": [
+     "Oregon Lumber Co. built the Mount Hood Railroad to haul timber out of the valley, reaching Dee in 1906 and Parkdale in 1909, and the upper valley's fruit orchards later became its freight too. It is still a working 22-mile short line that hands cars to Union Pacific at Hood River and hauls lumber for Mt Hood Forest Products.",
+     "The line out of town crosses the Hood River, passes a small waterfall and stops at a switchback, one of the few still in use in America, where the train reverses direction to climb a 3% grade through orchards toward Pine Grove. Children who watch out of the window will feel the train stop and start back the other way; that is the switchback, not a breakdown."
+    ]
    }
   ],
   "qa": [
@@ -56,7 +63,9 @@
   "teaser": "Oregon's Polar Express leaves Hood River for a 90-minute trip through the valley, running into January. Park at the Portway Avenue overflow lot and allow extra time for I-84 construction from Portland.",
   "sources": [
    "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
-   "https://www.mthoodrr.com/about/"
+   "https://www.mthoodrr.com/about/",
+   "https://www.mthoodrr.com/freight/",
+   "https://www.mthoodrr.com/train-rides/hood-river-summer-train/"
   ],
   "checked": "2026-12-02",
   "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
