@@ -466,6 +466,7 @@ A card without an event page is invisible to the counts, and passes no authority
 | `RTT_NOINDEX` | holds new event pages out of Google | add/remove paths |
 | `keepFlagshipIndexable` | a city page in `EXT_PAGES` is **never** sent with a noindex (header or meta), whatever the origin, the thin-page rule or `RTT_NOINDEX` say (`test/flagship.test.mjs`) | nothing beyond adding the path to `EXT_PAGES`. Never put a city page in `RTT_NOINDEX`; only its new event pages go there |
 | `RTT_REDIRECTS` | merged duplicate pages | add pairs |
+| `hubFlagshipData` / `hubFlagshipJs` (in `healHub`) | the hub finder (`/christmas-events-for-kids`) links every moved city at its new address, never the redirecting `/christmas-events/<slug>`, and lists **every** flagship city in the visitor's country under "Near you", biggest first (US: Chicago, Los Angeles, New York City). Tested by `test/hubflagship.test.mjs` | nothing beyond adding the path to `EXT_PAGES` and running the database move: the finder reads both |
 
 After changing explorer code, rebuild the assets: `node worker/scripts/build_explorer.mjs`. Add any new test to the
 list in `.github/workflows/worker.yml`. Merging to `main` deploys.
@@ -534,12 +535,21 @@ Moved to **section 0** at the top of this file: it is the first step for every f
     number is the sprite count). Aim for 1.9 MB or less. Chicago with 113 cards was served at 2,097,125 bytes, 27
     bytes under the limit, with 803 KB of JSON-LD; `slimCopy` (per-date copies drop the repeated image set, audience,
     sameAs, subjectOf, mainEntityOfPage, map link and organizer details) and merging duplicate stored nodes fixed it.
-    Measure with `curl -s <url> | wc -c` after every big save.
+    Measure with `curl -s <url> | wc -c` after every big save. After `LD_DATE_CAP` (one Event per long run past 8
+    dates) Chicago is about 1.6 MB with 115 cards.
 15. **Same anatomy as the last flagship** (3.5): list the `h2`s of both live pages side by side; the new city has every
     section in the same order, with the city name swapped. Read the response headers in the 3.5 table.
 16. **Trains match the train data**: every ride in `#rtt-trains` says what `tools/trains/trains.json` says about
     `sold_out` and `few_left` (Chicago first listed the sold-out Wheaton Santa Express and Monticello Polar Express as
     bookable).
+17. **On the hub**: open `/christmas-events-for-kids` from the city's country (time zone decides "Near you"). The city
+    shows under "Near you" with the other flagships, its count matches the cards on the page, and the link goes
+    straight to the per-state address (200, not 301). Searching the city name in the finder gives the same link.
+18. **Every Event on the page has a card, and every current card has an Event**: compare card links with the `url` of
+    the Event nodes, and check that each `@id` an ItemList or TouristTrip names exists (Chicago had four current
+    events with no Event node and three list entries pointing at ids that did not exist). Events with more than 8
+    dated performances get one Event for the whole run (`LD_DATE_CAP`), which keeps long daily runs from eating the
+    2 MB budget.
 
 ---
 
