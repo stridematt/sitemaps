@@ -8475,6 +8475,8 @@ __name(serveLlms, "serveLlms");
 /* Dec 1 2026 (owner): duplicate event pages merged into one. The duplicate's card is off its city page; the
    Squarespace page itself stays published but is never served. */
 var RTT_REDIRECTS = {
+  // Chicago (Dec 2 2026): a second Brookfield Zoo Holiday Magic page built from a tourism listing; keep the zoo's own page
+  "/christmas-events/holiday-magic-brookfield-il": "/christmas-events/holiday-magic-at-brookfield-zoo-chicago-il",
   // two pages for the San Diego Zoo's Jungle Bells split "jungle bells san diego zoo" at 10 and 11; this one had Dec 18 wrong
   "/christmas-events/jungle-bells-san-diego-ca": "/christmas-events/jungle-bells-at-the-san-diego-zoo-ca",
   // event page and train-ride page for the same ride: keep the train-ride page (Matt, 2026-12-02)
@@ -8489,9 +8491,15 @@ var RTT_REDIRECTS = {
 // slug, so the counts still find the event.
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
+  "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
+  "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
   "/christmas-events/union-square-holiday-market-new-york-ny",
   "/christmas-events/columbus-circle-holiday-market-new-york-ny",
   "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+  // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
+  "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
+  "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
   // Dec 2 2026: new Los Angeles event pages, noindexed until Matt reviews them
   "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
   "/christmas-events/las-posadas-at-olvera-street-los-angeles-ca",
