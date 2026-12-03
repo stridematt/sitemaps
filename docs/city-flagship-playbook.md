@@ -521,8 +521,8 @@ Moved to **section 0** at the top of this file: it is the first step for every f
    after the first request. Page weight was about 172 KB gzipped for 60 cards.
 7. **Database and hubs**: `GET /api/city-page?path=<path>` is live; the hub, state guide, home page and sitemap link it.
 8. **Search Console** after 1 to 2 weeks: the city's queries, its train queries and its biggest event names.
-9. **Dates**: `article:published_time` (Squarespace) and the BlogPosting `datePublished` are both the launch day, and
-   `dateModified` is today (the Worker sets it). Search the served page for `published_time` and `datePublished`.
+9. **Dates**: both `datePublished` values on the served page (Squarespace's own Article schema and our BlogPosting) are the launch day, and
+   `dateModified` is today (the Worker sets it). Check with `curl -s <url> | grep -o '"datePublished":"[^"]*'`.
    **Address and indexing**: old address 301s to the new one; canonical, `og:url` and breadcrumb use the new one; an
    `og:image` (1200×630) is present; the page is indexable and new event pages are noindexed until Matt reviews them.
 10. **Design against NYC** (3.4): "Who this guide is for", history, FAQ and sources collapsed; no banner image, no
