@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-03T01:06Z",
+ "generated": "2026-12-03T03:43Z",
  "season": 2026,
  "total": {
   "trains": 261,
   "states": 50,
-  "licensed": 8,
-  "santa": 234,
+  "licensed": 35,
+  "santa": 235,
   "steam": 25,
-  "with_event_page": 35,
-  "dated": 251,
-  "departures": 3245
+  "with_event_page": 44,
+  "dated": 252,
+  "departures": 3372
  },
  "states": {
   "alabama": {
@@ -48,7 +48,7 @@
   "arizona": {
    "st": "AZ",
    "trains": 5,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 4,
    "steam": 0,
    "evening": 4,
@@ -56,7 +56,7 @@
    "first": "2026-11-06",
    "last": "2027-01-03",
    "low": 0,
-   "title": "Arizona Christmas Train Rides 2026: Polar Express & 4 More"
+   "title": "Arizona Christmas Trains 2026: 5 for Kids, Families & Couples"
   },
   "arkansas": {
    "st": "AR",
@@ -74,7 +74,7 @@
   "california": {
    "st": "CA",
    "trains": 15,
-   "licensed": 0,
+   "licensed": 3,
    "santa": 11,
    "steam": 2,
    "evening": 9,
@@ -82,7 +82,7 @@
    "first": "2026-11-11",
    "last": "2026-12-31",
    "low": 0,
-   "title": "California Christmas Train Rides 2026: Polar Express & 12 More"
+   "title": "California Christmas Trains 2026: 15 for Kids, Families & Couples"
   },
   "colorado": {
    "st": "CO",
@@ -178,7 +178,7 @@
   "illinois": {
    "st": "IL",
    "trains": 5,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 5,
    "steam": 0,
    "evening": 2,
@@ -186,12 +186,12 @@
    "first": "2026-11-13",
    "last": "2026-12-20",
    "low": 25.0,
-   "title": "Illinois Christmas Train Rides 2026: Polar Express & 4 More"
+   "title": "Illinois Christmas Trains 2026: 5 for Kids, Families & Couples"
   },
   "indiana": {
    "st": "IN",
    "trains": 7,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 7,
    "steam": 1,
    "evening": 3,
@@ -199,7 +199,7 @@
    "first": "2026-11-14",
    "last": "2027-01-03",
    "low": 5.0,
-   "title": "Indiana Christmas Train Rides 2026: Polar Express & 6 More"
+   "title": "Indiana Christmas Trains 2026: 7 for Kids, Families & Couples"
   },
   "iowa": {
    "st": "IA",
@@ -230,7 +230,7 @@
   "kentucky": {
    "st": "KY",
    "trains": 6,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 6,
    "steam": 0,
    "evening": 1,
@@ -238,12 +238,12 @@
    "first": "2026-11-22",
    "last": "2026-12-23",
    "low": 18.0,
-   "title": "Kentucky Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "Kentucky Christmas Trains 2026: 6 for Kids, Families & Couples"
   },
   "louisiana": {
    "st": "LA",
    "trains": 3,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 2,
    "steam": 0,
    "evening": 1,
@@ -251,12 +251,12 @@
    "first": "2026-11-27",
    "last": "2027-01-01",
    "low": 69.5,
-   "title": "Louisiana Christmas Train Rides 2026: Polar Express & 2 More"
+   "title": "Louisiana Christmas Trains 2026: 3 for Kids, Families & Couples"
   },
   "maine": {
    "st": "ME",
    "trains": 6,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 6,
    "steam": 1,
    "evening": 1,
@@ -264,12 +264,12 @@
    "first": "2026-11-20",
    "last": "2026-12-28",
    "low": 4.0,
-   "title": "Maine Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "Maine Christmas Train Rides 2026: 6 for Kids, Families & Couples"
   },
   "maryland": {
    "st": "MD",
    "trains": 6,
-   "licensed": 0,
+   "licensed": 2,
    "santa": 5,
    "steam": 0,
    "evening": 2,
@@ -277,12 +277,12 @@
    "first": "2026-11-21",
    "last": "2027-01-03",
    "low": 0,
-   "title": "Maryland Christmas Train Rides 2026: Polar Express & 4 More"
+   "title": "Maryland Christmas Trains 2026: 6 for Kids, Families & Couples"
   },
   "massachusetts": {
    "st": "MA",
    "trains": 4,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 4,
    "steam": 1,
    "evening": 2,
@@ -290,7 +290,7 @@
    "first": "2026-11-20",
    "last": "2026-12-27",
    "low": 10.0,
-   "title": "Massachusetts Christmas Train Rides 2026: Polar Express & 3 More"
+   "title": "Massachusetts Christmas Train Rides 2026: 4 Santa Trains Near You"
   },
   "michigan": {
    "st": "MI",
@@ -334,7 +334,7 @@
   "missouri": {
    "st": "MO",
    "trains": 5,
-   "licensed": 0,
+   "licensed": 2,
    "santa": 3,
    "steam": 0,
    "evening": 2,
@@ -342,7 +342,7 @@
    "first": "2026-11-12",
    "last": "2027-01-04",
    "low": 5.0,
-   "title": "Missouri Christmas Train Rides 2026: Polar Express & 3 More"
+   "title": "Missouri Christmas Trains 2026: 5 for Kids, Families & Couples"
   },
   "montana": {
    "st": "MT",
@@ -373,7 +373,7 @@
   "nevada": {
    "st": "NV",
    "trains": 6,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 6,
    "steam": 0,
    "evening": 3,
@@ -381,7 +381,7 @@
    "first": "2026-11-13",
    "last": "2026-12-26",
    "low": 12.0,
-   "title": "Nevada Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "Nevada Christmas Train Rides 2026: 6 for Kids, Families & Couples"
   },
   "new-hampshire": {
    "st": "NH",
@@ -399,7 +399,7 @@
   "new-jersey": {
    "st": "NJ",
    "trains": 7,
-   "licensed": 0,
+   "licensed": 2,
    "santa": 7,
    "steam": 0,
    "evening": 2,
@@ -407,7 +407,7 @@
    "first": "2026-11-01",
    "last": "2026-12-30",
    "low": 29.0,
-   "title": "New Jersey Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "New Jersey Christmas Trains 2026: 7 for Kids, Families & Couples"
   },
   "new-mexico": {
    "st": "NM",
@@ -464,7 +464,7 @@
   "ohio": {
    "st": "OH",
    "trains": 10,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 10,
    "steam": 1,
    "evening": 6,
@@ -472,12 +472,12 @@
    "first": "2026-11-13",
    "last": "2026-12-27",
    "low": 3.0,
-   "title": "Ohio Christmas Train Rides 2026: Polar Express & 9 More"
+   "title": "Ohio Christmas Train Rides 2026: 10 for Kids, Families & Couples"
   },
   "oklahoma": {
    "st": "OK",
    "trains": 3,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 2,
    "steam": 0,
    "evening": 3,
@@ -485,12 +485,12 @@
    "first": "2026-11-20",
    "last": "2026-12-31",
    "low": 2.0,
-   "title": "Oklahoma Christmas Train Rides 2026: Polar Express & 2 More"
+   "title": "Oklahoma Christmas Trains 2026: 3 for Kids, Families & Couples"
   },
   "oregon": {
    "st": "OR",
    "trains": 7,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 7,
    "steam": 3,
    "evening": 2,
@@ -498,7 +498,7 @@
    "first": "2026-11-20",
    "last": "2027-01-02",
    "low": 7.0,
-   "title": "Oregon Christmas Train Rides 2026: Polar Express & 6 More"
+   "title": "Oregon Christmas Train Rides 2026: 7 for Kids, Families & Couples"
   },
   "pennsylvania": {
    "st": "PA",
@@ -516,15 +516,15 @@
   "rhode-island": {
    "st": "RI",
    "trains": 1,
-   "licensed": 0,
-   "santa": 0,
+   "licensed": 1,
+   "santa": 1,
    "steam": 0,
    "evening": 0,
    "free": 0,
    "first": "2026-11-06",
    "last": "2026-12-20",
    "low": 8.0,
-   "title": "Rhode Island Polar Express Train Rides 2026: Dates & Tickets"
+   "title": "Rhode Island Christmas Train Rides 2026: 1 Santa Trains Near You"
   },
   "south-carolina": {
    "st": "SC",
@@ -568,7 +568,7 @@
   "texas": {
    "st": "TX",
    "trains": 7,
-   "licensed": 0,
+   "licensed": 2,
    "santa": 7,
    "steam": 1,
    "evening": 4,
@@ -576,7 +576,7 @@
    "first": "2026-11-13",
    "last": "2026-12-30",
    "low": 3.0,
-   "title": "Texas Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "Texas Christmas Train Rides 2026: 7 for Kids, Families & Couples"
   },
   "utah": {
    "st": "UT",
@@ -594,7 +594,7 @@
   "vermont": {
    "st": "VT",
    "trains": 4,
-   "licensed": 0,
+   "licensed": 2,
    "santa": 4,
    "steam": 0,
    "evening": 3,
@@ -602,7 +602,7 @@
    "first": "2026-11-28",
    "last": "2026-12-20",
    "low": 29.0,
-   "title": "Vermont Christmas Train Rides 2026: Polar Express & 2 More"
+   "title": "Vermont Christmas Trains 2026: 4 for Kids, Families & Couples"
   },
   "virginia": {
    "st": "VA",
@@ -620,7 +620,7 @@
   "washington": {
    "st": "WA",
    "trains": 6,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 6,
    "steam": 1,
    "evening": 2,
@@ -628,7 +628,7 @@
    "first": "2026-11-14",
    "last": "2026-12-23",
    "low": 18.0,
-   "title": "Washington Christmas Train Rides 2026: Polar Express & 5 More"
+   "title": "Washington Christmas Trains 2026: 6 for Kids, Families & Couples"
   },
   "west-virginia": {
    "st": "WV",
@@ -646,7 +646,7 @@
   "wisconsin": {
    "st": "WI",
    "trains": 4,
-   "licensed": 0,
+   "licensed": 1,
    "santa": 3,
    "steam": 1,
    "evening": 2,
@@ -654,7 +654,7 @@
    "first": "2026-11-14",
    "last": "2026-12-20",
    "low": 18.0,
-   "title": "Wisconsin Christmas Train Rides 2026: Polar Express & 3 More"
+   "title": "Wisconsin Christmas Trains 2026: 4 for Kids, Families & Couples"
   },
   "wyoming": {
    "st": "WY",
@@ -1383,8 +1383,8 @@
    "minutes": null,
    "included": "A steam train ride behind the engine Dame Ann through lights, decorations, Christmas music and snow on the way to the North Pole, a family photo with Santa, and a free toy for each child",
    "price": "Fares on the operator’s site; children 2 and under free",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "On sale now through Ticket Tailor; rain or shine, and tickets are non-refundable",
    "sold_out": false,
@@ -1717,18 +1717,10 @@
    "museum_verified": false,
    "name": "The Holiday Train at Alaska Railroad",
    "event": null,
-   "museum": "/museums/white-pass-and-yukon-route-skagway-alaska",
+   "museum": "/museums/train-museums-alaska",
    "lat": 61.17425,
    "lng": -149.28433,
    "image": null,
-   "museum_address": {
-    "name": "White Pass & Yukon Route",
-    "streetAddress": "201 Second Avenue",
-    "addressLocality": "Skagway",
-    "addressRegion": "AK",
-    "postalCode": "99840",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/alaska/holiday-train-anchorage",
    "sched": {
@@ -1795,7 +1787,7 @@
    "headline": "Williams: THE POLAR EXPRESS Train Ride on the Grand Canyon Railway",
    "town": "Williams",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Grand Canyon Railway",
    "railroad_url": "https://www.thetrain.com/",
    "station": "Williams Depot, Grand Canyon Railway, Williams",
@@ -2116,7 +2108,7 @@
    "lng": -111.86145,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-lights-at-mccormick-stillman-railroad-park-scottsdale-az-christmas-nov-27-to-dec-30-2026-16x9.jpg",
    "ev_name": "Holiday Lights at McCormick-Stillman Railroad Park",
-   "ev_start": "2026-11-27T17:30:00-07:00",
+   "ev_start": "2026-11-27",
    "ev_end": "2026-12-30",
    "address": {
     "streetAddress": "7301 E. Indian Bend Rd.",
@@ -2351,15 +2343,7 @@
    "page": "/christmas-events/holiday-express-pajama-train-springdale-ar",
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "sched_checked": "2026-12-02",
-   "departures": 0,
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   }
+   "departures": 0
   },
   {
    "about": [
@@ -2418,15 +2402,7 @@
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "sched_checked": "2026-12-02",
-   "departures": 0,
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   }
+   "departures": 0
   },
   {
    "about": [
@@ -2515,7 +2491,7 @@
    "headline": "Sacramento: seven vintage cars out of Old Sacramento",
    "town": "Sacramento",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "California State Railroad Museum",
    "railroad_url": "https://www.californiarailroad.museum/",
    "station": "Central Pacific Passenger Station, Sacramento",
@@ -2552,7 +2528,7 @@
    "steam": false,
    "evening": true,
    "dinner": false,
-   "sensory": false,
+   "sensory": true,
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
@@ -2560,6 +2536,15 @@
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
+   "ev_name": "THE POLAR EXPRESS Train Ride",
+   "ev_start": "2026-11-13",
+   "ev_end": "2026-12-21",
+   "address": {
+    "streetAddress": "California State Railroad Museum, 930 Front Street, Old Sacramento Waterfront",
+    "addressLocality": "Sacramento",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "California State Railroad Museum",
     "streetAddress": "125 I Street",
@@ -2585,6 +2570,14 @@
    "sched_src": "https://www.californiarailroad.museum/events/polar-express",
    "sched_checked": "2026-12-02",
    "departures": 0,
+   "station_address": {
+    "streetAddress": "930 Front Street",
+    "addressLocality": "Sacramento",
+    "postalCode": "95814",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.californiarailroad.museum/visit/the-polar-express-train-ride",
    "story": {
     "lede": "The California State Railroad Museum runs The Polar Express from the Central Pacific Passenger Station at 930 Front Street in Old Sacramento, with vintage locomotives from its own collection pulling seven very different cars. Trains run most days from November 13 to December 21 at 3:30, 5:00, 6:30 and 8:00 pm, for about an hour out to the North Pole and back.",
     "sections": [
@@ -2654,24 +2647,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Pre-book Polar Express parking on the museum's page or use the I Street lot under I-5; Old Sacramento's street meters run out in 90 minutes or less."
-   },
-   "address": {
-    "streetAddress": "California State Railroad Museum, 930 Front Street, Old Sacramento Waterfront",
-    "addressLocality": "Sacramento",
-    "addressRegion": "CA",
-    "addressCountry": "US"
-   },
-   "ev_name": "THE POLAR EXPRESS Train Ride",
-   "ev_start": "2026-11-13T15:30:00-08:00",
-   "ev_end": "2026-12-21",
-   "station_address": {
-    "streetAddress": "930 Front Street",
-    "addressLocality": "Sacramento",
-    "postalCode": "95814",
-    "addressRegion": "CA",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://www.californiarailroad.museum/visit/the-polar-express-train-ride"
+   }
   },
   {
    "about": [
@@ -2686,7 +2662,7 @@
    "headline": "Jamestown: the Gold Country ride out of Railtown 1897",
    "town": "Jamestown",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Railtown 1897 State Historic Park",
    "railroad_url": "https://www.railtown1897.org/",
    "station": "Railtown 1897 State Historic Park depot, Jamestown",
@@ -2829,7 +2805,7 @@
    "headline": "Perris: the Southern California ride that runs past Christmas",
    "town": "Perris",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Southern California Railway Museum",
    "railroad_url": "https://socalrailway.org/",
    "station": "Southern California Railway Museum, Perris",
@@ -2872,6 +2848,16 @@
    "lat": 33.78985,
    "lng": -117.22217,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-perris-ca-christmas-nov-24-2026-16x9.jpg",
+   "ev_name": "THE POLAR EXPRESS Train Ride",
+   "ev_start": "2026-11-11",
+   "ev_end": "2026-12-31",
+   "address": {
+    "streetAddress": "2201 S A St",
+    "addressLocality": "Perris",
+    "addressRegion": "CA",
+    "postalCode": "92570",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "Griffith Park & Southern Railroad",
     "streetAddress": "4400 Crystal Springs Dr",
@@ -2946,17 +2932,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Pick a Value night: the show is identical on every price tier, and every seat faces the cast in the middle of the car."
-   },
-   "address": {
-    "streetAddress": "2201 S A St",
-    "addressLocality": "Perris",
-    "addressRegion": "CA",
-    "postalCode": "92570",
-    "addressCountry": "US"
-   },
-   "ev_name": "THE POLAR EXPRESS Train Ride",
-   "ev_start": "2026-11-24T16:00:00-08:00",
-   "ev_end": "2026-11-24"
+   }
   },
   {
    "about": [
@@ -3539,8 +3515,8 @@
    "lng": -117.86127,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Train of Lights at Irvine Park Railroad",
-   "ev_start": "2026-12-26T17:00:00-08:00",
-   "ev_end": "2026-12-30",
+   "ev_start": "2026-11-27T04:00:00-08:00",
+   "ev_end": "2026-12-23",
    "address": {
     "streetAddress": "1 Irvine Park Road",
     "addressLocality": "Orange",
@@ -4048,7 +4024,7 @@
    "image": "https://www.rallytakesthetrain.com/img/events/santa-train-on-the-truckee-river-railroad-ca-christmas-nov-28-2026-16x9.jpg",
    "ev_name": "Santa Train on the Truckee River Railroad",
    "ev_start": "2026-11-28T11:00:00-08:00",
-   "ev_end": "2026-11-28T14:00:00-08:00",
+   "ev_end": "2026-12-05",
    "address": {
     "streetAddress": "10500 Brockway Rd",
     "addressLocality": "Truckee",
@@ -4573,23 +4549,15 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Colorado Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-golden-co",
-   "museum": "/museums/colorado-railroad-museum-golden",
+   "museum": "/museums/train-museums-colorado",
    "lat": 39.74248,
    "lng": -105.21056,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "The Polar Express Train Ride",
-   "ev_start": "2026-11-06",
+   "ev_start": "2026-11-06T17:00:00-07:00",
    "ev_end": "2026-12-23",
    "address": {
     "streetAddress": "17155 W 44th Ave",
-    "addressLocality": "Golden",
-    "addressRegion": "CO",
-    "postalCode": "80403",
-    "addressCountry": "US"
-   },
-   "museum_address": {
-    "name": "Colorado Railroad Museum",
-    "streetAddress": "17155 W. 44th Avenue",
     "addressLocality": "Golden",
     "addressRegion": "CO",
     "postalCode": "80403",
@@ -5668,7 +5636,7 @@
    "lng": -72.41338,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "North Pole Express at Essex Steam Train",
-   "ev_start": "2026-11-20",
+   "ev_start": "2026-11-20T14:00:00-05:00",
    "ev_end": "2026-12-23",
    "address": {
     "streetAddress": "1 Railroad Ave",
@@ -6010,7 +5978,7 @@
    "lng": -72.85899,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Next Stop, Santa! Trolley Rides",
-   "ev_start": "2026-11-27T10:30:00-05:00",
+   "ev_start": "2026-11-29T11:00:00-05:00",
    "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "17 River St",
@@ -6688,23 +6656,23 @@
    "museum_verified": false,
    "name": "North Pole Express at Florida Railroad Museum",
    "event": null,
-   "museum": "/museums/orange-blossom-cannonball-tavares-florida",
-   "lat": 28.01535,
-   "lng": -82.11781,
+   "museum": "/museums/sugar-express-clewiston-florida",
+   "lat": 26.75281,
+   "lng": -80.93919,
    "image": null,
+   "museum_address": {
+    "name": "Sugar Express",
+    "streetAddress": "165 Basilan Crescent",
+    "addressLocality": "Clewiston",
+    "addressRegion": "FL",
+    "postalCode": "33440",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/florida/north-pole-express-parrish",
    "sched_src": "https://www.frrm.org/north-pole-express/",
    "sched_checked": "2026-12-02",
-   "departures": 0,
-   "museum_address": {
-    "name": "Robert W. Willaford Railroad Museum at the Plant City Union Depot",
-    "streetAddress": "102 North Palmer Street",
-    "addressLocality": "Plant City",
-    "addressRegion": "FL",
-    "postalCode": "33563",
-    "addressCountry": "US"
-   },
-   "geo_src": "town"
+   "departures": 0
   },
   {
    "about": [
@@ -7347,7 +7315,7 @@
    "image": "https://www.rallytakesthetrain.com/img/events/santa-and-mrs-santa-arrive-by-train-duluth-ga-christmas-nov-21-2026-16x9.jpg",
    "ev_name": "Santa and Mrs. Santa Arrive by Train",
    "ev_start": "2026-11-21T11:00:00-05:00",
-   "ev_end": "2026-11-21T15:00:00-05:00",
+   "ev_end": "2026-11-21",
    "address": {
     "streetAddress": "3595 Buford Hwy",
     "addressLocality": "Duluth",
@@ -7898,8 +7866,8 @@
    "minutes": 120,
    "included": "Unlimited hot cocoa for every rider and one-on-one time with Santa for each family",
    "price": "Fares on the operator’s site; under 2 free",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "Sold out Dec 12 at 1:30 pm and Dec 19 at 1:30 pm; seats left on the other five departures as of Nov 2, 2026",
    "sold_out": false,
@@ -8032,16 +8000,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -8303,7 +8271,7 @@
   {
    "about": [
     "Monticello is the only licensed Polar Express in Illinois this year, and the museum’s page now says 2026 tickets are sold out. If you already have seats, the train boards at the Wabash Depot at 200 East Livingston Street downtown, not at the museum’s main site, and the ride is about an hour: the story read aloud, caroling, cocoa, a treat, and Santa boarding at the North Pole. Pajamas are encouraged for everyone.",
-    "Coach and Special Coach ride in separate cars, so buy the same class for your whole party. Special Coach riders get their own Polar Express mug. Ticket problems go to [email protected] by email; the museum asks families not to call."
+    "Coach and Special Coach ride in separate cars, so buy the same class for your whole party. Special Coach riders get their own Polar Express mug. Ticket problems go to tickets@mrym.org by email; the museum asks families not to call."
    ],
    "id": "il-monticello",
    "anchor": "ride-monticello",
@@ -8313,7 +8281,7 @@
    "headline": "Monticello: THE POLAR EXPRESS Train Ride at the Wabash Depot Sold out",
    "town": "Monticello",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Monticello Railway Museum",
    "railroad_url": "https://www.mrym.org/",
    "station": "Wabash Depot, downtown Monticello, Monticello",
@@ -8367,6 +8335,16 @@
    "lat": 40.03354,
    "lng": -88.57411,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
+   "ev_name": "The Polar Express Train Ride at Monticello Railway Museum",
+   "ev_start": "2026-11-13T17:00:00-06:00",
+   "ev_end": "2026-12-06",
+   "address": {
+    "streetAddress": "200 E. Livingston St.",
+    "addressLocality": "Monticello",
+    "addressRegion": "IL",
+    "postalCode": "61856",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "Monticello Railway Museum",
     "streetAddress": "992 Iron Horse Place",
@@ -8545,17 +8523,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Set a reminder for next summer's sale and have your dates, backups and card ready before it opens; coach seats here have gone in under ten minutes."
-   },
-   "address": {
-    "streetAddress": "200 E. Livingston St.",
-    "addressLocality": "Monticello",
-    "addressRegion": "IL",
-    "postalCode": "61856",
-    "addressCountry": "US"
-   },
-   "ev_name": "The Polar Express Train Ride at Monticello Railway Museum",
-   "ev_start": "2026-11-20T17:00:00-06:00",
-   "ev_end": "2026-12-06"
+   }
   },
   {
    "about": [
@@ -8613,7 +8581,7 @@
    "lng": -88.57411,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Lunch with Santa on the Train",
-   "ev_start": "2026-12-12",
+   "ev_start": "2026-12-12T10:00:00-06:00",
    "ev_end": "2026-12-13",
    "address": {
     "streetAddress": "200 E Livingston St",
@@ -8706,16 +8674,16 @@
    "museum_verified": false,
    "name": "Happy Holiday Railway at Illinois Railway Museum",
    "event": null,
-   "museum": "/museums/silver-creek-and-stephenson-railroad-and-museum-freeport-illinois",
+   "museum": "/museums/amboy-depot-museum-illinois",
    "lat": 42.23157,
    "lng": -88.54478,
    "image": null,
    "museum_address": {
-    "name": "Silver Creek & Stephenson Railroad & Museum",
-    "streetAddress": "2954 S. Walnut Rd",
-    "addressLocality": "Freeport",
+    "name": "Amboy Depot Museum",
+    "streetAddress": "227 East Main St",
+    "addressLocality": "Amboy",
     "addressRegion": "IL",
-    "postalCode": "61032",
+    "postalCode": "61310",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -8980,7 +8948,7 @@
    "headline": "French Lick: THE POLAR EXPRESS Train Ride",
    "town": "French Lick",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "French Lick Scenic Railway",
    "railroad_url": "https://frenchlicktrain.com/",
    "station": "French Lick Scenic Railway depot, French Lick",
@@ -9257,7 +9225,7 @@
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Indiana Christmas Train",
    "ev_start": "2026-12-05T12:00:00-05:00",
-   "ev_end": null,
+   "ev_end": "2026-12-22",
    "address": {
     "streetAddress": "1469 West Main Street",
     "addressLocality": "Pleasant Lake",
@@ -10754,8 +10722,8 @@
    "lng": -97.3425931,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Watson's Christmas Express",
-   "ev_start": "2026-11-28T17:00:00-06:00",
-   "ev_end": "2026-11-28T20:15:00-06:00",
+   "ev_start": "2026-11-28",
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "3022 S McLean Blvd",
     "addressLocality": "Wichita",
@@ -10855,7 +10823,7 @@
    "headline": "Stearns: THE POLAR EXPRESS Train Ride on the Big South Fork Scenic Railway",
    "town": "Stearns",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Big South Fork Scenic Railway",
    "railroad_url": "https://bsfsry.com/",
    "station": "Stearns Depot, Stearns",
@@ -11025,10 +10993,18 @@
    "museum_verified": false,
    "name": "Santa Claus Express at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/beech-creek-railroad-depot-museum-kentucky",
+   "museum": "/museums/kentucky-steam-heritage-corporation-ravenna",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
+   "museum_address": {
+    "name": "Kentucky Steam Heritage Corporation",
+    "streetAddress": "499 Kirkland Ave",
+    "addressLocality": "Irvine",
+    "addressRegion": "KY",
+    "postalCode": "40336",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/santa-claus-express-new-haven",
    "sched": {
@@ -11069,15 +11045,7 @@
    ],
    "sched_src": "https://kyrail.org/train-rides/8/",
    "sched_checked": "2026-12-02",
-   "departures": 10,
-   "museum_address": {
-    "name": "Bluegrass Railroad Museum",
-    "streetAddress": "175 Beasley Road",
-    "addressLocality": "Versailles",
-    "addressRegion": "KY",
-    "postalCode": "40383",
-    "addressCountry": "US"
-   }
+   "departures": 10
   },
   {
    "about": [
@@ -11134,10 +11102,18 @@
    "museum_verified": false,
    "name": "North Pole Express at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/beech-creek-railroad-depot-museum-kentucky",
+   "museum": "/museums/kentucky-steam-heritage-corporation-ravenna",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
+   "museum_address": {
+    "name": "Kentucky Steam Heritage Corporation",
+    "streetAddress": "499 Kirkland Ave",
+    "addressLocality": "Irvine",
+    "addressRegion": "KY",
+    "postalCode": "40336",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/north-pole-express-new-haven",
    "sched": {
@@ -11174,15 +11150,7 @@
    ],
    "sched_src": "https://kyrail.org/train-rides/9/",
    "sched_checked": "2026-12-02",
-   "departures": 6,
-   "museum_address": {
-    "name": "Bluegrass Railroad Museum",
-    "streetAddress": "175 Beasley Road",
-    "addressLocality": "Versailles",
-    "addressRegion": "KY",
-    "postalCode": "40383",
-    "addressCountry": "US"
-   }
+   "departures": 6
   },
   {
    "about": [
@@ -11235,10 +11203,18 @@
    "museum_verified": false,
    "name": "Brunch with Santa at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/beech-creek-railroad-depot-museum-kentucky",
+   "museum": "/museums/kentucky-steam-heritage-corporation-ravenna",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
+   "museum_address": {
+    "name": "Kentucky Steam Heritage Corporation",
+    "streetAddress": "499 Kirkland Ave",
+    "addressLocality": "Irvine",
+    "addressRegion": "KY",
+    "postalCode": "40336",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/brunch-with-santa-new-haven",
    "sched": {
@@ -11263,15 +11239,7 @@
    ],
    "sched_src": "https://kyrail.org/train-rides/10/",
    "sched_checked": "2026-12-02",
-   "departures": 2,
-   "museum_address": {
-    "name": "Bluegrass Railroad Museum",
-    "streetAddress": "175 Beasley Road",
-    "addressLocality": "Versailles",
-    "addressRegion": "KY",
-    "postalCode": "40383",
-    "addressCountry": "US"
-   }
+   "departures": 2
   },
   {
    "about": [
@@ -11503,7 +11471,7 @@
    "headline": "New Orleans: THE POLAR EXPRESS Train Ride at Union Passenger Terminal",
    "town": "New Orleans",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Rail Events Productions",
    "railroad_url": "https://www.nolathepolarexpressride.com/",
    "station": "New Orleans Union Passenger Terminal, New Orleans",
@@ -11548,6 +11516,14 @@
    "sched_src": "https://www.nolathepolarexpressride.com/",
    "sched_checked": "2026-12-02",
    "departures": 0,
+   "station_address": {
+    "streetAddress": "1001 Loyola Avenue",
+    "addressLocality": "New Orleans",
+    "postalCode": "70113",
+    "addressRegion": "LA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.nolathepolarexpressride.com/faqs/",
    "story": {
     "lede": "New Orleans boards The Polar Express inside Union Passenger Terminal at 1001 Loyola Avenue, the city's Amtrak station, from December 11 to 31 except Christmas Day. Departures run through the daytime, from 10 am into the evening, and the train loops through the Amtrak yard and Mid City while a cast performs the story in every car.",
     "sections": [
@@ -11610,15 +11586,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Use code SILVERBELL10 on a 10 am, noon or 2 pm train on December 14 to 17 or 28 to 31 for $10 off each ticket."
-   },
-   "station_address": {
-    "streetAddress": "1001 Loyola Avenue",
-    "addressLocality": "New Orleans",
-    "postalCode": "70113",
-    "addressRegion": "LA",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://www.nolathepolarexpressride.com/faqs/"
+   }
   },
   {
    "about": [
@@ -11775,7 +11743,7 @@
    "headline": "Portland: THE POLAR EXPRESS Train Ride on the Maine Narrow Gauge",
    "town": "Portland",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Maine Narrow Gauge Railroad Co. & Museum",
    "railroad_url": "https://mainenarrowgauge.org/",
    "station": "Ocean Gateway Marine Terminal, Portland",
@@ -12734,7 +12702,7 @@
    "headline": "Baltimore: THE POLAR EXPRESS Train Ride at the B&O Railroad Museum",
    "town": "Baltimore",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "National Museum of Railroad History & Innovation (B&O Railroad Museum)",
    "railroad_url": "https://nationalrailroad.org/",
    "station": "North Car Shop, B&O Railroad Museum, Baltimore",
@@ -12785,6 +12753,16 @@
    "lat": 39.30003,
    "lng": -76.61048,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
+   "ev_name": "The Polar Express Train Ride",
+   "ev_start": "2026-11-28T14:30:00-05:00",
+   "ev_end": "2026-12-22",
+   "address": {
+    "streetAddress": "1100 James St",
+    "addressLocality": "Baltimore",
+    "addressRegion": "MD",
+    "postalCode": "21223",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "National Museum of Railroad History & Innovation",
     "streetAddress": "901 W. Pratt Street",
@@ -12970,17 +12948,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Park at 1100 James Street and walk in through the North Car Shop on Arlington Street; the museum's Pratt Street front door is not the event entrance."
-   },
-   "address": {
-    "streetAddress": "1100 James St",
-    "addressLocality": "Baltimore",
-    "addressRegion": "MD",
-    "postalCode": "21223",
-    "addressCountry": "US"
-   },
-   "ev_name": "The Polar Express Train Ride",
-   "ev_start": "2026-11-28",
-   "ev_end": "2026-12-22"
+   }
   },
   {
    "about": [
@@ -13035,7 +13003,7 @@
    "lng": -76.83395,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-train-garden-at-the-bando-ellicott-city-station-museum-md-christmas-nov-27-to-jan-3-2027-16x9.jpg",
    "ev_name": "Holiday Train Garden at the B&O Ellicott City Station Museum",
-   "ev_start": "2026-11-27T10:00:00-05:00",
+   "ev_start": "2026-11-27",
    "ev_end": "2027-01-03",
    "address": {
     "streetAddress": "3711 Maryland Avenue",
@@ -13069,7 +13037,7 @@
    "headline": "Cumberland: THE POLAR EXPRESS Train Ride on the Western Maryland Scenic Railroad",
    "town": "Cumberland",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Western Maryland Scenic Railroad",
    "railroad_url": "https://wmsr.com/",
    "station": "Cumberland Depot, Cumberland",
@@ -13106,6 +13074,16 @@
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
+   "ev_name": "The Polar Express Train Ride at Western Maryland Scenic Railroad",
+   "ev_start": "2026-11-21",
+   "ev_end": "2026-12-24",
+   "address": {
+    "streetAddress": "Cumberland Depot, 13 Canal Street",
+    "addressLocality": "Cumberland",
+    "addressRegion": "MD",
+    "postalCode": "21502",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "Western Maryland Scenic Railroad",
     "streetAddress": "13 Canal Street",
@@ -13224,17 +13202,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
-   },
-   "address": {
-    "streetAddress": "Cumberland Depot, 13 Canal Street",
-    "addressLocality": "Cumberland",
-    "addressRegion": "MD",
-    "postalCode": "21502",
-    "addressCountry": "US"
-   },
-   "ev_name": "The Polar Express Train Ride at Western Maryland Scenic Railroad",
-   "ev_start": "2026-11-21",
-   "ev_end": "2026-12-24"
+   }
   },
   {
    "about": [
@@ -13608,7 +13576,7 @@
    "headline": "Buzzards Bay: THE POLAR EXPRESS Train Ride on the Cape Cod Central",
    "town": "Buzzards Bay",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Cape Cod Central Railroad",
    "railroad_url": "https://www.capetrain.com/",
    "station": "Buzzards Bay station, Buzzards Bay",
@@ -13739,6 +13707,14 @@
    "sched_src": "https://www.capetrain.com/rides/the-polar-express-train-ride/",
    "sched_checked": "2026-12-02",
    "departures": 0,
+   "station_address": {
+    "streetAddress": "70 Main Street",
+    "addressLocality": "Buzzards Bay",
+    "postalCode": "02532",
+    "addressRegion": "MA",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.capetrain.com/rides/the-polar-express-train-ride/",
    "story": {
     "lede": "Cape Cod Central Railroad runs The Polar Express from the Buzzards Bay depot at 70 Main Street, a mile down Main Street from the rotary by the canal bridges. The train heads north to a North Pole whose location the railroad keeps secret, about 90 minutes out and back, on select days from November 22 to December 23.",
     "sections": [
@@ -13800,15 +13776,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Keep the whole party in one class and one reservation; two classes ride in two different cars, and seats cannot be changed at the depot."
-   },
-   "station_address": {
-    "streetAddress": "70 Main Street",
-    "addressLocality": "Buzzards Bay",
-    "postalCode": "02532",
-    "addressRegion": "MA",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://www.capetrain.com/rides/the-polar-express-train-ride/"
+   }
   },
   {
    "about": [
@@ -14301,7 +14269,7 @@
    "lng": -85.9353623,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Train at the Coopersville and Marne Railway",
-   "ev_start": "2026-11-28",
+   "ev_start": "2026-11-28T11:00:00-05:00",
    "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "306 Main St",
@@ -14608,7 +14576,7 @@
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Express at the Southern Michigan Railroad",
    "ev_start": "2026-11-28T10:00:00-05:00",
-   "ev_end": "2026-12-12",
+   "ev_end": "2026-12-13",
    "address": {
     "streetAddress": "10990 Tecumseh-Clinton Hwy",
     "addressLocality": "Clinton",
@@ -14745,13 +14713,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -14832,13 +14800,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -14921,13 +14889,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -15266,8 +15234,8 @@
    "minutes": null,
    "included": "Streetcar rides during Christmas in Excelsior, with carols, treats and postcards to Santa",
    "price": "Fares on the operator's site; children 3 and under ride free",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "See the museum's Excelsior events page",
    "sold_out": false,
@@ -15750,7 +15718,7 @@
    "headline": "St. Louis: THE POLAR EXPRESS Train Ride at Union Station",
    "town": "St. Louis",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "St. Louis Union Station",
    "railroad_url": "https://www.stlpolarexpressride.com/",
    "station": "St. Louis Union Station Train Park, St. Louis",
@@ -15792,6 +15760,16 @@
    "lat": 38.6357,
    "lng": -90.24458,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-st-louis-mo-christmas-nov-13-to-dec-30-2026-16x9.jpg",
+   "ev_name": "THE POLAR EXPRESS Train Ride",
+   "ev_start": "2026-11-13",
+   "ev_end": "2026-12-30",
+   "address": {
+    "streetAddress": "201 S 18th St",
+    "addressLocality": "St. Louis",
+    "addressRegion": "MO",
+    "postalCode": "63103",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "St. Louis Union Station",
     "streetAddress": "1820 Market Street",
@@ -15868,17 +15846,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Ride in November if you can: every November rider gets a free ticket to one Wheel Park attraction at Union Station."
-   },
-   "address": {
-    "streetAddress": "201 S 18th St",
-    "addressLocality": "St. Louis",
-    "addressRegion": "MO",
-    "postalCode": "63103",
-    "addressCountry": "US"
-   },
-   "ev_name": "THE POLAR EXPRESS Train Ride",
-   "ev_start": "2026-11-13T16:30:00-06:00",
-   "ev_end": "2026-12-30"
+   }
   },
   {
    "about": [
@@ -15893,7 +15861,7 @@
    "headline": "Branson: THE POLAR EXPRESS Train Ride on the Branson Scenic Railway",
    "town": "Branson",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Branson Scenic Railway",
    "railroad_url": "https://bransontrain.com/",
    "station": "Branson Scenic Railway Depot, Branson",
@@ -16084,16 +16052,16 @@
    "museum_verified": false,
    "name": "Santa Express at St. Louis Iron Mountain & Southern Railway",
    "event": null,
-   "museum": "/museums/national-museum-of-transportation-st-louis-county-missouri",
+   "museum": "/museums/iron-mountain-railway-jackson-missouri",
    "lat": 37.37992,
    "lng": -89.65407,
    "image": null,
    "museum_address": {
-    "name": "The National Museum of Transportation",
-    "streetAddress": "2933 Barrett Station Rd",
-    "addressLocality": "St. Louis",
+    "name": "Iron Mountain Railway",
+    "streetAddress": "252 E Jackson Blvd",
+    "addressLocality": "Jackson",
     "addressRegion": "MO",
-    "postalCode": "63122",
+    "postalCode": "63755",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -16171,7 +16139,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": null,
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.92147,
    "lng": -93.92711,
    "image": null,
@@ -16186,8 +16154,7 @@
    },
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "sched_checked": "2026-12-02",
-   "departures": 3,
-   "museum_address": null
+   "departures": 3
   },
   {
    "about": [
@@ -16244,7 +16211,6 @@
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -16480,7 +16446,7 @@
    "headline": "Carson City: THE POLAR EXPRESS Train Ride on the V&T Railway",
    "town": "Carson City",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "V&T Railway Commission",
    "railroad_url": "https://vtrailway.com/",
    "station": "Eastgate Depot, Carson City",
@@ -16517,12 +16483,19 @@
    "lat": 39.15306,
    "lng": -119.74737,
    "image": null,
-   "museum_address": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/nevada/polar-express-train-ride-carson-city",
    "sched_src": "https://vtrailway.com/train-excursions/polar-express/",
    "sched_checked": "2026-12-02",
    "departures": 0,
+   "station_address": {
+    "streetAddress": "4650 Eastgate Siding Road",
+    "addressLocality": "Carson City",
+    "postalCode": "89701",
+    "addressRegion": "NV",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://vtrailway.com/train-excursions/polar-express/",
    "story": {
     "lede": "The V&T Railway runs Nevada's Polar Express from its Carson City depot at 4650 Eastgate Siding Road, on the revived Virginia & Truckee, the Queen of the Short Lines that carried Comstock silver from 1869 until its last original train in 1950. The diesel-hauled round trip takes an hour, always after dark, to a North Pole the railway redecorates with new lights every year.",
     "sections": [
@@ -16584,15 +16557,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
-   },
-   "station_address": {
-    "streetAddress": "4650 Eastgate Siding Road",
-    "addressLocality": "Carson City",
-    "postalCode": "89701",
-    "addressRegion": "NV",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://vtrailway.com/train-excursions/polar-express/"
+   }
   },
   {
    "about": [
@@ -16632,8 +16597,8 @@
    "minutes": 20,
    "included": "A short ride with Santa, a candy cane for every rider, and a letter to Santa written in the depot",
    "price": "See the museum's site; museum admission is separate and free for ages 17 and under",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "Fills up quickly",
    "sold_out": false,
@@ -16655,7 +16620,7 @@
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Train",
    "ev_start": "2026-12-05T10:00:00-08:00",
-   "ev_end": null,
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "2180 South Carson Street",
     "addressLocality": "Carson City",
@@ -16775,8 +16740,8 @@
    "lng": -114.8473107,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Train at the Nevada State Railroad Museum",
-   "ev_start": "2026-11-28T09:00:00-08:00",
-   "ev_end": "2026-11-28T15:00:00-08:00",
+   "ev_start": "2026-11-28T09:30:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "1000 Boulder City Pkwy",
     "addressLocality": "Boulder City",
@@ -16931,8 +16896,8 @@
    "lng": -114.8473107,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Trains at Nevada State Railroad Museum",
-   "ev_start": "2026-11-28T09:00:00-08:00",
-   "ev_end": "2026-11-28T15:00:00-08:00",
+   "ev_start": "2026-11-28T17:00:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "1000 Boulder City Pkwy",
     "addressLocality": "Boulder City",
@@ -17132,7 +17097,7 @@
    "lng": -119.64827,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Electric Holiday Train O' Lights",
-   "ev_start": "2026-11-27",
+   "ev_start": "2026-11-27T17:00:00-08:00",
    "ev_end": "2026-12-19",
    "address": {
     "addressLocality": "Virginia City",
@@ -17690,7 +17655,7 @@
    "headline": "Whippany: THE POLAR EXPRESS Train Ride on the Morristown & Erie",
    "town": "Whippany",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Morristown & Erie Railway with Rail Events Productions",
    "railroad_url": "https://whippanythepolarexpressride.com/",
    "station": "Whippany Station, Whippany",
@@ -17719,7 +17684,7 @@
    "steam": false,
    "evening": false,
    "dinner": false,
-   "sensory": false,
+   "sensory": true,
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Morristown & Erie Railway with Rail Events Productions",
    "event": "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
@@ -17727,6 +17692,16 @@
    "lat": 40.82328,
    "lng": -74.41869,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-whippany-nj-christmas-nov-1-to-dec-30-2026-16x9.jpg",
+   "ev_name": "The Polar Express Train Ride at Whippany",
+   "ev_start": "2026-11-01",
+   "ev_end": "2026-12-30",
+   "address": {
+    "streetAddress": "1 Railroad Plaza",
+    "addressLocality": "Whippany",
+    "addressRegion": "NJ",
+    "postalCode": "07981",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
    "sched_src": "https://whippanythepolarexpressride.com/",
@@ -17794,17 +17769,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "If your weekend is sold out, look at November and weekday trains; the organizer says those keep good availability well into the season."
-   },
-   "address": {
-    "streetAddress": "1 Railroad Plaza",
-    "addressLocality": "Whippany",
-    "addressRegion": "NJ",
-    "postalCode": "07981",
-    "addressCountry": "US"
-   },
-   "ev_name": "The Polar Express Train Ride at Whippany",
-   "ev_start": "2026-11-01T11:10:00-05:00",
-   "ev_end": "2026-12-30"
+   }
   },
   {
    "about": [
@@ -17819,7 +17784,7 @@
    "headline": "Phillipsburg: THE POLAR EXPRESS Train Ride on the Delaware River Railroad",
    "town": "Phillipsburg",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Delaware River Railroad Excursions",
    "railroad_url": "https://877trainride.com/",
    "station": "Lehigh Junction, Phillipsburg",
@@ -19140,6 +19105,14 @@
    "sched_src": "https://northforktrolley.com/polarexpress/",
    "sched_checked": "2026-12-02",
    "departures": 0,
+   "station_address": {
+    "streetAddress": "5835 Middle Country Road",
+    "addressLocality": "Calverton",
+    "postalCode": "11933",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://northforktrolley.com/polarexpress/faq.php",
    "story": {
     "lede": "Long Island's Polar Express is the one that is not a train. North Fork Trolley carries families in vintage trolleys from its Trolley Station inside Scott's Pointe, 5835 Middle Country Road in Calverton, to a North Pole where everyone gets off for the show, cocoa and a visit from Santa. The whole trip is about an hour from boarding, and an hour and a half with check-in.",
     "sections": [
@@ -19202,15 +19175,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Driving with a baby? A parent with an infant can follow the trolley to the North Pole by car; ask for the vehicle ticket at check-in."
-   },
-   "station_address": {
-    "streetAddress": "5835 Middle Country Road",
-    "addressLocality": "Calverton",
-    "postalCode": "11933",
-    "addressRegion": "NY",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://northforktrolley.com/polarexpress/faq.php"
+   }
   },
   {
    "about": [
@@ -19777,18 +19742,10 @@
    "museum_verified": false,
    "name": "Santa Express Train Ride at New York and Lake Erie Railroad",
    "event": null,
-   "museum": "/museums/central-square-station-museum-new-york",
+   "museum": "/museums/upper-hudson-river-railroad-north-creek-area-new-york",
    "lat": 42.46043,
    "lng": -78.93452,
    "image": null,
-   "museum_address": {
-    "name": "Central Square Station Museum",
-    "streetAddress": "132 Railroad Ave.",
-    "addressLocality": "Central Square",
-    "addressRegion": "NY",
-    "postalCode": "13036",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-express-train-ride-gowanda",
    "tiers": [
@@ -21020,7 +20977,7 @@
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa Express at New Hope Valley Railway",
    "ev_start": "2026-12-05T09:30:00-05:00",
-   "ev_end": null,
+   "ev_end": "2026-12-19",
    "address": {
     "streetAddress": "3900 Bonsal Road",
     "addressLocality": "New Hill",
@@ -21307,7 +21264,7 @@
    "headline": "Dennison: THE POLAR EXPRESS Train Ride at the Depot Museum",
    "town": "Dennison",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Dennison Railroad Depot Museum",
    "railroad_url": "https://dennisondepot.org/",
    "station": "Dennison Railroad Depot Museum, Dennison",
@@ -22370,7 +22327,7 @@
    "headline": "Oklahoma City: THE POLAR EXPRESS Train Ride at the Oklahoma Railway Museum",
    "town": "Oklahoma City",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Oklahoma Railway Museum",
    "railroad_url": "https://okcthepolarexpressride.com/",
    "station": "Oklahoma Railway Museum, Oklahoma City",
@@ -22405,7 +22362,7 @@
    "steam": false,
    "evening": true,
    "dinner": false,
-   "sensory": false,
+   "sensory": true,
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Oklahoma Railway Museum",
    "event": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
@@ -22413,6 +22370,16 @@
    "lat": 35.46708,
    "lng": -97.51366,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-oklahoma-city-ok-christmas-nov-20-to-dec-31-2026-16x9.jpg",
+   "ev_name": "THE POLAR EXPRESS Train Ride",
+   "ev_start": "2026-11-20",
+   "ev_end": "2026-12-31",
+   "address": {
+    "streetAddress": "3400 NE Grand Blvd",
+    "addressLocality": "Oklahoma City",
+    "addressRegion": "OK",
+    "postalCode": "73111",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "Frisco Depot Museum",
     "streetAddress": "307 N B St",
@@ -22486,17 +22453,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Add the $6 parking pass while you buy tickets; the confirmation email is the pass at the museum lot."
-   },
-   "address": {
-    "streetAddress": "3400 NE Grand Blvd",
-    "addressLocality": "Oklahoma City",
-    "addressRegion": "OK",
-    "postalCode": "73111",
-    "addressCountry": "US"
-   },
-   "ev_name": "THE POLAR EXPRESS Train Ride",
-   "ev_start": "2026-11-20",
-   "ev_end": "2026-12-31"
+   }
   },
   {
    "about": [
@@ -22681,7 +22638,7 @@
    "headline": "Hood River: THE POLAR EXPRESS Train Ride on the Mount Hood Railroad",
    "town": "Hood River",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Mount Hood Railroad",
    "railroad_url": "https://www.mthoodrr.com/",
    "station": "Mount Hood Railroad Depot, Hood River",
@@ -22966,16 +22923,16 @@
    "museum_verified": false,
    "name": "Holiday Express at Oregon Rail Heritage Foundation",
    "event": null,
-   "museum": "/museums/powerland-heritage-park-brooks-oregon",
+   "museum": "/museums/oregon-rail-heritage-center-portland",
    "lat": 45.53695,
    "lng": -122.64997,
    "image": null,
    "museum_address": {
-    "name": "Powerland Heritage Park",
-    "streetAddress": "3995 Brooklake Rd NE",
-    "addressLocality": "Brooks",
+    "name": "Oregon Rail Heritage Center",
+    "streetAddress": "2250 SE Water Ave",
+    "addressLocality": "Portland",
     "addressRegion": "OR",
-    "postalCode": "97303",
+    "postalCode": "97214",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -23748,13 +23705,13 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
+   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
    "ev_name": "Night Before Christmas Train at Strasburg Rail Road",
    "ev_start": "2026-11-21",
-   "ev_end": "2026-12-23",
+   "ev_end": "2026-12-24",
    "address": {
     "streetAddress": "301 Gap Road",
     "addressLocality": "Ronks",
@@ -23763,8 +23720,8 @@
     "addressCountry": "US"
    },
    "museum_address": {
-    "name": "Railroad Museum of Pennsylvania",
-    "streetAddress": "300 Gap Road (PA Route 741)",
+    "name": "Choo Choo Barn",
+    "streetAddress": "226 Gap Road (Route 741 East)",
     "addressLocality": "Strasburg",
     "addressRegion": "PA",
     "postalCode": "17579",
@@ -25309,7 +25266,7 @@
    "museum_verified": false,
    "name": "Santa Claus Specials at Lehigh Gorge Scenic Railway (Reading & Northern)",
    "event": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
-   "museum": "/museums/reading-and-northern-railroad-port-clinton-pennsylvania",
+   "museum": "/museums/lehigh-gorge-scenic-railway-jim-thorpe-pennsylvania",
    "lat": 40.85721,
    "lng": -75.77634,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
@@ -25324,11 +25281,11 @@
     "addressCountry": "US"
    },
    "museum_address": {
-    "name": "Reading & Northern Railroad",
-    "streetAddress": "3501 Pottsville Pike",
-    "addressLocality": "Reading",
+    "name": "Lehigh Gorge Scenic Railway",
+    "streetAddress": "1 Susquehanna Street",
+    "addressLocality": "Jim Thorpe",
     "addressRegion": "PA",
-    "postalCode": "19605",
+    "postalCode": "18229",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -26295,8 +26252,8 @@
    "minutes": null,
    "included": "A ride on a heated antique trolley decked out for Christmas, with Santa boarding to visit every child",
    "price": "Fares on the operator’s site; children under 2 ride free",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "On sale now; seats left on every trip as of Nov 2, 2026",
    "sold_out": false,
@@ -26419,14 +26376,6 @@
    "lat": 40.43112,
    "lng": -78.39296,
    "image": null,
-   "museum_address": {
-    "name": "Everett Railroad",
-    "streetAddress": "244 Pullman Drive",
-    "addressLocality": "Hollidaysburg",
-    "addressRegion": "PA",
-    "postalCode": "16648",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-express-hollidaysburg",
    "sched": {
@@ -26765,21 +26714,13 @@
    "lng": -80.24679,
    "image": "https://www.rallytakesthetrain.com/img/events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa-christmas-nov-27-to-dec-20-2026-16x9.jpg",
    "ev_name": "Santa Trolley at the Pennsylvania Trolley Museum",
-   "ev_start": "2026-11-27T09:00:00-05:00",
+   "ev_start": "2026-11-27",
    "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "1 Electric Way",
     "addressLocality": "Washington",
     "addressRegion": "PA",
     "postalCode": "15301",
-    "addressCountry": "US"
-   },
-   "museum_address": {
-    "name": "Electric City Trolley Museum",
-    "streetAddress": "300 Cliff Street",
-    "addressLocality": "Scranton",
-    "addressRegion": "PA",
-    "postalCode": "18503",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -26801,7 +26742,7 @@
    "headline": "Woonsocket: the Blackstone Valley Polar Express",
    "town": "Woonsocket",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Blackstone Valley Tourism Council",
    "railroad_url": "https://bvtcri.org/",
    "station": "Historic Blackstone Valley Train Station, Woonsocket",
@@ -26848,7 +26789,7 @@
    "best_ages": "All ages; babies 12 months and under ride on a lap for a $10 upgrade",
    "ages": null,
    "book": "https://bvtcri.org/polar-express",
-   "santa": false,
+   "santa": true,
    "steam": false,
    "evening": false,
    "dinner": false,
@@ -26921,6 +26862,14 @@
    "sched_src": "https://bvtcri.org/polar-express",
    "sched_checked": "2026-12-02",
    "departures": 21,
+   "station_address": {
+    "streetAddress": "1 Depot Square",
+    "addressLocality": "Woonsocket",
+    "postalCode": "02895",
+    "addressRegion": "RI",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://bvtcri.org/polar-express",
    "story": {
     "lede": "The Blackstone Valley Polar Express has run from the historic depot at One Depot Square in Woonsocket for more than 25 years, produced by the nonprofit Blackstone Valley Tourism Council. It is a three-hour evening on weekends from November 6 to December 20: a stage show in an outdoor Christmas Village, then a 90-minute ride in cars of just 32 to 88 seats to view the North Pole and back.",
     "sections": [
@@ -26982,15 +26931,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Email the council two weeks ahead if you need the vegan or gluten-free cookie; asking on the train is too late."
-   },
-   "station_address": {
-    "streetAddress": "1 Depot Square",
-    "addressLocality": "Woonsocket",
-    "postalCode": "02895",
-    "addressRegion": "RI",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://bvtcri.org/polar-express"
+   }
   },
   {
    "about": [
@@ -27048,7 +26989,7 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/charleston-and-savannah-railway-historical-exhibits-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
@@ -27080,15 +27021,7 @@
    "fee_note": "Plus a $2 fee per ticket.",
    "sched_src": "https://www.scrm.org/santas-north-pole-express",
    "sched_checked": "2026-12-02",
-   "departures": 15,
-   "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
-    "addressRegion": "SC",
-    "postalCode": "29010",
-    "addressCountry": "US"
-   }
+   "departures": 15
   },
   {
    "about": [
@@ -27145,7 +27078,7 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/charleston-and-savannah-railway-historical-exhibits-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
@@ -27174,15 +27107,7 @@
    "fee_note": "Plus a $2 fee per ticket.",
    "sched_src": "https://www.scrm.org/santas-twilight-express",
    "sched_checked": "2026-12-02",
-   "departures": 6,
-   "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
-    "addressRegion": "SC",
-    "postalCode": "29010",
-    "addressCountry": "US"
-   }
+   "departures": 6
   },
   {
    "about": [
@@ -27236,7 +27161,6 @@
    "lat": 33.82196,
    "lng": -78.70298,
    "image": null,
-   "museum_address": null,
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santa-express-train-ride-north-myrtle-beach",
    "sched_src": "https://www.nmb.us/433/The-Great-Christmas-Light-Show",
@@ -27312,7 +27236,7 @@
    "lng": -103.56874,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "1880 Train Holiday Express",
-   "ev_start": "2026-11-25",
+   "ev_start": "2026-11-25T11:00:00-06:00",
    "ev_end": "2027-01-02",
    "address": {
     "streetAddress": "Hill City Depot, 222 Railroad Ave",
@@ -27498,14 +27422,6 @@
     "postalCode": "37421",
     "addressCountry": "US"
    },
-   "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
-    "streetAddress": "4119 Cromwell Road",
-    "addressLocality": "Chattanooga",
-    "addressRegion": "TN",
-    "postalCode": "37421",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-events/north-pole-limited-chattanooga-tn",
    "tiers": [
@@ -27598,14 +27514,6 @@
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
-   "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
-    "streetAddress": "4119 Cromwell Road",
-    "addressLocality": "Chattanooga",
-    "addressRegion": "TN",
-    "postalCode": "37421",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/christmas-dinner-train-chattanooga",
    "sched": {
@@ -27873,7 +27781,7 @@
    "lng": -83.94927,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Christmas Lantern Express",
-   "ev_start": "2026-11-27",
+   "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
    "address": {
     "streetAddress": "2560 University Commons Way",
@@ -28055,7 +27963,7 @@
    "headline": "Galveston: the award-winning prologue at Union Depot",
    "town": "Galveston",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Galveston Railroad Museum",
    "railroad_url": "https://galvestonrrmuseum.org/",
    "station": "Galveston Railroad Museum, 1932 Union Depot, Galveston",
@@ -28087,7 +27995,7 @@
    "steam": false,
    "evening": false,
    "dinner": false,
-   "sensory": false,
+   "sensory": true,
    "museum_verified": false,
    "name": "THE POLAR EXPRESS™ Train Ride at Galveston Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-galveston-tx",
@@ -28095,6 +28003,16 @@
    "lat": 29.18633,
    "lng": -94.96576,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-galveston-tx-christmas-nov-13-to-dec-23-2026-16x9.jpg",
+   "ev_name": "The Polar Express Train Ride",
+   "ev_start": "2026-11-13",
+   "ev_end": "2026-12-23",
+   "address": {
+    "streetAddress": "2602 Santa Fe Place",
+    "addressLocality": "Galveston",
+    "addressRegion": "TX",
+    "postalCode": "77550",
+    "addressCountry": "US"
+   },
    "museum_address": {
     "name": "Galveston Railroad Museum",
     "streetAddress": "2602 Santa Fe Place",
@@ -28181,17 +28099,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Use code Jingle1123 for Car 5 seats at $35 for adults and $30 for children, plus fees."
-   },
-   "address": {
-    "streetAddress": "2602 Santa Fe Place",
-    "addressLocality": "Galveston",
-    "addressRegion": "TX",
-    "postalCode": "77550",
-    "addressCountry": "US"
-   },
-   "ev_name": "The Polar Express Train Ride",
-   "ev_start": "2026-11-13",
-   "ev_end": "2026-12-23"
+   }
   },
   {
    "about": [
@@ -28207,7 +28115,7 @@
    "headline": "Palestine: the Piney Woods depot and the Presidential cars",
    "town": "Palestine",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Texas State Railroad",
    "railroad_url": "https://texasstaterailroad.net/",
    "station": "Texas State Railroad Palestine Depot, Palestine",
@@ -28298,135 +28206,6 @@
    },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-palestine",
-   "tiers": [
-    [
-     "Coach child (2-12), value dates",
-     20.0,
-     ""
-    ],
-    [
-     "Coach adult, value dates",
-     40.0,
-     ""
-    ],
-    [
-     "Coach child, standard dates",
-     30.0,
-     "$40 premium dates"
-    ],
-    [
-     "Coach adult, standard dates",
-     50.0,
-     "$60 premium dates"
-    ],
-    [
-     "First Class child",
-     50.0,
-     "$60 premium dates"
-    ],
-    [
-     "First Class adult",
-     70.0,
-     "$80 premium dates"
-    ],
-    [
-     "Deluxe First Class child",
-     60.0,
-     "$70 premium dates"
-    ],
-    [
-     "Deluxe First Class adult",
-     80.0,
-     "$90 premium dates"
-    ],
-    [
-     "Dome child",
-     75.0,
-     "$85 premium dates"
-    ],
-    [
-     "Dome adult",
-     95.0,
-     "$105 premium dates"
-    ],
-    [
-     "Presidential car child",
-     75.0,
-     "$85 premium dates"
-    ],
-    [
-     "Presidential car adult",
-     95.0,
-     "$105 premium dates"
-    ]
-   ],
-   "fee_note": "Plus a $3 fee. An adult with a lap child (under 2) is $10 more.",
-   "sched_src": "https://texasstaterailroad.net/the-polar-express",
-   "sched_checked": "2026-12-02",
-   "departures": 106,
-   "story": {
-    "lede": "The Texas State Railroad runs East Texas's Polar Express from its Victorian-style Palestine depot at 789 Park Road 70, on the line prison crews began in 1881 and finished to Palestine in 1909, now the official state railroad of Texas. The round trip takes about an hour, and in 2026 the train is pulled by a diesel locomotive.",
-    "sections": [
-     {
-      "h": "From a $20 coach seat to a Presidential couch",
-      "p": [
-       "Coach is historic Pullman-style seating with flip-over seat backs for groups of two or four. It is the only class without a keepsake mug, and unlike the other cars it is not temperature controlled, so dress for the night. Coach is $40 for adults and $20 for children on value dates, $50 and $30 on standard dates, and $60 and $40 on premium dates. First class booths are $70 to $80 for adults with a mug; Deluxe First Class has tables with chairs and Lower Dome Deluxe First Class has booths, both $80 to $90.",
-       "Up top, the Dome car is $95 to $105 for adults, with upper-deck windows, steep steps and a narrow passage. The two Presidential cars cost the same for couches: Coach 1511, which has no access to its viewing platform during the ride, and Coach 42, whose tables with chairs, seated back to back, are $90 to $100. A $3 historic preservation fee is added to each ticket, and an adult with a lap child under two pays $10 more than an adult alone."
-      ]
-     },
-     {
-      "h": "Book in even numbers",
-      "p": [
-       "First class, dome and presidential seats are sold in even numbers, and a party that is not a multiple of four shares a table with strangers. Coach can be booked in odd numbers, but then someone may share a bench with a stranger, so the railroad recommends even numbers there too. Book the whole group on one confirmation; if you booked separately, call to link the reservations at least 72 hours before the trip, because seating is final on the day.",
-       "When you book you must confirm you are riding in Palestine. The railroad makes everyone acknowledge it is not the Galveston Polar Express or the Grapevine North Pole Express, and gives no refunds to people who booked the wrong one."
-      ]
-     },
-     {
-      "h": "The 15-minute deadline",
-      "p": [
-       "Check in at least 45 minutes before departure and collect boarding passes at the ticket window; tickets are not mailed. Anyone collecting passes later than 15 minutes before departure is moved to another train at the railroad's choice, for a $20 fee per ticket. The platform closes 10 minutes before departure. Missed trains are not refunded, though you can try to rebook in person within two hours of your original time, for the same fee.",
-       "The railroad suggests buying the book with your tickets; it comes gift-wrapped so your child can open it on board and read along with the cocoa chefs. Concessions are on the depot grounds; on the train there is only cocoa and cookies, and no non-dairy milk."
-      ]
-     },
-     {
-      "h": "Cancel more than 30 days out",
-      "p": [
-       "Tickets can be cancelled up to 30 days before departure for a refund minus $20 a ticket. Inside 30 days they are forfeited. Rescheduling costs $20 a ticket and is not allowed within 14 days of the original date.",
-       "One coach is ADA compliant and must be booked by phone with the reservations desk; walkers and wheelchairs, but not motorized chairs or scooters, are allowed only in that car, and passengers in the other cars must be able to walk to their seats. Before or after the ride, Roundhouse 1909 at the Palestine depot sells railroad and East Texas souvenirs."
-      ]
-     }
-    ],
-    "qa": [
-     [
-      "How much is the Polar Express at Texas State Railroad?",
-      "Coach runs from $40 for adults and $20 for children on value dates. First class is $70 to $80, Deluxe and Lower Dome Deluxe $80 to $90, and the Dome and Presidential cars $90 to $105 for adults, plus a $3 preservation fee."
-     ],
-     [
-      "Is the Palestine Polar Express the same as the Galveston one?",
-      "No. The Texas State Railroad ride leaves from Palestine, and the railroad does not refund bookings made in the belief it was the Galveston Polar Express or the Grapevine North Pole Express."
-     ],
-     [
-      "What happens if we are late for the Palestine Polar Express?",
-      "Boarding passes must be collected at least 15 minutes before departure, or you are moved to another train for $20 a ticket. Missed trains are not refunded."
-     ],
-     [
-      "Can I cancel Texas State Railroad Polar Express tickets?",
-      "Yes, up to 30 days before departure, for a refund minus $20 per ticket. Within 30 days, tickets are forfeited."
-     ],
-     [
-      "Is the Texas State Railroad Polar Express wheelchair accessible?",
-      "One coach is ADA compliant and must be booked by phone with the reservations desk. Walkers and wheelchairs, but not motorized chairs, ride only in that car."
-     ]
-    ],
-    "teaser": "East Texas's Polar Express leaves the Palestine depot of the Texas State Railroad, a line prison crews began in 1881, with seats from $20 child coach fares to Presidential couches. Collect boarding passes at least 15 minutes before departure.",
-    "sources": [
-     "https://texasstaterailroad.net/the-polar-express/",
-     "https://texasstaterailroad.net/on-the-rails/",
-     "https://texasstaterailroad.net/at-the-depot/"
-    ],
-    "checked": "2026-12-02",
-    "tip": "Pick up boarding passes at least 15 minutes before departure; later than that, you are moved to another train for $20 a ticket."
-   },
    "sched": {
     "2026-11-13": [
      "17:30",
@@ -28598,6 +28377,135 @@
      "18:00",
      "19:30"
     ]
+   },
+   "tiers": [
+    [
+     "Coach child (2-12), value dates",
+     20.0,
+     ""
+    ],
+    [
+     "Coach adult, value dates",
+     40.0,
+     ""
+    ],
+    [
+     "Coach child, standard dates",
+     30.0,
+     "$40 premium dates"
+    ],
+    [
+     "Coach adult, standard dates",
+     50.0,
+     "$60 premium dates"
+    ],
+    [
+     "First Class child",
+     50.0,
+     "$60 premium dates"
+    ],
+    [
+     "First Class adult",
+     70.0,
+     "$80 premium dates"
+    ],
+    [
+     "Deluxe First Class child",
+     60.0,
+     "$70 premium dates"
+    ],
+    [
+     "Deluxe First Class adult",
+     80.0,
+     "$90 premium dates"
+    ],
+    [
+     "Dome child",
+     75.0,
+     "$85 premium dates"
+    ],
+    [
+     "Dome adult",
+     95.0,
+     "$105 premium dates"
+    ],
+    [
+     "Presidential car child",
+     75.0,
+     "$85 premium dates"
+    ],
+    [
+     "Presidential car adult",
+     95.0,
+     "$105 premium dates"
+    ]
+   ],
+   "fee_note": "Plus a $3 fee. An adult with a lap child (under 2) is $10 more.",
+   "sched_src": "https://texasstaterailroad.net/the-polar-express",
+   "sched_checked": "2026-12-02",
+   "departures": 106,
+   "story": {
+    "lede": "The Texas State Railroad runs East Texas's Polar Express from its Victorian-style Palestine depot at 789 Park Road 70, on the line prison crews began in 1881 and finished to Palestine in 1909, now the official state railroad of Texas. The round trip takes about an hour, and in 2026 the train is pulled by a diesel locomotive.",
+    "sections": [
+     {
+      "h": "From a $20 coach seat to a Presidential couch",
+      "p": [
+       "Coach is historic Pullman-style seating with flip-over seat backs for groups of two or four. It is the only class without a keepsake mug, and unlike the other cars it is not temperature controlled, so dress for the night. Coach is $40 for adults and $20 for children on value dates, $50 and $30 on standard dates, and $60 and $40 on premium dates. First class booths are $70 to $80 for adults with a mug; Deluxe First Class has tables with chairs and Lower Dome Deluxe First Class has booths, both $80 to $90.",
+       "Up top, the Dome car is $95 to $105 for adults, with upper-deck windows, steep steps and a narrow passage. The two Presidential cars cost the same for couches: Coach 1511, which has no access to its viewing platform during the ride, and Coach 42, whose tables with chairs, seated back to back, are $90 to $100. A $3 historic preservation fee is added to each ticket, and an adult with a lap child under two pays $10 more than an adult alone."
+      ]
+     },
+     {
+      "h": "Book in even numbers",
+      "p": [
+       "First class, dome and presidential seats are sold in even numbers, and a party that is not a multiple of four shares a table with strangers. Coach can be booked in odd numbers, but then someone may share a bench with a stranger, so the railroad recommends even numbers there too. Book the whole group on one confirmation; if you booked separately, call to link the reservations at least 72 hours before the trip, because seating is final on the day.",
+       "When you book you must confirm you are riding in Palestine. The railroad makes everyone acknowledge it is not the Galveston Polar Express or the Grapevine North Pole Express, and gives no refunds to people who booked the wrong one."
+      ]
+     },
+     {
+      "h": "The 15-minute deadline",
+      "p": [
+       "Check in at least 45 minutes before departure and collect boarding passes at the ticket window; tickets are not mailed. Anyone collecting passes later than 15 minutes before departure is moved to another train at the railroad's choice, for a $20 fee per ticket. The platform closes 10 minutes before departure. Missed trains are not refunded, though you can try to rebook in person within two hours of your original time, for the same fee.",
+       "The railroad suggests buying the book with your tickets; it comes gift-wrapped so your child can open it on board and read along with the cocoa chefs. Concessions are on the depot grounds; on the train there is only cocoa and cookies, and no non-dairy milk."
+      ]
+     },
+     {
+      "h": "Cancel more than 30 days out",
+      "p": [
+       "Tickets can be cancelled up to 30 days before departure for a refund minus $20 a ticket. Inside 30 days they are forfeited. Rescheduling costs $20 a ticket and is not allowed within 14 days of the original date.",
+       "One coach is ADA compliant and must be booked by phone with the reservations desk; walkers and wheelchairs, but not motorized chairs or scooters, are allowed only in that car, and passengers in the other cars must be able to walk to their seats. Before or after the ride, Roundhouse 1909 at the Palestine depot sells railroad and East Texas souvenirs."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "How much is the Polar Express at Texas State Railroad?",
+      "Coach runs from $40 for adults and $20 for children on value dates. First class is $70 to $80, Deluxe and Lower Dome Deluxe $80 to $90, and the Dome and Presidential cars $90 to $105 for adults, plus a $3 preservation fee."
+     ],
+     [
+      "Is the Palestine Polar Express the same as the Galveston one?",
+      "No. The Texas State Railroad ride leaves from Palestine, and the railroad does not refund bookings made in the belief it was the Galveston Polar Express or the Grapevine North Pole Express."
+     ],
+     [
+      "What happens if we are late for the Palestine Polar Express?",
+      "Boarding passes must be collected at least 15 minutes before departure, or you are moved to another train for $20 a ticket. Missed trains are not refunded."
+     ],
+     [
+      "Can I cancel Texas State Railroad Polar Express tickets?",
+      "Yes, up to 30 days before departure, for a refund minus $20 per ticket. Within 30 days, tickets are forfeited."
+     ],
+     [
+      "Is the Texas State Railroad Polar Express wheelchair accessible?",
+      "One coach is ADA compliant and must be booked by phone with the reservations desk. Walkers and wheelchairs, but not motorized chairs, ride only in that car."
+     ]
+    ],
+    "teaser": "East Texas's Polar Express leaves the Palestine depot of the Texas State Railroad, a line prison crews began in 1881, with seats from $20 child coach fares to Presidential couches. Collect boarding passes at least 15 minutes before departure.",
+    "sources": [
+     "https://texasstaterailroad.net/the-polar-express/",
+     "https://texasstaterailroad.net/on-the-rails/",
+     "https://texasstaterailroad.net/at-the-depot/"
+    ],
+    "checked": "2026-12-02",
+    "tip": "Pick up boarding passes at least 15 minutes before departure; later than that, you are moved to another train for $20 a ticket."
    }
   },
   {
@@ -28657,7 +28565,7 @@
    "lng": -97.07591,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Santa’s North Pole Express",
-   "ev_start": "2026-11-27T10:00:00-06:00",
+   "ev_start": "2026-12-03",
    "ev_end": "2026-12-30",
    "address": {
     "streetAddress": "705 S Main St",
@@ -28752,7 +28660,7 @@
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "North Pole Flyer",
    "ev_start": "2026-11-28T08:30:00-06:00",
-   "ev_end": "2026-11-28T21:00:00-06:00",
+   "ev_end": "2026-12-13",
    "address": {
     "streetAddress": "100 W State Hwy 29",
     "addressLocality": "Bertram",
@@ -29039,8 +28947,8 @@
    "minutes": null,
    "included": "Lil’ Katy train rides, market vendors and depot shops, bounce houses, a pop-up ice rink across the street, and a visit and free photo with Santa",
    "price": "Not posted; the photo with Santa is free",
-   "price_low": 0,
-   "price_high": 0,
+   "price_low": null,
+   "price_high": null,
    "free": false,
    "tickets": "No advance tickets posted as of Nov 2, 2026; check the depot’s events page",
    "sold_out": false,
@@ -29400,7 +29308,7 @@
    "headline": "Burlington: THE POLAR EXPRESS Train Ride for the Vermont Children's Trust Foundation",
    "town": "Burlington",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Vermont Children's Trust Foundation",
    "railroad_url": "https://vtchildrenstrust.org/",
    "station": "Wing Building, King Street (boarding) and Burlington Union Station, Burlington",
@@ -29432,7 +29340,7 @@
    "steam": false,
    "evening": false,
    "dinner": false,
-   "sensory": false,
+   "sensory": true,
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Vermont Children's Trust Foundation",
    "event": null,
@@ -29449,6 +29357,14 @@
    "sched_src": "https://vtchildrenstrust.org/polar-expresstm-train-ride",
    "sched_checked": "2026-12-02",
    "departures": 2,
+   "station_address": {
+    "streetAddress": "1 Main Street",
+    "addressLocality": "Burlington",
+    "postalCode": "05401",
+    "addressRegion": "VT",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://www.loopnet.com/property/1-main-st-burlington-vt-05401/50007-11403516985",
    "story": {
     "lede": "Burlington's Polar Express is a short ride with a big finish. The Vermont Children's Trust Foundation runs it for one weekend, December 5 and 6, from the Wing Building lobby at the bottom of King Street to a North Pole that is really Union Station, about 20 minutes away by train. The 2026 trains are sold out, and all proceeds go to the foundation's work for Vermont children.",
     "sections": [
@@ -29509,15 +29425,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "No tickets left? The foundation still needs volunteer elves on December 5 and 6 to line the entrance to Union Station when the train pulls in."
-   },
-   "station_address": {
-    "streetAddress": "1 Main Street",
-    "addressLocality": "Burlington",
-    "postalCode": "05401",
-    "addressRegion": "VT",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://www.loopnet.com/property/1-main-st-burlington-vt-05401/50007-11403516985"
+   }
   },
   {
    "about": [
@@ -29532,7 +29440,7 @@
    "headline": "White River Junction: THE POLAR EXPRESS Train Ride at the Rotary Club of White River Junction",
    "town": "White River Junction",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Rotary Club of White River Junction",
    "railroad_url": "https://hartfordvtpolarexpress.com/",
    "station": "The train station in White River Junction (town of Hartford)",
@@ -29576,6 +29484,13 @@
    "fee_note": "A handling fee is added at checkout.",
    "sched_src": "https://hartfordvtpolarexpress.com/index.php/buy-your-tickets-here/",
    "departures": 0,
+   "station_address": {
+    "addressLocality": "White River Junction",
+    "postalCode": "05001",
+    "addressRegion": "VT",
+    "addressCountry": "US"
+   },
+   "station_address_src": "https://hartfordvtpolarexpress.com/",
    "status": "postponed",
    "status_note": "The White River Rotary Club has postponed its 2026 Polar Express and plans to return in 2027.",
    "status_source": "https://hartfordvtpolarexpress.com/",
@@ -29632,14 +29547,7 @@
     ],
     "checked": "2026-12-02",
     "tip": "Check the Rotary's site in late 2027 for dates; past seasons have sold out."
-   },
-   "station_address": {
-    "addressLocality": "White River Junction",
-    "postalCode": "05001",
-    "addressRegion": "VT",
-    "addressCountry": "US"
-   },
-   "station_address_src": "https://hartfordvtpolarexpress.com/"
+   }
   },
   {
    "about": [
@@ -30088,16 +29996,16 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/o-winston-link-museum-roanoke-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
    "museum_address": {
-    "name": "O. Winston Link Museum",
-    "streetAddress": "101 Shenandoah Ave NE",
-    "addressLocality": "Roanoke",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
+    "streetAddress": "1063 Main Street",
+    "addressLocality": "Dillwyn",
     "addressRegion": "VA",
-    "postalCode": "24016",
+    "postalCode": "23936",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -30311,7 +30219,7 @@
    "headline": "Chehalis: THE POLAR EXPRESS Train Ride on the Chehalis-Centralia Railroad",
    "town": "Chehalis",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "Chehalis-Centralia Railroad & Museum",
    "railroad_url": "https://steamtrainride.com/",
    "station": "Chehalis-Centralia Railroad Depot, Chehalis",
@@ -30695,8 +30603,8 @@
    "lng": -121.7848837,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "North Pole Limited Santa Train",
-   "ev_start": "2026-11-28T09:00:00-08:00",
-   "ev_end": "2026-12-20T17:00:00-08:00",
+   "ev_start": "2026-11-28",
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "205 E McClellan Street",
     "addressLocality": "North Bend",
@@ -30889,8 +30797,8 @@
    "lng": -122.4072416,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Chelatchie Prairie Railroad: Christmas Special",
-   "ev_start": "2026-11-28T09:30:00-08:00",
-   "ev_end": "2026-12-20T15:00:00-08:00",
+   "ev_start": "2026-11-28T09:00:00-08:00",
+   "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "207 N Railroad Avenue",
     "addressLocality": "Yacolt",
@@ -31280,7 +31188,7 @@
    "headline": "Green Bay: THE POLAR EXPRESS Train Ride at the National Railroad Museum Sold out",
    "town": "Green Bay",
    "tag": "Licensed Polar Express",
-   "licensed": false,
+   "licensed": true,
    "railroad": "National Railroad Museum",
    "railroad_url": "https://nationalrrmuseum.org/",
    "station": "National Railroad Museum, Green Bay",
@@ -31636,7 +31544,7 @@
    "lng": -88.4045664,
    "image": "https://res.cloudinary.com/hxoymedx/image/upload/c_fill,ar_1:1,g_auto,w_1000/f_auto,q_auto/v1791955374/Rally_Takes_The_Christmas_Train.png",
    "ev_name": "Daytime Christmas Trains at East Troy Railroad Museum",
-   "ev_start": "2026-11-28T09:00:00-06:00",
+   "ev_start": "2026-11-28T17:00:00-06:00",
    "ev_end": "2026-12-20",
    "address": {
     "streetAddress": "2002 Church Street",
@@ -31757,16 +31665,16 @@
    "museum_verified": false,
    "name": "Santa Pizza Train at Wisconsin Great Northern Railroad",
    "event": null,
-   "museum": "/museums/riverside-and-great-northern-railway-wisconsin-dells",
+   "museum": "/museums/wisconsin-great-northern-railroad-trego",
    "lat": 45.9058,
    "lng": -91.83106,
    "image": null,
    "museum_address": {
-    "name": "Riverside & Great Northern Railway",
-    "streetAddress": "N115 County Road N",
-    "addressLocality": "Wisconsin Dells",
+    "name": "Wisconsin Great Northern Railroad",
+    "streetAddress": "N6639 Dilly Lake Road",
+    "addressLocality": "Trego",
     "addressRegion": "WI",
-    "postalCode": "53965",
+    "postalCode": "54888",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -32723,15 +32631,15 @@
   ],
   "/christmas-events/baton-rouge-la": [
    [
+    "la-new-orleans",
+    76
+   ],
+   [
     "la-city-park",
     76
    ],
    [
     "la-cringles",
-    76
-   ],
-   [
-    "la-new-orleans",
     76
    ]
   ],
@@ -32775,11 +32683,11 @@
   ],
   "/christmas-events/beaumont-tx": [
    [
-    "tx-alvin",
+    "tx-galveston",
     79
    ],
    [
-    "tx-galveston",
+    "tx-alvin",
     79
    ]
   ],
@@ -33211,6 +33119,10 @@
     58
    ],
    [
+    "fl-parrish",
+    58
+   ],
+   [
     "fl-sebring-santa-express",
     113
    ]
@@ -33252,6 +33164,10 @@
   "/christmas-events/bonita-springs-fl": [
    [
     "fl-clewiston",
+    59
+   ],
+   [
+    "fl-parrish",
     59
    ],
    [
@@ -33363,6 +33279,10 @@
     55
    ],
    [
+    "fl-parrish",
+    55
+   ],
+   [
     "fl-sebring-santa-express",
     107
    ]
@@ -33374,6 +33294,10 @@
    ],
    [
     "fl-clewiston",
+    113
+   ],
+   [
+    "fl-parrish",
     113
    ]
   ],
@@ -33856,6 +33780,10 @@
   "/christmas-events/cape-coral-fl": [
    [
     "fl-clewiston",
+    66
+   ],
+   [
+    "fl-parrish",
     66
    ],
    [
@@ -34559,6 +34487,10 @@
    [
     "fl-clewiston",
     113
+   ],
+   [
+    "fl-parrish",
+    113
    ]
   ],
   "/christmas-events/college-park-md": [
@@ -34860,6 +34792,10 @@
   "/christmas-events/coral-springs-fl": [
    [
     "fl-clewiston",
+    54
+   ],
+   [
+    "fl-parrish",
     54
    ],
    [
@@ -35300,6 +35236,10 @@
   "/christmas-events/deerfield-beach-fl": [
    [
     "fl-clewiston",
+    59
+   ],
+   [
+    "fl-parrish",
     59
    ],
    [
@@ -35907,6 +35847,10 @@
    [
     "fl-clewiston",
     111
+   ],
+   [
+    "fl-parrish",
+    111
    ]
   ],
   "/christmas-events/ellicott-city-md": [
@@ -36014,6 +35958,10 @@
    ],
    [
     "fl-clewiston",
+    88
+   ],
+   [
+    "fl-parrish",
     88
    ]
   ],
@@ -36459,11 +36407,19 @@
    [
     "fl-clewiston",
     65
+   ],
+   [
+    "fl-parrish",
+    65
    ]
   ],
   "/christmas-events/fort-myers-fl": [
    [
     "fl-clewiston",
+    56
+   ],
+   [
+    "fl-parrish",
     56
    ],
    [
@@ -36474,6 +36430,10 @@
   "/christmas-events/fort-pierce-fl": [
    [
     "fl-clewiston",
+    59
+   ],
+   [
+    "fl-parrish",
     59
    ],
    [
@@ -37299,6 +37259,10 @@
     50
    ],
    [
+    "fl-parrish",
+    50
+   ],
+   [
     "fl-sebring-santa-express",
     100
    ]
@@ -37397,7 +37361,7 @@
     60
    ],
    [
-    "de-lights",
+    "md-baltimore",
     64
    ]
   ],
@@ -37467,7 +37431,7 @@
     0
    ],
    [
-    "la-city-park",
+    "la-new-orleans",
     58
    ]
   ],
@@ -37897,6 +37861,10 @@
    [
     "fl-clewiston",
     73
+   ],
+   [
+    "fl-parrish",
+    73
    ]
   ],
   "/christmas-events/hickory-nc": [
@@ -38027,6 +37995,10 @@
    [
     "fl-clewiston",
     94
+   ],
+   [
+    "fl-parrish",
+    94
    ]
   ],
   "/christmas-events/homewood-al": [
@@ -38093,15 +38065,15 @@
   ],
   "/christmas-events/houma-la": [
    [
+    "la-new-orleans",
+    57
+   ],
+   [
     "la-city-park",
     57
    ],
    [
     "la-cringles",
-    57
-   ],
-   [
-    "la-new-orleans",
     57
    ]
   ],
@@ -38591,6 +38563,10 @@
     52
    ],
    [
+    "fl-parrish",
+    52
+   ],
+   [
     "fl-sebring-santa-express",
     90
    ]
@@ -38679,15 +38655,15 @@
   ],
   "/christmas-events/kenner-la": [
    [
+    "la-new-orleans",
+    19
+   ],
+   [
     "la-city-park",
     19
    ],
    [
     "la-cringles",
-    19
-   ],
-   [
-    "la-new-orleans",
     19
    ]
   ],
@@ -39159,8 +39135,8 @@
     90
    ],
    [
-    "fl-williston",
-    114
+    "fl-parrish",
+    90
    ]
   ],
   "/christmas-events/lake-zurich-il": [
@@ -39347,7 +39323,7 @@
     51
    ],
    [
-    "ca-losgatos",
+    "ca-sacramento",
     53
    ]
   ],
@@ -40481,6 +40457,10 @@
    [
     "fl-clewiston",
     95
+   ],
+   [
+    "fl-parrish",
+    95
    ]
   ],
   "/christmas-events/melissa-tx": [
@@ -40631,21 +40611,25 @@
   ],
   "/christmas-events/metairie-la": [
    [
+    "la-new-orleans",
+    15
+   ],
+   [
     "la-city-park",
     15
    ],
    [
     "la-cringles",
     15
-   ],
-   [
-    "la-new-orleans",
-    15
    ]
   ],
   "/christmas-events/miami-fl": [
    [
     "fl-clewiston",
+    81
+   ],
+   [
+    "fl-parrish",
     81
    ]
   ],
@@ -40739,11 +40723,11 @@
     33
    ],
    [
-    "tx-denison",
+    "tx-palestine",
     93
    ],
    [
-    "tx-palestine",
+    "tx-denison",
     93
    ]
   ],
@@ -41623,15 +41607,15 @@
   ],
   "/christmas-events/new-iberia-la": [
    [
+    "la-new-orleans",
+    113
+   ],
+   [
     "la-city-park",
     113
    ],
    [
     "la-cringles",
-    113
-   ],
-   [
-    "la-new-orleans",
     113
    ]
   ],
@@ -41651,15 +41635,15 @@
   ],
   "/christmas-events/new-orleans-la": [
    [
+    "la-new-orleans",
+    0
+   ],
+   [
     "la-city-park",
     0
    ],
    [
     "la-cringles",
-    0
-   ],
-   [
-    "la-new-orleans",
     0
    ]
   ],
@@ -41975,6 +41959,10 @@
     56
    ],
    [
+    "fl-parrish",
+    56
+   ],
+   [
     "fl-sebring-santa-express",
     57
    ]
@@ -42020,6 +42008,10 @@
    ],
    [
     "fl-clewiston",
+    80
+   ],
+   [
+    "fl-parrish",
     80
    ]
   ],
@@ -42649,11 +42641,19 @@
    [
     "fl-clewiston",
     85
+   ],
+   [
+    "fl-parrish",
+    85
    ]
   ],
   "/christmas-events/palm-beach-fl": [
    [
     "fl-clewiston",
+    56
+   ],
+   [
+    "fl-parrish",
     56
    ],
    [
@@ -42667,6 +42667,10 @@
     48
    ],
    [
+    "fl-parrish",
+    48
+   ],
+   [
     "fl-sebring-santa-express",
     90
    ]
@@ -42674,6 +42678,10 @@
   "/christmas-events/palm-city-fl": [
    [
     "fl-clewiston",
+    50
+   ],
+   [
+    "fl-parrish",
     50
    ],
    [
@@ -43141,6 +43149,10 @@
     61
    ],
    [
+    "fl-parrish",
+    61
+   ],
+   [
     "fl-sebring-santa-express",
     118
    ]
@@ -43191,6 +43203,10 @@
    [
     "fl-clewiston",
     74
+   ],
+   [
+    "fl-parrish",
+    74
    ]
   ],
   "/christmas-events/port-huron-mi": [
@@ -43220,6 +43236,10 @@
   "/christmas-events/port-saint-lucie-fl": [
    [
     "fl-clewiston",
+    50
+   ],
+   [
+    "fl-parrish",
     50
    ],
    [
@@ -43473,6 +43493,10 @@
    [
     "fl-clewiston",
     70
+   ],
+   [
+    "fl-parrish",
+    70
    ]
   ],
   "/christmas-events/puyallup-wa": [
@@ -43689,7 +43713,7 @@
     23
    ],
    [
-    "nv-carson-museum",
+    "nv-carson-polar",
     28
    ]
   ],
@@ -43935,6 +43959,10 @@
    [
     "fl-clewiston",
     109
+   ],
+   [
+    "fl-parrish",
+    109
    ]
   ],
   "/christmas-events/rockville-md": [
@@ -44100,6 +44128,10 @@
   "/christmas-events/royal-palm-beach-fl": [
    [
     "fl-clewiston",
+    44
+   ],
+   [
+    "fl-parrish",
     44
    ],
    [
@@ -44563,6 +44595,10 @@
    [
     "fl-clewiston",
     107
+   ],
+   [
+    "fl-parrish",
+    107
    ]
   ],
   "/christmas-events/saratoga-ca": [
@@ -44939,15 +44975,15 @@
   ],
   "/christmas-events/slidell-la": [
    [
+    "la-new-orleans",
+    19
+   ],
+   [
     "la-city-park",
     19
    ],
    [
     "la-cringles",
-    19
-   ],
-   [
-    "la-new-orleans",
     19
    ]
   ],
@@ -45327,11 +45363,11 @@
   ],
   "/christmas-events/stockton-ca": [
    [
-    "ca-ranchocordova",
+    "ca-sacramento",
     42
    ],
    [
-    "ca-sacramento",
+    "ca-ranchocordova",
     42
    ],
    [
@@ -45398,6 +45434,10 @@
   "/christmas-events/stuart-fl": [
    [
     "fl-clewiston",
+    53
+   ],
+   [
+    "fl-parrish",
     53
    ],
    [
@@ -45525,6 +45565,10 @@
     57
    ],
    [
+    "fl-parrish",
+    57
+   ],
+   [
     "fl-sebring-santa-express",
     114
    ]
@@ -45639,7 +45683,7 @@
     75
    ],
    [
-    "il-monticello-lunch",
+    "in-french-lick",
     75
    ]
   ],
@@ -46095,6 +46139,10 @@
    [
     "fl-clewiston",
     94
+   ],
+   [
+    "fl-parrish",
+    94
    ]
   ],
   "/christmas-events/vestal-ny": [
@@ -46535,6 +46583,10 @@
     42
    ],
    [
+    "fl-parrish",
+    42
+   ],
+   [
     "fl-sebring-santa-express",
     92
    ]
@@ -46632,6 +46684,10 @@
   "/christmas-events/west-palm-beach-fl": [
    [
     "fl-clewiston",
+    50
+   ],
+   [
+    "fl-parrish",
     50
    ],
    [
@@ -47763,6 +47819,10 @@
    [
     "fl-clewiston",
     74
+   ],
+   [
+    "fl-parrish",
+    74
    ]
   ],
   "/christmas-events/avon-lake-oh": [
@@ -47817,8 +47877,8 @@
     95
    ],
    [
-    "fl-williston",
-    111
+    "fl-parrish",
+    95
    ]
   ],
   "/christmas-events/battle-ground-wa": [
@@ -48361,15 +48421,15 @@
   ],
   "/christmas-events/chalmette-la": [
    [
+    "la-new-orleans",
+    8
+   ],
+   [
     "la-city-park",
     8
    ],
    [
     "la-cringles",
-    8
-   ],
-   [
-    "la-new-orleans",
     8
    ]
   ],
@@ -48503,11 +48563,19 @@
    [
     "fl-clewiston",
     63
+   ],
+   [
+    "fl-parrish",
+    63
    ]
   ],
   "/christmas-events/coral-gables-fl": [
    [
     "fl-clewiston",
+    85
+   ],
+   [
+    "fl-parrish",
     85
    ]
   ],
@@ -48555,15 +48623,15 @@
   ],
   "/christmas-events/covington-la": [
    [
+    "la-new-orleans",
+    31
+   ],
+   [
     "la-city-park",
     31
    ],
    [
     "la-cringles",
-    31
-   ],
-   [
-    "la-new-orleans",
     31
    ]
   ],
@@ -48598,6 +48666,10 @@
   "/christmas-events/cutler-bay-fl": [
    [
     "fl-clewiston",
+    90
+   ],
+   [
+    "fl-parrish",
     90
    ]
   ],
@@ -48643,15 +48715,19 @@
    [
     "fl-clewiston",
     68
+   ],
+   [
+    "fl-parrish",
+    68
    ]
   ],
   "/christmas-events/danvers-ma": [
    [
-    "ma-carver",
+    "ri-woonsocket",
     49
    ],
    [
-    "ri-woonsocket",
+    "ma-carver",
     49
    ],
    [
@@ -48704,6 +48780,10 @@
   "/christmas-events/davie-fl": [
    [
     "fl-clewiston",
+    62
+   ],
+   [
+    "fl-parrish",
     62
    ],
    [
@@ -48822,6 +48902,10 @@
   "/christmas-events/doral-fl": [
    [
     "fl-clewiston",
+    74
+   ],
+   [
+    "fl-parrish",
     74
    ]
   ],
@@ -49451,15 +49535,15 @@
   ],
   "/christmas-events/gretna-la": [
    [
+    "la-new-orleans",
+    12
+   ],
+   [
     "la-city-park",
     12
    ],
    [
     "la-cringles",
-    12
-   ],
-   [
-    "la-new-orleans",
     12
    ]
   ],
@@ -49493,19 +49577,23 @@
    [
     "fl-clewiston",
     73
+   ],
+   [
+    "fl-parrish",
+    73
    ]
   ],
   "/christmas-events/hammond-la": [
+   [
+    "la-new-orleans",
+    44
+   ],
    [
     "la-city-park",
     44
    ],
    [
     "la-cringles",
-    44
-   ],
-   [
-    "la-new-orleans",
     44
    ]
   ],
@@ -49625,6 +49713,10 @@
    [
     "fl-clewiston",
     70
+   ],
+   [
+    "fl-parrish",
+    70
    ]
   ],
   "/christmas-events/highland-park-il": [
@@ -49700,6 +49792,10 @@
   "/christmas-events/hollywood-fl": [
    [
     "fl-clewiston",
+    69
+   ],
+   [
+    "fl-parrish",
     69
    ]
   ],
@@ -49865,6 +49961,10 @@
    [
     "fl-clewiston",
     83
+   ],
+   [
+    "fl-parrish",
+    83
    ]
   ],
   "/christmas-events/kenmore-wa": [
@@ -49898,6 +49998,10 @@
   "/christmas-events/key-biscayne-fl": [
    [
     "fl-clewiston",
+    88
+   ],
+   [
+    "fl-parrish",
     88
    ]
   ],
@@ -50029,7 +50133,7 @@
     34
    ],
    [
-    "or-garibaldi",
+    "or-hood-river",
     60
    ]
   ],
@@ -50077,15 +50181,15 @@
   ],
   "/christmas-events/laplace-la": [
    [
+    "la-new-orleans",
+    32
+   ],
+   [
     "la-city-park",
     32
    ],
    [
     "la-cringles",
-    32
-   ],
-   [
-    "la-new-orleans",
     32
    ]
   ],
@@ -50285,11 +50389,11 @@
   ],
   "/christmas-events/lynn-ma": [
    [
-    "ma-carver",
+    "ri-woonsocket",
     43
    ],
    [
-    "ri-woonsocket",
+    "ma-carver",
     43
    ],
    [
@@ -50327,15 +50431,15 @@
   ],
   "/christmas-events/madisonville-la": [
    [
+    "la-new-orleans",
+    28
+   ],
+   [
     "la-city-park",
     28
    ],
    [
     "la-cringles",
-    28
-   ],
-   [
-    "la-new-orleans",
     28
    ]
   ],
@@ -50355,15 +50459,15 @@
   ],
   "/christmas-events/mandeville-la": [
    [
+    "la-new-orleans",
+    24
+   ],
+   [
     "la-city-park",
     24
    ],
    [
     "la-cringles",
-    24
-   ],
-   [
-    "la-new-orleans",
     24
    ]
   ],
@@ -50573,11 +50677,19 @@
    [
     "fl-clewiston",
     81
+   ],
+   [
+    "fl-parrish",
+    81
    ]
   ],
   "/christmas-events/miami-gardens-fl": [
    [
     "fl-clewiston",
+    70
+   ],
+   [
+    "fl-parrish",
     70
    ]
   ],
@@ -50585,11 +50697,19 @@
    [
     "fl-clewiston",
     70
+   ],
+   [
+    "fl-parrish",
+    70
    ]
   ],
   "/christmas-events/miami-springs-fl": [
    [
     "fl-clewiston",
+    76
+   ],
+   [
+    "fl-parrish",
     76
    ]
   ],
@@ -50737,6 +50857,10 @@
    [
     "fl-clewiston",
     65
+   ],
+   [
+    "fl-parrish",
+    65
    ]
   ],
   "/christmas-events/missouri-city-tx": [
@@ -50793,15 +50917,15 @@
   ],
   "/christmas-events/morgan-city-la": [
    [
+    "la-new-orleans",
+    79
+   ],
+   [
     "la-city-park",
     79
    ],
    [
     "la-cringles",
-    79
-   ],
-   [
-    "la-new-orleans",
     79
    ]
   ],
@@ -51105,11 +51229,19 @@
    [
     "fl-clewiston",
     74
+   ],
+   [
+    "fl-parrish",
+    74
    ]
   ],
   "/christmas-events/north-miami-fl": [
    [
     "fl-clewiston",
+    76
+   ],
+   [
+    "fl-parrish",
     76
    ]
   ],
@@ -51303,6 +51435,10 @@
    [
     "fl-clewiston",
     87
+   ],
+   [
+    "fl-parrish",
+    87
    ]
   ],
   "/christmas-events/parma-oh": [
@@ -51343,6 +51479,10 @@
    [
     "fl-clewiston",
     63
+   ],
+   [
+    "fl-parrish",
+    63
    ]
   ],
   "/christmas-events/perkasie-pa": [
@@ -51372,6 +51512,10 @@
   "/christmas-events/pinecrest-fl": [
    [
     "fl-clewiston",
+    85
+   ],
+   [
+    "fl-parrish",
     85
    ]
   ],
@@ -51420,6 +51564,10 @@
   "/christmas-events/plantation-fl": [
    [
     "fl-clewiston",
+    60
+   ],
+   [
+    "fl-parrish",
     60
    ],
    [
@@ -52085,6 +52233,10 @@
    [
     "fl-clewiston",
     82
+   ],
+   [
+    "fl-parrish",
+    82
    ]
   ],
   "/christmas-events/southfield-mi": [
@@ -52177,8 +52329,8 @@
     105
    ],
    [
-    "fl-williston",
-    106
+    "fl-parrish",
+    105
    ]
   ],
   "/christmas-events/stanton-ca": [
@@ -52292,6 +52444,10 @@
   "/christmas-events/sunrise-fl": [
    [
     "fl-clewiston",
+    58
+   ],
+   [
+    "fl-parrish",
     58
    ],
    [
@@ -52669,6 +52825,10 @@
     56
    ],
    [
+    "fl-parrish",
+    56
+   ],
+   [
     "fl-sebring-santa-express",
     115
    ]
@@ -52767,8 +52927,8 @@
     102
    ],
    [
-    "fl-williston",
-    103
+    "fl-parrish",
+    102
    ]
   ],
   "/christmas-events/winter-springs-fl": [
@@ -53189,7 +53349,7 @@
     60
    ],
    [
-    "ar-springdale",
+    "mo-branson",
     68
    ]
   ],
@@ -54313,11 +54473,11 @@
   ],
   "/christmas-events/lodi-ca": [
    [
-    "ca-ranchocordova",
+    "ca-sacramento",
     32
    ],
    [
-    "ca-sacramento",
+    "ca-ranchocordova",
     32
    ],
    [
@@ -54983,7 +55143,7 @@
     37
    ],
    [
-    "nj-allaire",
+    "nj-whippany",
     42
    ]
   ],
