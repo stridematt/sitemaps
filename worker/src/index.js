@@ -8741,10 +8741,32 @@ var SITEMAP_FIX = [
 var MAX_SITEMAP_URLS = 5e4;
 var SITE_ORIGIN = "https://www.rallytakesthetrain.com";
 var NEW_PAGES_SITEMAP = "/sitemap-new-pages.xml";
+/* Dec 3 2026: the sitemaps Google reads list only pages Google may index. Event pages held out of Google (eventNoGoogle:
+   not linked from a flagship guide) are dropped from /sitemapN.xml and listed in /sitemap-bing-events.xml instead, which
+   is in no index or robots.txt: Matt submits it in Bing Webmaster Tools. Nothing is dropped until the flagship links
+   are loaded. */
+var BING_EVENTS_SITEMAP = "/sitemap-bing-events.xml";
+function evgHeldPath(p) {
+  const m = EVG_PATH.exec(p); if (!m || !evg.flag) return false;
+  const live = lstate.data, q = p.replace(/\/$/, "");
+  if (live && ((live.pages && live.pages[q]) || (live.guides && live.guides[q]))) return false;
+  if (EXT_PAGES.has(q) || RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q]) return false;
+  return !evg.flag.set.has(m[1]);
+}
+__name(evgHeldPath, "evgHeldPath");
+function dropHeldFromSitemap(xml, held) {
+  if (!evg.flag || !lstate.data || !lstate.data.pages || !xml.includes("</urlset>")) return xml;   // the city list must be in, or city pages could be taken for event pages
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
+    if (!evgHeldPath(p)) return block;
+    if (held) held.push(p);
+    return "";
+  });
+}
+__name(dropHeldFromSitemap, "dropHeldFromSitemap");
 var SITEMAP_FILE = /^\/sitemap\d*\.xml$/;
 var NL = "\n";
 function isSitemapPath(p) {
-  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP || p === MD_WK_SITEMAP;
+  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP || p === MD_WK_SITEMAP || p === BING_EVENTS_SITEMAP;
 }
 __name(isSitemapPath, "isSitemapPath");
 function sitemapEntries(add) {
@@ -8844,10 +8866,13 @@ async function serveSitemap(path, request, ctx) {
     const r = newPagesSitemap(fix, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3));
     return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
   }
+  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+  if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
+  if (path === BING_EVENTS_SITEMAP) return bingEventsSitemap(request, ctx, head, headers);
   const origin = await fetch(new Request(request.url, { method: "GET", headers: request.headers }), { cf: { cacheTtl: 600, cacheEverything: true } });
   if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("xml")) return origin;
   const tagv = origin.headers.get("etag") || origin.headers.get("last-modified") || origin.headers.get("content-length") || "";
-  const key = `https://rtt-hreflang.internal${path}?f=${encodeURIComponent(fix && fix.generated || "")}&o=${encodeURIComponent(tagv)}&b=${BUILD}`;
+  const key = `https://rtt-hreflang.internal${path}?f=${encodeURIComponent(fix && fix.generated || "")}&o=${encodeURIComponent(tagv)}&b=${BUILD}&g=${evg.flag ? evg.flag.set.size : 0}`;
   try {
     const hit = await caches.default.match(key);
     if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "fixed" } });
@@ -8867,12 +8892,32 @@ async function serveSitemap(path, request, ctx) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
   return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
 }
 __name(serveSitemap, "serveSitemap");
+async function bingEventsSitemap(request, ctx, head, headers) {
+  if (!evg.flag || !lstate.data) return new Response("Not ready", { status: 503, headers: { "retry-after": "120", "cache-control": "no-cache" } });
+  const key = `https://rtt-hreflang.internal${BING_EVENTS_SITEMAP}?g=${evg.flag.set.size}&b=${BUILD}`;
+  try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "bing events" } }); } catch (e) { }
+  const raw = { "x-rtt-raw": "1" };
+  const idx = await (await fetch(SITE_ORIGIN + "/sitemap.xml", { headers: raw })).text();
+  const files = [...idx.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((p) => SITEMAP_FILE.test(p));
+  const held = [], seen = new Set();
+  for (const f of files.length ? files : ["/sitemap.xml"]) {
+    const t = await (await fetch(SITE_ORIGIN + f, { headers: raw })).text();
+    dropHeldFromSitemap(t, held);
+  }
+  const list = held.filter((p) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
+  const note = `bing events ${list.length}`;
+  ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=3600", "x-rtt-sitemap": note } })).catch(() => { }));
+  return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
+}
+__name(bingEventsSitemap, "bingEventsSitemap");
 var MD_BYPASS = /^\/(api|s|static|universal|assets|config|commerce|checkout|cart|account|login|logout|search|__[a-z0-9_-]+)(\/|$)/i;
 async function handle(request, ctx, env) {
   const method = request.method;
@@ -8892,7 +8937,10 @@ async function handle(request, ctx, env) {
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    return new Response(method === "HEAD" ? null : index.sitemap, {
+    if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+    if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
+    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); } catch (e) { hx = index.sitemap; }   // pages held out of Google are not listed for it
+    return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
         "cache-control": "public, max-age=3600",
@@ -9064,7 +9112,7 @@ function evgRefresh(env) {
       /* the event pages every flagship city guide links to: read from the guides themselves (origin copy), saved for
          30 minutes in the colo cache so the 45 guides are read about twice an hour per data centre */
       let flag = null;
-      try { const r = await caches.default.match(EVG_FLAG_KEY); if (r) { const j = await r.json(); if (j && j.pages >= 20 && Date.now() - j.at < 30 * 60 * 1e3) flag = { set: new Set(j.slugs), pages: j.pages }; } } catch (e) { }
+      try { const r = await caches.default.match(EVG_FLAG_KEY); if (r) { const j = await r.json(); if (j && j.pages === EXT_PAGES.size && Date.now() - j.at < 30 * 60 * 1e3) flag = { set: new Set(j.slugs), pages: j.pages }; } } catch (e) { }
       if (!flag) {
         const set = new Set(); let ok = 0;
         await Promise.all([...EXT_PAGES].map(async (p) => {
@@ -9076,7 +9124,7 @@ function evgRefresh(env) {
             ok++;
           } catch (e) { }
         }));
-        if (ok >= Math.min(20, EXT_PAGES.size)) {
+        if (ok === EXT_PAGES.size) {   // every guide read, or the old list stays: a guide that failed to load must not lose its events
           flag = { set, pages: ok };
           try { await caches.default.put(EVG_FLAG_KEY, new Response(JSON.stringify({ at: Date.now(), pages: ok, slugs: [...set] }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } })); } catch (e) { }
         }
@@ -9092,10 +9140,17 @@ __name(evgRefresh, "evgRefresh");
 /* Dec 3 2026 (Matt, "the bigger move"): Google keeps only the event pages a flagship city guide links to. Every other
    event page is held out of Google; the reason label says which kind it is. As a city is rebuilt as a flagship, its
    event pages come back to Google on their own. */
+function evgIsEventPage(html) {
+  const rvx = (html.match(/<section class="rvx-list\b/g) || []).length;
+  if (rvx === 1) return true;
+  if (rvx > 1 || /<section class="rtt-pe-ride\b/.test(html)) return false;   // a page of event cards is a city page
+  return (html.match(/"@type":\s*"Event"/g) || []).length === 1;
+}
+__name(evgIsEventPage, "evgIsEventPage");
 function evgReason(html, slug, d, today) {
   if (!d || !d.flag) return "";
   if (d.flag.set.has(slug)) return "";
-  if ((html.match(/<section class="rvx-list\b/g) || []).length !== 1) return "";
+  if (!evgIsEventPage(html)) return "";
   const end = (html.match(/"endDate":\s*"(\d{4}-\d\d-\d\d)/) || [])[1] || "";
   if (end && end < today) return "ended";
   if (!d.counted || !d.listed) return "not-flagship";
@@ -9299,5 +9354,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
