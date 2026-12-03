@@ -535,11 +535,11 @@ Moved to **section 0** at the top of this file: it is the first step for every f
     bytes under the limit, with 803 KB of JSON-LD; `slimCopy` (per-date copies drop the repeated image set, audience,
     sameAs, subjectOf, mainEntityOfPage, map link and organizer details) and merging duplicate stored nodes fixed it.
     Measure with `curl -s <url> | wc -c` after every big save.
+15. **Same anatomy as the last flagship** (3.5): list the `h2`s of both live pages side by side; the new city has every
+    section in the same order, with the city name swapped. Read the response headers in the 3.5 table.
 16. **Trains match the train data**: every ride in `#rtt-trains` says what `tools/trains/trains.json` says about
     `sold_out` and `few_left` (Chicago first listed the sold-out Wheaton Santa Express and Monticello Polar Express as
     bookable).
-15. **Same anatomy as the last flagship** (3.5): list the `h2`s of both live pages side by side; the new city has every
-    section in the same order, with the city name swapped. Read the response headers in the 3.5 table.
 
 ---
 
