@@ -8705,6 +8705,23 @@ function noindexPage(html) {
   return h.replace(/<head([^>]*)>/i, '<head$1><meta name="robots" content="noindex, follow">');
 }
 __name(noindexPage, "noindexPage");
+/* Dec 3 2026 (Matt: "finish the duplicate 301 redirects"): two pages for one event in the events database, same
+   language, same first and last day, same town and the same venue or street, and nearly the same name (page_detail).
+   The page the counts job counts is kept. A redirect is skipped while a flagship city guide links to the old page, so
+   no flagship link changes or starts to redirect. */
+var RTT_REDIRECTS_DUP2 = {
+  "/christmas-events/nabana-no-sato-winter-illumination-nagoya-jp": "/christmas-events/nabana-no-sato-illumination-yokkaichi-jp",
+  "/christmas-events/letters-from-santa-mailbox-moline-il": "/christmas-events/letters-from-santa-moline-il",
+  "/christmas-events/seaworld-orlando-christmas-celebration-fl": "/christmas-events/seaworlds-christmas-celebration-orlando-fl",
+  "/christmas-events/winter-frolic-at-kidspace-pasadena-ca": "/christmas-events/winter-frolic-pasadena-ca",
+  "/christmas-events/christmas-hour-kids-planetarium-show-akashi-jp": "/christmas-events/kids-planetarium-christmas-hour-kakogawa-jp",
+  "/christmas-events/terrace-mall-shonan-illumination-our-blue-xmas-chigasaki-jp": "/christmas-events/terrace-mall-shonan-illumination-our-blue-xmas-fujisawa-jp",
+  "/christmas-events/holiday-reflections-at-union-station-kansas-city-mo": "/christmas-events/holiday-reflections-kansas-city-mo",
+  "/christmas-events/lightscape-brooklyn-ny": "/christmas-events/lightscape-at-brooklyn-botanic-garden-ny",
+  "/christmas-events/nagareyama-otakanomori-christmas-market-noda-jp": "/christmas-events/otakanomori-christmas-market-nagareyama-jp",
+  "/christmas-events/city-of-bentonvilles-lighting-of-the-square-ar": "/christmas-events/city-of-bentonville-lighting-of-the-square-ar",
+  "/christmas-events/christmas-at-cantigny-light-show-wheaton-il": "/christmas-events/a-marvelous-christmas-light-show-wheaton-il"
+};
 var RTT_REDIRECT_KEYS = Object.keys(RTT_REDIRECTS);
 function redirectLinks(html) {
   if (!html || !RTT_REDIRECT_KEYS.some((k) => html.includes(k))) return html;
@@ -9015,6 +9032,101 @@ async function weekendNoGoogle(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(weekendNoGoogle, "weekendNoGoogle");
+/* Dec 3 2026 (manual action on /christmas-events/; Matt: "only make these noindex pages hidden by google, i want bing and
+   open ai to see them, make sure none of the flagship is affected"). An event page (/christmas-events/<slug> with its one
+   event details card) is held out of Google alone (googlebot meta and header; Bing, OAI-SearchBot and every visitor get
+   the same page) when it is not a page we stand behind one by one:
+     ended      its last day (Event endDate) is over;
+     uncarded   no city page lists it any more;
+     copy       a city page lists it, but the counts job counts the event through another page (another language
+                version or a second page of the same event).
+   Never touched: any event page a flagship city guide (EXT_PAGES) links to, city, guide, hub and today pages, and pages
+   that already carry a noindex. If the data is missing or stale, nothing is held back (fail open). */
+var EVG_SOURCES = [
+  "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/truth/counted_events.json",
+  "https://sitemaps.rallytakesthetrain.com/tools/truth/counted_events.json"
+];
+var EVG_FLAG_KEY = "https://rtt-hreflang.internal/evg-flagship-links.json";
+var EVG_PATH = /^\/christmas-events\/([a-z0-9-]+)\/?$/;
+var evg = { counted: null, listed: null, today: "", flag: null, at: 0, refreshing: null };
+function evgRefresh(env) {
+  if (evg.refreshing) return evg.refreshing;
+  evg.refreshing = (async () => {
+    try {
+      for (const src of EVG_SOURCES) {
+        try {
+          const r = await fetch(src, { cf: { cacheTtl: 600, cacheEverything: true } });
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (d && Array.isArray(d.pages) && d.pages.length > 1e4 && Array.isArray(d.listed)) { evg.counted = new Set(d.pages); evg.listed = new Set(d.listed); evg.today = String(d.today || ""); break; }
+        } catch (e) { }
+      }
+      /* the event pages every flagship city guide links to: read from the guides themselves (origin copy), saved for
+         30 minutes in the colo cache so the 45 guides are read about twice an hour per data centre */
+      let flag = null;
+      try { const r = await caches.default.match(EVG_FLAG_KEY); if (r) { const j = await r.json(); if (j && j.pages >= 20 && Date.now() - j.at < 30 * 60 * 1e3) flag = { set: new Set(j.slugs), pages: j.pages }; } } catch (e) { }
+      if (!flag) {
+        const set = new Set(); let ok = 0;
+        await Promise.all([...EXT_PAGES].map(async (p) => {
+          try {
+            const r = await fetch(RTT + p, { headers: { "user-agent": "rtt-hreflang flagship links" }, cf: { cacheTtl: 600, cacheEverything: true } });
+            if (!r.ok) return;
+            const t = await r.text();
+            for (const m of t.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=["#?\/])/g)) set.add(m[1]);
+            ok++;
+          } catch (e) { }
+        }));
+        if (ok >= Math.min(20, EXT_PAGES.size)) {
+          flag = { set, pages: ok };
+          try { await caches.default.put(EVG_FLAG_KEY, new Response(JSON.stringify({ at: Date.now(), pages: ok, slugs: [...set] }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } })); } catch (e) { }
+        }
+      }
+      if (flag) evg.flag = flag;
+    } catch (e) { console.log("evg", e && e.message); }
+    finally { evg.at = Date.now(); evg.refreshing = null; }
+  })();
+  return evg.refreshing;
+}
+__name(evgRefresh, "evgRefresh");
+/* why an event page is held out of Google ("" = it stays), from the page and the two lists. Exported for the tests. */
+function evgReason(html, slug, d, today) {
+  if (!d || !d.counted || !d.flag || !d.listed) return "";
+  if (d.flag.set.has(slug)) return "";
+  if ((html.match(/<section class="rvx-list\b/g) || []).length !== 1) return "";
+  const end = (html.match(/"endDate":\s*"(\d{4}-\d\d-\d\d)/) || [])[1] || "";
+  if (end && end < today) return "ended";
+  if (d.counted.has(slug)) return "";
+  return d.listed.has(slug) ? "copy" : "uncarded";
+}
+__name(evgReason, "evgReason");
+function evgStale(d, today) {
+  if (!d.today) return true;
+  return (Date.parse(today) - Date.parse(d.today)) / 864e5 > 2;
+}
+__name(evgStale, "evgStale");
+async function eventNoGoogle(resp, path, env, ctx) {
+  const m = EVG_PATH.exec(path);
+  if (!m || !resp || resp.status !== 200 || !resp.body || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  if (!evg.counted || !evg.flag || Date.now() - evg.at > 15 * 60 * 1e3) ctx.waitUntil(evgRefresh(env));   // never makes a reader wait: until the lists are in, pages pass unchanged
+  const today = refToday();
+  const tag = (v) => { const h = new Headers(resp.headers); h.set("x-rtt-google", v); return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h }); };
+  if (!evg.counted) return tag("open:no-list");
+  if (!evg.flag) return tag("open:no-flagships");
+  if (evgStale(evg, today)) return tag("open:stale-list");
+  const live = lstate.data;
+  if (live && ((live.pages && live.pages[path.replace(/\/$/, "")]) || (live.guides && live.guides[path.replace(/\/$/, "")]))) return tag("index:city");
+  const t = await resp.text();
+  const why = evgReason(t, m[1], evg, today);
+  const headers = new Headers(resp.headers);
+  if (!why) { headers.set("x-rtt-google", "index"); return new Response(t, { status: resp.status, statusText: resp.statusText, headers }); }
+  const out = googleNoindex(t);
+  const xr = headers.get("x-robots-tag") || "";
+  if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  headers.set("x-rtt-google", "held:" + why);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(eventNoGoogle, "eventNoGoogle");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -9025,6 +9137,7 @@ var index_default = {
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
@@ -9044,6 +9157,10 @@ var index_default = {
       // merged duplicate pages: a permanent redirect to the page that stays (the sitemap job drops redirecting URLs)
       { const to = RTT_REDIRECTS[du.pathname.replace(/\/$/, "")];
         if (to && (request.method === "GET" || request.method === "HEAD")) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600" } }); }
+      { const to2 = RTT_REDIRECTS_DUP2[du.pathname.replace(/\/$/, "")];
+        if (to2 && (request.method === "GET" || request.method === "HEAD")) { if (!evg.flag) ctx.waitUntil(evgRefresh(env));
+          const from = du.pathname.replace(/\/$/, "").split("/").pop();
+          if (evg.flag && !evg.flag.set.has(from)) return new Response(null, { status: 301, headers: { location: new URL(to2, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-moved": "duplicate" } }); } }
       // a Christmas train's event page 301s to its train page (Matt, Dec 2 2026; the map is the ride data's event -> page)
       if (request.method === "GET" || request.method === "HEAD") { let trTo = null; try { trTo = await trEventRedirect(du.pathname, ctx, env); } catch (e) { trTo = null; }
         if (trTo) return new Response(null, { status: 301, headers: { location: new URL(trTo, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-trains": "event-moved" } }); }
@@ -9180,5 +9297,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { hubAuditLd, hubAuditIntro, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
