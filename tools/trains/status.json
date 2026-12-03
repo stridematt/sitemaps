@@ -6,5 +6,68 @@
   "tickets": "No 2026 tickets: the ride is postponed. Check the Rotary's site in late 2027.",
   "source": "https://hartfordvtpolarexpress.com/",
   "checked": "2026-12-02"
+ },
+ "tn-nashville": {
+  "status": "soldout",
+  "tickets": "Sold out: every 2026 Santa Express departure is sold out (checked December 3, 2026)",
+  "note": "The museum's site shows every December 5, 12 and 19 Santa Express train as sold out.",
+  "source": "https://www.tcry.org/train-rides",
+  "checked": "2026-12-03"
+ },
+ "wa-north-bend": {
+  "status": "soldout",
+  "drop_dates": [
+   "2026-12-07"
+  ],
+  "tickets": "Fully booked for 2026 (checked December 3, 2026)",
+  "note": "Northwest Railway Museum lists the North Pole Limited as fully booked; it does not list December 7.",
+  "source": "https://trainmuseum.org/upcoming-events/santa/",
+  "checked": "2026-12-03"
+ },
+ "wa-snoqualmie": {
+  "status": "soldout",
+  "tiers": [
+   [
+    "Ticket",
+    30.0,
+    "ages 2 and up"
+   ]
+  ],
+  "price": "$30 per person, ages 2 and up",
+  "price_low": 30.0,
+  "price_high": 30.0,
+  "tickets": "Fully booked for 2026 (checked December 3, 2026)",
+  "note": "Northwest Railway Museum lists the Yuletide Express as fully booked, at $30.",
+  "source": "https://trainmuseum.org/upcoming-events/santa/",
+  "checked": "2026-12-03"
+ },
+ "nv-boulder-day": {
+  "status": "soldout",
+  "times": [
+   "09:00",
+   "10:30",
+   "12:00",
+   "13:30",
+   "15:00"
+  ],
+  "season": "Saturdays and Sundays, November 28 to December 20, 2026, at 9:00 and 10:30 am, noon, 1:30 and 3:00 pm",
+  "tickets": "Sold out: all 2026 holiday trains are sold out (checked December 3, 2026)",
+  "note": "The museum says all holiday trains are sold out; departures at 9, 10:30, noon, 1:30 and 3.",
+  "source": "https://www.boulderrailroadmuseum.org/santatrain/",
+  "checked": "2026-12-03"
+ },
+ "nv-boulder-evening": {
+  "status": "soldout",
+  "tickets": "Sold out: all 2026 holiday trains are sold out (checked December 3, 2026)",
+  "note": "The museum says all holiday trains are sold out, including the evening North Pole Express.",
+  "source": "https://www.boulderrailroadmuseum.org/north-pole-express/",
+  "checked": "2026-12-03"
+ },
+ "wa-chehalis": {
+  "status": "soldout",
+  "tickets": "Sold out for 2026; the railroad's Polar Express page now sells 2027 tickets (checked December 3, 2026)",
+  "note": "The Chehalis-Centralia Railroad's page only advertises 2027 tickets.",
+  "source": "https://steamtrainride.com/the-polar-express/",
+  "checked": "2026-12-03"
  }
 }

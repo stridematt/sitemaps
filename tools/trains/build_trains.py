@@ -684,6 +684,9 @@ def apply_status(rides):
         return
     for r in rides:
         s = S.get(r.get('dup_of') or r['id'])
+        if s and s.get('status') in ('soldout', 'update'):
+            apply_update(r, s)
+            continue
         if not s or s.get('status') not in ('postponed', 'cancelled'):
             continue
         r['status'] = s['status']
@@ -697,6 +700,31 @@ def apply_status(rides):
             r['season'] = s['season']
         if s.get('tickets'):
             r['tickets'] = s['tickets']
+
+
+def apply_update(r, s):
+    """Dec 3 2026: a ride that still runs but whose guide text is out of date (status.json "soldout" or "update",
+    checked on the operator's own page). "soldout" marks every departure sold out; either kind can correct the
+    dropped dates, the departure times, the ticket tiers and the tickets / season / price lines."""
+    for d in s.get('drop_dates') or []:
+        (r.get('sched') or {}).pop(d, None)
+    if s.get('times'):
+        r['sched'] = {d: list(s['times']) for d in (r.get('sched') or {d: [] for d in r.get('dates') or []})}
+        r['times'] = list(s['times'])
+    if r.get('sched') is not None and (s.get('drop_dates') or s.get('times')):
+        r['dates'] = sorted(r['sched'])
+        if r['dates']:
+            r['start'], r['end'] = r['dates'][0], r['dates'][-1]
+        r['departures'] = sum(max(1, len(v)) for v in r['sched'].values())
+    if s.get('tiers'):
+        r['tiers'] = s['tiers']
+    for k in ('price', 'price_low', 'price_high', 'tickets', 'season'):
+        if s.get(k) is not None:
+            r[k] = s[k]
+    if s.get('status') == 'soldout':
+        r['sold_out'], r['few_left'] = True, False
+        r['sold_dates'] = sorted(r.get('sched') or r.get('dates') or [])
+    r['status_note'], r['status_source'], r['status_checked'] = s.get('note'), s.get('source'), s.get('checked')
 
 
 def apply_stations(rides):
