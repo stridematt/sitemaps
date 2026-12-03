@@ -91,10 +91,11 @@ function trIndex(d, db) {
   for (const t0 of d.trains) {
     const o = db && db.get(t0.id);
     if (o && o.status && o.status !== "live") continue;
+    const off0 = t0.status === "postponed" || t0.status === "cancelled";
     let t = o ? { ...t0, sold_out: !!o.sold_out, few_left: !!o.few_left, book: o.ticket_url || t0.book, price_low: o.price_low ?? t0.price_low, price_high: o.price_high ?? t0.price_high } : t0;
     // the train database's departures and prices win over the JSON (the same research, updated without a deploy)
     const key = t0.dup_of || t0.id, s = db && db.sched && db.sched.get(key), tiers = db && db.tiers && db.tiers.get(key), meta = db && db.meta && db.meta.get(key);
-    if (s || tiers || meta) {
+    if ((s || tiers || meta) && !off0) {
       t = { ...t };
       if (s && Object.keys(s.sched).length) {
         const dates = Object.keys(s.sched).sort();
@@ -301,10 +302,12 @@ function trEvent(t, day, url, eventId) {
   if (t.minutes) ev.duration = `PT${Math.floor(t.minutes / 60) ? Math.floor(t.minutes / 60) + "H" : ""}${t.minutes % 60 ? (t.minutes % 60) + "M" : ""}`;
   const off = trOffer(t, day); if (off) ev.offers = off;
   if (t.image) ev.image = [t.image];
-  const sch = trSchedules(t); if (sch) ev.eventSchedule = sch;
+  // a postponed or cancelled ride lists no departures (the train database can still hold the old ones)
+  const offSeason = t.status === "postponed" || t.status === "cancelled";
+  const sch = offSeason ? null : trSchedules(t); if (sch) ev.eventSchedule = sch;
   // the next 30 departures as dated events (Google's Rich Results Test stopped reading a page whose structured data
   // carried 67 departures, 120 KB, Golden on Dec 2 2026; the full season is still in eventSchedule and on the page)
-  if (runs.length > 1) ev.subEvent = runs.slice(0, 30).map(([d, hm, sold]) => {
+  if (runs.length > 1 && !offSeason) ev.subEvent = runs.slice(0, 30).map(([d, hm, sold]) => {
     const o = sold ? trOffer(t, day, true) : off;
     return { "@type": "Event", "@id": `${id}-${d}${hm ? "-" + hm.replace(":", "") : ""}`, name: `${t.name}, ${trDateLong(d)}${hm ? " at " + trTime(hm) : ""}`,
       description: trClip(`${t.name} in ${t.town}, ${t.st}: one departure of the ${TR_YEAR} season. ${trLede(t) || ""}`, 200),
