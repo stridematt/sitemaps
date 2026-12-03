@@ -230,10 +230,14 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
 1. **Collection**: if the state has none, add a Blog page (side-by-side layout) under *Not Linked*, title
    "<State> Events", slug `<state>-events`. Copy the events collection's Page Header and Post Blog Item code injection
    into it with `6ae8c64da7d5c013a6eb8e11` replaced by the new collection id (the CSS is scoped by collection id), and turn
-   on "hide category and tag pages from search". Delete the sample posts Squarespace adds.
+   on "hide category and tag pages from search". Delete the sample posts Squarespace adds with
+   `DELETE /api/content-items/<id>` (back them up first). Setting `workflowState: 2` through the API returns 200 but does
+   not stick, and a live sample post becomes the flagship's "next post" link.
 2. **Post**: POST `/api/content-items` into the new collection with urlId `<city>/best-christmas-activities`, copying
-   the old post's layout, title, excerpt, SEO title and description, post code injection and featured image
-   (`systemDataId` and friends), with no tags or categories. Rewrite the page's own old path to the new one
+   the old post's layout, title, excerpt, SEO title and description, post code injection, featured image
+   (`systemDataId` and friends) and social image (`seoData.seoImageId`; without it the page has no `og:image`), with no
+   tags or categories. Set `publishOn` to the old post's date, or Squarespace's own Article schema says the move date
+   while our BlogPosting says the original. Rewrite the page's own old path to the new one
    (`/christmas-events/<old>(?![a-z0-9/-])`), leaving its today page (`/<old>/this-weekend`) alone.
 3. **Database**: the SQL file (step above) marks the old row gone and adds the new live row; the Worker then 301s the
    old address and rewrites every link to it (within 5 minutes).
@@ -298,6 +302,22 @@ LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
 - **Check sensory claims on the host page.** The Griffith Park train's own FAQ said 5 to 7 pm is its peak every night,
   the opposite of our "5 pm is quietest" tip; the same check found LA Ballet's relaxed Nutcracker and the Zoo's
   KultureCity bags, both now in `#rtt-calm`.
+- **`$1` swallowed prices** (LA): text put into the page with `String.replace(x, replacementString)` treats `$1`, `$2`
+  and so on in the inserted text as placeholders. "$19.99" became "9.99" and "$10" became "0" on five cards. Always
+  pass a function (`replace(x, () => text)`), and before saving check that no card has a nested
+  `<span class="rtt-xc__sr">` inside its own `rtt-xc__v`.
+- **Free versus paid comes from the directory.** The Worker moves a card to the free or paid section by the directory's
+  `is_free`, which the detail backfill reads once from the event page's own schema (offers price 0 or
+  `isAccessibleForFree`). When an event turns out to be free, fix the event page's schema too, then have Matt run
+  `npx wrangler d1 execute rally-events --remote --command "UPDATE events SET detail_at=NULL WHERE slug='<slug>'"` so
+  the next 15-minute run re-reads it.
+- **"No price listed" is not "free".** Prices usually sit on the ticket page, not the info page: tscheckout,
+  sharpseating, arts-people, zentix, Fever, Eventbrite and box-office carts all list them. Mark an event free only when
+  the host says so; otherwise give the real price or range (`AggregateOffer`) or leave it ticketed with the link.
+- **Check that each card's links belong to its host.** Both Grove cards and their event pages sent readers to The
+  Americana at Brand. Compare the host link, the `data-cal` link and the schema offer URL on every card.
+- **Find a card by its heading link** (`class="rtt-evp-h" href="/christmas-events/<slug>"`), not the first link to the
+  event: the intro links some events before their card, and slicing from there corrupted the page in a dry run.
 - **Uniqueness check before saving**: compare each planner section with the last flagship city using 6-word phrases.
   Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
