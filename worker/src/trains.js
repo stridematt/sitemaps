@@ -1524,8 +1524,10 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
       if (!ev.duration && mine.duration) ev.duration = mine.duration;
       ev.audience = mine.audience;
       // each departure points at the page's own location (the ride-page station node is not on event pages)
-      if (ev.location && typeof ev.location === "object" && !Array.isArray(ev.location) && !ev.location["@id"]) ev.location["@id"] = url + "#place";
-      const locRef = ev.location && ev.location["@id"] ? { "@id": ev.location["@id"] } : null;
+      // the page's place (an object, or the first of a list) gets an @id the departures can point at
+      const loc0 = Array.isArray(ev.location) ? ev.location[0] : ev.location;
+      if (loc0 && typeof loc0 === "object" && !loc0["@id"] && loc0["@type"]) loc0["@id"] = url + "#place";
+      const locRef = loc0 && loc0["@id"] ? { "@id": loc0["@id"] } : null;
       const evImgs = [].concat(ev.image || []).map((i) => typeof i === "string" ? i : i && (i.url || i.contentUrl)).filter(Boolean);
       if (mine.subEvent && !ev.subEvent) ev.subEvent = mine.subEvent.map((s) => ({ ...s, location: locRef || s.location, ...(evImgs.length && !s.image ? { image: [evImgs[evImgs.length - 1]] } : {}) }));
       if (mine.eventSchedule && !ev.eventSchedule) ev.eventSchedule = mine.eventSchedule;
