@@ -887,13 +887,16 @@ var PAST_CSS = "<style>.rtt-fp__h .rtt-fp__k--in.rtt-fp__k--past{color:#7a6f63}.
     }
     let g = j["@graph"] || [j];
     const drop = /* @__PURE__ */ new Set();
+    /* Dec 3 2026: a node saved with only its first date (a run of shows) stays while its card still has dates to come;
+       mdLd then gives it the right dates */
+    const lastBy = new Map(cards.map((c) => [c.id, c.last || ""]));
     g = g.filter((x) => {
       if (x["@type"] !== "Event") return true;
       const id = String(x["@id"] || ""), u = String(x.url || "");
       const key = "ev-" + (id.split("#event-")[1] || "");
       const end = String(x.endDate || x.startDate || "").slice(0, 10);
       const us = u.replace(/^.*\/christmas-events\//, "").split(/[#?]/)[0];
-      if (gone.has(key) || gone.has(u.split("#")[1]) || goneSlugs.has(us) || !seasonOver && end && end < today) {
+      if (gone.has(key) || gone.has(u.split("#")[1]) || goneSlugs.has(us) || !seasonOver && end && end < today && !((lastBy.get(key) || "") >= today)) {
         drop.add(id);
         return false;
       }
