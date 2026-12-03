@@ -1,0 +1,64 @@
+{
+ "wa-chehalis": {
+  "lede": "The Chehalis-Centralia Railroad & Museum runs Washington's Polar Express from its depot at 1101 SW Sylvenus Street in Chehalis, on former Milwaukee Road track, in 1920s coaches and a 1920s business car. Every 2026 departure is sold out, and tickets for 2027 go on sale September 1, 2027, online only, so mark the date.",
+  "sections": [
+   {
+    "h": "Everyone sits at a table",
+    "p": [
+     "Regular coach, $69 a seat, puts everyone at tables for four in 1920s coaches, and you choose your own seats. A party smaller than four can buy the empty seats to keep the table to itself; otherwise other riders fill them. The railroad warns that aisles and tables are very close together. Hot chocolate dancers and story characters work the aisle, and the chef serves a freshly baked chocolate peppermint cookie.",
+     "First class is the Spokane, Portland & Seattle Railway's business car No. 99, sold as private spaces: the Parlor at the rear, with overstuffed chairs and a 180-degree view for six or seven, and the Dining Room around a single table for eight, with flat fees listed this season of $498 and $664. Every passenger in the car gets a souvenir mug, with a tote bag for every four mugs. The railroad recommends the business car for children with sensory processing concerns."
+    ]
+   },
+   {
+    "h": "Dress for a 1950s level of heat",
+    "p": [
+     "The railroad is upfront: the equipment has limited heating by 1950s standards, so blankets, fuzzy pajamas and scarves are encouraged. The only restroom on the train is an RV-style portable toilet in the coach, and it is not accessible, so use the depot restrooms before boarding. Snacks and water are sold in the depot.",
+     "Strollers and infant car seats stay at the depot because there is no room on the train. Children two and under ride free on a lap. The trip takes 75 minutes, and caribou cross the tracks just before the train reaches the North Pole, where Santa and his elves board for the ride home."
+    ]
+   },
+   {
+    "h": "Ask for a non-dairy cocoa when you book",
+    "p": [
+     "The railroad can provide non-dairy, vegan and gluten-free options; note any dietary needs in the comment box when you buy. Arrive half an hour before departure, check in at the ticket counter for your boarding pass and golden ticket, and line up on the deck for the conductor.",
+     "Holiday trains cannot take wheelchairs or walkers, because doorways and aisles are too narrow; they can be left in the depot, and there are ramps to the depot and train and pre-boarding for anyone who needs help. Parking is a gravel lot with accessible spaces."
+    ]
+   },
+   {
+    "h": "All sales are final",
+    "p": [
+     "Tickets cannot be refunded, cancelled or moved to other dates. You can give them to another family, who must bring the transaction number matching the buyer's last name. Trains run Fridays in December at 4:30 and 7 pm and weekends at 2, 4:30 and 7 pm.",
+     "The railroad began in 1986, when Chehalis residents set out to restore a 1916 Baldwin logging locomotive, Cowlitz, Chehalis & Cascade No. 15, that had sat in a city park for 30 years. Passenger trains started in 1989. No. 15 needs specialized repairs and is not running, so the Polar Express is pulled by diesel No. 6; the steam engine is on display at the depot."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When do Chehalis Polar Express tickets go on sale for 2027?",
+    "September 1, 2027, online only. Every 2026 departure is sold out."
+   ],
+   [
+    "What is first class on the Chehalis-Centralia Polar Express?",
+    "Private spaces in the 1920s SP&S business car No. 99: the rear Parlor for six or seven, or the Dining Room for eight, each with souvenir mugs. The railroad recommends it for children with sensory processing concerns."
+   ],
+   [
+    "Is the Chehalis Polar Express train heated?",
+    "Only partly. The railroad says heating is limited by 1950s standards, so bring blankets and warm pajamas."
+   ],
+   [
+    "Can the Chehalis-Centralia Polar Express accommodate food allergies?",
+    "Yes. The railroad can provide non-dairy, vegan and gluten-free options if you note them in the comments when you book."
+   ],
+   [
+    "How much is the Chehalis Polar Express?",
+    "Regular coach is $69 a seat at tables of four. First class in the 1920s business car is sold as private spaces: the Parlor for six or seven and the Dining Room for eight."
+   ]
+  ],
+  "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
+  "sources": [
+   "https://steamtrainride.com/the-polar-express/",
+   "https://steamtrainride.com/about-our-history/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
+ }
+}
