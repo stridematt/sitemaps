@@ -7,6 +7,16 @@ what every city already gets, and the steps to roll it out to one more city. The
 [today-pages.md](today-pages.md). For the full researched, hand-written standard (New York City, Dec 2 2026), see
 [city-flagship-playbook.md](city-flagship-playbook.md).
 
+> **Address rule from Dec 2, 2026 (Matt): every city page that is built or upgraded from now on lives in its state's own
+> collection at `/<state>-events/<city>/best-christmas-activities`** (New York City:
+> `/new-york-events/new-york-city/best-christmas-activities`; Los Angeles:
+> `/california-events/los-angeles/best-christmas-activities`). The old `/christmas-events/<city>-<st>` page 301s to it
+> once the database move is in, and every link to it is rewritten. Event pages, today pages
+> (`/christmas-events/<city>-<st>/this-weekend`) and state guides keep their `/christmas-events/` addresses. Do the move
+> first, before any other work on the city: the steps are section 0 of
+> [city-flagship-playbook.md](city-flagship-playbook.md). Pages not yet upgraded stay at `/christmas-events/<city>-<st>`
+> until their turn; the Worker upgrades on this page apply at either address.
+
 ## What every city page already gets (no action)
 
 | Feature | Where | Notes |
