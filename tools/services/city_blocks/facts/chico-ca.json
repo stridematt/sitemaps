@@ -1,0 +1,61 @@
+{
+  "city": "Chico", "slug": "chico-ca", "region": "CA", "tzOffset": -8, "lat": 39.7285, "lon": -121.8375,
+  "date": "2026-12-24", "verifiedOn": "2026-12-03", "verifiedLabel": "December 3, 2026",
+  "listedChurches": 25,
+  "churches": [
+    {"id": "bidwell", "name": "Bidwell Memorial Presbyterian Church", "short": "Bidwell", "page": "/churches/bidwell-memorial-presbyterian-church-chico-ca", "address": "208 W 1st St, Chico, CA 95928", "lat": 39.73042, "lon": -121.84221, "area": "downtown", "contact": "(530) 343-1484", "sources": ["https://bidwell.churchcenter.com/registrations/events/4008810"]},
+    {"id": "grace", "name": "Grace Community Church", "short": "Grace", "page": "/churches/grace-community-church-chico-ca", "address": "2346 Floral Ave, Chico, CA 95926", "lat": 39.75827, "lon": -121.82917, "area": "north", "contact": "gracechico.org", "sources": ["https://gracechico.churchcenter.com/registrations/events/3951249"]},
+    {"id": "opentable", "name": "Open Table Church", "short": "Open Table", "page": "/churches/open-table-church-chico-ca", "address": "2090 Amanda Way, Chico, CA 95928 (Little Chico Creek Elementary School)", "lat": 39.7335, "lon": -121.79885, "area": "east", "contact": "opentable.church", "sources": ["https://open-table-church-500233.churchcenter.com/calendar/event/241567836"]},
+    {"id": "redeemer", "name": "Redeemer Evangelical Lutheran Church", "short": "Redeemer", "page": "/churches/redeemer-evangelical-lutheran-church-chico-ca", "address": "750 Moss Ave, Chico, CA 95926", "lat": 39.74678, "lon": -121.82037, "area": "north", "contact": "(530) 342-6085", "sources": ["https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf"]},
+    {"id": "neighborhood", "name": "Neighborhood Church", "short": "Neighborhood Church", "page": null, "address": "2801 Notre Dame Blvd, Chico, CA 95928", "lat": null, "lon": null, "area": "notredame", "contact": "(530) 343-6006", "sources": ["https://www.ncchico.org/"]},
+    {"id": "efcc", "name": "Evangelical Free Church of Chico", "short": "Evangelical Free", "page": null, "address": "1193 Filbert Ave, Chico, CA 95926", "lat": 39.7435, "lon": -121.82316, "area": "notredame", "contact": "(530) 343-6022", "sources": ["https://www.efcchico.org/christmas"]}
+  ],
+  "services": [
+    {"church": "bidwell", "date": "2026-12-24", "time": "15:00", "name": "Family Service", "tags": ["kids"]},
+    {"church": "bidwell", "date": "2026-12-24", "time": "16:15", "name": "Family Service", "tags": ["kids"]},
+    {"church": "bidwell", "date": "2026-12-24", "time": "17:30", "name": "Lessons & Carols by candlelight (modern)", "tags": ["candlelight"]},
+    {"church": "bidwell", "date": "2026-12-24", "time": "20:00", "name": "Lessons & Carols by candlelight (traditional)", "tags": ["candlelight"]},
+    {"church": "grace", "date": "2026-12-24", "time": "10:30", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "grace", "date": "2026-12-24", "time": "12:00", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "grace", "date": "2026-12-24", "time": "13:30", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "grace", "date": "2026-12-24", "time": "15:00", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "grace", "date": "2026-12-24", "time": "16:30", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "grace", "date": "2026-12-24", "time": "18:00", "name": "Candlelight service", "tags": ["candlelight", "kids"], "note": "Nursery through age 5 Christmas experience"},
+    {"church": "opentable", "date": "2026-12-24", "time": "16:00", "end": "17:30", "name": "Christmas Eve Service", "tags": [], "note": "Listed 4:00 to 5:30 PM"},
+    {"church": "redeemer", "date": "2026-12-24", "time": "19:00", "name": "Christmas Candlelight Service", "tags": ["candlelight"]},
+    {"church": "neighborhood", "date": "2026-12-23", "time": "18:30", "end": "20:30", "name": "Christmas Candlelight Service", "tags": ["candlelight", "kids", "free"], "note": "Free, all ages, children's stories and live music"},
+    {"church": "efcc", "date": "2026-12-23", "time": "17:00", "name": "Jingle Jam", "tags": ["kids"], "note": "Family event"},
+    {"church": "efcc", "date": "2026-12-23", "time": "19:00", "name": "Carols, Scripture and candlelight", "tags": ["candlelight"], "note": "No December 24 service"},
+    {"church": "redeemer", "date": "2026-12-25", "time": "10:00", "name": "Christmas Day Divine Service", "tags": []}
+  ],
+  "pickers": [
+    {"id": "kids", "label": "With young children", "match": {"tag": "kids"}},
+    {"id": "candle", "label": "Candlelight", "match": {"tag": "candlelight"}},
+    {"id": "midday", "label": "Morning or midday (Dec 24)", "match": {"date": "2026-12-24", "before": "14:00"}},
+    {"id": "dark", "label": "After dark (Dec 24)", "match": {"date": "2026-12-24", "afterDark": true}},
+    {"id": "night23", "label": "The night before (Dec 23)", "match": {"date": "2026-12-23"}},
+    {"id": "day", "label": "Christmas Day", "match": {"date": "2026-12-25"}}
+  ],
+  "areas": [
+    {"id": "downtown", "name": "Downtown", "blurb": "Bidwell Memorial Presbyterian is at 208 W 1st St, and St. Augustine of Canterbury Anglican (2026 times not posted) is at 228 Salem St, about 0.2 km away. Bidwell has the widest evening choice here: Family Services at 3:00 and 4:15 PM, then candlelight at 5:30 and 8:00 PM."},
+    {"id": "north", "name": "North Chico: Floral Ave and Moss Ave", "blurb": "Grace Community (2346 Floral Ave) holds six candlelight services from 10:30 AM to 6:00 PM, and Redeemer Lutheran (750 Moss Ave) holds candlelight at 7:00 PM. The two are about 1.5 km apart, so an afternoon at Grace and an evening at Redeemer is easy to link. St. John's Episcopal is also on Floral Ave and had not posted Christmas times."},
+    {"id": "east", "name": "East side", "blurb": "Open Table Church meets at Little Chico Creek Elementary School, 2090 Amanda Way, for its 4:00 to 5:30 PM service. Promise Church is on Chico Canyon Rd and had not posted 2026 times."},
+    {"id": "notredame", "name": "The night before: Notre Dame Blvd and Filbert Ave", "blurb": "Neighborhood Church (2801 Notre Dame Blvd) and Evangelical Free Church (1193 Filbert Ave) both hold candlelight services on Wednesday, December 23, and neither holds a December 24 service."}
+  ],
+  "plans": [
+    {"id": "p1", "title": "Family first, candlelight later", "from": {"church": "bidwell", "time": "15:00"}, "to": {"church": "redeemer", "time": "19:00"}, "text": "Start with Bidwell's Family Service downtown, then finish the night at Redeemer's candlelight service."},
+    {"id": "p2", "title": "A north-side evening", "from": {"church": "grace", "time": "16:30"}, "to": {"church": "redeemer", "time": "19:00"}, "text": "Grace's 4:30 PM candlelight service starts just before sunset. Redeemer's service starts after dark."},
+    {"id": "p3", "title": "Early service, then the late candlelight", "from": {"church": "opentable", "time": "16:00", "useEnd": true}, "to": {"church": "bidwell", "time": "20:00"}, "text": "Open Table's listing ends at 5:30 PM, which leaves the evening open for Bidwell's traditional 8:00 PM candlelight service."}
+  ],
+  "compare": [
+    {"name": "Chico", "slug": "chico-ca", "listed": 25, "confirmed": 4, "services": 12, "first": "10:30", "last": "20:00"},
+    {"name": "Redding", "slug": "redding-ca", "listed": 17, "confirmed": 2, "services": 2, "first": "16:00", "last": "18:00"},
+    {"name": "Yuba City", "slug": "yuba-city-ca", "listed": 12, "confirmed": 1, "services": 2, "first": "17:00", "last": "19:00"}
+  ],
+  "compareAsOf": "2026-12-03",
+  "changes": [
+    {"date": "2026-12-03", "text": "Re-checked all 25 church websites. Confirmed Open Table, Grace, Bidwell and Redeemer on their own event pages or newsletter. Moved St. Augustine of Canterbury Anglican to unconfirmed because it has not posted 2026 times. Added Neighborhood Church and Evangelical Free Church, which hold candlelight services on December 23. Added Christmas events from December 6 to 23."},
+    {"date": "2026-11-16", "text": "First full check of the 25 churches. Five were listed as confirmed for 2026."}
+  ],
+  "rollupMinVerified": 3
+}
