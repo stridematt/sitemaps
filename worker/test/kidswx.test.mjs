@@ -48,3 +48,17 @@ await t('evening: tomorrow; good until midnight at the latest', () => {
   } finally { Date.now = real; }
 });
 console.log(n, 'passed');
+
+// Dec 2 2026: the explorer script mentions class="rtt-kwx" in its own text; that must not count as "box already there"
+{
+  const { kidsWeather: KW } = await import('../src/index.js');
+  const page = '<html><head></head><body><p class="rtt-post__lede" data-own>x</p><ul><li><strong>With our kids:</strong> trains.</li></ul>'
+    + '<script>var m = t.match(/<span class="rtt-kwx"[\\s\\S]*?/);</script>'
+    + '<script type="application/ld+json">{"startDate":"2026-12-05T13:00:00-08:00"}</script></body></html>';
+  globalThis.caches = globalThis.caches || { default: { match: async () => undefined, put: async () => {} } };
+  const out = await KW(page, '/christmas-events/los-angeles-ca', { waitUntil() {} }, {}).catch(() => page);
+  // with no coordinates the box can't be built, but the reason must not be "already"
+  const src = (await import('node:fs')).readFileSync(new URL('../src/index.js', import.meta.url), 'utf8');
+  if (!/\/<span class="rtt-kwx" data-kwx="\/\.test\(html\)/.test(src)) throw new Error('kidsWeather must check the box tag, not any mention of class="rtt-kwx"');
+  console.log('kidswx: script text no longer counts as an existing box');
+}

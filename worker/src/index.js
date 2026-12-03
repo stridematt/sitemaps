@@ -1651,7 +1651,9 @@ async function kidsWeather(html, geoPath, ctx, env) {
   KWX_WHY = "";
   if (!mdOwnCopy(html)) { KWX_WHY = "no-own-copy"; return html; }
   if (!/<li><strong>With our kids:<\/strong>/.test(html)) { KWX_WHY = "no-kids-line"; return html; }
-  if (html.includes('class="rtt-kwx"')) { KWX_WHY = "already"; return html; }
+  // the box itself starts <span class="rtt-kwx" data-kwx=...; the explorer script's own text mentions class="rtt-kwx"
+  // (it refreshes the box in the browser), so a plain includes() saw the script and skipped the box on every page
+  if (/<span class="rtt-kwx" data-kwx="/.test(html)) { KWX_WHY = "already"; return html; }
   let wx = null, ll = null; try { ll = await mdGeo(html, geoPath, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { KWX_WHY = "error:" + String(e && e.message || e).slice(0, 60); wx = null; }
   if (!ll) { KWX_WHY = KWX_WHY || "no-geo"; return html; }
   if (!wx) { KWX_WHY = KWX_WHY || "no-forecast"; return html; }
