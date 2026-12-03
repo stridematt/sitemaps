@@ -1357,11 +1357,25 @@ function sharedPageRequest(request, path) {
   return { path, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
 }
 __name(sharedPageRequest, "sharedPageRequest");
+/* Dec 2 2026: from Dec 2 on, Squarespace sometimes holds a request open past Cloudflare's 100-second limit, and the
+   visitor (Googlebot included: 106 of its 8,506 requests that day) gets a 524 after waiting 100 s. The hangs are rare
+   (about 1 in 3,000 requests, any path, favicon.ico and robots.txt too) and a second request goes through, so a GET or
+   HEAD to the origin that has not answered in 20 s is asked once more; the second try has no time limit of its own. */
+var ORIGIN_RETRY_MS = 20000;
+async function originRetry(req, init) {
+  if (req.method !== "GET" && req.method !== "HEAD") return fetch(req, init);
+  // the timer only covers the wait for the response headers: once they arrive it is cleared, so a big page that is
+  // still streaming its body is never cut off
+  const ac = new AbortController(), timer = setTimeout(() => ac.abort(), ORIGIN_RETRY_MS);
+  try { const r = await fetch(req, { ...(init || {}), signal: ac.signal }); clearTimeout(timer); return r; }
+  catch (e) { clearTimeout(timer); console.log("origin slow, retrying", new URL(req.url).pathname, e && e.name); return fetch(req, init); }
+}
+__name(originRetry, "originRetry");
 function originFetch(request) {
   const plan = cachePlan(request);
-  if (!plan) return fetch(request);
+  if (!plan) return originRetry(request);
   const req = plan.url === request.url ? request : new Request(plan.url, request);
-  return fetch(req, { cf: { cacheEverything: true, cacheTtlByStatus: EDGE_TTL } });
+  return originRetry(req, { cf: { cacheEverything: true, cacheTtlByStatus: EDGE_TTL } });
 }
 __name(originFetch, "originFetch");
 function forBrowser(resp) {
