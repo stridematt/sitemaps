@@ -6,8 +6,9 @@ event by event and written in Matt and Kelsey's voice, and every event has its o
 follow, full schema, and links into the train, today and hub pages. It updates itself every 10 minutes, and collapsed
 sections keep it short to scroll.
 
-Los Angeles (`/california-events/los-angeles/best-christmas-activities`) was the second, on Dec 2, 2026. Everything
-Matt had to point out on LA is written into this file, so the third city should need no corrections.
+Los Angeles (`/california-events/los-angeles/best-christmas-activities`) was the second, on Dec 2, 2026, and Chicago
+(`/illinois-events/chicago/best-christmas-activities`) the third, the same night. Everything Matt had to point out on
+LA and Chicago is written into this file.
 
 Use this file to bring any city to that standard. It covers the research standard, the sections, the writing rules,
 the schema, event pages, internal links, the Worker switches, QA, and every mistake we hit on New York, so the next
@@ -45,16 +46,21 @@ without the state code (`los-angeles`, `new-york-city`).
      and Backspace to fix it.
    - The page name came out as "California EventsBlog": fix it in the page settings.
    - Settings: turn on "hide category and tag pages from search".
+   - The settings save through `POST /api/commondata/SaveCollectionSettings`; read a collection with
+     `GET /api/commondata/GetCollection?collectionId=<id>` to compare it with California's.
    - Code injection: copy the events collection's **Page Header** and **Post Blog Item** code into the new collection,
      replacing every `6ae8c64da7d5c013a6eb8e11` (the events collection id) with the new collection's id. The CSS is
-     scoped by collection id, so without this the page has no styling.
+     scoped by collection id, so without this the page has no styling. Copy from California (it already has the
+     swap pattern): read its `headerInjectCode` and `postItemInjectCode` with GetCollection, swap California's id
+     `6b10b06e80df1229cf5218ff` for the new one, open each code box in Settings › Advanced and set it with
+     `document.querySelector('.CodeMirror').CodeMirror.setValue(...)` (80 KB is too long to type), then press Save.
    - **Delete the sample posts** Squarespace adds: back each one up, then `DELETE /api/content-items/<id>`. Setting
      `workflowState: 2` through the API returns 200 but does not stick, and a live sample post shows up as the city
      page's "next post" link. Check `/<state>-events?format=json` lists only real posts.
 2. **Make the post**: `POST /api/content-items` into the new collection with urlId `<city>/best-christmas-activities`.
    Copy from the old post: layout, title, excerpt, SEO title and description, post code injection, featured image
    (`systemDataId` and friends) and **social image** (`seoData.seoImageId`; without it the page has no `og:image` and
-   shares show no picture). No tags or categories. Set **`publishOn` to the old post's date**, or Squarespace's own
+   shares show no picture). The POST ignores `seoData`: send a PUT straight after with the old post's `seoData`. No tags or categories. Set **`publishOn` to the old post's date**, or Squarespace's own
    Article schema says the move date while our BlogPosting says the original. Inside the stored HTML, rewrite the
    page's own old path to the new one (`/christmas-events/<old>(?![a-z0-9/-])`) and leave the today page
    (`/<old>/this-weekend`) alone.
@@ -62,7 +68,12 @@ without the state code (`los-angeles`, `new-york-city`).
    and folder. It marks the old `pages` row `gone`, adds the new row (`kind city`, `role main`, `folder
    <state>-events`), repoints events' `city_path` and `page_listings`, and writes an audit row. The directory's
    `/api/city-move` only accepts the old folders, so this is run by Matt:
-   `npx wrangler d1 execute rally-events --remote --file tools/moves/<city>.sql`. Within 5 minutes the Worker 301s the
+   `npx wrangler d1 execute rally-events --remote --file tools/moves/<city>.sql`, **from the repo root after
+   `git checkout main && git pull`** (on Chicago it was first run from inside `images-worker/` and could not find the
+   file).
+   **Until this runs, the new page is served raw**: the Worker only builds city pages it knows, so the stored post's
+   "Every <City> event has to earn its spot" and "The corgi behind this list" boxes show, a second "more events" box
+   appears, and "Coming up", the confirmed count and "Past events" are missing. Check the page only after the move. Within 5 minutes the Worker 301s the
    old address and rewrites every link to it across the site (hub, state guide, home page, train guide, today page,
    sitemap).
 4. **Worker** (`worker/src/index.js`, PR, merged by Matt): add the new path to `EXT_PAGES` (explorer cards, folds,
@@ -100,6 +111,9 @@ A city is done when all of these are true. Check each one on the live page, not 
 | 12 | Fast: shared finished-page cache; large scripts and styles moved out of the HTML | 238 to 274 ms cached | same cache |
 | 13 | Phones and accessibility: no sideways scroll at 390px, 12px minimum text, 4.5:1 contrast, focus rings, reduced motion, labelled controls | passed | passed |
 | 14 | No duplicates: one page per event; merged pages 301 to the kept page, and links point straight at it | 4 merged | none needed |
+
+Chicago (Dec 2): 115 cards, 3 TouristTrip, 4 ItemList, 13 trains, 98 nearby towns, 2 new event pages (Maggie Daley
+Skating Ribbon, Walnut Room breakfasts), 1 duplicate merged.
 
 ---
 
@@ -152,6 +166,11 @@ For each line, either a card exists or you have searched and found nothing for 2
   used and why.
 
 ### 2.4 Search cheaply (Firecrawl credit rules)
+
+Matt (Chicago): do page reading in the built-in browser (Claude's browser) where it is available. It renders ticket
+widgets that WebFetch can't (the Goodman's prices only appeared after clicking the List view), costs no credits, and
+loops over a list of host pages in one script.
+
 
 The full rules are in the rally-country-builder skill. In short:
 - `firecrawl_search` with `limit` 5 to 10 and **no** `scrapeOptions` (2 credits). Send every result to
@@ -212,6 +231,11 @@ Open the NYC page beside the new city and compare section by section. On LA Matt
 check them all before saying the page is done.
 
 **Must be there, collapsed the same way as NYC:**
+
+- **Our own intro**: `<p class="rtt-post__lede" data-own>` in Matt and Kelsey's voice. Without `data-own` the Worker
+  adds its generic "How to use this guide" box above ours (two how-to boxes) and the weather box is skipped
+  (`x-rtt-kwx: no-own-copy`). Chicago's old generated intro also sent readers to the Wisconsin guide and to Madison
+  as "the biggest list in the area" (`p.rtt-metro-up`): replace the whole intro and delete that paragraph.
 
 | Piece | Markup | Notes |
 |---|---|---|
@@ -329,6 +353,11 @@ full check found these, all fixed from data we already had. Run the same check o
 - **Page-level**: BlogPosting `description` and the SEO description must not feature an event that has passed (LA's
   said "Hollywood Christmas Parade Nov 29" on Dec 2). Squarespace's Article `datePublished` must match the
   BlogPosting's (fix `publishOn`). Every FAQ question must be visible on the page, word for word.
+
+- **One stored Event node per card.** The Worker expands each stored node into one node per date from `data-cal`, so
+  three stored nodes for the Nutcracker became three copies of every performance (Chicago: 32 duplicate date nodes
+  from 7 events). Keep one node per event page `url` and let the Worker add the dates. Check: count `(url, startDate)`
+  pairs on the served page; every pair once.
 
 Quick way to run it: fetch the live page and every event page it links (from the Mac shell, 2 at a time, retry 429s
 slowly), then compare each city Event node with its card's `data-cal` and with its event page's Event node. The
@@ -454,8 +483,10 @@ Moved to **section 0** at the top of this file: it is the first step for every f
 - **Back up first**, every time: `IndexedDB rtt-sqsp-sync / backups`, key `<id>@<updatedOn>`.
 - Edit `value.html` and `value.wysiwyg.source` to the **same** string, then `PUT` with header `X-CSRF-Token` (the
   `crumb` cookie).
-- Large payloads: build them in the workspace, push to a `content/<city>-*` branch, and `fetch` the raw GitHub URL from
-  the admin tab. Never paste large HTML through the browser tool.
+- Large payloads: build them in the workspace (under `/home/claude`), then hand them to the admin tab through a file
+  input: add `<input type="file" id="rtt-up">` to the admin page with JS (its `onchange` parses the file into
+  `window.__up`), find it with `find`, and send the file with Claude in Chrome `file_upload`. Up to 3.8 MB per call.
+  Never paste large HTML through the browser tool.
 - Stored text uses `&#x27;` for apostrophes and `’` in copy; match both when replacing.
 - After saving, check the served page. The shared cache holds a page for up to 5 minutes; add `?nc=<time>` to skip
   it when checking.
@@ -500,9 +531,15 @@ Moved to **section 0** at the top of this file: it is the first step for every f
     appear within one run. Check: fetch `/sitemap.xml`, then search `sitemap0.xml`, `sitemap1.xml`,
     `sitemap-new-pages.xml`, `sitemap-today-pages.xml` and `sitemap-train-pages.xml` for each path.
 14. **Page weight**: HTML under 2 MB (Google reads the first 2 MB); icons go through the sprite (`x-rtt-ext` third
-    number is the sprite count).
+    number is the sprite count). Aim for 1.9 MB or less. Chicago with 113 cards was served at 2,097,125 bytes, 27
+    bytes under the limit, with 803 KB of JSON-LD; `slimCopy` (per-date copies drop the repeated image set, audience,
+    sameAs, subjectOf, mainEntityOfPage, map link and organizer details) and merging duplicate stored nodes fixed it.
+    Measure with `curl -s <url> | wc -c` after every big save.
 15. **Same anatomy as the last flagship** (3.5): list the `h2`s of both live pages side by side; the new city has every
     section in the same order, with the city name swapped. Read the response headers in the 3.5 table.
+16. **Trains match the train data**: every ride in `#rtt-trains` says what `tools/trains/trains.json` says about
+    `sold_out` and `few_left` (Chicago first listed the sold-out Wheaton Santa Express and Monticello Polar Express as
+    bookable).
 
 ---
 
@@ -553,6 +590,13 @@ Moved to **section 0** at the top of this file: it is the first step for every f
   free. Section 4.3.
 - **No "Christmas events near" section** (LA): the towns list was only in the "Closer to" paragraph. Compare the
   `h2` list with NYC (QA 15); that is how it was found.
+- **Generated intro pointing at another state** (Chicago): the old intro linked the Wisconsin guide and Madison. Read
+  every sentence of the stored intro before keeping it (3.4).
+- **Checked the page before the database move** (Chicago): the raw post showed boxes that should not be there. Run the
+  move first (0.1.3), then compare the `h2` list with LA.
+- **Duplicate stored Event nodes** (Chicago): 4.1.
+- **Two cards for one event** (Chicago): Brookfield Zoo Holiday Magic had a tourism-listing card and the zoo's own
+  card. Remove the weaker card and 301 its event page in `RTT_REDIRECTS`.
 - **Uniqueness check before saving**: compare each planner section with the last flagship city using 6-word phrases.
   Rewrite any shared intro. LA ended at 0.6% (days), 2.9% (break) and 0% (calm) against New York.
 
