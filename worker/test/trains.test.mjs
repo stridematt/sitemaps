@@ -485,7 +485,9 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(out, /<script type="application\/ld\+json">\{"@context":"https:\/\/schema.org","x":"window\.RTT_TG=\(function\(\)\{"\}<\/script>/, "ld+json never touched");
   assert.ok(!/ {2}/.test(out.match(/data-current-styles="([^"]*)"/)[1]), "header styles unpadded");
   assert.equal(TR.trDiet(out), out, "idempotent");
-  ok("lighter train pages: dead site-wide blocks left out, structured data untouched");
+  assert.equal((out.match(/id="rtt-no-rta"/g) || []).length, 1, "the 2027 ticket alert widgets are switched off, once");
+  assert.ok(out.indexOf('window.RTA_INLINE_ONLY="/rta-off"') < out.indexOf("window.keepMe=1"), "before any site script runs");
+  ok("lighter train pages: dead site-wide blocks left out, structured data untouched, 2027 alert widgets off");
 }
 // Pick your Christmas train: days, the first open day's departures, the ticket button, and sold-out days disabled
 {

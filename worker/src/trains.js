@@ -987,6 +987,7 @@ var TR_DIET = [
   ['id="rtt-plan-loader"', "plan loader: /christmas-events pages only"],
   ['id="rtt-vt-loader"', "view loader: /christmas-events pages only"],
   ['id="rtt-prefill"', "organizer form prefill: the verify and list forms only"],
+  [".rta.rta--inline { --ink: #2b2622;", "2027 ticket alert inline widgets (off on train pages since Dec 3 2026, Matt): the click-out pop-up replaces them"],
   ['id="rtt-org-l10n"', "organizer pages in every language: localizes the verify and list forms; elsewhere it only adds ?cc= to the one footer link, and the form page detects the country itself"]
 ];
 function trDiet(html) {
@@ -996,6 +997,10 @@ function trDiet(html) {
     for (const [sig] of TR_DIET) if (m.includes(sig)) return "";
     return m;
   });
+  // Dec 3 2026 (Matt): the 2027 ticket alert widgets ("Christmas trains sell out fast", "Get the 2027 ticket alert"
+  // buttons under each ride) are off on every train page; the click-out pop-up is the only sign-up now. The widget
+  // script lives in rtt-site-v1.js and stands down when RTA_INLINE_ONLY names another page, so set that before it runs.
+  if (!out.includes('id="rtt-no-rta"')) out = out.replace(/<head\b[^>]*>/, (h) => `${h}<script id="rtt-no-rta">window.RTA_INLINE_ONLY="/rta-off";</script><style id="rtt-no-rta-css">.rta.rta--inline,.rta-jump{display:none!important}</style>`);
   // the header's style settings arrive padded with thousands of spaces per line (a Squarespace quirk)
   out = out.replace(/(data-current-styles=")([^"]*)"/g, (m, a, v) => a + v.replace(/\s+/g, " ") + '"');
   return out;
