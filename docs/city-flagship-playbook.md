@@ -209,7 +209,7 @@ A card without an event page is invisible to the counts, and passes no authority
 | Switch | What it does | For a new city |
 |---|---|---|
 | `MD_PAGES` | the standard city upgrades ([city-pages.md](city-pages.md)) | usually already on |
-| move in the database (`pages`, kind `city`) | per-state address, 301 from the old one, all links rewritten | `POST /api/city-move` in the directory |
+| move in the database (`pages`, kind `city`) | per-state address, 301 from the old one, all links rewritten | `/api/city-move` only knows the old folders, so run a SQL file like `tools/moves/los-angeles.sql` with wrangler |
 | `EXT_PAGES` | explorer cards, folds, live weather, sprite icons, externalized scripts/styles, shared page cache | add the city path |
 | `FOLDS` | which sections collapse and their labels | **the "Towns near New York City" label is hard-coded**: make it read the city name before the second city goes on |
 | `kidsWeather` (+ `data-until`) | weather box: before noon today's high/low; noon to 7 pm "now and tonight"; after 7 pm tomorrow | needs the city's coordinates |
@@ -222,6 +222,23 @@ After changing explorer code, rebuild the assets: `node worker/scripts/build_exp
 list in `.github/workflows/worker.yml`. Merging to `main` deploys.
 
 ---
+
+## 7b. Moving a city to its per-state collection (do this first, before any other build step)
+
+Every flagship lives at `/<state>-events/<city>/best-christmas-activities` (NYC: `/new-york-events/new-york-city/...`,
+LA: `/california-events/los-angeles/...`). Missed on LA at first; the steps:
+1. **Collection**: if the state has none, add a Blog page (side-by-side layout) under *Not Linked*, title
+   "<State> Events", slug `<state>-events`. Copy the events collection's Page Header and Post Blog Item code injection
+   into it with `6ae8c64da7d5c013a6eb8e11` replaced by the new collection id (the CSS is scoped by collection id), and turn
+   on "hide category and tag pages from search". Delete the sample posts Squarespace adds.
+2. **Post**: POST `/api/content-items` into the new collection with urlId `<city>/best-christmas-activities`, copying
+   the old post's layout, title, excerpt, SEO title and description, post code injection and featured image
+   (`systemDataId` and friends), with no tags or categories. Rewrite the page's own old path to the new one
+   (`/christmas-events/<old>(?![a-z0-9/-])`), leaving its today page (`/<old>/this-weekend`) alone.
+3. **Database**: the SQL file (step above) marks the old row gone and adds the new live row; the Worker then 301s the
+   old address and rewrites every link to it (within 5 minutes).
+4. **Worker**: put the new path in `EXT_PAGES`; add `/<state>-events/*` to `images-worker/wrangler.toml` and deploy it
+   with `npx wrangler deploy` from `images-worker/` (it is not on Workers Builds).
 
 ## 8. Editing the stored Squarespace post (safely)
 
