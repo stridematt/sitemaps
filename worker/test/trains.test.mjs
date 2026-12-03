@@ -88,6 +88,22 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide: comparison table, glance panel from the data, FAQ and promo tidy-up");
 }
 
+/* 1c. state guide internal links: state events guide and town guides, train museums, Christmas Live (Dec 3 2026) */
+{
+  const links = { "new-york": { events: ["/christmas-events/new-york", 812, 301, 140], cities: [["/christmas-events/utica-ny", "Utica", 12], ["/christmas-events/albany-ny", "Albany", 9]], museum_guide: "/museums/train-museums-new-york", museums: [["/museums/adirondack-railroad-utica-new-york", "Adirondack Railroad"]], museum_count: 30 } };
+  const D3 = { ...DATA, state_links: links, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, museum: "/museums/adirondack-railroad-utica-new-york", near_city: ["/christmas-events/utica-ny", "Utica", 12, 1] } : x) };
+  const h = await TR.trGuideLayer(GUIDE, "new-york", TR.trIndex(D3, null), null);
+  assert.equal((h.match(/id="day-out"/g) || []).length, 1, "one Make a day of it section");
+  assert.match(h, /<a href="\/christmas-events\/new-york">812 events in 140 towns<\/a>/);
+  assert.match(h, /<a href="\/christmas-events\/utica-ny">Utica<b>12<\/b><\/a>/);
+  assert.match(h, /<a href="\/museums\/train-museums-new-york">30 railroad museums and heritage lines<\/a>/);
+  assert.match(h, /href="\/christmas-live-around-the-world"/);
+  assert.match(h, /<p class="rtt-ride-near">Near this train: <a href="\/christmas-events\/utica-ny">Christmas events in Utica<\/a> \(12 events\)/);
+  const bare = await TR.trGuideLayer(GUIDE, "new-york", T, null);
+  assert.ok(!/id="day-out"/.test(bare), "no section without link data");
+  ok("state guide: links to the state's Christmas events, town guides, train museums and Christmas Live");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);

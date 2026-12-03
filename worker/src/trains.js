@@ -120,7 +120,7 @@ function trIndex(d, db) {
     byPage.set(t.page, t); byId.set(t.id, t);
   }
   const uniq = list.filter((t) => !t.dup_of);
-  return { db, list, uniq, byState, byPage, byId, cityNear: d.city_near || {}, cityPages: new Set(d.city_pages || []), generated: d.generated, source: db ? "d1+json" : "json" };
+  return { db, list, uniq, byState, byPage, byId, links: d.state_links || {}, cityNear: d.city_near || {}, cityPages: new Set(d.city_pages || []), generated: d.generated, source: db ? "d1+json" : "json" };
 }
 
 /* ---------- small helpers ---------- */
@@ -670,6 +670,57 @@ function trTidyGuide(html) {
       .replace(/<div class="rtt-pf__buy">[\s\S]*?<\/a>\s*<\/div>/g, "");
   }).join("");
 }
+/* ---------- "Make a day of it": internal links from each state guide (Dec 3 2026, Matt) ---------- */
+// The state's Christmas events guide and its biggest town guides (near the trains first), the train museum guide and
+// the railroads' own museum pages, and Christmas Live. Built from trains.json state_links (counts from the counts job).
+var TR_LIVE_PATH = "/christmas-live-around-the-world";
+function trNumFmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+function trDayOutLinks(st, list, L) {
+  const sn = TR_STATE_NAMES[list[0].st] || st; if (!L) return "";
+  const ev = L.events, cities = L.cities || [], mus = L.museums || [];
+  const ic = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const evCard = ev ? `<div class="rtt-dx__c"><p class="rtt-dx__k">${ic('<path d="M12 3l2.6 5.4 5.9.9-4.3 4.1 1 5.9L12 16.6 6.8 19.3l1-5.9-4.3-4.1 5.9-.9z"/>')}Christmas events in ${trEsc(sn)}</p>
+<p class="rtt-dx__h"><a href="${trEsc(ev[0])}">${trNumFmt(ev[1])} events in ${trNumFmt(ev[3])} towns</a></p><p class="rtt-dx__p">${trNumFmt(ev[2])} of them free: Santa visits, tree lightings, markets, parades and lights, each with its dates and times.</p>
+${cities.length ? `<ul class="rtt-dx__l" role="list">${cities.map(([u, n, c]) => `<li><a href="${trEsc(u)}">${trEsc(n)}<b>${c}</b></a></li>`).join("")}</ul>` : ""}<a class="rtt-dx__go" href="${trEsc(ev[0])}">All Christmas events in ${trEsc(sn)}<span aria-hidden="true"> →</span></a></div>` : "";
+  const muCard = L.museum_guide || mus.length ? `<div class="rtt-dx__c"><p class="rtt-dx__k">${ic('<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>')}Train museums in ${trEsc(sn)}</p>
+<p class="rtt-dx__h">${L.museum_guide ? `<a href="${trEsc(L.museum_guide)}">${L.museum_count ? `${L.museum_count} railroad museums and heritage lines` : `Railroad museums in ${trEsc(sn)}`}</a>` : `The railroads on this page`}</p><p class="rtt-dx__p">The places that run these Christmas trains, with their year-round rides, exhibits and visiting hours.</p>
+${mus.length ? `<ul class="rtt-dx__l rtt-dx__l--m" role="list">${mus.map(([u, n]) => `<li><a href="${trEsc(u)}">${trEsc(n)}</a></li>`).join("")}</ul>` : ""}${L.museum_guide ? `<a class="rtt-dx__go" href="${trEsc(L.museum_guide)}">Every train museum in ${trEsc(sn)}<span aria-hidden="true"> →</span></a>` : `<a class="rtt-dx__go" href="/train-museums">Train museums in every state<span aria-hidden="true"> →</span></a>`}</div>` : "";
+  const liveCard = `<div class="rtt-dx__c rtt-dx__c--live"><p class="rtt-dx__k">${ic('<circle cx="12" cy="12" r="3"/><path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7"/>')}Christmas Live</p>
+<p class="rtt-dx__h"><a href="${TR_LIVE_PATH}">Watch Christmas around the world</a></p><p class="rtt-dx__p">Tree lightings, markets, parades and Santa, filmed by their own organizers and free to watch from ${trEsc(sn)}. On Christmas Eve, follow Rally's train around the world live.</p>
+<a class="rtt-dx__go" href="${TR_LIVE_PATH}">Open Christmas Live<span aria-hidden="true"> →</span></a></div>`;
+  return `<style id="rtt-dx-css">.rtt-dx{margin:8px 0 30px}.rtt-post .rtt-dx .rtt-dx__k0{margin:0 0 2px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:#b4441a!important}.rtt-post .rtt-dx .rtt-dx__h0{margin:0 0 12px!important;font:600 clamp(22px,3vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-dx__g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.rtt-dx__c{display:flex;flex-direction:column;padding:16px 16px 14px;border-radius:18px;background:#fff;border:2px solid #f0dcc2;box-shadow:0 8px 22px -16px rgba(59,36,18,.35)}
+.rtt-dx__c--live{background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 75%);border-color:#152033}
+.rtt-post .rtt-dx .rtt-dx__k{display:flex;align-items:center;gap:8px;margin:0 0 8px!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.12em;text-transform:uppercase;color:#b4441a!important}
+.rtt-dx__k svg{width:26px;height:26px;padding:4px;border-radius:50%;background:#152033;color:#f2c14e;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.rtt-dx__c--live .rtt-dx__k svg{background:#f2c14e;color:#152033}
+.rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__k{color:#f2c14e!important}
+.rtt-post .rtt-dx .rtt-dx__h{margin:0 0 4px!important;font:600 19px/1.25 "Fraunces",Georgia,serif!important}
+.rtt-post .rtt-dx .rtt-dx__h a{color:#2b2622!important;text-decoration:none!important}.rtt-post .rtt-dx .rtt-dx__h a:hover{text-decoration:underline!important}
+.rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__h a{color:#fff!important}
+.rtt-post .rtt-dx .rtt-dx__p{margin:0 0 10px!important;font:500 14.5px/1.5 "Nunito",sans-serif!important;color:#5f5650!important}
+.rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__p{color:#c9d2e0!important}
+.rtt-post ul.rtt-dx__l{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px!important;padding:0!important;list-style:none}
+.rtt-post ul.rtt-dx__l li{margin:0!important;padding:0!important}.rtt-post ul.rtt-dx__l li::before{content:none!important}
+.rtt-post .rtt-dx__l a{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:#fbf5ea;border:1px solid #eadfcf;color:#2b2622!important;text-decoration:none!important;font:700 13px/1.3 "Nunito",sans-serif}
+.rtt-post .rtt-dx__l a:hover{border-color:#e9b98a;background:#fff4e6}
+.rtt-dx__l b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#152033;color:#f2c14e;font:800 11px/1 "Nunito",sans-serif}
+.rtt-post .rtt-dx__l--m a{border-radius:10px}
+.rtt-post .rtt-dx .rtt-dx__go{margin-top:auto;display:inline-flex;gap:4px;font:800 14.5px/1.3 "Nunito",sans-serif;color:#b4441a!important;text-decoration:none!important}
+.rtt-post .rtt-dx .rtt-dx__c--live .rtt-dx__go{color:#f2c14e!important}
+.rtt-post .rtt-dx .rtt-dx__go:hover{text-decoration:underline!important}
+.rtt-post .rtt-ride-near{margin:10px 0 0!important;font:600 14px/1.5 "Nunito",sans-serif!important;color:#5f5650!important}.rtt-post .rtt-ride-near a{font-weight:800}</style>
+<section class="rtt-dx" id="day-out" aria-labelledby="dx-h"><p class="rtt-dx__k0">Make a day of it</p><h2 class="rtt-dx__h0" id="dx-h">More Christmas in ${trEsc(sn)}, around the train</h2><div class="rtt-dx__g">${evCard}${muCard}${liveCard}</div></section>`;
+}
+// one line under a ride card: Christmas events in the closest town guide, and the railroad's own museum page
+function trRideNear(t) {
+  const out = [];
+  if (t.near_city) out.push(`<a href="${trEsc(t.near_city[0])}">Christmas events in ${trEsc(t.near_city[1])}</a> (${trPlural(t.near_city[2], "event")})`);
+  if (t.museum) out.push(`<a href="${trEsc(t.museum)}">${trEsc(String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim() || "The railroad")}, year-round</a>`);
+  if (!out.length) return "";
+  return `<p class="rtt-ride-near">Near this train: ${out.join(" · ")}</p>`;
+}
 // each ride card: its status, a button to its own page, and filter flags
 function trGuideCards(html, list, day) {
   const by = new Map(list.map((t) => [t.anchor, t])), wk = trWeekend(day);
@@ -681,6 +732,7 @@ function trGuideCards(html, list, day) {
     if (t.story && t.story.teaser) inner = trTeaserCard(inner, t.story.teaser);
     inner = inner.replace(/(<\/h3>)/, `$1${tags}`).replace(/(<a class="rtt-pe-ride__book")/, `${cta}$1`);
     if (!inner.includes("rtt-ride-cta")) inner += cta;
+    if (!inner.includes("rtt-ride-near")) inner = inner.replace(/(<div class="rtt-ride-cta">)/, `${trRideNear(t)}$1`);
     return `<section class="rtt-pe-ride${cls}" id="${id}"${attrs}${flags}>${inner}</section>`;
   });
 }
@@ -770,6 +822,7 @@ async function trGuideLayer(html, st, T, env) {
   let cmpDone = false;
   out = out.replace(/<p class="rtt-pe-glance-k">[\s\S]*?<\/p>\s*<div class="rtt-post__tablewrap"[^>]*>\s*<table class="rtt-post__table">[\s\S]*?<\/table>\s*<\/div>/, () => { cmpDone = true; return trCompare(st, list, day, T.byId); });
   if (!cmpDone) { const p = out.search(/<section class="rtt-pe-ride/); if (p > 0) out = out.slice(0, p) + trCompare(st, list, day, T.byId) + out.slice(p); }
+  out = out.replace(/(<script id="rtt-cmp-js">[\s\S]*?<\/script>)/, (m) => m + trDayOutLinks(st, list, T.links && T.links[st]));
   out = out.replace(/(<div class="rtt-route-facts">\s*<p class="rtt-route-facts__k">[^<]*<\/p>\s*<dl>)[\s\S]*?(<\/dl>)/, (m, a, b) => a + trGlanceFacts(st, list, day, T.byId) + b);
   out = trTidyGuide(out);
   out = trNoOutbound(out, list.concat(T.list));
