@@ -1681,7 +1681,7 @@ function trHubSearchData(html, T) {
     const fr = t.free ? "Free" : t.price_low != null ? `From ${trMoney(t.price_low)}` : "";
     return [nx, stt, fr];
   };
-  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); } return x; });
+  G.r = G.r.map((r) => { const t = byKey.get(`/blog/${r[11]}#ride-${r[12]}`); const x = r.slice(0, 16); x[13] = ""; if (t) { seen.add(t.id); if (t.dup_of) seen.add(t.dup_of); x[16] = t.dup_of ? (T.byId.get(t.dup_of) || t).page : t.page; if (/POLAR EXPRESS/.test(x[0])) x[0] = x[0].replace(/THE POLAR EXPRESS\u2122?|THE POLAR EXPRESS/g, "The Polar Express"); x.push(...extra(t.dup_of ? T.byId.get(t.dup_of) || t : t)); } return x; });
   for (const t of T.uniq) {
     if (seen.has(t.id) || t.lat == null) continue;
     const tags = [t.santa && "santa", (t.free || (t.price_low != null && t.price_low <= 30)) && "u30", t.minutes && t.minutes <= 60 && "short", t.end && t.end >= `${TR_YEAR}-12-26` && "after", t.licensed && "lic", t.steam && "steam", t.sold_out && "soldout", t.sensory && "sensory"].filter(Boolean).join(",");
@@ -2010,7 +2010,7 @@ function trNoOutbound(html, rides) {
     return `<a href="${trEsc(t.page)}">${/^\s*Get tickets\s*$/i.test(text.replace(/<[^>]+>/g, "")) ? "Dates and tickets" : text}</a>`;
   });
   main = main.replace(/<section class="rtt-pe-ride[^"]*" id="([^"]+)"[\s\S]*?<\/section>/g, (sec, id) => {
-    const t = byAnchor.get(id);
+    const t0 = byAnchor.get(id), t = t0 && t0.dup_of ? byId.get(t0.dup_of) || t0 : t0;
     let s = sec.replace(/<a class="rtt-pe-ride__book"[^>]*>[\s\S]*?<\/a>/g, "");
     if (t && !s.includes("rtt-ride-cta")) s = s.replace(/<\/section>$/, `<div class="rtt-ride-cta"><a class="rtt-ride-cta__go" href="${trEsc(t.page)}" data-tr-go>See dates, times and tickets<span aria-hidden="true"> →</span></a></div></section>`);
     return fix(s, true);
@@ -2426,7 +2426,7 @@ function trCityLayer(html, T, path) {
 /* ---------- sitemap of the pages built here ---------- */
 function trSitemap(T) {
   const day = new Date().toISOString().slice(0, 10);
-  const urls = [...new Set([...T.byState.keys()].map((st) => trWkUrl(st)).concat(T.list.filter((t) => t.page.startsWith(TR_HUB + "/")).map((t) => t.page)))];
+  const urls = [...new Set([...T.byState.keys()].map((st) => trWkUrl(st)).concat(T.list.filter((t) => !t.dup_of && t.page.startsWith(TR_HUB + "/")).map((t) => t.page)))];
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url>\n    <loc>${TR_SITE}${u}</loc>\n    <lastmod>${day}</lastmod>\n    <changefreq>daily</changefreq>\n  </url>`).join("\n")}\n</urlset>\n`;
 }
 function trSitemapIndex(xml) {
@@ -2472,6 +2472,8 @@ async function trainsRoute(request, ctx, env, deps) {
     const [, st, leaf] = TR_PAGE_RE.exec(path);
     const isWk = leaf === "this-weekend", t = isWk ? null : T.byPage.get(path);
     if (!T.byState.has(st) || (!isWk && !t)) return null;
+    // the same train listed in a neighbouring state's guide (Reardan WA in Idaho, Duluth MN in North Dakota) has one page, in its home state
+    if (t && t.dup_of) { const home = T.byId.get(t.dup_of); if (home && home.page && home.page !== path) return Response.redirect(TR_SITE + home.page, 301); }
     const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
     const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }

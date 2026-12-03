@@ -69,5 +69,145 @@
   "note": "The Chehalis-Centralia Railroad's page only advertises 2027 tickets.",
   "source": "https://steamtrainride.com/the-polar-express/",
   "checked": "2026-12-03"
+ },
+ "ak-anchorage": {
+  "status": "soldout",
+  "tickets": "Sold out: every 2026 Holiday Train is booked (checked December 3, 2026)",
+  "note": "The Alaska Railroad's Holiday Train page lists booking as sold out for December 5, 12, 19 and 21.",
+  "source": "https://www.alaskarailroad.com/ride-a-train/event-trains/holiday-train",
+  "checked": "2026-12-03"
+ },
+ "hi-ewa": {
+  "status": "soldout",
+  "tickets": "Sold out for 2026 (checked December 3, 2026)",
+  "note": "The Hawaiian Railway Society's homepage says the 2026 Holiday Express is sold out, and its booking calendar shows no December availability.",
+  "source": "https://www.hawaiianrailway.com/",
+  "checked": "2026-12-03"
+ },
+ "mo-jackson": {
+  "status": "soldout",
+  "tickets": "Sold out: every 2026 Santa Express train is sold (checked December 3, 2026)",
+  "note": "The Iron Mountain Railway sold all Santa Express tickets in its one-day phone and depot sale on January 17; its reservations page lists the 2026 Santa Express trains as sold out.",
+  "source": "https://www.slimrr.com/online-reservations",
+  "checked": "2026-12-03"
+ },
+ "wi-north-freedom": {
+  "status": "soldout",
+  "tickets": "Sold out: December 5, 6 and 12 are all unavailable (checked December 3, 2026)",
+  "note": "Mid-Continent's booking calendar shows every remaining Santa Express date as unavailable.",
+  "source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/?branding=yes",
+  "checked": "2026-12-03"
+ },
+ "mt-lewistown": {
+  "status": "soldout",
+  "tickets": "Waitlist only: the railroad offers a waitlist sign-up, not tickets (checked December 3, 2026)",
+  "note": "The Charlie Russell Chew Choo's North Pole Adventure page offers only a waitlist for the 2026 trains.",
+  "source": "https://montanadinnertrain.com/north-pole-train",
+  "checked": "2026-12-03"
+ },
+ "ia-mount-pleasant": {
+  "status": "update",
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-12"
+  ],
+  "tickets": "Nearly sold out: only 5 of 30 trains had tickets, December 6 at noon and 4 pm, December 13 at 10 am, December 19 at 10 am and December 20 at 4 pm (checked December 3, 2026)",
+  "note": "The Midwest Central Railroad's ticket pages show every other North Pole Express train sold out.",
+  "source": "https://shop.mcrr.org/pages/north-pole-express-2026",
+  "checked": "2026-12-03"
+ },
+ "sc-winnsboro-twilight": {
+  "status": "update",
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-11",
+   "2026-12-19"
+  ],
+  "tickets": "Nearly sold out: two seats on December 4 and one each on December 12 and 18 (checked December 3, 2026)",
+  "note": "The museum's booking calendar shows December 5, 11 and 19 sold out or waitlisted.",
+  "source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
+  "checked": "2026-12-03"
+ },
+ "ut-heber": {
+  "status": "update",
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-14",
+   "2026-12-22",
+   "2026-12-26",
+   "2026-12-28"
+  ],
+  "tickets": "Nearly sold out: most trains are sold out or down to one seat; December 5 at 2 pm had 32 seats (checked December 3, 2026)",
+  "note": "Heber Valley's booking calendar shows most December trains sold out, with single seats on others.",
+  "source": "https://hebervalleyrr.antix.io/event/northpoleexpress",
+  "checked": "2026-12-03"
+ },
+ "ar-eureka": {
+  "status": "update",
+  "few_left": true,
+  "tickets": "Nearly sold out: seats left only on December 5 at 4 pm and December 19 at 4 and 5 pm (checked December 3, 2026)",
+  "season": "Saturdays, December 5, 12 and 19, 2026, at 3:00, 4:00 and 5:00 pm",
+  "price": "$15 a person; 2 and under free",
+  "price_low": 15.0,
+  "note": "The railway's Rezdy booking page shows every other Eureka Christmas Express train sold out, including all of December 12.",
+  "source": "https://esnarailway.rezdy.com/779504/eureka-christmas-express",
+  "checked": "2026-12-03"
+ },
+ "ms-gulfport": {
+  "status": "update",
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-06",
+   "2026-12-13",
+   "2026-12-20"
+  ],
+  "tickets": "Nearly sold out: the Sunday nights are sold out; December 10 and 17 can still be booked (checked December 3, 2026)",
+  "note": "TrainTastic's booking calendar shows the December 6, 13 and 20 Polar Experience nights sold out.",
+  "source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
+  "checked": "2026-12-03"
+ },
+ "ma-shelburne-falls": {
+  "status": "update",
+  "tickets": "Over for 2026: Moonlight Magic was November 27",
+  "note": "Moonlight Magic is held once a year, on the Friday after Thanksgiving.",
+  "source": "https://www.shelburnefalls.com/moonlightmagic",
+  "checked": "2026-12-03"
+ },
+ "id-rexburg": {
+  "status": "update",
+  "tickets": "Over for 2026: N.O.E.L. was December 1",
+  "note": "Rexburg's N.O.E.L. was a single evening, December 1, 2026.",
+  "source": "https://www.rexburg.org/page/christmas-in-rexburg",
+  "checked": "2026-12-03"
+ },
+ "la-cringles": {
+  "status": "update",
+  "tickets": "Over for 2026: the ride was November 28, and sales are closed",
+  "note": "The Eventbrite page shows the Cringle's Christmas Express as ended.",
+  "source": "https://www.eventbrite.com/e/the-cringles-christmas-express-tickets-1992188879567",
+  "checked": "2026-12-03"
+ },
+ "ne-grand-island": {
+  "status": "update",
+  "tickets": "Over for 2026: both dates, November 21 and 28, sold out",
+  "note": "Stuhr Museum's North Pole Express ran on November 21 and 28 only.",
+  "source": "https://stuhrmuseum.org/north-pole-express-tickets/",
+  "checked": "2026-12-03"
+ },
+ "vt-bellows-falls": {
+  "status": "update",
+  "tickets": "Over for 2026: the ticket page shows the event as ended",
+  "note": "The Bellows Falls Firefighter's Association's Eventbrite page shows the Santa Train as ended, with sales closed.",
+  "source": "https://www.eventbrite.com/e/bellows-falls-santa-train-tickets-1999800123001",
+  "checked": "2026-12-03"
+ },
+ "wy-cheyenne": {
+  "status": "update",
+  "tickets": "Over for 2026: the tour was a single day, November 21",
+  "note": "Union Pacific's Big Boy Holiday Tour ran from Cheyenne to Denver on November 21, 2026.",
+  "source": "https://www.up.com/press-releases/heritage-steam/big-boy-holiday-tour-260917",
+  "checked": "2026-12-03"
  }
 }

@@ -724,6 +724,10 @@ def apply_update(r, s):
     if s.get('status') == 'soldout':
         r['sold_out'], r['few_left'] = True, False
         r['sold_dates'] = sorted(r.get('sched') or r.get('dates') or [])
+    elif s.get('few_left'):  # Dec 3 2026: still on sale, but only a few seats or trains left
+        r['sold_out'], r['few_left'] = False, True
+    if s.get('sold_dates') is not None and s.get('status') != 'soldout':
+        r['sold_dates'] = sorted(s['sold_dates'])
     r['status_note'], r['status_source'], r['status_checked'] = s.get('note'), s.get('source'), s.get('checked')
 
 
@@ -741,6 +745,26 @@ def apply_stations(rides):
             r['station_address'] = {**s['address'], 'addressRegion': r['st'], 'addressCountry': 'US'}
             if s.get('source'):
                 r['station_address_src'] = s['source']
+
+
+# Dec 3 2026 (Matt): a ride a state guide lists as the nearest option across the line is the same train as the one
+# in its home state. The guide card stays, but the ride is counted once and its page 301s to the home-state page.
+# The automatic match in main() misses these because the neighbour's card names a direction, not the town.
+CROSS_STATE = {
+    'id-reardan': 'wa-reardan',  # Inland Northwest Rail Museum is in Reardan, Washington
+    'nd-duluth': 'mn-duluth',    # North Shore Scenic Railroad is in Duluth, Minnesota
+}
+
+
+def apply_cross_state(rides):
+    byid = {r['id']: r for r in rides}
+    for dup, home in CROSS_STATE.items():
+        r, h = byid.get(dup), byid.get(home)
+        if not r or not h or r.get('dup_of'):
+            continue
+        r['dup_of'], r['also_in'] = home, h['state']
+        if r['state'] not in h.setdefault('also_listed', []):
+            h['also_listed'].append(r['state'])
 
 
 def apply_extra_rides(rides):
@@ -837,6 +861,7 @@ def main():
             list(ex.map(enrich_from_event, rides))
             list(ex.map(museum_address, rides))
     apply_extra_rides(rides)
+    apply_cross_state(rides)
     geocode_missing(rides)
     assign_pages(rides)
     apply_schedules(rides)
