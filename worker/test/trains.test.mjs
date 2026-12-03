@@ -74,9 +74,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = await TR.trGuideLayer(G2, "new-york", TR.trIndex(D2, null), null);
   assert.equal((h.match(/data-tr-compare>/g) || []).length, 1, "one comparison table");
   assert.equal((h.match(/<tr data-tr-cmp="/g) || []).length, 4, "a row per ride");
-  assert.match(h, /<tr data-tr-cmp="few">[\s\S]*?\$172 for 2 adults, 2 kids[\s\S]*?Visits each family[\s\S]*?Few seats left[\s\S]*?No refunds/);
-  assert.match(h, /<tr data-tr-cmp="sold">[\s\S]*?Santa's Wonderland Express/);
-  assert.match(h, /<tr data-tr-cmp="ended">[\s\S]*?Over for 2026/);
+  assert.match(h, /<tr data-tr-cmp="few"[^>]*>[\s\S]*?Few seats left[\s\S]*?\$172 for 2 adults, 2 kids[\s\S]*?At your seat[\s\S]*?<i>No refunds<\/i>/);
+  assert.match(h, /class="rtt-cmp__picks"/, "Rally's picks from the state's own data");
+  assert.match(h, /<tr data-tr-cmp="sold"[^>]*>[\s\S]*?Santa's Wonderland Express/);
+  assert.match(h, /<tr data-tr-cmp="ended"[^>]*>[\s\S]*?Over for 2026/);
   assert.ok(h.indexOf('<tr data-tr-cmp="few"') < h.indexOf('<tr data-tr-cmp="sold"') && h.indexOf('<tr data-tr-cmp="sold"') < h.indexOf('<tr data-tr-cmp="ended"'), "open rides first, then sold out, then over");
   assert.match(h, /<dt>Still on sale<\/dt><dd>2 of 4; 1 sold out<\/dd>/);
   assert.ok(!/November 2, 2026/.test(h), "the November glance text is replaced");
