@@ -105,3 +105,108 @@ INSERT INTO audit(at, actor, role, action, target, detail)
          '{"to":"/georgia-events/atlanta/best-christmas-activities","place_id":"US-GA/atlanta"}');
 SELECT path, status, folder FROM pages WHERE place_id='US-GA/atlanta' AND kind='city';
 
+
+-- Baltimore
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/baltimore-md' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'maryland-events/baltimore/best-christmas-activities', 'city', 'en', 'Baltimore', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-MD/baltimore',
+         'maryland-events', '/maryland-events/baltimore/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/maryland-events/baltimore/best-christmas-activities');
+UPDATE pages SET city_path='/maryland-events/baltimore/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/baltimore-md';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/maryland-events/baltimore/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/baltimore-md'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/baltimore-md',
+         '{"to":"/maryland-events/baltimore/best-christmas-activities","place_id":"US-MD/baltimore"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-MD/baltimore' AND kind='city';
+
+
+-- St. Petersburg
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/st-petersburg-fl' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'florida-events/st-petersburg/best-christmas-activities', 'city', 'en', 'St. Petersburg', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-FL/st-petersburg',
+         'florida-events', '/florida-events/st-petersburg/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/florida-events/st-petersburg/best-christmas-activities');
+UPDATE pages SET city_path='/florida-events/st-petersburg/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/st-petersburg-fl';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/florida-events/st-petersburg/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/st-petersburg-fl'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/st-petersburg-fl',
+         '{"to":"/florida-events/st-petersburg/best-christmas-activities","place_id":"US-FL/st-petersburg"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-FL/st-petersburg' AND kind='city';
+
+
+-- Grand Rapids
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/grand-rapids-mi' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'michigan-events/grand-rapids/best-christmas-activities', 'city', 'en', 'Grand Rapids', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-MI/grand-rapids',
+         'michigan-events', '/michigan-events/grand-rapids/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/michigan-events/grand-rapids/best-christmas-activities');
+UPDATE pages SET city_path='/michigan-events/grand-rapids/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/grand-rapids-mi';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/michigan-events/grand-rapids/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/grand-rapids-mi'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/grand-rapids-mi',
+         '{"to":"/michigan-events/grand-rapids/best-christmas-activities","place_id":"US-MI/grand-rapids"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-MI/grand-rapids' AND kind='city';
+
+
+-- Raleigh
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/raleigh-nc' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'north-carolina-events/raleigh/best-christmas-activities', 'city', 'en', 'Raleigh', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-NC/raleigh',
+         'north-carolina-events', '/north-carolina-events/raleigh/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/north-carolina-events/raleigh/best-christmas-activities');
+UPDATE pages SET city_path='/north-carolina-events/raleigh/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/raleigh-nc';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/north-carolina-events/raleigh/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/raleigh-nc'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/raleigh-nc',
+         '{"to":"/north-carolina-events/raleigh/best-christmas-activities","place_id":"US-NC/raleigh"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-NC/raleigh' AND kind='city';
+
+
+-- Fort Myers
+UPDATE pages SET status='gone', seen_at=strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  WHERE path='/christmas-events/fort-myers-fl' AND kind='city' AND status='live';
+INSERT INTO pages(slug, kind, lang, title, status, origin, added_at, seen_at, place_id, folder, path, role)
+  SELECT 'florida-events/fort-myers/best-christmas-activities', 'city', 'en', 'Fort Myers', 'live', 'move',
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'US-FL/fort-myers',
+         'florida-events', '/florida-events/fort-myers/best-christmas-activities', 'main'
+  WHERE NOT EXISTS (SELECT 1 FROM pages WHERE path='/florida-events/fort-myers/best-christmas-activities');
+UPDATE pages SET city_path='/florida-events/fort-myers/best-christmas-activities'
+  WHERE kind='event' AND city_path='/christmas-events/fort-myers-fl';
+INSERT INTO page_listings(city_path, event_slug, first_seen, seen_at)
+  SELECT '/florida-events/fort-myers/best-christmas-activities', event_slug,
+         strftime('%Y-%m-%dT%H:%M:%fZ','now'), strftime('%Y-%m-%dT%H:%M:%fZ','now')
+  FROM page_listings WHERE city_path='/christmas-events/fort-myers-fl'
+  ON CONFLICT(city_path, event_slug) DO UPDATE SET seen_at=excluded.seen_at;
+INSERT INTO audit(at, actor, role, action, target, detail)
+  VALUES(strftime('%Y-%m-%dT%H:%M:%fZ','now'), 'matt', 'admin', 'city-move', '/christmas-events/fort-myers-fl',
+         '{"to":"/florida-events/fort-myers/best-christmas-activities","place_id":"US-FL/fort-myers"}');
+SELECT path, status, folder FROM pages WHERE place_id='US-FL/fort-myers' AND kind='city';
+
