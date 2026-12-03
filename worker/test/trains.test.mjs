@@ -52,6 +52,17 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal(T2.list.length, 3, "hidden in D1 means gone from every page and count");
   assert.equal(T2.byId.get("ny-utica").sold_out, true);
   ok("counts come from the rides, D1 overrides win");
+  // a JSON check on or after D1's check date wins: D1 is reloaded by hand and goes stale
+  const fresh = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, few_left: true, sold_out: false, sold_dates: ["2026-12-05"], status_checked: "2026-12-03" } : x) };
+  const dbOld = new Map([["ny-utica", { status: "live", sold_out: 1 }]]);
+  dbOld.sched = new Map([["ny-utica", { sched: { "2026-12-05": ["17:00"] }, sold: new Set(["2026-12-05"]) }]]);
+  dbOld.tiers = new Map(); dbOld.meta = new Map([["ny-utica", { checked_at: "2026-11-02 10:00:00" }]]);
+  const T4 = TR.trIndex(fresh, dbOld), u = T4.byId.get("ny-utica");
+  assert.equal(u.sold_out, false, "the newer JSON check keeps the ride on sale");
+  assert.equal(u.few_left, true); assert.deepEqual(u.dates, DATA.trains[0].dates, "and keeps its own dates");
+  const dbNew = new Map(dbOld); dbNew.sched = dbOld.sched; dbNew.tiers = dbOld.tiers; dbNew.meta = new Map([["ny-utica", { checked_at: "2026-12-04 08:00:00" }]]);
+  assert.equal(TR.trIndex(fresh, dbNew).byId.get("ny-utica").sold_out, true, "a newer D1 check still wins");
+  ok("the newer check wins between the JSON and D1");
 }
 
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */

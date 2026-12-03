@@ -92,10 +92,14 @@ function trIndex(d, db) {
     const o = db && db.get(t0.id);
     if (o && o.status && o.status !== "live") continue;
     const off0 = t0.status === "postponed" || t0.status === "cancelled";
-    let t = o ? { ...t0, sold_out: !!o.sold_out, few_left: !!o.few_left, book: o.ticket_url || t0.book, price_low: o.price_low ?? t0.price_low, price_high: o.price_high ?? t0.price_high } : t0;
-    // the train database's departures and prices win over the JSON (the same research, updated without a deploy)
     const key = t0.dup_of || t0.id, s = db && db.sched && db.sched.get(key), tiers = db && db.tiers && db.tiers.get(key), meta = db && db.meta && db.meta.get(key);
-    if ((s || tiers || meta) && !off0) {
+    // Dec 3 2026: the newer check wins. The JSON carries the day a ride was last checked (status.json, schedules.json);
+    // D1 is only reloaded by hand, so a JSON check on or after D1's own check date keeps its sold-out flags and dates.
+    const jsonAt = [t0.status_checked, t0.sched_checked].filter(Boolean).sort().pop() || "", dbAt = String((meta && meta.checked_at) || "").slice(0, 10);
+    const jsonNewer = !!jsonAt && (!dbAt || jsonAt >= dbAt);
+    let t = o && !jsonNewer ? { ...t0, sold_out: !!o.sold_out, few_left: !!o.few_left, book: o.ticket_url || t0.book, price_low: o.price_low ?? t0.price_low, price_high: o.price_high ?? t0.price_high } : t0;
+    // otherwise the train database's departures and prices win over the JSON (the same research, updated without a deploy)
+    if ((s || tiers || meta) && !off0 && !jsonNewer) {
       t = { ...t };
       if (s && Object.keys(s.sched).length) {
         const dates = Object.keys(s.sched).sort();
