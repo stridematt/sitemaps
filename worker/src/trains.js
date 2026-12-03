@@ -677,7 +677,7 @@ function trTidyGuide(html) {
 // The "Have a train lover aged 1 to 10?" gift guides from the ride pages sit after the rides.
 function trFoldPeek(body) {
   const p = /<p\b[^>]*>([\s\S]*?)<\/p>/.exec(body);
-  const t = p ? p[1].replace(/<[^>]+>/g, "").replace(/&rsquo;/g, "’").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim() : "";
+  const t = p ? trUnEnt(p[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim() : "";
   if (t) return trClip(t, 120);
   const rows = (body.match(/<tr\b/g) || []).length;
   return rows > 1 ? `A table, ${rows - 1} rows` : "";
@@ -692,7 +692,8 @@ function trGuideGifts(st, sn) {
 }
 var TR_GF_CSS = () => `<style id="rtt-gf-css">.rtt-gf .rtt-rp__eb{font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase}
 ${TR_RP_CSS.split("\n").filter((l) => /^\.rtt-gf|^@media[^{]*\{\.rtt-gf/.test(l)).join("\n")}
-.rtt-gf a:focus-visible{outline-color:#f2c14e!important}</style>`;
+.rtt-gf a:focus-visible{outline-color:#f2c14e!important}
+.rtt-post .rtt-gf .rtt-gf__eb{font-size:12px!important;line-height:1.35!important}.rtt-post .rtt-gf .rtt-gf__p{font-size:15.5px!important;line-height:1.55!important}.rtt-post .rtt-gf .rtt-gf__h{line-height:1.15!important}</style>`;
 var TR_FOLD_CSS = `<style id="rtt-fold-css">
 .rtt-post details.rtt-fold{margin:22px 0 0!important;padding:0!important;background:#fff;border:1px solid rgba(43,38,34,.1);border-radius:20px;overflow:hidden;transition:box-shadow .2s}
 .rtt-post details.rtt-fold[open]{box-shadow:0 18px 36px -28px rgba(23,34,53,.55)}
@@ -717,7 +718,23 @@ details.rtt-fold[open] .rtt-fold__chev{transform:rotate(180deg)}
 .rtt-fold__adl{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 8px;font:800 10.5px/1.2 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#6b5f55}
 .rtt-fold__adl::before,.rtt-fold__adl::after{content:"";flex:0 1 38px;height:1px;background:rgba(43,38,34,.18)}
 .rtt-post__faq details>.rtt-fold__ad{margin:6px 0 14px}
-@media (max-width:560px){.rtt-post .rtt-fold__sum{padding:16px 52px 14px 16px}.rtt-post .rtt-fold__body{padding:2px 16px 16px}.rtt-fold__chev{right:14px;top:16px}}
+.rtt-post details.rtt-fold--ride{margin:4px 0 16px!important;border-radius:14px;background:#f5f8fc;border-color:#dfe7f1;box-shadow:none!important}
+.rtt-post .rtt-fold--ride .rtt-fold__sum{padding:12px 52px 12px 16px}
+.rtt-post .rtt-fold--ride .rtt-fold__sum:hover{background:#eef3fa}
+.rtt-fold__lbl{display:block;font:800 15px/1.35 "Nunito",sans-serif;color:#152033}
+.rtt-post .rtt-fold--ride .rtt-fold__peek{margin-top:2px;font-size:13.5px}
+.rtt-post .rtt-fold--ride .rtt-fold__chev{top:50%;margin-top:-13px;right:14px;width:26px;height:26px}
+.rtt-post .rtt-fold--ride .rtt-fold__chev::before{left:8.5px;top:6.5px}
+.rtt-post .rtt-fold--ride[open] .rtt-fold__chev{transform:rotate(180deg)}
+.rtt-post .rtt-fold--ride .rtt-fold__body{padding:0 16px 14px}
+.rtt-post .rtt-fold--ride dl{margin:0!important;padding:4px 0 0!important;background:transparent!important;border-top:1px solid #dfe7f1;border-radius:0!important}
+.rtt-post .rtt-fold--ride .rtt-ride-near{margin:12px 0 0!important}
+.rtt-post .rtt-pe-ride .rtt-pe-ride__teaser{margin-bottom:12px!important}
+.rtt-post .rtt-fold--plan .rtt-fold__k{margin:0 0 4px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#b8443a!important}
+.rtt-post .rtt-fold--plan .rtt-fold__h{margin:0!important;font:600 clamp(20px,2.8vw,25px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-post .rtt-fold--plan .rtt-plan{margin:0!important;padding:0!important;border:0!important;background:transparent!important}
+.rtt-post .rtt-plan--find{margin:12px 0 28px!important}
+@media (max-width:560px){.rtt-post .rtt-fold__sum{padding:16px 52px 14px 16px}.rtt-post .rtt-fold__body{padding:2px 16px 16px}.rtt-fold__chev{right:14px;top:16px}.rtt-post .rtt-fold--ride .rtt-fold__sum{padding:11px 48px 11px 14px}.rtt-post .rtt-fold--ride .rtt-fold__body{padding:0 14px 12px}.rtt-post .rtt-fold--ride .rtt-fold__chev{right:12px;top:50%}.rtt-post .rtt-pe-ride h3{font-size:22px!important;line-height:1.2!important}}
 @media (prefers-reduced-motion:reduce){.rtt-post .rtt-fold__body,.rtt-fold__ad{animation:none}.rtt-fold__chev{transition:none}}
 </style>`;
 var TR_FOLD_JS = () => `<script id="rtt-fold-js">(function(){
@@ -732,12 +749,70 @@ function openTo(h){if(!h)return;var t=document.getElementById(h);var d=t&&t.clos
 openTo(location.hash.slice(1));window.addEventListener("hashchange",function(){openTo(location.hash.slice(1))});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))},true);
 })();</script>`;
+function trUnEnt(x) { return String(x || "").replace(/&rsquo;|&#8217;/g, "’").replace(/&lsquo;/g, "‘").replace(/&ldquo;/g, "“").replace(/&rdquo;/g, "”").replace(/&nbsp;/g, " ").replace(/&middot;/g, "·").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&"); }
+// end of the element that opens at i (same tag, nesting counted); -1 if unbalanced
+function trElEnd(html, i) {
+  const tag = (/^<([a-z0-9]+)/i.exec(html.slice(i)) || [])[1]; if (!tag) return -1;
+  const re = new RegExp(`<${tag}\\b|</${tag}>`, "gi"); re.lastIndex = i; let d = 0, m;
+  while ((m = re.exec(html))) { d += m[0][1] === "/" ? -1 : 1; if (!d) return m.index + m[0].length; }
+  return -1;
+}
+function trCut(html, re) { const m = re.exec(html); if (!m) return [html, ""]; const e = trElEnd(html, m.index); return e < 0 ? [html, ""] : [html.slice(0, m.index) + html.slice(e), html.slice(m.index, e)]; }
+/* ---------- state guide flow (Dec 3 2026, Matt: "make the rides collapsable, remove the book, make it flow more naturally
+   and optimize it for mobile") ---------- */
+// 1. The book comes out: the Look Inside flip book, the watercolor book pages, Rally's book section and its contents
+//    entry, the "Explore the book" box.
+// 2. The Black Friday row (the sale is over) comes out.
+// 3. The season planner folds into a drop-down; its town search stays open under it.
+// 4. "Make a day of it" moves from between the departures board and the rides to right after the rides.
+// 5. Each ride keeps its heading, tags, two-line summary and ticket button; the facts (operator, season, price, tickets,
+//    ages) and the nearby links fold into a drop-down, which gets the same ad-on-first-open as the other drop-downs.
+function trGuideFlow(html) {
+  if (!html || html.includes('data-tr-flow')) return html;
+  let out = html;
+  // 1. the book
+  out = trCut(out, /<section class="rtt-s1"[^>]*>/)[0];
+  out = out.replace(/<script>\s*\(function \(\) \{\s*var root = document\.getElementById\('rtt-look-inside'\)[\s\S]*?<\/script>/, "");
+  out = trCut(out, /<aside class="rtt-pf"[^>]*>/)[0];
+  out = out.replace(/<li><a href="#rally">[\s\S]*?<\/li>/, "");
+  out = out.replace(/<h2 id="rally"[\s\S]*?(?=<div class="rtt-route-more"|<div class="rtt-post__box"|<h2 id="faq")/, "");
+  // the watercolor book pages placed through the guide (with the book's own lines on them)
+  for (let k = 0; k < 20; k++) { const r = trCut(out, /<figure class="rtt-art\b[^"]*"[^>]*>/); if (!r[1]) break; out = r[0]; }
+  for (let k = 0; k < 5; k++) { const r = trCut(out, /<figure>(?=\s*<img src="https:\/\/res\.cloudinary\.com\/hxoymedx\/)/); if (!r[1]) break; out = r[0]; }
+  // 2. Black Friday row
+  out = out.replace(/<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/, "");
+  // 3. planner
+  { const i = out.search(/<div class="rtt-plan"[^>]*>/), e = i >= 0 ? trElEnd(out, i) : -1;
+    if (e > 0) {
+      let blk = out.slice(i, e); const form = (/<form class="rtt-plan__find"[\s\S]*?<\/form>/.exec(blk) || [""])[0];
+      if (form) blk = blk.replace(form, "");
+      const h = (/<p class="rtt-plan__h"[^>]*>([\s\S]*?)<\/p>/.exec(blk) || [])[1] || "When each Christmas train runs";
+      const pk = trUnEnt(((/<p class="rtt-plan__p">([\s\S]*?)<\/p>/.exec(blk) || [])[1] || "").replace(/<[^>]+>/g, ""));
+      const body = blk.replace(/^<div[^>]*>/, "").replace(/<\/div>$/, "").replace(/<p class="rtt-plan__k">[\s\S]*?<\/p>\s*<p class="rtt-plan__h"[^>]*>[\s\S]*?<\/p>/, "");
+      out = out.slice(0, i) + `<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner"><summary class="rtt-fold__sum"><p class="rtt-fold__k">Plan your date</p><h2 class="rtt-fold__h">${h}</h2>${pk ? `<span class="rtt-fold__peek">${trEsc(trClip(pk, 120))}</span>` : ""}<span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body"><div class="rtt-plan">${body}</div></div></details>${form ? `<div class="rtt-plan rtt-plan--find">${form}</div>` : ""}` + out.slice(e);
+    } }
+  // 5. rides: facts fold
+  out = out.replace(/(<section class="rtt-pe-ride"[^>]*>)([\s\S]*?)(<\/section>)/g, (m, a, inner, z) => {
+    const nm = (/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(inner) || [])[1] || "";
+    return a + inner.replace(/(<dl>[\s\S]*?<\/dl>)(\s*<p class="rtt-ride-near">[\s\S]*?<\/p>)?/, (mm, dl, near) => {
+      const dd = (k) => trUnEnt(((new RegExp(`<dt>${k}</dt><dd>([\\s\\S]*?)</dd>`).exec(dl) || [])[1] || "").replace(/<[^>]+>/g, "").trim());
+      const pk = [trClip(dd("Price"), 48), trClip(dd("Ride length"), 30)].filter(Boolean).join(" · ");
+      return `<details class="rtt-fold rtt-fold--ride" data-fold="ride"><summary class="rtt-fold__sum"><span class="rtt-fold__lbl">Price, season and what's included<span class="rtt-tr-sr"> for ${nm.replace(/<[^>]+>/g, "")}</span></span>${pk ? `<span class="rtt-fold__peek">${trEsc(pk)}</span>` : ""}<span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body">${dl}${near || ""}</div></details>`;
+    }) + z;
+  });
+  // 4. "Make a day of it" after the rides
+  { const css = (/<style id="rtt-dx-css">[\s\S]*?<\/style>/.exec(out) || [""])[0]; let dx;
+    [out, dx] = trCut(out, /<section class="rtt-dx"[^>]*>/);
+    if (dx) { if (css) out = out.replace(css, ""); const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)]; const l = rides[rides.length - 1];
+      const at = l ? l.index + l[0].length : out.indexOf('<h2 id="faq"'); if (at > 0) out = out.slice(0, at) + css + dx + out.slice(at); } }
+  return out.replace("<body", '<body data-tr-flow="1"');
+}
 function trGuideFolds(html, sn, st) {
   if (!html || html.includes('class="rtt-fold"')) return html;
   let out = html;
   // the reference sections between the last ride and "rally" (the book's own section): which to pick, drive times, notes
   const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)];
-  const stop = out.search(/<h2 id="(?:rally|faq)"/);
+  const stop = out.search(/<h2 id="(?:rally|faq)"|<div class="rtt-route-more"|<div class="rtt-post__box"/);
   let gifts = false;
   if (rides.length && stop > 0) {
     const last = rides[rides.length - 1], from = last.index + last[0].length;
@@ -754,7 +829,10 @@ function trGuideFolds(html, sn, st) {
         const body = cut >= 0 ? m[3].slice(0, cut) : m[3], rest = cut >= 0 ? m[3].slice(cut) : "";
         return trFold(m[2], m[1], body.trim()) + rest;
       }).join("");
-      out = out.slice(0, from) + head + trGuideGifts(st, sn) + folded + out.slice(stop);
+      // the gift guides go right after "Make a day of it" when it is there, else right after the rides
+      const dxAt = head.search(/<section class="rtt-dx"/), dxEnd = dxAt >= 0 ? trElEnd(head, dxAt) : -1;
+      const hd = dxEnd > 0 ? head.slice(0, dxEnd) + trGuideGifts(st, sn) + head.slice(dxEnd) : trGuideGifts(st, sn) + head;
+      out = out.slice(0, from) + hd + folded + out.slice(stop);
       gifts = true;
     }
   }
@@ -924,6 +1002,7 @@ async function trGuideLayer(html, st, T, env) {
   out = out.replace(/(<script id="rtt-cmp-js">[\s\S]*?<\/script>)/, (m) => m + trDayOutLinks(st, list, T.links && T.links[st]));
   out = out.replace(/(<div class="rtt-route-facts">\s*<p class="rtt-route-facts__k">[^<]*<\/p>\s*<dl>)[\s\S]*?(<\/dl>)/, (m, a, b) => a + trGlanceFacts(st, list, day, T.byId) + b);
   out = trTidyGuide(out);
+  out = trGuideFlow(out);
   out = trGuideFolds(out, TR_STATE_NAMES[list[0].st] || st, st);
   out = trNoOutbound(out, list.concat(T.list));
   out = trFixGuideItemList(out, url, list);
