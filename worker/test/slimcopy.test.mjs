@@ -6,7 +6,7 @@ const n = { "@type": "Event", "@id": "p#event-x", name: "X", url: "u", startDate
   audience: { "@type": "PeopleAudience" }, sameAs: ["s"], subjectOf: { "@type": "WebPage" }, organizer: { "@type": "Organization", name: "O", url: "ou", logo: "big" } };
 const e = slimCopy(n);
 assert.equal(e.image, "https://i/1.jpg");
-assert.deepEqual(e.location, { "@type": "Place", name: "V", address: { streetAddress: "1 A St" } }); assert.equal(e.mainEntityOfPage, undefined); assert.equal(n.location.hasMap, "m"); assert.deepEqual(e.offers, n.offers); assert.equal(e.description, "d");
+assert.deepEqual(e.location, { "@type": "Place", name: "V", address: { streetAddress: "1 A St" } }); assert.equal(e.mainEntityOfPage, undefined); assert.equal(n.location.hasMap, "m"); assert.deepEqual(e.offers, n.offers); assert.equal(e.description, undefined); assert.equal(n.description, "d");
 assert.equal(e.audience, undefined); assert.equal(e.sameAs, undefined); assert.equal(e.subjectOf, undefined);
 assert.deepEqual(e.organizer, { "@type": "Organization", name: "O", url: "ou" });
 assert.ok(Array.isArray(n.image) && n.audience, "main node untouched");

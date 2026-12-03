@@ -3856,7 +3856,7 @@ function slimCopy(n) {
   const e = { ...n };
   const im = Array.isArray(n.image) ? n.image[0] : n.image;
   if (im) e.image = typeof im === "string" ? im : (im.url || im.contentUrl || im);
-  for (const k of ["audience", "sameAs", "subjectOf", "mainEntityOfPage"]) delete e[k];
+  for (const k of ["audience", "sameAs", "subjectOf", "mainEntityOfPage", "description", "alternateName"]) delete e[k];
   if (n.location && typeof n.location === "object" && !Array.isArray(n.location) && n.location.hasMap) { e.location = { ...n.location }; delete e.location.hasMap; }
   if (n.organizer && typeof n.organizer === "object" && !Array.isArray(n.organizer)) e.organizer = { "@type": n.organizer["@type"] || "Organization", name: n.organizer.name, url: n.organizer.url };
   return e;
