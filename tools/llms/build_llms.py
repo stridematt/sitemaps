@@ -296,6 +296,11 @@ def events_directory(hub, codes, extra, desc):
             pc[cd] += 1
         for hr, a, tx in c['guides']:
             pc[code_for(hr, a)] += 1
+        if not pc:
+            # a country heading with no city or guide links yet: leave it out instead of crashing the build
+            print(f'warning: {name} has no city or guide links; skipped', file=sys.stderr)
+            countries.pop()
+            continue
         default = pc.most_common(1)[0][0]
         others = [k for k in pc if k != default]
         lname = LANG_NAMES.get(default.split('-')[0], default)
