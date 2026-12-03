@@ -1,0 +1,63 @@
+{
+ "ok-okc": {
+  "lede": "Oklahoma City's Polar Express boards at the Oklahoma Railway Museum, 3400 NE Grand Boulevard, from November 20 to December 31, and from November on the museum opens only for the ride. The hour-long show rolls through the woods and neighborhoods around the museum, and first class rides in 1954 Canadian National cars that crossed Canada for VIA Rail before the museum bought them in 2020.",
+  "sections": [
+   {
+    "h": "The Canadian cars are the reason to upgrade",
+    "p": [
+     "Coach is classic golden-age coaches decorated for Christmas, $62 for adults and $54 for children 2 to 11 on value dates, $67 and $60 on standard dates, and $76 and $68 on premium dates. First class is the 1954 Canadian Car & Foundry cars, restored, with overstuffed reclining seats, legroom, big windows and a ceramic mug for every passenger: $79 and $74, $85 and $78, or $92 and $86. On a value night the step up costs $17 per adult.",
+     "All prices already include fees and tax. Seats are picked from the car's seating chart when you check out, much like an airline booking, so study it before you click. The show never changes from one date to another; demand alone sets the price."
+    ]
+   },
+   {
+    "h": "Add the $6 parking pass at checkout",
+    "p": [
+     "The museum lot charges $6 a car, and the pass is easiest to add while you buy the tickets, since the confirmation email doubles as the pass. Placard holders park nearer the boarding area. If someone in your group walks with difficulty but has no placard, the driver can let them out at the station first and then go park.",
+     "Your ticket shows the showtime, which is when boarding begins rather than departure. Rail Events, the company that stages the Oklahoma City ride, wants families there roughly an hour ahead, because check-in shuts at showtime and latecomers are turned away. For 2026 there is no North Pole village outside the train; Santa comes into each car partway through the show with the first gift of Christmas."
+    ]
+   },
+   {
+    "h": "A sensory friendly afternoon",
+    "p": [
+     "The sensory friendly train runs Sunday, December 13 at 1:30 pm, with softer sound, few sudden effects, limited strobe and flashing light and the regular car lights on. Because it is an afternoon train, it also suits children who struggle with a late night.",
+     "Wheelchair users board by a platform lift and ride in Car 4, the Aurora Borealis, the coach with the designated spaces. The 1954 first class cars are too narrow for a chair, and none of the train's restrooms are accessible, though the museum grounds have accessible ones. A baby under two rides on a lap for free, but still needs a free infant ticket in the child's name. There are no refunds; the name on a ticket can be swapped before the event."
+    ]
+   },
+   {
+    "h": "The museum the rest of the year",
+    "p": [
+     "From January to October the Oklahoma Railway Museum opens Thursday to Saturday and runs train rides on the first and third Saturdays. It also hosts Joy Rails rail-bike tours that pedal north and east through the neighborhoods and past Lincoln Park Golf Course, run by an independent company."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "What do you get in First Class on the Oklahoma City Polar Express?",
+    "A seat in a restored 1954 Canadian National car with overstuffed recliners, big windows and a ceramic mug to keep, from $79 for adults on value dates."
+   ],
+   [
+    "What does parking cost at the Oklahoma City Polar Express?",
+    "A $6 pass per car for the Oklahoma Railway Museum lot at 3400 NE Grand Boulevard, best added when you buy tickets."
+   ],
+   [
+    "When is the sensory friendly Polar Express in Oklahoma City?",
+    "Sunday, December 13 at 1:30 pm, with softer audio, limited strobe effects and normal car lighting."
+   ],
+   [
+    "Can a wheelchair ride in first class on the OKC Polar Express?",
+    "No. The 1954 first class cars are too narrow, so wheelchair spaces are in Car 4, the Aurora Borealis, reached by a platform lift."
+   ],
+   [
+    "Do babies ride free on the Oklahoma City Polar Express?",
+    "Yes, under two on a lap, but add a free infant ticket with the child's name at checkout. They get a bell from Santa but no cocoa or cookie."
+   ]
+  ],
+  "teaser": "Oklahoma City's Polar Express rolls out of the Oklahoma Railway Museum through December 31, with first class in restored 1954 Canadian National cars. Add the $6 parking pass when you buy tickets.",
+  "sources": [
+   "https://okcthepolarexpressride.com/faq/",
+   "https://www.oklahomarailwaymuseum.org/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Add the $6 parking pass while you buy tickets; the confirmation email is the pass at the museum lot."
+ }
+}
