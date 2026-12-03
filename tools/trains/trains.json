@@ -2,12 +2,12 @@
  "generated": "2026-12-03T03:43Z",
  "season": 2026,
  "total": {
-  "trains": 261,
+  "trains": 263,
   "states": 50,
   "licensed": 35,
-  "santa": 235,
+  "santa": 236,
   "steam": 25,
-  "with_event_page": 44,
+  "with_event_page": 46,
   "dated": 252,
   "departures": 3372
  },
@@ -73,7 +73,7 @@
   },
   "california": {
    "st": "CA",
-   "trains": 15,
+   "trains": 17,
    "licensed": 3,
    "santa": 11,
    "steam": 2,
@@ -3450,8 +3450,8 @@
    "station": "Irvine Park Railroad station, Irvine Regional Park, Orange",
    "season": "November 27 to December 23, 2026: weekdays 4:00 to 9:00 pm, weekends 10:00 am to 9:00 pm, and daily 10:00 am to 9:00 pm from December 14",
    "times": [
-    "04:00",
-    "10:00"
+    "10:00",
+    "16:00"
    ],
    "dates": [
     "2026-11-27",
@@ -3528,107 +3528,107 @@
    "page": "/christmas-train-rides/california/christmas-train-irvine-regional-park",
    "sched": {
     "2026-11-27": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-11-28": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-11-29": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-01": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-02": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-03": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-04": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-05": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-06": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-07": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-08": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-09": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-10": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-11": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-12": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-13": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-14": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-15": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-16": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-17": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-18": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-19": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-20": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-21": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-22": [
-     "04:00",
+     "16:00",
      "10:00"
     ],
     "2026-12-23": [
-     "04:00",
+     "16:00",
      "10:00"
     ]
    },
@@ -31841,6 +31841,136 @@
     "2026-11-21": []
    },
    "departures": 1
+  },
+  {
+   "id": "ca-griffith-park-holiday-lights",
+   "anchor": "ride-griffith-park-holiday-lights",
+   "state": "california",
+   "st": "CA",
+   "guide": "/blog/christmas-train-ride-california",
+   "headline": "Los Angeles: the Holiday Lights Train at Griffith Park",
+   "name": "Holiday Lights Train Ride at Griffith Park & Southern Railroad",
+   "town": "Los Angeles",
+   "tag": "Christmas lights train",
+   "licensed": false,
+   "railroad": "Griffith Park & Southern Railroad",
+   "railroad_url": "https://www.griffithparktrainrides.com/",
+   "station": "Griffith Park & Southern Railroad, by the Griffith Park pony rides, Los Angeles",
+   "season": "Nightly from November 21, 2026 to January 3, 2027: Monday to Thursday 5:00 to 8:00 pm, Friday to Sunday 5:00 to 9:00 pm; closed November 26, December 24, 25 and 31",
+   "times": [
+    "17:00"
+   ],
+   "dates": [],
+   "exact": false,
+   "start": "2026-11-21",
+   "end": "2027-01-03",
+   "dated": true,
+   "tz": "-08:00",
+   "length": "A mile-long loop through tunnels and lit scenes; trains leave about every 20 minutes",
+   "minutes": null,
+   "included": "The night ride through the holiday lights; Santa is not part of this ride",
+   "price": "From $10 a person; 18 months and under ride free with a paid adult",
+   "price_low": 10.0,
+   "price_high": null,
+   "free": false,
+   "tickets": "Sold by Griffith Park Train Rides",
+   "sold_out": false,
+   "few_left": false,
+   "best_ages": "All ages; 18 months and under free with a paid adult",
+   "ages": null,
+   "book": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+   "santa": false,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "about": [
+    "The little train on the east side of Griffith Park, by the pony rides, runs a mile-long loop at night through tunnels and scenes lit with thousands of lights. It has been running since 1948, and the holiday ride is one of the cheapest Christmas outings in Los Angeles.",
+    "Trains leave about every 20 minutes from 5 pm, with the last train at 8 pm Monday to Thursday and 9 pm Friday to Sunday. Heavy rain or high wind can close it, so check the railroad's Instagram on a wet night. Santa is not on this ride; pair it with the North Pole Railway at Travel Town on the same night if the kids want him."
+   ],
+   "event": "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
+   "museum": null,
+   "lat": null,
+   "lng": null,
+   "geo_src": null,
+   "station_address": {
+    "streetAddress": "4400 Crystal Springs Dr",
+    "addressLocality": "Los Angeles",
+    "postalCode": "90027",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "image": null,
+   "extra_src": [
+    "https://www.griffithparktrainrides.com/holiday-lights-train-ride/"
+   ],
+   "extra_checked": "2026-12-02",
+   "page": "/christmas-train-rides/california/holiday-lights-train-ride-los-angeles"
+  },
+  {
+   "id": "ca-travel-town-north-pole-railway",
+   "anchor": "ride-travel-town-north-pole-railway",
+   "state": "california",
+   "st": "CA",
+   "guide": "/blog/christmas-train-ride-california",
+   "headline": "Los Angeles: North Pole Railway at Travel Town",
+   "name": "North Pole Railway at Travel Town",
+   "town": "Los Angeles",
+   "tag": "Santa train",
+   "licensed": false,
+   "railroad": "North Pole Railway",
+   "railroad_url": "https://northpolerailway.com/",
+   "station": "Travel Town Museum, Griffith Park, Los Angeles",
+   "season": "Select nights from November 27 to December 24, 2026",
+   "times": [],
+   "dates": [],
+   "exact": false,
+   "start": "2026-11-27",
+   "end": "2026-12-24",
+   "dated": true,
+   "tz": "-08:00",
+   "length": "A ride in a real train car to an animated North Pole, then the holiday village at Travel Town",
+   "minutes": null,
+   "included": "The North Pole Railway show in a train car, then the holiday village with decorated historic trains, scenic train rides, s'mores pits and visits with Santa",
+   "price": "Ticketed; prices on the North Pole Railway site",
+   "price_low": null,
+   "price_high": null,
+   "free": false,
+   "tickets": "Sold on the North Pole Railway site; booking ahead recommended",
+   "sold_out": false,
+   "few_left": false,
+   "best_ages": "The whole family",
+   "ages": null,
+   "book": "https://northpolerailway.com/",
+   "santa": true,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": true,
+   "about": [
+    "North Pole Railway is a new holiday experience at Travel Town in Griffith Park. Guests sit in a real train car while animated scenery, lighting, sound and special effects create a trip to the North Pole.",
+    "Afterward, Travel Town becomes a holiday village with decorated historic trains, scenic train rides, s'mores pits and visits with Santa. Travel Town Museum is a Rally Museum Verified train museum, so train-loving kids can see the collection too."
+   ],
+   "event": "/christmas-events/north-pole-railway-at-travel-town-los-angeles-ca",
+   "museum": null,
+   "lat": null,
+   "lng": null,
+   "geo_src": null,
+   "station_address": {
+    "streetAddress": "5200 Zoo Dr",
+    "addressLocality": "Los Angeles",
+    "postalCode": "90027",
+    "addressRegion": "CA",
+    "addressCountry": "US"
+   },
+   "image": null,
+   "extra_src": [
+    "https://northpolerailway.com/"
+   ],
+   "extra_checked": "2026-11-13",
+   "page": "/christmas-train-rides/california/north-pole-railway-at-travel-town-los-angeles"
   }
  ],
  "city_near": {

@@ -101,7 +101,9 @@ def season_year(m):
 def parse_times(s):
     """Departure times in the season text -> ['17:00', ...]. A time without am/pm takes the next one in its clause."""
     out = []
-    s = re.sub(r'(\d{1,2}(?::\d\d)?\s*(?:a\.?m\.?|p\.?m\.?)?)\s*(?:to|-|until)\s*\d{1,2}(?::\d\d)?\s*(?:a\.?m\.?|p\.?m\.?)', r'\1', s, flags=re.I)
+    # a range keeps its start, and a start with no am/pm takes the range end's ("4:00 to 9:00 pm" is 4 pm, not 4 am)
+    s = re.sub(r'(\d{1,2}(?::\d\d)?)\s*(a\.?m\.?|p\.?m\.?)?\s*(?:to|-|until)\s*\d{1,2}(?::\d\d)?\s*(a\.?m\.?|p\.?m\.?)',
+               lambda m: m.group(1) + ' ' + (m.group(2) or m.group(3)), s, flags=re.I)
     for clause in re.split(r';|\.\s', s):
         toks = list(re.finditer(r'\b(noon|\d{1,2}:\d\d|\d{1,2}(?=\s*(?:a\.?m\.?|p\.?m\.?)))\s*(a\.?m\.?|p\.?m\.?)?', clause, re.I))
         mer = None
@@ -711,6 +713,23 @@ def apply_stations(rides):
                 r['station_address_src'] = s['source']
 
 
+def apply_extra_rides(rides):
+    """Christmas trains with an event page but no card in their state guide (extra_rides.json): each gets a train page
+    like every other ride, and its event page 301s there. A ride already in the list (same id) is left alone."""
+    try:
+        X = json.load(open(os.path.join(HERE, 'extra_rides.json')))['rides']
+    except Exception:
+        return
+    have = {r['id'] for r in rides}
+    for x in X:
+        if x['id'] in have:
+            continue
+        r = {k: v for k, v in x.items() if k not in ('sources', 'checked')}
+        r.setdefault('image', None)
+        r['extra_src'], r['extra_checked'] = x.get('sources'), x.get('checked')
+        rides.append(r)
+
+
 def apply_schedules(rides):
     """Every departure, price tier and sold-out date from the railroads' pages (schedules.json, built by schedules.py
     from the Firecrawl research). The guide's own dates stand where the research found none."""
@@ -787,6 +806,7 @@ def main():
         with cf.ThreadPoolExecutor(8) as ex:
             list(ex.map(enrich_from_event, rides))
             list(ex.map(museum_address, rides))
+    apply_extra_rides(rides)
     geocode_missing(rides)
     assign_pages(rides)
     apply_schedules(rides)
