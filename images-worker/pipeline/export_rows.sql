@@ -5,5 +5,5 @@ SELECT pg.slug||'|'||COALESCE(pg.title,e.canonical_name,'')||'|'||COALESCE(p.nam
 FROM pages pg JOIN events_v3 e ON e.event_id=pg.event_id
 LEFT JOIN places p ON p.place_id=e.place_id
 LEFT JOIN editions ed ON ed.event_id=pg.event_id AND ed.season=2026
-WHERE pg.kind='event' AND pg.status='live' AND pg.lang='en-US'
+WHERE pg.kind='event' AND pg.status='live' AND pg.lang='en-US' AND COALESCE(ed.status,'')<>'cancelled'  -- cancelled events get no image
 ORDER BY pg.slug;
