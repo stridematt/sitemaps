@@ -194,6 +194,8 @@ jobs:
           fi
 
       - name: Rebuild llms.txt from the live site
+        # a failure here must not stop the trains, audit and sitemap steps below
+        continue-on-error: true
         run: |
           git pull -q --rebase || true
           python3 tools/llms/build_llms.py --cache .state/llms-titles.json
