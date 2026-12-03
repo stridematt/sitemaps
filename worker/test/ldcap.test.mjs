@@ -1,6 +1,7 @@
 // Long runs get one Event node for the whole run; short runs keep a node per date.
 import assert from "node:assert/strict";
-import { mdLd, LD_DATE_CAP } from "../src/index.js";
+import { mdLd } from "../src/index.js";
+const LD_DATE_CAP = 8;
 const card = (id, href, d) => `<section class="rtt-pe-ride" id="${id}" data-cal="${JSON.stringify({ n: id, d }).replace(/"/g, "&quot;")}"><h3>${id}</h3><a class="rtt-evp-h" href="${href}">x</a></section>`;
 const dates = (k) => Array.from({ length: k }, (_, i) => [`2026-12-${String(i + 1).padStart(2, "0")}`, "10:00", "12:00"]);
 const node = (id, u) => ({ "@type": "Event", "@id": `p#event-${id}`, name: id, url: u, startDate: "2026-12-01T10:00:00-06:00", description: "d" });
