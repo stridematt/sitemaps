@@ -65,6 +65,28 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("the newer check wins between the JSON and D1");
 }
 
+/* 1b. state guide upgrade: the comparison table, the glance panel and the FAQ tidy-up (Dec 3 2026) */
+{
+  const faqLine = (c) => `<details><summary>Near ${c}?</summary><p>Drive times. Each New York ride on this page lists dates, prices and the booking link, so ${c} families can compare before they drive. For Santa story times and breakfasts with Santa in ${c}, New York, see our <a href="/christmas-events/new-york">Christmas events for kids in New York guide</a>.</p></details>`;
+  const extra = `<div class="rtt-route-facts">\n  <p class="rtt-route-facts__k">New York holiday trains at a glance</p>\n  <dl><dt>Last checked</dt><dd>November 2, 2026</dd></dl>\n</div>${faqLine("Utica")}${faqLine("Albany")}<div class="rtt-post__cta"><img src="x.jpg" alt=""><p><b>A train story</b>Book.</p><a class="rtt-post__btn" href="https://www.amazon.com/dp/B0BLJG8VKL">Buy on Amazon</a></div>`;
+  const G2 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${extra}`);
+  const D2 = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, few_left: true, notes: [["no_refund", "No refunds"], ["santa_seat", "Santa visits each family"]], tiers: [["Adult", 47, ""], ["Child", 39, ""]], sched_checked: "2026-12-02" } : x) };
+  const h = await TR.trGuideLayer(G2, "new-york", TR.trIndex(D2, null), null);
+  assert.equal((h.match(/data-tr-compare>/g) || []).length, 1, "one comparison table");
+  assert.equal((h.match(/<tr data-tr-cmp="/g) || []).length, 4, "a row per ride");
+  assert.match(h, /<tr data-tr-cmp="few">[\s\S]*?\$172 for 2 adults, 2 kids[\s\S]*?Visits each family[\s\S]*?Few seats left[\s\S]*?No refunds/);
+  assert.match(h, /<tr data-tr-cmp="sold">[\s\S]*?Santa's Wonderland Express/);
+  assert.match(h, /<tr data-tr-cmp="ended">[\s\S]*?Over for 2026/);
+  assert.ok(h.indexOf('<tr data-tr-cmp="few"') < h.indexOf('<tr data-tr-cmp="sold"') && h.indexOf('<tr data-tr-cmp="sold"') < h.indexOf('<tr data-tr-cmp="ended"'), "open rides first, then sold out, then over");
+  assert.match(h, /<dt>Still on sale<\/dt><dd>2 of 4; 1 sold out<\/dd>/);
+  assert.ok(!/November 2, 2026/.test(h), "the November glance text is replaced");
+  assert.ok(!/compare before they drive/.test(h), "the template FAQ line is gone");
+  assert.equal((h.match(/story times and breakfasts with Santa/g) || []).length, 1, "the events-guide pointer stays once");
+  assert.ok(!/rtt-post__btn/.test(h), "the repeat book buy box is gone");
+  assert.match(h, /and every one has Santa on board|and \d have Santa on board/);
+  ok("state guide: comparison table, glance panel from the data, FAQ and promo tidy-up");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);

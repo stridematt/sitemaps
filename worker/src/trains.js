@@ -457,7 +457,7 @@ function trGuideHero(st, list, day, U, T0) {
   const A = trPickAudience(list, day);
   const wkList = list.filter((t) => trRunsOn(t, wk).length).sort((a, b) => a.sold_out - b.sold_out).slice(0, 6);
   const todayL = list.filter((t) => trDayState(t, day) === "runs");
-  const lede = `Rally found <b>${trPlural(c.trains, "Christmas train ride")}</b> in ${trEsc(sn)} for ${TR_YEAR}${c.licensed ? `, including <b>${trPlural(c.licensed, "licensed Polar Express ride")}</b>` : ""}${c.santa ? `, and ${c.santa === c.trains ? "every one" : c.santa} ${c.santa === 1 ? "has" : "have"} Santa on board or at the station` : ""}. Each ride below was checked against the railroad's own page${c.first && c.last ? `, and the season runs from ${trDateShort(c.first)} to ${trDateShort(c.last)}` : ""}.${c.today ? ` <b>${trPlural(c.today, "train")} ${c.today === 1 ? "runs" : "run"} today.</b>` : ""}`;
+  const lede = `Rally found <b>${trPlural(c.trains, "Christmas train ride")}</b> in ${trEsc(sn)} for ${TR_YEAR}${c.licensed ? `, including <b>${trPlural(c.licensed, "licensed Polar Express ride")}</b>` : ""}${c.santa ? `, and ${c.santa === c.trains ? "every one has" : `${c.santa} ${c.santa === 1 ? "has" : "have"}`} Santa on board or at the station` : ""}. Each ride below was checked against the railroad's own page${c.first && c.last ? `, and the season runs from ${trDateShort(c.first)} to ${trDateShort(c.last)}` : ""}.${c.today ? ` <b>${trPlural(c.today, "train")} ${c.today === 1 ? "runs" : "run"} today.</b>` : ""}`;
   const who = [
     A.kids ? `<li><b>With kids</b>${trLink(A.kids)}${A.kids.best_ages ? `: ${trEsc(trClip(A.kids.best_ages.toLowerCase(), 70))}` : ""}.</li>` : "",
     A.fam ? `<li><b>With the whole family</b>${trLink(A.fam)}${A.fam.length ? `, ${trEsc(A.fam.length.split(/[,;(]/)[0].replace(/^About /, "about ").trim())}` : ""}${A.fam.steam ? " behind a steam engine" : ""}.</li>` : "",
@@ -488,6 +488,90 @@ n.textContent=k==="all"?"":shown+" ride"+(shown===1?"":"s")+" below match.";if(k
 try{if(window.gtag)window.gtag("event","train_filter",{filter:k,state:r.getAttribute("data-tr-state")});}catch(e){}}
 r.addEventListener("click",function(e){var b=e.target.closest("[data-tr-f]");if(b)go(b.getAttribute("data-tr-f"));});
 document.addEventListener("click",function(e){var a=e.target.closest("a[data-tr-go]");if(a)try{if(window.gtag)window.gtag("event","train_page_click",{href:a.getAttribute("href"),from:location.pathname});}catch(x){}});})();</script>`;
+/* ---------- state guide upgrade (Dec 3 2026, Matt): one comparison table, the glance panel and the FAQ from the data ---------- */
+// the day a ride was last checked: the newest of its status, schedule and story checks
+function trChecked(t) { return [t.status_checked, t.sched_checked, t.story && t.story.checked].filter(Boolean).map((x) => String(x).slice(0, 10)).sort().pop() || ""; }
+// two adults and two children, from the first adult and child fares the railroad lists (no guess when either is missing)
+function trFamily4(t) {
+  const tiers = t.tiers || [], a = tiers.find((x) => /\badults?\b/i.test(x[0]) && x[1] > 0), k = tiers.find((x) => /\b(?:child|children|kids?|youth)\b/i.test(x[0]) && x[1] != null);
+  return a && k ? Math.round((2 * a[1] + 2 * k[1]) * 100) / 100 : null;
+}
+function trNoteKeys(t) { return new Set((t.notes || []).map((n) => n[0])); }
+function trMinLabel(m) { if (!m) return ""; const h = Math.floor(m / 60), r = m % 60; return h ? `${h} hr${r ? ` ${r} min` : ""}` : `${m} min`; }
+// where a ride stands today, in a few words, and a sort group (open first, then sold out, then over)
+function trCmpState(t, day) {
+  const s = trDayState(t, day);
+  if (t.status === "postponed" || t.status === "cancelled") return [3, t.status === "postponed" ? "Postponed" : "Cancelled", "post"];
+  if (s === "ended") return [3, `Over for ${TR_YEAR}`, "ended"];
+  if (t.sold_out) return [2, "Sold out", "sold"];
+  if (t.few_left) return [1, "Few seats left", "few"];
+  return [0, t.free ? "Free" : "On sale", "open"];
+}
+function trCmpNext(t, day) {
+  if (trDayState(t, day) === "ended") return `Ended ${t.end ? trDateShort(t.end) : ""}`.trim();
+  if (t.exact && t.dates && t.dates.length) {
+    const sold = new Set(t.sold_dates || []), left = t.dates.filter((d) => d >= day), open = left.filter((d) => !sold.has(d));
+    const n = (t.sold_out ? left : open)[0] || left[0];
+    if (!n) return "";
+    return `${n === day ? "Today" : trDateShort(n)}${left.length > 1 ? `<small>${trPlural(left.length, "day")} left</small>` : ""}`;
+  }
+  if (t.start && day < t.start) return `Starts ${trDateShort(t.start)}`;
+  return t.end ? `Through ${trDateShort(t.end)}` : "";
+}
+// a ride a guide lists from across the state line (dup_of) is shown as its home-state ride, with that state named
+function trHomeRides(list, byId) { const seen = new Set(), out = []; for (const t0 of list) { const t = t0.dup_of && byId ? byId.get(t0.dup_of) || t0 : t0; if (!seen.has(t.id)) { seen.add(t.id); out.push(t); } } return out; }
+function trCompare(st, list, day, byId) {
+  const sn = TR_STATE_NAMES[list[0].st] || st;
+  const rows = trHomeRides(list, byId).map((t) => ({ t, s: trCmpState(t, day), n: trNextRun(t, day) || "9999" }))
+    .sort((a, b) => a.s[0] - b.s[0] || a.n.localeCompare(b.n) || trShortName(a.t).localeCompare(trShortName(b.t)));
+  const k = (g) => rows.filter((r) => r.s[2] === g).length, open = k("open") + k("few"), checked = rows.map((r) => trChecked(r.t)).filter(Boolean).sort();
+  const sum = [open ? `<b>${open}</b> still on sale${k("few") ? ` (${k("few")} with only a few seats)` : ""}` : "", k("sold") ? `<b>${k("sold")}</b> sold out` : "", k("ended") ? `<b>${k("ended")}</b> over for ${TR_YEAR}` : ""].filter(Boolean).join(", ");
+  const tr = rows.map(({ t, s }) => {
+    const ks = trNoteKeys(t), f4 = trFamily4(t), ck = trChecked(t);
+    const santa = ks.has("no_santa") || t.santa === false ? "No" : ks.has("santa_seat") ? "Visits each family" : t.santa ? "Yes" : "";
+    const notes = (t.notes || []).filter((n) => !/^(?:santa_seat|no_santa)$/.test(n[0])).map((n) => n[1]);
+    const price = trPrice(t);
+    return `<tr data-tr-cmp="${trEsc(s[2])}"><th scope="row"><a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a><small>${trEsc(t.town || "")}${t.state !== st ? `, ${trEsc(t.st)}` : ""}${t.licensed ? " · Polar Express" : ""}</small></th>`
+      + `<td>${trCmpNext(t, day)}</td><td>${trEsc(trMinLabel(t.minutes))}</td>`
+      + `<td>${price ? trEsc(price) : f4 != null ? "" : "See ride"}${f4 != null ? `<small>${trMoney(f4)} for 2 adults, 2 kids</small>` : ""}</td>`
+      + `<td>${trEsc(santa)}</td><td><span class="rtt-cmp__s rtt-cmp__s--${s[2]}">${trEsc(s[1])}</span></td>`
+      + `<td>${trEsc(notes.join(" · "))}</td><td>${ck ? `<time datetime="${ck}">${trDateShort(ck)}</time>` : ""}</td></tr>`;
+  }).join("");
+  return `<style id="rtt-cmp-css">.rtt-cmp{margin:18px 0 26px}.rtt-cmp__k{margin:0 0 2px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#b4441a}.rtt-cmp__h{margin:0 0 6px!important;font:700 24px/1.25 "Fraunces",Georgia,serif!important;color:#2b2622}.rtt-cmp__p{margin:0 0 10px!important;font:500 15px/1.5 "Nunito",sans-serif!important;color:#5f5650}.rtt-cmp table th small,.rtt-cmp table td small{display:block;font-weight:500;font-size:12.5px;color:#6b5d52}.rtt-cmp__s{display:inline-block;padding:2px 9px;border-radius:999px;font:800 12px/1.6 "Nunito",sans-serif;white-space:nowrap;background:#eaf4ee;color:#2f5d46}.rtt-cmp__s--few{background:#fff1d6;color:#8a5a00}.rtt-cmp__s--sold{background:#fde3e0;color:#a3271b}.rtt-cmp__s--ended,.rtt-cmp__s--post{background:#eee9e2;color:#6b5d52}.rtt-cmp tr[data-tr-cmp="ended"] th,.rtt-cmp tr[data-tr-cmp="ended"] td{opacity:.72}@media (max-width:760px){.rtt-cmp table{min-width:720px}.rtt-cmp tbody th[scope="row"]{position:sticky;left:0;z-index:1;background:#fff;min-width:140px;box-shadow:2px 0 0 rgba(43,38,34,.06)}}</style>
+<div class="rtt-cmp" id="compare" data-tr-compare>
+<p class="rtt-cmp__k">Compare the rides</p><p class="rtt-cmp__h">${trEsc(sn)} Christmas trains side by side</p>
+<p class="rtt-cmp__p">${sum}. Next train, price, Santa and ticket status come from each railroad's own page${checked.length ? `, most recently checked ${trDateShort(checked[checked.length - 1])}` : ""}. Family prices use the railroad's adult and child fares, before fees.</p>
+<div class="rtt-post__tablewrap" tabindex="0" role="region" aria-label="${trEsc(sn)} Christmas trains compared"><table class="rtt-post__table"><thead><tr><th scope="col">Ride</th><th scope="col">Next train</th><th scope="col">Length</th><th scope="col">Price</th><th scope="col">Santa</th><th scope="col">Tickets</th><th scope="col">Good to know</th><th scope="col">Checked</th></tr></thead><tbody>${tr}</tbody></table></div>
+</div>`;
+}
+// the "at a glance" panel, from today's data instead of the November text
+function trGlanceFacts(st, list, day, byId) {
+  const live = trHomeRides(list, byId), c = trCounts(live, day), lic = live.filter((t) => t.licensed).map((t) => t.town).filter(Boolean);
+  const cheap = live.filter((t) => !t.free && t.price_low > 0 && trDayState(t, day) !== "ended" && !t.sold_out).sort((a, b) => a.price_low - b.price_low)[0];
+  const late = live.filter((t) => (t.end || "") > `${TR_YEAR}-12-25` && trDayState(t, day) !== "ended");
+  const ck = live.map(trChecked).filter(Boolean).sort().pop();
+  const open = live.filter((t) => trCmpState(t, day)[0] <= 1).length, sold = live.filter((t) => trCmpState(t, day)[2] === "sold").length;
+  const dl = [["Holiday trains", `${live.length} for ${TR_YEAR}`], ["Licensed Polar Express", lic.length ? lic.join(", ") : "None this year"],
+    ["Season", c.first && c.last ? `${trMonDay(c.first)} to ${trMonDay(c.last)}, ${TR_YEAR}` : ""], ["Still on sale", `${open} of ${live.length}${sold ? `; ${sold} sold out` : ""}`],
+    ["Lowest fare still on sale", cheap ? `${trPrice(cheap)} (${trShortName(cheap)}${cheap.town ? `, ${cheap.town}` : ""})` : ""], ["After Christmas", late.length ? late.map((t) => `${trShortName(t)}${t.town ? `, ${t.town}` : ""} (to ${trDateShort(t.end)})`).join("; ") : "None"],
+    ["Last checked", ck ? `<time datetime="${ck}">${trMonDay(ck)}, ${ck.slice(0, 4)}</time>` : ""]].filter((x) => x[1]);
+  return dl.map(([a, b]) => `<dt>${trEsc(a)}</dt><dd>${/^<time/.test(b) ? b : trEsc(b)}</dd>`).join("");
+}
+// repeated template sentences in the FAQ (Dec 3 2026): drop the "compare before they drive" line everywhere and keep the
+// events-guide pointer once, in the visible answers and in the FAQPage alike, so the two still match word for word
+var TR_FAQ_DROP = / Each [A-Z][A-Za-z .]+ ride on this page lists dates, prices and the booking link, so [^.<"]+? families can compare before they drive\./g;
+var TR_FAQ_ONCE = / For (?:Santa )?story times and breakfasts with Santa in [^.<"]+?, see our (?:<a href="[^"]+">)?Christmas events for kids in [^.<"]+? guide(?:<\/a>)?\./g;
+function trTidyGuide(html) {
+  const parts = html.split(/(<script\b[^>]*>[\s\S]*?<\/script>)/);
+  let seenHtml = false;
+  return parts.map((p, i) => {
+    if (i % 2) { if (!/FAQPage/.test(p)) return p; let seen = false; return p.replace(TR_FAQ_DROP, "").replace(TR_FAQ_ONCE, (m) => (seen ? "" : (seen = true, m))); }
+    return p.replace(TR_FAQ_DROP, "").replace(TR_FAQ_ONCE, (m) => (seenHtml ? "" : (seenHtml = true, m)))
+      // one book promo per guide: the flipbook stays; the buy boxes after the essay and in the closing card go
+      .replace(/<div class="rtt-post__cta">(?:(?!<\/div>)[\s\S])*?<a class="rtt-post__btn" href="https:\/\/www\.amazon\.com\/[^"]*"[\s\S]*?<\/a><\/div>/g, "")
+      .replace(/<div class="rtt-pf__buy">[\s\S]*?<\/a>\s*<\/div>/g, "");
+  }).join("");
+}
 // each ride card: its status, a button to its own page, and filter flags
 function trGuideCards(html, list, day) {
   const by = new Map(list.map((t) => [t.anchor, t])), wk = trWeekend(day);
@@ -584,6 +668,12 @@ async function trGuideLayer(html, st, T, env) {
   const U = [...nb.entries()].map(([o, ids]) => [o, (T.byState.get(o) || []).length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
   out = out.slice(0, ins) + trGuideHero(st, list, day, U, (o) => (T.byState.get(o) || [{}])[0].st) + out.slice(ins);
   out = trGuideCards(out, list, day);
+  // the November comparison table and glance panel are replaced by today's data; template FAQ lines and repeat book promos go
+  let cmpDone = false;
+  out = out.replace(/<p class="rtt-pe-glance-k">[\s\S]*?<\/p>\s*<div class="rtt-post__tablewrap"[^>]*>\s*<table class="rtt-post__table">[\s\S]*?<\/table>\s*<\/div>/, () => { cmpDone = true; return trCompare(st, list, day, T.byId); });
+  if (!cmpDone) { const p = out.search(/<section class="rtt-pe-ride/); if (p > 0) out = out.slice(0, p) + trCompare(st, list, day, T.byId) + out.slice(p); }
+  out = out.replace(/(<div class="rtt-route-facts">\s*<p class="rtt-route-facts__k">[^<]*<\/p>\s*<dl>)[\s\S]*?(<\/dl>)/, (m, a, b) => a + trGlanceFacts(st, list, day, T.byId) + b);
+  out = trTidyGuide(out);
   out = trNoOutbound(out, list.concat(T.list));
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
