@@ -662,21 +662,46 @@
 },
 "ar-eureka": {
 "sched": {
+"2026-12-05": [
+"15:00",
+"16:00",
+"17:00"
+],
+"2026-12-12": [
+"15:00",
+"16:00",
+"17:00"
+],
 "2026-12-19": [
-"15:00"
+"15:00",
+"16:00",
+"17:00"
 ]
 },
-"sold": [],
-"tiers": [],
+"sold": [
+"2026-12-12"
+],
+"tiers": [
+[
+"Ticket, over age 2",
+15.0,
+""
+],
+[
+"Age 2 and under",
+0.0,
+""
+]
+],
 "fee": null,
-"minutes": null,
-"range": null,
+"minutes": 30,
+"range": "12-05 to 12-19",
 "boards": null,
-"source": "https://www.esnarailway.com/",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 1
+"source": "https://esnarailway.rezdy.com/779504/eureka-christmas-express",
+"status": "posted",
+"from": "season",
+"checked": "2026-12-03",
+"departures": 9
 },
 "ca-sacramento": {
 "sched": {},
