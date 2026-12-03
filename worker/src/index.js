@@ -8477,6 +8477,9 @@ var RTT_REDIRECTS = {
 // slug, so the counts still find the event.
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 2 2026: new Chicago event pages, noindexed until Matt reviews them
+  "/christmas-events/maggie-daley-park-ice-skating-ribbon-chicago-il",
+  "/christmas-events/walnut-room-great-tree-breakfast-and-breakfast-with-santa-chicago-il",
   "/christmas-events/union-square-holiday-market-new-york-ny",
   "/christmas-events/columbus-circle-holiday-market-new-york-ny",
   "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
