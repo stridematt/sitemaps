@@ -9201,6 +9201,11 @@
 "15:00",
 "18:00"
 ],
+"2026-12-05": [
+"11:00",
+"13:00",
+"15:00"
+],
 "2026-12-06": [
 "11:00",
 "13:00",
@@ -9316,20 +9321,13 @@
 },
 "or-mcewen": {
 "sched": {
-"2026-12-11": [
+"2026-12-05": [
 "11:00",
-"13:30",
-"16:00"
+"13:30"
 ],
-"2026-12-12": [
+"2026-12-06": [
 "11:00",
-"13:30",
-"16:00"
-],
-"2026-12-13": [
-"11:00",
-"13:30",
-"16:00"
+"13:30"
 ]
 },
 "sold": [],
@@ -9338,11 +9336,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
+"source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
 "status": "none",
 "from": "guide",
 "checked": "2026-12-02",
-"departures": 9
+"departures": 4
 },
 "pa-strasburg": {
 "sched": {},
