@@ -46,11 +46,11 @@ t('the index lists every file as a full URL, plus the new-pages file', () => {
   assert.ok(r.xml.trimEnd().endsWith('</sitemapindex>'));
 });
 
-t('the index without fix data or additions still gets full URLs, and no new-pages file', () => {
+t('the index without fix data or additions still gets full URLs, and the new-pages file (never empty)', () => {
   for (const fix of [null, { add: [], remove: [] }]) {
     const r = fixSitemapIndex(index, fix);
     assert.ok(r.xml.includes('<loc>https://www.rallytakesthetrain.com/sitemap1.xml</loc>'));
-    assert.ok(!r.xml.includes(NEW_PAGES_SITEMAP));
+    assert.equal((r.xml.match(/sitemap-new-pages\.xml/g) || []).length, 1, 'listed once');
   }
   const abs = fixSitemapIndex(index.replace('sitemap0.xml', 'http://rallytakesthetrain.com/sitemap0.xml'), null);
   assert.ok(abs.xml.includes('<loc>https://www.rallytakesthetrain.com/sitemap0.xml</loc>'), 'full URLs are normalised to https://www');
@@ -64,14 +64,18 @@ t('a split file loses dead URLs and takes no additions', () => {
   assert.equal((r.xml.match(/<url>/g) || []).length, 2);
 });
 
-t('the new-pages file is a valid urlset of the additions, empty when there are none', () => {
-  const r = newPagesSitemap({ add: [['/x', '2026-11-22'], ['/x', '2026-11-22'], ['nope', '2026-11-22']], remove: [] });
-  assert.equal(r.added, 1);
+t('the new-pages file lists the flagship pages and the additions, and is never empty', () => {
+  const flag = '<loc>https://www.rallytakesthetrain.com/california-events/los-angeles/best-christmas-activities</loc>';
+  const r = newPagesSitemap({ add: [['/x', '2026-11-22'], ['/x', '2026-11-22'], ['nope', '2026-11-22']], remove: [] }, '2026-12-02');
   assert.ok(r.xml.startsWith('<?xml') && r.xml.trimEnd().endsWith('</urlset>'));
   assert.ok(r.xml.includes('<loc>https://www.rallytakesthetrain.com/x</loc>'));
-  const e = newPagesSitemap(null);
-  assert.equal(e.added, 0);
-  assert.ok(e.xml.includes('<urlset') && !e.xml.includes('<url>'));
+  assert.ok(r.xml.includes(flag) && r.xml.includes('/new-york-events/new-york-city/best-christmas-activities</loc>'));
+  assert.equal((r.xml.match(/<loc>https:\/\/www\.rallytakesthetrain\.com\/x<\/loc>/g) || []).length, 1, 'no duplicates');
+  const e = newPagesSitemap(null, '2026-12-02');
+  assert.ok(e.added >= 2, 'never empty');
+  assert.ok(e.xml.includes('<url>') && e.xml.includes(flag) && e.xml.includes('<lastmod>2026-12-02</lastmod>'));
+  const dup = newPagesSitemap({ add: [['/california-events/los-angeles/best-christmas-activities', '2026-11-20']] }, '2026-12-02');
+  assert.equal((dup.xml.match(/los-angeles\/best-christmas-activities<\/loc>/g) || []).length, 1, 'a flagship already in the additions is listed once');
 });
 
 t('only sitemap files go through the sitemap handler', () => {

@@ -8571,15 +8571,20 @@ function fixSitemapIndex(xml, fix) {
   });
   if (!files) return null;
   const add = cleanAdds(fix);
-  if (add.length && !out.includes(SITE_ORIGIN + NEW_PAGES_SITEMAP + "<")) {
-    const last = add.map(([, d]) => d).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d || "")).sort().pop();
+  // always listed: the file is never empty (it holds the flagship city pages, see newPagesSitemap)
+  if (!out.includes(SITE_ORIGIN + NEW_PAGES_SITEMAP + "<")) {
+    const last = add.map(([, d]) => d).filter((d) => /^\d{4}-\d\d-\d\d$/.test(d || "")).sort().pop() || new Date().toISOString().slice(0, 10);
     out = out.replace(/<\/sitemapindex>\s*$/, "  <sitemap>" + NL + "    <loc>" + SITE_ORIGIN + NEW_PAGES_SITEMAP + "</loc>" + NL + (last ? "    <lastmod>" + last + "</lastmod>" + NL : "") + "  </sitemap>" + NL + "</sitemapindex>" + NL);
   }
   return { xml: out, files, added: add.length };
 }
 __name(fixSitemapIndex, "fixSitemapIndex");
-function newPagesSitemap(fix) {
-  const add = cleanAdds(fix).slice(0, MAX_SITEMAP_URLS);
+/* Dec 2 2026: the new-pages file is never empty. An empty <urlset> is "Missing XML tag" in Search Console, which is
+   what Google reported from Nov 28. It always lists the flagship city pages (EXT_PAGES) first, so they have a sitemap
+   of their own while Squarespace's sitemap0.xml is full, then any page Squarespace has not listed yet. */
+function newPagesSitemap(fix, day) {
+  const seen = new Set(), today = /^\d{4}-\d\d-\d\d$/.test(day || "") ? day : new Date().toISOString().slice(0, 10);
+  const add = [...EXT_PAGES].map((p) => [p, today]).concat(cleanAdds(fix)).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);
   return {
     xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + "</urlset>" + NL,
     added: add.length
@@ -8616,7 +8621,7 @@ async function serveSitemap(path, request, ctx) {
   const fix = await loadSitemapFix(ctx);
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
-    const r = newPagesSitemap(fix);
+    const r = newPagesSitemap(fix, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3));
     return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
   }
   const origin = await fetch(new Request(request.url, { method: "GET", headers: request.headers }), { cf: { cacheTtl: 600, cacheEverything: true } });
