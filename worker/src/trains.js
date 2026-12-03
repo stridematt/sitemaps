@@ -506,7 +506,7 @@ function trSetMeta(html, o) {
 }
 // image captions: no long dashes, and a season that crosses New Year says both years ("Nov 20, 2026 to Jan 2, 2027")
 function trAlt(s) { return String(s || "").replace(/\(([A-Z][a-z]{2} \d{1,2})\s*[\u2013\u2014-]\s*(Jan \d{1,2}), (\d{4})\)/, (m, a, b, y) => `(${a}, ${y} to ${b}, ${+y + 1})`).replace(/\s*[\u2013\u2014]\s*/g, " to "); }
-function trImgSet(file, alt) { alt = trAlt(alt); const b = `${TR_SITE}/img/events/${file}`; return { social: b + ".jpg", wide: b + "-16x9.jpg", file, alt, objs: [["1x1", 1200, 1200], ["4x3", 1200, 900], ["16x9", 1200, 675]].map(([k, w, h]) => ({ "@type": "ImageObject", url: `${b}-${k}.jpg`, contentUrl: `${b}-${k}.jpg`, width: w, height: h, caption: alt, creditText: "Rally Takes the Train", copyrightNotice: `© ${TR_YEAR} Rally Takes the Train`, creator: { "@id": TR_ORG }, ...(k === "16x9" ? { representativeOfPage: true } : {}) })) }; }
+function trImgSet(file, alt) { alt = trAlt(alt); const b = `${TR_SITE}/img/events/${file}`; return { social: b + ".jpg", wide: b + "-16x9.jpg", file, alt, objs: [["1x1", 1200, 1200], ["4x3", 1200, 900], ["16x9", 1200, 675]].map(([k, w, h]) => ({ "@type": "ImageObject", url: `${b}-${k}.jpg`, contentUrl: `${b}-${k}.jpg`, width: w, height: h, caption: alt, creditText: "Rally Takes the Train", copyrightNotice: `© ${TR_YEAR} Rally Takes the Train`, license: `${TR_SITE}/terms-of-use`, acquireLicensePage: `${TR_SITE}/terms-of-use`, creator: { "@id": TR_ORG }, ...(k === "16x9" ? { representativeOfPage: true } : {}) })) }; }
 // image records (rtt_event_images) for train pages: slug trains/<state>, trains/<state>/this-weekend, trains/hub, trains/ride/<id>
 async function trImage(env, slug) {
   if (!env || !env.EVENTS_DB) return null;
