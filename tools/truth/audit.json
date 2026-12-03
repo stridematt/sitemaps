@@ -4,7 +4,7 @@
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31181,
+ "event_pages_listed": 31182,
  "count_mismatch": [
   [
    "/christmas-events/new-york-ny",
@@ -5498,10 +5498,6 @@
   [
    "/christmas-events/oregon-city-or/this-weekend",
    "unreachable"
-  ],
-  [
-   "/christmas-events/organizer",
-   "no event dates"
   ],
   [
    "/christmas-events/orland-park-il/this-weekend",
