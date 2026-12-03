@@ -19,3 +19,10 @@ console.log("ok event no-google\n1 passed");
 import { RTT_REDIRECTS_DUP2 } from "../src/index.js";
 for (const [a, b] of Object.entries(RTT_REDIRECTS_DUP2)) { assert.ok(/^\/christmas-events\/[a-z0-9-]+$/.test(a) && /^\/christmas-events\/[a-z0-9-]+$/.test(b) && a !== b && !RTT_REDIRECTS_DUP2[b]); }
 console.log("ok duplicate redirects " + Object.keys(RTT_REDIRECTS_DUP2).length);
+import { dropHeldFromSitemap, evgIsEventPage } from "../src/index.js";
+assert.ok(evgIsEventPage('<section class="rvx-list"></section>'));
+assert.ok(!evgIsEventPage('<section class="rtt-pe-ride x"></section><script>{"@type":"Event"}</script>'));
+assert.ok(evgIsEventPage('<script>{"@type":"Event","name":"a"}</script>'));
+const sx = '<urlset>\n  <url>\n    <loc>https://www.rallytakesthetrain.com/christmas-events/held-ev</loc>\n  </url>\n</urlset>\n';
+assert.equal(dropHeldFromSitemap(sx, []), sx);   // lists not loaded: nothing dropped
+console.log("ok sitemap filter fails open");
