@@ -186,3 +186,34 @@ What protects these pages:
 - [ ] State note written for the ride's state
 - [ ] Ride page renders; uniqueness measured and higher than before
 - [ ] PR on its own branch, CI green
+
+---
+
+## 9. The Polar Express batch (December 2, 2026): what changed in the method
+
+All 35 licensed Polar Express rides were researched and written one by one in the built-in browser (PRs #227 to #229,
+#235 to #255), after Matt called the first drafts "kind of AI slop". What changed:
+
+- **Decision-first voice.** Each section answers a choice a parent actually makes: which car or class, which night or
+  price tier, when to arrive and where to park, what the refund rule really means. Headings say the decision
+  ("Park in Lot B and take the shuttle", "Book seats in pairs"), never a topic ("About the ride", "Making a trip of it").
+- **Banned in stories:** phone numbers and emails (house rule; the first drafts slipped two in through quick answers),
+  comparative claims we cannot source ("one of the few", "unlike most rides", "the cheapest in Texas"), opinions about
+  what children will love, and filler ("worth it", "half the night"). A checker enforces the mechanical part:
+  ids exist, no long dashes or exclamation marks, no phone or email patterns, banned phrases, 450+ words, 3+ sections,
+  3 or 4 quick answers, 2+ sources.
+- **Conflicts on the operator's own site are resolved, not copied.** Examples: Galveston's page says 1932 depot, its
+  history page 1913 (we wrote neither year for the depot's age beyond what both support); Medina says 1 hour and
+  1 1/4 hours (we gave the range); Chehalis lists two different first class prices (we used the fares section).
+- **Same operator, different page.** Rail Events Productions stages Perris, New Orleans, Whippany and Oklahoma City
+  with near-identical FAQs. Each story leads with what is only true there (the station, the cars, the code, the
+  parking), and the policy paragraphs are worded independently. Cross-story check: median 96% of 5-word phrases
+  unique among the 35 stories; the closest pair (OKC and Whippany) was rewritten from 13% shared to under 5%.
+- **A dead or postponed season is a finding.** White River Junction's Rotary Club postponed 2026 while our data listed
+  departures; that became `tools/trains/status.json` plus EventPostponed in the schema (PR #257). Sold-out seasons
+  (Monticello, French Lick, Burlington, Chehalis, Green Bay) are stated plainly, with how and when tickets sell.
+- **Event-page rides get their stories too** (PR #256): the 13 rides with their own event page show the story's
+  sections in the train block on that page.
+
+**Measured (render.mjs + uniqueness.py with the stories applied):** the 23 Worker-built Polar Express ride pages went
+from a median of 43% to 64% unique 5-word phrases (target 60%), and from 1,058 to 1,543 words.
