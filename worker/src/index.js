@@ -9845,8 +9845,12 @@ function evgRefresh(env) {
         await Promise.all(todo.map(async (p) => {
           try {
             const r = await fetch(RTT + p, { headers: { "user-agent": "rtt-hreflang flagship links" }, cf: { cacheTtl: 600, cacheEverything: true } });
-            if (!r.ok) return;
-            const t = await r.text(), one = new Set();
+            let t = r.ok ? await r.text() : "";
+            // Dec 4 2026: Squarespace answers the Worker's own requests with 429; the guide's last good copy (kept in KV
+            // by the healer, heal-src<path>) has the same links
+            if (!t && env && env.RTT_ASSETS) { for (const k of [p, MOVES.from.get(p)].filter(Boolean)) { try { t = (await env.RTT_ASSETS.get("heal-src" + k)) || ""; } catch (e) { t = ""; } if (t) break; } }
+            if (!t) return;
+            const one = new Set();
             for (const m of t.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=["#?\/])/g)) one.add(m[1]);
             part.g[p] = { at: now, s: [...one] };
           } catch (e) { }
