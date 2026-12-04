@@ -171,15 +171,112 @@ export const BA = {
       "A two-hour Christmas variety show with music, lights and costumes in Pigeon Forge.", "34HGYqvISKBxhTuWGupN"]]],
 };
 
+// Per pick: [duration, ages, price basis ("person" or "group"), kinds]. Only facts from the operator's listing.
+// kinds: lights, water, santa, animals, history, show, walk, ride, food, craft, private
+export const BA_META = {
+  128260: ["90 min", "", "person", "lights walk"], 342088: ["4 hours", "All ages", "person", "lights ride"],
+  24328: ["", "", "person", "lights ride walk"], 336636: ["2 hours", "", "person", "walk history"],
+  13896: ["", "", "person", "walk lights food"], 725436: ["40 to 45 min", "All ages", "group", "ride private"],
+  308260: ["40 to 45 min", "", "group", "ride lights private"], 433850: ["90 min", "", "person", "water show"],
+  503018: ["", "All ages", "person", "history"], 488152: ["", "All ages", "person", "show history"],
+  767171: ["2 hours", "", "group", "water lights private"], 764776: ["2 hours", "", "person", "ride lights"],
+  577241: ["", "All ages", "person", "santa"], 694005: ["1 hour", "All ages", "person", "water lights"],
+  404438: ["", "All ages", "person", "lights ride private"], 746159: ["", "", "group", "lights ride private"],
+  190395: ["1 hour", "", "person", "history"], 666139: ["9:45 am to noon", "", "person", "history"],
+  775265: ["15 min", "Ages 8 and up", "group", "animals private"], 681728: ["", "", "person", "lights ride"],
+  107857: ["About 75 min", "", "person", "history"], 774702: ["", "", "person", "santa animals"],
+  674596: ["", "", "person", "lights ride"], 649281: ["60 to 75 min", "All ages", "group", "lights ride private"],
+  768652: ["2 hours", "Ages 6 and up", "person", "craft"], 471408: ["1 hour", "All ages", "person", "history"],
+  764009: ["", "", "person", "santa"], 679744: ["", "", "person", "water"],
+  754507: ["", "", "person", "lights"], 587525: ["", "", "person", "animals"],
+  767147: ["", "All ages", "person", "water"], 674617: ["3 hours", "All ages", "person", "water lights"],
+  687868: ["1 hour", "All ages", "group", "water lights private"], 653161: ["1 hour", "", "person", "ride history"],
+  340296: ["11 am to 3 pm", "", "person", "santa animals"], 727960: ["3 hours", "All ages", "person", "lights"],
+  772111: ["", "", "person", "animals"], 772116: ["", "", "person", "animals"], 772099: ["", "", "person", "animals lights"],
+  166557: ["90 min", "All ages", "person", "water"], 598844: ["", "All ages", "person", "water lights"],
+  332886: ["", "", "person", "history"], 345931: ["", "", "person", "lights ride food"], 345930: ["", "", "person", "food ride"],
+  665492: ["2 hours", "All ages", "person", "animals craft"], 352103: ["2 hours", "All ages", "person", "water lights"],
+  771665: ["3 hours", "All ages", "group", "water lights private"], 585698: ["1 hour", "All ages", "person", "water"],
+  590130: ["2 hours", "All ages", "group", "water lights private"], 613690: ["", "", "group", "lights"],
+  681778: ["", "", "person", "ride lights"], 441779: ["3 hours", "All ages", "person", "food history"],
+  417659: ["", "", "person", "lights walk"], 617184: ["", "", "group", "santa"],
+  694897: ["2 hours", "", "person", "water lights"], 583955: ["", "", "person", "lights"],
+  474445: ["90 min", "All ages", "person", "water lights"], 769302: ["", "", "person", "history"],
+  760138: ["2 hours", "All ages", "person", "show"], 539555: ["2 hours", "All ages", "person", "show"],
+  548548: ["2 hours", "All ages", "person", "show"],
+};
+// filter chips, in this order; a chip shows only when 2 or more picks have it
+const KINDS = [["lights", "Christmas lights"], ["water", "On the water"], ["santa", "Santa"], ["animals", "Animals"], ["show", "Shows"], ["history", "History"], ["private", "Just your group"]];
+
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
 const SHOW = 3;
 
-export const BA_CSS = `<style id="rtt-ba-css">.rtt-ba__l{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:12px}.rtt-ba__c{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px;border:1px solid #eadfd3;border-radius:14px;background:#fffdf9}.rtt-ba__c--ni{grid-template-columns:1fr}.rtt-ba__img{width:96px;height:96px;border-radius:10px;object-fit:cover;background:#f3ebe1}.rtt-ba__c h3{margin:0 0 2px;font-size:17px;line-height:1.3}.rtt-ba__w{margin:0 0 6px;font-size:13.5px;color:#6b625b}.rtt-ba__c p.rtt-ba__d{margin:0 0 8px;font-size:15px;line-height:1.5}.rtt-ba__f{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}.rtt-ba__p{font-weight:700;font-size:14.5px;color:#2b2622}.rtt-ba__b{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#b3262d;color:#fff!important;font-weight:700;font-size:14.5px;text-decoration:none!important}.rtt-ba__b:hover,.rtt-ba__b:focus-visible{background:#8e1d23}.rtt-ba__b:focus-visible{outline:3px solid #2b2622;outline-offset:2px}.rtt-ba__more>summary{cursor:pointer;margin-top:12px;display:inline-block;padding:8px 14px;border:2px solid #b3262d;border-radius:999px;color:#b3262d;font-weight:700;list-style:none}.rtt-ba__more>summary::-webkit-details-marker{display:none}.rtt-ba__aff{margin:12px 0 0;font-size:13px;line-height:1.5;color:#6b625b}@media (max-width:480px){.rtt-ba__c:not(.rtt-ba__c--ni){grid-template-columns:72px 1fr}.rtt-ba__img{width:72px;height:72px}}</style>`;
+export const BA_CSS = `<style id="rtt-ba-css">
+#rtt-book .rtt-ba__bar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;padding:0;list-style:none}
+#rtt-book .rtt-ba__chip{appearance:none;border:1.5px solid #d9cbbb;background:#fff;color:#2b2622;border-radius:999px;min-height:38px;padding:0 14px;font:700 14px/1 "Nunito",sans-serif;cursor:pointer}
+#rtt-book .rtt-ba__chip[aria-pressed="true"]{background:#2b2622;border-color:#2b2622;color:#fff}
+#rtt-book .rtt-ba__chip:focus-visible{outline:3px solid #b3262d;outline-offset:2px}
+#rtt-book .rtt-ba__chip b{font-weight:800;opacity:.7;margin-left:6px}
+#rtt-book .rtt-ba__l{list-style:none!important;margin:12px 0 0!important;padding:0!important;display:grid;gap:14px}
+#rtt-book .rtt-ba__c{position:relative;margin:0!important;padding:14px!important;border:1px solid #eadfd3;border-radius:16px;background:#fff;box-shadow:0 1px 0 rgba(43,38,34,.04)}
+#rtt-book .rtt-ba__c[hidden]{display:none}
+#rtt-book .rtt-ba__top{display:flex;gap:12px;align-items:flex-start}
+#rtt-book .rtt-ba__img{flex:0 0 72px;width:72px!important;height:72px!important;border-radius:12px;object-fit:cover;background:#f3ebe1;margin:0!important}
+#rtt-book .rtt-ba__c h3{margin:0!important;font-size:18px!important;line-height:1.25!important;letter-spacing:0!important}
+#rtt-book .rtt-ba__c p{margin:0!important}
+#rtt-book p.rtt-ba__w{margin-top:3px!important;font:600 13.5px/1.35 "Nunito",sans-serif!important;color:#6b625b!important}
+#rtt-book .rtt-ba__badge{display:inline-block;margin:0 0 6px;padding:3px 9px;border-radius:999px;background:#fff1d6;color:#7a4a00;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.02em}
+#rtt-book .rtt-ba__facts{display:flex;flex-wrap:wrap;gap:6px;list-style:none!important;margin:12px 0 0!important;padding:0!important}
+#rtt-book .rtt-ba__facts li{margin:0!important;padding:4px 10px!important;border-radius:8px;background:#f6f0e8;color:#2b2622;font:700 13px/1.35 "Nunito",sans-serif!important}
+#rtt-book .rtt-ba__facts li::before{content:none!important}
+#rtt-book .rtt-ba__facts li[hidden]{display:none!important}
+#rtt-book .rtt-ba__grp{display:block;margin-top:2px;color:#1f5f33;font-weight:700}
+#rtt-book .rtt-ba__facts .is-next{background:#e7f3ea;color:#1f5f33}
+#rtt-book .rtt-ba__facts .is-none{background:#fbe9e7;color:#8e1d23}
+#rtt-book p.rtt-ba__d{margin-top:10px!important;font-size:15.5px!important;line-height:1.55!important;color:#2b2622!important}
+#rtt-book .rtt-ba__f{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #eadfd3}
+#rtt-book .rtt-ba__p{font:600 13px/1.35 "Nunito",sans-serif;color:#6b625b;max-width:60%}
+#rtt-book .rtt-ba__p b{display:block;font:800 19px/1.2 "Nunito",sans-serif;color:#2b2622}
+#rtt-book .rtt-ba__b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;background:#b3262d;color:#fff!important;font:800 15px/1 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}
+#rtt-book .rtt-ba__b:hover{background:#8e1d23}
+#rtt-book .rtt-ba__b:focus-visible{outline:3px solid #2b2622;outline-offset:2px}
+#rtt-book .rtt-ba__sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+#rtt-book .rtt-ba__more{margin-top:14px}
+#rtt-book .rtt-ba__more>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid #b3262d;border-radius:999px;color:#b3262d;font:800 15px/1 "Nunito",sans-serif;list-style:none}
+#rtt-book .rtt-ba__more>summary::-webkit-details-marker{display:none}
+#rtt-book .rtt-ba__more[open]>summary{display:none}
+#rtt-book .rtt-ba__none{display:none;margin:12px 0 0!important;font-size:15px!important}
+#rtt-book.is-empty .rtt-ba__none{display:block}
+#rtt-book p.rtt-ba__aff{margin-top:14px!important;font:500 13px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}
+@media (min-width:760px){#rtt-book .rtt-ba__l{grid-template-columns:1fr 1fr}#rtt-book .rtt-ba__c{display:flex;flex-direction:column}#rtt-book .rtt-ba__f{margin-top:auto}#rtt-book p.rtt-ba__d{margin-bottom:12px!important}}
+@media (prefers-reduced-motion:no-preference){#rtt-book .rtt-ba__b{transition:background .15s}}
+</style>`;
 
-function baCard(path, it) {
-  const [co, id, name, by, where, when, , price, , blurb, img] = it;
-  const pic = img ? `<img class="rtt-ba__img" src="${FS}resize=width:200,height:200,fit:crop/${img}" alt="" width="96" height="96" loading="lazy" decoding="async">` : "";
-  return `<li class="rtt-ba__c${pic ? "" : " rtt-ba__c--ni"}" id="book-${id}">${pic}<div><h3>${esc(name)}</h3><p class="rtt-ba__w">${esc(by)} · ${esc(where)} · ${esc(when)}</p><p class="rtt-ba__d">${esc(blurb)}</p><div class="rtt-ba__f"><span class="rtt-ba__p">${esc(price)}</span><a class="rtt-ba__b" href="${esc(baLink(co, id))}" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ba="${id}">Check dates and book<span class="rtt-sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"> ${esc(name)} (opens FareHarbor in a new tab)</span></a></div></div></li>`;
+function baBasis(it) {
+  const m = BA_META[it[1]] || [];
+  return m[2] === "group" ? "group" : "person";
+}
+
+function baCard(it, badge, day) {
+  const [co, id, name, by, where, when, until, price, low, blurb, img] = it;
+  const m = BA_META[id] || ["", "", "person", ""];
+  const grp = m[2] === "group";
+  const pic = img ? `<img class="rtt-ba__img" src="${FS}resize=width:160,height:160,fit:crop/${img}" alt="" width="72" height="72" loading="lazy" decoding="async">` : "";
+  const facts = [`<li>${esc(when)}</li>`];
+  if (m[0]) facts.push(`<li>${esc(m[0])}</li>`);
+  if (m[1]) facts.push(`<li>${esc(m[1])}</li>`);
+  if (until >= "2026-12-26") facts.push(`<li>Open after Christmas</li>`);
+  facts.push(`<li class="is-next" data-ba-next hidden></li>`);
+  const lm = money(low), starts = price.startsWith(lm + " ") || price === lm;
+  const lead = starts ? lm : `From ${lm}`, detail = starts ? price.slice(lm.length).trim() : price;
+  return `<li class="rtt-ba__c" id="book-${id}" data-ba="${id}" data-k="${esc(m[3])}${grp ? " private" : ""}" data-low="${low}" data-basis="${grp ? "group" : "person"}">`
+    + (badge ? `<span class="rtt-ba__badge">${esc(badge)}</span>` : "")
+    + `<div class="rtt-ba__top">${pic}<div><h3>${esc(name)}</h3><p class="rtt-ba__w">${esc(by)} · ${esc(where)}</p></div></div>`
+    + `<ul class="rtt-ba__facts">${facts.join("")}</ul>`
+    + `<p class="rtt-ba__d">${esc(blurb)}</p>`
+    + `<div class="rtt-ba__f"><p class="rtt-ba__p"><b>${esc(lead)}</b>${esc(detail)}${grp ? `<span class="rtt-ba__grp">One price for your group</span>` : ""}</p>`
+    + `<a class="rtt-ba__b" href="${esc(baLink(co, id))}" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ba="${id}">See dates<span class="rtt-ba__sr"> and book ${esc(name)} on FareHarbor (opens in a new tab)</span></a></div></li>`;
 }
 
 export function baItems(path, today) {
@@ -188,6 +285,19 @@ export function baItems(path, today) {
   const items = g[1].filter((it) => it[6] >= today);
   return items.length ? { city: g[0], items } : null;
 }
+
+// badges: "Lowest price" on the cheapest per-person pick and "Book soon" on the pick whose season ends first
+// (only when there are 3 or more picks, so a badge always means something)
+function baBadges(items, today) {
+  const b = new Map();
+  if (items.length < 3) return b;
+  const per = items.filter((it) => baBasis(it) === "person");
+  if (per.length) { const c = per.reduce((a, x) => (x[8] < a[8] ? x : a)); b.set(c[1], "Lowest price"); }
+  const soon = items.reduce((a, x) => (x[6] < a[6] ? x : a));
+  if (!b.has(soon[1]) && soon[6] <= addDays(today, 10)) b.set(soon[1], "Ends soon");
+  return b;
+}
+function addDays(d, n) { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 
 export function baLd(path, city, items) {
   const page = "https://www.rallytakesthetrain.com" + path;
@@ -214,19 +324,41 @@ export function baLd(path, city, items) {
   };
 }
 
+// The page script: filter chips, the "Show more" fold opening when a filter is used, a click event for GA4, and the
+// next open date of each pick from /__rtt/ba-avail (FareHarbor's own calendar, cached by the Worker). If that call
+// fails nothing changes: the cards already carry their date range.
+const BA_JS = `<script id="rtt-ba-js">(function(){var r=document.getElementById("rtt-book");if(!r)return;var cards=[].slice.call(r.querySelectorAll("[data-ba]")),more=r.querySelector(".rtt-ba__more");
+function show(k){var n=0;cards.forEach(function(c){var on=!k||(k==="under30"?(c.getAttribute("data-basis")==="person"&&+c.getAttribute("data-low")<=30):(" "+c.getAttribute("data-k")+" ").indexOf(" "+k+" ")>=0);c.hidden=!on;if(on)n++});if(more&&k)more.open=true;r.classList.toggle("is-empty",!n)}
+[].forEach.call(r.querySelectorAll("[data-ba-k]"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-ba-k"),on=b.getAttribute("aria-pressed")!=="true";[].forEach.call(r.querySelectorAll("[data-ba-k]"),function(x){x.setAttribute("aria-pressed",x===b&&on?"true":(x.getAttribute("data-ba-k")===""&&!on?"true":"false"))});show(on?k:"");try{if(window.gtag)window.gtag("event","book_ahead_filter",{filter:k||"all"})}catch(e){}})});
+r.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-rtt-ba]");if(!a)return;try{if(window.gtag)window.gtag("event","book_ahead_click",{item_id:a.getAttribute("data-rtt-ba"),link_url:a.href,page_path:location.pathname})}catch(x){}});
+var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+", "+M[+p[1]-1]+" "+(+p[2])}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+if(!window.fetch)return;fetch("/__rtt/ba-avail?p="+encodeURIComponent(location.pathname),{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.items)return;var t=today();cards.forEach(function(c){var v=j.items[c.getAttribute("data-ba")],el=c.querySelector("[data-ba-next]");if(!v||!el)return;var ds=(v.dates||[]).filter(function(d){return d>=t});if(!ds.length){el.className="is-none";el.textContent="No open dates right now";el.hidden=false;c.parentNode.appendChild(c);return}el.textContent=(ds[0]===t?"Open today":"Next open "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" more date"+(ds.length>2?"s":""):"");el.hidden=false})}).catch(function(){})})();</script>`;
+
 export function baHtml(path, today) {
   const got = baItems(path, today);
   if (!got) return "";
   const { city, items } = got;
-  const cards = items.map((it) => baCard(path, it));
+  const badges = baBadges(items, today);
+  const cards = items.map((it) => baCard(it, badges.get(it[1]), today));
   const head = cards.slice(0, SHOW).join(""), rest = cards.slice(SHOW);
-  const more = rest.length ? `<details class="rtt-ba__more"><summary>Show ${rest.length} more to book in ${esc(city)}</summary><ol class="rtt-ba__l" start="${SHOW + 1}">${rest.join("")}</ol></details>` : "";
+  const more = rest.length ? `<details class="rtt-ba__more"><summary>Show ${rest.length} more to book in ${esc(city)}</summary><ol class="rtt-ba__l">${rest.join("")}</ol></details>` : "";
   const n = items.length;
+  // filter chips only when there is something to choose between
+  let bar = "";
+  if (n >= 5) {
+    const has = (k) => items.filter((it) => { const m = BA_META[it[1]] || []; return (" " + (m[3] || "") + (m[2] === "group" ? " private" : "") + " ").includes(" " + k + " "); }).length;
+    const cheap = items.filter((it) => baBasis(it) === "person" && it[8] <= 30).length;
+    const chips = [`<li><button type="button" class="rtt-ba__chip" data-ba-k="" aria-pressed="true">All<b>${n}</b></button></li>`];
+    if (cheap >= 2 && cheap < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="under30" aria-pressed="false">Under $30<b>${cheap}</b></button></li>`);
+    for (const [k, label] of KINDS) { const c = has(k); if (c >= 2 && c < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="${k}" aria-pressed="false">${label}<b>${c}</b></button></li>`); }
+    if (chips.length > 2) bar = `<ul class="rtt-ba__bar" aria-label="Show only">${chips.join("")}</ul>`;
+  }
   const lede = n === 1
-    ? `One Christmas outing near ${esc(city)} sells timed tickets online, so it's worth booking before you go.`
-    : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets or limited seats online. These are the ones we'd book ahead, with the prices we saw on ${"December 4"}.`;
+    ? `One Christmas outing near ${esc(city)} sells timed tickets online, so it's worth booking before you go. The dates under it come from the booking calendar.`
+    : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets or limited seats, and the good nights go first. Each card shows the next open date from the booking calendar, what it costs, and whether the price is per person or for your whole group.`;
   const ld = JSON.stringify(baLd(path, city, items)).replace(/</g, "\\u003c");
-  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p><ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__aff">Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list. Prices can change; the booking page always has today's price.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>`;
+  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">Nothing matches that. Tap All to see every pick.</p><p class="rtt-ba__aff">Prices as we saw them on December 4; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${BA_JS}`;
 }
 
 // Insert the section after the trains section (before the confirmed-count box). Falls back to before the free
@@ -240,4 +372,31 @@ export function bookAhead(html, path, today) {
   if (at < 0) { const f = html.indexOf("rtt-fp__h--free"); at = f < 0 ? -1 : html.lastIndexOf("<h2", f); }
   if (at < 0) return html;
   return html.slice(0, at) + sec + " " + html.slice(at);
+}
+
+// GET /__rtt/ba-avail?p=<guide path>: the open dates of each pick on that guide for the next 40 days, read from
+// FareHarbor's public booking calendar and cached for 3 hours. { items: { <item id>: { dates: [...] } } }
+export const BA_AVAIL_PATH = "/__rtt/ba-avail";
+export async function baAvail(request, ctx, fetcher = fetch, now = Date.now()) {
+  const u = new URL(request.url), path = u.searchParams.get("p") || "";
+  const g = BA[path];
+  const hdr = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800", "x-robots-tag": "noindex" };
+  if (!g) return new Response('{"items":{}}', { status: 404, headers: hdr });
+  const day = new Date(now - 8 * 3600 * 1e3).toISOString().slice(0, 10), bucket = Math.floor(now / (3 * 3600 * 1e3));
+  const key = new Request(`https://rtt-cache.internal/ba-avail?p=${encodeURIComponent(path)}&b=${bucket}`);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache) { const hit = await cache.match(key); if (hit) return new Response(hit.body, { headers: { ...hdr, "x-rtt-ba": "hit" } }); }
+  const end = addDays(day, 40), items = {};
+  await Promise.all(g[1].filter((it) => it[6] >= day).map(async (it) => {
+    try {
+      const r = await fetcher(`https://fareharbor.com/api/embed/${it[0]}/bookability/v1/?start_date=${day}&end_date=${end}&item_pks=${it[1]}&allow_unlisted_items=yes`, { headers: { accept: "application/json" }, cf: { cacheTtl: 3600 } });
+      if (!r.ok) return;
+      const j = await r.json();
+      const dates = [...new Set((j.availabilities || []).filter((a) => a && a.status === "bookable").map((a) => String(a.date)))].sort();
+      items[it[1]] = { dates };
+    } catch (e) { }
+  }));
+  const body = JSON.stringify({ items, at: new Date(now).toISOString() });
+  if (cache && Object.keys(items).length && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, new Response(body, { headers: { ...hdr, "cache-control": "public, max-age=10800" } })));
+  return new Response(body, { headers: { ...hdr, "x-rtt-ba": "miss" } });
 }
