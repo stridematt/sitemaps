@@ -17,6 +17,9 @@ www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang
   (`tools/trains/`, D1 `rtt_trains`), state guides in the city-page format, ride and state today pages built by the
   Worker (`worker/src/trains.js`), train structured data, and the launch steps.
 - **City page format and today pages:** [docs/city-pages.md](docs/city-pages.md), [docs/today-pages.md](docs/today-pages.md).
+- **Create Your Christmas, the planner (Dec 3 2026):** [docs/create-your-christmas.md](docs/create-your-christmas.md):
+  what visitors see, how it loads on every page from the Worker (`worker/src/plan.js`, `worker/src/plan-core.js`),
+  Plan it for me, accessibility, the GA4 events, and how to change and test it.
 - **How changes ship:** branch → PR → CI (28 worker tests) → the owner merges → Cloudflare Workers Builds deploys the
   Worker within minutes. Agents never merge, force-push, delete branches, edit the Worker in the dashboard, or paste
   tokens into chat (the GitHub token lives only in Cloudflare as `GH_DISPATCH_TOKEN`).

@@ -75,6 +75,7 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   const links = [...d.querySelectorAll(".rpl-sheet a.rpl-nm")].map((a) => a.getAttribute("href"));
   assert.deepEqual(links, ["/christmas-events/winter-village-nyc"]);
   assert.ok(d.querySelector(".rpl-sheet [data-how]"), "How it works is one tap away in the plan");
+  assert.ok(!d.querySelector(".rpl-sheet .rpl-bd"), "no badges: a simpler plan");
   ok("city guide: Add on every card, nothing added unasked, guide path as city");
 }
 
@@ -117,7 +118,7 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.match(d.querySelector("#c1 .rpl-add").textContent, /On my plan \(1\)/);
   w.RallyPlan.open();
   assert.ok([...d.querySelectorAll(".rpl-sheet a.rpl-nm")].every((a) => a.getAttribute("href") === path), "items open the services page");
-  assert.ok(d.querySelector(".rpl-bdi.is-on"), "a Christmas Eve service earns the Christmas Eve badge");
+  assert.ok(!d.querySelector(".rpl-bd"), "badges are off: a simpler plan");
   ok("Christmas Eve services: per-church buttons and a chooser");
 }
 
@@ -136,6 +137,56 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   w.RallyPlan.open();
   assert.ok(d.querySelector('.rpl-sheet select[data-k="' + path + '"]'), "pick which day to ride");
   ok("Christmas train: one button, a day to pick");
+}
+
+
+/* Plan it for me, the intro card and the December strip (v2.1) */
+{
+  const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  const now = new Date(); now.setHours(0, 0, 0, 0);
+  const sat = new Date(now); sat.setDate(now.getDate() + (now.getDay() === 0 ? -1 : 6 - now.getDay()) + 7);   // next weekend: always ahead
+  const sun = new Date(sat); sun.setDate(sat.getDate() + 1);
+  const card = (i, n, ty, fl, days) => `<section class="rtt-pe-ride" id="ev-${i}" data-xf-ty="${ty}" data-xf-fl="${fl}" data-cal='${JSON.stringify({ n, l: "Somewhere, Denver, CO", d: days.map((x) => [x, "10:00", "12:00", ""]) })}'><a class="rtt-pe-ride__book" data-rtt-evp="e${i}-denver-co" href="/christmas-events/e${i}-denver-co">x</a></section>`;
+  const body = `<div class="rtt-post"><p>Intro</p><h2>Coming up</h2>` + [
+    card(1, "Santa breakfast", "santa", "little", [iso(sat)]), card(2, "Zoo lights", "lights", "free weekend", [iso(sat), iso(sun)]),
+    card(3, "Nutcracker", "show", "indoor", [iso(sun)]), card(4, "Train show", "trains", "free indoor", [iso(sat), iso(sun)]),
+    card(5, "Craft day", "crafts", "little free", [iso(sun)])].join("") + `</div>`;
+  const w = await run("/colorado-events/denver/best-christmas-activities", body);
+  const d = w.document;
+  const intro = d.querySelector(".rpl-intro");
+  assert.ok(intro && intro.nextElementSibling.tagName === "H2", "the intro card sits above the guide's first heading");
+  assert.match(intro.textContent, /Plan your family’s Christmas/);
+  intro.querySelector('[data-intro="build"]').click();
+  assert.ok(d.querySelector(".rpl-sheet .rpl-build"), "Plan it for me opens");
+  d.querySelector('[data-b="when:nwk"]').click();                       // next weekend only (this weekend off)
+  d.querySelector('[data-b="when:wk"]').click();
+  let picks = d.querySelectorAll(".rpl-bres .rpl-pk li");
+  assert.equal(picks.length, 2, "one event per free day: Saturday and Sunday");
+  assert.ok(!d.querySelector('[data-b="love:trains"]'), "the extra choices start folded");
+  d.querySelector("[data-bmore]").click();
+  d.querySelector('[data-b="love:trains"]').click();
+  assert.match(d.querySelector(".rpl-bres").textContent, /Train show/, "loved kinds come first");
+  d.querySelector('[data-b="who:date"]').click();
+  assert.ok(!/Santa breakfast/.test(d.querySelector(".rpl-bres").textContent), "date night leaves Santa out");
+  d.querySelector('[data-b="x:free"]').click();
+  assert.ok([...d.querySelectorAll(".rpl-bres .rpl-pk li")].every((li) => /Free/.test(li.textContent)), "free only");
+  assert.ok(d.querySelector('.rpl-chips[role="group"][aria-labelledby="rpl-bq-who"]'), "chip groups are labelled");
+  assert.ok(d.querySelector("#rpl-live[role=status]"), "a lasting live region for screen readers");
+  await wait(120);
+  assert.match(d.querySelector("#rpl-live").textContent, /Rally’s plan|Nothing matches/, "results are announced");
+  assert.ok(!intro.querySelector("h2"), "the intro card adds no heading to the guide's outline");
+  const first = d.querySelector("[data-bskip]").getAttribute("data-bskip");
+  d.querySelector("[data-bskip]").click();
+  assert.ok(!d.querySelector(`[data-bskip="${first}"]`), "Not this one swaps it out");
+  assert.ok(d.activeElement && (d.activeElement.hasAttribute("data-bskip") || d.activeElement.hasAttribute("data-badd")), "focus stays in the list after a swap");
+  const n = d.querySelectorAll(".rpl-bres .rpl-pk li").length;
+  d.querySelector("[data-badd]").click();
+  const items = Object.values(plan(w).items);
+  assert.equal(items.length, n, "Add all adds the plan");
+  assert.ok(items.every((it) => it.p === iso(sat) || it.p === iso(sun)), "each on the day Rally picked");
+  assert.ok(d.querySelector(".rpl-sheet .rpl-strip .rpl-sd.has"), "the December strip marks the planned days");
+  assert.match(d.querySelector(".rpl-intro__have").textContent, /on your plan/);
+  ok("Plan it for me: choices, picks one per day, adds on the picked days; intro card and strip");
 }
 
 /* a page with nothing to add and no plan: nothing at all */
