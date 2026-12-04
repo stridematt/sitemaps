@@ -63,3 +63,36 @@ export function hubHouseAdUp(html) {
   const b = html.lastIndexOf("</body>"); if (b < 0) return html;
   return html.slice(0, b) + HUB_HA_UP_JS + html.slice(b);
 }
+/* Dec 3 2026 (Matt: "does this feature help or hurt SEO, or does it just make the page heavy?"): the world map on the hub.
+   1. hubMapTop: under the map, the countries with the most events as plain text links to their guides (text and links
+      Google reads; the lights themselves are drawn on a canvas it cannot).
+   2. hubMapLand: the world outline (about 37 KB of inline SVG) moves to a cached file shown as a lazy image, so it
+      leaves the page's HTML and loads only when the map comes into view. Its colours go into the file, since page CSS
+      cannot reach inside an image. */
+export function hubMapTop(html, max = 12) {
+  if (!html || html.indexOf('id="map"') < 0 || html.indexOf('class="xn-map__top"') > -1) return html;
+  const m = html.match(/<script type="application\/json" id="xn-data">([\s\S]*?)<\/script>/); if (!m) return html;
+  let D; try { D = JSON.parse(m[1]); } catch (e) { return html; }
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const top = (D.c || []).map((a) => {
+    const en = String(a[4] || "").split(",").map((p) => [p.slice(0, p.indexOf(":")), p.slice(p.indexOf(":") + 1)]).find((p) => p[0] === "en");
+    return { name: a[1], n: +a[7] || 0, slug: en && en[1] };
+  }).filter((x) => x.slug && x.n > 0).sort((a, b) => b.n - a.n).slice(0, max);
+  if (top.length < 4) return html;
+  const line = `<p class="xn-map__top">Most Christmas events: ${top.map((x) => `<a href="/christmas-events/${esc(x.slug)}">${esc(x.name)}</a> <small>${x.n.toLocaleString("en-US")}</small>`).join('<span aria-hidden="true"> · </span>')}</p>`;
+  const css = `<style id="xn-map-top-css">.xn-map__top{margin:14px 0 0!important;color:rgba(255,255,255,.72)!important;font:600 15px/1.8 "Nunito",sans-serif!important}.xn-map__top a{color:#f3d27a!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.xn-map__top small{font-size:12px;color:rgba(255,255,255,.55);margin-left:2px}</style>`;
+  const at = html.indexOf('<div id="xn-map-out"'); if (at < 0) return html;
+  let out = html.slice(0, at) + line + html.slice(at);
+  const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + css + out.slice(h);
+  return out;
+}
+export async function hubMapLand(html, kv, store, hash) {
+  if (!html || !kv) return { html, moved: 0 };
+  const m = html.match(/<svg class="xn-map__land" viewBox="([^"]+)"[^>]*>([\s\S]*?)<\/svg>/);
+  if (!m || m[2].length < 5000) return { html, moved: 0 };
+  const file = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m[1]}" preserveAspectRatio="none"><g fill="rgba(160,184,224,.13)" stroke="rgba(160,184,224,.3)" stroke-width=".6">${m[2]}</g></svg>`;
+  const h = await hash(file);
+  if (!(await store(kv, h + ".svg", file))) return { html, moved: 0 };
+  const img = `<img class="xn-map__land" src="/rtt/s/${h}.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">`;
+  return { html: html.replace(m[0], () => img), moved: m[0].length };
+}
