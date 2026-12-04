@@ -85,6 +85,12 @@
      "From the 9 am departure to the return around 3 pm is a long day for small children, and three hours of it are outdoors at the festival. Dress everyone for a December morning on the North Shore, with boots for the uneven ground, and bring a baby carrier instead of a stroller. Food is part of the festival, so lunch is in Knife River; a snack and a drink for the ride up help with an early start.",
      "If you plan to ride the Troll Train, decide before you arrive whether it is the 11 am or the noon trip, and buy at the Knife River Depot as soon as you step off."
     ]
+   },
+   {
+    "h": "Which car you ride",
+    "p": [
+     "Coach passengers ride on the lower level in open seating, in cars such as Great Northern coach 1116, with reclining seats and big picture windows for the run along Lake Superior. Dome seats on the upper level are assigned. The festival itself is run separately in Knife River, and its own site, julebyen.org, has the list of artisans, food and music for the weekend."
+    ]
    }
   ],
   "qa": [
@@ -112,7 +118,8 @@
   "teaser": "A day trip from Duluth to Knife River's Scandinavian Julebyen Christmas festival on December 5 and 6, with food, music and artisan huts, a Viking ship, and an optional Troll Train for the kids.",
   "sources": [
    "https://duluthtrains.com/event/julebyen-express-train/",
-   "https://duluthtrains.com/about/"
+   "https://duluthtrains.com/about/",
+   "https://julebyen.org/"
   ],
   "checked": "2026-12-03"
  },
@@ -152,6 +159,13 @@
     "p": [
      "The tracks are the Lakefront Line, built in 1886 to connect the Duluth and Iron Range Railway with Duluth and the rest of the country's rail network. The North Shore Scenic Railroad began on it in 1990, and the Lake Superior Railroad Museum has run it since 1996 with volunteers and historic museum equipment on the line between Duluth and Two Harbors."
     ]
+   },
+   {
+    "h": "Seeing the railroad museum too",
+    "p": [
+     "Your ticket includes the Lake Superior Railroad Museum only during and after the show, which leaves about 20 minutes to look around. On show days the museum closes to regular visitors at 4 pm on Fridays and 3 pm on Saturdays. If your children want time with the engines, come earlier the same day or the next day before 3 pm, when Christmas City Express riders get 50 percent off museum admission.",
+     "If a show still has space, the North Shore Scenic Railroad ticket office sells tickets from 3 pm on the day, but most weekends are booked ahead. Boarding the train takes about four steps up, and the walk from parking can be long, so leave extra time with a stroller-age child or a grandparent."
+    ]
    }
   ],
   "qa": [
@@ -174,6 +188,10 @@
    [
     "Does the Christmas City Express stop at Bentleyville?",
     "No. It passes Bentleyville but does not stop, and the Bentleyville shuttle train is not running this year."
+   ],
+   [
+    "Is the Lake Superior Railroad Museum included with the Christmas City Express?",
+    "Only during and after the show, for about 20 minutes. Come back earlier that day or the next day before 3 pm for half-price museum admission."
    ]
   ],
   "teaser": "A 90-minute storybook Christmas show at the Duluth Depot with carolers and Santa, then a 30-minute lakeshore train ride with hot chocolate and cookies, built for kids under 10. Bring a letter for Santa.",

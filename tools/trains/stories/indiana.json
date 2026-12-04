@@ -268,6 +268,19 @@
      "There are no working restrooms on the train, so use the ones in the depot; on busy days the museum adds portable toilets. You may bring food and drinks on board, but no alcohol. Pets are not allowed, only ADA service dogs.",
      "You get a credit if you cancel at least 48 hours before your train, and tickets can be moved to another date or time if there is room. No-shows pay full price. If the railroad cancels for weather, you get a full refund. North Judson is a small town with a few restaurants and gas stations."
     ]
+   },
+   {
+    "h": "Seats on the Santa Train",
+    "p": [
+     "The museum sells four kinds of seat: Coach, Economy Coach, a First Class lounge, First Class private rooms and a First Class private car. Every First Class option was sold out when we checked on December 3, so families booking now are choosing between Coach and Economy Coach. Buy everyone in your group into the same car, because that is the only way to sit together."
+    ]
+   },
+   {
+    "h": "A museum built on the old Erie line",
+    "p": [
+     "The Hoosier Valley Railroad Museum began in 1988 with a stub of track and one steam engine, Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha that the C&O retired in 1955 and that had stood in the city park at Peru, Indiana, before it came to North Judson. Volunteers then relaid track and switches on the abandoned Erie Railroad right of way through town, which is the line the Santa Train runs on today.",
+     "Since then the museum has moved railroad buildings onto the site, including Grasselli Tower, and built a backshop where restoration work goes on. It now has more than 50 pieces of rolling stock: freight cars, passenger cars, cabooses, working diesel engines and an Orton locomotive crane. If you arrive early for your train, the depot gift shop is open on Santa Train Saturdays from 9 am to 7 pm Central."
+    ]
    }
   ],
   "qa": [
@@ -290,15 +303,20 @@
    [
     "What time zone is the Hoosier Valley Railroad Museum in?",
     "Central Time, the same as Chicago and an hour behind Indianapolis."
+   ],
+   [
+    "Can we sit together on the Hoosier Valley Santa Train?",
+    "Only if everyone's tickets are in the same car, so buy the whole group's seats in one class at once."
    ]
   ],
   "teaser": "One-hour Santa trains on three more Saturdays from North Judson, with a gift for every child. Coach from $20; First Class is sold out.",
   "sources": [
    "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
    "https://www.hoosiervalley.org/about-us/policies",
-   "https://www.hoosiervalley.org/about-us/what-to-expect"
+   "https://www.hoosiervalley.org/about-us/what-to-expect",
+   "https://www.hoosiervalley.org/about-us"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "in-pleasant-lake": {
   "lede": "The Indiana Christmas Train is a 90-minute round trip from Pleasant Lake, north of Fort Wayne, with Santa visiting every train. It runs on December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and when this page was checked the ticket office showed limited availability on every one of those dates, so if you want it this year, book now.",
