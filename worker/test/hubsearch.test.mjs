@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp } from '../src/index.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
+import { naEvents, naTrains, naServices } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -11,6 +12,16 @@ const SKEL = `<article id="rtt-christmas-events-kids"><input id="xn-q"><button i
 <span id="xn-region-wrap" hidden><label id="xn-region-label"></label><select id="xn-region"></select></span><ul id="xn-hints"><li></li></ul>
 <div id="xn-results"><nav id="xn-trail"></nav><h2 id="xn-head" tabindex="-1"></h2><p id="xn-sub"></p><p id="xn-stat"></p><p id="xn-status"></p><div id="xn-out"></div></div></article>`;
 let n = 0;
+const NEAR_CALLS = [];
+const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
+  ev: { n: 5, today: 1, wk: 2, free: 2, list: [
+    { u: '/christmas-events/zoo-lights-houston-tx', nm: 'Zoo Lights', city: 'Houston', st: 'TX', mi: 1.2, nx: '2026-12-03', end: '2027-01-04', one: false, w: 1, free: 0 },
+    { u: '/christmas-events/santa-breakfast-houston-tx', nm: 'Breakfast with Santa', city: 'Pasadena', st: 'TX', mi: 11, nx: '2026-12-06', end: '2026-12-06', one: true, w: 1, free: 1 },
+    { u: '/christmas-events/tree-lighting-katy-tx', nm: 'Katy Tree Lighting', city: 'Katy', st: 'TX', mi: 24, nx: '2026-12-10', end: '2026-12-10', one: true, w: 0, free: 1 },
+    { u: '/christmas-events/a', nm: 'A', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-11', end: '2026-12-11', one: true, w: 0, free: 0 },
+    { u: '/christmas-events/b', nm: 'B', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-12', end: '2026-12-12', one: true, w: 0, free: 0 }] },
+  tr: { n: 1, list: [{ u: '/christmas-train-rides/texas/polar-express-rosenberg', nm: 'The Polar Express Train Ride', town: 'Rosenberg', st: 'TX', mi: 32, nx: '2026-12-05', low: 25, free: 0, sold: 0 }] },
+  sv: { n: 1, list: [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }] } };
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
 
 function page(loc) {
@@ -22,6 +33,7 @@ function page(loc) {
   w.fetch = async (u) => {
     const g = /^\/rtt\/geo\/us\/([a-z0-9_]{2})\.json$/.exec(String(u));
     if (g) { let t = null; try { t = readFileSync(new URL('../../tools/geo/us/' + g[1] + '.json', import.meta.url), 'utf8'); } catch (e) {} return { ok: !!t, json: async () => JSON.parse(t) }; }
+    if (String(u).startsWith('/christmas-events-for-kids/near.json')) { NEAR_CALLS.push(String(u)); return { ok: true, json: async () => NEAR_FIX }; }
     return { ok: !!loc, json: async () => loc };
   };
   w.eval(hubFlagshipJs(FINDER));
@@ -93,7 +105,7 @@ await t('city guides open on the filter named in the link', async () => {
   const dom = new JSDOM(o.replace('<button', '<button aria-pressed="false"'), { runScripts: 'dangerously', url: 'https://x.test/c#xf-santa', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
   const b = dom.window.document.querySelector('button'); let clicks = 0;
   b.addEventListener('click', () => { clicks++; b.setAttribute('aria-pressed', 'true'); });
-  await new Promise((r) => setTimeout(r, 700));
+  await new Promise((r) => setTimeout(r, 2700));
   assert.equal(clicks, 1); assert.equal(b.getAttribute('aria-pressed'), 'true');
 });
 
@@ -131,6 +143,66 @@ await t('hub: the house ad moves above the search box, also when it arrives late
   const ad = d.createElement('div'); ad.className = 'rtt-house-ad rtt-house-ad--auto'; d.querySelector('aside').after(ad);
   await new Promise((r) => setTimeout(r, 20));
   assert.deepEqual([...d.getElementById('rtt-christmas-events-kids').children].map((e) => e.id || e.className.split(' ')[0]), ['xn-night', 'rtt-house-ad', 'find', 'rtt-ad']);
+});
+
+await t('flagship guides: the link picks the explorer\'s Type of event menu', async () => {
+  const o = xfHash('<body><select class="ex-sel"><option value="">Every kind</option><option value="santa">Santa</option></select><button class="rtt-xf__chip" data-xf-type="santa" aria-pressed="false" hidden></button></body>');
+  const dom = new JSDOM(o, { runScripts: 'dangerously', url: 'https://x.test/g#xf-santa', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(dom.window.document.querySelector('select').value, 'santa');
+  const none = new JSDOM(o, { runScripts: 'dangerously', url: 'https://x.test/g#xf-parade', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(none.window.document.querySelector('select').value, '');
+  // the explorer menu arrives late and the old chip is hidden: the hidden chip is never clicked (that opens the sign-up)
+  const late = new JSDOM(xfHash('<body><div id="x"></div><button class="rtt-xf__chip" data-xf-type="santa" aria-pressed="false" style="display:none"></button></body>'), { runScripts: 'dangerously', url: 'https://x.test/g#xf-santa', pretendToBeVisual: true, beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  const ld = late.window.document; let hits = 0; ld.querySelector('button').addEventListener('click', () => hits++);
+  await new Promise((r) => setTimeout(r, 300));
+  ld.getElementById('x').innerHTML = '<select class="ex-sel"><option value=""></option><option value="santa"></option></select>';
+  await new Promise((r) => setTimeout(r, 400));
+  assert.equal(hits, 0); assert.equal(ld.querySelector('select').value, 'santa');
+});
+
+await t('the Unlock the filters gate is off on every page', async () => {
+  const s = "var XF=document.querySelector('.rtt-xf[data-xf]');if(XF&&!fgOpen()){lock();} function fgHit(x){if(fgOpen())return;fgModal('');}";
+  const o = noFilterGate(s);
+  assert.ok(o.includes('if(false){lock();}') && o.includes('function fgHit(x){return;fgModal'));
+  assert.equal(noFilterGate(o), o); assert.equal(noFilterGate('plain'), 'plain');
+});
+
+await t('every place result shows events, Christmas trains and Christmas Eve services around it', async () => {
+  const q = page(HOU);
+  const r = await q('houston'); await new Promise((x) => setTimeout(x, 30));
+  const o = (await q('houston')).html;
+  assert.ok(o.includes('Christmas events around Houston'), 'events heading');
+  assert.ok(o.includes('href="/christmas-events/zoo-lights-houston-tx"') && o.includes('On now, through Jan 4'));
+  assert.ok(o.includes('Sun, Dec 6') && o.includes('Free'));
+  assert.ok(o.includes('Christmas trains near Houston') && o.includes('/christmas-train-rides/texas/polar-express-rosenberg') && o.includes('from $25'));
+  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('88 churches, 37 with service times'));
+  assert.ok(o.includes('See all ') && o.includes(' events in the Houston guide'));
+  assert.ok(o.indexOf('xn-top') < o.indexOf('Christmas events around Houston'), 'under the best match');
+  const z = await q('77002'); await new Promise((x) => setTimeout(x, 30));
+  assert.ok((await q('77002')).html.includes('Christmas events around 77002'));
+  await q('santa houston'); assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa')));
+  const tq = await q('polar express houston'); await new Promise((x) => setTimeout(x, 30));
+  const th = (await q('polar express houston')).html; assert.ok(th.indexOf('Christmas trains near Houston') < th.indexOf('around Houston'), 'trains first for a train search');
+});
+
+await t('near.json: events soonest first within 25 miles, weekend and free counts; trains and services', async () => {
+  const me = { lat: 29.76, lng: -95.37 };
+  const rows = [
+    { slug: 'far', name: 'Far Lights', lat: 31, lng: -95.4, s: '2026-12-01', e: '2026-12-31', nocc: 0 },
+    { slug: 'zoo', name: 'Zoo Lights', lat: 29.72, lng: -95.39, s: '2026-11-20', e: '2027-01-04', free: 0, nocc: 0, kind: 'lights' },
+    { slug: 'brk', name: 'Breakfast with Santa', lat: 29.69, lng: -95.2, s: '2026-12-06', e: '2026-12-06', free: 1, nocc: 1, nx: '2026-12-06', wkocc: 1, kind: 'santa' },
+    { slug: 'done', name: 'Past series', lat: 29.7, lng: -95.3, s: '2026-11-01', e: '2026-12-20', nocc: 3, nx: null },
+    { slug: 'brk', name: 'dup', lat: 29.69, lng: -95.2, s: '2026-12-06', e: '2026-12-06', nocc: 0 }];
+  const ev = naEvents(rows, me, '2026-12-03', ['2026-12-05', '2026-12-06'], '');
+  assert.deepEqual(ev.list.map((x) => x.u), ['/christmas-events/zoo', '/christmas-events/brk']);
+  assert.equal(ev.wk, 2); assert.equal(ev.free, 1); assert.equal(ev.today, 1);
+  assert.deepEqual(naEvents(rows, me, '2026-12-03', ['2026-12-05', '2026-12-06'], 'santa').list.map((x) => x.u), ['/christmas-events/brk']);
+  const T = { uniq: [{ name: 'Far', lat: 40, lng: -80, page: '/x' }, { name: 'Polar', town: 'Rosenberg', st: 'TX', lat: 29.55, lng: -95.8, page: '/p', start: '2026-11-20', end: '2026-12-23', price_low: 25 }, { name: 'Over', lat: 29.7, lng: -95.4, page: '/o', end: '2026-11-30' }] };
+  const tr = naTrains(T, me, '2026-12-03'); assert.deepEqual(tr.list.map((x) => x.u), ['/p']); assert.equal(tr.list[0].nx, '2026-12-03');
+  const sv = naServices([{ name: 'Houston', slug: 'houston', st: 'TX', lat: 29.76, lng: -95.37 }, { name: 'Nowhere', slug: 'nowhere', st: 'TX', lat: 29.8, lng: -95.3 }], { cities: { '/christmas-eve-services/houston-tx': [88, 37] } }, me);
+  assert.deepEqual(sv.list, [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }]);
 });
 
 console.log(`\n${n} hub search tests passed`);

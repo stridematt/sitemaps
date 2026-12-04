@@ -1,3 +1,4 @@
+import { nearAllJson, NEAR_ALL_PATH } from "./nearall.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -8581,6 +8582,14 @@ function arrive(){var s=null;try{s=JSON.parse(sessionStorage.getItem(K)||"null")
  window.addEventListener("load",function(){setTimeout(function(){if(!moved)show();},150);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrive);else arrive();
 })();`;
+/* the "Unlock the filters" sign-up gate off on every page (same exact strings as goLayer) */
+function noFilterGate(html) {
+  let out = html;
+  if (out.includes(GATE_LOCK)) out = out.split(GATE_LOCK).join("if(false)");
+  if (out.includes(GATE_HIT)) out = out.split(GATE_HIT).join("function fgHit(x){return;");
+  return out;
+}
+__name(noFilterGate, "noFilterGate");
 function goLayer(html, lang) {
   if (!html || html.includes('id="rtt-go-js"')) return null;
   let out = html;
@@ -8720,6 +8729,7 @@ function googleNoindex(html) {
 }
 __name(googleNoindex, "googleNoindex");
 __name(thinNoindex, "thinNoindex");
+var HEAL_SRC_PUT = new Map();
 async function healed(request, path, kind, live, ctx, env) {
   const today = refToday();
   // Dec 2 2026 (Matt: "auto updates like the today pages"): explorer pages are rebuilt every 10 minutes, the same
@@ -8731,9 +8741,22 @@ async function healed(request, path, kind, live, ctx, env) {
     if (hit) return { html: await hit.text(), status: "hit" };
   } catch (e) {
   }
-  const origin = await originFetch(request);
-  if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("text/html")) return { resp: origin };
-  let html = await origin.text();
+  let origin = await originFetch(request);
+  let html;
+  // Dec 4 2026: Squarespace answers the Worker's own requests (the today pages, the .md copies) with 429 while
+  // visitors' requests go through. Every good city page from Squarespace is kept in KV (at most hourly per path per
+  // isolate, two weeks), and a refused request is healed from that copy instead of answering 404.
+  const kv = kind === "city" && env && env.RTT_ASSETS, kvKey = `heal-src${path}`;
+  if (origin.status === 200 && (origin.headers.get("content-type") || "").includes("text/html")) {
+    html = await origin.text();
+    if (kv && html.includes('<main id="page"') && Date.now() - (HEAL_SRC_PUT.get(path) || 0) > 36e5) { HEAL_SRC_PUT.set(path, Date.now()); ctx.waitUntil(kv.put(kvKey, html, { expirationTtl: 1209600 }).catch(() => {})); }
+  } else {
+    let saved = null;
+    if (kv && (origin.status === 429 || origin.status >= 500)) { try { saved = await kv.get(kvKey); } catch (e) { saved = null; } }
+    if (!saved) return { resp: origin };
+    console.log("healed from saved copy", path, origin.status);
+    html = saved; origin = new Response(null, { headers: { "content-type": "text/html; charset=utf-8" } });
+  }
   let out = null, cardDb = null;
   if (kind === "city") {
     try { cardDb = await lookupCards(env, html); } catch (e) { cardDb = null; console.log("card lookup", e && e.message); }
@@ -9598,6 +9621,11 @@ var index_default = {
       // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
+      // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
+      if (du.pathname === NEAR_ALL_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        const j = await nearAllJson(request, env, ctx, { getServices });
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
+      }
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
@@ -9636,6 +9664,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const html = await res.text();
           let out = mdRobots(html);
           try { out = rewriteMoves(out); } catch (e) {}
+          // Dec 3 2026 (Matt: "the unlock filters feature needs to be gone from the site 100%"): the filter and map email
+          // gate is switched off on every page, not only /christmas-events/ (goLayer): flagship guides and every other page
+          try { out = noFilterGate(out); } catch (e) {}
           try { out = redirectLinks(out); } catch (e) {}
           try { out = await trEventLinks(out, ctx, env); } catch (e) {}
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
@@ -9736,6 +9767,6 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp };
+export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate };
 export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

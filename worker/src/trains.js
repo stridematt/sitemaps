@@ -3757,27 +3757,49 @@ var TR_GUIDE_RE = /^\/blog\/christmas-train-ride-((?!s-by-state)[a-z-]+)\/?$/;
 var TR_PAGE_RE = /^\/christmas-train-rides\/([a-z-]+)\/([a-z0-9-]+)\/?$/;
 // The state guide as Squarespace serves it, for the header, menu and footer around a page built here. Same way the
 // today pages fetch their city page: the visitor's browser headers but never their cookies (the result is shared).
-async function trFetchGuide(st, request) {
+// Dec 3 2026: the Worker's own request for the frame can fail while visitors' requests go through (Squarespace
+// refusing or rate-limiting requests that come from the Worker). Every good frame is also kept in KV (RTT_ASSETS,
+// tr-shell/<state>, refreshed at most hourly per isolate), and any state's frame will do: the header, menu and footer
+// are the same on every guide, and trShell replaces the title, description, canonical and body.
+var TR_DIAG = { at: 0, steps: [] };
+var TR_SHELL_PUT = new Map(), TR_SHELL_BACKOFF = 0;
+function trDiag(x) { TR_DIAG.steps.push(x); if (TR_DIAG.steps.length > 12) TR_DIAG.steps.shift(); TR_DIAG.at = Date.now(); }
+async function trFetchGuide(st, request, env, ctx) {
   const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }
-  const key = `https://rtt-trains.internal/shell/${st}`;
-  for (let i = 0; i < 2; i++) {
+  if (!hd.get("accept")) hd.set("accept", "text/html");
+  const key = `https://rtt-trains.internal/shell/${st}`, kv = env && env.RTT_ASSETS;
+  for (let i = 0; i < 2 && Date.now() > TR_SHELL_BACKOFF; i++) {
     try {
       const r = await fetch(new Request(new URL(trGuideUrl(st), request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
-      if (r.ok && (r.headers.get("content-type") || "").includes("text/html")) {
+      const ct = r.headers.get("content-type") || "";
+      if (r.ok && ct.includes("text/html")) {
         const html = await r.text();
-        if (html.includes('<main id="page"')) { try { await caches.default.put(key, new Response(html, { headers: { "cache-control": "public, max-age=86400" } })); } catch (e) { } return html; }
-      }
-    } catch (e) { }
+        if (html.includes('<main id="page"')) {
+          try { await caches.default.put(key, new Response(html, { headers: { "cache-control": "public, max-age=86400" } })); } catch (e) { }
+          if (kv && Date.now() - (TR_SHELL_PUT.get(st) || 0) > 36e5) { TR_SHELL_PUT.set(st, Date.now()); const w = Promise.all([kv.put(`tr-shell/${st}`, html, { expirationTtl: 1209600 }), kv.put("tr-shell/any", html, { expirationTtl: 1209600 })]).catch(() => { }); if (ctx) ctx.waitUntil(w); }
+          return html;
+        }
+        trDiag({ st, try: i, status: r.status, ct, len: html.length, main: false });
+      } else { trDiag({ st, try: i, status: r.status, ct }); if (r.status === 429) { TR_SHELL_BACKOFF = Date.now() + 6e4; break; } }
+    } catch (e) { trDiag({ st, try: i, err: String(e && e.message || e).slice(0, 160) }); }
   }
-  // Squarespace slow or down: the last good copy of the guide's frame (a day old at most), never a 404
-  try { const hit = await caches.default.match(key); if (hit) return await hit.text(); } catch (e) { }
+  // the last good copy: this data center's cache (a day), then KV for this state, then KV for any state
+  try { const hit = await caches.default.match(key); if (hit) { trDiag({ st, from: "cache" }); return await hit.text(); } } catch (e) { }
+  if (kv) {
+    for (const k of [st, "any"]) {
+      try { const v = await kv.get(`tr-shell/${k}`); if (v && v.includes('<main id="page"')) { trDiag({ st, from: "kv:" + k }); return v; } } catch (e) { trDiag({ st, kvErr: String(e && e.message || e).slice(0, 120) }); }
+    }
+  }
+  trDiag({ st, from: "none" });
   return null;
 }
+function trDiagResponse(why) { return new Response(JSON.stringify({ why, steps: TR_DIAG.steps }, null, 1), { status: 503, headers: { "content-type": "application/json", "cache-control": "no-store", "x-rtt-trains": "diag" } }); }
 // Pages and files this module answers itself. Returns a Response or null.
 async function trainsRoute(request, ctx, env, deps) {
   try {
     if (request.method !== "GET" && request.method !== "HEAD") return null;
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
+    var diag = new URL(request.url).searchParams.get("rtt-diag") === "1";
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
@@ -3794,9 +3816,9 @@ async function trainsRoute(request, ctx, env, deps) {
         const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
         const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
         try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
-        const guide = await trFetchGuide(m.st, request); if (!guide) return null;
+        const guide = await trFetchGuide(m.st, request, env, ctx); if (!guide) return diag ? trDiagResponse("no frame") : null;
         const page = trDiet(trMetroPage(guide, m, T, deps, await trImage(env, `trains/near/${m.slug}`), await trMetroEvents(env, m, T)));
-        if (!page) return null;
+        if (!page) return diag ? trDiagResponse("no page") : null;
         ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
         return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "metro" } });
       } }
@@ -3810,15 +3832,15 @@ async function trainsRoute(request, ctx, env, deps) {
     const ver = (env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id || "dev").slice(0, 10);
     const key = `https://rtt-trains.internal${path}?t=${Math.floor(Date.now() / 6e5)}&g=${T.generated}&s=${T.source}&v=${ver}`;
     try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": "hit" } }); } catch (e) { }
-    const guide = await trFetchGuide(st, request); if (!guide) return null;
+    const guide = await trFetchGuide(st, request, env, ctx); if (!guide) return diag ? trDiagResponse("no frame") : null;
     // a ride that had an event page keeps that page's image until it has its own train image
     const img = await trImage(env, isWk ? `trains/${st}/this-weekend` : `trains/ride/${t.id}`) || (!isWk && t.event ? await trImage(env, t.event.split("/").pop()) : null) || (isWk ? null : await trImage(env, `trains/${st}`));
     const dayOut = isWk ? null : await trDayOut(env, t, T);
     const page = trDiet(isWk ? trWeekendPage(guide, st, T, deps, img) : trRidePage(guide, t, T, trLocal(t.tz).day, deps, img, dayOut));
-    if (!page) return null;
+    if (!page) return diag ? trDiagResponse("no page") : null;
     ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=600" } })).catch(() => { }));
     return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": isWk ? "weekend" : "ride" } });
-  } catch (e) { console.log("trains route", e && e.message); return null; }
+  } catch (e) { console.log("trains route", e && e.message); trDiag({ err: String(e && e.stack || e).slice(0, 400) }); return diag ? trDiagResponse("threw") : null; }
 }
 // Layers on pages Squarespace serves: the state guides, the hub, the kids' page, train event pages and city pages.
 async function trainsLayer(request, res, ctx, env) {
@@ -3832,6 +3854,12 @@ async function trainsLayer(request, res, ctx, env) {
     const T = await getTrains(ctx, env); if (!T) return res;
     const evT = isEv ? T.byPage.get(path) : null;
     const html = await res.text();
+    // Dec 4 2026: Squarespace answers the Worker's own frame requests with 429; a guide a visitor just loaded is the
+    // same frame, so keep it (KV, at most hourly per state per isolate) for the ride, weekend and city pages
+    if (g && env && env.RTT_ASSETS && html.includes('<main id="page"') && Date.now() - (TR_SHELL_PUT.get(g[1]) || 0) > 36e5) {
+      TR_SHELL_PUT.set(g[1], Date.now()); ctx.waitUntil(env.RTT_ASSETS.put(`tr-shell/${g[1]}`, html, { expirationTtl: 1209600 }).catch(() => { }));
+      if (Date.now() - (TR_SHELL_PUT.get("any") || 0) > 6e5) { TR_SHELL_PUT.set("any", Date.now()); ctx.waitUntil(env.RTT_ASSETS.put("tr-shell/any", html, { expirationTtl: 1209600 }).catch(() => { })); }
+    }
     let out = null, kind = "";
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
