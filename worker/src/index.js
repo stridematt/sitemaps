@@ -8155,6 +8155,8 @@ var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000));
   if (!isFr && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  // Dec 4 2026: French pages read their city from French headings, so the French run sets the page language first ("Noël à this city" otherwise)
+  if (isFr && !MD_FR) return mdWithLang("fr", () => guideSeo(html));
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return html;
   const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
