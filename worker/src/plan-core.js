@@ -884,6 +884,20 @@ var CSS = [
 '@media(max-width:560px){html body aside.rpl-intro{align-items:flex-start;padding:16px}html body aside.rpl-intro .rpl-intro__art{width:40px;height:40px}html body aside.rpl-intro .rpl-intro__art svg,html body aside.rpl-intro .rpl-intro__art img{width:40px;height:40px}html body aside.rpl-intro .rpl-btn--main{flex:0 1 auto}}',
 '.rpl-add{min-height:44px;border-width:1.5px;font-weight:700}',
 '.rpl-add--svc{min-height:40px;font-size:14.5px}',
+'#rpl .rpl-chips{gap:6px}#rpl .rpl-chip{min-height:34px;padding:5px 12px;font-size:14px}',
+'#rpl .rpl-build .rpl-bq h3{margin-bottom:6px;font-size:14.5px}',
+'#rpl .rpl-bres .rpl-pk{gap:8px}#rpl .rpl-bres .rpl-pk li{padding:8px 8px 8px 8px;gap:10px;border-radius:14px}',
+'#rpl .rpl-bres .rpl-tile{width:42px;padding:4px 0 5px;border-radius:10px}#rpl .rpl-bres .rpl-tile b{font-size:18px}#rpl .rpl-bres .rpl-tile i,#rpl .rpl-bres .rpl-tile em{font-size:10.5px}',
+'#rpl .rpl-bres .rpl-pk__t b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+'#rpl .rpl-bres .rpl-pk__t small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
+'#rpl .rpl-bskip{width:30px;height:30px;font-size:18px}',
+'#rpl .rpl-eve__card{background:#fffdf8;color:#2b2622;border:1px solid rgba(43,38,34,.12);box-shadow:none}',
+'#rpl .rpl-eve__card:before{display:none}',
+'#rpl .rpl-eve__k{color:#b8443a}#rpl .rpl-eve__card h3{color:#2b2622;font-size:19px}#rpl .rpl-eve__card p{color:#5a514a}',
+'#rpl .rpl-eve__go{background:#24553f;color:#fff !important}#rpl .rpl-eve__go:hover{background:#1d4a35}',
+'#rpl .rpl-eve__card p.rpl-eve__miss{color:#2b2622;border-top-color:rgba(43,38,34,.1)}',
+'#rpl .rpl-eve__yt{background:#f3ecdf}',
+'#rpl .rpl-tile--eve{background:#fff;color:#2b2622;box-shadow:0 1px 2px rgba(43,38,34,.08),inset 0 0 0 1px rgba(43,38,34,.08)}#rpl .rpl-tile--eve i{color:#b8443a}#rpl .rpl-tile--eve em{color:#5f5650}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1307,7 +1321,7 @@ h += '<li><div class="rpl-tile" aria-hidden="true">' + tile(d) + '</div><span cl
 h += '</ul>';
 }
 h += '</div></div></div><div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-badd style="grid-column:1/-1"' + (res.length ? '' : ' disabled') + '>' + ICON.plus + T('b_add', { n: res.length }, res.length) + '</button></div>' +
-'<p class="rpl-fine"><button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + '</p></div>';
+'</div>';
 return h;
 }
 function openBuild(src, day) {
