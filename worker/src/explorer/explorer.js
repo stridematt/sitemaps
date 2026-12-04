@@ -4,6 +4,28 @@
 // soonest first, past events last, and one panel of filters. No network requests.
 (function (w, d) {
   if (w.__rttEx) return; w.__rttEx = 1;
+  // Dec 4 2026 (Matt: "pages need to be fully and accurately translated"): every word the explorer writes follows
+  // the page's language (French and German guides; English otherwise)
+  var LG = (d.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
+  var T = {
+    fr: { mon: ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'], dow: ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'],
+      now: 'En cours', to: 'jusqu’au ', open: 'ouvert', ended: 'Terminé le ', openH: 'Ouvert ', today: 'Aujourd’hui', free: 'Gratuit', tickets: 'Billets', onNow: 'En ce moment · ',
+      ad: 'Publicité', adOff: 'Masquer les pubs pour 1 $ →', live: 'Voir en direct', recap: 'Voir le résumé', preview: 'Voir à quoi s’attendre', liveS: 'Noël se vit en direct partout dans le monde', globe: 'Sur le globe de Noël en direct de Rally',
+      share: 'Partager', weekly: 'Chaque semaine', cal: 'Agenda', addCal: 'Ajouter à l’agenda', mails: 'Recevoir chaque semaine les meilleures sorties de Noël',
+      find: 'Trouver une sortie', findA: 'Trouver des sorties', when: 'Quand', coming: 'À venir', week: 'Ce week-end', next7: '7 prochains jours', paid: 'Payant', indoor: 'En intérieur', little: 'Tout-petits',
+      kind: 'Type de sortie', every: 'Tous les types', q: 'Père Noël, patinoire, Casse-Noisette…', qA: 'Rechercher une sortie', none: 'Aucune sortie ne correspond.', clear: 'Effacer les filtres', ev1: ' sortie', evN: ' sorties',
+      tn: { santa: 'Père Noël', lights: 'Illuminations', crafts: 'Ateliers', outing: 'Sorties', trains: 'Trains', show: 'Spectacles', story: 'Contes', market: 'Marchés', food: 'Gourmandises', parade: 'Défilés' },
+      where: ['Où', 'Lieu'], cost: ['Prix', 'Tarif'], from: /\b(?:dès|à partir de|from)\b/i, addr: /^\s*adresse\s*$/i },
+    de: { mon: ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sept.', 'Okt.', 'Nov.', 'Dez.'], dow: ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'],
+      now: 'Jetzt', to: 'bis ', open: 'geöffnet', ended: 'Beendet am ', openH: 'Geöffnet ', today: 'Heute', free: 'Kostenlos', tickets: 'Tickets', onNow: 'Läuft gerade · ',
+      ad: 'Anzeige', adOff: 'Werbung für 1 $ ausblenden →', live: 'Jetzt live ansehen', recap: 'Rückblick ansehen', preview: 'Vorschau ansehen', liveS: 'Weihnachten live aus aller Welt', globe: 'Auf Rallys Weihnachts-Live-Globus',
+      share: 'Teilen', weekly: 'Wochentipps', cal: 'Kalender', addCal: 'Zum Kalender hinzufügen', mails: 'Jede Woche die besten Weihnachtstermine per E-Mail',
+      find: 'Veranstaltung finden', findA: 'Veranstaltungen finden', when: 'Wann', coming: 'Demnächst', week: 'Dieses Wochenende', next7: 'Nächste 7 Tage', paid: 'Kostenpflichtig', indoor: 'Drinnen', little: 'Für die Kleinsten',
+      kind: 'Art der Veranstaltung', every: 'Alle Arten', q: 'Nikolaus, Eislaufen, Nussknacker…', qA: 'Veranstaltungen suchen', none: 'Nichts gefunden.', clear: 'Filter zurücksetzen', ev1: ' Veranstaltung', evN: ' Veranstaltungen',
+      tn: { santa: 'Nikolaus', lights: 'Lichter', crafts: 'Basteln', outing: 'Ausflüge', trains: 'Bahnfahrten', show: 'Theater und Shows', story: 'Vorlesen', market: 'Märkte', food: 'Essen', parade: 'Umzüge' },
+      where: ['Wo', 'Ort'], cost: ['Preis', 'Kosten', 'Eintritt'], from: /\b(?:ab|from)\b/i, addr: /^\s*adresse\s*$/i },
+  }[LG] || null;
+  var t = function (k, en) { return T && T[k] !== undefined ? T[k] : en; };
   var cards = [].slice.call(d.querySelectorAll('section.rtt-pe-ride'));
   if (cards.length < 6) return;
   var pad = function (n) { return (n < 10 ? '0' : '') + n; };
@@ -15,14 +37,24 @@
   var weekEnd = addDays(today, 6);
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  var md = function (s) { var p = s.split('-'); return MON[+p[1] - 1] + ' ' + (+p[2]); };
+  if (T) { MON = T.mon; DOW = T.dow; }
+  // a date as text, and its two halves for the date tile (English "Dec 5", French "5 déc.", German "5. Dez.")
+  var md = function (s) { var p = s.split('-'); return LG === 'fr' ? (+p[2] === 1 ? '1er' : +p[2]) + ' ' + MON[+p[1] - 1] : LG === 'de' ? (+p[2]) + '. ' + MON[+p[1] - 1] : MON[+p[1] - 1] + ' ' + (+p[2]); };
+  var mdDay = function (s) { return +s.split('-')[2]; }, mdMon = function (s) { return MON[+s.split('-')[1] - 1]; };
   var dw = function (s) { return DOW[new Date(s + 'T12:00:00').getDay()]; };
   var mins = function (hm) { if (!hm) return -1; var p = hm.split(':'); return +p[0] * 60 + (+p[1] || 0); };
-  var clock = function (hm) { if (!hm) return ''; var p = hm.split(':'), h = +p[0], m = +p[1] || 0; return (h % 12 || 12) + (m ? ':' + pad(m) : '') + (h < 12 ? ' am' : ' pm'); };
+  var clock = function (hm) { if (!hm) return ''; var p = hm.split(':'), h = +p[0], m = +p[1] || 0;
+    if (LG === 'fr') return h + ' h' + (m ? ' ' + pad(m) : '');   // 16 h, 16 h 30
+    if (LG === 'de') return h + ':' + pad(m);                      // 16:30
+    return (h % 12 || 12) + (m ? ':' + pad(m) : '') + (h < 12 ? ' am' : ' pm'); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var fact = function (c, label) {
-    var li = [].slice.call(c.querySelectorAll('.rtt-xc li')).filter(function (l) { return new RegExp('^\\s*' + label + '\\s*:', 'i').test(l.textContent); })[0];
-    return li ? li.textContent.replace(/\s+/g, ' ').replace(new RegExp('^\\s*' + label + '\\s*:\\s*', 'i'), '').trim() : '';
+    var labels = [label].concat(T ? T[label === 'Where' ? 'where' : 'cost'] : []);
+    for (var i = 0; i < labels.length; i++) {
+      var lb = labels[i], li = [].slice.call(c.querySelectorAll('.rtt-xc li')).filter(function (l) { return new RegExp('^\\s*' + lb + '\\s*:', 'i').test(l.textContent); })[0];
+      if (li) return li.textContent.replace(/\s+/g, ' ').replace(new RegExp('^\\s*' + lb + '\\s*:\\s*', 'i'), '').trim();
+    }
+    return '';
   };
   // what each card is, worked out from data the card already carries (data-cal, data-xf-*)
   var ev = cards.map(function (c, i) {
@@ -65,15 +97,16 @@
   ev.forEach(function (e) {
     var c = e.c, id = c.id || ('ev-' + e.i);
     c.id = id; c.classList.add('ex-c'); if (e.past) c.classList.add('ex-past');
-    var tile = e.past ? '<span class="ex-d ex-d--past"><b>' + md(e.last).split(' ')[1] + '</b>' + md(e.last).split(' ')[0] + '</span>'
-      : e.ongoing ? '<span class="ex-d ex-d--on"><b>Now</b>' + (e.until ? 'to ' + md(e.until) : 'open') + '</span>'
-      : '<span class="ex-d"><b>' + md(e.next).split(' ')[1] + '</b>' + dw(e.next) + ' ' + md(e.next).split(' ')[0] + '</span>';
+    var tile = e.past ? '<span class="ex-d ex-d--past"><b>' + mdDay(e.last) + '</b>' + mdMon(e.last) + '</span>'
+      : e.ongoing ? '<span class="ex-d ex-d--on"><b>' + t('now', 'Now') + '</b>' + (e.until ? t('to', 'to ') + md(e.until) : t('open', 'open')) + '</span>'
+      : '<span class="ex-d"><b>' + mdDay(e.next) + '</b>' + dw(e.next) + ' ' + mdMon(e.next) + '</span>';
     var hrs = e.nextT ? clock(e.nextT) + (e.endT ? '–' + clock(e.endT) : '') : '';
-    var when = e.past ? 'Ended ' + md(e.last) : e.ongoing ? (hrs ? 'Open ' + hrs : '') : e.next === today ? 'Today' + (hrs ? ' ' + hrs : '') : hrs;
-    var price = e.free ? '<span class="ex-t ex-t--free">Free</span>' : (e.cost ? '<span class="ex-t">' + esc((e.cost.match(/\$\s?\d[\d,.]*/) || ['Tickets'])[0].replace(/\s/g, '')) + (/\bfrom\b|\$[\d.]+\s*(?:–|-|to)/i.test(e.cost) ? '+' : '') + '</span>' : '<span class="ex-t">Tickets</span>');
+    var when = e.past ? t('ended', 'Ended ') + md(e.last) : e.ongoing ? (hrs ? t('openH', 'Open ') + hrs : '') : e.next === today ? t('today', 'Today') + (hrs ? ' ' + hrs : '') : hrs;
+    var pm = e.cost.match(/\$\s?\d[\d,.]*|€\s?\d[\d,.]*|\d[\d,.]*\s?€/);
+    var price = e.free ? '<span class="ex-t ex-t--free">' + t('free', 'Free') + '</span>' : (e.cost && pm ? '<span class="ex-t">' + esc(pm[0].replace(/\s/g, '\u00a0').replace(/^\u00a0|\u00a0$/g, '')) + ((T ? T.from : /\bfrom\b/i).test(e.cost) || /\$[\d.]+\s*(?:–|-|to)/i.test(e.cost) ? '+' : '') + '</span>' : '<span class="ex-t">' + t('tickets', 'Tickets') + '</span>');
     var row = d.createElement('button');
     row.type = 'button'; row.className = 'ex-row'; row.setAttribute('aria-expanded', 'false'); row.setAttribute('aria-controls', id);
-    row.innerHTML = tile + '<span class="ex-m"><span class="ex-n">' + esc(e.name) + '</span><span class="ex-s">' + (e.live ? '<i class="ex-live" aria-hidden="true"></i>On now · ' : '') + esc([when, e.place].filter(Boolean).join(' · ')) + '</span></span>' + (e.past ? '' : price) + '<span class="ex-ch" aria-hidden="true"></span>';
+    row.innerHTML = tile + '<span class="ex-m"><span class="ex-n">' + esc(e.name) + '</span><span class="ex-s">' + (e.live ? '<i class="ex-live" aria-hidden="true"></i>' + t('onNow', 'On now · ') : '') + esc([when, e.place].filter(Boolean).join(' · ')) + '</span></span>' + (e.past ? '' : price) + '<span class="ex-ch" aria-hidden="true"></span>';
     row.addEventListener('click', function () { toggle(e, !c.classList.contains('ex-open'), true); });
     c.insertBefore(row, c.firstChild);
     e.row = row;
@@ -90,8 +123,8 @@
   }
   function adAfter(at) {
     var box = d.createElement('aside');
-    box.className = 'rtt-ad ex-ad'; box.setAttribute('aria-label', 'Advertisement');
-    box.innerHTML = '<p class="rtt-ad__label">Advertisement<a class="rtt-af-link" href="/ad-free">Hide ads for $1 →</a></p>' +
+    box.className = 'rtt-ad ex-ad'; box.setAttribute('aria-label', t('ad', 'Advertisement'));
+    box.innerHTML = '<p class="rtt-ad__label">' + t('ad', 'Advertisement') + '<a class="rtt-af-link" href="/ad-free">' + t('adOff', 'Hide ads for $1 →') + '</a></p>' +
       '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="ca-pub-9969492367151468" data-ad-slot="8923300643"></ins>';
     at.parentNode.insertBefore(box, at.nextSibling);
     try { (w.adsbygoogle = w.adsbygoogle || []).push({}); } catch (x) {}
@@ -115,9 +148,9 @@
     if (lv && !c.querySelector('[data-md-live]')) {
       var a = lv.cloneNode(true), mode = e.past ? 'recap' : e.live ? 'live' : 'preview';
       a.className = 'rtt-mdl rtt-mdl--' + mode; a.setAttribute('data-mode', mode);
-      var t = a.querySelector('.rtt-mdl__t'), s = a.querySelector('.rtt-mdl__s');
-      if (t) t.textContent = mode === 'live' ? 'Watch live now' : mode === 'recap' ? 'Watch the recap' : 'Watch what to expect';
-      if (s) s.textContent = mode === 'live' ? 'Christmas is happening live around the world' : 'On Rally\u2019s Christmas Live globe';
+      var tt = a.querySelector('.rtt-mdl__t'), s = a.querySelector('.rtt-mdl__s');
+      if (tt) tt.textContent = mode === 'live' ? t('live', 'Watch live now') : mode === 'recap' ? t('recap', 'Watch the recap') : t('preview', 'Watch what to expect');
+      if (s) s.textContent = mode === 'live' ? t('liveS', 'Christmas is happening live around the world') : t('globe', 'On Rally\u2019s Christmas Live globe');
       var at = c.querySelector(':scope > [data-rtt-md]') || c.querySelector(':scope > .rtt-xc');
       if (at) at.parentNode.insertBefore(a, at.nextSibling);
     }
@@ -146,17 +179,17 @@
       var dl = xd.querySelector('.rtt-xd__b > dl');
       if (dl) {
         dl.classList.add('ex-fine');
-        [].forEach.call(dl.querySelectorAll('dt'), function (dt) { if (/^\s*address\s*$/i.test(dt.textContent)) { dt.classList.add('ex-dup'); if (dt.nextElementSibling) dt.nextElementSibling.classList.add('ex-dup'); } });
+        [].forEach.call(dl.querySelectorAll('dt'), function (dt) { if (/^\s*address\s*$/i.test(dt.textContent) || (T && T.addr.test(dt.textContent))) { dt.classList.add('ex-dup'); if (dt.nextElementSibling) dt.nextElementSibling.classList.add('ex-dup'); } });
       }
     }
     var acts = d.createElement('div'); acts.className = 'ex-acts';
     ['.rtt-cal', 'a.rtt-alc-go', 'button.rtt-shc'].forEach(function (s) { var el = q(s); if (el) acts.appendChild(el); });
     var lbl = function (el, t) { if (el && !el.querySelector('.ex-lbl')) { var l = d.createElement('span'); l.className = 'ex-lbl'; l.setAttribute('aria-hidden', 'true'); l.textContent = t; el.appendChild(l); } };
-    lbl(acts.querySelector('button.rtt-shc'), 'Share'); lbl(acts.querySelector('a.rtt-alc-go'), 'Weekly picks');
+    lbl(acts.querySelector('button.rtt-shc'), t('share', 'Share')); lbl(acts.querySelector('a.rtt-alc-go'), t('weekly', 'Weekly picks'));
     // phones show short labels under the icons; the full words stay the accessible names
-    var cb = acts.querySelector('.rtt-cal__b'); if (cb) { if (!cb.getAttribute('aria-label')) cb.setAttribute('aria-label', (cb.textContent || 'Add to calendar').trim()); lbl(cb, 'Calendar'); }
-    var al = acts.querySelector('a.rtt-alc-go'); if (al && !al.getAttribute('aria-label')) al.setAttribute('aria-label', 'Get weekly emails of the best Christmas events');
-    var sb = acts.querySelector('button.rtt-shc'); if (sb && !sb.getAttribute('aria-label')) { var st = sb.querySelector('.rtt-shc__t b'); sb.setAttribute('aria-label', st ? st.textContent : 'Share'); }
+    var cb = acts.querySelector('.rtt-cal__b'); if (cb) { if (!cb.getAttribute('aria-label')) cb.setAttribute('aria-label', (cb.textContent || t('addCal', 'Add to calendar')).trim()); lbl(cb, t('cal', 'Calendar')); }
+    var al = acts.querySelector('a.rtt-alc-go'); if (al && !al.getAttribute('aria-label')) al.setAttribute('aria-label', t('mails', 'Get weekly emails of the best Christmas events'));
+    var sb = acts.querySelector('button.rtt-shc'); if (sb && !sb.getAttribute('aria-label')) { var st = sb.querySelector('.rtt-shc__t b'); sb.setAttribute('aria-label', st ? st.textContent : t('share', 'Share')); }
     if (acts.children.length) { if (book) book.parentNode.insertBefore(acts, book.nextSibling); else c.appendChild(acts); }
     var lv = q('a.rtt-mdl'); if (lv) { if (acts.parentNode) acts.parentNode.insertBefore(lv, acts.nextSibling); else c.appendChild(lv); }
     var fine = xd && xd.querySelector('dl.ex-fine'); if (fine) c.appendChild(fine);
@@ -173,15 +206,15 @@
   var old = d.getElementById('find'), at = old || (function () { var p = cards[0].previousElementSibling; while (p && p.tagName !== 'H2') p = p.previousElementSibling; return p; })();
   if (!at) return;
   var types = {}; ev.forEach(function (e) { e.ty.trim().split(/\s+/).forEach(function (t) { if (t) types[t] = (types[t] || 0) + 1; }); });
-  var TN = { santa: 'Santa', lights: 'Lights', crafts: 'Crafts', outing: 'Outings', trains: 'Trains', show: 'Shows', story: 'Story time', market: 'Markets', food: 'Food', parade: 'Parades' };
+  var TN = T ? T.tn : { santa: 'Santa', lights: 'Lights', crafts: 'Crafts', outing: 'Outings', trains: 'Trains', show: 'Shows', story: 'Story time', market: 'Markets', food: 'Food', parade: 'Parades' };
   var box = d.createElement('div');
-  box.className = 'ex'; box.setAttribute('role', 'search'); box.setAttribute('aria-label', 'Find events');
-  box.innerHTML = '<div class="ex-h"><span class="ex-title">Find your event</span><span class="ex-n0" aria-live="polite"></span></div>' +
-    '<div class="ex-chips" role="radiogroup" aria-label="When">' + [['all', 'Coming up'], ['today', 'Today'], ['week', 'This weekend'], ['7', 'Next 7 days']].map(function (x, i) { return '<button type="button" class="ex-chip' + (i ? '' : ' on') + '" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" data-w="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-    '<div class="ex-chips">' + [['free', 'Free'], ['paid', 'Paid'], ['indoor', 'Indoor'], ['little', 'Little ones']].map(function (x) { return '<button type="button" class="ex-chip ex-tog" aria-pressed="false" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
-    '<select class="ex-sel" aria-label="Type of event"><option value="">Every kind</option>' + Object.keys(TN).filter(function (k) { return types[k]; }).map(function (k) { return '<option value="' + k + '">' + TN[k] + ' (' + types[k] + ')</option>'; }).join('') + '</select></div>' +
-    '<input class="ex-q" type="search" placeholder="Search Santa, skating, Nutcracker…" aria-label="Search events">' +
-    '<p class="ex-empty" hidden>Nothing matches. <button type="button" class="ex-reset">Clear filters</button></p>';
+  box.className = 'ex'; box.setAttribute('role', 'search'); box.setAttribute('aria-label', t('findA', 'Find events'));
+  box.innerHTML = '<div class="ex-h"><span class="ex-title">' + t('find', 'Find your event') + '</span><span class="ex-n0" aria-live="polite"></span></div>' +
+    '<div class="ex-chips" role="radiogroup" aria-label="' + t('when', 'When') + '">' + [['all', t('coming', 'Coming up')], ['today', t('today', 'Today')], ['week', t('week', 'This weekend')], ['7', t('next7', 'Next 7 days')]].map(function (x, i) { return '<button type="button" class="ex-chip' + (i ? '' : ' on') + '" role="radio" aria-checked="' + (i ? 'false' : 'true') + '" data-w="' + x[0] + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+    '<div class="ex-chips">' + [['free', t('free', 'Free')], ['paid', t('paid', 'Paid')], ['indoor', t('indoor', 'Indoor')], ['little', t('little', 'Little ones')]].map(function (x) { return '<button type="button" class="ex-chip ex-tog" aria-pressed="false" data-f="' + x[0] + '">' + x[1] + '</button>'; }).join('') +
+    '<select class="ex-sel" aria-label="' + t('kind', 'Type of event') + '"><option value="">' + t('every', 'Every kind') + '</option>' + Object.keys(TN).filter(function (k) { return types[k]; }).map(function (k) { return '<option value="' + k + '">' + TN[k] + ' (' + types[k] + ')</option>'; }).join('') + '</select></div>' +
+    '<input class="ex-q" type="search" placeholder="' + t('q', 'Search Santa, skating, Nutcracker…') + '" aria-label="' + t('qA', 'Search events') + '">' +
+    '<p class="ex-empty" hidden>' + t('none', 'Nothing matches.') + ' <button type="button" class="ex-reset">' + t('clear', 'Clear filters') + '</button></p>';
   at.parentNode.insertBefore(box, at);
   if (old) { old.id = 'find-old'; old.classList.add('ex-hide'); }
   box.id = 'find';
@@ -200,7 +233,7 @@
       if (st.q && e.text.indexOf(st.q) < 0) ok = false;
       e.c.classList.toggle('ex-x', !ok); if (ok && !e.past) shown++;
     });
-    box.querySelector('.ex-n0').textContent = shown + (shown === 1 ? ' event' : ' events');
+    box.querySelector('.ex-n0').textContent = shown + (shown === 1 ? t('ev1', ' event') : t('evN', ' events'));
     box.querySelector('.ex-empty').hidden = shown > 0 || ev.some(function (e) { return !e.c.classList.contains('ex-x'); });
     [].forEach.call(box.querySelectorAll('[data-w]'), function (b) { var on = b.getAttribute('data-w') === st.w; b.classList.toggle('on', on); b.setAttribute('aria-checked', on ? 'true' : 'false'); });
     [].forEach.call(box.querySelectorAll('[data-f]'), function (b) { var on = !!st.f[b.getAttribute('data-f')]; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
