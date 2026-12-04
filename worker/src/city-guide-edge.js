@@ -32,7 +32,7 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   // the key of a table row or highlight line: its church link, else the church name it shows
   const rowKey = (r) => hrefPath(r) || "name:" + nameKey((/<th[^>]*>([\s\S]*?)<\/th>/.exec(r) || [])[1] || "");
   const liKey = (li) => hrefPath(li) || "name:" + nameKey(li.replace(/<b>[\s\S]*?<\/b>/, "").replace(/<span class="c2q-note">[\s\S]*?<\/span>/g, ""));
-  const addedSvc = [];
+
   const off = tzOffsetMinutes(tz || "America/New_York", EVE);
   let out = html;
   // the table: keep rows the DB agrees with (or churches it does not know), add the missing ones in time order
@@ -50,7 +50,6 @@ export function syncGuideHtml(html, city, churches, services, tz) {
     if (have.has(p + "|" + s.start_time)) continue;
     const note = [s.family ? "family service" : "", s.venue_note || ""].filter(Boolean).join("; ");
     kept.push({ t: s.start_time, h: '<tr><td class="tm"><time datetime="' + EVE + "T" + s.start_time + ":00" + offStr(off) + '">' + fm(s.start_time) + '</time></td><th scope="row">' + nameOf(e.c, p) + "</th><td>" + esc(s.title || "Christmas Eve service") + "</td><td>" + esc(city.name) + '</td><td class="n">' + esc(note) + "</td></tr>", add: true });
-    addedSvc.push({ c: e.c, s });
   }
   kept.sort((a, b) => String(a.t).localeCompare(String(b.t)));
   const N = kept.length;
@@ -187,11 +186,13 @@ export function syncGuideHtml(html, city, churches, services, tz) {
       l.itemListElement.forEach((e, i) => { if (e && typeof e === "object") e.position = i + 1; });
       if ("numberOfItems" in l) l.numberOfItems = l.itemListElement.length;
     }
-    // a time this layer added to the table gets its Event too, so the page's schema, its table and the site counts (which read the Events) agree
-    if (lists.length && !eventsDone && addedSvc.length && g && Array.isArray(g["@graph"])) {
+    // every verified time in the table has its Event, whether the page came with the row or this layer added it, so the page's schema,
+    // its table and the site counts (which read the Events) agree
+    const allSvc = [...elig.values()].flatMap((e) => e.svc.map((sv) => ({ c: e.c, s: sv })));
+    if (lists.length && !eventsDone && allSvc.length && g && Array.isArray(g["@graph"])) {
       eventsDone = true;
       const haveEv = new Set(g["@graph"].filter((n) => n && n["@type"] === "Event").map((n) => { const loc = Array.isArray(n.location) ? n.location[0] : n.location; return nameKey(loc && loc.name) + "@" + String(n.startDate || "").slice(0, 16); }));
-      for (const { c, s: sv } of addedSvc) {
+      for (const { c, s: sv } of allSvc) {
         const start = EVE + "T" + sv.start_time + ":00" + offStr(off), k = nameKey(c.name) + "@" + start.slice(0, 16);
         if (haveEv.has(k)) continue;
         haveEv.add(k);

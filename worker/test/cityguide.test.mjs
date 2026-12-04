@@ -71,9 +71,9 @@ test('JSON-LD: only entries for dropped churches are removed; the ItemList, @gra
   assert.deepEqual(list.itemListElement.map((e) => e.item.name), ['Other', 'Unknown Kirche', 'Plymouth Church']);
   const evs = out.filter((n) => n['@type'] === 'Event');
   assert.ok(!evs.some((e) => e.location.name === 'Calvary Church'), 'the dropped church has no Event left');
-  // every time this layer added to the table has its Event (the site counts read Events, so table, schema and counts agree)
-  assert.deepEqual(evs.filter((e) => e.startDate).map((e) => e.location.name + ' ' + e.startDate), ['Plymouth Church 2026-12-24T15:00:00-05:00', 'Plymouth Church 2026-12-24T22:00:00-05:00']);
-  assert.equal(evs.find((e) => e.startDate).location.url, 'https://www.rallytakesthetrain.com/churches/plymouth-church-brooklyn-ny', 'the Event location is the list entry for that church');
+  // every verified time in the table has its Event, including a row the page already had (the site counts read Events, so table, schema and counts agree)
+  assert.deepEqual(evs.filter((e) => e.startDate).map((e) => e.location.name + ' ' + e.startDate), ['Other 2026-12-24T16:00:00-05:00', 'Plymouth Church 2026-12-24T15:00:00-05:00', 'Plymouth Church 2026-12-24T22:00:00-05:00']);
+  assert.equal(evs.find((e) => e.startDate && e.location.name === 'Plymouth Church').location.url, 'https://www.rallytakesthetrain.com/churches/plymouth-church-brooklyn-ny', 'the Event location is the list entry for that church');
   assert.ok(out.find((n) => n['@type'] === 'CollectionPage'));
 });
 
