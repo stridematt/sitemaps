@@ -29,6 +29,20 @@
      "Williams is about two hours north of Phoenix Sky Harbor and 40 minutes west of Flagstaff's airport, so most families stay the night. The Polar Express package covers a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is at 3 pm, tickets come from the front desk, and the railway suggests getting there around 4 pm for the 5:30 train.",
      "Parking is free around the hotel and depot, but allow a few minutes to find a space on a full night. The depot is the oldest poured-concrete building in Arizona. Groups who want a car to themselves can charter the Ultimate Polar Express, a first-class historic car for 22 to 32 people with a private chef and Santa riding back with you, from $5,500 through the railway's rail concierge."
     ]
+   },
+   {
+    "h": "A railway older than the park",
+    "p": [
+     "The line you ride is older than Grand Canyon National Park. The first passengers reached the South Rim by train from Williams on September 17, 1901, eighteen years before Congress created the park in 1919. The Fray Marcos Hotel, the building the Williams Depot is part of, opened in 1908 with 22 guest rooms and quarters upstairs for the Harvey Girls who staffed it.",
+     "Cars nearly finished the railway off. A good road reached the rim in 1920, the last steam train ran in 1953, and in July 1968 the final scheduled train to the canyon carried three passengers. The Williams station sat abandoned from 1988 until Max and Thelma Biegert bought the line, and the depot reopened on September 17, 1989, 88 years to the day after the first train.",
+     "The Polar Express came in 2001. In 2009 the railway added the Christmas Eve Limited, a separate class that runs on one night a year, December 24. Xanterra has owned the railway since 2007, and the hotel's main dining room was renamed the Fred Harvey Restaurant in 2019."
+    ]
+   },
+   {
+    "h": "If the kids ask about the engine",
+    "p": [
+     "Williams still keeps steam. Locomotive No. 4960 came back in 1996 after a restoration that took more than 80,000 hours of work and $1.5 million, and since 2009 it has burned waste vegetable oil. No. 29 returned in 2004. The railway says its trains keep about 50,000 cars a year out of the national park, which is a good answer when someone asks why people still take a train to the canyon."
+    ]
    }
   ],
   "qa": [
@@ -51,6 +65,10 @@
    [
     "Can we stay overnight for the Williams Polar Express?",
     "Yes. Grand Canyon Railway's Polar Express package adds a night at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is from 3 pm, and the railway suggests arriving around 4 pm for the 5:30 train."
+   ],
+   [
+    "How long has the Polar Express run in Williams?",
+    "Since 2001. Grand Canyon Railway added the Christmas Eve Limited, which runs only on December 24, in 2009."
    ]
   ],
   "teaser": "Arizona's licensed Polar Express, in 1923 Pullman coaches out of the 1908 Williams depot. Book seats in pairs and come 90 minutes early for Santa in the Polar Room and Mrs. Claus's story time.",
@@ -59,9 +77,10 @@
    "https://www.thetrain.com/plan/polar-faqs/",
    "https://www.thetrain.com/the-train/equipment/",
    "https://www.thetrain.com/the-train/train-depots/",
-   "https://www.thetrain.com/events/ultimate-polar-express/"
+   "https://www.thetrain.com/events/ultimate-polar-express/",
+   "https://www.thetrain.com/the-train/history/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
  },
  "az-clarkdale": {
