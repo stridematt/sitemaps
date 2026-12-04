@@ -684,7 +684,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
     assert.doesNotMatch(g, /undefined|NaN|From Free|>null</, t.id + " no junk");
     assert.doesNotMatch(g, /[\u2013\u2014]/, t.id + " no long dashes");
     if (t.exact && t.dates && t.dates.some((d) => d >= "2026-12-02") && !t.sold_out) assert.match(g, /Next train/, t.id + " next train");
-    assert.match(g, /class="rtt-gl__live" href="\/christmas-live-around-the-world\?/, t.id + " live link");
+    assert.doesNotMatch(g, /class="rtt-gl__live"/, t.id + " no second Christmas Live link in the boarding pass (the fold and the top bar have it)");
     assert.match(g, /<canvas class="rtt-gl__eng"/, t.id + " Rally's train");
   }
   ok("ride at a glance: boarding pass, season strip and cards on every ride page");
@@ -717,14 +717,12 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   for (const q of faqNode.mainEntity) assert.ok(h.includes(q.acceptedAnswer.text.replace(/&/g, "&amp;").replace(/'/g, "&#x27;")) || h.includes(q.acceptedAnswer.text), "answer text stays in the HTML");
   ok("collapsible sections: closed, schema kept, ad on open");
 }
-// Train gift guides: an age explorer, 1 to 10, each age to its guide
+// Train gift guides are off the ride pages (Dec 4 2026, Matt: "things we don't need")
 {
   const t = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/"));
   const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
-  for (let n = 1; n <= 10; n++) assert.ok(h.includes(`href="/gift-guides/best-christmas-train-gifts-for-${n}-year-olds" data-gift-age="${n}"`), "age " + n);
-  assert.match(h, /Have a train lover aged 1 to 10\?/);
-  new Function(h.match(/<script id="rtt-gf-js">([\s\S]*?)<\/script>/)[1]);
-  ok("train gift guide age explorer");
+  assert.ok(!/data-gift-age=|Have a train lover aged 1 to 10/.test(h), "no gift guide explorer on a ride page");
+  ok("no gift guides on ride pages");
 }
 // Accessibility: live region on the picker, arrow keys, a spoken state for every season day, full gift link names
 {
@@ -733,7 +731,6 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /data-pk-sum aria-live="polite"/);
   assert.match(h.match(/<script id="rtt-pk-js">([\s\S]*?)<\/script>/)[1], /ArrowRight/);
   assert.match(h, /<p class="rtt-tr-sr">[^<]* on \d+ days? in 2026[^<]*\.<\/p><ol class="rtt-gl__strip" aria-hidden="true">/, "the strip is read as one sentence about this ride");
-  assert.match(h, /aria-label="Christmas train gift guides by age"/); assert.match(h, /aria-label="Christmas train gifts for 5 year olds"><span class="rtt-gf__n">5<\/span><span class="rtt-gf__l" data-l="year olds"><\/span>/);
   for (const id of ["rtt-gl-css", "rtt-rp-css", "rtt-tr-gate-css", "rtt-pk-css", "rtt-tr-css"]) { const m = h.match(new RegExp(`<style id="${id}">([\\s\\S]*?)<\\/style>`)); if (m) assert.doesNotMatch(m[1], /animation:[^;}]*infinite/, id + ": no endless motion"); }
   assert.doesNotMatch(h, /rvg-fall 6s linear infinite/, "gate snow falls once");
   ok("ride page accessibility");
