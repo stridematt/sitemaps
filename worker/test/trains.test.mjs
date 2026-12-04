@@ -196,7 +196,9 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.deepEqual(left("/our-story"), [], "a page outside every section keeps none of them");
   assert.ok(M.siteDiet(page, "/our-story").includes("window.keep=1") && M.siteDiet(page, "/our-story").includes('"x":"window.RTT_TG=(function(){"'), "other blocks and structured data stay");
   const city = left("/christmas-events/denver-co");
-  for (const n of ["plan loader", "city page counter", "state and country tags"]) assert.ok(city.some((x) => x.startsWith(n)), n + " stays on a city page");
+  for (const n of ["city page counter", "state and country tags"]) assert.ok(city.some((x) => x.startsWith(n)), n + " stays on a city page");
+  assert.ok(!city.some((x) => x.startsWith("plan loader v1")), "the v1 plan loader is gone everywhere (Dec 3 2026)");
+  assert.ok(M.siteDiet(page, "/christmas-events/denver-co").includes('id="rtt-plan2"'), "the Create Your Christmas loader takes its place");
   assert.ok(left("/ad-free").some((x) => /ad-free pass sales page/.test(x)));
   assert.ok(left("/blog/thanksgiving-without-family-after-loss").some((x) => /Thanksgiving remembrance/.test(x)));
   assert.ok(!left("/christmas-events/denver-co").some((x) => /Black Friday/.test(x)), "the Black Friday popup is gone everywhere");

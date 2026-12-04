@@ -1,0 +1,97 @@
+/* Create Your Christmas everywhere (Dec 3 2026, Matt: "users are not really using it but I want it to be core to the
+   site ... all the events they can be adding things to it, and I want the users to actually understand it").
+
+   v1 ran only on /christmas-events/ pages (now hidden from Google), had no Add button on city cards, put an event in
+   the plan that the parent never picked, and asked for "3 to finish it" without saying what the plan was for. v2:
+   - the planner core is served by this Worker (PLAN_PATH, from src/plan-core.js), not a Squarespace file;
+   - a small loader goes on every page (planInject, called by siteDiet) and loads the core only where it can do
+     something: event cards (old and new city guides), event pages, today pages, Christmas train and Christmas Eve
+     service pages (their structured data), or a parent who already has a plan (the bar follows them site-wide);
+   - the old loader (Squarespace code injection, id="rtt-plan-loader") is left out of every page (SITE_DIET).
+   The #1 Featured block of the old loader (paid #1 event of a city, from the organizer backend) is kept as it was. */
+import { PLAN_CORE_JS } from "./plan-core.js";
+
+function fnv(s) { let h = 0x811c9dc5; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); } return (h >>> 0).toString(36); }
+export const PLAN_VER = fnv(PLAN_CORE_JS);
+export const PLAN_PATH = "/rtt/plan/rtt-plan-core-" + PLAN_VER + ".js";   // "rtt-plan-core" in the name: the today pages' wake() looks for it
+
+/* the core file: the current version under any rtt-plan-core-<v>.js name, so a page cached with an older name still
+   works; only the exact current name is cached for a year */
+export function planAsset(pathname, method) {
+  if (!/^\/rtt\/plan\/rtt-plan-core-[a-z0-9]+\.js$/.test(pathname)) return null;
+  const exact = pathname === PLAN_PATH;
+  return new Response(method === "HEAD" ? null : PLAN_CORE_JS, { headers: {
+    "content-type": "text/javascript; charset=utf-8", "x-content-type-options": "nosniff", "access-control-allow-origin": "*",
+    "cache-control": exact ? "public, max-age=31536000, immutable" : "public, max-age=300", "x-rtt-plan": PLAN_VER } });
+}
+
+// pages whose events come from their structured data: Christmas trains (every language) and Christmas Eve services
+export const PLAN_LD_PATHS = "^/(christmas-train-rides|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale|christmas-eve-services|christmas-eve-reihai-japan|gottesdienste-heiligabend-deutschland|misa-de-nochebuena-mexico|pasterka-wigilia-polska|slujbe-de-craciun-romania|misa-del-gallo-espana|messes-de-noel|missa-do-galo-brasil|messe-vigilia-di-natale-italia)(/|$)";
+
+const SQ = "https://static1.squarespace.com/static/6219161966192064132104f7/t/";
+const I18N = {
+  da: "6afc2d64217aac5ceb9a56a9/1794911588205/rtt-plan-lang6-da.js", de: "6afc2d68e82b2258722decf8/1794911592405/rtt-plan-lang6-de.js",
+  el: "6afc2d6c217aac5ceb9a5766/1794911596366/rtt-plan-lang6-el.js", es: "6afc2d7a8ab8b133f25a3c32/1794911610922/rtt-plan-lang6-es.js",
+  fi: "6afc2d7e217aac5ceb9a582a/1794911614984/rtt-plan-lang6-fi.js", fr: "6afc2d833ab81351ca49d63f/1794911619111/rtt-plan-lang6-fr.js",
+  hu: "6afc2d870a6c6c71a392252c/1794911623226/rtt-plan-lang6-hu.js", it: "6afc2d988ab8b133f25a4010/1794911640596/rtt-plan-lang6-it.js",
+  ja: "6afc2d9c6f88a86414c29990/1794911644817/rtt-plan-lang6-ja.js", ko: "6afc2da08ab8b133f25a4099/1794911648928/rtt-plan-lang6-ko.js",
+  nb: "6afc2da5f0d7fa52a62af388/1794911653096/rtt-plan-lang6-nb.js", nl: "6afc2db44d3ae00a516031ec/1794911668696/rtt-plan-lang6-nl.js",
+  pl: "6afc2db87ab73a557da0214d/1794911672810/rtt-plan-lang6-pl.js", pt: "6afc2dbc0123fb094fd151d5/1794911676957/rtt-plan-lang6-pt.js",
+  sv: "6afc2dc0763d8f4388c9dfe7/1794911680934/rtt-plan-lang6-sv.js"
+};
+const FEATURED_API = "https://script.google.com/macros/s/AKfycbxeb_h_2dpb0QZ8tfB0yszdTXEhLXdWM8-cXatxqKzEKLtC0elvmkWU5WSZD4Hf5rOcIg/exec";
+const FEAT_LBL = { en: "Featured", da: "Fremhævet", de: "Hervorgehoben", el: "Προβεβλημένο", es: "Destacado", fi: "Nostettu", fr: "En vedette", hu: "Kiemelt",
+  it: "In evidenza", ja: "注目", ko: "주목 행사", nb: "Fremhevet", nl: "Uitgelicht", pl: "Wyróżnione", pt: "Destaque", sv: "Utvalt" };
+
+// ES5 on purpose: it runs on every page in every browser. Must not contain any SITE_DIET signature (siteDiet reruns
+// over pages that already carry it).
+export const PLAN_LOADER = `<script data-cfasync="false" id="rtt-plan2">(function(){
+if(window.__rttPlan2)return;window.__rttPlan2=1;
+var CFG=window.RTT_PLAN_CONFIG=window.RTT_PLAN_CONFIG||{},SQ=${JSON.stringify(SQ)},I=${JSON.stringify(I18N)},k;
+CFG.email=false;CFG.ldPaths=${JSON.stringify(PLAN_LD_PATHS)};CFG.i18n=CFG.i18n||{};for(k in I)CFG.i18n[k]=SQ+I[k];CFG.featured=CFG.featured||{};
+var CORE=${JSON.stringify(PLAN_PATH)},LD=new RegExp(CFG.ldPaths),FK="rtt-plan-feat",DK="rtt-plan-feat-added",started=false;
+function ls(n,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(n)||"null");localStorage.setItem(n,JSON.stringify(v));}catch(e){return null;}}
+function has(){
+var p=ls("rtt-plan-v1");if(p&&p.items){for(var x in p.items)return 1;}
+if(/(?:^|; )rtt-plan-c=/.test(document.cookie)||/[?&#](plan|going)=/.test(location.search+location.hash))return 1;
+if(document.querySelector("section.rtt-pe-ride[data-cal],#rvx,[data-wk-plan]"))return 1;
+if(LD.test(location.pathname)){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++)if(/"@type"\\s*:\\s*(\\[[^\\]]*)?"[A-Za-z]*Event"/.test(s[i].textContent))return 1;}
+return 0;}
+var CITY=location.pathname.replace(/\\/+$/,"").split("/").pop();
+function addFeatured(){
+var f=CFG.featured[CITY];if(!f)return;
+var a=document.querySelector('a[data-rtt-evp="'+f.replace(/[^a-z0-9-]/g,"")+'"]'),sec=a&&a.closest("section[data-cal]");if(!sec)return;
+var done=ls(DK)||[];if(done.indexOf(f)>=0)return;
+var p=ls("rtt-plan-v1");
+if(p&&p.items&&!p.items[f]){var cal;try{cal=JSON.parse(sec.getAttribute("data-cal"));}catch(e){return;}if(!cal||!cal.n||!cal.d)return;
+p.items[f]={k:f,n:cal.n,l:cal.l||"",m:cal.m||"",d:cal.d,c:CITY,f:/\\bfree\\b/.test(sec.getAttribute("data-xf-fl")||"")?1:0,ty:sec.getAttribute("data-xf-ty")||"",p:null,t:Date.now(),s:1};p.seeded=1;ls("rtt-plan-v1",p);}
+done.push(f);ls(DK,done.slice(-50));
+try{window.gtag&&window.gtag("event","plan_featured_added",{event_slug:f,city:CITY});}catch(e){}}
+var LBL=${JSON.stringify(FEAT_LBL)};
+function label(){var keys={},c;for(c in CFG.featured)keys[CFG.featured[c]]=1;if(!Object.keys(keys).length)return;
+var t=LBL[(document.documentElement.lang||"en").slice(0,2).toLowerCase()]||LBL.en;
+var tag=function(){[].forEach.call(document.querySelectorAll("a.rpl-nm[data-rpl-go]"),function(a){if(!keys[a.getAttribute("data-rpl-go")]||(a.previousElementSibling&&a.previousElementSibling.className==="rpl-feat"))return;
+var s=document.createElement("span");s.className="rpl-feat";s.textContent=t;s.style.cssText="display:inline-block;margin:0 0 4px 6px;padding:2px 10px;border-radius:999px;background:#172235;color:#fff;font-size:12px;font-weight:800;letter-spacing:.02em";a.parentNode.insertBefore(s,a);});};
+var q=0;tag();try{new MutationObserver(function(){if(!q){q=1;setTimeout(function(){q=0;tag();},50);}}).observe(document.body,{childList:true,subtree:true});}catch(e){}}
+function start(){if(started)return;started=true;try{addFeatured();}catch(e){}
+if(!document.querySelector('script[src*="rtt-plan-core"]')){var s=document.createElement("script");s.src=CORE;s.defer=true;document.head.appendChild(s);}
+try{label();}catch(e){}}
+function go(){
+if(!has())return;
+if(!document.querySelector("section.rtt-pe-ride[data-cal]"))return start();
+var c=ls(FK);if(c&&c.f&&typeof c.f==="object"){CFG.featured=c.f;if(Date.now()-c.t<18e5)return start();}
+setTimeout(start,3500);
+try{fetch(${JSON.stringify(FEATURED_API)},{method:"POST",body:'{"action":"plan_featured"}',credentials:"omit"}).then(function(r){return r.json();}).then(function(r){
+if(r&&r.ok&&r.f&&typeof r.f==="object"){if(!started)CFG.featured=r.f;ls(FK,{t:Date.now(),f:r.f});}start();},start);}catch(e){start();}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
+})();</script>`;
+
+/* every page gets the loader at the end of its body, once; never the shop, account or ad-free pass pages */
+export function planInject(html, path) {
+  if (!html || html.includes('id="rtt-plan2"')) return html;
+  const p = (path || "/").replace(/\/+$/, "") || "/";
+  if (/^\/(config|cart|checkout|commerce|account|ad-free|s|api|static)(\/|$)/.test(p)) return html;
+  const b = html.lastIndexOf("</body>");
+  if (b < 0) return html;
+  return html.slice(0, b) + PLAN_LOADER + html.slice(b);
+}

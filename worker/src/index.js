@@ -4,6 +4,7 @@ import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
+import { planInject, planAsset } from "./plan.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -8990,7 +8991,7 @@ var SITE_DIET = [
   ["!=='/ad-free')return;", /^\/ad-free$/, "ad-free pass sales page"],
   ["if(!/^\\/ad-free\\/?$/.test(location.pathname))return;var END", /^\/ad-free$/, "ad-free sale banner"],
   ["var m=location.pathname.match(/^\\/christmas-events\\/([^\\/]+)\\/?$/);", /^\/christmas-events\/[^/]+$/, "state and country tags"],
-  ['id="rtt-plan-loader"', /^\/christmas-events(\/|-for-kids|$)/, "plan loader"],
+  ['id="rtt-plan-loader"', null, "plan loader v1 (Dec 3 2026: replaced on every page by the Create Your Christmas loader, planInject in src/plan.js)"],
   ['id="rtt-vt-loader"', /^\/christmas-events(\/|-for-kids|$)/, "view loader"],
   ['id="rtt-city-num"', /^\/christmas-events\/[^/]+$/, "city page counter"],
   ['id="rtt-prefill"', /^\/(verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel)$/, "organizer form prefill"],
@@ -9006,11 +9007,12 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+  const out = html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? m : "";
     return m;
   });
+  return planInject(out, p);   // Create Your Christmas on every page (src/plan.js), once
 }
 function minText(html) {
   if (html.includes('id="rtt-min12"') || !/class="(?:[^"]* )?(?:rtt-|rb-|rhj)/.test(html)) return html;
@@ -9640,6 +9642,8 @@ var index_default = {
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await edgeAsset(du, request.method, env, ctx);
+      // Create Your Christmas: the planner core (src/plan.js)
+      if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
         // a moved city page sends readers and its rankings to the page that replaced it (Matt, 2026-12-02);
