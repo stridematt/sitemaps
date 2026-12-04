@@ -33,3 +33,6 @@ Not in this PR yet: the city-page card/accordion and nearby-cities transforms. T
 ### Outbound-link email pop-up
 
 `assets/church_link_gate.{css,js}` show Rally's "Next stop" pop-up when someone clicks an outside link on a church page (church site, Church Center, social, live stream). It reads "Get free Christmas train and event emails" and posts to the same Zapier hook and unlock key as the event-page gate, so a visitor who has already subscribed or tapped "No thanks" is not asked again. It is for Rally's own list only; nothing is shared with churches. Google Maps directions, tel: and mailto: links are never gated.
+
+### Church page layout (near-me design)
+`assets/church_layout.css` is appended as `<style id="c2v8">`. It puts church pages in the same shell as the near-me and NYC guides: a rounded 1080px night-scene hero card, a 602px reading column, white bordered section cards, and dark "Read it" pill disclosures. It overrides the earlier full-bleed rules, so it must come after `c2v7`.

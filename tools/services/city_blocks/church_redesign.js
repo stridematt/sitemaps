@@ -7,6 +7,7 @@
 const fs = require('fs'), path = require('path');
 const CSS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.css'), 'utf8');
 const JS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.js'), 'utf8');
+const LAYOUT_CSS = fs.readFileSync(path.join(__dirname, 'assets/church_layout.css'), 'utf8');
 const GATE_CSS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.css'), 'utf8');
 const GATE_JS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.js'), 'utf8');
 const ORIGIN = 'https://www.rallytakesthetrain.com';
@@ -73,6 +74,7 @@ function redesignChurch(html, slug, F, B) {
     h = h.slice(0, sp[0]) + out + h.slice(sp[1]); log.push('collapsed ' + k);
   }
   h += '<style id="c2v7">' + CSS + '</style><script>' + JS + '</' + 'script>';
+  h += '<style id="c2v8">' + LAYOUT_CSS + '</style>';
   h += '<style id="rvg-church">' + GATE_CSS + '</style><script>' + GATE_JS + '</' + 'script>';
   // structured data
   const chu = F.churches.find(c => c.page && c.page.split('/').pop() === slug);
