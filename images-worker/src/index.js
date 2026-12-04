@@ -230,12 +230,15 @@ async function eventPage(req, env, slug) {
 }
 
 async function serveImage(req, env, name) {
-  if (!/^[a-z0-9-]+\.jpg$/.test(name)) return new Response("Not found", { status: 404 });
+  const m = /^[a-z0-9-]+\.(jpg|js)$/.exec(name);
+  if (!m) return new Response("Not found", { status: 404 });
+  const isJs = m[1] === "js"; // the gift hub widget script (gifts/public/inject.js) is served from here too
   const obj = req.method === "HEAD" ? await env.IMAGES.head("events/" + name) : await env.IMAGES.get("events/" + name);
   if (!obj) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=300" } });
   const h = new Headers({
-    "content-type": "image/jpeg",
-    "cache-control": "public, max-age=31536000, immutable",
+    "content-type": isJs ? "application/javascript; charset=utf-8" : "image/jpeg",
+    // images never change under a name; the widget script is re-uploaded under a fixed name, so it revalidates every 5 minutes
+    "cache-control": isJs ? "public, max-age=300, stale-while-revalidate=86400" : "public, max-age=31536000, immutable",
     "etag": obj.httpEtag,
     "access-control-allow-origin": "*",
     "x-content-type-options": "nosniff",
