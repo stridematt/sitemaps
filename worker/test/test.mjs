@@ -405,7 +405,12 @@ await t('both sources down and nothing saved: site still works, untagged', async
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
   // plus the flagship prefetch rules (flagshipPrefetch, Dec 3 2026), which go on the hub whatever the data sources do
   // the hub's house-ad move (hubHouseAdUp, test/hubsearch.test.mjs) is added on purpose
-  assert.equal((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids'))));
+  // the network's numbers, this weekend and the Dataset (hubnet.js, Dec 3 2026) go on the hub whenever totals are known
+  // from any source; they are tested in test/hubnet.test.mjs, so they are taken back out here
+  const ldOf = (h) => (h.match(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?christmas-events-for-kids#page(?:(?!<\/script>)[\s\S])*?<\/script>/) || [''])[0];
+  const unNet = (h, e) => { const la = ldOf(h), le = ldOf(e); if (la && le && h.includes('id="xn-num-css"')) h = h.replace(la, () => le); return h.replace(/<style id="xn-num-css">[\s\S]*?<\/style>/, '').replace(/<link rel="alternate" type="text\/markdown" href="\/christmas-events-for-kids\.md"[^>]*>/, '').replace(/<div class="xn-num" id="by-the-numbers">[\s\S]*?<\/p><\/div>/, '').replace(/<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/section>/, '').replace('<a href="#this-weekend">This weekend</a>', '').replace(/<script data-cfasync="false" id="xn-wk-js">[\s\S]*?<\/script>/, ''); };
+  const exp5 = M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids')));
+  assert.equal(unNet((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5), exp5);
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
   assert.equal(sm.headers.get('x-rtt-hreflang'), null);
 });
