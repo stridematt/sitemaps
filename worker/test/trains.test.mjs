@@ -706,6 +706,11 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = TR.trRidePage(GUIDE, t0, T, "2026-12-02", deps, null);
   assert.equal((h.match(/id="ke-gate"/g) || []).length, 0, "no second copy of the site gate");
   assert.equal((h.match(/id="rtt-tr-gate-css"/g) || []).length, 1, "gate styles once");
+  // Dec 4 2026: a FareHarbor ride gets the same gate for its other links (railroad site, sources); only its FHDN ticket
+  // links and Google Maps go straight out, and links in the site header and footer are left to the site
+  const hf = TR.trRidePage(GUIDE, t1.fhdn ? t1 : { ...t1, fhdn: true, book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn" }, T, "2026-12-02", deps, null);
+  assert.equal((hf.match(/id="rtt-tr-gate-css"/g) || []).length, 1, "FareHarbor rides get the gate too");
+  assert.ok(hf.includes(':not([href*="asn=fhdn"])') && hf.includes(':not([href*="google.com/maps"])') && hf.includes("[data-tr-ride] a[href^="), "FHDN tickets and maps skip it, scoped to the ride");
   assert.match(h, /\.rvg__sky\{/);
   const js = h.match(/<script id="rtt-tr-gate-js">([\s\S]*?)<\/script>/)[1];
   assert.doesNotThrow(() => new Function(js), "gate script parses");
