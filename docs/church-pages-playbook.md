@@ -79,15 +79,15 @@ sitemaps and internal links.
 
 ## 3. What the data says to change (in priority order)
 
-1. **Put the city in the title.** Today the title is `Christmas Eve at {name} (2026): {n} services, {first} to {last}` with
-   no city. Searchers use the name plus "christmas eve service", or the town plus "christmas eve service". Use
+1. **Put the city in the title. (Built Dec 4: PR with `titleText`, `descText` in `church-page.js`.)** Before this change the title was `Christmas Eve at {name} (2026): {n} services, {first} to {last}` with
+   no city. It now reads as below. Searchers use the name plus "christmas eve service", or the town plus "christmas eve service". Use
    `Christmas Eve at {name}, {city} {ST} (2026): service times` and keep the time range for the description. Truncate the
    church name before dropping the city. Check width on mobile, where almost all clicks come from.
-2. **Write the description for the click, not for the index.** Lead with the actual times ("4:00, 5:30, 7:00 and 11:00 PM"),
+2. **Write the description for the click, not for the index. (Built Dec 4.)** Lead with the actual times ("4:00, 5:30, 7:00 and 11:00 PM"),
    then the tradition words the data supports (candlelight, midnight mass, lessons and carols, Spanish, kids), then
    "confirmed on the church's own page {date}". Only use a tradition word when the service rows are tagged with it. Never
    invent one to chase a query.
-3. **Answer first on the first screen, on mobile.** The time list and the "next service" answer must be visible before any
+3. **Answer first on the first screen, on mobile. (Built Dec 4: the hero answer lists every time; check at 390 px after deploy.)** The time list and the "next service" answer must be visible before any
    story or ad. Every click lands on a phone, and 60 to 70% of mobile sessions engage. Check the top of the page at 390 px.
 4. **Add a town hub for every town with 2 or more church pages**, e.g. `/christmas-eve-services/los-altos-ca`, listing each
    church with its times and linking to the church page. Each church page links up to its town hub, and the hub links

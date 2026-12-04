@@ -192,6 +192,13 @@ export function renderChurch(input) {
   const list = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const times = svc.map(s => fm(s.time));
   const near = input.near || [];
+  // Search head: city in the title, times first in the description, and a tradition word only when a service really has it.
+  const loc = ch.locality ? ch.locality + (ch.region ? ', ' + ch.region : '') : prof.city_name;
+  const mk = n => 'Christmas Eve at ' + n + ', ' + loc + ' (2026): service times';
+  const titleText = [ch.name, ch.short_name].filter(Boolean).map(mk).find(t => t.length <= 66) || mk(ch.short_name || ch.name);
+  const has = re => svc.some(s => re.test(s.name + ' ' + (s.tags || []).join(' ')));
+  const trad = [has(/midnight mass/i) ? 'Midnight Mass' : '', has(/lessons\s*(and|&)\s*carols/i) ? 'lessons and carols' : '', has(/love feast/i) ? 'love feast' : '', candle.length ? 'candlelight' : '', kids.length ? 'family services' : '', spanish.length ? 'Spanish' : ''].filter(Boolean);
+  const descText = 'Christmas Eve 2026 at ' + ch.name + ' in ' + loc + ': ' + list(times) + ' ' + prof.tz_label + (trad.length ? '. ' + trad[0].charAt(0).toUpperCase() + trad[0].slice(1) + (trad.length > 1 ? ', ' + list(trad.slice(1)) : '') : '') + '. Confirmed on the church\'s own page ' + checkedLabel + '.';
   const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ch.name + ', ' + addr);
 
   const faq = [
@@ -223,7 +230,7 @@ export function renderChurch(input) {
   });
   church.event = events.map(e => ({ '@id': e['@id'] }));
   const graph = [
-    { '@type': 'WebPage', '@id': url + '#page', url, name: 'Christmas Eve at ' + ch.name + ' (2026): times, candlelight and families', description: ch.name + ' holds ' + svc.length + ' Christmas Eve services on ' + dateLabel + ': ' + list(times) + ' ' + prof.tz_label + '. Confirmed on the church\'s own page ' + checkedLabel + '.', inLanguage: 'en', dateModified: checked, lastReviewed: checked, relatedLink: [].concat(prof.nearby_events || [], prof.trains || [], prof.hubs || []).map(x => ORIGIN + x.url), about: { '@id': orgId }, breadcrumb: { '@id': url + '#crumbs' }, isPartOf: { '@type': 'WebSite', name: 'Rally Takes the Train', url: ORIGIN } },
+    { '@type': 'WebPage', '@id': url + '#page', url, name: titleText, description: descText, inLanguage: 'en', dateModified: checked, lastReviewed: checked, relatedLink: [].concat(prof.nearby_events || [], prof.trains || [], prof.hubs || []).map(x => ORIGIN + x.url), about: { '@id': orgId }, breadcrumb: { '@id': url + '#crumbs' }, isPartOf: { '@type': 'WebSite', name: 'Rally Takes the Train', url: ORIGIN } },
     { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [['Home', ORIGIN + '/'], ['Christmas Eve services', ORIGIN + '/christmas-eve-services'], [prof.city_name, cityUrl], [ch.name, url]].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) },
     church, ...events,
     { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
@@ -277,8 +284,8 @@ export function renderChurch(input) {
     (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
     '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
     '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><a href="' + prof.city_path + '">Christmas Eve in ' + esc(prof.city_name) + '</a> › ' + esc(ch.name) + '</nav>' +
-    '<p class="cp-eye" style="margin-top:14px">' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })) + ' · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>Christmas Eve at ' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
-    '<p class="cp-answer"><b>' + svc.length + ' services</b> on ' + esc(dateLabel) + ', from <b>' + fm(first.time) + '</b> to <b>' + fm(last.time) + '</b> ' + esc(prof.tz_label) + '. ' +
+    '<p class="cp-eye" style="margin-top:14px">' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })) + ' · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>Christmas Eve at ' + esc(ch.name) + ', ' + esc(loc) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
+    '<p class="cp-answer"><b>' + svc.length + ' service' + (svc.length > 1 ? 's' : '') + '</b> on ' + esc(dateLabel) + ': <b>' + esc(list(times)) + '</b> ' + esc(prof.tz_label) + '. ' +
     (kids.length ? 'Families: ' + esc(list(kids.map(s => fm(s.time)))) + '. ' : '') + (candle.length ? 'Candlelight: ' + esc(list(candle.map(s => fm(s.time)))) + '.' : '') + '</p>' +
     '<p class="cp-verify">Confirmed on the church\'s own page · ' + esc(checkedLabel) + '</p>' +
     pills + stats + '<div class="cp-cta"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Get directions</a><button type="button" class="cp-btn" id="cp-all">Add all ' + svc.length + ' to my calendar</button><a class="cp-link" href="' + esc(prof.church_page) + '" target="_blank" rel="noopener">Church\'s Christmas page</a><button type="button" class="cp-btn cp-share">Share</button></div></div>' +
@@ -292,8 +299,8 @@ export function renderChurch(input) {
     '<aside class="cp-rally" aria-label="From Rally Takes the Train">' + img('cover', 192, alt.cover, '', true) + '<div><h3>From Rally Takes the Train</h3><p>' + esc(prof.rally_says || 'Rally the corgi rides the train to find his courage in a dark tunnel. A 5-minute rhyming read-aloud in real watercolor, for the ride home from church.') + ' <a href="/shop/p/author-signed-copy-rally-takes-the-train">Get a signed copy</a> or <a href="/our-story">meet Rally</a>.</p></div></aside>' +
     BAR + '<p class="cp-fine">A free public list. We do not endorse any church or faith, and no church pays to be listed. Plans can change, so check with the church before you go.</p></div>' +
     '<script type="application/json" id="cp-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' + (assets && assets.js ? '<script defer src="' + assets.js + '"></' + 'script>' : '<script>' + CHURCH_JS + '</' + 'script>');
-  const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Eve at ' + esc(ch.name) + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time) + '</title><meta name="description" content="' + esc(ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.') + '"><link rel="canonical" href="' + url + '"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"></head><body style="margin:0;background:#fbf5ea">' + block + '</body></html>';
-  const head = { title: 'Christmas Eve at ' + ch.name + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time), description: ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.', canonical: url, jsonld: ld };
+  const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + esc(titleText) + '</title><meta name="description" content="' + esc(descText) + '"><link rel="canonical" href="' + url + '"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"></head><body style="margin:0;background:#fbf5ea">' + block + '</body></html>';
+  const head = { title: titleText, description: descText, canonical: url, jsonld: ld };
   return { page, block, head, svc: svc.length };
 }
 

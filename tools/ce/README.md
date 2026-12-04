@@ -54,7 +54,7 @@ Refresh the data first with `python3 tools/ce/extract.py && python3 tools/ce/ext
 What Search Console and GA4 show about how people find `/churches/*` pages, and the ordered list of changes that follow
 from it, are in [docs/church-pages-playbook.md](../../docs/church-pages-playbook.md). In order:
 
-1. Title with city, description with times first (renderer: `head` in `worker/src/church-page.js`), done by about Dec 10.
+1. Title with city, description with times first (renderer: `titleText` and `descText` in `worker/src/church-page.js`). Built Dec 4; deploy by about Dec 10.
 2. First screen on a phone answers the time question before any story or ad.
 3. A town hub for every town with two or more church pages, linked both ways. Start with Los Altos, Winston-Salem, Franklin TN, Folsom, Colorado Springs, Minneapolis, Atlanta.
 4. "What else happens here this Christmas" in `ce_profiles` for churches that already get impressions, only from the church's own page.
