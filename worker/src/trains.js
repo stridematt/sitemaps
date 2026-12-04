@@ -1,3 +1,4 @@
+import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
@@ -4305,7 +4306,7 @@ function trKidsLayer(html, T) {
 var TR_NOW_JS = `<script id="rtt-tr-now-js">(function(){var r=document.querySelector("[data-tr-now]");if(!r)return;
 fetch("/christmas-events-for-kids/now.json",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.n)return;
 r.querySelector("[data-tr-now-list]").innerHTML=j.html;var w=r.querySelector("[data-tr-now-where]");if(w&&j.where)w.textContent="near "+j.where;
-var l=r.querySelector("[data-tr-now-lede]");if(l&&j.lede)l.textContent=j.lede;var c=r.querySelector("[data-tr-now-cities]");if(c&&j.cities)c.innerHTML=j.cities;
+var l=r.querySelector("[data-tr-now-lede]");if(l&&j.lede)l.textContent=j.lede;if(j.live&&j.live.hub&&!r.querySelector("[data-tr-now-live]")){var lv=document.createElement("a");lv.className="rtt-tr__all";lv.setAttribute("data-tr-now-live","");lv.setAttribute("data-rtt-live-cta","hub_today");lv.href="/christmas-live-around-the-world?city="+encodeURIComponent(j.live.hub);lv.innerHTML="<span>Watch Christmas happen live "+(j.live.near&&j.where&&j.live.city!==j.where?"near "+j.where.replace(/[<&]/g,"")+", in ":"in ")+String(j.live.city).replace(/[<&]/g,"")+"</span><span aria-hidden='true'>→</span>";var li=r.querySelector("[data-tr-now-list]");if(li)li.parentNode.insertBefore(lv,li.nextSibling);}var c=r.querySelector("[data-tr-now-cities]");if(c&&j.cities)c.innerHTML=j.cities;
 try{if(window.gtag)window.gtag("event","kids_now_shown",{n:j.n});}catch(e){}}).catch(function(){});})();</script>`;
 // events on today within ~60 miles (a box of 0.9 degrees), from the events database; one query per area per 10 minutes
 var TR_NOW_SQL = `SELECT pg.slug, COALESCE(pg.title, e.canonical_name) AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st, p.slug AS pslug,
@@ -4322,7 +4323,9 @@ async function trNowJson(request, env, ctx, T) {
   if (lat == null || !env || !env.EVENTS_DB || (cf.country && cf.country !== "US")) return { n: 0 };
   const day = trLocal(cf.timezone === "America/Los_Angeles" ? "-08:00" : cf.timezone === "America/Denver" || cf.timezone === "America/Phoenix" ? "-07:00" : cf.timezone === "America/Chicago" ? "-06:00" : "-05:00").day;
   const gl = Math.round(lat * 2) / 2, gg = Math.round(lng * 2) / 2, key = `https://rtt-trains.internal/now/${day}/${gl}/${gg}`;
-  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  // Dec 4 2026: Christmas Live opened on the visitor's own town (or the closest with videos), worked out per visitor
+  let live = null; try { live = liveFor(await getGlobe(ctx), { lat, lng }); } catch (e) { live = null; }
+  try { const hit = await caches.default.match(key); if (hit) { const j = await hit.json(); if (j && j.n) j.live = live; return j; } } catch (e) { }
   let rows = [];
   try { const r = await env.EVENTS_DB.prepare(TR_NOW_SQL).bind(TR_YEAR, day, gl - 0.9, gl + 0.9, gg - 1.1, gg + 1.1).all(); rows = r.results || []; } catch (e) { console.log("now.json", e && e.message); return { n: 0 }; }
   const me = { lat, lng };
@@ -4339,6 +4342,7 @@ async function trNowJson(request, env, ctx, T) {
     html: list.map((x) => `<li><a class="rtt-tr__row" href="/christmas-events/${trEsc(x.slug)}"><span class="rtt-tr__nm">${trEsc(x.name)}</span><span class="rtt-tr__mt">${trEsc([x.city && x.st ? `${x.city}, ${x.st}` : x.city, x.d >= 5 ? `about ${Math.round(x.d / 5) * 5} miles away` : null, x.start_date === x.end_date ? "Today only" : `Through ${trDateShort(x.end_date)}`].filter(Boolean).join(" · "))}</span><span class="rtt-tr__tags"><span class="rtt-tr__tag rtt-tr__tag--ok"><span aria-hidden="true">✓ </span>Confirmed</span><span class="rtt-tr__tag rtt-tr__tag--today">On today</span>${x.is_free ? '<span class="rtt-tr__tag">Free</span>' : ""}</span><span class="rtt-tr__go" aria-hidden="true">→</span></a></li>`).join(""),
     cities: cities.map((x) => `<a class="rtt-tr__chip" href="/christmas-events/${trEsc(x.path)}">${trEsc(x.city)}</a>`).join("") };
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
+  if (out.n) out.live = live;
   return out;
 }
 // the newest videos on the live globe (the rally-tg Worker's feed, the same one the globe reads)
@@ -4348,7 +4352,7 @@ function ago(t){var m=Math.max(1,Math.round((Date.now()-Date.parse(t))/6e4));ret
 function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 fetch("${TR_LIVE_API}",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){var a=(j&&j.posts)||[];
 a=a.filter(function(v){return v.id&&v.thumb&&v.event}).slice(0,6);if(!a.length){box.parentNode&&box.remove();return;}
-box.innerHTML=a.map(function(v){var href="/christmas-live-around-the-world"; /* Dec 4 2026: every card opens Christmas Live */
+box.innerHTML=a.map(function(v){var href="/christmas-live-around-the-world"+(v.hub?"?city="+encodeURIComponent(v.hub):""); /* Dec 4 2026: every card opens Christmas Live, on the video's own town */
 var fresh=(Date.now()-Date.parse(v.posted_at))<3*3600e3;
 return '<a href="'+href+'" data-tr-live-go><span class="rtt-tr__lv">'+(fresh?'<b>New</b>':'')+'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(v.event)+(v.city?", "+esc(v.city):"")+'" src="${TR_LIVE_API.replace("/api/live", "/t/")}'+encodeURIComponent(v.id)+'" onerror="this.parentNode.parentNode.remove()"></span><span>'+esc(v.event)+'</span><i>'+esc(v.city||"")+(v.posted_at?" · "+ago(v.posted_at):"")+'</i></a>';}).join("");
 box.addEventListener("click",function(e){var x=e.target.closest("a[data-tr-live-go]");if(x)try{if(window.gtag)window.gtag("event","kids_live_click",{href:x.getAttribute("href")});}catch(er){}});
