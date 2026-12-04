@@ -63,6 +63,18 @@
     if(document.getElementById('rgs-css'))return;
     var s=document.createElement('style');s.id='rgs-css';s.textContent=
     '#rgs{--r:#b3261e;--g:#1d5a34;--ink:#1f2a24;background:linear-gradient(180deg,#fff7f4,#fff);padding:40px 18px 34px;font-family:inherit;color:var(--ink);border-top:1px solid #f0dcd6;border-bottom:1px solid #f0dcd6;scroll-margin-top:90px}'
+    +'#rgs.hub{background:#fbf5ec;border-top:0;border-bottom:1px solid #eadfce}'
+    +'#rgs .rhero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,56px);align-items:center;margin:0 0 22px}'
+    +'#rgs .rh-eye{margin:0 0 10px;font:italic 600 1.05rem/1.2 Fraunces,Georgia,serif;color:#d4543f;letter-spacing:.01em}'
+    +'#rgs .rhero h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(2rem,5vw,3.35rem);line-height:1.04;letter-spacing:-.015em;margin:0 0 14px;color:#1b1a17}'
+    +'#rgs .rhero h2 em{font-weight:500;color:#d4543f}'
+    +'#rgs .rhero .sub{font-size:1.1rem;line-height:1.5;max-width:34em;color:#4b463d;margin:0 0 16px}'
+    +'#rgs .rh-by{margin:0;font-size:.95rem;color:#5b554a}#rgs .rh-by b{color:#1b1a17}'
+    +'#rgs .rh-by:before{content:"";display:inline-block;width:34px;height:2px;background:#d4543f;border-radius:2px;vertical-align:middle;margin-right:10px}'
+    +'#rgs .rh-ph{margin:0;position:relative;justify-self:center;width:min(100%,360px)}'
+    +'#rgs .rh-ph:before{content:"";position:absolute;inset:-14px -18px -18px 14px;border-radius:30px;background:linear-gradient(135deg,#f6d9cc,#f3e6c8);transform:rotate(3deg);z-index:0}'
+    +'#rgs .rh-ph img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 62%;border-radius:22px;border:6px solid #fff;box-shadow:0 14px 34px #4a2f1f2e}'
+    +'#rgs .rh-ph figcaption{position:relative;z-index:1;margin:12px 4px 0;font:italic 500 .92rem/1.35 Fraunces,Georgia,serif;color:#5b554a;text-align:center}'
     +'#rgs.compact{padding:26px 18px 24px;border-radius:18px;border:1px solid #efd9d2;margin:34px 0;background:#fffaf8}'
     +'#rgs *{box-sizing:border-box}#rgs .in{max-width:1040px;margin:0 auto}'
     +'#rgs h2{margin:0 0 6px;font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.12}#rgs.compact h2{font-size:clamp(1.3rem,3vw,1.7rem)}'
@@ -189,6 +201,7 @@
     +'#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 110px)}'
     +'#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs .sum{scroll-margin-top:70px}'
     +'#rgs .how{grid-template-columns:1fr;gap:8px}'
+    +'#rgs .rhero{grid-template-columns:1fr;gap:18px}#rgs .rh-ph{order:-1;width:min(100%,420px)}#rgs .rh-ph img{aspect-ratio:16/10;object-position:50% 58%}#rgs .rh-ph:before{inset:-10px -8px -12px 10px}'
     +'#rgs-bar{left:10px;right:10px;justify-content:space-between;border-radius:16px;min-height:56px;padding:10px 16px 10px 16px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#rgs-bar .v{display:inline}#rgs-toast{bottom:84px}'
     +'#rgs-dr .ls li{gap:8px;padding:8px 2px}#rgs-dr .ls .rm{width:44px;height:44px}#rgs-dr .ls a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:.84rem}'
     +'#rgs-dr .ft{padding-top:10px;gap:8px}#rgs-dr .ft a,#rgs-dr .ft button{flex:1 1 40%;min-height:48px}#rgs-dr .ls{min-height:120px}'
@@ -311,6 +324,25 @@
       +'</div><p class="ftip"><b>Tip:</b> Many big stores let you order online and pick up the same day. Check your local store’s app for pickup times.</p></div>';
   }
 
+  var PHOTO='https://sitemaps.rallytakesthetrain.com/gifts/img/rally-family-christmas-';
+  function shareImg(){
+    try{
+      var u=PHOTO+'wide.jpg';
+      [['property','og:image'],['property','og:image:width','1320'],['property','og:image:height','693'],['name','twitter:image']].forEach(function(m){
+        var sel='meta['+m[0]+'="'+m[1]+'"',el=document.head.querySelector(sel+']');
+        if(!el){el=document.createElement('meta');el.setAttribute(m[0],m[1]);document.head.appendChild(el);}
+        el.setAttribute('content',m[2]||u);
+      });
+    }catch(e){}
+  }
+  function heroHTML(){
+    shareImg();
+    return '<div class="rhero"><div class="rh-copy"><p class="rh-eye">Christmas gift guide, 2026</p>'
+      +'<h2>Find the perfect gift in <em>3 taps</em></h2>'
+      +'<p class="sub">Tell us the age, your budget and what they love. Kelsey’s picks come first, then more ideas that fit.</p>'
+      +'<p class="rh-by">Picked by <b>Kelsey</b>, a mom and the author of Rally Takes the Train</p></div>'
+      +'<figure class="rh-ph"><img src="'+PHOTO+'960.jpg" srcset="'+PHOTO+'560.jpg 560w, '+PHOTO+'960.jpg 960w" sizes="(max-width:600px) 90vw, 360px" width="960" height="1265" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree" decoding="async" fetchpriority="high"><figcaption>Kelsey, Matt and the kids</figcaption></figure></div>';
+  }
   function howHTML(){
     return '<ol class="how" aria-label="How the gift finder works">'
       +'<li><span class="hn" aria-hidden="true">1</span><span><b>Tell us who it’s for</b><span class="hd2">Pick an age, a budget and what they love, or just type it.</span></span></li>'
@@ -328,8 +360,8 @@
     var ageNow=AGE||'',bud='',interest='',step=AGE?2:1,reqId=0,last='';
     var heading=compact?('Didn’t see the one? Search more '+(KIND[kindKey]?KIND[kindKey]+' for ':'gifts for ')+AGE+' year olds'):'Find the perfect gift in 3 taps';
     var sub=compact?'Kelsey’s other picks first, then more ideas that fit. Add what they love, or tap an idea.':'Tell us the age, your budget and what they love. Kelsey’s picks come first.';
-    box.className=compact?'compact':'';
-    box.innerHTML='<div class="in"><h2>'+heading+'</h2><p class="sub">'+sub+'</p>'+stripHTML()+(compact?'':howHTML())
+    box.className=compact?'compact':'hub';
+    box.innerHTML='<div class="in">'+(compact?'<h2>'+heading+'</h2><p class="sub">'+sub+'</p>':heroHTML())+stripHTML()+(compact?'':howHTML())
       +(compact?'':'<div class="wiz" aria-live="polite"></div><div class="or">Or just type it</div>')
       +'<form class="row" role="search"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" aria-label="Describe who you are shopping for" placeholder="'+(compact?'e.g. loves dinosaurs and Bluey':'e.g. 6 year old who loves dinosaurs')+'">'
       +'<button class="go" type="submit">Find gifts</button></form>'
