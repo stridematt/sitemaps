@@ -1679,7 +1679,7 @@ __name(sharedPage, "sharedPage");
    Speculation rules, prefetch only (no prerender: nothing on the page runs until it is opened, so no ads or analytics
    fire for a page that is never opened). Browsers without speculation rules ignore the tag. Each prefetch is an ordinary
    GET for the same shared page, so it also keeps that page warm in the visitor's data center. */
-var FLAGSHIP_PREFETCH = `<script type="speculationrules" id="rtt-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*-events/*/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>`;
+var FLAGSHIP_PREFETCH = `<script type="speculationrules" id="rtt-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*-events/*/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"},{"where":{"and":[{"href_matches":"/noel-avec-les-enfants/*"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>`;
 function flagshipPrefetch(html) {
   if (!html || html.includes('id="rtt-prefetch"')) return html;
   const h = html.search(/<\/head>/i);
