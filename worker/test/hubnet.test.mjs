@@ -50,7 +50,7 @@ t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema",
   const d = dom.window.document, popUl = d.querySelector(".xn-list--pop");
   t("teaser: Popular shows 3, a Show 9 more cities button with the next names", () => {
     assert.equal(popUl.querySelectorAll("li:not(.xn-cut)").length, 3); const b = popUl.nextElementSibling;
-    assert.equal(b.className, "xn-morebtn"); assert.match(b.textContent, /Show 9 more cities/); assert.match(b.textContent, /City 3, City 4 and more/);
+    assert.equal(b.className, "xn-morebtn"); assert.match(b.textContent, /Show 9 more cities/); assert.match(b.textContent, /known Christmas cities: City 3, City 4 and more/);
     b.click(); assert.equal(popUl.querySelectorAll(".xn-cut").length, 0); assert.match(b.textContent, /Show fewer/); b.click(); assert.equal(popUl.querySelectorAll(".xn-cut").length, 9);
     assert.equal(d.querySelector(".xn-list:not(.xn-list--pop)").querySelectorAll(".xn-cut").length, 0);   // Near you stays whole
     const nw = d.querySelector("[data-tr-now-list]"); assert.equal(nw.querySelectorAll(".xn-cut").length, 5); assert.match(nw.nextElementSibling.textContent, /Show 5 more events on today/);
