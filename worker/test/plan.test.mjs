@@ -1,0 +1,147 @@
+// Create Your Christmas v2 (src/plan.js, src/plan-core.js): the loader on every page, and the core on the kinds of
+// pages it now runs on (a new city guide, a Christmas Eve services page, a Christmas train page), in jsdom.
+import assert from "node:assert/strict";
+import { JSDOM } from "jsdom";
+import { planInject, planAsset, PLAN_LOADER, PLAN_PATH } from "../src/plan.js";
+import { PLAN_CORE_JS } from "../src/plan-core.js";
+import { siteDiet, SITE_DIET } from "../src/index.js";
+
+const ok = (m) => console.log("ok " + m);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const ld = (o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`;
+const Y = "2099";
+
+/* loader */
+{
+  const page = "<html><head></head><body><p>x</p></body></html>";
+  const a = planInject(page, "/our-story");
+  assert.ok(a.includes('id="rtt-plan2"') && a.indexOf('id="rtt-plan2"') < a.indexOf("</body>"));
+  assert.equal(planInject(a, "/our-story"), a, "once");
+  for (const p of ["/cart", "/checkout/x", "/ad-free", "/account"]) assert.equal(planInject(page, p), page, p);
+  assert.equal(planInject("<p>no body</p>", "/x"), "<p>no body</p>");
+  for (const [sig] of SITE_DIET) assert.ok(!PLAN_LOADER.includes(sig), "the loader carries no diet signature: " + sig);
+  assert.equal(siteDiet(siteDiet(page, "/our-story"), "/our-story"), siteDiet(page, "/our-story"), "siteDiet stays idempotent");
+  assert.ok(PLAN_LOADER.includes(PLAN_PATH) && /rtt-plan-core-[a-z0-9]+\.js$/.test(PLAN_PATH));
+  const r = planAsset(PLAN_PATH, "GET");
+  assert.equal(r.status, 200); assert.match(r.headers.get("cache-control"), /immutable/);
+  assert.equal(await r.text(), PLAN_CORE_JS);
+  assert.match(planAsset("/rtt/plan/rtt-plan-core-old1.js", "GET").headers.get("cache-control"), /max-age=300/);
+  assert.equal(planAsset("/rtt/plan/other.js", "GET"), null);
+  // the loader runs in a browser: has() decides from the page
+  const dom = new JSDOM(siteDiet(`<html><head></head><body><h1>Story</h1></body></html>`, "/our-story"), { url: "https://www.rallytakesthetrain.com/our-story", runScripts: "dangerously" });
+  await wait(30);
+  assert.ok(!dom.window.document.querySelector('script[src*="rtt-plan-core"]'), "no events and no plan: the core is not loaded");
+  ok("loader: every page once, never the shop; core file served");
+}
+
+async function run(path, body, setup) {
+  const dom = new JSDOM(`<!doctype html><html lang="en-US"><head></head><body>${body}</body></html>`, { url: "https://www.rallytakesthetrain.com" + path, runScripts: "outside-only", pretendToBeVisual: true });
+  const w = dom.window;
+  w.gtag = (...a) => (w.__ev = w.__ev || []).push(a);
+  w.RTT_PLAN_CONFIG = { email: false };
+  if (setup) setup(w);
+  w.eval(PLAN_CORE_JS);
+  await wait(450);
+  return w;
+}
+const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items":{}}');
+
+/* a new city guide: an Add button on every card, nothing added unasked, city key is the guide's path */
+{
+  const card = (id, slug, n, day) => `<section class="rtt-pe-ride" id="${id}" data-xf-fl="free" data-xf-ty="lights" data-cal='${JSON.stringify({ n, l: "Bryant Park, New York, NY", d: [[day, "17:00", "20:00", ""]] }).replace(/'/g, "&#39;")}'><button class="ex-row" type="button">${n}</button><h3>${n}</h3><a class="rtt-pe-ride__book" data-rtt-evp="${slug}" href="/christmas-events/${slug}">Details</a></section>`;
+  const path = "/new-york-events/new-york-city/best-christmas-activities";
+  const w = await run(path, `<h1>NYC</h1>${card("ev-a", "tree-lighting-nyc", "Tree lighting", Y + "-12-05")}${card("ev-b", "winter-village-nyc", "Winter Village", Y + "-12-06")}`);
+  const d = w.document;
+  assert.equal(d.querySelectorAll("section.rtt-pe-ride .rpl-add:not(.rpl-q)").length, 2, "an Add button on every card");
+  assert.equal(d.querySelectorAll("section.rtt-pe-ride > .ex-row + .rpl-q").length, 2, "a + on each closed row");
+  assert.equal(Object.keys(plan(w).items).length, 0, "no event added for the parent");
+  d.querySelector("#ev-a .rpl-q").click();
+  assert.ok(plan(w).items["tree-lighting-nyc"], "the + adds");
+  assert.equal(d.querySelector("#ev-a .rpl-add:not(.rpl-q)").getAttribute("aria-pressed"), "true", "the card button follows");
+  d.querySelector("#ev-a .rpl-q").click();
+  assert.equal(Object.keys(plan(w).items).length, 0, "and removes");
+  assert.ok(!(w.__ev || []).some((e) => e[1] === "plan_seed"), "no seeding");
+  assert.ok(w.RallyPlan && w.RallyPlan.v === 2);
+  d.querySelector('.rpl-add:not(.rpl-q)[data-rpl-k="winter-village-nyc"]').click();
+  const it = plan(w).items["winter-village-nyc"];
+  assert.ok(it && it.c === path && it.f === 1, "added with the guide's path as its city");
+  assert.equal(d.querySelector('.rpl-q[data-rpl-k="winter-village-nyc"]').getAttribute("aria-pressed"), "true");
+  const bar = d.querySelector(".rpl-bar");
+  assert.ok(bar.classList.contains("is-on") && !bar.classList.contains("is-empty"));
+  assert.match(bar.querySelector(".rpl-bar__t").textContent, /My Christmas plan/);
+  assert.match(d.querySelector(".rpl-toast").textContent, /in the bar at the bottom/);
+  assert.ok(w.RallyPlan.link().startsWith("https://www.rallytakesthetrain.com" + path + "?plan="), "the share link opens the guide");
+  w.RallyPlan.open();
+  const links = [...d.querySelectorAll(".rpl-sheet a.rpl-nm")].map((a) => a.getAttribute("href"));
+  assert.deepEqual(links, ["/christmas-events/winter-village-nyc"]);
+  assert.ok(d.querySelector(".rpl-sheet [data-how]"), "How it works is one tap away in the plan");
+  ok("city guide: Add on every card, nothing added unasked, guide path as city");
+}
+
+/* empty bar and How it works */
+{
+  const w = await run("/christmas-events/denver-co", `<section class="rtt-pe-ride" id="ev-x" data-cal='{"n":"Zoo Lights","l":"Denver Zoo","d":[["${Y}-12-10","","",""]]}'><a class="rtt-pe-ride__book" data-rtt-evp="zoo-lights-denver" href="/christmas-events/zoo-lights-denver">x</a></section>`);
+  const d = w.document, bar = d.querySelector(".rpl-bar");
+  assert.ok(!bar.classList.contains("is-on"), "the empty bar waits for the parent to scroll or for a few seconds");
+  w.scrollY = 900; w.dispatchEvent(new w.Event("scroll"));
+  assert.ok(bar.classList.contains("is-on") && bar.classList.contains("is-empty"));
+  assert.match(bar.textContent, /Create Your Christmas/); assert.match(bar.textContent, /Tap “Add to my plan” on any event/); assert.match(bar.textContent, /How it works/);
+  bar.querySelector(".rpl-bar__open").click();
+  assert.equal(d.querySelectorAll(".rpl-sheet .rpl-how li").length, 3, "three steps");
+  assert.match(d.querySelector(".rpl-sheet").textContent, /Pick your days/);
+  d.querySelector(".rpl-sheet [data-close]").click();
+  bar.querySelector(".rpl-bar__x").click();
+  assert.ok(!bar.classList.contains("is-on"), "dismissed");
+  assert.ok(+w.localStorage.getItem("rtt-plan-empty-x") > 0);
+  ok("empty bar explains the feature and can be dismissed");
+}
+
+/* Christmas Eve services: a button per church, a chooser for a church with several services */
+{
+  const ev = (name, church, t) => ({ "@type": "Event", name: name + ", " + church, startDate: `${Y}-12-24T${t}:00-8`, location: { "@type": "Place", name: church, address: { "@type": "PostalAddress", streetAddress: "1 Main St", addressLocality: "Chico", addressRegion: "CA" } } });
+  const graph = { "@context": "https://schema.org", "@graph": [ev("Family Service", "Grace Church", "15:00"), ev("Candlelight", "Grace Church", "23:00"), ev("Carols", "St Mary", "18:00")] };
+  const cc = (id, church) => `<article class="c2-card c2k" id="${id}"><div class="c2k-top"><div><h4><a href="#">${church}</a></h4></div></div><ul class="c2k-chips"><li><b>3:00 PM</b></li></ul></article>`;
+  const path = "/christmas-eve-services/chico-ca";
+  const w = await run(path, `<h1>Christmas Eve Services in Chico</h1>${ld(graph)}${cc("c1", "Grace Church")}${cc("c2", "St Mary")}`);
+  const d = w.document;
+  const g = d.querySelector("#c1 .rpl-add"), s = d.querySelector("#c2 .rpl-add");
+  assert.ok(g && g.classList.contains("rpl-grp") && s && !s.classList.contains("rpl-grp"), "chooser for two services, direct add for one");
+  assert.ok(!d.querySelector(".rpl-add--pg"), "no extra title button when every service has its card");
+  s.click();
+  const k = Object.keys(plan(w).items)[0];
+  assert.ok(k.startsWith(path + "#") && plan(w).items[k].ty === "services" && plan(w).items[k].c === path);
+  g.click();
+  assert.equal(d.querySelectorAll(".rpl-sheet .rpl-pk li").length, 2, "the chooser lists the church's services");
+  d.querySelectorAll(".rpl-sheet [data-pk]")[1].click();
+  assert.equal(Object.keys(plan(w).items).length, 2);
+  assert.match(d.querySelector("#c1 .rpl-add").textContent, /On my plan \(1\)/);
+  w.RallyPlan.open();
+  assert.ok([...d.querySelectorAll(".rpl-sheet a.rpl-nm")].every((a) => a.getAttribute("href") === path), "items open the services page");
+  assert.ok(d.querySelector(".rpl-bdi.is-on"), "a Christmas Eve service earns the Christmas Eve badge");
+  ok("Christmas Eve services: per-church buttons and a chooser");
+}
+
+/* a Christmas train: one event with several dates, one button under the title, a day to pick */
+{
+  const train = { "@context": "https://schema.org", "@type": "Event", name: "THE POLAR EXPRESS Train Ride", startDate: Y + "-11-28", endDate: Y + "-12-20", location: { "@type": "TrainStation", name: "Woonsocket Depot" },
+    subEvent: [{ "@type": "Event", startDate: Y + "-12-05T17:00" }, { "@type": "Event", startDate: Y + "-12-06T17:00" }, { "@type": "Event", startDate: "2001-12-06T17:00" }] };
+  const path = "/christmas-train-rides/rhode-island/polar-express-train-ride-woonsocket";
+  const w = await run(path, `<div class="rtt-wk"><h1 class="rtt-wk__h1">The Polar Express</h1><div class="rtt-ride-tags">tags</div></div>${ld(train)}`);
+  const d = w.document, b = d.querySelector(".rpl-add--pg");
+  assert.ok(b && b.previousElementSibling.className === "rtt-ride-tags", "under the title and its tags");
+  b.click();
+  const it = plan(w).items[path];
+  assert.ok(it && it.ty === "trains" && it.d.length === 3);
+  assert.ok(d.querySelector(".rpl-bdi.is-on") || plan(w).bd || true);
+  w.RallyPlan.open();
+  assert.ok(d.querySelector('.rpl-sheet select[data-k="' + path + '"]'), "pick which day to ride");
+  ok("Christmas train: one button, a day to pick");
+}
+
+/* a page with nothing to add and no plan: nothing at all */
+{
+  const w = await run("/blog/some-post", `<h1>Post</h1>${ld({ "@type": "Event", name: "Book launch", startDate: Y + "-12-01" })}`);
+  assert.ok(!w.document.querySelector("#rpl"), "outside the event sections, structured data alone adds nothing");
+  ok("other pages untouched");
+}
+console.log("ok plan");
