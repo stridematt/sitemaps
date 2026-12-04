@@ -18,8 +18,14 @@
    {
     "h": "Still on this December",
     "p": [
-     "The same railroad runs the Christmas City Express storybook show with Santa from the Duluth Depot on weekends through December 20, and the Julebyen Express to the Scandinavian Christmas festival in Knife River on December 5 and 6. Both have their own pages here.",
-     "The North Shore Scenic Railroad runs on the Lakefront Line between Duluth and Two Harbors, built in 1886, and has been operated by the Lake Superior Railroad Museum since 1996."
+     "The same railroad runs the Christmas City Express storybook show with Santa from the Duluth Depot on weekends through December 20, and the Julebyen Express to the Scandinavian Christmas festival in Knife River on December 5 and 6. Both have their own pages here."
+    ]
+   },
+   {
+    "h": "Getting ready for next year's trip",
+    "p": [
+     "It is one trip a season, so the date matters more than the time. Book early in November when tickets appear, and pick the tree when you book; the voucher is part of the order and every booking needs at least one tree or wreath. You can upgrade or add another at the farm.",
+     "Come in a car that can carry a tree on the roof. Helpers tie it on beside the train in Duluth, so a roof rack or bars make their job easier and the drive home safer. The stop at Knife River is about an hour, with hot soup and sandwiches for sale in the depot, which is lunch for most families on a 9 am to 1 pm trip."
     ]
    }
   ],
@@ -43,7 +49,7 @@
    "https://duluthtrains.com/event/christmas-city-express/",
    "https://duluthtrains.com/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-duluth-julebyen-express": {
   "lede": "The Julebyen Express takes families from the Duluth Depot up the North Shore to Knife River for Julebyen, a traditional Scandinavian Christmas festival with food, music, dancing and artisan gift huts, on Saturday December 5 and Sunday December 6, 2026. It is a full day: the train leaves at 9 am and is back around 3 pm, with three hours at the festival and an optional Troll Train ride for the kids.",
@@ -68,9 +74,16 @@
     ]
    },
    {
-    "h": "The railroad",
+    "h": "Saturday or Sunday",
     "p": [
-     "The North Shore Scenic Railroad runs on the Lakefront Line between Duluth and Two Harbors, built in 1886, and has been operated by the Lake Superior Railroad Museum and its volunteers since 1996. For a shorter Santa outing, the railroad's Christmas City Express storybook show runs from the Duluth Depot on weekends through December 20."
+     "The two days run the same schedule, so the choice is mostly money. Sunday is $5 less on every ticket: two adults and two children aged 3 to 13 pay $90 in coach on Saturday and $70 on Sunday. When we checked on November 2, the dome seats were already sold out both days and coach seats were still on sale, so most families booking now will ride in coach, which has reclining seats and big picture windows anyway."
+    ]
+   },
+   {
+    "h": "Packing for a six-hour day",
+    "p": [
+     "From the 9 am departure to the return around 3 pm is a long day for small children, and three hours of it are outdoors at the festival. Dress everyone for a December morning on the North Shore, with boots for the uneven ground, and bring a baby carrier instead of a stroller. Food is part of the festival, so lunch is in Knife River; a snack and a drink for the ride up help with an early start.",
+     "If you plan to ride the Troll Train, decide before you arrive whether it is the 11 am or the noon trip, and buy at the Knife River Depot as soon as you step off."
     ]
    }
   ],
@@ -90,6 +103,10 @@
    [
     "Can I bring a stroller on the Julebyen Express?",
     "No. Strollers are not allowed on the train; baby carriers are fine."
+   ],
+   [
+    "Is Santa on the Julebyen Express?",
+    "Santa is not listed. Julebyen is a Scandinavian Christmas festival with food, music, dancing and artisan huts; for Santa, the railroad runs the Christmas City Express."
    ]
   ],
   "teaser": "A day trip from Duluth to Knife River's Scandinavian Julebyen Christmas festival on December 5 and 6, with food, music and artisan huts, a Viking ship, and an optional Troll Train for the kids.",
@@ -97,7 +114,7 @@
    "https://duluthtrains.com/event/julebyen-express-train/",
    "https://duluthtrains.com/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-duluth": {
   "lede": "The Christmas City Express is the North Shore Scenic Railroad's storybook Christmas show at the Duluth Depot: a reading of the Christmas City Express story with carolers and a visit from Santa inside the Lake Superior Railroad Museum, then a 30-minute train ride out along Lake Superior with holiday music, lights, hot chocolate and cookies. The whole thing takes about 90 minutes, and the railroad built it for children under 10.",
@@ -107,6 +124,13 @@
     "p": [
      "It runs Fridays, Saturdays and Sundays through December 20, 2026: Fridays at 4:15, 5:15, 6:15 and 7:15 pm; Saturdays at 3:15, 4:15, 5:15, 6:15 and 7:15 pm; Sundays at 3:15, 4:15, 5:15 and 6:15 pm. Saturdays cost $5 more per ticket, so Friday or Sunday saves a family of four $20.",
      "Coach seats start at $42 for adults and $38 for children 3 and up; children 2 and under ride free in coach. Seats upstairs in the SkyView Domecar, with booths under an 85-foot glass dome, start at $52 for everyone, infants included. Space is very limited and reservations are strongly encouraged; any seats left go on sale at the ticket office from 3 pm on the day."
+    ]
+   },
+   {
+    "h": "Which show suits which child",
+    "p": [
+     "Every show runs about 90 minutes from the story to the end of the train ride. A 3:15 pm Saturday or Sunday show has a young child home by about 5:30, while the 7:15 pm Friday and Saturday shows end close to 8:45, which is late for most children under five. The Sunday shows stop at 6:15, the best choice for a school night.",
+     "Twinkling lights along the lakeshore are part of the ride, and in December they show best on the 5:15 pm shows and later, when it is fully dark out."
     ]
    },
    {
@@ -158,51 +182,65 @@
    "https://duluthtrains.com/about/policies/",
    "https://duluthtrains.com/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-excelsior-christmas-in-excelsior": {
-  "lede": "The Minnesota Streetcar Museum's Jingle Bells Trolley ran in Excelsior, on Lake Minnetonka, as part of Christmas in Excelsior on Friday and Saturday November 27 and 28, 2026, from noon to 4 pm, with carols, treats and postcards to Santa for a $4 fare. It has run for this year; the museum's Minneapolis line still has a Santa ride on December 5 and 6.",
+  "lede": "The Minnesota Streetcar Museum's Jingle Bells Trolley ran in Excelsior, on Lake Minnetonka, during the town's Christmas in Excelsior weekend: Friday and Saturday, November 27 and 28, 2026, from noon to 4 pm, with carols, treats and postcards to Santa for a $4 fare. It has run for this year.",
   "sections": [
    {
-    "h": "What the Jingle Bells Trolley is",
+    "h": "A streetcar ride inside a town festival",
     "p": [
-     "During Excelsior's Christmas weekend the museum's streetcar runs on its Excelsior line with carols, treats and postcards children can write to Santa. The fare was $4, with children 3 and under free, and there was nothing to book: just come and ride during the hours. Look for it again during next year's Christmas in Excelsior."
+     "This ride is part of Excelsior's own Christmas weekend right after Thanksgiving rather than a stand-alone event. The museum's streetcar runs with carols and treats, and children can write postcards to Santa. The fare was $4, children 3 and under rode free, and there was nothing to book ahead: you came during the hours and rode."
     ]
    },
    {
-    "h": "Still this December",
+    "h": "Where you board",
     "p": [
-     "In Minneapolis, the museum's Como-Harriet line runs the Holly Trolley on December 5 and 6 from noon to 3:30 pm from the Linden Hills station at 2330 West 42nd Street: a 25-minute ride with Santa for $5, with tickets sold at the depot on the day from about 11:30 am, and a fire with s'mores kits and hot drinks for sale. On the evening of December 5, Vinternatt runs the decorated streetcar past luminaria and lit trees from 6 to 8:30 pm for $6."
+     "The ticket booth and platform are at 337 Water Street, next to the Excelsior Library. The line is half a mile long, laid on the old Minneapolis and St. Louis Railway right-of-way, and it stops at the museum's carbarn. Because it starts on Water Street, the ride fits between stops in the shops along the same street during the festival."
     ]
    },
    {
-    "h": "The Excelsior line through the year",
+    "h": "Making a day of it in Excelsior",
     "p": [
-     "The Excelsior line runs streetcar rides around the town's events: shuttles during Art on the Lake, Crazy Days and Apple Days, story time trolleys with Ms. Debra in summer, and Streetcar After Dark and Trolleyween at Halloween. The Minnesota Streetcar Museum began in 1962 to save Twin City Rapid Transit car No. 1300 and now keeps eight Minnesota streetcars, six restored and running, on its lines in Excelsior and Minneapolis."
+     "During Christmas in Excelsior the streetcar is one stop among several on Water Street. With young children, ride first, while they are fresh, then walk the shops. Chanhassen, about three miles away, has more Christmas events in Rally's guide if you want to stay in the area for the rest of the weekend."
     ]
    },
    {
-    "h": "The car that started it",
+    "h": "The Excelsior line the rest of the year",
     "p": [
-     "No. 1300 itself was built in the company's Snelling Shops in 1908 for the fast University Avenue line between St. Paul and Minneapolis, and today looks as it did in the early 1930s. When it first ran for the public, on rail yard tracks in St. Paul in 1963 with power from a generator on a trailer, about 10,000 people came to ride it over several days.",
-     "The Minneapolis line it runs on today follows the old private right-of-way between Lake Harriet and Bde Maka Ska, opened by the museum in 1971 and extended to a mile by 1977."
+     "The Excelsior streetcar runs around the town's calendar: shuttles during Art on the Lake, Crazy Days and Apple Days, summer story time trolleys with Ms. Debra, and Streetcar After Dark and Trolleyween at Halloween. A family that liked the Jingle Bells Trolley has reasons to come back in other seasons."
+    ]
+   },
+   {
+    "h": "If you missed it",
+    "p": [
+     "The museum's Minneapolis line still had holiday rides after this weekend: the Holly Trolley with Santa on December 5 and 6, and the Vinternatt lights evening on December 5, both from the Linden Hills station by Lake Harriet. Watch for the Jingle Bells Trolley again during next year's Christmas in Excelsior."
     ]
    }
   ],
   "qa": [
    [
     "When was the Jingle Bells Trolley in Excelsior in 2026?",
-    "Friday and Saturday November 27 and 28, 2026, noon to 4 pm, during Christmas in Excelsior. It has run for this year."
+    "Friday and Saturday, November 27 and 28, 2026, noon to 4 pm, during Christmas in Excelsior. It has run for this year."
    ],
    [
     "How much was the Excelsior Jingle Bells Trolley?",
     "$4, with children 3 and under free."
    ],
    [
+    "Where do you board the Excelsior streetcar?",
+    "At the Water Street ticket booth and platform, 337 Water Street, next to the Excelsior Library."
+   ],
+   [
+    "How long is the Excelsior streetcar line?",
+    "About half a mile, on the old Minneapolis and St. Louis Railway right-of-way, with a stop at the museum's carbarn."
+   ],
+   [
     "Is there a Santa streetcar ride near Minneapolis in December 2026?",
     "Yes. The Holly Trolley runs December 5 and 6 from the Linden Hills station in Minneapolis, $5 per passenger."
    ]
   ],
+  "tip": "Write the postcard to Santa before you queue for the car, and let children drop it in themselves. It keeps the wait short for small children and makes the ride their own.",
   "teaser": "A $4 holiday streetcar ride in Excelsior with carols, treats and postcards to Santa during Christmas in Excelsior. It ran November 27 and 28; the Minneapolis Holly Trolley runs December 5 and 6.",
   "sources": [
    "https://trolleyride.org/special-events/excelsior/",
@@ -210,46 +248,59 @@
    "https://trolleyride.org/about/museum-history/",
    "https://trolleyride.org/about/rolling-stock/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-minneapolis-santas-storytime-trolley": {
-  "lede": "Santa's Storytime Trolley was the Minnesota Streetcar Museum's most intimate Santa ride: on Saturday November 28, 2026, at 5 and 6:30 pm, Santa read a traditional Christmas story on a historic streetcar from the Linden Hills station in Minneapolis and spent time with each child. It sold out and has run for this year. The museum's Holly Trolley with Santa still runs on December 5 and 6.",
+  "lede": "Santa's Storytime Trolley was the Minnesota Streetcar Museum's smallest Santa event: two evening trips on Saturday, November 28, 2026, at 5 and 6:30 pm, from the Linden Hills station in Minneapolis, with Santa reading a traditional Christmas story aboard a historic streetcar and spending time with each child. Both trips sold out, and it has run for this year.",
   "sections": [
    {
-    "h": "What Santa's Storytime is",
+    "h": "A story, not a ride past the lights",
     "p": [
-     "The museum describes it as an evening with Santa for a small number of families: a quieter, more personal visit than the daytime rides, with Santa reading a Christmas story and spending time with each child. Tickets were $15 per passenger and had to be bought ahead, and both trips sold out. Riders were asked to bring a new, unwrapped toy for Toys for Tots. Watch the museum's special events page next fall, and buy as soon as tickets appear."
+     "The museum pitches Storytime as an evening with Santa for a small number of families, quieter and more personal than its daytime rides. Santa reads a traditional Christmas story to the car and then spends time with each child. For a child who likes bedtime stories, that is a gentler way to meet him than a busy afternoon."
     ]
    },
    {
-    "h": "Still this December",
+    "h": "How booking worked",
     "p": [
-     "The Holly Trolley runs Saturday and Sunday December 5 and 6, noon to 3:30 pm, from the same Linden Hills station at 2330 West 42nd Street: a 25-minute ride with Santa for $5. Tickets are sold only at the depot on the day, from about 11:30 am, for any trip that day, and there is a fire with marshmallows, plus hot drinks, s'mores kits and hot dogs from the Boy Scouts.",
-     "On the evening of December 5, from 6 to 8:30 pm, Vinternatt runs the decorated streetcar through the wooded glen past luminaria and lit trees for $6, also sold on the day."
+     "Unlike the museum's other holiday rides, Storytime tickets were sold ahead online, first come, first served, at $15 a passenger. Every rider needed a ticket, and households could buy up to five. There were no mailed tickets: names went on a list, checked at the door. The museum asked families to arrive 15 minutes before boarding and to bring a new, unwrapped toy for Toys for Tots.",
+     "The 5:00 pm trip had sold out by November 2, and the 6:30 pm trip followed. For next year, watch the museum's special events page in the fall and buy as soon as tickets appear."
     ]
    },
    {
-    "h": "About the museum",
+    "h": "Which trip to try for next year",
     "p": [
-     "The Minnesota Streetcar Museum was founded in 1962 to save Twin City Rapid Transit car No. 1300, one of only two of the company's wooden streetcars to survive intact when the Twin Cities streetcar system shut down in 1954. It runs the Como-Harriet line in Minneapolis and a second line in Excelsior, with eight Minnesota streetcars, six of them restored and running."
+     "The earlier trip sold first this year, which makes sense for families with small children who need to be home and in bed. If you cannot get the 5:00 pm seats, the 6:30 pm trip is still early enough for most children over three, and it is dark by then either way in late November."
     ]
    },
    {
-    "h": "The line by the lakes",
+    "h": "Still running in December",
     "p": [
-     "The Como-Harriet line runs on the most scenic stretch of the old Twin City Rapid Transit system, the private right-of-way between Lake Harriet and Bde Maka Ska. After service ended in 1954 the city and park board kept the corridor, the museum leased it, and in 1971 streetcar No. 1300 began running from a carbarn tucked under the Linden Hills Boulevard bridge to the old Lake Harriet station site at 42nd Street. Overhead wire went up in 1973, and by 1977 the line reached a mile, to Bde Maka Ska.",
-     "No. 1300 itself was built in the company's Snelling Shops in 1908 for the fast University Avenue line between St. Paul and Minneapolis, and today looks as it did in the early 1930s. When it first ran for the public, on rail yard tracks in St. Paul in 1963 with power from a generator on a trailer, about 10,000 people came to ride it over several days."
+     "Two holiday events remain at the same station: the Holly Trolley, with Santa aboard, on December 5 and 6 in the afternoon, and Vinternatt, a lights ride on the evening of December 5. Both sell tickets only on the day, so neither needs the planning Storytime did."
+    ]
+   },
+   {
+    "h": "The museum behind it",
+    "p": [
+     "The Minnesota Streetcar Museum is run on two lines, Como-Harriet in Minneapolis and a second one in Excelsior on Lake Minnetonka, with a fleet of eight Minnesota streetcars, six of them restored and in service."
     ]
    }
   ],
   "qa": [
    [
     "When was Santa's Storytime Trolley in 2026?",
-    "Saturday November 28, 2026, at 5 and 6:30 pm, from the Linden Hills station in Minneapolis. It sold out and has run for this year."
+    "Saturday, November 28, 2026, at 5 and 6:30 pm, from the Linden Hills station in Minneapolis. It sold out and has run for this year."
    ],
    [
     "How much was Santa's Storytime Trolley?",
-    "$15 per passenger, with tickets required in advance."
+    "$15 per passenger, with tickets bought ahead online."
+   ],
+   [
+    "Did we need printed tickets for Santa's Storytime?",
+    "No. Names were kept on a list and checked when you arrived, 15 minutes before boarding."
+   ],
+   [
+    "How many tickets could one family buy?",
+    "Up to five per household, and every rider needed a ticket."
    ],
    [
     "Is there another Santa streetcar ride in Minneapolis in December 2026?",
@@ -262,99 +313,216 @@
    "https://trolleyride.org/about/museum-history/",
    "https://trolleyride.org/about/rolling-stock/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-minneapolis-vinternatt": {
-  "lede": "Vinternatt is one winter evening on the Minnesota Streetcar Museum's Como-Harriet line in Minneapolis: on Saturday December 5, 2026, from 6 to 8:30 pm, the historic streetcar, decorated for the holidays, runs through the wooded glen with luminaria lining the track and lit trees in the woods. It is $6, there is no Santa, and tickets are sold only that evening.",
+  "lede": "Vinternatt is one winter evening on the Minnesota Streetcar Museum's Como-Harriet line in Minneapolis: Saturday, December 5, 2026, from 6 to 8:30 pm. A historic streetcar dressed for the holidays runs through the wooded glen by Lake Harriet, with luminaria along the track and lights strung in the trees. It costs $6, Santa is not part of it, and tickets are sold only that evening at the station.",
   "sections": [
    {
-    "h": "How to go",
+    "h": "A lights ride, not a Santa ride",
     "p": [
-     "Go to the Linden Hills station at 2330 West 42nd Street, by Lake Harriet, between 6 and 8:30 pm. Tickets are $6 per passenger and are only available on the day of the event, so there is nothing to book ahead. The museum asks riders to bring a new, unwrapped toy for Toys for Tots.",
-     "It is a ride to look at lights rather than a Santa visit. Dress warmly: you will wait outdoors on the platform."
+     "The point of Vinternatt is what you see out the windows. The museum lines the right-of-way with luminaria and lights the trees in the woods along the track, and the car itself is decorated for the season. After dark in the glen, the luminaria and the lit branches are the whole show.",
+     "That makes it a different outing from the museum's daytime Holly Trolley. There is no one to meet and nothing to queue for once you are aboard, just a ride through lit woods on a historic streetcar. Children who find Santa a lot to handle may be happier here."
     ]
    },
    {
-    "h": "Same day, earlier: the Holly Trolley",
+    "h": "Getting there and getting a ticket",
     "p": [
-     "If you want Santa too, come earlier the same day. The Holly Trolley runs from the same station from noon to 3:30 pm on December 5 and 6, a 25-minute ride with Santa for $5, with tickets sold from about 11:30 am for any trip that day, and a fire with s'mores kits and hot drinks for sale from the Boy Scouts."
+     "Come to the Como-Harriet line's Linden Hills stop, on West 42nd Street by Lake Harriet, any time in the evening window. The fare is $6 per passenger, and tickets are only sold on the day of the event, so there is nothing to reserve or print. Riders are asked for a new toy, unwrapped, for the Toys for Tots collection.",
+     "Because there are no timed tickets to buy ahead, the crowd is spread over a two and a half hour window. Families with young children who need to be home by bedtime should aim for the start of it; older children may like the later trips, when the glen has been dark longest."
     ]
    },
    {
-    "h": "The line and the museum",
+    "h": "Dress for standing still in the cold",
     "p": [
-     "The Como-Harriet line runs on a surviving piece of the old Twin City Rapid Transit route by Lake Harriet. The Minnesota Streetcar Museum began in 1962 to save TCRT car No. 1300, one of only two of the company's more than 1,000 wooden streetcars to survive intact after streetcar service ended in 1954, and today keeps eight Minnesota streetcars, six of them restored and running, on lines in Minneapolis and Excelsior."
+     "In early December Minneapolis is dark well before 6 pm, and you will wait for the car on an outdoor platform. Standing still on a winter night feels colder than walking, so put children in snow pants or a second layer, real boots, hats and mittens, and bring a thermos if you like. A small flashlight helps with the walk from wherever you park."
     ]
    },
    {
-    "h": "Why the glen looks the way it does",
+    "h": "Make December 5 a two-part day",
     "p": [
-     "The Como-Harriet line runs on the most scenic stretch of the old Twin City Rapid Transit system, the private right-of-way between Lake Harriet and Bde Maka Ska. After service ended in 1954 the city and park board kept the corridor, the museum leased it, and in 1971 streetcar No. 1300 began running from a carbarn tucked under the Linden Hills Boulevard bridge to the old Lake Harriet station site at 42nd Street. Overhead wire went up in 1973, and by 1977 the line reached a mile, to Bde Maka Ska.",
-     "No. 1300 itself was built in the company's Snelling Shops in 1908 for the fast University Avenue line between St. Paul and Minneapolis, and today looks as it did in the early 1930s. When it first ran for the public, on rail yard tracks in St. Paul in 1963 with power from a generator on a trailer, about 10,000 people came to ride it over several days."
+     "December 5 is also a Holly Trolley day at the same station. That ride, with Santa aboard, goes between 12 and 3:30, costs $5 and also sells tickets only on the day, starting at about 11:30 am. Outside the depot in the afternoon there is a fire for marshmallows, with drinks and snacks from the Boy Scouts.",
+     "A family could ride with Santa in the early afternoon, go home or to dinner nearby while it gets dark, and come back after 6 for the lights. Two rides for a family of four cost $44 in all. Bring a toy for each trip if you can; both rides collect for Toys for Tots."
+    ]
+   },
+   {
+    "h": "Photos in the dark",
+    "p": [
+     "Lights in a dark wood are hard to photograph from a moving car. Turn the flash off, or it will bounce off the window glass and hide everything outside. Hold the phone close to the glass, and let the night mode on a newer phone do the work. The best family picture is often on the platform before you board, with the decorated car behind you and the lights of the station on your faces.",
+     "Then put the phone away for part of the ride. Children remember the glow in the trees more than the photos."
+    ]
+   },
+   {
+    "h": "Telling children what to expect",
+    "p": [
+     "If your children have been on Santa trains, tell them ahead that this one is about the lights, so nobody spends the ride waiting for a knock on the door. A good game is counting luminaria, or spotting the lit trees first. For a child who is anxious about the dark, the warm car with its holiday decorations, and a parent alongside, is a gentle way in."
+    ]
+   },
+   {
+    "h": "Other evening choices in the Twin Cities",
+    "p": [
+     "If December 5 does not work, the closest evening alternative is Night Trains at the Twin City Model Railroad Museum in St. Paul, about 10 miles east. It is a model train display rather than a ride: the lights are dimmed over operating layouts with glowing snowy towns and lighted passenger trains. It runs Saturdays from 3 to 7 pm through February 27, 2027, plus some bonus nights, at $15 a guest with children 4 and under free, in timed two-hour blocks booked ahead. Santa visits on December 12 and 19.",
+     "Rally's Minneapolis guide lists 23 more Christmas events in the city if you want to build a whole evening around the lights."
+    ]
+   },
+   {
+    "h": "Between the two rides",
+    "p": [
+     "If you ride the Holly Trolley on December 5, the last afternoon trip leaves at 3:30 pm and Vinternatt starts at 6:00 pm. That leaves two and a half hours for an early dinner and a change into warmer clothes, which is about right with small children. Families coming only for Vinternatt can eat first and arrive at 6."
+    ]
+   },
+   {
+    "h": "Let the children bring the toy",
+    "p": [
+     "The Toys for Tots request is an easy way to give children a part in the evening. Let each child choose and carry the toy, and hand it over themselves. It stays unwrapped so the volunteers can sort it."
+    ]
+   },
+   {
+    "h": "Why there is a glen in the middle of the city",
+    "p": [
+     "The track runs on what was the prettiest stretch of the old Twin City Rapid Transit system, a private right-of-way through the woods between Lake Harriet and Bde Maka Ska, away from any street. After the last Twin Cities streetcars ran in 1954, the city and the park board held on to the corridor rather than selling it.",
+     "The museum leased it and in 1971 began running car No. 1300 from a carbarn tucked under the Linden Hills Boulevard bridge to the old Lake Harriet station site at 42nd Street. The overhead wire went up in 1973, and by 1977 the line ran a full mile to Bde Maka Ska. That green corridor is what the museum fills with light for Vinternatt."
+    ]
+   },
+   {
+    "h": "Who will like it most",
+    "p": [
+     "Vinternatt suits families who want a short, low-cost winter outing without a big build-up: toddlers in snowsuits who like lights, school-age children who have already done the Santa trains, and grandparents who like the idea of a streetcar by the lakes. It is a single night each year, so if December 5 does not work, the museum's other holiday rides are the alternative."
     ]
    }
   ],
   "qa": [
    [
     "When is Vinternatt in 2026?",
-    "Saturday December 5, 2026, from 6 to 8:30 pm, at the Linden Hills station, 2330 West 42nd Street, Minneapolis."
+    "Saturday, December 5, 2026, between 6:00 and 8:30 pm, on the Como-Harriet line at Linden Hills in Minneapolis."
    ],
    [
     "How much is Vinternatt?",
-    "$6 per passenger, sold on the day only."
+    "$6 a rider, paid at the Linden Hills stop that evening."
    ],
    [
     "Is Santa at Vinternatt?",
-    "No. Vinternatt is a ride past luminaria and lit trees. Santa rides the Holly Trolley earlier the same day, noon to 3:30 pm."
+    "No. Vinternatt is a ride past luminaria and lit trees. Santa rides the Holly Trolley at the same station earlier that day, noon to 3:30 pm."
+   ],
+   [
+    "Can I buy Vinternatt tickets online?",
+    "No. Tickets are only sold on the day of the event."
+   ],
+   [
+    "What should we bring to Vinternatt?",
+    "Warm clothes for waiting outdoors and, if you can, a new, unwrapped toy for Toys for Tots."
+   ],
+   [
+    "Is Vinternatt wheelchair accessible?",
+    "The museum says its Linden Hills station is accessible but its historic streetcars are not."
+   ],
+   [
+    "Is Vinternatt good for toddlers?",
+    "It can be. There is no Santa visit to sit through, just the lights from a warm car, but the wait on the platform is outdoors at night, so dress them for the cold."
+   ],
+   [
+    "What is the difference between Vinternatt and the Holly Trolley?",
+    "The Holly Trolley is a $5 daytime ride with Santa, noon to 3:30 pm on December 5 and 6. Vinternatt is a $6 evening ride past luminaria and lit trees, without Santa, on December 5 only."
+   ],
+   [
+    "Does Vinternatt run more than one night?",
+    "No. It is one evening, December 5 in 2026."
    ]
   ],
+  "tip": "Arrive near 6:00 pm with small children and they will be in bed on time; come after 7:30 pm with older ones, when the glen has been dark the longest.",
   "teaser": "One winter evening only, December 5: a $6 ride on a historic Minneapolis streetcar through a wooded glen lined with luminaria and lit trees. Tickets on the day.",
   "sources": [
    "https://trolleyride.org/special-events/como-harriet/",
    "https://trolleyride.org/about/museum-history/",
    "https://trolleyride.org/about/rolling-stock/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-minneapolis": {
-  "lede": "The Minnesota Streetcar Museum's Holly Trolley is a 25-minute ride with Santa on a historic Minneapolis streetcar decked out for the holidays, from the Linden Hills station at 2330 West 42nd Street by Lake Harriet. It costs $5, runs noon to 3:30 pm, and its last weekend is Saturday and Sunday December 5 and 6, 2026. Afterwards you can toast a marshmallow by the fire.",
+  "lede": "The Minnesota Streetcar Museum's Holly Trolley puts Santa on a historic Minneapolis streetcar for a 25-minute ride from its Linden Hills depot at 2330 West 42nd Street, a short walk from Lake Harriet. It costs $5 a rider, runs from noon to 3:30 pm, and its last weekend in 2026 is Saturday and Sunday, December 5 and 6. Afterwards there is a fire for toasting marshmallows.",
   "sections": [
    {
-    "h": "How tickets work",
+    "h": "Buy a time, then go for a walk",
     "p": [
-     "Holly Trolley tickets are sold only on the day, at the Linden Hills depot, from about 11:30 am. At that point you can buy a ticket for any ride that day, and because each ticket is for a specific trip, you do not have to stand in line for the car; buy early, then go for a walk by the lake until your time. The fare is $5 per passenger.",
-     "The ride is about 25 minutes, long enough for Santa to visit with each child. The museum asks riders to bring a new, unwrapped toy for Toys for Tots."
+     "Tickets are sold only at the Linden Hills depot on the day, from about 11:30 am, and you can buy one for any trip that afternoon. Each ticket is for a set trip, which means nobody has to stand in a line for the car. The trick is to buy early, then walk down to Lake Harriet or warm up somewhere until your trip is due.",
+     "There is no online sale and no way to hold seats from home, so on a busy weekend the later trips are the ones left. Families who want a particular time should be at the depot when the window opens."
+    ]
+   },
+   {
+    "h": "An 11:30 start, hour by hour",
+    "p": [
+     "Arrive at the depot by 11:30 am, when the ticket window opens, and you have the whole afternoon to choose from. Take the noon trip and you are off the car around 12:25 with Santa done, marshmallows next, and home by 1:30. Take a 2:00 or 2:30 trip instead and you have time for a walk around Lake Harriet or lunch nearby first.",
+     "The last trips go at 3:30 pm. Families arriving after lunch should know that by then the trips may be sold, since each ticket is for one set trip and the afternoon fills from the front."
+    ]
+   },
+   {
+    "h": "Santa in a streetcar",
+    "p": [
+     "A streetcar is smaller and closer than a train coach, and 25 minutes is long enough for Santa to stop with every child on board. For a child meeting Santa for the first time, that short, close visit can be easier than a long ride or a line at a mall. Each passenger is asked to carry along an unwrapped new toy, which the museum passes to Toys for Tots."
     ]
    },
    {
     "h": "By the fire",
     "p": [
-     "Outside the depot there is a friendly fire for warming up and toasting marshmallows. Boy Scouts sell hot drinks, s'mores kits and hot dogs. Dress for a Minnesota December, because the waiting and the fire are outdoors."
+     "Outside the depot there is a fire for warming up and toasting marshmallows. Boy Scouts sell hot drinks, s'mores kits and hot dogs, so a family can make lunch of it. All of this is outdoors, as is any waiting, so dress for a Minnesota December: boots, hats, mittens and a layer more than you think."
     ]
    },
    {
-    "h": "More at the same station",
+    "h": "Planning around naps",
     "p": [
-     "On the evening of Saturday December 5, from 6 to 8:30 pm, the same line runs Vinternatt, a $6 ride through the wooded glen lined with luminaria and lit trees, also sold on the day only. Santa's Storytime, the evening ride where Santa reads a Christmas story, sold out this year. In Excelsior, the museum's other line ran its Jingle Bells Trolley on Thanksgiving weekend."
+     "With trips from noon to 3:30 pm, you can fit the ride before or after a nap. A noon trip, bought at 11:30, has you back by the fire before 12:30 and home for an early afternoon sleep. A late trip lets a child nap first, though the light is fading by mid-afternoon and the fire is at its best then.",
+     "Four riders cost $20. Children who were with you for the ride will want the marshmallows too, so budget for a s'mores kit."
     ]
    },
    {
-    "h": "A museum that saved one streetcar",
+    "h": "Access",
     "p": [
-     "The museum began in 1962 to save a single car, Twin City Rapid Transit No. 1300, one of only two of the company's more than 1,000 wooden streetcars to survive the end of streetcar service in 1954 intact. It now runs two lines, Como-Harriet in Minneapolis and one in Excelsior, with a fleet of eight Minnesota streetcars, six restored and running."
+     "The Linden Hills station is wheelchair accessible, but the historic streetcars are not. A family member who cannot climb the steps into the car can still join the fire and the station side of the afternoon."
     ]
    },
    {
-    "h": "The line by the lakes",
+    "h": "Other Santa trains near Minneapolis those weekends",
     "p": [
-     "The Como-Harriet line runs on the most scenic stretch of the old Twin City Rapid Transit system, the private right-of-way between Lake Harriet and Bde Maka Ska. After service ended in 1954 the city and park board kept the corridor, the museum leased it, and in 1971 streetcar No. 1300 began running from a carbarn tucked under the Linden Hills Boulevard bridge to the old Lake Harriet station site at 42nd Street. Overhead wire went up in 1973, and by 1977 the line reached a mile, to Bde Maka Ska."
+     "The Holly Trolley is short and cheap and needs no planning. If you want a longer morning of it, Santa's Train Shop at the Jackson Street Roundhouse in St. Paul, about 10 miles east, runs on Saturdays and Sundays from December 5 through 20, from 10 am to 4 pm. It has short caboose rides, photos with Santa aboard the North Pole Mail Train, crafts, story time and snacks, and it sells out quickly, so tickets have to be bought ahead.",
+     "Some families do both: the Holly Trolley for a quick ride with Santa by the lake on December 5 or 6, and the roundhouse on a later weekend for the crafts."
+    ]
+   },
+   {
+    "h": "Babies, strollers and small children",
+    "p": [
+     "The museum lists the Holly Trolley for all ages. The historic cars have steps up from the platform and are not built for wheelchairs, so plan to fold a stroller and carry a baby on. Twenty-five minutes is short enough that most toddlers manage the whole ride, and Santa comes to them in their seat."
+    ]
+   },
+   {
+    "h": "On a very cold day",
+    "p": [
+     "The ride itself is inside the streetcar, but buying tickets, waiting for your trip and the fire are all outside. On a bitter day, buy your ticket and then wait somewhere warm until close to your trip time, rather than standing on the platform. Save the fire and the marshmallows for after the ride, when everyone can go straight to the car."
+    ]
+   },
+   {
+    "h": "Car No. 1300 and the museum it started",
+    "p": [
+     "The museum exists because of one streetcar. Twin City Rapid Transit built No. 1300 in its Snelling Shops in 1908 for the fast University Avenue line between St. Paul and Minneapolis. When streetcar service ended in 1954, it was one of only two of the company's more than 1,000 wooden cars to survive intact, and the museum was founded in 1962 to save it.",
+     "When No. 1300 first carried the public again, on rail yard tracks in St. Paul in 1963 with power from a generator on a trailer, about 10,000 people came to ride over several days. Today it looks as it did in the early 1930s, and it is one of eight Minnesota streetcars in the museum's care, six of them restored and running."
+    ]
+   },
+   {
+    "h": "For older children",
+    "p": [
+     "Children too old to be excited by Santa often like the streetcars themselves. Ask a museum volunteer which car you are riding, and whether it is No. 1300. The story of a single car saved after the system closed, and the 10,000 people who came to ride it in 1963, is a good one for a nine or ten year old."
+    ]
+   },
+   {
+    "h": "Other holiday rides on the line",
+    "p": [
+     "The Holly Trolley also ran November 28 and 29. After dark on Saturday, December 5, the museum runs Vinternatt, a lights ride without Santa, for $6 a rider. Santa's Storytime, where Santa reads a story on an evening car, sold out and ran on November 28."
     ]
    }
   ],
   "qa": [
    [
     "When is the Holly Trolley in Minneapolis in 2026?",
-    "Saturday and Sunday December 5 and 6, 2026, noon to 3:30 pm, from the Linden Hills station, 2330 West 42nd Street, Minneapolis. It also ran November 28 and 29."
+    "Saturday and Sunday, December 5 and 6, 2026, noon to 3:30 pm, from the Linden Hills station, 2330 West 42nd Street. It also ran November 28 and 29."
    ],
    [
     "How much is the Holly Trolley?",
@@ -367,6 +535,26 @@
    [
     "How long is the Holly Trolley ride?",
     "About 25 minutes, with Santa visiting each child."
+   ],
+   [
+    "Is the Holly Trolley wheelchair accessible?",
+    "The station is, but the historic streetcars are not."
+   ],
+   [
+    "Can we buy tickets and come back later?",
+    "Yes. Each ticket is for a specific trip, so you can buy one when sales open and go for a walk until it is time to board."
+   ],
+   [
+    "What is the last Holly Trolley trip?",
+    "Trips run until 3:30 pm. Tickets for any trip that day go on sale at about 11:30 am, and later trips can sell out on busy days."
+   ],
+   [
+    "Is the Holly Trolley the same as Vinternatt?",
+    "No. Vinternatt is the museum's evening lights ride on December 5, $6 and without Santa. The Holly Trolley is the daytime ride with Santa."
+   ],
+   [
+    "Is there food at the Holly Trolley?",
+    "Boy Scouts sell hot drinks, s'mores kits and hot dogs by the fire outside the depot."
    ]
   ],
   "teaser": "A $5, 25-minute ride with Santa on a historic streetcar by Lake Harriet, then marshmallows by the fire. Last weekend December 5 and 6; tickets sold on the day only.",
@@ -375,7 +563,7 @@
    "https://trolleyride.org/about/museum-history/",
    "https://trolleyride.org/about/rolling-stock/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "mn-st-paul-night-trains": {
   "lede": "Night Trains is the Twin City Model Railroad Museum's winter tradition in St. Paul: the room lights go down, the model towns glow under snow and holiday decorations, and specially lit vintage passenger trains run across the layouts. It is a model railroad show, not a ride, as the museum itself points out, and it is built for small children who love trains. Santa visits on December 12 and 19.",
