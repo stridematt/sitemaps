@@ -9417,6 +9417,8 @@ var RTT_NOINDEX = new Set([
   // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
   // with no 2026 times. Squarespace's "hide from search" is on, but the live page carried no robots meta or header.
   "/churches/st-augustine-of-canterbury-anglican-church-chico-ca",
+  // Dec 4 2026: Prince of Peace Lutheran (New York): the old Squarespace page lists only a Christmas Day service (title "Christmas Day 2026: 1 service") and no verified Christmas Eve time. Noindex until it is researched.
+  "/churches/prince-of-peace-lutheran-church-new-york-ny",
   // Dec 3 2026: the "Calvary Church" New York page was built from Calvary Church in Grand Rapids' website, so its times are for the wrong city.
   "/churches/calvary-church-new-york-ny",
   // Dec 3 2026: new Philadelphia event pages, noindexed until Matt reviews them
