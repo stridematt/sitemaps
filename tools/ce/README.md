@@ -48,3 +48,15 @@ Refresh the data first with `python3 tools/ce/extract.py && python3 tools/ce/ext
 - Preview locally, built the way the Worker builds it: `node --no-warnings tools/ce/page/preview.mjs <church_id>` writes `tools/ce/page/out/<church_id>.html`.
 - Turn it on per church: `UPDATE ce_churches SET design='edge1' WHERE church_id='...';`. Check first on the live site with `?rtt-edge=1` on the church URL (served noindex). Turn it off with `UPDATE ... SET design=NULL`. If anything fails, the Squarespace page is served unchanged.
 - Run once: `npx wrangler d1 execute rally-events --remote --file tools/ce/schema.sql --yes` (adds `ce_profiles`), then `--file tools/ce/out/profiles.sql`.
+
+## SEO plan for church pages (Dec 4 2026)
+
+What Search Console and GA4 show about how people find `/churches/*` pages, and the ordered list of changes that follow
+from it, are in [docs/church-pages-playbook.md](../../docs/church-pages-playbook.md). In order:
+
+1. Title with city, description with times first (renderer: `head` in `worker/src/church-page.js`), done by about Dec 10.
+2. First screen on a phone answers the time question before any story or ad.
+3. A town hub for every town with two or more church pages, linked both ways. Start with Los Altos, Winston-Salem, Franklin TN, Folsom, Colorado Springs, Minneapolis, Atlanta.
+4. "What else happens here this Christmas" in `ce_profiles` for churches that already get impressions, only from the church's own page.
+5. Index only churches with a confirmed time and a source; noindex the rest.
+6. Re-pull the same Search Console and GA4 views weekly and log them in the playbook.
