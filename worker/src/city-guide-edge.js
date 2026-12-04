@@ -86,6 +86,29 @@ export function syncGuideHtml(html, city, churches, services, tz) {
       .replace(new RegExp("All " + oldN + " confirmed", "g"), "All " + N + " confirmed")
       .replace(new RegExp("from the " + oldN + " confirmed", "g"), "from the " + N + " confirmed");
   }
+  // the headline numbers: confirmed churches, churches listed, first and last service, last verified, the answer paragraph and the meta descriptions
+  {
+    const C = elig.size, L = Math.max(C, (out.match(/<article class="c2-card"/g) || []).length);
+    const all = [...elig.values()].flatMap((e) => e.svc.map((x) => x.start_time)).sort();
+    const vd = services.map((x) => x.verified_on).filter(Boolean).sort().pop();
+    const oldC = (/<b>(\d+)<\/b><span>confirmed for 2026/.exec(out) || [])[1], oldL = (/<b>(\d+)<\/b><span>churches listed/.exec(out) || [])[1];
+    if (oldC && oldL && C && all.length) {
+      const first = fm(all[0]), last = fm(all[all.length - 1]), mon = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"], monL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const dsh = vd ? mon[+vd.slice(5, 7) - 1] + " " + +vd.slice(8, 10) : null, dlg = vd ? monL[+vd.slice(5, 7) - 1] + " " + +vd.slice(8, 10) + ", " + vd.slice(0, 4) : null;
+      out = out.replace(/(<li><b>)\d+(<\/b><span>confirmed for 2026)/, (m, x, y) => x + C + y)
+        .replace(/(<li><b>)\d+(<\/b><span>churches listed)/, (m, x, y) => x + L + y)
+        .replace(/(<li><b>)[^<]*(<\/b><span>first and last service)/, (m, x, y) => x + first + " to " + last + y);
+      if (dsh) out = out.replace(/(<li><b>)[^<]*(<\/b><span>last verified)/, (m, x, y) => x + dsh + y);
+      out = out.replace(/(<p class="c2q-date">[^<]*?· )\d+( churches in [^<]*<\/p>)/, (m, x, y) => x + L + y);
+      const mid = [...elig.values()].filter((e) => e.svc.some((x) => x.start_time === "00:00" || x.start_time >= "23:30")).map((e) => e.c.name);
+      out = out.replace(/(<p class="c2q-answer">)[\s\S]*?(<\/p>)/, (m, x, y) => {
+        const old = m.replace(/<[^>]*>/g, " "), place = (/^\s*\d+ churches in (.*?) have confirmed/.exec(old.trim()) || [])[1] || city.name + " and nearby";
+        const rest = L - C;
+        return x + C + " churches in " + place + " have confirmed 2026 Christmas Eve times, from " + first + " to " + last + " " + (city.tz === "America/New_York" ? "Eastern" : "local") + " Time." + (mid.length ? " At midnight: " + esc(mid.join(", ")) + "." : "") + (rest > 0 ? " For the other " + rest + ", we show last year's times where we have them, plus each church's website and contact details so you can plan your visit." : "") + (vd ? " Last verified <time datetime=\"" + vd + "\">" + dlg + "</time>." : "") + y;
+      });
+      out = out.replace(new RegExp("\\b" + oldL + " churches in ([^,\"]+), " + oldC + " with 2026", "g"), (m, pl) => L + " churches in " + pl + ", " + C + " with 2026");
+    }
+  }
   // map pins and JSON-LD for churches that are no longer listed
   const goneNames = gone.map((p) => known.get(p).name);
   out = out.replace(/(<script type="application\/json" id="c2-map-data">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const arr = JSON.parse(j).filter((x) => !goneNames.includes(x.n)); return a + JSON.stringify(arr) + c; } catch (e) { return m; } });
@@ -104,7 +127,7 @@ export async function cityGuideLayer(html, du, env) {
     const [pr, cr, sr] = await db.batch([
       db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id),
       db.prepare("SELECT church_id, name, page_path, status, street, locality, region, postal_code, website FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
-      db.prepare("SELECT church_id, start_time, title, family, venue_note FROM ce_services WHERE season = ?2 AND service_date = ?3 AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id, SEASON, EVE),
+      db.prepare("SELECT church_id, start_time, title, family, venue_note, verified_on FROM ce_services WHERE season = ?2 AND service_date = ?3 AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id, SEASON, EVE),
     ]);
     let prof = {}; try { prof = JSON.parse((pr.results[0] || {}).json || "{}"); } catch (e) { }
     if (!prof.guide_sync) return { html, how: "skip" };

@@ -2,14 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { syncGuideHtml } from '../src/city-guide-edge.js';
 
-const page = `<p class="c2q-lead">Highlights from the 3 confirmed 2026 times</p><div class="c2q-hl"><div class="g2"><h3>Afternoon</h3><ul><li><b>3:30 PM</b><span><a href="/churches/calvary-church-new-york-ny">Calvary Church</a> <span class="c2q-note"></span></span></li><li><b>4:00 PM</b><span><a href="/churches/other-church-new-york-ny">Other</a> <span class="c2q-note">x</span></span></li></ul></div><div class="g3"><h3>Evening</h3><ul></ul></div><div class="g4"><h3>Late night</h3><ul></ul></div></div><details class="c2q-all" id="all-times"><summary>See all 3 service times</summary><table><caption>All 3 confirmed Christmas Eve</caption><tbody><tr><td class="tm"><time datetime="2026-12-24T15:30:00-05:00">3:30 PM</time></td><th scope="row"><a href="/churches/calvary-church-new-york-ny">Calvary Church</a></th><td>x</td><td>NYC</td><td class="n"></td></tr><tr><td class="tm"><time datetime="2026-12-24T16:00:00-05:00">4:00 PM</time></td><th scope="row"><a href="/churches/other-church-new-york-ny">Other</a></th><td>x</td><td>NYC</td><td class="n"></td></tr><tr><td class="tm"><time datetime="2026-12-24T17:00:00-05:00">5:00 PM</time></td><th scope="row"><a href="/churches/unknown-church-new-york-ny">Unknown</a></th><td>x</td><td>NYC</td><td class="n"></td></tr></tbody></table></details><script type="application/json" id="c2-map-data">[{"n":"Calvary Church","t":1},{"n":"Other","t":1}]</script><script type="application/ld+json">{"itemListElement":[{"url":"https://x.com/churches/calvary-church-new-york-ny"},{"url":"https://x.com/churches/other-church-new-york-ny"}]}</script><article class="c2-card" id="c1"><h3><a href="/churches/calvary-church-new-york-ny">Calvary Church</a></h3><p class="c2q-tm">3:30 PM</p></article><article class="c2-card" id="c2"><h3><a href="/churches/other-church-new-york-ny">Other</a></h3><p class="c2q-tm">9:00 AM</p></article><article class="c2-card" id="c3" data-f="dir family"><div class="c2q-c1"><h3 id="c3h">Plymouth Church</h3><p class="c2q-meta">x</p></div><div class="c2q-c2"><p>Contact the church</p></div></article>`;
+const page = `<section class="c2q-hero"><p class="c2q-date">Thursday · 9 churches in NYC and nearby, checked every week</p><p class="c2q-answer">5 churches in NYC and nearby have confirmed 2026 Christmas Eve times, from 1:00 PM to 2:00 PM Eastern Time. old <time datetime="2026-11-07">November 7, 2026</time>.</p><ul class="c2q-stats"><li><b>5</b><span>confirmed for 2026</span></li><li><b>9</b><span>churches listed</span></li><li><b>1:00 PM to 2:00 PM</b><span>first and last service</span></li><li><b>Nov 7</b><span>last verified</span></li></ul></section><meta name="description" content="9 churches in NYC, 5 with 2026 Christmas Eve times posted."><p class="c2q-lead">Highlights from the 3 confirmed 2026 times</p><div class="c2q-hl"><div class="g2"><h3>Afternoon</h3><ul><li><b>3:30 PM</b><span><a href="/churches/calvary-church-new-york-ny">Calvary Church</a> <span class="c2q-note"></span></span></li><li><b>4:00 PM</b><span><a href="/churches/other-church-new-york-ny">Other</a> <span class="c2q-note">x</span></span></li></ul></div><div class="g3"><h3>Evening</h3><ul></ul></div><div class="g4"><h3>Late night</h3><ul></ul></div></div><details class="c2q-all" id="all-times"><summary>See all 3 service times</summary><table><caption>All 3 confirmed Christmas Eve</caption><tbody><tr><td class="tm"><time datetime="2026-12-24T15:30:00-05:00">3:30 PM</time></td><th scope="row"><a href="/churches/calvary-church-new-york-ny">Calvary Church</a></th><td>x</td><td>NYC</td><td class="n"></td></tr><tr><td class="tm"><time datetime="2026-12-24T16:00:00-05:00">4:00 PM</time></td><th scope="row"><a href="/churches/other-church-new-york-ny">Other</a></th><td>x</td><td>NYC</td><td class="n"></td></tr><tr><td class="tm"><time datetime="2026-12-24T17:00:00-05:00">5:00 PM</time></td><th scope="row"><a href="/churches/unknown-church-new-york-ny">Unknown</a></th><td>x</td><td>NYC</td><td class="n"></td></tr></tbody></table></details><script type="application/json" id="c2-map-data">[{"n":"Calvary Church","t":1},{"n":"Other","t":1}]</script><script type="application/ld+json">{"itemListElement":[{"url":"https://x.com/churches/calvary-church-new-york-ny"},{"url":"https://x.com/churches/other-church-new-york-ny"}]}</script><article class="c2-card" id="c1"><h3><a href="/churches/calvary-church-new-york-ny">Calvary Church</a></h3><p class="c2q-tm">3:30 PM</p></article><article class="c2-card" id="c2"><h3><a href="/churches/other-church-new-york-ny">Other</a></h3><p class="c2q-tm">9:00 AM</p></article><article class="c2-card" id="c3" data-f="dir family"><div class="c2q-c1"><h3 id="c3h">Plymouth Church</h3><p class="c2q-meta">x</p></div><div class="c2q-c2"><p>Contact the church</p></div></article>`;
 const churches = [
   { church_id: 'calvary-church-new-york-ny', name: 'Calvary Church', page_path: '/churches/calvary-church-new-york-ny', status: 'live' },
   { church_id: 'other-church-new-york-ny', name: 'Other', page_path: '/churches/other-church-new-york-ny', status: 'live' },
   { church_id: 'plymouth-church-brooklyn-ny', name: 'Plymouth Church', page_path: '/churches/plymouth-church-brooklyn-ny', status: 'live' },
 ];
 const services = [
-  { church_id: 'other-church-new-york-ny', start_time: '16:00', title: 'Family Service', family: 1 },
+  { church_id: 'other-church-new-york-ny', start_time: '16:00', title: 'Family Service', family: 1, verified_on: '2026-12-04' },
   { church_id: 'plymouth-church-brooklyn-ny', start_time: '15:00', title: "Children's Service", family: 1 },
   { church_id: 'plymouth-church-brooklyn-ny', start_time: '22:00', title: 'Candlelight Communion', family: 0 },
 ];
@@ -36,6 +36,17 @@ test('rebuilds a directory card as a times card', () => {
   const r = syncGuideHtml(page, { name: 'New York City' }, churches, services, 'America/New_York');
   const card = /<article class="c2-card" id="c3"[\s\S]*?<\/article>/.exec(r.html)[0];
   assert.ok(/href="\/churches\/plymouth-church-brooklyn-ny"/.test(card) && /3:00 PM · 10:00 PM/.test(card) && /data-f="family times"/.test(card));
+});
+
+test('headline numbers come from the database', () => {
+  const r = syncGuideHtml(page, { name: 'New York City', tz: 'America/New_York' }, churches, services, 'America/New_York');
+  assert.ok(/<b>2<\/b><span>confirmed for 2026/.test(r.html));
+  assert.ok(/<b>2<\/b><span>churches listed/.test(r.html));
+  assert.ok(/<b>Dec 4<\/b><span>last verified/.test(r.html));
+  assert.ok(/<b>3:00 PM to 10:00 PM<\/b>/.test(r.html));
+  assert.ok(/2 churches in NYC and nearby have confirmed 2026 Christmas Eve times, from 3:00 PM to 10:00 PM/.test(r.html));
+  assert.ok(/2 churches in NYC, 2 with 2026/.test(r.html));
+  assert.ok(/December 4, 2026/.test(r.html));
 });
 
 test('is a no-op for a church the DB agrees with', () => {
