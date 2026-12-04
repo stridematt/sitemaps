@@ -164,7 +164,7 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   const kind = /^(santa|lights|parade|show|market|crafts|story|train|eve)$/.test(u.searchParams.get("kind") || "") ? u.searchParams.get("kind") : "";
   lat = Math.round(lat * 10) / 10; lng = Math.round(lng * 10) / 10;
   const me = { lat, lng }, L = naLocal(lng, now), day = L.day, wk = trWeekend(day), rg = naRange(u.searchParams.get("from"), u.searchParams.get("to"), day);
-  const key = `https://rtt-near.internal/v5/${rg ? rg.from + "_" + rg.to : "any"}/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
+  const key = `https://rtt-near.internal/v6/${rg ? rg.from + "_" + rg.to : "any"}/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
   const db = env && env.EVENTS_DB;
   const [evRows, places, T, sv, ceRows] = await Promise.all([
