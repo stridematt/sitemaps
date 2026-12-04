@@ -485,10 +485,17 @@
     ]
    },
    {
+    "h": "On board a working steam railroad",
+    "p": [
+     "The Nevada Northern calls itself a living, breathing, operating historic railroad, with steam engines in use all year. Its excursion trains have an on-board restroom and wheelchair accessibility, with snacks and drinks for sale, and the railroad gives its trips as about 90 minutes.",
+     "Ely is more than a mile high, and the railroad says the weather there is usually mild but can be unpredictable, so bring a jacket for the evening trains even if the pajamas go on underneath."
+    ]
+   },
+   {
     "h": "Three trains on a running day",
     "p": [
      "In 2026 the Reindeer Flyer runs on November 21, 27 and 28; December 5, 11 to 13 and 17 to 19; and on later dates through December 26. Trains leave at 1:00, 4:30 and 7:00 pm. The 7:00 pm train is the after-dark ride and the one pajamas were made for; the 1:00 pm train suits younger children who will not last until evening.",
-     "Fares start at $20, with adult, child (4 to 12) and group prices, and tickets are on sale through the railway's website. Pajamas are encouraged, so this is one ride where children can go straight from the train to bed."
+     "The railroad lists adult tickets from $41, with child (4 to 12) and group prices below that, and tickets are sold through the railway's online ticket page. Pajamas are encouraged, so this is one ride where children can go straight from the train to bed."
     ]
    },
    {
@@ -496,6 +503,12 @@
     "p": [
      "Ely is remote: about four hours by road from both Las Vegas and Salt Lake City. That is why most families make a weekend of it rather than a day trip, riding an evening train and sleeping in Ely. The railway is at 1100 Avenue A.",
      "Because of the distance, book before you book the motel. Pick a date and train time first, then plan the drive so you arrive with daylight to spare in winter."
+    ]
+   },
+   {
+    "h": "Coming back after Christmas",
+    "p": [
+     "The railroad's next big winter train is Fire and Ice, the Fireworks Express, which leaves the depot at 4:30 pm in mid-January and sets off fireworks from the moving steam train after nightfall; the railroad says it generally sells out. Families who stay longer can ride the Ping Pong Train, a rail speeder between the railway museum and the White Pine Public Museum, home of the Cave Bear, with admission to both included."
     ]
    }
   ],
@@ -506,7 +519,7 @@
    ],
    [
     "How much is Santa's Reindeer Flyer?",
-    "Fares start at $20, with separate adult, child (4 to 12) and group prices."
+    "The railroad lists adult tickets from $41, with separate child (4 to 12) and group prices."
    ],
    [
     "What time does the Reindeer Flyer leave?",
@@ -519,12 +532,15 @@
    [
     "How far is Ely from Las Vegas?",
     "About four hours by road, and about the same from Salt Lake City, so most families stay overnight."
+   ],
+   [
+    "Is there a restroom on the Reindeer Flyer?",
+    "The Nevada Northern says its excursion trains have an on-board restroom and are wheelchair accessible."
    ]
   ],
-  "teaser": "Ely's Reindeer Flyer follows a book written for the railroad: the Ghost Train saves Christmas. Letters to Santa, elves, cocoa and Santa at the North Pole, from $20.",
+  "teaser": "Ely's Reindeer Flyer follows a book written for the railroad: the Ghost Train saves Christmas. Letters to Santa, elves, cocoa and Santa at the North Pole, in pajamas.",
   "sources": [
-   "https://nnry.com/train-rides/",
-   "https://www.boulderrailroadmuseum.org/become-a-member/"
+   "https://nnry.com/train-rides/"
   ],
   "checked": "2026-12-03"
  }
