@@ -229,6 +229,10 @@ The list has one "Share this list with family" button. It opens a share step: an
 
 Under 600px wide: result cards put "Check price on Amazon" and a "Save" pill side by side; the budget row is one swipeable line; the list banner is two short lines instead of three steps; the list button is a compact pill at the bottom right instead of a full-width bar; and the list sheet shows the gifts first with the Amazon cart button and Share fixed at the bottom, in thumb reach.
 
+## My Christmas plan (Dec 4 2026)
+
+The outing planner shows a Gifts card that sends plan users to the hub, and the gift list shows the visitor's plan. Details and tracking are in `docs/create-your-christmas.md` ("Gifts in the plan"). On the gift side: `#my-list` now opens the list on a hash change as well as on load, and gift events carry `entry: plan` for visits that came from the plan.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.

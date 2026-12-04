@@ -900,6 +900,17 @@ var CSS = [
 '#rpl .rpl-eve__card:before{display:none}',
 '#rpl .rpl-eve__k{color:#b8443a}#rpl .rpl-eve__card h3{color:#2b2622;font-size:19px}#rpl .rpl-eve__card p{color:#5a514a}',
 '#rpl .rpl-eve__go{background:#24553f;color:#fff !important}#rpl .rpl-eve__go:hover{background:#1d4a35}',
+'#rpl .rpl-gift{display:flex;gap:12px;align-items:flex-start;margin:14px 0 14px;padding:14px 16px 16px;border-radius:18px;background:#fffdf8;border:1px solid rgba(43,38,34,.12);text-align:left}',
+'#rpl .rpl-gift__ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fbe9e6;color:#b8443a;display:flex;align-items:center;justify-content:center}',
+'#rpl .rpl-gift__b{flex:1;min-width:0}#rpl .rpl-gift__k{margin:0 0 2px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b8443a}',
+'#rpl .rpl-gift h3{margin:0 0 4px;font-size:19px;line-height:1.25;color:#2b2622}#rpl .rpl-gift__b>p{margin:0;font-size:15px;line-height:1.45;color:#5a514a}',
+'#rpl .rpl-gift__a{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}',
+'#rpl .rpl-gift__go,#rpl .rpl-gift__cart{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:999px;font:800 15px/1.2 "Nunito",sans-serif;text-decoration:none !important}',
+'#rpl .rpl-gift__go{background:#24553f;color:#fff !important}#rpl .rpl-gift__go:hover{background:#1d4a35}',
+'#rpl .rpl-gift__cart{background:#fff;color:#24553f !important;border:2px solid #24553f}',
+'#rpl .rpl-gift__go:focus-visible,#rpl .rpl-gift__cart:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
+'#rpl .rpl-gift__b>p.rpl-gift__f{margin:10px 0 0;font-size:12px;color:#6b625a}',
+'@media(max-width:480px){#rpl .rpl-gift__a>a{flex:1 1 100%}}',
 '#rpl .rpl-eve__card p.rpl-eve__miss{color:#2b2622;border-top-color:rgba(43,38,34,.1)}',
 '#rpl .rpl-eve__yt{background:#f3ecdf}',
 '#rpl .rpl-tile--eve{background:#fff;color:#2b2622;box-shadow:0 1px 2px rgba(43,38,34,.08),inset 0 0 0 1px rgba(43,38,34,.08)}#rpl .rpl-tile--eve i{color:#b8443a}#rpl .rpl-tile--eve em{color:#5f5650}',
@@ -1245,6 +1256,34 @@ u.forEach(function (q) {
 h += '<li><span>' + esc(q.d.n) + '<small>' + dayLine(q) + '</small></span><a class="rpl-mini" href="' + esc(itemUrl(q.d)) + '" data-rpl-go="' + esc(q.d.k) + '" aria-label="' + T('see_event') + ': ' + esc(q.d.n) + '">' + T('see_event') + '</a></li>';
 });
 return h + '</ul></div>';
+}
+/* Gifts in the plan (Dec 2026). The gift finder keeps its saved list in localStorage (rgs_list_v1); the plan reads it
+   and sends people to the gift hub. English only, like the gift guides. CFG.gifts = false turns it off. */
+var GIFT_HUB = '/best-christmas-gifts-for-kids', GIFT_TAG = CFG.giftTag || 'rallytakesthe-20';
+var GIFT_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3.500" y="9" width="17" height="11" rx="1.500"/><path d="M2.500 6h19v3h-19zM12 6v14M12 6c-1.500-3-5-3.500-5-1.200C7 6 9.500 6 12 6zm0 0c1.500-3 5-3.500 5-1.200C17 6 14.500 6 12 6z"/></svg>';
+function giftOn() { return LANG === 'en' && CFG.gifts !== false; }
+function giftList() { try { var a = JSON.parse(localStorage.getItem('rgs_list_v1') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && typeof x.t === 'string' && /^\/go\/(pick\/\d{1,6}|[A-Z0-9]{10})$/.test(x.p || ''); }).slice(0, 40) : []; } catch (e) { return []; } }
+function giftDays() { var now = new Date(), x = new Date(now.getFullYear(), 11, 25), d = Math.ceil((x - now) / 864e5); return d > 0 && d <= 60 ? d : 0; }
+function hasTrain() { return keys().some(function (k) { var it = plan.items[k]; return it.ty === 'trains' || /train/.test(k); }); }
+function giftHtml(where) {
+if (!giftOn()) return '';
+var l = giftList(), n = l.length, todo = l.filter(function (x) { return !x.b; }), nb = n - todo.length, as = [], dl = giftDays(), st, h3, p, btn, href, cart = '';
+todo.forEach(function (x) { var m = /^\/go\/([A-Z0-9]{10})$/.exec(x.p); if (m && as.indexOf(m[1]) < 0) as.push(m[1]); });
+if (n && todo.length) {
+st = 'list'; h3 = n + (n === 1 ? ' gift' : ' gifts') + ' on your list' + (nb ? ', ' + nb + ' bought' : '');
+p = 'Buy the ' + (todo.length === 1 ? 'one' : todo.length) + ' left in one go on Amazon, or text the list to family.';
+btn = 'Open my gift list'; href = GIFT_HUB + '#my-list';
+if (as.length) cart = '<a class="rpl-gift__cart" rel="sponsored nofollow noopener" target="_blank" data-gift="' + where + ':cart" href="https://www.amazon.com/gp/aws/cart/add.html?AssociateTag=' + GIFT_TAG + as.map(function (a, i) { return '&ASIN.' + (i + 1) + '=' + a + '&Quantity.' + (i + 1) + '=1'; }).join('') + '">Add ' + (as.length === 1 ? 'it' : 'all ' + as.length) + ' to my Amazon cart</a>';
+} else if (n) {
+st = 'done'; h3 = 'All ' + n + (n === 1 ? ' gift' : ' gifts') + ' bought'; p = 'Nice work. Still shopping for someone else?'; btn = 'Find another gift'; href = GIFT_HUB + '#finder';
+} else if (hasTrain()) {
+st = 'train'; h3 = 'A train gift to open on the ride home'; p = 'Kelsey’s train picks by age, from wooden railways to LEGO trains. Save the ones you like to a gift list.'; btn = 'See train gifts'; href = GIFT_HUB + '?q=train%20gifts';
+} else {
+st = 'start'; h3 = 'Outings planned. Gifts next?'; p = 'Pick an age, a budget and what they love. Kelsey’s picks come up in 3 taps, and you can save them to a list to buy or share.'; btn = 'Find a gift in 3 taps'; href = GIFT_HUB + '#finder';
+}
+return '<div class="rpl-gift" data-gift-card="' + st + '"><div class="rpl-gift__ic">' + GIFT_SVG + '</div><div class="rpl-gift__b"><p class="rpl-gift__k">Gifts' + (dl ? ' · ' + dl + (dl === 1 ? ' day' : ' days') + ' to go' : '') + '</p><h3>' + esc(h3) + '</h3><p>' + esc(p) + '</p>' +
+'<div class="rpl-gift__a"><a class="rpl-gift__go" href="' + esc(href) + '" data-gift="' + where + ':' + st + '">' + esc(btn) + ' <span aria-hidden="true">→</span></a>' + cart + '</div>' +
+(cart ? '<p class="rpl-gift__f">As an Amazon Associate we earn from qualifying purchases.</p>' : '') + '</div></div>';
 }
 function planSig() { return sorted().map(function (x) { return x.it.k + (x.pk && x.pk.date ? x.pk.date : ''); }).join('|'); }
 var EVE_URL = CFG.eveUrl || 'https://www.rallytakesthetrain.com/christmas-eve-tracker';
@@ -1725,7 +1764,7 @@ return head(T('saved_h'), '<p>' + T('n_events', { n: count() }, count()) + '</p>
 '<div class="rpl-body"><div class="rpl-ask"><div class="rpl-ask__art">' + trainSvg(Math.min(count(), 3), 64) + '</div><p class="rpl-ask__p">' + esc(msg) + '</p>' +
 '<div class="rpl-link" style="max-width:400px;margin:0 auto"><label class="rpl-sr" for="rpl-lk">' + T('plan_link') + '</label><input id="rpl-lk" readonly value="' + esc(shareUrl('copy')) + '"><button type="button" class="rpl-mini" data-copy>' + T('copy_link') + '</button></div>' +
 (changed ? '<p class="rpl-ask__p" style="margin-top:14px;font-size:15px">' + T('plan_changed') + '</p><button type="button" class="rpl-btn" data-resend style="margin:0 auto;max-width:400px;width:100%">' + T('email_new_plan') + '</button>' : '') +
-extra + '</div>' + (nearOn() ? moreHtml('saved') : eveHtml('saved')) + '</div>' +
+extra + '</div>' + giftHtml('saved') + (nearOn() ? moreHtml('saved') : eveHtml('saved')) + '</div>' +
 '<div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-ics>' + ICON.cal + T('add_to_my_calendar') + '</button><button type="button" class="rpl-btn" data-back style="grid-column:1/-1">' + T('back_to_plan') + '</button></div></div>';
 }
 function calHtml() {
@@ -1770,7 +1809,7 @@ h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
 } else {
 var s = sorted(), sm = summary();
 h = head(T('share_title'), trackHtml(sm)) +
-'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + (nearOn() ? nearHtml() + moreHtml('plan') : eveHtml('plan') + suggestion()) + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
+'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + giftHtml('plan') + (nearOn() ? nearHtml() + moreHtml('plan') : eveHtml('plan') + suggestion()) + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
 '<div class="rpl-acts">' + (isSaved()
 ? (function () {
 var nx = nextAfter(cur ? cur.k : '');
@@ -1811,6 +1850,7 @@ if (onNearClick(t)) return;
 if ((el = t.closest('[data-rm]'))) { remove(el.getAttribute('data-rm'), 'plan'); return; }
 if (t.closest('[data-yt],[data-eve]') && !plan.be) { plan.be = 1; save(); }
 if ((el = t.closest('[data-yt]'))) { track('plan_youtube_click', { where: el.getAttribute('data-yt'), plan_size: count() }); return; }
+if ((el = t.closest('[data-gift]'))) { var gp = el.getAttribute('data-gift').split(':'); try { sessionStorage.setItem('rgs_from', 'plan'); } catch (x) { } track('plan_gift_click', { where: gp[0], state: gp[1], plan_size: count(), gifts: giftList().length }); if (gp[1] !== 'cart' && location.pathname === GIFT_HUB) closeSheet(); return; }
 if ((el = t.closest('[data-eve]'))) { track('plan_eve_click', { where: el.getAttribute('data-eve'), plan_size: count() }); return; }
 if ((el = t.closest('[data-rpl-go]'))) { track('plan_event_click', { event_slug: el.getAttribute('data-rpl-go') }); return; }
 if ((el = t.closest('[data-going]'))) { var gk = el.getAttribute('data-going'); goSel[gk] = !goSel[gk]; track('plan_going_tap', { event_slug: gk }); renderSheet(); var gb = sheet.querySelector('[data-going="' + gk.replace(/["\\]/g, '') + '"]'); if (gb) gb.focus(); return; }
