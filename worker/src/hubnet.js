@@ -193,3 +193,28 @@ export function hubCopy(html, N) {
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + HUB_HOW_CSS + out.slice(h);
   return out;
 }
+
+/* Dec 4 2026 (Matt: "only show 3 and then have a collapsible teaser to see more, to drive engagement and clicks without
+   scrolling"). On the hub: Popular around the world, Cities with the most events (a country's view), Confirmed 2026
+   events, Events coming soon, City guides in <state>, and Happening today show their first 3 rows and a "Show 9 more"
+   button. The other rows stay in the page (links Google still reads), only folded. Lists redrawn by the search are
+   folded again. */
+export const HUB_MORE_CSS = `<style id="xn-more-css">.xn-cut{display:none!important}.xn-morebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 18px;padding:13px 16px;border:1.5px dashed rgba(43,38,34,.25);border-radius:16px;background:rgba(255,255,255,.6);color:#2b2622;font:800 15px/1.2 "Nunito",system-ui,sans-serif;cursor:pointer}.xn-morebtn:hover{background:#fff;border-color:#b8443a;color:#b8443a}.xn-morebtn small{font-weight:700;color:#7a6f66}.xn-morebtn .xn-morebtn__a{transition:transform .2s}.xn-morebtn[aria-expanded="true"] .xn-morebtn__a{transform:rotate(180deg)}</style>`;
+export const HUB_MORE_JS = `<script data-cfasync="false" id="xn-more-js">(function(w,d){
+var SHOW=3,HEADS=/^(Popular around the world|Cities with the most events|Confirmed 2026 events|Events coming soon|City guides in)/;
+function fold(ul,noun,where){if(!ul||ul.__xnMore)return;var rows=[].slice.call(ul.children).filter(function(x){return x.tagName==="LI"});if(rows.length<=SHOW+1)return;ul.__xnMore=1;
+var hid=rows.slice(SHOW);hid.forEach(function(x){x.classList.add("xn-cut")});
+var names=hid.slice(0,2).map(function(li){var a=li.querySelector(".xn-row__n,.rtt-tr__nm")||li.querySelector("a");return a?String(a.textContent||"").replace(/\\s+/g," ").trim().slice(0,28):""}).filter(Boolean);
+var b=d.createElement("button");b.type="button";b.className="xn-morebtn";b.setAttribute("aria-expanded","false");
+var lab=function(open){return open?'Show fewer <span class="xn-morebtn__a" aria-hidden="true">&#9662;</span>':'Show '+hid.length+' more '+noun+(names.length?' <small>'+names.join(", ").replace(/[<&]/g,"")+' and more</small>':'')+' <span class="xn-morebtn__a" aria-hidden="true">&#9662;</span>'};
+b.innerHTML=lab(false);
+b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")!=="true";hid.forEach(function(x){x.classList.toggle("xn-cut",!open)});b.setAttribute("aria-expanded",String(open));b.innerHTML=lab(open);
+if(!open){var top=ul.getBoundingClientRect().top;if(top<0)ul.scrollIntoView({block:"start",behavior:"smooth"})}
+try{w.gtag&&w.gtag("event","hub_list_more",{list:where,open:open?1:0,n:hid.length})}catch(e){}});
+ul.parentNode.insertBefore(b,ul.nextSibling)}
+function scan(){var o=d.getElementById("xn-out");if(o)[].forEach.call(o.querySelectorAll("h3.xn-grp"),function(h){var t=String(h.textContent||"").trim(),m=t.match(HEADS);if(!m)return;var ul=h.nextElementSibling;if(ul&&ul.tagName==="UL")fold(ul,"cities",m[1])});
+var now=d.querySelector("[data-tr-now-list]");if(now)fold(now,"events on today","happening_today")}
+var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(scan,60)}
+function start(){scan();if(!w.MutationObserver)return;var o=d.getElementById("xn-out");if(o)new MutationObserver(soon).observe(o,{childList:true,subtree:true});var nw=d.querySelector("[data-tr-now]");if(nw)new MutationObserver(soon).observe(nw,{childList:true,subtree:true})}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
+})(window,document);</script>`;

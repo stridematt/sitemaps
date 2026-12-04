@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -9783,7 +9783,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
             try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); }
             // Dec 4 2026: no banners on the hub; one in-feed ad once a visitor uses a feature (hubads.js)
-            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}
