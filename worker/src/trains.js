@@ -1184,7 +1184,7 @@ async function trGuideLayer(html, st, T, env) {
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
   out = trAddNextUp(out);
   try { out = trGuideRideAcc(out, T, day); } catch (e) { console.log("guide rides", e && e.message); }
-  try { out = trGuideDesign(out, trGuideTiles(st, list, day, T)); } catch (e) { console.log("guide design", e && e.message); }
+  try { out = trGuideRebuild(out, st, list, day, T); } catch (e) { console.log("guide rebuild", e && e.message); }
   try { out = trGuideTop(out, st, list, day); } catch (e) { console.log("guide top", e && e.message); }
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GUIDE_JS + out.slice(b);
   return out;
@@ -1251,6 +1251,146 @@ function trGuideRideAcc(html, T, day) {
     return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details></section>`;
   });
   return n ? out.replace("</head>", TR_RA_CSS + "</head>") : html;
+}
+/* ---------- state guide, rebuilt (Dec 4 2026, Matt: "there is still some AI slop, and things we don't need, like the
+   ornament products. Make it literally a new experience if you need to; I want it to be the most useful experience of
+   all time") ----------
+   The guide's article is rebuilt around one question, "which Christmas train should we do, and can we still get on it":
+   the four numbers, the guide's own introduction, Rally's picks, then ONE list of every ride (filter, sort by soonest,
+   price or distance, each ride folding open into its facts, an ad and the button to the most useful page), the map,
+   the season planner, the city pages, things to do nearby, the reference drop-downs, the questions and the sources.
+   Out: the departures table (the list is the board now), the shop's ornament and puzzle, the gift-guide banner, the
+   printables and decorating rows, the "more for families" box, the Museum Verified box (the badge stays on each ride),
+   the guide's group headings and their filler lines between rides, and the stale "as of November 2" ticket notes. */
+function trNextDay(t, day) {
+  if (t.exact && t.dates && t.dates.length) { const sold = new Set(t.sold_dates || []), left = t.dates.filter((d) => d >= day); return (left.filter((d) => !sold.has(d))[0] || left[0] || ""); }
+  if (trDayState(t, day) === "ended") return "";
+  return t.start && t.start > day ? t.start : day;
+}
+var TR_GL2_CSS = `<style id="rtt-gl2-css">
+.rtt-post .rtt-gl2{margin:28px 0 30px}
+.rtt-post .rtt-gl2__h{margin:0 0 4px!important;font:600 clamp(24px,3.4vw,30px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-post .rtt-gl2__sub{margin:0 0 12px!important;font:700 14px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-post .rtt-gl2__sub b{color:#24553f}
+.rtt-gl2__bar{margin:0 0 12px}
+.rtt-gl2__f,.rtt-gl2__s{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
+.rtt-gl2__f::-webkit-scrollbar,.rtt-gl2__s::-webkit-scrollbar{display:none}
+.rtt-gl2__s{margin-top:8px;align-items:center}
+.rtt-gl2__s>span{flex:none;font:800 12px/1 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b625b}
+.rtt-gl2 button.rtt-gl2__c{flex:none;min-height:38px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(43,38,34,.16);background:#fff;color:#2b2622;font:800 13.5px/1.2 "Nunito",sans-serif;cursor:pointer;white-space:nowrap}
+.rtt-gl2 button.rtt-gl2__c b{margin-left:4px;color:#b8443a}
+.rtt-gl2 button.rtt-gl2__c[aria-pressed="true"]{background:#152033;border-color:#152033;color:#fff}.rtt-gl2 button.rtt-gl2__c[aria-pressed="true"] b{color:#f2c14e}
+.rtt-post .rtt-gl2__n{margin:0 0 8px!important;font:700 13.5px/1.4 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-post .rtt-gl2__n:empty{display:none}
+.rtt-gl2__list{display:grid;gap:10px}
+.rtt-post .rtt-gl2__list section.rtt-pe-ride{margin:0!important}
+.rtt-gl2__list section.rtt-pe-ride.is-hid{display:none}
+.rtt-post .rtt-ra__mi{display:block;color:#b8443a;font-weight:800}.rtt-post .rtt-ra__mi:empty{display:none}
+.rtt-post .rtt-gl2__fine{margin:10px 2px 0!important;font:600 12.5px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-post .rtt-ra__body dl dt{margin-top:8px!important}
+</style>`;
+var TR_GL2_JS = `<script id="rtt-gl2-js">(function(){var r=document.getElementById("compare");if(!r||!r.classList.contains("rtt-gl2"))return;var L=r.querySelector(".rtt-gl2__list"),n=r.querySelector(".rtt-gl2__n");
+var cards=[].slice.call(L.querySelectorAll("section.rtt-pe-ride"));cards.forEach(function(c,i){c._i=i});
+function press(g,b){[].forEach.call(g.querySelectorAll("button"),function(x){x.setAttribute("aria-pressed",x===b?"true":"false")})}
+function ev(a,p){try{window.gtag&&gtag("event",a,p)}catch(x){}}
+r.querySelector(".rtt-gl2__f").addEventListener("click",function(e){var b=e.target.closest("button[data-f]");if(!b)return;press(this,b);var k=b.getAttribute("data-f"),s=0;
+cards.forEach(function(c){var ok=k==="all"||(" "+c.getAttribute("data-f")+" ").indexOf(" "+k+" ")>=0;c.classList.toggle("is-hid",!ok);if(ok)s++});
+n.textContent=k==="all"?"":s+" of "+cards.length+" rides";ev("train_list_filter",{filter:k})});
+function km(a,b,c,d){var R=3958.8,p=Math.PI/180,x=Math.sin((c-a)*p/2),y=Math.sin((d-b)*p/2),h=x*x+Math.cos(a*p)*Math.cos(c*p)*y*y;return 2*R*Math.asin(Math.sqrt(h))}
+function order(f){cards.slice().sort(f).forEach(function(c){L.appendChild(c)})}
+function num(c,k){var v=c.getAttribute("data-"+k);return v===""||v==null?1e12:+v}
+var S=r.querySelector(".rtt-gl2__s"),me=S.querySelector('[data-s="near"]');
+function near(lat,lng,where){cards.forEach(function(c){var la=c.getAttribute("data-lat");c._d=la?km(lat,lng,+la,+c.getAttribute("data-lng")):1e9;var m=c.querySelector("[data-mi]");if(m)m.textContent=c._d<1e9?Math.max(1,Math.round(c._d))+" miles from "+(where||"you"):""});order(function(a,b){return a._d-b._d});me.textContent="Nearest to me";ev("train_list_sort",{key:"near",where:where?"ip":"gps"})}
+function viaIp(){fetch("/christmas-train-rides/near.json",{credentials:"omit"}).then(function(x){return x.json()}).then(function(j){if(j&&j.lat!=null)near(j.lat,j.lng,j.where);else me.textContent="Location unavailable"}).catch(function(){me.textContent="Location unavailable"})}
+S.addEventListener("click",function(e){var b=e.target.closest("button[data-s]");if(!b)return;press(S,b);var k=b.getAttribute("data-s");
+if(k==="near"){b.textContent="Finding you…";if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){near(p.coords.latitude,p.coords.longitude,"")},viaIp,{timeout:8000,maximumAge:6e5});else viaIp();return}
+function late(c){return c.getAttribute("data-late")==="1"?1:0}
+if(k==="soon")order(function(a,b){return late(a)-late(b)||num(a,"next")-num(b,"next")||a._i-b._i});else if(k==="price")order(function(a,b){return late(a)-late(b)||num(a,"price")-num(b,"price")||a._i-b._i});else order(function(a,b){return a._i-b._i});ev("train_list_sort",{key:k})});
+})();</script>`;
+function trGuideRebuild(html, st, list, day, T) {
+  const s0 = html.search(/<div class="rtt-post" id="rtt-post-christmas-train-ride-/); if (s0 < 0) return html;
+  let e = trElEnd(html, s0); if (e < 0) return html;
+  // the guide's later blocks (comments, font links, styles and scripts between them)
+  for (let k = 0; k < 8; k++) { let i = e;
+    for (let j = 0; j < 40; j++) { const w = /^\s*/.exec(html.slice(i, i + 200))[0].length; i += w; const r = html.slice(i, i + 12);
+      let z = -1; if (r.startsWith("<!--")) z = html.indexOf("-->", i) + 3; else if (/^<link\b/i.test(r)) z = html.indexOf(">", i) + 1;
+      else if (/^<style\b/i.test(r)) z = html.indexOf("</style>", i) + 8; else if (/^<script\b/i.test(r)) z = html.indexOf("</script>", i) + 9;
+      if (z <= i) break; i = z; }
+    if (!html.startsWith('<div class="rtt-post"', i)) break; const e2 = trElEnd(html, i); if (e2 < 0) break; e = e2; }
+  let src = html.slice(s0, e);
+  const get = (re) => { const m = re.exec(src); if (!m) return ""; const z = trElEnd(src, m.index); if (z < 0) return ""; const h = src.slice(m.index, z); src = src.slice(0, m.index) + src.slice(z); return h; };
+  const all = (re) => { const out = []; for (let k = 0; k < 60; k++) { const h = get(re); if (!h) break; out.push(h); } return out; };
+  const live = trHomeRides(list, T.byId), sn = TR_STATE_NAMES[list[0].st] || st;
+  // the pieces that stay
+  const lights = (/^\s*<div class="rtt-post"[^>]*>\s*(<svg class="rtt-lights"[\s\S]*?<\/svg>)/.exec(src) || [])[1] || "";
+  const lede = get(/<p class="rtt-post__lede"[^>]*>/);
+  let hero = "", closing = "";
+  { const m = /<section class="rtt-tr" id="rtt-tr-guide"[\s\S]*?<\/section>/.exec(src);
+    if (m) { hero = m[0]; const after = src.slice(m.index + m[0].length); const c = /^(\s*(?:<style\b[^>]*>[^<]*<\/style>\s*)*)((?:<p>(?:(?!<\/?(?:div|section|h2|style)\b)[\s\S])*?<\/p>\s*){1,3})(?=<\/div>)/.exec(after); if (c) closing = c[2].trim(); } }
+  // the summary keeps Rally's picks and the weekend button; its templated "Rally found N rides" paragraph (the tiles say
+  // it), its filter chips and weekend list (the list below does both) and the state-line chips (the foot of the page) go
+  hero = hero.replace(/ aria-labelledby="tr-top"/, ' aria-label="Rally\'s picks"')
+    .replace(/<p class="rtt-tr__lede"[^>]*>[\s\S]*?<\/p>\s*/, "")
+    .replace(/<h2 class="rtt-tr__h2" id="tr-top">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips"[^>]*>[\s\S]*?<\/div>\s*<p class="rtt-tr__note"[^>]*><\/p>\s*/, "")
+    .replace(/<h2 class="rtt-tr__h2" id="tr-wk">[\s\S]*?<\/h2>\s*<ul class="rtt-tr__list"[^>]*>[\s\S]*?<\/ul>\s*/, "")
+    .replace(/<h2 class="rtt-tr__h2" id="tr-line">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips">[\s\S]*?<\/div>\s*/, "")
+    .replace(/<a class="rtt-tr__all rtt-tr__all--ghost"[\s\S]*?<\/a>\s*/, "")
+    .replace(/<a class="rtt-tr__all" href=/, '<a class="rtt-tr__all" id="tr-wk" href=');
+  const map = get(/<figure id="map" class="rtt-smap"[^>]*>/), planner = get(/<details class="rtt-fold rtt-fold--plan"[^>]*>/);
+  let near = get(/<section class="rtt-wk__sec" id="near-cities"[^>]*>/); const dx = get(/<section class="rtt-dx"[^>]*>/);
+  // the city pages: a heading and the links, without the sentence explaining them
+  near = near.replace(/(<h2 class="rtt-wk__h2" id="tr-nc">)[^<]*(<\/h2>)/, "$1Coming from a big city?$2").replace(/<p class="rtt-wk__a">[\s\S]*?<\/p>/, "");
+  const rideSecs = all(/<section class="rtt-pe-ride"[^>]*>/);
+  // "which ride is closest to you" sections the guide left open become drop-downs like the other reference sections
+  for (const m of [...src.matchAll(/<h2 id="(which-[\w-]+|[\w-]*closest[\w-]*)"[^>]*>[\s\S]*?<\/h2>/g)].reverse()) {
+    if (/<summary class="rtt-fold__sum">\s*$/.test(src.slice(Math.max(0, m.index - 60), m.index))) continue;
+    const rest = src.slice(m.index + m[0].length), z = rest.search(/<h2[\s>]|<section\b|<figure\b|<aside\b|<details\b|<div class="rtt-|<\/div>\s*<!--/);
+    if (z < 0) continue;
+    src = src.slice(0, m.index) + trFold(m[1], m[0], rest.slice(0, z).trim()) + rest.slice(z);
+  }
+  const folds = all(/<details class="rtt-fold" data-fold="(?!sources|ride|planner)[^"]+"[^>]*>/);
+  const faqH = get(/<h2 id="faq"[^>]*>/); let faq = get(/<div class="rtt-post__faq"[^>]*>/);
+  let sources = ""; { const m = /<div class="rtt-post__box"[^>]*>(?=[\s\S]{0,400}?data-fold="sources")/.exec(src); if (m) { const z = trElEnd(src, m.index); sources = src.slice(m.index, z); } }
+  // styles, scripts (the structured data among them) and font links stay; the old board's script goes with the board
+  const assets = (src.match(/<style\b[^>]*>[\s\S]*?<\/style>|<script\b[^>]*>[\s\S]*?<\/script>|<link\b[^>]*>/g) || []).filter((a) => !/id="rtt-cmp-js"/.test(a)).join("\n");
+  // the list: every ride, open first, then the soonest
+  const bySec = new Map(); for (const h of rideSecs) { const id = (/data-tr="([^"]+)"/.exec(h) || [])[1], t0 = id && T.byId.get(id), t = t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; if (t && !bySec.has(t.id)) bySec.set(t.id, h); }
+  const rank = (t) => trCmpState(t, day)[0], wk = trWeekend(day);
+  const rides = live.slice().sort((a, b) => rank(a) - rank(b) || (trNextDay(a, day) || "9").localeCompare(trNextDay(b, day) || "9"));
+  const flags = (t) => [rank(t) <= 1 ? "open" : "", t.licensed ? "lic" : "", trRunsOn(t, wk).length ? "wk" : "", t.evening ? "eve" : "", t.steam ? "steam" : "", t.minutes && t.minutes <= 60 ? "short" : "", t.santa ? "santa" : ""].filter(Boolean).join(" ");
+  const cards = rides.map((t) => {
+    let h = bySec.get(t.id);
+    if (!h) { // a ride the guide's text does not cover yet: a card from the data
+      const id = `ride-${String(t.anchor || t.id).replace(/^ride-/, "")}`;
+      h = trGuideRideAcc(`<section class="rtt-pe-ride" id="${trEsc(id)}" data-tr="${trEsc(t.id)}"><h3 id="${trEsc(id)}-h">${trEsc(trShortName(t))}</h3><div class="rtt-ride-tags">${trTags(t, day)}</div><p class="rtt-pe-ride__teaser">${trEsc(trClip(trLede(t) || "", 260))}</p>${trRideNear(t)}<div class="rtt-ride-cta"><a class="rtt-ride-cta__go" href="${trEsc(t.page)}" data-tr-go>See dates and prices<span aria-hidden="true"> →</span></a></div></section>`, T, day).replace(/<\/head>[\s\S]*$/, "");
+      h = (/<section[\s\S]*<\/section>/.exec(h) || [""])[0]; if (!h) return "";
+    }
+    const fam = trFamily4(t), nx = trNextDay(t, day);
+    h = h.replace(/^<section class="rtt-pe-ride"([^>]*)>/, (m, a) => `<section class="rtt-pe-ride"${a.replace(/\s(?:data-f|data-late|data-next|data-price|data-fam|data-lat|data-lng)="[^"]*"/g, "")} data-f="${flags(t)}" data-late="${rank(t) >= 2 ? 1 : 0}" data-next="${nx ? nx.replace(/-/g, "") : ""}" data-price="${t.free ? 0 : fam != null ? fam : t.price_low != null ? Math.round(t.price_low * 4 * 100) / 100 : ""}"${fam != null ? ` data-fam="${fam}"` : ""}${t.lat != null ? ` data-lat="${t.lat}" data-lng="${t.lng}"` : ""}>`);
+    h = h.replace(/(<p class="rtt-ra__line">[\s\S]*?)(<\/p>)/, `$1<span class="rtt-ra__mi" data-mi></span>$2`);
+    // the November ticket notes went stale; the line above says where tickets stand today
+    h = h.replace(/<dt>Tickets<\/dt><dd>[\s\S]*?<\/dd>/, "");
+    return h;
+  }).join("");
+  const n = rides.length, open = rides.filter((t) => rank(t) <= 1).length, ck = rides.map(trChecked).filter(Boolean).sort().pop();
+  const cnt = (f) => rides.filter((t) => (" " + flags(t) + " ").includes(` ${f} `)).length;
+  const chips = [["all", "All", n], ["open", "On sale", cnt("open")], ["wk", "This weekend", cnt("wk")], ["lic", "Polar Express", cnt("lic")], ["short", "An hour or less", cnt("short")], ["eve", "Evening", cnt("eve")], ["steam", "Steam", cnt("steam")]]
+    .filter(([k, , c], i) => i === 0 || (c > 0 && c < n)).map(([k, l, c], i) => `<button type="button" class="rtt-gl2__c" data-f="${k}" aria-pressed="${i ? "false" : "true"}">${l}<b>${c}</b></button>`).join("");
+  const listHtml = `<section class="rtt-gl2" id="compare" aria-labelledby="gl2-h"><h2 class="rtt-gl2__h" id="gl2-h">Every Christmas train in ${trEsc(sn)}</h2>
+<p class="rtt-gl2__sub"><b>${open} of ${n}</b> still on sale${ck ? ` · checked ${trMonDay(ck)}` : ""}. Tap a ride for its dates, prices and tickets.</p>
+<div class="rtt-gl2__bar"><div class="rtt-gl2__f" role="group" aria-label="Show">${chips}</div><div class="rtt-gl2__s" role="group" aria-label="Sort"><span>Sort</span><button type="button" class="rtt-gl2__c" data-s="best" aria-pressed="true">On sale first</button><button type="button" class="rtt-gl2__c" data-s="soon" aria-pressed="false">Soonest</button><button type="button" class="rtt-gl2__c" data-s="price" aria-pressed="false">Lowest for a family of four</button><button type="button" class="rtt-gl2__c" data-s="near" aria-pressed="false">Nearest to me</button></div></div>
+<p class="rtt-gl2__n" aria-live="polite"></p>
+<div class="rtt-gl2__list">${cards}</div>
+<p class="rtt-gl2__fine">Prices are each railroad's own, before fees. Ticket status can change by the hour; each ride's page has its latest dates.</p></section>`;
+  if (faq) faq = faq.replace(/^(<div class="rtt-post__faq"[^>]*>)([\s\S]*)(<\/div>)$/, (m, a, inner, z) => {
+    const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
+    return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`; });
+  const body = [lights, trGuideTiles(st, list, day, T), lede, closing, hero, listHtml, map, planner, near, dx, folds.join(""), faqH, faq, sources].filter(Boolean).join("\n");
+  const id = (/^<div class="rtt-post" id="([^"]+)"/.exec(html.slice(s0)) || [])[1];
+  let out = html.slice(0, s0) + `${assets}\n<div class="rtt-post" id="${id}" data-tr-rebuilt="1">${body}</div>` + html.slice(e);
+  out = out.replace("</head>", TR_GD_CSS + TR_GL2_CSS + "</head>");
+  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GL2_JS + out.slice(b);
+  return out;
 }
 /* ---------- state guide design (Dec 4 2026, Matt: "fix the design of the state pages to be as good as the weekend, city
    and train pages, they are super ugly") ----------
@@ -1320,85 +1460,6 @@ var TR_GD_CSS = `<style id="rtt-gd-css">
 .rtt-post details.rtt-gd__more>summary::-webkit-details-marker{display:none}
 .rtt-post details.rtt-gd__more[open]>summary{display:none}
 </style>`;
-function trGuideDesign(html, tiles) {
-  if (!html || html.includes('class="rtt-gd__tiles"')) return html;
-  let out = html, x;
-  const take = (re) => { let c; [out, c] = trCut(out, re); return c; };
-  const putAfter = (re, s, scriptToo) => { if (!s) return false; const m = re.exec(out); if (!m) return false; let e = trElEnd(out, m.index); if (e < 0) return false;
-    if (scriptToo) { const sc = /^\s*<script id="rtt-cmp-js">[\s\S]*?<\/script>/.exec(out.slice(e)); if (sc) e += sc[0].length; }
-    out = out.slice(0, e) + s + out.slice(e); return true; };
-  const putBefore = (re, s) => { if (!s) return false; const i = out.search(re); if (i < 0) return false; out = out.slice(0, i) + s + out.slice(i); return true; };
-  // 1. the four numbers first
-  if (tiles) putBefore(/<section class="rtt-tr" id="rtt-tr-guide"/, tiles);
-  // 1b. one introduction and one set of filters (Dec 4 2026, Matt: "critique the hierarchy, see what is left over from old
-  //     designs"): the summary keeps its picks and the weekend button; the templated "Rally found N rides" paragraph (the
-  //     tiles say it), its filter chips (they filtered cards thousands of pixels away; the board has its own), the weekend
-  //     list (the board and the cards say it again) and the state-line chips (the foot of the page has them) go. The
-  //     guide's own introduction moves up under the tiles, and the map's one-line caption goes.
-  out = out.replace(/<section class="rtt-tr" id="rtt-tr-guide"[^>]*>[\s\S]*?<\/section>/, (sec) => {
-    let h = sec.replace(/ aria-labelledby="tr-top"/, ' aria-label="Rally\'s picks"');
-    h = h.replace(/<p class="rtt-tr__lede"[^>]*>[\s\S]*?<\/p>\s*/, "");
-    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-top">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips"[^>]*>[\s\S]*?<\/div>\s*<p class="rtt-tr__note"[^>]*><\/p>\s*/, "");
-    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-wk">[\s\S]*?<\/h2>\s*<ul class="rtt-tr__list"[^>]*>[\s\S]*?<\/ul>\s*/, "");
-    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-line">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips">[\s\S]*?<\/div>\s*/, "");
-    h = h.replace(/<a class="rtt-tr__all rtt-tr__all--ghost"[\s\S]*?<\/a>\s*/, "");
-    h = h.replace(/<a class="rtt-tr__all" href=/, '<a class="rtt-tr__all" id="tr-wk" href=');
-    return h;
-  });
-  { const lede = take(/<p class="rtt-post__lede"[^>]*>/); if (lede && !putBefore(/<section class="rtt-tr" id="rtt-tr-guide"/, lede)) putBefore(/<h2 id="faq"/, lede); }
-  out = out.replace(/(<figure id="map" class="rtt-smap"[\s\S]*?<\/figure>)\s*<p>[^<]{0,200}<\/p>/, "$1");
-  // 2. out: reading time, "at a glance" (now the tiles), the contents list (the jump bar), the board's second set of picks
-  out = out.replace(/<p class="rtt-post__meta">[\s\S]*?<\/p>/, "");
-  take(/<div class="rtt-route-facts"[^>]*>/); take(/<nav class="rtt-post__toc"[^>]*>/); take(/<ul class="rtt-cmp__picks"[^>]*>/);
-  // 3. the planner and the town search go under the board; Museum Verified goes right before the rides
-  if (/<div class="rtt-cmp" id="compare"/.test(out)) { const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/); take(/<div class="rtt-plan rtt-plan--find"[^>]*>/); putAfter(/<div class="rtt-cmp" id="compare"/, plan, true); }
-  if (/<section class="rtt-pe-ride"/.test(out)) { x = take(/<aside class="rtt-mv"[^>]*>/); putBefore(/<section class="rtt-wk__sec" id="near-cities"|<section class="rtt-pe-ride"/, x); }
-  // the introduction's own closing lines (some guides end their first block with one) stay with it
-  out = out.replace(/(<section class="rtt-tr" id="rtt-tr-guide"[\s\S]*?<\/section>)(\s*(?:<style\b[^>]*>[^<]*<\/style>\s*)*)((?:<p>(?:(?!<\/?(?:div|section|h2|style)\b)[\s\S])*?<\/p>\s*){1,3})(?=<\/div>)/, "$3$1$2");
-  // 3b. the map, the board and the planner come straight after the summary, before the guide's own sections, so every
-  //     state opens the same way (some guides put a "which ride is closest" section or a licensed-rides heading first)
-  if (/<section class="rtt-tr" id="rtt-tr-guide"/.test(out) && /<div class="rtt-cmp" id="compare"/.test(out)) {
-    const mp = take(/<figure id="map" class="rtt-smap"[^>]*>/), cmp = take(/<div class="rtt-cmp" id="compare"[^>]*>/);
-    let js = ""; out = out.replace(/<script id="rtt-cmp-js">[\s\S]*?<\/script>/, (m) => { js = m; return ""; });
-    const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/);
-    putAfter(/<section class="rtt-tr" id="rtt-tr-guide"[^>]*>/, mp + cmp + js + plan);
-  }
-  // 3c. "which ride is closest to you" sections still open elsewhere fold with the other reference drop-downs
-  for (const m of [...out.matchAll(/<h2 id="(which-[\w-]+|[\w-]*closest[\w-]*)"[^>]*>[\s\S]*?<\/h2>/g)].reverse()) {
-    if (/<summary class="rtt-fold__sum">\s*$/.test(out.slice(Math.max(0, m.index - 60), m.index))) continue;
-    const rest = out.slice(m.index + m[0].length), end = rest.search(/<h2[\s>]|<section\b|<figure\b|<aside\b|<details\b|<div class="rtt-(?:cmp|free|route-more|post__box|post__faq|plan)|<\/div>\s*<!--/);
-    if (end < 0) continue;
-    out = out.slice(0, m.index) + trFold(m[1], m[0], rest.slice(0, end).trim()) + rest.slice(end);
-  }
-  // 4. after the rides: the reference drop-downs, then things to do, the gifts and the printables, then the questions.
-  //    A block only moves when its new place is on the page; otherwise it stays where it was.
-  const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)];
-  if (rides.length) {
-    const folds = []; for (let k = 0; k < 6; k++) { const f = take(/<details class="rtt-fold" data-fold="(?!sources)[^"]+"[^>]*>/); if (!f) break; folds.push(f); }
-    const r2 = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)], l = r2[r2.length - 1], at = l.index + l[0].length;
-    out = out.slice(0, at) + folds.join("") + out.slice(at);
-    if (/<section class="rtt-gf"[^>]*>/.test(out)) putAfter(/<section class="rtt-gf"[^>]*>/, take(/<aside class="rtt-gift"[^>]*>/));
-    const gift = /<aside class="rtt-gift"[^>]*>/.test(out) ? /<aside class="rtt-gift"[^>]*>/ : /<section class="rtt-gf"[^>]*>/;
-    if (gift.test(out)) {
-      const free = take(/<div class="rtt-free"[^>]*>/), decor = take(/<a class="rtt-decor-row"[^>]*>/);
-      let more = take(/<div class="rtt-route-more"[^>]*>/); const src = take(/<div class="rtt-post__box"[^>]*>/);
-      // the neighbouring states are in "Keep exploring" at the foot of the page
-      more = more.replace(/\s*<li><a href="\/blog\/christmas-train-ride-[a-z-]+">Christmas trains in [^<]+<\/a><\/li>/g, "");
-      putAfter(gift, free + decor + more + src);
-    }
-    // the questions come right after "Make a day of it", before the gifts
-    if (/<section class="rtt-dx"/.test(out) && /<div class="rtt-post__faq"/.test(out)) {
-      const fh = take(/<h2 id="faq"[^>]*>/), fq = take(/<div class="rtt-post__faq"[^>]*>/);
-      putAfter(/<section class="rtt-dx"[^>]*>/, fh + fq);
-    }
-  }
-  // 5. eight questions open, the rest behind one button
-  out = out.replace(/(<div class="rtt-post__faq"[^>]*>)([\s\S]*?)(<\/div>)(?=\s*(?:<div class="rtt-route-more"|<div class="rtt-post__box"|<\/div>|<section|<aside|<script|$))/, (m, a, inner, z) => {
-    const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
-    return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`;
-  });
-  return out.replace("</head>", TR_GD_CSS + "</head>");
-}
 // Dec 4 2026 (Matt: "the breadcrumbs on all the state pages are wrong and it is using Squarespace tabs and not the Rally
 // on the train header"): the state guide opens like the city guides and the train pages. Squarespace's blog header (the
 // "Holiday Train Rides" category tab, the post date, the author line) becomes the Rally night header: the breadcrumb
