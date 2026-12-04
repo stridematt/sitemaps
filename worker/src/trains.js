@@ -1204,6 +1204,8 @@ var TR_RA_CSS = `<style id="rtt-ra-css">
 .rtt-post .rtt-ra__sum h3{margin:0!important;font-size:clamp(18px,2.4vw,21px)!important;line-height:1.25!important}
 .rtt-post .rtt-ra__sum .rtt-ride-tags{margin:4px 0 0!important}
 .rtt-post details.rtt-ra__d:not([open])>.rtt-ra__sum .rtt-tr__tag--note{display:none}
+.rtt-post .rtt-ra__where{display:block;margin-top:3px;font:700 13.5px/1.35 "Nunito",sans-serif;color:#6b625b;letter-spacing:0}
+.rtt-post .rtt-ra__sum h3 .rtt-mv-badge{vertical-align:2px}
 .rtt-post .rtt-ra__line{margin:2px 0 0!important;font:700 14px/1.45 "Nunito",sans-serif!important;color:#4a423c!important}
 .rtt-post .rtt-ra__line b{color:#24553f}.rtt-post .rtt-ra__line b.is-sold,.rtt-post .rtt-ra__line b.is-ended,.rtt-post .rtt-ra__line b.is-post{color:#8c2f26}.rtt-post .rtt-ra__line b.is-few{color:#8a5a00}
 .rtt-post .rtt-ra__chev{grid-column:2;grid-row:1/span 3;align-self:center;width:34px;height:34px;border-radius:50%;background:#152033;position:relative;flex:none}
@@ -1228,13 +1230,17 @@ function trGuideRideAcc(html, T, day) {
     let x = inner.replace(/<figure class="rtt-ride-ph"[\s\S]*?<\/figure>/, "");
     const h3 = (/<h3\b[\s\S]*?<\/h3>/.exec(x) || [""])[0], tags = (/<div class="rtt-ride-tags">[\s\S]*?<\/div>/.exec(x) || [""])[0];
     if (!h3) return m;
+    const nm = trShortName(t);
     x = x.replace(h3, "").replace(tags, "");
-    const h3c = tags ? h3.replace(/\s*<span class="rtt-pe-soldout">[^<]*<\/span>/, "") : h3;
+    // the heading reads as the ride's short name, with the town and railroad on a line under it (the old headings ran
+    // to four lines on a phone: "Hood River: THE POLAR EXPRESS Train Ride on the Mount Hood Railroad")
+    const rr = String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim(), where = [t.town, rr].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(" · ");
+    const badge = (/<span class="rtt-mv-badge">[\s\S]*?<\/span>(?=\s*<\/h3>)/.exec(h3) || [""])[0];
+    const h3c = h3.replace(/(<h3\b[^>]*>)[\s\S]*?(<\/h3>)/, (mm, o, z) => `${o}${trEsc(nm)}${badge ? ` ${badge}` : ""}${where ? `<span class="rtt-ra__where">${trEsc(where)}</span>` : ""}${z}`);
     // the facts drop-down opens into plain facts inside the card
     x = x.replace(/<details class="rtt-fold rtt-fold--ride"[^>]*>\s*<summary[\s\S]*?<\/summary>\s*<div class="rtt-fold__body">([\s\S]*?)<\/div>\s*<\/details>/, '<div class="rtt-ra__facts">$1</div>');
     const s = trCmpState(t, day), nx = trUnEnt(trCmpNext(t, day).replace(/<small>[\s\S]*$/, "")), pr = trPrice(t);
     const line = [nx && !/^Ended/.test(nx) ? (/^(?:Through|Starts) /.test(nx) ? nx : `Next: ${nx}`) : "", pr && s[0] < 3 && pr !== s[1] ? pr : "", `<b class="is-${s[2]}">${trEsc(s[1])}</b>`].filter(Boolean).join(" · ");
-    const nm = trShortName(t);
     // the most useful page: the ride with seats nearby when this one is sold out or over
     const alt = trRideAlt(t, T, day);
     const line2 = alt ? `<b class="is-${s[2]}">${trEsc(s[1])}</b> · seats left at ${trEsc(trShortName(alt.x))}, ${trEsc(alt.x.town || trStateName(alt.x))} (${alt.mi} mi)` : line;
@@ -1304,6 +1310,8 @@ var TR_GD_CSS = `<style id="rtt-gd-css">
 /* the box headings read like every other panel's eyebrow */
 .rtt-post .rtt-route-more>p:first-child,.rtt-post .rtt-post__box-k{margin:0 0 8px!important;font:800 12.5px/1.35 "Nunito",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#b8443a!important}
 .rtt-post .rtt-route-more,.rtt-post .rtt-post__box{padding:20px!important}
+/* the "Remove ads for $1" house card that the site's ad script puts above the guide (Matt, Dec 4: "remove the $1 card") */
+.rtt-post>.rtt-house-ad,.rtt-post>.rtt-ad--ftop.rtt-ha-in{display:none!important}
 /* Squarespace's tag line under the post */
 .blog-item-wrapper .blog-meta-item--tags{display:none!important}
 /* the rest of the questions */
