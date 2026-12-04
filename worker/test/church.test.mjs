@@ -108,6 +108,8 @@ await t('Squarespace title, date line and its Article schema are removed; the pa
   assert.equal((out.match(/<h1\b/g) || []).length, 1, 'exactly one h1');
   assert.ok(out.includes('<h1>Christmas Eve at Trinity Church Wall Street</h1>') && out.includes('Thu, Dec 24, 2026 ·'));
   assert.ok(out.includes('data-content-width="full"'));
+  const pg = '<section id="itemPagination" class="item-pagination"><a href="/churches/x"><h2 class="item-pagination-title">Christmas Eve at X, New York City (2026)</h2></a></section><footer>keep</footer>';
+  const po = dropPostHeader(pg); assert.ok(!po.includes('item-pagination') && po.includes('<footer>keep</footer>'), 'prev/next footer removed');
   const odd = '<div class="blog-item-top-wrapper"><p>unexpected</p></div>';
   assert.equal(dropPostHeader(odd), odd, 'unknown header markup is left alone');
 });

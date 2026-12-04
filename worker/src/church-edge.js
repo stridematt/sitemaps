@@ -144,7 +144,7 @@ export function applyChurchPage(html, r) {
   return out;
 }
 
-// The Squarespace post header (its own title and the "Nov 20 / Written by" line) is removed: the page has its own h1 and
+// The Squarespace post header (its own title and the "Nov 20 / Written by" line) and the Previous / Next footer are removed: the page has its own h1 and
 // says the date from its data. Squarespace's BlogPosting JSON-LD (author, published date of the post) is dropped too,
 // because this page's own graph (WebPage, Church, Events) describes it. Each step leaves the page alone if the markup differs.
 export function dropPostHeader(html) {
@@ -162,6 +162,8 @@ export function dropPostHeader(html) {
   html = html.replace(/<script type="application\/ld\+json">(\{[\s\S]*?\})<\/script>/g, (all, j) => {
     try { const o = JSON.parse(j); return o && o["@type"] === "Article" && o.author ? "" : all; } catch (e) { return all; }
   });
+  // the blog's Previous / Next links at the foot of the post (they pointed at the next two churches in the list, with the post titles): the page links its own nearby churches
+  html = html.replace(/<section\s+id="itemPagination"[\s\S]*?<\/section>/, "");
   // full-width post, so the page's own layout (max 900 px, centred) is not squeezed into the narrow blog column
   return html.replace('data-content-width="narrow"', 'data-content-width="full"').replace("--blog-item-custom-width: 60%;", "--blog-item-custom-width: 100%;");
 }
