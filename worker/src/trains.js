@@ -1322,7 +1322,7 @@ function trGuideRebuild(html, st, list, day, T) {
   const all = (re) => { const out = []; for (let k = 0; k < 60; k++) { const h = get(re); if (!h) break; out.push(h); } return out; };
   const live = trHomeRides(list, T.byId), sn = TR_STATE_NAMES[list[0].st] || st;
   // the pieces that stay
-  const lights = (/^\s*<div class="rtt-post"[^>]*>\s*(<svg class="rtt-lights"[\s\S]*?<\/svg>)/.exec(src) || [])[1] || "";
+  // the string of lights under the header comes out (Matt, Dec 4: "remove these ornaments")
   const lede = get(/<p class="rtt-post__lede"[^>]*>/);
   let hero = "", closing = "";
   { const m = /<section class="rtt-tr" id="rtt-tr-guide"[\s\S]*?<\/section>/.exec(src);
@@ -1385,7 +1385,7 @@ function trGuideRebuild(html, st, list, day, T) {
   if (faq) faq = faq.replace(/^(<div class="rtt-post__faq"[^>]*>)([\s\S]*)(<\/div>)$/, (m, a, inner, z) => {
     const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
     return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`; });
-  const body = [lights, trGuideTiles(st, list, day, T), lede, closing, hero, listHtml, map, planner, near, dx, folds.join(""), faqH, faq, sources].filter(Boolean).join("\n");
+  const body = [trGuideTiles(st, list, day, T), lede, closing, hero, listHtml, map, planner, near, dx, folds.join(""), faqH, faq, sources].filter(Boolean).join("\n");
   const id = (/^<div class="rtt-post" id="([^"]+)"/.exec(html.slice(s0)) || [])[1];
   let out = html.slice(0, s0) + `${assets}\n<div class="rtt-post" id="${id}" data-tr-rebuilt="1">${body}</div>` + html.slice(e);
   out = out.replace("</head>", TR_GD_CSS + TR_GL2_CSS + "</head>");
@@ -1414,6 +1414,7 @@ function trGuideTiles(st, list, day, T) {
   return `<dl class="rtt-gd__tiles">${tiles.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
 }
 var TR_GD_CSS = `<style id="rtt-gd-css">
+svg.rtt-lights{display:none!important}
 .rtt-post .rtt-gd__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px!important;padding:0!important}
 @media (min-width:700px){.rtt-post .rtt-gd__tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .rtt-gd__tiles>div{padding:14px 14px 12px;border-radius:16px;background:#152033;color:#fbf5ea}
@@ -2204,6 +2205,7 @@ function live(d){var box=d.querySelector("[data-tr-live-lazy]");if(!box||box.get
 if(location.hash){var t=document.getElementById(location.hash.slice(1));var d=t&&t.closest("details.rtt-rp__acc");if(d)d.open=true}
 })();</script>`.replace("__LIVEFN__", TR_LIVE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "").replace(/\)\(\);\s*$/, ")")); }
 var TR_RP_CSS = `<style id="rtt-rp-css">
+svg.rtt-lights{display:none!important}
 .rtt-wk[data-tr-ride] .rtt-ag__sum{font:500 18px/1.6 "Nunito",sans-serif!important;color:#2b2622!important;max-width:62ch}
 .rtt-rp__by{display:flex;align-items:center;gap:10px;margin:12px 0 4px!important;font:600 13.5px/1.45 "Nunito",sans-serif;color:#6b5b4b;max-width:62ch}
 .rtt-rp__by img{width:40px;height:40px;flex:0 0 auto;border-radius:50%;box-shadow:0 4px 10px -4px rgba(23,34,53,.45)}
@@ -2449,6 +2451,7 @@ function trWkCities(T, t, counts) {
   return out.slice(0, 3);
 }
 var TR_WKP_CSS = `<style id="rtt-wkp-css">
+svg.rtt-lights{display:none!important}
 .rtt-wkp{--nv:#152033;--gd:#f2c14e;--co:#b8443a}
 .rtt-post .rtt-wkp .rtt-wk__h1 small{display:block;margin-top:8px;font:700 clamp(15px,2.4vw,18px)/1.35 "Nunito",sans-serif;color:#6b625b;letter-spacing:0}
 .rtt-post .rtt-wkp .rtt-ag__sum{margin:0 0 14px!important;font:500 17px/1.6 "Nunito",sans-serif!important;color:#2b2622!important;max-width:64ch}
@@ -2762,6 +2765,7 @@ function trMetroLive(m, T) { return trMetroRides(m, T).near.filter((x) => trDayS
 function trMetroOk(m, T) { return trMetroLive(m, T).length >= TR_METRO_MIN; }
 function trMetrosFor(t, T) { return TR_METROS.filter((m) => trMetroOk(m, T) && trMetroLive(m, T).some((x) => x.t === t)); }
 var TR_MT_CSS = `<style id="rtt-mt-css">
+svg.rtt-lights{display:none!important}
 .rtt-mt__tw{margin:12px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:16px;border:1px solid rgba(43,38,34,.12);background:#fff}
 .rtt-post table.rtt-mt__t{width:100%;min-width:640px;margin:0!important;border-collapse:collapse;font:600 14px/1.4 "Nunito",sans-serif;color:#2b2622}
 .rtt-mt__t th{position:sticky;top:0;padding:10px 12px;background:#152033;color:#f2c14e;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:left;white-space:nowrap}
