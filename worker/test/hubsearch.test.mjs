@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp } from '../src/index.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -93,7 +93,7 @@ await t('city guides open on the filter named in the link', async () => {
   const dom = new JSDOM(o.replace('<button', '<button aria-pressed="false"'), { runScripts: 'dangerously', url: 'https://x.test/c#xf-santa', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
   const b = dom.window.document.querySelector('button'); let clicks = 0;
   b.addEventListener('click', () => { clicks++; b.setAttribute('aria-pressed', 'true'); });
-  await new Promise((r) => setTimeout(r, 700));
+  await new Promise((r) => setTimeout(r, 2700));
   assert.equal(clicks, 1); assert.equal(b.getAttribute('aria-pressed'), 'true');
 });
 
@@ -131,6 +131,30 @@ await t('hub: the house ad moves above the search box, also when it arrives late
   const ad = d.createElement('div'); ad.className = 'rtt-house-ad rtt-house-ad--auto'; d.querySelector('aside').after(ad);
   await new Promise((r) => setTimeout(r, 20));
   assert.deepEqual([...d.getElementById('rtt-christmas-events-kids').children].map((e) => e.id || e.className.split(' ')[0]), ['xn-night', 'rtt-house-ad', 'find', 'rtt-ad']);
+});
+
+await t('flagship guides: the link picks the explorer\'s Type of event menu', async () => {
+  const o = xfHash('<body><select class="ex-sel"><option value="">Every kind</option><option value="santa">Santa</option></select><button class="rtt-xf__chip" data-xf-type="santa" aria-pressed="false" hidden></button></body>');
+  const dom = new JSDOM(o, { runScripts: 'dangerously', url: 'https://x.test/g#xf-santa', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(dom.window.document.querySelector('select').value, 'santa');
+  const none = new JSDOM(o, { runScripts: 'dangerously', url: 'https://x.test/g#xf-parade', beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  await new Promise((r) => setTimeout(r, 50));
+  assert.equal(none.window.document.querySelector('select').value, '');
+  // the explorer menu arrives late and the old chip is hidden: the hidden chip is never clicked (that opens the sign-up)
+  const late = new JSDOM(xfHash('<body><div id="x"></div><button class="rtt-xf__chip" data-xf-type="santa" aria-pressed="false" style="display:none"></button></body>'), { runScripts: 'dangerously', url: 'https://x.test/g#xf-santa', pretendToBeVisual: true, beforeParse(w) { w.HTMLElement.prototype.scrollIntoView = () => {}; } });
+  const ld = late.window.document; let hits = 0; ld.querySelector('button').addEventListener('click', () => hits++);
+  await new Promise((r) => setTimeout(r, 300));
+  ld.getElementById('x').innerHTML = '<select class="ex-sel"><option value=""></option><option value="santa"></option></select>';
+  await new Promise((r) => setTimeout(r, 400));
+  assert.equal(hits, 0); assert.equal(ld.querySelector('select').value, 'santa');
+});
+
+await t('the Unlock the filters gate is off on every page', async () => {
+  const s = "var XF=document.querySelector('.rtt-xf[data-xf]');if(XF&&!fgOpen()){lock();} function fgHit(x){if(fgOpen())return;fgModal('');}";
+  const o = noFilterGate(s);
+  assert.ok(o.includes('if(false){lock();}') && o.includes('function fgHit(x){return;fgModal'));
+  assert.equal(noFilterGate(o), o); assert.equal(noFilterGate('plain'), 'plain');
 });
 
 console.log(`\n${n} hub search tests passed`);
