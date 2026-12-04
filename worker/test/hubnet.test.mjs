@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { hubSeo, HUB_MORE_JS, hubCopy, hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
+import { citySeo, seoSwap, hubSeo, HUB_MORE_JS, hubCopy, hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
 const N = { day: "2026-12-03", wk: ["2026-12-05", "2026-12-06"], events: 30198, cities: 3276, countries: 46, free: 9120, weekend: 6400, trains: 412, trainStates: 47, churches: 20907, eveCities: 1839, guides: 55,
   list: Array.from({ length: 6 }, (_, i) => ({ slug: "ev-" + i, name: "Event & " + i, city: "City" + i, st: "TX", s: "2026-12-05", e: i ? "2026-12-06" : "2026-12-05", free: i % 2 })) };
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
@@ -70,5 +70,13 @@ t("seo: today and this weekend with exact dates, within Google's lengths", () =>
   assert.equal(hubSeo({ day: "2026-12-08", wk: ["2026-12-12", "2026-12-13"] }).title, "Christmas Events Near Me This Weekend, Dec 12 & 13");
   assert.match(hubSeo({ day: "2026-11-27", wk: ["2026-11-28", "2026-11-29"] }).title, /Nov 27 to 29$/);
   for (const d of ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07", "2026-12-31"]) { const r = hubSeo({ day: d, wk: ["2026-12-05", "2026-12-06"], today: 12345, weekend: 23456 }); assert.ok(r.title.length <= 60 && r.desc.length <= 158, d + " " + r.title.length + " " + r.desc.length); assert.ok(!/[—–!]/.test(r.title + r.desc)); }
+});
+t("city guides: this weekend with dates and the guide's counts, within Google's lengths", () => {
+  const h = citySeo({ city: "Houston", day: "2026-12-04", wk: ["2026-12-05", "2026-12-06"], today: 18, weekend: 25, free: 4 });
+  assert.equal(h.title, "Christmas Events in Houston This Weekend: Dec 5 & 6"); assert.match(h.desc, /^25 Christmas events in Houston this weekend \(Dec 5 and 6\), 4 free, plus 18 today \(Fri, Dec 4\)/);
+  assert.equal(citySeo({ city: "Houston", day: "2026-12-05", wk: ["2026-12-05", "2026-12-06"], weekend: 25 }).title, "Christmas Events in Houston Today & Tomorrow: Dec 5 & 6");
+  assert.equal(citySeo({ city: "Houston", day: "2026-12-06", wk: ["2026-12-06"], today: 9 }).title, "Christmas Events in Houston Today, Sunday Dec 6");
+  for (const city of ["Colorado Springs", "Salt Lake City", "Virginia Beach", "Oklahoma City"]) for (const d of ["2026-12-04", "2026-12-05", "2026-12-06", "2026-12-08"]) { const r = citySeo({ city, day: d, wk: d === "2026-12-06" ? ["2026-12-06"] : d === "2026-12-08" ? ["2026-12-12", "2026-12-13"] : ["2026-12-05", "2026-12-06"], today: 123, weekend: 456, free: 78 }); assert.ok(r.title.length <= 60 && r.desc.length <= 158, city + d); assert.ok(r.title.includes(city)); }
+  const o = seoSwap('<title>Old</title><meta property="og:title" content="Old"/><meta name="description" content="Old" />', h); assert.ok(o.includes("<title>Christmas Events in Houston This Weekend: Dec 5 &amp; 6</title>") && !o.includes('"Old"'));
 });
 console.log(n, "tests passed");

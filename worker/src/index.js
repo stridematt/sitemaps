@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -8143,6 +8143,18 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
 /* Dec 4 2026 (Matt: "the tutorial guide doesn't align"): on computers the hub's rail is as wide as the hub's search card
    and sits right over it (the city pages' rail is 760px wide, the hub's column about 1,080px) */
 var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width:var(--rhj-w,min(760px,calc(100vw - 48px)))!important;left:var(--rhj-x,50%)!important}}</style><script data-cfasync="false" id="rtt-rail-fit-js">(function(){function fit(){var f=document.getElementById("find");if(!f||innerWidth<861)return;var r=f.getBoundingClientRect();if(r.width<300)return;var de=document.documentElement.style;de.setProperty("--rhj-w",Math.round(r.width)+"px");de.setProperty("--rhj-x",Math.round(r.left+r.width/2)+"px")}fit();addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,1500)})();</script>`;
+/* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): each flagship guide's
+   title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
+   and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
+function guideSeo(html) {
+  if (!/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+  const A = mdAgendaData(html, day, nm); if (!A) return html;
+  const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
+  const city = mdText(A.city); if (!city) return html;
+  const seo = citySeo({ city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 });
+  return seoSwap(html, seo);
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 var MD_RAIL_FR = null, MD_RAIL_DE = null, MD_RAIL_NL = null, MD_RAIL_IT = null, MD_RAIL_ES = null, MD_RAIL_PT = null;
 function mdAddRail(html) {
@@ -10180,6 +10192,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            // Dec 4 2026: the search result names this weekend (or today) with its dates and the guide's own counts
+            try { out = guideSeo(out); } catch (e) { console.log("guide seo", e && e.message); }
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
             var extIcons = 0;
@@ -10268,4 +10282,4 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

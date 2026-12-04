@@ -174,6 +174,38 @@ export function hubSeo(N) {
   if (desc.length > 158) desc = `${lead}: Santa, lights and markets, with times and prices.`;
   return { title, desc };
 }
+/* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): the same idea for a
+   city guide, with the guide's own counts (its agenda: events on today, on this weekend and free this weekend).
+   Sat: "Christmas Events in Houston Today & Tomorrow: Dec 5 & 6"; Sun: "... Today, Sunday Dec 6"; every other day:
+   "Christmas Events in Houston This Weekend: Dec 5 & 6" (the description adds today's count). */
+export function citySeo(c) {
+  const t = dd(c.day), wd = t.getUTCDay(), wk = c.wk || [], w0 = wk[0], w1 = wk[wk.length - 1];
+  const mo = MON[t.getUTCMonth()], dn = (d) => dd(d).getUTCDate(), md = (d) => `${MON[dd(d).getUTCMonth()]} ${dn(d)}`;
+  const pair = w0 && w1 && w0 !== w1 ? `${md(w0)} & ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)}` : w0 ? md(w0) : "";
+  const today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, nT = c.today ? f(c.today) + " " : "", nW = c.weekend ? f(c.weekend) + " " : "";
+  const fit = (xs) => xs.find((x) => x.length <= 60) || xs[xs.length - 1];
+  let title, lead;
+  if (wd === 6 && w0 === c.day) {
+    title = fit([`Christmas Events in ${c.city} Today & Tomorrow: ${pair}`, `${c.city} Christmas Events Today & Tomorrow: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
+    lead = `${nW}Christmas events in ${c.city} this weekend: today (${today}) and tomorrow (Sun, ${md(w1)})`;
+  } else if (wd === 0) {
+    title = fit([`Christmas Events in ${c.city} Today, Sunday ${mo} ${t.getUTCDate()}`, `${c.city} Christmas Events Today, ${mo} ${t.getUTCDate()}`]);
+    lead = `${nT}Christmas events in ${c.city} today (${today})`;
+  } else {
+    title = fit([`Christmas Events in ${c.city} This Weekend: ${pair}`, `${c.city} Christmas Events This Weekend: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
+    lead = `${nW}Christmas events in ${c.city} this weekend (${md(w0)} and ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)})${c.free ? `, ${f(c.free)} free,` : ""}${c.today ? ` plus ${nT}today (${today})` : ""}`;
+  }
+  const fr = c.free && !/ free,/.test(lead) ? `, ${f(c.free)} free` : "";
+  const ds = [`${lead}${fr}: Santa visits, tree lightings, light shows and markets, with times and prices.`, `${lead}${fr}: Santa, lights and markets, with times and prices.`, `${lead}: Santa, lights and markets, with times and prices.`, `${lead}.`];
+  return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
+}
+export function seoSwap(html, seo) {
+  let out = String(html);
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
+  out = out.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b);
+  out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.desc) + b);
+  return out;
+}
 export function hubCopy(html, N) {
   if (!netOk(N) || html.includes('id="xn-how-css"')) return html;
   let out = String(html);
