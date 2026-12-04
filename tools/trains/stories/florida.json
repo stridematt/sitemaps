@@ -9,9 +9,29 @@
     ]
    },
    {
-    "h": "On board",
+    "h": "Cane fields by the lake",
     "p": [
-     "The coaches are decorated with lights, carols play, and First Class guests get locally made sweets, hot chocolate and desserts. After Santa's visit, families can walk back to the open-air car for a look at the cane fields going by."
+     "Sugar Express runs on U.S. Sugar's own railroad out of Clewiston, on the south shore of Lake Okeechobee, and the Santa Express is a round trip through the cane fields with no destination. The scenery is flat and open, the train is the event, and nobody has to get off and back on with tired children.",
+     "The coaches are decorated with lights and carols play on the way out. Santa climbs aboard about halfway and works through the train, greeting every child with cookies and a commemorative gift. After his visit there is time to walk back to the open-air car and watch the fields go by."
+    ]
+   },
+   {
+    "h": "Morning, early afternoon or late afternoon",
+    "p": [
+     "Departures are at 1:00 and 4:00 pm, with an extra 10:00 am train on Saturday and Sunday, December 12 and 13. The 10:00 am and 1:00 pm trains suit toddlers who nap at home afterward. The 4:00 pm train is back around 6:00 pm, after the sun has gone down, which is the one to pick if your children want to see the coach lights against a dark window.",
+     "The December 22 and 23 trains fall in Christmas week, when many children are off school, which makes them a good fit for families who need an outing in the last days before Christmas."
+    ]
+   },
+   {
+    "h": "Weekend or weekday",
+    "p": [
+     "December 11 is a Friday, December 12 and 13 are a Saturday and Sunday, and December 22 and 23 are a Tuesday and Wednesday. The weekend pair has the extra 10:00 am train, so it has the most seats. The two weekday dates are the quiet choice for families who are already on holiday that week."
+    ]
+   },
+   {
+    "h": "What a family of four pays",
+    "p": [
+     "Two adults and two children aged 4 to 14 pay $220 in Deluxe Coach. The Palmdale family table is $340 for the same four, with sweets, hot chocolate and desserts served at the table. Four Open Air Car seats would be $240, but with no climate control and bench seats, that car is better as a place to visit during the ride than as your seat for two hours."
     ]
    },
    {
@@ -21,16 +41,22 @@
     ]
    },
    {
+    "h": "Warm weather, still December",
+    "p": [
+     "A Florida December afternoon can be warm, and the open-air car is not climate controlled. The four coaches are, and they have the restrooms, so families with small children are more comfortable booking Deluxe Coach and visiting the open-air car briefly. Pack sunscreen and water for the platform if you are on the 1:00 pm train."
+    ]
+   },
+   {
     "h": "The engine",
     "p": [
-     "Sugar Express says its steam locomotive No. 148 was built in May 1920 and fully restored, can burn vegetable and recycled oils, and is limited to 40 mph on this track, though some trips use a diesel. The railroad also runs a Santa Express from Sebring on December 6, 18, 19 and 20, with the same tickets and prices, if those dates suit you better."
+     "Some Santa trips are pulled by the railroad's restored 1920 steam locomotive No. 148, and some by a diesel. If steam matters to your family, check the booking calendar for your date before you buy. The same railroad runs a second Santa Express from Sebring, new this year, at the same prices."
     ]
    }
   ],
   "qa": [
    [
     "When is the Santa Express in Clewiston in 2026?",
-    "The remaining dates are December 11, 12, 13, 22 and 23, 2026. All were bookable when checked."
+    "The remaining dates are December 11, 12, 13, 22 and 23, 2026, at 1:00 and 4:00 pm, plus 10:00 am on December 12 and 13. All were bookable when checked."
    ],
    [
     "How much is the Sugar Express Santa Express?",
@@ -38,15 +64,19 @@
    ],
    [
     "How long is the Clewiston Santa Express?",
-    "About two hours round trip."
+    "About two hours round trip, with no stop along the way."
    ],
    [
     "Does every child get a gift on the Santa Express?",
     "Yes. Santa greets every child with cookies and a commemorative gift."
    ],
    [
+    "Can children sit in First Class?",
+    "Only at the Palmdale family table. The Tavern and Observation seats in the Bay Biscayne car are for adults 21 and up."
+   ],
+   [
     "Is the Sugar Express train wheelchair accessible?",
-    "No. None of the historic cars are ADA accessible."
+    "No. None of the historic cars are ADA accessible, though riders with walkers or scooters can board if they can manage the steps with help."
    ]
   ],
   "teaser": "A two-hour Santa train through sugarcane country from Clewiston with cookies and a gift for every child. Five December dates still bookable.",
@@ -55,8 +85,9 @@
    "https://sugarexpress.com/faq/",
    "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
   ],
-  "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
+  "checked": "2026-12-03",
+  "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+  "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench."
  },
  "fl-milton-santa-express": {
   "lede": "The West Florida Railroad Museum's Santa Express in Milton is a free, one-day event: Saturday, December 19, 2026, from 10:00 am to 3:00 pm at the museum, 5003 Henry Street. There are pictures with Santa from 11:00 am to 2:00 pm, train rides, free cookies and hot cocoa, kids' crafts and model train displays. Admission is free, so you can simply turn up.",
@@ -172,54 +203,82 @@
   "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229"
  },
  "fl-sebring-santa-express": {
-  "lede": "Sugar Express runs a Sebring version of its Santa Express on December 6, 18, 19 and 20, 2026: a two-hour round trip with no stop along the way, decorated coaches, carols, and Santa boarding midway to greet every child with cookies and a commemorative gift. All four dates were bookable when this page was checked. If you live nearer Clewiston, the same ride also runs from there.",
+  "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring on December 6, 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child. Every date still had seats on December 2.",
   "sections": [
    {
-    "h": "Which ticket",
+    "h": "A new train for Sebring",
     "p": [
-     "Deluxe Coach is the family ticket: $60 for ages 15 and up and $50 for children 4 to 14, with open, unassigned seats in one of four climate-controlled coaches with restrooms. The Open Air Car is $60, with bench seats, semi-enclosed sides and views all round, but no climate control. A First Class family table for four in the dining car Palmdale is $340 and comes with sweets, hot chocolate and desserts; individual tickets cannot be added to a table. The First Class Tavern and Observation seats in the Bay Biscayne car, $95 and $105, are for adults 21 and up. A private car for up to 14 is $1,800."
+     "The railroad calls the Sebring ride South Central Florida's newest holiday tradition. It follows the pattern of the older Clewiston Santa Express: a two-hour trip that exists for the ride itself, with lights in the cars, carols, cookies and Santa arriving partway through. Because this is its first season, the railroad's Sebring ride page is the place to check where to park and board."
     ]
    },
    {
-    "h": "On board",
+    "h": "Steam on December 6",
     "p": [
-     "First Class guests get locally made sweets, hot chocolate and desserts. After Santa's visit, families can walk back to the open-air car for a look at the countryside.",
-     "Coaches are decorated with lights and carols play throughout the ride."
+     "The railroad's schedule lists steam for the December 6 trains and diesel for December 18, 19 and 20. The steam engine is No. 148, which Sugar Express says was built in May 1920, has been fully restored, can burn vegetable and recycled oils, and is held to 40 mph on this track.",
+     "Children who love engines will want December 6. For children who only care about Santa, the later dates have the same visit, the same cookies and the same gift."
     ]
    },
    {
-    "h": "Before you go",
+    "h": "Three trains a day, every day",
     "p": [
-     "Arrive at least 30 minutes before departure; the train is not held for late arrivals. You may bring your own food and drinks, and drinks are also sold on board by card only. The train runs rain or shine. None of the historic cars are ADA accessible, though riders with walkers or scooters can board if they can manage the steps with help from staff. Only service animals may ride."
+     "Every Sebring date has all three departures, which is not true at Clewiston, where the 10:00 am train runs only on some days. The 10:00 am train is done by noon, before the warmest part of the day. The 4:00 pm train returns in the dark, around 6:00 pm, with the coach lights at their best."
+    ]
+   },
+   {
+    "h": "Seats in short",
+    "p": [
+     "Most families book Deluxe Coach, where a child of 4 to 14 is $50 and anyone 15 or older is $60: open seating in climate-controlled coaches that have the restrooms. The Open Air Car is $60 a seat, with benches and partly open sides and no climate control. The Palmdale dining car sells First Class tables for four at $340 with sweets and hot chocolate, and the Tavern and Observation seats, $95 and $105, are 21 and over only. A whole private car for up to 14 costs $1,800."
+    ]
+   },
+   {
+    "h": "Which Sebring date",
+    "p": [
+     "December 6 is a Sunday, the steam day and the only Sebring date before mid-month. December 18 is a Friday, a good choice for families who can leave work early and want to avoid the weekend; December 19 and 20 are the Saturday and Sunday before Christmas week, which are likely to be the busiest. With three trains on each date, a family that finds the 1:00 pm train full can usually look at the 10:00 am or 4:00 pm on the same day before changing dates."
+    ]
+   },
+   {
+    "h": "A picnic is allowed",
+    "p": [
+     "Unlike many Santa trains, Sugar Express lets you bring your own food and drinks on board. On a two-hour trip that makes the 10:00 am or 1:00 pm departure easy to plan around a meal: pack lunch or a snack box for the ride, and buy drinks on board with a card if you run short. Santa brings cookies, so there is no need to pack dessert."
+    ]
+   },
+   {
+    "h": "Rules to know",
+    "p": [
+     "Be at the station half an hour early; the railroad will not hold the train for anyone running late. Outside food and drinks are allowed, and on-board drink sales take cards only. Trains go in any weather. The historic cars have steps and none of them meet ADA standards; staff can help riders with walkers or scooters who can manage the steps. Service animals only."
     ]
    },
    {
     "h": "Sebring or Clewiston",
     "p": [
-     "The two rides are the same experience with the same ticket types and prices. Sebring has December 6 and three days just before Christmas, December 18 to 20; Clewiston has December 11 to 13 and December 22 and 23. Pick by date and drive time. Sugar Express says its steam locomotive No. 148 was built in 1920, though some trips run with a diesel."
+     "Pick by date and drive time; tickets and prices are the same. Sebring has December 6 and the run of three days from December 18 to 20. Clewiston, to the south on Lake Okeechobee, runs on the 11th, 12th and 13th and again on the 22nd and 23rd."
     ]
    }
   ],
   "qa": [
    [
     "When is the Santa Express in Sebring in 2026?",
-    "December 6, 18, 19 and 20, 2026. All four dates were bookable when checked."
+    "December 6, 18, 19 and 20, 2026, at 10:00 am, 1:00 pm and 4:00 pm. All four dates were bookable when checked."
    ],
    [
     "How much is the Sebring Santa Express?",
-    "Deluxe Coach is $60 for ages 15 and up and $50 for children 4 to 14. A First Class table for four is $340."
+    "A Deluxe Coach seat costs $50 for a child aged 4 to 14 and $60 from age 15. First Class tables for four are $340."
    ],
    [
-    "How long is the Sebring Santa Express?",
-    "About two hours round trip."
+    "Is the Sebring Santa Express pulled by a steam engine?",
+    "On December 6, according to the railroad's schedule. The December 18 to 20 trains are listed with a diesel."
    ],
    [
     "Can we bring food on the Sugar Express?",
     "Yes. You may bring your own food and drinks, and drinks are sold on board by card."
    ],
    [
+    "Where do you board in Sebring?",
+    "The railroad's Sebring ride page gives boarding details; this is the ride's first season, so check it before you leave home."
+   ],
+   [
     "Is the Sebring Santa Express the same as the Clewiston one?",
-    "Yes. Same ride, ticket types and prices; only the departure town and dates differ."
+    "It is the same ride with the same tickets and prices; the town, the dates and the departure times differ."
    ]
   ],
   "teaser": "A two-hour Santa train from Sebring on December 6 and 18 to 20, with cookies and a gift for every child. All four dates still bookable.",
@@ -228,7 +287,7 @@
    "https://sugarexpress.com/faq/",
    "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
  },
  "fl-williston": {
