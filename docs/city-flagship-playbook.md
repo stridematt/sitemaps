@@ -791,6 +791,24 @@ December 19, 2026 to Monday January 4, 2027, all zones), "en amoureux" rather th
 searches, and non-breaking spaces before : ; ? !. The Worker gives the French flagship a weekend title and description in
 French (`frCitySeo` in `worker/src/hubnet.js`).
 
+### 14.y A guide with no old address, and the New York anatomy (Frankfurt, Dec 4 2026)
+
+**English Frankfurt was the first flagship that never had a `/christmas-events/` page.** The Worker heals, folds and
+formats a city page only when it knows it by that address (`healerFor`, `MD_PAGES`, `MOVES`), so the English guide
+went out raw: no "Coming up", no top-picks fold, no explorer cards, and every leftover of the template it was built
+from (Rally's promise box, the corgi book box, both "Rally the corgi has N more" sign-up
+boxes with Paris's counts, the free and paid chips with Paris's counts, "Below is every event…"). Matt: "awful and do
+not match the nyc design at all". **Any new guide without an old address goes in `FLAGSHIP_OWN` (index.js) in the
+same PR as its routes.**
+
+**Build from the New York anatomy (3.5), never from an old city page.** The Frankfurt guides were assembled from the
+old Paris page and kept its boxes. `tools/intl/frankfurt/fix_nyc.py` is the clean-up that brought them in line:
+drop those boxes (keep `div.rtt-post__tldr`, "What Rally found": the Worker turns it into the count box), add `nav#rtt-big` (top picks, St. Nicholas, free events, two questions), a free section ahead of
+the paid one on the German guide, "Christmas events near <City>" (German: "Weihnachten in der Nähe von <Stadt>") with
+the city pages within about 70 km, and plain card names (no "2026" or capitals from the old listings). The fold bars
+follow the page's language (`FOLD_T`: German and French). Before publishing, list the `h2`s of the new page beside
+NYC's served page and check every row of 3.5.
+
 ### 14.x Book ahead (FareHarbor offers) on an international flagship (Paris, Dec 4 2026)
 
 The "Book ahead" section and the hub's Featured row both read the **rally-offers** D1 database (`worker/offers/schema.sql`), not a hand list. For a city outside the US:
