@@ -88,6 +88,7 @@ def city_of(slug, cities):
     best = None
     for cid in cities:
         if slug.endswith('-' + cid) and (best is None or len(cid) > len(best)): best = cid
+    if best is None and slug.endswith('-brooklyn-ny') and 'new-york-ny' in cities: best = 'new-york-ny'  # Brooklyn churches share the NYC guide
     return best
 
 
@@ -103,6 +104,7 @@ def load_city_overlays():
 
 def overlay_sql(L, slug, ov, verified_on, tz):
     """Replace a church's imported services with the overlay's verified ones (or none, if the overlay suppresses the church). Returns (services, verified)."""
+    verified_on = ov.get('verified_on') or verified_on  # a church read on a later day carries its own date
     L.append("DELETE FROM ce_services WHERE church_id=%s AND season=%d;" % (q(slug), SEASON))
     srcs = ov.get('sources') or []
     for u in srcs:

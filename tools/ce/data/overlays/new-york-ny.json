@@ -414,6 +414,164 @@
    "sources": [],
    "services": [],
    "suppress_reason": "Website on file (calvarygr.org) belongs to Calvary Church in Grand Rapids, MI. Times removed; needs the right New York church identified."
+  },
+  "saint-peters-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.saintpeters.org/parish-life/christmas-2026",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7586,
+    "lng": -73.9712
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Vespers: Christmas from Around the World",
+     "tags": [],
+     "note": "Festival of readings and carols with Saint Peter's Choir and jazz singer Tabreeca Woodside"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:30",
+     "end": null,
+     "name": "Christmas Eve Solemn ChristMass (Midnight Mass)",
+     "tags": [
+      "communion"
+     ],
+     "note": "English-language Mass"
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "the-first-baptist-church-in-the-city-of-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7836,
+    "lng": -73.98,
+    "street": "265 W 79th St",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10024"
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": "20:00",
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "christ-church-nyc-united-methodist-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.christchurchnyc.online/events",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7631,
+    "lng": -73.9689
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:00",
+     "name": "Christmas Eve Family Service",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:30",
+     "end": "19:30",
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "church-of-the-heavenly-rest-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7835,
+    "lng": -73.958
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "20:30",
+     "end": "21:45",
+     "name": "Christmas Eve Holy Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": "Choral prelude begins at 8:30 PM"
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "plymouth-church-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.plymouthchurch.org/advent-and-christmas",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "15:00",
+     "end": null,
+     "name": "Christmas Eve Children's Service",
+     "tags": [
+      "family"
+     ],
+     "note": "Carols, the Christmas story and a visit to the nativity; livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "The Celebration of Christmas Eve",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Candlelight Communion",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": "A quiet service of candles and communion"
+    }
+   ],
+   "verified_on": "2026-12-04"
   }
  }
 }
