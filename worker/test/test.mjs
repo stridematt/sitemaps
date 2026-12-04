@@ -15,6 +15,7 @@ const SITE = 'https://www.rallytakesthetrain.com';
 const clustersText = readFileSync(ROOT + 'tools/clusters.json', 'utf8');
 
 import { DYN } from './paths.mjs';
+import { hubAdsLean } from '../src/hubads.js';
 const pages = {
   '/christmas-events-for-kids': 'christmas-events-for-kids.html',
   '/christmas-events/denver-co': DYN + 'christmas-events_denver-co.html',
@@ -134,7 +135,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const r = await get(path);
     const out = await r.text();
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
-    const before = inlineScripts(M.siteDiet(M.noDeadline(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')), path))   // Dec 3 2026: code injection blocks only where they run (siteDiet)
+    const src0 = readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8');
+    // the events hub: banner blocks out, AdSense on first use of a feature (hubAdsLean, test/hubads.test.mjs)
+    const before = inlineScripts(M.siteDiet(M.noDeadline(path === '/christmas-events-for-kids' ? hubAdsLean(src0) : src0), path))   // Dec 3 2026: code injection blocks only where they run (siteDiet)
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
@@ -412,7 +415,7 @@ await t('both sources down and nothing saved: site still works, untagged', async
   // from any source; they are tested in test/hubnet.test.mjs, so they are taken back out here
   const ldOf = (h) => (h.match(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?christmas-events-for-kids#page(?:(?!<\/script>)[\s\S])*?<\/script>/) || [''])[0];
   const unNet = (h, e) => { const la = ldOf(h), le = ldOf(e); if (la && le && h.includes('id="xn-num-css"')) h = h.replace(la, () => le); return h.replace(/<style id="xn-num-css">[\s\S]*?<\/style>/, '').replace(/<link rel="alternate" type="text\/markdown" href="\/christmas-events-for-kids\.md"[^>]*>/, '').replace(/<div class="xn-num" id="by-the-numbers">[\s\S]*?<\/p><\/div>/, '').replace(/<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/section>/, '').replace('<a href="#this-weekend">This weekend</a>', '').replace(/<script data-cfasync="false" id="xn-wk-js">[\s\S]*?<\/script>/, ''); };
-  const exp5 = M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids')));
+  const exp5 = M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(hubAdsLean(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8'))))))), '/christmas-events-for-kids')));
   const act5 = unNet((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5);
   if (!act5.includes('id="xn-how-css"')) assert.equal(act5, exp5);
   else {
