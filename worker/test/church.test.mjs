@@ -2,7 +2,7 @@
 // Uses the real schema and the New York rows (tools/ce) in an in-memory SQLite database shaped like D1.
 import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { loadChurchInput, renderChurchPage, applyChurchPage, churchLayer, churchAssets, tzOffsetMinutes } from '../src/church-edge.js';
+import { dropPostHeader, loadChurchInput, renderChurchPage, applyChurchPage, churchLayer, churchAssets, tzOffsetMinutes } from '../src/church-edge.js';
 import { CHURCH_CSS, CHURCH_JS } from '../src/church-page.js';
 
 let n = 0;
@@ -95,6 +95,23 @@ await t('applyChurchPage swaps only the post body and the head fields; unexpecte
   assert.ok(out.includes('<section class="blog-item-comments">'), 'rest of the page intact');
   assert.equal(applyChurchPage('<html><body>no blog markup</body></html>', r), null);
   assert.equal(applyChurchPage(SQSP('x').replace('<section class="blog-item-comments">', '<section class="other">'), r), null);
+});
+
+await t('Squarespace title, date line and its Article schema are removed; the page has one h1 of its own', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  const head = '<script type="application/ld+json">{"@type":"Article","author":{"name":"Kelsey"},"datePublished":"2026-11-20"}</script><script type="application/ld+json">{"@type":"WebSite"}</script>';
+  const top = '<div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title p-name">Old title</h1></div><div class="blog-item-meta-wrapper"><div><time>Nov 20</time><div>Written by <a>Kelsey</a></div></div></div></div>';
+  const page = SQSP('<p>x</p>').replace('<article>', '<article data-content-width="narrow" style="--blog-item-custom-width: 60%;">' + top).replace('</head>', head + '</head>');
+  const out = applyChurchPage(page, r);
+  assert.ok(!out.includes('Old title') && !out.includes('Nov 20') && !out.includes('Kelsey') && !out.includes('"Article"'));
+  assert.ok(out.includes('{"@type":"WebSite"}'), 'other schema kept');
+  assert.equal((out.match(/<h1\b/g) || []).length, 1, 'exactly one h1');
+  assert.ok(out.includes('<h1>Christmas Eve at Trinity Church Wall Street</h1>') && out.includes('Thu, Dec 24, 2026 ·'));
+  assert.ok(out.includes('data-content-width="full"'));
+  const pg = '<section id="itemPagination" class="item-pagination"><a href="/churches/x"><h2 class="item-pagination-title">Christmas Eve at X, New York City (2026)</h2></a></section><footer>keep</footer>';
+  const po = dropPostHeader(pg); assert.ok(!po.includes('item-pagination') && po.includes('<footer>keep</footer>'), 'prev/next footer removed');
+  const odd = '<div class="blog-item-top-wrapper"><p>unexpected</p></div>';
+  assert.equal(dropPostHeader(odd), odd, 'unknown header markup is left alone');
 });
 
 await t('nothing changes until a church is flagged edge1; preview needs ?rtt-edge=1; errors fall back', async () => {
