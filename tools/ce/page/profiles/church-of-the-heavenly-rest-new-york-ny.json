@@ -6,5 +6,55 @@
     "url": "https://www.heavenlyrest.org/sunday-service-livestream",
     "label": "Heavenly Rest's livestream page",
     "note": "Heavenly Rest livestreams its Sunday 11 AM Eucharist and its Christmas Day service. Its Christmas Eve listing does not say whether the 8:30 PM Eucharist is streamed."
-  }
+  },
+  "story": {
+    "title": "An Art Deco church on Fifth Avenue",
+    "paras": [
+      "Heavenly Rest was formally established as an Episcopal parish on May 18, 1868. Its first church stood at 551 Fifth Avenue.",
+      "The parish later moved up Fifth Avenue to 1085 Fifth Avenue, where it worships today in a landmark Art Deco building known for its stained glass. The Christmas Eve service is a single evening Holy Eucharist, so the whole parish gathers at once."
+    ],
+    "source": {
+      "label": "Church of the Heavenly Rest: Our Episcopal Church's History",
+      "url": "https://www.heavenlyrest.org/our-history-long-view"
+    }
+  },
+  "know": [
+    {
+      "h": "Arrive for the prelude",
+      "p": "The 8:30 PM Holy Eucharist opens with a choral prelude, so getting there a little early means you hear it from the start.",
+      "src": {
+        "label": "Christmas Eve Holy Eucharist",
+        "url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist"
+      }
+    },
+    {
+      "h": "One service, no choice to make",
+      "p": "Heavenly Rest holds one Christmas Eve service. If you want a children's or early service, look at the nearby churches listed further down this page.",
+      "src": {
+        "label": "Christmas Eve Holy Eucharist",
+        "url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist"
+      }
+    }
+  ],
+  "transit": "The 6 train stops at 86th Street and 96th Street. The church is on Fifth Avenue at East 90th Street, so plan on a crosstown walk from either.",
+  "faq_extra": [
+    [
+      "Is there only one Christmas Eve service at Church of the Heavenly Rest?",
+      "Yes. The church lists a single Christmas Eve Holy Eucharist, at 8:30 PM, with a choral prelude before it."
+    ]
+  ],
+  "ready": [
+    "Aim to be in your seat for the choral prelude before the 8:30 PM Eucharist"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "Art Deco stained glass",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

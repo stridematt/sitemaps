@@ -9,5 +9,79 @@
     ],
     "basis": "Riverside lists its Christmas Eve Service for Children and Families as in the nave and online.",
     "regular": ""
-  }
+  },
+  "story": {
+    "title": "A carillon of 74 bells above Morningside Heights",
+    "paras": [
+      "Work on The Riverside Church began in 1927, and the first service took place on October 5, 1930. John D. Rockefeller Jr. gave the Laura Spelman Rockefeller Memorial Carillon in memory of his mother. It has 74 bells, and when it was enlarged for the new church it became the first carillon to pass five musical octaves.",
+      "The church is open to visitors Wednesday through Sunday from 9 AM to 5 PM, except on major holidays. Its Sunday carillon recitals can be heard online, and the 4 PM Christmas Eve service for children and families is held in the nave and online."
+    ],
+    "source": {
+      "label": "The Riverside Church: History & Archives",
+      "url": "https://www.trcnyc.org/history/"
+    }
+  },
+  "know": [
+    {
+      "h": "Step-free entrance",
+      "p": "The accessible entrance is at 91 Claremont Avenue.",
+      "src": {
+        "label": "The Riverside Church: Visit",
+        "url": "https://www.trcnyc.org/visit/"
+      }
+    },
+    {
+      "h": "Driving",
+      "p": "The Claremont Avenue Garage, run by iPark, is reached from 120th Street between Riverside Drive and Claremont Avenue. It charges a fee, with reduced rates for most worship services.",
+      "src": {
+        "label": "The Riverside Church: Visit",
+        "url": "https://www.trcnyc.org/visit/"
+      }
+    },
+    {
+      "h": "In the nave and online",
+      "p": "The 4 PM children and families service lists its venue as the nave and online, so you can join in person or from home.",
+      "src": {
+        "label": "Riverside Church: Christmas Eve for Children and Families",
+        "url": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/"
+      }
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Riverside's only listed Christmas Eve service is the one for children and families, at 4:00 PM until about 5:30 PM, held in the nave and online. The church's event page says more details are coming, so check it again closer to Christmas."
+    ],
+    "links": [
+      {
+        "label": "Riverside: Service for Children and Families",
+        "url": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/"
+      }
+    ]
+  },
+  "transit": "Take the 1 train to 116th Street, walk north on Broadway to 120th Street, turn left for one block to Claremont Avenue and turn right. The M104, M4 and M5 buses also serve the area.",
+  "faq_extra": [
+    [
+      "Where is the accessible entrance at The Riverside Church?",
+      "At 91 Claremont Avenue, according to the church."
+    ],
+    [
+      "Where can I park for Christmas Eve at Riverside?",
+      "The Claremont Avenue Garage, operated by iPark, is reached from 120th Street between Riverside Drive and Claremont Avenue. There is a fee, with reduced rates for most worship services,."
+    ]
+  ],
+  "ready": [
+    "Use the Claremont Avenue entrance at 91 Claremont Avenue if you need step-free access"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "The carillon bells",
+    "Rally says hi!",
+    "A twinkling light",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

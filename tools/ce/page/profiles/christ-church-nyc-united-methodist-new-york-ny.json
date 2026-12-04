@@ -6,5 +6,102 @@
     "url": "https://www.youtube.com/channel/UCaIEsxqUTD1GKGRdPiao9VQ",
     "label": "Christ Church NYC on YouTube",
     "note": "The church livestreams its 11 AM Sunday service from 524 Park Avenue. Its Christmas Eve listings do not say whether those services are streamed, so check the church."
-  }
+  },
+  "story": {
+    "title": "A Methodist church on the corner of Park and 60th",
+    "paras": [
+      "Christ Church stands on the northwest corner of Park Avenue and 60th Street. It is a Methodist congregation, part of the movement John Wesley began at Oxford in 1729, and it describes itself as a Reconciling Congregation that is open and affirming of LGBTQIA+ people.",
+      "On a normal Sunday the church worships at 11 AM with a professional choir and holds communion once a month. It streams worship and keeps the video up afterward for anyone who wants to watch again."
+    ],
+    "source": {
+      "label": "Christ Church NYC: Our History",
+      "url": "https://www.christchurchnyc.online/our-history"
+    }
+  },
+  "know": [
+    {
+      "h": "Where to find it",
+      "p": "524 Park Avenue at 60th Street, on the northwest corner.",
+      "src": {
+        "label": "Christ Church NYC: Location",
+        "url": "https://www.christchurchnyc.online/location"
+      }
+    },
+    {
+      "h": "Two services, two moods",
+      "p": "The 4 PM Family Service is the one built for children. The 6:30 PM Christmas Eve Service is the evening service for everyone.",
+      "src": {
+        "label": "Christ Church NYC: Events",
+        "url": "https://www.christchurchnyc.online/events"
+      }
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 4:00 PM Christmas Eve Family Service is the one aimed at young children. Earlier in the month, on Sunday, Dec 13 at 12:30 PM, the church holds its Kids & Youth Christmas Pageant & Feast, and the children's choir sings in worship that morning.",
+      "If your child wants to take part, ask the church before the 13th. Its calendar lists the pageant but does not say how to sign up."
+    ],
+    "links": [
+      {
+        "label": "Christ Church: Kids & Youth Christmas Pageant & Feast",
+        "url": "https://www.christchurchnyc.online/events/christ-church-christmas-pageant"
+      }
+    ]
+  },
+  "transit": "The 4, 5, 6, N, R and W stop at Lexington Avenue and 59th Street, a short walk east to Park Avenue.",
+  "also": [
+    {
+      "when": "Fri, Dec 11 · 7:30 PM",
+      "what": "Christmas Choir Concert",
+      "where": "Christ Church",
+      "note": "",
+      "url": "https://www.christchurchnyc.online/events/christmas-choir-concert"
+    },
+    {
+      "when": "Sun, Dec 13 · 12:30 PM",
+      "what": "Kids & Youth Christmas Pageant & Feast",
+      "where": "Christ Church",
+      "note": "",
+      "url": "https://www.christchurchnyc.online/events/christ-church-christmas-pageant"
+    },
+    {
+      "when": "Mon, Dec 21 · 6:30 PM",
+      "what": "The Longest Night",
+      "where": "Christ Church",
+      "note": "",
+      "url": "https://www.christchurchnyc.online/events/the-longest-night"
+    },
+    {
+      "when": "Thu, Dec 31 · 6:30 PM",
+      "what": "Watchnight Service",
+      "where": "Christ Church",
+      "note": "",
+      "url": "https://www.christchurchnyc.online/events/watchnight-service"
+    }
+  ],
+  "faq_extra": [
+    [
+      "Which Christmas Eve service at Christ Church is best for young children?",
+      "The 4:00 PM Family Service. The 6:30 PM service is the evening Christmas Eve service for the whole congregation."
+    ],
+    [
+      "Does Christ Church livestream its services?",
+      "Christ Church livestreams its Sunday worship and keeps the video up afterward. Its pages do not say whether the Christmas Eve services will be streamed, so check with the church."
+    ]
+  ],
+  "ready": [
+    "The 4 PM Family Service is the shorter, child-friendly one, and the 6:30 PM service is the evening service"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A choir sings",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

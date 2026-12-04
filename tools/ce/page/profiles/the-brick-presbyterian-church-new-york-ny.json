@@ -4,5 +4,68 @@
     "url": "https://www.brickchurch.org/listen",
     "label": "Brick Church's worship videos",
     "note": "Brick Church shares worship on YouTube and Vimeo; check its page for what is streamed on Christmas Eve."
-  }
+  },
+  "story": {
+    "title": "Why it is called the Brick Church",
+    "paras": [
+      "Brick Presbyterian has served New York since 1767. It is named for its building material: the congregation raised a brick church near City Hall Park that year, at a time when a brick church was a surprise. A second brick church stood at Fifth Avenue and 37th Street, on a site Lord & Taylor later occupied.",
+      "The present church, at Park Avenue and 91st Street, was finished in 1940."
+    ],
+    "source": {
+      "label": "Brick Presbyterian Church: How the Brick Church Got Its Name",
+      "url": "https://www.brickchurch.org/post/how-the-brick-church-got-its-name"
+    }
+  },
+  "know": [
+    {
+      "h": "A children's pageant, then candlelight",
+      "p": "The 4 PM service is the Children's Christmas Pageant. The 10 PM Candlelight Communion Service is the late one.",
+      "src": {
+        "label": "Brick Church: Christmas Eve Day Services",
+        "url": "https://www.brickchurch.org/events-1/christmas-eve-day-services-4"
+      }
+    },
+    {
+      "h": "Children lead the story",
+      "p": "Brick says its Christmas pageant is led by children as the Christmas storytellers.",
+      "src": {
+        "label": "Brick Presbyterian Church",
+        "url": "https://www.brickchurch.org/"
+      }
+    }
+  ],
+  "transit": "The 6 train stops at 86th Street and 96th Street, each a walk of several blocks to Park Avenue and 91st Street.",
+  "also": [
+    {
+      "when": "Sun, Dec 6 · 6:30 PM",
+      "what": "Park Avenue Tree Lighting",
+      "where": "The Sanctuary Steps, 1140 Park Avenue",
+      "note": "",
+      "url": "https://www.brickchurch.org/events-1/park-avenue-tree-lighting-4"
+    }
+  ],
+  "faq_extra": [
+    [
+      "Why is it called the Brick Church?",
+      "Because of its building material. The congregation's first church, built in 1767, was brick, and each of its three buildings since has been too, according to the church."
+    ],
+    [
+      "Is there a children's service at Brick Church on Christmas Eve?",
+      "Yes. The 4:00 PM service is the Children's Christmas Pageant."
+    ]
+  ],
+  "ready": [
+    "The 4 PM Children's Christmas Pageant is the family service. The 10 PM Candlelight Communion is the late one"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A red brick wall",
+    "A wreath or garland",
+    "A little one yawns",
+    "A child tells the story"
+  ]
 }
