@@ -8619,6 +8619,12 @@ __name(serveLlms, "serveLlms");
 /* Dec 1 2026 (owner): duplicate event pages merged into one. The duplicate's card is off its city page; the
    Squarespace page itself stays published but is never served. */
 var RTT_REDIRECTS = {
+  // Dec 3 2026 (Matt: "merge the duplicate event pages"): same event, same date and place; the page a flagship guide
+  // links (or the organiser's own name for the event) is kept
+  "/christmas-events/oak-ridge-tree-lighting-ceremony-tn": "/christmas-events/tree-lighting-ceremony-oak-ridge-tn",
+  "/christmas-events/oak-ridge-annual-christmas-parade-tn": "/christmas-events/annual-christmas-parade-oak-ridge-tn",
+  "/christmas-events/victorian-country-christmas-puyallup-wa": "/christmas-events/victorian-christmas-festival-puyallup-wa",
+  "/christmas-events/cookies-with-santa-session-1-graham-nc": "/christmas-events/cookies-with-santa-at-the-childrens-museum-of-alamance-county-graham-nc",
   // Dec 3 2026 (Matt: "301 redirect to fix any duplicate event pages"): live event pages with the same host link,
   // start date, language and town and the same name; the page the city page links to is kept (database query + check)
   "/christmas-events/heidelberger-weihnachtsmarkt-mit-historischem-springpferdchen-karussell-de": "/christmas-events/heidelberger-weihnachtsmarkt-in-der-altstadt-de",
