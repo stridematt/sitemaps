@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { hubCopy, hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
+import { HUB_MORE_JS, hubCopy, hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
 const N = { day: "2026-12-03", wk: ["2026-12-05", "2026-12-06"], events: 30198, cities: 3276, countries: 46, free: 9120, weekend: 6400, trains: 412, trainStates: 47, churches: 20907, eveCities: 1839, guides: 55,
   list: Array.from({ length: 6 }, (_, i) => ({ slug: "ev-" + i, name: "Event & " + i, city: "City" + i, st: "TX", s: "2026-12-05", e: i ? "2026-12-06" : "2026-12-05", free: i % 2 })) };
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
@@ -42,4 +42,20 @@ t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema",
   assert.equal(hubCopy(o, N), o);   // once only
   assert.ok(!/[—–!]|magical/i.test(o.replace(/<style[\s\S]*?<\/style>/g, "")));
 });
+{ const { JSDOM } = await import("jsdom");
+  const row = (nm) => `<li class="xn-item"><span class="xn-row__t"><a class="xn-row" href="/x"><span class="xn-row__n">${nm}</span></a></span></li>`;
+  const pop = (k) => '<h3 class="xn-grp">Popular around the world</h3><ul class="xn-list xn-list--pop" role="list">' + Array.from({ length: k }, (_, i) => row("City " + i)).join("") + "</ul>";
+  const dom = new JSDOM(`<!doctype html><body><div id="xn-out"><h3 class="xn-grp">Near you</h3><ul class="xn-list">${row("A") + row("B") + row("C") + row("D") + row("E")}</ul>${pop(12)}</div><section data-tr-now><ul data-tr-now-list>${Array.from({ length: 8 }, (_, i) => `<li><a class="rtt-tr__row" href="/e"><span class="rtt-tr__nm">Event ${i}</span></a></li>`).join("")}</ul></section><script>${HUB_MORE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")}</script></body>`, { runScripts: "dangerously" });
+  await new Promise((r) => setTimeout(r, 50));
+  const d = dom.window.document, popUl = d.querySelector(".xn-list--pop");
+  t("teaser: Popular shows 3, a Show 9 more cities button with the next names", () => {
+    assert.equal(popUl.querySelectorAll("li:not(.xn-cut)").length, 3); const b = popUl.nextElementSibling;
+    assert.equal(b.className, "xn-morebtn"); assert.match(b.textContent, /Show 9 more cities/); assert.match(b.textContent, /City 3, City 4 and more/);
+    b.click(); assert.equal(popUl.querySelectorAll(".xn-cut").length, 0); assert.match(b.textContent, /Show fewer/); b.click(); assert.equal(popUl.querySelectorAll(".xn-cut").length, 9);
+    assert.equal(d.querySelector(".xn-list:not(.xn-list--pop)").querySelectorAll(".xn-cut").length, 0);   // Near you stays whole
+    const nw = d.querySelector("[data-tr-now-list]"); assert.equal(nw.querySelectorAll(".xn-cut").length, 5); assert.match(nw.nextElementSibling.textContent, /Show 5 more events on today/);
+  });
+  d.getElementById("xn-out").innerHTML = pop(6); await new Promise((r) => setTimeout(r, 150));
+  t("teaser: a redrawn list is folded again", () => { const u = d.querySelector(".xn-list--pop"); assert.equal(u.querySelectorAll(".xn-cut").length, 3); assert.match(u.nextElementSibling.textContent, /Show 3 more cities/); });
+}
 console.log(n, "tests passed");
