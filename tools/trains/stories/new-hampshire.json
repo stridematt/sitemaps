@@ -10,6 +10,18 @@
     ]
    },
    {
+    "h": "Santa is a guest, not the main act",
+    "p": [
+     "The Conway Scenic describes Santa and his elves as making guest appearances, and says Santa may even appear, so this is first a scenic winter ride in decorated heritage cars and second a Santa visit. That makes it a good fit for a toddler's first train ride or a family that wants a relaxed hour, and less so for a child who expects a long one-to-one chat with Santa. If a Santa visit is the point, tell your children he might come by rather than promising it."
+    ]
+   },
+   {
+    "h": "Morning, midday or afternoon",
+    "p": [
+     "The 9:30 am train is back by about 10:50 at the latest, early enough for a morning outing with a baby. The 11:30 am train runs over lunch, so eat first or plan a late lunch in the village afterward. The 1:30 pm train returns by mid afternoon and is the one to pick if you are driving in from farther away that morning. Since the trip runs 60 to 80 minutes, allow the longer end when you plan what comes next."
+    ]
+   },
+   {
     "h": "On the day",
     "p": [
      "Arrive at least 45 minutes before your departure; the railroad asks for this to avoid disappointment. The train leaves from and returns to North Conway Station, so there is no transfer. Pick the departure that fits your day: 9:30 am, 11:30 am or 1:30 pm."
@@ -25,6 +37,25 @@
     "h": "Want a bigger Santa visit",
     "p": [
      "Here Santa is a guest appearance on a scenic ride. For a longer evening with a stop at Santa's Workshop, Journey to the North Pole uses the same North Conway station on evenings from late November to December 23, with coach seats at $75. In Lincoln, the Granite State Railway's Santa Express has Santa and Mrs. Claus visiting each car, with coach from $27."
+    ]
+   },
+   {
+    "h": "The cars and the classes",
+    "p": [
+     "Coach seats are in restored early to mid-century cars that are heated and have windows that open, and they are the value choice. Comfort Class gives more room. The Observation Dome puts you upstairs with the widest view of the Conway Branch and the mountains. Toddlers 3 and under ride free only in coach; in Comfort they pay $16 and in the dome $34.",
+     "The historic cars are not fully accessible, but the railroad has a mobile lift to help passengers board, so mention it when you book."
+    ]
+   },
+   {
+    "h": "Food, drinks and tickets",
+    "p": [
+     "You can bring your own drinks, but outside food is not allowed on board, so feed the children before you come. Pick up tickets bought online at North Conway Station before boarding, and check the railroad's website the day before for boarding times. Arriving 45 minutes ahead leaves time for both and for a look around the 1874 station."
+    ]
+   },
+   {
+    "h": "If Santa dates are full",
+    "p": [
+     "The railroad's Snow Train makes a similar one-hour trip down and back on the Conway Branch from $27, without the Santa theme, and the Winter Mountaineer runs about four hours over Crawford Notch from $83 for older children who want more mountains."
     ]
    }
   ],
@@ -48,6 +79,26 @@
    [
     "What is the Conway Scenic cancellation policy?",
     "Cancel at least 72 hours ahead to rebook or get a credit good for a year. No credit inside 72 hours."
+   ],
+   [
+    "Can we bring snacks on Santa's Holiday Special?",
+    "You can bring your own drinks, but outside food is not allowed on board."
+   ],
+   [
+    "Is the Conway Scenic holiday train wheelchair accessible?",
+    "The historic cars are not fully accessible, but a mobile lift helps passengers board."
+   ],
+   [
+    "Is Santa guaranteed on Santa's Holiday Special?",
+    "No. The railroad says Santa and his elves may make guest appearances, so treat a visit as a likely bonus."
+   ],
+   [
+    "Which Santa's Holiday Special departure is best for a baby?",
+    "The 9:30 am train is the earliest and is back by mid morning; the trip runs 60 to 80 minutes."
+   ],
+   [
+    "Do toddlers pay on Santa's Holiday Special?",
+    "Not in coach, where children 3 and under ride free. They pay $16 in Comfort Class and $34 in the Observation Dome."
    ]
   ],
   "teaser": "A 60 to 80 minute daytime holiday train from North Conway with Santa on board, $21 for kids, free under 4. December dates still open.",
@@ -56,76 +107,214 @@
    "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
    "https://www.conwayscenic.com/cancellation-policy-notch-train/",
    "https://www.journeytothenorthpole.org/ticketlevels",
-   "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes"
+   "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
+   "https://www.conwayscenic.com/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662"
  },
  "nh-conway-evening": {
-  "lede": "Journey to the North Pole is an evening event run by the Believe in Books Literacy Foundation, a children's literacy charity, on the Conway Scenic Railroad from North Conway. It includes a train ride and a visit to Santa's Workshop. The early show boards at 4:15 pm and leaves at 4:30 pm, and the late show boards at 6:55 pm and leaves at 7:10 pm. It runs on November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23, with Sundays early show only.",
+  "lede": "This evening Santa production borrows the Conway Scenic Railroad's train at North Conway Station, the railroad's 1874 Victorian depot in the heart of North Conway Village, for a roughly 150 minute outing that includes time inside Santa's Workshop. The Believe in Books Literacy Foundation runs it as a fundraiser for children's literacy. Shows leave at 4:30 pm (boarding 4:15 pm) and 7:10 pm (boarding 6:55 pm) on November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23.",
   "sections": [
    {
-    "h": "Prices",
+    "h": "Boarding at the 1874 station",
     "p": [
-     "Coach seats are $75, First Class $90 and Upper Dome $105, on a restored dome car. Every ticket includes the full event. First Class and Upper Dome add up-front seating at Santa's Workshop, and children get a coloring book on the train."
+     "North Conway Station, at 38 Norcross Circle, was built in 1874 and is the Conway Scenic Railroad's home depot. Regular passenger trains stopped coming to North Conway in the 1960s, and volunteers restored the station and its roundhouse when the excursion railroad began in 1974. It is worth a photo on the platform before you board, so give yourself a few spare minutes before 4:15 pm or 6:55 pm."
     ]
    },
    {
-    "h": "Before you buy",
+    "h": "The railroad behind the train",
     "p": [
-     "All tickets are non-refundable. If you can't go, you can give or sell your tickets to someone else by calling the office, or pay a $6 per ticket fee to exchange, and no transfers are allowed within 48 hours of boarding. Seats are assigned when you buy and can no longer be changed, so buy your whole party's seats in one order. Children under 1 do not need a ticket. You can buy up to 12 tickets online, and the organizers say what is online is all there is, so calling will not find more.",
-     "The organizers say some dates may already be sold out or low, so check the ticket site rather than waiting."
+     "Journey to the North Pole uses the Conway Scenic Railroad's equipment and depot. North Conway's first railroad opened in 1871 as the Portland & Ogdensburg, later Maine Central's Mountain Division through Crawford Notch, and a second line followed in 1872 that became the Boston & Maine's Conway Branch. When regular passenger trains ended in the 1960s, the station and yard went quiet.",
+     "In February 1968 Dwight Smith rode into town on a re-created Snow Train excursion, saw the old station, roundhouse and mountains, and with Carroll Reed and William Levy started the Conway Scenic Railroad. It sold its first 94 excursion tickets on August 4, 1974, mostly behind steam locomotive 7470, and the railroad still marks that date every year. Since 1995 it has also run through Crawford Notch on the former Mountain Division."
     ]
    },
    {
-    "h": "What to bring",
+    "h": "Which night and which show",
     "p": [
-     "Part of the event is outdoors and it runs in any weather. Children are encouraged to come in pajamas, with proper winter layers on top. An optional Santa gift set, $35.90 with shipping, is mailed to your home before the trip, and orders placed within 10 days of your date may not arrive in time."
+     "North Conway has more dates than Lincoln: it adds Sunday, November 29 and Thursday, December 10. On Sundays only the 4:30 pm show runs. Expect the first show home a little before 7 pm and the second one close to 9:40 pm.",
+     "As of November 2 the organizers showed seats on every show but flagged the 4:30 pm shows of November 27 and 28 and December 5, 12 and 19 as close to selling out. When an early show is gone, the later one that evening may still have room."
     ]
    },
    {
-    "h": "Access",
+    "h": "Three seat levels and the dome",
     "p": [
-     "Train doorways are 24 inches wide. Wheelchair seating in North Conway is in the Bemis car, Coach Class only, and the organizers ask you to call their office after buying to tell them about any mobility needs. Seating in Santa's Workshop is general admission, with limited seats held for guests with disabilities. Only certified service dogs are allowed."
+     "Coach is $75, First Class $90 and Upper Dome $105. Upper Dome seats are in a restored dome car, the top level on the North Conway train; Lincoln does not sell it. First Class and Upper Dome both come with seats toward the front inside Santa's Workshop and coloring books for the kids. Coach riders get the same show from farther back."
     ]
    },
    {
-    "h": "A shorter, cheaper option",
+    "h": "For wheelchair users",
     "p": [
-     "For a daytime ride, the Conway Scenic Railroad's own Santa's Holiday Special leaves the same station at 9:30 am, 11:30 am and 1:30 pm, with coach at $27 for adults and $21 for children and Santa making a guest appearance."
+     "In North Conway the wheelchair seating is in the Bemis car and is sold in Coach Class only, the least expensive level. Buy Coach, then phone the organizers' office to explain what you need. Doorways on the cars are 24 inches wide. Only certified service dogs are allowed on board, and inside Santa's Workshop a few seats are held for guests with disabilities while the rest is general admission."
+    ]
+   },
+   {
+    "h": "Rules worth reading twice",
+    "p": [
+     "Nothing is refunded. If a child gets sick, the options are to pass the tickets to someone else through the office or to exchange them, which costs $6 a ticket, and transfers close 48 hours before boarding. Seat numbers are fixed at checkout, so a single order is the only way to make sure the group sits together; up to 12 tickets can be bought online. Infants under a year old need no ticket, and the organizers say there are no extra seats held back for phone orders."
+    ]
+   },
+   {
+    "h": "What to wear and bring",
+    "p": [
+     "Pajamas are encouraged for children, but the evening includes time outdoors and runs whatever the weather does, so add boots and a winter coat on top. If you want the optional gift set, a $35.90 box shipped before your date with a coloring book, a candy stocking, an unwritten Santa letter and a stuffed animal, place the order more than 10 days ahead."
+    ]
+   },
+   {
+    "h": "Before or after in North Conway Village",
+    "p": [
+     "Because the station is in the village center, you can plan dinner in town before the late show or after the early one. If you have a free morning, the Conway Scenic Railroad's own Santa's Holiday Special runs from the same platform at 9:30 am, 11:30 am and 1:30 pm on its December weekends, 60 to 80 minutes down the Conway Branch, with coach at $27 for adults and $21 for children 4 to 12."
+    ]
+   },
+   {
+    "h": "North Conway or Lincoln",
+    "p": [
+     "Lincoln, about 30 miles away on the Granite State Railway, runs the same show. North Conway is the pick if you want dome seats, the extra Sunday and Thursday dates, or wheelchair seating at the Coach price; Lincoln is the pick if you want its Premier or Presidential levels."
+    ]
+   },
+   {
+    "h": "Other winter trains from the same platform",
+    "p": [
+     "If your children love the evening and want more, the Conway Scenic runs its own trains from North Conway Station all winter. The Snow Train is about an hour down and back on the Conway Branch, from $27. The Winter Mountaineer leaves at 10:30 am on select dates from November 28 through March 2027 and climbs over Crawford Notch in a mid-century streamlined train, about four hours, from $83. Those are better for older children; the one-hour trips suit preschoolers."
+    ]
+   },
+   {
+    "h": "Timing a North Conway night",
+    "p": [
+     "For the early departure, plan to be parked by 4:00 pm so you can walk to the platform, find your assigned car and board when it opens at 4:15 pm. For the late departure, boarding opens at 6:55 pm. Bedtime math matters more here than on a short day ride: two and a half hours plus the drive home means a late show can mean bed after 10 pm for families staying outside the village."
+    ]
+   },
+   {
+    "h": "What it costs a family of four in North Conway",
+    "p": [
+     "A party of two parents and two kids spends $300 for four Coach seats, $360 for First Class or $420 for the Upper Dome. A baby under 1 rides free. Add $35.90 per child if you want the mailed gift set. For comparison, the same family pays $96 in coach on the Conway Scenic's daytime Santa's Holiday Special, where children 3 and under ride free in coach, and $196 in its Observation Dome."
+    ]
+   },
+   {
+    "h": "Daytime Santa or evening Workshop",
+    "p": [
+     "Both of North Conway's Santa trains leave from the same platform, but they are different outings. Santa's Holiday Special is a scenic ride of an hour or a little more where Santa and his elves may make a guest appearance, so it suits toddlers and a tight budget. the evening production is a ticketed show of roughly 150 minutes that ends with a visit inside Santa's Workshop, so it suits children old enough to enjoy an evening out and families who want Santa to be the whole point."
+    ]
+   },
+   {
+    "h": "A short checklist",
+    "p": [
+     "Before you pay, decide on the 4:30 pm or 7:10 pm show, pick Coach, First Class or Upper Dome, and count every traveler aged 1 and up so they all go in one order. If you need wheelchair seating, it is Coach in the Bemis car. Order the gift set early if you want it. After checkout, seats cannot be moved and money cannot be refunded."
+    ]
+   },
+   {
+    "h": "If you come back in another season",
+    "p": [
+     "The Conway Scenic operates year round. Its Valley Train runs south to Conway, and the Mountaineer goes west through Crawford Notch, with the Budd Vista Dome car Rhonda Lee on that train. A family that enjoyed the December evening can ride the same railroad in leaf season or summer and see the mountains by daylight."
+    ]
+   },
+   {
+    "h": "When the forecast turns",
+    "p": [
+     "Mount Washington Valley evenings can bring snow, and the organizers are clear that the event runs whatever the weather. Tickets cannot be refunded, so a bad forecast leaves you two choices while there is still time: transfer the seats to another family through the office or exchange them for the $6 fee. Both close 48 hours before boarding, so make the call two or three days out."
     ]
    }
   ],
   "qa": [
    [
     "When is Journey to the North Pole in North Conway in 2026?",
-    "November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23, at 4:30 pm and 7:10 pm; Sundays have only the 4:30 pm show."
+    "November 27 to 29 and December 4 to 6, 10 to 13, 18 to 20, 22 and 23, at 4:30 pm and 7:10 pm; Sundays have the 4:30 pm show only."
    ],
    [
-    "How much are Journey to the North Pole tickets?",
-    "Coach is $75, First Class $90 and Upper Dome $105 in North Conway."
+    "Where do you board in North Conway?",
+    "At North Conway Station, 38 Norcross Circle, the Conway Scenic Railroad's 1874 depot in North Conway Village."
    ],
    [
-    "Can I get a refund for Journey to the North Pole?",
-    "No. Tickets are non-refundable, but you can give or sell them to someone else, or exchange for $6 a ticket."
+    "What is Upper Dome?",
+    "The top seat level in North Conway, $105, in a restored dome car, with up-front seating in Santa's Workshop."
    ],
    [
-    "Does a baby need a ticket for Journey to the North Pole?",
-    "Children under 1 do not need a ticket. Everyone else does."
+    "Which car has wheelchair seating in North Conway?",
+    "The Bemis car, in Coach Class. Call the organizers after buying so they know what you need."
    ],
    [
-    "Should kids wear pajamas to Journey to the North Pole?",
-    "The organizers encourage pajamas, with warm layers, because part of the event is outdoors."
+    "What time does the late show get back?",
+    "It leaves at 7:10 pm and the outing takes about two and a half hours, so plan on being back around 9:40 pm."
+   ],
+   [
+    "Can we bring our dog?",
+    "Only certified service dogs are allowed."
+   ],
+   [
+    "Is the North Conway train the Conway Scenic Railroad?",
+    "The train and station are the Conway Scenic Railroad's, but Journey to the North Pole is a separate event run by the Believe in Books Literacy Foundation and sold on its own site."
+   ],
+   [
+    "How old is North Conway Station?",
+    "The Conway Scenic Railroad dates its Victorian station to 1874."
+   ],
+   [
+    "Is Journey to the North Pole better than Santa's Holiday Special for toddlers?",
+    "For most toddlers the daytime Santa's Holiday Special, about an hour and free for 3 and under in coach, is the easier choice. Journey to the North Pole runs about two and a half hours in the evening."
+   ],
+   [
+    "How much is Journey to the North Pole for a family of four?",
+    "In North Conway, $300 in Coach, $360 in First Class or $420 in Upper Dome for two adults and two children."
+   ],
+   [
+    "Do I buy Journey to the North Pole tickets from the Conway Scenic Railroad?",
+    "No. Tickets are sold on the Journey to the North Pole site; the Conway Scenic sells its own daytime Santa's Holiday Special separately."
+   ],
+   [
+    "Who started the Conway Scenic Railroad?",
+    "Dwight Smith, with Carroll Reed and William Levy. Its first excursion tickets were sold on August 4, 1974."
+   ],
+   [
+    "Is there a Journey to the North Pole show on Thursday, December 10 in North Conway?",
+    "Yes. North Conway runs on December 10; Lincoln does not."
+   ],
+   [
+    "What is the cheapest way to do Journey to the North Pole in North Conway?",
+    "A Coach seat at $75. It includes the whole evening and the Workshop visit, with seats farther from Santa."
+   ],
+   [
+    "When does boarding start for the late show in North Conway?",
+    "At 6:55 pm, for a 7:10 pm departure."
+   ],
+   [
+    "Is North Conway Station easy to find?",
+    "It is in the center of North Conway Village, at 38 Norcross Circle."
+   ],
+   [
+    "Does the North Conway show run if it snows?",
+    "Yes. The organizers say it runs regardless of weather, and part of it is outdoors."
+   ],
+   [
+    "Which car do I ride in with Upper Dome tickets?",
+    "The restored dome car, the North Conway train's top seat level at $105."
+   ],
+   [
+    "Is there a Journey to the North Pole show on Sunday, November 29?",
+    "Yes, in North Conway only, at 4:30 pm. Lincoln has no show that day."
+   ],
+   [
+    "What steam locomotive pulled the first Conway Scenic trains?",
+    "Locomotive 47, numbered 7470, hauled most of the railroad's early excursions in the 1970s."
+   ],
+   [
+    "Why is it called the Conway Branch?",
+    "The line south from North Conway opened in 1872 and became the Boston & Maine's Conway Branch, which the Conway Scenic restored for its first excursions."
+   ],
+   [
+    "Can grandparents join us in the same row?",
+    "Only if everyone is bought in one order, since seats are assigned at checkout and cannot be changed later."
    ]
   ],
-  "teaser": "An evening train and Santa's Workshop visit from North Conway, a fundraiser for children's literacy, from $75 a seat.",
+  "teaser": "An evening train and Santa's Workshop visit from North Conway's 1874 station, a fundraiser for children's literacy, from $75 a seat.",
   "sources": [
    "https://www.journeytothenorthpole.org/ticketlevels",
    "https://www.journeytothenorthpole.org/tickets",
    "https://www.journeytothenorthpole.org/about-6-1",
+   "https://www.conwayscenic.com/",
+   "https://www.conwayscenic.com/conway-scenic-railroad-our-story/",
    "https://www.conwayscenic.com/excursions/santas-holiday-express/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "nh-lincoln-day": {
   "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Every December date was bookable when this page was checked. Coach is about $27 for children.",
@@ -134,6 +323,13 @@
     "h": "Prices",
     "p": [
      "Coach is $29.79 for adults 13 and up, $26.96 for children 3 to 12, and free for toddlers, including fees. The booking page lists Premier from $54.99, Crown Class from $49.73 and First Class from $45.53."
+    ]
+   },
+   {
+    "h": "Noon or 2:00 pm",
+    "p": [
+     "Saturdays and Sundays have two trains, at noon and 2:00 pm, and so did Friday, November 27. The other Fridays in December, and Tuesday and Wednesday, December 22 and 23, have only the 2:00 pm train. With an hour on board, the noon train has you back for a late lunch and a nap, while the 2:00 pm train is back around 3:00 pm and suits children who nap in the morning or not at all.",
+     "Weekday 2:00 pm trains on the last two days before Christmas are handy for families already on school break, when weekend trains are the first to fill."
     ]
    },
    {
@@ -154,6 +350,24 @@
     "h": "Other choices nearby",
     "p": [
      "On evenings from November 27 to December 23, Journey to the North Pole also leaves from Lincoln, a longer outing that stops at Santa's Workshop, with seats from $75. In North Conway, the Conway Scenic Railroad's Santa's Holiday Special runs 60 to 80 minutes with Santa making a guest appearance, coach $21 for children."
+    ]
+   },
+   {
+    "h": "On board the Santa Express",
+    "p": [
+     "The railway describes a 60-minute run through winter woods as the train winds along the Pemigewasset River, with Christmas music, decorations, chocolate chip cookies and elves. Santa and Mrs. Claus come through to hear each child's wishes, so have your camera out once they reach your car. In Coach the letter to Santa is part of the visit, so a child who has practiced what to write will get more out of it."
+    ]
+   },
+   {
+    "h": "Arriving at Lincoln Station",
+    "p": [
+     "The Granite State Railway asks train riders to arrive at least 30 minutes before departure. Parking is free in front of the station. Show your confirmation email on your phone or printed; the railway takes Visa, Mastercard and American Express. Strollers cannot be used on the train, so carry little ones aboard and leave the stroller in the car. There are restrooms on the cars, but the railway suggests using the station's first."
+    ]
+   },
+   {
+    "h": "Wheelchairs and food",
+    "p": [
+     "Lincoln Station has a wheelchair lift. The railway's limit is a chair no wider than 24 inches, and motorized scooters cannot ride. Only ADA service dogs are allowed. A small cooler that fits under your seat is fine, and the station gift shop sells snacks, soft drinks and water; alcohol is not allowed."
     ]
    }
   ],
@@ -181,6 +395,18 @@
    [
     "What is included with a Santa Express coach ticket?",
     "A candy cane, a sleigh bell, a visit from Santa and the chance to write him a letter."
+   ],
+   [
+    "How early should we get to Lincoln Station for the Santa Express?",
+    "The Granite State Railway asks for at least 30 minutes before departure. Parking in front of the station is free."
+   ],
+   [
+    "Can I bring a stroller on the Santa Express?",
+    "No. Strollers cannot be used aboard, so leave it in the car."
+   ],
+   [
+    "Is there a Santa Express on weekdays?",
+    "Fridays in December at 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm."
    ]
   ],
   "teaser": "An hour on the Pemigewasset River from Lincoln with Santa and Mrs. Claus, coach about $27 for kids. Every December date still open.",
@@ -189,62 +415,192 @@
    "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
    "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
    "https://www.journeytothenorthpole.org/ticketlevels",
-   "https://www.conwayscenic.com/excursions/santas-holiday-express/"
+   "https://www.conwayscenic.com/excursions/santas-holiday-express/",
+   "https://gsscenic.com/frequently-asked-questions/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes"
  },
  "nh-lincoln-evening": {
-  "lede": "Journey to the North Pole also runs from Lincoln on the Granite State Railway, put on by the Believe in Books Literacy Foundation, a children's literacy charity. It includes a train ride and a visit to Santa's Workshop. The early show boards at 4:15 pm and leaves at 4:30 pm, and the late show leaves at 7:10 pm. Lincoln dates are November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23; December 6, 13, 20, 22 and 23 have the early show only.",
+  "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",
   "sections": [
    {
-    "h": "Prices",
+    "h": "Early show or late show in Lincoln",
     "p": [
-     "Lincoln has four seat levels: Coach $75, First Class $90, Premier $95 and Presidential $105. Premier and Presidential are sold only in Lincoln. Every ticket includes the full event. First Class, Premier and Presidential add up-front seating at Santa's Workshop, and children get a coloring book on the train."
+     "The early show leaves at 4:30 pm, and families are asked to board from 4:15 pm. With about two and a half hours for the whole outing, that puts you back at the station around 7:00 pm, which works for children who are asleep by eight. The late show leaves at 7:10 pm and returns around 9:40 pm, a better fit for older children or for families sleeping in Lincoln that night.",
+     "On December 6, 13, 20, 22 and 23 only the 4:30 pm show runs. In early November the organizers listed the early shows on December 5 and 12 as nearly full; if one of those is gone, look at the 7:10 pm show on the same night."
     ]
    },
    {
-    "h": "Before you buy",
+    "h": "At Lincoln Station",
     "p": [
-     "All tickets are non-refundable. If you can't go, you can give or sell your tickets to someone else by calling the office, or pay a $6 per ticket fee to exchange, and no transfers are allowed within 48 hours of boarding. Seats are assigned when you buy and can no longer be changed, so buy your whole party's seats in one order. Children under 1 do not need a ticket. You can buy up to 12 tickets online, and the organizers say what is online is all there is, so calling will not find more.",
-     "The organizers say some dates may already be sold out or low."
+     "Lincoln Station sits at 64 Railroad Street in downtown Lincoln, and the Granite State Railway calls it its historic Lincoln Depot, the gateway to the White Mountains. The railway says there is ample free parking in front of the station, with room for RVs and tour coaches, so you do not need to hunt for a spot on a busy Saturday night.",
+     "The railway's own house rules for its Lincoln trains are worth knowing before an evening out: strollers cannot be used aboard, so leave yours in the car; the passenger cars have restrooms, though the railway suggests using the station restrooms before you board; a small cooler that fits under your seat is allowed, alcohol is not; and the station gift shop sells snacks, soft drinks and bottled water. Coaches are heated as needed."
     ]
    },
    {
-    "h": "What to bring",
+    "h": "Four seat levels, two of them only in Lincoln",
     "p": [
-     "Part of the event is outdoors and it runs in any weather. Children are encouraged to come in pajamas, with proper winter layers on top. An optional Santa gift set, $35.90 with shipping, is mailed to your home before the trip, and orders placed within 10 days of your date may not arrive in time."
+     "Lincoln sells Coach at $75, First Class at $90, Premier at $95 and Presidential at $105. Premier and Presidential are not offered on the North Conway train. Everyone sees the same show and meets the same Santa whatever they pay.",
+     "What the higher levels add is a seat near the front once you are inside Santa's Workshop, which First Class, Premier and Presidential all get, and a coloring book for each child on the train. For a family of four, Coach comes to $300 and Presidential to $420, so the real question is how much a front seat at the Workshop matters to your children."
     ]
    },
    {
-    "h": "Access",
+    "h": "Buying for a group",
     "p": [
-     "Train doorways are 24 inches wide. Wheelchair seating in Lincoln is in the Winnepesauke car, Premium Class only, and the organizers ask you to call their office after buying to tell them about mobility needs. Seating in Santa's Workshop is general admission, with limited seats held for guests with disabilities."
+     "Seats are assigned the moment you buy, and the organizers cannot move them afterward. If grandparents or friends are coming, put the whole party in one order so you sit together; you can buy up to 12 tickets online. Babies under 1 ride without a ticket. The organizers say the online inventory is the full inventory, so phoning will not turn up hidden seats on a sold out show."
     ]
    },
    {
-    "h": "A daytime option",
+    "h": "If plans change",
     "p": [
-     "The Granite State Railway's own Santa Express leaves the same Lincoln station by day, an hour long with Santa and Mrs. Claus visiting each car, coach $29.79 for adults and $26.96 for children."
+     "Tickets are not refundable. You have two ways out: hand or sell the tickets to another family through the office, or exchange them for a $6 fee per ticket. Transfers are not allowed in the last 48 hours before boarding, so check the forecast and everyone's health a few days ahead."
+    ]
+   },
+   {
+    "h": "Wheelchair seating in Lincoln",
+    "p": [
+     "Lincoln's wheelchair seating is in one car, the Winnepesauke, and it is sold as Premium Class only. A family with a wheelchair user should buy at that level and then call the organizers' office to describe the mobility needs. The train's doorways are 24 inches wide, narrower than many chairs, so measure yours before you go. Inside Santa's Workshop seating is general admission, with a small number of seats set aside for guests with disabilities."
+    ]
+   },
+   {
+    "h": "Dressing for the night",
+    "p": [
+     "Children are invited to come in pajamas, but part of the evening is spent outside and the event goes ahead in any weather. Put a real winter coat and boots over the pajamas, and bring hats and mittens that can go in a pocket on the train."
+    ]
+   },
+   {
+    "h": "The optional gift set",
+    "p": [
+     "The organizers sell a Santa gift set for $35.90 with shipping, mailed to your home before your date: a coloring book, a stocking of candy, a blank letter to Santa and a plush animal. Order it at least 10 days before your show, since later orders may not arrive in time, and your child can fill in the letter at home before the trip."
+    ]
+   },
+   {
+    "h": "Pairing it with the Lincoln Santa Express",
+    "p": [
+     "The Granite State Railway runs its own daytime Santa Express from the same Lincoln Station at 64 Railroad Street, an hour along the Pemigewasset River with Santa and Mrs. Claus. Its 2:00 pm train is back by about 3:00 pm, which leaves time for an early dinner before the 4:15 pm boarding for Journey to the North Pole. Most families pick one: the Santa Express is the short, cheaper ride for toddlers, coach $26.96 for children, and Journey to the North Pole is the longer evening with the Workshop."
+    ]
+   },
+   {
+    "h": "Lincoln or North Conway",
+    "p": [
+     "The same production also runs out of North Conway on the Conway Scenic Railroad, about 30 miles away. Lincoln has the Premier and Presidential levels; North Conway has a dome car for its top fare and two extra dates, November 29 and December 10. Choose the station closer to where you are staying."
+    ]
+   },
+   {
+    "h": "The line you ride on",
+    "p": [
+     "The track out of Lincoln is old. Crews laid 54 miles of railroad between Tilton and Lincoln in 1848, and the Boston, Concord & Montreal and later the Boston & Maine ran passenger and freight trains on it, serving the paper mills around Lincoln. Freight ended in the mid-1970s when the mills closed, and the State of New Hampshire bought the line.",
+     "In 1987 Ed and Brenda Clark of Lincoln leased it and opened the Hobo Railroad, which many New Hampshire families still call it. In 2024 the railroad joined Patriot Rail and was renamed the Granite State Railway. Its passengers ride in restored vintage coaches, which is the train Journey to the North Pole charters for its Lincoln shows."
+    ]
+   },
+   {
+    "h": "Getting a wheelchair or scooter on board",
+    "p": [
+     "The Granite State Railway has a wheelchair lift at Lincoln Station, and its own rules say wheelchairs can be no wider than 24 inches and motorized scooters are not allowed on its trains. Only ADA service dogs ride; emotional support animals do not. If anyone in your group needs help boarding, the railway asks you to call ahead."
+    ]
+   },
+   {
+    "h": "What it costs a family of four in Lincoln",
+    "p": [
+     "Two adults and two children pay $300 in Coach, $360 in First Class, $380 in Premier and $420 in Presidential. A baby under 1 adds nothing. The optional gift set is $35.90 a child with shipping. If you also ride the Granite State Railway's daytime Santa Express, coach there is $29.79 for each adult and $26.96 for each child aged 3 to 12, about $114 for the same family, and its top class, Premier, starts at $54.99 a seat."
+    ]
+   },
+   {
+    "h": "Settle these before you check out",
+    "p": [
+     "Which show: 4:30 pm for little ones, 7:10 pm only if your children can stay up until nearly 10. Which level: Coach if you just want the ride and the Workshop, First Class or above if a seat near Santa matters. How many: count everyone over 1, and put them all in one order. Access: if anyone uses a wheelchair, buy Premium Class in the Winnepesauke car and call the office. Extras: order the gift set at least 10 days out. Once you pay, seats and dates are locked, so it is worth a minute with this list first."
+    ]
+   },
+   {
+    "h": "The same company's lake trains",
+    "p": [
+     "The Granite State Railway also runs the Winnipesaukee Railway in the Lakes Region, with its main station at 154 Main Street in Meredith and summer, fall foliage and seasonal trips along the shore of Lake Winnipesaukee, plus rail bikes in Lincoln and Laconia. Its Christmas trains are all in Lincoln, though, so for a December visit the Lincoln depot is the one to drive to."
+    ]
+   },
+   {
+    "h": "Snow, rain and a non-refundable ticket",
+    "p": [
+     "Because Journey to the North Pole goes ahead in any weather and the Granite State Railway runs its Lincoln trains in rain and snow unless it posts otherwise, a storm forecast is not a reason you will get your money back. If the roads worry you, the time to act is before the 48 hour cutoff, when you can still pass the tickets on to someone else or pay the $6 per ticket exchange fee. Inside two days, plan to go."
     ]
    }
   ],
   "qa": [
    [
     "When is Journey to the North Pole in Lincoln in 2026?",
-    "November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm and 7:10 pm; December 6, 13, 20, 22 and 23 have only the 4:30 pm show."
+    "November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm and 7:10 pm; December 6, 13, 20, 22 and 23 have the 4:30 pm show only."
    ],
    [
-    "How much is Journey to the North Pole in Lincoln?",
-    "Coach $75, First Class $90, Premier $95 and Presidential $105."
+    "What time should we arrive in Lincoln?",
+    "Boarding for the 4:30 pm show starts at 4:15 pm at Lincoln Station, 64 Railroad Street. Seats are assigned, so you do not need to line up early."
    ],
    [
-    "Can I change seats after buying Journey to the North Pole tickets?",
-    "No. Seats are assigned at purchase and cannot be changed, so buy your group together."
+    "What are Premier and Presidential seats?",
+    "The two top levels sold only in Lincoln, at $95 and $105. Like First Class, they include up-front seating in Santa's Workshop."
    ],
    [
-    "Does Journey to the North Pole run in bad weather?",
-    "Yes. It runs regardless of weather, and part of it is outdoors."
+    "Where is wheelchair seating on the Lincoln train?",
+    "In the Winnepesauke car, Premium Class only. Call the organizers after buying to tell them about mobility needs."
+   ],
+   [
+    "Can we do the Santa Express and Journey to the North Pole on the same day?",
+    "The times allow it: the Santa Express 2:00 pm train takes about an hour, and Journey to the North Pole boards at 4:15 pm, both at Lincoln Station. They are booked separately."
+   ],
+   [
+    "Is there parking at Lincoln Station?",
+    "Yes. The Granite State Railway says there is ample free parking in front of the station at 64 Railroad Street."
+   ],
+   [
+    "Can we bring a stroller on the Lincoln train?",
+    "Not on board. The Granite State Railway says strollers cannot be used aboard its trains, so leave it in the car."
+   ],
+   [
+    "Are the Lincoln train cars heated?",
+    "The Granite State Railway says its passenger coaches are heated as needed, and its trains run in rain and snow."
+   ],
+   [
+    "Are there restrooms on the Lincoln train?",
+    "The Granite State Railway says its passenger cars have restrooms, but it suggests using the station restrooms before boarding."
+   ],
+   [
+    "Can we bring snacks on the Lincoln train?",
+    "The Granite State Railway allows a small cooler that fits under your seat on its trains, and its Lincoln gift shop sells snacks, soft drinks and water. Alcohol is not permitted."
+   ],
+   [
+    "Is Journey to the North Pole the same as the Santa Express?",
+    "No. The Santa Express is the Granite State Railway's own one-hour daytime train. Journey to the North Pole is a separate evening event, sold by the Believe in Books Literacy Foundation, that uses the railway's train in Lincoln."
+   ],
+   [
+    "Who was the Hobo Railroad?",
+    "The earlier name of the Lincoln railroad, opened by Ed and Brenda Clark in 1987. It was renamed the Granite State Railway in 2024."
+   ],
+   [
+    "How long is Journey to the North Pole in Lincoln?",
+    "About two and a half hours from departure to return, including the visit to Santa's Workshop."
+   ],
+   [
+    "What is the cheapest seat in Lincoln?",
+    "Coach, at $75. It includes the full event; you just sit farther back inside Santa's Workshop."
+   ],
+   [
+    "Does my 11 month old need a ticket?",
+    "No. Children under 1 do not need a ticket. Everyone 1 and older does."
+   ],
+   [
+    "What is the phone number for help boarding in Lincoln?",
+    "For the Granite State Railway's trains, call the railway ahead of time; for Journey to the North Pole seating and mobility needs, call the organizers' office after you buy."
+   ],
+   [
+    "How old is the railroad line out of Lincoln?",
+    "The Granite State Railway says the 54 miles of track between Tilton and Lincoln were laid in 1848."
+   ],
+   [
+    "Which Lincoln dates have two shows?",
+    "November 27 and 28 and December 4, 5, 11, 12, 18 and 19 have both the 4:30 pm and 7:10 pm shows."
+   ],
+   [
+    "Can wheelchair users sit in Coach in Lincoln?",
+    "No. In Lincoln the wheelchair spaces are in the Winnepesauke car and sold as Premium Class only, which is different from North Conway."
    ]
   ],
   "teaser": "The evening Santa's Workshop train from Lincoln, with two seat levels only Lincoln has, from $75. A literacy fundraiser.",
@@ -252,8 +608,12 @@
    "https://www.journeytothenorthpole.org/ticketlevels",
    "https://www.journeytothenorthpole.org/tickets",
    "https://www.journeytothenorthpole.org/about-6-1",
-   "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes"
+   "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/?flow=1489290&full-items=yes",
+   "https://gsscenic.com/",
+   "https://gsscenic.com/our-history/",
+   "https://gsscenic.com/frequently-asked-questions/",
+   "https://gsscenic.com/granite-state-railway/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  }
 }
