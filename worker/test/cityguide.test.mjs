@@ -110,7 +110,7 @@ test('a verified church with no page of its own is shown without a link, counted
   const ch = churches.concat([
     { church_id: 'fifth', name: "Fifth Avenue Presbyterian Church", page_path: null, status: 'live', street: '7 West 55th Street', locality: 'New York', region: 'NY', postal_code: '10019', website: 'https://www.fapc.org' },
     { church_id: 'danish', name: "Danish Seamen's Church", page_path: null, status: 'live' } ]);
-  const sv = services.concat([{ church_id: 'fifth', start_time: '19:30', title: 'Early Evening Service', family: 0, verified_on: '2026-12-03' }]);
+  const sv = services.concat([{ church_id: 'fifth', start_time: '19:30', title: 'Christmas Eve Early Evening Service', family: 0, verified_on: '2026-12-03' }]);
   const cards = '<article class="c2-card" id="c7" data-f="dir family t-presbyterian"><div class="c2q-c1"><h3 id="c7h">Fifth Avenue Presbyterian Church</h3><p class="c2q-st">Last year\'s times</p></div><div class="c2q-c2"><p class="c2q-tm">5:00 PM</p></div></article>' +
     '<article class="c2-card" id="c8" data-f="times"><div class="c2q-c1"><h3 id="c8h">Danish Seamen&#x27;s Church</h3><p class="c2q-st ok">ok</p></div><div class="c2q-c2"><p class="c2q-tm">2:00 PM</p></div></article>';
   const html = page.replace('<details class="c2q-all"', cards + '<details class="c2q-all"');
@@ -122,6 +122,7 @@ test('a verified church with no page of its own is shown without a link, counted
   assert.match(row, /2026-12-24T19:30/);
   const card = r.html.match(/<article class="c2-card" id="c7"[\s\S]*?<\/article>/)[0];
   assert.match(card, /c2q-st ok/);
+  assert.doesNotMatch(r.html, /Christmas Eve Christmas Eve/);
   assert.match(card, /data-f="t-presbyterian times"/, 'tradition filter word kept; "family" only if the database says so');
   assert.match(card, /<p class="c2q-tm">7:30 PM<\/p>/);
   assert.match(card, /href="https:\/\/www\.fapc\.org"[^>]*>Church website/);

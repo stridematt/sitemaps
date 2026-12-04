@@ -198,7 +198,7 @@ export function syncGuideHtml(html, city, churches, services, tz) {
         haveEv.add(k);
         const li = lists[0].itemListElement.find((e) => e && e.item && nameKey(e.item.name) === nameKey(c.name));
         const loc = li ? Object.fromEntries(Object.entries(li.item).filter(([key]) => ["@type", "name", "address", "geo", "url"].includes(key))) : { "@type": "Church", name: c.name };
-        const ev = { "@type": "Event", name: "Christmas Eve " + (sv.title || "service") + ", " + c.name, startDate: start, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: loc, organizer: { "@type": "Church", name: c.name } };
+        const ev = { "@type": "Event", name: (/christmas eve/i.test(sv.title || "") ? sv.title : "Christmas Eve " + (sv.title || "service")) + ", " + c.name, startDate: start, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: loc, organizer: { "@type": "Church", name: c.name } };
         if (c.page_path) ev.url = "https://www.rallytakesthetrain.com" + c.page_path; else if (/^https?:\/\//.test(c.website || "")) ev.organizer.url = c.website;
         g["@graph"].push(ev);
       }
