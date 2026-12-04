@@ -118,35 +118,9 @@
    ]
   },
   "prince-of-peace-lutheran-church-new-york-ny": {
-   "sources": [
-    {
-     "url": "https://poplutheran.org/worship-and-music/christmas/",
-     "note": null
-    }
-   ],
-   "services": [
-    {
-     "date": "2026-12-24",
-     "time": "16:00",
-     "end": null,
-     "name": "Christmas Eve Children's Service",
-     "tags": [
-      "family"
-     ],
-     "note": "In person and livestream on Facebook"
-    },
-    {
-     "date": "2026-12-24",
-     "time": "19:00",
-     "end": null,
-     "name": "Christmas Eve Carols and Holy Communion",
-     "tags": [
-      "candlelight",
-      "communion"
-     ],
-     "note": "In person and livestream on Facebook; candlelight"
-    }
-   ]
+   "suppress_reason": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
+   "sources": [],
+   "services": []
   },
   "the-brick-presbyterian-church-new-york-ny": {
    "sources": [
@@ -346,38 +320,39 @@
   "the-church-of-the-holy-trinity-new-york-ny": {
    "sources": [
     {
-     "url": "https://www.holytrinity-nyc.org/",
-     "note": null
+     "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+     "note": "Corrected Dec 4: Midnight Mass is at 11:00 PM; 10:30 PM is the prelude of carols. Each service can also be joined online on Facebook."
     }
    ],
    "services": [
     {
      "date": "2026-12-24",
      "time": "17:00",
-     "end": "18:00",
+     "end": null,
      "name": "Christmas Eve Family Service",
      "tags": [
-      "family"
+      "family",
+      "communion"
      ],
-     "note": null
+     "note": "Carols and a simple celebration of Holy Communion; also online on Facebook"
     },
     {
      "date": "2026-12-24",
      "time": "19:00",
-     "end": "20:00",
+     "end": null,
      "name": "Christmas Eve Lessons and Carols",
      "tags": [],
-     "note": null
+     "note": "Optional Holy Communion follows; also online on Facebook"
     },
     {
      "date": "2026-12-24",
-     "time": "22:30",
-     "end": "23:45",
+     "time": "23:00",
+     "end": null,
      "name": "Christmas Eve Midnight Mass",
      "tags": [
       "communion"
      ],
-     "note": null
+     "note": "Prelude of carols at 10:30 PM; also online on Facebook"
     }
    ]
   },
@@ -405,7 +380,15 @@
      "tags": [],
      "note": "Hope East Village; nursery offered"
     }
-   ]
+   ],
+   "church": {
+    "street": "418 E. 11th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10009",
+    "lat": 40.7287756,
+    "lng": -73.9831231
+   }
   },
   "the-riverside-church-new-york-ny": {
    "sources": [

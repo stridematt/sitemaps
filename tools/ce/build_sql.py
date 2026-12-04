@@ -116,6 +116,10 @@ def overlay_sql(L, slug, ov, verified_on, tz):
         L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, end_time, tz, title, kind, language, candlelight, family, communion, venue_note, verified, verified_on, source_id, status) VALUES (%s,%d,%s,%s,%s,%s,%s,%s,'en',%d,%d,%d,%s,1,%s,(SELECT source_id FROM ce_sources WHERE church_id=%s AND url=%s AND checked_on=%s),'live');"
                  % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
+    cf = ov.get('church') or {}
+    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'website', 'area') if c in cf]
+    if cols:
+        L.append("UPDATE ce_churches SET %s WHERE church_id=%s;" % (', '.join('%s=%s' % (c, q(cf[c])) for c in cols), q(slug)))
     if ov.get('suppress_reason'):
         L.append("INSERT INTO ce_changes (at, church_id, what, detail, source) SELECT %s, %s, 'suppressed', %s, 'research run' WHERE NOT EXISTS (SELECT 1 FROM ce_changes WHERE church_id=%s AND what='suppressed' AND detail=%s);" % (q(verified_on), q(slug), q(ov['suppress_reason']), q(slug), q(ov['suppress_reason'])))
     if n:
