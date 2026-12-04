@@ -8943,6 +8943,9 @@ var RTT_REDIRECTS = {
 // slug, so the counts still find the event.
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
+  // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
+  // with no 2026 times. Squarespace's "hide from search" is on, but the live page carried no robots meta or header.
+  "/churches/st-augustine-of-canterbury-anglican-church-chico-ca",
   // Dec 3 2026: new Philadelphia event pages, noindexed until Matt reviews them
   "/christmas-events/boathouse-row-holiday-lights-philadelphia-pa",
   "/christmas-events/holidays-at-peddlers-village-lahaska-pa",
