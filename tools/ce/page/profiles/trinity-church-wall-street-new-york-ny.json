@@ -210,41 +210,5 @@
       "note": "Ages 3 and up",
       "tag": "Families"
     }
-  ],
-  "trains": [
-    {
-      "title": "The Holiday Nostalgia Train on the subway",
-      "url": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
-      "note": "1930s subway cars in regular service on Sundays, 10 AM to 5 PM, for just a normal fare"
-    },
-    {
-      "title": "All Christmas trains near New York City",
-      "url": "/christmas-train-rides/near/new-york-city",
-      "note": "Compare the rides by drive time"
-    },
-    {
-      "title": "Christmas trains near Long Island",
-      "url": "/christmas-train-rides/near/long-island",
-      "note": "For a Polar Express day trip"
-    },
-    {
-      "title": "Christmas train rides in New York State",
-      "url": "/blog/christmas-train-ride-new-york",
-      "note": "Our guide to the whole state"
-    }
-  ],
-  "hubs": [
-    {
-      "label": "Best Christmas activities in New York City",
-      "url": "/new-york-events/new-york-city/best-christmas-activities"
-    },
-    {
-      "label": "Christmas events in New York City this weekend",
-      "url": "/christmas-events/new-york-ny/this-weekend"
-    },
-    {
-      "label": "Christmas train rides in New York this weekend",
-      "url": "/christmas-train-rides/new-york/this-weekend"
-    }
   ]
 }

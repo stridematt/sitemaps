@@ -1,102 +1,53 @@
+// Church page renderer, shared by the Worker (edge render from D1) and the local preview (tools/ce/page/preview.mjs).
+// Generated from tools/ce/page/church_page.js on 2026-12-04, then maintained here. One data object in, content HTML + JSON-LD + head fields out.
 // Church page v3 generator ("Plan your night" design). Data in, one self-contained HTML block out.
 // Usage: node church_page.js <church_id>   -> out/<church_id>.html (standalone preview) and out/<church_id>.block.html (Squarespace code block)
 // Inputs: ../data/overlays/<city>.json (verified services + sources), ../data/churches.json (address, geo),
 //         profiles/<church_id>.json (tradition, language, transit, extras), ../../services/city_blocks/build_blocks.js (sunset).
 // Nothing is inferred: every service line comes from the overlay, every extra from the profile, and both carry the church's own source.
-'use strict';
-const fs = require('fs'), path = require('path');
-const B = require('../../services/city_blocks/build_blocks.js');
 const ORIGIN = 'https://www.rallytakesthetrain.com';
 const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const fm = t => { const [h, m] = t.split(':').map(Number); return (h === 12 && m === 0) ? 'Noon' : (h % 12 || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h >= 12 ? 'PM' : 'AM'); };
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const hav = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const miles = km => (km * 0.621371);
-const IMG = JSON.parse(fs.readFileSync(path.join(__dirname, 'brand_images.json'), 'utf8'));
+const IMG = {
+ "p5": {
+  "src": "https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_%W/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2Fa3124c40-0942-4759-8595-8734d23109af%2FRally%2BTakes%2BThe%2BTrain%2BPage%2B5.png",
+  "alt": "Watercolor page 5 of Rally Takes the Train: Rally trots happily down the aisle between red train seats. Text: First it was time to find their seat. Look at all these people he could meet!"
+ },
+ "title": {
+  "src": "https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_%W/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2Fb740cd99-6841-44bd-b93f-b850393c1e6a%2FRally%2BTakes%2Bthe%2BTrain_TitlePage.png",
+  "alt": "Title page of Rally Takes the Train: a watercolor portrait of Rally the corgi under the hand-lettered title. Written by Kelsey Lizee Cecil, illustrated by Leslie Dunn."
+ },
+ "cover": {
+  "src": "https://res.cloudinary.com/hxoymedx/image/fetch/f_auto,q_auto,c_limit,w_%W/https%3A%2F%2Fimages.squarespace-cdn.com%2Fcontent%2Fv1%2F6219161966192064132104f7%2F9d98e958-0ab6-4ae0-9df6-409d3934ab47%2FRally%2BTakes%2BThe%2BTrain%2BCover%2B%25281200%2Bx%2B1200%2Bpx%2529.png",
+  "alt": "Cover of Rally Takes the Train: a corgi peeks from the window of a red train on a watercolor coastline"
+ }
+};
 const img = (k, w, alt, cls, lazy) => '<img class="' + (cls || '') + '" src="' + IMG[k].src.replace('%W', w) + '" width="' + w + '" height="' + w + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
 const para = a => (a || []).map(x => '<p>' + esc(x) + '</p>').join('');
 
 function lightOf(t, sun) { const d = mins(t) - sun; return d < -30 ? ['day', 'Daylight'] : d <= 30 ? ['dusk', 'Around sunset'] : ['dark', 'After dark']; }
 function flags(s) { const x = (s.name + ' ' + (s.tags || []).join(' ') + ' ' + (s.note || '')).toLowerCase(); return { family: /family|children|pageant|kids/.test(x), candle: /candle/.test(x), comm: /eucharist|communion|mass/.test(x) }; }
 
-function build(churchId) {
-  const here = __dirname;
-  const prof = JSON.parse(fs.readFileSync(path.join(here, 'profiles', churchId + '.json'), 'utf8'));
-  const city = prof.city_id;
-  const ovAll = JSON.parse(fs.readFileSync(path.join(here, '..', 'data', 'overlays', city + '.json'), 'utf8'));
-  const ov = ovAll.churches[churchId];
-  const rows = JSON.parse(fs.readFileSync(path.join(here, '..', 'data', 'churches.json'), 'utf8')).churches;
-  const ch = rows.find(r => r.slug === churchId);
-  if (!ov || !ch || !ov.services.length) throw new Error(churchId + ': needs verified services in the overlay');
-  const date = ov.services[0].date, checked = ovAll.verified_on;
-  const sun = B.sunset(ch.lat, ch.lng, date, prof.tz_hours);
-  const svc = ov.services.slice().sort((a, b) => mins(a.time) - mins(b.time)).map(s => Object.assign({}, s, { f: flags(s), l: lightOf(s.time, sun), lang: (prof.langs || {})[s.time] || 'English', blurb: (prof.svc_notes || {})[s.time] || null, link: (prof.svc_links || {})[s.time] || null, stream: !!(prof.stream && prof.stream.services.indexOf(s.time) > -1) }));
-  const dateLabel = new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  const url = ORIGIN + '/churches/' + churchId, cityUrl = ORIGIN + prof.city_path;
-  const addr = ch.street + ', ' + ch.locality + ', ' + ch.region + ' ' + ch.postal;
-  const first = svc[0], last = svc[svc.length - 1];
-  const kids = svc.filter(s => s.f.family), candle = svc.filter(s => s.f.candle), spanish = svc.filter(s => s.lang !== 'English');
-  const list = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
-  const times = svc.map(s => fm(s.time));
-  // nearby verified churches (same city overlay, real distance)
-  const near = Object.keys(ovAll.churches).filter(k => k !== churchId && ovAll.churches[k].services.length).map(k => {
-    const r = rows.find(x => x.slug === k); if (!r || !r.lat) return null;
-    return { slug: k, name: r.name, page: r.slug && !/^(fifth-avenue|plymouth)/.test(k) ? '/churches/' + k : null, km: hav({ lat: ch.lat, lng: ch.lng }, { lat: r.lat, lng: r.lng }), times: ovAll.churches[k].services.map(s => fm(s.time)) };
-  }).filter(Boolean).sort((a, b) => a.km - b.km).slice(0, 3);
-  const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ch.name + ', ' + addr);
+function sunset(lat, lon, dateStr, tz) {
+  const [y, m, d] = dateStr.split('-').map(Number);
+  const N = Math.floor(275 * m / 9) - (Math.floor((m + 9) / 12) * (1 + Math.floor((y - 4 * Math.floor(y / 4) + 2) / 3))) + d - 30;
+  const rad = Math.PI / 180, lngH = lon / 15, t = N + ((18 - lngH) / 24);
+  const M = 0.9856 * t - 3.289;
+  let L = M + 1.916 * Math.sin(M * rad) + 0.020 * Math.sin(2 * M * rad) + 282.634; L = ((L % 360) + 360) % 360;
+  let RA = Math.atan(0.91764 * Math.tan(L * rad)) / rad; RA = ((RA % 360) + 360) % 360;
+  RA += Math.floor(L / 90) * 90 - Math.floor(RA / 90) * 90; RA /= 15;
+  const sinDec = 0.39782 * Math.sin(L * rad), cosDec = Math.cos(Math.asin(sinDec));
+  const cosH = (Math.cos(90.833 * rad) - sinDec * Math.sin(lat * rad)) / (cosDec * Math.cos(lat * rad));
+  const H = Math.acos(cosH) / rad / 15;
+  let T = H + RA - 0.06571 * t - 6.622, UT = ((T - lngH) % 24 + 24) % 24;
+  return Math.round(((UT + tz + 24) % 24) * 60);
+}
 
-  const faq = [
-    ['What time is Christmas Eve at ' + ch.name + ' in 2026?', 'On ' + dateLabel + ', ' + ch.name + ' holds ' + svc.length + ' services, starting at ' + list(times) + ' ' + prof.tz_label + '.'],
-    kids.length ? ['Is there a service for families with children?', 'Yes. ' + list(kids.map(s => s.name + ' at ' + fm(s.time))) + '.'] : null,
-    candle.length ? ['Is there a candlelight service?', 'Yes. ' + list(candle.map(s => s.name + ' at ' + fm(s.time))) + ' is the candlelight service.'] : null,
-    spanish.length ? ['Is there a Christmas Eve service in Spanish?', 'Yes. ' + list(spanish.map(s => s.name + ' at ' + fm(s.time))) + '.'] : null,
-    ['Which service is the earliest and which is the latest?', 'The earliest is ' + first.name + ' at ' + fm(first.time) + '. The latest is ' + last.name + ' at ' + fm(last.time) + '.'],
-    ['What is the address of ' + ch.name + '?', ch.name + ' is at ' + addr + '. ' + (prof.transit || '')],
-    ...(prof.faq_extra || []),
-    ['Where do these times come from?', 'From ' + prof.website_label + ', the church\'s own page, checked ' + checkedLabel + '. Rally Takes the Train only lists a time as confirmed when the church\'s own page gives it for 2026. Plans can change, so check with the church before you go.']
-  ].filter(Boolean);
-
-  // ---------- schema ----------
-  const orgId = url + '#church';
-  const church = { '@type': 'Church', '@id': orgId, name: ch.name, url: prof.church_page, address: { '@type': 'PostalAddress', streetAddress: ch.street, addressLocality: ch.locality, addressRegion: ch.region, postalCode: ch.postal, addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: ch.lat, longitude: ch.lng }, knowsLanguage: prof.languages, event: [] };
-  const events = svc.map(s => {
-    const node = { '@type': 'Event', '@id': cityUrl + '#svc-' + churchId + '-' + s.date.slice(5) + '-' + s.time.replace(':', ''), name: 'Christmas Eve ' + s.name + ', ' + ch.name, startDate: s.date + 'T' + s.time + ':00' + prof.tz_offset };
-    if (s.end) node.endDate = s.date + 'T' + s.end + ':00' + prof.tz_offset;
-    node.eventStatus = 'https://schema.org/EventScheduled'; node.eventAttendanceMode = s.stream ? 'https://schema.org/MixedEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode';
-    node.description = s.name + ' at ' + ch.name + ', ' + addr + '. ' + dateLabel + ' at ' + fm(s.time) + ' ' + prof.tz_label + '. Time confirmed on the church\'s own page ' + checkedLabel + '; check with the church before you go.';
-    node.location = s.stream ? [{ '@type': 'Church', name: ch.name, address: church.address, geo: church.geo }, { '@type': 'VirtualLocation', url: prof.stream.channel_url }] : { '@type': 'Church', name: ch.name, address: church.address, geo: church.geo };
-    if (s.link) node.sameAs = s.link;
-    node.organizer = { '@type': 'Church', name: ch.name, url: prof.church_page };
-    node.url = url; node.inLanguage = s.lang === 'Spanish' ? 'es' : 'en';
-    node.about = { '@type': 'Thing', name: 'Christmas Eve service' };
-    node.isPartOf = { '@id': cityUrl + '#page' };
-    return node;
-  });
-  church.event = events.map(e => ({ '@id': e['@id'] }));
-  const graph = [
-    { '@type': 'WebPage', '@id': url + '#page', url, name: 'Christmas Eve at ' + ch.name + ' (2026): times, candlelight and families', description: ch.name + ' holds ' + svc.length + ' Christmas Eve services on ' + dateLabel + ': ' + list(times) + ' ' + prof.tz_label + '. Confirmed on the church\'s own page ' + checkedLabel + '.', inLanguage: 'en', dateModified: checked, lastReviewed: checked, relatedLink: [].concat(prof.nearby_events || [], prof.trains || [], prof.hubs || []).map(x => ORIGIN + x.url), about: { '@id': orgId }, breadcrumb: { '@id': url + '#crumbs' }, isPartOf: { '@type': 'WebSite', name: 'Rally Takes the Train', url: ORIGIN } },
-    { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [['Home', ORIGIN + '/'], ['Christmas Eve services', ORIGIN + '/christmas-eve-services'], [prof.city_name, cityUrl], [ch.name, url]].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) },
-    church, ...events,
-    { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
-  ];
-  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
-
-  // ---------- html ----------
-  const tag = (c, t) => '<span class="cp-tag ' + c + '">' + t + '</span>';
-  const cards = svc.map((s, i) => {
-    const tags = [tag('l-' + s.l[0], s.l[1]), s.f.family ? tag('t-fam', 'Families') : '', s.f.candle ? tag('t-can', 'Candlelight') : '', s.lang !== 'English' ? tag('t-lang', s.lang) : '', s.stream ? tag('t-live', 'Livestream online') : '', s.f.comm && !s.f.candle ? tag('t-com', 'Communion') : ''].join('');
-    return '<li class="cp-card L-' + s.l[0] + '" data-i="' + i + '" data-f="' + [s.f.family ? 'family' : '', s.f.candle ? 'candle' : '', s.lang !== 'English' ? 'spanish' : '', mins(s.time) >= 21 * 60 ? 'late' : ''].join(' ').trim() + '"><div class="cp-when"><time datetime="' + s.date + 'T' + s.time + ':00' + prof.tz_offset + '">' + fm(s.time) + '</time>' + (s.end ? '<em>to ' + fm(s.end) + '</em>' : '') + '<span>' + prof.tz_label.replace(' Time', '') + '</span></div><div class="cp-what"><h3>' + esc(s.name) + '</h3>' +
-      (s.blurb ? '<p>' + esc(s.blurb) + '</p>' : '') + (s.note && !s.blurb ? '<p>' + esc(s.note) + '</p>' : '') + '<div class="cp-tags">' + tags + '</div><div class="cp-acts"><button type="button" class="cp-btn" data-ics="' + i + '">Add to calendar</button>' + (s.link ? '<a class="cp-lnk" href="' + esc(s.link) + '" target="_blank" rel="noopener">Church\'s page for this service</a>' : '') + '</div></div></li>';
-  }).join('');
-  const chips = [['all', 'All ' + svc.length], kids.length ? ['family', 'With kids'] : null, candle.length ? ['candle', 'Candlelight'] : null, spanish.length ? ['spanish', 'En español'] : null, svc.some(s => mins(s.time) >= 21 * 60) ? ['late', 'Late night'] : null].filter(Boolean)
-    .map((c, i) => '<button type="button" class="cp-chip" data-filter="' + c[0] + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + c[1] + '</button>').join('');
-  const also = (prof.also || []).map(a => '<li><b>' + esc(a.when) + '</b><span>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.what) + '</a>' : esc(a.what)) + ' <i>at ' + esc(a.where) + (a.note ? ' · ' + esc(a.note) : '') + '</i></span></li>').join('');
-  const nearHtml = near.map(n => '<li><a href="' + (n.page || '#') + '"' + (n.page ? '' : ' aria-disabled="true"') + '><b>' + esc(n.name) + '</b><span>' + esc(n.times.join(' · ')) + '</span><i>' + miles(n.km).toFixed(1) + ' mi away</i></a></li>').join('');
-  const faqHtml = faq.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
-  const data = { svc: svc.map(s => ({ d: s.date, t: s.time, e: s.end || null, n: s.name, f: s.f.family ? 1 : 0, c: s.f.candle ? 1 : 0, g: s.lang, s: s.stream ? 1 : 0, l: s.l[0] })), map: mapUrl, url, slug: churchId, off: prof.tz_offset, church: ch.name, addr, sun, tz: prof.tz_label };
-
-  const css = `
+const FONTS_URL = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap';
+export const CHURCH_CSS = `
 .cp{--ink:#2b2622;--mut:#6f655d;--bg:#fbf5ea;--card:#fffdf8;--paper:#f7efe0;--line:#e8dccb;--red:#b8443a;--red2:#c2463f;--gold:#f2c14e;--green:#1e6b3a;font:17px/1.65 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);max-width:900px;margin:0 auto;padding:0 0 64px}
 .cp *{box-sizing:border-box}.cp a{color:var(--red)}.cp h1,.cp h2,.cp h3{font-family:Fraunces,Georgia,serif;line-height:1.18;margin:0;font-weight:700}
 .cp :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -174,7 +125,7 @@ function build(churchId) {
 @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
 @media print{.cp-jump,.cp-tl,.cp-tlnote,.cp-bar,.cp-find,.cp-ad,.cp-tools,.cp-sec>summary:after,.cp-next,.cp-chips,.cp-acts,.cp-cta,.cp-rally,.cp-art{display:none!important}.cp{background:#fff}}
 `;
-  const js = `(function(){var D=JSON.parse(document.getElementById('cp-data').textContent),root=document.querySelector('.cp');
+export const CHURCH_JS = `(function(){var D=JSON.parse(document.getElementById('cp-data').textContent),root=document.querySelector('.cp');
 function dt(s){return new Date(s.d+'T'+s.t+':00'+D.off)}
 function fmt(t){var p=t.split(':'),h=+p[0];return (h%12||12)+':'+p[1]+(h>=12?' PM':' AM')}
 var bar=document.getElementById('cp-next'),cards=[].slice.call(root.querySelectorAll('.cp-card'));
@@ -185,7 +136,7 @@ var ms=dt(D.svc[nx]).getTime()-now,txt;if(ms<=0)txt='Happening now: <b>'+D.svc[n
 bar.innerHTML=txt;bar.hidden=false}
 tick();setInterval(tick,30000);
 root.querySelectorAll('.cp-chip').forEach(function(b){b.addEventListener('click',function(){root.querySelectorAll('.cp-chip').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});var f=b.dataset.filter;cards.forEach(function(c){c.hidden=!(f==='all'||(' '+c.dataset.f+' ').indexOf(' '+f+' ')>-1)})})});
-function ics(list){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rally Takes the Train//EN'];list.forEach(function(s){var a=s.d.replace(/-/g,'')+'T'+s.t.replace(':','')+'00',h=+s.t.split(':')[0],m=s.t.split(':')[1],e=((h+1)%24),en=s.e?s.d.replace(/-/g,'')+'T'+s.e.replace(':','')+'00':s.d.replace(/-/g,'')+'T'+(e<10?'0':'')+e+m+'00';L.push('BEGIN:VEVENT','UID:'+a+'-'+D.church.replace(/\\W/g,'')+'@rallytakesthetrain.com','DTSTAMP:20261203T000000Z','DTSTART;TZID=America/New_York:'+a,'DTEND;TZID=America/New_York:'+en,'SUMMARY:Christmas Eve: '+s.n+' ('+D.church+')','LOCATION:'+D.church+', '+D.addr.replace(/,/g,'\\\\,'),'DESCRIPTION:Confirm with the church before you go. Listed by Rally Takes the Train.','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\\r\\n')}
+function ics(list){var L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rally Takes the Train//EN'];list.forEach(function(s){var a=s.d.replace(/-/g,'')+'T'+s.t.replace(':','')+'00',h=+s.t.split(':')[0],m=s.t.split(':')[1],e=((h+1)%24),en=s.e?s.d.replace(/-/g,'')+'T'+s.e.replace(':','')+'00':s.d.replace(/-/g,'')+'T'+(e<10?'0':'')+e+m+'00';L.push('BEGIN:VEVENT','UID:'+a+'-'+D.church.replace(/\\W/g,'')+'@rallytakesthetrain.com','DTSTAMP:20261203T000000Z','DTSTART;TZID='+D.tzid+':'+a,'DTEND;TZID='+D.tzid+':'+en,'SUMMARY:Christmas Eve: '+s.n+' ('+D.church+')','LOCATION:'+D.church+', '+D.addr.replace(/,/g,'\\\\,'),'DESCRIPTION:Confirm with the church before you go. Listed by Rally Takes the Train.','END:VEVENT')});L.push('END:VCALENDAR');return L.join('\\r\\n')}
 function dl(name,txt){var a=document.createElement('a');a.href='data:text/calendar;charset=utf-8,'+encodeURIComponent(txt);a.download=name;document.body.appendChild(a);a.click();a.remove()}
 root.querySelectorAll('[data-ics]').forEach(function(b){b.addEventListener('click',function(){var s=D.svc[+b.dataset.ics];dl('christmas-eve-'+s.t.replace(':','')+'.ics',ics([s]))})});
 var all=document.getElementById('cp-all');if(all)all.addEventListener('click',function(){dl('christmas-eve-services.ics',ics(D.svc))});
@@ -224,6 +175,75 @@ window.addEventListener('beforeprint',function(){setAll(true)});
 if(location.hash){var t=document.querySelector(location.hash.replace(/[^#\\w-]/g,''));if(t){var dd=t.closest&&t.closest('details.cp-sec');if(dd)dd.open=true}}
 var pr=document.getElementById('cp-print');if(pr)pr.addEventListener('click',function(){window.print()});
 })();`;
+
+export function renderChurch(input) {
+  const { churchId, prof, ov, ch, checked, assets } = input;
+  const city = prof.city_id;
+  if (!ov || !ch || !ov.services.length) throw new Error(churchId + ': needs verified services');
+  const date = ov.services[0].date;
+  const sun = sunset(ch.lat, ch.lng, date, prof.tz_hours);
+  const svc = ov.services.slice().sort((a, b) => mins(a.time) - mins(b.time)).map(s => Object.assign({}, s, { f: flags(s), l: lightOf(s.time, sun), lang: s.lang || (prof.langs || {})[s.time] || 'English', blurb: (prof.svc_notes || {})[s.time] || null, link: (prof.svc_links || {})[s.time] || null, stream: !!s.online || !!(prof.stream && (prof.stream.services || []).indexOf(s.time) > -1) }));
+  const dateLabel = new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const checkedLabel = new Date(checked + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const url = ORIGIN + '/churches/' + churchId, cityUrl = ORIGIN + prof.city_path;
+  const addr = ch.street + ', ' + ch.locality + ', ' + ch.region + ' ' + ch.postal;
+  const first = svc[0], last = svc[svc.length - 1];
+  const kids = svc.filter(s => s.f.family), candle = svc.filter(s => s.f.candle), spanish = svc.filter(s => s.lang !== 'English');
+  const list = a => a.length <= 1 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const times = svc.map(s => fm(s.time));
+  const near = input.near || [];
+  const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ch.name + ', ' + addr);
+
+  const faq = [
+    ['What time is Christmas Eve at ' + ch.name + ' in 2026?', 'On ' + dateLabel + ', ' + ch.name + ' holds ' + svc.length + ' services, starting at ' + list(times) + ' ' + prof.tz_label + '.'],
+    kids.length ? ['Is there a service for families with children?', 'Yes. ' + list(kids.map(s => s.name + ' at ' + fm(s.time))) + '.'] : null,
+    candle.length ? ['Is there a candlelight service?', 'Yes. ' + list(candle.map(s => s.name + ' at ' + fm(s.time))) + ' is the candlelight service.'] : null,
+    spanish.length ? ['Is there a Christmas Eve service in Spanish?', 'Yes. ' + list(spanish.map(s => s.name + ' at ' + fm(s.time))) + '.'] : null,
+    ['Which service is the earliest and which is the latest?', 'The earliest is ' + first.name + ' at ' + fm(first.time) + '. The latest is ' + last.name + ' at ' + fm(last.time) + '.'],
+    ['What is the address of ' + ch.name + '?', ch.name + ' is at ' + addr + '. ' + (prof.transit || '')],
+    ...(prof.faq_extra || []),
+    ['Where do these times come from?', 'From ' + prof.website_label + ', the church\'s own page, checked ' + checkedLabel + '. Rally Takes the Train only lists a time as confirmed when the church\'s own page gives it for 2026. Plans can change, so check with the church before you go.']
+  ].filter(Boolean);
+
+  // ---------- schema ----------
+  const orgId = url + '#church';
+  const church = { '@type': 'Church', '@id': orgId, name: ch.name, url: prof.church_page, address: { '@type': 'PostalAddress', streetAddress: ch.street, addressLocality: ch.locality, addressRegion: ch.region, postalCode: ch.postal, addressCountry: 'US' }, geo: { '@type': 'GeoCoordinates', latitude: ch.lat, longitude: ch.lng }, knowsLanguage: prof.languages, event: [] };
+  const events = svc.map(s => {
+    const node = { '@type': 'Event', '@id': cityUrl + '#svc-' + churchId + '-' + s.date.slice(5) + '-' + s.time.replace(':', ''), name: 'Christmas Eve ' + s.name + ', ' + ch.name, startDate: s.date + 'T' + s.time + ':00' + prof.tz_offset };
+    if (s.end) node.endDate = s.date + 'T' + s.end + ':00' + prof.tz_offset;
+    node.eventStatus = 'https://schema.org/EventScheduled'; node.eventAttendanceMode = s.stream ? 'https://schema.org/MixedEventAttendanceMode' : 'https://schema.org/OfflineEventAttendanceMode';
+    node.description = s.name + ' at ' + ch.name + ', ' + addr + '. ' + dateLabel + ' at ' + fm(s.time) + ' ' + prof.tz_label + '. Time confirmed on the church\'s own page ' + checkedLabel + '; check with the church before you go.';
+    node.location = s.stream ? [{ '@type': 'Church', name: ch.name, address: church.address, geo: church.geo }, { '@type': 'VirtualLocation', url: prof.stream.channel_url }] : { '@type': 'Church', name: ch.name, address: church.address, geo: church.geo };
+    if (s.link) node.sameAs = s.link;
+    node.organizer = { '@type': 'Church', name: ch.name, url: prof.church_page };
+    node.url = url; node.inLanguage = s.lang === 'Spanish' ? 'es' : 'en';
+    node.about = { '@type': 'Thing', name: 'Christmas Eve service' };
+    node.isPartOf = { '@id': cityUrl + '#page' };
+    return node;
+  });
+  church.event = events.map(e => ({ '@id': e['@id'] }));
+  const graph = [
+    { '@type': 'WebPage', '@id': url + '#page', url, name: 'Christmas Eve at ' + ch.name + ' (2026): times, candlelight and families', description: ch.name + ' holds ' + svc.length + ' Christmas Eve services on ' + dateLabel + ': ' + list(times) + ' ' + prof.tz_label + '. Confirmed on the church\'s own page ' + checkedLabel + '.', inLanguage: 'en', dateModified: checked, lastReviewed: checked, relatedLink: [].concat(prof.nearby_events || [], prof.trains || [], prof.hubs || []).map(x => ORIGIN + x.url), about: { '@id': orgId }, breadcrumb: { '@id': url + '#crumbs' }, isPartOf: { '@type': 'WebSite', name: 'Rally Takes the Train', url: ORIGIN } },
+    { '@type': 'BreadcrumbList', '@id': url + '#crumbs', itemListElement: [['Home', ORIGIN + '/'], ['Christmas Eve services', ORIGIN + '/christmas-eve-services'], [prof.city_name, cityUrl], [ch.name, url]].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x[0], item: x[1] })) },
+    church, ...events,
+    { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: faq.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) }
+  ];
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+
+  // ---------- html ----------
+  const tag = (c, t) => '<span class="cp-tag ' + c + '">' + t + '</span>';
+  const cards = svc.map((s, i) => {
+    const tags = [tag('l-' + s.l[0], s.l[1]), s.f.family ? tag('t-fam', 'Families') : '', s.f.candle ? tag('t-can', 'Candlelight') : '', s.lang !== 'English' ? tag('t-lang', s.lang) : '', s.stream ? tag('t-live', 'Livestream online') : '', s.f.comm && !s.f.candle ? tag('t-com', 'Communion') : ''].join('');
+    return '<li class="cp-card L-' + s.l[0] + '" data-i="' + i + '" data-f="' + [s.f.family ? 'family' : '', s.f.candle ? 'candle' : '', s.lang !== 'English' ? 'spanish' : '', mins(s.time) >= 21 * 60 ? 'late' : ''].join(' ').trim() + '"><div class="cp-when"><time datetime="' + s.date + 'T' + s.time + ':00' + prof.tz_offset + '">' + fm(s.time) + '</time>' + (s.end ? '<em>to ' + fm(s.end) + '</em>' : '') + '<span>' + prof.tz_label.replace(' Time', '') + '</span></div><div class="cp-what"><h3>' + esc(s.name) + '</h3>' +
+      (s.blurb ? '<p>' + esc(s.blurb) + '</p>' : '') + (s.note && !s.blurb ? '<p>' + esc(s.note) + '</p>' : '') + '<div class="cp-tags">' + tags + '</div><div class="cp-acts"><button type="button" class="cp-btn" data-ics="' + i + '">Add to calendar</button>' + (s.link ? '<a class="cp-lnk" href="' + esc(s.link) + '" target="_blank" rel="noopener">Church\'s page for this service</a>' : '') + '</div></div></li>';
+  }).join('');
+  const chips = [['all', 'All ' + svc.length], kids.length ? ['family', 'With kids'] : null, candle.length ? ['candle', 'Candlelight'] : null, spanish.length ? ['spanish', 'En español'] : null, svc.some(s => mins(s.time) >= 21 * 60) ? ['late', 'Late night'] : null].filter(Boolean)
+    .map((c, i) => '<button type="button" class="cp-chip" data-filter="' + c[0] + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '">' + c[1] + '</button>').join('');
+  const also = (prof.also || []).map(a => '<li><b>' + esc(a.when) + '</b><span>' + (a.url ? '<a href="' + esc(a.url) + '" target="_blank" rel="noopener">' + esc(a.what) + '</a>' : esc(a.what)) + ' <i>at ' + esc(a.where) + (a.note ? ' · ' + esc(a.note) : '') + '</i></span></li>').join('');
+  const nearHtml = near.map(n => '<li><a href="' + (n.page || '#') + '"' + (n.page ? '' : ' aria-disabled="true"') + '><b>' + esc(n.name) + '</b><span>' + esc(n.times.join(' · ')) + '</span><i>' + miles(n.km).toFixed(1) + ' mi away</i></a></li>').join('');
+  const faqHtml = faq.map(q => '<details><summary>' + esc(q[0]) + '</summary><p>' + esc(q[1]) + '</p></details>').join('');
+  const data = { svc: svc.map(s => ({ d: s.date, t: s.time, e: s.end || null, n: s.name, f: s.f.family ? 1 : 0, c: s.f.candle ? 1 : 0, g: s.lang, s: s.stream ? 1 : 0, l: s.l[0] })), map: mapUrl, url, slug: churchId, off: prof.tz_offset, church: ch.name, addr, sun, tz: prof.tz_label, tzid: prof.tzid };
+
   const sunLabel = fm(String(Math.floor(sun / 60)).padStart(2, '0') + ':' + String(sun % 60).padStart(2, '0'));
   const alt = { title: 'Watercolor portrait of Rally the corgi from the picture book Rally Takes the Train', p5: 'Watercolor illustration of Rally the corgi trotting down the aisle of a red train', cover: 'Cover of the picture book Rally Takes the Train, a corgi peeking out of a red train window' };
   const sec = (id, title, inner, lead) => '<details class="cp-sec" open><summary><h2 id="' + id + '">' + esc(title) + '</h2></summary>' + (lead ? '<p class="cp-lead">' + esc(lead) + '</p>' : '') + inner + '</details>';
@@ -232,7 +252,7 @@ var pr=document.getElementById('cp-print');if(pr)pr.addEventListener('click',fun
   const know = (prof.know || []).length ? sec('cp-k', 'Before you go', '<div class="cp-two">' + prof.know.map(k => '<div class="cp-box"><h3>' + esc(k.h) + '</h3><p>' + esc(k.p) + '</p></div>').join('') + '</div>') : '';
   const fam = prof.families ? sec('cp-fa', prof.families.title, '<div class="cp-story">' + para(prof.families.paras) + '<p class="cp-links" style="margin-top:14px">' + (prof.families.links || []).map(l => '<a class="cp-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('') + '</p></div>') : '';
   const train = prof.train_tip ? '<details class="cp-sec" open><summary><h2 id="cp-tr">Rally\'s train tip: take the train to ' + esc(ch.name) + '</h2></summary><div class="cp-train">' + img('p5', 520, alt.p5, '', true) + '<div><p>' + esc(prof.train_tip) + '</p><p><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Plan the trip in Google Maps</a></p>' + ((prof.trains || []).length ? '<p class="cp-links" style="margin-top:10px">' + prof.trains.slice(0, 2).map(t => '<a class="cp-link" href="' + esc(t.url) + '">' + esc(t.title) + '</a>').join('') + '</p>' : '') + '</div></div></details>' : '';
-  const watchSec = prof.stream ? sec('cp-w', 'Watch ' + ch.name + ' online', '<div class="cp-story"><p>' + esc(prof.stream.basis) + ' ' + esc(prof.stream.regular) + '</p><div class="cp-player" id="cp-player" data-src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + esc(prof.stream.channel_id) + '&amp;rel=0"><button type="button" class="cp-play" id="cp-play" aria-label="Load the live video from ' + esc(ch.name) + '"><span class="cp-tri" aria-hidden="true"></span><b>Load the live video</b><i>Shows whatever Trinity is streaming right now. Loads YouTube only when you press play.</i></button></div><p class="cp-links" style="margin-top:14px"><a class="cp-link" href="' + esc(prof.stream.videos_url) + '" target="_blank" rel="noopener">Worship videos and bulletins</a><a class="cp-link" href="' + esc(prof.stream.channel_url) + '" target="_blank" rel="noopener">YouTube channel</a></p></div>', 'Can\'t make it in person? Here is how to follow along.') : '';
+  const watchSec = prof.stream ? sec('cp-w', 'Watch ' + ch.name + ' online', '<div class="cp-story"><p>' + esc(prof.stream.basis || '') + ' ' + esc(prof.stream.regular || '') + '</p>' + (prof.stream.channel_id ? '<div class="cp-player" id="cp-player" data-src="https://www.youtube-nocookie.com/embed/live_stream?channel=' + esc(prof.stream.channel_id) + '&amp;rel=0"><button type="button" class="cp-play" id="cp-play" aria-label="Load the live video from ' + esc(ch.name) + '"><span class="cp-tri" aria-hidden="true"></span><b>Load the live video</b><i>Shows whatever ' + esc(ch.short_name || ch.name) + ' is streaming right now. Loads YouTube only when you press play.</i></button></div>' : '') + '<p class="cp-links" style="margin-top:14px"><a class="cp-link" href="' + esc(prof.stream.videos_url || prof.stream.channel_url) + '" target="_blank" rel="noopener">Worship videos and bulletins</a><a class="cp-link" href="' + esc(prof.stream.channel_url) + '" target="_blank" rel="noopener">YouTube channel</a></p></div>', 'Can\'t make it in person? Here is how to follow along.') : '';
   const who = [['soon', 'Next one starting'], kids.length ? ['kids', 'With little kids'] : null, candle.length ? ['candle', 'Candlelight'] : null, spanish.length ? ['spanish', 'En español'] : null, ['late', 'Latest service'], prof.stream ? ['home', 'Watching from home'] : null].filter(Boolean);
   const PICK = '<div class="cp-find"><p class="cp-eye">Not sure which one?</p><h3>Find your service in 10 seconds</h3><p>Who is coming with you?</p><div class="cp-who" role="group" aria-label="Who is coming">' + who.map(w => '<button type="button" data-w="' + w[0] + '" aria-pressed="false">' + w[1] + '</button>').join('') + '</div><div id="cp-rec" class="cp-rec" aria-live="polite" hidden></div></div>';
   const ckItems = ['Pick your service and add it to your calendar', prof.transit ? 'Plan your ride. ' + prof.transit : 'Plan how you will get there', 'Leave early. Christmas Eve is busy everywhere', 'Check the weather and bring a warm coat', kids.length ? 'Pack a quiet book or a small toy for little ones' : null, 'Bring a friend. Christmas Eve is better together'].filter(Boolean);
@@ -254,7 +274,7 @@ var pr=document.getElementById('cp-print');if(pr)pr.addEventListener('click',fun
   const pills = '<div class="cp-pills">' + [prof.stream ? 'Livestreamed' : '', spanish.length ? 'English + ' + spanish[0].lang : '', kids.length ? 'Family services' : '', candle.length ? 'Candlelight' : ''].filter(Boolean).map(t => '<span>' + esc(t) + '</span>').join('') + '</div>';
   const AD = '<aside class="cp-ad" aria-label="Advertisement"><small>Advertisement</small><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9969492367151468" crossorigin="anonymous"></' + 'script><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="-hh+z+68-1u-8p" data-ad-client="ca-pub-9969492367151468" data-ad-slot="8923300643"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</' + 'script></aside>';
   const block = '<script type="application/ld+json">' + ld + '</script>' +
-    '<style>' + css + '</style>' +
+    (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
     '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
     '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><a href="' + prof.city_path + '">Christmas Eve in ' + esc(prof.city_name) + '</a> › ' + esc(ch.name) + '</nav>' +
     '<p class="cp-eye" style="margin-top:14px">Christmas Eve 2026 · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
@@ -266,19 +286,15 @@ var pr=document.getElementById('cp-print');if(pr)pr.addEventListener('click',fun
     JUMP + '<div class="cp-tools"><button type="button" id="cp-exp">Expand all</button><button type="button" id="cp-col">Collapse all</button></div><main>' + sec('cp-t', 'Pick your service', PICK + '<h3 class="cp-h3">Your evening at a glance</h3>' + TL + '<div class="cp-chips" role="group" aria-label="Filter services">' + chips + '</div><ol class="cp-list">' + cards + '</ol><p class="cp-sun">Sunset in ' + esc(prof.city_name) + ' on Dec 24 is about <b>' + sunLabel + '</b>, so ' + svc.filter(s => s.l[0] === 'day').length + ' of these start in daylight and ' + svc.filter(s => s.l[0] === 'dark').length + ' start after dark.</p>', 'Every Christmas Eve service in order. Tap a filter to find the right one for your family.') +
     AD + story + watchSec + fam + know + MAGIC + train + MORE +
     (also ? sec('cp-a', 'More Christmas at ' + ch.name, '<ul class="cp-also">' + also + '</ul>', 'Other services and events this season, from the church\'s own page.') : '') +
-    sec('cp-p', 'Plan your night', '<div class="cp-two"><div class="cp-box"><h3>Getting there</h3><p>' + esc(addr) + '</p><p><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Open directions in Google Maps</a></p></div>' + (prof.stream ? '' : '<div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div>') + '</div><p class="cp-links" style="margin-top:12px"><button type="button" class="cp-btn" id="cp-print">Print this plan</button><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change? Tell us</a></p>') +
-    (nearHtml ? sec('cp-n', 'Nearby Christmas Eve services', '<ul class="cp-near">' + nearHtml + '</ul><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="' + prof.city_path + '">All ' + esc(prof.city_name) + ' services</a><a class="cp-link" href="' + prof.tradition_path + '">' + esc(prof.tradition) + ' services in ' + esc(prof.city_name) + '</a></p>') : '') +
+    sec('cp-p', 'Plan your night', '<div class="cp-two"><div class="cp-box"><h3>Getting there</h3><p>' + esc(addr) + '</p><p><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Open directions in Google Maps</a></p></div>' + (prof.stream || !prof.watch ? '' : '<div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div>') + '</div><p class="cp-links" style="margin-top:12px"><button type="button" class="cp-btn" id="cp-print">Print this plan</button><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change? Tell us</a></p>') +
+    (nearHtml ? sec('cp-n', 'Nearby Christmas Eve services', '<ul class="cp-near">' + nearHtml + '</ul><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="' + prof.city_path + '">All ' + esc(prof.city_name) + ' services</a>' + (prof.tradition_path ? '<a class="cp-link" href="' + prof.tradition_path + '">' + esc(prof.tradition) + ' services in ' + esc(prof.city_name) + '</a>' : '') + '</p>') : '') +
     sec('cp-f', 'Questions about Christmas Eve at ' + ch.name, faqHtml + '<p class="cp-src">Source: ' + esc(prof.website_label) + ', the church\'s own page, checked ' + esc(checkedLabel) + '. Confirmed means the church\'s own page gives the time and says it is for 2026.</p>') + '</main>' +
     '<aside class="cp-rally" aria-label="From Rally Takes the Train">' + img('cover', 192, alt.cover, '', true) + '<div><h3>From Rally Takes the Train</h3><p>' + esc(prof.rally_says || 'Rally the corgi rides the train to find his courage in a dark tunnel. A 5-minute rhyming read-aloud in real watercolor, for the ride home from church.') + ' <a href="/shop/p/author-signed-copy-rally-takes-the-train">Get a signed copy</a> or <a href="/our-story">meet Rally</a>.</p></div></aside>' +
     BAR + '<p class="cp-fine">A free public list. We do not endorse any church or faith, and no church pays to be listed. Plans can change, so check with the church before you go.</p></div>' +
-    '<script type="application/json" id="cp-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script><script>' + js + '</' + 'script>';
+    '<script type="application/json" id="cp-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script>' + (assets && assets.js ? '<script defer src="' + assets.js + '"></' + 'script>' : '<script>' + CHURCH_JS + '</' + 'script>');
   const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Eve at ' + esc(ch.name) + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time) + '</title><meta name="description" content="' + esc(ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.') + '"><link rel="canonical" href="' + url + '"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"></head><body style="margin:0;background:#fbf5ea">' + block + '</body></html>';
-  return { page, block, svc: svc.length };
+  const head = { title: 'Christmas Eve at ' + ch.name + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time), description: ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.', canonical: url, jsonld: ld };
+  return { page, block, head, svc: svc.length };
 }
-if (require.main === module) {
-  const id = process.argv[2]; if (!id) { console.error('usage: node church_page.js <church_id>'); process.exit(1); }
-  const r = build(id), out = path.join(__dirname, 'out'); fs.mkdirSync(out, { recursive: true });
-  fs.writeFileSync(path.join(out, id + '.html'), r.page); fs.writeFileSync(path.join(out, id + '.block.html'), r.block);
-  console.log('wrote', id, r.svc, 'services,', r.block.length, 'bytes');
-}
-module.exports = { build };
+
+export { fm, esc, mins, hav, miles, ORIGIN };

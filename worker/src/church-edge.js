@@ -1,0 +1,174 @@
+// Church pages from the database (Dec 4 2026). /churches/<slug> is rebuilt at the edge from D1 (ce_* tables) and the
+// Squarespace page keeps only the site chrome around it. The page's CSS and JS are shared files (/rtt/s/<hash>.css|js,
+// cached for a year), so each church's HTML holds just its own content and its JSON-LD. One template, any number of
+// churches: adding a church is adding rows, not building a page.
+//
+// Safety: a church is rendered here only when ce_churches.design = 'edge1' (or the URL carries ?rtt-edge=1 for a
+// preview, which is served noindex). Anything that goes wrong, or a page without the expected markup, returns the
+// original Squarespace page untouched.
+import { renderChurch, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-page.js";
+
+export const EDGE_DESIGN = "edge1";
+export const EVE = "2026-12-24";
+const SEASON = 2026;
+const TZ_LABEL = {
+  "America/New_York": "Eastern", "America/Chicago": "Central", "America/Denver": "Mountain", "America/Phoenix": "Mountain",
+  "America/Los_Angeles": "Pacific", "America/Anchorage": "Alaska", "Pacific/Honolulu": "Hawaii",
+  "America/Detroit": "Eastern", "America/Indiana/Indianapolis": "Eastern", "America/Boise": "Mountain",
+};
+const DENOMINATION = {
+  episcopal: "Episcopal", anglican: "Anglican", catholic: "Catholic", presbyterian: "Presbyterian", methodist: "Methodist",
+  baptist: "Baptist", lutheran: "Lutheran", orthodox: "Orthodox", pentecostal: "Pentecostal", nondenominational: "Nondenominational",
+  "non-denominational": "Nondenominational", "church-of-christ": "Church of Christ", evangelical: "Evangelical",
+};
+
+async function sha24(text) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(d)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
+}
+const SEEN = new Set();
+// The two shared files, named by their content. Same KV store and URL prefix as the other page files (serveAsset).
+export async function churchAssets(kv) {
+  const css = await sha24(CHURCH_CSS), js = await sha24(CHURCH_JS);
+  const out = { css: "/rtt/s/" + css + ".css", js: "/rtt/s/" + js + ".js" };
+  if (!kv) return null;
+  for (const [k, v] of [[css + ".css", CHURCH_CSS], [js + ".js", CHURCH_JS]]) {
+    if (SEEN.has(k)) continue;
+    try {
+      if ((await kv.get(k, { cacheTtl: 3600 })) === null) await kv.put(k, v, { expirationTtl: 60 * 60 * 24 * 45 });
+      SEEN.add(k);
+    } catch (e) { console.log("church asset", k, e && e.message); return null; }
+  }
+  return out;
+}
+
+// UTC offset (minutes) of an IANA zone on a date, from Intl (no zone tables to keep).
+export function tzOffsetMinutes(tz, dateStr) {
+  const d = new Date(dateStr + "T12:00:00Z");
+  const p = new Intl.DateTimeFormat("en-US", { timeZone: tz, timeZoneName: "longOffset" }).formatToParts(d).find((x) => x.type === "timeZoneName");
+  const m = p && /GMT([+-])(\d{2}):?(\d{2})?/.exec(p.value);
+  if (!m) return 0;
+  return (m[1] === "-" ? -1 : 1) * (Number(m[2]) * 60 + Number(m[3] || 0));
+}
+const offsetStr = (min) => (min < 0 ? "-" : "+") + String(Math.floor(Math.abs(min) / 60)).padStart(2, "0") + ":" + String(Math.abs(min) % 60).padStart(2, "0");
+const langName = (code) => { try { return new Intl.DisplayNames(["en"], { type: "language" }).of(code) || code; } catch (e) { return code; } };
+const hostLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "the church's website"; } };
+const parseJson = (t) => { try { return t ? JSON.parse(t) : {}; } catch (e) { return {}; } };
+
+// D1 rows -> the renderer's input. Returns null when this church has nothing to show (no verified Dec 24 service).
+export async function loadChurchInput(db, churchId) {
+  const ch = await db.prepare(
+    "SELECT c.*, ci.name AS city_name, ci.guide_path AS guide_path, ci.tz AS city_tz FROM ce_churches c JOIN ce_cities ci ON ci.city_id = c.city_id WHERE c.church_id = ?1 AND c.status = 'live'").bind(churchId).first();
+  if (!ch || !ch.page_path || ch.lat == null) return null;
+  const [svcR, strR, profR, nearR, srcR] = await db.batch([
+    db.prepare("SELECT s.*, src.url AS src_url, src.checked_on AS src_checked FROM ce_services s LEFT JOIN ce_sources src ON src.source_id = s.source_id WHERE s.church_id = ?1 AND s.season = ?2 AND s.service_date = ?3 AND s.status = 'live' AND s.verified = 1 AND s.start_time IS NOT NULL ORDER BY s.start_time").bind(churchId, SEASON, EVE),
+    db.prepare("SELECT * FROM ce_streams WHERE church_id = ?1 ORDER BY christmas_eve_confirmed DESC, stream_id LIMIT 1").bind(churchId),
+    db.prepare("SELECT profile_id, json FROM ce_profiles WHERE profile_id IN (?1, ?2)").bind(churchId, "city:" + ch.city_id),
+    db.prepare("SELECT c.church_id, c.name, c.lat, c.lng, c.page_path, group_concat(s.start_time) AS times FROM ce_churches c JOIN ce_services s ON s.church_id = c.church_id AND s.season = ?4 AND s.status = 'live' AND s.verified = 1 AND s.service_date = ?3 AND s.start_time IS NOT NULL WHERE c.city_id = ?1 AND c.church_id <> ?2 AND c.status = 'live' AND c.indexable = 1 AND c.page_path IS NOT NULL AND c.lat IS NOT NULL GROUP BY c.church_id").bind(ch.city_id, churchId, EVE, SEASON),
+    db.prepare("SELECT url, checked_on FROM ce_sources WHERE church_id = ?1 AND kind IN ('church_site','church_calendar') ORDER BY checked_on DESC LIMIT 1").bind(churchId),
+  ]);
+  const rows = svcR.results || [];
+  if (!rows.length) return null;
+  const profiles = {}; for (const r of profR.results || []) profiles[r.profile_id] = parseJson(r.json);
+  const cityP = profiles["city:" + ch.city_id] || {}, churchP = profiles[churchId] || {};
+  const tz = ch.city_tz || "America/New_York", off = tzOffsetMinutes(tz, EVE);
+  const checked = rows.map((r) => r.verified_on || r.src_checked).filter(Boolean).sort().pop() || ch.last_verified || EVE.slice(0, 4) + "-12-01";
+  const eng = (c) => !c || c === "en";
+  const services = rows.map((r) => ({
+    date: r.service_date, time: r.start_time, end: r.end_time || undefined,
+    name: r.title || (r.candlelight ? "Candlelight service" : r.family ? "Family service" : "Christmas Eve service"),
+    tags: [r.family ? "family" : "", r.candlelight ? "candlelight" : "", r.communion ? "communion" : "", r.kind || ""].filter(Boolean),
+    note: r.venue_note || "", lang: eng(r.language) ? undefined : langName(r.language), online: !!r.online,
+  }));
+  const langs = ["English"].concat([...new Set(services.map((s) => s.lang).filter(Boolean))]);
+  const src = srcR.results && srcR.results[0];
+  const site = ch.website || (src && src.url) || "";
+  const stream = strR.results && strR.results[0];
+  const prof = Object.assign({
+    city_id: ch.city_id, city_name: ch.city_name, city_path: ch.guide_path,
+    tradition: DENOMINATION[ch.denomination] || (ch.denomination ? ch.denomination.replace(/\b\w/g, (m) => m.toUpperCase()) : "Christian"),
+    area: ch.area || ch.locality, tzid: tz, tz_label: TZ_LABEL[tz] || tz.split("/").pop().replace(/_/g, " "), tz_hours: off / 60, tz_offset: offsetStr(off),
+    languages: langs, church_page: site, website_label: hostLabel(site), transit: "",
+    nearby_events: churchP.nearby_events || cityP.events || [], trains: churchP.trains || cityP.trains || [], hubs: churchP.hubs || cityP.hubs || [],
+  }, cityP.defaults || {}, churchP);
+  if (!prof.stream && stream && (stream.channel_id || stream.channel_url)) {
+    prof.stream = {
+      channel_id: stream.channel_id || "", channel_url: stream.channel_url || "", videos_url: stream.channel_url || "",
+      services: [], basis: stream.christmas_eve_confirmed ? ch.name + " says it will stream Christmas Eve." : "",
+      regular: stream.streams_live ? ch.name + " streams its regular services live." : "",
+    };
+    if (!stream.channel_id) delete prof.stream.channel_id;
+  }
+  if (prof.stream && !prof.stream.channel_id) delete prof.stream.channel_id;
+  const near = (nearR.results || []).map((n) => ({
+    slug: n.church_id, name: n.name, page: n.page_path, km: hav({ lat: ch.lat, lng: ch.lng }, { lat: n.lat, lng: n.lng }),
+    times: String(n.times).split(",").sort().map(fm),
+  })).sort((a, b) => a.km - b.km).slice(0, 3);
+  return {
+    churchId, prof, checked, near,
+    ch: { name: ch.name, short_name: ch.short_name, street: ch.street, locality: ch.locality, region: ch.region, postal: ch.postal_code, lat: ch.lat, lng: ch.lng, slug: churchId },
+    ov: { services },
+    design: ch.design,
+  };
+}
+
+// The rendered content for one church: { block, head, svc } or null. Cached at the edge for 5 minutes.
+export async function renderChurchPage(env, churchId, opt = {}) {
+  const input = await loadChurchInput(env.EVENTS_DB, churchId);
+  if (!input) return null;
+  const assets = await churchAssets(env.RTT_ASSETS);
+  const r = renderChurch(Object.assign(input, { assets }));
+  return { block: r.block, head: r.head, svc: r.svc, design: input.design, inline: !assets };
+}
+
+const attrEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+// Put the rendered content into the Squarespace page. Returns null (caller keeps the original) when the markup is not the shape we expect.
+export function applyChurchPage(html, r) {
+  const open = /<div class="blog-item-content e-content"[^>]*>/.exec(html);
+  if (!open) return null;
+  const startAt = open.index + open[0].length;
+  const comments = html.indexOf('<section class="blog-item-comments">', startAt);
+  if (comments < 0) return null;
+  const closeAt = html.lastIndexOf("</div>", comments);
+  if (closeAt < startAt || html.slice(closeAt + 6, comments).trim() !== "") return null;
+  let out = html.slice(0, startAt) + r.block + html.slice(closeAt);
+  const setMeta = (re, build) => { out = out.replace(re, build); };
+  setMeta(/<title>[^<]*<\/title>/, () => "<title>" + attrEsc(r.head.title).replace(/&quot;/g, '"') + "</title>");
+  setMeta(/(<meta\s+name="description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
+  setMeta(/(<meta\s+property="og:title"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.title) + b);
+  setMeta(/(<meta\s+property="og:description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
+  setMeta(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.title) + b);
+  setMeta(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
+  setMeta(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.canonical) + b);
+  return out;
+}
+
+const CACHE_TTL = 300;
+// The pipeline entry: html is the Squarespace page; returns { html, how } (how: edge | skip | error).
+export async function churchLayer(html, du, env, ctx, version) {
+  const m = /^\/churches\/([a-z0-9-]+)\/?$/.exec(du.pathname);
+  if (!m || !env || !env.EVENTS_DB) return { html, how: "skip" };
+  const id = m[1], preview = du.searchParams.get("rtt-edge") === "1";
+  try {
+    let design = null;
+    if (!preview) {
+      const row = await env.EVENTS_DB.prepare("SELECT design FROM ce_churches WHERE church_id = ?1 AND status = 'live'").bind(id).first();
+      design = row && row.design;
+      if (design !== EDGE_DESIGN) return { html, how: "skip" };
+    }
+    const key = "https://rtt-church.internal/" + id + "?v=" + (version || "dev");
+    let r = null, cache = null;
+    try { cache = caches.default; const hit = !preview && await cache.match(key); if (hit) r = await hit.json(); } catch (e) { }
+    if (!r) {
+      r = await renderChurchPage(env, id);
+      if (!r) return { html, how: "skip" };
+      if (!preview && cache && ctx) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })).catch(() => { }));
+    }
+    const out = applyChurchPage(html, r);
+    if (!out) return { html, how: "skip" };
+    return { html: out, how: preview ? "edge-preview" : "edge", preview };
+  } catch (e) {
+    console.log("church layer", id, e && e.message);
+    return { html, how: "error" };
+  }
+}

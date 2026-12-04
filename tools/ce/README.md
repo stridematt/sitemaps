@@ -38,3 +38,13 @@ Refresh the data first with `python3 tools/ce/extract.py && python3 tools/ce/ext
 3. Research its churches' own pages and add an overlay (or, later, write straight to `ce_services` with `verified = 1`,
    the source in `ce_sources` and a row in `ce_changes`).
 4. Render the pages from `ce_church_schedule` / `ce_city_counts`.
+
+## Church pages built from the database (Dec 4 2026)
+
+`/churches/<slug>` can be rendered by the Worker from D1, so a church page is rows, not a hand-built HTML block:
+
+- Facts: `ce_churches`, `ce_services`, `ce_sources`, `ce_streams`. Editorial content: `ce_profiles` (one row per church, plus `city:<city_id>` for what a whole city shares: trains to ride, hub links, default events). Profiles live in `tools/ce/page/profiles/<church_id>.json` and `tools/ce/page/city_profiles/<city_id>.json`; `python3 tools/ce/profiles_sql.py` turns them into `out/profiles.sql`.
+- Renderer: `worker/src/church-page.js` (template, JSON-LD, shared CSS and JS) and `worker/src/church-edge.js` (D1 loader, asset publishing, the swap into the Squarespace page). CSS and JS are two files named by content (`/rtt/s/<hash>.css|js`, KV, cached a year), so a church's HTML holds only its content and its schema.
+- Preview locally, built the way the Worker builds it: `node --no-warnings tools/ce/page/preview.mjs <church_id>` writes `tools/ce/page/out/<church_id>.html`.
+- Turn it on per church: `UPDATE ce_churches SET design='edge1' WHERE church_id='...';`. Check first on the live site with `?rtt-edge=1` on the church URL (served noindex). Turn it off with `UPDATE ... SET design=NULL`. If anything fails, the Squarespace page is served unchanged.
+- Run once: `npx wrangler d1 execute rally-events --remote --file tools/ce/schema.sql --yes` (adds `ce_profiles`), then `--file tools/ce/out/profiles.sql`.
