@@ -8,21 +8,37 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
 
 ## What visitors see
 
-- **Hub page** (`/best-christmas-gifts-for-kids`): the search sits just above the age section, so the guide comes
-  first. It has a text box, age pills (1 to 10+), budget pills (under $15, $30, $50, $100) and quick prompts.
-  The prompts change with the age: pick 3 and you get "Popular with 3 year olds" (Bluey, trains, pretend play...),
-  pick 8 and you get Lego Technic, strategy games and so on. Typing "6 year old into dinosaurs" or opening a link
-  with `?q=` and `&age=` does the same. "Start over" resets everything.
-- **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact "Didn't see
-  the one? Search more..." box under the list, with prompts that match the guide (stocking stuffers, games,
-  outdoor, art, STEM). Gifts already on that page are left out of the results.
-- **Results**: Kelsey's picks are cards (emoji placeholder, price tier, brand, best for, her note, "Worth
-  knowing"). Everything else is a compact "More ideas" row with category, ages and a "Check price" link. Links
-  use `rel="sponsored nofollow noopener"`. There is a loading state, a "no exact match" message that links to the
-  full age guide, and a link to "all the best gifts for N year olds".
+- **Shipping strip** (hub and age guide pages, shown from 45 days out until Christmas): a live "N days until
+  Christmas" line, a reminder that Amazon shows an "Arrives before Christmas" date on every product, and a
+  "Need it fast?" button. It opens ideas that do not wait for a truck: Amazon eGift Card, kids Kindle books, the
+  Rally Takes the Train Kindle edition, Christmas train rides, Christmas events, and a local-pickup tip. The strip
+  deliberately does not state Amazon cutoff dates, because Amazon does not publish fixed ones; it points to the
+  date Amazon shows on each product.
+- **Three-tap gift finder** on the hub: age (1 to 10+), budget (under $15, $30, $50, $100, any), then "what are
+  they into", with tiles that change with the age. It ends in "Our top picks": three cards, Kelsey's picks first,
+  and a "Show N more ideas" button for the rest. "Change answers" and "Start over" reset it.
+- **Typed search** stays under the finder ("Or just type it"), with age-tailored prompts. `?q=` and `&age=` in the
+  URL pre-fill it.
+- **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact search under
+  the list with budget pills and prompts that match the guide. Gifts already on that page are left out.
+- **Cards without photos** (until the Creators API works): a coloured accent bar and an emoji tile by kind of gift,
+  category, a "Kelsey's pick" or "Good fit" badge, price, ages and brand chips, "Best for", Kelsey's note with her
+  initial, "Worth knowing", and a "Check price on Amazon" button. Lower-ranked ideas are compact rows with a
+  "Check price" button. When `image` is present in the API result it is shown in place of the emoji.
+- **Saved list**: a heart on every gift, a floating "My list" button (it moves up if the site's "My Christmas
+  plan" bar is showing), and a bottom sheet with "Text this list", "Share" and "Copy link". The list is stored in
+  the visitor's browser (`localStorage` key `rgs_list_v1`). The share link is
+  `/best-christmas-gifts-for-kids?list=<encoded>`; opening it shows "A gift list for you" with Check price links and
+  "Add all to my list". Shared lists are validated: only `/go/<ASIN>` and `/go/pick/<id>` paths are accepted and
+  titles are escaped.
 - The Black Friday and Cyber Monday banner is removed at runtime from Christmas guide pages.
-- Accessibility: labelled search, `aria-pressed` pills, live result summary, 44px tap targets on phones, reduced
-  motion respected.
+- Accessibility: labelled search, `aria-pressed` toggles, live result summary, 44px tap targets, sheet closes with
+  Escape, reduced motion respected. On phones the pills and prompts scroll sideways.
+
+GA4 events: `gift_search` (`via` is `wizard` or `typed`), `gift_wizard_step`, `gift_wizard_done`, `gift_chip`,
+`gift_click`, `gift_show_more`, `gift_fast_open`, `gift_fast_click`, `gift_list_add`, `gift_list_remove`,
+`gift_list_share` (`method`), `gift_list_open_shared`, `gift_list_add_shared`. `surface` is `hub`, `age_guide`,
+`my_list` or `shared_list`.
 
 ## How it fits together
 
