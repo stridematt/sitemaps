@@ -8140,6 +8140,9 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>`;
+/* Dec 4 2026 (Matt: "the tutorial guide doesn't align"): on computers the hub's rail is as wide as the hub's search card
+   and sits right over it (the city pages' rail is 760px wide, the hub's column about 1,080px) */
+var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width:var(--rhj-w,min(760px,calc(100vw - 48px)))!important;left:var(--rhj-x,50%)!important}}</style><script data-cfasync="false" id="rtt-rail-fit-js">(function(){function fit(){var f=document.getElementById("find");if(!f||innerWidth<861)return;var r=f.getBoundingClientRect();if(r.width<300)return;var de=document.documentElement.style;de.setProperty("--rhj-w",Math.round(r.width)+"px");de.setProperty("--rhj-x",Math.round(r.left+r.width/2)+"px")}fit();addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,1500)})();</script>`;
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 var MD_RAIL_FR = null, MD_RAIL_DE = null, MD_RAIL_NL = null, MD_RAIL_IT = null, MD_RAIL_ES = null, MD_RAIL_PT = null;
 function mdAddRail(html) {
@@ -10150,7 +10153,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
             try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); }
             // Dec 4 2026: no banners on the hub; one in-feed ad once a visitor uses a feature (hubads.js)
-            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } if (!out.includes('id="rtt-rail-js"')) { const bd2 = out.lastIndexOf("</body>"); if (bd2 > 0) out = out.slice(0, bd2) + MD_RAIL_HUB + out.slice(bd2); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } if (!out.includes('id="rtt-rail-js"')) { const bd2 = out.lastIndexOf("</body>"); if (bd2 > 0) out = out.slice(0, bd2) + MD_RAIL_HUB + HUB_RAIL_FIT + out.slice(bd2); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}

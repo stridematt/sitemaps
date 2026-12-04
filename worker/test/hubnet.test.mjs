@@ -45,7 +45,7 @@ t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema",
 { const { JSDOM } = await import("jsdom");
   const row = (nm) => `<li class="xn-item"><span class="xn-row__t"><a class="xn-row" href="/x"><span class="xn-row__n">${nm}</span></a></span></li>`;
   const pop = (k) => '<h3 class="xn-grp">Popular around the world</h3><ul class="xn-list xn-list--pop" role="list">' + Array.from({ length: k }, (_, i) => row("City " + i)).join("") + "</ul>";
-  const dom = new JSDOM(`<!doctype html><body><div id="xn-out"><h3 class="xn-grp">Near you</h3><ul class="xn-list">${row("A") + row("B") + row("C") + row("D") + row("E")}</ul>${pop(12)}</div><section data-tr-now><ul data-tr-now-list>${Array.from({ length: 8 }, (_, i) => `<li><a class="rtt-tr__row" href="/e"><span class="rtt-tr__nm">Event ${i}</span></a></li>`).join("")}</ul></section><script>${HUB_MORE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")}</script></body>`, { runScripts: "dangerously" });
+  const dom = new JSDOM(`<!doctype html><body><div id="xn-out"><h3 class="xn-grp">Near you</h3><ul class="xn-list">${row("A") + row("B") + row("C") + row("D") + row("E")}</ul>${pop(12)}</div><section data-tr-now><ul data-tr-now-list>${Array.from({ length: 8 }, (_, i) => `<li><a class="rtt-tr__row" href="/e"><span class="rtt-tr__nm">Event ${i}</span></a></li>`).join("")}</ul></section><section class="xn-aud"><h3 class="xn-grp">Newly updated and fact-checked city guides</h3><p>x</p></section><ul class="xn-list" id="fc">${Array.from({ length: 10 }, (_, i) => row("Guide " + i)).join("")}</ul><ul class="rtt-hx__kinds">${Array.from({ length: 9 }, (_, i) => `<li class="rtt-hx__kind"><a href="#find"><h3 class="rtt-hx__kh">Kind ${i}</h3></a></li>`).join("")}</ul><script>${HUB_MORE_JS.replace(/^<script[^>]*>/, "").replace(/<\/script>$/, "")}</script></body>`, { runScripts: "dangerously" });
   await new Promise((r) => setTimeout(r, 50));
   const d = dom.window.document, popUl = d.querySelector(".xn-list--pop");
   t("teaser: Popular shows 3, a Show 9 more cities button with the next names", () => {
@@ -56,6 +56,10 @@ t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema",
     const nw = d.querySelector("[data-tr-now-list]"); assert.equal(nw.querySelectorAll(".xn-cut").length, 5); assert.match(nw.nextElementSibling.textContent, /Show 5 more events on today/);
   });
   d.getElementById("xn-out").innerHTML = pop(6); await new Promise((r) => setTimeout(r, 150));
+  t("teaser: the fact-checked guides and the kinds fold too", () => {
+    assert.equal(d.getElementById("fc").querySelectorAll(".xn-cut").length, 7); assert.match(d.getElementById("fc").nextElementSibling.textContent, /Show 7 more cities.*Every city guide we fact-checked this week: Guide 3, Guide 4/);
+    const k = d.querySelector(".rtt-hx__kinds"); assert.equal(k.querySelectorAll(".xn-cut").length, 6); assert.match(k.nextElementSibling.textContent, /Show 6 more kinds of events/);
+  });
   t("teaser: a redrawn list is folded again", () => { const u = d.querySelector(".xn-list--pop"); assert.equal(u.querySelectorAll(".xn-cut").length, 3); assert.match(u.nextElementSibling.textContent, /Show 3 more cities/); });
 }
 console.log(n, "tests passed");
