@@ -515,6 +515,25 @@ def museum_address(r):
                                'addressCountry': 'US'}
 
 
+# Dec 4 2026 (Matt): never post an organizer's phone number or email. The guide cards carried 23 of them; the sentence
+# keeps its meaning ("book online or by phone") without the number. The Worker has the same rules (trScrub).
+PH = r'(?:1-)?\(?\b\d{3}\)?[-.\s]\d{3}[-.\s]\d{4}\b'
+EM = r'[\w.+-]+@[\w-]+\.[a-z]{2,}'
+SCRUB = [(r'\s*\((?:call )?' + PH + r'[^)]*\)', ''), (r'[^.;]*\b(?:line|number) is ' + PH + r'\.\s*', ''),
+         (r'\b([Cc])all(ing)? ' + PH, r'\1all\2 the railroad'), (r',? at ' + PH, ''), (r'[:,] ' + PH, ''),
+         (PH, "the railroad's phone line"), (EM, 'the railroad')]
+
+
+def scrub(v):
+    if isinstance(v, list):
+        return [scrub(x) for x in v]
+    if not isinstance(v, str):
+        return v
+    for a, b in SCRUB:
+        v = re.sub(a, b, v)
+    return re.sub(r'  +', ' ', v).strip()
+
+
 def geocode_missing(rides):
     """Coordinates: the event page's own (events database) first, else the town's Census centroid."""
     try:
@@ -980,6 +999,9 @@ def main():
         with cf.ThreadPoolExecutor(8) as ex:
             list(ex.map(enrich_from_event, rides))
             list(ex.map(museum_address, rides))
+    for r in rides:
+        for k in ('about', 'tickets', 'price', 'season', 'included', 'station', 'best_ages', 'length'):
+            r[k] = scrub(r.get(k))
     apply_extra_rides(rides)
     apply_cross_state(rides)
     geocode_missing(rides)
