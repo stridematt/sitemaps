@@ -19935,6 +19935,25 @@
           ]
         }
       ]
+    },
+    {
+      "name": "auto:best-christmas-activities",
+      "x_default": "https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities",
+      "pages": [
+        {
+          "url": "https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "url": "https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris",
+          "hreflang": [
+            "fr",
+            "fr-FR"
+          ]
+        }
+      ]
     }
   ]
 }

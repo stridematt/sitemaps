@@ -143,8 +143,9 @@ await t('prefetch rules: added once, prefetch only, and they match every flagshi
   const J = JSON.parse(m[1]);
   assert.deepEqual(Object.keys(J), ['prefetch'], 'no prerender');
   assert.equal(J.prefetch[0].eagerness, 'moderate');
-  const pat = J.prefetch[0].where.and[0].href_matches;
-  const re = new RegExp('^' + pat.split('*').map((x) => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
+  const res = J.prefetch.map((r) => { assert.equal(r.eagerness, 'moderate'); const pat = r.where.and[0].href_matches;
+    return new RegExp('^' + pat.split('*').map((x) => x.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$'); });
+  const re = { test: (p) => res.some((r) => r.test(p)) };
   for (const p of EXT_PAGES) assert.ok(re.test(p), p);
   assert.ok(!re.test('/christmas-events/brooklyn-ny'));
   assert.ok(!re.test('/christmas-events-for-kids'));
