@@ -931,6 +931,7 @@ var CSS = [
 '#rpl a.rpl-lnk>span:first-child{flex:1;min-width:0}#rpl a.rpl-lnk>span:last-child{flex:none;color:#24553f;font-size:18px}',
 '#rpl a.rpl-lnk:hover b{text-decoration:underline}',
 '#rpl a.rpl-lnk--in{margin:6px -14px -12px;border-top:1px solid rgba(43,38,34,.08);border-radius:0 0 16px 16px}',
+'#rpl .rpl-lnk__dot{flex:none;width:10px;height:10px;border-radius:50%;background:#d93a2e;box-shadow:0 0 0 3px rgba(217,58,46,.18)}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1244,7 +1245,7 @@ var add = tr('add_to_my_plan'), has = count() > 0, steps = [['1', 'how_1h', 'how
 return head(T('title'), '<p>' + T('how_sub') + '</p>') +
 '<div class="rpl-body"><div class="rpl-how__art">' + trainSvg(Math.min(Math.max(count(), 1), 3), 60) + '</div><ol class="rpl-how">' +
 steps.map(function (s) { return '<li><b class="rpl-how__n" aria-hidden="true">' + s[0] + '</b><div><h3>' + T(s[1]) + '</h3><p>' + T(s[2], { add: add }) + '</p></div></li>'; }).join('') +
-'</ol>' + (has ? '' : nearOn() && !cityList.length ? nearHtml() : suggestion()) + '<p class="rpl-fine">' + T('no_tickets') + ' ' + priv() + '</p></div>' +
+'</ol>' + (has ? '' : nearOn() && !cityList.length ? nearHtml() + moreHtml('how') : suggestion()) + '<p class="rpl-fine">' + T('no_tickets') + ' ' + priv() + '</p></div>' +
 '<div class="rpl-foot"><div class="rpl-acts">' + (has ? '<button type="button" class="rpl-btn rpl-btn--main" data-back style="grid-column:1/-1">' + T('back_to_plan') + '</button>'
 : canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-build style="grid-column:1/-1">' + ICON.plus + T('build_btn') + '</button>'
 : pickList.length > 1 ? '<button type="button" class="rpl-btn rpl-btn--main" data-pick style="grid-column:1/-1">' + ICON.plus + T('pick_h') + '</button>'
@@ -1448,6 +1449,8 @@ var EN4 = {
 'near_none': 'Nothing close by yet.', 'near_change': 'Change', 'near_mi': '{n} mi', 'near_found': { one: '{n} event near you', other: '{n} events near you' },
 'near_eve': 'Christmas Eve services in {city}', 'near_eve_n': { one: '{n} church', other: '{n} churches' },
 'live_h': 'Watch Christmas live', 'live_p': 'Tree lightings, markets and Santa happening right now. Find ideas for your plan.',
+'live_in': 'Watch Christmas happen live in {city}', 'live_in_p': { one: 'A video of a tree lighting, market or Santa in {city}. Find ideas for your plan.', other: '{n} videos of tree lightings, markets and Santa in {city}. Find ideas for your plan.' },
+'live_near_p': { one: 'In {city}, {mi} mi away: a video filmed this season.', other: 'In {city}, {mi} mi away: {n} videos filmed this season.' },
 'eve2_h': 'Christmas Eve with Rally', 'eve2_p': 'Watch Rally deliver presents to kids around the world.'
 };
 for (var k4 in EN4) EN[k4] = EN4[k4];
@@ -1461,6 +1464,7 @@ var u = HUB_URL + '/near.json' + (lat != null ? '?lat=' + lat.toFixed(2) + '&lng
 fetch(u, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
 if (!j || !j.ok) throw new Error('near');
 NEAR.data = j; NEAR.st = 'ok';
+if (j.live && j.live.hub) { plan.live = { hub: j.live.hub, city: j.live.city, n: j.live.n, mi: j.live.mi || 0, near: !!j.live.near, t: Date.now() }; save(); }
 try { sessionStorage.setItem('rpl-near', JSON.stringify({ t: Date.now(), j: j })); } catch (e) { }
 var n = (j.ev && j.ev.n) || 0; track('plan_near_loaded', { source: src, n: n, page_type: PAGE_TYPE });
 nearRender(); announce(n ? tr('near_found', { n: n }, n) : tr('near_none'));
@@ -1516,18 +1520,33 @@ h += '</ul>';
 if (sv) h += '<a class="rpl-lnk rpl-lnk--in" href="' + esc(sv.u) + '"><span><b>' + T('near_eve', { city: sv.city }) + '</b><small>' + T('near_eve_n', { n: sv.ch }, sv.ch) + ' · ' + T('near_mi', { n: sv.mi }) + '</small></span><span aria-hidden="true">→</span></a>';
 return h + '</div>';
 }
+function liveTarget() {   // the visitor's city on Christmas Live: this page's own (the Worker's live card), near.json's, or the last one seen
+var a = document.querySelector('a.rtt-golive[data-rtt-live-hub]');
+if (a) { var m = (a.querySelector('b') || a).textContent.match(/live (?:in|near) (.+?)\s*$/), sm = (a.querySelector('small') || {}).textContent || '', mm = sm.match(/^In (.+?), (\d+) mi away/), nn = sm.match(/(\d+) videos/);
+  var L = { hub: a.getAttribute('data-rtt-live-hub'), city: mm ? mm[1] : m ? m[1] : '', n: nn ? +nn[1] : 1, mi: mm ? +mm[2] : 0, near: !!mm, t: Date.now() };
+  if (L.city && (!plan.live || plan.live.hub !== L.hub)) { plan.live = L; save(); } if (L.city) return L; }
+if (NEAR.data && NEAR.data.live && NEAR.data.live.hub) return NEAR.data.live;
+if (plan.live && plan.live.hub && Date.now() - (plan.live.t || 0) < 30 * 864e5) return plan.live;
+return null;
+}
+function liveRow(where) {
+var L = liveTarget();
+if (!L) return ['live', LIVE_URL, T('live_h'), T('live_p'), ''];
+var sub = L.near && L.mi ? T('live_near_p', { city: L.city, mi: L.mi, n: L.n || 1 }, L.n || 1) : T('live_in_p', { city: L.city, n: L.n || 1 }, L.n || 1);
+return ['live', LIVE_URL + '?city=' + encodeURIComponent(L.hub), T('live_in', { city: L.city }), sub, L.hub];
+}
 function moreHtml(where) {
-var rows = [['live', LIVE_URL, 'live_h', 'live_p']];
-if (eveDate() && CFG.eve !== false) rows.push(['eve', EVE_URL, 'eve2_h', 'eve2_p']);
+var rows = [liveRow(where)];
+if (eveDate() && CFG.eve !== false) rows.push(['eve', EVE_URL, T('eve2_h'), T('eve2_p'), '']);
 return '<ul class="rpl-links" role="list">' + rows.map(function (r) {
-return '<li><a class="rpl-lnk" href="' + esc(r[1]) + '" data-' + r[0] + '="' + where + '"><span><b>' + T(r[2]) + '</b><small>' + T(r[3]) + '</small></span><span aria-hidden="true">→</span></a></li>';
+return '<li><a class="rpl-lnk" href="' + esc(r[1]) + '" data-' + r[0] + '="' + where + '"' + (r[4] ? ' data-hub="' + esc(r[4]) + '"' : '') + '>' + (r[0] === 'live' ? '<i class="rpl-lnk__dot" aria-hidden="true"></i>' : '') + '<span><b>' + r[2] + '</b><small>' + r[3] + '</small></span><span aria-hidden="true">→</span></a></li>';
 }).join('') + '</ul>';
 }
 function onNearClick(t) {
 var el;
 if (t.closest('[data-near]')) { nearAsk(); return true; }
 if ((el = t.closest('[data-nadd]'))) { var d = NEAR.list[+el.getAttribute('data-nadd')]; if (d) { add(d, 'near'); renderSheet(); var nf = sheet.querySelector('[data-nadd]') || sheet.querySelector('#rpl-h'); if (nf) nf.focus(); } return true; }
-if ((el = t.closest('[data-live]'))) { track('plan_live_click', { where: el.getAttribute('data-live'), plan_size: count() }); return false; }
+if ((el = t.closest('[data-live]'))) { var hub = el.getAttribute('data-hub') || ''; track('plan_live_click', { where: el.getAttribute('data-live'), city: hub, plan_size: count() }); track('live_promo_click', { cta: 'plan', city: hub, page_type: PAGE_TYPE, page_path: location.pathname }); return false; }
 if (t.closest('.rpl-near__a')) { track('plan_near_click', {}); return false; }
 return false;
 }
