@@ -657,3 +657,74 @@ share image, town headings and "A story for the drive home". Rebuild it like thi
 8. QA (9). Fix and re-check.
 9. Release the new event pages from `RTT_NOINDEX` once Matt has reviewed them.
 10. Write what you did and anything new you learned into this file.
+
+---
+
+## 12. What every flagship gets automatically since Dec 4, 2026 (nothing to build, but check it)
+
+These came out of the Dec 3 to 4 night on the hub and the guides. All of them key off `EXT_PAGES` (or the page type),
+so a new flagship gets them the moment its path is in `EXT_PAGES` and its database move has run. Check each on the
+live page (signed out, `?nc=<time>` to skip the shared cache).
+
+| What | Where it shows | Code | Check |
+|---|---|---|---|
+| **Weekend SEO title and description** | `<title>`, meta description, `og:`/`twitter:` title and description of every English flagship | `guideSeo` (index.js) + `citySeo` (hubnet.js) | Fri/Mon to Thu: "Christmas Events in <City> This Weekend: Dec 5 & 6"; Sat: "... Today & Tomorrow: Dec 5 & 6"; Sun: "... Today, Sunday Dec 6". The description starts with the guide's own counts ("25 Christmas events in Houston this weekend (Dec 5 and 6), 4 free, plus 18 today"). Title 60 characters or fewer, description 158 or fewer (long names fall back to "<City> Christmas Events This Weekend: ..."). The stored SEO title is replaced at serve time, so don't hand-tune weekend wording into the post |
+| **Watch Christmas happen live in <City>** | a dark card under the intro (`a.rtt-golive`, `data-rtt-live-cta="city_top"`); on today pages under the summary (`today_top`); on event pages in the hero (`event_top`) | `livelink.js` (`livePage`, `liveFor`) | The globe (rally-social `/api/globe`) opens on a city with `?city=<hub>`, and a hub is the old city slug (`encinitas-ca`). Own slug first, else the closest globe city with videos within 40 miles ("... near Chula Vista", "In Coronado, 8 mi away"). Every Christmas Live link on the page gets `?city=`; an event row's own Watch live / preview / recap link opens on that event's town when the globe has it (slug suffix `-pasadena-tx`) |
+| **Journey rail on event pages** | the "Next stop / Go" bar with a dot per section on every English event page (`article#rvx`) | `MD_RAIL_EV`, `evAddRail` | stops: The details, Watch it live, Quick answers, What to expect, Where it is, Good to know, Make a day of it, More nearby. GA4 `event_rail_*` |
+| **On the hub** | the city appears in the fact-checked list (folded to 3 with "Show N more cities"), in "Christmas events by city" (by state, folded), in the weekend list when it has an indexable weekend event, and in the hub's Dataset/llms counts | `hubCityGuides`, `HUB_MORE_JS`, `netData` | open `/christmas-events-for-kids`, search the city, open the folded lists |
+| **Weekend list + Bing events sitemap** | need the flagship link list (`evg.flag`): every event page a flagship links | `evgRefresh` reads 12 guides per request and falls back to the guide's saved copy in KV (`heal-src<old path>`) when Squarespace answers the Worker with 429 | `/sitemap-bing-events.xml` lists event pages (not 503 "Not ready"); the hub shows "Christmas events this weekend" |
+
+### 12.1 The hub (`/christmas-events-for-kids`) as of Dec 4
+
+So a city build never fights it:
+- **Header**: eyebrow "Christmas 2026 · Updated <date> · Every event checked on the host's own page", a lede that
+  starts with the action ("Type your town below..."), the by-the-numbers line (events, cities, countries, free, on this
+  weekend, train rides, churches with Christmas Eve times, in-depth city guides), and the Christmas Live line
+  (`data-rtt-live-cta="hub_hero"`). The YouTube "Christmas Eve Express" subscribe line is gone.
+- **Search**: label "Where are you celebrating Christmas?", placeholder "Town, city, state or ZIP code", three numbered
+  steps under it. A place search shows "Watch Christmas happen live in <town>" (near.json `live`, cta `hub_search`).
+- **Lists**: every long list shows 3 rows and a red-bordered "Show N more ..." button that names what's inside
+  (`HUB_MORE_JS`); hidden rows stay in the HTML for Google. The about box ("Newly updated and fact-checked city
+  guides") keeps the badge, heading, teaser, red report box and byline visible and folds the rest behind "Who we are
+  and why we built this" (it holds the Christmas Day 2020 paragraph and the link to /our-story). No "Near you" country
+  row under the fact-checked list.
+- **Rail**: the journey rail with the hub's own stops, as wide as the search card on computers (`MD_RAIL_HUB`,
+  `HUB_RAIL_FIT`).
+- **Ads**: no banners, house ad or live globe promo on the hub; Google's script loads only when a visitor uses a
+  feature, and one in-feed unit (slot 8923300643) goes after the first group of results (`hubads.js`). Auto ads should
+  be excluded for this URL in AdSense.
+- **Schema and AI**: Dataset node with every count, weekend ItemList, Organization `knowsAbout`, FAQ with "this
+  weekend", "free" and "watch live" questions; `/christmas-events-for-kids.md` and a "Christmas network by the
+  numbers" block in llms.txt (`hubnet.js`).
+- **SEO title**: "Christmas Events Near Me Today & This Weekend: Dec 4 to 6" and the like (`hubSeo`).
+
+### 12.2 QA additions for every new flagship
+
+19. The served `<title>` names this weekend (or today) with dates and the description starts with real counts.
+20. The "Watch Christmas happen live" card is under the intro and every Christmas Live link has `?city=`.
+21. Open one of the city's event pages: the rail shows and its live card names the right town.
+22. On the hub, search the city: the panel shows its events and a live card; the city sits in the folded lists.
+
+---
+
+## 13. The batch pipeline (how 10 cities a night were built, Dec 2 to 4)
+
+All of it lives in the cloud workspace under `/home/claude` (keep it there between sessions).
+
+1. **Pick cities**: the US pages with the most events in `tools/truth/live.json` (`pages[path][0]`), minus every city
+   already in `EXT_PAGES`.
+2. **Raw post**: save `https://rally-takes-the-train-site.squarespace.com/christmas-events/<slug>?format=json` as
+   `/home/claude/b4raw/<slug>.json` (the builtin domain answers the workspace directly), then
+   `python3 batch/prep_city.py <slug>` writes `origin.html`, `old_stored.html`, `old_meta.json`, `cards.json` and
+   `near.json` (towns within 50 miles that have events).
+3. **Research and write** (one city at a time): follow `batch/BRIEF2.md`, `BRIEF3.md`, `BRIEF5_ADD.md`, `BROWSER.md`
+   (built-in browser, never WebFetch when Matt is away) and `VOICE.md`. Output `gen.py`, `sections.json` (Houston keys
+   plus `newcards_meta`), `notes.md`. Checks: `batch/uniq.py` (8-gram overlap with every other city), `batch/vcheck.py`
+   for a voice pass, weekdays checked with Python.
+4. **Build the post**: `batch/build_city.sh <slug> <state>-events <city> <ST> "<City>"` runs `finalize.py` (new cards'
+   JSON-LD from their event pages in `/home/claude/evcache/`), `apply_fixes.py` (price and date fixes) and
+   `assemble.py` (new stored HTML) and prints any dangling `#ev-` link and the size.
+5. **Publish** (admin tab): new state collection if needed (section 0.1.1), then POST the post into it with the old
+   post's layout and the new HTML, PUT its `seoData`, `publishOn` today.
+6. **Repo**: `batch/mk_batchN.py` writes `tools/moves/batchN.sql`, adds the paths to `EXT_PAGES` and the new states'
+   routes to `images-worker/wrangler.toml`. Matt merges, runs the SQL with wrangler and deploys the images Worker.
