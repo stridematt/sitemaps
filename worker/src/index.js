@@ -9003,18 +9003,35 @@ var SITE_DIET = [
   [".rha.rha--inline { --ink: #2b2622;", /halloween/, "Halloween train ticket alert widget styles"],
   [".rta.rta--inline { --ink: #2b2622;", /^\/christmas-events\/[^/]+$/, "Christmas alert widget styles: the events notify box on /christmas-events/<page> (off on train pages)"],
   ["var P='/christmas-events/',G=[\"am-ET;;;", /^\/(christmas-|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)/, "language and hreflang tags for the events pages and the foreign-language train pages"],
-  ["document.querySelectorAll('section.rtt-pe-ride[data-cal]')", /^\/(blog|christmas-events|christmas-train-rides)\//, "past-date cleanup on ride cards"]
+  ["document.querySelectorAll('section.rtt-pe-ride[data-cal]')", /^\/(blog|christmas-events|christmas-train-rides)\//, "past-date cleanup on ride cards"],
+  // Dec 4 2026 (Matt: "take it off, remove the code so it is gone, not hidden"): the house promos that fill an unfilled
+  // ad slot (the book, "The picture book behind this site", and the others in PROMOS) are not served on the Christmas
+  // train pages: the hub, the ride, weekend and city pages, the state guides and the by-state page
+  ["var PROMOS=[", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promos in unfilled ad slots (off on the Christmas train pages)"],
+  [".rtt-house:hover .g{", /^(?!\/christmas-train-rides(?:\/|$)|\/blog\/christmas-train-ride)/, "house promo styles (same)"]
 ];
-function siteDiet(html, path) {
-  if (!html) return html;
-  const p = (path || "/").replace(/\/+$/, "") || "/";
-  if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  const out = html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+function siteDietOnly(html, p) {
+  return html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
     if (/ld\+json|\bsrc=/i.test(attrs)) return m;
     for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? m : "";
     return m;
   });
-  return planInject(out, p);   // Create Your Christmas on every page (src/plan.js), once
+}
+function siteDiet(html, path) {
+  if (!html) return html;
+  const p = (path || "/").replace(/\/+$/, "") || "/";
+  if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
+  return planInject(siteDietOnly(html, p), p);   // Create Your Christmas on every page (src/plan.js), once
+}
+// the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
+// same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
+async function trainDiet(request, res) {
+  try {
+    if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = siteDietOnly(h, p);
+    const hd = new Headers(res.headers); hd.delete("content-length");
+    return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
+  } catch (e) { console.log("train diet", e && e.message); return res; }
 }
 function minText(html) {
   if (html.includes('id="rtt-min12"') || !/class="(?:[^"]* )?(?:rtt-|rb-|rhj)/.test(html)) return html;
@@ -9692,7 +9709,7 @@ var index_default = {
         const j = await nearAllJson(request, env, ctx, { getServices });
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
       }
-      { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
+      { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, await trainDiet(request, trR)); }
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await edgeAsset(du, request.method, env, ctx);
