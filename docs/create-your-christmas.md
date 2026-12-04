@@ -146,6 +146,11 @@ always loads the core on `/christmas-live-around-the-world`, and `liveHook()` wa
   keyed by the event slug with its breadcrumb city, exactly as on the event page; tapping again removes it;
 - a city-guide link ("See every Christmas event for kids in Cork") is left alone and has no button.
 The event page is read as soon as the video shows (not on a save-data connection), so **Add to plan** is instant, and a line under the buttons says when it is on ("Tue, Dec 8 · 4:30 pm"). An event with nothing still to come gets no button. After adding, the line reads "Added. 3 events on your plan." with **See my plan**, which closes the video and opens the plan (the video sits above everything, so the planner's own bar and toasts can't show there).
+Each video's event is read from **`/rtt/plan/ev.json?s=<slug>`** (`planEvJson` in `src/plan.js`): one plan item straight
+from the events database (`pages`, `page_detail`, `events_v3`, `editions`, `occurrences`, venue or place coordinates), about
+300 bytes, cached 10 minutes at the edge. Only if it has nothing (404 or no dates) does the card read the event page (about 1 MB).
+With a saved location (Show events near me) the date line adds the distance ("· 12 mi away", under 300 miles).
+A **My plan · 4** button in the video's top bar (next to Sound and Share) closes the video and opens the plan.
 The card re-renders for every video; the watcher only writes when something changed. GA4: `plan_add` with `source: live`,
 and `live_plan_add`. If the event page cannot be read, the button opens the event page instead.
 

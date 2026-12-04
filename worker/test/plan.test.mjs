@@ -244,16 +244,17 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
 /* Christmas Live: the video card gets Add to plan, and "Plan a visit" becomes "See event" (v2.4) */
 {
   const evPage = `<html><head><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Event", name: "Christmas Markets at The Marina Market", startDate: "2099-12-01", endDate: "2099-12-23", location: { "@type": "Place", name: "The Marina Market", address: { "@type": "PostalAddress", addressLocality: "Cork" } } })}</script></head><body><article id="rvx"><nav class="rvx-crumb"><a href="/christmas-events/ireland">Ireland</a><a href="/christmas-events/cork">Cork</a></nav></article></body></html>`;
-  let fetched = "";
+  let fetched = ""; const dbAsked = [];
   const w = await run("/christmas-live-around-the-world", `<div class="rgm"><div class="acts"><a class="fol" href="https://instagram.com/x">Follow on Instagram</a><a class="pl" href="/christmas-events/christmas-markets-at-the-marina-market-cork">Plan a visit</a></div></div>`, (w) => {
-    w.fetch = async (u) => { fetched = String(u); return { url: "https://www.rallytakesthetrain.com" + u, text: async () => evPage }; };
+    w.fetch = async (u) => { u = String(u); if (u.startsWith("/rtt/plan/ev.json")) { dbAsked.push(u); return { status: 404, json: async () => ({ ok: 0 }) }; } fetched = u; return { url: "https://www.rallytakesthetrain.com" + u, text: async () => evPage }; };
   });
   const d = w.document, pl = d.querySelector(".rgm a.pl");
   assert.equal(pl.textContent, "See event", "Plan a visit becomes See event");
   const b = d.querySelector(".rgm .acts .rpl-livadd");
   assert.ok(b && b.nextElementSibling === pl && /Add to plan/.test(b.textContent), "Add to plan sits before See event");
   await wait(30);
-  assert.equal(fetched, "/christmas-events/christmas-markets-at-the-marina-market-cork", "the event page is read ahead, so Add is instant");
+  assert.equal(dbAsked[0], "/rtt/plan/ev.json?s=christmas-markets-at-the-marina-market-cork", "the small lookup first");
+  assert.equal(fetched, "/christmas-events/christmas-markets-at-the-marina-market-cork", "then the event page when the lookup has nothing");
   assert.match(d.querySelector(".rgm .rpl-livemeta").textContent, /Dec/, "the card shows when the event is on");
   b.click(); await wait(10);
   const it = plan(w).items["christmas-markets-at-the-marina-market-cork"];
@@ -269,6 +270,24 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.ok(b.hidden && /Cork/.test(pl.textContent), "city links stay as they are");
   assert.ok(d.querySelector(".rgm .rpl-livemeta").hidden, "and show no date line");
   ok("Christmas Live: Add to plan on the video card, See event");
+}
+
+
+/* the small event lookup (ev.json), distance from the visitor, and My plan in the video's top bar */
+{
+  const w = await run("/christmas-live-around-the-world", `<div class="rgm"><div class="top"><div class="tb"><button class="snd">Sound</button><button class="x" aria-label="Close">×</button></div></div><div class="info"><div class="acts"><a class="fol" href="#">Follow</a><a class="pl" href="/christmas-events/lightscape-encinitas-ca">Plan a visit</a></div></div></div>`, (w) => {
+    w.localStorage.setItem("rtt-plan-v1", JSON.stringify({ v: 1, touched: 1, loc: { lat: 33.05, lng: -117.29, t: Date.now() }, items: {} }));
+    w.fetch = async (u) => ({ status: 200, json: async () => ({ ok: 1, k: "lightscape-encinitas-ca", n: "Lightscape", l: "San Diego Botanic Garden, Encinitas", c: "encinitas-ca", f: 0, d: [["2099-12-05", "17:00", "21:00", ""], ["2099-12-06", "17:00", "21:00", ""]], ll: [33.053, -117.282] }) });
+  });
+  const d = w.document; await wait(30);
+  assert.match(d.querySelector(".rgm .rpl-livemeta").textContent, /Dec 5 · 5 to 9 pm \+1 · 0.5 mi away/, "date, time and distance from the visitor");
+  assert.ok(d.querySelector(".rgm .tb .rpl-livepill").hidden, "no plan yet: no My plan button");
+  d.querySelector(".rgm .rpl-livadd").click(); await wait(10);
+  assert.ok(plan(w).items["lightscape-encinitas-ca"].c === "encinitas-ca");
+  await wait(30);
+  const p = d.querySelector(".rgm .tb .rpl-livepill");
+  assert.ok(!p.hidden && /1/.test(p.textContent), "My plan · 1 in the video's top bar");
+  ok("Christmas Live: small event lookup, distance, My plan in the top bar");
 }
 
 /* a page with nothing to add and no plan: nothing at all */
