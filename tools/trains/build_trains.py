@@ -558,7 +558,8 @@ def assign_pages(rides):
         if ' at ' in nm and len(nm) > 40:
             nm = nm.rsplit(' at ', 1)[0]
         base = slug(nm)
-        t = slug(re.sub(r'\(.*?\)', '', r['town'].split(' to ')[0])) if r['town'] else ''
+        town = r.get('guide_town') or r['town']
+        t = slug(re.sub(r'\(.*?\)', '', town.split(' to ')[0])) if town else ''
         if t and t not in base:
             base = f'{base}-{t}'
         base = re.sub(r'^the-', '', base)[:70].strip('-')
@@ -818,6 +819,13 @@ def apply_update(r, s):
     if s.get('tiers'):
         r['tiers'] = s['tiers']
     for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length'):
+        if s.get(k) is not None:
+            r[k] = s[k]
+    # Dec 4 2026: a ride whose state guide card has the boarding place wrong (the Carolina Christmas Train boards in
+    # Star, not Aberdeen) is corrected here; the page address stays the same (assign_pages runs before this)
+    if s.get('town') and s['town'] != r.get('town'):
+        r.setdefault('guide_town', r.get('town'))  # assign_pages keeps building the address from the guide's town
+    for k in ('town', 'station', 'headline', 'lat', 'lng', 'geo_src', 'included', 'about'):
         if s.get(k) is not None:
             r[k] = s[k]
     if s.get('status') == 'soldout':

@@ -688,7 +688,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const days = (h.match(/class="rtt-pk__day"/g) || []).length;
   assert.ok(days >= 1, "day buttons");
   assert.equal((h.match(/class="rtt-pk__day" role="radio" aria-checked="true"/g) || []).length, 1, "one day chosen at load");
-  assert.match(h, new RegExp(`<a class="rtt-pk__btn" href="${t0.book.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" target="_blank" rel="noopener" data-tr-book data-pk-go>`));
+  assert.match(h, new RegExp(`<a class="rtt-pk__btn" href="${t0.book.replace(/&/g, "&amp;").replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}" target="_blank" rel="${t0.fhdn ? "sponsored noopener" : "noopener"}" data-tr-book data-pk-go>`));
   assert.match(h, /id="rtt-pk-js"/);
   assert.doesNotMatch(h, /Every 2026 departure/, "the picker replaces the old calendar");
   const sold = { ...t0, sold_dates: [t0.dates.find((d) => d >= "2026-12-02")] };
@@ -701,7 +701,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
 }
 // Ticket gate: the event pages' "Next stop" gate (.rvg), worded for Christmas train alerts; never the site gate on top
 {
-  const t0 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 1 && x.book);
+  const t1 = T.list.find((x) => T.byPage.get(x.page) === x && x.page.startsWith("/christmas-train-rides/") && x.exact && x.dates && x.dates.length > 1 && x.book);
+  const t0 = t1.fhdn ? { ...t1, fhdn: false, book: t1.book_direct } : t1; // the gate is for rides booked on the railroad's own site
   const h = TR.trRidePage(GUIDE, t0, T, "2026-12-02", deps, null);
   assert.equal((h.match(/id="ke-gate"/g) || []).length, 0, "no second copy of the site gate");
   assert.equal((h.match(/id="rtt-tr-gate-css"/g) || []).length, 1, "gate styles once");

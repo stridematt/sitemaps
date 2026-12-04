@@ -369,5 +369,64 @@
    "https://tweetsie.com/plan-your-visit/accessibility"
   ],
   "checked": "2026-12-02"
+ },
+ "nc-aberdeen": {
+  "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa working his way through to every family. Each ticket comes with a souvenir cup of hot chocolate and a cookie, and every seat is $60.",
+  "sections": [
+   {
+    "h": "Merry & Bright or Sugar & Spice",
+    "p": [
+     "The railroad sells the season as two rides. Merry & Bright is the morning ride, at 9:00 and 11:00 am on Sunday December 13, Saturday December 19 and Sunday December 20, 2026. Sugar & Spice is the afternoon and evening ride: 5:00 and 7:00 pm on Thursdays and Fridays (December 10, 11, 17 and 18), and 3:00, 5:00 and 7:00 pm on Saturdays and Sundays (December 12, 13, 19 and 20).",
+     "Both rides are the same length and the same price, so the choice is about your day. The 5:00 and 7:00 pm trains run after dark; the morning trains are back before lunch. When we checked the booking calendar on December 4, every day still had seats, but the 5:00 pm trains on December 10 and 18, the 3:00 and 5:00 pm trains on December 19 and the 11:00 am trains on December 19 and 20 had gone to a waitlist."
+    ]
+   },
+   {
+    "h": "Which car to sit in",
+    "p": [
+     "Every seat costs the same, $60 for adults and for children 2 and up, with tax and a booking fee added at checkout, so picking a car is about where you sit, not what you pay. The Summit View is a double-deck dome car built in 1954 for the Santa Fe. Upstairs, under the glass, 66 seats share a view the full length of the car; downstairs there are 20 more at ground level. Seating is in booths for four at a table, so a family of four can have a table to itself. The railroad also sells seats in its Double Diner cars at the same price.",
+     "Children under 2 ride free on a lap and need no ticket of their own. The checkout asks for at least one adult ticket before it will take a child's."
+    ]
+   },
+   {
+    "h": "Before you book",
+    "p": [
+     "Tickets are sold online only, and the railroad says it cannot change a reservation once it is made, so check the date, the time and the car before you pay. None of the cars is wheelchair accessible this season. The railroad cannot promise the cookies come from a nut free kitchen, so tell your car attendant about any allergy when you board.",
+     "On the same December dates the railroad also sells an adults only Holiday Mix & Mingle ride and a Holiday Tea. Those are separate tickets, and neither is the family ride, so make sure the listing you open says Carolina Christmas Train."
+    ]
+   },
+   {
+    "h": "Why a railroad named for Aberdeen leaves from Star",
+    "p": [
+     "The Aberdeen Carolina & Western is a freight short line founded in 1987 that serves central North Carolina. It began by taking over the old Norfolk Southern branch between Aberdeen and Star, and Star is where its Christmas train now boards, beside the STARworks arts center at the Russell Drive address. The Carolina Christmas Train began as the company's first holiday train from Star, and the railroad has since added more passenger rides, including the Magenta Train it opened in Charlotte's NoDa neighborhood in October 2026."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Carolina Christmas Train in 2026?",
+    "December 10 to 13 and 17 to 20, 2026. Evening rides leave at 5:00 and 7:00 pm on Thursdays and Fridays and at 3:00, 5:00 and 7:00 pm on Saturdays and Sundays, and morning rides leave at 9:00 and 11:00 am on December 13, 19 and 20, from 100 Russell Drive, Star, North Carolina."
+   ],
+   [
+    "How much is the Carolina Christmas Train?",
+    "$60 a seat for adults and children 2 and up, in every car, plus tax and a booking fee. Children under 2 ride free on a lap."
+   ],
+   [
+    "Where does the Carolina Christmas Train board?",
+    "At 100 Russell Drive in Star, North Carolina, about 70 miles east of Charlotte. It does not leave from Aberdeen."
+   ],
+   [
+    "How long is the Carolina Christmas Train?",
+    "About 50 minutes."
+   ]
+  ],
+  "teaser": "A 50 minute Christmas train from Star, North Carolina, with carols, Santa and hot chocolate in a souvenir cup. Every seat is $60, with morning and evening rides on eight December days.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/acwr/items/459939/",
+   "https://fareharbor.com/embeds/book/acwr/items/569205/",
+   "https://sandhillssentinel.com/all-aboard-the-carolina-christmas-train/",
+   "https://www.american-rails.com/acwstarxmas.html",
+   "https://www.morningstar.com/news/pr-newswire/20260923cl55554/all-aboard-the-magenta-train-arrives-in-charlotte"
+  ],
+  "checked": "2026-12-04"
  }
 }
