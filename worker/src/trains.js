@@ -1194,6 +1194,7 @@ async function trGuideLayer(html, st, T, env) {
 // train scene. The breadcrumb that sat inside the article moves up into it, so the page has one.
 var TR_GH_CSS = `<style id="rtt-gh-css">
 .blog-item-top-wrapper.rtt-gh{position:relative;overflow:hidden;box-sizing:border-box;margin:8px auto 18px;padding:18px clamp(18px,4vw,36px) calc(var(--gh-scene,120px) + 14px);max-width:var(--gh-max,1040px);border-radius:24px;background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 72%);color:#fbf5ea;text-align:left}
+.blog-item-top-wrapper.rtt-gh{margin-bottom:18px!important}.rtt-gh>nav.rtt-tr__bc{order:1!important}.rtt-gh>.rtt-gh__eb{order:2!important}.rtt-gh>.blog-item-title,.rtt-gh>h1{order:3!important}.rtt-gh>.rtt-gh__live{order:4!important}
 .rtt-gh .rtt-tr__bc{position:relative;z-index:2;margin:0 0 10px!important;color:#a9b4c6}
 .rtt-gh .rtt-tr__bc a{color:#f2c14e!important}.rtt-gh .rtt-tr__bc span{color:#c9d2e0}
 .rtt-gh__eb{position:relative;z-index:2;margin:0 0 8px!important;font:800 12px/1.4 "Nunito",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e!important}
