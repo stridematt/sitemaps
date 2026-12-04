@@ -217,5 +217,48 @@
   "source": "https://nnry.com/train-rides/",
   "checked": "2026-12-03",
   "note": "Fares corrected from the railroad's ride page."
+ },
+ "ga-stonemountain": {
+  "status": "cancelled",
+  "note": "Stone Mountain Park's Scenic Railroad page says the railroad is closed for scheduled maintenance. The rest of Stone Mountain Christmas runs.",
+  "season": "Not running for Stone Mountain Christmas 2026: the Scenic Railroad is closed for scheduled maintenance",
+  "tickets": "No train tickets: the park lists the Scenic Railroad as closed for scheduled maintenance. Stone Mountain Christmas tickets cover the park's other attractions.",
+  "source": "https://stonemountainpark.com/activity/attractions/scenic-railroad/",
+  "checked": "2026-12-03"
+ },
+ "ca-travel-town-north-pole-railway": {
+  "status": "update",
+  "length": "A stationary train car: its windows play the trip to the North Pole with animation, light, sound and fog, then the holiday village at Travel Town. Travel Town's miniature train also runs.",
+  "note": "The organizer's page describes a simulated journey aboard a train car that stays in place, not a moving train ride.",
+  "source": "https://northpolerailway.com/",
+  "checked": "2026-12-03"
+ },
+ "co-royalgorge": {
+  "status": "update",
+  "season": "November 19 to December 30, 2026, including Christmas Day; up to four departures a day, varying by date",
+  "note": "The railroad's booking calendar lists Santa Express departures on December 25.",
+  "source": "https://royalgorgeroute.com/product/santa-express/",
+  "checked": "2026-12-03"
+ },
+ "ar-springdale": {
+  "status": "update",
+  "season": "November 28 to December 1, December 12 to 16, and December 18, 19 and 22, 2026; two to four departures a day between 9:00 am and 8:00 pm",
+  "note": "The railroad's booking calendar adds December 22.",
+  "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
+  "checked": "2026-12-03"
+ },
+ "nh-conway-day": {
+  "status": "update",
+  "season": "November 27 to 29; weekends in December plus December 10, 17, 22 and 23, 2026; departures at 9:30 am, 11:30 am and 1:30 pm",
+  "note": "The railroad's booking calendar adds weekday trains on December 10, 17, 22 and 23.",
+  "source": "https://fareharbor.com/embeds/book/conwayscenic/items/342350/calendar/?full-items=yes&flow=916662",
+  "checked": "2026-12-03"
+ },
+ "ct-east-windsor-storytime-trolley": {
+  "status": "update",
+  "season": "December 12 and 19, 2026, at 10:00 am",
+  "note": "The museum's booking page lists December 12 and 19 at 10:00 am only.",
+  "source": "https://ct-trolley.vbotickets.com/event/storytime_trolley_with_santa_2026/214664",
+  "checked": "2026-12-03"
  }
 }

@@ -817,7 +817,7 @@ def apply_update(r, s):
         r['departures'] = sum(max(1, len(v)) for v in r['sched'].values())
     if s.get('tiers'):
         r['tiers'] = s['tiers']
-    for k in ('price', 'price_low', 'price_high', 'tickets', 'season'):
+    for k in ('price', 'price_low', 'price_high', 'tickets', 'season', 'length'):
         if s.get(k) is not None:
             r[k] = s[k]
     if s.get('status') == 'soldout':
