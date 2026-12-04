@@ -73,7 +73,26 @@
    {
     "h": "Which class to book",
     "p": [
-     "Coach is $41.99 for adults, $31.99 for children 2 to 12 and $38.99 for seniors 62 and up and military. Deluxe, $51.99 for any age, seats you at tables and chairs with a drink and a snack. Premium, $91.99 for ages 16 and up, has lounge seats with drinks, snacks and lunch on board. Chairman's Class, $121.99 for adults 18 and up, adds the business class car with lunch and drinks, and is offered on Saturday December 5 only. Add 8% sales tax and handling to every price. All seats are assigned."
+     "Coach is $41.99 for adults, $31.99 for children 2 to 12 and $38.99 for seniors 62 and up and military. Deluxe, $51.99, seats you at tables and chairs with a drink and a snack, and on this train it is open to all ages, while on the SAM's regular trains it is 13 and up. Premium, $91.99 for ages 16 and up, has lounge seats with drinks, snacks and lunch served on board. Chairman's Class, $121.99 for adults 18 and up, is the last car of the train, with lunch, drinks and an open observation platform, and is sold for Saturday, December 5, only. Add 8% sales tax and handling to every price. All seats are assigned.",
+     "For a family with children, the choice is really Coach or Deluxe. Two adults and two children pay $147.96 in Coach or $207.96 at a Deluxe table before tax. The table is worth the difference on a five and a half hour day: it gives children somewhere to put a coloring book and a drink."
+    ]
+   },
+   {
+    "h": "Lunch is the hard part",
+    "p": [
+     "No outside food, drinks or coolers are allowed on SAM trains, and the Coach and Deluxe fares do not include lunch. The train is in Plains from 11:45 am to 1:45 pm, so for most families lunch happens there, in a small town, on a day when a trainload of visitors arrives at once. Eat a solid breakfast before the 10:00 am departure, and plan where you will eat in Plains before you go. Only Premium and Chairman's Class serve lunch on board, and neither is open to young children."
+    ]
+   },
+   {
+    "h": "The coaches you may ride in",
+    "p": [
+     "Several of the SAM's coaches began life in 1949 as Norfolk and Western sleeping cars with 10 roomettes and 6 bedrooms, named for Virginia places and colleges, such as Washington and Lee and Roanoke College. They were rebuilt as commuter coaches in 1964, ran for years in Maryland, and came to the SAM in 2003, where they now carry the names Georgia Veterans, Americus and Leslie. Electricity for the whole train comes from a power car at the front that the US Army had built in 1953 as a hospital kitchen car. Cars can be substituted at any time, so which coach you get is up to the railroad."
+    ]
+   },
+   {
+    "h": "Friday or Saturday",
+    "p": [
+     "The two days run the same schedule. Friday, December 4, suits families with preschoolers or children who can miss a school day. Saturday, December 5, is the only day Chairman's Class is sold, and is the day most school-age families will choose, so book it first."
     ]
    },
    {
@@ -85,7 +104,7 @@
    {
     "h": "The railroad",
     "p": [
-     "The SAM Shortline is named for the Savannah, Americus and Montgomery Railway, built from Americus in the 1880s by Samuel Hugh Hawkins and other local leaders who wanted their own line. It grew to 265 miles from Montgomery to Lyons, Georgia. For an evening Santa ride closer to home, the same railroad runs its one-hour Cordele Holiday Train on December 11, 12, 18 and 19."
+     "The railroad's initials come from an older line, the Savannah, Americus and Montgomery, and the Candy Cane Express travels a piece of it between the park and Plains. For an evening Santa ride closer to home, the same railroad runs its one-hour Cordele Holiday Train on December 11, 12, 18 and 19."
     ]
    }
   ],
@@ -105,15 +124,24 @@
    [
     "Is Santa on the Candy Cane Express?",
     "Yes. Santa rides the train."
+   ],
+   [
+    "Can we bring food on the Candy Cane Express?",
+    "No. Outside food, drinks and coolers are not allowed. Lunch is in Plains during the layover, or on board in Premium and Chairman's Class."
+   ],
+   [
+    "Is Deluxe open to children on the Candy Cane Express?",
+    "Yes. Deluxe is for all ages on the Candy Cane Express, though it is 13 and up on the SAM's regular trains."
    ]
   ],
   "teaser": "A daytime Santa excursion from Georgia Veterans State Park to the historic town of Plains with a two-hour stop, on December 4 and 5 only, with coach, table, lounge and business class seats.",
   "sources": [
    "https://www.samshortline.com/candycaneexpress",
    "https://www.samshortline.com/ticket-info",
-   "https://www.samshortline.com/history-of-the-sam"
+   "https://www.samshortline.com/seating",
+   "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ga-cordele": {
   "lede": "The SAM Shortline's Cordele Holiday Train is a one-hour evening Christmas ride for kids from the downtown Cordele depot at 105 9th Avenue East, with Santa on board handing a gift to every passenger, holiday music, and hot chocolate and cookies. It runs on two weekends only, Friday and Saturday December 11 and 12 and December 18 and 19, 2026.",
@@ -129,7 +157,26 @@
     "h": "Tickets are at will call, not in your inbox",
     "p": [
      "Book online or by phone with the depot during office hours, Monday to Friday. Your tickets are not emailed: pick them up at will call inside the Cordele depot. Boarding generally starts 30 minutes before departure.",
-     "Tickets are non-refundable. You can call ahead to move to another date if there is space, for a $20 fee per ticket. No outside food, drinks or coolers are allowed, and no pets except ADA service animals. Children under 13 must be with an adult 18 or older. The coach section is accessible; call the depot to arrange it."
+     "Tickets are non-refundable. A phone call before your date can switch you to another train, space permitting, at $20 a ticket. No outside food, drinks or coolers are allowed, and no pets except ADA service animals. Children under 13 must be with an adult 18 or older. The coach section is accessible; call the depot to arrange it."
+    ]
+   },
+   {
+    "h": "The car named Cordele",
+    "p": [
+     "The SAM's coach Cordele started out in 1949 as New Castle Inn, a Pennsylvania Railroad sleeper with 21 roomettes on the Iron City Express. It was rebuilt in 1963 as a stainless steel coach with 64 seats, spent years on Maryland commuter trains, and was bought by the SAM in 2003. In 2021 it got new paint on the window band and went back to its original number, 8274. The railroad notes that it can swap cars at any time, so it may or may not be the one on your train."
+    ]
+   },
+   {
+    "h": "A stop on the drive south",
+    "p": [
+     "Cordele sits on I-75, about two and a half hours south of Atlanta, and the depot at 105 9th Avenue East is downtown, not out at the state park where the SAM's longer trips board. That makes a one-hour evening train an easy break for families driving to Florida for the holidays: ride the 5:00 or 6:30 pm train, then get back on the interstate or stay the night.",
+     "Up front, the train's electricity comes from a power car the US Army had built in 1953 as a hospital kitchen car, repainted in its Army colors in 2022. Children who like machines can look for it at the head of the train."
+    ]
+   },
+   {
+    "h": "Deluxe on the Holiday Train",
+    "p": [
+     "On the SAM's regular excursions, Deluxe table seats are for ages 13 and up. On the Cordele Holiday Train they are open to all ages, at $39 a seat, the same price for adults and children. A family of four pays $96 in Coach or $156 at Deluxe tables before tax; for a one-hour ride, Coach is enough for most families."
     ]
    },
    {
@@ -160,15 +207,22 @@
    [
     "Can I get a refund on SAM Shortline tickets?",
     "No. You can call ahead to move to another date if seats allow, for $20 per ticket."
+   ],
+   [
+    "Which Cordele Holiday Train is best for small children?",
+    "The 3:30 pm train, which runs on Saturdays only, December 12 and 19."
    ]
   ],
   "teaser": "A one-hour evening holiday train from downtown Cordele with Santa giving a gift to every passenger, hot chocolate and cookies, on December 11, 12, 18 and 19.",
   "sources": [
    "https://www.samshortline.com/cordeleholidaytrain",
    "https://www.samshortline.com/ticket-info",
-   "https://www.samshortline.com/history-of-the-sam"
+   "https://www.samshortline.com/history-of-the-sam",
+   "https://www.samshortline.com/seating",
+   "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03",
+  "tip": "Collect tickets at will call as soon as you reach the depot. They are not emailed, and on a night with four trains the window is busiest in the half hour before each departure."
  },
  "ga-duluth-santa-arrives-by-train": {
   "lede": "Santa and Mrs. Claus arrived by train at the Southeastern Railway Museum in Duluth, in Atlanta's northeast suburbs, on Saturday November 21, 2026, so that event is over for this year. The museum's Festival of Trees, with a planned 100 or more decorated trees, is still open through January 3, 2027, and every regular admission includes a train ride, so a December visit still means trains and Christmas decorations.",
@@ -324,50 +378,84 @@
   "checked": "2026-12-02"
  },
  "ga-plains": {
-  "lede": "The SAM Shortline's Plains Christmas Lighting train ran on Saturday November 28, 2026: an evening trip from Georgia Veterans State Park near Cordele to Plains for the town's Christmas activities, with Santa on board and a two-hour layover. It is over for this year, but the same railroad still has two Santa trains in December, the Candy Cane Express to Plains on December 4 and 5 and the Cordele Holiday Train on December 11, 12, 18 and 19.",
+  "lede": "The SAM Shortline's Plains Christmas Lighting train ran on Saturday, November 28, 2026: an evening trip from Georgia Veterans State Park near Cordele to Plains, with Santa on board for the ride out and a two-hour layover for the town's Christmas activities. It is over for this year. The railroad's two December Santa trains, the Candy Cane Express and the Cordele Holiday Train, have their own pages here.",
   "sections": [
    {
-    "h": "How the evening worked",
+    "h": "The evening, stop by stop",
     "p": [
-     "Boarding started at 3:30 pm at the Georgia Veterans State Park station, 2459 US Highway 280 West, Cordele, and the train left at 4:00 pm, with a flag stop in Americus at 5:15. It reached Plains at 5:45 pm for a two-hour layover to explore the historic town and its Christmas lighting activities, left Plains at 7:45 pm, stopped again in Americus at 8:15, and was back at the park at 9:30 pm.",
-     "Coach was $43.99 for adults, $33.99 for children 2 to 12 and $40.99 for seniors and military. Deluxe, with tables and a drink and snack, was $53.99 for ages 13 and up; Premium lounge seats were $93.99 for ages 16 and up; and Chairman's Class in the business class car was $123.99 for adults. Watch the railroad's calendar for next year's date."
+     "Boarding opened at 3:30 pm at the state park's own station on US 280, west of Cordele, and the train pulled out at 4:00. It made a flag stop in Americus at 5:15 and reached Plains at 5:45 pm, just as it was getting dark. Riders then had two hours in the historic town for its Christmas lighting and activities. The train left Plains at 7:45, stopped again at Americus at 8:15 and was back at the park at 9:30 pm.",
+     "That is five and a half hours door to door at the park, with the last hour and a half after a full evening on foot. It is a ride for school-age children who can stay up, not for a toddler's first Santa train."
     ]
    },
    {
-    "h": "Santa trains still running this December",
+    "h": "Arriving in Plains after dark",
     "p": [
-     "The Candy Cane Express follows the same route by day: it leaves Georgia Veterans State Park at 10 am on Friday December 4 and Saturday December 5, with Santa on board and a two-hour layover in Plains, back at 3:30 pm. The Cordele Holiday Train is a one-hour evening ride from the downtown Cordele depot at 105 9th Avenue East, where Santa gives every passenger a gift and there is hot chocolate and cookies; it runs Friday and Saturday, December 11 and 12 and 18 and 19. Both have their own pages here."
+     "What sets this trip apart from the railroad's daytime Candy Cane Express, which goes to the same town, is the timing. The Candy Cane train reaches Plains before noon. This one arrives at dusk for the town's own Christmas lighting, so the layover is spent among lights and holiday activities rather than a midday walk. Families who have done the daytime trip may find the evening one feels like a different outing."
     ]
    },
    {
-    "h": "Booking rules for every SAM train",
+    "h": "What the seats cost",
     "p": [
-     "Seats are assigned and prices add 8% sales tax and handling. Tickets are non-refundable; you can call ahead to move dates if seats allow, for $20 per ticket. No outside food, drinks or coolers are allowed, and no pets except ADA service animals. Children under 13 must ride with an adult 18 or older. Boarding usually starts 30 minutes before departure. The SAM is named for the 1880s Savannah, Americus and Montgomery Railway, founded in Americus."
+     "Coach was $43.99 for adults, $33.99 for children 2 to 12 and $40.99 for riders 62 or older and for military, before 8% sales tax and handling. A family of two adults and two children paid $155.96 before tax. Coach cars have two seats on each side of a center aisle, all assigned.",
+     "Deluxe, $53.99 for ages 13 and up, seated you at tables with a drink and a snack. Premium, $93.99 for ages 16 and up, had lounge seats with drinks and snacks. Chairman's Class, $123.99 and limited to riders 18 or older, was the business class car at the end of the train, which has an open observation platform."
+    ]
+   },
+   {
+    "h": "A car named Plains",
+    "p": [
+     "One of the SAM's coaches carries the town's name. It began in 1949 as a Pennsylvania Railroad sleeper with 21 roomettes, named Chester Inn and later William Thaw, and ran on the Iron City Express and the Indianapolis Limited. In 1963 it was rebuilt as a 64-seat coach, then spent years in Maryland commuter service before the SAM bought it in 2003. The railroad says cars can be swapped at any time, so there is no promising which coach a given train uses."
+    ]
+   },
+   {
+    "h": "For next year",
+    "p": [
+     "Watch the railroad's calendar in the fall for the date; it falls on the Saturday after Thanksgiving. SAM tickets cannot be refunded, only moved to another date for $20 a ticket if there is room, so book once your Thanksgiving weekend plans are settled. Outside food and drinks are not allowed on board, which matters on a trip that runs through dinnertime: eat before boarding or in Plains."
     ]
    }
   ],
   "qa": [
    [
     "When was the SAM Shortline Plains Christmas Lighting train in 2026?",
-    "Saturday November 28, 2026, leaving Georgia Veterans State Park near Cordele at 4:00 pm and returning at 9:30 pm. It has run for this year."
+    "Saturday, November 28, 2026, leaving Georgia Veterans State Park near Cordele at 4:00 pm and returning at 9:30 pm. It has run for this year."
    ],
    [
-    "Is there another SAM Shortline Santa train in December 2026?",
-    "Yes. The Candy Cane Express runs to Plains on December 4 and 5, and the Cordele Holiday Train runs December 11, 12, 18 and 19."
+    "How long was the layover in Plains?",
+    "Two hours, from 5:45 to 7:45 pm, during the town's Christmas lighting activities."
+   ],
+   [
+    "Where did the Plains Christmas Lighting train leave from?",
+    "Georgia Veterans State Park, west of Cordele on US 280, not the downtown Cordele depot."
+   ],
+   [
+    "Was Santa on the Plains train?",
+    "Yes, Santa rode the train to Plains."
+   ],
+   [
+    "Could children sit at Deluxe tables on the Plains train?",
+    "No. On this trip Deluxe was for ages 13 and up, and Premium and Chairman's Class were older still; families with young children rode in Coach."
+   ],
+   [
+    "Did the Plains Christmas Lighting train stop in Americus?",
+    "Yes, as a flag stop at 5:15 pm on the way out and 8:15 pm on the way back."
    ],
    [
     "How much was the Plains Christmas Lighting train?",
     "Coach was $43.99 for adults and $33.99 for children 2 to 12, plus tax and handling; higher classes ran up to $123.99."
+   ],
+   [
+    "Is there another SAM Shortline Santa train in December 2026?",
+    "Yes. The Candy Cane Express runs by day to Plains on December 4 and 5, and the Cordele Holiday Train runs in the evening on December 11, 12, 18 and 19."
    ]
   ],
+  "tip": "On an evening trip that runs past dinnertime and allows no outside food, feed children before the 3:30 pm boarding and plan a proper meal in Plains during the layover.",
   "teaser": "An evening Santa train from Georgia Veterans State Park to Plains for its Christmas lighting, which ran November 28. The SAM's Candy Cane Express and Cordele Holiday Train still run in December.",
   "sources": [
    "https://www.samshortline.com/plainschristmaslighting",
-   "https://www.samshortline.com/candycaneexpress",
-   "https://www.samshortline.com/cordeleholidaytrain",
-   "https://www.samshortline.com/ticket-info"
+   "https://www.samshortline.com/ticket-info",
+   "https://www.samshortline.com/seating",
+   "https://www.samshortline.com/history-of-our-railroad-cars"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ga-savannah": {
   "lede": "Savannah Santa Train is a one-day holiday festival on Saturday December 12, 2026, from 10 am to 3 pm, at the Georgia State Railroad Museum and Savannah Children's Museum, 655 Louisville Road in downtown Savannah. The train rides are already sold out, but the event tickets are still on sale and cover handcar rides, photos with Santa, holiday crafts, Hanukkah, Christmas and Kwanzaa activities and live entertainment.",
