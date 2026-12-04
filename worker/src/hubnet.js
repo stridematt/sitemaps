@@ -199,6 +199,35 @@ export function citySeo(c) {
   const ds = [`${lead}${fr}: Santa visits, tree lightings, light shows and markets, with times and prices.`, `${lead}${fr}: Santa, lights and markets, with times and prices.`, `${lead}: Santa, lights and markets, with times and prices.`, `${lead}.`];
   return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
 }
+/* Dec 4 2026 (Matt: "drive this weekend SEO title and descriptions with dates", French Paris guide): the same weekend
+   title and description in French, the way people in France search ("que faire à Paris ce week-end avec les enfants").
+   Fri to Thu: "Noël à Paris ce week-end (5 et 6 décembre) : sorties enfants"; Sat: "... aujourd’hui et demain (5 et 6
+   décembre)"; Sun: "... aujourd’hui, dimanche 6 décembre". aV is "à Paris" (frA). Non-breaking spaces before : and ?. */
+const MOIS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+export function frCitySeo(c) {
+  const nb = (x) => x.replace(/ ([:?;!])/g, " $1");
+  const t = dd(c.day), wd = t.getUTCDay(), wk = c.wk || [], w0 = wk[0], w1 = wk[wk.length - 1];
+  const dn = (d) => { const n = dd(d).getUTCDate(); return n === 1 ? "1er" : String(n); }, md = (d) => `${dn(d)} ${MOIS[dd(d).getUTCMonth()]}`;
+  const pair = w0 && w1 && w0 !== w1 ? (dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? `${dn(w0)} et ${md(w1)}` : `${md(w0)} et ${md(w1)}`) : w0 ? md(w0) : "";
+  const pairJ = w0 && w1 && w0 !== w1 ? `samedi ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w0) : md(w0)} et dimanche ${md(w1)}` : w0 ? `${JOURS[dd(w0).getUTCDay()]} ${md(w0)}` : "";
+  const S = (n) => (n === 1 ? "1 sortie" : `${f(n)} sorties`), G = (n) => (n === 1 ? "1 gratuite" : `${f(n)} gratuites`);
+  const fit = (xs, L) => xs.find((x) => x.length <= L) || xs[xs.length - 1];
+  const aV = c.aV, V = c.city;
+  let title, lead;
+  if (wd === 6 && w0 === c.day) {
+    title = fit([`Noël ${aV} aujourd’hui et demain (${pair}) : sorties enfants`, `Noël ${aV} aujourd’hui et demain (${pair})`, `Noël ${aV} : ${pair}`], 60);
+    lead = `Que faire ${aV} ce week-end avec les enfants ? ${c.weekend ? S(c.weekend) + " de Noël" : "Les sorties de Noël"} aujourd’hui et demain (${pairJ})${c.free ? `, dont ${G(c.free)}` : ""}`;
+  } else if (wd === 0) {
+    title = fit([`Noël ${aV} aujourd’hui, dimanche ${md(c.day)} : sorties enfants`, `Noël ${aV} aujourd’hui, dimanche ${md(c.day)}`, `Noël ${aV} : dimanche ${md(c.day)}`], 60);
+    lead = `Que faire ${aV} aujourd’hui avec les enfants ? ${c.today ? S(c.today) + " de Noël" : "Les sorties de Noël"} ce dimanche ${md(c.day)}${c.free ? `, dont ${G(c.free)}` : ""}`;
+  } else {
+    title = fit([`Noël ${aV} ce week-end (${pair}) : sorties enfants`, `Noël ${aV} ce week-end (${pair})`, `Noël ${aV} : ${pair}`], 60);
+    lead = `Que faire ${aV} ce week-end avec les enfants ? ${c.weekend ? S(c.weekend) + " de Noël" : "Les sorties de Noël"} ${pairJ}${c.free ? `, dont ${G(c.free)}` : ""}${c.today ? `, et ${S(c.today)} aujourd’hui` : ""}`;
+  }
+  const ds = [`${lead} : marchés, spectacles, patinoires et Père Noël, avec horaires et prix.`, `${lead} : marchés, spectacles et Père Noël, avec horaires et prix.`, `${lead}, avec horaires et prix.`, `${lead}.`];
+  return { title: nb(title), desc: nb(ds.find((x) => x.length <= 158) || ds[ds.length - 1]) };
+}
 export function seoSwap(html, seo) {
   let out = String(html);
   out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);

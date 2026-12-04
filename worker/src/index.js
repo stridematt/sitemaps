@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, seoSwap } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, frCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -8153,12 +8153,17 @@ var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width
    title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
    and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
 function guideSeo(html) {
-  if (!/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000));
+  if (!isFr && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  // Dec 4 2026: French pages read their city from French headings, so the French run sets the page language first ("Noël à this city" otherwise)
+  if (isFr && !MD_FR) return mdWithLang("fr", () => guideSeo(html));
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return html;
   const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
   const city = mdText(A.city); if (!city) return html;
-  const seo = citySeo({ city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 });
+  const cnt = { city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 };
+  // Dec 4 2026: the French guide gets the same weekend title and description in French (frCitySeo)
+  const seo = isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
 }
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
@@ -9417,6 +9422,8 @@ var RTT_NOINDEX = new Set([
   // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
   // with no 2026 times. Squarespace's "hide from search" is on, but the live page carried no robots meta or header.
   "/churches/st-augustine-of-canterbury-anglican-church-chico-ca",
+  // Dec 4 2026: Prince of Peace Lutheran (New York): the old Squarespace page lists only a Christmas Day service (title "Christmas Day 2026: 1 service") and no verified Christmas Eve time. Noindex until it is researched.
+  "/churches/prince-of-peace-lutheran-church-new-york-ny",
   // Dec 3 2026: the "Calvary Church" New York page was built from Calvary Church in Grand Rapids' website, so its times are for the wrong city.
   "/churches/calvary-church-new-york-ny",
   // Dec 3 2026: new Philadelphia event pages, noindexed until Matt reviews them
