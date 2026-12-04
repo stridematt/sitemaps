@@ -108,17 +108,17 @@
     var s=document.createElement('style');s.id='rgs-css';s.textContent=
     '#rgs{--r:#b3261e;--g:#1d5a34;--ink:#2b2622;background:linear-gradient(180deg,#fff7f4,#fff);padding:40px 18px 34px;font-family:Nunito,-apple-system,system-ui,sans-serif;color:var(--ink);border-top:1px solid #f0dcd6;border-bottom:1px solid #f0dcd6;scroll-margin-top:90px}'
     +'#rgs.hub{padding-top:28px;background:#fbf5ec;border-top:0;border-bottom:1px solid #eadfce}'
-    +'#rgs .rhero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:clamp(18px,4vw,44px);align-items:center;margin:0 0 30px}'
-    +'#rgs .rh-eye{margin:0 0 10px;font:italic 600 1.05rem/1.2 Fraunces,Georgia,serif;color:#d4543f;letter-spacing:.01em}'
-    +'#rgs .rhero h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;color:#1b1a17}'
-    +'#rgs .rhero h2 em{font-weight:500;color:#d4543f}'
-    +'#rgs .rhero .sub{font-size:1.1rem;line-height:1.5;max-width:34em;color:#4b463d;margin:0 0 16px}'
-    +'#rgs .rh-by{margin:0;font-size:.95rem;color:#5b554a}#rgs .rh-by b{color:#1b1a17}'
-    +'#rgs .rh-by:before{content:"";display:inline-block;width:34px;height:2px;background:#d4543f;border-radius:2px;vertical-align:middle;margin-right:10px}'
-    +'#rgs .rh-ph{margin:0;position:relative;justify-self:end;width:200px}'
-    +'#rgs .rh-ph:before{content:"";position:absolute;inset:-10px -12px -12px 10px;border-radius:30px;background:linear-gradient(135deg,#f6d9cc,#f3e6c8);transform:rotate(3deg);z-index:0}'
-    +'#rgs .rh-ph img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 64%;border-radius:20px;border:5px solid #fff;box-shadow:0 14px 34px #4a2f1f2e}'
-    +'#rgs .rh-ph figcaption{position:relative;z-index:1;margin:12px 4px 0;font:italic 500 .92rem/1.35 Fraunces,Georgia,serif;color:#5b554a;text-align:center}'
+    +'#rgs .rg-hero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:clamp(18px,4vw,44px);align-items:center;margin:0 0 30px}'
+    +'#rgs .rg-eye{margin:0 0 10px;font:italic 600 1.05rem/1.2 Fraunces,Georgia,serif;color:#d4543f;letter-spacing:.01em}'
+    +'#rgs .rg-hero h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;color:#1b1a17}'
+    +'#rgs .rg-hero h2 em{font-weight:500;color:#d4543f}'
+    +'#rgs .rg-hero .sub{font-size:1.1rem;line-height:1.5;max-width:34em;color:#4b463d;margin:0 0 16px}'
+    +'#rgs .rg-by{margin:0;font-size:.95rem;color:#5b554a}#rgs .rg-by b{color:#1b1a17}'
+    +'#rgs .rg-by:before{content:"";display:inline-block;width:34px;height:2px;background:#d4543f;border-radius:2px;vertical-align:middle;margin-right:10px}'
+    +'#rgs .rg-ph{margin:0;position:relative;justify-self:end;width:200px}'
+    +'#rgs .rg-ph:before{content:"";position:absolute;inset:-10px -12px -12px 10px;border-radius:30px;background:linear-gradient(135deg,#f6d9cc,#f3e6c8);transform:rotate(3deg);z-index:0}'
+    +'#rgs .rg-ph img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 64%;border-radius:20px;border:5px solid #fff;box-shadow:0 14px 34px #4a2f1f2e}'
+    +'#rgs .rg-ph figcaption{position:relative;z-index:1;margin:12px 4px 0;font:italic 500 .92rem/1.35 Fraunces,Georgia,serif;color:#5b554a;text-align:center}'
     +'#rgs .after{margin-top:22px}#rgs.compact{padding:26px 18px 24px;border-radius:18px;border:1px solid #efd9d2;margin:34px 0;background:#fffaf8}'
     +'#rgs *{box-sizing:border-box}#rgs .in{max-width:1040px;margin:0 auto}'
     +'#rgs h2{margin:0 0 6px;font-size:clamp(1.55rem,3.6vw,2.3rem);line-height:1.12}#rgs.compact h2{font-size:clamp(1.3rem,3vw,1.7rem)}'
@@ -245,7 +245,7 @@
     +'#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 110px)}'
     +'#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs .sum{scroll-margin-top:70px}'
     +'#rgs .how{grid-template-columns:1fr;gap:8px}'
-    +'#rgs .rhero{grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:12px}#rgs .rh-ph{order:-1;width:76px;justify-self:start}#rgs .rh-ph img{aspect-ratio:1/1;border-radius:50%;border-width:3px;object-position:50% 50%}#rgs .rh-ph:before,#rgs .rh-ph figcaption,#rgs .rh-by{display:none}#rgs .rhero h2{font-size:1.5rem}#rgs .rhero .sub{font-size:1rem;margin-bottom:0}#rgs .rh-eye{margin-bottom:6px}'
+    +'#rgs .rg-hero{grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;margin-bottom:12px}#rgs .rg-ph{order:-1;width:76px;justify-self:start}#rgs .rg-ph img{aspect-ratio:1/1;border-radius:50%;border-width:3px;object-position:50% 50%}#rgs .rg-ph:before,#rgs .rg-ph figcaption,#rgs .rg-by{display:none}#rgs .rg-hero h2{font-size:1.5rem}#rgs .rg-hero .sub{font-size:1rem;margin-bottom:0}#rgs .rg-eye{margin-bottom:6px}'
     +'#rgs-bar{left:10px;right:10px;justify-content:space-between;border-radius:16px;min-height:56px;padding:10px 16px 10px 16px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#rgs-bar .v{display:inline}#rgs-toast{bottom:84px}'
     +'#rgs-dr .ls li{gap:8px;padding:8px 2px}#rgs-dr .ls .rm{width:44px;height:44px}#rgs-dr .ls a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:.84rem}'
     +'#rgs-dr .ft{padding-top:10px;gap:8px}#rgs-dr .ft a,#rgs-dr .ft button{flex:1 1 40%;min-height:48px}#rgs-dr .ls{min-height:120px}'
@@ -381,11 +381,11 @@
   }
   function heroHTML(){
     shareImg();
-    return '<div class="rhero"><div class="rh-copy"><p class="rh-eye">Christmas gift guide, 2026</p>'
+    return '<div class="rg-hero"><div class="rg-copy"><p class="rg-eye">Christmas gift guide, 2026</p>'
       +'<h2>Find the perfect gift in <em>3 taps</em></h2>'
-      +'<p class="sub">Tell us the age, your budget and what they love. Kelsey’s picks come first, then more ideas that fit.</p>'
-      +'<p class="rh-by">Picked by <b>Kelsey</b>, a mom and the author of Rally Takes the Train</p></div>'
-      +'<figure class="rh-ph"><img src="'+PHOTO+'960.jpg" srcset="'+PHOTO+'560.jpg 560w, '+PHOTO+'960.jpg 960w" sizes="(max-width:600px) 90vw, 360px" width="960" height="1265" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree" decoding="async" fetchpriority="high"><figcaption>Kelsey, Matt and the kids</figcaption></figure></div>';
+      +'<p class="sub">Tell us the age, your budget and what they love. Kelsey’s own picks come first, then more ideas that fit.</p>'
+      +'</div>'
+      +'<figure class="rg-ph"><img src="'+PHOTO+'960.jpg" srcset="'+PHOTO+'560.jpg 560w, '+PHOTO+'960.jpg 960w" sizes="(max-width:600px) 90vw, 360px" width="960" height="1265" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree" decoding="async" fetchpriority="high"><figcaption>Kelsey, Matt and the kids</figcaption></figure></div>';
   }
   function howHTML(){
     return '<ol class="how" aria-label="How the gift finder works">'
