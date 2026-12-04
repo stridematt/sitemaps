@@ -17,6 +17,7 @@ import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
+import { bookAhead } from "./bookahead.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10093,6 +10094,15 @@ async function flagshipPlanPast(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipPlanPast, "flagshipPlanPast");
+// "Book ahead" FareHarbor picks on the flagship guides (src/bookahead.js)
+async function flagshipBookAhead(resp, path) {
+  if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = bookAhead(t, normPath(path), refToday());
+  const headers = new Headers(resp.headers);
+  if (out !== t) { headers.delete("content-length"); headers.set("x-rtt-book", "1"); }
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(flagshipBookAhead, "flagshipBookAhead");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -10106,6 +10116,7 @@ var index_default = {
     try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await flagshipBookAhead(out, new URL(request.url).pathname); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
