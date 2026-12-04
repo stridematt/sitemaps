@@ -17,6 +17,7 @@ import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
+import { cityGuideLayer } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 
@@ -10205,6 +10206,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // Dec 4 2026: church pages built from the database (src/church-edge.js), only for churches flagged design='edge1' (or ?rtt-edge=1 to preview)
           let churchHow = null, churchPrev = false;
           try { if (/^\/churches\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; } } catch (e) { console.log("church layer", e && e.message); }
+          // Dec 4 2026: city guides kept in step with the database for cities that opt in (src/city-guide-edge.js)
+          let guideHow = null;
+          try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env); out = gl.html; guideHow = gl.how; } } catch (e) { console.log("guide layer", e && e.message); }
           try { out = rewriteMoves(out); } catch (e) {}
           // Dec 3 2026 (Matt: "the unlock filters feature needs to be gone from the site 100%"): the filter and map email
           // gate is switched off on every page, not only /christmas-events/ (goLayer): flagship guides and every other page
@@ -10269,6 +10273,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (typeof aliasN === "number") r.headers.set("x-rtt-alias", String(aliasN));
           if (noIdx) r.headers.set("x-robots-tag", "noindex, follow");
           if (churchHow) r.headers.set("x-rtt-church", churchHow);
+          if (guideHow && guideHow !== "skip") r.headers.set("x-rtt-guide", guideHow);
           if (churchPrev) r.headers.set("x-robots-tag", "noindex, follow");
           return r;
         } catch (e) { return res; }
