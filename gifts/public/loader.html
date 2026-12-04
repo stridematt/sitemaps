@@ -1,0 +1,4 @@
+<!-- Footer snippet (Squarespace > Settings > Developer Tools > Code Injection > Footer).
+     Replaces the old inline copy of inject.js. It does nothing on pages outside the gift guides, and on them it
+     hides the two legacy blocks at once and loads the widget from R2 (served by the rtt-images Worker). -->
+<script id="rtt-gift-search">(function(){var p=location.pathname.replace(/\/+$/,''),hub=p==='/best-christmas-gifts-for-kids';if(!hub&&!/^\/gift-guides(\/|$)/.test(p))return;var c=(/black-friday|cyber/.test(p)?'':'.rtt-bf-banner{display:none!important}')+(hub?'section#finder.rh-band{display:none!important}':'');if(c){var st=document.createElement('style');st.textContent=c;document.head.appendChild(st)}var s=document.createElement('script');s.src='/img/events/gift-hub-widget.js';s.async=true;document.head.appendChild(s)})();</script>
