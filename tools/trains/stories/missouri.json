@@ -241,5 +241,61 @@
   ],
   "checked": "2026-12-03",
   "book": "https://tickets.unionstation.org/events?category=Holiday"
+ },
+ "mo-monett": {
+  "lede": "For one day only, Sunday, December 20, 2026, the Arkansas and Missouri Railroad brings its Holiday Express north to Monett, Missouri, for one-hour round trips to Exeter with hot cocoa and cookies. Trains leave at noon, 2:00 and 4:00 pm from the Monett Soccer Fields.",
+  "sections": [
+   {
+    "h": "A one-day visit from an Arkansas railroad",
+    "p": [
+     "The A&M is a freight short line whose Christmas passenger trains mostly run from Springdale and Van Buren in Arkansas. Monett is the Missouri end of the line, and the December 20 trains are the one chance this season to ride from it. The trip runs to Exeter and back in about an hour."
+    ]
+   },
+   {
+    "h": "Which of the three trains",
+    "p": [
+     "The noon train fits around church and lunch, and leaves the afternoon free. The 2:00 pm train is the one for children who nap late in the morning. The 4:00 pm train comes back close to sunset on one of the shortest days of the year, the best chance of seeing the lights in the cars against a darkening window. With only three departures, pick your time as soon as you know your plans for the last Sunday before Christmas."
+    ]
+   },
+   {
+    "h": "Boarding at the soccer fields",
+    "p": [
+     "There is no depot stop here: the train boards at the Monett Soccer Fields, and getting on means climbing stairs into the car. If anyone in your group will need help with the steps, call the railroad's ticket office before the day, using the number on its booking page."
+    ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "For families in Joplin and southwest Missouri who are not heading to Branson, this is the closest holiday train ride. Neosho, about 25 miles away, has four more Christmas events in Rally's guide. Families who want more departures or a longer season can drive south to the railroad's Springdale trains in Arkansas."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Monett Holiday Express in 2026?",
+    "Sunday, December 20, 2026, at noon, 2:00 and 4:00 pm."
+   ],
+   [
+    "Where does the Monett Holiday Express board?",
+    "At the Monett Soccer Fields. Boarding is by stairs."
+   ],
+   [
+    "Where does the Monett train go?",
+    "To Exeter and back, about an hour round trip."
+   ],
+   [
+    "What is included?",
+    "A holiday train ride with hot cocoa and cookies."
+   ],
+   [
+    "Does the A&M run other holiday trains?",
+    "Yes, from Springdale and Van Buren in Arkansas on other December dates."
+   ]
+  ],
+  "teaser": "One Sunday only, December 20: the A&M's Holiday Express runs from Monett to Exeter and back with cocoa and cookies, at noon, 2:00 and 4:00 pm.",
+  "sources": [
+   "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+  ],
+  "checked": "2026-12-03"
  }
 }

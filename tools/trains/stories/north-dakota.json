@@ -1,1 +1,65 @@
-{}
+{
+ "nd-duluth": {
+  "lede": "North Dakota has no Christmas storybook train of its own on our list, so for families in Fargo and Grand Forks the nearest is the Christmas City Express in Duluth, Minnesota, roughly four hours' drive east. It runs on weekends from November 27 to December 20, 2026, from the old Duluth Depot: a story show with carolers inside the Lake Superior Railroad Museum, then half an hour by train to the lakeshore.",
+  "sections": [
+   {
+    "h": "Is it worth the drive from Fargo",
+    "p": [
+     "The whole show lasts about 90 minutes, so the drive is longer than the event. It makes sense as an overnight trip: drive Saturday morning, take an afternoon or early evening show, sleep in Duluth and come home Sunday. Families who would rather not drive both ways in a day should book a hotel before they book the train.",
+     "For a child under 10 who loves trains, a weekend in a lake city with the depot museum, the Lake Superior shore and a Santa train is a real trip, not just a ride."
+    ]
+   },
+   {
+    "h": "Pick a show that fits the drive",
+    "p": [
+     "Shows run Friday evenings and Saturday and Sunday afternoons into the evening. Fargo and Duluth are both on Central Time, so there is no clock change, but a Friday evening show only works if you can leave by lunchtime. A Saturday afternoon show leaves time to check in first; a Sunday afternoon show lets you drive home that night if you must."
+    ]
+   },
+   {
+    "h": "Costs for a North Dakota family",
+    "p": [
+     "Coach seats are $42 for adults and $38 for children 3 and up, with children 2 and under free, and SkyView dome seats start at $52 for any age. Saturdays add $5 a ticket. Two adults and two children in Coach pay $160 on a Friday or Sunday and $180 on a Saturday, before a hotel and the drive. A Sunday show saves the $20 and leaves Saturday for the museum and the lake."
+    ]
+   },
+   {
+    "h": "Write the letter before you leave",
+    "p": [
+     "The railroad asks children to bring a letter to Santa with a return address, and Santa answers by mail. Have it written and in an envelope before you set off, so it is not one more thing to do in a hotel room. With your home address on it, the reply comes to North Dakota."
+    ]
+   },
+   {
+    "h": "Getting on the train",
+    "p": [
+     "The story show in the museum is wheelchair accessible, but boarding the train takes about four steps up. Allow extra time between parking and the depot if anyone in your group moves slowly; Duluth in December is cold and can be icy."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is there a Christmas train near Fargo?",
+    "The nearest storybook Christmas train we list is the Christmas City Express in Duluth, Minnesota, about four hours east of Fargo."
+   ],
+   [
+    "When is the Christmas City Express in 2026?",
+    "Weekends from November 27 to December 20, 2026: Friday evenings and Saturday and Sunday afternoons into the evening."
+   ],
+   [
+    "How much is the Christmas City Express?",
+    "Coach is $42 for adults and $38 for children 3 and up, 2 and under free; dome seats start at $52. Saturdays add $5 a ticket."
+   ],
+   [
+    "How long is the Christmas City Express?",
+    "About 90 minutes in all, including a 30-minute train ride to the lakeshore."
+   ],
+   [
+    "Should Fargo families stay overnight?",
+    "We would. Duluth is roughly four hours each way, longer than the show itself."
+   ]
+  ],
+  "teaser": "The nearest storybook Christmas train for Fargo families is four hours east in Duluth: a story show with carolers, then a lakeshore train with cocoa and cookies.",
+  "sources": [
+   "https://duluthtrains.com/event/christmas-city-express/"
+  ],
+  "checked": "2026-12-03"
+ }
+}

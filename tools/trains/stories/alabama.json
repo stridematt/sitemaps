@@ -69,6 +69,13 @@
     "p": [
      "Departures are at 10:00 am and 1:00 pm on December 5, 12 and 19. Cars and seats are unassigned and boarding starts 15 minutes before departure, so be at the platform early if you want a window for each child. Ask at the depot about caboose and locomotive cab tickets: the museum sometimes sells a few, and riding in the cupola or the cab is the best seat on any museum train. Tickets are sold online, and any left on the day are sold at the Calera depot before boarding."
     ]
+   },
+   {
+    "h": "Walk-up tickets, cabooses and the depot",
+    "p": [
+     "The museum asks families to buy ahead online, but if seats remain it sells walk-up tickets at the Calera Depot, 1919 9th Street, before each train on the day. Boarding starts 15 minutes before the 10:00 am and 1:00 pm departures, and cars and seats are not assigned. The museum also says caboose and locomotive tickets may be available, a ride children who love engines will remember.",
+     "The depot's exhibits and gift shop are open on Saturdays from 9:00 am to 3:00 pm, so there is time to look around before the morning train or after the afternoon one. The food trucks on the grounds cover lunch, since nothing to eat or drink is served on this train."
+    ]
    }
   ],
   "qa": [
@@ -83,6 +90,10 @@
    [
     "Can you ride in the caboose or the locomotive?",
     "Sometimes. The museum says caboose and locomotive tickets may be available for this event; ask at the depot or check the ticket page."
+   ],
+   [
+    "Can we buy Christmas at the Station tickets at the door?",
+    "If any remain, yes, at the Calera Depot before boarding on the day. Buying ahead online is safer."
    ]
   ],
   "teaser": "A daytime Christmas ride from the Calera depot on three December Saturdays, with Santa on the grounds and a trip on the narrow gauge steam train. The easy pick for toddlers and early bedtimes.",
@@ -90,7 +101,7 @@
    "https://www.hodrrm.org/christmas-at-the-station",
    "https://www.hodrrm.org/body.cfm?id=6"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "al-huntsville-santa": {
   "lede": "The North Alabama Railroad Museum's Santa Train leaves from the restored Chase depot on the edge of Huntsville in stainless steel coaches built by Budd for the Pennsylvania Railroad around 1940. Santa meets the kids on the platform first, then the train makes a 30 to 40 minute run through the countryside.",
@@ -171,6 +182,13 @@
     "p": [
      "Prices run about $39 to $55 with fees, depending on the class, and every rider needs a ticket. Both the Santa Train and the North Star Limited are sold on the museum's Etix page, listed by date. If the evening dates are gone, the daytime Santa Train on December 5 and 12 is the backup, with Santa on the platform instead of on board."
     ]
+   },
+   {
+    "h": "First class for everyone, and coach 2006",
+    "p": [
+     "The museum's own comparison of its two Christmas trains spells out what the night ride adds. Every North Star Limited seat is in a first-class coach, with a treat and a drink for everyone and a larger present for children 12 and under; on the daytime Santa Train that only comes with a first-class ticket. The North Star also runs 45 minutes, against 30 for the day train.",
+     "The VIP choice is coach 2006, a sleeping car where families sit in suites and children may sit in a roomette with a chaperone, with a warm cookie and hot cocoa. Children are expected in pajamas."
+    ]
    }
   ],
   "qa": [
@@ -185,14 +203,19 @@
    [
     "How much is the North Star Limited?",
     "About $39 to $55 per rider with fees, depending on the class of service. Every rider needs a ticket."
+   ],
+   [
+    "What is the VIP coach on the North Star Limited?",
+    "Coach 2006, a sleeping car with suites for families and roomettes children can use with a chaperone, plus a warm cookie and hot cocoa."
    ]
   ],
   "teaser": "Huntsville's evening pajama train, 45 minutes with Santa on board and a gift for every child. Only four nights, so book early.",
   "sources": [
    "https://narm.info/christmas-season-train-rides/",
-   "https://narm.info/museum-equipment-roster/"
+   "https://narm.info/museum-equipment-roster/",
+   "https://narm.info/wp-content/uploads/2026/08/North-Star-vs-Santa-Train.jpg"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "al-silverhill-arctic": {
   "lede": "Wales West is a little piece of Welsh narrow gauge railroading planted in Baldwin County, and the Arctic Express is its big night of the year. The steam engine Dame Ann pulls a two-foot gauge train through the lights to the North Pole, with snow, Christmas music, a family photo with Santa and a free toy for every child.",

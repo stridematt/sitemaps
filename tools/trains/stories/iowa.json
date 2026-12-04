@@ -126,5 +126,61 @@
   ],
   "checked": "2026-12-03",
   "book": "https://shop.mcrr.org/pages/north-pole-express-2026"
+ },
+ "ia-boone": {
+  "lede": "The Boone and Scenic Valley Railroad runs its Santa Express on Fridays, Saturdays and Sundays from November 27 to December 20, 2026, out of its depot in Boone. Each ride lasts about an hour and a quarter to an hour and a half through the Des Moines River valley west of town, with Santa on board. Classic Coach seats are $29.68.",
+  "sections": [
+   {
+    "h": "When the trains run",
+    "p": [
+     "Friday has one train, at 6:00 pm. Saturday has four, at 10:30 am, 1:00, 3:30 and 6:00 pm. Sunday has three, at 10:30 am, 1:00 and 3:30 pm, except Sunday, November 29, which ran only at 1:00 and 3:30. That makes the 6:00 pm trains the only after-dark rides, on Fridays and Saturdays, and the 10:30 am trains the best fit for toddlers who nap after lunch."
+    ]
+   },
+   {
+    "h": "Three ways to ride",
+    "p": [
+     "Classic Coach is $29.68 a seat and First Class Coach is $59.36. Table Class sells a whole table for up to four people at $258.64. Every rider aged 2 and up needs a ticket. For two adults and two children, that is $118.72 in Classic Coach, $237.44 in First Class, or $258.64 for a table of your own, which is the one to pick if keeping the family together and facing each other matters more than the price."
+    ]
+   },
+   {
+    "h": "Book early for weekends",
+    "p": [
+     "The railroad posted the 2026 season on October 31 and opened sales on November 1. When we looked the next day, every date still had seats, but the railroad reported that whole days of Santa Express trains sold out last year. Saturday trains, with the most departures, are the ones families aim for, so a Friday evening or Sunday train is the better bet for a late booking."
+    ]
+   },
+   {
+    "h": "Make time for the depot",
+    "p": [
+     "The Boone and Scenic Valley is a railroad and a museum, and the depot has a railroad museum worth a stop before or after the ride. Boone is about 13 miles west of Ames, and Rally's Ames guide lists five Christmas events if you want to make a weekend of it."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Boone Santa Express in 2026?",
+    "Fridays, Saturdays and Sundays from November 27 to December 20, 2026: Fridays at 6:00 pm, Saturdays at 10:30 am, 1:00, 3:30 and 6:00 pm, Sundays at 10:30 am, 1:00 and 3:30 pm."
+   ],
+   [
+    "How much is the Boone and Scenic Valley Santa Express?",
+    "Classic Coach is $29.68, First Class Coach $59.36, and a Table Class table for up to four is $258.64."
+   ],
+   [
+    "Do toddlers need a ticket?",
+    "Yes, everyone aged 2 and up needs a ticket."
+   ],
+   [
+    "How long is the Santa Express?",
+    "About an hour and a quarter to an hour and a half."
+   ],
+   [
+    "Does the Santa Express sell out?",
+    "The railroad reported whole days selling out last year, so book weekend trains early."
+   ]
+  ],
+  "teaser": "Santa rides the Boone and Scenic Valley through the Des Moines River valley on Fridays to Sundays through December 20. Classic Coach is $29.68.",
+  "sources": [
+   "https://bsvrr.com/"
+  ],
+  "checked": "2026-12-03"
  }
 }
