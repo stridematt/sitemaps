@@ -4038,14 +4038,14 @@ function trKidsLayer(html, T) {
 <p class="rtt-tr__lede" data-tr-now-lede>Every Christmas event on today, with times, prices and what's free, updated through the day.</p>
 <ul class="rtt-tr__now" role="list" data-tr-now-list></ul>
 <div class="rtt-tr__cities" data-tr-now-cities>${TR_NOW_CITIES.map(([n, u]) => `<a class="rtt-tr__chip" href="${u}">${trEsc(n)}</a>`).join("")}</div>
+<h2 class="rtt-tr__h2" id="tr-live">Watch Christmas live around the world</h2>
+<p class="rtt-tr__lede">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe.</p>
+<div class="rtt-tr__live" data-tr-live></div>
+<a class="rtt-tr__all" href="/christmas-live-around-the-world" data-rtt-live-cta="hub_section"><span>Watch Christmas Live now</span><span aria-hidden="true">→</span></a>
 <h2 class="rtt-tr__h2" id="tr-kids">Christmas trains this weekend <span data-tr-where></span></h2>
 <p class="rtt-tr__lede">A Christmas train is the event most families remember. Rally checked <b>${c.trains} Christmas train rides</b> in ${new Set(T.uniq.map((t) => t.st)).size} states, and <b>${c.weekend} run this weekend</b>, ${c.licensed} of them licensed Polar Express rides across the season.</p>
 <ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
 <a class="rtt-tr__all" href="${TR_HUB}"><span>Find the Christmas train closest to you</span><span aria-hidden="true">→</span></a>
-<h2 class="rtt-tr__h2" id="tr-live">Watch Christmas live around the world</h2>
-<p class="rtt-tr__lede">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe.</p>
-<div class="rtt-tr__live" data-tr-live></div>
-<a class="rtt-tr__all rtt-tr__all--ghost" href="/christmas-live-around-the-world"><span>Open the live Christmas globe</span><span aria-hidden="true">→</span></a>
 </section>`;
   let out = html;
   // right after the search results header, before the world map
@@ -4102,7 +4102,7 @@ function ago(t){var m=Math.max(1,Math.round((Date.now()-Date.parse(t))/6e4));ret
 function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 fetch("${TR_LIVE_API}",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){var a=(j&&j.posts)||[];
 a=a.filter(function(v){return v.id&&v.thumb&&v.event}).slice(0,6);if(!a.length){box.parentNode&&box.remove();return;}
-box.innerHTML=a.map(function(v){var href=v.page?"/christmas-events/"+encodeURIComponent(v.page):"/christmas-live-around-the-world";
+box.innerHTML=a.map(function(v){var href="/christmas-live-around-the-world"; /* Dec 4 2026: every card opens Christmas Live */
 var fresh=(Date.now()-Date.parse(v.posted_at))<3*3600e3;
 return '<a href="'+href+'" data-tr-live-go><span class="rtt-tr__lv">'+(fresh?'<b>New</b>':'')+'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(v.event)+(v.city?", "+esc(v.city):"")+'" src="${TR_LIVE_API.replace("/api/live", "/t/")}'+encodeURIComponent(v.id)+'" onerror="this.parentNode.parentNode.remove()"></span><span>'+esc(v.event)+'</span><i>'+esc(v.city||"")+(v.posted_at?" · "+ago(v.posted_at):"")+'</i></a>';}).join("");
 box.addEventListener("click",function(e){var x=e.target.closest("a[data-tr-live-go]");if(x)try{if(window.gtag)window.gtag("event","kids_live_click",{href:x.getAttribute("href")});}catch(er){}});
