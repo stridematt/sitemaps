@@ -46,6 +46,11 @@ database_name = "rally-events"
 database_id = "b02b08f8-ba97-419f-ab1c-a9c658365e96"
 
 # Scheduler (src/scheduler.js): every 10 minutes, start the GitHub jobs on time. Needs the GH_DISPATCH_TOKEN secret.
+[[d1_databases]]
+binding = "OFFERS_DB"
+database_name = "rally-offers"
+database_id = "8d6aa372-7fda-44f8-9c13-0f131108318d"
+
 [triggers]
 crons = ["*/10 * * * *"]
 

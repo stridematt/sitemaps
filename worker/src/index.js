@@ -18,6 +18,7 @@ import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH } from "./bookahead.js";
+import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10107,6 +10108,7 @@ var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
+    if (env && env.OFFERS_DB) ctx.waitUntil(offersTick(env, controller.scheduledTime || Date.now()).catch((e) => console.log("offers tick", String(e))));
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
@@ -10124,7 +10126,9 @@ var index_default = {
       const vm = env && env.CF_VERSION_METADATA;
       if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10);
             const du = new URL(request.url);
-      if (du.pathname === BA_AVAIL_PATH && request.method === "GET") return await baAvail(request, ctx);
+      if (du.pathname === BA_AVAIL_PATH && request.method === "GET") return await baAvail(request, ctx, fetch, Date.now(), env);
+      if ((du.pathname === OFFERS_PATH || du.pathname === OFFERS_PATH + "/health") && request.method === "GET") return await offersApi(request, env, ctx);
+      if (du.pathname.startsWith(BOOK_PATH) && request.method === "GET") return await bookRedirect(request, env, ctx);
       if ((du.pathname === "/__rtt/drafts" || du.pathname === "/christmas-events/__rtt-drafts") && env && env.EVENTS_DB) {
         const ao = request.headers.get("origin") || "";
         const ch = { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": /^https:\/\/[a-z0-9-]+\.squarespace\.com$/.test(ao) ? ao : "https://rally-takes-the-train-site.squarespace.com", "vary": "origin" };

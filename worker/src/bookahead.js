@@ -7,6 +7,7 @@
 // An item disappears from the page the day after `until` (its last open date), and the section goes when none are
 // left. Prices are shown as checked; FareHarbor's booking page always has the live price.
 import { FHDN_AFF } from "./fhdn.js";
+import { openDays, localDay } from "./offers.js";
 
 export const BA_CHECKED = "2026-12-04";
 
@@ -376,7 +377,9 @@ export function bookAhead(html, path, today) {
 // GET /__rtt/ba-avail?p=<guide path>: the open dates of each pick on that guide for the next 40 days, read from
 // FareHarbor's public booking calendar and cached for 3 hours. { items: { <item id>: { dates: [...] } } }
 export const BA_AVAIL_PATH = "/__rtt/ba-avail";
-export async function baAvail(request, ctx, fetcher = fetch, now = Date.now()) {
+export async function baAvail(request, ctx, fetcher = fetch, now = Date.now(), env = null) {
+  // once rally-offers is live, the dates come from it (kept fresh by the offers cron), not from a call per visit
+  if (env && env.OFFERS_DB) { try { const r = await baAvailDb(request, env, now); if (r) return r; } catch (e) { } }
   const u = new URL(request.url), path = u.searchParams.get("p") || "";
   const g = BA[path];
   const hdr = { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=1800", "x-robots-tag": "noindex" };
@@ -398,4 +401,15 @@ export async function baAvail(request, ctx, fetcher = fetch, now = Date.now()) {
   const body = JSON.stringify({ items, at: new Date(now).toISOString() });
   if (cache && Object.keys(items).length && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, new Response(body, { headers: { ...hdr, "cache-control": "public, max-age=10800" } })));
   return new Response(body, { headers: { ...hdr, "x-rtt-ba": "miss" } });
+}
+
+async function baAvailDb(request, env, now) {
+  const path = new URL(request.url).searchParams.get("p") || "", g = BA[path];
+  if (!g) return null;
+  const ids = g[1].map((it) => `fareharbor:${it[0]}:${it[1]}`);
+  const rows = (await env.OFFERS_DB.prepare(`SELECT o.item, o.tz, a.base, a.mask, a.checked_at, a.fails FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")})`).bind(...ids).all()).results || [];
+  if (!rows.some((r) => r.checked_at)) return null;
+  const items = {};
+  for (const r of rows) if (r.checked_at && Date.parse(r.checked_at) > now - 14 * 3600e3 && !(r.fails >= 3)) items[r.item] = { dates: openDays(r.base, r.mask, localDay(r.tz, now)) };
+  return new Response(JSON.stringify({ items, at: new Date(now).toISOString(), src: "db" }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex", "x-rtt-ba": "db" } });
 }
