@@ -231,13 +231,13 @@ export const BA_CSS = `<style id="rtt-ba-css">
 #rtt-book .rtt-ba__facts li{margin:0!important;padding:4px 10px!important;border-radius:8px;background:#f6f0e8;color:#2b2622;font:700 13px/1.35 "Nunito",sans-serif!important}
 #rtt-book .rtt-ba__facts li::before{content:none!important}
 #rtt-book .rtt-ba__facts li[hidden]{display:none!important}
-#rtt-book .rtt-ba__grp{display:block;margin-top:2px;color:#1f5f33;font-weight:700}
+#rtt-book p.rtt-ba__p .rtt-ba__grp{display:block;margin-top:2px;color:#1f5f33;font-weight:800}
 #rtt-book .rtt-ba__facts .is-next{background:#e7f3ea;color:#1f5f33}
 #rtt-book .rtt-ba__facts .is-none{background:#fbe9e7;color:#8e1d23}
 #rtt-book p.rtt-ba__d{margin-top:10px!important;font-size:15.5px!important;line-height:1.55!important;color:#2b2622!important}
 #rtt-book .rtt-ba__f{display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px dashed #eadfd3}
-#rtt-book .rtt-ba__p{font:600 13px/1.35 "Nunito",sans-serif;color:#6b625b;max-width:60%}
-#rtt-book .rtt-ba__p b{display:block;font:800 19px/1.2 "Nunito",sans-serif;color:#2b2622}
+#rtt-book p.rtt-ba__p{font:600 13.5px/1.35 "Nunito",sans-serif!important;color:#6b625b!important;max-width:62%}
+#rtt-book p.rtt-ba__p b{display:block;font:800 20px/1.2 "Nunito",sans-serif!important;color:#2b2622!important}
 #rtt-book .rtt-ba__b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:999px;background:#b3262d;color:#fff!important;font:800 15px/1 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}
 #rtt-book .rtt-ba__b:hover{background:#8e1d23}
 #rtt-book .rtt-ba__b:focus-visible{outline:3px solid #2b2622;outline-offset:2px}
@@ -263,11 +263,10 @@ function baCard(it, badge, day) {
   const m = BA_META[id] || ["", "", "person", ""];
   const grp = m[2] === "group";
   const pic = img ? `<img class="rtt-ba__img" src="${FS}resize=width:160,height:160,fit:crop/${img}" alt="" width="72" height="72" loading="lazy" decoding="async">` : "";
-  const facts = [`<li>${esc(when)}</li>`];
+  const facts = [`<li class="is-next" data-ba-next hidden></li>`, `<li>${esc(when)}</li>`];
   if (m[0]) facts.push(`<li>${esc(m[0])}</li>`);
   if (m[1]) facts.push(`<li>${esc(m[1])}</li>`);
   if (until >= "2026-12-26") facts.push(`<li>Open after Christmas</li>`);
-  facts.push(`<li class="is-next" data-ba-next hidden></li>`);
   const lm = money(low), starts = price.startsWith(lm + " ") || price === lm;
   const lead = starts ? lm : `From ${lm}`, detail = starts ? price.slice(lm.length).trim() : price;
   return `<li class="rtt-ba__c" id="book-${id}" data-ba="${id}" data-k="${esc(m[3])}${grp ? " private" : ""}" data-low="${low}" data-basis="${grp ? "group" : "person"}">`
@@ -356,7 +355,7 @@ export function baHtml(path, today) {
   }
   const lede = n === 1
     ? `One Christmas outing near ${esc(city)} sells timed tickets online, so it's worth booking before you go. The dates under it come from the booking calendar.`
-    : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets or limited seats, and the good nights go first. Each card shows the next open date from the booking calendar, what it costs, and whether the price is per person or for your whole group.`;
+    : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets, and the best nights go first. Each card shows the next open date from the booking calendar, the price, and whether that price is per person or for your whole group.`;
   const ld = JSON.stringify(baLd(path, city, items)).replace(/</g, "\\u003c");
   return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">Nothing matches that. Tap All to see every pick.</p><p class="rtt-ba__aff">Prices as we saw them on December 4; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${BA_JS}`;
 }
