@@ -70,3 +70,21 @@ The old values were also saved in the admin browser's localStorage on that origi
 ## Found, not changed: stale Black Friday and Cyber Monday guides
 
 25 Black Friday and Cyber Monday guides still say "Final Hours: Cyber Monday ... Up to 62% Off" in their body (dated Nov 30), which is stale as of Dec 4, and several decoration and lights guides advertise "Black Friday and Cyber Monday prices". They were left alone pending a decision: 301 redirect each to the matching age guide (needs a Squarespace URL mapping list) or rewrite them as evergreen. Redirecting is the recommendation because the deal dates are gone and the age guides carry the same intent.
+
+## Hub page (`/best-christmas-gifts-for-kids`), Dec 4 2026
+
+Search Console, last 30 days: about 1,100 impressions, 5 clicks, average position near 58. The page shows for the head terms but deep in the results: "christmas gifts for kids" (position 68), "best christmas gifts for kids" (48), "christmas gift ideas for kids" (48), "christmas presents for kids" (59), "christmas toys for kids" (64). The page text had "gift ideas" 0 times, "boys" and "girls" 0 times, "presents" twice and "toys" 4 times, while searchers use all of them.
+
+| Field | Old | New |
+|---|---|---|
+| SEO title | Best Christmas Gifts for Kids 2026: Picks by Age 1 to 10 | Christmas Gifts for Kids 2026: Best Gift Ideas by Age 1 to 10 |
+| SEO description | Christmas gifts for kids in 2026, picked by a mom for every age from 1 to 10, with a gift finder by age, budget and interest. | Christmas gift ideas for kids in 2026: toys, books and presents for boys and girls ages 1 to 10, picked by a mom. Find a gift by age, budget and interest. |
+| H2 | Christmas gifts by age | Christmas gift ideas by age (lede now starts "For boys and girls, ages 1 to 10.") |
+| H2 | Christmas gifts by category | Christmas toys, books and gifts by category |
+| FAQ | 12 questions | 14: added "What are good Christmas gift ideas for boys and girls?" and "What are the best Christmas toys and presents for kids in 2026?", in the page and in the FAQPage schema |
+
+Title and description live in Page Settings, SEO. The H2s and FAQ live in the page's code block; the pre-edit source is saved in the admin browser's localStorage as `rtt-hub-src-backup-20261204c`. To roll back, restore the old values above and delete the two added `<details>` blocks and their two `Question` entries.
+
+The two new FAQ answers restate what the page already says (picks sorted by age and interest; the "How to pick" age bands). Kelsey should read them and reword in her voice if she wants.
+
+Expectation: this helps the page match more phrasings and should lift click-through where it already shows. It will not move a page from position 50 to page one by itself; that takes links and time. Re-pull around Dec 18 with the age guides.
