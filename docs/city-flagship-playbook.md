@@ -779,3 +779,12 @@ a Wednesday afternoon plan (no school on Wednesday afternoons), a school holiday
 December 19, 2026 to Monday January 4, 2027, all zones), "en amoureux" rather than "à deux", FAQs that answer those
 searches, and non-breaking spaces before : ; ? !. The Worker gives the French flagship a weekend title and description in
 French (`frCitySeo` in `worker/src/hubnet.js`).
+
+### 14.x Book ahead (FareHarbor offers) on an international flagship (Paris, Dec 4 2026)
+
+The "Book ahead" section and the hub's Featured row both read the **rally-offers** D1 database (`worker/offers/schema.sql`), not a hand list. For a city outside the US:
+
+1. **Find the listings** in the FareHarbor Marketplace (partner.fareharbor.com, signed in as hello@). The list API is `partner-be.fareharbor.com/api/item/?page_size=100&ne_lat=…&ne_lng=…&sw_lat=…&sw_lng=…` (same-origin from the dashboard tab). Read every listing in the city box for Christmas words in name, summary and headline, in English and the local language (Noël, Weihnachten, Navidad). Keep only family outings with open dates this season (`fareharbor.com/api/embed/<co>/bookability/v1/`, run from a fareharbor.com tab) and read each price list (`price-preview/per-item/v2`).
+2. **Currency decides the affiliate link.** The Marketplace gives EUR listings `asn=fhdn-eur` (USD ones `asn=fhdn`); the `ref` stays `rallytakesthetrain-usd`. `fhAsn(currency)` in `offers.js` builds it, so set `currency` right on every offer.
+3. **One offer row, one city_path (the English guide).** The other-language guide is an alias in `BA_ALIAS` (bookahead.js) that reads the English guide's offers in its own words from `offer_text` (one row per offer and language). An offer with no `offer_text` row stays off that guide. Prices in French are written `41 €` with a narrow no-break space, dates "du 5 au 31 déc.".
+4. **Ship as SQL** from a builder script (`tools/offers/build_paris.mjs` is the model): `cc`, `region`, `tz` (Europe/Paris), `currency`, English copy on `offers`, the translation on `offer_text`. Matt runs it with `npx wrangler d1 execute rally-offers --remote --file tools/offers/<city>-<date>.sql`. The offers cron fills open dates within about 10 minutes; nothing shows until then (no checked dates means not visible).
