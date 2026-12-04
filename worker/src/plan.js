@@ -55,6 +55,7 @@ function has(){
 var p=ls("rtt-plan-v1");if(p&&p.items){for(var x in p.items)return 1;}
 if(/(?:^|; )rtt-plan-c=/.test(document.cookie)||/[?&#](plan|going)=/.test(location.search+location.hash))return 1;
 if(document.querySelector("section.rtt-pe-ride[data-cal],#rvx,[data-wk-plan]"))return 1;
+if(/^\\/christmas-live-around-the-world\\/?$/.test(location.pathname))return 1;
 if(LD.test(location.pathname)){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++)if(/"@type"\\s*:\\s*(\\[[^\\]]*)?"[A-Za-z]*Event"/.test(s[i].textContent))return 1;}
 return 0;}
 var CITY=location.pathname.replace(/\\/+$/,"").split("/").pop();

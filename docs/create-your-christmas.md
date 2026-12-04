@@ -15,7 +15,8 @@ able to add anything to it and should understand what it is.
 | v2 | Runs site-wide from the Worker; Add on every event; no unasked event; How it works | #435 | Merged Dec 3 2026 |
 | v2.1 | Plan it for me, guide intro card, December strip, lighter design, accessibility and phone pass | #440 | Merged Dec 4 2026 |
 | v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #449 | Merged Dec 4 2026 |
-| v2.3 | Watch Christmas live opens the visitor's own city | this PR | Waiting for merge |
+| v2.3 | Watch Christmas live opens the visitor's own city | #461 | Merged Dec 4 2026 |
+| v2.4 | Add to plan and See event on Christmas Live videos | this PR | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -134,6 +135,18 @@ Under it, plain rows replace the old navy "Are you free Christmas Eve?" card:
 English only for now (`nearOn()`); other languages keep the old card and suggestions.
 GA4: `plan_near_ask`, `plan_near_granted`, `plan_near_denied`, `plan_near_loaded` (`source`, `n`), `plan_near_click`,
 `plan_live_click`. Funnel: `plan_open` → `plan_near_ask` → `plan_near_granted` → `plan_add` with `source: near`.
+
+### On Christmas Live (v2.4, Dec 4 2026)
+
+The globe (rally-social's `embed.js`, not in this repo) shows a card under each video with **Follow on Instagram** and a
+link (`.rgm .acts a.pl`) to the video's event page, labelled "Plan a visit", or to its city guide. The loader now
+always loads the core on `/christmas-live-around-the-world`, and `liveHook()` watches the card:
+- an event link reads **See event** (the planner's translated `see_event`), and an **Add to plan** button goes before it;
+- **Add to plan** fetches the event page and adds it from its structured data (`addFromPage`, also `RallyPlan.addPage(url)`),
+  keyed by the event slug with its breadcrumb city, exactly as on the event page; tapping again removes it;
+- a city-guide link ("See every Christmas event for kids in Cork") is left alone and has no button.
+The card re-renders for every video; the watcher only writes when something changed. GA4: `plan_add` with `source: live`,
+and `live_plan_add`. If the event page cannot be read, the button opens the event page instead.
 
 ### Languages
 

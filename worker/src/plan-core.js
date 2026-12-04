@@ -932,6 +932,12 @@ var CSS = [
 '#rpl a.rpl-lnk:hover b{text-decoration:underline}',
 '#rpl a.rpl-lnk--in{margin:6px -14px -12px;border-top:1px solid rgba(43,38,34,.08);border-radius:0 0 16px 16px}',
 '#rpl .rpl-lnk__dot{flex:none;width:10px;height:10px;border-radius:50%;background:#d93a2e;box-shadow:0 0 0 3px rgba(217,58,46,.18)}',
+'.rgm .rpl-livadd{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;min-height:40px;border:0;border-radius:999px;background:#fff;color:#0b1530;font:inherit;font-weight:800;font-size:.85rem;line-height:1.2;cursor:pointer}',
+'.rgm .rpl-livadd svg{width:16px;height:16px;flex:none}',
+'.rgm .rpl-livadd[aria-pressed=true]{background:#24553f;color:#fff}',
+'.rgm .rpl-livadd[hidden]{display:none}',
+'.rgm .rpl-livadd:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
+'@media (pointer:coarse){.rgm .rpl-livadd{min-height:44px}}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1550,6 +1556,66 @@ if ((el = t.closest('[data-live]'))) { var hub = el.getAttribute('data-hub') || 
 if (t.closest('.rpl-near__a')) { track('plan_near_click', {}); return false; }
 return false;
 }
+/* ---------- v2.4: Christmas Live videos (rally-social's globe, Matt Dec 4 2026: "add to plan here ... change Plan a visit to See event") ----------
+   The globe's video card has an action row (.rgm .acts) with Follow on Instagram and a link (.pl) to the event page,
+   labelled "Plan a visit" (or, for a video with no event page, the city guide). For an event, the link becomes
+   "See event" and an "Add to plan" button goes before it; adding reads the event page's own structured data. */
+var LIVE_PAGE = /^\/christmas-live-around-the-world\/?$/.test(location.pathname);
+var PLAN_LABELS = ['Plan a visit', 'Préparer une visite', 'Besuch planen', 'Planear una visita', 'Pianifica una visita', 'Bezoek plannen', 'Planejar uma visita'];
+function addFromPage(url, src) {
+return fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text().then(function (t) { return { t: t, u: r.url || url }; }); }).then(function (x) {
+var path = new URL(x.u, location.href).pathname.replace(/\/+$/, ''), doc = new DOMParser().parseFromString(x.t, 'text/html');
+var ev = ldNodes(doc)[0]; if (!ev) throw new Error('no event');
+var d = ldOne(ev, path, true); if (!d) throw new Error('over');
+var m = path.match(/^\/christmas-events\/([a-z0-9-]+)$/);
+if (m) {   // an event page: keyed by its slug like everywhere else, its city from the breadcrumb
+d.k = m[1]; d.ty = '';
+var cr = doc.querySelectorAll('.rvx-crumb a'); d.c = cr.length ? cityKeyOf(cr[cr.length - 1].getAttribute('href')) : '';
+}
+if (!plan.items[d.k]) add(d, src || 'page');
+return d.k;
+});
+}
+function liveHook() {
+var q = 0, keyOf = {};
+function paint(b) {
+var k = keyOf[b.getAttribute('data-href')], on = !!(k && plan.items[k]);
+if (b.getAttribute('data-busy')) return;
+var st = on ? 'on' : 'off'; if (b.getAttribute('data-st') === st) return;   // no change: no DOM write (the observer would wake again)
+b.setAttribute('data-st', st); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+b.innerHTML = (on ? ICON.check + '<span>' + T('on_my_plan') + '</span>' : ICON.plus + '<span>' + T('add_to_plan') + '</span>');
+}
+function fix() {
+q = 0;
+[].forEach.call(document.querySelectorAll('.rgm a.pl'), function (pl) {
+var href = (pl.getAttribute('href') || '').replace(/[?#].*$/, ''), m = href.match(/^\/christmas-events\/([a-z0-9-]+)\/?$/);
+var txt = pl.textContent.trim(), isEv = !!m && !pl.hidden && (PLAN_LABELS.indexOf(txt) >= 0 || pl.getAttribute('data-rpl-ev') === href);
+var b = pl.parentNode && pl.parentNode.querySelector('.rpl-livadd');
+if (!isEv) { if (b && !b.hidden) b.hidden = true; return; }
+if (pl.getAttribute('data-rpl-ev') !== href) pl.setAttribute('data-rpl-ev', href);
+var see = tr('see_event'); if (txt !== see) pl.textContent = see;
+if (!keyOf[href]) keyOf[href] = m[1];
+if (!b) {
+b = document.createElement('button'); b.type = 'button'; b.className = 'rpl-livadd';
+pl.parentNode.insertBefore(b, pl);
+b.addEventListener('click', function (e) {
+e.preventDefault(); e.stopPropagation(); touch();
+var h = b.getAttribute('data-href'), k = keyOf[h];
+if (k && plan.items[k]) { remove(k, 'live'); paint(b); return; }
+b.setAttribute('data-busy', '1'); b.removeAttribute('data-st'); b.innerHTML = '<span>…</span>';
+addFromPage(h, 'live').then(function (key) { keyOf[h] = key; b.removeAttribute('data-busy'); paint(b); try { window.gtag && window.gtag('event', 'live_plan_add', { event_slug: key }); } catch (x) { } })
+.catch(function () { b.removeAttribute('data-busy'); paint(b); location.href = h; });
+});
+}
+if (b.hidden) b.hidden = false;
+if (b.getAttribute('data-href') !== href) { b.setAttribute('data-href', href); b.removeAttribute('data-busy'); b.removeAttribute('data-st'); }
+paint(b);
+});
+}
+try { new MutationObserver(function () { if (!q) { q = 1; (window.requestAnimationFrame || setTimeout)(fix); } }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href', 'hidden'] }); } catch (e) { }
+fix();
+window.addEventListener('storage', function (e) { if (e.key === KEY) [].forEach.call(document.querySelectorAll('.rpl-livadd'), paint); });
+}
 
 function head(title, sub) { return '<div class="rpl-head">' + lights() + '<h2 id="rpl-h" tabindex="-1">' + title + '</h2>' + (sub || '') + '<button type="button" class="rpl-x" data-close aria-label="' + T('close') + '">×</button></div>'; }
 function priv() { return '<a href="' + esc(CFG.privacyUrl || '/privacy') + '" target="_blank" rel="noopener">' + T('privacy') + '<span class="rpl-sr"> ' + T('new_tab') + '</span></a>'; }
@@ -2154,7 +2220,7 @@ function init() {
 var cards = document.querySelectorAll('section.rtt-pe-ride[data-cal]'), rvx = document.getElementById('rvx'), wk = document.querySelector('[data-wk-plan]');
 var here = cityKeyOf(location.pathname), ldOk = !cards.length && !rvx && !wk && LD_PATHS.test(location.pathname);
 var ldHas = ldOk && ldNodes(document).length > 0;
-if (!cards.length && !rvx && !wk && !ldHas && !count() && !plan._restore && !planParam() && !/[?&]going=/.test(location.search)) return;   // nothing to do on this page
+if (!cards.length && !rvx && !wk && !ldHas && !LIVE_PAGE && !count() && !plan._restore && !planParam() && !/[?&]going=/.test(location.search)) return;   // nothing to do on this page
 build();
 PAGE_TYPE = cards.length ? (here.charAt(0) === '/' ? 'guide' : 'city') : rvx ? 'event' : wk ? 'today' : ldHas ? (/train|zuege|treni/.test(here) ? 'train' : 'services') : 'other';
 ADDABLE = !!(cards.length || rvx || wk || ldHas);
@@ -2222,6 +2288,7 @@ swipeInit(rvx);
 }
 }
 else if (ldHas) { try { ldInit(here); } catch (e) { } }
+if (LIVE_PAGE) { try { liveHook(); } catch (e) { } }
 document.addEventListener('click', function (e) { var t = e.target; if (t && t.closest && t.closest('#rpl, .rpl-add, .rpl-nx, .rpl-on')) touch(); }, true);
 refresh(); readHash(); readGoing(); place(); setTimeout(greet, 1800);
 window.addEventListener('scroll', placeSoon, { passive: true });
@@ -2233,7 +2300,7 @@ window.addEventListener('storage', function (e) { if (e.key === KEY) { plan = lo
 window.addEventListener('pageshow', function (e) { if (e.persisted) { plan = load(); refresh(); } });
 window.addEventListener('hashchange', readHash);
 }
-window.RallyPlan = { v: 2, get: function () { return plan; }, open: function () { openSheet(count() ? 'plan' : 'how', 'api'); }, how: function () { openSheet('how', 'api'); }, clear: function () { plan = { v: 1, items: {} }; save(); refresh(); }, link: function () { return shareUrl(); } };
+window.RallyPlan = { v: 2, get: function () { return plan; }, open: function () { openSheet(count() ? 'plan' : 'how', 'api'); }, how: function () { openSheet('how', 'api'); }, addPage: function (u) { return addFromPage(u, 'api'); }, has: function (k) { return !!plan.items[k]; }, clear: function () { plan = { v: 1, items: {} }; save(); refresh(); }, link: function () { return shareUrl(); } };
 var ARRIVED = false; try { ARRIVED = !!sessionStorage.getItem('rpl-in') || !!document.getElementById('rtt-vt-barph'); } catch (e) { }
 var VT = !!(window.CSSViewTransitionRule && document.getElementById('rtt-vt'));   // the browser carries the header across pages itself
 function start() { var run = function () { loadLang(function () { US_TIME = LANG === 'en'; init(); }); }; if (ARRIVED) run(); else whenIdle(run, 0, 1500); }

@@ -240,6 +240,32 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   ok("the page's own live city carries into the plan");
 }
 
+
+/* Christmas Live: the video card gets Add to plan, and "Plan a visit" becomes "See event" (v2.4) */
+{
+  const evPage = `<html><head><script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@type": "Event", name: "Christmas Markets at The Marina Market", startDate: "2099-12-01", endDate: "2099-12-23", location: { "@type": "Place", name: "The Marina Market", address: { "@type": "PostalAddress", addressLocality: "Cork" } } })}</script></head><body><article id="rvx"><nav class="rvx-crumb"><a href="/christmas-events/ireland">Ireland</a><a href="/christmas-events/cork">Cork</a></nav></article></body></html>`;
+  let fetched = "";
+  const w = await run("/christmas-live-around-the-world", `<div class="rgm"><div class="acts"><a class="fol" href="https://instagram.com/x">Follow on Instagram</a><a class="pl" href="/christmas-events/christmas-markets-at-the-marina-market-cork">Plan a visit</a></div></div>`, (w) => {
+    w.fetch = async (u) => { fetched = String(u); return { url: "https://www.rallytakesthetrain.com" + u, text: async () => evPage }; };
+  });
+  const d = w.document, pl = d.querySelector(".rgm a.pl");
+  assert.equal(pl.textContent, "See event", "Plan a visit becomes See event");
+  const b = d.querySelector(".rgm .acts .rpl-livadd");
+  assert.ok(b && b.nextElementSibling === pl && /Add to plan/.test(b.textContent), "Add to plan sits before See event");
+  b.click(); await wait(30);
+  assert.equal(fetched, "/christmas-events/christmas-markets-at-the-marina-market-cork");
+  const it = plan(w).items["christmas-markets-at-the-marina-market-cork"];
+  assert.ok(it && it.c === "cork" && it.d[0][0] === "2099-12-01" && it.d[0][3] === "2099-12-23", "added from the event page's own data, keyed like everywhere else");
+  assert.equal(b.getAttribute("aria-pressed"), "true");
+  // the globe moves to the next video: its card re-renders the same link
+  pl.setAttribute("href", "/christmas-events/lightscape-encinitas-ca"); pl.textContent = "Plan a visit"; await wait(40);
+  assert.equal(pl.textContent, "See event"); assert.equal(b.getAttribute("aria-pressed"), "false", "a new video, a fresh button");
+  // a video with no event page links its city guide: no Add, the link keeps its words
+  pl.setAttribute("href", "/christmas-events/cork"); pl.textContent = "See every Christmas event for kids in Cork"; await wait(40);
+  assert.ok(b.hidden && /Cork/.test(pl.textContent), "city links stay as they are");
+  ok("Christmas Live: Add to plan on the video card, See event");
+}
+
 /* a page with nothing to add and no plan: nothing at all */
 {
   const w = await run("/blog/some-post", `<h1>Post</h1>${ld({ "@type": "Event", name: "Book launch", startDate: Y + "-12-01" })}`);
