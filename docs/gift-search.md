@@ -87,7 +87,7 @@ database id replaced by a placeholder.
    "stocking stuffer" means under $25) and interests. Interests come from `vocab.json` (tag to words, matched on
    word boundaries), and any other words are kept as free-text terms.
 2. The product table (`gift_items`: 108 curated rows plus 594 imported from our own gift pages, see below): scored by interest tags, full-text match on the words we wrote
-   (`gift_fts`), age fit and budget fit. Curated rows get +2 and are the only rows that carry the "Kelsey's pick" badge. A result must match an interest or a word. Age alone never qualifies,
+   (`gift_fts`), age fit and budget fit. Curated rows that match an interest are ranked ahead of every imported row, and they are the only rows that carry the "Kelsey's pick" badge. A result must match an interest or a word. Age alone never qualifies,
    except when the shopper gave only an age, which browses by age.
 3. If fewer than 6 curated results and the Creators API credentials exist, Amazon search results fill in
    (`discover`). **Off until credentials exist.**

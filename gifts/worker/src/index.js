@@ -61,21 +61,29 @@ async function searchCurated(env, p) {
     ftsScore = "COALESCE(f.s, 0)";
   }
   const ageScore = p.age ? `CASE WHEN ? BETWEEN i.age_min AND i.age_max THEN 3 WHEN ? BETWEEN ? AND ? THEN 1 ELSE -5 END` : "0";
+  // Interest and keyword scores come back as columns so the tag subquery runs (and binds) once; the final
+  // score is assembled below. Kelsey's curated rows get a boost, but only when they match an interest tag,
+  // so Kelsey's picks come first whenever they fit, and a curated gift that merely shares an age never outranks a real topic match. The big boost makes the order strict.
   const sql = `SELECT i.asin, i.title, i.brand, i.category, i.price_text, i.price_tier, i.best_for, i.kelsey_take, i.worth_knowing, i.age_min, i.age_max, i.curated,
-      (${tagScore}) + (${ftsScore}) * 0.5 AS match_score,
-      (${tagScore}) + (${ftsScore}) * 0.5 + (${ageScore}) + (CASE WHEN ? IS NOT NULL AND i.price_tier IS NOT NULL AND i.price_tier > ? THEN -6 ELSE 0 END) + (CASE WHEN i.curated = 1 THEN 2 ELSE 0 END) AS score
+      (${tagScore}) AS tscore, (${ftsScore}) AS fscore,
+      (${ageScore}) + (CASE WHEN ? IS NOT NULL AND i.price_tier IS NOT NULL AND i.price_tier > ? THEN -6 ELSE 0 END) AS adj
     FROM gift_items i ${ftsJoin}
-    WHERE i.active = 1
-    ORDER BY score DESC, i.title LIMIT 24`;
+    WHERE i.active = 1`;
+  const hasSignal = tagList.length || terms.length;
+  // Wrap so only plausible rows leave D1 (an interest or keyword must match; age-only browsing needs an age fit).
+  const sqlOuter = `SELECT * FROM (${sql}) WHERE ${hasSignal ? "tscore + fscore * 0.5 > 0.4" : p.age ? "adj > 2" : "0"}`;
   // Placeholder order in the SQL text: tags, age(4), price(2), then the FTS match in FROM.
-  const all = [...params, ...params];
+  const all = [...params];
   if (p.age) all.push(p.age, p.age, ageLo, ageHi);
   all.push(p.maxTier, p.maxTier);
   if (terms.length) all.push(terms.map((t) => t + "*").join(" OR "));
-  const { results } = await env.DB.prepare(sql).bind(...all).all();
+  const { results: rows } = await env.DB.prepare(sqlOuter).bind(...all).all();
+  const results = rows.map((r) => {
+    const match_score = r.tscore + r.fscore * 0.5;
+    return { ...r, match_score, score: match_score + r.adj + (r.curated === 1 && (!hasSignal || r.tscore > 0) ? 100 : 0) };
+  }).sort((x, y) => y.score - x.score || String(x.title).localeCompare(String(y.title))).slice(0, 24);
   // Only keep results that actually matched something when the shopper gave us signals.
   // A result must match an interest or keyword; age alone never qualifies. No signal at all = browse by age.
-  const hasSignal = tagList.length || terms.length;
   return results.filter((r) => (hasSignal ? r.match_score > 0.4 : p.age ? r.score > 2 : false) && r.score > -3).slice(0, 12);
 }
 
