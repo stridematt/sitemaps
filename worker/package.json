@@ -8,7 +8,8 @@
     "bundle": "esbuild src/index.js --bundle --format=esm --minify --legal-comments=none --outfile=deploy/rtt-hreflang.min.js && node scripts/oneline.mjs",
     "bundle:sqsp": "node scripts/bundle_sqsp.mjs",
     "test:sqsp": "node test/sqsp.test.mjs",
-    "test:sitemap": "node test/sitemap.test.mjs"
+    "test:sitemap": "node test/sitemap.test.mjs",
+    "test:church": "node test/church.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

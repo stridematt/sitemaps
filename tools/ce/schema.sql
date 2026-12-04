@@ -136,6 +136,17 @@ CREATE TABLE IF NOT EXISTS ce_changes (
 );
 CREATE INDEX IF NOT EXISTS ce_changes_church ON ce_changes (church_id, at);
 
+-- Editorial content per church page and per city (Dec 4 2026). profile_id is a church_id, or 'city:<city_id>' for what every
+-- church in a city shares (trains to ride, hub links, default events). json is the profile object the page renderer reads
+-- (story, families, know, faq_extra, also, svc_notes, svc_links, stream, nearby_events, trains, hubs, transit, train_tip...).
+-- Facts (services, times, sources, streams) stay in the tables above; this holds only what the church or Rally wrote about them.
+CREATE TABLE IF NOT EXISTS ce_profiles (
+  profile_id   TEXT PRIMARY KEY,
+  kind         TEXT NOT NULL DEFAULT 'church' CHECK (kind IN ('church','city')),
+  json         TEXT NOT NULL,
+  updated_at   TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 -- Counts the site states: verified services only, per city. A view, so it can never drift from the rows.
 CREATE VIEW IF NOT EXISTS ce_city_counts AS
 SELECT c.city_id, c.name, c.region, c.flagship,

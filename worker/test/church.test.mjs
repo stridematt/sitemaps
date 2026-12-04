@@ -1,0 +1,126 @@
+// Church pages from the database: D1 rows in, light HTML + rich JSON-LD out. Run: node test/church.test.mjs
+// Uses the real schema and the New York rows (tools/ce) in an in-memory SQLite database shaped like D1.
+import { readFileSync, existsSync } from 'node:fs';
+import assert from 'node:assert/strict';
+import { loadChurchInput, renderChurchPage, applyChurchPage, churchLayer, churchAssets, tzOffsetMinutes } from '../src/church-edge.js';
+import { CHURCH_CSS, CHURCH_JS } from '../src/church-page.js';
+
+let n = 0;
+const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
+const ce = (f) => new URL('../../tools/ce/' + f, import.meta.url);
+// needs node:sqlite (Node 22.13+) and the repo's tools/ce files; where either is missing the test skips instead of blocking a deploy
+let DatabaseSync = null;
+try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { }
+if (!DatabaseSync || !existsSync(ce('schema.sql')) || !existsSync(ce('out/new-york-ny.sql')) || !existsSync(ce('out/profiles.sql'))) { console.log('skip church tests (node:sqlite or tools/ce files not available here)'); process.exit(0); }
+
+// a D1-shaped wrapper over node:sqlite (prepare/bind/first/all, batch)
+function d1() {
+  const db = new DatabaseSync(':memory:');
+  for (const f of ['schema.sql', 'out/new-york-ny.sql', 'out/profiles.sql']) db.exec(readFileSync(ce(f), 'utf8'));
+  const stmt = (sql, args = []) => ({
+    bind: (...a) => stmt(sql, a),
+    first: async () => db.prepare(sql).get(...args) || null,
+    all: async () => ({ results: db.prepare(sql).all(...args) }),
+    _run: () => ({ results: db.prepare(sql).all(...args) }),
+  });
+  return { db, prepare: (s) => stmt(s), batch: async (list) => list.map((s) => s._run()) };
+}
+const kvStore = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? m.get(k) : null), put: async (k, v) => { m.set(k, v); } }; };
+const TRIN = 'trinity-church-wall-street-new-york-ny', BART = 'st-bartholomews-church-new-york-ny';
+const env = { EVENTS_DB: d1(), RTT_ASSETS: kvStore() };
+
+const SQSP = (body) => '<html><head><title>old</title><meta name="description" content="old"><meta property="og:title" content="old"><link rel="canonical" href="https://www.rallytakesthetrain.com/old"></head><body><article><div class="blog-item-content e-content" itemprop="articleBody">' + body + '</div>\n  <section class="blog-item-comments"><div>c</div></section></article></body></html>';
+
+await t('timezone offsets come from the zone, not a table', () => {
+  assert.equal(tzOffsetMinutes('America/New_York', '2026-12-24'), -300);
+  assert.equal(tzOffsetMinutes('America/Los_Angeles', '2026-12-24'), -480);
+  assert.equal(tzOffsetMinutes('America/Chicago', '2026-07-04'), -300);
+});
+
+await t('input is built from D1 rows (services, address, zone, nearby churches, profile)', async () => {
+  const i = await loadChurchInput(env.EVENTS_DB, TRIN);
+  assert.equal(i.ov.services.length, 5);
+  assert.equal(i.ch.postal, '10006');
+  assert.equal(i.prof.tzid, 'America/New_York');
+  assert.equal(i.prof.tz_offset, '-05:00');
+  assert.equal(i.prof.tradition, 'Episcopal');
+  assert.ok(i.prof.story && i.prof.stream, 'church profile merged in');
+  assert.ok(i.prof.trains.length >= 3 && i.prof.hubs.length === 3, 'city profile shared by every church in the city');
+  assert.equal(i.near.length, 3);
+  assert.ok(i.near[0].km <= i.near[2].km);
+});
+
+await t('a church with no profile of its own still gets a complete page (scales without editorial work)', async () => {
+  const r = await renderChurchPage(env, BART);
+  assert.ok(r && r.svc === 4);
+  assert.ok(!/Wall Street|trinitychurchnyc|Youth Chorus|Messiah/.test(r.block), 'nothing hard-coded from another church');
+  assert.ok(r.block.includes('Make a night of it'), 'city trains and events shared');
+  assert.ok(r.block.includes('/christmas-train-rides/near/new-york-city'));
+});
+
+await t('page is light: CSS and JS are shared files, not in the page', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  assert.ok(!r.inline);
+  assert.ok(!r.block.includes('<style>') && !r.block.includes('--ink:#2b2622'));
+  const css = /href="(\/rtt\/s\/[0-9a-f]{24}\.css)"/.exec(r.block), js = /src="(\/rtt\/s\/[0-9a-f]{24}\.js)"/.exec(r.block);
+  assert.ok(css && js);
+  assert.equal(env.RTT_ASSETS.m.get(css[1].slice(7)), CHURCH_CSS);
+  assert.equal(env.RTT_ASSETS.m.get(js[1].slice(7)), CHURCH_JS);
+  const gz = (await new Response(new Blob([r.block]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()).byteLength;
+  console.log('     trinity block', r.block.length, 'bytes,', gz, 'gzipped; shared css', CHURCH_CSS.length, 'js', CHURCH_JS.length);
+  assert.ok(r.block.length < 60000);
+  assert.equal((await churchAssets(env.RTT_ASSETS)).css, css[1], 'same content, same name');
+});
+
+await t('schema is rich: WebPage, BreadcrumbList, Church, an Event per service, FAQPage', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  const ld = JSON.parse(/<script type="application\/ld\+json">(.*?)<\/script>/s.exec(r.block)[1]);
+  const types = ld['@graph'].map((x) => x['@type']);
+  for (const k of ['WebPage', 'BreadcrumbList', 'Church', 'FAQPage']) assert.ok(types.includes(k), k);
+  const ev = ld['@graph'].filter((x) => x['@type'] === 'Event');
+  assert.equal(ev.length, 5);
+  assert.ok(ev.every((e) => e.startDate.endsWith('-05:00') && e.location && e.organizer));
+  assert.ok(ev.some((e) => e.eventAttendanceMode.includes('Mixed')), 'streamed services are mixed attendance');
+  const wp = ld['@graph'].find((x) => x['@type'] === 'WebPage');
+  assert.ok(wp.relatedLink.length >= 8, 'internal links to trains and events are in the schema too');
+  assert.equal(new Set(ev.map((e) => e['@id'])).size, 5, 'unique ids');
+});
+
+await t('applyChurchPage swaps only the post body and the head fields; unexpected markup is left alone', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  const out = applyChurchPage(SQSP('<p>old hand-built block</p>'), r);
+  assert.ok(out && !out.includes('old hand-built block') && out.includes('id="cp-data"'));
+  assert.ok(out.includes('<title>Christmas Eve at Trinity Church Wall Street'));
+  assert.ok(out.includes('link rel="canonical" href="https://www.rallytakesthetrain.com/churches/' + TRIN));
+  assert.ok(out.includes('<section class="blog-item-comments">'), 'rest of the page intact');
+  assert.equal(applyChurchPage('<html><body>no blog markup</body></html>', r), null);
+  assert.equal(applyChurchPage(SQSP('x').replace('<section class="blog-item-comments">', '<section class="other">'), r), null);
+});
+
+await t('nothing changes until a church is flagged edge1; preview needs ?rtt-edge=1; errors fall back', async () => {
+  const page = SQSP('<p>old</p>'), u = (q) => new URL('https://www.rallytakesthetrain.com/churches/' + TRIN + q);
+  assert.equal((await churchLayer(page, u(''), env, null, 'v')).how, 'skip');
+  const pv = await churchLayer(page, u('?rtt-edge=1'), env, null, 'v');
+  assert.equal(pv.how, 'edge-preview'); assert.ok(pv.preview && pv.html.includes('id="cp-data"'));
+  env.EVENTS_DB.db.exec("UPDATE ce_churches SET design='edge1' WHERE church_id='" + TRIN + "'");
+  const live = await churchLayer(page, u(''), env, null, 'v');
+  assert.equal(live.how, 'edge'); assert.ok(!live.preview);
+  assert.equal((await churchLayer(page, new URL('https://www.rallytakesthetrain.com/christmas-events/x'), env, null, 'v')).how, 'skip');
+  assert.equal((await churchLayer(page, new URL('https://www.rallytakesthetrain.com/churches/does-not-exist'), { EVENTS_DB: env.EVENTS_DB }, null, 'v')).how, 'skip');
+  const broken = { EVENTS_DB: { prepare: () => { throw new Error('d1 down'); } }, RTT_ASSETS: env.RTT_ASSETS };
+  const err = await churchLayer(page, u('?rtt-edge=1'), broken, null, 'v');
+  assert.equal(err.how, 'error'); assert.equal(err.html, page, 'original page returned untouched');
+});
+
+const live = '/tmp/live_trin.html';
+if (existsSync(live)) await t('real saved Squarespace page: body swapped, page gets much smaller', async () => {
+  const html = readFileSync(live, 'utf8');
+  const r = await renderChurchPage(env, TRIN);
+  const out = applyChurchPage(html, r);
+  assert.ok(out);
+  console.log('     live page', html.length, '->', out.length, 'bytes');
+  assert.ok(out.length < html.length - 100000, 'the post body alone gets about 120 KB smaller');
+  assert.equal((out.match(/application\/ld\+json/g) || []).length >= 2, true);
+});
+
+console.log(n + ' church tests passed');

@@ -1,0 +1,82 @@
+{
+  "format": "city-profile",
+  "city_id": "new-york-ny",
+  "events": [
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "note": "Gifts made by real people, open through Dec 24",
+      "tag": "Free"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "note": "A free five-minute stop in Midtown",
+      "tag": "Free"
+    },
+    {
+      "title": "Columbus Circle Holiday Market",
+      "url": "/christmas-events/columbus-circle-holiday-market-new-york-ny",
+      "when": "Dec 1 to Dec 31",
+      "where": "Columbus Circle",
+      "note": "The smaller market at the corner of Central Park",
+      "tag": "Free"
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "note": "Antique toy trains for little train fans",
+      "tag": "Trains"
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "note": "Ages 3 and up",
+      "tag": "Families"
+    }
+  ],
+  "trains": [
+    {
+      "title": "The Holiday Nostalgia Train on the subway",
+      "url": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
+      "note": "1930s subway cars in regular service on Sundays, 10 AM to 5 PM, for just a normal fare"
+    },
+    {
+      "title": "All Christmas trains near New York City",
+      "url": "/christmas-train-rides/near/new-york-city",
+      "note": "Compare the rides by drive time"
+    },
+    {
+      "title": "Christmas trains near Long Island",
+      "url": "/christmas-train-rides/near/long-island",
+      "note": "For a Polar Express day trip"
+    },
+    {
+      "title": "Christmas train rides in New York State",
+      "url": "/blog/christmas-train-ride-new-york",
+      "note": "Our guide to the whole state"
+    }
+  ],
+  "hubs": [
+    {
+      "label": "Best Christmas activities in New York City",
+      "url": "/new-york-events/new-york-city/best-christmas-activities"
+    },
+    {
+      "label": "Christmas events in New York City this weekend",
+      "url": "/christmas-events/new-york-ny/this-weekend"
+    },
+    {
+      "label": "Christmas train rides in New York this weekend",
+      "url": "/christmas-train-rides/new-york/this-weekend"
+    }
+  ]
+}
