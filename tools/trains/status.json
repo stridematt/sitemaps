@@ -359,15 +359,16 @@
  },
  "ct-thomaston-santa": {
   "status": "update",
-  "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
-  "price_low": 84.8,
+  "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+  "price_low": 37.1,
   "price_high": 111.3,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
-  "checked": "2026-12-04",
   "tiers": [
    [
-    "Naugatuck Lounge seat",
+    "Coach seats (2)",
+    74.2
+   ],
+   [
+    "Naugatuck or Santa's Lounge seat",
     84.8
    ],
    [
@@ -375,26 +376,26 @@
     111.3
    ],
    [
-    "Coach seats, pair",
+    "Premium or High Level coach (2)",
     148.4
-   ],
-   [
-    "Coach seats, group of 4",
-    296.8
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
+  "checked": "2026-12-04"
  },
  "ct-thomaston-lights": {
   "status": "update",
-  "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
-  "price_low": 84.8,
+  "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+  "price_low": 37.1,
   "price_high": 111.3,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
-  "checked": "2026-12-04",
   "tiers": [
    [
-    "Naugatuck Lounge seat",
+    "Coach seats (2)",
+    74.2
+   ],
+   [
+    "Naugatuck or Santa's Lounge seat",
     84.8
    ],
    [
@@ -402,14 +403,13 @@
     111.3
    ],
    [
-    "Coach seats, pair",
+    "Premium or High Level coach (2)",
     148.4
-   ],
-   [
-    "Coach seats, group of 4",
-    296.8
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
+  "checked": "2026-12-04"
  },
  "de-santa": {
   "status": "update",
@@ -459,22 +459,24 @@
  },
  "fl-parrish": {
   "status": "update",
-  "price": "Open-window or open-air coach $43 adults and $36.50 children; first class and private cars cost more; lap children under 1 free",
-  "price_low": 36.5,
-  "price_high": 36.5,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/frrm/items/400247/",
-  "checked": "2026-12-04",
+  "price": "Open-window or open-air coach $37 to $57 adults and $30.50 to $48 children, depending on the date; lap babies under 1 free",
+  "price_low": 30.5,
+  "price_high": 57,
   "tiers": [
    [
     "Coach, child",
-    36.5
+    30.5,
+    "up to $48 by date"
    ],
    [
     "Coach, adult",
-    43
+    37,
+    "up to $57 by date"
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/frrm/items/400247/",
+  "checked": "2026-12-04"
  },
  "fl-sebring-santa-express": {
   "status": "update",
@@ -519,33 +521,41 @@
  },
  "nj-woodstown": {
   "status": "update",
-  "price": "Coach seats $45 on the Santa Claus Special; first-class table cars and private cabooses cost more",
-  "price_low": 45,
+  "price": "Santa Claus Special coach $45 adults (13 and up), $35 children 4 to 12, $5 toddlers 3 and under; first-class table cars and private cabooses cost more",
+  "price_low": 35,
   "price_high": 45,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/",
-  "checked": "2026-12-04",
   "tiers": [
    [
-    "Coach seat",
+    "Coach, child (4-12)",
+    35
+   ],
+   [
+    "Coach, adult (13+)",
     45
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/",
+  "checked": "2026-12-04"
  },
  "ny-milford": {
   "status": "update",
-  "price": "From $27 in standard coach (the Gold Car); premium coach, lounge and table seats cost more",
+  "price": "Standard coach $32 adults (13 and up), $27 seniors 62 and up and children 2 to 12; under 2 free; premium coach, lounge and table seats cost more",
   "price_low": 27,
-  "price_high": 27,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/",
-  "checked": "2026-12-04",
+  "price_high": 32,
   "tiers": [
    [
-    "Standard coach",
+    "Standard coach, child (2-12) or senior",
     27
+   ],
+   [
+    "Standard coach, adult (13+)",
+    32
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/",
+  "checked": "2026-12-04"
  },
  "ny-gowanda": {
   "status": "update",
@@ -558,30 +568,34 @@
  },
  "oh-lebanon": {
   "status": "update",
-  "price": "Coach $45 adults and $40 children 2 to 17 and seniors 62 and up; Deluxe $55 and $50; under 2 $10",
+  "price": "Coach $45 to $55 adults and $40 to $50 children 2 to 17 and seniors 62 and up; Deluxe $55 to $65 and $50 to $60, depending on the date; under 2 $10",
   "price_low": 40,
-  "price_high": 55,
-  "note": "Prices checked on the railroad's FareHarbor booking page.",
-  "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/",
-  "checked": "2026-12-04",
+  "price_high": 65,
   "tiers": [
    [
     "Coach, child or senior",
-    40
+    40,
+    "up to $50 by date"
    ],
    [
     "Coach, adult",
-    45
+    45,
+    "up to $55 by date"
    ],
    [
     "Deluxe, child or senior",
-    50
+    50,
+    "up to $60 by date"
    ],
    [
     "Deluxe, adult",
-    55
+    55,
+    "up to $65 by date"
    ]
-  ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/",
+  "checked": "2026-12-04"
  },
  "oh-mount-perry-santa-train": {
   "status": "update",
@@ -680,5 +694,256 @@
     17.17
    ]
   ]
+ },
+ "nj-cape-may-county": {
+  "status": "update",
+  "price": "Coach $38.95 to $40.95 adults (13 and up) and $34.95 to $36.95 children 2 to 12, depending on the date; under 2 free",
+  "price_low": 34.95,
+  "price_high": 40.95,
+  "tiers": [
+   [
+    "Coach, child (2-12)",
+    34.95,
+    "up to $36.95 by date"
+   ],
+   [
+    "Coach, adult (13+)",
+    38.95,
+    "up to $40.95 by date"
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/",
+  "checked": "2026-12-04"
+ },
+ "or-garibaldi": {
+  "status": "update",
+  "price": "Covered open cars $23 to $27 a ticket; indoor coach and table cars $32 to $38, depending on the date; caboose rental $500 to $600",
+  "price_low": 23,
+  "price_high": 38,
+  "tiers": [
+   [
+    "Covered open car",
+    23,
+    "up to $27 by date"
+   ],
+   [
+    "Indoor coach or table car",
+    32,
+    "up to $38 by date"
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/",
+  "checked": "2026-12-04"
+ },
+ "tn-chattanooga": {
+  "status": "update",
+  "price": "Coach $38 to $45 a person depending on the train, ages 1 and up; under 1 free; Elves & Bells daytime tables $175; Santa's Private Car $240 to $280",
+  "price_low": 38,
+  "price_high": 45,
+  "tiers": [
+   [
+    "Coach (ages 1+)",
+    38,
+    "up to $45 by train"
+   ],
+   [
+    "Elves & Bells daytime table",
+    175
+   ],
+   [
+    "Santa's Private Car",
+    240,
+    "up to $280 by train"
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/",
+  "checked": "2026-12-04"
+ },
+ "ky-new-haven-brunch-with-santa": {
+  "status": "update",
+  "price": "$73 adults (13 and up) and $58 children 2 to 12",
+  "price_low": 58,
+  "price_high": 73,
+  "tiers": [
+   [
+    "Child (2-12)",
+    58
+   ],
+   [
+    "Adult (13+)",
+    73
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/kyrail/items/439788/",
+  "checked": "2026-12-04"
+ },
+ "nm-chama": {
+  "status": "update",
+  "price": "$26.40 adults (11 and up) and $15.84 children 2 to 10; under 2 free",
+  "price_low": 15.84,
+  "price_high": 26.4,
+  "tiers": [
+   [
+    "Child (2-10)",
+    15.84
+   ],
+   [
+    "Adult (11+)",
+    26.4
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/580730/",
+  "checked": "2026-12-04"
+ },
+ "ny-corinth": {
+  "status": "update",
+  "price": "Standard cars $40 adults (13 and up) and $30 children 12 and under; Deluxe Coach and Lounge Car $45 and $35; First Class $50 and $40 (private table for four $200); lap children 1 to 3 $18; under 1 free",
+  "price_low": 30,
+  "price_high": 50,
+  "tiers": [
+   [
+    "Standard, child (12 and under)",
+    30
+   ],
+   [
+    "Standard, adult (13+)",
+    40
+   ],
+   [
+    "Deluxe Coach or Lounge, child",
+    35
+   ],
+   [
+    "Deluxe Coach or Lounge, adult",
+    45
+   ],
+   [
+    "First Class, child",
+    40
+   ],
+   [
+    "First Class, adult",
+    50
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/",
+  "checked": "2026-12-04"
+ },
+ "or-portland": {
+  "status": "update",
+  "price": "$37.10 adults (14 and up), $33.92 seniors 65 and up and military, $26.50 children 3 to 13; Family Pass $111.30 for two adults and two children; under 3 free",
+  "price_low": 26.5,
+  "price_high": 37.1,
+  "tiers": [
+   [
+    "Child (3-13)",
+    26.5
+   ],
+   [
+    "Senior (65+) or military",
+    33.92
+   ],
+   [
+    "Adult (14+)",
+    37.1
+   ],
+   [
+    "Family Pass (2 adults, 2 children)",
+    111.3
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/orhf/items/334096/",
+  "checked": "2026-12-04"
+ },
+ "pa-muddycreekforks": {
+  "status": "update",
+  "price": "$21.20 adults (13 and up) and $15.90 children 3 to 12; under 3 free",
+  "price_low": 15.9,
+  "price_high": 21.2,
+  "tiers": [
+   [
+    "Child (3-12)",
+    15.9
+   ],
+   [
+    "Adult (13+)",
+    21.2
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/",
+  "checked": "2026-12-04"
+ },
+ "pa-hollidaysburg": {
+  "status": "update",
+  "price": "Coach $32 adults 13 to 64, $28 seniors 65 and up, $24 children 2 to 12; first-class parlor seats $49; first-class tables $98 for two to $196 for four; under 2 free on a lap",
+  "price_low": 24,
+  "price_high": 49,
+  "tiers": [
+   [
+    "Coach, child (2-12)",
+    24
+   ],
+   [
+    "Coach, senior (65+)",
+    28
+   ],
+   [
+    "Coach, adult (13-64)",
+    32
+   ],
+   [
+    "First Class parlor seat",
+    49
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/",
+  "checked": "2026-12-04"
+ },
+ "in-hesston": {
+  "status": "update",
+  "price": "Train tickets $9 adults (13 and up) and $5 children 4 to 12; 3 and under free; no admission charge for the event",
+  "price_low": 5,
+  "price_high": 9,
+  "tiers": [
+   [
+    "Child (4-12)",
+    5
+   ],
+   [
+    "Adult (13+)",
+    9
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/hesston/items/715919/",
+  "checked": "2026-12-04"
+ },
+ "nh-lincoln-day": {
+  "status": "update",
+  "price": "Coach $29.79 adults (13 and up) and $26.96 children 3 to 12; toddlers free; First Class tables and Premier seats cost more",
+  "price_low": 26.96,
+  "price_high": 29.79,
+  "tiers": [
+   [
+    "Coach, child (3-12)",
+    26.96
+   ],
+   [
+    "Coach, adult (13+)",
+    29.79
+   ]
+  ],
+  "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/",
+  "checked": "2026-12-04"
  }
 }

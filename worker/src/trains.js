@@ -326,7 +326,9 @@ function trFromPrice(t) {
     const after = txt.slice(m.index + m[0].length).split(/[;,)]|\$/)[0];
     // "Park entry $3 weekdays, $5 weekends" and "lap children $16 to $18": the second price belongs with the first
     const cont = /^\s*(?:to|or|-)?\s*$/i.test(before) && /(?:,|\bto|\bor|-)\s*$/i.test(lead) && all.length > 1;
-    const bad = cont ? prevBad : TR_NOSEAT.test(before + " " + after) || TR_BABY.test(before + " " + after);
+    // its own words count first ("$5 toddlers 3 and under"); a continuation also takes the first price's reading
+    const own = TR_NOSEAT.test(before + " " + after) || TR_BABY.test(before + " " + after);
+    const bad = own || (cont && prevBad);
     if (!bad) ok.push(n);
     prevBad = bad;
   }
