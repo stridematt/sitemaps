@@ -233,24 +233,30 @@
   "book": "https://www.simpletix.com/e/all-aboard-the-okemo-valley-holiday-expres-tickets-288619"
  },
  "vt-lyndonville-north-pole-express": {
-  "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
+  "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express: decorated vintage coaches head north to pick up the elves, Mrs. Claus and Santa, with narration, carols, a cookie, hot cocoa and a souvenir. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
   "sections": [
    {
     "h": "One weekend, six trains",
     "p": [
-     "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip is about an hour and a half, and the Saturday train and the last Sunday train run after dark."
+     "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip takes about an hour and a half, boarding and unloading included, and the Saturday train and the last Sunday train run after dark."
+    ]
+   },
+   {
+    "h": "What happens on board",
+    "p": [
+     "On the Freighthouse's ticket page for earlier years, the ride is a trip north in decorated vintage coaches, with holiday narration and caroling from songbooks handed out before you board. Along the way the train picks up the elves, Mrs. Claus and Santa, and everyone gets a holiday cookie, hot cocoa and a souvenir. Babies under 12 months who ride on a lap ride free but do not get the treats or the souvenir; everyone 12 months and up needs a ticket."
     ]
    },
    {
     "h": "Sold out, with a waitlist",
     "p": [
-     "When we checked on December 4, all six trains were waitlist only. The Freighthouse sells tickets online, and the waitlist on its ticket page is the only way left to get on a 2026 train. If you miss it, the ride has run on the first or second weekend of December for several years, so watch the Freighthouse's page next fall."
+     "When we checked on December 4, all six 2026 trains were waitlist only, and the waitlist on the Freighthouse's ticket page is the only way left to get on. Tickets are non-refundable and non-transferable. The ride has run on the first or second weekend of December in recent years, so watch the Freighthouse's page next fall if you miss it."
     ]
    },
    {
-    "h": "Who runs it",
+    "h": "On the day",
     "p": [
-     "The train is run by Vermont Rail System on a charter for the Freighthouse, which sells the tickets and boards riders at its Broad Street building in the village of Lyndonville."
+     "In past years paper tickets were handed out about 45 minutes before boarding at the yellow ticket booth in the park beside the Freighthouse, and nobody boarded without them. The train does not wait for latecomers and runs in rain, snow or any other weather. It is not wheelchair accessible, and families help their own members on and off the coaches."
     ]
    }
   ],
@@ -264,11 +270,15 @@
     "Yes. Every 2026 train was waitlist only when we checked on December 4."
    ],
    [
-    "How long is the Lyndonville North Pole Express?",
-    "About an hour and a half."
+    "Is Santa on the Lyndonville North Pole Express?",
+    "Yes. The train picks up the elves, Mrs. Claus and Santa on its way north."
+   ],
+   [
+    "Is the Lyndonville North Pole Express wheelchair accessible?",
+    "No. The Freighthouse says the train is not handicap accessible."
    ]
   ],
-  "teaser": "The Lyndon Freighthouse's North Pole Express, a Vermont Rail System charter from Broad Street in Lyndonville on one December weekend. Sold out for 2026, with a waitlist.",
+  "teaser": "The Lyndon Freighthouse's North Pole Express: vintage coaches north to pick up Santa, with carols, cocoa and a cookie, on one December weekend in Lyndonville. Sold out for 2026, with a waitlist.",
   "sources": [
    "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
    "https://web.railpictures.net/photo/719345",

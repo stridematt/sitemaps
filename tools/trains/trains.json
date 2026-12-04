@@ -5,7 +5,7 @@
   "trains": 267,
   "states": 50,
   "licensed": 35,
-  "santa": 239,
+  "santa": 240,
   "steam": 25,
   "with_event_page": 46,
   "dated": 262,
@@ -595,7 +595,7 @@
    "st": "VT",
    "trains": 5,
    "licensed": 2,
-   "santa": 4,
+   "santa": 5,
    "steam": 0,
    "evening": 4,
    "free": 0,
@@ -56881,7 +56881,7 @@
    "tag": "Santa train",
    "railroad": "Williamsport/Lycoming Chamber of Commerce",
    "railroad_url": "https://www.williamsport.org/",
-   "station": "Behind the Burger King, 50 Maynard Street, Williamsport",
+   "station": "Williamsport Lumber Yards, 2 Rose Street, Williamsport",
    "season": "December 12, 13, 19 and 20, 2026",
    "start": "2026-12-12",
    "end": "2026-12-20",
@@ -56898,10 +56898,10 @@
    "santa": true,
    "about": [
     "The Williamsport/Lycoming Chamber of Commerce brings Santa to town on a six-car holiday train over two December weekends. Each trip is about an hour, with Santa and his friends visiting every family, holiday music and a reading of The Polar Express.",
-    "Park at the back of the Burger King lot on Maynard Street and check in at the little tan train station shed for your tickets. Boarding starts about 15 minutes before each departure and the train leaves on time. It runs in snow or rain."
+    "Park in the main lot at the Williamsport Lumber Yards on Rose Street and check in with your confirmation or QR code. Boarding starts about 15 minutes before each departure and the train leaves on time. It runs in snow or rain, and tickets cannot be refunded."
    ],
    "station_address": {
-    "streetAddress": "50 Maynard Street",
+    "streetAddress": "2 Rose Street",
     "addressLocality": "Williamsport",
     "postalCode": "17701",
     "addressRegion": "PA",
@@ -56965,51 +56965,56 @@
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train that leaves from behind the Burger King on Maynard Street for about an hour, with Santa and his friends visiting every family, holiday music and a reading of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
+    "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train from the Williamsport Lumber Yards on Rose Street, about an hour out and back, with Santa and his friends visiting every family, holiday music and the story of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
     "sections": [
      {
-      "h": "Two weekends, four trains a day",
+      "h": "Two weekends, five trains a day",
       "p": [
-       "The 2026 trains run on Saturday and Sunday December 12 and 13 and December 19 and 20, at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm; on Saturday December 19 the last train is the 1:30. When we checked on December 4, every day still had seats online.",
-       "The Chamber's listing says children 2 to 10 get a complimentary goodie bag. Every child under 2 needs a free lap ticket of their own, so add one for the baby when you book."
+       "The 2026 trains run on Saturday and Sunday December 12 and 13 and December 19 and 20. The North Shore Railroad's listing gives five departures a day, at 10:00 am, 11:45 am, 1:30 pm, 3:15 pm and 5:00 pm. When we checked FareHarbor on December 4, the 10:00, 11:45, 1:30 and 3:15 trains still had seats on all four days except the 3:15 on December 19, and the 5:00 pm trains showed no seats online.",
+       "The 5:00 pm train is the one that comes back in the dark, so it is the pick if you want the lights. The morning trains suit families who want the rest of the day free."
       ]
      },
      {
-      "h": "Before you go",
+      "h": "Tickets, lap riders and goodie bags",
       "p": [
-       "Park at the back of the Burger King lot and check in at the train station, a little tan shed, to collect your tickets. Boarding starts about 15 minutes before each departure and goes on until the train leaves, and it leaves on time, so do not cut it close. The Santa Express runs in snow or rain, so dress for the weather on the walk from the car."
+       "Every seat is $14, whatever the age, from 3 up. Children 2 and under ride free on a lap, but each one still needs a free lap ticket, and each adult can bring one lap rider. Children 3 to 10 get a complimentary goodie bag. Tickets cannot be cancelled or refunded once bought, so pick the day and time carefully."
+      ]
+     },
+     {
+      "h": "Parking and check-in",
+      "p": [
+       "Park in the main lot at the Williamsport Lumber Yards, 2 Rose Street, and walk to ticket check-in with your whole group and your confirmation or QR code ready. Plan to arrive 15 to 20 minutes before your train: boarding starts about 15 minutes ahead and the train leaves on time. It runs in snow, rain or shine, so dress for the wait on the platform."
       ]
      },
      {
       "h": "Who makes it happen",
       "p": [
-       "The excursions are the Chamber's own holiday tradition, run with support from the Lycoming Valley Railroad and the SEDA-COG Joint Rail Authority, and paid for by local sponsors. Because the fare is the same for every seat and every train, the choice is only about the time that suits your day."
+       "The excursions are the Chamber's own holiday tradition, with the Lycoming Valley Railroad and the SEDA-COG Joint Rail Authority as partners and local businesses as sponsors. The North Shore Railroad lists the trips on its calendar and takes questions about them during office hours on weekdays."
       ]
      }
     ],
     "qa": [
      [
       "When is the Williamsport Santa Express in 2026?",
-      "December 12, 13, 19 and 20, 2026, at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19), from behind the Burger King at 50 Maynard Street, Williamsport."
+      "December 12, 13, 19 and 20, 2026, with departures listed at 10:00 am, 11:45 am, 1:30 pm, 3:15 pm and 5:00 pm, from the Williamsport Lumber Yards, 2 Rose Street, Williamsport."
      ],
      [
       "How much is the Williamsport Santa Express?",
-      "$14 a person for everyone 3 and up. Children 2 and under ride free on a lap but need a lap ticket."
+      "$14 a person for everyone 3 and up. Children 2 and under ride free on a lap but need a free lap ticket, one per adult."
      ],
      [
-      "How long is the Williamsport Santa Express?",
-      "About an hour."
+      "Can I get a refund on Williamsport Santa Express tickets?",
+      "No. Tickets cannot be cancelled or refunded once bought."
      ],
      [
       "Does the Williamsport Santa Express run in bad weather?",
-      "Yes. It runs in snow or rain."
+      "Yes. It runs in snow, rain or shine."
      ]
     ],
-    "teaser": "An hour-long Santa train from behind the Burger King on Maynard Street, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with The Polar Express read on board.",
+    "teaser": "An hour-long Santa train from the Williamsport Lumber Yards, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with goodie bags for children 3 to 10.",
     "sources": [
      "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
-     "https://www.nshr.com/calendar/ride-121926",
-     "https://www.nshr.com/calendar/ride-122025"
+     "https://www.nshr.com/calendar/ride-121926"
     ],
     "checked": "2026-12-04"
    },
@@ -57061,14 +57066,14 @@
    "tz": "-05:00",
    "length": "About 1 hour 30 minutes",
    "minutes": 90,
-   "included": "A train to the North Pole run by Vermont Rail System for the Freighthouse",
+   "included": "A ride north in decorated vintage coaches to pick up the elves, Mrs. Claus and Santa, with narration, carols, a cookie, hot cocoa and a souvenir",
    "price": "Fares on the Freighthouse's ticket page",
    "price_low": null,
    "price_high": null,
    "tickets": "Sold out: every 2026 train was waitlist only (checked December 4, 2026)",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
-   "santa": false,
+   "santa": true,
    "about": [
     "The Lyndon Freighthouse, the market and cafe in Lyndonville's old railroad freight house, charters a Vermont Rail System train each December for its North Pole Express. In 2026 it runs on one weekend: an evening train on Saturday December 5 and five trains on Sunday December 6, each about an hour and a half.",
     "Every 2026 train had gone to a waitlist by December 4, so the only way on now is the waitlist on the Freighthouse's ticket page."
@@ -57112,24 +57117,30 @@
    "status_source": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
+    "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express: decorated vintage coaches head north to pick up the elves, Mrs. Claus and Santa, with narration, carols, a cookie, hot cocoa and a souvenir. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
     "sections": [
      {
       "h": "One weekend, six trains",
       "p": [
-       "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip is about an hour and a half, and the Saturday train and the last Sunday train run after dark."
+       "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip takes about an hour and a half, boarding and unloading included, and the Saturday train and the last Sunday train run after dark."
+      ]
+     },
+     {
+      "h": "What happens on board",
+      "p": [
+       "On the Freighthouse's ticket page for earlier years, the ride is a trip north in decorated vintage coaches, with holiday narration and caroling from songbooks handed out before you board. Along the way the train picks up the elves, Mrs. Claus and Santa, and everyone gets a holiday cookie, hot cocoa and a souvenir. Babies under 12 months who ride on a lap ride free but do not get the treats or the souvenir; everyone 12 months and up needs a ticket."
       ]
      },
      {
       "h": "Sold out, with a waitlist",
       "p": [
-       "When we checked on December 4, all six trains were waitlist only. The Freighthouse sells tickets online, and the waitlist on its ticket page is the only way left to get on a 2026 train. If you miss it, the ride has run on the first or second weekend of December for several years, so watch the Freighthouse's page next fall."
+       "When we checked on December 4, all six 2026 trains were waitlist only, and the waitlist on the Freighthouse's ticket page is the only way left to get on. Tickets are non-refundable and non-transferable. The ride has run on the first or second weekend of December in recent years, so watch the Freighthouse's page next fall if you miss it."
       ]
      },
      {
-      "h": "Who runs it",
+      "h": "On the day",
       "p": [
-       "The train is run by Vermont Rail System on a charter for the Freighthouse, which sells the tickets and boards riders at its Broad Street building in the village of Lyndonville."
+       "In past years paper tickets were handed out about 45 minutes before boarding at the yellow ticket booth in the park beside the Freighthouse, and nobody boarded without them. The train does not wait for latecomers and runs in rain, snow or any other weather. It is not wheelchair accessible, and families help their own members on and off the coaches."
       ]
      }
     ],
@@ -57143,11 +57154,15 @@
       "Yes. Every 2026 train was waitlist only when we checked on December 4."
      ],
      [
-      "How long is the Lyndonville North Pole Express?",
-      "About an hour and a half."
+      "Is Santa on the Lyndonville North Pole Express?",
+      "Yes. The train picks up the elves, Mrs. Claus and Santa on its way north."
+     ],
+     [
+      "Is the Lyndonville North Pole Express wheelchair accessible?",
+      "No. The Freighthouse says the train is not handicap accessible."
      ]
     ],
-    "teaser": "The Lyndon Freighthouse's North Pole Express, a Vermont Rail System charter from Broad Street in Lyndonville on one December weekend. Sold out for 2026, with a waitlist.",
+    "teaser": "The Lyndon Freighthouse's North Pole Express: vintage coaches north to pick up Santa, with carols, cocoa and a cookie, on one December weekend in Lyndonville. Sold out for 2026, with a waitlist.",
     "sources": [
      "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
      "https://web.railpictures.net/photo/719345",
@@ -57156,7 +57171,12 @@
     ],
     "checked": "2026-12-04"
    },
-   "notes": []
+   "notes": [
+    [
+     "no_refund",
+     "No refunds"
+    ]
+   ]
   },
   {
    "licensed": false,
@@ -57203,7 +57223,7 @@
    "tz": "-05:00",
    "length": "About 1 hour",
    "minutes": 60,
-   "included": "An hour in restored vintage cars with lights and Christmas music, and Santa and friends visiting every child on the way back",
+   "included": "An hour in heated vintage cars hung with lights, Christmas music, and Santa and friends visiting every child on the way back",
    "price": "$14 a person for everyone 3 and up; 2 and under free on a lap",
    "price_low": 14.0,
    "price_high": 14.0,
@@ -57267,7 +57287,14 @@
      {
       "h": "Six trains on one weekend",
       "p": [
-       "In 2026 the Holiday Express runs on Saturday December 5 at noon and 2:00 pm and on Sunday December 6 at noon, 2:00, 4:00 and 6:00 pm. The 6:00 pm train runs after dark, when the lights in the cars matter most. When we checked on December 4 every train still had seats."
+       "In 2026 the Holiday Express runs on Saturday December 5 at noon and 2:00 pm and on Sunday December 6 at noon, 2:00, 4:00 and 6:00 pm. Each trip is about an hour, and the train leaves right on time, so be at the lot behind Zimmerman Motors a little early. The 4:00 pm train comes back at dusk and the 6:00 pm train runs entirely after dark, which is when the lights in the cars show best. When we checked on December 4 every train still had seats."
+      ]
+     },
+     {
+      "h": "What happens on the train",
+      "p": [
+       "The cars are heated and each one is decorated with lights. On the way out, Christmas music plays and the conductors, dressed in World War II uniforms, help everyone settle in. Partway along, the train stops to pick up Santa and his holiday friends, who spend the return trip visiting the children car by car.",
+       "Back at the start, Santa and his friends pose for photos with families, weather permitting, so keep your phone handy for the walk off the train."
       ]
      },
      {
@@ -57279,7 +57306,7 @@
      {
       "h": "Why it runs",
       "p": [
-       "The Holiday Express began in 1998 as a fundraiser for Fort Discovery, the playground on North Fourth Street that the community built and still looks after, and the money from every ticket goes to it. The trains run on the North Shore Railroad, and on a cold Saturday hundreds of people have stood in line to ride."
+       "The Holiday Express began in 1998 as a fundraiser for Fort Discovery, the playground on North Fourth Street that the community built and still looks after, and the money from every ticket goes to it. The trains run with the North Shore Railroad, and on a cold Saturday hundreds of people have stood in line to ride."
       ]
      }
     ],
@@ -57295,6 +57322,10 @@
      [
       "Is Santa on the Sunbury Holiday Express?",
       "Yes. Santa and his friends join the train at the halfway point and visit every child on the return trip."
+     ],
+     [
+      "Are the Sunbury Holiday Express cars heated?",
+      "Yes. The cars are heated and decorated with lights."
      ]
     ],
     "teaser": "An hour in lit-up vintage cars from Market Street in Sunbury, with Santa boarding halfway to see every child, raising money for the Fort Discovery playground since 1998. $14 a seat.",
@@ -57448,19 +57479,26 @@
      {
       "h": "Dates, and how full it is",
       "p": [
-       "The railroad lists the Santa Express on December 4, 5, 12, 18, 19 and 20, 2026. The trains we could see leave at 3:00 pm, with a 4:00 pm train on Friday December 18. When we checked on December 4, only the 3:00 pm train on Saturday December 12 still had seats; the rest had gone to a waitlist, which the booking page lets you join."
+       "The railroad lists the Santa Express on December 4, 5, 12, 18, 19 and 20, 2026. The trains we could see leave at 3:00 pm, with a 4:00 pm train on Friday December 18. When we checked on December 4, only the 3:00 pm train on Saturday December 12 still had seats; the rest had gone to a waitlist, which the booking page lets you join, and the railroad's own homepage already showed the ride as finished for the season."
+      ]
+     },
+     {
+      "h": "On the train",
+      "p": [
+       "The Gettysburg Railway runs fully renovated Budd passenger cars from the 1950s, out of the town's 1884 depot near the southeast entrance of Gettysburg College. On its regular trips the line passes the Eternal Light Peace Memorial and the Adams County countryside while guides tell stories of the battle's leaders.",
+       "For the Santa Express the cars are decorated, Santa walks the train greeting every family and posing for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read aloud. The railroad's page does not list cocoa for this ride; hot cocoa and coffee belonged to a separate morning ride, Cozy Cocoa & Coffee."
       ]
      },
      {
       "h": "Tickets",
       "p": [
-       "Adults 13 and up are $54.99. Children 2 to 12, seniors 65 and up and active or retired military with ID are $46.99, and children under 2 ride free with a paying adult. The railroad's page does not list cocoa for this ride; it sells hot cocoa on a separate Cozy Cocoa & Coffee train."
+       "Adults 13 and up are $54.99. Children 2 to 12, seniors 65 and up and active or retired military with ID are $46.99, and children under 2 ride free with a paying adult."
       ]
      },
      {
       "h": "Parking at the depot",
       "p": [
-       "Drop riders at the depot lot. General parking is off Constitution Avenue, and two grass lots across from Gettysburg College's Glatfelter Hall are free for riders, a short walk from the depot."
+       "Handicap parking, rider drop-off and bus drop-off are all in the depot lot. General parking is off Constitution Avenue, just past Gettysburg's Growing Place, where two grass lots marked Gettysburg Excursion Parking sit across from the Glatfelter Hall lot at the college. Both are free, and the depot's gift shop sells souvenirs, snacks and drinks while you wait."
       ]
      }
     ],
@@ -57474,8 +57512,12 @@
       "$54.99 for adults 13 and up and $46.99 for children 2 to 12, seniors and military. Under 2 ride free."
      ],
      [
-      "How long is the Gettysburg Santa Express?",
-      "About 60 minutes round trip."
+      "Where do you park for the Gettysburg Railway?",
+      "Off Constitution Avenue, in two free grass lots across from Gettysburg College's Glatfelter Hall lot. Drop-off and handicap parking are in the depot lot."
+     ],
+     [
+      "Is there hot cocoa on the Gettysburg Santa Express?",
+      "The railroad does not list cocoa for the Santa Express. The depot gift shop sells food and drinks."
      ]
     ],
     "teaser": "An hour's round trip from Gettysburg's 1884 depot in renovated 1950s cars, with Santa visiting every family and a gift bag for each child. Nearly sold out for 2026.",
