@@ -76,11 +76,13 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.equal((h.match(/data-tr-compare>/g) || []).length, 1, "one comparison table");
   assert.equal((h.match(/<tr data-tr-cmp="/g) || []).length, 4, "a row per ride");
   assert.match(h, /<tr data-tr-cmp="few"[^>]*>[\s\S]*?Few seats left[\s\S]*?\$172 for 2 adults, 2 kids[\s\S]*?At your seat[\s\S]*?<i>No refunds<\/i>/);
-  assert.match(h, /class="rtt-cmp__picks"/, "Rally's picks from the state's own data");
+  assert.doesNotMatch(h, /class="rtt-cmp__picks"/, "the board's second set of picks is gone (the summary has picks)");
+  assert.match(h, /class="rtt-gd__tiles"/, "the four numbers open the guide");
   assert.match(h, /<tr data-tr-cmp="sold"[^>]*>[\s\S]*?Santa's Wonderland Express/);
   assert.match(h, /<tr data-tr-cmp="ended"[^>]*>[\s\S]*?Over for 2026/);
   assert.ok(h.indexOf('<tr data-tr-cmp="few"') < h.indexOf('<tr data-tr-cmp="sold"') && h.indexOf('<tr data-tr-cmp="sold"') < h.indexOf('<tr data-tr-cmp="ended"'), "open rides first, then sold out, then over");
-  assert.match(h, /<dt>Still on sale<\/dt><dd>2 of 4; 1 sold out<\/dd>/);
+  assert.match(h, /<dt>Christmas trains<\/dt><dd>4<small>[^<]*2 on sale<\/small><\/dd>/, "the glance box is now the tiles");
+  assert.ok(!/class="rtt-route-facts"/.test(h), "the glance box is gone");
   assert.ok(!/November 2, 2026/.test(h), "the November glance text is replaced");
   assert.ok(!/compare before they drive/.test(h), "the template FAQ line is gone");
   assert.equal((h.match(/story times and breakfasts with Santa/g) || []).length, 1, "the events-guide pointer stays once");
@@ -117,7 +119,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.indexOf('data-fold="drive-times"') < h.indexOf('class="rtt-free"'), "printables stay open after the drop-down");
   assert.match(h, /Sources \(2\)/); assert.match(h, /<p class="rtt-pe-fine">Fine print\.<\/p>/);
   assert.equal((h.match(/class="rtt-gf"/g) || []).length, 1, "one gift guide banner");
-  assert.ok(h.indexOf('class="rtt-gf"') < h.indexOf('data-fold="which-one"'), "after the rides");
+  assert.ok(h.indexOf('data-fold="which-one"') < h.indexOf('class="rtt-gf"'), "the reference drop-downs right after the rides, the gift guides after them");
   assert.match(h, /id="rtt-fold-js"[\s\S]*data-ad-slot="8923300643"/); assert.match(h, /rtt-adfree/, "no ad for ad-free visitors");
   ok("state guide: reference sections and sources fold, an ad on first open, the gift guides");
 }
@@ -582,7 +584,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   }
   // the guide card sits after the post, before the tags row
   const g2 = await TR.trGuideLayer(wrap(GUIDE.replace("</article>", '<div class="blog-meta-item blog-meta-item--tags">tags</div></article>')), "new-york", T, null);
-  assert.ok(g2.indexOf('id="rtt-next-up"') < g2.indexOf("blog-meta-item--tags"), "card before the tags");
+  assert.ok(g2.indexOf('id="rtt-next-up"') < g2.indexOf('class="blog-meta-item blog-meta-item--tags"'), "card before the tags");
   // a page whose content already links the kids' page gets no card; running twice adds nothing
   const linked = wrap(SHELL('<p><a href="/christmas-events-for-kids">Christmas events</a></p>'));
   assert.equal(TR.trAddNextUp(linked), linked, "no duplicate where the content already links it");

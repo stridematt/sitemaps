@@ -1183,9 +1183,111 @@ async function trGuideLayer(html, st, T, env) {
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
   out = trAddNextUp(out);
+  try { out = trGuideDesign(out, trGuideTiles(st, list, day, T)); } catch (e) { console.log("guide design", e && e.message); }
   try { out = trGuideTop(out, st, list, day); } catch (e) { console.log("guide top", e && e.message); }
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GUIDE_JS + out.slice(b);
   return out;
+}
+/* ---------- state guide design (Dec 4 2026, Matt: "fix the design of the state pages to be as good as the weekend, city
+   and train pages, they are super ugly") ----------
+   The guide had grown into a pile of panels in a dozen styles, with the same rides listed three times. It now reads like
+   the city pages: the four numbers first, the summary and picks, the map, one compact board, the rides, the reference
+   drop-downs, things to do, the gifts, the questions, and the sources last. Nothing is lost: the "at a glance" box becomes
+   the four tiles, the contents list gives way to the jump bar, and the board's second set of picks (the summary already
+   has picks) comes out. The FAQ shows eight questions and folds the rest (all of them stay in the FAQPage). */
+function trGuideTiles(st, list, day, T) {
+  const live = trHomeRides(list, T.byId), c = trCounts(live, day), sn = TR_STATE_NAMES[list[0].st] || st;
+  const towns = new Set(live.map((t) => t.town).filter(Boolean)).size, open = live.filter((t) => trCmpState(t, day)[0] <= 1).length;
+  const lic = live.filter((t) => t.licensed && trCmpState(t, day)[0] < 3);
+  const fam = live.map((t) => [t, trFamily4(t)]).filter((x) => x[1] != null && trCmpState(x[0], day)[0] <= 1).sort((a, b) => a[1] - b[1])[0];
+  const cheap = live.filter((t) => !t.free && t.price_low > 0 && trCmpState(t, day)[0] <= 1).sort((a, b) => a.price_low - b.price_low)[0];
+  const tiles = [
+    ["Christmas trains", `${live.length}<small>${towns > 1 ? `in ${towns} towns, ` : ""}${open} on sale</small>`],
+    ["Polar Express", lic.length === 1 ? `${trEsc(lic[0].town || sn)}<small>the licensed ride</small>` : lic.length ? `${lic.length}<small>${trEsc(trJoin(lic.map((t) => t.town).filter(Boolean)))}</small>` : `None<small>in ${trEsc(sn)} this year</small>`],
+    ["This weekend", `${c.weekend}<small>of ${live.length} running</small>`],
+    fam ? ["Family of four", `${trMoney(fam[1])}<small>from, ${trEsc(trShortName(fam[0]))}${fam[0].town ? `, ${trEsc(fam[0].town)}` : ""}</small>`] : cheap ? ["Tickets from", `${trMoney(cheap.price_low)}<small>${trEsc(trShortName(cheap))}${cheap.town ? `, ${trEsc(cheap.town)}` : ""}</small>`] : null
+  ].filter(Boolean);
+  return `<dl class="rtt-gd__tiles">${tiles.map(([k, v]) => `<div><dt>${trEsc(k)}</dt><dd>${v}</dd></div>`).join("")}</dl>`;
+}
+var TR_GD_CSS = `<style id="rtt-gd-css">
+.rtt-post .rtt-gd__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px!important;padding:0!important}
+@media (min-width:700px){.rtt-post .rtt-gd__tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rtt-gd__tiles>div{padding:14px 14px 12px;border-radius:16px;background:#152033;color:#fbf5ea}
+.rtt-post .rtt-gd__tiles dt{margin:0!important;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
+.rtt-post .rtt-gd__tiles dd{margin:4px 0 0!important;font:600 22px/1.1 "Fraunces",Georgia,serif;color:#fff;overflow-wrap:anywhere}
+.rtt-post .rtt-gd__tiles dd small{display:block;margin-top:4px;font:600 13px/1.35 "Nunito",sans-serif;color:#c9d2e0}
+.rtt-post.rtt-post.rtt-post .rtt-post__lede::first-letter{float:none!important;font:inherit!important;margin:0!important;color:inherit!important;line-height:inherit!important}
+.rtt-post .rtt-post__lede{margin:6px 0 22px!important}
+/* one look for the side panels */
+.rtt-post .rtt-mv,.rtt-post .rtt-gf,.rtt-post .rtt-free,.rtt-post .rtt-route-more,.rtt-post .rtt-post__box,.rtt-post a.rtt-decor-row{box-sizing:border-box;margin:26px 0!important;border:1.5px solid #eadfce!important;border-radius:20px!important;background:#fffdf9!important;box-shadow:none!important;color:#2b2622!important}
+.rtt-post .rtt-gf{background:#fffdf9!important;padding:22px 20px!important}.rtt-post .rtt-gf::before,.rtt-post .rtt-gf::after,.rtt-post .rtt-gf__bow{display:none!important}
+.rtt-post .rtt-gf .rtt-gf__h{color:#2b2622!important}.rtt-post .rtt-gf .rtt-gf__p{color:#4a423c!important}.rtt-post .rtt-gf .rtt-gf__eb{color:#b8443a!important}
+.rtt-post .rtt-free{border-style:solid!important}
+.rtt-post a.rtt-decor-row{padding:18px 20px!important;border-left-width:1.5px!important}
+/* the board: compact rows at every width, like the city pages (the guide column is narrow even on a laptop, where the
+   seven-column table squeezed "Santa" into a letter a line) */
+.rtt-post .rtt-cmp thead,.rtt-post .rtt-cmp colgroup{display:none}
+.rtt-post .rtt-cmp table,.rtt-post .rtt-cmp tbody,.rtt-post .rtt-cmp tbody th,.rtt-post .rtt-cmp tbody td{display:block}
+.rtt-post .rtt-cmp tbody tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:12px 16px;border-top:1px solid #ffffff14}
+.rtt-post .rtt-cmp tbody tr.is-hid{display:none}
+.rtt-post .rtt-cmp tbody th,.rtt-post .rtt-cmp tbody td{padding:0}
+.rtt-post .rtt-cmp tbody th{grid-column:1;grid-row:1}
+.rtt-post .rtt-cmp tbody td::before{display:none}
+.rtt-post .rtt-cmp tbody td[data-l="Price"]{grid-column:2;grid-row:1;text-align:right}
+.rtt-post .rtt-cmp tbody td[data-l="Price"] .rtt-cmp__fam{max-width:130px;margin-left:auto}
+.rtt-post .rtt-cmp tbody td[data-l="Next train"]{grid-column:1;grid-row:2}
+.rtt-post .rtt-cmp tbody td[data-l="Next train"] small{display:inline;margin-left:6px}
+.rtt-post .rtt-cmp tbody td[data-l="Tickets"]{grid-column:2;grid-row:2;text-align:right}
+.rtt-post .rtt-cmp tbody td[data-l="Length"],.rtt-post .rtt-cmp tbody td[data-l="Santa"],.rtt-post .rtt-cmp tbody td[data-l="Good to know"]{display:none}
+.rtt-post .rtt-cmp tbody th small{display:inline;margin-left:6px}
+.rtt-tr .rtt-tr__who b{display:block;min-width:0;margin:0 0 2px}
+/* rides: the card art lives on each ride's own page; here the name, tags, summary and button carry the card */
+.rtt-post .rtt-pe-ride .rtt-ride-ph{display:none!important}
+/* the box headings read like every other panel's eyebrow */
+.rtt-post .rtt-route-more>p:first-child,.rtt-post .rtt-post__box-k{margin:0 0 8px!important;font:800 12.5px/1.35 "Nunito",sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#b8443a!important}
+.rtt-post .rtt-route-more,.rtt-post .rtt-post__box{padding:20px!important}
+/* Squarespace's tag line under the post */
+.blog-item-wrapper .blog-meta-item--tags{display:none!important}
+/* the rest of the questions */
+.rtt-post details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}
+.rtt-post details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;gap:8px;margin:14px 0 0;min-height:46px;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}
+.rtt-post details.rtt-gd__more>summary::-webkit-details-marker{display:none}
+.rtt-post details.rtt-gd__more[open]>summary{display:none}
+</style>`;
+function trGuideDesign(html, tiles) {
+  if (!html || html.includes('class="rtt-gd__tiles"')) return html;
+  let out = html, x;
+  const take = (re) => { let c; [out, c] = trCut(out, re); return c; };
+  const putAfter = (re, s, scriptToo) => { if (!s) return false; const m = re.exec(out); if (!m) return false; let e = trElEnd(out, m.index); if (e < 0) return false;
+    if (scriptToo) { const sc = /^\s*<script id="rtt-cmp-js">[\s\S]*?<\/script>/.exec(out.slice(e)); if (sc) e += sc[0].length; }
+    out = out.slice(0, e) + s + out.slice(e); return true; };
+  const putBefore = (re, s) => { if (!s) return false; const i = out.search(re); if (i < 0) return false; out = out.slice(0, i) + s + out.slice(i); return true; };
+  // 1. the four numbers first
+  if (tiles) putBefore(/<section class="rtt-tr" id="rtt-tr-guide"/, tiles);
+  // 2. out: reading time, "at a glance" (now the tiles), the contents list (the jump bar), the board's second set of picks
+  out = out.replace(/<p class="rtt-post__meta">[\s\S]*?<\/p>/, "");
+  take(/<div class="rtt-route-facts"[^>]*>/); take(/<nav class="rtt-post__toc"[^>]*>/); take(/<ul class="rtt-cmp__picks"[^>]*>/);
+  // 3. the planner and the town search go under the board; Museum Verified goes right before the rides
+  if (/<div class="rtt-cmp" id="compare"/.test(out)) { const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/), find = take(/<div class="rtt-plan rtt-plan--find"[^>]*>/); putAfter(/<div class="rtt-cmp" id="compare"/, plan + find, true); }
+  if (/<section class="rtt-pe-ride"/.test(out)) { x = take(/<aside class="rtt-mv"[^>]*>/); putBefore(/<section class="rtt-wk__sec" id="near-cities"|<section class="rtt-pe-ride"/, x); }
+  // 4. after the rides: the reference drop-downs, then things to do, the gifts and the printables, then the questions.
+  //    A block only moves when its new place is on the page; otherwise it stays where it was.
+  const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)];
+  if (rides.length) {
+    const folds = []; for (let k = 0; k < 6; k++) { const f = take(/<details class="rtt-fold" data-fold="(?!sources)[^"]+"[^>]*>/); if (!f) break; folds.push(f); }
+    const r2 = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)], l = r2[r2.length - 1], at = l.index + l[0].length;
+    out = out.slice(0, at) + folds.join("") + out.slice(at);
+    if (/<section class="rtt-gf"[^>]*>/.test(out)) putAfter(/<section class="rtt-gf"[^>]*>/, take(/<aside class="rtt-gift"[^>]*>/));
+    const gift = /<aside class="rtt-gift"[^>]*>/.test(out) ? /<aside class="rtt-gift"[^>]*>/ : /<section class="rtt-gf"[^>]*>/;
+    if (gift.test(out)) { const free = take(/<div class="rtt-free"[^>]*>/), decor = take(/<a class="rtt-decor-row"[^>]*>/); putAfter(gift, free + decor); }
+    if (/<div class="rtt-post__faq"[^>]*>/.test(out)) { const more = take(/<div class="rtt-route-more"[^>]*>/), src = take(/<div class="rtt-post__box"[^>]*>/); putAfter(/<div class="rtt-post__faq"[^>]*>/, more + src); }
+  }
+  // 5. eight questions open, the rest behind one button
+  out = out.replace(/(<div class="rtt-post__faq"[^>]*>)([\s\S]*?)(<\/div>)(?=\s*(?:<div class="rtt-route-more"|<div class="rtt-post__box"|<\/div>|<section|<script|$))/, (m, a, inner, z) => {
+    const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
+    return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`;
+  });
+  return out.replace("</head>", TR_GD_CSS + "</head>");
 }
 // Dec 4 2026 (Matt: "the breadcrumbs on all the state pages are wrong and it is using Squarespace tabs and not the Rally
 // on the train header"): the state guide opens like the city guides and the train pages. Squarespace's blog header (the
