@@ -7778,6 +7778,184 @@ function mdConfirmedMarks(html) {
   if (out === html) return html;
   return out.replace("</head>", MD_OK_CSS + "</head>");
 }
+/* Dec 4 2026 (Matt: "add a tool like this to the event page to drive scroll and make users genuinely engage with the
+   page"): the city page's journey rail on every English event page (article#rvx). Its stops are the event page's
+   own sections: the details, Watch it live, Quick answers, What to expect, Where it is, Good to know, Make a day of
+   it and More nearby (each only when the page has it); the tips and GA4 events are the event page's own
+   (event_rail_go, event_rail_tip). */
+var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
+.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:48px;background:rgba(255,253,248,.96);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translate3d(0,-100%,0);opacity:0;visibility:hidden;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .45s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rhj.is-on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
+.rhj__next{display:flex;align-items:center;gap:8px;width:100%;height:45px;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.rhj__k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
+.rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#6b625b}
+.rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
+.rhj__go:empty{display:none}
+.rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
+.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+.rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
+.rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
+.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.header--menu-open .rhj{display:none}
+.rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
+.rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rhj--f .rhj__go{background:transparent;padding:5px 4px;color:#b8443a}
+.rhj__f:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+@keyframes rttXfHi{0%{box-shadow:0 0 0 0 rgba(194,70,63,.55)}100%{box-shadow:0 0 0 18px rgba(194,70,63,0)}}
+.rtt-xf.rtt-xf--hi{animation:rttXfHi 1.1s ease-out 2;border-radius:16px}
+@media (prefers-reduced-motion:reduce){.rtt-xf.rtt-xf--hi{animation:none}}
+/* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
+   how far along you are, and every section as a stop you can click on the line */
+@media (min-width:861px){
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:0;border-radius:0 0 18px 18px;border:1px solid rgba(43,38,34,.08);border-top:0;background:rgba(255,253,248,.97);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate3d(-50%,-100%,0)}
+  .rhj.is-on{transform:translate3d(-50%,0,0)}
+  .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
+  .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
+  .rhj__n{font-size:18px}
+  .rhj__c{display:inline}
+  .rhj__go{padding:8px 16px;font-size:13.5px;background:#2b2622;color:#fffdf8}
+  .rhj__next:hover .rhj__go{background:#b8443a}
+  .rhj__track{left:20px;right:20px;bottom:9px;height:3px;border-radius:3px}
+  .rhj--f .rhj__next{padding-right:128px}
+  .rhj__f{right:18px;top:9px;height:30px;padding:0 14px;font-size:13.5px;background:#b8443a}
+  .rhj__f:hover{background:#2b2622}
+  .rhj--f .rhj__go{padding:8px 16px;background:#2b2622;color:#fffdf8}
+  .rhj__fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#ee7b6c,#c2463f)}
+  .rhj__stop{top:-4px;width:11px;height:11px;margin-left:-5.5px;cursor:pointer;transition:transform .2s}
+  .rhj__stop:hover{transform:scale(1.35)}
+  .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .rhj__stop:hover::after{opacity:1}
+  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+}
+/* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
+.rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.rhj__tip.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rhj__tip::before{content:"";position:absolute;top:-6px;left:var(--tip-a,50%);width:12px;height:12px;margin-left:-6px;background:#2b2622;border-radius:2px;transform:rotate(45deg)}
+.rhj__tk{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e}
+.rhj__tk i{flex:1 1 auto;height:3px;border-radius:3px;background:rgba(255,253,248,.18);overflow:hidden;font-style:normal}
+.rhj__tk i b{display:block;height:100%;width:var(--tip-p,0%);background:#f2c14e;border-radius:3px;transition:width .4s ease}
+.rhj__th{margin:0 0 4px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;line-height:1.25;color:#fffdf8}
+.rhj__tt{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,253,248,.86)}
+.rhj__ta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rhj__ta button{min-height:34px;padding:6px 14px;border:0;border-radius:999px;font:800 13px/1.2 "Nunito",sans-serif;cursor:pointer}
+.rhj__ok{background:#ee7b6c;color:#2b2622}
+.rhj__ok:hover{background:#f39486}
+.rhj__off{margin-left:auto;background:transparent;color:rgba(255,253,248,.7);text-decoration:underline;text-underline-offset:3px}
+.rhj__off:hover{color:#fffdf8}
+.rhj__ta button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (min-width:861px){.rhj__tip{left:var(--tip-x,50%);right:auto;width:340px;margin-left:-170px}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on,.rhj__fill,.rhj__train,.rhj__stop{transition:none}}
+</style><script id="rtt-rail-js" data-ev>(function(){
+ function init(){
+  if(!window.matchMedia||document.querySelector('nav.rhj'))return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs=[['#rvx section.rvx-list','The details','Dates, times and price, checked on the host’s own page. Add it to your calendar or open the host’s link from here.'],
+    ['a.rtt-golive','Watch it live','Short videos of Christmas in this town, filmed this week. Tap to open it on Rally’s live globe.'],
+    ['section[aria-labelledby="h-quick"]','Quick answers','Tickets, parking, ages and how long to plan for, in a few lines.'],
+    ['section[aria-labelledby="h-expect"]','What to expect','What you will see and do, and what kids like most.'],
+    ['section[aria-labelledby="h-where"]','Where it is','The address, the map and how to get there.'],
+    ['section[aria-labelledby="h-good"]','Good to know','The small things that make the visit easier: what to bring, when to go, where to eat.'],
+    ['section[aria-labelledby="h-nearby"]','Make a day of it','More Christmas events nearby on the same days, so one trip covers more.'],
+    ['section[aria-labelledby="h-more"]','More nearby','Other Christmas events around here this season.']];
+  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
+  stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
+     browser's first jump, so land on it again once the page has loaded */
+  if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?84:66);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
+      ['wheel','touchstart','keydown','mousedown'].forEach(function(k){window.addEventListener(k,function(){moved=true},{passive:true,once:true})});
+      land();window.addEventListener('load',function(){[200,900,2000,3500].forEach(function(t){setTimeout(land,t)})})}}
+  /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
+  function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}
+  planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
+  if(stops.length<3)return;
+  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this event page');
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+    +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
+  /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
+  var fx=document.getElementById('find');
+  if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span>';
+    fb.addEventListener('click',function(e){e.preventDefault();try{seen.Filters=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','event_rail_filters',{page_path:location.pathname})}catch(x){}
+      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?72:58),behavior:still?'auto':'smooth'});
+      fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
+    rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
+  document.body.appendChild(rail);rail.inert=true;
+  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
+  var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
+  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
+  var next=-1,raf=0;
+  /* the tour: the first time you reach a section, a tip under the bar says what it is and how to use it.
+     Each tip shows once (remembered on this device), closes by itself, and "Hide tips" turns them off. */
+  var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
+  var KEY='rtt-rail-ev-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
+  if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
+  /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
+  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
+    var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
+    tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
+  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+    if(i<0){tK.textContent='How this page works';tP.style.width='0%';tH.textContent='Your guide to this event';tT.textContent=innerWidth>860?'Each dot is a part of this page. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through this page. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
+    else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
+    tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('event_rail_tip',{tip:i<0?'intro':stops[i].name});
+    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+  tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
+  tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
+  tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('event_rail_tips_off')});
+  function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
+  function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
+      /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
+      if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
+  var pos=null,stale=true,lastHb=-1,done=[];
+  function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
+    var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
+    /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
+       you are through that section */
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(i/(dots.length-1)*100)+'%'}
+  function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
+    try{if(typeof gtag==='function')gtag('event','event_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?72:58),behavior:still?'auto':'smooth'})}
+  function paint(){raf=0;
+    var y=window.pageYOffset,vh=window.innerHeight,hb=below();
+    if(stale||!pos)measure();
+    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
+    var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
+    var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
+    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
+    cEl.textContent=(h+1)+' of '+stops.length;
+    /* offer a section's tip once you have settled in it (not while racing past) */
+    if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
+    var on=y>pos.start&&(y+vh)<pos.foot+120;
+    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
+  }
+  function fresh(){stale=true;req()}
+  function req(){if(!raf)raf=requestAnimationFrame(paint)}
+  window.addEventListener('load',fresh);
+  if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
+  document.addEventListener('toggle',function(){stale=true;req()},true);
+  btn.addEventListener('click',function(){if(next>=0)jump(next,'bar')});
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
+  paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>`;
+function evAddRail(html) {
+  if (!html || html.includes('id="rtt-rail-js"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
+  const e = html.lastIndexOf("</body>");
+  return e > 0 ? html.slice(0, e) + MD_RAIL_EV + html.slice(e) : html;
+}
+
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 var MD_RAIL_FR = null, MD_RAIL_DE = null, MD_RAIL_NL = null, MD_RAIL_IT = null, MD_RAIL_ES = null, MD_RAIL_PT = null;
 function mdAddRail(html) {
@@ -9799,6 +9977,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
               // an event page: its place from the events database (name and coordinates), for the closest city with videos
               if (G && out.includes('id="rvx"') && env && env.EVENTS_DB) { try { ex = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { ex = null; } }
               out = livePage(out, op, G, ex || null); } catch (e) { console.log("live page", e && e.message); } } }
+          // event pages: the journey rail, after the live card so "Watch it live" is one of its stops
+          if (out.includes('id="rvx"')) { try { out = evAddRail(out); } catch (e) { console.log("event rail", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
