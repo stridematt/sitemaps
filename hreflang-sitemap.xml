@@ -21273,4 +21273,18 @@
     <xhtml:link rel="alternate" hreflang="tr-TR" href="https://www.rallytakesthetrain.com/christmas-events/zorlu-new-year-festival-in-istanbul-tr-turkce"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rallytakesthetrain.com/christmas-events/zorlu-new-year-festival-in-istanbul-tr"/>
   </url>
+  <url>
+    <loc>https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities"/>
+  </url>
+  <url>
+    <loc>https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://www.rallytakesthetrain.com/noel-avec-les-enfants/paris"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.rallytakesthetrain.com/france-events/paris/best-christmas-activities"/>
+  </url>
 </urlset>
