@@ -8581,6 +8581,14 @@ function arrive(){var s=null;try{s=JSON.parse(sessionStorage.getItem(K)||"null")
  window.addEventListener("load",function(){setTimeout(function(){if(!moved)show();},150);});}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",arrive);else arrive();
 })();`;
+/* the "Unlock the filters" sign-up gate off on every page (same exact strings as goLayer) */
+function noFilterGate(html) {
+  let out = html;
+  if (out.includes(GATE_LOCK)) out = out.split(GATE_LOCK).join("if(false)");
+  if (out.includes(GATE_HIT)) out = out.split(GATE_HIT).join("function fgHit(x){return;");
+  return out;
+}
+__name(noFilterGate, "noFilterGate");
 function goLayer(html, lang) {
   if (!html || html.includes('id="rtt-go-js"')) return null;
   let out = html;
@@ -9633,6 +9641,9 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const html = await res.text();
           let out = mdRobots(html);
           try { out = rewriteMoves(out); } catch (e) {}
+          // Dec 3 2026 (Matt: "the unlock filters feature needs to be gone from the site 100%"): the filter and map email
+          // gate is switched off on every page, not only /christmas-events/ (goLayer): flagship guides and every other page
+          try { out = noFilterGate(out); } catch (e) {}
           try { out = redirectLinks(out); } catch (e) {}
           try { out = await trEventLinks(out, ctx, env); } catch (e) {}
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
@@ -9733,6 +9744,6 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp };
+export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate };
 export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
