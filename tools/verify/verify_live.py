@@ -73,11 +73,24 @@ def main():
             (notes if ok else problems).append(f'events hub totals show {shown[:3]} (from the database); the crawl says {want}')
         elif shown[:3] != want:
             (notes if fresh else problems).append(f'events hub totals show {shown[:3]}, counts say {want}')
-        D = json.loads(re.search(r'id="xn-data">(.*?)</script>', h, re.S).group(1))
+        # since Dec 3 the finder data can live in its own file (<script id="xn-data" data-src="/rtt/s/<hash>.json">)
+        m = re.search(r'<script[^>]*id="xn-data"([^>]*)>(.*?)</script>', h, re.S)
+        raw = m.group(2).strip() if m else ''
+        src = re.search(r'data-src="([^"]+)"', m.group(1)) if m else None
+        if not raw and src:
+            st2, raw, _ = get(src.group(1).replace(SITE, ''))
+            if st2 != 200:
+                raw = ''
+        try:
+            D = json.loads(raw) if raw else {}
+        except ValueError:
+            D = {}
+        if not D:
+            problems.append('events hub: the finder data did not load' + (f' ({src.group(1)})' if src else ''))
         names = {c[1] for c in D.get('c', [])}
         rows = {x.strip() for x in re.findall(r'data-xn-cc="[A-Z]{2}"[^>]*><span class="xn-row__n">([^<]+)', h)}
         counted = set(live['countries'])
-        miss_c = sorted(counted - names)
+        miss_c = sorted(counted - names) if D else []
         miss_r = sorted(counted - rows)
         if miss_c:
             (notes if fresh else problems).append(f'{len(miss_c)} counted countries are not in the hub search: {miss_c[:12]}')
