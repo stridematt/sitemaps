@@ -9330,6 +9330,40 @@ var RTT_REDIRECTS = {
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
 // slug, so the counts still find the event.
+/* Dec 4 2026 (Matt: "no index the entire Christmas Eve section from Google until I am done with it ... it needs to follow the
+   same architecture where it is on Bing and ChatGPT and everyone else but not Google"): every church page (/churches/...)
+   and every Christmas Eve services page (the hub, the country collections and their city pages) is held out of Google
+   only: the googlebot meta and header say noindex, follow (as the this-weekend pages do, weekendNoGoogle), Bing, OAI-SearchBot
+   and every visitor get the page as usual. The sitemaps Google reads drop these pages and /sitemap-bing-events.xml (in the
+   Bing index, /sitemap-bing.xml) lists them. robots.txt is untouched: Google has to crawl a page to see the noindex.
+   To release the section, set EVE_HOLD to false and deploy. */
+var EVE_HOLD = true;
+function isEveSection(path) {
+  const p = normPath(path);
+  return /^\/churches\/[a-z0-9-]+$/.test(p) || isServicesPath(p);
+}
+__name(isEveSection, "isEveSection");
+function dropEveFromSitemap(xml, held) {
+  if (!EVE_HOLD || !xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
+    if (!isEveSection(p)) return block;
+    if (held) held.push(p);
+    return "";
+  });
+}
+__name(dropEveFromSitemap, "dropEveFromSitemap");
+async function eveNoGoogle(resp, path) {
+  if (!EVE_HOLD || !resp || resp.status !== 200 || !isEveSection(path)) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  headers.set("x-rtt-google", "held:eve");   // the same header the event pages carry, so a curl shows why
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
   // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
@@ -9629,7 +9663,7 @@ async function serveSitemap(path, request, ctx, env) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
-  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } if (held.length) note += ` -google-held ${held.length}`; }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
@@ -9647,8 +9681,10 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   const idx = await get("/sitemap.xml");
   const files = [...idx.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((p) => SITEMAP_FILE.test(p));
   const held = [], seen = new Set();
+  const eve = [];   // the Christmas Eve section (eveNoGoogle): Google's files drop it, this list keeps it for Bing
   for (const f of files.length ? files : ["/sitemap.xml"]) {
-    dropHeldFromSitemap(await get(f), held);
+    const x = await get(f);
+    dropHeldFromSitemap(x, held); dropEveFromSitemap(x, eve);
   }
   for (const [p] of cleanAdds(fix)) if (evgHeldPath(p)) held.push(p);   // held pages Squarespace does not list yet
   /* only pages the events database knows as live (event and city pages): a URL Squarespace still lists after the page
@@ -9656,7 +9692,7 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   let liveSlugs = null;
   try { if (env && env.EVENTS_DB) { const rows = (await env.EVENTS_DB.prepare("SELECT slug FROM pages WHERE status='live'").all()).results || []; if (rows.length > 1e4) liveSlugs = new Set(rows.map((r) => String(r.slug))); } } catch (e) { liveSlugs = null; }
   if (liveSlugs) { const keep = held.filter((p) => liveSlugs.has(p.replace(/\/$/, "").split("/").pop()) || (lstate.data && lstate.data.pages && lstate.data.pages[p.replace(/\/$/, "")])); held.length = 0; held.push(...keep); }
-  const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
+  const list = held.concat(eve).filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
   const note = `bing events ${list.length}`;
@@ -9687,7 +9723,7 @@ async function handle(request, ctx, env) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
     if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
@@ -10067,6 +10103,7 @@ var index_default = {
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
@@ -10282,5 +10319,5 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
-export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
