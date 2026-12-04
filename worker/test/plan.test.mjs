@@ -189,6 +189,38 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   ok("Plan it for me: choices, picks one per day, adds on the picked days; intro card and strip");
 }
 
+
+/* Christmas near you (near.json) and Watch Christmas live in the plan (v2.2) */
+{
+  const Y2 = "2099";
+  const near = { ok: 1, ev: { n: 2, list: [
+    { u: "/christmas-events/lightshow-coronado-ca", nm: "Lightshow Spectacular", city: "Coronado", st: "CA", mi: 1.4, nx: Y2 + "-12-05", end: Y2 + "-12-31", one: false, free: 1, k: "lights" },
+    { u: "/christmas-events/parade-coronado-ca", nm: "Coronado Holiday Parade", city: "Coronado", st: "CA", mi: 1.4, nx: Y2 + "-12-06", end: Y2 + "-12-06", one: true, free: 1, k: "parade" }] },
+    tr: { list: [{ u: "/christmas-train-rides/california/north-pole-limited-campo", nm: "North Pole Limited", town: "Campo", st: "CA", mi: 42, nx: Y2 + "-12-07", free: 0 }] },
+    sv: { list: [{ u: "/christmas-eve-services/san-diego-ca", city: "San Diego", st: "CA", mi: 2, ch: 22 }] } };
+  let asked = 0, url = "";
+  const w = await run("/our-story", "<h1>Our story</h1>", (w) => {
+    w.localStorage.setItem("rtt-plan-v1", JSON.stringify({ v: 1, touched: 1, items: { "zoo-lights-denver-co": { k: "zoo-lights-denver-co", n: "Zoo Lights", d: [[Y2 + "-12-10", "", "", ""]], c: "denver-co" } } }));
+    w.fetch = async (u) => { url = String(u); return { json: async () => near }; };
+    Object.defineProperty(w.navigator, "geolocation", { value: { getCurrentPosition: (ok) => { asked++; ok({ coords: { latitude: 32.7157, longitude: -117.1611 } }); } }, configurable: true });
+  });
+  const d = w.document;
+  w.RallyPlan.open();
+  assert.ok(d.querySelector(".rpl-sheet [data-near]"), "the plan asks for the visitor's location");
+  assert.ok(!d.querySelector(".rpl-sheet .rpl-eve"), "no navy Christmas Eve card");
+  assert.ok(d.querySelector('.rpl-sheet a.rpl-lnk[href="/christmas-live-around-the-world"]'), "Watch Christmas live in the plan");
+  d.querySelector(".rpl-sheet [data-near]").click();
+  await wait(50);
+  assert.equal(asked, 1); assert.match(url, /near\.json\?lat=32\.72&lng=-117\.16$/, "rounded location, only for the search");
+  assert.equal(d.querySelectorAll(".rpl-sheet [data-nadd]").length, 3, "two events and a train near you");
+  assert.ok(d.querySelector('.rpl-sheet a[href="/christmas-eve-services/san-diego-ca"]'), "the nearest Christmas Eve services");
+  d.querySelector('.rpl-sheet [data-nadd="1"]').click();
+  assert.ok(plan(w).items["/christmas-events/parade-coronado-ca"], "added from near you");
+  assert.equal(d.querySelectorAll(".rpl-sheet [data-nadd]").length, 2, "and leaves the near list");
+  assert.ok(plan(w).loc && plan(w).loc.lat === 32.72, "the rounded location is kept on the device for next time");
+  ok("near you: asks, lists events, trains and services, adds; Watch Christmas live row");
+}
+
 /* a page with nothing to add and no plan: nothing at all */
 {
   const w = await run("/blog/some-post", `<h1>Post</h1>${ld({ "@type": "Event", name: "Book launch", startDate: Y + "-12-01" })}`);
