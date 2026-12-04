@@ -1,3 +1,4 @@
+import { HUB_SEARCH_JS, xfHash, XN_Z3 } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -122,7 +123,8 @@ var HUB_FX_JS = [
     "var fail0 = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };\n    var fail = function () { if (!window.fetch) { fail0(); return; } fetch('/christmas-train-rides/near.json', {credentials: 'omit'}).then(function (x) { return x.ok ? x.json() : null; }).then(function (j) { if (!j || j.lat == null) { fail0(); return; } if (btn) btn.removeAttribute('aria-busy'); state.cc = ''; state.reg = ''; state.q = ''; input.value = ''; selC.value = ''; fillRegion(); state.near = {lat: j.lat, lng: j.lng}; state.nearErr = false; render(); syncUrl(); reveal(); track('events_nav_near', {via: 'ip'}); }, fail0); };"],
   // audited cities under the fact-checked heading and byline; everything else (the country row, any city not audited) under "Near you"
   [HUB_NEAR_OLD,
-    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD]
+    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD],
+  ...HUB_SEARCH_JS
 ];
 /* The hub's CollectionPage names Matt and Kelsey as its authors and reviewers, with the Dec 3 2026 review date
    (Dec 3 2026, Matt: EEAT for the fact-checked city guides). Adds to the stored structured data; removes nothing. */
@@ -9634,6 +9636,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
           if (noIdx) { try { out = noindexPage(out); } catch (e) {} }
           try { out = mdAdNoteFix(out); } catch (e) {}
+          // city guides: a hub search link ending in #xf-<type> opens on that filter (xfHash, src/hubsearch.js)
+          { const xp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(xp) || /^\/christmas-events\/[a-z0-9-]+$/.test(xp)) { try { out = xfHash(out); } catch (e) {} } }
           // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
           if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } }
           try { out = mdTopBar(out); } catch (e) {}
@@ -9727,5 +9731,6 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
+export { HUB_SEARCH_JS, xfHash, XN_Z3 };
 export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

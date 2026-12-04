@@ -12,6 +12,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
+    "jsdom": "^24.1.3",
     "miniflare": "^4.0.0",
     "wrangler": "^4.0.0"
   }
