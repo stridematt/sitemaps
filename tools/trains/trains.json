@@ -1780,7 +1780,7 @@
    "museum_verified": false,
    "name": "The Holiday Train at Alaska Railroad",
    "event": null,
-   "museum": "/museums/seward-depot-alaska",
+   "museum": null,
    "lat": 61.17425,
    "lng": -149.28433,
    "image": null,
@@ -4201,7 +4201,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at Southern California Railway Museum",
    "event": "/christmas-events/the-polar-express-train-ride-perris-ca",
-   "museum": "/museums/southern-pacific-railroad-history-center-rocklin-california",
+   "museum": "/museums/southern-california-railway-museum-perris",
    "lat": 33.78985,
    "lng": -117.22217,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-perris-ca-christmas-nov-24-2026-16x9.jpg",
@@ -4213,14 +4213,6 @@
     "addressLocality": "Perris",
     "addressRegion": "CA",
     "postalCode": "92570",
-    "addressCountry": "US"
-   },
-   "museum_address": {
-    "name": "Southern Pacific Railroad History Center",
-    "streetAddress": "1475 Purson Lane",
-    "addressLocality": "Lafayette",
-    "addressRegion": "CA",
-    "postalCode": "94549",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -7062,7 +7054,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Colorado Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-golden-co",
-   "museum": "/museums/leadville-colorado-and-southern-railroad",
+   "museum": "/museums/colorado-railroad-museum-golden",
    "lat": 39.74248,
    "lng": -105.21056,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-golden-co-christmas-nov-6-to-dec-23-2026-16x9.jpg",
@@ -12186,7 +12178,7 @@
    "museum_verified": false,
    "name": "North Pole Express at Florida Railroad Museum",
    "event": null,
-   "museum": "/museums/orange-blossom-cannonball-tavares-florida",
+   "museum": "/museums/florida-railroad-museum-parrish",
    "lat": null,
    "lng": null,
    "image": null,
@@ -13638,7 +13630,7 @@
    "museum_verified": false,
    "name": "Santa Special at The Georgia Train (Florida-Georgia Railway Heritage Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 30.8461,
    "lng": -81.79091,
    "image": null,
@@ -15518,7 +15510,7 @@
    "museum_verified": false,
    "name": "Lunch with Santa on the Train at Make It Monticello at the Monticello Railway Museum",
    "event": "/christmas-events/lunch-with-santa-on-the-train-monticello-il",
-   "museum": null,
+   "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
    "image": "https://www.rallytakesthetrain.com/img/events/lunch-with-santa-on-the-train-monticello-il-christmas-dec-12-13-2026-16x9.jpg",
@@ -15696,18 +15688,10 @@
    "museum_verified": false,
    "name": "Happy Holiday Railway at Illinois Railway Museum",
    "event": null,
-   "museum": "/museums/griffin-museum-of-science-and-industry-chicago-illinois",
+   "museum": "/museums/illinois-railway-museum-union",
    "lat": 42.23157,
    "lng": -88.54478,
    "image": null,
-   "museum_address": {
-    "name": "Griffin Museum of Science and Industry",
-    "streetAddress": "5700 S. DuSable Lake Shore Drive",
-    "addressLocality": "Chicago",
-    "addressRegion": "IL",
-    "postalCode": "60637",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/illinois/happy-holiday-railway-union",
    "sched": {
@@ -19275,18 +19259,10 @@
    "museum_verified": false,
    "name": "Santa Claus Express at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/historic-railpark-and-train-museum-bowling-green-kentucky",
+   "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
-   "museum_address": {
-    "name": "Historic RailPark & Train Museum",
-    "streetAddress": "401 Kentucky St",
-    "addressLocality": "Bowling Green",
-    "addressRegion": "KY",
-    "postalCode": "42101",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/santa-claus-express-new-haven",
    "sched": {
@@ -19542,18 +19518,10 @@
    "museum_verified": false,
    "name": "North Pole Express at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/historic-railpark-and-train-museum-bowling-green-kentucky",
+   "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
-   "museum_address": {
-    "name": "Historic RailPark & Train Museum",
-    "streetAddress": "401 Kentucky St",
-    "addressLocality": "Bowling Green",
-    "addressRegion": "KY",
-    "postalCode": "42101",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/north-pole-express-new-haven",
    "sched": {
@@ -19783,18 +19751,10 @@
    "museum_verified": false,
    "name": "Brunch with Santa at Kentucky Railway Museum",
    "event": null,
-   "museum": "/museums/historic-railpark-and-train-museum-bowling-green-kentucky",
+   "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
    "image": null,
-   "museum_address": {
-    "name": "Historic RailPark & Train Museum",
-    "streetAddress": "401 Kentucky St",
-    "addressLocality": "Bowling Green",
-    "addressRegion": "KY",
-    "postalCode": "42101",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/kentucky/brunch-with-santa-new-haven",
    "sched": {
@@ -21828,7 +21788,7 @@
    "museum_verified": false,
    "name": "Victorian Christmas Train and Market at WW&F Railway Museum",
    "event": null,
-   "museum": null,
+   "museum": "/museums/wiscasset-waterville-and-farmington-railway-museum-alna-maine",
    "lat": 44.09847,
    "lng": -69.62918,
    "image": null,
@@ -24994,7 +24954,7 @@
    "museum_verified": false,
    "name": "Christmas at Crossroads Holiday Magic at Genesee County Parks (Crossroads Village & Huckleberry Railroad)",
    "event": null,
-   "museum": null,
+   "museum": "/museums/huckleberry-railroad-flint-michigan",
    "lat": 43.02442,
    "lng": -83.69197,
    "image": null,
@@ -27901,18 +27861,10 @@
    "museum_verified": false,
    "name": "Santa Express at St. Louis Iron Mountain & Southern Railway",
    "event": null,
-   "museum": "/museums/st-louis-union-station-missouri",
+   "museum": "/museums/iron-mountain-railway-jackson-missouri",
    "lat": 37.37992,
    "lng": -89.65407,
    "image": null,
-   "museum_address": {
-    "name": "St. Louis Union Station",
-    "streetAddress": "1820 Market Street",
-    "addressLocality": "St. Louis",
-    "addressRegion": "MO",
-    "postalCode": "63103",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/santa-express-jackson",
    "tiers": [
@@ -28545,7 +28497,7 @@
    "museum_verified": false,
    "name": "North Pole Express at Stuhr Museum of the Prairie Pioneer",
    "event": null,
-   "museum": null,
+   "museum": "/museums/stuhr-museum-railroad-town-grand-island-nebraska",
    "lat": 40.92135,
    "lng": -98.35856,
    "image": null,
@@ -31440,7 +31392,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Morristown & Erie Railway with Rail Events Productions",
    "event": "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
-   "museum": null,
+   "museum": "/museums/whippany-railway-museum-new-jersey",
    "lat": 40.82328,
    "lng": -74.41869,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-whippany-nj-christmas-nov-1-to-dec-30-2026-16x9.jpg",
@@ -35031,18 +34983,10 @@
    "museum_verified": false,
    "name": "Santa Express Train Ride at New York and Lake Erie Railroad",
    "event": null,
-   "museum": "/museums/delaware-and-ulster-railroad-arkville-new-york",
+   "museum": null,
    "lat": 42.46043,
    "lng": -78.93452,
    "image": null,
-   "museum_address": {
-    "name": "Delaware & Ulster Railroad",
-    "streetAddress": "43510 State Highway 28",
-    "addressLocality": "Arkville",
-    "addressRegion": "NY",
-    "postalCode": "12406",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-express-train-ride-gowanda",
    "sched": {
@@ -39460,7 +39404,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Oklahoma Railway Museum",
    "event": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
-   "museum": "/museums/antlers-frisco-depot-museum-oklahoma",
+   "museum": "/museums/oklahoma-railway-museum-oklahoma-city",
    "lat": 35.46708,
    "lng": -97.51366,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-oklahoma-city-ok-christmas-nov-20-to-dec-31-2026-16x9.jpg",
@@ -40303,18 +40247,10 @@
    "museum_verified": false,
    "name": "Holiday Express at Oregon Rail Heritage Foundation",
    "event": null,
-   "museum": "/museums/powerland-heritage-park-brooks-oregon",
+   "museum": "/museums/oregon-rail-heritage-center-portland",
    "lat": 45.53695,
    "lng": -122.64997,
    "image": null,
-   "museum_address": {
-    "name": "Powerland Heritage Park",
-    "streetAddress": "3995 Brooklake Rd NE",
-    "addressLocality": "Brooks",
-    "addressRegion": "OR",
-    "postalCode": "97303",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/oregon/holiday-express-portland",
    "sched": {
@@ -44485,7 +44421,7 @@
    "museum_verified": false,
    "name": "Santa Claus Specials at Lehigh Gorge Scenic Railway (Reading & Northern)",
    "event": "/christmas-events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa",
-   "museum": "/museums/reading-and-northern-railroad-port-clinton-pennsylvania",
+   "museum": "/museums/lehigh-gorge-scenic-railway-jim-thorpe-pennsylvania",
    "lat": 40.85721,
    "lng": -75.77634,
    "image": "https://www.rallytakesthetrain.com/img/events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa-christmas-nov-27-to-dec-24-2026-16x9.jpg",
@@ -44497,14 +44433,6 @@
     "addressLocality": "Jim Thorpe",
     "addressRegion": "PA",
     "postalCode": "18229",
-    "addressCountry": "US"
-   },
-   "museum_address": {
-    "name": "Reading & Northern Railroad",
-    "streetAddress": "3501 Pottsville Pike",
-    "addressLocality": "Reading",
-    "addressRegion": "PA",
-    "postalCode": "19605",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -46925,7 +46853,7 @@
    "museum_verified": false,
    "name": "Santa Trolley at Pennsylvania Trolley Museum",
    "event": "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
-   "museum": "/museums/electric-city-trolley-museum-scranton-pennsylvania",
+   "museum": "/museums/pennsylvania-trolley-museum-washington",
    "lat": 40.17416,
    "lng": -80.24679,
    "image": "https://www.rallytakesthetrain.com/img/events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa-christmas-nov-27-to-dec-20-2026-16x9.jpg",
@@ -46937,14 +46865,6 @@
     "addressLocality": "Washington",
     "addressRegion": "PA",
     "postalCode": "15301",
-    "addressCountry": "US"
-   },
-   "museum_address": {
-    "name": "Electric City Trolley Museum",
-    "streetAddress": "300 Cliff Street",
-    "addressLocality": "Scranton",
-    "addressRegion": "PA",
-    "postalCode": "18503",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -55296,18 +55216,10 @@
    "museum_verified": false,
    "name": "Santa Pizza Train at Wisconsin Great Northern Railroad",
    "event": null,
-   "museum": "/museums/riverside-and-great-northern-railway-wisconsin-dells",
+   "museum": "/museums/wisconsin-great-northern-railroad-trego",
    "lat": 45.9058,
    "lng": -91.83106,
    "image": null,
-   "museum_address": {
-    "name": "Riverside & Great Northern Railway",
-    "streetAddress": "N115 County Road N",
-    "addressLocality": "Wisconsin Dells",
-    "addressRegion": "WI",
-    "postalCode": "53965",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/wisconsin/santa-pizza-train-trego",
    "sched": {
@@ -55655,7 +55567,7 @@
     "Trains leave about every 20 minutes from 5 pm, with the last train at 8 pm Monday to Thursday and 9 pm Friday to Sunday. Heavy rain or high wind can close it, so check the railroad's Instagram on a wet night. Santa is not on this ride; pair it with the North Pole Railway at Travel Town on the same night if the kids want him."
    ],
    "event": "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
-   "museum": null,
+   "museum": "/museums/griffith-park-and-southern-railroad-los-angeles-california",
    "lat": 34.01939,
    "lng": -118.41083,
    "geo_src": "town",
@@ -80312,12 +80224,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-alaska",
-   "museums": [
-    [
-     "/museums/seward-depot-alaska",
-     "Alaska Railroad"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "arizona": {
@@ -80568,7 +80475,7 @@
      "Railtown 1897 State Historic Park"
     ],
     [
-     "/museums/southern-pacific-railroad-history-center-rocklin-california",
+     "/museums/southern-california-railway-museum-perris",
      "Southern California Railway Museum"
     ],
     [
@@ -80674,7 +80581,7 @@
    "museum_guide": "/museums/train-museums-colorado",
    "museums": [
     [
-     "/museums/leadville-colorado-and-southern-railroad",
+     "/museums/colorado-railroad-museum-golden",
      "Colorado Railroad Museum"
     ],
     [
@@ -80928,7 +80835,7 @@
    "museum_guide": "/museums/train-museums-florida",
    "museums": [
     [
-     "/museums/orange-blossom-cannonball-tavares-florida",
+     "/museums/florida-railroad-museum-parrish",
      "Florida Railroad Museum"
     ],
     [
@@ -81030,7 +80937,7 @@
      "Southeastern Railway Museum"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
+     "/museums/georgia-coastal-railway-kingsland",
      "The Georgia Train"
     ],
     [
@@ -81251,7 +81158,7 @@
      "Monticello Railway Museum"
     ],
     [
-     "/museums/griffin-museum-of-science-and-industry-chicago-illinois",
+     "/museums/illinois-railway-museum-union",
      "Illinois Railway Museum"
     ],
     [
@@ -81591,7 +81498,7 @@
      "Big South Fork Scenic Railway"
     ],
     [
-     "/museums/historic-railpark-and-train-museum-bowling-green-kentucky",
+     "/museums/kentucky-railway-museum-new-haven",
      "Kentucky Railway Museum"
     ],
     [
@@ -82786,10 +82693,6 @@
      "New York Museum of Transportation"
     ],
     [
-     "/museums/delaware-and-ulster-railroad-arkville-new-york",
-     "New York and Lake Erie Railroad"
-    ],
-    [
      "/museums/new-york-transit-museum-brooklyn",
      "New York Transit Museum and MTA"
     ]
@@ -83114,7 +83017,7 @@
    "museum_guide": "/museums/train-museums-oklahoma",
    "museums": [
     [
-     "/museums/antlers-frisco-depot-museum-oklahoma",
+     "/museums/oklahoma-railway-museum-oklahoma-city",
      "Oklahoma Railway Museum"
     ]
    ],
@@ -83196,7 +83099,7 @@
      "Mount Hood Railroad"
     ],
     [
-     "/museums/powerland-heritage-park-brooks-oregon",
+     "/museums/oregon-rail-heritage-center-portland",
      "Oregon Rail Heritage Foundation"
     ],
     [
@@ -84095,7 +83998,7 @@
      "East Troy Railroad Museum"
     ],
     [
-     "/museums/riverside-and-great-northern-railway-wisconsin-dells",
+     "/museums/wisconsin-great-northern-railroad-trego",
      "Wisconsin Great Northern Railroad"
     ]
    ],
