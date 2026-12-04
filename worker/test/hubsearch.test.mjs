@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
-import { naEvents, naTrains, naServices, naName, naChurches, nfTokens } from '../src/nearall.js';
+import { naEvents, naTrains, naServices, naName, naChurches, nfTokens, naRange } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -220,10 +220,11 @@ await t('quick selectors: Santa, Trains, This weekend and Free work with or with
   const q = page(HOU); const d = q.w.document;
   await new Promise((r) => setTimeout(r, 30));
   const chips = [...d.querySelectorAll('.xn-what [data-xn-k], .xn-what [data-xn-t]')].map((b) => b.firstChild.textContent);
-  assert.equal(d.querySelector('[data-xn-t="wk"] .xn-cnt').textContent, '2', 'this weekend count from near.json');
+  assert.equal(d.querySelector('[data-xn-t="free"] .xn-cnt').textContent, '2', 'free count from near.json');
   assert.equal(d.querySelector('[data-xn-k="train"] .xn-cnt').textContent, '1');
-  assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'This weekend', 'Free']);
-  assert.ok(d.querySelector('.xn-what').nextElementSibling === d.getElementById('xn-hints'), 'right above Near me');
+  assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'Free']);
+  assert.ok(d.querySelector('.xn-when').nextElementSibling === d.getElementById('xn-hints'), 'When right above Near me');
+  assert.deepEqual([...d.querySelectorAll('.xn-when [data-xn-w]')].map((b) => b.textContent), ['Any time', 'Today', 'Tomorrow', 'This weekend', 'Next weekend']);
   assert.equal(d.querySelector('[data-xn-try]').textContent, 'Houston', 'nearby guides replace London and Paris');
   assert.ok(![...d.querySelectorAll('[data-xn-try]')].some((b) => b.textContent === 'London'));
   const click = async (sel) => { d.querySelector(sel).dispatchEvent(new q.w.MouseEvent('click', { bubbles: true })); await new Promise((r) => setTimeout(r, 40)); };
@@ -232,11 +233,13 @@ await t('quick selectors: Santa, Trains, This weekend and Free work with or with
   assert.equal(d.getElementById('xn-head').textContent, 'Santa visits near you');
   assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa')));
   assert.equal(d.querySelector('[data-xn-k="santa"]').getAttribute('aria-pressed'), 'true');
-  await click('[data-xn-t="wk"]');
-  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits this weekend near you');
-  assert.equal(d.querySelector('[data-xn-arf="wk"]').getAttribute('aria-pressed'), 'true');
+  NEAR_CALLS.length = 0;
+  await click('[data-xn-w="wk"]');
+  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits near you this weekend');
+  assert.ok(NEAR_CALLS.some((u) => /from=\d{4}-\d\d-\d\d&to=\d{4}-\d\d-\d\d/.test(u)), 'near.json gets the weekend');
+  assert.ok(d.getElementById('xn-out').innerHTML.includes('Santa visits around you this weekend'));
   const h = await q('houston'); assert.match(h.links[0], /#xf-santa$/);
-  await click('[data-xn-k="santa"]'); await click('[data-xn-t="wk"]');
+  await click('[data-xn-k="santa"]'); await click('[data-xn-w="any"]');
   assert.ok(!(await q('houston')).links[0].includes('#'));
   await q(''); await click('[data-xn-k="train"]');
   assert.ok(d.getElementById('xn-out').innerHTML.includes('href="/christmas-train-rides"'));
@@ -297,6 +300,40 @@ await t('search by name: events, trains and churches named like what was typed, 
   await q('zoo lights'); await new Promise((r) => setTimeout(r, 400));
   assert.ok(d.getElementById('xn-find').innerHTML.includes('Zoo Lights'), 'a kind-only search asks too');
   assert.deepEqual(nfTokens('The Polar Express in Galveston, TX!'), ['polar', 'express', 'galveston', 'tx']);
+});
+
+await t('dates typed in the box: saturday, dec 13, christmas eve, tonight', async () => {
+  const q = page(HOU); const d = q.w.document;
+  NEAR_CALLS.length = 0;
+  await q('houston dec 13'); await new Promise((r) => setTimeout(r, 30));
+  assert.match((await q('houston dec 13')).top, /Houston/);
+  assert.ok(NEAR_CALLS.some((u) => u.includes('from=2026-12-13&to=2026-12-13')));
+  assert.ok(d.getElementById('xn-out').innerHTML.includes('around Houston on Sun, Dec 13'));
+  NEAR_CALLS.length = 0;
+  await q('christmas eve'); await new Promise((r) => setTimeout(r, 30));
+  assert.ok(NEAR_CALLS.some((u) => u.includes('kind=eve') && u.includes('from=2026-12-24')));
+  assert.equal(d.getElementById('xn-head').textContent, 'Christmas Eve services near you on Thu, Dec 24');
+  NEAR_CALLS.length = 0;
+  await q('santa saturday'); await new Promise((r) => setTimeout(r, 30));
+  assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa') && /from=2026-\d\d-\d\d/.test(u)));
+  assert.match(d.getElementById('xn-head').textContent, /^Santa visits near you on Sat, /);
+});
+
+await t('near.json dates: events and trains on the days picked', async () => {
+  const me = { lat: 29.76, lng: -95.37 }, wk = ['2026-12-05', '2026-12-06'];
+  const rows = [
+    { slug: 'run', name: 'Zoo Lights', lat: 29.76, lng: -95.37, s: '2026-11-20', e: '2027-01-03', nocc: 0 },
+    { slug: 'one', name: 'Parade', lat: 29.76, lng: -95.37, s: '2026-12-05', e: '2026-12-05', nocc: 0 },
+    { slug: 'list', name: 'Nutcracker', lat: 29.76, lng: -95.37, s: '2026-12-04', e: '2026-12-28', nocc: 8, nx: '2026-12-04', nxr: '2026-12-13' },
+    { slug: 'off', name: 'Off', lat: 29.76, lng: -95.37, s: '2026-12-04', e: '2026-12-28', nocc: 8, nx: '2026-12-04', nxr: null }];
+  const rg = naRange('2026-12-13', '2026-12-13', '2026-12-03');
+  const ev = naEvents(rows, me, '2026-12-03', wk, '', 600, rg);
+  assert.deepEqual(ev.list.map((x) => [x.u.split('/').pop(), x.nx]), [['run', '2026-12-13'], ['list', '2026-12-13']]);
+  assert.equal(naRange('2026-12-01', '', '2026-12-03').from, '2026-12-03', 'never before today');
+  assert.equal(naRange('2026-12-05', '2027-02-01', '2026-12-03').to, '2026-12-21', 'at most 16 days');
+  const T = { uniq: [{ name: 'Exact', lat: 29.7, lng: -95.4, page: '/e', exact: true, dates: ['2026-12-12', '2026-12-19'] }, { name: 'Span', lat: 29.7, lng: -95.4, page: '/s', start: '2026-11-20', end: '2026-12-23' }] };
+  assert.deepEqual(naTrains(T, me, '2026-12-03', rg).list.map((x) => x.u), ['/s']);
+  assert.deepEqual(naTrains(T, me, '2026-12-03', naRange('2026-12-12', '2026-12-13', '2026-12-03')).list.map((x) => x.u + x.nx), ['/e2026-12-12', '/s2026-12-12']);
 });
 
 console.log(`\n${n} hub search tests passed`);
