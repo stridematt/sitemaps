@@ -3,7 +3,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -10044,7 +10044,13 @@ return await discover(request, await goLive(request, await slimLive(request, awa
       // previous entry point (no longer reached):
 return await handle(request, ctx, env);
     } catch (e) {
-      return fetch(request);
+      // Dec 4 2026: a failed build used to fall through to the plain Squarespace page with no trace. A train page gets
+      // its last good copy instead, and every fall-through carries the error so it can be read from the browser.
+      console.log("serve threw", e && e.stack);
+      const msg = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "").slice(0, 160);
+      const fb = await trGoodFallback(request, env, msg); if (fb) return fb;
+      const r = await fetch(request);
+      try { const o = new Response(r.body, r); o.headers.set("x-rtt-err", msg); return o; } catch (e2) { return r; }
     }
   }
 };
