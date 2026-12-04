@@ -1,0 +1,51 @@
+{
+ "church_id": "trinity-church-wall-street-new-york-ny",
+ "tradition": "Episcopal",
+ "area": "Financial District",
+ "city_name": "New York City",
+ "city_path": "/christmas-eve-services/new-york-ny",
+ "tradition_path": "/christmas-eve-services/new-york-ny-episcopal",
+ "tz_hours": -5,
+ "tz_offset": "-05:00",
+ "tz_label": "Eastern Time",
+ "languages": [
+  "English",
+  "Spanish"
+ ],
+ "website_label": "trinitychurchnyc.org",
+ "church_page": "https://trinitychurchnyc.org/music-events/whats-on/holiday-trinity-2026",
+ "watch": {
+  "url": "https://trinitychurchnyc.org/videos/worship",
+  "label": "Trinity's worship videos",
+  "note": "Trinity posts worship services online. Its Christmas page does not say which Christmas Eve services are livestreamed, so check before you count on it."
+ },
+ "transit": "Nearby subway stops include Wall St (2, 3 and 4, 5) and Rector St (R, W).",
+ "also": [
+  {
+   "when": "Sun, Dec 13 \u00b7 7:00 PM",
+   "what": "A Ceremony of Carols by candlelight",
+   "where": "St. Paul's Chapel",
+   "note": "Free tickets"
+  },
+  {
+   "when": "Sun, Dec 20 \u00b7 7:00 PM",
+   "what": "Christmas Compline by Candlelight",
+   "where": "St. Paul's Chapel",
+   "note": "Christmas anthems by the Trinity Choir"
+  },
+  {
+   "when": "Fri, Dec 25 \u00b7 11:15 AM",
+   "what": "Holy Eucharist: The Nativity of Our Lord",
+   "where": "Trinity Church",
+   "note": "Christmas Day"
+  }
+ ],
+ "svc_notes": {
+  "15:00": "Children and youth perform the Nativity story.",
+  "17:00": "In Spanish, with the Christmas pageant."
+ },
+ "langs": {
+  "17:00": "Spanish"
+ },
+ "city_id": "new-york-ny"
+}
