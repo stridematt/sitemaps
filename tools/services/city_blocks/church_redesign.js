@@ -1,12 +1,14 @@
 // Church-page redesign: removes the book section and old ad slots, collapses long sections into
 // <details> that load one AdSense unit on first open, and rebuilds the JSON-LD so every verified
-// service is an Event (same @ids as the city page). Pure string work, no DOM library needed.
+// service is an Event (same @ids as the city page), and gates outbound church links behind Rally's email pop-up. Pure string work, no DOM library needed.
 // Usage: const out = redesignChurch(html, slug, facts, B)  // B = require('./build_blocks.js')
 // Throws instead of half-editing. Replacements are always functions so '$1' never leaks.
 'use strict';
 const fs = require('fs'), path = require('path');
 const CSS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.css'), 'utf8');
 const JS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.js'), 'utf8');
+const GATE_CSS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.css'), 'utf8');
+const GATE_JS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.js'), 'utf8');
 const ORIGIN = 'https://www.rallytakesthetrain.com';
 const LABELS = { 'ch-like': 'Show more from the church', 'ch-where': 'Show address, directions and contact', 'ch-faq': 'Show questions and answers' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -71,6 +73,7 @@ function redesignChurch(html, slug, F, B) {
     h = h.slice(0, sp[0]) + out + h.slice(sp[1]); log.push('collapsed ' + k);
   }
   h += '<style id="c2v7">' + CSS + '</style><script>' + JS + '</' + 'script>';
+  h += '<style id="rvg-church">' + GATE_CSS + '</style><script>' + GATE_JS + '</' + 'script>';
   // structured data
   const chu = F.churches.find(c => c.page && c.page.split('/').pop() === slug);
   const re = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g; let m, target = null;
