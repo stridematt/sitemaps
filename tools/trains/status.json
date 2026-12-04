@@ -945,5 +945,92 @@
   "note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
   "source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/",
   "checked": "2026-12-04"
+ },
+ "oh-nelsonville": {
+  "status": "update",
+  "few_left": true,
+  "tickets": "Almost sold out online: FareHarbor had seats only on the 6 pm train on December 4 and the 2 pm train on December 19; every other Santa Train is call to book (checked December 4, 2026)",
+  "note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book.",
+  "source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
+  "checked": "2026-12-04"
+ },
+ "ny-utica": {
+  "status": "update",
+  "tickets": "On sale: December 4 and 5 are sold out online, and there are seats on all ten days from December 6 to 21 (checked December 4, 2026)",
+  "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only.",
+  "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
+  "checked": "2026-12-04"
+ },
+ "ca-santacruz": {
+  "status": "update",
+  "tickets": "On sale: December 6 is sold out and several trains are full, but every other evening to December 23 still has seats (checked December 4, 2026)",
+  "note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none.",
+  "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
+  "checked": "2026-12-04"
+ },
+ "co-golden": {
+  "status": "soldout",
+  "tickets": "Sold out: every remaining 2026 show was waitlist only (checked December 4, 2026)",
+  "note": "The Colorado Railroad Museum's FareHarbor calendar lists every show from December 4 to 23 as waitlist.",
+  "source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
+  "checked": "2026-12-04"
+ },
+ "in-north-judson": {
+  "status": "update",
+  "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
+  "note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19.",
+  "source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
+  "checked": "2026-12-04"
+ },
+ "pa-bellefonte": {
+  "status": "update",
+  "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
+  "note": "The Bellefonte Historical Railroad Society's FareHarbor calendar.",
+  "source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
+  "checked": "2026-12-04"
+ },
+ "ga-nashville-santa-train": {
+  "status": "update",
+  "few_left": true,
+  "price": "Coach or Club Car: $49 adults 19 to 64, $47 seniors 65 and up, military and first responders, $37 children 2 to 18; under 2 free; private caboose for up to 8 $455",
+  "price_low": 37.0,
+  "price_high": 49.0,
+  "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
+  "note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car.",
+  "source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
+  "checked": "2026-12-04"
+ },
+ "az-williams": {
+  "status": "update",
+  "price": "$84.99 adults 16 and up, $69.99 children 2 to 15, plus tax and booking fees",
+  "price_low": 69.99,
+  "price_high": 84.99,
+  "tickets": "On sale: seats on both the 5:30 and 7:30 pm trains every night it runs from December 4 to January 3 (checked December 4, 2026)",
+  "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1.",
+  "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
+  "checked": "2026-12-04"
+ },
+ "nc-aberdeen": {
+  "status": "update",
+  "town": "Star",
+  "station": "Carolina Christmas Train, 100 Russell Drive, Star",
+  "headline": "Star: the Carolina Christmas Train on the Aberdeen Carolina & Western",
+  "lat": 35.3975,
+  "lng": -79.7856,
+  "geo_src": "station",
+  "length": "About 50 minutes",
+  "season": "December 10 to 13 and 17 to 20, 2026: evening rides every day, morning rides December 13, 19 and 20",
+  "included": "Twinkling lights, carols, a visit from Santa, and a souvenir cup of hot chocolate with a cookie",
+  "price": "$60 a seat for everyone 2 and up, in every car; under 2 ride free on a lap; tax and booking fees added at checkout",
+  "price_low": 60.0,
+  "price_high": 60.0,
+  "tickets": "On sale online only: seats on all eight days, though a few trains are waitlist only (checked December 4, 2026)",
+  "about": [
+   "The Aberdeen Carolina & Western Railway runs the Carolina Christmas Train from 100 Russell Drive in Star, in Montgomery County, on eight December days. Each ride is about 50 minutes of lights, carols and a visit from Santa, with a souvenir cup of hot chocolate and a cookie for every ticket.",
+   "Tickets are sold online only, and the railroad cannot change a reservation once it is made, so pick your car and time carefully. Every seat is $60 for anyone 2 and up, and there are no wheelchair accessible cars this year."
+  ],
+  "note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star.",
+  "source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
+  "checked": "2026-12-04"
  }
 }

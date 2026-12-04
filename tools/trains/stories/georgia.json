@@ -328,7 +328,7 @@
    {
     "h": "Dates and times",
     "p": [
-     "Saturday December 12, 2026 has trains at 11:00 am and 1:30 pm. Sunday December 13 has trains at 1:30 and 4:00 pm. Saturday December 19 has three: 8:30 am, 11:00 am and 1:30 pm. The 8:30 am train on the 19th is the earliest of the season, handy if you want the rest of the day free."
+     "Saturday December 12, 2026 has trains at 8:30 am, 11:00 am and 1:30 pm. Sunday December 13 has trains at 1:30 and 4:00 pm. Saturday December 19 has three: 8:30 am, 11:00 am and 1:30 pm. The two 8:30 am trains are the earliest of the season, handy if you want the rest of the day free, and when we checked on December 4 the one on the 12th was the only train left with seats; the rest had gone to a waitlist."
     ]
    },
    {
@@ -355,7 +355,7 @@
   "qa": [
    [
     "When is the Azalea Sprinter Santa Train in 2026?",
-    "December 12 at 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia."
+    "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. Most trains were waitlist only by December 4."
    ],
    [
     "How much is the Nashville, Georgia Santa Train?",
@@ -373,9 +373,10 @@
   "teaser": "A two-hour South Georgia Santa ride from Nashville's Farmers Market with unlimited hot cocoa and one-on-one time with Santa for every family, on December 12, 13 and 19.",
   "sources": [
    "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
-   "https://azaleasprinter.com/about-us/"
+   "https://azaleasprinter.com/about-us/",
+   "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-04"
  },
  "ga-plains": {
   "lede": "The SAM Shortline's Plains Christmas Lighting train ran on Saturday, November 28, 2026: an evening trip from Georgia Veterans State Park near Cordele to Plains, with Santa on board for the ride out and a two-hour layover for the town's Christmas activities. It is over for this year. The railroad's two December Santa trains, the Candy Cane Express and the Cordele Holiday Train, have their own pages here.",

@@ -1742,7 +1742,7 @@ function trPicker(t, byDay, day, tiers, st) {
 <p class="rtt-pk__lbl"><i>1</i>Pick a day</p><div class="rtt-pk__days" role="radiogroup" aria-label="Day">${entries.map(dayBtn).join("")}</div>
 <p class="rtt-pk__lbl"><i>2</i>Pick a departure</p><div class="rtt-pk__times" role="radiogroup" aria-label="Departure time">${firstTimes}</div>
 <div class="rtt-pk__go"><p class="rtt-pk__sum" data-pk-sum aria-live="polite">${firstOpen ? `Your train: <b>${trEsc(label(firstOpen[0]))}</b><small>Now pick a departure.</small>` : "Pick a day to see its departures."}</p><a class="rtt-pk__btn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-pk-go>${st.k === "sold" ? "Check for returned seats" : "Get tickets"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${rr} (opens in a new tab)</span></a>
-<p class="rtt-pk__note">${trV(t, "pkn", [`${rr} sells these tickets; Rally does not. Pick the same day and time on its page, which opens in a new tab.`, `Booking happens on ${rr}&rsquo;s own site (new tab). Choose this day and departure again there.`, `You buy from ${rr} directly. In the new tab, select the same date and train time.`, `Rally takes no cut: ${rr} sells every seat. Match the day and time on its booking page (new tab).`])}</p></div>
+<p class="rtt-pk__note">${trV(t, "pkn", [`${rr} sells these tickets; Rally does not. Pick the same day and time on its page, which opens in a new tab.`, `Booking happens on ${rr}&rsquo;s own site (new tab). Choose this day and departure again there.`, `You buy from ${rr} directly. In the new tab, select the same date and train time.`, t.fhdn ? `${rr} sells every seat through FareHarbor. Match the day and time on its booking page (new tab).` : `Rally takes no cut: ${rr} sells every seat. Match the day and time on its booking page (new tab).`])}</p></div>
 </section><div class="rtt-pk__bar" aria-hidden="true"><span data-pk-bar></span><a href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" tabindex="-1" data-pk-bar-go>Get tickets →</a></div>${TR_PK_JS}${trGate(t)}`;
 }
 
@@ -2469,7 +2469,8 @@ function trTixQa(t, day) {
   const price = t.free ? "It's free" + (t.price && /donat/i.test(t.price) ? `: ${t.price.replace(/^free[,:;.]?\s*/i, "")}` : ".") : t.price ? `${trCap(String(t.price).replace(/\.$/, ""))}.` : t.price_low != null ? `From ${trMoney(t.price_low)} a ticket.` : "";
   if (!price) return null;
   const sale = cs === "ended" ? `The ${TR_YEAR} season is over.` : t.sold_out || cs === "sold" ? `Every ${TR_YEAR} date shows sold out for now; ${rr} sometimes releases returned seats.` : cs === "few" ? "Only a few seats are left on some dates, so book soon." : /on sale/i.test(t.tickets || "") && !/not (?:yet )?on sale|no longer on sale|goes? on sale|will (?:go|be) on sale|coming soon/i.test(t.tickets || "") ? "Tickets are on sale now." : "";
-  const where = `Buy only from ${rr}${t.book ? `${/s$/.test(rr) ? "'" : "'s"} own site` : ""}: Rally never sells tickets.`;
+  // Dec 4 2026: a FareHarbor (FHDN) ride books through the railroad's FareHarbor page, not "its own site"
+  const where = t.fhdn ? `${rr} sells every ticket through FareHarbor; Rally never sells tickets itself.` : `Buy only from ${rr}${t.book ? `${/s$/.test(rr) ? "'" : "'s"} own site` : ""}: Rally never sells tickets.`;
   return [`How much are ${nm} tickets?`, [price, sale, cs === "ended" || cs === "sold" ? "" : trSeasonNow(t, day), where].filter(Boolean).join(" ")];
 }
 function trTixBox(t, day, tix) {

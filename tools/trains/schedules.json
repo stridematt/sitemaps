@@ -494,7 +494,16 @@
 "17:30",
 "19:30"
 ],
+"2026-12-04": [
+"17:30",
+"19:30"
+],
+"2026-12-05": [
+"17:30",
+"19:30"
+],
 "2026-12-06": [
+"17:30",
 "19:30"
 ],
 "2026-12-07": [
@@ -509,7 +518,16 @@
 "17:30",
 "19:30"
 ],
+"2026-12-11": [
+"17:30",
+"19:30"
+],
+"2026-12-12": [
+"17:30",
+"19:30"
+],
 "2026-12-13": [
+"17:30",
 "19:30"
 ],
 "2026-12-14": [
@@ -525,7 +543,40 @@
 "19:30"
 ],
 "2026-12-17": [
-"17:30"
+"17:30",
+"19:30"
+],
+"2026-12-18": [
+"17:30",
+"19:30"
+],
+"2026-12-19": [
+"17:30",
+"19:30"
+],
+"2026-12-20": [
+"17:30",
+"19:30"
+],
+"2026-12-21": [
+"17:30",
+"19:30"
+],
+"2026-12-22": [
+"17:30",
+"19:30"
+],
+"2026-12-23": [
+"17:30",
+"19:30"
+],
+"2026-12-24": [
+"17:30",
+"19:30"
+],
+"2026-12-26": [
+"17:30",
+"19:30"
 ],
 "2026-12-27": [
 "17:30",
@@ -553,16 +604,27 @@
 ]
 },
 "sold": [],
-"tiers": [],
-"fee": "Prices do not include tax.",
+"tiers": [
+[
+"Child (2-15)",
+69.99,
+""
+],
+[
+"Adult (16+)",
+84.99,
+""
+]
+],
+"fee": "Taxes and booking fees are added at checkout.",
 "minutes": 90,
-"range": "12-03 to 01-03",
+"range": null,
 "boards": null,
-"source": "https://secure.thetrain.com/reserve/polar?season=current",
+"source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
-"departures": 29
+"checked": "2026-12-04",
+"departures": 56
 },
 "az-clarkdale": {
 "sched": {
@@ -1485,7 +1547,9 @@
 "18:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-06"
+],
 "tiers": [
 [
 "Adult",
@@ -1515,12 +1579,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-05 to 12-23",
+"range": null,
 "boards": "In front of the Merry Go Round, Santa Cruz Beach Boardwalk",
-"source": "https://roaringcamp.com/holiday-lights/",
+"source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 30
 },
 "ca-irvine": {
@@ -2461,7 +2525,28 @@
 "20:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-07",
+"2026-12-08",
+"2026-12-09",
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-14",
+"2026-12-15",
+"2026-12-16",
+"2026-12-17",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
 "tiers": [
 [
 "Standard seating, ages 2-15",
@@ -2493,10 +2578,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://coloradorailroadmuseum.org/polar-express/",
+"source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 144
 },
 "co-durango": {
@@ -4844,7 +4929,10 @@
 "16:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-13",
+"2026-12-19"
+],
 "tiers": [
 [
 "Child, coach (2-18)",
@@ -4886,10 +4974,10 @@
 "minutes": 120,
 "range": null,
 "boards": null,
-"source": "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
+"source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 12
 },
 "ga-savannah": {
@@ -5687,16 +5775,31 @@
 "Coach, adult (16+)",
 30.0,
 ""
+],
+[
+"First Class lounge, Monon car Lynne",
+35.0,
+"per person"
+],
+[
+"First Class private room, Monon car Lynne (up to 3)",
+110.0,
+"per room"
+],
+[
+"First Class private car, N&W 300 (up to 15)",
+875.0,
+"per car"
 ]
 ],
 "fee": "Plus a booking fee.",
 "minutes": 60,
 "range": null,
 "boards": null,
-"source": "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
+"source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 25
 },
 "in-hesston": {
@@ -10160,60 +10263,90 @@
 "sched": {
 "2026-12-04": [
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-05": [
+"13:30",
 "14:00",
+"16:30",
 "17:00",
 "19:30"
 ],
 "2026-12-06": [
 "14:00",
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-10": [
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-11": [
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-12": [
+"13:30",
 "14:00",
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-13": [
+"13:30",
 "14:00",
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-17": [
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-18": [
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-19": [
+"13:30",
 "14:00",
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-20": [
+"13:30",
 "14:00",
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ],
 "2026-12-21": [
+"16:30",
 "17:00",
+"19:00",
 "19:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-04",
+"2026-12-05"
+],
 "tiers": [
 [
 "Child (2-12), coach",
@@ -10238,13 +10371,13 @@
 ],
 "fee": null,
 "minutes": 120,
-"range": "12-04 to 12-21",
+"range": null,
 "boards": null,
-"source": "https://adirondackrr.com/utica/polar-express/",
+"source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
-"departures": 30
+"checked": "2026-12-04",
+"departures": 57
 },
 "ny-medina": {
 "sched": {},
@@ -11188,18 +11321,82 @@
 "departures": 25
 },
 "nc-aberdeen": {
-"sched": {},
+"sched": {
+"2026-12-10": [
+"17:00",
+"19:00"
+],
+"2026-12-11": [
+"17:00",
+"19:00"
+],
+"2026-12-12": [
+"15:00",
+"17:00",
+"19:00"
+],
+"2026-12-13": [
+"09:00",
+"11:00",
+"15:00",
+"17:00",
+"19:00"
+],
+"2026-12-17": [
+"17:00",
+"19:00"
+],
+"2026-12-18": [
+"17:00",
+"19:00"
+],
+"2026-12-19": [
+"09:00",
+"11:00",
+"15:00",
+"17:00",
+"19:00"
+],
+"2026-12-20": [
+"09:00",
+"11:00",
+"15:00",
+"17:00",
+"19:00"
+]
+},
 "sold": [],
-"tiers": [],
-"fee": null,
-"minutes": null,
+"tiers": [
+[
+"Summit View dome car, upper level (2 and up)",
+60.0,
+"per seat"
+],
+[
+"Summit View dome car, lower level (2 and up)",
+60.0,
+"per seat"
+],
+[
+"Double Diner cars (2 and up)",
+60.0,
+"per seat"
+],
+[
+"Infant in lap (under 2)",
+0.0,
+""
+]
+],
+"fee": "Taxes and booking fees are added at checkout.",
+"minutes": 50,
 "range": null,
-"boards": null,
-"source": "https://www.acwr.com/entertainment",
-"status": "none",
-"from": "season",
-"checked": "2026-12-02",
-"departures": 0
+"boards": "100 Russell Drive, Star",
+"source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
+"departures": 26
 },
 "nc-asheville": {
 "sched": {
@@ -11665,7 +11862,17 @@
 "14:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-06",
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-17",
+"2026-12-18",
+"2026-12-20"
+],
 "tiers": [
 [
 "Under 3 (on lap)",
@@ -11690,12 +11897,12 @@
 ],
 "fee": null,
 "minutes": 120,
-"range": "11-28 to 12-20",
+"range": "Nov 28 - Dec 20, 2026",
 "boards": null,
-"source": "https://www.hvsry.org/train-rides/santa/",
+"source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 26
 },
 "oh-mount-perry-santa-train": {
@@ -14001,10 +14208,10 @@
 "minutes": 60,
 "range": null,
 "boards": null,
-"source": "https://bellefontetrain.org/candycane",
+"source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 15
 },
 "pa-titusville": {

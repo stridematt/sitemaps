@@ -213,6 +213,38 @@
     "ca-griffith-park-holiday-lights": [
       "griffithparktrainrides",
       501055
+    ],
+    "oh-nelsonville": [
+      "hvsry",
+      100563
+    ],
+    "ny-utica": [
+      "adirondackrr",
+      371547
+    ],
+    "ca-santacruz": [
+      "roaringcamp",
+      188951
+    ],
+    "in-north-judson": [
+      "hoosiervalley",
+      457853
+    ],
+    "nc-aberdeen": [
+      "acwr",
+      459939
+    ],
+    "pa-bellefonte": [
+      "bellefontetrain",
+      583740
+    ],
+    "ga-nashville-santa-train": [
+      "azaleasprinter",
+      667415
+    ],
+    "az-williams": [
+      "thetrain",
+      728844
     ]
   }
 }

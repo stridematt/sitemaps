@@ -745,8 +745,8 @@
    {
     "h": "Dates, times and the two classes",
     "p": [
-     "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
-     "Standard class rides the open canopy cars at $58.25 for adults and $38.11 for children. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
+     "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
+     "Standard class rides the open canopy cars at $58.25 for adults 13 and up and $38.11 for children 2 to 12. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
     ]
    },
    {
@@ -772,7 +772,7 @@
   "qa": [
    [
     "When is the Santa Cruz Holiday Lights Train in 2026?",
-    "December 5 and 6 and every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk."
+    "December 5 and 6 and every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5 and 19, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk."
    ],
    [
     "How much is the Roaring Camp Holiday Lights Train?",
@@ -794,9 +794,10 @@
   "teaser": "An hour-long ride from the Santa Cruz Beach Boardwalk in vintage cars covered in lights, through city streets to the forest edge, with Santa, live sing-along music, hot cider and a $10 Boardwalk card in every ticket.",
   "sources": [
    "https://roaringcamp.com/holiday-lights/",
-   "https://roaringcamp.com/historical-facts/"
+   "https://roaringcamp.com/historical-facts/",
+   "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-04"
  },
  "ca-travel-town-north-pole-railway": {
   "lede": "North Pole Railway is a ticketed Christmas evening at Travel Town in Griffith Park, 5200 Zoo Drive, Los Angeles, built around a short simulated train trip to the North Pole. You sit in a real train car that stays put while window effects, lighting, sound and live characters make the journey, then explore the lit-up Historic Train Pavilion, food and craft booths, Santa's workshop and s'mores pits. Know what is included before you go, because most extras cost more.",

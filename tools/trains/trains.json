@@ -1952,15 +1952,27 @@
    ],
    "dates": [
     "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
     "2026-12-06",
     "2026-12-07",
     "2026-12-09",
     "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
     "2026-12-13",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-24",
+    "2026-12-26",
     "2026-12-27",
     "2026-12-28",
     "2026-12-29",
@@ -1976,11 +1988,11 @@
    "length": "A little over an hour on the train, about 90 minutes in all",
    "minutes": 150,
    "included": "Hot chocolate and chocolate chip cookies while the story is read, and Santa and his reindeer at the North Pole; Mrs. Claus story time and photos with Santa at the depot",
-   "price": "From about $50; adult fares are for 16 and up, child fares for 2 to 15; hotel packages available",
-   "price_low": 50.0,
-   "price_high": 50.0,
+   "price": "$84.99 adults 16 and up, $69.99 children 2 to 15, plus tax and booking fees",
+   "price_low": 69.99,
+   "price_high": 84.99,
    "free": false,
-   "tickets": "On sale now; as of Nov 2, 2026 the booking calendar shows no seats on Nov 27 and 28 or Dec 5, 12, 19 and 20, none on the 7:30 pm train Dec 4, 11, 18 and 21, and the 5:30 pm trains Dec 18 and 21 and the 7:30 pm Christmas Eve train almost gone; the railway opens each season a year ahead",
+   "tickets": "On sale: seats on both the 5:30 and 7:30 pm trains every night it runs from December 4 to January 3 (checked December 4, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2013,7 +2025,16 @@
      "17:30",
      "19:30"
     ],
+    "2026-12-04": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-05": [
+     "17:30",
+     "19:30"
+    ],
     "2026-12-06": [
+     "17:30",
      "19:30"
     ],
     "2026-12-07": [
@@ -2028,7 +2049,16 @@
      "17:30",
      "19:30"
     ],
+    "2026-12-11": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-12": [
+     "17:30",
+     "19:30"
+    ],
     "2026-12-13": [
+     "17:30",
      "19:30"
     ],
     "2026-12-14": [
@@ -2044,7 +2074,40 @@
      "19:30"
     ],
     "2026-12-17": [
-     "17:30"
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-18": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-19": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-20": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-21": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-22": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-23": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-24": [
+     "17:30",
+     "19:30"
+    ],
+    "2026-12-26": [
+     "17:30",
+     "19:30"
     ],
     "2026-12-27": [
      "17:30",
@@ -2071,10 +2134,10 @@
      "19:30"
     ]
    },
-   "fee_note": "Prices do not include tax.",
-   "sched_src": "https://secure.thetrain.com/reserve/polar?season=current",
-   "sched_checked": "2026-12-03",
-   "departures": 29,
+   "fee_note": "Taxes and booking fees are added at checkout.",
+   "sched_src": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 56,
    "story": {
     "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
     "sections": [
@@ -2145,7 +2208,22 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ]
+   ],
+   "tiers": [
+    [
+     "Child (2-15)",
+     69.99,
+     ""
+    ],
+    [
+     "Adult (16+)",
+     84.99,
+     ""
+    ]
+   ],
+   "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1.",
+   "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -4864,7 +4942,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "On sale now; as of Nov 2, 2026 every date still has seats",
+   "tickets": "On sale: December 6 is sold out and several trains are full, but every other evening to December 23 still has seats (checked December 4, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free",
@@ -4979,8 +5057,8 @@
      ""
     ]
    ],
-   "sched_src": "https://roaringcamp.com/holiday-lights/",
-   "sched_checked": "2026-12-03",
+   "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 30,
    "story": {
     "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
@@ -4988,8 +5066,8 @@
      {
       "h": "Dates, times and the two classes",
       "p": [
-       "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
-       "Standard class rides the open canopy cars at $58.25 for adults and $38.11 for children. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
+       "The Holiday Lights Train runs December 5 and 6, then every evening from December 12 to 23, at 5:00 and 6:30 pm, with a later 8:00 pm train on Saturdays December 5 and 19; Roaring Camp says it may add departures without notice. From December 26 to 31 the same cars run as the New Year's Train with light-up hula hoopers and a live DJ.",
+       "Standard class rides the open canopy cars at $58.25 for adults 13 and up and $38.11 for children 2 to 12. First class rides the enclosed coach cars at $74.15 and $48.71. Children under 2 ride free; everyone 2 and up needs a ticket. Every ticket includes a $10 Boardwalk card for games and activities, so plan a little time at the Boardwalk before or after. A private coach for up to 40 costs $3,000."
       ]
      },
      {
@@ -5015,7 +5093,7 @@
     "qa": [
      [
       "When is the Santa Cruz Holiday Lights Train in 2026?",
-      "December 5 and 6 and every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk."
+      "December 5 and 6 and every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5 and 19, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk."
      ],
      [
       "How much is the Roaring Camp Holiday Lights Train?",
@@ -5037,9 +5115,10 @@
     "teaser": "An hour-long ride from the Santa Cruz Beach Boardwalk in vintage cars covered in lights, through city streets to the forest edge, with Santa, live sing-along music, hot cider and a $10 Boardwalk card in every ticket.",
     "sources": [
      "https://roaringcamp.com/holiday-lights/",
-     "https://roaringcamp.com/historical-facts/"
+     "https://roaringcamp.com/historical-facts/",
+     "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-04"
    },
    "notes": [],
    "near_city": [
@@ -5047,7 +5126,13 @@
     "Santa Cruz",
     13,
     0
-   ]
+   ],
+   "sold_dates": [
+    "2026-12-06"
+   ],
+   "status_note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none.",
+   "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -7039,8 +7124,8 @@
    "price_low": 80.0,
    "price_high": 80.0,
    "free": false,
-   "tickets": "On sale now; as of Nov 2, 2026 Standard Seating is left only at 8:00 pm on Nov 30 and Dec 1, 2, 8 and 9, and First Class tables of four remain on some dates from Nov 8 to Dec 16",
-   "sold_out": false,
+   "tickets": "Sold out: every remaining 2026 show was waitlist only (checked December 4, 2026)",
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; lap riders under 2 free",
    "ages": null,
@@ -7340,8 +7425,8 @@
      "per table"
     ]
    ],
-   "sched_src": "https://coloradorailroadmuseum.org/polar-express/",
-   "sched_checked": "2026-12-02",
+   "sched_src": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 144,
    "story": {
     "lede": "At the Colorado Railroad Museum in Golden, The Polar Express is a show in three acts: a cabaret and the Hot Chocolate number in a heated pavilion, a coal-fired steam engine rolling out of the dark beside the 15-acre railyard, then a ride to the North Pole and a visit with Santa. Shows start at 5:00, 6:30 and 8:00 pm, daily from November 27 to December 23, and the museum says it has sold out ahead every year since 2020.",
@@ -7417,7 +7502,60 @@
     "Golden",
     6,
     0
-   ]
+   ],
+   "sold_dates": [
+    "2026-11-06",
+    "2026-11-07",
+    "2026-11-08",
+    "2026-11-09",
+    "2026-11-10",
+    "2026-11-11",
+    "2026-11-12",
+    "2026-11-13",
+    "2026-11-14",
+    "2026-11-15",
+    "2026-11-16",
+    "2026-11-17",
+    "2026-11-18",
+    "2026-11-19",
+    "2026-11-20",
+    "2026-11-21",
+    "2026-11-22",
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23"
+   ],
+   "status_note": "The Colorado Railroad Museum's FareHarbor calendar lists every show from December 4 to 23 as waitlist.",
+   "status_source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -14454,13 +14592,13 @@
    "length": "About 2 hours round trip",
    "minutes": 120,
    "included": "Unlimited hot cocoa for every rider and one-on-one time with Santa for each family",
-   "price": "Fares on the operator’s site; under 2 free",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach or Club Car: $49 adults 19 to 64, $47 seniors 65 and up, military and first responders, $37 children 2 to 18; under 2 free; private caboose for up to 8 $455",
+   "price_low": 37.0,
+   "price_high": 49.0,
    "free": false,
-   "tickets": "Sold out Dec 12 at 1:30 pm and Dec 19 at 1:30 pm; seats left on the other five departures as of Nov 2, 2026",
+   "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages; under 2 ride free",
    "ages": null,
    "book": "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
@@ -14535,8 +14673,8 @@
      ""
     ]
    ],
-   "sched_src": "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
-   "sched_checked": "2026-12-02",
+   "sched_src": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 12,
    "story": {
     "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose.",
@@ -14544,7 +14682,7 @@
      {
       "h": "Dates and times",
       "p": [
-       "Saturday December 12, 2026 has trains at 11:00 am and 1:30 pm. Sunday December 13 has trains at 1:30 and 4:00 pm. Saturday December 19 has three: 8:30 am, 11:00 am and 1:30 pm. The 8:30 am train on the 19th is the earliest of the season, handy if you want the rest of the day free."
+       "Saturday December 12, 2026 has trains at 8:30 am, 11:00 am and 1:30 pm. Sunday December 13 has trains at 1:30 and 4:00 pm. Saturday December 19 has three: 8:30 am, 11:00 am and 1:30 pm. The two 8:30 am trains are the earliest of the season, handy if you want the rest of the day free, and when we checked on December 4 the one on the 12th was the only train left with seats; the rest had gone to a waitlist."
       ]
      },
      {
@@ -14571,7 +14709,7 @@
     "qa": [
      [
       "When is the Azalea Sprinter Santa Train in 2026?",
-      "December 12 at 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia."
+      "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. Most trains were waitlist only by December 4."
      ],
      [
       "How much is the Nashville, Georgia Santa Train?",
@@ -14589,9 +14727,10 @@
     "teaser": "A two-hour South Georgia Santa ride from Nashville's Farmers Market with unlimited hot cocoa and one-on-one time with Santa for every family, on December 12, 13 and 19.",
     "sources": [
      "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
-     "https://azaleasprinter.com/about-us/"
+     "https://azaleasprinter.com/about-us/",
+     "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-04"
    },
    "notes": [],
    "near_city": [
@@ -14599,7 +14738,14 @@
     "Valdosta",
     8,
     25
-   ]
+   ],
+   "sold_dates": [
+    "2026-12-13",
+    "2026-12-19"
+   ],
+   "status_note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car.",
+   "status_source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -17196,7 +17342,7 @@
    "price_low": 20.0,
    "price_high": 20.0,
    "free": false,
-   "tickets": "On sale now",
+   "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; up to age 2 free on a lap",
@@ -17286,11 +17432,26 @@
      "Coach, adult (16+)",
      30.0,
      ""
+    ],
+    [
+     "First Class lounge, Monon car Lynne",
+     35.0,
+     "per person"
+    ],
+    [
+     "First Class private room, Monon car Lynne (up to 3)",
+     110.0,
+     "per room"
+    ],
+    [
+     "First Class private car, N&W 300 (up to 15)",
+     875.0,
+     "per car"
     ]
    ],
    "fee_note": "Plus a booking fee.",
-   "sched_src": "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
-   "sched_checked": "2026-12-02",
+   "sched_src": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 25,
    "story": {
     "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 5, 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked, but Coach and Economy Coach were still listed for sale.",
@@ -17385,7 +17546,10 @@
     "Valparaiso",
     4,
     23
-   ]
+   ],
+   "status_note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19.",
+   "status_source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -33491,8 +33655,11 @@
    "station": "Utica Union Station, Utica",
    "season": "Late November through December 20, 2026; departures at 2:00 (select weekends), 5:00 and 7:30 pm",
    "times": [
+    "13:30",
     "14:00",
+    "16:30",
     "17:00",
+    "19:00",
     "19:30"
    ],
    "dates": [
@@ -33521,7 +33688,7 @@
    "price_low": 39.0,
    "price_high": 47.0,
    "free": false,
-   "tickets": "On sale since April 1, 2026; as of Nov 2, 2026 the 5:00 pm trains on Dec 5 and 12 are sold out, and only a few seats are left on Nov 27 (5:00 pm), Nov 28 (2:00 and 5:00 pm), Dec 5 (2:00 and 7:30 pm), Dec 12 (2:00 and 7:30 pm) and Dec 19 (5:00 pm)",
+   "tickets": "On sale: December 4 and 5 are sold out online, and there are seats on all ten days from December 6 to 21 (checked December 4, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 9",
@@ -33559,56 +33726,83 @@
    "sched": {
     "2026-12-04": [
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-05": [
+     "13:30",
      "14:00",
+     "16:30",
      "17:00",
      "19:30"
     ],
     "2026-12-06": [
      "14:00",
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-10": [
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-11": [
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-12": [
+     "13:30",
      "14:00",
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-13": [
+     "13:30",
      "14:00",
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-17": [
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-18": [
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-19": [
+     "13:30",
      "14:00",
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-20": [
+     "13:30",
      "14:00",
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ],
     "2026-12-21": [
+     "16:30",
      "17:00",
+     "19:00",
      "19:30"
     ]
    },
@@ -33634,9 +33828,9 @@
      ""
     ]
    ],
-   "sched_src": "https://adirondackrr.com/utica/polar-express/",
-   "sched_checked": "2026-12-03",
-   "departures": 30,
+   "sched_src": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 57,
    "story": {
     "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours.",
     "sections": [
@@ -33705,7 +33899,14 @@
     "Utica",
     9,
     0
-   ]
+   ],
+   "sold_dates": [
+    "2026-12-04",
+    "2026-12-05"
+   ],
+   "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only.",
+   "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -37040,37 +37241,52 @@
   },
   {
    "about": [
-    "The Aberdeen Carolina & Western is a working freight short line near Pinehurst that also runs a fleet of restored private cars, and in December it sells the Carolina Christmas Train out of Aberdeen. Family class is the one for kids: about 50 minutes with lights, holiday music, cocoa and a cookie, and Santa on board. There are morning family rides as well as evening ones.",
-    "Read the listing before you buy. The railroad also sells an adults-only Holiday Mix and Mingle car on the same dates, which is a different ticket. Tickets went on sale in August and go quickly, so check what is left soon."
+    "The Aberdeen Carolina & Western Railway runs the Carolina Christmas Train from 100 Russell Drive in Star, in Montgomery County, on eight December days. Each ride is about 50 minutes of lights, carols and a visit from Santa, with a souvenir cup of hot chocolate and a cookie for every ticket.",
+    "Tickets are sold online only, and the railroad cannot change a reservation once it is made, so pick your car and time carefully. Every seat is $60 for anyone 2 and up, and there are no wheelchair accessible cars this year."
    ],
    "id": "nc-aberdeen",
    "anchor": "ride-aberdeen",
    "state": "north-carolina",
    "st": "NC",
    "guide": "/blog/christmas-train-ride-north-carolina",
-   "headline": "Aberdeen: the Carolina Christmas Train in the Sandhills",
-   "town": "Aberdeen",
+   "headline": "Star: the Carolina Christmas Train on the Aberdeen Carolina & Western",
+   "town": "Star",
    "tag": "Christmas train",
    "licensed": false,
    "railroad": "Aberdeen Carolina & Western Railway",
    "railroad_url": "https://www.acwr.com/",
-   "station": "Carolina Christmas Train, WYE Welcome Station, Aberdeen",
-   "season": "December 10 to 13 and 17 to 20, 2026, as advertised; family class includes morning rides",
-   "times": [],
-   "dates": [],
-   "exact": false,
+   "station": "Carolina Christmas Train, 100 Russell Drive, Star",
+   "season": "December 10 to 13 and 17 to 20, 2026: evening rides every day, morning rides December 13, 19 and 20",
+   "times": [
+    "09:00",
+    "11:00",
+    "15:00",
+    "17:00",
+    "19:00"
+   ],
+   "dates": [
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
    "start": "2026-12-10",
    "end": "2026-12-20",
    "dated": true,
    "tz": "-05:00",
-   "length": "About 50 minutes in family class",
+   "length": "About 50 minutes",
    "minutes": 50,
-   "included": "Twinkling lights, holiday music, cocoa, a cookie and Santa in family class",
-   "price": "Varies by class; family class listings have been about $60",
+   "included": "Twinkling lights, carols, a visit from Santa, and a souvenir cup of hot chocolate with a cookie",
+   "price": "$60 a seat for everyone 2 and up, in every car; under 2 ride free on a lap; tax and booking fees added at checkout",
    "price_low": 60.0,
    "price_high": 60.0,
    "free": false,
-   "tickets": "On sale since August 14; nearly sold out as of Nov 2, 2026: the Dec 12 3:00 pm ride and the Dec 19 and 20 11:00 am morning rides are sold out, and most other rides are down to a handful of seats",
+   "tickets": "On sale online only: seats on all eight days, though a few trains are waitlist only (checked December 4, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages in family class; the Mix & Mingle car is adults only",
@@ -37085,14 +37301,145 @@
    "name": "Carolina Christmas Train at Aberdeen Carolina & Western Railway",
    "event": null,
    "museum": null,
-   "lat": 35.13459,
-   "lng": -79.43545,
+   "lat": 35.3975,
+   "lng": -79.7856,
    "image": null,
-   "geo_src": "town",
+   "geo_src": "station",
    "page": "/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen",
-   "sched_src": "https://www.acwr.com/entertainment",
-   "sched_checked": "2026-12-02",
-   "departures": 0
+   "sched_src": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 26,
+   "sched": {
+    "2026-12-10": [
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-11": [
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-12": [
+     "15:00",
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-13": [
+     "09:00",
+     "11:00",
+     "15:00",
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-17": [
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-18": [
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-19": [
+     "09:00",
+     "11:00",
+     "15:00",
+     "17:00",
+     "19:00"
+    ],
+    "2026-12-20": [
+     "09:00",
+     "11:00",
+     "15:00",
+     "17:00",
+     "19:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Summit View dome car, upper level (2 and up)",
+     60.0,
+     "per seat"
+    ],
+    [
+     "Summit View dome car, lower level (2 and up)",
+     60.0,
+     "per seat"
+    ],
+    [
+     "Double Diner cars (2 and up)",
+     60.0,
+     "per seat"
+    ],
+    [
+     "Infant in lap (under 2)",
+     0.0,
+     ""
+    ]
+   ],
+   "fee_note": "Taxes and booking fees are added at checkout.",
+   "status_note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star.",
+   "status_source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa working his way through to every family. Each ticket comes with a souvenir cup of hot chocolate and a cookie, and every seat is $60.",
+    "sections": [
+     {
+      "h": "Merry & Bright or Sugar & Spice",
+      "p": [
+       "The railroad sells the season as two rides. Merry & Bright is the morning ride, at 9:00 and 11:00 am on Sunday December 13, Saturday December 19 and Sunday December 20, 2026. Sugar & Spice is the afternoon and evening ride: 5:00 and 7:00 pm on Thursdays and Fridays (December 10, 11, 17 and 18), and 3:00, 5:00 and 7:00 pm on Saturdays and Sundays (December 12, 13, 19 and 20).",
+       "Both rides are the same length and the same price, so the choice is about your day. The 5:00 and 7:00 pm trains run after dark; the morning trains are back before lunch. When we checked the booking calendar on December 4, every day still had seats, but the 5:00 pm trains on December 10 and 18, the 3:00 and 5:00 pm trains on December 19 and the 11:00 am trains on December 19 and 20 had gone to a waitlist."
+      ]
+     },
+     {
+      "h": "Which car to sit in",
+      "p": [
+       "Every seat costs the same, $60 for adults and for children 2 and up, with tax and a booking fee added at checkout, so picking a car is about where you sit, not what you pay. The Summit View is a double-deck dome car built in 1954 for the Santa Fe. Upstairs, under the glass, 66 seats share a view the full length of the car; downstairs there are 20 more at ground level. Seating is in booths for four at a table, so a family of four can have a table to itself. The railroad also sells seats in its Double Diner cars at the same price.",
+       "Children under 2 ride free on a lap and need no ticket of their own. The checkout asks for at least one adult ticket before it will take a child's."
+      ]
+     },
+     {
+      "h": "Before you book",
+      "p": [
+       "Tickets are sold online only, and the railroad says it cannot change a reservation once it is made, so check the date, the time and the car before you pay. None of the cars is wheelchair accessible this season. The railroad cannot promise the cookies come from a nut free kitchen, so tell your car attendant about any allergy when you board.",
+       "On the same December dates the railroad also sells an adults only Holiday Mix & Mingle ride and a Holiday Tea. Those are separate tickets, and neither is the family ride, so make sure the listing you open says Carolina Christmas Train."
+      ]
+     },
+     {
+      "h": "Why a railroad named for Aberdeen leaves from Star",
+      "p": [
+       "The Aberdeen Carolina & Western is a freight short line founded in 1987 that serves central North Carolina. It began by taking over the old Norfolk Southern branch between Aberdeen and Star, and Star is where its Christmas train now boards, beside the STARworks arts center at the Russell Drive address. The Carolina Christmas Train began as the company's first holiday train from Star, and the railroad has since added more passenger rides, including the Magenta Train it opened in Charlotte's NoDa neighborhood in October 2026."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Carolina Christmas Train in 2026?",
+      "December 10 to 13 and 17 to 20, 2026. Evening rides leave at 5:00 and 7:00 pm on Thursdays and Fridays and at 3:00, 5:00 and 7:00 pm on Saturdays and Sundays, and morning rides leave at 9:00 and 11:00 am on December 13, 19 and 20, from 100 Russell Drive, Star, North Carolina."
+     ],
+     [
+      "How much is the Carolina Christmas Train?",
+      "$60 a seat for adults and children 2 and up, in every car, plus tax and a booking fee. Children under 2 ride free on a lap."
+     ],
+     [
+      "Where does the Carolina Christmas Train board?",
+      "At 100 Russell Drive in Star, North Carolina, about 70 miles east of Charlotte. It does not leave from Aberdeen."
+     ],
+     [
+      "How long is the Carolina Christmas Train?",
+      "About 50 minutes."
+     ]
+    ],
+    "teaser": "A 50 minute Christmas train from Star, North Carolina, with carols, Santa and hot chocolate in a souvenir cup. Every seat is $60, with morning and evening rides on eight December days.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/acwr/items/459939/",
+     "https://fareharbor.com/embeds/book/acwr/items/569205/",
+     "https://sandhillssentinel.com/all-aboard-the-carolina-christmas-train/",
+     "https://www.american-rails.com/acwstarxmas.html",
+     "https://www.morningstar.com/news/pr-newswire/20260923cl55554/all-aboard-the-magenta-train-arrives-in-charlotte"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": [],
+   "guide_town": "Aberdeen"
   },
   {
    "about": [
@@ -38681,9 +39028,9 @@
    "price_low": 21.0,
    "price_high": 26.0,
    "free": false,
-   "tickets": "On sale now; as of Nov 2, 2026 the Dec 12 6:00 pm train is sold out and the Dec 5 6:00 pm and Dec 12 2:00 pm trains are nearly full",
+   "tickets": "Almost sold out online: FareHarbor had seats only on the 6 pm train on December 4 and the 2 pm train on December 19; every other Santa Train is call to book (checked December 4, 2026)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://www.hvsry.org/train-rides/santa/",
@@ -38787,8 +39134,8 @@
      ""
     ]
    ],
-   "sched_src": "https://www.hvsry.org/train-rides/santa/",
-   "sched_checked": "2026-12-03",
+   "sched_src": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 26,
    "story": {
     "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list.",
@@ -38843,7 +39190,21 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "sold_dates": [
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-20"
+   ],
+   "status_note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book.",
+   "status_source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
@@ -46551,7 +46912,7 @@
    "price_low": 18.0,
    "price_high": 18.0,
    "free": false,
-   "tickets": "Sold out at 4:00 pm on December 13 and at 4:00 and 6:00 pm on December 19, and down to the last seat at 4:00 pm on December 20; earlier trains still had seats as of Nov 2, 2026. Tickets sell fast and there is no waitlist",
+   "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
    "sold_out": true,
    "few_left": false,
    "best_ages": "All ages",
@@ -46606,8 +46967,8 @@
      ""
     ]
    ],
-   "sched_src": "https://bellefontetrain.org/candycane",
-   "sched_checked": "2026-12-02",
+   "sched_src": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
+   "sched_checked": "2026-12-04",
    "departures": 15,
    "story": {
     "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19.",
@@ -46678,7 +47039,10 @@
     "Lock Haven",
     2,
     23
-   ]
+   ],
+   "status_note": "The Bellefonte Historical Railroad Society's FareHarbor calendar.",
+   "status_source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
+   "status_checked": "2026-12-04"
   },
   {
    "about": [
