@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3 } from '../src/index.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard } from '../src/index.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -19,11 +19,15 @@ function page(loc) {
   w.requestAnimationFrame = () => 0; w.scrollBy = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
   Object.defineProperty(w.navigator, 'languages', { value: ['en-US'] });
-  w.fetch = async (u) => ({ ok: !!loc, json: async () => loc });
+  w.fetch = async (u) => {
+    const g = /^\/rtt\/geo\/us\/([a-z0-9_]{2})\.json$/.exec(String(u));
+    if (g) { let t = null; try { t = readFileSync(new URL('../../tools/geo/us/' + g[1] + '.json', import.meta.url), 'utf8'); } catch (e) {} return { ok: !!t, json: async () => JSON.parse(t) }; }
+    return { ok: !!loc, json: async () => loc };
+  };
   w.eval(hubFlagshipJs(FINDER));
   const q = async (text) => {
     const inp = w.document.getElementById('xn-q'); inp.value = text; inp.dispatchEvent(new w.Event('input'));
-    await new Promise((r) => setTimeout(r, 20));
+    await new Promise((r) => setTimeout(r, 40));
     const d = w.document;
     return { head: d.getElementById('xn-head').textContent, top: (d.querySelector('#xn-out [data-xn-top]') || {}).textContent || '',
       links: [...d.querySelectorAll('#xn-out a[data-xn-city]')].map((a) => a.getAttribute('href')), html: d.getElementById('xn-out').innerHTML };
@@ -91,6 +95,32 @@ await t('city guides open on the filter named in the link', async () => {
   b.addEventListener('click', () => { clicks++; b.setAttribute('aria-pressed', 'true'); });
   await new Promise((r) => setTimeout(r, 700));
   assert.equal(clicks, 1); assert.equal(b.getAttribute('aria-pressed'), 'true');
+});
+
+await t('a U.S. town with no guide lists the guides closest to it; real typos keep their guess', async () => {
+  const q = page({ lat: 39.1, lng: -84.5 });
+  const w = await q('Owosso, Mi'); assert.equal(w.head, 'Christmas events near Owosso, MI'); assert.ok(w.links.length > 3);
+  const f = await q('Felton CA'); assert.equal(f.head, 'Christmas events near Felton, CA'); assert.match(f.links[0], /santa-cruz-ca/);
+  assert.ok((await q('Felton')).html.includes('data-xn-try="Felton, '), 'other towns named Felton offered');
+  assert.equal((await q('bar harbor me')).head, 'Christmas events near Bar Harbor, ME');
+  assert.equal((await q('Newcastle Indiana')).head, 'Christmas events near New Castle, IN');
+  assert.equal((await q('healdsberg')).head, 'Christmas events near Healdsburg, CA');
+  assert.match((await q('Roanoke Alabama 36274')).head, /near Roanoke, AL$/);
+  assert.match((await q('Modests')).top, /Modesto/);
+  assert.ok(!/Baton Rouge/.test((await q('bar harbor')).top + (await q('bar harbor')).html.slice(0, 300)));
+  const k = await q('santa owosso mi'); assert.equal(k.head, 'Christmas events near Owosso, MI'); assert.match(k.links[0], /#xf-santa$/);
+});
+
+await t('/rtt/geo/us/<xx>.json comes from GitHub once and is kept', async () => {
+  const store = new Map(); const cache = { match: async (k) => store.get(k) && store.get(k).clone(), put: async (k, r) => { store.set(k, r); } };
+  const ctx = { waitUntil: (p) => p }; let calls = 0;
+  const get = async (u) => { calls++; return u.endsWith('/wa.json') ? new Response('{"waxahachie":[["Waxahachie","TX",32.4,-96.84,3]]}') : new Response('nope', { status: 404 }); };
+  const a = await geoShard('/rtt/geo/us/wa.json', 'GET', ctx, cache, get);
+  assert.equal(a.status, 200); assert.match(a.headers.get('cache-control'), /max-age=604800/); assert.ok((await a.json()).waxahachie);
+  await new Promise((r) => setTimeout(r, 5));
+  const b = await geoShard('/rtt/geo/us/wa.json', 'GET', ctx, cache, get); assert.equal(b.status, 200); assert.equal(calls, 1);
+  assert.equal((await geoShard('/rtt/geo/us/zz.json', 'GET', ctx, cache, get)).status, 404);
+  assert.equal((await geoShard('/rtt/geo/us/../x', 'GET', ctx, cache, get)).status, 404);
 });
 
 console.log(`\n${n} hub search tests passed`);
