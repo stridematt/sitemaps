@@ -794,6 +794,47 @@ var CSS = [
 '.rpl-q svg{width:18px;height:18px}',
 '.rpl-q[aria-pressed=true]{background:#24553f;color:#fff}',
 '.rpl-q:focus-visible{outline:3px solid #2b2622;outline-offset:2px}',
+'.rpl-build{padding:2px 0 6px}',
+'.rpl-bq{margin:0 0 16px}.rpl-bq h3,.rpl-bres h3{margin:0 0 8px;font:800 14px/1.3 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5a514a}',
+'.rpl-chips{display:flex;flex-wrap:wrap;gap:8px}',
+'.rpl-chip{min-height:40px;padding:8px 15px;border-radius:999px;border:1.5px solid rgba(43,38,34,.22);background:#fff;color:#2b2622;font:700 15px/1.2 "Nunito",sans-serif;cursor:pointer;transition:background .12s,border-color .12s,transform .1s}',
+'.rpl-chip:hover{border-color:#24553f}.rpl-chip:active{transform:scale(.96)}',
+'.rpl-chip.is-on{background:#24553f;border-color:#24553f;color:#fff}',
+'.rpl-chip:focus-visible{outline:3px solid #2b2622;outline-offset:2px}',
+'.rpl-bres{margin-top:6px;padding:16px 14px 6px;border-radius:18px;background:#f3ecdf}',
+'.rpl-bres h3{color:#24553f}',
+'.rpl-bres .rpl-pk li{gap:12px;padding:10px 10px 10px 10px}',
+'.rpl-bres .rpl-tile{width:50px;padding:5px 0 6px}',
+'.rpl-bskip{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:#f3ecdf;color:#5a514a;font:700 20px/1 "Nunito",sans-serif;cursor:pointer}',
+'.rpl-bskip:hover{background:#e8dfcf;color:#2b2622}',
+'.rpl-btn[disabled]{opacity:.45;cursor:default;box-shadow:none}',
+'.rpl-morebtn{width:100%;margin:4px 0 16px;border-style:dashed !important}',
+'.rpl-strip-w{margin:0 0 14px}.rpl-strip-l{margin:0 0 6px;font:800 12.5px/1.3 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#5a514a}',
+'.rpl-strip{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}',
+'.rpl-sd{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;width:42px;padding:6px 0 4px;border-radius:12px;border:1px solid rgba(43,38,34,.1);background:#fff;color:#2b2622;font:inherit;cursor:pointer}',
+'.rpl-sd i{font-style:normal;font:800 11px/1 "Nunito",sans-serif;color:#8a8079}',
+'.rpl-sd b{font:600 18px/1.2 "Fraunces",Georgia,serif}',
+'.rpl-sd u{display:block;min-width:18px;height:18px;margin-top:2px;border-radius:9px;text-decoration:none;font:800 11.5px/18px "Nunito",sans-serif}',
+'.rpl-sd.has{background:#24553f;border-color:#24553f;color:#fff}.rpl-sd.has i{color:#cfe3d6}.rpl-sd.has u{background:#f2c14e;color:#172235}',
+'.rpl-sd.is-x{border-color:#b8443a}.rpl-sd.is-x:not(.has) b{color:#b8443a}',
+'.rpl-sd.is-t{box-shadow:inset 0 -3px 0 #ee7b6c}',
+'.rpl-sd[disabled]{cursor:default;opacity:.7}',
+'.rpl-sd:focus-visible{outline:3px solid #2b2622;outline-offset:2px}',
+'.rpl-it.is-flash .rpl-card{animation:rplflash 1.2s ease}',
+'@keyframes rplflash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px #f2c14e}}',
+'.rpl-intro{display:flex;gap:18px;align-items:flex-start;margin:26px 0 30px;padding:22px 22px 20px;border-radius:22px;background:#172235;color:#fff;font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;box-shadow:0 18px 40px -26px rgba(15,20,35,.7)}',
+'.rpl-intro__art{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 28%,#3a5288 0%,#1c2a4a 70%);box-shadow:0 0 0 3px #f2c14e}',
+'.rpl-intro__art svg,.rpl-intro__art img{display:block;width:64px;height:64px}',
+'.rpl-intro__t{flex:1;min-width:0}',
+'.rpl-intro p.rpl-intro__k{margin:0 0 4px !important;font:800 12.5px/1.3 "Nunito",sans-serif !important;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e !important}',
+'.rpl-intro h2.rpl-intro__h{margin:0 0 8px !important;font:600 24px/1.2 "Fraunces",Georgia,serif !important;color:#fff !important}',
+'.rpl-intro p.rpl-intro__p{margin:0 0 14px !important;font:400 16px/1.5 "Nunito",sans-serif !important;color:#dfe5f1 !important}',
+'.rpl-intro__b{display:flex;flex-wrap:wrap;gap:10px}',
+'.rpl-intro__b .rpl-btn{min-height:46px;padding:10px 20px}',
+'.rpl-intro__b .rpl-btn:not(.rpl-btn--main){background:transparent;border-color:rgba(255,255,255,.4);color:#fff}',
+'.rpl-intro p.rpl-intro__have{margin:12px 0 0 !important;font-size:15px !important}',
+'.rpl-intro .rpl-linkbtn{color:#f2c14e;padding:4px 0}',
+'@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}.rpl-intro h2.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -823,7 +864,7 @@ root.innerHTML = '<div class="rpl-bar" role="region" aria-label="' + T('share_ti
 '<div class="rpl-toast" role="status" aria-live="polite"></div>';
 document.body.appendChild(root);
 bar = root.querySelector('.rpl-bar'); if (ARRIVED) { bar.classList.add('is-inst'); setTimeout(function () { bar.classList.remove('is-inst'); }, 700); } ov = root.querySelector('.rpl-ov'); sheet = root.querySelector('.rpl-sheet'); toastEl = root.querySelector('.rpl-toast');
-bar.querySelector('.rpl-bar__open').addEventListener('click', function () { if (!count() && !cur) { track('plan_how_open', { source: 'bar', page_type: PAGE_TYPE }); return openSheet('how', 'bar'); } if (wantsSave() && plan.opened) openSave('bar'); else openSheet('plan', 'bar'); });
+bar.querySelector('.rpl-bar__open').addEventListener('click', function () { if (!count() && !cur) { if (canBuild()) return openBuild('bar'); track('plan_how_open', { source: 'bar', page_type: PAGE_TYPE }); return openSheet('how', 'bar'); } if (wantsSave() && plan.opened) openSave('bar'); else openSheet('plan', 'bar'); });
 var bx = bar.querySelector('.rpl-bar__x'); bx.setAttribute('aria-label', tr('close'));
 bx.addEventListener('click', function () { try { localStorage.setItem(EMPTY_X, String(Date.now())); } catch (e) { } emptyReady = false; track('plan_empty_dismiss', { page_type: PAGE_TYPE }); refresh(); });
 bar.querySelector('.rpl-bar__add').addEventListener('click', function () {
@@ -1022,7 +1063,7 @@ var badge = chip.querySelector('b');
 if (face && chip.querySelector('.rpl-face') && badge) { if (badge.textContent !== String(n)) badge.textContent = n; }   // Rally stays put; only the number changes
 else chip.innerHTML = face ? '<span class="rpl-face">' + face + '</span><b>' + n + '</b>' : n;
 bar.querySelector('.rpl-bar__t').innerHTML = (n ? T('share_title') : T('title')) + (sub ? '<small>' + esc(sub) + '</small>' : '');
-bar.querySelector('.rpl-bar__go').textContent = !n ? tr('go_how') : wantsSave() && plan.opened ? tr('save_my_plan') : tr('go_see');
+bar.querySelector('.rpl-bar__go').textContent = !n ? tr(canBuild() ? 'build_btn' : 'go_how') : wantsSave() && plan.opened ? tr('save_my_plan') : tr('go_see');
 var lbl = bar.querySelector('.rpl-bar__lbl'); lbl.innerHTML = esc(tr(wantsSave() ? 'lbl_save_plan' : 'lbl_my_plan')).replace(' ', '<br>'); lbl.classList.toggle('is-save', wantsSave());
 bar.querySelector('.rpl-bar__open').setAttribute('aria-label', tr('aria_open_plan', { n: n }, n));
 var sw = !!cur && TOUCH && SWIPE && !!nextAfter(cur.k);
@@ -1038,6 +1079,7 @@ else bn.hidden = true;
 }
 [].forEach.call(document.querySelectorAll('.rpl-add:not(.rpl-grp):not([data-pk])'), paintBtn);
 [].forEach.call(document.querySelectorAll('.rpl-grp'), paintGrp);
+try { paintIntro(); } catch (e) { }
 [].forEach.call(document.querySelectorAll('[data-rpl-card]'), paintCard);
 [].forEach.call(document.querySelectorAll('.rpl-next'), paintNext);
 if (ov.classList.contains('is-on')) renderSheet();
@@ -1047,7 +1089,7 @@ function itemHtml(x, isShared) {
 var it = x.it, pk = x.pk, flex = pk && pk.flex, d = pk && pk.date ? toDate(pk.date) : null, o = options(it), t = today();
 var fut = o.filter(function (q) { return q.date >= t; }); if (fut.length) o = fut;
 var past = pk && pk.date && pk.date < today();
-var h = '<li class="rpl-it' + (past ? ' is-past' : '') + '"><div class="rpl-tile" aria-hidden="true">' + (d ? tile(d) : tileAny()) + '</div><div class="rpl-card">' +
+var h = '<li class="rpl-it' + (past ? ' is-past' : '') + '" data-day="' + (pk && pk.date ? pk.date : '') + '"><div class="rpl-tile" aria-hidden="true">' + (d ? tile(d) : tileAny()) + '</div><div class="rpl-card">' +
 (it.s && !isShared ? '<span class="rpl-pick">' + T('rallys_pick') + '</span>' : '') + '<a class="rpl-nm" href="' + esc(itemUrl(it)) + '" data-rpl-go="' + esc(it.k) + '">' + esc(it.n) + '</a>' +
 '<p class="rpl-meta">' + (past ? '<span class="rpl-free" style="background:#ece6da;color:#5f5650">' + T('past') + '</span>' : it.f ? '<span class="rpl-free">' + T('free') + '</span>' : '') + (flex ? T('open_through', { day: fmtDay(pk.last) }) : pk ? esc(fmtDay(pk.date)) + ' · ' + esc(fmtRange(pk.st, pk.en)) : '') + '</p>' +
 (it.l ? '<p class="rpl-meta">' + ((it.m = it.m || 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(it.l)) ? '<a href="' + esc(it.m) + '" target="_blank" rel="noopener">' + esc(it.l.split(',').slice(0, 2).join(',')) + '<span class="rpl-sr"> ' + T('new_tab') + '</span></a>' : esc(it.l.split(',').slice(0, 2).join(','))) + '</p>' : '');
@@ -1108,6 +1150,7 @@ return head(T('title'), '<p>' + T('how_sub') + '</p>') +
 steps.map(function (s) { return '<li><b class="rpl-how__n" aria-hidden="true">' + s[0] + '</b><div><h3>' + T(s[1]) + '</h3><p>' + T(s[2], { add: add }) + '</p></div></li>'; }).join('') +
 '</ol>' + (has ? '' : suggestion()) + '<p class="rpl-fine">' + T('no_tickets') + ' ' + priv() + '</p></div>' +
 '<div class="rpl-foot"><div class="rpl-acts">' + (has ? '<button type="button" class="rpl-btn rpl-btn--main" data-back style="grid-column:1/-1">' + T('back_to_plan') + '</button>'
+: canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-build style="grid-column:1/-1">' + ICON.plus + T('build_btn') + '</button>'
 : pickList.length > 1 ? '<button type="button" class="rpl-btn rpl-btn--main" data-pick style="grid-column:1/-1">' + ICON.plus + T('pick_h') + '</button>'
 : '<button type="button" class="rpl-btn rpl-btn--main" data-close style="grid-column:1/-1">' + T('how_go') + '</button>') + '</div></div>';
 }
@@ -1122,6 +1165,179 @@ h += '<li><span class="rpl-pk__t"><b>' + esc(nm) + '</b><small>' + (q ? (d.f ? T
 });
 return h + '</ul></div><div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-close>' + T('done') + '</button><button type="button" class="rpl-btn" data-back>' + T('go_see') + '</button></div></div>';
 }
+/* ---------- v2.1: Plan it for me, the guide intro card, the December strip ---------- */
+var EN3 = {
+'build_btn': 'Plan it for me', 'build_h': 'Plan it for me', 'build_sub': 'Tell Rally a little about your family. He builds the plan, you keep what you like.',
+'b_who': 'Who’s coming?', 'who_little': 'Little kids', 'who_kids': 'Kids', 'who_family': 'Whole family', 'who_date': 'Date night',
+'b_love': 'What do you love?', 'b_when': 'When are you free?', 'when_wk': 'This weekend', 'when_nwk': 'Next weekend', 'when_eve': 'Weeknights', 'when_xmas': 'Christmas week', 'when_any': 'Any day',
+'b_extra': 'Anything else?', 'b_free': 'Free only', 'b_indoor': 'Indoors only',
+'b_found': { one: 'Rally’s plan: {n} event', other: 'Rally’s plan: {n} events' }, 'b_none': 'Nothing matches yet. Try another day or fewer choices.',
+'b_skip': 'Not this one', 'b_add': { one: 'Add it to my plan', other: 'Add all {n} to my plan' }, 'b_added': 'Done! Your plan is ready. Change anything you like.',
+'b_day': 'For {day}', 'b_more_days': 'Find something for {day}',
+'ty_santa': 'Santa', 'ty_lights': 'Lights', 'ty_show': 'Shows', 'ty_trains': 'Trains', 'ty_market': 'Markets', 'ty_crafts': 'Crafts', 'ty_parade': 'Parades', 'ty_story': 'Story time', 'ty_food': 'Treats', 'ty_outing': 'Outings',
+'intro_k': 'Create Your Christmas', 'intro_h': 'Build your family’s Christmas plan in 30 seconds',
+'intro_p': 'Save any event below with one tap, or let Rally build a plan for the days you’re free. It sorts itself by date and goes straight into your calendar. Free, no account.',
+'intro_have': { one: 'You have {n} event on your plan', other: 'You have {n} events on your plan' }, 'strip_l': 'Your December'
+};
+for (var k3 in EN3) EN[k3] = EN3[k3];
+var BUILD = { who: 'kids', love: {}, when: { wk: 1, nwk: 1 }, day: '', free: 0, indoor: 0, skip: {}, res: [] };
+function canBuild() { return LANG === 'en' && cityList.length >= 4 && /^(guide|city|event)$/.test(PAGE_TYPE); }
+function sameWeekend(off) {   // the Saturday and Sunday of this weekend (off 0) or the next one (off 1)
+var d = toDate(today()), dow = d.getDay(), sat = new Date(d);
+sat.setDate(d.getDate() + (dow === 0 ? -1 : 6 - dow) + off * 7);
+var sun = new Date(sat); sun.setDate(sat.getDate() + 1); return [iso(sat), iso(sun)];
+}
+function allowedDays() {
+var t = today(), out = {}, w = BUILD.when, d, i, y = +t.slice(0, 4);
+if (BUILD.day) return BUILD.day >= t ? [BUILD.day] : [];
+var any = w.any || !(w.wk || w.nwk || w.eve || w.xmas);
+var start = toDate(t);
+for (i = 0; i < 31; i++) {
+d = new Date(start); d.setDate(start.getDate() + i); var k = iso(d), dow = d.getDay();
+if (any) out[k] = 1;
+else if (w.eve && i < 15 && dow > 0 && dow < 6) out[k] = 1;
+else if (w.xmas && k >= y + '-12-20' && k <= y + '-12-24') out[k] = 1;
+}
+if (!any) { if (w.wk) sameWeekend(0).forEach(function (x) { out[x] = 1; }); if (w.nwk) sameWeekend(1).forEach(function (x) { out[x] = 1; }); }
+return Object.keys(out).filter(function (x) { return x >= t; }).sort();
+}
+function typesOf(d) { return String(d.ty || '').split(/\s+/).filter(Boolean); }
+function buildPlan() {
+var days = allowedDays(), loveN = Object.keys(BUILD.love).filter(function (k) { return BUILD.love[k]; }).length, w = BUILD.who, cand = [];
+cityList.forEach(function (d) {
+if (plan.items[d.k] || BUILD.skip[d.k]) return;
+var fl = ' ' + (d.fl || '') + ' ', types = typesOf(d), ty = ' ' + types.join(' ') + ' ', free = !!d.f || fl.indexOf(' free ') >= 0;
+if (BUILD.free && !free) return;
+if (BUILD.indoor && fl.indexOf(' indoor ') < 0) return;
+var o = options(d), dates = o.map(function (q) { return q.date; }).filter(function (x) { return days.indexOf(x) >= 0; });
+if (!dates.length) return;
+var s = 0;
+types.forEach(function (x) { if (BUILD.love[x]) s += 4; });
+if (loveN && !types.some(function (x) { return BUILD.love[x]; })) s -= 3;
+if (free) s += 1;
+if (w === 'little') { if (fl.indexOf(' little ') >= 0) s += 3; if (/ (santa|story|crafts|trains|lights) /.test(ty)) s += 1; }
+else if (w === 'kids') { if (/ (santa|crafts|story|trains|lights|show) /.test(ty)) s += 1; }
+else if (w === 'family') { if (/ (lights|parade|market|trains|show|outing) /.test(ty)) s += 1; }
+else if (w === 'date') { if (/ (lights|show|food|market) /.test(ty)) s += 2; if (/ (santa|story|crafts) /.test(ty)) s -= 3; }
+if (o.length <= 3) s += 0.5;   // a one-off: easier to miss
+cand.push({ d: d, s: s, dates: dates, types: types });
+});
+cand.sort(function (a, b) { return b.s - a.s || a.dates.length - b.dates.length; });
+var used = {}, usedTy = {}, out = [], max = Math.max(1, Math.min(6, days.length)), pass, take = function (c) {
+if (out.length >= max || c.taken) return;
+if (pass === 0 && c.types.some(function (x) { return usedTy[x]; }) && cand.length > max) return;   // first pass: one of each kind
+var day = c.dates.filter(function (x) { return !used[x]; })[0]; if (!day) return;
+used[day] = 1; c.taken = 1; c.types.forEach(function (x) { usedTy[x] = 1; }); out.push({ d: c.d, date: day });
+};
+for (pass = 0; pass < 2; pass++) cand.forEach(take);
+out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+return out;
+}
+function chip(id, on, label) { return '<button type="button" class="rpl-chip' + (on ? ' is-on' : '') + '" id="rpl-b-' + id.replace(':', '-') + '" data-b="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>'; }
+function buildHtml() {
+var res = BUILD.res = buildPlan(), cnt = {}, w = BUILD.when;
+cityList.forEach(function (d) { typesOf(d).forEach(function (x) { if (EN['ty_' + x]) cnt[x] = (cnt[x] || 0) + 1; }); });
+var tys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 10);
+var h = head(T('build_h'), '<p>' + T('build_sub') + '</p>') + '<div class="rpl-body"><div class="rpl-build">';
+h += '<div class="rpl-bq"><h3>' + T('b_who') + '</h3><div class="rpl-chips">' + ['little', 'kids', 'family', 'date'].map(function (x) { return chip('who:' + x, BUILD.who === x, tr('who_' + x)); }).join('') + '</div></div>';
+if (tys.length) h += '<div class="rpl-bq"><h3>' + T('b_love') + '</h3><div class="rpl-chips">' + tys.map(function (x) { return chip('love:' + x, !!BUILD.love[x], tr('ty_' + x)); }).join('') + '</div></div>';
+h += '<div class="rpl-bq"><h3>' + T('b_when') + '</h3><div class="rpl-chips">' + (BUILD.day ? chip('day:' + BUILD.day, true, tr('b_day', { day: fmtDay(BUILD.day) })) : '') +
+['wk', 'nwk', 'eve', 'xmas', 'any'].map(function (x) { return chip('when:' + x, !BUILD.day && !!w[x], tr('when_' + x)); }).join('') + '</div></div>';
+h += '<div class="rpl-bq"><h3>' + T('b_extra') + '</h3><div class="rpl-chips">' + chip('x:free', !!BUILD.free, tr('b_free')) + chip('x:indoor', !!BUILD.indoor, tr('b_indoor')) + '</div></div>';
+h += '<div class="rpl-bres" aria-live="polite"><h3>' + (res.length ? T('b_found', { n: res.length }, res.length) : T('b_none')) + '</h3>';
+if (res.length) {
+h += '<ul class="rpl-pk" role="list">';
+res.forEach(function (r) {
+var o = options(r.d).filter(function (q) { return q.date === r.date; })[0] || {}, d = toDate(r.date);
+h += '<li><div class="rpl-tile" aria-hidden="true">' + tile(d) + '</div><span class="rpl-pk__t"><b>' + esc(r.d.n) + '</b><small>' + (r.d.f ? T('free') + ' · ' : '') + esc(fmtDay(r.date)) + (o.st ? ' · ' + esc(fmtRange(o.st, o.en)) : '') + (r.d.l ? ' · ' + esc(r.d.l.split(',')[0]) : '') + '</small></span>' +
+'<button type="button" class="rpl-bskip" data-bskip="' + esc(r.d.k) + '" aria-label="' + T('b_skip') + ': ' + esc(r.d.n) + '" title="' + T('b_skip') + '">×</button></li>';
+});
+h += '</ul>';
+}
+h += '</div></div></div><div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-badd style="grid-column:1/-1"' + (res.length ? '' : ' disabled') + '>' + ICON.plus + T('b_add', { n: res.length }, res.length) + '</button></div>' +
+'<p class="rpl-fine"><button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + '</p></div>';
+return h;
+}
+function openBuild(src, day) {
+BUILD.skip = {}; BUILD.day = day || '';
+track('plan_build_open', { source: src, page_type: PAGE_TYPE, plan_size: count() });
+openSheet('build', src); bodyTop = 0;
+}
+function onBuildClick(t) {
+var el;
+if ((el = t.closest('[data-b]'))) {
+var p = el.getAttribute('data-b').split(':'), g = p[0], v = p[1];
+if (g === 'who') BUILD.who = v;
+else if (g === 'love') BUILD.love[v] = !BUILD.love[v];
+else if (g === 'day') BUILD.day = '';
+else if (g === 'when') {
+BUILD.day = '';
+if (v === 'any') BUILD.when = { any: !BUILD.when.any };
+else { BUILD.when.any = false; BUILD.when[v] = !BUILD.when[v]; }
+}
+else if (g === 'x') BUILD[v] = BUILD[v] ? 0 : 1;
+track('plan_build_choice', { choice: g + ':' + v });
+renderSheet(); return true;
+}
+if ((el = t.closest('[data-bskip]'))) { BUILD.skip[el.getAttribute('data-bskip')] = 1; track('plan_build_skip', {}); renderSheet(); return true; }
+if (t.closest('[data-badd]')) {
+var res = BUILD.res || []; if (!res.length) return true;
+if (!plan.touched) { plan.touched = 1; track('plan_start', { plan_size: count() }); }
+res.forEach(function (r) {
+var d = r.d; plan.items[d.k] = { k: d.k, n: d.n, l: d.l, m: d.m, d: d.d, c: d.c, f: d.f, ty: d.ty, p: r.date, t: Date.now() };
+track('plan_add', { event_slug: d.k, plan_size: count(), source: 'build', kind: kindOf(d), page_type: PAGE_TYPE });
+});
+track('plan_build_add', { n: res.length, who: BUILD.who, plan_size: count() });
+save(); mode = 'plan'; bodyTop = 0; refresh();
+if (count() >= GOAL && !plan.done) { plan.done = 1; save(); celebrate(); }
+toast(tr('b_added'));
+return true;
+}
+if (t.closest('[data-build]')) { openBuild('sheet'); return true; }
+if ((el = t.closest('[data-sd]'))) {
+var day = el.getAttribute('data-sd'), li = sheet.querySelector('.rpl-it[data-day="' + day + '"]');
+if (li) { li.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); li.classList.remove('is-flash'); void li.offsetWidth; li.classList.add('is-flash'); }
+else if (canBuild()) openBuild('strip', day);
+return true;
+}
+return false;
+}
+function stripHtml(s) {
+var t = today(), start = toDate(t), y = start.getFullYear(), end = new Date(y, 11, 31), by = {}, last = '';
+s.forEach(function (x) { if (x.pk && x.pk.date) { by[x.pk.date] = (by[x.pk.date] || 0) + 1; if (x.pk.date > last) last = x.pk.date; } });
+if (last && toDate(last) > end) end = toDate(last);
+if ((end - start) / 864e5 > 45) end = new Date(start.getTime() + 45 * 864e5);
+if (end < start) return '';
+var h = '<div class="rpl-strip-w"><p class="rpl-strip-l">' + T('strip_l') + '</p><div class="rpl-strip">', d;
+for (d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+var k = iso(d), n = by[k] || 0, md = k.slice(5), x = md === '12-24' || md === '12-25';
+var lab = fmtDay(k) + (n ? ': ' + tr('n_events', { n: n }, n) : canBuild() ? '. ' + tr('b_more_days', { day: fmtDay(k) }) : '');
+h += '<button type="button" class="rpl-sd' + (n ? ' has' : '') + (x ? ' is-x' : '') + (k === t ? ' is-t' : '') + '" data-sd="' + k + '"' + (n || canBuild() ? '' : ' disabled') + ' aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><i>' + esc(df({ weekday: 'narrow' }).format(d)) + '</i><b>' + d.getDate() + '</b><u>' + (n ? n : '') + '</u></button>';
+}
+return h + '</div></div>';
+}
+function introCard() {
+if (LANG !== 'en' || !/^(guide|city)$/.test(PAGE_TYPE) || document.querySelector('.rpl-intro')) return;
+var first = document.querySelector('section.rtt-pe-ride[data-cal]'); if (!first) return;
+var box0 = first.closest('.rtt-post') || first.parentNode, at = box0.querySelector('h2') || first;
+var box = document.createElement('aside'); box.className = 'rpl-intro'; box.setAttribute('aria-label', tr('intro_k'));
+box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><h2 class="rpl-intro__h">' + T('intro_h') + '</h2><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
+'<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + ICON.plus + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-btn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
+at.parentNode.insertBefore(box, at);
+box.addEventListener('click', function (e) {
+var b = e.target.closest('[data-intro]'); if (!b) return; touch();
+var a = b.getAttribute('data-intro'); track('plan_intro_click', { action: a, page_type: PAGE_TYPE });
+if (a === 'build') openBuild('intro'); else if (a === 'plan') openSheet('plan', 'intro'); else { track('plan_how_open', { source: 'intro', page_type: PAGE_TYPE }); openSheet('how', 'intro'); }
+});
+try { new IntersectionObserver(function (es, ob) { if (es[0].isIntersecting) { track('plan_intro_view', { page_type: PAGE_TYPE }); ob.disconnect(); } }).observe(box); } catch (e) { }
+paintIntro();
+}
+function paintIntro() {
+var p = document.querySelector('.rpl-intro__have'); if (!p) return;
+var n = count(); p.hidden = !n;
+if (n) p.innerHTML = '<button type="button" class="rpl-linkbtn" data-intro="plan">' + T('intro_have', { n: n }, n) + ' →</button>';
+}
+
 function head(title, sub) { return '<div class="rpl-head">' + lights() + '<h2 id="rpl-h" tabindex="-1">' + title + '</h2>' + (sub || '') + '<button type="button" class="rpl-x" data-close aria-label="' + T('close') + '">×</button></div>'; }
 function priv() { return '<a href="' + esc(CFG.privacyUrl || '/privacy') + '" target="_blank" rel="noopener">' + T('privacy') + '<span class="rpl-sr"> ' + T('new_tab') + '</span></a>'; }
 function optIn() { return CFG.optIn === true || (CFG.optIn !== false && STRICT.test(CC)); }   // true = show the checkbox
@@ -1184,6 +1400,7 @@ h = head(T('shared_h'), '<p>' + T('shared_p', { n: n }, n) + '</p>') +
 else if (mode === 'saved') h = savedHtml();
 else if (mode === 'cal') h = calHtml();
 else if (mode === 'pick') h = pickHtml();
+else if (mode === 'build') h = buildHtml();
 else if (mode === 'how' || !count()) h = howHtml();
 else if (false) {
 h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
@@ -1191,7 +1408,7 @@ h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
 } else {
 var s = sorted(), sm = summary();
 h = head(T('share_title'), trackHtml(sm)) +
-'<div class="rpl-body">' + listHtml(s, false) + badgeHtml() + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
+'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + badgeHtml() + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
 '<div class="rpl-acts">' + (isSaved()
 ? (function () {
 var nx = nextAfter(cur ? cur.k : '');
@@ -1227,6 +1444,7 @@ refresh(); if (lastFocus && lastFocus.focus) try { lastFocus.focus(); } catch (e
 function onSheetClick(e) {
 var t = e.target, el;
 if (t.closest('[data-close]')) return closeSheet();
+if (onBuildClick(t)) return;
 if ((el = t.closest('[data-rm]'))) { remove(el.getAttribute('data-rm'), 'plan'); return; }
 if (t.closest('[data-yt],[data-eve]') && !plan.be) { plan.be = 1; save(); }
 if ((el = t.closest('[data-yt]'))) { track('plan_youtube_click', { where: el.getAttribute('data-yt'), plan_size: count() }); return; }
@@ -1750,6 +1968,7 @@ var nb = (plan.nb || []).slice();
 [].forEach.call(document.querySelectorAll('.rtt-metro-up a[href*="/christmas-events/"]'), function (a) { var k = a.getAttribute('href').replace(/[#?].*$/, '').replace(/\/+$/, '').split('/').pop(); if (k && nb.indexOf(k) < 0) nb.unshift(k); });
 if (nb.length !== (plan.nb || []).length) { plan.nb = nb.slice(0, 6); save(); }
 cityList = Object.keys(onPage).map(function (k) { return onPage[k]; }); putCity(city, cityList, cityName); restore(); seed(); try { checkChanges(city, cityList); } catch (e) { }
+try { introCard(); } catch (e) { }
 } else if (rvx) {
 var d = eventPageData(rvx);
 if (d) {
