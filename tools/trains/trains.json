@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T22:10Z",
+ "generated": "2026-12-04T00:15Z",
  "season": 2026,
  "total": {
   "trains": 261,
@@ -1757,16 +1757,16 @@
    "museum_verified": false,
    "name": "The Holiday Train at Alaska Railroad",
    "event": null,
-   "museum": "/museums/pioneer-park-railroad-fairbanks-alaska",
+   "museum": "/museums/white-pass-and-yukon-route-skagway-alaska",
    "lat": 61.17425,
    "lng": -149.28433,
    "image": null,
    "museum_address": {
-    "name": "Pioneer Park Railroad",
-    "streetAddress": "2300 Airport Way",
-    "addressLocality": "Fairbanks",
+    "name": "White Pass & Yukon Route",
+    "streetAddress": "201 Second Avenue",
+    "addressLocality": "Skagway",
     "addressRegion": "AK",
-    "postalCode": "99701",
+    "postalCode": "99840",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -2725,7 +2725,7 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": "/christmas-events/holiday-express-pajama-train-springdale-ar",
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 36.19144,
    "lng": -94.15506,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-express-pajama-train-springdale-ar-christmas-nov-28-to-dec-19-2026-16x9.jpg",
@@ -2733,6 +2733,14 @@
    "ev_start": "2026-11-28",
    "ev_end": "2026-12-19",
    "address": {},
+   "museum_address": {
+    "name": "Arkansas & Missouri Railroad",
+    "streetAddress": "306 East Emma Ave",
+    "addressLocality": "Springdale",
+    "addressRegion": "AR",
+    "postalCode": "72764",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
@@ -2860,10 +2868,18 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 35.45118,
    "lng": -94.354,
    "image": null,
+   "museum_address": {
+    "name": "Arkansas & Missouri Railroad",
+    "streetAddress": "306 East Emma Ave",
+    "addressLocality": "Springdale",
+    "addressRegion": "AR",
+    "postalCode": "72764",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
    "sched_src": "https://www.amrailroad.com/excursions/holiday-specialty-rides",
@@ -3184,7 +3200,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
+   "museum": "/museums/california-state-railroad-museum-sacramento",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3193,11 +3209,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "Railtown 1897 State Historic Park",
-    "streetAddress": "10501 Reservoir Rd",
-    "addressLocality": "Jamestown",
+    "name": "California State Railroad Museum",
+    "streetAddress": "125 I Street",
+    "addressLocality": "Sacramento",
     "addressRegion": "CA",
-    "postalCode": "95327",
+    "postalCode": "95814",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -3517,7 +3533,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at Southern California Railway Museum",
    "event": "/christmas-events/the-polar-express-train-ride-perris-ca",
-   "museum": null,
+   "museum": "/museums/southern-california-railway-museum-perris",
    "lat": 33.78985,
    "lng": -117.22217,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-perris-ca-christmas-nov-24-2026-16x9.jpg",
@@ -3525,6 +3541,14 @@
    "ev_start": "2026-11-11",
    "ev_end": "2026-12-31",
    "address": {},
+   "museum_address": {
+    "name": "Southern California Railway Museum",
+    "streetAddress": "2201 South A St",
+    "addressLocality": "Perris",
+    "addressRegion": "CA",
+    "postalCode": "92570",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/california/polar-express-train-ride-perris",
    "sched_checked": "2026-12-02",
@@ -5959,7 +5983,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Colorado Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-golden-co",
-   "museum": "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado",
+   "museum": "/museums/ridgway-railroad-museum-colorado",
    "lat": 39.74248,
    "lng": -105.21056,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-golden-co-christmas-nov-6-to-dec-23-2026-16x9.jpg",
@@ -5968,11 +5992,11 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Cumbres & Toltec Scenic Railroad",
-    "streetAddress": "5234 B US Hwy 285",
-    "addressLocality": "Antonito",
+    "name": "Ridgway Railroad Museum",
+    "streetAddress": "200 N. Railroad St",
+    "addressLocality": "Ridgway",
     "addressRegion": "CO",
-    "postalCode": "81120",
+    "postalCode": "81432",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -9144,19 +9168,19 @@
    "museum_verified": false,
    "name": "North Pole Express at Florida Railroad Museum",
    "event": null,
-   "museum": "/museums/florida-railroad-museum-parrish",
-   "lat": 27.5762,
-   "lng": -82.26346,
+   "museum": "/museums/robert-w-willaford-railroad-museum-at-the-plant-city-union-depot-florida",
+   "lat": 28.01535,
+   "lng": -82.11781,
    "image": null,
    "museum_address": {
-    "name": "Florida Railroad Museum",
-    "streetAddress": "12210 83rd Street East",
-    "addressLocality": "Parrish",
+    "name": "Robert W. Willaford Railroad Museum at the Plant City Union Depot",
+    "streetAddress": "102 North Palmer Street",
+    "addressLocality": "Plant City",
     "addressRegion": "FL",
-    "postalCode": "34219",
+    "postalCode": "33563",
     "addressCountry": "US"
    },
-   "geo_src": "zip",
+   "geo_src": "town",
    "page": "/christmas-train-rides/florida/north-pole-express-parrish",
    "sched_src": "https://www.frrm.org/north-pole-express/",
    "sched_checked": "2026-12-02",
@@ -9221,10 +9245,10 @@
    },
    "notes": [],
    "near_city": [
-    "/christmas-events/ellenton-fl",
-    "Ellenton",
-    2,
-    16
+    "/christmas-events/plant-city-fl",
+    "Plant City",
+    5,
+    0
    ]
   },
   {
@@ -12259,10 +12283,18 @@
    "museum_verified": false,
    "name": "Happy Holiday Railway at Illinois Railway Museum",
    "event": null,
-   "museum": "/museums/illinois-terminal-railroad-historic-collections-central-illinois",
+   "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 42.23157,
    "lng": -88.54478,
    "image": null,
+   "museum_address": {
+    "name": "Monticello Railway Museum",
+    "streetAddress": "992 Iron Horse Place",
+    "addressLocality": "Monticello",
+    "addressRegion": "IL",
+    "postalCode": "61856",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/illinois/happy-holiday-railway-union",
    "sched": {
@@ -16622,7 +16654,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": "/museums/new-orleans-streetcars-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -20936,13 +20968,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -21094,13 +21126,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -21236,13 +21268,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -23011,16 +23043,16 @@
    "museum_verified": false,
    "name": "Santa Express at St. Louis Iron Mountain & Southern Railway",
    "event": null,
-   "museum": "/museums/st-louis-union-station-missouri",
+   "museum": "/museums/iron-mountain-railway-jackson-missouri",
    "lat": 37.37992,
    "lng": -89.65407,
    "image": null,
    "museum_address": {
-    "name": "St. Louis Union Station",
-    "streetAddress": "1820 Market Street",
-    "addressLocality": "St. Louis",
+    "name": "Iron Mountain Railway",
+    "streetAddress": "252 E Jackson Blvd",
+    "addressLocality": "Jackson",
     "addressRegion": "MO",
-    "postalCode": "63103",
+    "postalCode": "63755",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -23167,7 +23199,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": null,
    "lat": 36.92147,
    "lng": -93.92711,
    "image": null,
@@ -23241,18 +23273,10 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
-   "museum_address": {
-    "name": "Belton",
-    "streetAddress": "Grandview & Kansas City Railroad",
-    "addressLocality": "Belton",
-    "addressRegion": "MO",
-    "postalCode": "64012",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -28334,16 +28358,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
+   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "New York Museum of Transportation",
-    "streetAddress": "6393 East River Road",
-    "addressLocality": "West Henrietta",
+    "name": "Buffalo Transportation Pierce-Arrow Museum",
+    "streetAddress": "263 Michigan Avenue at 201 Seneca",
+    "addressLocality": "Buffalo",
     "addressRegion": "NY",
-    "postalCode": "14586",
+    "postalCode": "14203",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -28462,18 +28486,10 @@
    "museum_verified": false,
    "name": "Santa Express Train Ride at New York and Lake Erie Railroad",
    "event": null,
-   "museum": "/museums/arcade-and-attica-railroad-new-york",
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 42.46043,
    "lng": -78.93452,
    "image": null,
-   "museum_address": {
-    "name": "Arcade & Attica Railroad",
-    "streetAddress": "278 Main Street",
-    "addressLocality": "Arcade",
-    "addressRegion": "NY",
-    "postalCode": "14009",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-express-train-ride-gowanda",
    "tiers": [
@@ -32280,7 +32296,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Oklahoma Railway Museum",
    "event": "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
-   "museum": "/museums/train-museums-oklahoma",
+   "museum": "/museums/heartland-flyer-oklahoma-city",
    "lat": 35.46708,
    "lng": -97.51366,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-oklahoma-city-ok-christmas-nov-20-to-dec-31-2026-16x9.jpg",
@@ -34304,10 +34320,18 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": null,
+   "museum": "/museums/new-hope-railroad-pennsylvania",
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
+   "museum_address": {
+    "name": "New Hope Railroad",
+    "streetAddress": "32 West Bridge Street",
+    "addressLocality": "New Hope",
+    "addressRegion": "PA",
+    "postalCode": "18938",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched_src": "https://www.newhoperailroad.com/santas-north-pole-express-train/",
@@ -38465,7 +38489,7 @@
    "museum_verified": false,
    "name": "Santa Trolley at Pennsylvania Trolley Museum",
    "event": "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
-   "museum": "/museums/electric-city-trolley-museum-scranton-pennsylvania",
+   "museum": "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania",
    "lat": 40.17416,
    "lng": -80.24679,
    "image": "https://www.rallytakesthetrain.com/img/events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa-christmas-nov-27-to-dec-20-2026-16x9.jpg",
@@ -38474,11 +38498,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Electric City Trolley Museum",
-    "streetAddress": "300 Cliff Street",
-    "addressLocality": "Scranton",
+    "name": "Rockhill Trolley Museum",
+    "streetAddress": "430 Meadow Street",
+    "addressLocality": "Rockhill Furnace",
     "addressRegion": "PA",
-    "postalCode": "18503",
+    "postalCode": "17249",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -39543,7 +39567,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-chattanooga-tn-christmas-nov-13-to-dec-23-2026-16x9.jpg",
@@ -39552,7 +39576,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -39717,12 +39741,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -39890,12 +39914,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -40041,12 +40065,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
+    "name": "Tennessee Valley Railroad Museum",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -45749,16 +45773,16 @@
    "museum_verified": false,
    "name": "Santa Pizza Train at Wisconsin Great Northern Railroad",
    "event": null,
-   "museum": "/museums/wisconsin-great-northern-railroad-trego",
+   "museum": "/museums/riverside-and-great-northern-railway-wisconsin-dells",
    "lat": 45.9058,
    "lng": -91.83106,
    "image": null,
    "museum_address": {
-    "name": "Wisconsin Great Northern Railroad",
-    "streetAddress": "N6639 Dilly Lake Road",
-    "addressLocality": "Trego",
+    "name": "Riverside & Great Northern Railway",
+    "streetAddress": "N115 County Road N",
+    "addressLocality": "Wisconsin Dells",
     "addressRegion": "WI",
-    "postalCode": "54888",
+    "postalCode": "53965",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -45951,10 +45975,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -46502,16 +46535,16 @@
   ],
   "/christmas-events/altamonte-springs-fl": [
    [
+    "fl-parrish",
+    63
+   ],
+   [
     "fl-williston",
     81
    ],
    [
     "fl-sebring-santa-express",
     82
-   ],
-   [
-    "fl-parrish",
-    92
    ]
   ],
   "/christmas-events/alton-il": [
@@ -46951,7 +46984,7 @@
   "/christmas-events/auburndale-fl": [
    [
     "fl-parrish",
-    47
+    21
    ],
    [
     "fl-sebring-santa-express",
@@ -47675,7 +47708,7 @@
    ],
    [
     "fl-parrish",
-    89
+    117
    ]
   ],
   "/christmas-events/bonney-lake-wa": [
@@ -47789,7 +47822,7 @@
   "/christmas-events/bradenton-fl": [
    [
     "fl-parrish",
-    20
+    46
    ],
    [
     "fl-sebring-santa-express",
@@ -48060,12 +48093,12 @@
   ],
   "/christmas-events/brooksville-fl": [
    [
-    "fl-williston",
-    61
+    "fl-parrish",
+    39
    ],
    [
-    "fl-parrish",
-    66
+    "fl-williston",
+    61
    ],
    [
     "fl-sebring-santa-express",
@@ -48299,7 +48332,7 @@
    ],
    [
     "fl-parrish",
-    67
+    95
    ]
   ],
   "/christmas-events/carbondale-il": [
@@ -48420,7 +48453,17 @@
     54
    ]
   ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
+   ]
+  ],
   "/christmas-events/casselberry-fl": [
+   [
+    "fl-parrish",
+    66
+   ],
    [
     "fl-sebring-santa-express",
     83
@@ -48428,10 +48471,6 @@
    [
     "fl-williston",
     85
-   ],
-   [
-    "fl-parrish",
-    94
    ]
   ],
   "/christmas-events/castle-pines-co": [
@@ -48905,7 +48944,7 @@
   "/christmas-events/clearwater-fl": [
    [
     "fl-parrish",
-    42
+    40
    ],
    [
     "fl-sebring-santa-express",
@@ -48947,7 +48986,7 @@
   "/christmas-events/clermont-fl": [
    [
     "fl-parrish",
-    73
+    43
    ],
    [
     "fl-williston",
@@ -49017,7 +49056,7 @@
    ],
    [
     "fl-parrish",
-    107
+    86
    ],
    [
     "fl-clewiston",
@@ -49672,6 +49711,10 @@
    [
     "fl-williston",
     82
+   ],
+   [
+    "fl-parrish",
+    102
    ]
   ],
   "/christmas-events/de-pere-wi": [
@@ -49708,12 +49751,12 @@
     76
    ],
    [
-    "fl-sebring-santa-express",
-    98
+    "fl-parrish",
+    77
    ],
    [
-    "fl-parrish",
-    107
+    "fl-sebring-santa-express",
+    98
    ]
   ],
   "/christmas-events/decatur-al": [
@@ -49826,12 +49869,12 @@
     74
    ],
    [
-    "fl-sebring-santa-express",
-    108
+    "fl-parrish",
+    86
    ],
    [
-    "fl-parrish",
-    116
+    "fl-sebring-santa-express",
+    108
    ]
   ],
   "/christmas-events/delano-ca": [
@@ -49874,12 +49917,12 @@
     82
    ],
    [
-    "fl-sebring-santa-express",
-    100
+    "fl-parrish",
+    83
    ],
    [
-    "fl-parrish",
-    112
+    "fl-sebring-santa-express",
+    100
    ]
   ],
   "/christmas-events/denison-tx": [
@@ -50099,7 +50142,7 @@
   "/christmas-events/dunedin-fl": [
    [
     "fl-parrish",
-    46
+    41
    ],
    [
     "fl-sebring-santa-express",
@@ -50226,6 +50269,10 @@
    [
     "fl-williston",
     96
+   ],
+   [
+    "fl-parrish",
+    97
    ],
    [
     "fl-sebring-santa-express",
@@ -50385,7 +50432,7 @@
   "/christmas-events/ellenton-fl": [
    [
     "fl-parrish",
-    16
+    42
    ],
    [
     "fl-sebring-santa-express",
@@ -50496,12 +50543,12 @@
   ],
   "/christmas-events/englewood-fl": [
    [
-    "fl-parrish",
-    42
-   ],
-   [
     "fl-sebring-santa-express",
     65
+   ],
+   [
+    "fl-parrish",
+    74
    ],
    [
     "fl-clewiston",
@@ -50963,7 +51010,7 @@
    ],
    [
     "fl-parrish",
-    71
+    98
    ]
   ],
   "/christmas-events/fort-pierce-fl": [
@@ -50977,7 +51024,7 @@
    ],
    [
     "fl-parrish",
-    118
+    116
    ]
   ],
   "/christmas-events/fort-smith-ar": [
@@ -51199,7 +51246,7 @@
    ],
    [
     "fl-parrish",
-    90
+    59
    ],
    [
     "fl-sebring-santa-express",
@@ -51258,8 +51305,8 @@
     87
    ],
    [
-    "ga-nashville-santa-train",
-    118
+    "fl-parrish",
+    116
    ]
   ],
   "/christmas-events/gainesville-ga": [
@@ -52012,12 +52059,12 @@
   ],
   "/christmas-events/haines-city-fl": [
    [
-    "fl-sebring-santa-express",
-    45
+    "fl-parrish",
+    31
    ],
    [
-    "fl-parrish",
-    54
+    "fl-sebring-santa-express",
+    45
    ],
    [
     "fl-williston",
@@ -52539,7 +52586,7 @@
   "/christmas-events/holmes-beach-fl": [
    [
     "fl-parrish",
-    28
+    51
    ],
    [
     "fl-sebring-santa-express",
@@ -52877,7 +52924,7 @@
    ],
    [
     "fl-parrish",
-    88
+    59
    ],
    [
     "fl-sebring-santa-express",
@@ -53362,12 +53409,12 @@
   ],
   "/christmas-events/kissimmee-fl": [
    [
-    "fl-sebring-santa-express",
-    57
+    "fl-parrish",
+    47
    ],
    [
-    "fl-parrish",
-    72
+    "fl-sebring-santa-express",
+    57
    ],
    [
     "fl-williston",
@@ -53567,7 +53614,7 @@
    ],
    [
     "fl-parrish",
-    95
+    63
    ],
    [
     "fl-sebring-santa-express",
@@ -53684,26 +53731,26 @@
   ],
   "/christmas-events/lake-mary-fl": [
    [
+    "fl-parrish",
+    70
+   ],
+   [
     "fl-williston",
     80
    ],
    [
     "fl-sebring-santa-express",
     89
-   ],
-   [
-    "fl-parrish",
-    99
    ]
   ],
   "/christmas-events/lake-wales-fl": [
    [
-    "fl-sebring-santa-express",
+    "fl-parrish",
     32
    ],
    [
-    "fl-parrish",
-    47
+    "fl-sebring-santa-express",
+    32
    ],
    [
     "fl-clewiston",
@@ -53727,7 +53774,7 @@
   "/christmas-events/lakeland-fl": [
    [
     "fl-parrish",
-    38
+    10
    ],
    [
     "fl-sebring-santa-express",
@@ -53870,11 +53917,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -54642,16 +54689,16 @@
   ],
   "/christmas-events/maitland-fl": [
    [
+    "fl-parrish",
+    62
+   ],
+   [
     "fl-sebring-santa-express",
     80
    ],
    [
     "fl-williston",
     83
-   ],
-   [
-    "fl-parrish",
-    91
    ]
   ],
   "/christmas-events/malvern-pa": [
@@ -55046,12 +55093,12 @@
     65
    ],
    [
-    "fl-clewiston",
-    95
+    "fl-parrish",
+    89
    ],
    [
-    "fl-parrish",
-    105
+    "fl-clewiston",
+    95
    ]
   ],
   "/christmas-events/melissa-tx": [
@@ -56276,6 +56323,10 @@
     93
    ],
    [
+    "fl-parrish",
+    99
+   ],
+   [
     "fl-sebring-santa-express",
     112
    ]
@@ -56559,7 +56610,7 @@
    ],
    [
     "fl-parrish",
-    65
+    91
    ]
   ],
   "/christmas-events/north-highlands-ca": [
@@ -56598,12 +56649,12 @@
   ],
   "/christmas-events/north-port-fl": [
    [
-    "fl-parrish",
-    36
-   ],
-   [
     "fl-sebring-santa-express",
     54
+   ],
+   [
+    "fl-parrish",
+    66
    ],
    [
     "fl-clewiston",
@@ -56855,7 +56906,7 @@
    ],
    [
     "fl-parrish",
-    111
+    80
    ],
    [
     "ga-kingsland",
@@ -57022,12 +57073,12 @@
   ],
   "/christmas-events/orlando-fl": [
    [
-    "fl-sebring-santa-express",
-    66
+    "fl-parrish",
+    59
    ],
    [
-    "fl-parrish",
-    84
+    "fl-sebring-santa-express",
+    66
    ],
    [
     "fl-williston",
@@ -57038,6 +57089,10 @@
    [
     "fl-williston",
     81
+   ],
+   [
+    "fl-parrish",
+    108
    ],
    [
     "ga-kingsland",
@@ -57142,16 +57197,16 @@
   ],
   "/christmas-events/oviedo-fl": [
    [
+    "fl-parrish",
+    72
+   ],
+   [
     "fl-sebring-santa-express",
     84
    ],
    [
     "fl-williston",
     91
-   ],
-   [
-    "fl-parrish",
-    100
    ]
   ],
   "/christmas-events/owasso-ok": [
@@ -57255,7 +57310,7 @@
    ],
    [
     "fl-parrish",
-    101
+    89
    ]
   ],
   "/christmas-events/palm-beach-fl": [
@@ -57296,12 +57351,16 @@
    [
     "ga-kingsland",
     96
+   ],
+   [
+    "fl-parrish",
+    118
    ]
   ],
   "/christmas-events/palm-harbor-fl": [
    [
     "fl-parrish",
-    46
+    39
    ],
    [
     "fl-sebring-santa-express",
@@ -57581,7 +57640,7 @@
   "/christmas-events/pinellas-park-fl": [
    [
     "fl-parrish",
-    33
+    38
    ],
    [
     "fl-sebring-santa-express",
@@ -57816,12 +57875,12 @@
   ],
   "/christmas-events/port-charlotte-fl": [
    [
-    "fl-parrish",
-    42
-   ],
-   [
     "fl-sebring-santa-express",
     53
+   ],
+   [
+    "fl-parrish",
+    71
    ],
    [
     "fl-clewiston",
@@ -57846,6 +57905,10 @@
    [
     "fl-williston",
     88
+   ],
+   [
+    "fl-parrish",
+    101
    ],
    [
     "fl-sebring-santa-express",
@@ -58106,16 +58169,16 @@
   ],
   "/christmas-events/punta-gorda-fl": [
    [
-    "fl-parrish",
-    48
-   ],
-   [
     "fl-sebring-santa-express",
     55
    ],
    [
     "fl-clewiston",
     70
+   ],
+   [
+    "fl-parrish",
+    77
    ]
   ],
   "/christmas-events/puyallup-wa": [
@@ -58564,6 +58627,12 @@
     63
    ]
   ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
+   ]
+  ],
   "/christmas-events/rockford-il": [
    [
     "il-union",
@@ -58585,7 +58654,7 @@
    ],
    [
     "fl-parrish",
-    106
+    87
    ],
    [
     "fl-clewiston",
@@ -58811,7 +58880,7 @@
   "/christmas-events/safety-harbor-fl": [
    [
     "fl-parrish",
-    40
+    35
    ],
    [
     "fl-sebring-santa-express",
@@ -59128,16 +59197,16 @@
   ],
   "/christmas-events/sanford-fl": [
    [
+    "fl-parrish",
+    74
+   ],
+   [
     "fl-williston",
     82
    ],
    [
     "fl-sebring-santa-express",
     92
-   ],
-   [
-    "fl-parrish",
-    103
    ]
   ],
   "/christmas-events/santa-barbara-ca": [
@@ -59241,7 +59310,7 @@
   "/christmas-events/sarasota-fl": [
    [
     "fl-parrish",
-    24
+    54
    ],
    [
     "fl-sebring-santa-express",
@@ -59429,7 +59498,7 @@
   "/christmas-events/seminole-fl": [
    [
     "fl-parrish",
-    37
+    42
    ],
    [
     "fl-sebring-santa-express",
@@ -59842,12 +59911,12 @@
   ],
   "/christmas-events/spring-hill-fl": [
    [
-    "fl-williston",
-    63
+    "fl-parrish",
+    41
    ],
    [
-    "fl-parrish",
-    64
+    "fl-williston",
+    63
    ],
    [
     "fl-sebring-santa-express",
@@ -59951,7 +60020,7 @@
   "/christmas-events/st-petersburg-fl": [
    [
     "fl-parrish",
-    27
+    37
    ],
    [
     "fl-sebring-santa-express",
@@ -60239,7 +60308,7 @@
   "/christmas-events/tampa-fl": [
    [
     "fl-parrish",
-    30
+    22
    ],
    [
     "fl-sebring-santa-express",
@@ -60323,7 +60392,7 @@
   "/christmas-events/temple-terrace-fl": [
    [
     "fl-parrish",
-    33
+    16
    ],
    [
     "fl-sebring-santa-express",
@@ -60403,7 +60472,7 @@
    ],
    [
     "fl-parrish",
-    93
+    62
    ],
    [
     "fl-sebring-santa-express",
@@ -60816,12 +60885,12 @@
   ],
   "/christmas-events/venice-fl": [
    [
-    "fl-parrish",
-    33
-   ],
-   [
     "fl-sebring-santa-express",
     64
+   ],
+   [
+    "fl-parrish",
+    65
    ],
    [
     "fl-clewiston",
@@ -61796,12 +61865,12 @@
   ],
   "/christmas-events/winter-garden-fl": [
    [
-    "fl-sebring-santa-express",
-    74
+    "fl-parrish",
+    48
    ],
    [
-    "fl-parrish",
-    78
+    "fl-sebring-santa-express",
+    74
    ],
    [
     "fl-williston",
@@ -61810,16 +61879,16 @@
   ],
   "/christmas-events/winter-park-fl": [
    [
+    "fl-parrish",
+    62
+   ],
+   [
     "fl-sebring-santa-express",
     78
    ],
    [
     "fl-williston",
     86
-   ],
-   [
-    "fl-parrish",
-    90
    ]
   ],
   "/christmas-events/woodbridge-nj": [
@@ -62404,16 +62473,16 @@
   ],
   "/christmas-events/apopka-fl": [
    [
+    "fl-parrish",
+    59
+   ],
+   [
     "fl-williston",
     73
    ],
    [
     "fl-sebring-santa-express",
     85
-   ],
-   [
-    "fl-parrish",
-    90
    ]
   ],
   "/christmas-events/archdale-nc": [
@@ -62561,7 +62630,7 @@
   "/christmas-events/bartow-fl": [
    [
     "fl-parrish",
-    35
+    20
    ],
    [
     "fl-sebring-santa-express",
@@ -62795,7 +62864,7 @@
   "/christmas-events/brandon-fl": [
    [
     "fl-parrish",
-    25
+    12
    ],
    [
     "fl-sebring-santa-express",
@@ -63070,12 +63139,12 @@
   ],
   "/christmas-events/celebration-fl": [
    [
-    "fl-sebring-santa-express",
-    58
+    "fl-parrish",
+    40
    ],
    [
-    "fl-parrish",
-    67
+    "fl-sebring-santa-express",
+    58
    ],
    [
     "fl-williston",
@@ -63430,12 +63499,12 @@
   ],
   "/christmas-events/davenport-fl": [
    [
-    "fl-sebring-santa-express",
-    49
+    "fl-parrish",
+    33
    ],
    [
-    "fl-parrish",
-    57
+    "fl-sebring-santa-express",
+    49
    ],
    [
     "fl-williston",
@@ -63839,7 +63908,7 @@
    ],
    [
     "fl-parrish",
-    95
+    64
    ],
    [
     "fl-sebring-santa-express",
@@ -64224,12 +64293,12 @@
   ],
   "/christmas-events/groveland-fl": [
    [
-    "fl-williston",
-    66
+    "fl-parrish",
+    45
    ],
    [
-    "fl-parrish",
-    76
+    "fl-williston",
+    66
    ],
    [
     "fl-sebring-santa-express",
@@ -64239,7 +64308,7 @@
   "/christmas-events/gulfport-fl": [
    [
     "fl-parrish",
-    30
+    41
    ],
    [
     "fl-sebring-santa-express",
@@ -64873,7 +64942,7 @@
   "/christmas-events/largo-fl": [
    [
     "fl-parrish",
-    39
+    41
    ],
    [
     "fl-sebring-santa-express",
@@ -64910,12 +64979,12 @@
   ],
   "/christmas-events/leesburg-fl": [
    [
-    "fl-williston",
-    57
+    "fl-parrish",
+    50
    ],
    [
-    "fl-parrish",
-    82
+    "fl-williston",
+    57
    ],
    [
     "fl-sebring-santa-express",
@@ -65064,16 +65133,16 @@
   ],
   "/christmas-events/longwood-fl": [
    [
+    "fl-parrish",
+    67
+   ],
+   [
     "fl-williston",
     82
    ],
    [
     "fl-sebring-santa-express",
     85
-   ],
-   [
-    "fl-parrish",
-    96
    ]
   ],
   "/christmas-events/lynn-ma": [
@@ -65628,16 +65697,16 @@
   ],
   "/christmas-events/mount-dora-fl": [
    [
+    "fl-parrish",
+    63
+   ],
+   [
     "fl-williston",
     63
    ],
    [
     "fl-sebring-santa-express",
     93
-   ],
-   [
-    "fl-parrish",
-    94
    ]
   ],
   "/christmas-events/mount-holly-nc": [
@@ -65783,7 +65852,7 @@
   "/christmas-events/new-port-richey-fl": [
    [
     "fl-parrish",
-    54
+    40
    ],
    [
     "fl-williston",
@@ -65986,22 +66055,22 @@
   ],
   "/christmas-events/ocoee-fl": [
    [
+    "fl-parrish",
+    53
+   ],
+   [
     "fl-sebring-santa-express",
     77
    ],
    [
     "fl-williston",
     79
-   ],
-   [
-    "fl-parrish",
-    82
    ]
   ],
   "/christmas-events/oldsmar-fl": [
    [
     "fl-parrish",
-    41
+    34
    ],
    [
     "fl-sebring-santa-express",
@@ -66100,6 +66169,10 @@
    [
     "ga-kingsland",
     83
+   ],
+   [
+    "fl-parrish",
+    116
    ]
   ],
   "/christmas-events/palmer-ak": [
@@ -66215,7 +66288,7 @@
   "/christmas-events/plant-city-fl": [
    [
     "fl-parrish",
-    32
+    0
    ],
    [
     "fl-sebring-santa-express",
@@ -66978,12 +67051,12 @@
   ],
   "/christmas-events/st-cloud-fl": [
    [
-    "fl-sebring-santa-express",
-    54
+    "fl-parrish",
+    53
    ],
    [
-    "fl-parrish",
-    75
+    "fl-sebring-santa-express",
+    54
    ],
    [
     "fl-clewiston",
@@ -67125,7 +67198,7 @@
   "/christmas-events/tarpon-springs-fl": [
    [
     "fl-parrish",
-    51
+    41
    ],
    [
     "fl-williston",
@@ -67152,12 +67225,12 @@
   ],
   "/christmas-events/tavares-fl": [
    [
-    "fl-williston",
-    60
+    "fl-parrish",
+    56
    ],
    [
-    "fl-parrish",
-    88
+    "fl-williston",
+    60
    ],
    [
     "fl-sebring-santa-express",
@@ -67431,7 +67504,7 @@
   "/christmas-events/wesley-chapel-fl": [
    [
     "fl-parrish",
-    44
+    18
    ],
    [
     "fl-sebring-santa-express",
@@ -67580,12 +67653,12 @@
   ],
   "/christmas-events/winter-haven-fl": [
    [
-    "fl-sebring-santa-express",
-    43
+    "fl-parrish",
+    24
    ],
    [
-    "fl-parrish",
-    46
+    "fl-sebring-santa-express",
+    43
    ],
    [
     "fl-clewiston",
@@ -67594,16 +67667,16 @@
   ],
   "/christmas-events/winter-springs-fl": [
    [
+    "fl-parrish",
+    69
+   ],
+   [
     "fl-sebring-santa-express",
     85
    ],
    [
     "fl-williston",
     86
-   ],
-   [
-    "fl-parrish",
-    98
    ]
   ],
   "/christmas-events/woburn-ma": [
@@ -67651,7 +67724,7 @@
   "/christmas-events/zephyrhills-fl": [
    [
     "fl-parrish",
-    46
+    16
    ],
    [
     "fl-sebring-santa-express",
@@ -69474,12 +69547,12 @@
     77
    ],
    [
-    "fl-sebring-santa-express",
-    102
+    "fl-parrish",
+    81
    ],
    [
-    "fl-parrish",
-    111
+    "fl-sebring-santa-express",
+    102
    ]
   ],
   "/christmas-events/oro-valley-az": [
@@ -70714,7 +70787,7 @@
    "museum_guide": "/museums/train-museums-alaska",
    "museums": [
     [
-     "/museums/pioneer-park-railroad-fairbanks-alaska",
+     "/museums/white-pass-and-yukon-route-skagway-alaska",
      "Alaska Railroad"
     ]
    ],
@@ -70878,7 +70951,7 @@
    "museum_guide": "/museums/train-museums-arkansas",
    "museums": [
     [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
+     "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
     ],
     [
@@ -70960,8 +71033,16 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/railtown-1897-state-historic-park-jamestown-california",
+     "/museums/california-state-railroad-museum-sacramento",
      "California State Railroad Museum"
+    ],
+    [
+     "/museums/railtown-1897-state-historic-park-jamestown-california",
+     "Railtown 1897 State Historic Park"
+    ],
+    [
+     "/museums/southern-california-railway-museum-perris",
+     "Southern California Railway Museum"
     ],
     [
      "/museums/pacific-southwest-railway-museum-campo-california",
@@ -70990,14 +71071,6 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
-    ],
-    [
-     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
-     "Sacramento Valley Live Steamers Railroad Museum"
-    ],
-    [
-     "/museums/yosemite-mountain-sugar-pine-railroad-fish-camp-california",
-     "Yosemite Mountain Sugar Pine Railroad"
     ]
    ],
    "museum_count": 48
@@ -71074,7 +71147,7 @@
    "museum_guide": "/museums/train-museums-colorado",
    "museums": [
     [
-     "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado",
+     "/museums/ridgway-railroad-museum-colorado",
      "Colorado Railroad Museum"
     ],
     [
@@ -71092,6 +71165,10 @@
     [
      "/museums/royal-gorge-route-railroad-ca-on-city-colorado",
      "Royal Gorge Route Railroad"
+    ],
+    [
+     "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado",
+     "Cumbres & Toltec Scenic Railroad"
     ],
     [
      "/museums/moffat-road-railroad-museum-granby-colorado",
@@ -71265,9 +71342,9 @@
    ],
    "cities": [
     [
-     "/christmas-events/sarasota-fl",
-     "Sarasota",
-     33
+     "/christmas-events/tampa-fl",
+     "Tampa",
+     32
     ],
     [
      "/christmas-events/gainesville-fl",
@@ -71275,14 +71352,14 @@
      28
     ],
     [
+     "/christmas-events/lakeland-fl",
+     "Lakeland",
+     19
+    ],
+    [
      "/christmas-events/pensacola-fl",
      "Pensacola",
      16
-    ],
-    [
-     "/christmas-events/bradenton-fl",
-     "Bradenton",
-     12
     ],
     [
      "/christmas-events/ocala-fl",
@@ -71295,40 +71372,40 @@
      9
     ],
     [
+     "/christmas-events/winter-haven-fl",
+     "Winter Haven",
+     8
+    ],
+    [
      "/christmas-events/riverview-fl",
      "Riverview",
      6
     ],
     [
-     "/christmas-events/navarre-fl",
-     "Navarre",
-     3
+     "/christmas-events/bartow-fl",
+     "Bartow",
+     5
     ],
     [
-     "/christmas-events/ellenton-fl",
-     "Ellenton",
-     2
+     "/christmas-events/plant-city-fl",
+     "Plant City",
+     5
     ],
     [
-     "/christmas-events/orlando-fl",
-     "Orlando",
-     59
+     "/christmas-events/zephyrhills-fl",
+     "Zephyrhills",
+     5
     ],
     [
-     "/christmas-events/fort-myers-fl",
-     "Fort Myers",
-     36
-    ],
-    [
-     "/christmas-events/st-petersburg-fl",
-     "St. Petersburg",
-     36
+     "/christmas-events/auburndale-fl",
+     "Auburndale",
+     4
     ]
    ],
    "museum_guide": "/museums/train-museums-florida",
    "museums": [
     [
-     "/museums/florida-railroad-museum-parrish",
+     "/museums/robert-w-willaford-railroad-museum-at-the-plant-city-union-depot-florida",
      "Florida Railroad Museum"
     ],
     [
@@ -71649,10 +71726,6 @@
     [
      "/museums/monticello-railway-museum-illinois",
      "Monticello Railway Museum"
-    ],
-    [
-     "/museums/illinois-terminal-railroad-historic-collections-central-illinois",
-     "Illinois Railway Museum"
     ],
     [
      "/museums/fox-river-trolley-museum-south-elgin-illinois",
@@ -72077,7 +72150,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+     "/museums/new-orleans-streetcars-louisiana",
      "New Orleans City Park"
     ]
    ],
@@ -72479,7 +72552,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/lake-superior-railroad-museum-duluth-minnesota",
+     "/museums/north-shore-scenic-railroad-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -72650,12 +72723,8 @@
      "Branson Scenic Railway"
     ],
     [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
-     "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
+     "/museums/iron-mountain-railway-jackson-missouri",
+     "St. Louis Iron Mountain & Southern Railway"
     ]
    ],
    "museum_count": 9
@@ -73195,16 +73264,16 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/new-york-museum-of-transportation-west-henrietta",
+     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
      "New York Museum of Transportation"
+    ],
+    [
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+     "New York and Lake Erie Railroad"
     ],
     [
      "/museums/delaware-and-ulster-railroad-arkville-new-york",
      "Delaware and Ulster Railroad"
-    ],
-    [
-     "/museums/new-york-transit-museum-brooklyn",
-     "New York Transit Museum and MTA"
     ]
    ],
    "museum_count": 21
@@ -73213,7 +73282,7 @@
    "events": [
     "/christmas-events/north-carolina",
     452,
-    217,
+    218,
     62
    ],
    "cities": [
@@ -73527,7 +73596,7 @@
    "museum_guide": "/museums/train-museums-oklahoma",
    "museums": [
     [
-     "/museums/train-museums-oklahoma",
+     "/museums/heartland-flyer-oklahoma-city",
      "Oklahoma Railway Museum"
     ]
    ],
@@ -73703,6 +73772,10 @@
      "Strasburg Rail Road"
     ],
     [
+     "/museums/new-hope-railroad-pennsylvania",
+     "New Hope Railroad"
+    ],
+    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -73733,10 +73806,6 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
-    ],
-    [
-     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
-     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -73982,7 +74051,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
+     "/museums/tennessee-valley-railroad-museum-chattanooga",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -74508,7 +74577,7 @@
      "East Troy Railroad Museum"
     ],
     [
-     "/museums/wisconsin-great-northern-railroad-trego",
+     "/museums/riverside-and-great-northern-railway-wisconsin-dells",
      "Wisconsin Great Northern Railroad"
     ]
    ],
@@ -74528,11 +74597,6 @@
      15
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
      11
@@ -74541,12 +74605,17 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],
