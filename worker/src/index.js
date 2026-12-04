@@ -187,33 +187,53 @@ __name(hubAuditLd, "hubAuditLd");
    use: Cloudflare's location, no permission prompt, U.S. only) and names the three closest guides at the top.
    The structured data follows: the CollectionPage's city list holds the flagship guides (the other city pages are held
    out of Google, see eventNoGoogle), and each guide is a significant link. */
+/* Dec 4 2026 (Matt: "make sure we feed into the main Christmas events page automatically when we add cities"):
+   flagship guides outside the U.S. (Paris first) are listed too, grouped by country with the country guide as the
+   heading. A city with guides in two languages is one entry (the English guide, or the first one), with the other
+   language as a small link beside it ("en français"). Everything comes from the hub's own data (D.p, D.c, D.mv, D.fx),
+   which already gains every new flagship from EXT_PAGES and the audit list, so a new city appears with no edit here. */
+var HUB_LANG_LINK = { fr: "en français", de: "auf Deutsch", es: "en español", it: "in italiano", nl: "in het Nederlands", pt: "em português", da: "på dansk", sv: "på svenska", fi: "suomeksi", pl: "po polsku", en: "in English" };
 function hubGuideList(D) {
   if (!D || !Array.isArray(D.p) || !D.mv || !Array.isArray(D.fx)) return [];
   const fx = new Set(D.fx), states = new Map(((D.r && D.r.US && D.r.US[1]) || []).map((r) => [r[0], r]));
+  const C = Array.isArray(D.c) ? D.c : [];
   const out = [], seen = new Set();
   for (const a of D.p) {
+    const st = states.get(a[4]), co = !st && typeof a[3] === "number" ? C[a[3]] : null;
+    if (!st && !(co && co[0] !== "US")) continue;
+    // this place's flagship guides, English first
+    const gs = [];
     for (const x of String(a[6] || "").split(",")) {
       const url = D.mv[x.slice(x.indexOf(":") + 1)];
       if (!url || !fx.has(url) || seen.has(url)) continue;
-      const st = states.get(a[4]); if (!st) continue;
-      seen.add(url);
-      out.push({ url, name: String(a[0]), n: +a[5] || 0, lat: typeof a[7] === "number" ? a[7] : null, lng: typeof a[8] === "number" ? a[8] : null, sc: st[0], state: String(st[1]), stateUrl: "/christmas-events/" + String(st[2] || "") });
+      seen.add(url); gs.push({ url, lang: x.slice(0, x.indexOf(":")) || "en" });
     }
+    if (!gs.length) continue;
+    gs.sort((p, q) => (p.lang === "en" ? 0 : 1) - (q.lang === "en" ? 0 : 1));
+    const base = { name: String(a[0]), n: +a[5] || 0, lat: typeof a[7] === "number" ? a[7] : null, lng: typeof a[8] === "number" ? a[8] : null };
+    if (st) { for (const g of gs) out.push({ ...base, url: g.url, sc: st[0], state: String(st[1]), stateUrl: "/christmas-events/" + String(st[2] || "") }); continue; }
+    // the country guide: its English page when there is one, from the country's own language list
+    const cl = String(co[4] || "").split(",").map((x) => [x.slice(0, x.indexOf(":")), x.slice(x.indexOf(":") + 1)]).filter((x) => x[1]);
+    const cg = (cl.find((x) => x[0] === "en") || cl[0] || [])[1];
+    out.push({ ...base, url: gs[0].url, lang: gs[0].lang, alt: gs.slice(1), sc: String(co[0]), state: String(co[1]), stateUrl: cg ? "/christmas-events/" + cg : "", intl: true });
   }
   return out;
 }
 __name(hubGuideList, "hubGuideList");
-var HUB_CG_CSS = `<style id="xn-cg-css">.xn-cg{list-style:none!important;margin:6px 0 14px!important;padding:0!important;columns:3 280px;column-gap:28px}.xn-cg__row{break-inside:avoid;margin:0 0 14px!important;padding:0!important}.xn-cg__row::before{display:none!important}.xn-cg__st{margin:0 0 3px!important;font:800 17px/1.3 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important}.xn-cg__st a{color:#2b2622!important;text-decoration:none!important}.xn-cg__st a:hover{color:#b8443a!important;text-decoration:underline!important}.xn-cg__c{margin:0!important;font:600 15px/1.65 "Nunito",sans-serif!important;color:#5f5650}.xn-cg__c a{color:#b8443a!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.xn-cg__g{white-space:nowrap}.xn-cg__c small{font-size:12px;font-weight:700;color:#8a8079;margin-left:2px}.xn-cg__more{margin-top:4px!important}</style>`;
+var HUB_CG_CSS = `<style id="xn-cg-css">.xn-cg{list-style:none!important;margin:6px 0 14px!important;padding:0!important;columns:3 280px;column-gap:28px}.xn-cg__row{break-inside:avoid;margin:0 0 14px!important;padding:0!important}.xn-cg__row::before{display:none!important}.xn-cg__st{margin:0 0 3px!important;font:800 17px/1.3 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important}.xn-cg__st a{color:#2b2622!important;text-decoration:none!important}.xn-cg__st a:hover{color:#b8443a!important;text-decoration:underline!important}.xn-cg__c{margin:0!important;font:600 15px/1.65 "Nunito",sans-serif!important;color:#5f5650}.xn-cg__c a{color:#b8443a!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.xn-cg__g{white-space:nowrap}.xn-cg__c small{font-size:12px;font-weight:700;color:#8a8079;margin-left:2px}.xn-cg__more{margin-top:4px!important}.xn-cg__c a.xn-cg__alt{font-size:12.5px;font-weight:700;margin-left:4px}</style>`;
 function hubCityGuidesHtml(list) {
   if (!list || list.length < 3) return "";
   const byState = new Map();
-  for (const g of list) { if (!byState.has(g.state)) byState.set(g.state, { url: g.stateUrl, list: [] }); byState.get(g.state).list.push(g); }
-  const states = [...byState.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"));
-  const n = list.length, s = states.length, ev = list.reduce((a, g) => a + (g.n || 0), 0);
+  for (const g of list) { if (!byState.has(g.state)) byState.set(g.state, { url: g.stateUrl, intl: !!g.intl, list: [] }); byState.get(g.state).list.push(g); }
+  const states = [...byState.entries()].sort((a, b) => (a[1].intl ? 1 : 0) - (b[1].intl ? 1 : 0) || a[0].localeCompare(b[0], "en"));
+  const n = list.length, ev = list.reduce((a, g) => a + (g.n || 0), 0);
+  const s = states.filter((x) => !x[1].intl).length, cn = states.length - s;
+  const where = cn ? `${s} ${s === 1 ? "state" : "states"} and ${cn} ${cn === 1 ? "country" : "countries"}` : `${s} ${s === 1 ? "state" : "states"}`;
+  const alt = (g) => (g.alt || []).map((x) => ` <a class="xn-cg__alt" href="${escAttr(x.url)}" hreflang="${escAttr(x.lang)}" lang="${escAttr(x.lang)}">${escText(HUB_LANG_LINK[x.lang] || x.lang)}</a>`).join("");
   // one compact line per state: the state guide, then its city guides (A to Z) with their event counts
-  const li = states.map(([name, st]) => `<li class="xn-cg__row"><h3 class="xn-cg__st"><a href="${escAttr(st.url)}">${escText(name)}</a></h3><p class="xn-cg__c">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<span class="xn-cg__g"><a href="${escAttr(g.url)}" data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)}</small>` : ""}</span>`).join('<span aria-hidden="true"> · </span>')}</p></li>`).join("");
-  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">In-depth city guides</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events by city: ${n} in-depth guides, by state</h2>`
-    + `<p class="rtt-hx__p">${ev ? `${num(ev)} Christmas events in ` : ""}${n} in-depth city guides across ${s} ${s === 1 ? "state" : "states"}, each with the events we confirmed in and around the city for 2026: dates, times, prices, what&rsquo;s free and a link to every host. Open a state for every town we cover there, or <a href="#find">search by town, ZIP code, kind of event or date</a>.</p>`
+  const li = states.map(([name, st]) => `<li class="xn-cg__row"><h3 class="xn-cg__st">${st.url ? `<a href="${escAttr(st.url)}">${escText(name)}</a>` : escText(name)}</h3><p class="xn-cg__c">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<span class="xn-cg__g"><a href="${escAttr(g.url)}" data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)}</small>` : ""}${alt(g)}</span>`).join('<span aria-hidden="true"> · </span>')}</p></li>`).join("");
+  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">In-depth city guides</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events by city: ${n} in-depth guides, by ${cn ? "state and country" : "state"}</h2>`
+    + `<p class="rtt-hx__p">${ev ? `${num(ev)} Christmas events in ` : ""}${n} in-depth city guides across ${where}, each with the events we confirmed in and around the city for 2026: dates, times, prices, what&rsquo;s free and a link to every host. Open a ${cn ? "state or country" : "state"} for every town we cover there, or <a href="#find">search by town, ZIP code, kind of event or date</a>.</p>`
     + `<ul class="xn-cg" role="list">${li}</ul>`
     + `<p class="rtt-hx__p xn-cg__more">Your town is not listed? <a href="#find">Search for it</a> and we show the closest guides, Christmas trains and Christmas Eve services. Here is <a href="/how-we-verify-christmas-events">how we check every event</a>.</p></section>`;
 }
@@ -235,12 +255,12 @@ function hubGuidesLd(html, list) {
     cl.itemListElement = sorted.map((x, i) => {
       const prev = old.get(x.url);
       const item = prev && typeof prev === "object" ? { ...prev, "@id": RTT + x.url } : { "@type": "WebPage", "@id": RTT + x.url, name: `Christmas events for kids in ${x.name}, ${x.state}` };
-      if (!item.about && x.lat != null) item.about = { "@type": "City", name: x.name, geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng }, containedInPlace: { "@id": "#s-" + x.sc.toLowerCase() } };
+      if (!item.about && x.lat != null) item.about = { "@type": "City", name: x.name, geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng }, ...(x.intl ? { containedInPlace: { "@type": "Country", name: x.state } } : { containedInPlace: { "@id": "#s-" + x.sc.toLowerCase() } }) };
       return { "@type": "ListItem", position: i + 1, item };
     });
     cl.numberOfItems = cl.itemListElement.length;
     const sl = Array.isArray(pg.significantLink) ? pg.significantLink.slice() : pg.significantLink ? [pg.significantLink] : [];
-    for (const x of sorted) if (!sl.includes(RTT + x.url)) sl.push(RTT + x.url);
+    for (const x of sorted) for (const u of [x.url, ...(x.alt || []).map((a) => a.url)]) if (!sl.includes(RTT + u)) sl.push(RTT + u);
     pg.significantLink = sl;
     return o + JSON.stringify(J).replace(/<\//g, "<\\/") + c;
   });
