@@ -55,6 +55,7 @@ function has(){
 var p=ls("rtt-plan-v1");if(p&&p.items){for(var x in p.items)return 1;}
 if(/(?:^|; )rtt-plan-c=/.test(document.cookie)||/[?&#](plan|going)=/.test(location.search+location.hash))return 1;
 if(document.querySelector("section.rtt-pe-ride[data-cal],#rvx,[data-wk-plan]"))return 1;
+if(/^\\/christmas-live-around-the-world\\/?$/.test(location.pathname))return 1;
 if(LD.test(location.pathname)){var s=document.querySelectorAll('script[type="application/ld+json"]');for(var i=0;i<s.length;i++)if(/"@type"\\s*:\\s*(\\[[^\\]]*)?"[A-Za-z]*Event"/.test(s[i].textContent))return 1;}
 return 0;}
 var CITY=location.pathname.replace(/\\/+$/,"").split("/").pop();
@@ -94,4 +95,55 @@ export function planInject(html, path) {
   const b = html.lastIndexOf("</body>");
   if (b < 0) return html;
   return html.slice(0, b) + PLAN_LOADER + html.slice(b);
+}
+
+/* Dec 4 2026: one event as a plan item, straight from the events database (about 300 bytes; an event page is about 1 MB).
+   The Christmas Live video card reads it for every video it shows, so Add to plan is instant and the card can say when
+   the event is on and how far away it is.  GET /rtt/plan/ev.json?s=<event page slug>
+   { k, n, l, c, f, d: [[day, start, end, last day]], ll: [lat, lng] }  404 when the page is not a live event page. */
+export const PLAN_EV_PATH = "/rtt/plan/ev.json";
+const PLAN_EV_SQL = `SELECT pg.slug AS slug, COALESCE(pd.real_name, pg.title, e.canonical_name) AS name, pd.city_slug AS cs,
+  COALESCE(pd.locality, p.name) AS town, COALESCE(pd.venue, v.name) AS venue, COALESCE(v.lat, p.lat) AS lat, COALESCE(v.lng, p.lng) AS lng,
+  COALESCE(ed.start_date, pd.first_date) AS s, COALESCE(ed.end_date, pd.end_date) AS e, COALESCE(ed.is_free, pd.is_free) AS free, ed.edition_id AS ed
+FROM pages pg
+LEFT JOIN events_v3 e ON e.event_id = pg.event_id
+LEFT JOIN page_detail pd ON pd.slug = pg.slug
+LEFT JOIN places p ON p.place_id = e.place_id
+LEFT JOIN venues v ON v.venue_id = e.venue_id
+LEFT JOIN editions ed ON ed.event_id = pg.event_id AND ed.season = ?2 AND ed.status != 'cancelled'
+WHERE pg.slug = ?1 AND pg.kind = 'event' AND pg.status = 'live' LIMIT 1`;
+const PLAN_OCC_SQL = `SELECT date, start_time AS st, end_time AS en FROM occurrences WHERE edition_id = ?1 AND date >= ?2 ORDER BY date, start_time LIMIT 60`;
+const hm = (t) => (/^\d{1,2}:\d{2}/.test(t || "") ? String(t).padStart(5, "0").slice(0, 5) : "");
+export function planEvItem(row, occ, today) {
+  if (!row || !row.name) return null;
+  const d = [], seen = new Set();
+  for (const o of occ || []) {
+    if (!o.date || seen.has(o.date)) continue; seen.add(o.date);
+    d.push([o.date, hm(o.st), hm(o.en), ""]);
+  }
+  if (!d.length && row.s) {
+    const s = String(row.s).slice(0, 10), e = String(row.e || "").slice(0, 10);
+    if ((e || s) >= today) d.push([s < today && e > s ? today : s, "", "", e > s ? e : ""]);
+  }
+  const it = { k: row.slug, n: String(row.name).slice(0, 140), l: [row.venue, row.town].filter(Boolean).join(", "), c: row.cs || "", f: row.free ? 1 : 0, d };
+  if (row.lat != null && row.lng != null) it.ll = [Math.round(row.lat * 1000) / 1000, Math.round(row.lng * 1000) / 1000];
+  return it;
+}
+export async function planEvJson(url, env, ctx, now) {
+  const slug = (url.searchParams.get("s") || "").toLowerCase();
+  const hdr = { "content-type": "application/json; charset=utf-8", "access-control-allow-origin": "*", "x-content-type-options": "nosniff" };
+  if (!/^[a-z0-9-]{3,200}$/.test(slug) || !env || !env.EVENTS_DB) return new Response('{"ok":0}', { status: 404, headers: hdr });
+  const key = new Request("https://rtt-plan-ev.internal/" + slug);
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  try { const hit = cache && await cache.match(key); if (hit) return new Response(hit.body, hit); } catch (e) { }
+  const t = now || new Date(), today = t.toISOString().slice(0, 10), season = t.getUTCMonth() < 6 ? t.getUTCFullYear() - 1 : t.getUTCFullYear();
+  let item = null;
+  try {
+    const row = await env.EVENTS_DB.prepare(PLAN_EV_SQL).bind(slug, season).first();
+    const occ = row && row.ed ? (await env.EVENTS_DB.prepare(PLAN_OCC_SQL).bind(row.ed, today).all()).results : [];
+    item = planEvItem(row, occ, today);
+  } catch (e) { console.log("plan ev", e && e.message); return new Response('{"ok":0}', { status: 503, headers: Object.assign({ "cache-control": "no-store" }, hdr) }); }
+  const res = new Response(JSON.stringify(item ? Object.assign({ ok: 1 }, item) : { ok: 0 }), { status: item ? 200 : 404, headers: Object.assign({ "cache-control": "public, max-age=600" }, hdr) });
+  try { if (cache && ctx && ctx.waitUntil) ctx.waitUntil(cache.put(key, res.clone())); } catch (e) { }
+  return res;
 }

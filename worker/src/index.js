@@ -1,13 +1,14 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
-import { planInject, planAsset } from "./plan.js";
+import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
+import { menuInject } from "./menu.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -99,19 +100,31 @@ var HUB_AUDIT_INTRO = `<style>
 .xn-aud__promise{margin:0 0 12px;padding:12px 14px;border-left:4px solid #f2c14e;border-radius:0 12px 12px 0;background:#fff6dc;color:#24392f;font-weight:700}
 .xn-aud__report{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fdebe7;color:#5a2620}
 .xn-aud__by{margin:0!important;font-size:14px;color:#6b6259}
+.xn-aud__tease{margin:0 0 12px!important;font-size:16.5px;color:#3d3530}
+.xn-aud__more{margin:0 0 14px;border-radius:16px;background:#fbf6ea}
+.xn-aud__more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border-radius:16px;cursor:pointer;list-style:none;font:800 16px/1.3 "Nunito",sans-serif;color:#24392f}
+.xn-aud__more>summary::-webkit-details-marker{display:none}
+.xn-aud__more>summary:hover{background:#f6eed9}
+.xn-aud__more>summary:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+.xn-aud__chev{flex:none;width:10px;height:10px;border-right:2.5px solid #b8443a;border-bottom:2.5px solid #b8443a;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.xn-aud__more[open]>summary .xn-aud__chev{transform:rotate(225deg) translate(-2px,-2px)}
+.xn-aud__more>.xn-aud__grid{padding:4px 16px 4px}
 @media (max-width:640px){.xn-aud{padding:18px 16px 14px}.xn-aud__grid{grid-template-columns:1fr;gap:14px}.xn-aud__fig img.xn-aud__photo{aspect-ratio:4/3}.xn-aud__book{width:42px;right:8px;top:-10px}}
 </style>
 <section class="xn-aud" aria-labelledby="xn-checked">
+<p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
+<p class="xn-aud__tease">Matthew and Kelsey Cecil, a husband and wife who love Christmas, research every one of these city guides themselves, and only include events they would take their own kids to.</p>
+<details class="xn-aud__more"><summary><span>Who we are and why we built this</span><span class="xn-aud__chev" aria-hidden="true"></span></summary>
 <div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
-<div class="xn-aud__body"><p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
-<p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Here is more on <a href="/our-story">our story</a>. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<div class="xn-aud__body"><p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<p>Christmas Day 2020 was one of the hardest days for our family. Instead of making it a sad day, we decided to bring joy to the world and help others experience Christmas magic the way we do. <a href="/our-story">Here is our full story</a>.</p>
 <p class="xn-aud__promise">We only include events in this guide that we would take our kids to.</p>
 <p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. For every event we checked:</p>
 <ul class="xn-aud__checks" role="list"><li>Dates</li><li>Days of the week</li><li>Prices</li><li>Links against the source</li></ul>
 <p>Each event card links to its host, so you can confirm the details before you go.</p>
+</div></div></details>
 <p class="xn-aud__report">If you find anything wrong, or need to report an event that is not safe for families, please email <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>.</p>
 <p class="xn-aud__by">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a> · Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a></p>
-</div></div>
 </section>`.replace(/\n/g, "");
 var HUB_NEAR_OLD = `h += '<h3 class="xn-grp">Near you</h3><ul class="xn-list" role="list">' + placeRow(gc, '', 'Your country') + t2.map(function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); }).join('') + '</ul>';`;
 var HUB_FX_JS = [
@@ -127,9 +140,9 @@ var HUB_FX_JS = [
   // the train lists (U.S. only, no prompt) before showing "Location not available"
   ["var fail = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };",
     "var fail0 = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };\n    var fail = function () { if (!window.fetch) { fail0(); return; } fetch('/christmas-train-rides/near.json', {credentials: 'omit'}).then(function (x) { return x.ok ? x.json() : null; }).then(function (j) { if (!j || j.lat == null) { fail0(); return; } if (btn) btn.removeAttribute('aria-busy'); state.cc = ''; state.reg = ''; state.q = ''; input.value = ''; selC.value = ''; fillRegion(); state.near = {lat: j.lat, lng: j.lng}; state.nearErr = false; render(); syncUrl(); reveal(); track('events_nav_near', {via: 'ip'}); }, fail0); };"],
-  // audited cities under the fact-checked heading and byline; everything else (the country row, any city not audited) under "Near you"
+  // audited cities under the fact-checked heading and byline; any city not audited under "More city guides near you"
   [HUB_NEAR_OLD,
-    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD],
+    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul>' + (ot.length ? '<h3 class=\"xn-grp\">More city guides near you</h3><ul class=\"xn-list\" role=\"list\">' + ot.map(rw).join('') + '</ul>' : '');\n      else " + HUB_NEAR_OLD],   // Dec 4 2026 (Matt: "get rid of the Near you, it is pointless now"): no "United States, your country" row under the fact-checked guides
   ...HUB_SEARCH_JS
 ];
 /* The hub's CollectionPage names Matt and Kelsey as its authors and reviewers, with the Dec 3 2026 review date
@@ -1775,7 +1788,7 @@ export { hubDataOut, hubDataWrap };
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
-var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities", "/ohio-events/columbus/best-christmas-activities", "/florida-events/jacksonville/best-christmas-activities", "/california-events/san-jose/best-christmas-activities", "/north-carolina-events/charlotte/best-christmas-activities", "/california-events/san-francisco/best-christmas-activities", "/indiana-events/indianapolis/best-christmas-activities", "/tennessee-events/nashville/best-christmas-activities", "/washington-events/seattle/best-christmas-activities", "/colorado-events/denver/best-christmas-activities", "/oklahoma-events/oklahoma-city/best-christmas-activities", "/texas-events/el-paso/best-christmas-activities", "/massachusetts-events/boston/best-christmas-activities", "/nevada-events/las-vegas/best-christmas-activities", "/michigan-events/detroit/best-christmas-activities", "/kentucky-events/louisville/best-christmas-activities", "/kansas-events/wichita/best-christmas-activities", "/missouri-events/kansas-city/best-christmas-activities", "/florida-events/orlando/best-christmas-activities", "/utah-events/salt-lake-city/best-christmas-activities", "/georgia-events/atlanta/best-christmas-activities", "/maryland-events/baltimore/best-christmas-activities", "/florida-events/st-petersburg/best-christmas-activities", "/michigan-events/grand-rapids/best-christmas-activities", "/north-carolina-events/raleigh/best-christmas-activities", "/florida-events/fort-myers/best-christmas-activities", "/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities", "/louisiana-events/baton-rouge/best-christmas-activities", "/north-carolina-events/winston-salem/best-christmas-activities", "/pennsylvania-events/lancaster/best-christmas-activities", "/oregon-events/portland/best-christmas-activities", "/nevada-events/reno/best-christmas-activities", "/louisiana-events/new-orleans/best-christmas-activities", "/washington-events/tacoma/best-christmas-activities", "/texas-events/corpus-christi/best-christmas-activities", "/north-carolina-events/greensboro/best-christmas-activities", "/tennessee-events/knoxville/best-christmas-activities"]);
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities", "/ohio-events/columbus/best-christmas-activities", "/florida-events/jacksonville/best-christmas-activities", "/california-events/san-jose/best-christmas-activities", "/north-carolina-events/charlotte/best-christmas-activities", "/california-events/san-francisco/best-christmas-activities", "/indiana-events/indianapolis/best-christmas-activities", "/tennessee-events/nashville/best-christmas-activities", "/washington-events/seattle/best-christmas-activities", "/colorado-events/denver/best-christmas-activities", "/oklahoma-events/oklahoma-city/best-christmas-activities", "/texas-events/el-paso/best-christmas-activities", "/massachusetts-events/boston/best-christmas-activities", "/nevada-events/las-vegas/best-christmas-activities", "/michigan-events/detroit/best-christmas-activities", "/kentucky-events/louisville/best-christmas-activities", "/kansas-events/wichita/best-christmas-activities", "/missouri-events/kansas-city/best-christmas-activities", "/florida-events/orlando/best-christmas-activities", "/utah-events/salt-lake-city/best-christmas-activities", "/georgia-events/atlanta/best-christmas-activities", "/maryland-events/baltimore/best-christmas-activities", "/florida-events/st-petersburg/best-christmas-activities", "/michigan-events/grand-rapids/best-christmas-activities", "/north-carolina-events/raleigh/best-christmas-activities", "/florida-events/fort-myers/best-christmas-activities", "/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities", "/louisiana-events/baton-rouge/best-christmas-activities", "/north-carolina-events/winston-salem/best-christmas-activities", "/pennsylvania-events/lancaster/best-christmas-activities", "/oregon-events/portland/best-christmas-activities", "/nevada-events/reno/best-christmas-activities", "/louisiana-events/new-orleans/best-christmas-activities", "/washington-events/tacoma/best-christmas-activities", "/texas-events/corpus-christi/best-christmas-activities", "/north-carolina-events/greensboro/best-christmas-activities", "/tennessee-events/knoxville/best-christmas-activities", "/florida-events/gainesville/best-christmas-activities", "/iowa-events/des-moines/best-christmas-activities", "/georgia-events/savannah/best-christmas-activities", "/california-events/sacramento/best-christmas-activities", "/missouri-events/st-louis/best-christmas-activities", "/missouri-events/springfield/best-christmas-activities", "/pennsylvania-events/pittsburgh/best-christmas-activities", "/arkansas-events/little-rock/best-christmas-activities", "/colorado-events/aurora/best-christmas-activities", "/illinois-events/waukegan/best-christmas-activities", "/virginia-events/roanoke/best-christmas-activities", "/north-carolina-events/durham/best-christmas-activities", "/alabama-events/birmingham/best-christmas-activities", "/georgia-events/athens/best-christmas-activities", "/alabama-events/montgomery/best-christmas-activities", "/ohio-events/cincinnati/best-christmas-activities", "/texas-events/fort-worth/best-christmas-activities", "/arizona-events/scottsdale/best-christmas-activities", "/virginia-events/norfolk/best-christmas-activities", "/michigan-events/lansing/best-christmas-activities"]);
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
@@ -4166,6 +4179,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
+  // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
+  try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
   // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
@@ -7776,6 +7791,371 @@ function mdConfirmedMarks(html) {
   if (out === html) return html;
   return out.replace("</head>", MD_OK_CSS + "</head>");
 }
+/* Dec 4 2026 (Matt: "add a tool like this to the event page to drive scroll and make users genuinely engage with the
+   page"): the city page's journey rail on every English event page (article#rvx). Its stops are the event page's
+   own sections: the details, Watch it live, Quick answers, What to expect, Where it is, Good to know, Make a day of
+   it and More nearby (each only when the page has it); the tips and GA4 events are the event page's own
+   (event_rail_go, event_rail_tip). */
+var MD_RAIL_EV = `<style id="rtt-rail-css" data-ev>
+.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:48px;background:rgba(255,253,248,.96);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translate3d(0,-100%,0);opacity:0;visibility:hidden;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .45s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rhj.is-on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
+.rhj__next{display:flex;align-items:center;gap:8px;width:100%;height:45px;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.rhj__k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
+.rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#6b625b}
+.rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
+.rhj__go:empty{display:none}
+.rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
+.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+.rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
+.rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
+.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.header--menu-open .rhj{display:none}
+.rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
+.rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rhj--f .rhj__go{background:transparent;padding:5px 4px;color:#b8443a}
+.rhj__f:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+@keyframes rttXfHi{0%{box-shadow:0 0 0 0 rgba(194,70,63,.55)}100%{box-shadow:0 0 0 18px rgba(194,70,63,0)}}
+.rtt-xf.rtt-xf--hi{animation:rttXfHi 1.1s ease-out 2;border-radius:16px}
+@media (prefers-reduced-motion:reduce){.rtt-xf.rtt-xf--hi{animation:none}}
+/* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
+   how far along you are, and every section as a stop you can click on the line */
+@media (min-width:861px){
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:0;border-radius:0 0 18px 18px;border:1px solid rgba(43,38,34,.08);border-top:0;background:rgba(255,253,248,.97);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate3d(-50%,-100%,0)}
+  .rhj.is-on{transform:translate3d(-50%,0,0)}
+  .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
+  .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
+  .rhj__n{font-size:18px}
+  .rhj__c{display:inline}
+  .rhj__go{padding:8px 16px;font-size:13.5px;background:#2b2622;color:#fffdf8}
+  .rhj__next:hover .rhj__go{background:#b8443a}
+  .rhj__track{left:20px;right:20px;bottom:9px;height:3px;border-radius:3px}
+  .rhj--f .rhj__next{padding-right:128px}
+  .rhj__f{right:18px;top:9px;height:30px;padding:0 14px;font-size:13.5px;background:#b8443a}
+  .rhj__f:hover{background:#2b2622}
+  .rhj--f .rhj__go{padding:8px 16px;background:#2b2622;color:#fffdf8}
+  .rhj__fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#ee7b6c,#c2463f)}
+  .rhj__stop{top:-4px;width:11px;height:11px;margin-left:-5.5px;cursor:pointer;transition:transform .2s}
+  .rhj__stop:hover{transform:scale(1.35)}
+  .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .rhj__stop:hover::after{opacity:1}
+  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+}
+/* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
+.rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.rhj__tip.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rhj__tip::before{content:"";position:absolute;top:-6px;left:var(--tip-a,50%);width:12px;height:12px;margin-left:-6px;background:#2b2622;border-radius:2px;transform:rotate(45deg)}
+.rhj__tk{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e}
+.rhj__tk i{flex:1 1 auto;height:3px;border-radius:3px;background:rgba(255,253,248,.18);overflow:hidden;font-style:normal}
+.rhj__tk i b{display:block;height:100%;width:var(--tip-p,0%);background:#f2c14e;border-radius:3px;transition:width .4s ease}
+.rhj__th{margin:0 0 4px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;line-height:1.25;color:#fffdf8}
+.rhj__tt{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,253,248,.86)}
+.rhj__ta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rhj__ta button{min-height:34px;padding:6px 14px;border:0;border-radius:999px;font:800 13px/1.2 "Nunito",sans-serif;cursor:pointer}
+.rhj__ok{background:#ee7b6c;color:#2b2622}
+.rhj__ok:hover{background:#f39486}
+.rhj__off{margin-left:auto;background:transparent;color:rgba(255,253,248,.7);text-decoration:underline;text-underline-offset:3px}
+.rhj__off:hover{color:#fffdf8}
+.rhj__ta button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (min-width:861px){.rhj__tip{left:var(--tip-x,50%);right:auto;width:340px;margin-left:-170px}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on,.rhj__fill,.rhj__train,.rhj__stop{transition:none}}
+</style><script id="rtt-rail-js" data-ev>(function(){
+ function init(){
+  if(!window.matchMedia||document.querySelector('nav.rhj'))return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs=[['#rvx section.rvx-list','The details','Dates, times and price, checked on the host’s own page. Add it to your calendar or open the host’s link from here.'],
+    ['a.rtt-golive','Watch it live','Short videos of Christmas in this town, filmed this week. Tap to open it on Rally’s live globe.'],
+    ['section[aria-labelledby="h-quick"]','Quick answers','Tickets, parking, ages and how long to plan for, in a few lines.'],
+    ['section[aria-labelledby="h-expect"]','What to expect','What you will see and do, and what kids like most.'],
+    ['section[aria-labelledby="h-where"]','Where it is','The address, the map and how to get there.'],
+    ['section[aria-labelledby="h-good"]','Good to know','The small things that make the visit easier: what to bring, when to go, where to eat.'],
+    ['section[aria-labelledby="h-nearby"]','Make a day of it','More Christmas events nearby on the same days, so one trip covers more.'],
+    ['section[aria-labelledby="h-more"]','More nearby','Other Christmas events around here this season.']];
+  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
+  stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
+     browser's first jump, so land on it again once the page has loaded */
+  if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?84:66);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
+      ['wheel','touchstart','keydown','mousedown'].forEach(function(k){window.addEventListener(k,function(){moved=true},{passive:true,once:true})});
+      land();window.addEventListener('load',function(){[200,900,2000,3500].forEach(function(t){setTimeout(land,t)})})}}
+  /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
+  function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}
+  planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
+  if(stops.length<3)return;
+  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this event page');
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+    +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
+  /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
+  var fx=document.getElementById('find');
+  if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filters</span>';
+    fb.addEventListener('click',function(e){e.preventDefault();try{seen.Filters=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','event_rail_filters',{page_path:location.pathname})}catch(x){}
+      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?72:58),behavior:still?'auto':'smooth'});
+      fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
+    rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
+  document.body.appendChild(rail);rail.inert=true;
+  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
+  var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
+  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
+  var next=-1,raf=0;
+  /* the tour: the first time you reach a section, a tip under the bar says what it is and how to use it.
+     Each tip shows once (remembered on this device), closes by itself, and "Hide tips" turns them off. */
+  var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
+  var KEY='rtt-rail-ev-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
+  if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
+  /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
+  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
+    var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
+    tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
+  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+    if(i<0){tK.textContent='How this page works';tP.style.width='0%';tH.textContent='Your guide to this event';tT.textContent=innerWidth>860?'Each dot is a part of this page. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through this page. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
+    else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
+    tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('event_rail_tip',{tip:i<0?'intro':stops[i].name});
+    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+  tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
+  tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
+  tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('event_rail_tips_off')});
+  function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
+  function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
+      /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
+      if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
+  var pos=null,stale=true,lastHb=-1,done=[];
+  function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
+    var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
+    /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
+       you are through that section */
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(i/(dots.length-1)*100)+'%'}
+  function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
+    try{if(typeof gtag==='function')gtag('event','event_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?72:58),behavior:still?'auto':'smooth'})}
+  function paint(){raf=0;
+    var y=window.pageYOffset,vh=window.innerHeight,hb=below();
+    if(stale||!pos)measure();
+    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
+    var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
+    var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
+    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
+    cEl.textContent=(h+1)+' of '+stops.length;
+    /* offer a section's tip once you have settled in it (not while racing past) */
+    if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
+    var on=y>pos.start&&(y+vh)<pos.foot+120;
+    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
+  }
+  function fresh(){stale=true;req()}
+  function req(){if(!raf)raf=requestAnimationFrame(paint)}
+  window.addEventListener('load',fresh);
+  if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
+  document.addEventListener('toggle',function(){stale=true;req()},true);
+  btn.addEventListener('click',function(){if(next>=0)jump(next,'bar')});
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
+  paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>`;
+function evAddRail(html) {
+  if (!html || html.includes('id="rtt-rail-js"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
+  const e = html.lastIndexOf("</body>");
+  return e > 0 ? html.slice(0, e) + MD_RAIL_EV + html.slice(e) : html;
+}
+
+/* Dec 4 2026 (Matt: "I wanted it on the main Christmas event hub"): the journey rail on /christmas-events-for-kids,
+   with the hub's own stops (search, this weekend, today, live, trains, map, by kind, city guides, countries,
+   questions; each only when the page has it). Its button jumps to the search. GA4: hub_rail_go, hub_rail_tip. */
+var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
+.rhj{position:fixed;left:0;right:0;top:var(--rhj-top,44px);z-index:9;height:48px;background:rgba(255,253,248,.96);-webkit-backdrop-filter:blur(10px) saturate(1.1);backdrop-filter:blur(10px) saturate(1.1);box-shadow:0 14px 22px -20px rgba(43,38,34,.5);transform:translate3d(0,-100%,0);opacity:0;visibility:hidden;will-change:transform,opacity;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s linear .45s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#2b2622}
+.rhj.is-on{transform:translate3d(0,0,0);opacity:1;visibility:visible;transition:transform .45s cubic-bezier(.22,1,.36,1),opacity .3s ease,visibility 0s}
+.rhj__next{display:flex;align-items:center;gap:8px;width:100%;height:45px;margin:0;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));border:0;background:transparent;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;font:inherit}
+.rhj__k{flex:none;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}
+.rhj__n{flex:1 1 auto;min-width:0;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:16.5px;line-height:1.2;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rhj__c{display:none;flex:none;font-size:12.5px;font-weight:700;color:#6b625b}
+.rhj__go{flex:none;padding:5px 14px;border-radius:999px;background:#ee7b6c;color:#2b2622;font-size:13px;font-weight:800;line-height:1.2;transition:background .2s,color .2s}
+.rhj__go:empty{display:none}
+.rhj__next:focus-visible{outline:3px solid #b8443a;outline-offset:-3px}
+.rhj__track{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(43,38,34,.12)}
+.rhj__fill{position:absolute;left:0;right:0;top:0;height:2px;background:#c2463f;transform-origin:left;transform:scaleX(var(--rhj-p,0));transition:transform .25s cubic-bezier(.22,1,.36,1);will-change:transform}
+.rhj__stop{position:absolute;top:-2px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#fffdf8;box-shadow:0 0 0 1.5px rgba(43,38,34,.3)}
+.rhj__stop{transition:background .3s ease,box-shadow .3s ease,transform .2s}
+.rhj__stop.is-done{background:#c2463f;box-shadow:0 0 0 1.5px #c2463f}
+.rhj__train{position:absolute;left:calc(var(--rhj-p,0) * (100% - 12px));top:-5px;width:12px;height:12px;border-radius:50%;background:#c2463f;box-shadow:0 0 0 2.5px #fffdf8,0 1px 5px 2px rgba(43,38,34,.28);transition:left .25s cubic-bezier(.22,1,.36,1)}
+.header--menu-open .rhj{display:none}
+.rhj--f .rhj__next{padding-right:calc(max(16px,env(safe-area-inset-right)) + 96px)}
+.rhj__f{position:absolute;right:max(12px,env(safe-area-inset-right));top:8px;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 13px;border-radius:999px;background:#2b2622;color:#fffdf8!important;font:800 13px/1 "Nunito",sans-serif;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rhj--f .rhj__go{background:transparent;padding:5px 4px;color:#b8443a}
+.rhj__f:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+@keyframes rttXfHi{0%{box-shadow:0 0 0 0 rgba(194,70,63,.55)}100%{box-shadow:0 0 0 18px rgba(194,70,63,0)}}
+.rtt-xf.rtt-xf--hi{animation:rttXfHi 1.1s ease-out 2;border-radius:16px}
+@media (prefers-reduced-motion:reduce){.rtt-xf.rtt-xf--hi{animation:none}}
+/* computers and tablets: the same bar as a floating card over the guide's column, with the section you are in,
+   how far along you are, and every section as a stop you can click on the line */
+@media (min-width:861px){
+  .rhj{left:50%;right:auto;width:min(760px,calc(100vw - 48px));height:56px;margin-top:0;border-radius:0 0 18px 18px;border:1px solid rgba(43,38,34,.08);border-top:0;background:rgba(255,253,248,.97);box-shadow:0 26px 44px -30px rgba(43,38,34,.55),0 2px 6px -4px rgba(43,38,34,.18);transform:translate3d(-50%,-100%,0)}
+  .rhj.is-on{transform:translate3d(-50%,0,0)}
+  .rhj__next{height:46px;padding:0 18px 0 20px;gap:12px}
+  .rhj__k{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
+  .rhj__n{font-size:18px}
+  .rhj__c{display:inline}
+  .rhj__go{padding:8px 16px;font-size:13.5px;background:#2b2622;color:#fffdf8}
+  .rhj__next:hover .rhj__go{background:#b8443a}
+  .rhj__track{left:20px;right:20px;bottom:9px;height:3px;border-radius:3px}
+  .rhj--f .rhj__next{padding-right:128px}
+  .rhj__f{right:18px;top:9px;height:30px;padding:0 14px;font-size:13.5px;background:#b8443a}
+  .rhj__f:hover{background:#2b2622}
+  .rhj--f .rhj__go{padding:8px 16px;background:#2b2622;color:#fffdf8}
+  .rhj__fill{height:3px;border-radius:3px;background:linear-gradient(90deg,#ee7b6c,#c2463f)}
+  .rhj__stop{top:-4px;width:11px;height:11px;margin-left:-5.5px;cursor:pointer;transition:transform .2s}
+  .rhj__stop:hover{transform:scale(1.35)}
+  .rhj__stop::after{content:attr(data-n);position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:5px 9px;border-radius:8px;background:#2b2622;color:#fffdf8;font:700 12px/1.2 "Nunito",sans-serif;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+  .rhj__stop:hover::after{opacity:1}
+  .rhj__train{top:-6px;width:15px;height:15px;left:calc(var(--rhj-p,0) * (100% - 15px));transition:left .25s cubic-bezier(.22,1,.36,1);box-shadow:0 0 0 3px #fffdf8,0 2px 8px 2px rgba(194,70,63,.35)}
+}
+/* the tour: a short tip about each section the first time you reach it (how this guide works, as you go) */
+.rhj__tip{position:absolute;top:calc(100% + 12px);left:12px;right:12px;z-index:2;padding:13px 14px 12px;border-radius:16px;background:#2b2622;color:#fffdf8;box-shadow:0 22px 40px -22px rgba(43,38,34,.7);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s linear .3s;font-family:"Nunito",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;text-align:left}
+.rhj__tip.is-on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s}
+.rhj__tip::before{content:"";position:absolute;top:-6px;left:var(--tip-a,50%);width:12px;height:12px;margin-left:-6px;background:#2b2622;border-radius:2px;transform:rotate(45deg)}
+.rhj__tk{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e}
+.rhj__tk i{flex:1 1 auto;height:3px;border-radius:3px;background:rgba(255,253,248,.18);overflow:hidden;font-style:normal}
+.rhj__tk i b{display:block;height:100%;width:var(--tip-p,0%);background:#f2c14e;border-radius:3px;transition:width .4s ease}
+.rhj__th{margin:0 0 4px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:17px;line-height:1.25;color:#fffdf8}
+.rhj__tt{margin:0;font-size:14.5px;line-height:1.5;color:rgba(255,253,248,.86)}
+.rhj__ta{display:flex;align-items:center;gap:8px;margin-top:10px}
+.rhj__ta button{min-height:34px;padding:6px 14px;border:0;border-radius:999px;font:800 13px/1.2 "Nunito",sans-serif;cursor:pointer}
+.rhj__ok{background:#ee7b6c;color:#2b2622}
+.rhj__ok:hover{background:#f39486}
+.rhj__off{margin-left:auto;background:transparent;color:rgba(255,253,248,.7);text-decoration:underline;text-underline-offset:3px}
+.rhj__off:hover{color:#fffdf8}
+.rhj__ta button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (min-width:861px){.rhj__tip{left:var(--tip-x,50%);right:auto;width:340px;margin-left:-170px}}
+@media (prefers-reduced-motion:reduce){.rhj,.rhj.is-on,.rhj__tip,.rhj__tip.is-on,.rhj__fill,.rhj__train,.rhj__stop{transition:none}}
+</style><script id="rtt-rail-js" data-hub>(function(){
+ function init(){
+  if(!window.matchMedia||document.querySelector('nav.rhj'))return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var defs=[['#find','Find events near you','Type your town or ZIP code, or tap Near me. Then pick a day or a kind, like Santa, Lights or Free, to see only what fits.'],
+    ['#this-weekend','This weekend','Christmas events on this weekend in the biggest cities. The button shows this weekend near you.'],
+    ['#tr-now','Happening today','Christmas events on today near you, with times and what is free.'],
+    ['#tr-live','Watch Christmas live','Short videos of tree lightings, markets and Santa, filmed this week. Tap one to open it on Rally’s live globe.'],
+    ['#tr-kids','Christmas trains','Christmas train rides running this weekend, with prices. Polar Express rides are marked.'],
+    ['#map','The world map','Every gold light is a city with Christmas events. Tap anywhere on the map for the guides closest to that spot.'],
+    ['#by-kind','By kind','Parades, lights, Santa, markets, shows, free events and date nights. Tap one, then type your town.'],
+    ['#city-guides','City guides','In-depth guides to the biggest cities, by state, each checked on the hosts’ own pages.'],
+    ['#other-countries','Every country','Every country we cover, with its cities and how many events each has.'],
+    ['#faq','Your questions','Quick answers to what families ask most.']];
+  var stops=[];defs.forEach(function(x){var el=document.querySelector(x[0]);if(el){var d=el.closest('details');stops.push({el:d&&!d.open?d:el,name:x[1],tip:x[2]})}});
+  stops.sort(function(a,b){return a.el.compareDocumentPosition(b.el)&4?-1:1});
+  /* opened with #section in the address (#weekly-emails, #faq...): images and late boxes move the page after the
+     browser's first jump, so land on it again once the page has loaded */
+  if(location.hash.length>1){var tgt=null;try{tgt=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(e){}
+    if(tgt){var moved=false,land=function(){var off=below()+(innerWidth>860?84:66);if(!moved&&Math.abs(tgt.getBoundingClientRect().top-off)>60)window.scrollTo(0,tgt.getBoundingClientRect().top+window.pageYOffset-off)};
+      ['wheel','touchstart','keydown','mousedown'].forEach(function(k){window.addEventListener(k,function(){moved=true},{passive:true,once:true})});
+      land();window.addEventListener('load',function(){[200,900,2000,3500].forEach(function(t){setTimeout(land,t)})})}}
+  /* the Create Your Christmas planner's sheet points at a heading it only builds when opened: name it meanwhile */
+  function planName(){[].forEach.call(document.querySelectorAll('.rpl-sheet[aria-labelledby]'),function(sh){if(!document.getElementById(sh.getAttribute('aria-labelledby'))&&!sh.getAttribute('aria-label'))sh.setAttribute('aria-label','Your Christmas plan')})}
+  planName();window.addEventListener('load',function(){planName();setTimeout(planName,3000)});
+  if(stops.length<3)return;
+  var rail=document.createElement('nav');rail.className='rhj';rail.setAttribute('aria-label','Sections of this page');
+  rail.innerHTML='<button class="rhj__next" type="button"><span class="rhj__k">Next stop</span><span class="rhj__n"></span><span class="rhj__c"></span><span class="rhj__go" aria-hidden="true">Go</span></button><div class="rhj__track" aria-hidden="true"><i class="rhj__fill"></i><i class="rhj__train"></i></div>'
+    +'<div class="rhj__tip" role="status" aria-live="polite"><p class="rhj__tk"><span></span><i><b></b></i></p><p class="rhj__th"></p><p class="rhj__tt"></p><div class="rhj__ta"><button class="rhj__ok" type="button">Got it</button><button class="rhj__off" type="button">Hide tips</button></div></div>';
+  /* owner request (Nov 30 2026): the filters are always one tap away from the bar */
+  var fx=document.getElementById('find');
+  if(fx){rail.classList.add('rhj--f');var fb=document.createElement('a');fb.className='rhj__f';fb.href='#find';fb.innerHTML='<svg aria-hidden="true" focusable="false" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Search</span>';
+    fb.addEventListener('click',function(e){e.preventDefault();try{seen['Find events near you']=1;save()}catch(x){}try{if(typeof gtag==='function')gtag('event','hub_rail_filters',{page_path:location.pathname})}catch(x){}
+      window.scrollTo({top:fx.getBoundingClientRect().top+window.pageYOffset-below()-(innerWidth>860?72:58),behavior:still?'auto':'smooth'});
+      fx.classList.remove('rtt-xf--hi');void fx.offsetWidth;fx.classList.add('rtt-xf--hi');setTimeout(function(){var c=fx.querySelector('.rtt-xf__chip');if(c)try{c.focus({preventScroll:true})}catch(x){}},still?0:600)});
+    rail.insertBefore(fb,rail.querySelector('.rhj__track'))}
+  document.body.appendChild(rail);rail.inert=true;
+  var btn=rail.querySelector('.rhj__next'),kEl=rail.querySelector('.rhj__k'),nEl=rail.querySelector('.rhj__n'),cEl=rail.querySelector('.rhj__c'),goEl=rail.querySelector('.rhj__go'),track=rail.querySelector('.rhj__track'),train=rail.querySelector('.rhj__train');
+  var dots=stops.map(function(s,i){var d=document.createElement('i');d.className='rhj__stop';d.setAttribute('data-n',s.name);d.addEventListener('click',function(){jump(i,'dot')});track.insertBefore(d,train);return d});
+  var header=document.getElementById('header')||document.querySelector('header'),footer=document.getElementById('footer-sections');
+  var next=-1,raf=0;
+  /* the tour: the first time you reach a section, a tip under the bar says what it is and how to use it.
+     Each tip shows once (remembered on this device), closes by itself, and "Hide tips" turns them off. */
+  var tip=rail.querySelector('.rhj__tip'),tK=tip.querySelector('.rhj__tk span'),tP=tip.querySelector('.rhj__tk b'),tH=tip.querySelector('.rhj__th'),tT=tip.querySelector('.rhj__tt');
+  var KEY='rtt-rail-hub-tips-v1',seen={},off=false,tipFor=-2,tipTimer=0,hoverTip=false,pend=-3,pendT=0,shownAt=0;
+  try{var sv=JSON.parse(localStorage.getItem(KEY)||'{}');seen=sv.seen||{};off=!!sv.off}catch(e){}
+  if(window.innerWidth<=860)off=true;   /* phones (Nov 30 2026): the tips covered half the screen while reading; the rail itself stays */
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({seen:seen,off:off}))}catch(e){}}
+  function ev(n,p){try{if(typeof gtag==='function')gtag('event',n,Object.assign({page_path:location.pathname},p||{}))}catch(e){}}
+  /* a tip only counts as seen once it has been on screen for a moment, so racing past a section saves it for later */
+  function hideTip(){clearTimeout(tipTimer);if(tipFor>-2&&Date.now()-shownAt<1500){delete seen[tipFor<0?'_intro':stops[tipFor].name];save()}tip.classList.remove('is-on');tipFor=-2}
+  function placeTip(i){if(innerWidth<=860){var r=rail.getBoundingClientRect(),dx=i<0?24:dots[i].getBoundingClientRect().left+5-r.left-12;tip.style.setProperty('--tip-a',Math.max(18,Math.min(r.width-42,dx))+'px');return}
+    var rr=rail.getBoundingClientRect(),x=i<0?rr.width/2:dots[i].getBoundingClientRect().left+5.5-rr.left,cx=Math.max(170,Math.min(rr.width-170,x));
+    tip.style.setProperty('--tip-x',cx+'px');tip.style.setProperty('--tip-a',(170+x-cx)+'px')}
+  function showTip(i){if(off)return;var k=i<0?'_intro':stops[i].name;if(seen[k])return;seen[k]=1;save();
+    if(i<0){tK.textContent='How this page works';tP.style.width='0%';tH.textContent='Your guide to Christmas events';tT.textContent=innerWidth>860?'Each dot is a part of this page. Click Go for the next part, or any dot to jump straight there. We\u2019ll share a tip as you reach each one.':'The line shows how far you are through this page. Tap Go to jump to the next part. We\u2019ll share a tip as you reach each one.'}
+    else{tK.textContent='Tip '+(i+1)+' of '+stops.length;tP.style.width=((i+1)/stops.length*100)+'%';tH.textContent=stops[i].name;tT.textContent=stops[i].tip}
+    tipFor=i;shownAt=Date.now();placeTip(i);tip.classList.add('is-on');ev('hub_rail_tip',{tip:i<0?'intro':stops[i].name});
+    clearTimeout(tipTimer);(function wait(){tipTimer=setTimeout(function(){if(hoverTip)return wait();hideTip()},i<0?9000:7000)})()}
+  tip.addEventListener('mouseenter',function(){hoverTip=true});tip.addEventListener('mouseleave',function(){hoverTip=false});
+  tip.querySelector('.rhj__ok').addEventListener('click',function(){hideTip()});
+  tip.querySelector('.rhj__off').addEventListener('click',function(){off=true;save();hideTip();ev('hub_rail_tips_off')});
+  function top(el){return el.getBoundingClientRect().top+window.pageYOffset}
+  /* the bar sits under the header and under any promo bar pinned over it (the Cyber Monday bar, #rtt-cy) */
+  function below(){var hb=header?Math.max(0,Math.round(header.getBoundingClientRect().bottom)):0;
+    [].forEach.call(document.querySelectorAll('#rtt-cy'),function(b){var r=b.getBoundingClientRect();if(r.height>0&&r.top<=hb+2&&r.bottom>hb&&getComputedStyle(b).visibility!=='hidden'){var bt=r.bottom;
+      /* its pull-down tab hangs below it: on phones the bar's text sits right under it, so clear the tab too */
+      if(innerWidth<=860)[].forEach.call(b.querySelectorAll('*'),function(k){var q=k.getBoundingClientRect();if(q.height>0&&q.top<r.bottom&&q.bottom>bt&&q.bottom-r.bottom<40)bt=q.bottom});hb=Math.round(bt)}});return hb}
+  var pos=null,stale=true,lastHb=-1,done=[];
+  function measure(){stale=false;var tops=stops.map(function(s){return top(s.el)}),ft=footer?top(footer):1e9;
+    var first=tops[0],span=Math.max(1,tops[tops.length-1]-first);pos={tops:tops,first:first,span:span,start:first-window.innerHeight*.6,foot:ft};
+    /* stops are evenly spaced, so short sections never bunch up; the train moves between two stops in step with how far
+       you are through that section */
+    for(var i=0;i<dots.length;i++)dots[i].style.left=(i/(dots.length-1)*100)+'%'}
+  function jump(i,src){var s=stops[i];if(!s)return;var hb=below();
+    try{if(typeof gtag==='function')gtag('event','hub_rail_go',{stop:s.name,placement:src,page_path:location.pathname})}catch(e){}
+    window.scrollTo({top:top(s.el)-hb-(innerWidth>860?72:58),behavior:still?'auto':'smooth'})}
+  function paint(){raf=0;
+    var y=window.pageYOffset,vh=window.innerHeight,hb=below();
+    if(stale||!pos)measure();
+    if(hb!==lastHb){lastHb=hb;rail.style.setProperty('--rhj-top',hb+'px')}
+    var line=y+hb+(innerWidth>860?100:86);   /* just under the bar (taller on computers) */
+    var n=-1,h=-1;for(var i=0;i<stops.length;i++){var d=pos.tops[i]<=line;if(d)h=i;if(d!==done[i]){done[i]=d;dots[i].classList.toggle('is-done',d)}if(!d&&n<0)n=i}
+    var fi=h<0?0:h+(h<stops.length-1?Math.max(0,Math.min(1,(line-pos.tops[h])/Math.max(1,pos.tops[h+1]-pos.tops[h]))):0);
+    rail.style.setProperty('--rhj-p',(fi/(stops.length-1)).toFixed(4));
+    cEl.textContent=(h+1)+' of '+stops.length;
+    /* offer a section's tip once you have settled in it (not while racing past) */
+    if(tipFor>-2&&h!==tipFor&&tip.classList.contains('is-on'))hideTip();
+    if(h!==pend){pend=h;clearTimeout(pendT);if(!off&&(h>=0?!seen[stops[h].name]:!seen._intro))pendT=setTimeout(function(){if(pend===h&&rail.classList.contains('is-on')&&tipFor!==h)showTip(h)},700)}
+    if(n!==next){next=n;if(n<0){kEl.textContent='Last stop';nEl.textContent=stops[stops.length-1].name;goEl.textContent='';btn.setAttribute('aria-label','You are at the last stop, '+stops[stops.length-1].name)}else{kEl.textContent='Next stop';nEl.textContent=stops[n].name;goEl.textContent='Go';btn.setAttribute('aria-label','Go to the next stop, '+stops[n].name)}}
+    var on=y>pos.start&&(y+vh)<pos.foot+120;
+    if(on!==rail.classList.contains('is-on')){if(!on)hideTip();rail.classList.toggle('is-on',on);rail.inert=!on;document.documentElement.style.scrollPaddingTop=on?(hb+(innerWidth>860?72:58))+'px':''}
+  }
+  function fresh(){stale=true;req()}
+  function req(){if(!raf)raf=requestAnimationFrame(paint)}
+  window.addEventListener('load',fresh);
+  if(window.ResizeObserver)new ResizeObserver(function(){stale=true;req()}).observe(document.body);
+  document.addEventListener('toggle',function(){stale=true;req()},true);
+  btn.addEventListener('click',function(){if(next>=0)jump(next,'bar')});
+  window.addEventListener('scroll',req,{passive:true});window.addEventListener('resize',fresh);
+  paint();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>`;
+/* Dec 4 2026 (Matt: "the tutorial guide doesn't align"): on computers the hub's rail is as wide as the hub's search card
+   and sits right over it (the city pages' rail is 760px wide, the hub's column about 1,080px) */
+var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width:var(--rhj-w,min(760px,calc(100vw - 48px)))!important;left:var(--rhj-x,50%)!important}}</style><script data-cfasync="false" id="rtt-rail-fit-js">(function(){function fit(){var f=document.getElementById("find");if(!f||innerWidth<861)return;var r=f.getBoundingClientRect();if(r.width<300)return;var de=document.documentElement.style;de.setProperty("--rhj-w",Math.round(r.width)+"px");de.setProperty("--rhj-x",Math.round(r.left+r.width/2)+"px")}fit();addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,1500)})();</script>`;
+/* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): each flagship guide's
+   title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
+   and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
+function guideSeo(html) {
+  if (!/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+  const A = mdAgendaData(html, day, nm); if (!A) return html;
+  const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
+  const city = mdText(A.city); if (!city) return html;
+  const seo = citySeo({ city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 });
+  return seoSwap(html, seo);
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 var MD_RAIL_FR = null, MD_RAIL_DE = null, MD_RAIL_NL = null, MD_RAIL_IT = null, MD_RAIL_ES = null, MD_RAIL_PT = null;
 function mdAddRail(html) {
@@ -8950,6 +9330,40 @@ var RTT_REDIRECTS = {
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
 // slug, so the counts still find the event.
+/* Dec 4 2026 (Matt: "no index the entire Christmas Eve section from Google until I am done with it ... it needs to follow the
+   same architecture where it is on Bing and ChatGPT and everyone else but not Google"): every church page (/churches/...)
+   is held out of Google only. Narrowed to churches the same day after Search Console (last 30 days): the Christmas Eve hub,
+   country and city pages bring about 6,600 Google clicks, the church pages about 98, so the services pages stay indexable. The hold works like this: the googlebot meta and header say noindex, follow (as the this-weekend pages do, weekendNoGoogle), Bing, OAI-SearchBot
+   and every visitor get the page as usual. The sitemaps Google reads drop these pages and /sitemap-bing-events.xml (in the
+   Bing index, /sitemap-bing.xml) lists them. robots.txt is untouched: Google has to crawl a page to see the noindex.
+   To release the section, set EVE_HOLD to false and deploy. */
+var EVE_HOLD = true;
+function isEveSection(path) {
+  const p = normPath(path);
+  return /^\/churches\/[a-z0-9-]+$/.test(p);
+}
+__name(isEveSection, "isEveSection");
+function dropEveFromSitemap(xml, held) {
+  if (!EVE_HOLD || !xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
+    if (!isEveSection(p)) return block;
+    if (held) held.push(p);
+    return "";
+  });
+}
+__name(dropEveFromSitemap, "dropEveFromSitemap");
+async function eveNoGoogle(resp, path) {
+  if (!EVE_HOLD || !resp || resp.status !== 200 || !isEveSection(path)) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  headers.set("x-rtt-google", "held:eve");   // the same header the event pages carry, so a curl shows why
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
   // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
@@ -9023,7 +9437,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return planInject(siteDietOnly(html, p), p);   // Create Your Christmas on every page (src/plan.js), once
+  return menuInject(planInject(siteDietOnly(html, p), p), p);   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
@@ -9207,7 +9621,7 @@ async function serveSitemap(path, request, ctx, env) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
-  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+  if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
   if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
@@ -9249,7 +9663,7 @@ async function serveSitemap(path, request, ctx, env) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
-  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } if (held.length) note += ` -google-held ${held.length}`; }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
@@ -9267,8 +9681,10 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   const idx = await get("/sitemap.xml");
   const files = [...idx.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((p) => SITEMAP_FILE.test(p));
   const held = [], seen = new Set();
+  const eve = [];   // the Christmas Eve section (eveNoGoogle): Google's files drop it, this list keeps it for Bing
   for (const f of files.length ? files : ["/sitemap.xml"]) {
-    dropHeldFromSitemap(await get(f), held);
+    const x = await get(f);
+    dropHeldFromSitemap(x, held); dropEveFromSitemap(x, eve);
   }
   for (const [p] of cleanAdds(fix)) if (evgHeldPath(p)) held.push(p);   // held pages Squarespace does not list yet
   /* only pages the events database knows as live (event and city pages): a URL Squarespace still lists after the page
@@ -9276,7 +9692,7 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   let liveSlugs = null;
   try { if (env && env.EVENTS_DB) { const rows = (await env.EVENTS_DB.prepare("SELECT slug FROM pages WHERE status='live'").all()).results || []; if (rows.length > 1e4) liveSlugs = new Set(rows.map((r) => String(r.slug))); } } catch (e) { liveSlugs = null; }
   if (liveSlugs) { const keep = held.filter((p) => liveSlugs.has(p.replace(/\/$/, "").split("/").pop()) || (lstate.data && lstate.data.pages && lstate.data.pages[p.replace(/\/$/, "")])); held.length = 0; held.push(...keep); }
-  const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
+  const list = held.concat(eve).filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
   const note = `bing events ${list.length}`;
@@ -9305,9 +9721,9 @@ async function handle(request, ctx, env) {
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+    if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
@@ -9493,8 +9909,12 @@ function evgRefresh(env) {
         await Promise.all(todo.map(async (p) => {
           try {
             const r = await fetch(RTT + p, { headers: { "user-agent": "rtt-hreflang flagship links" }, cf: { cacheTtl: 600, cacheEverything: true } });
-            if (!r.ok) return;
-            const t = await r.text(), one = new Set();
+            let t = r.ok ? await r.text() : "";
+            // Dec 4 2026: Squarespace answers the Worker's own requests with 429; the guide's last good copy (kept in KV
+            // by the healer, heal-src<path>) has the same links
+            if (!t && env && env.RTT_ASSETS) { for (const k of [p, MOVES.from.get(p)].filter(Boolean)) { try { t = (await env.RTT_ASSETS.get("heal-src" + k)) || ""; } catch (e) { t = ""; } if (t) break; } }
+            if (!t) return;
+            const one = new Set();
             for (const m of t.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=["#?\/])/g)) one.add(m[1]);
             part.g[p] = { at: now, s: [...one] };
           } catch (e) { }
@@ -9530,7 +9950,7 @@ WHERE ed.season = 2026 AND ed.status != 'cancelled' AND ed.start_date <= ?2 AND 
 LIMIT 20000`;
 async function netData(ctx, env) {
   const day = trLocal("-05:00").day, wk = trWeekend(day);
-  const key = NET_KEY + day + "-" + new Date().getUTCHours();
+  const key = NET_KEY + "v2/" + day + "-" + new Date().getUTCHours();
   try { const r = await caches.default.match(key); if (r) return await r.json(); } catch (e) { }
   const [live, sv, T] = await Promise.all([getLive(ctx, env).catch(() => null), getServices(ctx).catch(() => null), getTrains(ctx, env).catch(() => null)]);
   const L = liveTotals(live), S = (sv && sv.total) || {};
@@ -9543,6 +9963,8 @@ async function netData(ctx, env) {
     try {
       const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
       N.weekend = rows.length;
+      // Dec 4 2026: events on today too (the hub's title and description name today and this weekend with their dates)
+      try { N.today = (((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(day, day).all()).results) || []).length; } catch (e) { N.today = 0; }
       const by = new Map(); for (const r of rows) { const k = (r.city || "") + "|" + (r.st || ""); by.set(k, (by.get(k) || 0) + 1); }
       rows.sort((a, b) => (by.get((b.city || "") + "|" + (b.st || "")) || 0) - (by.get((a.city || "") + "|" + (a.st || "")) || 0) || String(a.name).localeCompare(String(b.name)));
       if (evg.flag) N.list = netWeekendPick(rows, (s) => evg.flag.set.has(s), 12);
@@ -9681,6 +10103,7 @@ var index_default = {
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
@@ -9728,6 +10151,7 @@ var index_default = {
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await edgeAsset(du, request.method, env, ctx);
       // Create Your Christmas: the planner core (src/plan.js)
+      if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
@@ -9781,7 +10205,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
             try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); }
             // Dec 4 2026: no banners on the hub; one in-feed ad once a visitor uses a feature (hubads.js)
-            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const bd = out.lastIndexOf("</body>"), hd = out.indexOf("</head>"); if (bd > 0 && hd > 0 && !out.includes('id="xn-more-js"')) out = out.slice(0, hd) + HUB_MORE_CSS + out.slice(hd, bd) + HUB_MORE_JS + out.slice(bd); } if (!out.includes('id="rtt-rail-js"')) { const bd2 = out.lastIndexOf("</body>"); if (bd2 > 0) out = out.slice(0, bd2) + MD_RAIL_HUB + HUB_RAIL_FIT + out.slice(bd2); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}
@@ -9797,6 +10221,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
               // an event page: its place from the events database (name and coordinates), for the closest city with videos
               if (G && out.includes('id="rvx"') && env && env.EVENTS_DB) { try { ex = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { ex = null; } }
               out = livePage(out, op, G, ex || null); } catch (e) { console.log("live page", e && e.message); } } }
+          // event pages: the journey rail, after the live card so "Watch it live" is one of its stops
+          if (out.includes('id="rvx"')) { try { out = evAddRail(out); } catch (e) { console.log("event rail", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
@@ -9804,6 +10230,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            // Dec 4 2026: the search result names this weekend (or today) with its dates and the guide's own counts
+            try { out = guideSeo(out); } catch (e) { console.log("guide seo", e && e.message); }
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
             var extIcons = 0;
@@ -9862,7 +10290,13 @@ return await discover(request, await goLive(request, await slimLive(request, awa
       // previous entry point (no longer reached):
 return await handle(request, ctx, env);
     } catch (e) {
-      return fetch(request);
+      // Dec 4 2026: a failed build used to fall through to the plain Squarespace page with no trace. A train page gets
+      // its last good copy instead, and every fall-through carries the error so it can be read from the browser.
+      console.log("serve threw", e && e.stack);
+      const msg = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "").slice(0, 160);
+      const fb = await trGoodFallback(request, env, msg); if (fb) return fb;
+      const r = await fetch(request);
+      try { const o = new Response(r.body, r); o.headers.set("x-rtt-err", msg); return o; } catch (e2) { return r; }
     }
   }
 };
@@ -9885,5 +10319,5 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
-export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

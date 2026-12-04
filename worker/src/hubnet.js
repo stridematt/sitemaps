@@ -152,14 +152,70 @@ export function hubFaqAdds(N) {
 }
 const Q1 = "Where can I find Christmas events near me for kids, families and couples?";
 const A1 = "Type your town, city, state or ZIP code in the search box at the top of this page, or tap Near me. You will see the Christmas events closest to you first. Tap a day (Today, This weekend) or a kind of event (Santa, Lights, Free) to narrow the list, then open any event for its time, price and a link to the host's own page. You can also choose your country from the menu or tap a light on the world map.";
+/* Dec 4 2026 (Matt: "optimize the SEO title and description for today and this weekend searches, with the exact dates,
+   for max conversion"). The dates are U.S. Eastern days, like the rest of the hub's numbers.
+   Fri: "Christmas Events Near Me Today & This Weekend: Dec 4 to 6"; Sat: "... Today & Tomorrow: Dec 5 & 6";
+   Sun: "... Today, Sunday Dec 6"; Mon to Thu: "... This Weekend, Dec 12 & 13 (and Today)". */
+const WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const dd = (d) => new Date(d + "T12:00:00Z");
+export function hubSeo(N) {
+  const t = dd(N.day), wd = t.getUTCDay(), w0 = N.wk[0], w1 = N.wk[N.wk.length - 1];
+  const mo = MON[t.getUTCMonth()], dn = (d) => dd(d).getUTCDate(), md = (d) => `${MON[dd(d).getUTCMonth()]} ${dn(d)}`;
+  const same = dd(w1).getUTCMonth() === t.getUTCMonth();
+  const D = (d) => `${md(d)}`, today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, nT = N.today ? f(N.today) + " " : "", nW = N.weekend ? f(N.weekend) + " " : "";
+  const w1s = same ? String(dn(w1)) : md(w1);
+  let title, lead;
+  if (wd === 5) { title = `Christmas Events Near Me Today & This Weekend: ${mo} ${t.getUTCDate()} to ${w1s}`; lead = `${nT}Christmas events near you today (${today}) and ${nW}this weekend (${D(w0)} and ${w1s})`; }
+  else if (wd === 6) { title = `Christmas Events Near Me Today & Tomorrow: ${mo} ${t.getUTCDate()} & ${w1s}`; lead = `${nW}Christmas events near you this weekend: today (${today}) and tomorrow (Sun, ${md(w1)})`; }
+  else if (wd === 0) { title = `Christmas Events Near Me Today, Sunday ${mo} ${t.getUTCDate()}`; lead = `${nT}Christmas events near you today (${today})`; }
+  else { const s1 = dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1); title = `Christmas Events Near Me This Weekend, ${D(w0)} & ${s1}`; lead = `${nW}Christmas events near you this weekend (Sat, ${D(w0)} and Sun, ${md(w1)}) and ${nT}today (${today})`; }
+  let desc = `${lead}: Santa visits, tree lightings, light shows and markets, with times, prices and what's free.`;
+  if (desc.length > 158) desc = `${lead}: Santa, tree lightings, lights and markets, with times and prices.`;
+  if (desc.length > 158) desc = `${lead}: Santa, lights and markets, with times and prices.`;
+  return { title, desc };
+}
+/* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): the same idea for a
+   city guide, with the guide's own counts (its agenda: events on today, on this weekend and free this weekend).
+   Sat: "Christmas Events in Houston Today & Tomorrow: Dec 5 & 6"; Sun: "... Today, Sunday Dec 6"; every other day:
+   "Christmas Events in Houston This Weekend: Dec 5 & 6" (the description adds today's count). */
+export function citySeo(c) {
+  const t = dd(c.day), wd = t.getUTCDay(), wk = c.wk || [], w0 = wk[0], w1 = wk[wk.length - 1];
+  const mo = MON[t.getUTCMonth()], dn = (d) => dd(d).getUTCDate(), md = (d) => `${MON[dd(d).getUTCMonth()]} ${dn(d)}`;
+  const pair = w0 && w1 && w0 !== w1 ? `${md(w0)} & ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)}` : w0 ? md(w0) : "";
+  const today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, nT = c.today ? f(c.today) + " " : "", nW = c.weekend ? f(c.weekend) + " " : "";
+  const fit = (xs) => xs.find((x) => x.length <= 60) || xs[xs.length - 1];
+  let title, lead;
+  if (wd === 6 && w0 === c.day) {
+    title = fit([`Christmas Events in ${c.city} Today & Tomorrow: ${pair}`, `${c.city} Christmas Events Today & Tomorrow: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
+    lead = `${nW}Christmas events in ${c.city} this weekend: today (${today}) and tomorrow (Sun, ${md(w1)})`;
+  } else if (wd === 0) {
+    title = fit([`Christmas Events in ${c.city} Today, Sunday ${mo} ${t.getUTCDate()}`, `${c.city} Christmas Events Today, ${mo} ${t.getUTCDate()}`]);
+    lead = `${nT}Christmas events in ${c.city} today (${today})`;
+  } else {
+    title = fit([`Christmas Events in ${c.city} This Weekend: ${pair}`, `${c.city} Christmas Events This Weekend: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
+    lead = `${nW}Christmas events in ${c.city} this weekend (${md(w0)} and ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)})${c.free ? `, ${f(c.free)} free,` : ""}${c.today ? ` plus ${nT}today (${today})` : ""}`;
+  }
+  const fr = c.free && !/ free,/.test(lead) ? `, ${f(c.free)} free` : "";
+  const ds = [`${lead}${fr}: Santa visits, tree lightings, light shows and markets, with times and prices.`, `${lead}${fr}: Santa, lights and markets, with times and prices.`, `${lead}: Santa, lights and markets, with times and prices.`, `${lead}.`];
+  return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
+}
+export function seoSwap(html, seo) {
+  let out = String(html);
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
+  out = out.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b);
+  out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.desc) + b);
+  return out;
+}
 export function hubCopy(html, N) {
   if (!netOk(N) || html.includes('id="xn-how-css"')) return html;
   let out = String(html);
   const day = SD(N.day);
   // search result snippet: what you get, then the numbers (155 characters or fewer)
-  let desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets, light shows and parades. ${f(N.free)} are free.`;
-  if (desc.length > 158) desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets and parades. Updated ${day}.`;
+  // the search result: today and this weekend with their exact dates (hubSeo)
+  const seo = hubSeo(N), desc = seo.desc;
   out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(desc) + b);
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
+  out = out.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b);
   // the header: what this is, and what to do
   out = out.replace(/<p class="rtt-lp__eyebrow">[^<]*(?:<[^/][^>]*>[^<]*<\/[a-z]+>[^<]*)*<\/p>/, `<p class="rtt-lp__eyebrow">Christmas 2026 · Updated ${day} · Every event checked on the host&rsquo;s own page</p>`);
   out = out.replace(/<p class="rtt-lp__lede">[\s\S]*?<\/p>/, `<p class="rtt-lp__lede">Type your town below to see the Christmas events near you: Santa visits, tree lightings, Christmas markets, light shows, parades and The Nutcracker. ${f(N.events)} events in ${f(N.cities)} cities across ${f(N.countries)} countries, each with the date, time, price and a link to the host. ${f(N.free)} of them are free.</p>`);
@@ -193,3 +249,32 @@ export function hubCopy(html, N) {
   const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + HUB_HOW_CSS + out.slice(h);
   return out;
 }
+
+/* Dec 4 2026 (Matt: "only show 3 and then have a collapsible teaser to see more, to drive engagement and clicks without
+   scrolling"). On the hub: Popular around the world, Cities with the most events (a country's view), Confirmed 2026
+   events, Events coming soon, City guides in <state>, and Happening today show their first 3 rows and a "Show 9 more"
+   button. The other rows stay in the page (links Google still reads), only folded. Lists redrawn by the search are
+   folded again. */
+export const HUB_MORE_CSS = `<style id="xn-more-css">.xn-cut{display:none!important}.xn-morebtn{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;margin:12px 0 20px;padding:14px 18px;border:2px solid #b8443a;border-radius:18px;background:#fff;color:#b8443a;font:800 16px/1.25 "Nunito",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 22px -16px rgba(184,68,58,.7);transition:transform .15s,box-shadow .15s,background .15s}.xn-morebtn:hover{background:#fff7f5;transform:translateY(-1px);box-shadow:0 14px 26px -16px rgba(184,68,58,.8)}.xn-morebtn:focus-visible{outline:3px solid #2b2622;outline-offset:2px}.xn-morebtn .xn-morebtn__a{display:inline-flex;align-items:center;justify-content:center;flex:none;width:30px;height:30px;border-radius:50%;background:#b8443a;color:#fff;font-size:13px}@media (prefers-reduced-motion:no-preference){.xn-morebtn[aria-expanded="false"] .xn-morebtn__a{animation:xnMoreNudge 2.4s ease-in-out 1.2s 2}}@keyframes xnMoreNudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}.xn-morebtn__m{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.xn-morebtn b{color:#b8443a}.xn-morebtn small{display:block;font-weight:700;font-size:13.5px;color:#6b625b}.xn-morebtn .xn-morebtn__a{transition:transform .2s}.xn-morebtn[aria-expanded="true"] .xn-morebtn__a{transform:rotate(180deg)}</style>`;
+export const HUB_MORE_JS = `<script data-cfasync="false" id="xn-more-js">(function(w,d){
+var DESC={"Popular around the world":"The world\u2019s best-known Christmas cities","Newly updated and fact-checked city guides":"Every city guide we fact-checked this week","Cities with the most events":"The cities with the most Christmas events","Confirmed 2026 events":"Every city with confirmed 2026 events","Events coming soon":"Cities whose events open soon","City guides in":"Every city guide in this state","happening_today":"Everything else on today near you","fact_checked":"Every city guide we fact-checked this week","trains":"More Christmas trains running this weekend","kinds":"Santa, markets, shows, free events and date nights","states":"Every state with an in-depth city guide","rally":"Christmas Eve tracker, train rides, gift guides, coloring pages and more","weekend":"More Christmas events on this weekend in big cities"};
+var SHOW=3,HEADS=/^(Popular around the world|Cities with the most events|Confirmed 2026 events|Events coming soon|City guides in)/;
+function fold(ul,noun,where){if(!ul||ul.__xnMore)return;var rows=[].slice.call(ul.children).filter(function(x){return x.tagName==="LI"});if(rows.length<=SHOW+1)return;ul.__xnMore=1;
+var hid=rows.slice(SHOW);hid.forEach(function(x){x.classList.add("xn-cut")});
+var names=hid.slice(0,2).map(function(li){var a=li.querySelector(".xn-row__n,.rtt-tr__nm,.rtt-hx__kh,.xn-cg__st,.xn-card__h")||li.querySelector("a");return a?String(a.textContent||"").replace(/\\s+/g," ").trim().slice(0,28):""}).filter(Boolean);
+var b=d.createElement("button");b.type="button";b.className="xn-morebtn";b.setAttribute("aria-expanded","false");
+var ds=DESC[where]||"",nm=names.join(", ").replace(/[<&]/g,"");
+var lab=function(open){return open?'<span class="xn-morebtn__m">Show fewer</span> <span class="xn-morebtn__a" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>':'<span class="xn-morebtn__m"><b>Show '+hid.length+' more '+noun+'</b>'+(ds||nm?'<small>'+(ds?ds+(nm?': ':''):'')+(nm?nm+' and more':'')+'</small>':'')+'</span> <span class="xn-morebtn__a" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>'};
+b.innerHTML=lab(false);
+b.addEventListener("click",function(){var open=b.getAttribute("aria-expanded")!=="true";hid.forEach(function(x){x.classList.toggle("xn-cut",!open)});b.setAttribute("aria-expanded",String(open));b.innerHTML=lab(open);
+if(!open){var top=ul.getBoundingClientRect().top;if(top<0)ul.scrollIntoView({block:"start",behavior:"smooth"})}
+try{w.gtag&&w.gtag("event","hub_list_more",{list:where,open:open?1:0,n:hid.length})}catch(e){}});
+ul.parentNode.insertBefore(b,ul.nextSibling)}
+function scan(){var o=d.getElementById("xn-out");if(o)[].forEach.call(o.querySelectorAll("h3.xn-grp"),function(h){var t=String(h.textContent||"").trim(),m=t.match(HEADS);if(!m)return;var ul=h.nextElementSibling;if(ul&&ul.tagName==="UL")fold(ul,"cities",m[1])});
+var now=d.querySelector("[data-tr-now-list]");if(now)fold(now,"events on today","happening_today");
+var au=d.querySelector("section.xn-aud");if(au&&au.nextElementSibling&&au.nextElementSibling.tagName==="UL")fold(au.nextElementSibling,"cities","fact_checked");
+[["ul.rtt-tr__list[data-tr-list]","Christmas train rides","trains"],["ul.rtt-hx__kinds","kinds of events","kinds"],["#city-guides ul.xn-cg","states","states"],["ul.xn-mgrid","ways to celebrate with Rally","rally"],["ul.xn-wk__l","events this weekend","weekend"]].forEach(function(x){var u=d.querySelector(x[0]);if(u)fold(u,x[1],x[2])})}
+var tm=0;function soon(){clearTimeout(tm);tm=setTimeout(scan,60)}
+function start(){scan();if(!w.MutationObserver)return;var o=d.getElementById("xn-out");if(o)new MutationObserver(soon).observe(o,{childList:true,subtree:true});var nw=d.querySelector("[data-tr-now]");if(nw)new MutationObserver(soon).observe(nw,{childList:true,subtree:true})}
+if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
+})(window,document);</script>`;

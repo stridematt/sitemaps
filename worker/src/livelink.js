@@ -61,11 +61,22 @@ export function liveCardHtml(L, place, cta) {
   const sub = `${pl ? `In ${esc(L.city)}${L.mi ? `, ${L.mi} mi away` : ""}: ` : ""}${L.n === 1 ? "a video" : `${L.n} videos`} of tree lightings, markets and Santa, filmed by the people who run them. Free, on Rally&rsquo;s globe.`;
   return `<a class="rtt-golive" href="${liveUrl(L)}" data-rtt-live-cta="${esc(cta)}" data-rtt-live-hub="${esc(L.hub)}"><span class="rtt-golive__dot" aria-hidden="true"></span><span class="rtt-golive__t"><b>${head}</b><small>${sub}</small></span><span class="rtt-golive__go">Watch <span aria-hidden="true">&rarr;</span></span></a>`;
 }
-// every link to Christmas Live on the page opens on this city
-export function liveLinks(html, L) {
+// every link to Christmas Live on the page opens on a city: an event row's own "Watch live" / preview link opens on that
+// event's town (its slug ends with the town, "...-pasadena-tx") when the globe has it, everything else on the page's city
+// (Dec 4 2026, Matt: "all live links in today sections and city pages ... link to their place on the globe")
+const ROW_LIVE = /\b(?:rtt-ag__w|rtt-mdl|rtt-tr__lvl)\b|data-md-live/;
+export function liveLinks(html, L, G) {
   if (!L) return html;
-  const u = liveUrl(L);
-  return String(html).replace(/href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-live-around-the-world\/?(#[^"]*)?"/g, (_, h) => `href="${u}${h || ""}"`);
+  const src = String(html), u = liveUrl(L);
+  return src.replace(/<a\b([^>]*?)href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-live-around-the-world\/?(#[^"]*)?"/g, (all, pre, h, at) => {
+    let url = u;
+    if (G && ROW_LIVE.test(all + src.slice(at + all.length, at + all.length + 200).split(">")[0])) {
+      const back = src.slice(Math.max(0, at - 1500), at), evs = [...back.matchAll(/href="\/christmas-events\/([a-z0-9-]+)"/g)];
+      const ev = evs.length ? evs[evs.length - 1][1] : "";
+      const L2 = ev ? liveFor(G, { evslug: ev }) : null; if (L2) url = liveUrl(L2);
+    }
+    return `<a${pre}href="${url}${h || ""}"`;
+  });
 }
 export const LIVE_CLICK_JS = `<script data-cfasync="false" id="rtt-golive-js">document.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("a[href*='/christmas-live-around-the-world?city=']");if(!l)return;try{window.gtag&&window.gtag("event","live_promo_click",{page_type:document.getElementById("rvx")?"event":"city",cta:l.getAttribute("data-rtt-live-cta")||"page_link",city:(l.href.match(/city=([a-z0-9-]+)/)||[])[1]||"",page_path:location.pathname})}catch(x){}});</script>`;
 
@@ -73,14 +84,14 @@ export const LIVE_CLICK_JS = `<script data-cfasync="false" id="rtt-golive-js">do
 export function pagePlace(html, path) {
   const h = String(html), q = {};
   const ev = h.includes('id="rvx"');
-  if (!ev) { const m = /^\/christmas-events\/([a-z0-9-]+)\/?$/.exec(path); if (m) q.slug = m[1]; }
+  if (!ev) { const m = /^\/christmas-events\/([a-z0-9-]+)(?:\/this-weekend)?\/?$/.exec(path); if (m) q.slug = m[1]; }
   else {
     // an event page: its own slug ends with its city's ("lightscape-encinitas-ca"); the database adds its coordinates
     const m = /^\/christmas-events\/([a-z0-9-]+)\/?$/.exec(path); if (m) q.evslug = m[1];
   }
   const g = h.match(/"geo":\s*\{\s*"@type":\s*"GeoCoordinates",\s*"latitude":\s*(-?[\d.]+),\s*"longitude":\s*(-?[\d.]+)/);
   if (g) { q.lat = +g[1]; q.lng = +g[2]; }
-  if (!q.name && !ev) { const n = h.match(/<section class="rtt-ag"[^>]*data-city="([^"]+)"/) || h.match(/data-city="([^"]+)"/); if (n) q.name = n[1]; }
+  if (!q.name && !ev) { const n = h.match(/class="rtt-ag\b[^"]*"[^>]*data-city="([^"]+)"/) || h.match(/data-city="([^"]+)"/); if (n) q.name = n[1]; }
   return q;
 }
 // a city or event page: the card near the top, and every Christmas Live link opening on that city
@@ -90,13 +101,14 @@ export function livePage(html, path, G, extra) {
   // English pages only (the card's words), and only a city page (its agenda names the city) or an event page
   const ev = out.includes('id="rvx"');
   if (!/<html[^>]*\blang="en/i.test(out.slice(0, 3000))) return out;
-  if (!ev && !/<section class="rtt-ag"[^>]*data-city="/.test(out)) return out;
+  if (!ev && !/class="rtt-ag\b[^"]*"[^>]*data-city="/.test(out)) return out;   // city pages and their today-and-this-weekend pages
   const q = Object.assign(pagePlace(out, path), extra || {}), L = liveFor(G, q); if (!L) return out;
-  out = liveLinks(out, L);
-  const card = liveCardHtml(L, q.name || (L.near ? "" : L.city), ev ? "event_top" : "city_top");
+  out = liveLinks(out, L, G);
+  const card = liveCardHtml(L, q.name || (L.near ? "" : L.city), ev ? "event_top" : /\/this-weekend\/?$/.test(path) ? "today_top" : "city_top");
   let k = -1;
   if (ev) { const m = out.search(/<p class="rvx-micro"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
   else { const m = out.search(/<p class="rtt-post__lede"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
+  if (k < 0 && !ev) { const m = out.search(/<p class="rtt-ag__sum"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }   // a today-and-this-weekend page
   if (k > 0) out = out.slice(0, k) + card + out.slice(k);
   const hd = out.indexOf("</head>"); if (hd > 0) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + LIVE_CLICK_JS + out.slice(b);

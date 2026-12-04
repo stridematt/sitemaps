@@ -1,10 +1,10 @@
 {
- "today": "2026-12-03",
- "sitemap_urls": 37058,
- "city_pages": 5209,
+ "today": "2026-12-04",
+ "sitemap_urls": 3497,
+ "city_pages": 4737,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31194,
+ "event_pages_listed": 29780,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -18,8 +18,8 @@
   ],
   [
    "/christmas-events/atlanta-ga",
-   50,
-   59
+   48,
+   57
   ],
   [
    "/christmas-events/austin-tx",
@@ -28,8 +28,8 @@
   ],
   [
    "/christmas-events/baltimore-md",
-   38,
-   46
+   35,
+   43
   ],
   [
    "/christmas-events/baton-rouge-la",
@@ -38,8 +38,8 @@
   ],
   [
    "/christmas-events/boston-ma",
-   26,
-   34
+   24,
+   32
   ],
   [
    "/christmas-events/charlotte-nc",
@@ -48,13 +48,13 @@
   ],
   [
    "/christmas-events/chicago-il",
-   100,
-   101
+   99,
+   100
   ],
   [
    "/christmas-events/columbus-oh",
-   35,
-   42
+   33,
+   40
   ],
   [
    "/christmas-events/corpus-christi-tx",
@@ -63,8 +63,8 @@
   ],
   [
    "/christmas-events/dallas-tx",
-   50,
-   53
+   47,
+   51
   ],
   [
    "/christmas-events/denver-co",
@@ -88,28 +88,28 @@
   ],
   [
    "/christmas-events/grand-rapids-mi",
-   37,
-   43
+   36,
+   42
   ],
   [
    "/christmas-events/greensboro-nc",
-   29,
-   38
+   26,
+   35
   ],
   [
    "/christmas-events/houston-tx",
-   48,
-   49
+   46,
+   48
   ],
   [
    "/christmas-events/indianapolis-in",
-   30,
-   38
+   29,
+   37
   ],
   [
    "/christmas-events/jacksonville-fl",
-   35,
-   44
+   33,
+   42
   ],
   [
    "/christmas-events/kansas-city-mo",
@@ -118,8 +118,8 @@
   ],
   [
    "/christmas-events/knoxville-tn",
-   29,
-   32
+   26,
+   29
   ],
   [
    "/christmas-events/lancaster-pa",
@@ -133,8 +133,8 @@
   ],
   [
    "/christmas-events/louisville-ky",
-   36,
-   45
+   34,
+   43
   ],
   [
    "/christmas-events/miami-fl",
@@ -153,13 +153,13 @@
   ],
   [
    "/christmas-events/new-orleans-la",
-   30,
-   39
+   29,
+   38
   ],
   [
    "/christmas-events/new-york-ny",
-   49,
-   56
+   45,
+   52
   ],
   [
    "/christmas-events/oklahoma-city-ok",
@@ -168,18 +168,18 @@
   ],
   [
    "/christmas-events/orlando-fl",
-   59,
-   67
+   57,
+   66
   ],
   [
    "/christmas-events/philadelphia-pa",
-   28,
-   41
+   27,
+   40
   ],
   [
    "/christmas-events/phoenix-az",
-   29,
-   39
+   28,
+   38
   ],
   [
    "/christmas-events/plano-tx",
@@ -193,13 +193,13 @@
   ],
   [
    "/christmas-events/raleigh-nc",
-   36,
-   44
+   35,
+   43
   ],
   [
    "/christmas-events/reno-nv",
-   30,
-   36
+   29,
+   35
   ],
   [
    "/christmas-events/richmond-va",
@@ -213,18 +213,18 @@
   ],
   [
    "/christmas-events/san-antonio-tx",
-   75,
-   78
-  ],
-  [
-   "/christmas-events/san-diego-ca",
-   73,
+   74,
    77
   ],
   [
+   "/christmas-events/san-diego-ca",
+   72,
+   76
+  ],
+  [
    "/christmas-events/san-francisco-ca",
-   43,
-   50
+   40,
+   47
   ],
   [
    "/christmas-events/san-jose-ca",
@@ -253,8 +253,8 @@
   ],
   [
    "/christmas-events/tampa-fl",
-   32,
-   40
+   31,
+   39
   ],
   [
    "/christmas-events/tucson-az",
@@ -263,13 +263,13 @@
   ],
   [
    "/christmas-events/west-palm-beach-fl",
-   34,
-   42
+   33,
+   41
   ],
   [
    "/christmas-events/wichita-ks",
-   40,
-   48
+   38,
+   46
   ],
   [
    "/christmas-events/winston-salem-nc",
@@ -277,522 +277,19 @@
    40
   ]
  ],
- "uncounted_city_pages": [
-  [
-   "/christmas-events/navidad-con-ninos-ponce-pr",
-   1
-  ]
- ],
+ "uncounted_city_pages": [],
  "upcoming_not_listed": [
   [
-   "/christmas-events/41st-annual-dickens-of-a-christmas-franklin-tn",
-   "2026-12-13",
-   "/christmas-events/nashville-tn",
-   "41st Annual Dickens of a Christmas"
-  ],
-  [
-   "/christmas-events/57th-annual-tree-lighting-at-lbj-state-park-stonewall-tx",
-   "2026-12-20",
-   "/christmas-events/san-antonio-tx",
-   "57th Annual Tree Lighting at LBJ State Park"
-  ],
-  [
-   "/christmas-events/74th-annual-winter-park-christmas-parade-fl",
-   "2026-12-05",
-   "/christmas-events/orlando-fl",
-   "74th Annual Winter Park Christmas Parade"
-  ],
-  [
-   "/christmas-events/80th-annual-christmas-parade-temple-tx",
-   "2026-12-07",
-   "/christmas-events/killeen-tx",
-   "80th Annual Christmas Parade"
-  ],
-  [
-   "/christmas-events/a-christmas-story-eine-weihnachtsgeschichte-nobel-popel-music-theater-leuven-be",
-   "2026-12-20",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "A Christmas Story (Eine Weihnachtsgeschichte), Nobel-Popel Music Theater"
-  ],
-  [
-   "/christmas-events/a-spiders-gift-krohn-conservatory-holiday-show-cincinnati-oh",
-   "2027-01-03",
-   "/christmas-events/cincinnati-oh",
-   "A Spider's Gift: Krohn Conservatory Holiday Show"
-  ],
-  [
-   "/christmas-events/abao-txiki-ali-baba-y-los-40-ladrones-bilbao-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "ABAO Txiki: Ali Babá y los 40 ladrones"
-  ],
-  [
-   "/christmas-events/abentura-historiaurrean-san-sebastian-es",
-   "2026-12-19",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Abentura Historiaurrean"
-  ],
-  [
-   "/christmas-events/adventsabenteuer-advent-adventure-leuven-be",
-   "2026-12-19",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Adventsabenteuer (Advent Adventure)"
-  ],
-  [
-   "/christmas-events/al-museo-en-familia-las-6-pruebas-de-heraclio-zaragoza-es",
-   "2026-12-20",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Al museo en familia: Las 6 pruebas de Heraclio"
-  ],
-  [
-   "/christmas-events/alejo-igoa-rescatando-la-navidad-movistar-arena-buenos-aires-ar",
-   "2026-12-13",
-   "/christmas-events/navidad-con-ninos-buenos-aires-ar",
-   "Alejo Igoa presenta Rescatando la Navidad"
-  ],
-  [
-   "/christmas-events/all-aboard-with-santa-at-gaithersburg-community-museum-md",
-   "2026-12-06",
-   "/christmas-events/germantown-md",
-   "All Aboard with Santa at Gaithersburg Community Museum"
-  ],
-  [
-   "/christmas-events/an-advent-day-for-the-whole-family-bruges-be",
-   "2026-12-30",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "An Advent Day for the Whole Family"
-  ],
-  [
-   "/christmas-events/angels-heavenly-messengers-engel-himmlische-boten-bruges-be",
-   "2027-01-03",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Angels. Heavenly Messengers (Engel. Himmlische Boten)"
-  ],
-  [
-   "/christmas-events/annie-el-musical-pamplona-es",
-   "2026-12-06",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Annie, el musical"
-  ],
-  [
-   "/christmas-events/anonima-baluarte-txiki-pamplona-es",
-   "2026-12-19",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Anónima (Baluarte Txiki)"
-  ],
-  [
-   "/christmas-events/asteburuak-familiak-programa-bilbao-es",
-   "2026-12-20",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Asteburuak! Familiak programa"
-  ],
-  [
-   "/christmas-events/atearen-bestaldean-san-sebastian-es",
-   "2027-01-03",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Atearen bestaldean"
-  ],
-  [
-   "/christmas-events/barcelona-llums-de-nadal-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-barcelona",
-   "Barcelona Llums de Nadal"
-  ],
-  [
-   "/christmas-events/bat-gabon-zoriontsuak-san-sebastian-es",
-   "2026-12-19",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Bat-gabon zoriontsuak"
-  ],
-  [
-   "/christmas-events/belen-de-la-junta-de-fuencarral-el-pardo-madrid-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belén de la Junta de Fuencarral - El Pardo"
-  ],
-  [
-   "/christmas-events/belen-del-centro-cultural-francisco-fatou-madrid-es",
-   "2027-01-08",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belén del Centro Cultural Francisco Fatou"
-  ],
-  [
-   "/christmas-events/belen-napolitano-del-convento-de-san-jose-y-santa-ana-madrid-es",
-   "2027-01-10",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belén napolitano del Convento de San José y Santa Ana"
-  ],
-  [
-   "/christmas-events/belen-tipo-napolitano-zaragoza-es",
-   "2027-01-05",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Belén tipo napolitano"
-  ],
-  [
-   "/christmas-events/belenes-del-templo-de-madrid-es",
-   "2027-01-11",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belenes del Templo de Madrid"
-  ],
-  [
-   "/christmas-events/belenes-en-barajas-madrid-es",
-   "2027-01-07",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belenes en Barajas"
-  ],
-  [
-   "/christmas-events/belenes-en-carabanchel-madrid-es",
-   "2027-01-08",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belenes en Carabanchel"
-  ],
-  [
-   "/christmas-events/belenes-en-chamberi-madrid-es",
-   "2027-01-07",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belenes en Chamberí"
-  ],
-  [
-   "/christmas-events/belenes-puente-de-vallecas-madrid-es",
-   "2027-01-05",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Belenes Puente de Vallecas"
-  ],
-  [
-   "/christmas-events/bilbao-gabonak-programa-navidad-en-bilbao-es",
-   "2027-01-10",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Bilbao Gabonak 2026-2027: Programa Navidad en Bilbao"
-  ],
-  [
-   "/christmas-events/breakfast-with-santa-at-jurupa-community-center-jurupa-valley-ca",
-   "2026-12-12",
-   "/christmas-events/jurupa-valley-ca",
-   "Breakfast with Santa at Jurupa Community Center"
-  ],
-  [
-   "/christmas-events/buble-christmas-tribute-pamplona-es",
-   "2026-12-13",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Bublé Christmas Tribute"
-  ],
-  [
-   "/christmas-events/buena-park-christmas-tree-lighting-ca",
-   "2026-12-04",
-   "/christmas-events/buena-park-ca",
-   "Buena Park Christmas Tree Lighting"
-  ],
-  [
-   "/christmas-events/cabalgata-de-los-reyes-magos-de-villa-de-vallecas-madrid-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Cabalgata de los Reyes Magos de Villa de Vallecas"
-  ],
-  [
-   "/christmas-events/cabalgata-de-reyes-de-barajas-madrid-es",
-   "2027-01-05",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Cabalgata de Reyes de Barajas"
-  ],
-  [
-   "/christmas-events/cabalgata-de-reyes-de-carabanchel-madrid-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Cabalgata de Reyes de Carabanchel"
-  ],
-  [
-   "/christmas-events/cabalgata-de-reyes-de-ciudad-lineal-madrid-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Cabalgata de Reyes de Ciudad Lineal"
-  ],
-  [
-   "/christmas-events/cae-nieve-y-santa-en-plaza-las-americas-hato-rey-pr",
-   "2027-01-05",
-   "/christmas-events/navidad-con-ninos-san-juan-pr",
-   "Cae Nieve en Plaza Las Américas"
-  ],
-  [
-   "/christmas-events/cantajuego-yo-quiero-ser-bilbao-es",
-   "2026-12-13",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Cantajuego: Yo quiero ser"
-  ],
-  [
-   "/christmas-events/carillon-de-navidad-en-la-plaza-de-espana-madrid-es",
-   "2026-12-28",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Carillón de Navidad en la Plaza de España"
-  ],
-  [
-   "/christmas-events/christmas-in-larnaca-with-kids",
-   "2027-01-06",
-   "/christmas-events/larnaca-cy",
-   "Christmas in Larnaca with Kids (2026)"
-  ],
-  [
-   "/christmas-events/christmas-in-limassol-with-kids",
-   "2026-12-20",
-   "/christmas-events/limassol-cy",
-   "Christmas in Limassol with Kids (2026)"
-  ],
-  [
-   "/christmas-events/christmas-in-nicosia-with-kids",
-   "2027-01-10",
-   "/christmas-events/nicosia-cy",
-   "Christmas in Nicosia with Kids (2026)"
-  ],
-  [
-   "/christmas-events/christmas-in-paphos-with-kids",
-   "2027-01-03",
-   "/christmas-events/paphos-cy",
-   "Christmas in Paphos with Kids (2026)"
-  ],
-  [
-   "/christmas-events/christmas-in-the-cloud-st-cloud-fl",
-   "2026-12-12",
-   "/christmas-events/kissimmee-fl",
-   "Christmas in the Cloud"
-  ],
-  [
-   "/christmas-events/christmas-in-the-park-lees-summit-mo",
-   "2026-12-31",
-   "/christmas-events/kansas-city-mo",
-   "Christmas in the Park"
-  ],
-  [
-   "/christmas-events/christmas-market-at-the-abenteueroase-adventure-oasis-bruges-be",
-   "2027-01-06",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Christmas Market at the Abenteueroase (Adventure Oasis)"
-  ],
-  [
-   "/christmas-events/christmas-market-at-the-villa-donnersmarck-bruges-be",
-   "2026-12-20",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Christmas Market at the Villa Donnersmarck"
-  ],
-  [
-   "/christmas-events/christmas-on-the-river-in-downtown-parkville-mo",
-   "2026-12-04",
-   "/christmas-events/kansas-city-mo",
-   "Christmas on the River in Downtown Parkville"
-  ],
-  [
-   "/christmas-events/christmas-parade-gainesville-tx",
-   "2026-12-03",
-   "/christmas-events/dallas-tx",
-   "Christmas Parade"
-  ],
-  [
-   "/christmas-events/christmas-tree-lighting-at-danat-al-ain-resort-ae",
-   "2026-12-05",
-   "/christmas-events/al-ain-ae",
-   "إضاءة شجرة الكريسماس في منتجع داناة العين"
-  ],
-  [
-   "/christmas-events/christmas-tree-lighting-in-old-town-tustin-ca",
-   "2026-12-04",
+   "/christmas-events/christmas-train-at-irvine-park-railroad-orange-ca",
+   "2026-12-23",
    "/christmas-events/irvine-ca",
-   "Christmas Tree Lighting in Old Town Tustin"
+   "Irvine Park Railroad Christmas Train"
   ],
   [
-   "/christmas-events/cine-infantil-bihurri-san-sebastian-es",
-   "2026-12-23",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Cine infantil: \"Bihurri"
-  ],
-  [
-   "/christmas-events/cine-infantil-hexe-lilli-rettet-weihnachten-san-sebastian-es",
-   "2026-12-18",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Cine infantil: \"Hexe Lilli rettet Weihnachten"
-  ],
-  [
-   "/christmas-events/cine-infantil-los-aristogatos-san-sebastian-es",
-   "2026-12-22",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Cine infantil: \"Los Aristogatos"
-  ],
-  [
-   "/christmas-events/concertos-de-natal-igrejas-alhadas-vila-verde-alqueidao-e-marinha-das-ondas-pt",
-   "2026-12-20",
-   "/christmas-events/natal-com-criancas-figueira-da-foz",
-   "Concertos de Natal - Igrejas do concelho"
-  ],
-  [
-   "/christmas-events/concierto-de-navidad-de-la-banda-de-musica-de-la-policia-municipal-de-madrid-es",
-   "2026-12-16",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Concierto de Navidad de la Banda de Música de la Policía Municipal de Madrid"
-  ],
-  [
-   "/christmas-events/cookie-decorating-with-the-grinch-at-urban-apples-westfield-in",
-   "2026-12-05",
-   "/christmas-events/westfield-in",
-   "Cookie Decorating with the Grinch at Urban Apples"
-  ],
-  [
-   "/christmas-events/cranger-weihnachtszauber-herten-de",
-   "2026-12-30",
-   "/christmas-events/weihnachten-mit-kindern-herten",
-   "Cranger Weihnachtszauber in Herten"
-  ],
-  [
-   "/christmas-events/das-geheimnis-der-weihnachtswichtel-the-secret-of-the-christmas-elves-namur-be",
+   "/christmas-events/flying-santa-at-the-hull-lifesaving-museum-ma",
    "2026-12-06",
-   "/christmas-events/christmas-in-namur-with-kids",
-   "Das Geheimnis der Weihnachtswichtel (The Secret of the Christmas Elves)"
-  ],
-  [
-   "/christmas-events/die-himmelskinder-weihnacht-the-sky-childrens-christmas-leuven-be",
-   "2026-12-05",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Die Himmelskinder-Weihnacht (The Sky Children's Christmas)"
-  ],
-  [
-   "/christmas-events/disney-celebra-movistar-arena-buenos-aires-ar",
-   "2026-12-23",
-   "/christmas-events/navidad-con-ninos-buenos-aires-ar",
-   "Disney Celebra: una Navidad con Topa y Laurita Fernández"
-  ],
-  [
-   "/christmas-events/donut-decorating-with-the-grinch-at-urban-apples-westfield-in",
-   "2026-12-20",
-   "/christmas-events/westfield-in",
-   "Donut Decorating with the Grinch at Urban Apples"
-  ],
-  [
-   "/christmas-events/downtown-hampton-lighted-boat-parade-va",
-   "2026-12-12",
-   "/christmas-events/newport-news-va",
-   "Downtown Hampton Lighted Boat Parade"
-  ],
-  [
-   "/christmas-events/downtown-holiday-celebration-christmas-tree-lighting-roseville-ca",
-   "2026-12-03",
-   "/christmas-events/sacramento-ca",
-   "Downtown Holiday Celebration: Christmas Tree Lighting"
-  ],
-  [
-   "/christmas-events/egerszegi-advent-zalaegerszeg-hu",
-   "2026-12-24",
-   "/christmas-events/zalaegerszeg-hu",
-   "Egerszegi Advent"
-  ],
-  [
-   "/christmas-events/el-cascanueces-y-el-rey-de-los-gatos-de-almozandia-teatro-zaragoza-es",
-   "2026-12-28",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "El Cascanueces y el rey de los gatos de Almozandia Teatro"
-  ],
-  [
-   "/christmas-events/el-gigante-y-la-navidad-de-la-compania-sol-y-tierra-zaragoza-es",
-   "2026-12-28",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "El Gigante y la Navidad de la compañía Sol y Tierra"
-  ],
-  [
-   "/christmas-events/elfinena-el-musical-racun-teatro-zaragoza-es",
-   "2026-12-05",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Elfiñena el musical -Racún Teatro"
-  ],
-  [
-   "/christmas-events/elurretako-erregina-san-sebastian-es",
-   "2026-12-30",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Elurretako erregina"
-  ],
-  [
-   "/christmas-events/ene-kantak-amagoia-dragoia-bilbao-es",
-   "2026-12-22",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Ene Kantak: Amagoia Dragoia"
-  ],
-  [
-   "/christmas-events/era-uma-vez-nos-jardins-do-marques-o-natal-oeiras-pt",
-   "2026-12-19",
-   "/christmas-events/natal-com-criancas-oeiras",
-   "Era uma vez nos Jardins do Marquês, O Natal"
-  ],
-  [
-   "/christmas-events/ethel-m-chocolates-holiday-cactus-garden-lights-henderson-nv",
-   "2027-01-03",
-   "/christmas-events/las-vegas-nv",
-   "Ethel M Chocolates Holiday Cactus Garden Lights"
-  ],
-  [
-   "/christmas-events/european-christmas-market-huntington-beach-ca",
-   "2027-01-03",
-   "/christmas-events/huntington-beach-ca",
-   "European Christmas Market"
-  ],
-  [
-   "/christmas-events/evergy-festival-of-lights-kingsville-mo",
-   "2026-12-18",
-   "/christmas-events/kansas-city-mo",
-   "Evergy Festival of Lights"
-  ],
-  [
-   "/christmas-events/family-christmas-market-at-alice-salomon-platz-berlin-be",
-   "2026-12-26",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Family Christmas Market at Alice-Salomon-Platz (Berlin)"
-  ],
-  [
-   "/christmas-events/feria-de-santo-tomas-en-bilbao-es",
-   "2026-12-21",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Feria de Santo Tomás en Bilbao"
-  ],
-  [
-   "/christmas-events/fly-me-to-the-moon-pamplona-es",
-   "2026-12-29",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Fly me to the moon"
-  ],
-  [
-   "/christmas-events/fredericksburgs-christmas-nights-of-lights-tx",
-   "2027-01-05",
-   "/christmas-events/san-antonio-tx",
-   "Fredericksburg's Christmas Nights of Lights"
-  ],
-  [
-   "/christmas-events/garbeo-cosmico-zaragoza-es",
-   "2026-12-27",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Garbeo cósmico"
-  ],
-  [
-   "/christmas-events/glittery-and-the-sparkle-elf-glittery-und-der-funkelwichtel-bruges-be",
-   "2026-12-12",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Glittery and the Sparkle Elf (Glittery und der Funkelwichtel)"
-  ],
-  [
-   "/christmas-events/gran-cabalgata-de-los-reyes-magos-en-tetuan-madrid-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Gran Cabalgata de los Reyes Magos en Tetuán"
-  ],
-  [
-   "/christmas-events/guerreras-golden-una-navidad-dorada-la-plata-ar",
-   "2026-12-05",
-   "/christmas-events/navidad-con-ninos-la-plata-ar",
-   "Guerreras Golden: Una Navidad Dorada"
-  ],
-  [
-   "/christmas-events/haurtxoko-de-aiete-mari-domingi-ren-bisita-san-sebastian-es",
-   "2026-12-24",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Haurtxoko de Aiete: Mari Domingi-ren bisita"
-  ],
-  [
-   "/christmas-events/hikari-a-festival-of-lights-anaheim-ca",
-   "2026-12-27",
-   "/christmas-events/anaheim-ca",
-   "Hikari: A Festival of Lights"
+   "",
+   "Flying Santa at the Hull Lifesaving Museum"
   ],
   [
    "/christmas-events/holiday-at-the-arboretum-dallas-tx",
@@ -801,340 +298,16 @@
    "Holiday at the Arboretum"
   ],
   [
-   "/christmas-events/holiday-magic-bryan-tx",
-   "2026-12-03",
-   "/christmas-events/houston-tx",
-   "Holiday Magic"
-  ],
-  [
-   "/christmas-events/holiday-nights-at-sunset-walk-kissimmee-fl",
-   "2026-12-25",
-   "/christmas-events/kissimmee-fl",
-   "Holiday Nights at Sunset Walk"
-  ],
-  [
-   "/christmas-events/holiday-nights-at-the-promenade-at-sunset-walk-kissimmee-fl",
-   "2026-12-25",
-   "/christmas-events/kissimmee-fl",
-   "Holiday Nights at the Promenade at Sunset Walk"
-  ],
-  [
-   "/christmas-events/holiday-tree-lighting-ceremony-moreno-valley-ca",
-   "2026-12-05",
-   "/christmas-events/riverside-ca",
-   "Holiday Tree Lighting Ceremony"
-  ],
-  [
-   "/christmas-events/holly-jolly-festival-of-lights-eagleville-tn",
-   "2026-12-23",
-   "/christmas-events/nashville-tn",
-   "Holly Jolly Festival of Lights"
-  ],
-  [
-   "/christmas-events/ibercaja-xplora-el-gran-rastro-de-los-reyes-magos-zaragoza-es",
-   "2026-12-30",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Ibercaja Xplora: El Gran Rastro de los Reyes Magos"
-  ],
-  [
-   "/christmas-events/illumination-holiday-festival-elk-grove-ca",
-   "2026-12-05",
-   "/christmas-events/sacramento-ca",
-   "Illumination Holiday Festival"
-  ],
-  [
-   "/christmas-events/illuminights-a-lantern-festival-presented-by-georgia-power-atlanta-ga",
-   "2027-01-17",
-   "/christmas-events/atlanta-ga",
-   "IllumiNights: A Lantern Festival presented by Georgia Power"
-  ],
-  [
-   "/christmas-events/ipuin-kontaketa-musikatuak-bilbao-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Ipuin kontaketa musikatuak"
-  ],
-  [
-   "/christmas-events/ipuin-txiki-bilbao-es",
-   "2026-12-12",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Ipuin txiki"
-  ],
-  [
-   "/christmas-events/jacksonville-holly-jolly-event-fl",
-   "2026-12-13",
-   "/christmas-events/jacksonville-fl",
-   "Jacksonville Holly Jolly Event"
-  ],
-  [
-   "/christmas-events/jolaboka-cologne-be",
-   "2026-12-09",
-   "/christmas-events/christmas-in-namur-with-kids",
-   "Jolaboka (Cologne)"
-  ],
-  [
-   "/christmas-events/junie-b-jones-in-jingle-bells-batman-smells-prattville-al",
-   "2027-12-02",
-   "/christmas-events/montgomery-al",
-   "Junie B. Jones in Jingle Bells, Batman Smells"
-  ],
-  [
-   "/christmas-events/kameleoiak-gara-festibala-san-sebastian-es",
+   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
    "2026-12-27",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Kameleoiak gara! Festibala 2026"
+   "/christmas-events/st-petersburg-fl",
+   "Holiday Lights and Carnival Rides in Largo Central Park"
   ],
   [
-   "/christmas-events/kameleoiak-gara-taller-de-arte-kooperatiba-san-sebastian-es",
-   "2026-12-12",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Kameleoiak gara! Taller de arte: Kooperatiba"
-  ],
-  [
-   "/christmas-events/kenners-magical-christmas-village-la",
-   "2026-12-31",
-   "/christmas-events/new-orleans-la",
-   "Kenner's Magical Christmas Village"
-  ],
-  [
-   "/christmas-events/kokosnuss-feiert-weihnachten-familientag-kokosnuss-celebrates-christmas-namur-be",
-   "2026-12-27",
-   "/christmas-events/christmas-in-namur-with-kids",
-   "Kokosnuss feiert Weihnachten: Familientag (Kokosnuss Celebrates Christmas: Family Day)"
-  ],
-  [
-   "/christmas-events/krist-kindl-markt-copperas-cove-tx",
+   "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
    "2026-12-06",
-   "/christmas-events/copperas-cove-tx",
-   "Krist Kindl Markt"
-  ],
-  [
-   "/christmas-events/la-leyenda-de-los-gigantes-pamplona-es",
-   "2026-12-06",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "La leyenda de los Gigantes"
-  ],
-  [
-   "/christmas-events/lectura-y-juego-en-familia-con-alfombras-de-cuentos-zaragoza-es",
-   "2026-12-30",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Lectura y juego en familia con alfombras de cuentos"
-  ],
-  [
-   "/christmas-events/letraragon-taller-de-comic-infantil-luis-orus-zaragoza-es",
-   "2026-12-18",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "LetrAragón: taller de cómic infantil, Luis Orús"
-  ],
-  [
-   "/christmas-events/lets-quiz-weihnachtsedition-christmas-edition-namur-be",
-   "2026-12-12",
-   "/christmas-events/christmas-in-namur-with-kids",
-   "Let's Quiz! Weihnachtsedition (Christmas Edition)"
-  ],
-  [
-   "/christmas-events/light-the-night-christmas-parade-fredericksburg-tx",
-   "2026-12-04",
    "",
-   "Light the Night Christmas Parade"
-  ],
-  [
-   "/christmas-events/light-up-sanford-fl",
-   "2026-12-04",
-   "/christmas-events/sanford-fl",
-   "Light Up Sanford"
-  ],
-  [
-   "/christmas-events/loturak-familia-programa-bilbao-es",
-   "2026-12-19",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "LOTURAK. Familia Programa"
-  ],
-  [
-   "/christmas-events/macarrones-con-tomate-pamplona-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Macarrones con tomate"
-  ],
-  [
-   "/christmas-events/magicus-zaragoza-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Magicus Zaragoza"
-  ],
-  [
-   "/christmas-events/mamuka-san-sebastian-es",
-   "2026-12-13",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Mamuka"
-  ],
-  [
-   "/christmas-events/manassas-ballet-theatre-the-nutcracker-va",
-   "2026-12-23",
-   "/christmas-events/occoquan-va",
-   "Manassas Ballet Theatre: The Nutcracker"
-  ],
-  [
-   "/christmas-events/mascaras-disfraces-y-criaturas-fantasticas-recreando-el-mundo-san-sebastian-es",
-   "2026-12-23",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Máscaras, disfraces y criaturas fantásticas. Recreando el mundo de Moki Cherry"
-  ],
-  [
-   "/christmas-events/me-da-la-risa-de-producciones-kinser-zaragoza-es",
-   "2027-01-05",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Me da la Risa de Producciones Kinser"
-  ],
-  [
-   "/christmas-events/mercadinho-de-natal-de-castelo-branco-pt",
-   "2026-12-27",
-   "/christmas-events/natal-com-criancas-castelo-branco",
-   "Mercadinho de Natal de Castelo Branco"
-  ],
-  [
-   "/christmas-events/mercado-de-natal-de-evora-pt",
-   "2026-12-23",
-   "/christmas-events/natal-com-criancas-evora",
-   "Mercado de Natal de Évora"
-  ],
-  [
-   "/christmas-events/mercado-de-natal-de-matosinhos-fama-pt",
-   "2026-12-23",
-   "/christmas-events/natal-com-criancas-matosinhos",
-   "Mercado de Natal de Matosinhos (FaMa )"
-  ],
-  [
-   "/christmas-events/moko-pamplona-es",
-   "2027-01-04",
-   "/christmas-events/navidad-con-ninos-pamplona",
-   "Moko"
-  ],
-  [
-   "/christmas-events/motxila-san-sebastian-es",
-   "2026-12-27",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Motxila"
-  ],
-  [
-   "/christmas-events/murren-bidaia-san-sebastian-es",
-   "2026-12-11",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Murren bidaia"
-  ],
-  [
-   "/christmas-events/napa-christmas-parade-ca",
-   "2026-12-05",
-   "/christmas-events/napa-ca",
-   "Napa Christmas Parade"
-  ],
-  [
-   "/christmas-events/natal-na-praca-felgueiras-pt",
-   "2027-01-10",
-   "/christmas-events/natal-com-criancas-felgueiras",
-   "Natal na Praça"
-  ],
-  [
-   "/christmas-events/natal-na-vila-mafra-pt",
-   "2027-01-06",
-   "/christmas-events/natal-com-criancas-mafra",
-   "Natal na Vila"
-  ],
-  [
-   "/christmas-events/navidad-en-las-peliculas-teatro-el-nacional-buenos-aires-ar",
-   "2026-12-08",
-   "/christmas-events/navidad-con-ninos-buenos-aires-ar",
-   "Navidad en las Películas, concierto con orquesta y coro"
-  ],
-  [
-   "/christmas-events/navidad-en-villaverde-madrid-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Navidad en Villaverde"
-  ],
-  [
-   "/christmas-events/nederland-lighted-parade-tx",
-   "2026-12-08",
-   "/christmas-events/houston-tx",
-   "Nederland Lighted Parade"
-  ],
-  [
-   "/christmas-events/neguko-haur-jaia-olentzero-eta-mari-domingirekin-bilbao-es",
-   "2026-12-20",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Neguko haur jaia Olentzero eta Mari Domingirekin"
-  ],
-  [
-   "/christmas-events/nikolauskonzert-der-regionalschule-weiden-saint-nicholas-concert-namur-be",
-   "2026-12-05",
-   "/christmas-events/christmas-in-namur-with-kids",
-   "Nikolauskonzert der Regionalschule Weiden (Saint Nicholas Concert of the Weiden Regional School)"
-  ],
-  [
-   "/christmas-events/norco-christmas-festival-ca",
-   "2026-12-12",
-   "/christmas-events/riverside-ca",
-   "Norco Christmas Festival"
-  ],
-  [
-   "/christmas-events/norco-parade-of-lights-ca",
-   "2026-12-12",
-   "/christmas-events/riverside-ca",
-   "Norco Parade of Lights"
-  ],
-  [
-   "/christmas-events/north-pole-express-at-union-depot-saint-paul-mn",
-   "2026-12-04",
-   "/christmas-events/saint-paul-mn",
-   "North Pole Express at Union Depot"
-  ],
-  [
-   "/christmas-events/northbridge-university-winter-festival-orlando-fl",
-   "2026-12-05",
-   "/christmas-events/orlando-fl",
-   "Northbridge University Winter Festival, Orlando"
-  ],
-  [
-   "/christmas-events/oh-du-furzige-weihnachtszeit-oh-you-farty-christmas-season-bruges-be",
-   "2026-12-23",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Oh, du furzige Weihnachtszeit! (Oh, You Farty Christmas Season)"
-  ],
-  [
-   "/christmas-events/olentzeroren-sekretua-san-sebastian-es",
-   "2026-12-23",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Olentzeroren sekretua"
-  ],
-  [
-   "/christmas-events/pacific-grove-holiday-parade-of-lights-ca",
-   "2026-12-03",
-   "/christmas-events/salinas-ca",
-   "Pacific Grove Holiday Parade of Lights"
-  ],
-  [
-   "/christmas-events/pancakes-with-santa-at-the-waterloo-convention-center-ia",
-   "2026-12-13",
-   "/christmas-events/waterloo-ia",
-   "Pancakes with Santa at the Waterloo Convention Center"
-  ],
-  [
-   "/christmas-events/parade-of-lights-elk-grove-ca",
-   "2026-12-05",
-   "/christmas-events/sacramento-ca",
-   "Parade of Lights"
-  ],
-  [
-   "/christmas-events/pero-que-me-estas-cantando-kike-lera-zaragoza-es",
-   "2026-12-29",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Pero, ¿qué me estás cantando? Kike Lera."
-  ],
-  [
-   "/christmas-events/raya-real-con-alegria-by-amazon-music-bilbao-es",
-   "2026-12-09",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Raya Real: \"Con Alegría by Amazon Music"
+   "Open House with Santa at the Railroad Museum of Long Island in Riverhead"
   ],
   [
    "/christmas-events/redmond-lights-wa",
@@ -1143,211 +316,21 @@
    "Redmond Lights"
   ],
   [
-   "/christmas-events/rocket-city-trash-pandas-christmas-light-show-madison-al",
-   "2026-12-27",
-   "/christmas-events/decatur-al",
-   "Rocket City Trash Pandas Christmas Light Show (Not Happening in 2026)"
-  ],
-  [
-   "/christmas-events/san-juan-donde-vive-la-navidad-parque-luis-munoz-marin-pr",
-   "2027-01-03",
-   "/christmas-events/navidad-con-ninos-san-juan-pr",
-   "San Juan donde Vive la Navidad"
-  ],
-  [
-   "/christmas-events/santa-boricua-y-tirada-de-nieve-plaza-del-caribe-ponce-pr",
-   "2026-12-31",
-   "",
-   "Navidad en Plaza del Caribe"
-  ],
-  [
-   "/christmas-events/santa-in-the-cabin-at-the-scout-cabin-hudson-oh",
-   "2026-12-05",
-   "/christmas-events/hudson-oh",
-   "Santa in the Cabin at the Scout Cabin"
-  ],
-  [
-   "/christmas-events/santa-reads-in-the-crane-der-weihnachtsmann-liest-im-kran-leuven-be",
-   "2026-12-12",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Santa Reads in the Crane (Der Weihnachtsmann liest im Kran)"
-  ],
-  [
-   "/christmas-events/santas-cottage-at-birkdale-village-huntersville-nc",
-   "2026-12-24",
-   "/christmas-events/cornelius-nc",
-   "Santa's Cottage at Birkdale Village"
-  ],
-  [
-   "/christmas-events/santas-enchanted-visit-at-kentlands-mansion-gaithersburg-md",
-   "2026-12-05",
-   "/christmas-events/germantown-md",
-   "Santa's Enchanted Visit at Kentlands Mansion"
-  ],
-  [
-   "/christmas-events/sausalito-winterfest-lighted-boat-parade-ca",
-   "2026-12-13",
-   "/christmas-events/san-rafael-ca",
-   "Sausalito Winterfest Lighted Boat Parade"
-  ],
-  [
-   "/christmas-events/schulerklausjagen-school-kids-klausjagen-weggis-ch",
-   "2026-12-03",
-   "/christmas-events/christmas-in-lucerne-with-kids",
-   "Schülerklausjagen (School Kids' Klausjagen) (Weggis)"
-  ],
-  [
-   "/christmas-events/scrooge-eta-mamuak-san-sebastian-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Scrooge eta mamuak"
-  ],
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
-  ],
-  [
-   "/christmas-events/snowflake-lane-bellevue-wa",
-   "2026-12-24",
-   "/christmas-events/seattle-wa",
-   "Snowflake Lane"
-  ],
-  [
-   "/christmas-events/sternenzauber-weihnachtsmarkt-in-der-altstadt-monheim-am-rhein-de",
-   "2026-12-13",
-   "/christmas-events/weihnachten-mit-kindern-dormagen",
-   "Sternenzauber-Weihnachtsmarkt in der Altstadt in Monheim am Rhein"
-  ],
-  [
-   "/christmas-events/storytime-with-miss-williams-atlanta-ga",
-   "2026-12-12",
-   "/christmas-events/atlanta-ga",
-   "Storytime with Miss Williams"
-  ],
-  [
-   "/christmas-events/szent-miklos-napi-unnepseg-mikulas-varo-a-kalaka-belvaros-lipotvaros-hu",
-   "2026-12-06",
-   "/christmas-events/budapest-5-kerulet-hu",
-   "Szent Miklós-napi ünnepség: Mikulás-váró a Kaláka zenekarral"
-  ],
-  [
-   "/christmas-events/taller-hippo-dromos-san-sebastian-es",
-   "2026-12-12",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Taller: \"Hippo-dromos"
-  ],
-  [
-   "/christmas-events/taller-pesebre-de-yeso-cic-asuncion-salta-ar",
-   "2026-12-10",
-   "/christmas-events/navidad-con-ninos-salta-ar",
-   "Taller navideño de armado de pesebre en yeso"
-  ],
-  [
-   "/christmas-events/the-christmas-bakery-the-musical-die-weihnachtsbackerei-bruges-be",
-   "2026-12-05",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "The Christmas Bakery: The Musical (Die Weihnachtsbäckerei)"
-  ],
-  [
-   "/christmas-events/timm-thaler-the-boy-who-sold-his-laughter-leuven-be",
-   "2026-12-26",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Timm Thaler (The Boy Who Sold His Laughter)"
-  ],
-  [
-   "/christmas-events/tren-navideno-plaza-santiago-r-palmer-caguas-pr",
-   "2026-12-27",
-   "/christmas-events/navidad-con-ninos-caguas-pr",
-   "Tren Navideño de Caguas"
-  ],
-  [
-   "/christmas-events/una-navidad-circo-del-anima-flavio-mendoza-avellaneda-ar",
-   "2026-12-25",
-   "/christmas-events/navidad-con-ninos-avellaneda-ar",
-   "Una Navidad en el Circo del Ánima, de Flavio Mendoza"
-  ],
-  [
-   "/christmas-events/una-noche-de-reyes-de-daniel-tejero-zaragoza-es",
-   "2027-01-06",
-   "/christmas-events/navidad-con-ninos-zaragoza",
-   "Una noche de Reyes de Daniel Tejero"
-  ],
-  [
-   "/christmas-events/villa-de-vallecas-a-todo-tren-madrid-es",
-   "2026-12-23",
-   "/christmas-events/navidad-con-ninos-madrid",
-   "Villa de Vallecas a todo tren"
-  ],
-  [
-   "/christmas-events/waldweihnacht-forest-christmas-leuven-be",
-   "2026-12-20",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Waldweihnacht (Forest Christmas)"
-  ],
-  [
-   "/christmas-events/weihnachtsbackerei-christmas-bakery-theater-tom-teuer-hamburg-be",
-   "2026-12-30",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Weihnachtsbäckerei (Christmas Bakery), Theater Tom Teuer (Hamburg)"
-  ],
-  [
-   "/christmas-events/who-how-what-christmas-wer-wie-was-weihnachten-bruges-be",
-   "2026-12-19",
-   "/christmas-events/christmas-in-bruges-with-kids",
-   "Who, How, What Christmas? (Wer Wie Was Weihnachten?)"
-  ],
-  [
    "/christmas-events/wild-lights-royal-oak-mi",
    "2027-01-03",
    "/christmas-events/detroit-mi",
    "Wild Lights"
   ],
   [
-   "/christmas-events/winter-weekend-winterliches-wochenende-leuven-be",
-   "2027-01-10",
-   "/christmas-events/christmas-in-leuven-with-kids",
-   "Winter Weekend (Winterliches Wochenende)"
-  ],
-  [
-   "/christmas-events/winter-wonder-queens-ny",
-   "2026-12-06",
-   "/christmas-events/new-york-ny",
-   "Winter Wonder"
-  ],
-  [
-   "/christmas-events/winterfest-at-carowinds-charlotte-nc",
-   "2027-01-03",
-   "/christmas-events/rock-hill-sc",
-   "WinterFest at Carowinds"
-  ],
-  [
-   "/christmas-events/xelebreixon-san-sebastian-es",
-   "2026-12-26",
-   "/christmas-events/navidad-con-ninos-san-sebastian",
-   "Xelebreixon"
-  ],
-  [
-   "/christmas-events/zinetxiki-zinemaldia-bilbao-es",
-   "2026-12-27",
-   "/christmas-events/navidad-con-ninos-bilbao",
-   "Zinetxiki Zinemaldia 2026"
+   "/christmas-events/winter-markt-and-tree-lighting-birmingham-mi",
+   "2026-12-04",
+   "/christmas-events/detroit-mi",
+   "Winter Markt & Tree Lighting"
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "Spain": 68,
-  "United States": 57,
-  "Belgium": 22,
-  "Portugal": 7,
-  "Argentina": 6,
-  "Cyprus": 4,
-  "Puerto Rico": 3,
-  "?": 3,
-  "Germany": 2,
-  "United Arab Emirates": 1,
-  "Hungary": 1,
-  "Switzerland": 1
+  "United States": 6,
+  "?": 2
  },
  "card_without_link": [
   [
@@ -1361,52 +344,17 @@
    "City Hall Christmas Tree Lighting"
   ],
   [
-   "/christmas-events/babies-and-toddlers-storytelling-christmas-wonderland-at-bewleys-dublin-ie",
-   "/christmas-events/dublin-ie",
-   "Babies and Toddlers Storytelling: Christmas Wonderland at Bewley's Grafton Street"
-  ],
-  [
-   "/christmas-events/bicton-christmas-craft-fair-and-late-night-shopping-devon-uk",
-   "/christmas-events/exeter-uk",
-   "Bicton Christmas Craft Fair and Late Night Shopping"
-  ],
-  [
-   "/christmas-events/christmas-craft-workshop-for-children-with-kim-jenkinson-at-shankill-dublin-ie",
-   "/christmas-events/dublin-ie",
-   "Christmas Craft Workshop for Children with Kim Jenkinson at Shankill Library"
-  ],
-  [
-   "/christmas-events/henderson-winterfest-nv",
-   "/christmas-events/las-vegas-nv",
-   "Henderson WinterFest"
-  ],
-  [
    "/christmas-events/jungle-bells-san-diego-ca",
    "/christmas-events/san-diego-ca",
    "Jungle Bells at the San Diego Zoo"
   ],
   [
-   "/christmas-events/oneiroupoli-drama-gr",
-   "/christmas-events/kavala-gr",
-   "Ονειρούπολη -"
-  ],
-  [
-   "/christmas-events/sights-and-sounds-of-christmas-in-san-marcos-tx",
-   "/christmas-events/san-marcos-tx",
-   "Sights and Sounds of Christmas in San Marcos"
-  ],
-  [
-   "/christmas-events/snow-white-the-arena-panto-waterford-ie",
-   "/christmas-events/waterford-ie",
-   "Snow White: The Arena Panto 2026"
-  ],
-  [
-   "/christmas-events/tidings-of-tradition-christmas-tour-dungarvan-ie",
-   "/christmas-events/waterford-ie",
-   "Tidings of Tradition: Christmas Tour 2026"
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 461,
+ "past_not_listed": 9,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
@@ -1417,15 +365,15 @@
    "unreachable"
   ],
   [
-   "/christmas-events/arrival-and-sint-festival-in-zandvoort-intocht-en-sintfestival-zandvoort-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/arrival-of-sinterklaas-in-the-hague-intocht-sinterklaas-den-haag-nl",
-   "no event dates"
-  ],
-  [
    "/christmas-events/atlanta-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/austin-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/baltimore-md/this-weekend",
    "unreachable"
   ],
   [
@@ -1437,12 +385,16 @@
    "unreachable"
   ],
   [
+   "/christmas-events/charlotte-nc/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/chicago-il/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/christmas-in-cyprus-with-kids",
-   "no event dates"
+   "/christmas-events/columbus-oh/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/corpus-christi-tx/this-weekend",
@@ -1469,6 +421,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/grand-rapids-mi/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/greensboro-nc/this-weekend",
    "unreachable"
   ],
@@ -1478,6 +434,10 @@
   ],
   [
    "/christmas-events/houston-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/indianapolis-in/this-weekend",
    "unreachable"
   ],
   [
@@ -1501,11 +461,15 @@
    "unreachable"
   ],
   [
-   "/christmas-events/los-angeles-ca/this-weekend",
+   "/christmas-events/louisville-ky/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/louisville-ky/this-weekend",
+   "/christmas-events/miami-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/milwaukee-wi/this-weekend",
    "unreachable"
   ],
   [
@@ -1521,6 +485,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
+   "unreachable"
+  ],
+  [
    "/christmas-events/oklahoma-city-ok/this-weekend",
    "unreachable"
   ],
@@ -1529,7 +497,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/philadelphia-pa/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/phoenix-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/plano-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
    "unreachable"
   ],
   [
@@ -1539,10 +519,6 @@
   [
    "/christmas-events/raleigh-nc/this-weekend",
    "unreachable"
-  ],
-  [
-   "/christmas-events/reading-pa-duplicate-copy",
-   "no event dates"
   ],
   [
    "/christmas-events/reno-nv/this-weekend",
@@ -1557,7 +533,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/san-antonio-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/san-diego-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/san-francisco-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -1565,15 +549,7 @@
    "unreachable"
   ],
   [
-   "/christmas-events/santa-express-at-the-southern-michigan-railroad-clinton-mi",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
+   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj",
    "unreachable"
   ],
   [
@@ -1581,76 +557,20 @@
    "unreachable"
   ],
   [
-   "/christmas-events/sint-nicolaas-arrival-in-dordrecht-intocht-sint-nicolaas-dordrecht-nl",
-   "no event dates"
+   "/christmas-events/seattle-wa/this-weekend",
+   "unreachable"
   ],
   [
-   "/christmas-events/sinterklaas-arrival-in-amersfoort-sinterklaasstad-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-amsterdam-sinterklaas-intocht-amsterdam-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-capelle-aan-den-ijssel-intocht-sinterklaas-capelle-aan-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-ijmuiden-sinterklaasintocht-ijmuiden-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-leiden-intocht-sinterklaas-leiden-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-leidschendam-intocht-sinterklaas-leidschendam-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-rotterdam-sinterklaasintocht-rotterdam-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-schiedam-intocht-sinterklaas-schiedam-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-veldhoven-sinterklaas-intocht-veldhoven-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-voorburg-intocht-in-voorburg-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-arrival-in-zeist-sinterklaas-intocht-zeist-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-comes-to-eindhoven-sinterklaas-komt-naar-eindhoven-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-party-at-marsmanplein-sinterklaasfeest-marsmanplein-haarlem-nl",
-   "no event dates"
-  ],
-  [
-   "/christmas-events/sinterklaas-party-zaandam-sinterklaas-feest-zaandam-nl",
-   "no event dates"
+   "/christmas-events/st-petersburg-fl/this-weekend",
+   "unreachable"
   ],
   [
    "/christmas-events/tacoma-wa/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/tampa-fl/this-weekend",
+   "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
    "unreachable"
-  ],
-  [
-   "/christmas-events/the-arrival-de-intocht-helmond-nl",
-   "no event dates"
   ],
   [
    "/christmas-events/tucson-az/this-weekend",

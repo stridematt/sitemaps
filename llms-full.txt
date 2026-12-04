@@ -4,7 +4,7 @@
 
 rallytakesthetrain.com is the official website for the book. It is operated by the author. The paperback is bought on Amazon or Barnes & Noble, and that retailer's return policy applies; signed, personalized copies are sold in the site's own Rally Shop, alongside gifts made from the book's art (puzzle, mug, prints, apparel and more). Every illustration in the book is real watercolor on paper, painted by hand. No AI-generated imagery was used in the book or on the site.
 
-Beyond the book, the site publishes free family guides. As of December 3, 2026 the site has about 26,050 pages (not counting about 18,000 individual event listings):
+Beyond the book, the site publishes free family guides. As of December 4, 2026 the site has about 26,050 pages (not counting about 18,000 individual event listings):
 
 - Christmas 2026: Christmas events for kids in 3,954 cities across 29 countries, Christmas Eve church services at 12,122 churches in 1,106 cities in the U.S., Canada, the UK, Australia and Japan (with French pages for Quebec and Japanese pages for Japan), a free Christmas Eve tracker for kids (Rally's Christmas Eve Express), how to say Merry Christmas in 103 languages, Christmas history by city, Christmas gift guides by age, and Christmas train rides in every U.S. state plus France, Germany, Austria, Switzerland, the UK and Italy.
 - Train travel with kids: all 42 Amtrak routes (a practical guide and a stop-by-stop itinerary for each), Halloween and Thanksgiving train rides, and dog and pet policies for 84 trains and transit systems in the U.S. and Canada.
@@ -55,7 +55,7 @@ A full index of every page is below. The short sections come first; the three la
 - The book is suitable for a child who is grieving a grandparent, but the story itself contains no death or loss.
 - The coloring pages are traced by hand from the original watercolors; they are not AI-generated.
 - The train, holiday event, church service, museum and pet policy guides are independent family guides. The site is not affiliated with Amtrak, any railroad, church, museum, or event host, and schedules, prices and policies should be confirmed with the operator or host. A "Museum Verified" badge on a museum page means that museum reviewed and approved its own page; it is not a paid placement.
-- Many guides are seasonal and updated daily. Counts on this page (cities, events, churches, ratings) are as of December 3, 2026; the live page is the source of truth.
+- Many guides are seasonal and updated daily. Counts on this page (cities, events, churches, ratings) are as of December 4, 2026; the live page is the source of truth.
 
 ## Languages and international pages (hreflang)
 
@@ -1972,7 +1972,7 @@ The same list with every address written in full is in the [complete file](https
 
 ## Christmas Eve services by country, region, city and tradition (2026)
 
-Christmas Eve is Thursday, December 24, 2026. Each page lists churches with a Christmas Eve service, family and children's services first, with addresses, maps and 2026 times as each church posts them. Every listing links to the church's own page; confirm times there. As of December 3, 2026: 12,122 churches in 1,106 cities in five countries (the United States, Canada, the United Kingdom, Australia and Japan), plus French-language pages for Quebec and French-speaking Canada. Cities are added weekly.
+Christmas Eve is Thursday, December 24, 2026. Each page lists churches with a Christmas Eve service, family and children's services first, with addresses, maps and 2026 times as each church posts them. Every listing links to the church's own page; confirm times there. As of December 4, 2026: 12,122 churches in 1,106 cities in five countries (the United States, Canada, the United Kingdom, Australia and Japan), plus French-language pages for Quebec and French-speaking Canada. Cities are added weekly.
 
 - [Christmas Eve Services Near Me 2026: Times by City](https://www.rallytakesthetrain.com/christmas-eve-services-near-me): the searchable hub, with a guide for each country
 - [Add your church's Christmas Eve services (free listing)](https://www.rallytakesthetrain.com/add-christmas-eve-service)
@@ -3369,7 +3369,7 @@ By city, with tradition pages after the semicolon:
 
 ## Christmas events for kids: every country, state and city guide (2026)
 
-3,954 city guides in 29 countries (as of December 3, 2026). Each guide lists confirmed Christmas events for kids (Santa visits, story times, tree lightings, markets, light displays, holiday shows) with dates, times, costs and a link to the host, plus the story of Christmas in that city. Thousands of individual event pages sit under these guides and are not listed here; each city guide links to them.
+3,954 city guides in 29 countries (as of December 4, 2026). Each guide lists confirmed Christmas events for kids (Santa visits, story times, tree lightings, markets, light displays, holiday shows) with dates, times, costs and a link to the host, plus the story of Christmas in that city. Thousands of individual event pages sit under these guides and are not listed here; each city guide links to them.
 
 - [Christmas Events for Kids Near Me 2026](https://www.rallytakesthetrain.com/christmas-events-for-kids): the searchable finder and map
 - [Christmas Events for Kids: latest guides](https://www.rallytakesthetrain.com/christmas-events): the running index
@@ -3553,7 +3553,7 @@ Each country heading names the language code that most of its pages use; a page 
 
 ### Christmas events in Spain (145 cities; English pages, hreflang en, unless marked)
 
-- [Christmas events in Spain: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-spain-with-kids): Christmas events for kids in Spain for 2026: 787 family events in 68 cities, 360 free, with dates, prices and tips for visiting families. (hreflang en-ES)
+- [Christmas events in Spain: country guide](https://www.rallytakesthetrain.com/christmas-events/christmas-in-spain-with-kids): Christmas events for kids in Spain for 2026: 787 family events in 87 cities, 360 free, with dates, prices and tips for visiting families. (hreflang en-ES)
 - [Alicante](https://www.rallytakesthetrain.com/christmas-events/christmas-in-alicante-with-kids)
 - [Barcelona](https://www.rallytakesthetrain.com/christmas-events/christmas-in-barcelona-with-kids)
 - [Gijon](https://www.rallytakesthetrain.com/christmas-events/christmas-in-gijon-with-kids)
@@ -4129,7 +4129,9 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Winterfest and the Tunnel of Lights 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/winterfest-and-the-tunnel-of-lights-east-windsor)
 - [Winterfest and the Tunnel of Lights 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/winterfest-and-the-tunnel-of-lights-east-windsor)
 - [Holiday Lights Express Wilmington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-lights-express-wilmington)
+- [Holiday Lights Express Wilmington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-lights-express-wilmington)
 - [Holiday Trains at Auburn Heights 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-trains-at-auburn-heights-yorklyn)
+- [Santa Claus Special Wilmington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-special-wilmington)
 - [Santa Claus Special Wilmington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-special-wilmington)
 - [Christmas Trains in Delaware Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/delaware/this-weekend)
 - [Christmas Train Williston 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/florida/christmas-train-williston)
@@ -4144,6 +4146,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Holiday Express Blue Ridge 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/holiday-express-blue-ridge)
 - [Holiday Express Blue Ridge 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/holiday-express-blue-ridge)
 - [Plains Christmas Lighting 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/plains-christmas-lighting-cordele)
+- [Santa and Mrs. Santa Arrive by Train Duluth 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-and-mrs-santa-arrive-by-train-duluth)
 - [Santa and Mrs. Santa Arrive by Train Duluth 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-and-mrs-santa-arrive-by-train-duluth)
 - [Santa Special Kingsland 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-special-kingsland)
 - [Santa Special Kingsland 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-special-kingsland)
@@ -4160,6 +4163,8 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Happy Holiday Railway Union 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/happy-holiday-railway-union)
 - [Happy Holiday Railway Union 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/happy-holiday-railway-union)
 - [Lunch with Santa on the Train Monticello 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello)
+- [Lunch with Santa on the Train Monticello 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello)
+- [The Polar Express Train Ride Monticello, IL 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/polar-express-train-ride-monticello)
 - [The Polar Express Train Ride Monticello, IL 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/polar-express-train-ride-monticello)
 - [Santa Express Train Wheaton 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/santa-express-train-wheaton)
 - [Santa Express Train Wheaton 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/santa-express-train-wheaton)
@@ -4168,13 +4173,17 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Christmas Trains in Illinois Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/this-weekend)
 - [Christmas Trains in Illinois Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/illinois/this-weekend)
 - [Indiana Christmas Train Pleasant Lake, IN 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/indiana-christmas-train-pleasant-lake)
+- [Indiana Christmas Train Pleasant Lake, IN 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/indiana-christmas-train-pleasant-lake)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/polar-express-train-ride-french-lick)
+- [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/polar-express-train-ride-french-lick)
+- [Reindeer Express Noblesville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-express-noblesville)
 - [Reindeer Express Noblesville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-express-noblesville)
 - [Reindeer Run 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-run-hudson-and-south-milford)
 - [Santa Trains North Judson 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santa-trains-north-judson)
 - [Santa Trains North Judson 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santa-trains-north-judson)
 - [Santa's Candy Cane Express Hesston 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santas-candy-cane-express-hesston)
 - [Santa's Candy Cane Express Hesston 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santas-candy-cane-express-hesston)
+- [The Snowfall Express 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/snowfall-express-indianapolis)
 - [The Snowfall Express 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/snowfall-express-indianapolis)
 - [Christmas Trains in Indiana Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/indiana/this-weekend)
 - [Hawarden Holiday Express Hawarden 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/iowa/hawarden-holiday-express)
@@ -4187,6 +4196,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [The Santa Rocket, if it returns 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kansas/santa-rocket-if-it-returns-baldwin-city)
 - [The Santa Rocket, if it returns 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kansas/santa-rocket-if-it-returns-baldwin-city)
 - [Christmas Trains in Kansas Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/kansas/this-weekend)
+- [Watson's Christmas Express Wichita 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kansas/watsons-christmas-express-wichita)
 - [Watson's Christmas Express Wichita 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kansas/watsons-christmas-express-wichita)
 - [Brunch with Santa New Haven 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/brunch-with-santa-new-haven)
 - [North Pole Express Bardstown 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/north-pole-express-bardstown)
@@ -4210,7 +4220,9 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Victorian Christmas Train and Market 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maine/victorian-christmas-train-and-market-alna)
 - [Christmas Lights Train Walkersville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/christmas-lights-train-walkersville)
 - [The Holiday Train Garden Ellicott City, MD 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/holiday-train-garden-ellicott-city)
+- [The Holiday Train Garden Ellicott City, MD 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/holiday-train-garden-ellicott-city)
 - [Holly TrolleyFest Colesville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/holly-trolleyfest-colesville)
+- [The Polar Express Train Ride Baltimore, MD 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/polar-express-train-ride-baltimore)
 - [The Polar Express Train Ride Baltimore, MD 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/polar-express-train-ride-baltimore)
 - [The Polar Express Train Ride Cumberland, MD 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/polar-express-train-ride-cumberland)
 - [Santa Trains Walkersville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/maryland/santa-trains-walkersville)
@@ -4225,10 +4237,12 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Christmas at Crossroads Holiday Magic 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-at-crossroads-holiday-magic-flint)
 - [Christmas at Crossroads Holiday Magic 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-at-crossroads-holiday-magic-flint)
 - [Christmas Express Coldwater 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-express-coldwater)
+- [Christmas Express Coldwater 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-express-coldwater)
 - [North Pole Express Owosso 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/north-pole-express-owosso)
 - [North Pole Express Owosso 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/north-pole-express-owosso)
 - [Santa Express Clinton, MI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/santa-express-clinton)
 - [Santa Express Clinton, MI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/santa-express-clinton)
+- [Santa Train Coopersville, MI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/santa-train-coopersville)
 - [Santa Train Coopersville, MI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/santa-train-coopersville)
 - [Christmas Trains in Michigan Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/michigan/this-weekend)
 - [Christmas City Express Duluth 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/minnesota/christmas-city-express-duluth)
@@ -4266,6 +4280,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Santa Train Boulder City, NV 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santa-train-boulder-city)
 - [Santa Train Boulder City, NV 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santa-train-boulder-city)
 - [Santa Train Carson City, NV 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santa-train-carson-city)
+- [Santa Train Carson City, NV 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santa-train-carson-city)
 - [Santa's Reindeer Flyer Ely 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santas-reindeer-flyer-ely)
 - [Santa's Reindeer Flyer Ely 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/santas-reindeer-flyer-ely)
 - [Christmas Trains in Nevada Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/nevada/this-weekend)
@@ -4278,8 +4293,10 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Santa's Holiday Special 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-hampshire/santas-holiday-special-north-conway)
 - [Christmas Trains in New Hampshire Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/new-hampshire/this-weekend)
 - [Pine Creek Railroad Santa trains Wall Township, NJ 2026](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/pine-creek-railroad-santa-trains-wall-township)
+- [Pine Creek Railroad Santa trains Wall Township, NJ 2026](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/pine-creek-railroad-santa-trains-wall-township)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/polar-express-train-ride-phillipsburg)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/polar-express-train-ride-phillipsburg)
+- [The Polar Express Train Ride Whippany, NJ 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/polar-express-train-ride-whippany)
 - [The Polar Express Train Ride Whippany, NJ 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/polar-express-train-ride-whippany)
 - [Ride With Santa! Wayne 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/ride-with-santa-wayne)
 - [Ride With Santa! Wayne 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/ride-with-santa-wayne)
@@ -4307,6 +4324,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-kingston)
 - [The Polar Express Train Ride Medina 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-medina)
 - [The Polar Express Train Ride Medina 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-medina)
+- [The Polar Express Train Ride Utica 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-utica)
 - [The Polar Express Train Ride Utica 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-utica)
 - [Santa Claus Express 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-claus-express-milford)
 - [Santa Claus Express 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-claus-express-milford)
@@ -4342,6 +4360,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [North Pole Adventure Independence 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-adventure-independence)
 - [North Pole Express Findlay 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express-findlay)
 - [North Pole Express Lebanon 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express-lebanon)
+- [North Pole Express Lebanon 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express-lebanon)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/polar-express-train-ride-dennison)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/polar-express-train-ride-dennison)
 - [Riding with Santa Orrville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/riding-with-santa-orrville)
@@ -4349,11 +4368,14 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Santa Comes to the Roundhouse 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-comes-to-the-roundhouse-sugarcreek)
 - [Santa Comes to the Roundhouse 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-comes-to-the-roundhouse-sugarcreek)
 - [Santa Train Mount Perry 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-mount-perry)
+- [Santa Train Mount Perry 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-mount-perry)
+- [Santa Train Nelsonville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-nelsonville)
 - [Santa Train Nelsonville 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-nelsonville)
 - [Santa Train Wellington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-wellington)
 - [Santa Train Wellington 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-wellington)
 - [Christmas Trains in Ohio Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/ohio/this-weekend)
 - [Depot Green Christmas Train 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/oklahoma/depot-green-christmas-train-muskogee)
+- [The Polar Express Train Ride Oklahoma City 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/oklahoma/polar-express-train-ride-oklahoma-city)
 - [The Polar Express Train Ride Oklahoma City 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/oklahoma/polar-express-train-ride-oklahoma-city)
 - [Santa Express Train Yukon 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/oklahoma/santa-express-train-yukon)
 - [Christmas Trains in Oklahoma Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/oklahoma/this-weekend)
@@ -4408,6 +4430,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Christmas Trains in Rhode Island Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/rhode-island/this-weekend)
 - [Santa Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santa-express-train-ride-north-myrtle-beach)
 - [Santa's North Pole Express 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-north-pole-express-winnsboro)
+- [Santa's North Pole Express 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-north-pole-express-winnsboro)
 - [Santa's Twilight Express Winnsboro 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro)
 - [Christmas Trains in South Carolina Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/this-weekend)
 - [Holiday Express Hill City, SD 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/south-dakota/holiday-express-hill-city)
@@ -4429,6 +4452,7 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [Christmas at the Depot Denison 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/texas/christmas-at-the-depot-denison)
 - [The Christmas Train Alvin 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/texas/christmas-train-alvin)
 - [The Christmas Train Alvin 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/texas/christmas-train-alvin)
+- [North Pole Flyer Bertram, TX 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/texas/north-pole-flyer-bertram)
 - [North Pole Flyer Bertram, TX 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/texas/north-pole-flyer-bertram)
 - [The Polar Express Train Ride Galveston, TX 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/texas/polar-express-train-ride-galveston)
 - [The Polar Express Train Ride Galveston, TX 2026: Dates & Tickets](https://www.rallytakesthetrain.com/christmas-train-rides/texas/polar-express-train-ride-galveston)
@@ -4467,7 +4491,10 @@ New pages on the site that have not been sorted into the sections above yet. Eac
 - [North Pole Express Romney 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/west-virginia/north-pole-express-romney)
 - [Christmas Trains in West Virginia Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/west-virginia/this-weekend)
 - [Christmas Trains East Troy, WI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/christmas-trains-east-troy)
+- [Christmas Trains East Troy, WI 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/christmas-trains-east-troy)
 - [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/polar-express-train-ride-green-bay)
+- [The Polar Express Train Ride 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/polar-express-train-ride-green-bay)
+- [Santa Express North Freedom 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/santa-express-north-freedom)
 - [Santa Express North Freedom 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/santa-express-north-freedom)
 - [Santa Pizza Train Trego 2026: Dates, Tickets & Prices](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/santa-pizza-train-trego)
 - [Christmas Trains in Wisconsin Today & This Weekend (2026)](https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/this-weekend)
