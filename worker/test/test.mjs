@@ -134,7 +134,8 @@ await t('tagged pages: every inline script still compiles; only the planned line
     const r = await get(path);
     const out = await r.text();
     // the stored script that deleted finished events in the browser is removed from city pages on purpose (they now move to a Past section)
-    const before = inlineScripts(M.noDeadline(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8'))).filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
+    const before = inlineScripts(M.siteDiet(M.noDeadline(readFileSync(file.startsWith('/') ? file : FIX + '/' + file, 'utf8')), path))   // Dec 3 2026: code injection blocks only where they run (siteDiet)
+      .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
     const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"'));   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
