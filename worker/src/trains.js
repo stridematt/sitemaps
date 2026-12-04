@@ -430,7 +430,13 @@ var TR_CSS = `<style id="rtt-tr-css">.rtt-tr__day em{display:block;font-style:no
 .rtt-tr__bc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px;font:700 13px/1.4 "Nunito",sans-serif;color:#6b625b}
 .rtt-post .rtt-tr__bc a,.rtt-tr__bc a{display:inline-flex;align-items:center;min-height:32px;padding:0 2px;color:#b8443a!important;text-decoration:none!important}
 .rtt-tr__bc span{display:inline-flex;align-items:center;min-height:32px}
-.rtt-post .rtt-wk__bc a{display:inline-flex;align-items:center;min-height:32px}
+.rtt-post .rtt-wk__bc{align-items:center;column-gap:8px;row-gap:4px;font:700 14px/1.4 "Nunito",sans-serif!important;color:#6b625b}
+.rtt-post .rtt-wk__bc>a,.rtt-post .rtt-wk__bc>span{display:inline-flex;align-items:center;min-height:32px;margin:0!important;font:inherit!important;line-height:1.4!important;vertical-align:middle}
+.rtt-post .rtt-wk__bc>span[aria-hidden]{color:#c9bfb6}
+.rtt-post .rtt-wk__bc>span[aria-current]{color:#2b2622}
+.rtt-post .rtt-wk__bc>a:hover{text-decoration:underline!important}
+.rtt-post .rtt-wk__bc a.rtt-wk__wk{min-height:30px;margin:0 0 0 4px!important;padding:0 12px;border-radius:999px;background:#fbf3e6;border:1px solid rgba(184,68,58,.25);color:#b8443a!important;font:800 13px/1 "Nunito",sans-serif!important}
+.rtt-post .rtt-wk__bc a.rtt-wk__wk:hover{background:#b8443a;color:#fff!important;text-decoration:none!important}
 .rtt-tr__lede{margin:0 0 12px!important;font:400 17px/1.6 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-tr__lede b{font-weight:800}
 .rtt-tr__who{display:grid;gap:8px;margin:0 0 14px!important;padding:0!important;list-style:none!important}
@@ -2436,7 +2442,7 @@ ${row("Next train", nx)}${row("Season", (x) => trSpan(x))}${row("Departures", (x
 }
 var TR_SIS_CSS = `<style id="rtt-sis-css">.rtt-sis__tw{overflow-x:auto;margin:10px 0 0;border-radius:14px;border:1px solid rgba(43,38,34,.1)}.rtt-sis__t{width:100%;border-collapse:collapse;font:600 14px/1.45 "Nunito",sans-serif;background:#fff}.rtt-sis__t th,.rtt-sis__t td{padding:9px 12px;text-align:left;vertical-align:top;border-top:1px solid rgba(43,38,34,.08)}.rtt-sis__t thead th{background:#152033;color:#f2c14e;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.06em;border:0}.rtt-sis__t thead a{color:#fff!important}.rtt-sis__t tbody th{color:#6b5f55;font-weight:800;white-space:nowrap}
 .rtt-wk__nx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0 0}.rtt-wk__nx a{display:block;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid rgba(43,38,34,.1);text-decoration:none!important;color:#2b2622!important}.rtt-wk__nx small{display:block;font:800 11px/1.3 "Nunito",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#b8443a}.rtt-wk__nx b{font:600 16px/1.3 "Fraunces",Georgia,serif}.rtt-wk__nx a:last-child{text-align:right}
-.rtt-wk__bc .rtt-wk__wk{margin-left:10px;padding:3px 10px;border-radius:999px;background:#152033;color:#f2c14e!important;font:800 12px/1.6 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}</style>`;
+</style>`;
 // the state's rides in order of town, for previous and next links
 function trStateOrder(t, T) { return (T.byState.get(t.state) || []).filter((x) => x.page && x.page.startsWith(TR_HUB + "/") && T.byPage.get(x.page) === x).sort((a, b) => String(a.town || "").localeCompare(String(b.town || "")) || a.id.localeCompare(b.id)); }
 // "Polar Express French Lick tickets": what the town ride pages are searched for (Search Console, Dec 2026)
