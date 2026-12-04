@@ -99,7 +99,8 @@
 
   function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
   function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
-  function ga(n,p){try{if(window.gtag)gtag('event',n,p)}catch(e){}}
+  var FROM='';try{FROM=sessionStorage.getItem('rgs_from')||''}catch(e){}
+  function ga(n,p){try{if(window.gtag){if(FROM){p=p||{};p.entry=FROM}gtag('event',n,p)}}catch(e){}}
   function az(q){return 'https://www.amazon.com/s?k='+encodeURIComponent(q)+'&tag='+TAG}
 
   /* ---------- styles ---------- */
@@ -235,6 +236,7 @@
     +'#rgs-dr .ls .bt1 .t{color:#7c8a82;text-decoration:line-through}#rgs-dr .ls .bt1 .t small{display:inline-block;margin-left:8px;text-decoration:none;font-weight:800;font-size:.72rem;color:#1d5a34;text-transform:uppercase;letter-spacing:.05em}#rgs-dr .ls .tip{border:0;padding:12px 2px 4px;font-size:.84rem;color:#5a6a60}#rgs-dr .alld{margin:0 0 6px;padding:14px 16px;border-radius:14px;background:#eaf5ee;color:#1d5a34;font-size:.95rem;line-height:1.45}'
     +'#rgs-dr .shr{flex:1 1 100%;margin:0 0 4px;padding:14px;border-radius:14px;background:#fff8f7;border:1px solid #f0d5d1}#rgs-dr .shr label{display:block;font-weight:800;font-size:.95rem;color:#1f2a24;margin:0 0 6px}#rgs-dr .shr label span{font-weight:600;font-size:.8rem;color:#7c8a82;margin-left:6px}#rgs-dr .shr input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid #e3b1ab;border-radius:12px;background:#fff;color:#1f2a24;font-size:16px;font-family:inherit}#rgs-dr .shr input:focus{outline:0;border-color:#b3261e}'
     +'#rgs-dr .pvl{margin:12px 0 6px;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#7a5a52}#rgs-dr .cartbox .shr{margin:0 18px}#rgs-dr .bk2{flex:1 1 100%!important;min-height:44px!important;border:0;background:none;color:#4a5a50;font-weight:700!important;font-size:.92rem!important;text-decoration:underline}#rgs-dr .ft .shb{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e}#rgs-dr .pv{max-height:min(230px,32vh);overflow:auto;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#e9f0ff;color:#16244a;font-size:.88rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}#rgs-dr .ft a[data-a=sms]{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e;gap:8px}'
+    +'#rgs-dr .ls .plr{margin:10px 0 0;padding:12px;border:1px solid #d9e6dd;border-radius:14px;background:#f3faf5;gap:10px}#rgs-dr .ls .pli{flex:none;width:38px;height:38px;border-radius:50%;background:#1d5a34;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.15rem}#rgs-dr .ls .plr .t{font-size:.86rem;line-height:1.4;color:#4a5a50;font-weight:400}#rgs-dr .ls .plr .t b{display:block;font-size:.95rem;color:#1f2a24}#rgs-dr .ls .plr .plb{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:10px;border:2px solid #1d5a34;background:#fff;color:#1d5a34;font-weight:800;font-size:.86rem;text-decoration:none;cursor:pointer;white-space:nowrap}'
     +'#rgs-bar[hidden]{display:none}#rgs-bar .v{display:none}#rgs-bar .n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#b3261e;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}'
     +'#rgs-bar.bump{animation:rgsb .45s ease}@keyframes rgsb{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}'
     +'#rgs-toast{position:fixed;left:50%;bottom:calc(78px + var(--rgs-lift,0px));transform:translateX(-50%);z-index:2147482600;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#1f2a24;color:#fff;font:700 .95rem/1.3 inherit;font-family:inherit;box-shadow:0 8px 24px #00000050;border:0;cursor:pointer;white-space:nowrap}#rgs-toast[hidden]{display:none}#rgs-toast b{color:#ffd9d4;text-decoration:underline;white-space:nowrap}'
@@ -345,6 +347,21 @@
     clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200);
   }
   function left(a){return a.filter(function(x){return !x.b})}
+  /* My Christmas plan (the site's outing planner keeps its plan in localStorage 'rtt-plan-v1'): link the two. */
+  function planNext(){
+    try{var pl=JSON.parse(localStorage.getItem('rtt-plan-v1')||'null');if(!pl||!pl.items)return null;
+      var t=new Date(),td=t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2),best=null,n=0;
+      Object.keys(pl.items).forEach(function(k){var it=pl.items[k];if(!it||!it.n)return;n++;var d=it.p||'';
+        if(!d&&Array.isArray(it.d))it.d.forEach(function(r){var x=r&&r[0];if(x&&x>=td&&(!d||x<d))d=x});
+        if(d&&d>=td&&(!best||d<best.d))best={n:String(it.n),d:d}});
+      return n?{n:n,next:best}:null}catch(e){return null}
+  }
+  function planRow(){
+    var pn=planNext();
+    if(pn){var when='';if(pn.next){try{var q=pn.next.d.split('-');when=new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric'}).format(new Date(+q[0],+q[1]-1,+q[2]))}catch(e){}}
+      return '<li class="plr"><span class="pli" aria-hidden="true">'+ic('train')+'</span><span class="t"><b>Your Christmas plan</b>'+(pn.next?'Next up: '+esc(pn.next.n)+(when?', '+esc(when):''):pn.n+(pn.n===1?' outing':' outings')+' planned')+'</span><button type="button" class="plb" data-a="plan">Open my plan</button></li>'}
+    return '<li class="plr"><span class="pli" aria-hidden="true">'+ic('train')+'</span><span class="t"><b>Planning Christmas outings too?</b>Trains, lights and Santa visits near you, saved to one plan.</span><a class="plb" data-plan-link href="/christmas-events-for-kids">See events</a></li>';
+  }
   function toggle(title,p,src,age){
     var i=idx(p);
     if(i>=0){LIST.splice(i,1);ga('gift_list_remove',{item:title,surface:src||undefined})}
@@ -398,7 +415,7 @@
       var ord=items.slice();if(na>1)ord.sort(function(x,y){return (x.a||99)-(y.a||99)});
       var lastA=-1;
       ls.innerHTML=ord.map(function(x){var hd='';if(na>1&&(x.a||0)!==lastA){lastA=x.a||0;hd='<li class="gh">'+(x.a?'For the '+x.a+' year old':'Other gifts')+'</li>'}
-        return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
+        return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':planRow())+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
       if(shared){ft.innerHTML='<button type="button" class="s" data-a="addall">Save all to my list</button><button type="button" class="s" data-a="close">Close</button>'}
       else if(shareMode){
         dr.querySelector('h3').innerHTML='Share this list';nt.textContent='Add a name and we will write a warm note for you. You can edit it before you send.';
@@ -424,6 +441,7 @@
       var a=e.target.closest('[data-a]');
       if(a){var k=a.getAttribute('data-a');
         if(k==='close')close();
+        else if(k==='plan'){ga('gift_plan_click',{has_plan:1,count:LIST.length});close();try{if(window.RallyPlan&&RallyPlan.open)RallyPlan.open();else location.href='/christmas-events-for-kids'}catch(x){}}
         else if(k==='sharemode'){shareMode=true;ga('gift_list_share_open',{count:LIST.length});render();var fi=document.getElementById('rgs-for');if(fi&&!fi.value&&innerWidth>700)fi.focus()}
         else if(k==='back'){shareMode=false;render()}
         else if(k==='start'){close();var tg=document.querySelector('.gg2-list')||document.querySelector('#rgs .wiz')||document.getElementById('rgs');if(tg)tg.scrollIntoView({block:'start',behavior:'auto'})}
@@ -434,6 +452,7 @@
           if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copy this link',u)});else window.prompt('Copy this link',u)}
         return}
       var ca=e.target.closest('[data-cart]');if(ca){ga('gift_cart_click',{count:LIST.length,asins:+ca.getAttribute('data-cart'),surface:shared?'shared_list':'my_list'});return}
+      if(e.target.closest('[data-plan-link]')){ga('gift_plan_click',{has_plan:0,count:LIST.length});return}
       var pr=e.target.closest('[data-prime]');if(pr){ga('gift_fast_click',{item:'prime',surface:'list'});return}
       var l=e.target.closest('.ls a');if(l)ga('gift_click',{href:l.getAttribute('data-p'),surface:shared?'shared_list':'my_list'});
     });
@@ -446,6 +465,7 @@
     var m=location.search.match(/[?&]list=([^&]+)/);
     if(m){var d=dec(decodeURIComponent(m[1]));if(d.length){shared=d;ga('gift_list_open_shared',{count:d.length});open()}}
     else if(location.hash==='#my-list'&&LIST.length)open();
+    window.addEventListener('hashchange',function(){if(location.hash==='#my-list'&&dr.hidden)open()});
     setInterval(placeBar,1500);
   }
 

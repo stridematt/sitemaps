@@ -136,7 +136,25 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.ok(d.querySelector(".rpl-bdi.is-on") || plan(w).bd || true);
   w.RallyPlan.open();
   assert.ok(d.querySelector('.rpl-sheet select[data-k="' + path + '"]'), "pick which day to ride");
-  ok("Christmas train: one button, a day to pick");
+  // gifts in the plan: a train plan with no gift list points at train gifts; a saved list shows counts and the cart
+  let g = d.querySelector(".rpl-sheet .rpl-gift");
+  assert.ok(g && g.getAttribute("data-gift-card") === "train", "train plan, no gifts: the train gift card");
+  assert.equal(g.querySelector(".rpl-gift__go").getAttribute("href"), "/best-christmas-gifts-for-kids?q=train%20gifts");
+  assert.ok(!g.querySelector(".rpl-gift__cart") && !g.querySelector(".rpl-gift__f"), "no Amazon link, no disclosure line, until there is a list");
+  w.localStorage.setItem("rgs_list_v1", JSON.stringify([{ t: "A", p: "/go/B0AAAAAAA1" }, { t: "B", p: "/go/B0AAAAAAA2", b: 1 }, { t: "C", p: "/go/pick/12" }, { t: "bad", p: "/evil" }]));
+  w.RallyPlan.open();
+  g = d.querySelector(".rpl-sheet .rpl-gift");
+  assert.equal(g.getAttribute("data-gift-card"), "list");
+  assert.match(g.querySelector("h3").textContent, /^3 gifts on your list, 1 bought$/);
+  const cart = g.querySelector(".rpl-gift__cart");
+  assert.ok(/AssociateTag=rallytakesthe-20&ASIN\.1=B0AAAAAAA1&Quantity\.1=1$/.test(cart.getAttribute("href")) && /sponsored/.test(cart.rel), "the cart holds only gifts not yet bought");
+  assert.ok(/Amazon Associate/.test(g.querySelector(".rpl-gift__f").textContent), "the disclosure sits with the Amazon link");
+  assert.equal(g.querySelector(".rpl-gift__go").getAttribute("href"), "/best-christmas-gifts-for-kids#my-list");
+  g.querySelector(".rpl-gift__go").addEventListener("click", (e) => e.preventDefault());
+  g.querySelector(".rpl-gift__go").click();
+  assert.ok((w.__ev || []).some((a) => a[1] === "plan_gift_click" && a[2].state === "list" && a[2].gifts === 3), "the click is tracked");
+  assert.equal(w.sessionStorage.getItem("rgs_from"), "plan", "the gift pages know the visit came from the plan");
+  ok("Christmas train: one button, a day to pick; gifts card in the plan");
 }
 
 

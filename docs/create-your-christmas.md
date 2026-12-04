@@ -17,6 +17,7 @@ able to add anything to it and should understand what it is.
 | v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #449 | Merged Dec 4 2026 |
 | v2.3 | Watch Christmas live opens the visitor's own city | #461 | Merged Dec 4 2026 |
 | v2.4 | Add to plan and See event on Christmas Live videos | this PR | Waiting for merge |
+| v2.5 | Gifts card in the plan, linked both ways with the gift list | this PR | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -188,6 +189,27 @@ To translate them, add the `EN3` keys per language and remove the `LANG` check.
   `forced-colors` keeps selected states visible.
 - Not done yet: an axe or Lighthouse run in a real browser. Run axe in Chrome DevTools on the NYC guide after
   merging.
+
+### Gifts in the plan (v2.5, Dec 4 2026)
+
+The plan and the gift finder both live in the visitor's browser, so they read each other with no backend. English
+only, like the gift guides. `RTT_PLAN_CONFIG.gifts = false` turns the card off.
+
+- **Gifts card** (`giftHtml()`, class `rpl-gift`): in the plan under the events, and on the Saved screen. It reads
+  the gift list (`rgs_list_v1`) and has four states:
+  - `start`: no gifts saved. "Outings planned. Gifts next?" opens the gift finder.
+  - `train`: no gifts saved and a train ride on the plan. "A train gift to open on the ride home" opens the hub
+    with a train gifts search.
+  - `list`: gifts saved. "5 gifts on your list, 2 bought", Open my gift list, and an Amazon cart link for the
+    gifts not yet bought (with the Associates disclosure line beside it).
+  - `done`: every gift bought. Offers to find another.
+- **From the gift list back to the plan** (`planRow()` in `gifts/public/inject.js`): a row in the list shows
+  "Your Christmas plan, Next up: <event>, <day>" with Open my plan (`RallyPlan.open()`), or an invitation to
+  `/christmas-events-for-kids` when there is no plan.
+- **Tracking:** `plan_gift_click` (where: plan or saved; state: start, train, list, done, cart). The click sets
+  `sessionStorage.rgs_from = plan`, and every gift event that follows in that visit carries `entry: plan`, so
+  searches, saves and Amazon clicks that began in the plan can be counted. `gift_plan_click` (has_plan) counts the
+  other direction.
 
 ## Analytics (GA4 events)
 
