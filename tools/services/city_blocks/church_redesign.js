@@ -7,8 +7,10 @@
 const fs = require('fs'), path = require('path');
 const CSS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.css'), 'utf8');
 const JS = fs.readFileSync(path.join(__dirname, 'assets/accordion_ads.js'), 'utf8');
+const LAYOUT_CSS = fs.readFileSync(path.join(__dirname, 'assets/church_layout.css'), 'utf8');
 const GATE_CSS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.css'), 'utf8');
 const GATE_JS = fs.readFileSync(path.join(__dirname, 'assets/church_link_gate.js'), 'utf8');
+const { addWatch } = require('./church_watch.js');
 const ORIGIN = 'https://www.rallytakesthetrain.com';
 const LABELS = { 'ch-like': 'Show more from the church', 'ch-where': 'Show address, directions and contact', 'ch-faq': 'Show questions and answers' };
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -73,6 +75,8 @@ function redesignChurch(html, slug, F, B) {
     h = h.slice(0, sp[0]) + out + h.slice(sp[1]); log.push('collapsed ' + k);
   }
   h += '<style id="c2v7">' + CSS + '</style><script>' + JS + '</' + 'script>';
+  h += '<style id="c2v8">' + LAYOUT_CSS + '</style>';
+  h += '<style id="c2nh">html body .cev2 .rtt-house-ad{display:none!important}</style>'; // no site-wide house ad (We're sorry about the ads) on church pages
   h += '<style id="rvg-church">' + GATE_CSS + '</style><script>' + GATE_JS + '</' + 'script>';
   // structured data
   const chu = F.churches.find(c => c.page && c.page.split('/').pop() === slug);
@@ -89,6 +93,7 @@ function redesignChurch(html, slug, F, B) {
   } else log.push('no verified services: no Event nodes (page should be noindex)');
   const txt = JSON.stringify(j).replace(/<\/script/gi, () => '<\\/script');
   h = h.slice(0, target.index) + '<script type="application/ld+json">' + txt + '</' + 'script>' + h.slice(target.index + target[0].length);
+  const w = addWatch(h, slug); h = w.html; if (w.added) log.push('watch online');
   return { html: h, log };
 }
 module.exports = { redesignChurch, buildEvents };

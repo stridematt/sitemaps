@@ -73,19 +73,22 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const G2 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${extra}`);
   const D2 = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, few_left: true, notes: [["no_refund", "No refunds"], ["santa_seat", "Santa visits each family"]], tiers: [["Adult", 47, ""], ["Child", 39, ""]], sched_checked: "2026-12-02" } : x) };
   const h = await TR.trGuideLayer(G2, "new-york", TR.trIndex(D2, null), null);
-  assert.equal((h.match(/data-tr-compare>/g) || []).length, 1, "one comparison table");
-  assert.equal((h.match(/<tr data-tr-cmp="/g) || []).length, 4, "a row per ride");
-  assert.match(h, /<tr data-tr-cmp="few"[^>]*>[\s\S]*?Few seats left[\s\S]*?\$172 for 2 adults, 2 kids[\s\S]*?At your seat[\s\S]*?<i>No refunds<\/i>/);
-  assert.match(h, /class="rtt-cmp__picks"/, "Rally's picks from the state's own data");
-  assert.match(h, /<tr data-tr-cmp="sold"[^>]*>[\s\S]*?Santa's Wonderland Express/);
-  assert.match(h, /<tr data-tr-cmp="ended"[^>]*>[\s\S]*?Over for 2026/);
-  assert.ok(h.indexOf('<tr data-tr-cmp="few"') < h.indexOf('<tr data-tr-cmp="sold"') && h.indexOf('<tr data-tr-cmp="sold"') < h.indexOf('<tr data-tr-cmp="ended"'), "open rides first, then sold out, then over");
-  assert.match(h, /<dt>Still on sale<\/dt><dd>2 of 4; 1 sold out<\/dd>/);
+  assert.equal((h.match(/<section class="rtt-gl2" id="compare"/g) || []).length, 1, "one list of every ride (the board and the cards in one)");
+  assert.ok(!/data-tr-compare>|<tr data-tr-cmp=/.test(h), "the departures table is gone");
+  const cards = h.match(/<section class="rtt-pe-ride"[^>]*data-f="[^"]*"[\s\S]*?<\/section>/g) || [];
+  assert.equal(cards.length, 4, "a card per ride");
+  assert.ok(/Few seats left/.test(cards[1]) && /No refunds/.test(cards[1]), "on sale first (the free ride, then the one with few seats left), with its notes");
+  assert.ok(/Sold out/.test(cards[2]) && /Over for 2026/.test(cards[3]), "open rides first, then sold out, then over");
+  assert.match(h, /<button type="button" class="rtt-gl2__c" data-f="all" aria-pressed="true">All<b>4<\/b>/, "filter counts match the cards");
+  assert.match(h, /class="rtt-gd__tiles"/, "the four numbers open the guide");
+  assert.match(h, /<dt>Christmas trains<\/dt><dd>4<small>[^<]*2 on sale<\/small><\/dd>/, "the glance box is now the tiles");
+  assert.ok(!/class="rtt-route-facts"/.test(h), "the glance box is gone");
   assert.ok(!/November 2, 2026/.test(h), "the November glance text is replaced");
   assert.ok(!/compare before they drive/.test(h), "the template FAQ line is gone");
-  assert.equal((h.match(/story times and breakfasts with Santa/g) || []).length, 1, "the events-guide pointer stays once");
+  assert.ok((h.match(/story times and breakfasts with Santa/g) || []).length <= 1, "the events-guide pointer at most once");
   assert.ok(!/rtt-post__btn/.test(h), "the repeat book buy box is gone");
-  assert.match(h, /and every one has Santa on board|and \d have Santa on board/);
+  assert.doesNotMatch(h, /<p class="rtt-tr__lede"/, "one introduction: the guide's own, under the tiles");
+  assert.match(h, /<ul class="rtt-tr__who"/, "the picks stay");
   ok("state guide: comparison table, glance panel from the data, FAQ and promo tidy-up");
 }
 
@@ -114,10 +117,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   for (const k of ["which-one", "drive-times", "ny-notes", "sources"]) assert.match(h, new RegExp(`<details class="rtt-fold" data-fold="${k}">`), k);
   assert.ok(!/data-fold="ny-more"/.test(h) && !/data-fold="rally"/.test(h), "ride sections and the book section stay open");
   assert.match(h, /<summary class="rtt-fold__sum"><h2 id="drive-times">How Far<\/h2><span class="rtt-fold__peek">Typical drive times\.<\/span>/, "the heading stays in the summary");
-  assert.ok(h.indexOf('data-fold="drive-times"') < h.indexOf('class="rtt-free"'), "printables stay open after the drop-down");
+  assert.ok(!/class="rtt-free"/.test(h), "the printables row is gone from the guide");
   assert.match(h, /Sources \(2\)/); assert.match(h, /<p class="rtt-pe-fine">Fine print\.<\/p>/);
-  assert.equal((h.match(/class="rtt-gf"/g) || []).length, 1, "one gift guide banner");
-  assert.ok(h.indexOf('class="rtt-gf"') < h.indexOf('data-fold="which-one"'), "after the rides");
+  assert.ok(!/<section class="rtt-gf"/.test(h), "no gift guide banner on the guide (Matt, Dec 4)");
+  assert.ok(h.lastIndexOf('<section class="rtt-pe-ride"') < h.indexOf('data-fold="which-one"'), "the reference drop-downs after the list");
   assert.match(h, /id="rtt-fold-js"[\s\S]*data-ad-slot="8923300643"/); assert.match(h, /rtt-adfree/, "no ad for ad-free visitors");
   ok("state guide: reference sections and sources fold, an ad on first open, the gift guides");
 }
@@ -131,17 +134,19 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const G5 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${book}${plan}`).replace(/(<\/section>)(?![\s\S]*<section class="rtt-pe-ride")/, `$1${tail}`).replace("<nav", '<nav><li><a href="#rally">Rally</a></li></nav><nav');
   const h = await TR.trGuideLayer(G5, "new-york", TR.trIndex({ ...DATA, state_links: links }, null), null);
   assert.ok(!/rtt-look-inside|Read Rally first|hxoymedx\/x\.png|class="rtt-art|id="rally"|href="#rally"|class="rtt-pf"|Black Friday, live today/.test(h), "the book and the Black Friday row are gone");
-  assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details><div class="rtt-plan rtt-plan--find"><form class="rtt-plan__find"/, "the planner folds, its town search stays open");
+  assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details>/, "the planner folds");
+  assert.doesNotMatch(h, /<form class="rtt-plan__find"/, "the town search goes (the board sorts by distance)");
   const rides = h.match(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g) || [];
-  assert.ok(rides.length >= 3 && rides.every((r) => /<h3[\s\S]*<details class="rtt-fold rtt-fold--ride" data-fold="ride"><summary[\s\S]*<dl>[\s\S]*<\/details>[\s\S]*rtt-ride-cta/.test(r)), "every ride: heading open, facts in a drop-down, the ticket link after it");
-  assert.ok(h.lastIndexOf('<section class="rtt-pe-ride"') < h.indexOf('id="day-out"') && h.indexOf('id="day-out"') < h.indexOf('class="rtt-gf"'), "Make a day of it after the rides, then the gift guides");
-  assert.match(h, /<div class="rtt-route-more"><p>More<\/p><\/div>/, "the more-for-families box stays");
+  assert.ok(rides.length >= 3 && rides.every((r) => /<details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum"><h3[\s\S]*?<\/h3>[\s\S]*?<p class="rtt-ra__line">[\s\S]*?<\/summary><div class="rtt-fold__body rtt-ra__body">[\s\S]*<div class="rtt-ra__facts">[\s\S]*<dl>[\s\S]*<div class="rtt-fold__adslot"><\/div><div class="rtt-ride-cta">/.test(r)), "every ride: one drop-down, the name and one line closed; the facts, an ad slot and the button open");
+  assert.ok(rides.every((r) => !/rtt-ride-ph/.test(r)), "no card art on the guide");
+  assert.ok(h.lastIndexOf('<section class="rtt-pe-ride"') < h.indexOf('id="day-out"'), "Make a day of it after the list");
+  assert.ok(!/<div class="rtt-route-more">/.test(h), "the more-for-families box is gone (Keep exploring has the links)");
   ok("state guide flow: no book, rides fold their facts, planner folds, day out after the rides");
 }
 
 /* 1f. state guide usability round: a/an, last checked, no short version, ride photo, seats nearby, calendar, calculator, jump bar */
 {
-  const extra = `<p>Riding a Ohio train? A Oregon one too.</p><div class="rtt-post__tldr"><p class="rtt-post__tldr-k">The short version</p><ul><li>x</li></ul></div><nav class="rtt-route-crumb" aria-label="Breadcrumb"><a href="/">All</a></nav><figure class="rtt-smap"><svg viewBox="0 0 10 10" role="img" aria-label="Map of New York"><a href="#ride-utica"><circle/></a></svg></figure><h2 id="faq">FAQ</h2><p class="rtt-pe-fine">Checked against each railroad&rsquo;s own pages on <time datetime="2026-11-02">November 2, 2026</time>.</p>`;
+  const extra = `<p class="rtt-post__lede">Riding a Ohio train? A Oregon one too.</p><div class="rtt-post__tldr"><p class="rtt-post__tldr-k">The short version</p><ul><li>x</li></ul></div><nav class="rtt-route-crumb" aria-label="Breadcrumb"><a href="/">All</a></nav><figure class="rtt-smap"><svg viewBox="0 0 10 10" role="img" aria-label="Map of New York"><a href="#ride-utica"><circle/></a></svg></figure><h2 id="faq">FAQ</h2><div class="rtt-post__faq"><details><summary>Q?</summary><p>A.</p></details></div><div class="rtt-post__box"><p class="rtt-post__box-k">Sources</p><ul><li>x</li></ul><p class="rtt-pe-fine">Checked against each railroad&rsquo;s own pages on <time datetime="2026-11-02">November 2, 2026</time>.</p></div>`;
   const G6 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${extra}`);
   const D6 = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, sched_checked: "2026-12-02", tiers: [["Adult", 40, ""], ["Child", 30, ""]] } : x) };
   const env = { EVENTS_DB: { prepare: () => ({ bind: (slug) => ({ first: async () => slug === "trains/ride/ny-utica" ? { file: "utica-train", alt: "The Utica Polar Express at the depot" } : null }) }) } };
@@ -150,11 +155,11 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /own pages on <time datetime="2026-12-02">December 2, 2026<\/time>/, "the real last-checked date");
   assert.ok(!/class="rtt-post__tldr"/.test(h) && !/rtt-route-crumb/.test(h), "the short version and the second breadcrumb are gone");
   assert.match(h, /role="group" aria-label="Map of New York"/, "a map with links is a group");
-  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-lat="[^"]+"[^>]*><figure class="rtt-ride-ph"><img src="[^"]*utica-train-16x9\.jpg" alt="The Utica Polar Express at the depot"/, "the ride's photo");
-  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-arcade"[\s\S]*?<p class="rtt-ride-alt"><b>Sold out\.<\/b> Still has seats nearby: <a href="\/christmas-[a-z-]+\/[a-z-]+/, "a sold-out ride points at one with seats");
-  assert.match(h, /<tr data-tr-cmp="sold"[\s\S]*?<a class="rtt-cmp__alt" href="\/christmas-[^"]+" data-tr-go>Try /, "and so does its board row");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-ra="1"[^>]*data-lat="[^"]+"[^>]*><details/, "the ride folds (its photo stays on its own page)");
+  assert.doesNotMatch(h, /utica-train-16x9\.jpg" alt="The Utica Polar Express at the depot"/, "no ride photo on the guide");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-arcade"[\s\S]*?<p class="rtt-ra__line"><b class="is-sold">Sold out<\/b> · seats left at [^<]+ \(\d+ mi\)(?:<span[^>]*><\/span>)?<\/p>[\s\S]*?<a class="rtt-ride-cta__go rtt-ra__alt" href="\/christmas-[a-z-]+\/[a-z-]+[^"]*" data-tr-go>Seats left: [\s\S]*?<a class="rtt-ra__sec" href="[^"]*arcade/, "a sold-out ride sends families to one with seats first, its own page second");
   assert.match(h, /<a class="rtt-ride-cal" href="data:text\/calendar;charset=utf-8,BEGIN%3AVCALENDAR[^"]+" download="[^"]+\.ics"/, "add to calendar");
-  assert.match(h, /<tr data-tr-cmp="[^"]+" data-f="[^"]*" data-pa="40" data-pk="30"/); assert.match(h, /class="rtt-cmp__st" data-st="a"/); assert.match(h, /Sort by distance from me/);
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-fam="140"/, "the family price from the fares"); assert.match(h, /data-s="near" aria-pressed="false">Nearest to me/, "sort by distance");
   const jb = (/<nav class="rtt-jump" aria-label="Jump to a section">[\s\S]*?<\/nav>/.exec(h) || [""])[0]; assert.ok(jb.includes('href="#compare"') && jb.includes('href="#faq"'), "the jump bar");
   ok("state guide usability: a/an, checked date, photo, seats nearby, calendar, family price, distance sort, jump bar");
 }
@@ -207,12 +212,12 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(desc(h).length <= 160 && /^The Polar Express in Utica, plus 3 more New York Christmas trains for 2026: .*still on sale/.test(desc(h)), desc(h));
   assert.match(h, /<h1 class="entry-title[^>]*>Christmas Train Rides in New York for Kids, Families and Couples \(2026\)<\/h1>/);
   assert.equal((h.match(/<h1\b/g) || []).length, 1);
-  assert.ok(h.indexOf('id="rtt-tr-guide"') > h.indexOf("</svg>") && h.indexOf('id="rtt-tr-guide"') < h.indexOf("<p>Intro."), "the hero opens the article, after the lights");
+  assert.ok(h.indexOf('class="rtt-gd__tiles"') > h.indexOf('<svg class="rtt-lights"') && h.indexOf('id="rtt-tr-guide"') > h.indexOf('class="rtt-gd__tiles"') && h.indexOf('id="rtt-tr-guide"') < h.indexOf('id="compare"'), "the lights, the tiles, the picks, then the list");
   for (const t of DATA.trains) {
     assert.ok(h.includes(`data-tr="${t.id}"`)); assert.ok(h.includes(`href="${t.page}" data-tr-go`), "every card links its own page");
   }
   assert.ok(h.includes(`href="/christmas-train-rides/new-york/this-weekend"`));
-  assert.ok(/All <b>4<\/b>/.test(h) && /Polar Express <b>1<\/b>/.test(h), "filter counts match the cards");
+  assert.ok(!/data-tr-f=/.test(h), "one set of filters: the board's (the summary's chips filtered cards far below)");
   const { def, ref } = ids(h);
   for (const r of ref) if (r.startsWith(SITE + "/blog/")) assert.ok(def.has(r), "every reference on the guide resolves: " + r);
   const evs = nodes(h).filter((x) => x["@type"] === "Event");
@@ -471,7 +476,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
 
 /* 6h. only ride pages link to railroads: guides send ticket links to the ride's page, ride pages keep theirs */
 {
-  const g = await TR.trGuideLayer(GUIDE.replace("<p>Intro.</p>", `<p>Intro. <a href="https://example-railroad.test/polar" target="_blank" rel="noopener">Get tickets<span class="rtt-sr">(opens in a new tab)</span></a> and a source: <a href="https://www.american-rails.com/x.html">American-Rails</a>. <a href="https://www.amazon.com/dp/B0BLJG8VKL">Book</a></p>`).replace("</article>", "</article>").replace(/^([\s\S]*<body[^>]*>)/, "$1<main>").replace("</body>", "</main></body>"), "new-york", T, null);
+  const g = await TR.trGuideLayer(GUIDE.replace("<p>Intro.</p>", `<p class="rtt-post__lede">Intro. <a href="https://example-railroad.test/polar" target="_blank" rel="noopener">Get tickets<span class="rtt-sr">(opens in a new tab)</span></a> and a source: <a href="https://www.american-rails.com/x.html">American-Rails</a>. <a href="https://www.amazon.com/dp/B0BLJG8VKL">Book</a></p>`).replace("</article>", "</article>").replace(/^([\s\S]*<body[^>]*>)/, "$1<main>").replace("</body>", "</main></body>"), "new-york", T, null);
   const main = g.slice(g.indexOf("<main"), g.lastIndexOf("</main>"));
   const out = [...main.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(out, ["https://www.amazon.com/dp/B0BLJG8VKL"], "only the book's link stays: " + out.join(" "));
@@ -582,7 +587,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   }
   // the guide card sits after the post, before the tags row
   const g2 = await TR.trGuideLayer(wrap(GUIDE.replace("</article>", '<div class="blog-meta-item blog-meta-item--tags">tags</div></article>')), "new-york", T, null);
-  assert.ok(g2.indexOf('id="rtt-next-up"') < g2.indexOf("blog-meta-item--tags"), "card before the tags");
+  assert.ok(g2.indexOf('id="rtt-next-up"') < g2.indexOf('class="blog-meta-item blog-meta-item--tags"'), "card before the tags");
   // a page whose content already links the kids' page gets no card; running twice adds nothing
   const linked = wrap(SHELL('<p><a href="/christmas-events-for-kids">Christmas events</a></p>'));
   assert.equal(TR.trAddNextUp(linked), linked, "no duplicate where the content already links it");

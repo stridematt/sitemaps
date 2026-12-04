@@ -1,0 +1,10 @@
+{
+  "checked": "December 3, 2026",
+  "churches": {
+    "bidwell-memorial-presbyterian-church-chico-ca": {"name": "Bidwell Memorial Presbyterian Church", "list": "UUlepM7c4H_tX5DDTnHAegLw", "channel": "UClepM7c4H_tX5DDTnHAegLw", "live": true, "source": "https://www.bidwellpres.org/worship", "sourceName": "bidwellpres.org"},
+    "grace-community-church-chico-ca": {"name": "Grace Community Church", "list": "UUomI8HBry9jhJ43bVtfnXZA", "channel": "UComI8HBry9jhJ43bVtfnXZA", "live": true, "source": "https://gracechico.org/watch", "sourceName": "gracechico.org"},
+    "open-table-church-chico-ca": {"name": "Open Table Church", "list": "UUMox8BEO40Ks5urDGlVZ2xA", "channel": "UCMox8BEO40Ks5urDGlVZ2xA", "live": false, "source": "https://www.opentable.church/sunday-experience", "sourceName": "opentable.church"},
+    "redeemer-evangelical-lutheran-church-chico-ca": {"name": "Redeemer Evangelical Lutheran Church", "list": "PLcaiwsIuaYXe1mns0BT2FT-lQbURrbQgw", "channel": null, "playlistUrl": "https://www.youtube.com/playlist?list=PLcaiwsIuaYXe1mns0BT2FT-lQbURrbQgw", "live": false, "source": "https://redeemerchico.org/worship/", "sourceName": "redeemerchico.org"},
+    "mountain-life-church-wolcott-us": {"name": "Mountain Life Church", "list": "UUA6PQtrwaW570QgCs2dwWGA", "channel": "UCA6PQtrwaW570QgCs2dwWGA", "live": true, "source": "https://mountainlife.church/church-live-online/", "sourceName": "mountainlife.church"}
+  }
+}

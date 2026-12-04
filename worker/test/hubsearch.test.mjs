@@ -3,8 +3,8 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
-import { naEvents, naTrains, naServices, naName } from '../src/nearall.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand } from '../src/index.js';
+import { naEvents, naTrains, naServices, naName, naChurches, nfTokens, naRange } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -12,7 +12,9 @@ const SKEL = `<article id="rtt-christmas-events-kids"><input id="xn-q"><button i
 <span id="xn-region-wrap" hidden><label id="xn-region-label"></label><select id="xn-region"></select></span><ul id="xn-hints"><li><button data-xn-near>Near me</button></li><li>or try</li><li><button class="xn-hint" data-xn-try="London">London</button></li><li><button class="xn-hint" data-xn-try="Paris">Paris</button></li></ul>
 <div id="xn-results"><nav id="xn-trail"></nav><h2 id="xn-head" tabindex="-1"></h2><p id="xn-sub"></p><p id="xn-stat"></p><p id="xn-status"></p><div id="xn-out"></div></div></article>`;
 let n = 0;
-const NEAR_CALLS = [];
+const NEAR_CALLS = [], FIND_CALLS = [];
+const FIND_FIX = { ok: 1, ev: [{ u: '/christmas-events/txu-zoo-lights-houston-tx', nm: 'TXU Energy presents Zoo Lights', city: 'Houston', st: 'TX', mi: 3, s: '2026-11-20', e: '2027-01-03', free: 0 }],
+  tr: [], ch: [{ u: '/churches/chapelwood-houston-tx', nm: 'Chapelwood United Methodist', town: 'Houston', st: 'TX', mi: 2, t: ['16:00', '19:30'] }] };
 const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
   ev: { n: 5, today: 1, wk: 2, free: 2, list: [
     { u: '/christmas-events/zoo-lights-houston-tx', nm: 'Zoo Lights', city: 'Houston', st: 'TX', mi: 1.2, nx: '2026-12-03', end: '2027-01-04', one: false, w: 1, free: 0 },
@@ -21,11 +23,18 @@ const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
     { u: '/christmas-events/a', nm: 'A', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-11', end: '2026-12-11', one: true, w: 0, free: 0 },
     { u: '/christmas-events/b', nm: 'B', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-12', end: '2026-12-12', one: true, w: 0, free: 0 }] },
   tr: { n: 1, list: [{ u: '/christmas-train-rides/texas/polar-express-rosenberg', nm: 'The Polar Express Train Ride', town: 'Rosenberg', st: 'TX', mi: 32, nx: '2026-12-05', low: 25, free: 0, sold: 0 }] },
-  sv: { n: 1, list: [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }] } };
+  sv: { n: 1, list: [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }] },
+  ce: { n: 4, fam: 1, cl: 2, late: 1, onl: 0, aft: 1, v: 1, list: [
+    { u: '/churches/chapelwood-houston-tx', nm: 'Chapelwood United Methodist', den: 'methodist', town: 'Houston', g: '/christmas-eve-services/houston-tx', city: 'Houston', mi: 2.1, v: 1, fam: 1, cl: 1, late: 0, onl: 0, aft: 1,
+      s: [['2026-12-24', '16:00', 'family', 1, 0, 0, 0], ['2026-12-24', '19:30', 'candlelight', 0, 1, 0, 0]] },
+    { u: '/churches/st-anne-houston-tx', nm: 'St. Anne Catholic Church', den: 'catholic', town: 'Houston', g: '/christmas-eve-services/houston-tx', city: 'Houston', mi: 3, v: 0, fam: 0, cl: 0, late: 1, onl: 0, aft: 0,
+      s: [['2026-12-24', '00:00', 'midnight', 0, 0, 1, 0], ['2026-12-25', '10:00', 'service', 0, 0, 0, 0]] },
+    { u: '/churches/c', nm: 'C', den: '', town: 'Bellaire', g: '', city: 'Houston', mi: 6, v: 0, fam: 0, cl: 1, late: 0, onl: 0, aft: 0, s: [['2026-12-24', '18:00', 'candlelight', 0, 1, 0, 0]] },
+    { u: '/churches/d', nm: 'D', den: '', town: 'Katy', g: '', city: 'Houston', mi: 20, v: 0, fam: 0, cl: 0, late: 0, onl: 0, aft: 0, s: [['2026-12-24', '', 'service', 0, 0, 0, 0]] }] } };
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
 
-function page(loc) {
-  const dom = new JSDOM(`<body>${SKEL}<script type="application/json" id="xn-data">${DATA}</script></body>`, { runScripts: 'outside-only', url: 'https://www.rallytakesthetrain.com/christmas-events-for-kids' });
+function page(loc, url) {
+  const dom = new JSDOM(`<body>${SKEL}<script type="application/json" id="xn-data">${DATA}</script></body>`, { runScripts: 'outside-only', url: url || 'https://www.rallytakesthetrain.com/christmas-events-for-kids' });
   const w = dom.window;
   w.requestAnimationFrame = () => 0; w.scrollBy = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -33,6 +42,7 @@ function page(loc) {
   w.fetch = async (u) => {
     const g = /^\/rtt\/geo\/us\/([a-z0-9_]{2})\.json$/.exec(String(u));
     if (g) { let t = null; try { t = readFileSync(new URL('../../tools/geo/us/' + g[1] + '.json', import.meta.url), 'utf8'); } catch (e) {} return { ok: !!t, json: async () => JSON.parse(t) }; }
+    if (String(u).startsWith('/christmas-events-for-kids/find.json')) { FIND_CALLS.push(String(u)); return { ok: true, json: async () => FIND_FIX }; }
     if (String(u).startsWith('/christmas-events-for-kids/near.json')) { NEAR_CALLS.push(String(u)); return { ok: true, json: async () => NEAR_FIX }; }
     return { ok: !!loc, json: async () => loc };
   };
@@ -178,7 +188,7 @@ await t('every place result shows events, Christmas trains and Christmas Eve ser
   assert.ok(o.includes('href="/christmas-events/zoo-lights-houston-tx"') && o.includes('On now, through Jan 4'));
   assert.ok(o.includes('Sun, Dec 6') && o.includes('Free'));
   assert.ok(o.includes('Christmas trains near Houston') && o.includes('/christmas-train-rides/texas/polar-express-rosenberg') && o.includes('from $25'));
-  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('88 churches, 37 with service times'));
+  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('Chapelwood United Methodist'));
   assert.ok(o.includes('See all ') && o.includes(' events in the Houston guide'));
   assert.ok(o.indexOf('xn-top') < o.indexOf('Christmas events around Houston'), 'under the best match');
   const z = await q('77002'); await new Promise((x) => setTimeout(x, 30));
@@ -210,10 +220,11 @@ await t('quick selectors: Santa, Trains, This weekend and Free work with or with
   const q = page(HOU); const d = q.w.document;
   await new Promise((r) => setTimeout(r, 30));
   const chips = [...d.querySelectorAll('.xn-what [data-xn-k], .xn-what [data-xn-t]')].map((b) => b.firstChild.textContent);
-  assert.equal(d.querySelector('[data-xn-t="wk"] .xn-cnt').textContent, '2', 'this weekend count from near.json');
+  assert.equal(d.querySelector('[data-xn-t="free"] .xn-cnt').textContent, '2', 'free count from near.json');
   assert.equal(d.querySelector('[data-xn-k="train"] .xn-cnt').textContent, '1');
-  assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'This weekend', 'Free']);
-  assert.ok(d.querySelector('.xn-what').nextElementSibling === d.getElementById('xn-hints'), 'right above Near me');
+  assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'Free']);
+  assert.ok(d.querySelector('.xn-when').nextElementSibling === d.getElementById('xn-hints'), 'When right above Near me');
+  assert.deepEqual([...d.querySelectorAll('.xn-when [data-xn-w]')].map((b) => b.textContent), ['Any time', 'Today', 'Tomorrow', 'This weekend', 'Next weekend']);
   assert.equal(d.querySelector('[data-xn-try]').textContent, 'Houston', 'nearby guides replace London and Paris');
   assert.ok(![...d.querySelectorAll('[data-xn-try]')].some((b) => b.textContent === 'London'));
   const click = async (sel) => { d.querySelector(sel).dispatchEvent(new q.w.MouseEvent('click', { bubbles: true })); await new Promise((r) => setTimeout(r, 40)); };
@@ -222,11 +233,13 @@ await t('quick selectors: Santa, Trains, This weekend and Free work with or with
   assert.equal(d.getElementById('xn-head').textContent, 'Santa visits near you');
   assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa')));
   assert.equal(d.querySelector('[data-xn-k="santa"]').getAttribute('aria-pressed'), 'true');
-  await click('[data-xn-t="wk"]');
-  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits this weekend near you');
-  assert.equal(d.querySelector('[data-xn-arf="wk"]').getAttribute('aria-pressed'), 'true');
+  NEAR_CALLS.length = 0;
+  await click('[data-xn-w="wk"]');
+  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits near you this weekend');
+  assert.ok(NEAR_CALLS.some((u) => /from=\d{4}-\d\d-\d\d&to=\d{4}-\d\d-\d\d/.test(u)), 'near.json gets the weekend');
+  assert.ok(d.getElementById('xn-out').innerHTML.includes('Santa visits around you this weekend'));
   const h = await q('houston'); assert.match(h.links[0], /#xf-santa$/);
-  await click('[data-xn-k="santa"]'); await click('[data-xn-t="wk"]');
+  await click('[data-xn-k="santa"]'); await click('[data-xn-w="any"]');
   assert.ok(!(await q('houston')).links[0].includes('#'));
   await q(''); await click('[data-xn-k="train"]');
   assert.ok(d.getElementById('xn-out').innerHTML.includes('href="/christmas-train-rides"'));
@@ -244,6 +257,117 @@ await t('near.json polish: one-day events today drop after 9 pm, kind counts, tr
   assert.equal(naName('North Pole Express at Heart of Dixie Railroad Museum'), 'North Pole Express at Heart of Dixie Railroad Museum');
   const tr = naTrains({ uniq: [{ name: 'X', lat: 29.7, lng: -95.4, page: '/x', price_low: 3, end: '2026-12-20' }] }, me, '2026-12-03');
   assert.equal(tr.list[0].low, undefined);
+});
+
+await t('Christmas Eve: churches near the place with their own times, filters, and the city guide one tap away', async () => {
+  const q = page(HOU); const d = q.w.document;
+  await q('houston'); await new Promise((r) => setTimeout(r, 30));
+  const o = d.getElementById('xn-out').innerHTML;
+  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('4 churches with times, 1 family, 2 candlelight, 1 late night'));
+  assert.ok(o.includes('href="/churches/chapelwood-houston-tx"') && o.includes('4 pm family · 7:30 pm candlelight') && o.includes('Methodist') && o.includes('Checked on its site'));
+  assert.ok(o.includes('midnight · Dec 25 10 am'));
+  assert.ok(o.includes('Every church in the Houston Christmas Eve guide'));
+  assert.equal(d.querySelector('[data-xn-k="eve"] .xn-cnt').textContent, '4');
+  d.querySelector('[data-xn-cef="late"]').dispatchEvent(new q.w.MouseEvent('click', { bubbles: true }));
+  const l = d.querySelector('[data-xn-cel]').innerHTML; assert.ok(l.includes('St. Anne') && !l.includes('Chapelwood'));
+  assert.ok(!d.querySelector('[data-xn-cef="onl"]'), 'no Online button when no church streams');
+});
+
+await t('near.json: churches from the service rows, closest first, with what they offer', async () => {
+  const me = { lat: 29.76, lng: -95.37 };
+  const rows = [
+    { id: 'a', name: 'A Church', page: '/churches/a', den: 'catholic', lat: 29.77, lng: -95.37, guide: '/christmas-eve-services/houston-tx', city: 'Houston', d: '2026-12-24', t: '16:00', kind: 'family', fam: 1, v: 1 },
+    { id: 'a', name: 'A Church', page: '/churches/a', lat: 29.77, lng: -95.37, d: '2026-12-24', t: '23:00', kind: 'service' },
+    { id: 'b', name: 'B Church', page: null, guide: '/christmas-eve-services/houston-tx', lat: 29.9, lng: -95.4, d: '2026-12-24', t: '19:00', kind: 'candlelight', cl: 1 },
+    { id: 'far', name: 'Far', lat: 31.5, lng: -95.4, d: '2026-12-24', t: '19:00' }];
+  const c = naChurches(rows, me);
+  assert.deepEqual(c.list.map((x) => x.u), ['/churches/a', '/christmas-eve-services/houston-tx']);
+  assert.equal(c.list[0].s.length, 2); assert.equal(c.list[0].late, 1); assert.equal(c.list[0].aft, 1); assert.equal(c.list[0].v, 1);
+  assert.deepEqual([c.n, c.fam, c.cl, c.late, c.v], [2, 1, 1, 1, 1]);
+});
+
+await t('search by name: events, trains and churches named like what was typed, above the place results', async () => {
+  const q = page(HOU); const d = q.w.document;
+  FIND_CALLS.length = 0;
+  await q('zoo lights houston'); await new Promise((r) => setTimeout(r, 400));
+  const f = d.getElementById('xn-find'); assert.ok(f && f.nextElementSibling === d.getElementById('xn-out'), 'above the results');
+  assert.ok(f.innerHTML.includes('Events named') && f.innerHTML.includes('/christmas-events/txu-zoo-lights-houston-tx') && f.innerHTML.includes('On now, through Jan 3'));
+  assert.ok(f.innerHTML.includes('Churches named') && f.innerHTML.includes('Christmas Eve 4 pm, 7:30 pm'));
+  assert.ok(FIND_CALLS.some((u) => /q=zoo%20lights%20houston&lat=29\.\d&lng=-95\.\d/.test(u)), 'with the place in view');
+  FIND_CALLS.length = 0;
+  await q('houston'); await new Promise((r) => setTimeout(r, 400));
+  assert.equal(FIND_CALLS.length, 0, 'a plain city name does not ask'); assert.equal(d.getElementById('xn-find').innerHTML, '');
+  await q('zoo lights'); await new Promise((r) => setTimeout(r, 400));
+  assert.ok(d.getElementById('xn-find').innerHTML.includes('Zoo Lights'), 'a kind-only search asks too');
+  assert.deepEqual(nfTokens('The Polar Express in Galveston, TX!'), ['polar', 'express', 'galveston', 'tx']);
+});
+
+await t('dates typed in the box: saturday, dec 13, christmas eve, tonight', async () => {
+  const q = page(HOU); const d = q.w.document;
+  NEAR_CALLS.length = 0;
+  await q('houston dec 13'); await new Promise((r) => setTimeout(r, 30));
+  assert.match((await q('houston dec 13')).top, /Houston/);
+  assert.ok(NEAR_CALLS.some((u) => u.includes('from=2026-12-13&to=2026-12-13')));
+  assert.ok(d.getElementById('xn-out').innerHTML.includes('around Houston on Sun, Dec 13'));
+  NEAR_CALLS.length = 0;
+  await q('christmas eve'); await new Promise((r) => setTimeout(r, 30));
+  assert.ok(NEAR_CALLS.some((u) => u.includes('kind=eve') && u.includes('from=2026-12-24')));
+  assert.equal(d.getElementById('xn-head').textContent, 'Christmas Eve services near you on Thu, Dec 24');
+  NEAR_CALLS.length = 0;
+  await q('santa saturday'); await new Promise((r) => setTimeout(r, 30));
+  assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa') && /from=2026-\d\d-\d\d/.test(u)));
+  assert.match(d.getElementById('xn-head').textContent, /^Santa visits near you on Sat, /);
+});
+
+await t('near.json dates: events and trains on the days picked', async () => {
+  const me = { lat: 29.76, lng: -95.37 }, wk = ['2026-12-05', '2026-12-06'];
+  const rows = [
+    { slug: 'run', name: 'Zoo Lights', lat: 29.76, lng: -95.37, s: '2026-11-20', e: '2027-01-03', nocc: 0 },
+    { slug: 'one', name: 'Parade', lat: 29.76, lng: -95.37, s: '2026-12-05', e: '2026-12-05', nocc: 0 },
+    { slug: 'list', name: 'Nutcracker', lat: 29.76, lng: -95.37, s: '2026-12-04', e: '2026-12-28', nocc: 8, nx: '2026-12-04', nxr: '2026-12-13' },
+    { slug: 'off', name: 'Off', lat: 29.76, lng: -95.37, s: '2026-12-04', e: '2026-12-28', nocc: 8, nx: '2026-12-04', nxr: null }];
+  const rg = naRange('2026-12-13', '2026-12-13', '2026-12-03');
+  const ev = naEvents(rows, me, '2026-12-03', wk, '', 600, rg);
+  assert.deepEqual(ev.list.map((x) => [x.u.split('/').pop(), x.nx]), [['run', '2026-12-13'], ['list', '2026-12-13']]);
+  assert.equal(naRange('2026-12-01', '', '2026-12-03').from, '2026-12-03', 'never before today');
+  assert.equal(naRange('2026-12-05', '2027-02-01', '2026-12-03').to, '2026-12-21', 'at most 16 days');
+  const T = { uniq: [{ name: 'Exact', lat: 29.7, lng: -95.4, page: '/e', exact: true, dates: ['2026-12-12', '2026-12-19'] }, { name: 'Span', lat: 29.7, lng: -95.4, page: '/s', start: '2026-11-20', end: '2026-12-23' }] };
+  assert.deepEqual(naTrains(T, me, '2026-12-03', rg).list.map((x) => x.u), ['/s']);
+  assert.deepEqual(naTrains(T, me, '2026-12-03', naRange('2026-12-12', '2026-12-13', '2026-12-03')).list.map((x) => x.u + x.nx), ['/e2026-12-12', '/s2026-12-12']);
+});
+
+await t('the choices are in the address: shared links open the same results; generic words do not trigger a name search', async () => {
+  const q = page(HOU, 'https://www.rallytakesthetrain.com/christmas-events-for-kids?k=santa&w=wk&f=1');
+  const d = q.w.document; await new Promise((r) => setTimeout(r, 40));
+  assert.equal(d.getElementById('xn-head').textContent, 'Free Santa visits near you this weekend');
+  assert.equal(d.querySelector('[data-xn-k="santa"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(d.querySelector('[data-xn-w="wk"]').getAttribute('aria-pressed'), 'true');
+  d.querySelector('[data-xn-k="lights"]').dispatchEvent(new q.w.MouseEvent('click', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  assert.match(q.w.location.search, /k=lights/); assert.match(q.w.location.search, /w=wk/); assert.match(q.w.location.search, /f=1/);
+  const q2 = page(HOU); const d2 = q2.w.document; FIND_CALLS.length = 0;
+  await q2('santa this weekend'); await new Promise((r) => setTimeout(r, 400));
+  assert.equal(FIND_CALLS.length, 0); assert.equal(d2.getElementById('xn-find').innerHTML, '');
+  await q2('breakfast with santa'); await new Promise((r) => setTimeout(r, 400));
+  assert.ok(FIND_CALLS.length > 0, 'a specific name still asks');
+});
+
+await t('the map: countries with the most events as text links, and the world outline as a lazy cached image', async () => {
+  const D = { c: [['US', 'United States', '', '', 'en:united-states', 3000, 2000, 12400], ['DE', 'Germany', '', '', 'en:christmas-in-germany-with-kids,de:weihnachten', 300, 280, 3100], ['GB', 'United Kingdom', '', '', 'en:united-kingdom', 200, 190, 2200], ['JP', 'Japan', '', '', 'en:japan,ja:x', 100, 90, 1900], ['ZZ', 'Nowhere', '', '', 'en:nowhere', 1, 0, 0], ['XX', 'No English', '', '', 'fr:x', 5, 5, 50]] };
+  const svg = '<svg class="xn-map__land" viewBox="0 0 1080 408" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + '<path d="M0 0L1 1"/>'.repeat(600) + '</svg>';
+  const page = `<html><head></head><body><section class="xn-map" id="map"><div class="stage">${svg}<canvas></canvas></div><ul class="xn-map__legend"></ul><div id="xn-map-out" aria-live="polite"></div></section><script type="application/json" id="xn-data">${JSON.stringify(D)}</script></body></html>`;
+  const o = hubMapTop(page);
+  assert.ok(o.includes('<p class="xn-map__top">Most Christmas events: <a href="/christmas-events/united-states">United States</a> <small>12,400</small>'));
+  assert.ok(o.indexOf('href="/christmas-events/christmas-in-germany-with-kids"') > o.indexOf('united-states'), 'biggest first, English guide');
+  const line = o.slice(o.indexOf('xn-map__top">'), o.indexOf('</p>', o.indexOf('xn-map__top">'))); assert.ok(!line.includes('Nowhere') && !line.includes('No English'));
+  assert.ok(o.indexOf('xn-map__top') < o.indexOf('id="xn-map-out"') && o.indexOf('id="xn-map-top-css"') < o.indexOf('</head>'));
+  assert.equal(hubMapTop(o), o);
+  let saved = null;
+  const r = await hubMapLand(o, {}, async (kv, k, v) => { saved = [k, v]; return true; }, async () => 'feedfacefeedfacefeedface');
+  assert.ok(r.html.includes('<img class="xn-map__land" src="/rtt/s/feedfacefeedfacefeedface.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">'));
+  assert.ok(!r.html.includes('<path'), 'the outline left the page');
+  assert.equal(saved[0], 'feedfacefeedfacefeedface.svg'); assert.ok(saved[1].startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 408" preserveAspectRatio="none"><g fill="rgba(160,184,224,.13)"'));
+  const keep = await hubMapLand(o, {}, async () => false, async () => 'x'); assert.equal(keep.html, o, 'not stored, nothing changes');
 });
 
 console.log(`\n${n} hub search tests passed`);
