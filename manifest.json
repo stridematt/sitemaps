@@ -1,0 +1,222 @@
+[
+{
+"old": "gainesville-fl",
+"folder": "florida-events",
+"city": "gainesville",
+"st": "FL",
+"title": "Gainesville",
+"oldId": "6aea661b2577d019f6385c87",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 691993
+},
+{
+"old": "des-moines-ia",
+"folder": "iowa-events",
+"city": "des-moines",
+"st": "IA",
+"title": "Des Moines",
+"oldId": "6ae93c47143cb64769ffd454",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 705922
+},
+{
+"old": "savannah-ga",
+"folder": "georgia-events",
+"city": "savannah",
+"st": "GA",
+"title": "Savannah",
+"oldId": "6aea6617412237081d53c175",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 758025
+},
+{
+"old": "sacramento-ca",
+"folder": "california-events",
+"city": "sacramento",
+"st": "CA",
+"title": "Sacramento",
+"oldId": "6ae90bf2f4861d3f55c631e6",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T04:00:00-08:00",
+"len": 673281
+},
+{
+"old": "st-louis-mo",
+"folder": "missouri-events",
+"city": "st-louis",
+"st": "MO",
+"title": "St. Louis",
+"oldId": "6ae90bf04e5ffb0ba4d2c870",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 734780
+},
+{
+"old": "springfield-mo",
+"folder": "missouri-events",
+"city": "springfield",
+"st": "MO",
+"title": "Springfield",
+"oldId": "6aea661637651e5aa8628f4b",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 729233
+},
+{
+"old": "pittsburgh-pa",
+"folder": "pennsylvania-events",
+"city": "pittsburgh",
+"st": "PA",
+"title": "Pittsburgh",
+"oldId": "6ae90df3c75ef51790e0e11f",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 741152
+},
+{
+"old": "little-rock-ar",
+"folder": "arkansas-events",
+"city": "little-rock",
+"st": "AR",
+"title": "Little Rock",
+"oldId": "6ae93c3ade3d994b693c5b03",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 702296
+},
+{
+"old": "aurora-co",
+"folder": "colorado-events",
+"city": "aurora",
+"st": "CO",
+"title": "Aurora",
+"oldId": "6aea65e80f171c2aef4961bd",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T05:00:00-07:00",
+"len": 708940
+},
+{
+"old": "waukegan-il",
+"folder": "illinois-events",
+"city": "waukegan",
+"st": "IL",
+"title": "Waukegan",
+"oldId": "6aebc3f5bebee47f8c8467a9",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 731754
+},
+{
+"old": "roanoke-va",
+"folder": "virginia-events",
+"city": "roanoke",
+"st": "VA",
+"title": "Roanoke",
+"oldId": "6aea662289aa585828a9bdac",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 669401
+},
+{
+"old": "durham-nc",
+"folder": "north-carolina-events",
+"city": "durham",
+"st": "NC",
+"title": "Durham",
+"oldId": "6aea661f6030bc3966de21de",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 703092
+},
+{
+"old": "birmingham-al",
+"folder": "alabama-events",
+"city": "birmingham",
+"st": "AL",
+"title": "Birmingham",
+"oldId": "6ae93c2d218e331bddf3110b",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 676284
+},
+{
+"old": "athens-ga",
+"folder": "georgia-events",
+"city": "athens",
+"st": "GA",
+"title": "Athens",
+"oldId": "6aea66196030bc3966de1d12",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 662701
+},
+{
+"old": "montgomery-al",
+"folder": "alabama-events",
+"city": "montgomery",
+"st": "AL",
+"title": "Montgomery",
+"oldId": "6aea66130ea273054a7f83fc",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 689987
+},
+{
+"old": "cincinnati-oh",
+"folder": "ohio-events",
+"city": "cincinnati",
+"st": "OH",
+"title": "Cincinnati",
+"oldId": "6ae9119b18a96a4d5ebcb04a",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 711904
+},
+{
+"old": "fort-worth-tx",
+"folder": "texas-events",
+"city": "fort-worth",
+"st": "TX",
+"title": "Fort Worth",
+"oldId": "6ae90be7b9292b5329891670",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T06:00:00-06:00",
+"len": 719409
+},
+{
+"old": "scottsdale-az",
+"folder": "arizona-events",
+"city": "scottsdale",
+"st": "AZ",
+"title": "Scottsdale",
+"oldId": "6aea65e1246a6439ecdc8091",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T05:00:00-07:00",
+"len": 705598
+},
+{
+"old": "norfolk-va",
+"folder": "virginia-events",
+"city": "norfolk",
+"st": "VA",
+"title": "Norfolk",
+"oldId": "6aea6621ab54dd57d519e4eb",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 654957
+},
+{
+"old": "lansing-mi",
+"folder": "michigan-events",
+"city": "lansing",
+"st": "MI",
+"title": "Lansing",
+"oldId": "6aea65f4fc713007b42c521f",
+"publishOn": 1796385600000,
+"iso": "2026-12-04T07:00:00-05:00",
+"len": 709159
+}
+]
