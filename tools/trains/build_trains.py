@@ -207,6 +207,10 @@ def price_range(s):
 
 def minutes(s):
     s = (s or '').lower()
+    # Dec 3 2026: '80-minute round trip; boarding starts 30 minutes before' is an 80 minute ride, not 30
+    hy = re.search(r'(\d+)-minute (?:round trip|ride|train ride|trip|excursion)', s)
+    if hy and 'hour' not in s and not re.search(r'about \d+ min|in all|including', s):
+        return int(hy.group(1))
     h = re.search(r'(\d+(?:\.\d+)?)\s*(?:to\s*(\d+(?:\.\d+)?)\s*)?hours?', s)
     m = re.search(r'(\d+)\s*(?:to\s*(\d+)\s*)?min', s)
     tot = 0
