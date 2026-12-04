@@ -101,6 +101,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /<p class="rtt-ride-near">Near this train: <a href="\/christmas-events\/utica-ny">Christmas events in Utica<\/a> \(12 events\)/);
   const bare = await TR.trGuideLayer(GUIDE, "new-york", T, null);
   assert.ok(!/id="day-out"/.test(bare), "no section without link data");
+  assert.match(h, /<a class="rtt-ride-cta__go" href="\/christmas-train-rides\/new-york\/polar-express-train-ride-utica" data-tr-go>Utica Polar Express: [^<]*and prices/, "the ride button names the town and ride");
+  assert.match(h, /<h3[^>]*><a class="rtt-pe-ride__hl" href="\/christmas-train-rides\/new-york\/polar-express-train-ride-utica"/, "and so does the linked heading");
   ok("state guide: links to the state's Christmas events, town guides, train museums and Christmas Live");
 }
 

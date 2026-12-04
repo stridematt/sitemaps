@@ -145,7 +145,7 @@ function trShortName(t) {
   let n = String(t.name || "").replace(/THE POLAR EXPRESS\u2122?/g, "The Polar Express");
   const rr = String(t.railroad || "").replace(/\s*\(.*?\)/g, "").trim();
   if (rr && n.length > 30) { const i = n.toLowerCase().lastIndexOf(" at " + rr.toLowerCase().split(" ")[0]); if (i > 8) n = n.slice(0, i); }
-  n = n.replace(/\s+at\s+(?:the\s+)?$/i, "").trim();
+  n = n.replace(/\s+at\s+(?:the\s+)?$/i, "").replace(/!/g, "").trim();
   return n.charAt(0).toUpperCase() + n.slice(1);
 }
 function trStateName(t) { return TR_STATE_NAMES[t.st] || t.state; }
@@ -394,7 +394,7 @@ var TR_CSS = `<style id="rtt-tr-css">.rtt-tr__day em{display:block;font-style:no
 .rtt-tr__day i{font-style:normal;font-weight:700;font-size:11px;color:#6b625b}.rtt-tr__day.is-today{border-color:#b8443a;background:#fde8d4}
 .rtt-ride-cta{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
 .rtt-ride-cta a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:9px 16px;border-radius:999px;font:800 14px/1.1 "Nunito",sans-serif;text-decoration:none!important}
-.rtt-ride-cta .rtt-ride-cta__go{background:#b8443a;color:#fff!important;box-shadow:0 2px 0 #8c2f26}.rtt-ride-cta .rtt-ride-cta__go:hover{background:#9c3830}
+.rtt-ride-cta .rtt-ride-cta__go{background:#b8443a;color:#fff!important;box-shadow:0 2px 0 #8c2f26}.rtt-post a.rtt-pe-ride__hl{color:inherit!important;text-decoration:none!important}.rtt-post a.rtt-pe-ride__hl:hover{text-decoration:underline!important;text-underline-offset:3px}.rtt-ride-cta .rtt-ride-cta__go:hover{background:#9c3830}
 .rtt-ride-tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 2px}
 section.rtt-pe-ride.is-hid{display:none!important}
 .rtt-tr__live{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:10px 0 0;min-height:230px}
@@ -1038,8 +1038,12 @@ function trGuideCards(html, list, day) {
     const t = by.get(id); if (!t || /data-tr=/.test(attrs)) return m;
     const flags = ` data-tr="${trEsc(t.id)}" data-lic="${t.licensed ? 1 : 0}" data-santa="${t.santa ? 1 : 0}" data-steam="${t.steam ? 1 : 0}" data-eve="${t.evening ? 1 : 0}" data-wk="${trRunsOn(t, wk).length ? 1 : 0}"`;
     const tags = `<div class="rtt-ride-tags">${trTags(t, day)}${(t.notes || []).map((n) => `<span class="rtt-tr__tag rtt-tr__tag--note">${trEsc(n[1])}</span>`).join("")}</div>`;
-    const cta = `<div class="rtt-ride-cta"><a class="rtt-ride-cta__go" href="${trEsc(t.page)}" data-tr-go>See ${t.exact ? "every date, time" : "dates"} and prices<span aria-hidden="true"> →</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}</span></a></div>`;
+    // Dec 3 2026 (Search Console): "polar express huntsville al" and the like land on the state guide at position 7 to 10,
+    // not on the ride's own page; the guide now links each ride page with its town and name, in the heading and the button
+    const anc = t.licensed && t.town ? `${t.town} Polar Express` : `${trShortName(t)}${t.town && !trShortName(t).includes(t.town) ? ` in ${t.town}` : ""}`;
+    const cta = `<div class="rtt-ride-cta"><a class="rtt-ride-cta__go" href="${trEsc(t.page)}" data-tr-go>${trEsc(anc)}: ${t.exact ? "dates, times" : "dates"} and prices<span aria-hidden="true"> →</span></a></div>`;
     if (t.story && t.story.teaser) inner = trTeaserCard(inner, t.story.teaser);
+    inner = inner.replace(/(<h3\b[^>]*>)([\s\S]*?)(<\/h3>)/, (h, a, x, z) => /<a\b/.test(x) ? h : `${a}<a class="rtt-pe-ride__hl" href="${trEsc(t.page)}" data-tr-go>${x}</a>${z}`);
     inner = inner.replace(/(<\/h3>)/, `$1${tags}`).replace(/(<a class="rtt-pe-ride__book")/, `${cta}$1`);
     if (!inner.includes("rtt-ride-cta")) inner += cta;
     if (!inner.includes("rtt-ride-near")) inner = inner.replace(/(<div class="rtt-ride-cta">)/, `${trRideNear(t)}$1`);
