@@ -265,9 +265,10 @@
   function shareUrl(){return location.origin+HUB+'?list='+enc(LIST)+'#my-list'}
   function shareText(){return 'Gift ideas from Rally Takes the Train:\n'+LIST.map(function(x){return '• '+x.t}).join('\n')+'\n\nSee them with prices: '+shareUrl()}
   function syncHearts(){
-    [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0;b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic('heart',on);b.setAttribute('aria-label',(on?'Remove from my list: ':'Save to my list: ')+b.getAttribute('data-t'))});
+    [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0;b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic('heart',on)+(b.hasAttribute('data-lbl')?'<span class="lb">'+(on?'Saved':'Save')+'</span>':'');b.setAttribute('aria-label',(on?'Remove from my list: ':'Save to my list: ')+b.getAttribute('data-t'))});
     var bar=document.getElementById('rgs-bar');
     if(bar){bar.hidden=!LIST.length;bar.querySelector('.n').textContent=LIST.length;placeBar()}
+    syncCards();
   }
   function placeBar(){
     var bar=document.getElementById('rgs-bar');if(!bar||bar.hidden)return;
@@ -285,10 +286,10 @@
     if(bar){bar.classList.remove('bump');void bar.offsetWidth;bar.classList.add('bump')}
     clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},3200);
   }
-  function toggle(title,p){
+  function toggle(title,p,src){
     var i=idx(p);
-    if(i>=0){LIST.splice(i,1);ga('gift_list_remove',{item:title})}
-    else{if(LIST.length>=40)return;LIST.push({t:title,p:p});ga('gift_list_add',{item:title,count:LIST.length});flash(LIST.length)}
+    if(i>=0){LIST.splice(i,1);ga('gift_list_remove',{item:title,surface:src||undefined})}
+    else{if(LIST.length>=40)return;LIST.push({t:title,p:p});ga('gift_list_add',{item:title,count:LIST.length,surface:src||undefined});flash(LIST.length)}
     saveList();syncHearts();if(listUI&&!listUI.dr.hidden&&!shared)listUI.render();
   }
   /* The site shows a fixed "My Christmas plan" bar (.rpl-bar). Lift our floaters above it so they never overlap. */
@@ -601,6 +602,148 @@
     return {q:q,run:run,setAge:function(v){ageNow=v;if(step===1)step=2;wiz();renderChips()}};
   }
 
+
+  /* ---------- age guides: uniform gift cards + gift-list calls to action ---------- */
+  var ASININ=/\/(?:dp|gp\/product|d)\/([A-Z0-9]{10})(?=[\/?#]|$)/;
+  function cardsCss(){
+    if(document.getElementById('rgc-css'))return;
+    var c='.gg2-list.rgc',B=c+' .gg2-item:not(.gg2-item--rally)';
+    var r=[
+      c+'{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin:16px 0 0;padding:0;align-items:stretch}',
+      c+'>li{margin:0}',
+      c+'>li:not(.gg2-item),'+c+'>li.gg2-item--rally{grid-column:1/-1}',
+      c+'>li.gg2-item:not(.gg2-item--rally){display:flex;flex-direction:column;position:relative;min-width:0;padding:18px 18px 16px;border:1px solid var(--line,#ece1cf);border-radius:18px;background:var(--paper,#fffdf8)}',
+      B+' .gg2-num{position:absolute;top:12px;right:16px;font-size:30px;line-height:1;opacity:.85}',
+      B+' .gg2-item__b{display:flex;flex-direction:column;flex:1;min-width:0}',
+      c+' .gg2-meta{order:1;margin:2px 44px 6px 0!important}',
+      c+' .gg2-item h3{order:2;font-size:20px!important;line-height:1.2!important;margin:0 0 8px!important;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}',
+      c+' .gg2-fit{order:3;font-size:14.5px!important;line-height:1.45!important;margin:0 0 12px!important;min-height:2.9em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
+      c+' .gg2-fit b{display:inline-block;background:var(--cream,#fbf5ea);border-radius:999px;padding:1px 10px;margin-right:2px}',
+      c+' .gg2-take{order:4;margin:0 0 6px;padding:12px;grid-template-columns:36px minmax(0,1fr);gap:10px}',
+      c+' .gg2-take img{width:36px;height:36px}',
+      c+' .gg2-take blockquote p{font-size:15px!important;line-height:1.5!important;margin:0 0 4px!important;min-height:6em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
+      c+' .rgc-open .gg2-take blockquote p{display:block;-webkit-line-clamp:unset;min-height:0}',
+      c+' .gg2-desc.rgc-pv{order:4;font-size:14.5px!important;line-height:1.55!important;margin:0 0 6px!important;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}',
+      c+' .rgc-tg{order:5;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0 0 4px;padding:0;background:none;border:0;color:var(--red,#b8443a);font:800 14px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}',
+      c+' .rgc-tg::after{content:"\\25BE"}',
+      c+' .rgc-open .rgc-tg::after{content:"\\25B4"}',
+      c+' .rgc-more{order:6;display:none}',
+      c+' .rgc-open .rgc-more{display:block}',
+      c+' .rgc-more .gg2-desc{margin:4px 0 8px!important;font-size:14.5px!important;line-height:1.55!important}',
+      c+' .rgc-more .gg2-why{margin:0 0 10px!important;font-size:14.5px!important;line-height:1.55!important}',
+      c+' .rgc-more .gg2-note{margin:4px 0 12px!important;padding:10px 12px;font-size:14px!important}',
+      c+' .gg2-btns{order:8;margin-top:auto;padding-top:6px;display:flex;flex-wrap:nowrap;gap:8px}',
+      c+' .gg2-btns .gg2-btn{flex:1 1 auto;width:auto;min-width:0;min-height:48px;padding:11px 14px;white-space:nowrap}',
+      c+' .gg2-small{order:9;margin:10px 0 0!important;font-size:13.5px!important}',
+      '.rgc-save{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 14px;border-radius:999px;border:2px solid var(--ink,#2b2622);background:transparent;color:var(--ink,#2b2622);font:800 15px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}',
+      '.rgc-save svg{width:18px;height:18px;flex:none}',
+      '.rgc-save[aria-pressed=true]{background:var(--red,#b8443a);border-color:var(--red,#b8443a);color:#fff}',
+      '.rgc-top{margin:18px 0 0;padding:16px 18px;border-radius:18px;background:var(--cream,#fbf5ea);border:1.5px dashed #f0b2a7;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}',
+      '.rgc-top .tx{flex:1 1 280px;min-width:0}',
+      '.rgc-top .tx b{display:block;font:600 20px/1.2 Fraunces,Georgia,serif;color:var(--ink,#2b2622);margin:0 0 4px}',
+      '.rgc-top .tx span{display:block;font:400 15px/1.5 Nunito,system-ui,sans-serif;color:var(--body,#4f4741)}',
+      '.rgc-top .ac,.rgc-bot .ac{display:flex;flex-wrap:wrap;gap:8px}',
+      '.rgc-pri,.rgc-sec,.rgc-cart{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 20px;border-radius:999px;font:800 15px/1.2 Nunito,system-ui,sans-serif;cursor:pointer;text-decoration:none!important;box-sizing:border-box}',
+      '.rgc-pri,.rgc-cart{background:var(--coral,#ee7b6c);border:2px solid var(--coral,#ee7b6c);color:var(--ink,#2b2622)!important}',
+      '.rgc-pri:disabled{opacity:.7;cursor:default}',
+      '.rgc-sec{background:transparent;border:2px solid var(--ink,#2b2622);color:var(--ink,#2b2622)!important}',
+      '.rgc-pri svg,.rgc-sec svg,.rgc-cart svg{width:18px;height:18px;flex:none}',
+      '.rgc-bot{margin:18px 0 0;padding:20px;border-radius:20px;background:var(--ink,#2b2622);color:#fbf5ea;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between}',
+      '.rgc-bot .tx{flex:1 1 280px;min-width:0}',
+      '.rgc-bot .tx b{display:block;font:600 21px/1.2 Fraunces,Georgia,serif;color:#fbf5ea;margin:0 0 4px}',
+      '.rgc-bot .tx span{display:block;font:400 15px/1.5 Nunito,system-ui,sans-serif;color:#e3d8c9}',
+      '.rgc-bot .rgc-sec{border-color:#fbf5ea;color:#fbf5ea!important}',
+      '.rgc-side{margin:0 0 22px;padding:16px 18px;border:1.5px solid var(--line,#ece1cf);border-radius:16px;background:var(--cream,#fbf5ea)}',
+      '.rgc-side b{display:block;font:600 17px/1.25 Fraunces,Georgia,serif;color:var(--ink,#2b2622);margin:0 0 4px}',
+      '.rgc-side span{display:block;font:400 14px/1.5 Nunito,system-ui,sans-serif;color:var(--body,#4f4741);margin:0 0 10px}',
+      '.rgc-side .rgc-sec{width:100%;min-height:44px;padding:9px 14px}',
+      '@media (max-width:640px){'+c+'{grid-template-columns:minmax(0,1fr);gap:12px}',
+      c+'>li.gg2-item:not(.gg2-item--rally){padding:16px 16px 14px}',
+      '.rgc-top .ac,.rgc-bot .ac{width:100%}.rgc-top .ac>*,.rgc-bot .ac>*{flex:1 1 100%}',
+      c+' .gg2-btns .gg2-btn{white-space:nowrap}}'
+    ];
+    var s=document.createElement('style');s.id='rgc-css';s.textContent=r.join('\n');document.head.appendChild(s);
+  }
+  function cardItems(){
+    var o=[];[].forEach.call(document.querySelectorAll('.gg2-list > li.gg2-item'),function(li){var b=li.querySelector('.rgc-save');if(b)o.push({t:b.getAttribute('data-t'),p:b.getAttribute('data-p')})});
+    return o;
+  }
+  function syncCards(){
+    var all=cardItems();if(!all.length)return;
+    var n=LIST.length,saved=all.filter(function(x){return idx(x.p)>=0}).length;
+    var top=document.getElementById('rgc-top');
+    if(top){
+      var sa=top.querySelector('.rgc-all'),op=top.querySelector('.rgc-open');
+      if(saved>=all.length){sa.innerHTML=ic('check')+' All '+all.length+' saved';sa.disabled=true}
+      else{sa.innerHTML=ic('heart')+' Save all '+all.length+' picks';sa.disabled=false}
+      op.hidden=!n;op.innerHTML=ic('cart')+' My list ('+n+')';
+    }
+    var bot=document.getElementById('rgc-bot');
+    if(bot){
+      var as=cartAsins(LIST),t=bot.querySelector('.tx'),ac=bot.querySelector('.ac');
+      if(n){
+        t.innerHTML='<b>You saved '+n+(n===1?' gift':' gifts')+'</b><span>Add them to your Amazon cart in one tap, or text the list to a spouse, grandparent or friend.</span>';
+        ac.innerHTML=(as.length?'<a class="rgc-cart" rel="sponsored nofollow noopener" target="_blank" data-cart="'+as.length+'" href="'+esc(cartUrl(as))+'">'+ic('cart')+' Add '+(as.length===1?'this gift':'all '+as.length+' gifts')+' to my Amazon cart</a>':'')+'<button type="button" class="rgc-sec" data-rgc="open">View or share my list</button>';
+      }else{
+        t.innerHTML='<b>Not sure yet? Start a gift list</b><span>Tap Save on any gift above. Your list stays on this device, and you can add it all to your Amazon cart or text it to family.</span>';
+        ac.innerHTML='<button type="button" class="rgc-pri" data-rgc="all">'+ic('heart')+' Save all '+all.length+' picks</button>';
+      }
+    }
+    var sd=document.getElementById('rgc-side');
+    if(sd){sd.querySelector('span').textContent=n?n+(n===1?' gift saved':' gifts saved')+'. Add them all to Amazon in one tap.':'Tap Save on any gift to build a list you can text to family or add to your Amazon cart.';sd.querySelector('button').innerHTML=n?ic('cart')+' View my list ('+n+')':ic('heart')+' See how it works'}
+  }
+  function enhanceCards(){
+    var list=document.querySelector('.gg2-list');if(!list||list.getAttribute('data-rgc'))return;
+    list.setAttribute('data-rgc','1');cardsCss();list.classList.add('rgc');
+    var k=0;
+    [].forEach.call(list.children,function(li){
+      if(!/(^|\s)gg2-item(\s|$)/.test(li.className))return;
+      var b=li.querySelector('.gg2-item__b'),btns=b&&b.querySelector('.gg2-btns'),a=btns&&btns.querySelector('a[href*="amazon."]'),h=b&&b.querySelector('h3');
+      if(!b||!btns||!a||!h)return;
+      var m=ASININ.exec(a.getAttribute('href')||''),title=h.textContent.replace(/\s+/g,' ').trim();
+      h.setAttribute('title',title);
+      if(m){
+        var sv=document.createElement('button');sv.type='button';sv.className='rgc-save';sv.setAttribute('data-heart','');sv.setAttribute('data-lbl','1');sv.setAttribute('data-p','/go/'+m[1]);sv.setAttribute('data-t',title);sv.setAttribute('aria-pressed','false');
+        btns.appendChild(sv);
+      }
+      if(/gg2-item--rally/.test(li.className))return;
+      var take=b.querySelector('.gg2-take'),desc=b.querySelector('.gg2-desc'),why=b.querySelector('.gg2-why'),note=b.querySelector('.gg2-note');
+      var more=document.createElement('div');more.className='rgc-more';more.id='rgc-more-'+(++k);
+      var inner=take?[desc,why,note]:[why,note];
+      inner.forEach(function(n){if(n)more.appendChild(n)});
+      if(!take&&desc)desc.classList.add('rgc-pv');
+      if(more.children.length){
+        var tg=document.createElement('button');tg.type='button';tg.className='rgc-tg';tg.setAttribute('aria-expanded','false');tg.setAttribute('aria-controls',more.id);tg.textContent=why?'Why kids love it':'Read more';tg.setAttribute('data-rgc','tg');tg.setAttribute('data-lbl0',tg.textContent);
+        btns.parentNode.insertBefore(tg,btns);btns.parentNode.insertBefore(more,btns);
+      }
+    });
+    var all=cardItems();if(!all.length)return;
+    var top=document.createElement('div');top.id='rgc-top';top.className='rgc-top';
+    top.innerHTML='<div class="tx"><b>Make a gift list in one tap</b><span>Tap Save on the gifts you like. Then add them all to your Amazon cart at once, or text the list to family.</span></div><div class="ac"><button type="button" class="rgc-pri rgc-all" data-rgc="all"></button><button type="button" class="rgc-sec rgc-open" data-rgc="open" hidden></button></div>';
+    list.parentNode.insertBefore(top,list);
+    var bot=document.createElement('div');bot.id='rgc-bot';bot.className='rgc-bot';bot.innerHTML='<div class="tx"></div><div class="ac"></div>';
+    list.parentNode.insertBefore(bot,list.nextSibling);
+    var toc=document.querySelector('.gg2-side__in .gg2-toc');
+    if(toc){var sd=document.createElement('div');sd.id='rgc-side';sd.className='rgc-side';sd.innerHTML='<b>My gift list</b><span></span><button type="button" class="rgc-sec" data-rgc="side"></button>';toc.parentNode.insertBefore(sd,toc.nextSibling)}
+    function saveAll(where){
+      var add=0;cardItems().forEach(function(x){if(idx(x.p)<0&&LIST.length<40){LIST.push(x);add++}});
+      if(add){saveList();syncHearts();ga('gift_list_save_all',{count:add,surface:where})}
+      if(listUI)listUI.open();
+    }
+    function onClick(e){
+      var h=e.target.closest('[data-heart]');if(h&&list.contains(h)){toggle(h.getAttribute('data-t'),h.getAttribute('data-p'),'age_card');return}
+      var t=e.target.closest('[data-rgc]');if(!t)return;
+      var w=t.getAttribute('data-rgc');
+      if(w==='tg'){var li=t.closest('li'),on=!li.classList.contains('rgc-open');li.classList.toggle('rgc-open',on);t.setAttribute('aria-expanded',on?'true':'false');t.textContent=on?'Show less':t.getAttribute('data-lbl0');return}
+      if(w==='all'){saveAll(t.closest('#rgc-bot')?'age_bottom':'age_top');return}
+      if(w==='open'||w==='side'){ga('gift_list_cta',{where:w==='side'?'age_side':(t.closest('#rgc-bot')?'age_bottom':'age_top')});if(listUI)listUI.open();return}
+    }
+    list.addEventListener('click',onClick);top.addEventListener('click',onClick);bot.addEventListener('click',onClick);
+    bot.addEventListener('click',function(e){var c=e.target.closest('[data-cart]');if(c)ga('gift_cart_click',{count:LIST.length,asins:+c.getAttribute('data-cart'),surface:'age_bottom'})});
+    var sd2=document.getElementById('rgc-side');if(sd2)sd2.addEventListener('click',onClick);
+    syncHearts();
+  }
+
   function mount(){
     if(document.getElementById('rgs'))return true;
     var anchor,mode;
@@ -619,6 +762,7 @@
     if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling);
     var ui=build(box,isAge);
     initList();
+    if(isAge)enhanceCards();
     if(isHub){var fa=document.createElement('span');fa.id='finder';box.parentNode.insertBefore(fa,box)}
     if(isHub){
       var m=location.search.match(/[?&]q=([^&]+)/),am2=location.search.match(/[?&]age=(\d{1,2})/);
