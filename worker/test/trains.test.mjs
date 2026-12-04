@@ -445,7 +445,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = TR.trHubLayer(HUB, T);
   const at = (x) => h.indexOf(x);
   assert.ok(at('id="rtt-tr-hub"') < at('class="xm-map"') && at('class="xm-map"') < at('id="rtt-hx"') && at('id="by-kind"') < at('id="states"') && at('id="states"') < at('id="by-town"') && at('id="by-town"') < at('id="faq"'), "order: near you block, map, then the organized sections");
-  for (const id of ["tr-near", "tr-today", "tr-wk", "tr-live"]) assert.ok(h.includes(`id="${id}"`), id);
+  for (const id of ["tr-wk", "tr-live"]) assert.ok(h.includes(`id="${id}"`), id); assert.ok(!h.includes(`id="tr-near"`) && !h.includes(`id="tr-today"`), "one near-you list: the search");
   assert.ok(h.includes('data-tr-live="/christmas-train-rides/live.json"') && h.includes('href="/christmas-live-around-the-world"'), "watch Christmas trains live");
   for (const a of h.match(/<nav class="rtt-hx__nav"[\s\S]*?<\/nav>/)[0].matchAll(/href="#([^"]+)"/g)) assert.ok(h.includes(`id="${a[1]}"`), "jump target " + a[1]);
   const main = h.slice(h.indexOf("<main"), h.lastIndexOf("</main>")).replace(/<(script|style|template)\b[\s\S]*?<\/\1>/g, "");
@@ -460,7 +460,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(h.includes("pg: a[16]") && h.includes("var url = r.pg ||") && !h.includes("esc(r.tix)") && h.includes("var promos = {};") && !h.includes("promos.book"), "search cards open ride pages, no book cards");
   assert.match(h, /kids, families and couples/);
   const f = nodes(h).filter((x) => x["@type"] === "FAQPage"); assert.equal(f.length, 1, "one FAQPage");
-  const vis = [...h.match(/<div class="rtt-lp__faq rtt-hx__faq">([\s\S]*?)<\/div><\/section>/)[1].matchAll(/<summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p>/g)];
+  const vis = [...h.match(/<div class="rtt-lp__faq rtt-hx__faq">([\s\S]*?)<\/div><\/section>/)[1].matchAll(/<details><summary>([^<]*?)<\/summary><p>([\s\S]*?)<\/p>/g)];
   assert.equal(f[0].mainEntity.length, vis.length);
   f[0].mainEntity.forEach((q, i) => { assert.equal(q.name, vis[i][1].replace(/&#39;/g, "'").replace(/&amp;/g, "&")); assert.equal(q.acceptedAnswer.text, vis[i][2].replace(/<[^>]+>/g, "").replace(/&amp;/g, "&")); });
   assert.equal(nodes(h).filter((x) => x["@type"] === "CollectionPage").length, 1, "one CollectionPage");
