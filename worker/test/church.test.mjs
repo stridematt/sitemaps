@@ -101,7 +101,7 @@ await t('applyChurchPage keeps the night-sky banner style and script that sat in
   const r = await renderChurchPage(env, TRIN);
   const old = '<p>old</p><style id="rtt-xh-css">body.xh-cev{}</style><script id="rtt-xh-js-cev">var x=1;</script>';
   const out = applyChurchPage(SQSP(old), r);
-  assert.ok(out.includes('id="rtt-xh-css"') && out.includes('id="rtt-xh-js-cev"') && out.includes('<div class="cev2" hidden><div class="ch"></div></div>'));
+  assert.ok(out.includes('id="rtt-xh-css"') && out.includes('id="rtt-xh-js-cev"') && !out.includes('cev2" hidden'));
   assert.ok(!applyChurchPage(SQSP('<p>old</p>'), r).includes('cev2'), 'nothing added when the old body had no banner code');
 });
 
@@ -114,7 +114,9 @@ await t('banner code is read from the city guide page when the old body has none
     assert.ok(seen.u.endsWith('/christmas-eve-services/new-york-ny') && seen.raw === '1');
     const r = await renderChurchPage(env, TRIN);
     const out = applyChurchPage(SQSP('<p>old</p>'), r, code);
-    assert.ok(out.includes('id="rtt-xh-css"') && out.includes('<div class="cev2" hidden>'));
+    assert.ok(out.includes('id="rtt-xh-css"') && !out.includes('cev2" hidden'));
+    const g = applyChurchPage(SQSP('<p>old</p>'), r, '<script id="rtt-xh-js-cev">if(!document.querySelector(\'.cev2.c2q\'))return;</script>');
+    assert.ok(g.includes("querySelector('.cp')") && !g.includes('c2q\''), 'gate pointed at the church card');
     globalThis.fetch = async () => new Response('nope', { status: 500 });
     assert.equal(await bannerCode(new URL('https://www.rallytakesthetrain.com/churches/x'), null, null), '');
   } finally { globalThis.fetch = realFetch; }

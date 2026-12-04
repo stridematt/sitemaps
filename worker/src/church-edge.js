@@ -158,7 +158,8 @@ export function applyChurchPage(html, r, xh) {
   const oldBody = html.slice(startAt, closeAt);
   const xhCss = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(oldBody), xhJs = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(oldBody);
   const code = xhCss && xhJs ? xhCss[0] + xhJs[0] : (xh || "");
-  const banner = code ? '<div class="cev2" hidden><div class="ch"></div></div>' + code : "";
+  // the script starts only when its page marker exists (.cev2.c2q on city guides, .cev2 .ch on the old church items): it is pointed at this page's own .cp card instead
+  const banner = code.replace(/'\.cev2(?:\.c2q| \.ch)'/g, "'.cp'");
   let out = html.slice(0, startAt) + r.block + banner + html.slice(closeAt);
   out = dropPostHeader(out, r.h1);
   const setMeta = (re, build) => { out = out.replace(re, build); };
