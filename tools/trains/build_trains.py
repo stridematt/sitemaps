@@ -957,6 +957,11 @@ def main():
             seen[k] = r
     if '--no-pages' not in sys.argv:
         match_pages(rides, site_urls())
+        # railroad pages checked by hand (museum_fix.json) win over the name matcher
+        fix = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'museum_fix.json')))
+        for r in rides:
+            if r['id'] in fix:
+                r['museum'] = fix[r['id']]
         with cf.ThreadPoolExecutor(8) as ex:
             list(ex.map(enrich_from_event, rides))
             list(ex.map(museum_address, rides))
