@@ -48,18 +48,24 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
 
 /* a new city guide: an Add button on every card, nothing added unasked, city key is the guide's path */
 {
-  const card = (id, slug, n, day) => `<section class="rtt-pe-ride" id="${id}" data-xf-fl="free" data-xf-ty="lights" data-cal='${JSON.stringify({ n, l: "Bryant Park, New York, NY", d: [[day, "17:00", "20:00", ""]] }).replace(/'/g, "&#39;")}'><h3>${n}</h3><a class="rtt-pe-ride__book" data-rtt-evp="${slug}" href="/christmas-events/${slug}">Details</a></section>`;
+  const card = (id, slug, n, day) => `<section class="rtt-pe-ride" id="${id}" data-xf-fl="free" data-xf-ty="lights" data-cal='${JSON.stringify({ n, l: "Bryant Park, New York, NY", d: [[day, "17:00", "20:00", ""]] }).replace(/'/g, "&#39;")}'><button class="ex-row" type="button">${n}</button><h3>${n}</h3><a class="rtt-pe-ride__book" data-rtt-evp="${slug}" href="/christmas-events/${slug}">Details</a></section>`;
   const path = "/new-york-events/new-york-city/best-christmas-activities";
   const w = await run(path, `<h1>NYC</h1>${card("ev-a", "tree-lighting-nyc", "Tree lighting", Y + "-12-05")}${card("ev-b", "winter-village-nyc", "Winter Village", Y + "-12-06")}`);
   const d = w.document;
-  assert.equal(d.querySelectorAll("section.rtt-pe-ride .rpl-add").length, 2, "an Add button on every card");
+  assert.equal(d.querySelectorAll("section.rtt-pe-ride .rpl-add:not(.rpl-q)").length, 2, "an Add button on every card");
+  assert.equal(d.querySelectorAll("section.rtt-pe-ride > .ex-row + .rpl-q").length, 2, "a + on each closed row");
   assert.equal(Object.keys(plan(w).items).length, 0, "no event added for the parent");
+  d.querySelector("#ev-a .rpl-q").click();
+  assert.ok(plan(w).items["tree-lighting-nyc"], "the + adds");
+  assert.equal(d.querySelector("#ev-a .rpl-add:not(.rpl-q)").getAttribute("aria-pressed"), "true", "the card button follows");
+  d.querySelector("#ev-a .rpl-q").click();
+  assert.equal(Object.keys(plan(w).items).length, 0, "and removes");
   assert.ok(!(w.__ev || []).some((e) => e[1] === "plan_seed"), "no seeding");
   assert.ok(w.RallyPlan && w.RallyPlan.v === 2);
-  d.querySelector('[data-rpl-k="winter-village-nyc"]').click();
+  d.querySelector('.rpl-add:not(.rpl-q)[data-rpl-k="winter-village-nyc"]').click();
   const it = plan(w).items["winter-village-nyc"];
   assert.ok(it && it.c === path && it.f === 1, "added with the guide's path as its city");
-  assert.equal(d.querySelector('[data-rpl-k="winter-village-nyc"]').getAttribute("aria-pressed"), "true");
+  assert.equal(d.querySelector('.rpl-q[data-rpl-k="winter-village-nyc"]').getAttribute("aria-pressed"), "true");
   const bar = d.querySelector(".rpl-bar");
   assert.ok(bar.classList.contains("is-on") && !bar.classList.contains("is-empty"));
   assert.match(bar.querySelector(".rpl-bar__t").textContent, /My Christmas plan/);
