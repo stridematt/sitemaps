@@ -222,6 +222,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide");
 }
 
+/* 2z. ride pages: breadcrumb from Home, previous and next ride, sister rides share their text once (Dec 3 2026) */
+{
+  const story = (extra) => ({ lede: "A ride.", sections: [{ h: "The cars", p: ["The railroad runs heated 1920s coaches with wooden seats, big windows and a caboose at the back of every holiday train this year."] }, { h: extra, p: [`${extra} is its own thing, with different stops, songs and a separate cast of elves for each departure.`] }], qa: [["When?", "December."], ["Where?", "Utica."], ["Cost?", "From $20."]] });
+  const D7 = { ...DATA, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, story: story("Polar night") } : x.id === "ny-old" ? { ...x, story: { ...story("Adirondack day"), sections: [...story("Adirondack day").sections, { h: "More", p: ["Extra text so this story is the longer of the two and keeps the shared paragraph about the cars and the caboose."] }] } } : x) };
+  const T7 = TR.trIndex(D7, null), u = T7.byId.get("ny-utica");
+  const h = TR.trRidePage(GUIDE, u, T7, "2026-12-02", deps, null);
+  const bc = nodes(h).find((x) => x["@type"] === "BreadcrumbList");
+  assert.deepEqual(bc.itemListElement.map((i) => i.name), ["Home", "Christmas Train Rides", "New York", TR.trIndex(D7, null).byId.get("ny-utica") && bc.itemListElement[3].name]);
+  assert.match(h, /<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="\/">Home<\/a>/);
+  assert.match(h, /<nav class="rtt-wk__nx" aria-label="More New York Christmas trains"><a href="[^"]+" rel="prev">[\s\S]*?rel="next"/, "previous and next ride");
+  assert.ok(!/heated 1920s coaches/.test(h.split('id="tr-sis"')[0].split("rtt-ag__sum")[1] || ""), "the shared paragraph stays on the sister page with the fuller story");
+  assert.match(h, /id="tr-sis"[\s\S]*?which to pick[\s\S]*?class="rtt-sis__t"/, "a comparison with the sister ride");
+  const o = TR.trRidePage(GUIDE, T7.byId.get("ny-old"), T7, "2026-12-02", deps, null);
+  assert.match(o, /heated 1920s coaches/, "and the fuller page keeps it");
+  ok("ride pages: Home breadcrumb, previous and next, sister rides compared and their shared text written once");
+}
+
 /* 3. a ride's own page: one H1, its own title, every remaining departure as a dated subEvent, FAQ as shown */
 {
   const t = T.byId.get("ny-utica");
