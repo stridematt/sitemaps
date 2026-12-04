@@ -8862,7 +8862,7 @@ async function loadSitemapFix(ctx) {
   return null;
 }
 __name(loadSitemapFix, "loadSitemapFix");
-async function serveSitemap(path, request, ctx) {
+async function serveSitemap(path, request, ctx, env) {
   if (request.headers.has("x-rtt-raw")) return fetch(request);
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
@@ -8874,7 +8874,7 @@ async function serveSitemap(path, request, ctx) {
     const r = newPagesSitemap(fix, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3));
     return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
   }
-  if (path === BING_EVENTS_SITEMAP) return bingEventsSitemap(request, ctx, head, headers);
+  if (path === BING_EVENTS_SITEMAP) return bingEventsSitemap(request, ctx, head, headers, env);
   if (path === BING_INDEX) {
     const raw = new Headers(request.headers); raw.delete("cookie"); raw.set("x-rtt-raw", "1");
     const r = await fetch(new Request(SITE_ORIGIN + "/sitemap.xml", { method: "GET", headers: raw }), { cf: { cacheTtl: 600, cacheEverything: true } });
@@ -8916,9 +8916,9 @@ async function serveSitemap(path, request, ctx) {
   return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": note } });
 }
 __name(serveSitemap, "serveSitemap");
-async function bingEventsSitemap(request, ctx, head, headers) {
+async function bingEventsSitemap(request, ctx, head, headers, env) {
   if (!evg.flag || !lstate.data) return new Response("Not ready", { status: 503, headers: { "retry-after": "120", "cache-control": "no-cache" } });
-  const key = `https://rtt-hreflang.internal${BING_EVENTS_SITEMAP}?g=${evg.flag.set.size}&b=${BUILD}`;
+  const key = `https://rtt-hreflang.internal${BING_EVENTS_SITEMAP}?g=${evg.flag.set.size}&b=${BUILD}&v=2`;
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { ...headers, "x-rtt-sitemap": hit.headers.get("x-rtt-sitemap") || "bing events" } }); } catch (e) { }
   // the same request the sitemap route makes (the visitor's own headers, no cookie): a bare worker request is refused
   const raw = new Headers(request.headers); raw.delete("cookie"); raw.set("x-rtt-raw", "1");
@@ -8931,6 +8931,11 @@ async function bingEventsSitemap(request, ctx, head, headers) {
     dropHeldFromSitemap(await get(f), held);
   }
   for (const [p] of cleanAdds(fix)) if (evgHeldPath(p)) held.push(p);   // held pages Squarespace does not list yet
+  /* only pages the events database knows as live (event and city pages): a URL Squarespace still lists after the page
+     was deleted (a 404) stays out. If the database can't be read, nothing is filtered. */
+  let liveSlugs = null;
+  try { if (env && env.EVENTS_DB) { const rows = (await env.EVENTS_DB.prepare("SELECT slug FROM pages WHERE status='live'").all()).results || []; if (rows.length > 1e4) liveSlugs = new Set(rows.map((r) => String(r.slug))); } } catch (e) { liveSlugs = null; }
+  if (liveSlugs) { const keep = held.filter((p) => liveSlugs.has(p.replace(/\/$/, "").split("/").pop()) || (lstate.data && lstate.data.pages && lstate.data.pages[p.replace(/\/$/, "")])); held.length = 0; held.push(...keep); }
   const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
@@ -8947,7 +8952,7 @@ async function handle(request, ctx, env) {
   if (path === STATUS_PATH) return schedulerStatus(env || {});
   if (path === "/ad-free") return serveAdFree(request);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
-  if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx));
+  if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx, env));
   // Dec 2 2026: a moved city page (NYC) keeps its plain-text copy for AI readers at the new address; the old .md
   // address serves the same copy, which names the new page as canonical
   if (path.endsWith(".md")) { const p0 = path.slice(0, -3), op = MOVES.from.get(p0) || (MOVES.to.has(p0) ? p0 : ""), np = MOVES.to.get(op) || (MOVES.from.has(p0) ? p0 : "");
