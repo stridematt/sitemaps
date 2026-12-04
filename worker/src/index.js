@@ -1455,8 +1455,11 @@ function cachePlan(request) {
 __name(cachePlan, "cachePlan");
 /* the shared finished page (explorer pages): who may get it, and the cookie-free request it is built from */
 var SHARED_SKIP_COOKIES = /(?:^|;\s*)(?:Locked|SQ_LANGUAGE_SESSION)=/i;
+/* Dec 3 2026 (Matt: "when you click on any of the flagship pages it is super slow to load"): the hub itself is
+   shared the same way (built signed-out, the same page for every visitor and for Googlebot). */
+var SHARED_MORE = /* @__PURE__ */ new Set(["/christmas-events-for-kids"]);
 function sharedPageRequest(request, path) {
-  if (request.method !== "GET" || !EXT_PAGES.has(path)) return null;
+  if (request.method !== "GET" || !(EXT_PAGES.has(path) || SHARED_MORE.has(path))) return null;
   if (request.headers.has("authorization") || SHARED_SKIP_COOKIES.test(request.headers.get("cookie") || "")) return null;
   const url = new URL(request.url);
   for (const k of [...url.searchParams.keys()]) { if (BYPASS_PARAMS.has(k.toLowerCase())) return null; if (TRACKING_PARAM.test(k)) url.searchParams.delete(k); }
@@ -1465,6 +1468,103 @@ function sharedPageRequest(request, path) {
   return { path, req: new Request(url.toString(), { method: "GET", headers, redirect: request.redirect }) };
 }
 __name(sharedPageRequest, "sharedPageRequest");
+/* Dec 3 2026: the shared finished page, served stale-while-revalidate from two layers.
+   Measured before (Dec 3, from Chicago): a flagship guide answered in 0.25 to 0.5 s when this data center had the
+   finished page and in 1.7 to 3.1 s when it had to build it (Squarespace 0.8 s for 2 MB of HTML, then about 0.5 s of
+   healing, cards, folds, weather and files). The old key changed every 5 minutes, so every data center threw its copy
+   away on the same clock and most visitors from a quiet city paid for a full build.
+   Now:
+   1. This data center's copy (Cache API) is served at once. Older than PAGE_FRESH_MS, it is still served and the page
+      is rebuilt after the response has gone out (one rebuild per page per isolate at a time).
+   2. With no usable copy here, the copy every data center shares (KV, written by whichever data center built last) is
+      served and saved here.
+   3. Only when neither copy exists, or both are older than PAGE_MAX_STALE_MS, does the visitor wait for a build.
+   The key holds the deploy (BUILD) and the guide's day (refToday), so a deploy or a new day never serves an old page.
+   Nothing about the visitor is in the page: it is built signed-out and is the same for every visitor and for Google. */
+var PAGE_FRESH_MS = 5 * 60 * 1e3, PAGE_MAX_STALE_MS = 2 * 3600 * 1e3, PAGE_KV_TTL = 2 * 86400;
+var PAGE_REFRESHING = /* @__PURE__ */ new Set();
+// response headers worth keeping with the finished page (the rest are per-response or per-visitor)
+var PAGE_DROP_HEADERS = /^(?:set-cookie|content-length|content-encoding|transfer-encoding|age|date|expires|cf-[a-z-]+|server-timing|report-to|nel|x-rtt-page|x-rtt-built)$/i;
+function pageKeys(path, day, build) {
+  return { edge: `https://rtt-page.internal${path}?b=${build}&d=${day}`, kv: `page:${build}:${day}:${path}` };
+}
+__name(pageKeys, "pageKeys");
+function pageHeaders(h) {
+  const o = {};
+  for (const [k, v] of h) if (!PAGE_DROP_HEADERS.test(k)) o[k] = v;
+  return o;
+}
+__name(pageHeaders, "pageHeaders");
+async function sharedPage(fr, build, ctx, env, opt = {}) {
+  const now = opt.now || Date.now(), cache = opt.cache || caches.default, kv = env && env.RTT_ASSETS;
+  const K = pageKeys(fr.path, opt.day || refToday(now), opt.build || BUILD);
+  const builtOf = (r) => +(r && r.headers.get("x-rtt-built")) || 0;
+  const serve = (body, headers, state, built) => {
+    const r = new Response(body, { status: 200, headers });
+    r.headers.set("cache-control", "no-cache"); r.headers.set("x-rtt-page", state); r.headers.delete("set-cookie");
+    r.headers.set("x-rtt-page-age", String(Math.max(0, Math.round((now - built) / 1e3))));
+    return r;
+  };
+  const toEdge = (body, headers, built) => {
+    const s = new Response(body, { status: 200, headers });
+    s.headers.set("cache-control", "public, max-age=86400"); s.headers.set("x-rtt-built", String(built));
+    return cache.put(K.edge, s).catch(() => { });
+  };
+  const toKv = (body, headers, built) => !kv ? Promise.resolve() : kv.put(K.kv, JSON.stringify(headers) + "\n" + body, { expirationTtl: PAGE_KV_TTL, metadata: { built } }).catch((e) => console.log("page kv", e && e.message));
+  // build the page; a 200 HTML page is saved in both layers, anything else goes back as it is and is never saved
+  const make = async () => {
+    const res = await build();
+    if (res.status !== 200 || !(res.headers.get("content-type") || "").includes("text/html")) return { res };
+    const body = await res.text(), headers = pageHeaders(res.headers), built = Date.now();
+    return { body, headers, built, save: Promise.all([toEdge(body, headers, built), toKv(body, headers, built)]) };
+  };
+  const refresh = () => {
+    if (PAGE_REFRESHING.has(K.edge)) return;
+    PAGE_REFRESHING.add(K.edge);
+    ctx.waitUntil((async () => { try { const m = await make(); if (m.save) await m.save; } catch (e) { console.log("page refresh", fr.path, e && e.message); } finally { PAGE_REFRESHING.delete(K.edge); } })());
+  };
+  let best = null;
+  let hit = null; try { hit = await cache.match(K.edge); } catch (e) { hit = null; }
+  if (hit) {
+    const b = builtOf(hit);
+    if (now - b <= PAGE_FRESH_MS) return serve(hit.body, hit.headers, "hit", b);
+    if (now - b <= PAGE_MAX_STALE_MS) best = { body: hit.body, headers: hit.headers, built: b, state: "stale" };
+  }
+  if (kv) {
+    let got = null; try { got = await kv.getWithMetadata(K.kv, { type: "text" }); } catch (e) { got = null; }
+    const b = got && got.metadata && +got.metadata.built || 0, nl = got && got.value ? got.value.indexOf("\n") : -1;
+    if (nl > 0 && now - b <= PAGE_MAX_STALE_MS && (!best || b > best.built)) {
+      let headers = null; try { headers = JSON.parse(got.value.slice(0, nl)); } catch (e) { headers = null; }
+      if (headers) {
+        if (best && best.body && best.body.cancel) best.body.cancel().catch(() => { });
+        const body = got.value.slice(nl + 1);
+        ctx.waitUntil(toEdge(body, headers, b));
+        best = { body, headers, built: b, state: now - b <= PAGE_FRESH_MS ? "shared" : "shared-stale" };
+      }
+    }
+  }
+  if (best) {
+    if (now - best.built > PAGE_FRESH_MS) refresh();
+    return serve(best.body, best.headers, best.state, best.built);
+  }
+  const m = await make();
+  if (m.res) return m.res;
+  ctx.waitUntil(m.save);
+  return serve(m.body, m.headers, "miss", m.built);
+}
+__name(sharedPage, "sharedPage");
+/* Dec 3 2026: the hub and every flagship guide fetch a flagship guide the moment a reader shows they are about to open
+   it (pointer on the link for a moment, or a finger on it), so the page is often already loaded when the tap lands.
+   Speculation rules, prefetch only (no prerender: nothing on the page runs until it is opened, so no ads or analytics
+   fire for a page that is never opened). Browsers without speculation rules ignore the tag. Each prefetch is an ordinary
+   GET for the same shared page, so it also keeps that page warm in the visitor's data center. */
+var FLAGSHIP_PREFETCH = `<script type="speculationrules" id="rtt-prefetch">{"prefetch":[{"where":{"and":[{"href_matches":"/*-events/*/best-christmas-activities"},{"not":{"selector_matches":"[rel~=nofollow]"}}]},"eagerness":"moderate"}]}</script>`;
+function flagshipPrefetch(html) {
+  if (!html || html.includes('id="rtt-prefetch"')) return html;
+  const h = html.search(/<\/head>/i);
+  return h < 0 ? html : html.slice(0, h) + FLAGSHIP_PREFETCH + html.slice(h);
+}
+__name(flagshipPrefetch, "flagshipPrefetch");
 /* Dec 2 2026: from Dec 2 on, Squarespace sometimes holds a request open past Cloudflare's 100-second limit, and the
    visitor (Googlebot included: 106 of its 8,506 requests that day) gets a 524 after waiting 100 s. The hangs are rare
    (about 1 in 3,000 requests, any path, favicon.ico and robots.txt too) and a second request goes through, so a GET or
@@ -1887,6 +1987,22 @@ async function serveAsset(path, kv, method) {
     "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
 }
 __name(serveAsset, "serveAsset");
+/* Dec 3 2026: a page file is named by its content, so it never changes: this data center keeps a copy (Cache API) and
+   answers from it without reading KV. Measured before: 80 to 320 ms per file through KV for a first-time visitor, with
+   15 style sheets in the head of every flagship guide. */
+async function edgeAsset(du, method, env, ctx, cache = caches.default) {
+  const key = "https://rtt-asset.internal" + du.pathname;
+  try { const hit = await cache.match(key); if (hit) { const r = new Response(method === "HEAD" ? null : hit.body, hit); r.headers.set("x-rtt-asset", "hit"); return r; } } catch (e) { }
+  const res = await serveAsset(du.pathname, env && env.RTT_ASSETS, "GET");
+  if (res.status === 200) {
+    const body = await res.arrayBuffer();
+    ctx.waitUntil(cache.put(key, new Response(body, res)).catch(() => { }));
+    const r = new Response(method === "HEAD" ? null : body, res); r.headers.set("x-rtt-asset", "kv"); return r;
+  }
+  return res;
+}
+__name(edgeAsset, "edgeAsset");
+export { sharedPage, pageKeys, pageHeaders, flagshipPrefetch, edgeAsset };
 function normPath(p) {
   return p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p;
 }
@@ -9352,7 +9468,7 @@ var index_default = {
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
-      if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await serveAsset(du.pathname, env && env.RTT_ASSETS, request.method);
+      if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await edgeAsset(du, request.method, env, ctx);
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
         // a moved city page sends readers and its rankings to the page that replaced it (Matt, 2026-12-02);
@@ -9366,14 +9482,8 @@ var index_default = {
       // all applied in the browser. Only a language or site-lock cookie, a preview link or an unknown query skips it.
       { const fr = sharedPageRequest(request, normPath(du.pathname));
         if (fr) {
-          const fk = `https://rtt-page.internal${fr.path}?b=${BUILD}&t=${Math.floor(Date.now() / 300000)}`;
-          try { const hit = await caches.default.match(fk); if (hit) { const hr = new Response(hit.body, hit); hr.headers.set("cache-control", "no-cache"); hr.headers.set("x-rtt-page", "hit"); return hr; } } catch (e) { }
-          const fres = await discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx));
-          if (fres.status !== 200 || !(fres.headers.get("content-type") || "").includes("text/html")) return fres;
-          const fbody = await fres.text(), keep = new Response(fbody, fres), stored = new Response(fbody, { status: 200, headers: fres.headers });
-          keep.headers.delete("set-cookie"); stored.headers.delete("set-cookie"); stored.headers.set("cache-control", "public, max-age=300");
-          ctx.waitUntil(caches.default.put(fk, stored).catch(() => { }));
-          keep.headers.set("cache-control", "no-cache"); keep.headers.set("x-rtt-page", "miss"); return keep;
+          // stale-while-revalidate from this data center's copy, then the copy all data centers share (sharedPage)
+          return await sharedPage(fr, async () => discover(fr.req, await goLive(fr.req, await slimLive(fr.req, await trainsLayer(fr.req, await handle(fr.req, ctx, env), ctx, env)), ctx)), ctx, env);
         } }
 return await discover(request, await goLive(request, await slimLive(request, await trainsLayer(request, await handle(request, ctx, env), ctx, env)), ctx));
       // every HTML page this Worker serves: large image and video previews allowed, large sharing card
@@ -9402,6 +9512,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
+          // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
+          { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }

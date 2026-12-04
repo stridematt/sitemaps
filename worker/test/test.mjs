@@ -138,7 +138,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"'));   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"'));   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -313,9 +313,10 @@ await t('hub: counts healed from live.json, hreflang still tagged', async () => 
   assert.ok(h.includes(`<li><b>${live.total.events.toLocaleString('en-US')}</b>Christmas events</li>`));
   assert.match(h, /events: a\[7\] \|\| 0/);
   assert.equal(altCount(h), hubLinks);
+  // Dec 3 2026: the hub is a shared finished page (sharedPage): the second request comes from this data center's copy
   const r2 = await get('/christmas-events-for-kids');
-  assert.equal(r2.headers.get('x-rtt-counts'), 'hit');
-  await r2.arrayBuffer();
+  assert.equal(r2.headers.get('x-rtt-page'), 'hit');
+  assert.equal(await r2.text(), h);
 });
 
 await t('city page: served as is when nothing is stale today, else healed exactly as runHealer does; state guide is healed', async () => {
@@ -336,10 +337,15 @@ await t('city page: served as is when nothing is stale today, else healed exactl
 });
 
 await t('signed-in visitors get their own healed copy (never cached); unknown pages are never healed', async () => {
-  const r = await get('/christmas-events-for-kids', { headers: { cookie: 'SiteUserInfo=me' } });
+  const r = await get('/christmas-events/colorado', { headers: { cookie: 'SiteUserInfo=me' } });
   assert.equal(r.headers.get('x-rtt-counts'), 'healed-private');
   assert.match(r.headers.get('cache-control') || '', /private|no-store/);
   await r.arrayBuffer();
+  // the hub (like the flagship guides) is the same shared page for signed-in visitors: built without their cookies
+  const hb = await get('/christmas-events-for-kids', { headers: { cookie: 'SiteUserInfo=me' } });
+  assert.ok(['hit', 'stale', 'shared', 'miss'].includes(hb.headers.get('x-rtt-page')));
+  assert.equal(hb.headers.get('set-cookie'), null);
+  await hb.arrayBuffer();
   const e = await get('/christmas-events/some-event-page-co');
   assert.equal(e.headers.get('x-rtt-counts'), null);
   await e.arrayBuffer();
@@ -396,7 +402,8 @@ await t('both sources down and nothing saved: site still works, untagged', async
   const r = await mf5.dispatchFetch(SITE + '/christmas-events-for-kids');
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
-  assert.equal(await r.text(), M.noDeadline(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids')));
+  // plus the flagship prefetch rules (flagshipPrefetch, Dec 3 2026), which go on the hub whatever the data sources do
+  assert.equal(await r.text(), M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids'))));
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
   assert.equal(sm.headers.get('x-rtt-hreflang'), null);
 });
