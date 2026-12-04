@@ -197,7 +197,8 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
     { u: "/christmas-events/lightshow-coronado-ca", nm: "Lightshow Spectacular", city: "Coronado", st: "CA", mi: 1.4, nx: Y2 + "-12-05", end: Y2 + "-12-31", one: false, free: 1, k: "lights" },
     { u: "/christmas-events/parade-coronado-ca", nm: "Coronado Holiday Parade", city: "Coronado", st: "CA", mi: 1.4, nx: Y2 + "-12-06", end: Y2 + "-12-06", one: true, free: 1, k: "parade" }] },
     tr: { list: [{ u: "/christmas-train-rides/california/north-pole-limited-campo", nm: "North Pole Limited", town: "Campo", st: "CA", mi: 42, nx: Y2 + "-12-07", free: 0 }] },
-    sv: { list: [{ u: "/christmas-eve-services/san-diego-ca", city: "San Diego", st: "CA", mi: 2, ch: 22 }] } };
+    sv: { list: [{ u: "/christmas-eve-services/san-diego-ca", city: "San Diego", st: "CA", mi: 2, ch: 22 }] },
+    live: { hub: "coronado-ca", city: "Coronado", n: 3, near: false, mi: 0 } };
   let asked = 0, url = "";
   const w = await run("/our-story", "<h1>Our story</h1>", (w) => {
     w.localStorage.setItem("rtt-plan-v1", JSON.stringify({ v: 1, touched: 1, items: { "zoo-lights-denver-co": { k: "zoo-lights-denver-co", n: "Zoo Lights", d: [[Y2 + "-12-10", "", "", ""]], c: "denver-co" } } }));
@@ -218,7 +219,25 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.ok(plan(w).items["/christmas-events/parade-coronado-ca"], "added from near you");
   assert.equal(d.querySelectorAll(".rpl-sheet [data-nadd]").length, 2, "and leaves the near list");
   assert.ok(plan(w).loc && plan(w).loc.lat === 32.72, "the rounded location is kept on the device for next time");
-  ok("near you: asks, lists events, trains and services, adds; Watch Christmas live row");
+  const lv = d.querySelector('.rpl-sheet a.rpl-lnk[data-live]');
+  assert.equal(lv.getAttribute("href"), "/christmas-live-around-the-world?city=coronado-ca", "Watch live opens the visitor's city (PR #456)");
+  assert.match(lv.textContent, /Watch Christmas happen live in Coronado/);
+  assert.equal(plan(w).live.hub, "coronado-ca", "the live city is remembered for every page");
+  lv.addEventListener("click", (e) => e.preventDefault()); lv.click();
+  assert.ok((w.__ev || []).some((e) => e[1] === "live_promo_click" && e[2].cta === "plan" && e[2].city === "coronado-ca"), "counted with the site's live_promo_click");
+  ok("near you: asks, lists events, trains and services, adds; Watch Christmas live opens the visitor's city");
+}
+
+/* a city or event page with the Worker's live card: the plan's live row opens the same city */
+{
+  const w = await run("/christmas-events/encinitas-ca", `<a class="rtt-golive" href="/christmas-live-around-the-world?city=del-mar-ca" data-rtt-live-cta="city_top" data-rtt-live-hub="del-mar-ca"><span class="rtt-golive__t"><b>Watch Christmas happen live near Encinitas</b><small>In Del Mar, 6 mi away: 2 videos of tree lightings.</small></span></a><section class="rtt-pe-ride" id="ev-x" data-cal='{"n":"Lightscape","l":"Encinitas","d":[["2099-12-10","","",""]]}'><a class="rtt-pe-ride__book" data-rtt-evp="lightscape-encinitas-ca" href="/christmas-events/lightscape-encinitas-ca">x</a></section>`);
+  const d = w.document;
+  d.querySelector('.rpl-add[data-rpl-k="lightscape-encinitas-ca"]').click();
+  w.RallyPlan.open();
+  const lv = d.querySelector('.rpl-sheet a.rpl-lnk[data-live]');
+  assert.equal(lv.getAttribute("href"), "/christmas-live-around-the-world?city=del-mar-ca");
+  assert.match(lv.textContent, /live in Del Mar/); assert.match(lv.textContent, /6 mi away/);
+  ok("the page's own live city carries into the plan");
 }
 
 /* a page with nothing to add and no plan: nothing at all */

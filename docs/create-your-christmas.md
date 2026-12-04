@@ -13,8 +13,9 @@ able to add anything to it and should understand what it is.
 |---|---|---|---|
 | v1 | Squarespace file `rtt-plan-core-1i.js`, loaded only on `/christmas-events/` pages | — | Retired Dec 3 2026 |
 | v2 | Runs site-wide from the Worker; Add on every event; no unasked event; How it works | #435 | Merged Dec 3 2026 |
-| v2.1 | Plan it for me, guide intro card, December strip, lighter design, accessibility and phone pass | #440 | Waiting for merge |
-| v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #440 | Waiting for merge |
+| v2.1 | Plan it for me, guide intro card, December strip, lighter design, accessibility and phone pass | #440 | Merged Dec 4 2026 |
+| v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #449 | Merged Dec 4 2026 |
+| v2.3 | Watch Christmas live opens the visitor's own city | this PR | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -118,6 +119,14 @@ The plan (and How it works, on pages without events) has a **Christmas near you*
   link to the nearest Christmas Eve services guide. Each event and train has a **+**. Items are keyed by their page path.
 - The answer is cached in `sessionStorage` for 10 minutes; a returning visitor with a saved location sees the list
   without being asked again.
+
+**Watch Christmas happen live in your city (Dec 4 2026, with PR #456).** The plan's live row opens Christmas Live
+on the visitor's own city (`/christmas-live-around-the-world?city=<hub>`), titled "Watch Christmas happen live in
+<city>". The city comes from, in order: the Worker's live card on the page they are on (`a.rtt-golive[data-rtt-live-hub]`,
+from `livelink.js`), the `live` field of `near.json` after they share their location (or its approximate location),
+or the last one seen (`plan.live`, 30 days). With none, it opens the globe. A city 3+ miles away reads
+"In Del Mar, 6 mi away". Clicks send `plan_live_click` and the site's own `live_promo_click` with `cta: plan`.
+The row also shows in How it works on pages without events.
 
 Under it, plain rows replace the old navy "Are you free Christmas Eve?" card:
 **Watch Christmas live** (`/christmas-live-around-the-world`) and, until Christmas, **Christmas Eve with Rally** (the tracker).
