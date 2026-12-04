@@ -91,6 +91,38 @@ def city_of(slug, cities):
     return best
 
 
+def load_city_overlays():
+    """Generic hand-verified overlays: data/overlays/<city_id>.json with {"format":"city-overlay", "city_id", "verified_on", "churches":{church_id:{...}}}."""
+    d = os.path.join(HERE, 'data', 'overlays'); out = {}
+    for f in sorted(os.listdir(d)):
+        if not f.endswith('.json'): continue
+        j = json.load(open(os.path.join(d, f)))
+        if isinstance(j, dict) and j.get('format') == 'city-overlay': out[j['city_id']] = j
+    return out
+
+
+def overlay_sql(L, slug, ov, verified_on, tz):
+    """Replace a church's imported services with the overlay's verified ones (or none, if the overlay suppresses the church). Returns (services, verified)."""
+    L.append("DELETE FROM ce_services WHERE church_id=%s AND season=%d;" % (q(slug), SEASON))
+    srcs = ov.get('sources') or []
+    for u in srcs:
+        L.append("INSERT OR IGNORE INTO ce_sources (church_id, url, kind, checked_on, note) VALUES (%s,%s,%s,%s,%s);" % (q(slug), q(u['url']), q(u.get('kind') or source_kind(u['url'])), q(verified_on), q(u.get('note'))))
+    n = 0; seen = set()
+    for s in ov.get('services', []):
+        key = (s['date'], s['time'], s['name'])
+        if key in seen: continue
+        seen.add(key)
+        k, cd, fam, cm = kind_flags(s['name'], s.get('tags'))
+        L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, end_time, tz, title, kind, language, candlelight, family, communion, venue_note, verified, verified_on, source_id, status) VALUES (%s,%d,%s,%s,%s,%s,%s,%s,'en',%d,%d,%d,%s,1,%s,(SELECT source_id FROM ce_sources WHERE church_id=%s AND url=%s AND checked_on=%s),'live');"
+                 % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
+        n += 1
+    if ov.get('suppress_reason'):
+        L.append("INSERT INTO ce_changes (at, church_id, what, detail, source) SELECT %s, %s, 'suppressed', %s, 'research run' WHERE NOT EXISTS (SELECT 1 FROM ce_changes WHERE church_id=%s AND what='suppressed' AND detail=%s);" % (q(verified_on), q(slug), q(ov['suppress_reason']), q(slug), q(ov['suppress_reason'])))
+    if n:
+        L.append("UPDATE ce_churches SET last_verified=%s WHERE church_id=%s;" % (q(verified_on), q(slug)))
+    return n
+
+
 def build(only=None):
     fl = json.load(open(os.path.join(HERE, 'flagship.json')))
     cities = {c[0]: dict(name=c[1], region=c[2], tz=c[3], flagship_path=c[4], flagship=1) for c in fl['cities']}
@@ -100,6 +132,7 @@ def build(only=None):
     chico = json.load(open(os.path.join(HERE, 'data', 'overlays', 'chico-ca.json')))
     wol = json.load(open(os.path.join(HERE, 'data', 'overlays', 'wolcott.json')))
     watch = json.load(open(os.path.join(HERE, 'data', 'overlays', 'watch.json')))
+    city_ov = load_city_overlays()
     live = json.load(open(os.path.join(HERE, '..', 'services', 'live_services.json')))['cities']
     guides = json.load(open(os.path.join(HERE, 'data', 'guides.json')))['cities']
 
@@ -161,6 +194,9 @@ def build(only=None):
                     k, cd, fam, cm = kind_flags(clean_title(e['name'], r['name']))
                     svcs.append(dict(date=d, time=t, end=None, title=clean_title(e['name'], r['name']), kind=k, candle=cd, fam=fam, comm=cm, verified=0, note=None))
                 src_url = src_on = None
+            gov = (city_ov.get(cid) or {}).get('churches', {}).get(slug)
+            if gov is not None:
+                g_n = overlay_sql(L, slug, gov, city_ov[cid]['verified_on'], tz); svcs = []; nserv += g_n; nver += g_n
             seen = set()
             for s in svcs:
                 key = (s['date'], s['time'], s['title'])
@@ -197,8 +233,11 @@ def build(only=None):
                      % (q(cslug), q(cid), q(it['name']), q(denom_from_desc(it.get('desc'), it['name'])), q(it['street']), q(it['locality']), q(it['region'] or cinfo['region']), q(it['postal']),
                         q(it['lat']), q(it['lng']), q(it['phone']), q(it['url']), 1 if gev.get(nm) else 0))
             L.append("DELETE FROM ce_services WHERE church_id=%s AND season=%d;" % (q(cslug), SEASON))
+            gov = (city_ov.get(cid) or {}).get('churches', {}).get(cslug)
+            if gov is not None:
+                g_n = overlay_sql(L, cslug, gov, city_ov[cid]['verified_on'], cinfo['tz']); nserv += g_n; nver += g_n
             seen = set()
-            for e in gev.get(nm, []):
+            for e in ([] if gov is not None else gev.get(nm, [])):
                 d, t = split_start(e['start'])
                 if not d: continue
                 title = clean_title(e['name'], it['name'])
