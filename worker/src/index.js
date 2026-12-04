@@ -17,7 +17,7 @@ import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
-import { bookAhead } from "./bookahead.js";
+import { bookAhead, baAvail, BA_AVAIL_PATH } from "./bookahead.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10124,6 +10124,7 @@ var index_default = {
       const vm = env && env.CF_VERSION_METADATA;
       if (vm && vm.id && BUILD === "dev") BUILD = String(vm.id).slice(0, 10);
             const du = new URL(request.url);
+      if (du.pathname === BA_AVAIL_PATH && request.method === "GET") return await baAvail(request, ctx);
       if ((du.pathname === "/__rtt/drafts" || du.pathname === "/christmas-events/__rtt-drafts") && env && env.EVENTS_DB) {
         const ao = request.headers.get("origin") || "";
         const ch = { "content-type": "application/json", "cache-control": "no-store", "access-control-allow-origin": /^https:\/\/[a-z0-9-]+\.squarespace\.com$/.test(ao) ? ao : "https://rally-takes-the-train-site.squarespace.com", "vary": "origin" };

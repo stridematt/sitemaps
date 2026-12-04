@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import { BA, bookAhead, baHtml, baLink, baItems } from "../src/bookahead.js";
+import { BA, BA_META, bookAhead, baHtml, baLink, baItems, baAvail } from "../src/bookahead.js";
 import { EXT_PAGES } from "../src/index.js";
 
 // every guide with picks is a live flagship (EXT_PAGES), so the hook runs there
@@ -42,4 +42,24 @@ assert.equal(bookAhead(page, NY, "2027-02-01"), page);
 // pages without picks are untouched; no anchor means no insert
 assert.equal(bookAhead(page, "/illinois-events/chicago/best-christmas-activities", "2026-12-04"), page);
 assert.equal(bookAhead("<p>x</p>", NY, "2026-12-04"), "<p>x</p>");
+// every pick has its facts; filters, badges and the price line
+for (const [, [, items]] of Object.entries(BA)) for (const it of items) assert.ok(BA_META[it[1]], "no facts for " + it[1]);
+assert.ok(/data-ba-k="lights"/.test(o) && /data-ba-k="under30"/.test(o), "NYC gets filter chips");
+assert.ok(!/class="rtt-ba__bar"/.test(baHtml("/texas-events/austin/best-christmas-activities", "2026-12-04")), "one pick: no filters");
+assert.ok(o.includes(">Lowest price<"), "cheapest per-person pick is marked");
+assert.ok(/<b>\$21<\/b>a person/.test(o), "price leads with the number");
+assert.ok(/<b>\$225<\/b>a carriage<span class="rtt-ba__grp">One price for your group/.test(o), "group prices say so");
+assert.ok(/<li>Open after Christmas<\/li>/.test(o));
+// open dates: only bookable days, unknown guide is a 404, a failed call is skipped
+{
+  const calls = [];
+  const fake = async (url) => { calls.push(url); if (url.includes("item_pks=128260")) throw new Error("down");
+    return new Response(JSON.stringify({ availabilities: [{ date: "2026-12-06", status: "bookable" }, { date: "2026-12-05", status: "calltobook" }, { date: "2026-12-05", status: "bookable" }] })); };
+  const r = await baAvail(new Request("https://x.test/__rtt/ba-avail?p=" + encodeURIComponent(NY)), null, fake, Date.parse("2026-12-04T20:00:00Z"));
+  const j = await r.json();
+  assert.deepEqual(j.items["725436"].dates, ["2026-12-05", "2026-12-06"]);
+  assert.ok(!("128260" in j.items));
+  assert.ok(calls.every((c) => c.startsWith("https://fareharbor.com/api/embed/") && c.includes("start_date=2026-12-04")));
+  assert.equal((await baAvail(new Request("https://x.test/__rtt/ba-avail?p=/nope"), null, fake)).status, 404);
+}
 console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks");
