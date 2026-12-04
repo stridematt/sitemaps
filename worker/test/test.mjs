@@ -357,7 +357,7 @@ await t('split sitemap: index with full URLs, files cleaned, new pages listed, r
   assert.ok((await (await get('/sitemap1.xml')).text()).includes('/christmas-events/denver-co</loc>'));
   const np = await (await get('/sitemap-new-pages.xml')).text();
   assert.ok(np.includes('<loc>https://www.rallytakesthetrain.com/christmas-events/brand-new-xx</loc>') && np.includes('<lastmod>2026-11-24</lastmod>'));
-  assert.ok(idx.includes('<loc>https://www.rallytakesthetrain.com/sitemap-today-pages.xml</loc>'));
+  assert.ok(!idx.includes('sitemap-today-pages.xml'));   // Dec 3 2026: today pages are held out of Google, so the index Google reads leaves their file out
   const tp = await (await get('/sitemap-today-pages.xml')).text();
   assert.ok(tp.includes('/christmas-events/denver-co/this-weekend</loc>') && !(await (await get('/sitemap1.xml')).text()).includes('/this-weekend</loc>'));
   const raw = await (await get('/sitemap.xml', { headers: { 'x-rtt-raw': '1' } })).text();

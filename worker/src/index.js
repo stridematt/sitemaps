@@ -3941,8 +3941,9 @@ function mdTrainDeps() { return { mdShell, css: MD_CSS + `<style id="rtt-wk-css"
 function mdSitemap(xml, day) {
   let out = xml;
   if (/<\/sitemapindex>\s*$/.test(out)) {
-    if (out.includes(SITE_ORIGIN + MD_WK_SITEMAP + "<")) return out;
-    return out.replace(/<\/sitemapindex>\s*$/, `  <sitemap>\n    <loc>${SITE_ORIGIN}${MD_WK_SITEMAP}</loc>\n    <lastmod>${day}</lastmod>\n  </sitemap>\n</sitemapindex>\n`);
+    /* Dec 3 2026: the today pages are held out of Google (weekendNoGoogle), so the index Google reads no longer lists
+       their file. /sitemap-today-pages.xml still answers, for Bing Webmaster Tools. */
+    return out.replace(/[ \t]*<sitemap>\s*<loc>[^<]*\/sitemap-today-pages\.xml<\/loc>[\s\S]*?<\/sitemap>\s*/g, "");
   }
   // One pass over the file. The old code ran two regex scans of the whole 50,000-URL file per city page
   // (about 2,000 scans once MD_PAGES passed 1,000), which hit the Worker CPU limit: Error 1102 on
@@ -8942,7 +8943,7 @@ async function handle(request, ctx, env) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
     if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); } catch (e) { hx = index.sitemap; }   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",

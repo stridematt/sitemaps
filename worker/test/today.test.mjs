@@ -270,8 +270,9 @@ test("discover: robots allow large previews, today page has its own 1200px image
   assert.equal((f2.match(/<url>/g) || []).length, 1, "no today page in a Squarespace file");
   assert.ok(f2.includes("<changefreq>daily</changefreq>") && f2.includes("<lastmod>2026-12-01</lastmod>"));
   const ix = M.mdSitemap(`<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <sitemap>\n    <loc>https://www.rallytakesthetrain.com/sitemap0.xml</loc>\n  </sitemap>\n</sitemapindex>\n`, "2026-12-01");
-  assert.ok(ix.includes("<loc>https://www.rallytakesthetrain.com/sitemap-today-pages.xml</loc>"), "the index lists the today-pages file");
-  assert.equal(M.mdSitemap(ix, "2026-12-01"), ix, "listed once");
+  assert.ok(!ix.includes("sitemap-today-pages.xml"), "the index Google reads does not list the today-pages file (held out of Google, Dec 3 2026)");
+  const withWk = `<sitemapindex>\n  <sitemap>\n    <loc>https://www.rallytakesthetrain.com/sitemap-today-pages.xml</loc>\n  </sitemap>\n</sitemapindex>\n`;
+  assert.ok(!M.mdSitemap(withWk, "2026-12-01").includes("sitemap-today-pages.xml"), "an old listing comes out");
 });
 
 // City page opening: for kids, families and couples, what the guide is and how to use it
