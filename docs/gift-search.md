@@ -225,6 +225,10 @@ All in the widget, no page or Worker change:
 
 The list has one "Share this list with family" button. It opens a share step: an optional "Who is this list for?" field (letters, spaces, `'`, `&`, `-`, `.`; 30 characters; saved as `rgs_for_v1`), a live preview of the note, then Text this list, Share (where the phone supports it) and Copy link. The note is warm and named ("Hi! I put together a little Christmas wish list for Emma ... Thank you for helping make Emma's Christmas so special"). The name rides in the link as `&for=`, so the person who opens it sees "Gift ideas for Emma". Only gifts not yet ticked as bought are shared, so nobody buys a duplicate. GA4: `gift_list_share_open`, and `gift_list_share` now carries `named` (1 or 0).
 
+## Phone layout pass (Dec 4 2026)
+
+Under 600px wide: result cards put "Check price on Amazon" and a "Save" pill side by side; the budget row is one swipeable line; the list banner is two short lines instead of three steps; the list button is a compact pill at the bottom right instead of a full-width bar; and the list sheet shows the gifts first with the Amazon cart button and Share fixed at the bottom, in thumb reach.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
