@@ -11,7 +11,7 @@ the services hub, guide pages and city pages true (worker/src/services.js).
 
 Usage: python3 tools/services/build_services.py [--max 5000] [--threads 6]
 """
-import argparse, collections, concurrent.futures as cf, datetime, html as H, json, os, re, sys, time, unicodedata, urllib.request
+import argparse, collections, concurrent.futures as cf, datetime, glob, html as H, json, os, re, sys, time, unicodedata, urllib.request
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'sitemap'))
 import sitemap_read as SR  # follows /sitemap.xml when it is an index of files
@@ -50,7 +50,40 @@ def get(url, tries=5):
     return 0, ''
 
 
+def synced_cities():
+    """Cities whose guide the Worker keeps in step with the database (city profile has guide_sync): their numbers must be read through the site, not from Squarespace's own copy."""
+    out = set()
+    for f in glob.glob(os.path.join(os.path.dirname(__file__), '..', 'ce', 'page', 'city_profiles', '*.json')):
+        try:
+            d = json.load(open(f))
+        except Exception:
+            continue
+        if d.get('guide_sync') and d.get('city_id'):
+            out.add('/christmas-eve-services/' + d['city_id'])
+    return out
+
+
+SYNCED = synced_cities()
+
+
+def synced_page(path):
+    """The post body of a database-synced guide as the Worker serves it (same markers the Worker uses to find the body)."""
+    st, t = get(SITE + path + '?cb=' + str(int(time.time())))
+    if st != 200 or not t:
+        return None
+    a = re.search(r'<div class="blog-item-content e-content"[^>]*>', t)
+    b = t.find('<section class="blog-item-comments">')
+    if not a or b < 0 or b < a.end():
+        return None
+    ti = re.search(r'<title>([^<]*)</title>', t)
+    return {'title': H.unescape(ti.group(1)) if ti else '', 'body': t[a.end():b], 'id': None}
+
+
 def page(path):
+    if path.rstrip('/') in SYNCED and os.environ.get('RTT_BOT_KEY'):
+        r = synced_page(path.rstrip('/'))
+        if r:
+            return 200, r
     st, t = get(SQS + path + '?format=json')
     if st != 200 or not t:
         return st, None
