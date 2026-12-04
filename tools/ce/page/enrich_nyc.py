@@ -239,3 +239,16 @@ for cid, add in D.items():
     p.update(add)
     json.dump(p, open(f, 'w'), indent=2, ensure_ascii=False)
     print('enriched', cid)
+
+# Extra sourced "know" items (Dec 4): one more church-specific fact each, from the church's own pages.
+EXTRA = {
+ 'plymouth-church-brooklyn-ny': {'h': "The Lincoln pew", 'p': "Plymouth's history page points to pew 89 as the pew where Abraham Lincoln sat.", 'src': S("Plymouth Church: Our History", "https://www.plymouthchurch.org/history")},
+ 'saint-peters-church-new-york-ny': {'h': "The architect", 'p': "The church building was designed by Hugh Stubbins, and the Nevelson Chapel sits inside it.", 'src': S("Saint Peter's Church: The Space", "https://www.saintpeters.org/the-space")},
+ 'the-first-baptist-church-in-the-city-of-new-york-ny': {'h': "If you want to come back", 'p': "Sunday worship is at 11 AM, and there is a midweek Bible study on Wednesday at 7 PM.", 'src': S("First Baptist Church: What to Expect", "https://www.firstnyc.org/what-to-expect")},
+ 'the-church-of-the-holy-trinity-new-york-ny': {'h': "The block", 'p': "The complex runs about 150 feet along East 88th Street, with a cloister and garden joining the buildings.", 'src': S("Church of the Holy Trinity: Architecture", "https://www.holytrinity-nyc.org/architecture")},
+}
+for cid, item in EXTRA.items():
+    f = os.path.join(P, cid + '.json')
+    p = json.load(open(f))
+    p['know'] = [k for k in p.get('know', []) if k.get('h') != item['h']] + [item]
+    json.dump(p, open(f, 'w'), indent=2, ensure_ascii=False)

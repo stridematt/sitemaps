@@ -140,7 +140,7 @@ export async function renderChurchPage(env, churchId, opt = {}) {
   if (!input) return null;
   const assets = await churchAssets(env.RTT_ASSETS);
   const r = renderChurch(Object.assign(input, { assets }));
-  return { block: r.block, head: r.head, svc: r.svc, design: input.design, inline: !assets };
+  return { block: r.block, head: r.head, svc: r.svc, h1: r.h1, design: input.design, inline: !assets };
 }
 
 const attrEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
@@ -154,7 +154,7 @@ export function applyChurchPage(html, r) {
   const closeAt = html.lastIndexOf("</div>", comments);
   if (closeAt < startAt || html.slice(closeAt + 6, comments).trim() !== "") return null;
   let out = html.slice(0, startAt) + r.block + html.slice(closeAt);
-  out = dropPostHeader(out);
+  out = dropPostHeader(out, r.h1);
   const setMeta = (re, build) => { out = out.replace(re, build); };
   setMeta(/<title>[^<]*<\/title>/, () => "<title>" + attrEsc(r.head.title).replace(/&quot;/g, '"') + "</title>");
   setMeta(/(<meta\s+name="description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
@@ -169,7 +169,7 @@ export function applyChurchPage(html, r) {
 // The Squarespace post header (its own title and the "Nov 20 / Written by" line) and the Previous / Next footer are removed: the page has its own h1 and
 // says the date from its data. Squarespace's BlogPosting JSON-LD (author, published date of the post) is dropped too,
 // because this page's own graph (WebPage, Church, Events) describes it. Each step leaves the page alone if the markup differs.
-export function dropPostHeader(html) {
+export function dropPostHeader(html, h1) {
   const start = html.indexOf('<div class="blog-item-top-wrapper">');
   if (start >= 0) {
     let depth = 0, end = -1;
@@ -179,7 +179,11 @@ export function dropPostHeader(html) {
       if (depth === 0) { end = m.index + 6; break; }
     }
     const seg = end > 0 ? html.slice(start, end) : "";
-    if (seg && seg.includes('<h1 class="entry-title') && !seg.includes("blog-item-content")) html = html.slice(0, start) + html.slice(end);
+    if (seg && seg.includes('<h1 class="entry-title') && !seg.includes("blog-item-content")) {
+      // keep the site's night-sky banner (the same header the city guides carry) with this page's own title in it; the date and author line go
+      const bannerH1 = h1 ? '<div class="blog-item-top-wrapper"><div class="blog-item-title"><h1 class="entry-title entry-title--large p-name" itemprop="headline" data-content-field="title">' + attrEsc(h1).replace(/&quot;/g, '"') + "</h1></div></div>" : "";
+      html = html.slice(0, start) + bannerH1 + html.slice(end);
+    }
   }
   html = html.replace(/<script type="application\/ld\+json">(\{[\s\S]*?\})<\/script>/g, (all, j) => {
     try { const o = JSON.parse(j); return o && o["@type"] === "Article" && o.author ? "" : all; } catch (e) { return all; }
@@ -206,7 +210,8 @@ export async function churchLayer(html, du, env, ctx, version) {
     let r = null, cache = null;
     try { cache = caches.default; const hit = !preview && await cache.match(key); if (hit) r = await hit.json(); } catch (e) { }
     if (!r) {
-      r = await renderChurchPage(env, id);
+      // D1 and the first request after a deploy occasionally throw; one retry keeps the page on the database design
+      try { r = await renderChurchPage(env, id); } catch (e) { console.log("church render retry", id, e && e.message); await new Promise((z) => setTimeout(z, 150)); r = await renderChurchPage(env, id); }
       if (!r) return { html, how: "skip" };
       if (!preview && cache && ctx) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })).catch(() => { }));
     }
