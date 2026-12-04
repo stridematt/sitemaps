@@ -17,6 +17,8 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/texas-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/arizona-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/pennsylvania-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/louisiana-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/oregon-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/wisconsin-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/virginia-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/new-mexico-events/*", zone_name = "rallytakesthetrain.com" },
