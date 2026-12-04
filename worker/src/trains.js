@@ -2467,6 +2467,14 @@ var TR_MT_CSS = `<style id="rtt-mt-css">
 .rtt-mt__st{display:inline-block;margin:0 0 6px;padding:2px 10px;border-radius:999px;font:800 12px/1.6 "Nunito",sans-serif}
 .rtt-mt__st.is-open{background:#e3f1e8;color:#24553f}.rtt-mt__st.is-few{background:#fbefd2;color:#7a5200}.rtt-mt__st.is-sold{background:#f1e4e2;color:#8c2f26}.rtt-mt__st.is-ended,.rtt-mt__st.is-post{background:#eee;color:#555}
 .rtt-post .rtt-mt__ev .rtt-fold{margin:8px 0 0!important}
+.rtt-mt__sep{display:none}
+.rtt-post ul.rtt-mt__evl{list-style:none!important;margin:8px 0 0!important;padding:0!important;display:grid;gap:6px}
+.rtt-post ul.rtt-mt__evl li{margin:0!important;padding:0!important}.rtt-post ul.rtt-mt__evl li::before{content:none!important;display:none!important}
+.rtt-post .rtt-mt__evl a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid rgba(43,38,34,.1);color:#2b2622!important;text-decoration:none!important}
+.rtt-post .rtt-mt__evl a:hover{border-color:#b8443a}
+.rtt-mt__evn{font:700 15px/1.3 "Fraunces",Georgia,serif;color:#2b2622}.rtt-mt__evm{font:600 12.5px/1.4 "Nunito",sans-serif;color:#6b625b}.rtt-mt__evm b{color:#b8443a}
+.rtt-mt__evg{grid-row:span 2;color:#b8443a;font-size:18px}
+.rtt-post a.rtt-mt__evall{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:10px 0 4px;min-height:46px;padding:11px 16px;border-radius:14px;background:#152033;color:#fff!important;font:800 14.5px/1.25 "Nunito",sans-serif;text-decoration:none!important}
 .rtt-mt__cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:12px 0 0}
 .rtt-post a.rtt-mt__go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:11px 18px;border-radius:14px;background:#b8443a;color:#fff!important;font:800 15px/1.25 "Nunito",sans-serif;text-decoration:none!important;box-shadow:0 2px 0 #8c2f26}
 .rtt-post a.rtt-mt__go:hover{background:#9c3830}.rtt-post a.rtt-mt__go.is-sold{background:#152033;box-shadow:0 2px 0 #0b1220}
@@ -2476,12 +2484,17 @@ var TR_MT_CSS = `<style id="rtt-mt-css">
 .rtt-mt__alt svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:620px){.rtt-post a.rtt-mt__go{width:100%;justify-content:space-between}.rtt-post a.rtt-mt__alt{width:100%;justify-content:flex-start}}
 @media (max-width:620px){
+.rtt-mt__sep{display:inline}
 .rtt-mt__tw{overflow:visible;border:0;background:none}
-.rtt-post table.rtt-mt__t{min-width:0;display:block}.rtt-mt__t thead{display:none}.rtt-mt__t tbody{display:grid;gap:10px}
-.rtt-mt__t tr{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding:12px 14px;border-radius:14px;background:#fff!important;border:1px solid rgba(43,38,34,.12)}
-.rtt-mt__t td{display:block;padding:0;border:0;background:none!important}
-.rtt-mt__t td:first-child{grid-column:1/-1;font-size:16px}
-.rtt-mt__t td:not(:first-child)::before{content:attr(data-l);display:block;font:800 10.5px/1.4 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#7a5643}
+.rtt-post table.rtt-mt__t{min-width:0;display:block}.rtt-mt__t thead{display:none}.rtt-mt__t tbody{display:grid;gap:8px}
+.rtt-mt__t tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 14px;border-radius:14px;background:#fff!important;border:1px solid rgba(43,38,34,.12)}
+.rtt-mt__t td{display:block;padding:0;border:0;background:none!important;font-size:14px}
+.rtt-mt__t td:nth-child(1){grid-column:1;grid-row:1;font-size:15.5px}.rtt-mt__t td:nth-child(1) small{display:inline;margin-left:6px}
+.rtt-mt__t td:nth-child(6){grid-column:2;grid-row:1;text-align:right;font-size:12.5px}
+.rtt-mt__t td:nth-child(2){grid-column:1;grid-row:2}.rtt-mt__t td:nth-child(2) small{display:inline;margin-left:4px}.rtt-mt__t td:nth-child(2) small::before{content:"· "}
+.rtt-mt__t td:nth-child(4){grid-column:2;grid-row:2;text-align:right;font-weight:800}
+.rtt-mt__t td:nth-child(3){grid-column:1/-1;grid-row:3;color:#24553f;font-size:13px}.rtt-mt__t td:nth-child(3) br{display:none}.rtt-mt__t td:nth-child(3) small{color:#6b625b}
+.rtt-mt__t td:nth-child(5){display:none}
 .rtt-wkr__img{width:76px;height:76px}}
 </style>`;
 var TR_MT_JS = `<script id="rtt-mt-js">(function(){var g=document.querySelector("[data-mt-sort]"),tb=document.querySelector("[data-mt-tb]");if(!g||!tb)return;
@@ -2569,7 +2582,7 @@ function trMetroPage(guideHtml, m, T, deps, img, cityEv) {
   const stTxt = (x) => { const s = cs(x); return `<span class="is-${s[2] === "post" ? "ended" : s[2]}">${trEsc(s[1])}</span>`; };
   const rows = near.map((x) => {
     const t = x.t, n = nextOf(t), f4 = trFamily4(t);
-    return `<tr data-mi="${Math.round(x.mi)}" data-nx="${n ? Date.parse(n) / 864e5 : ""}" data-px="${t.free ? 0 : t.price_low ?? ""}"><td>${A(t, "table")}<small>${trEsc(where(t))}</small></td><td data-l="From ${trEsc(m.short)}">${Math.max(5, Math.round(x.mi / 5) * 5)} mi ${trEsc(x.dir)}<small>about ${trDriveLabel(x.mi)}${x.via ? ", via the bridge" : ""}</small></td><td data-l="This weekend">${(() => { const r = trRunsOn(t, wk); return r.length ? r.map((d) => `${WDN[trWd(d)].slice(0, 3)} ${trWkTimes(t, d).slice(0, 2).map(trTime).join(", ") || ""}${trWkSold(t, d) ? " (sold out)" : ""}`.trim()).join("<br>") : `<small>Next ${n ? trEsc(trDateShort(n)) : "to come"}${n && !t.exact ? ", in season" : ""}</small>`; })()}</td><td data-l="Price">${trEsc(trPrice(t) || "See ride")}</td><td data-l="Ride length">${t.minutes ? trEsc(trMinLabel(t.minutes)) : "Not listed"}</td><td data-l="Tickets">${stTxt(x)}</td></tr>`;
+    return `<tr data-mi="${Math.round(x.mi)}" data-nx="${n ? Date.parse(n) / 864e5 : ""}" data-px="${t.free ? 0 : t.price_low ?? ""}"><td>${A(t, "table")}<small>${trEsc(where(t))}</small></td><td data-l="From ${trEsc(m.short)}">${Math.max(5, Math.round(x.mi / 5) * 5)} mi ${trEsc(x.dir)}<small>about ${trDriveLabel(x.mi)}${x.via ? ", via the bridge" : ""}</small></td><td data-l="This weekend">${(() => { const r = trRunsOn(t, wk); return r.length ? r.map((d) => `${WDN[trWd(d)].slice(0, 3)} ${trWkTimes(t, d).slice(0, 2).map(trTime).join(", ") || ""}${trWkSold(t, d) ? " (sold out)" : ""}`.trim()).join('<br><span class="rtt-mt__sep"> · </span>') : `<small>Next ${n ? trEsc(trDateShort(n)) : "to come"}${n && !t.exact ? ", in season" : ""}</small>`; })()}</td><td data-l="Price">${trEsc(trPrice(t) || "See ride")}</td><td data-l="Ride length">${t.minutes ? trEsc(trMinLabel(t.minutes)) : "Not listed"}</td><td data-l="Tickets">${stTxt(x)}</td></tr>`;
   }).join("");
   const table = `<div class="rtt-wkf rtt-mt__sort" role="group" aria-label="Sort the rides" data-mt-sort data-city="${trEsc(m.slug)}"><button type="button" data-k="mi" aria-pressed="true">Nearest</button><button type="button" data-k="nx" aria-pressed="false">Next date</button><button type="button" data-k="px" aria-pressed="false">Lowest price</button></div>
 <div class="rtt-mt__tw"><table class="rtt-mt__t"><caption class="rtt-tr-sr">Christmas train rides near ${trEsc(NM)}, by distance from ${trEsc(m.from)}</caption><thead><tr><th scope="col">Ride</th><th scope="col">From ${trEsc(m.short)}</th><th scope="col">This weekend</th><th scope="col">Price</th><th scope="col">Ride length</th><th scope="col">Tickets</th></tr></thead><tbody data-mt-tb>${rows}</tbody></table></div>
@@ -2643,14 +2656,14 @@ function trMetroPage(guideHtml, m, T, deps, img, cityEv) {
   const evC = m.ev ? counts.get(m.ev) : null, LK = (T.links && T.links[m.st]) || {};
   const others = TR_METROS.filter((o) => o !== m && trMetroOk(o, T)).map((o) => [o, trMiles(m, o)]).filter(([, d]) => d <= 400).sort((a, b) => a[1] - b[1]);
   const evRange = (e) => e.start === e.end ? trDateShort(e.start) : e.start <= day ? `now to ${trDateShort(e.end)}` : `${trDateShort(e.start)} to ${trDateShort(e.end)}`;
-  const cityEvHtml = cityEv && cityEv.length ? `<p class="rtt-wk__a">${trEsc(VC("cev", [`On in and around ${NM} before or after a train ride${cityEv.some((e) => e.wk) ? ", this weekend's first" : ""}:`, `${trCap1(m.short)} Christmas events with dates on Rally${cityEv.some((e) => e.wk) ? ", starting with this weekend" : ""}:`, `Closer to home, these ${NM} events have their dates checked${cityEv.some((e) => e.wk) ? " (this weekend first)" : ""}:`]))}</p><ul class="rtt-tr__list" role="list">${cityEv.map((e) => `<li><a class="rtt-tr__row" href="/christmas-events/${trEsc(e.slug)}" data-mt-go="city-event"><span class="rtt-tr__nm">${trEsc(e.name)}</span><span class="rtt-tr__mt">${trEsc([e.city && e.st ? `${e.city}, ${e.st}` : e.city, evRange(e), e.free ? "Free" : ""].filter(Boolean).join(" · "))}</span><span class="rtt-tr__tags">${e.wk ? '<span class="rtt-tr__tag rtt-tr__tag--wk">This weekend</span>' : ""}</span><span class="rtt-tr__go" aria-hidden="true">→</span></a></li>`).join("")}</ul>` : "";
+  const cityEvHtml = cityEv && cityEv.length ? `<p class="rtt-wk__a">${trEsc(VC("cev", [`On in and around ${NM} before or after a train ride${cityEv.some((e) => e.wk) ? ", this weekend's first" : ""}:`, `${trCap1(m.short)} Christmas events with dates on Rally${cityEv.some((e) => e.wk) ? ", starting with this weekend" : ""}:`, `Closer to home, these ${NM} events have their dates checked${cityEv.some((e) => e.wk) ? " (this weekend first)" : ""}:`]))}</p><ul class="rtt-mt__evl" role="list">${cityEv.map((e) => `<li><a href="/christmas-events/${trEsc(e.slug)}" data-mt-go="city-event"><span class="rtt-mt__evn">${trEsc(e.name)}</span><span class="rtt-mt__evg" aria-hidden="true">→</span><span class="rtt-mt__evm">${e.wk ? "<b>This weekend</b> · " : ""}${trEsc([e.city, evRange(e), e.free ? "free" : ""].filter(Boolean).join(" · "))}</span></a></li>`).join("")}</ul>${m.ev ? `<a class="rtt-mt__evall" href="${trEsc(m.ev)}" data-mt-go="events-all">${evC && evC[1] ? `All ${evC[1]} Christmas events in ${trEsc(evC[0])}` : `Every Christmas event in ${trEsc(NM)}`}<span aria-hidden="true">→</span></a>` : ""}` : "";
   const dirs = new Map();
   const seenTown = new Set();
   for (const x of near) for (const c of trWkCities(T, x.t, counts)) { if (c[0] === m.ev || seenTown.has(c[0])) continue; seenTown.add(c[0]); if (!dirs.has(x.dir)) dirs.set(x.dir, { rides: new Set(), towns: new Map() }); dirs.get(x.dir).rides.add(x); dirs.get(x.dir).towns.set(c[0], c); }
   const dirHtml = [...dirs.entries()].map(([d, o]) => { const tw = [...o.towns.values()].slice(0, 8), ev = tw.reduce((a, c) => a + (c[2] || 0), 0);
     return `<details class="rtt-fold" data-fold="mt-ev-${trEsc(d)}"><summary class="rtt-fold__sum"><span class="rtt-fold__lbl">Heading ${trEsc(d)}: ${trEsc(trList([...o.rides].map((x) => town(x.t))))}</span><span class="rtt-fold__peek">${trPlural(tw.length, "town")}${ev ? `, ${trPlural(ev, "event")}` : ""} by the depot${o.rides.size === 1 ? "" : "s"}</span><span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body"><div class="rtt-tr__chips">${tw.map(([p, cn, c]) => `<a class="rtt-tr__chip" href="${trEsc(p)}" data-mt-go="city">Christmas events in ${trEsc(cn)}${c ? ` <b>${c}</b>` : ""}</a>`).join("")}</div></div></details>`; }).join("");
   const evSec = `<section class="rtt-wk__sec rtt-mt__ev" id="events" aria-labelledby="mt-ev"><h2 class="rtt-wk__h2" id="mt-ev">Christmas events in ${trEsc(NM)} and by the depots</h2>
-${cityEvHtml}<p class="rtt-wk__a">${m.ev ? `Staying in town: <a href="${trEsc(m.ev)}" data-mt-go="events">${evC && evC[1] ? `${evC[1]} Christmas events in ${trEsc(evC[0])}` : `Christmas events in ${trEsc(NM)}`}</a>.` : LK.events ? `Rally lists <a href="${trEsc(LK.events[0])}" data-mt-go="events">${trNumFmt(LK.events[1])} Christmas events across ${trEsc(TR_STATE_NAMES[m.ab] || m.ab)}</a>.` : ""} ${trEsc(VC("ev", ["Out by the trains, the towns closest to each depot, with how many events each has:", "Making a day of it? These towns sit next to the depots, grouped by which way you drive:", `Near the stations, by direction from ${m.short}, with each town's event count:`]))}</p>${dirHtml}
+${cityEvHtml}<p class="rtt-wk__a">${m.ev ? (cityEv && cityEv.length ? "" : `Staying in town: <a href="${trEsc(m.ev)}" data-mt-go="events">${evC && evC[1] ? `${evC[1]} Christmas events in ${trEsc(evC[0])}` : `Christmas events in ${trEsc(NM)}`}</a>.`) : LK.events ? `Rally lists <a href="${trEsc(LK.events[0])}" data-mt-go="events">${trNumFmt(LK.events[1])} Christmas events across ${trEsc(TR_STATE_NAMES[m.ab] || m.ab)}</a>.` : ""} ${trEsc(VC("ev", ["Out by the trains, the towns closest to each depot, with how many events each has:", "Making a day of it? These towns sit next to the depots, grouped by which way you drive:", `Near the stations, by direction from ${m.short}, with each town's event count:`]))}</p>${dirHtml}
 <p class="rtt-wk__a" style="margin-top:10px!important">${VC("live", [`Can't make the drive? <a href="${TR_LIVE_PATH}" data-mt-go="live">Christmas Live around the world</a> streams tree lightings and parades for free.`, `Snowed in or short on time: <a href="${TR_LIVE_PATH}" data-mt-go="live">watch Christmas live around the world</a>, free, from ${trEsc(m.short)}.`, `For a night at home, <a href="${TR_LIVE_PATH}" data-mt-go="live">Christmas Live around the world</a> shows tree lightings and parades as they happen.`])}</p>
 <div class="rtt-tr__chips rtt-wkn2">${states.map((s) => `<a class="rtt-tr__chip" href="${trGuideUrl(s)}" data-mt-go="guide">${trEsc(TR_STATE_NAMES[(T.byState.get(s) || [{}])[0].st] || s)} Christmas trains <b>${(T.byState.get(s) || []).filter((t) => !t.dup_of).length}</b></a>`).join("")}${others.map(([o]) => `<a class="rtt-tr__chip" href="${trMetroUrl(o)}" data-mt-go="metro">Near ${trEsc(trMetroTitleName(o))}</a>`).join("")}</div></section>`;
   // questions, from the same data (FAQPage repeats them)
@@ -3762,12 +3775,15 @@ var TR_PAGE_RE = /^\/christmas-train-rides\/([a-z-]+)\/([a-z0-9-]+)\/?$/;
 // tr-shell/<state>, refreshed at most hourly per isolate), and any state's frame will do: the header, menu and footer
 // are the same on every guide, and trShell replaces the title, description, canonical and body.
 var TR_DIAG = { at: 0, steps: [] };
-var TR_SHELL_PUT = new Map(), TR_SHELL_BACKOFF = 0;
+var TR_SHELL_PUT = new Map(), TR_SHELL_BACKOFF = 0, TR_SHELL_MEM = new Map();
 function trDiag(x) { TR_DIAG.steps.push(x); if (TR_DIAG.steps.length > 12) TR_DIAG.steps.shift(); TR_DIAG.at = Date.now(); }
 async function trFetchGuide(st, request, env, ctx) {
   const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }
   if (!hd.get("accept")) hd.set("accept", "text/html");
   const key = `https://rtt-trains.internal/shell/${st}`, kv = env && env.RTT_ASSETS;
+  // a frame this isolate already has, or a saved one under 6 hours old: no request to Squarespace at all
+  const mem = TR_SHELL_MEM.get(st); if (mem && Date.now() - mem.at < 6e5) return mem.html;
+  if (kv) { try { const v = await kv.getWithMetadata(`tr-shell/${st}`); if (v && v.value && v.metadata && Date.now() - v.metadata.at < 216e5 && v.value.includes('<main id="page"')) { TR_SHELL_MEM.set(st, { html: v.value, at: Date.now() }); return v.value; } } catch (e) { } }
   for (let i = 0; i < 2 && Date.now() > TR_SHELL_BACKOFF; i++) {
     try {
       const r = await fetch(new Request(new URL(trGuideUrl(st), request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
@@ -3776,7 +3792,8 @@ async function trFetchGuide(st, request, env, ctx) {
         const html = await r.text();
         if (html.includes('<main id="page"')) {
           try { await caches.default.put(key, new Response(html, { headers: { "cache-control": "public, max-age=86400" } })); } catch (e) { }
-          if (kv && Date.now() - (TR_SHELL_PUT.get(st) || 0) > 36e5) { TR_SHELL_PUT.set(st, Date.now()); const w = Promise.all([kv.put(`tr-shell/${st}`, html, { expirationTtl: 1209600 }), kv.put("tr-shell/any", html, { expirationTtl: 1209600 })]).catch(() => { }); if (ctx) ctx.waitUntil(w); }
+          if (kv && Date.now() - (TR_SHELL_PUT.get(st) || 0) > 36e5) { TR_SHELL_PUT.set(st, Date.now()); const w = Promise.all([kv.put(`tr-shell/${st}`, html, { expirationTtl: 1209600, metadata: { at: Date.now() } }), kv.put("tr-shell/any", html, { expirationTtl: 1209600, metadata: { at: Date.now() } })]).catch(() => { }); if (ctx) ctx.waitUntil(w); }
+          TR_SHELL_MEM.set(st, { html, at: Date.now() });
           return html;
         }
         trDiag({ st, try: i, status: r.status, ct, len: html.length, main: false });
@@ -3857,8 +3874,8 @@ async function trainsLayer(request, res, ctx, env) {
     // Dec 4 2026: Squarespace answers the Worker's own frame requests with 429; a guide a visitor just loaded is the
     // same frame, so keep it (KV, at most hourly per state per isolate) for the ride, weekend and city pages
     if (g && env && env.RTT_ASSETS && html.includes('<main id="page"') && Date.now() - (TR_SHELL_PUT.get(g[1]) || 0) > 36e5) {
-      TR_SHELL_PUT.set(g[1], Date.now()); ctx.waitUntil(env.RTT_ASSETS.put(`tr-shell/${g[1]}`, html, { expirationTtl: 1209600 }).catch(() => { }));
-      if (Date.now() - (TR_SHELL_PUT.get("any") || 0) > 6e5) { TR_SHELL_PUT.set("any", Date.now()); ctx.waitUntil(env.RTT_ASSETS.put("tr-shell/any", html, { expirationTtl: 1209600 }).catch(() => { })); }
+      TR_SHELL_PUT.set(g[1], Date.now()); ctx.waitUntil(env.RTT_ASSETS.put(`tr-shell/${g[1]}`, html, { expirationTtl: 1209600, metadata: { at: Date.now() } }).catch(() => { }));
+      if (Date.now() - (TR_SHELL_PUT.get("any") || 0) > 6e5) { TR_SHELL_PUT.set("any", Date.now()); ctx.waitUntil(env.RTT_ASSETS.put("tr-shell/any", html, { expirationTtl: 1209600, metadata: { at: Date.now() } }).catch(() => { })); }
     }
     let out = null, kind = "";
     try {
