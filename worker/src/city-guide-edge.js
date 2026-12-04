@@ -84,10 +84,12 @@ export function syncGuideHtml(html, city, churches, services, tz) {
       const hit = [...elig.values()].find((e) => nameKey(e.c.name) === nm);
       if (!hit || !/data-f="[^"]*dir/.test(card)) return card;
       const c = hit.c, id = (/ id="(c\d+)"/.exec(card) || [])[1] || "", fam = hit.svc.some((x) => x.family);
+      // keep the card's tradition filter word (t-presbyterian ...) so the tradition chips still find it
+      const trad = (((/data-f="([^"]*)"/.exec(card) || [])[1] || "").match(/\bt-[a-z-]+/g) || []).map((x) => x + " ").join("");
       const host = String(c.website || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
       const addr = [c.street, c.locality, [c.region, c.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
       const ts2 = hit.svc.map((x) => x.start_time).sort().map(fm).join(" · ");
-      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h">' + (c.page_path ? '<a href="' + c.page_path + '">' + esc(c.name) + "</a>" : esc(c.name)) + "</h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts">' + (c.page_path ? '<a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : /^https?:\/\//.test(c.website || "") ? '<a class="c2-btn go" href="' + esc(c.website) + '" target="_blank" rel="noopener">Church website<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : "") + "</div></div></article>";
+      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + (hit.svc.some((x) => x.start_time >= "22:00" || x.start_time < "06:00") ? "late " : "") + trad + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h">' + (c.page_path ? '<a href="' + c.page_path + '">' + esc(c.name) + "</a>" : esc(c.name)) + "</h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts">' + (c.page_path ? '<a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : /^https?:\/\//.test(c.website || "") ? '<a class="c2-btn go" href="' + esc(c.website) + '" target="_blank" rel="noopener">Church website<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : "") + "</div></div></article>";
     }
     if (!known.has(p)) return card;
     if (!elig.has(p)) return "";
@@ -138,11 +140,20 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   out = out.replace(/(<script type="application\/json" id="c2-map-data">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const arr = JSON.parse(j).filter((x) => !goneNames.includes(x.n)); pins = arr.length; return a + JSON.stringify(arr) + c; } catch (e) { return m; } });
   if (pins != null) out = out.replace(/(aria-label="Map of )\d+( church)(es)?/g, (m, a, b) => a + pins + b + (pins === 1 ? "" : "es"));
   // only the entries for churches that are no longer listed are removed (a list, a church or one of its Events); a container such as the ItemList or the @graph is never dropped for holding one
+  // an Event on the night itself for a church the database knows, at a time the database does not have (the table row for it was
+  // dropped above): the schema must not keep a time the page no longer shows. Christmas Day and other dates are left alone.
+  const pathByName = new Map([...known].map(([p, c]) => [nameKey(c.name), p]));
+  const staleEvent = (x) => {
+    if (x["@type"] !== "Event" || String(x.startDate || "").slice(0, 10) !== EVE) return false;
+    const loc = Array.isArray(x.location) ? x.location[0] : x.location, p = loc && pathByName.get(nameKey(loc.name));
+    return !!p && !want.has(p + "|" + String(x.startDate).slice(11, 16));
+  };
   const isGone = (x) => !!x && typeof x === "object" && !Array.isArray(x) && (
     gone.some((p) => [x.url, x["@id"], x.item && x.item.url, x.item && x.item["@id"]].some((u) => typeof u === "string" && (u.endsWith(p) || u.includes(p + "#") || u.includes(p + '"')))) ||
     (typeof x.name === "string" && goneNames.includes(x.name) && /Church|Cathedral|Chapel|PlaceOfWorship|Place$|Organization/.test(String(x["@type"] || ""))) ||
     (x.item && typeof x.item === "object" && typeof x.item.name === "string" && goneNames.includes(x.item.name)) ||
-    (x["@type"] === "Event" && x.location && !Array.isArray(x.location) && goneNames.includes(x.location.name)));
+    (x["@type"] === "Event" && x.location && !Array.isArray(x.location) && goneNames.includes(x.location.name)) ||
+    staleEvent(x));
   const prune = (v) => Array.isArray(v) ? v.filter((x) => !isGone(x)).map(prune) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prune(x)])) : v;
   // every church card on the page is a church in the structured list too (the page says "N churches listed", so the list holds N)
   const cardChurches = [...out.matchAll(/<article class="c2-card"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => {

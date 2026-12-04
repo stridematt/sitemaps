@@ -35,7 +35,7 @@ test('drops churches with no verified service, adds missing ones, leaves unknown
 test('rebuilds a directory card as a times card', () => {
   const r = syncGuideHtml(page, { name: 'New York City' }, churches, services, 'America/New_York');
   const card = /<article class="c2-card" id="c3"[\s\S]*?<\/article>/.exec(r.html)[0];
-  assert.ok(/href="\/churches\/plymouth-church-brooklyn-ny"/.test(card) && /3:00 PM · 10:00 PM/.test(card) && /data-f="family times"/.test(card));
+  assert.ok(/href="\/churches\/plymouth-church-brooklyn-ny"/.test(card) && /3:00 PM · 10:00 PM/.test(card) && /data-f="family late times"/.test(card));
 });
 
 test('headline numbers come from the database', () => {
@@ -111,7 +111,7 @@ test('a verified church with no page of its own is shown without a link, counted
     { church_id: 'fifth', name: "Fifth Avenue Presbyterian Church", page_path: null, status: 'live', street: '7 West 55th Street', locality: 'New York', region: 'NY', postal_code: '10019', website: 'https://www.fapc.org' },
     { church_id: 'danish', name: "Danish Seamen's Church", page_path: null, status: 'live' } ]);
   const sv = services.concat([{ church_id: 'fifth', start_time: '19:30', title: 'Early Evening Service', family: 0, verified_on: '2026-12-03' }]);
-  const cards = '<article class="c2-card" id="c7" data-f="dir"><div class="c2q-c1"><h3 id="c7h">Fifth Avenue Presbyterian Church</h3><p class="c2q-st">Last year\'s times</p></div><div class="c2q-c2"><p class="c2q-tm">5:00 PM</p></div></article>' +
+  const cards = '<article class="c2-card" id="c7" data-f="dir family t-presbyterian"><div class="c2q-c1"><h3 id="c7h">Fifth Avenue Presbyterian Church</h3><p class="c2q-st">Last year\'s times</p></div><div class="c2q-c2"><p class="c2q-tm">5:00 PM</p></div></article>' +
     '<article class="c2-card" id="c8" data-f="times"><div class="c2q-c1"><h3 id="c8h">Danish Seamen&#x27;s Church</h3><p class="c2q-st ok">ok</p></div><div class="c2q-c2"><p class="c2q-tm">2:00 PM</p></div></article>';
   const html = page.replace('<details class="c2q-all"', cards + '<details class="c2q-all"');
   const before = syncGuideHtml(html, { name: 'New York City' }, churches, services, 'America/New_York');
@@ -122,6 +122,7 @@ test('a verified church with no page of its own is shown without a link, counted
   assert.match(row, /2026-12-24T19:30/);
   const card = r.html.match(/<article class="c2-card" id="c7"[\s\S]*?<\/article>/)[0];
   assert.match(card, /c2q-st ok/);
+  assert.match(card, /data-f="t-presbyterian times"/, 'tradition filter word kept; "family" only if the database says so');
   assert.match(card, /<p class="c2q-tm">7:30 PM<\/p>/);
   assert.match(card, /href="https:\/\/www\.fapc\.org"[^>]*>Church website/);
   assert.doesNotMatch(card, /href="null|href="undefined/);
@@ -144,4 +145,21 @@ test('every place the page states its church count is recounted, and the map lab
   assert.match(r.html, new RegExp('The ' + n + ' churches on this page'));
   const pins = JSON.parse(r.html.match(/id="c2-map-data">([\s\S]*?)<\/script>/)[1]).length;
   assert.match(r.html, new RegExp('aria-label="Map of ' + pins + ' church'));
+});
+
+test('JSON-LD: an Event on the night for a known church at a time the database does not have is removed; Christmas Day stays', () => {
+  const ld = { '@graph': [
+    { '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@type': 'Church', name: 'Plymouth Church' } }] },
+    { '@type': 'Event', name: 'old time', startDate: '2026-12-24T22:30:00-05:00', location: { '@type': 'Church', name: 'Plymouth Church' } },
+    { '@type': 'Event', name: 'right time', startDate: '2026-12-24T22:00:00-05:00', location: { '@type': 'Church', name: 'Plymouth Church' } },
+    { '@type': 'Event', name: 'christmas day', startDate: '2026-12-25T11:00:00-05:00', location: { '@type': 'Church', name: 'Plymouth Church' } },
+    { '@type': 'Event', name: 'not ours', startDate: '2026-12-24T14:00:00-05:00', location: { '@type': 'Church', name: 'Unknown Kirche' } } ] };
+  const html = page.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+  const r = syncGuideHtml(html, { name: 'New York City' }, churches, services, 'America/New_York');
+  const evs = JSON.parse(r.html.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'].filter((n) => n['@type'] === 'Event');
+  const names = evs.map((e) => e.name);
+  assert.ok(!names.includes('old time'));
+  assert.ok(names.includes('right time') && names.includes('christmas day') && names.includes('not ours'));
+  const ply = evs.filter((e) => e.location.name === 'Plymouth Church' && e.startDate.startsWith('2026-12-24')).map((e) => e.startDate.slice(11, 16)).sort();
+  assert.deepEqual(ply, ['15:00', '22:00'], 'exactly the database times, once each');
 });
