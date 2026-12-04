@@ -53,3 +53,22 @@ test('is a no-op for a church the DB agrees with', () => {
   const r = syncGuideHtml(page, { name: 'New York City' }, churches.slice(1, 2), [services[0]], 'America/New_York');
   assert.equal(r.added, 0);
 });
+
+test('JSON-LD: only entries for dropped churches are removed; the ItemList, @graph and other churches stay', () => {
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'CollectionPage', name: 'x' },
+    { '@type': 'ItemList', itemListElement: [
+      { '@type': 'ListItem', position: 1, item: { '@type': 'Church', name: 'Calvary Church', url: 'https://x.com/churches/calvary-church-new-york-ny' } },
+      { '@type': 'ListItem', position: 2, item: { '@type': 'Church', name: 'Other', url: 'https://x.com/churches/other-church-new-york-ny' } },
+      { '@type': 'ListItem', position: 3, item: { '@type': 'Church', name: 'Unknown Kirche' } } ] },
+    { '@type': 'Event', name: 'Mass', location: { '@type': 'Church', name: 'Calvary Church' } },
+    { '@type': 'Event', name: 'Family', location: { '@type': 'Church', name: 'Other' } } ] };
+  const html = page.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+  const r = syncGuideHtml(html, { name: 'New York City' }, churches, services, 'America/New_York');
+  const out = JSON.parse(r.html.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
+  const list = out.find((n) => n['@type'] === 'ItemList');
+  assert.ok(list, 'ItemList kept');
+  assert.deepEqual(list.itemListElement.map((e) => e.item.name), ['Other', 'Unknown Kirche']);
+  assert.deepEqual(out.filter((n) => n['@type'] === 'Event').map((e) => e.location.name), ['Other']);
+  assert.ok(out.find((n) => n['@type'] === 'CollectionPage'));
+});
