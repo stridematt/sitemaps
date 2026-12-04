@@ -23,6 +23,9 @@ www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang
 - **Browser notifications for Christmas Live (Dec 4 2026):** [docs/browser-notifications.md](docs/browser-notifications.md):
   the `rally-push` and `rally-social` Workers (dashboard-edited, not in this repo), the `/rtl-sw.js` service worker,
   the stay-on-screen fix, and what macOS and Safari control.
+- **Gift search on the gift guide (Dec 4 2026):** [docs/gift-search.md](docs/gift-search.md): the search box on
+  `/best-christmas-gifts-for-kids`, the `rally-gift-hub` Worker and `gift_` D1 tables, Kelsey's picks and the approved
+  "More ideas" list, the Creators API status, the Black Friday and Cyber Monday removal, and the source in `gifts/`.
 - **How changes ship:** branch → PR → CI (28 worker tests) → the owner merges → Cloudflare Workers Builds deploys the
   Worker within minutes. Agents never merge, force-push, delete branches, edit the Worker in the dashboard, or paste
   tokens into chat (the GitHub token lives only in Cloudflare as `GH_DISPATCH_TOKEN`).
