@@ -77,3 +77,29 @@ assert.ok(/<li>Open after Christmas<\/li>/.test(o));
   assert.equal(baWhen("2026-12-28", "2027-01-03"), "Dec 28 to Jan 3");
 }
 console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks");
+
+// Dec 4 2026: Paris in euros, and the French guide in French from the English twin's offers
+{
+  const { baMoney, BA_ALIAS } = await import("../src/bookahead.js");
+  const { fhAsn, PROVIDERS } = await import("../src/offers.js");
+  assert.equal(fhAsn("USD"), "fhdn"); assert.equal(fhAsn("EUR"), "fhdn-eur"); assert.equal(fhAsn(null), "fhdn");
+  assert.ok(baLink("x", 1, "EUR").includes("?asn=fhdn-eur&asn-ref=rallytakesthetrain-usd"));
+  assert.ok(PROVIDERS.fareharbor.link({ company: "x", item: 1, currency: "EUR" }).includes("asn=fhdn-eur"));
+  assert.equal(baMoney(41, "EUR"), "€41"); assert.equal(baMoney(93.85, "EUR", "fr"), "93,85 €"); assert.equal(baMoney(21), "$21");
+  assert.equal(baWhen("2026-12-05", "2026-12-31", "fr"), "du 5 au 31 déc.");
+  assert.equal(baWhen("2026-12-05", "2027-01-01", "fr"), "du 5 déc. au 1er janv.");
+  const FRP = "/noel-avec-les-enfants/paris", ENP = BA_ALIAS[FRP].path;
+  assert.ok(EXT_PAGES.has(FRP) && EXT_PAGES.has(ENP));
+  const now = Date.parse("2026-12-04T20:00:00Z"), dates = ["2026-12-05", "2026-12-12", "2026-12-30"];
+  const row = { id: "fareharbor:x:9", provider: "fareharbor", company: "x", item: "9", name: "Christmas Lights Tuk-Tuk Tour", operator: "Eco Tuk Tuk", place: "Near the Eiffel Tower", lat: 48.86, lng: 2.3, tz: "Europe/Paris", city_path: ENP, kinds: "lights private", ages: "Ages 2 and up", duration: "1 hour", basis: "group", price_text: "€93.85 a tuk-tuk", currency: "EUR", blurb: "An hour.", image: "", tier: "reviewed", base: "2026-12-04", mask: maskOf("2026-12-04", dates), next_open: dates[0], last_open: dates[2], open_days: 3, price_low: 93.85, checked_at: new Date(now - 3600e3).toISOString(), fails: 0, pstatus: "on", pfails: 0 };
+  const fr = { t_name: "Tour des illuminations de Noël en tuk-tuk", t_place: "Près de la tour Eiffel", t_price_text: "93,85 € le tuk-tuk", t_blurb: "Une heure.", t_duration: "1 h", t_ages: "Dès 2 ans" };
+  const pg = `<section id="rtt-trains">t</section><section class="x" id="find">f</section>`;
+  const en = bookAhead(pg, ENP, "2026-12-04", baFromRows(ENP, [row], now));
+  assert.ok(en.indexOf('id="rtt-book"') < en.indexOf('id="find"') && en.indexOf('id="rtt-book"') > en.indexOf('id="rtt-trains"'), "Paris: before the finder when there is no count box");
+  assert.ok(en.includes("<b>€93.85</b>a tuk-tuk") && en.includes("asn=fhdn-eur") && en.includes('"priceCurrency":"EUR"'));
+  const f = bookAhead(pg, FRP, "2026-12-04", baFromRows(FRP, [{ ...row, ...fr }], now, "fr"));
+  assert.ok(f.includes("Visites et sorties de Noël à réserver à Paris") && f.includes("<b>93,85 €</b>le tuk-tuk") && f.includes("du 5 au 30 déc.") && f.includes("Voir les dates"));
+  assert.ok(f.includes("Prochaine date") && !f.includes("Next open") && f.includes('"inLanguage":"fr"'));
+  assert.equal(baFromRows(FRP, [row], now, "fr"), null, "no French text: not on the French guide");
+}
+console.log("bookahead Paris ok");

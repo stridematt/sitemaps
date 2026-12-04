@@ -7,12 +7,12 @@
 // An item disappears from the page the day after `until` (its last open date), and the section goes when none are
 // left. Prices are shown as checked; FareHarbor's booking page always has the live price.
 import { FHDN_AFF } from "./fhdn.js";
-import { openDays, localDay, visible, tileRow } from "./offers.js";
+import { openDays, localDay, visible, tileRow, fhAsn } from "./offers.js";
 
 export const BA_CHECKED = "2026-12-04";
 
-export function baLink(co, id) {
-  return `https://fareharbor.com/embeds/book/${co}/items/${id}/?asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
+export function baLink(co, id, cur = "USD") {
+  return `https://fareharbor.com/embeds/book/${co}/items/${id}/?asn=${fhAsn(cur)}&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
 }
 
 // guide path -> [city name, items]
@@ -210,7 +210,37 @@ export const BA_META = {
 const KINDS = [["lights", "Christmas lights"], ["water", "On the water"], ["santa", "Santa"], ["animals", "Animals"], ["show", "Shows"], ["history", "History"], ["private", "Just your group"]];
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-const money = (n) => "$" + (Number.isInteger(n) ? n : n.toFixed(2));
+const SYM = { USD: "$", EUR: "€", GBP: "£", CAD: "C$", AUD: "A$" };
+// "$21", "€41", or in French "41 €" and "93,85 €" (narrow no-break space before the sign, comma decimals)
+export function baMoney(n, cur = "USD", lang = "en") {
+  const v = Number.isInteger(n) ? String(n) : n.toFixed(2), c = String(cur || "USD").toUpperCase(), sym = SYM[c] || c + " ";
+  return lang === "fr" ? v.replace(".", ",") + "\u202f" + (SYM[c] || c) : sym + v;
+}
+const money = (n) => baMoney(n);
+// the section's words; English is the default, French for the French guides (Dec 4 2026: Paris)
+const BA_T = {
+  en: { after: "Open after Christmas", see: "See prices", onPage: "on the booking page", from: "From ", group: "One price for your group",
+    btn: "See dates", sr: (n) => ` and book ${n} on FareHarbor (opens in a new tab)`, low: "Lowest price", soon: "Ends soon",
+    more: (n, c) => `Show ${n} more to book in ${c}`, all: "All", under: (m) => `Under ${m}`, only: "Show only",
+    kicker: "Book ahead", h: (c) => `Christmas tours and experiences to book ahead in ${c}`,
+    lede1: (c) => `One Christmas outing near ${c} sells timed tickets online, so it's worth booking before you go. The dates under it come from the booking calendar.`,
+    lede: (n, c) => `${n} Christmas tours and outings in and near ${c} sell timed tickets, and the best nights go first. Each card shows the next open date from the booking calendar, the price, and whether that price is per person or for your whole group.`,
+    none: "Nothing matches that. Tap All to see every pick.",
+    aff: "Dates come from each booking calendar and are checked several times a day; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.",
+    ldName: (c) => `Christmas tours and experiences to book ahead in ${c}`, tourist: "Families",
+    kinds: { lights: "Christmas lights", water: "On the water", santa: "Santa", animals: "Animals", show: "Shows", history: "History", private: "Just your group" } },
+  fr: { after: "Ouvert après Noël", see: "Voir les prix", onPage: "sur la page de réservation", from: "Dès ", group: "Un seul prix pour votre groupe",
+    btn: "Voir les dates", sr: (n) => ` et réserver ${n} sur FareHarbor (nouvel onglet)`, low: "Prix le plus bas", soon: "Bientôt fini",
+    more: (n, c) => `Voir ${n} autre${n > 1 ? "s" : ""} sortie${n > 1 ? "s" : ""} à réserver à ${c}`, all: "Tout", under: (m) => `Moins de ${m}`, only: "Afficher seulement",
+    kicker: "À réserver", h: (c) => `Visites et sorties de Noël à réserver à ${c}`,
+    lede1: (c) => `Une sortie de Noël à ${c} se réserve en ligne, à date et heure fixes\u00a0: mieux vaut réserver avant de partir. Les dates affichées viennent de son calendrier de réservation.`,
+    lede: (n, c) => `${n} visites et sorties de Noël à ${c} se réservent en ligne, à date et heure fixes, et les meilleurs soirs partent en premier. Chaque carte donne la prochaine date libre d’après le calendrier de réservation, le prix, et précise s’il s’entend par personne ou pour tout votre groupe.`,
+    none: "Aucune sortie ne correspond. Touchez Tout pour tout revoir.",
+    aff: "Les dates viennent du calendrier de réservation de chaque prestataire et sont vérifiées plusieurs fois par jour\u00a0; la page de réservation affiche toujours le prix du jour. Les billets sont vendus par chaque entreprise via FareHarbor. Si vous réservez par ces liens, Rally peut toucher une commission de FareHarbor, sans frais pour vous. Cela ne décide jamais de ce que nous présentons.",
+    ldName: (c) => `Visites et sorties de Noël à réserver à ${c}`, tourist: "Familles",
+    kinds: { lights: "Illuminations", water: "Sur l’eau", santa: "Père Noël", animals: "Animaux", show: "Spectacles", history: "Histoire", private: "Rien que vous" } },
+};
+const baT = (lang) => BA_T[lang] || BA_T.en;
 const SHOW = 3;
 
 export const BA_CSS = `<style id="rtt-ba-css">
@@ -259,7 +289,8 @@ function baBasis(it, META = BA_META) {
   return m[2] === "group" ? "group" : "person";
 }
 
-function baCard(it, badge, day, META = BA_META) {
+function baCard(it, badge, day, META = BA_META, cur = "USD", lang = "en") {
+  const T = baT(lang), mon = (n) => baMoney(n, cur, lang);
   const [co, id, name, by, where, when, until, price, low, blurb, img] = it;
   const m = META[id] || ["", "", "person", ""];
   const grp = m[2] === "group";
@@ -267,16 +298,16 @@ function baCard(it, badge, day, META = BA_META) {
   const facts = [`<li class="is-next" data-ba-next hidden></li>`, `<li>${esc(when)}</li>`];
   if (m[0]) facts.push(`<li>${esc(m[0])}</li>`);
   if (m[1]) facts.push(`<li>${esc(m[1])}</li>`);
-  if (until >= "2026-12-26") facts.push(`<li>Open after Christmas</li>`);
-  const lm = low ? money(low) : "", starts = !!lm && (price.startsWith(lm + " ") || price === lm);
-  const lead = !lm ? "See prices" : starts ? lm : `From ${lm}`, detail = !lm ? "on the booking page" : starts ? price.slice(lm.length).trim() : price;
+  if (until >= "2026-12-26") facts.push(`<li>${T.after}</li>`);
+  const lm = low ? mon(low) : "", starts = !!lm && (price.startsWith(lm + " ") || price === lm);
+  const lead = !lm ? T.see : starts ? lm : T.from + lm, detail = !lm ? T.onPage : starts ? price.slice(lm.length).trim() : price;
   return `<li class="rtt-ba__c" id="book-${id}" data-ba="${id}" data-k="${esc(m[3])}${grp ? " private" : ""}" data-low="${low || ""}" data-basis="${grp ? "group" : "person"}">`
     + (badge ? `<span class="rtt-ba__badge">${esc(badge)}</span>` : "")
     + `<div class="rtt-ba__top">${pic}<div><h3>${esc(name)}</h3><p class="rtt-ba__w">${esc(by)} · ${esc(where)}</p></div></div>`
     + `<ul class="rtt-ba__facts">${facts.join("")}</ul>`
     + (blurb ? `<p class="rtt-ba__d">${esc(blurb)}</p>` : "")
-    + `<div class="rtt-ba__f"><p class="rtt-ba__p"><b>${esc(lead)}</b>${esc(detail)}${grp ? `<span class="rtt-ba__grp">One price for your group</span>` : ""}</p>`
-    + `<a class="rtt-ba__b" href="${esc(baLink(co, id))}" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ba="${id}">See dates<span class="rtt-ba__sr"> and book ${esc(name)} on FareHarbor (opens in a new tab)</span></a></div></li>`;
+    + `<div class="rtt-ba__f"><p class="rtt-ba__p"><b>${esc(lead)}</b>${esc(detail)}${grp ? `<span class="rtt-ba__grp">${T.group}</span>` : ""}</p>`
+    + `<a class="rtt-ba__b" href="${esc(baLink(co, id, cur))}" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ba="${id}">${T.btn}<span class="rtt-ba__sr">${esc(T.sr(name))}</span></a></div></li>`;
 }
 
 export function baItems(path, today) {
@@ -288,25 +319,26 @@ export function baItems(path, today) {
 
 // badges: "Lowest price" on the cheapest per-person pick and "Book soon" on the pick whose season ends first
 // (only when there are 3 or more picks, so a badge always means something)
-function baBadges(items, today, META = BA_META) {
+function baBadges(items, today, META = BA_META, lang = "en") {
   const b = new Map();
   if (items.length < 3) return b;
   const per = items.filter((it) => baBasis(it, META) === "person");
   const priced = per.filter((x) => x[8] > 0);
-  if (priced.length) { const c = priced.reduce((a, x) => (x[8] < a[8] ? x : a)); b.set(c[1], "Lowest price"); }
+  if (priced.length) { const c = priced.reduce((a, x) => (x[8] < a[8] ? x : a)); b.set(c[1], baT(lang).low); }
   const soon = items.reduce((a, x) => (x[6] < a[6] ? x : a));
-  if (!b.has(soon[1]) && soon[6] <= addDays(today, 10)) b.set(soon[1], "Ends soon");
+  if (!b.has(soon[1]) && soon[6] <= addDays(today, 10)) b.set(soon[1], baT(lang).soon);
   return b;
 }
 function addDays(d, n) { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
 
-export function baLd(path, city, items) {
+export function baLd(path, city, items, cur = "USD", lang = "en") {
   const page = "https://www.rallytakesthetrain.com" + path;
   return {
     "@context": "https://schema.org",
     "@type": "ItemList",
     "@id": page + "#book-ahead",
-    name: `Christmas tours and experiences to book ahead in ${city}`,
+    name: baT(lang).ldName(city),
+    ...(lang !== "en" ? { inLanguage: lang } : {}),
     numberOfItems: items.length,
     itemListElement: items.map((it, i) => ({
       "@type": "ListItem",
@@ -316,10 +348,10 @@ export function baLd(path, city, items) {
         "@id": page + "#book-" + it[1],
         name: it[2],
         description: it[9],
-        touristType: "Families",
+        touristType: baT(lang).tourist,
         provider: { "@type": "Organization", name: it[3] },
         ...(it[10] ? { image: FS + it[10] } : {}),
-        offers: { "@type": "Offer", price: String(it[8]), priceCurrency: "USD", url: baLink(it[0], it[1]), availability: "https://schema.org/InStock", validThrough: it[6] },
+        offers: { "@type": "Offer", price: String(it[8]), priceCurrency: String(cur || "USD").toUpperCase(), url: baLink(it[0], it[1], cur), availability: "https://schema.org/InStock", validThrough: it[6] },
       },
     })),
   };
@@ -328,39 +360,43 @@ export function baLd(path, city, items) {
 // The page script: filter chips, the "Show more" fold opening when a filter is used, a click event for GA4, and the
 // next open date of each pick from /__rtt/ba-avail (FareHarbor's own calendar, cached by the Worker). If that call
 // fails nothing changes: the cards already carry their date range.
-const BA_JS = `<script id="rtt-ba-js">(function(){var r=document.getElementById("rtt-book");if(!r)return;var cards=[].slice.call(r.querySelectorAll("[data-ba]")),more=r.querySelector(".rtt-ba__more");
+const BA_JS_EN = `<script id="rtt-ba-js">(function(){var r=document.getElementById("rtt-book");if(!r)return;var cards=[].slice.call(r.querySelectorAll("[data-ba]")),more=r.querySelector(".rtt-ba__more");
 function show(k){var n=0;cards.forEach(function(c){var on=!k||(k==="under30"?(c.getAttribute("data-basis")==="person"&&+c.getAttribute("data-low")>0&&+c.getAttribute("data-low")<=30):(" "+c.getAttribute("data-k")+" ").indexOf(" "+k+" ")>=0);c.hidden=!on;if(on)n++});if(more&&k)more.open=true;r.classList.toggle("is-empty",!n)}
 [].forEach.call(r.querySelectorAll("[data-ba-k]"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-ba-k"),on=b.getAttribute("aria-pressed")!=="true";[].forEach.call(r.querySelectorAll("[data-ba-k]"),function(x){x.setAttribute("aria-pressed",x===b&&on?"true":(x.getAttribute("data-ba-k")===""&&!on?"true":"false"))});show(on?k:"");try{if(window.gtag)window.gtag("event","book_ahead_filter",{filter:k||"all"})}catch(e){}})});
 r.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-rtt-ba]");if(!a)return;try{if(window.gtag)window.gtag("event","book_ahead_ticket_click",{section:"city_guide_book_ahead",item_id:a.getAttribute("data-rtt-ba"),item_name:(a.closest("[data-ba]")&&a.closest("[data-ba]").querySelector("h3")||{}).textContent||"",link_url:a.href,page_path:location.pathname})}catch(x){}});
 var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+", "+M[+p[1]-1]+" "+(+p[2])}
+function nx(t,ds){return (ds[0]===t?"Open today":"Next open "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" more date"+(ds.length>2?"s":""):"")}var NONE="No open dates right now";
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
-if(!window.fetch)return;fetch("/__rtt/ba-avail?p="+encodeURIComponent(location.pathname),{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.items)return;var t=today();cards.forEach(function(c){var v=j.items[c.getAttribute("data-ba")],el=c.querySelector("[data-ba-next]");if(!v||!el)return;var ds=(v.dates||[]).filter(function(d){return d>=t});if(!ds.length){el.className="is-none";el.textContent="No open dates right now";el.hidden=false;c.parentNode.appendChild(c);return}el.textContent=(ds[0]===t?"Open today":"Next open "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" more date"+(ds.length>2?"s":""):"");el.hidden=false})}).catch(function(){})})();</script>`;
+if(!window.fetch)return;fetch("/__rtt/ba-avail?p="+encodeURIComponent(location.pathname),{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.items)return;var t=today();cards.forEach(function(c){var v=j.items[c.getAttribute("data-ba")],el=c.querySelector("[data-ba-next]");if(!v||!el)return;var ds=(v.dates||[]).filter(function(d){return d>=t});if(!ds.length){el.className="is-none";el.textContent=NONE;el.hidden=false;c.parentNode.appendChild(c);return}el.textContent=nx(t,ds);el.hidden=false})}).catch(function(){})})();</script>`;
+// French: "Prochaine date : sam. 5 déc. · 11 autres dates"
+const BA_JS_FR = BA_JS_EN.replace(/var D=\[[\s\S]*?var NONE="No open dates right now";/, () => 'var D=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+" "+(+p[2]===1?"1er":+p[2])+" "+M[+p[1]-1]}\nfunction nx(t,ds){return (ds[0]===t?"Libre aujourd’hui":"Prochaine date\u00a0: "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" autre"+(ds.length>2?"s":"")+" date"+(ds.length>2?"s":""):"")}var NONE="Aucune date libre pour le moment";');
+if (BA_JS_FR === BA_JS_EN) throw new Error("book ahead: French script not built");
+const BA_JS = BA_JS_EN;
 
 export function baHtml(path, today, src = null) {
   const got = src || baItems(path, today);
   const META = (got && got.meta) || BA_META;
   if (!got) return "";
   const { city, items } = got;
-  const badges = baBadges(items, today, META);
-  const cards = items.map((it) => baCard(it, badges.get(it[1]), today, META));
+  const cur = got.cur || "USD", lang = got.lang || "en", T = baT(lang);
+  const badges = baBadges(items, today, META, lang);
+  const cards = items.map((it) => baCard(it, badges.get(it[1]), today, META, cur, lang));
   const head = cards.slice(0, SHOW).join(""), rest = cards.slice(SHOW);
-  const more = rest.length ? `<details class="rtt-ba__more"><summary>Show ${rest.length} more to book in ${esc(city)}</summary><ol class="rtt-ba__l">${rest.join("")}</ol></details>` : "";
+  const more = rest.length ? `<details class="rtt-ba__more"><summary>${esc(T.more(rest.length, city))}</summary><ol class="rtt-ba__l">${rest.join("")}</ol></details>` : "";
   const n = items.length;
   // filter chips only when there is something to choose between
   let bar = "";
   if (n >= 5) {
     const has = (k) => items.filter((it) => { const m = META[it[1]] || []; return (" " + (m[3] || "") + (m[2] === "group" ? " private" : "") + " ").includes(" " + k + " "); }).length;
     const cheap = items.filter((it) => baBasis(it, META) === "person" && it[8] > 0 && it[8] <= 30).length;
-    const chips = [`<li><button type="button" class="rtt-ba__chip" data-ba-k="" aria-pressed="true">All<b>${n}</b></button></li>`];
-    if (cheap >= 2 && cheap < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="under30" aria-pressed="false">Under $30<b>${cheap}</b></button></li>`);
-    for (const [k, label] of KINDS) { const c = has(k); if (c >= 2 && c < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="${k}" aria-pressed="false">${label}<b>${c}</b></button></li>`); }
-    if (chips.length > 2) bar = `<ul class="rtt-ba__bar" aria-label="Show only">${chips.join("")}</ul>`;
+    const chips = [`<li><button type="button" class="rtt-ba__chip" data-ba-k="" aria-pressed="true">${T.all}<b>${n}</b></button></li>`];
+    if (cheap >= 2 && cheap < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="under30" aria-pressed="false">${esc(T.under(baMoney(30, cur, lang)))}<b>${cheap}</b></button></li>`);
+    for (const [k, label0] of KINDS) { const label = T.kinds[k] || label0; const c = has(k); if (c >= 2 && c < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="${k}" aria-pressed="false">${label}<b>${c}</b></button></li>`); }
+    if (chips.length > 2) bar = `<ul class="rtt-ba__bar" aria-label="${T.only}">${chips.join("")}</ul>`;
   }
-  const lede = n === 1
-    ? `One Christmas outing near ${esc(city)} sells timed tickets online, so it's worth booking before you go. The dates under it come from the booking calendar.`
-    : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets, and the best nights go first. Each card shows the next open date from the booking calendar, the price, and whether that price is per person or for your whole group.`;
-  const ld = JSON.stringify(baLd(path, city, items)).replace(/</g, "\\u003c");
-  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">Nothing matches that. Tap All to see every pick.</p><p class="rtt-ba__aff">Dates come from each booking calendar and are checked several times a day; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${BA_JS}`;
+  const lede = esc(n === 1 ? T.lede1(city) : T.lede(n, city));
+  const ld = JSON.stringify(baLd(path, city, items, cur, lang)).replace(/</g, "\\u003c");
+  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">${T.kicker}</p><h2 id="rtt-book-h">${esc(T.h(city))}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">${T.none}</p><p class="rtt-ba__aff">${esc(T.aff)}</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${lang === "fr" ? BA_JS_FR : BA_JS}`;
 }
 
 // Insert the section after the trains section (before the confirmed-count box). Falls back to before the free
@@ -371,6 +407,7 @@ export function bookAhead(html, path, today, src = null) {
   if (!sec) return html;
   let at = html.indexOf('<section class="rtt-conf');
   if (at < 0) at = html.indexOf('<aside class="rtt-conf');
+  if (at < 0) { const f = html.indexOf('id="find"'); at = f < 0 ? -1 : html.lastIndexOf("<", f); }   // Dec 4 2026: Paris (no count box)
   if (at < 0) { const f = html.indexOf("rtt-fp__h--free"); at = f < 0 ? -1 : html.lastIndexOf("<h2", f); }
   if (at < 0) return html;
   return html.slice(0, at) + sec + " " + html.slice(at);
@@ -406,7 +443,7 @@ export async function baAvail(request, ctx, fetcher = fetch, now = Date.now(), e
 }
 
 async function baAvailDb(request, env, now) {
-  const path = new URL(request.url).searchParams.get("p") || "";
+  const p0 = new URL(request.url).searchParams.get("p") || "", path = BA_ALIAS[p0] ? BA_ALIAS[p0].path : p0;
   const rows = (await env.OFFERS_DB.prepare("SELECT o.item, o.tz, a.base, a.mask, a.checked_at, a.fails FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.city_path = ?1 AND o.status = 'live'").bind(path).all()).results || [];
   if (!rows.some((r) => r.checked_at)) return null;
   const items = {};
@@ -419,25 +456,38 @@ async function baAvailDb(request, env, now) {
    recently, seller healthy). Cached at the edge for 10 minutes per guide. Falls back to the hand-kept BA list. */
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 function shortDay(d) { return MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)); }
-export function baWhen(next, last) {
+const MON_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+const dFr = (d) => (+d.slice(8, 10) === 1 ? "1er" : String(+d.slice(8, 10)));
+export function baWhen(next, last, lang = "en") {
   if (!next) return "";
+  if (lang === "fr") {   // "5 déc.", "du 5 au 31 déc.", "du 5 déc. au 3 janv."
+    if (!last || last === next) return `${dFr(next)} ${MON_FR[+next.slice(5, 7) - 1]}`;
+    return next.slice(5, 7) === last.slice(5, 7) ? `du ${dFr(next)} au ${dFr(last)} ${MON_FR[+last.slice(5, 7) - 1]}` : `du ${dFr(next)} ${MON_FR[+next.slice(5, 7) - 1]} au ${dFr(last)} ${MON_FR[+last.slice(5, 7) - 1]}`;
+  }
   if (!last || last === next) return shortDay(next);
   return next.slice(5, 7) === last.slice(5, 7) ? `${shortDay(next)} to ${+last.slice(8, 10)}` : `${shortDay(next)} to ${shortDay(last)}`;
 }
-export function baFromRows(path, rows, now = Date.now()) {
+// A guide in another language shows the same offers as its English twin, in its own words (offer_text).
+// Offers without a translation stay off the translated guide rather than showing in English.
+export const BA_ALIAS = {
+  "/noel-avec-les-enfants/paris": { path: "/france-events/paris/best-christmas-activities", lang: "fr", city: "Paris" },
+};
+export function baFromRows(path, rows, now = Date.now(), lang = "en") {
+  if (lang !== "en") rows = rows.filter((r) => r.t_name).map((r) => ({ ...r, name: r.t_name, place: r.t_place || r.place, price_text: r.t_price_text || "", blurb: r.t_blurb || "", duration: r.t_duration || "", ages: r.t_ages || "" }));
   const vis = rows.filter((r) => visible(tileRow(r), now));
   if (!vis.length) return null;
   vis.sort((a, b) => (a.tier === "reviewed" ? 0 : 1) - (b.tier === "reviewed" ? 0 : 1) || String(a.next_open).localeCompare(String(b.next_open)));
   const meta = {}, items = vis.map((r) => {
     meta[r.item] = [r.duration || "", r.ages || "", r.basis === "group" ? "group" : "person", r.kinds || ""];
-    return [r.company, +r.item, r.name, r.operator || "", r.place || "", baWhen(r.next_open, r.last_open), r.last_open || r.next_open, r.price_text || "", r.price_low || 0, r.blurb || "", r.image || ""];
+    return [r.company, +r.item, r.name, r.operator || "", r.place || "", baWhen(r.next_open, r.last_open, lang), r.last_open || r.next_open, r.price_text || "", r.price_low || 0, r.blurb || "", r.image || ""];
   });
-  const city = (BA[path] && BA[path][0]) || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
-  return { city, items, meta };
+  const city = (BA_ALIAS[path] && BA_ALIAS[path].city) || (BA[path] && BA[path][0]) || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
+  return { city, items, meta, cur: String(vis[0].currency || "USD").toUpperCase(), lang };
 }
 export async function baFromDb(env, path, now = Date.now()) {
   const db = env && env.OFFERS_DB; if (!db) return null;
-  const rows = (await db.prepare(`SELECT o.id, o.provider, o.company, o.item, o.name, o.operator, o.place, o.lat, o.lng, o.cc, o.region, o.tz, o.city_path, o.event_slug, o.kinds, o.ages, o.duration, o.basis, o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.next_open, a.last_open, a.open_days, a.price_low, a.price_high, a.checked_at, a.fails, p.status AS pstatus, p.fails AS pfails
-    FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider WHERE o.city_path = ?1 AND o.status = 'live'`).bind(path).all()).results || [];
-  return baFromRows(path, rows, now);
+  const al = BA_ALIAS[path], lang = al ? al.lang : "en";
+  const rows = (await db.prepare(`SELECT ${lang !== "en" ? "t.name AS t_name, t.place AS t_place, t.price_text AS t_price_text, t.blurb AS t_blurb, t.duration AS t_duration, t.ages AS t_ages, " : ""}o.id, o.provider, o.company, o.item, o.name, o.operator, o.place, o.lat, o.lng, o.cc, o.region, o.tz, o.city_path, o.event_slug, o.kinds, o.ages, o.duration, o.basis, o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.next_open, a.last_open, a.open_days, a.price_low, a.price_high, a.checked_at, a.fails, p.status AS pstatus, p.fails AS pfails
+    FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider${lang !== "en" ? " LEFT JOIN offer_text t ON t.offer_id = o.id AND t.lang = ?2" : ""} WHERE o.city_path = ?1 AND o.status = 'live'`).bind(...(lang !== "en" ? [al.path, lang] : [path])).all()).results || [];
+  return baFromRows(path, rows, now, lang);
 }

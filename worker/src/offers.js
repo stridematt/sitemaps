@@ -70,9 +70,12 @@ export function openDays(base, mask, from, to) {
 }
 
 /* ---------- sellers ---------- */
+// FareHarbor's distribution network is per currency: the Marketplace gives our referral links as asn=fhdn for USD
+// listings and asn=fhdn-eur for EUR ones (checked Dec 4 2026 on Paris listings); the affiliate ref stays the same.
+export function fhAsn(cur) { const c = String(cur || "USD").toLowerCase(); return c === "usd" ? "fhdn" : "fhdn-" + c; }
 export const PROVIDERS = {
   fareharbor: {
-    link: (o) => `https://fareharbor.com/embeds/book/${o.company}/items/${o.item}/?asn=fhdn&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`,
+    link: (o) => `https://fareharbor.com/embeds/book/${o.company}/items/${o.item}/?asn=${fhAsn(o.currency)}&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`,
     // Interim source until FareHarbor approves External API access (requested Dec 4 2026): the public booking
     // widget's own calendar and price calls. Swap these two for the External API when the keys arrive.
     async dates(o, from, to, f) {
@@ -224,7 +227,7 @@ export async function bookRedirect(request, env, ctx, now = Date.now()) {
   const db = env && env.OFFERS_DB;
   const H = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "no-referrer-when-downgrade" };
   if (!db || !/^[a-z]+:[a-z0-9-]+:\d+$/.test(id)) return new Response("Not found", { status: 404, headers: H });
-  const o = await db.prepare("SELECT id, provider, company, item, status FROM offers WHERE id = ?1").bind(id).first();
+  const o = await db.prepare("SELECT id, provider, company, item, currency, status FROM offers WHERE id = ?1").bind(id).first();
   const P = o && PROVIDERS[o.provider];
   if (!P || o.status === "gone") return new Response("Not found", { status: 404, headers: H });
   const page = (u.searchParams.get("from") || "").replace(/[^a-z0-9/_-]/gi, "").slice(0, 160) || "-";

@@ -72,3 +72,13 @@ CREATE TABLE IF NOT EXISTS offer_runs (
 );
 
 INSERT OR IGNORE INTO providers (id, name, aff_id) VALUES ('fareharbor', 'FareHarbor', 'rallytakesthetrain-usd');
+
+-- Dec 4 2026: an offer in another language, for guides in that language (the French Paris guide shows the Paris
+-- offers from their English twin's city_path in these words). One row per offer and language; offers without one
+-- stay off that language's guide.
+CREATE TABLE IF NOT EXISTS offer_text (
+  offer_id TEXT NOT NULL REFERENCES offers(id),
+  lang TEXT NOT NULL,                  -- 'fr'
+  name TEXT NOT NULL, place TEXT, price_text TEXT, blurb TEXT, duration TEXT, ages TEXT,
+  PRIMARY KEY (offer_id, lang)
+);
