@@ -182,6 +182,39 @@ async function handleSearch(req, env, ctx) {
   }, env, req);
 }
 
+
+const BOX_SLOTS = [
+  ["pajamas", "Matching pajamas", "The one everyone opens first. Tuck them in the box so they are on before bed."],
+  ["book", "A Christmas story", "Read it together tonight. Saves the best part of the evening for the end."],
+  ["treats", "Cocoa and treats", "Something warm and sweet for the story."],
+  ["activity", "A quiet activity", "Calm hands for a very wiggly evening."],
+  ["movie", "Movie night", "A cozy movie to watch in those pajamas."],
+  ["magic", "Keepsake and magic", "Reindeer food, a Santa key, an ornament to hang."],
+  ["gift", "One small gift", "A little something to open before the big morning."],
+];
+
+async function handleBox(req, env) {
+  const url = new URL(req.url);
+  const age = Math.min(10, Math.max(0, parseInt(url.searchParams.get("age") || "") || 0));
+  let rows = [];
+  try { ({ results: rows } = await env.DB.prepare("SELECT id, name, category, age_min, age_max FROM gift_picks WHERE active = 1 AND (category LIKE 'box-%' OR category = 'christmas-books') ORDER BY id").all()); } catch { rows = []; }
+  const fits = (r) => !age || r.age_min == null || (age >= r.age_min - 1 && age <= r.age_max + 1);
+  const ageText = (r) => (r.age_min == null ? null : r.age_min === r.age_max ? String(r.age_min) : `${r.age_min} to ${r.age_max}`);
+  const slots = BOX_SLOTS.map(([key, label, blurb]) => {
+    const cat = key === "book" ? "christmas-books" : "box-" + key;
+    const items = rows.filter((r) => r.category === cat && fits(r))
+      .sort((a, b) => (age ? Number(age >= b.age_min && age <= b.age_max) - Number(age >= a.age_min && age <= a.age_max) : 0) || a.id - b.id)
+      .slice(0, 4)
+      .map((r) => ({ title: r.name, ages: ageText(r), href: `/go/pick/${r.id}?src=box` }));
+    return { key, label, blurb, items };
+  }).filter((s) => s.items.length);
+  const allBooks = rows.filter((r) => r.category === "christmas-books");
+  const bookList = allBooks.filter(fits).slice(0, 12).map((r) => ({ title: r.name, ages: ageText(r), href: `/go/pick/${r.id}?src=box` }));
+  const res = json({ slots, books: allBooks.length, bookList }, env, req);
+  res.headers.set("Cache-Control", "public, max-age=300");
+  return res;
+}
+
 async function handleGo(req, env, ctx) {
   const url = new URL(req.url);
   const parts = url.pathname.split("/");
@@ -216,6 +249,7 @@ export default {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
     try {
       if (url.pathname === "/api/gifts/search") return await handleSearch(req, env, ctx);
+      if (url.pathname === "/api/gifts/box") return await handleBox(req, env);
       if (url.pathname.startsWith("/go/")) return await handleGo(req, env, ctx);
     } catch (e) {
       return json({ error: "Something went wrong. Please try again." }, env, req, 500);

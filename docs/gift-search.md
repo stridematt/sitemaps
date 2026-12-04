@@ -31,6 +31,13 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
   `/best-christmas-gifts-for-kids?list=<encoded>`; opening it shows "A gift list for you" with Check price links and
   "Add all to my list". Shared lists are validated: only `/go/<ASIN>` and `/go/pick/<id>` paths are accepted and
   titles are escaped.
+- **Need it fast?** panel: Prime free trial (bounty), Audible free trial (bounty), kids Kindle books, Kelsey's own
+  Kindle edition, Christmas train rides, Christmas events. The eGift card tile was removed because Amazon Gift Cards
+  pay no commission.
+- **More ways to give** (hidden until picks are live): "Build a Christmas Eve box" and "Christmas books". The widget
+  calls `GET /api/gifts/box?age=N`; if it returns no picks, nothing shows. The box has seven slots (pajamas, a
+  Christmas story, cocoa and treats, a quiet activity, movie night, keepsake and magic, one small gift) with up to
+  four picks each, and "Add a starter box to my list" saves the first pick of each slot.
 - The Black Friday and Cyber Monday banner is removed at runtime from Christmas guide pages.
 - Accessibility: labelled search, `aria-pressed` toggles, live result summary, 44px tap targets, sheet closes with
   Escape, reduced motion respected. On phones the pills and prompts scroll sideways.
@@ -83,6 +90,21 @@ age range and tags (`gifts/demand/build_picks.py` builds `gifts/demand/picks.sql
 - Once the Creators API works, each pick should be resolved to an ASIN, then promoted into `gift_items` with
   `curated = 0` and shown with a photo and live price.
 
+### Christmas books and Christmas Eve box picks
+
+`gifts/demand/extras.py` holds the candidates (23 books, 31 box items). They are inserted with `active = 0` and
+`source = 'candidate'`, so nothing shows until Kelsey approves.
+
+1. `wrangler d1 execute rally-events --remote --file=gifts/demand/extras_candidates.sql`
+2. Kelsey marks each row Yes, No or Maybe in her review sheet.
+3. Put the names marked Yes in a text file, one per line (the Pick column must match exactly), then run
+   `python3 gifts/demand/extras.py approve --file approved.txt > approve.sql` and
+   `wrangler d1 execute rally-events --remote --file=approve.sql`.
+4. Deploy the Worker (`/api/gifts/box` and the `christmasbooks` / `christmaseve` vocab tags are new).
+
+Categories: `christmas-books` for books, `box-pajamas`, `box-treats`, `box-activity`, `box-movie`, `box-magic`,
+`box-gift` for the box. Books also fill the box's story slot.
+
 ## Tables (all prefixed `gift_`)
 
 - `gift_items`, `gift_tags`, `gift_fts`: the curated catalog (ASIN, Kelsey's words, ages, tags).
@@ -114,7 +136,7 @@ and badge these as "More ideas". Confirm the current caching rules in the Operat
 
 ## Analytics (GA4)
 
-`gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Clicks are
+`gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Also `gift_fast_open` / `gift_fast_click` (item: prime, audible, kindle, rally, trains, events), `gift_beyond_open` (kind: box or books), `gift_box_add_all`. Clicks are
 also logged server side in `gift_clicks` with the search id and position, so revenue in Associates reports can be
 joined by date and ASIN.
 
