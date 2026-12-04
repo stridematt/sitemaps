@@ -323,6 +323,25 @@
     ]
    },
    {
+    "h": "Pleasant Lake and its depot",
+    "p": [
+     "Pleasant Lake was once a resort town and a shipping point, loading ice cut from the lake, gravel, lumber, brick and livestock. Its 1882 Lake Shore and Michigan Southern depot still stands and is listed on the National Register of Historic Places, and across the tracks are the stone footings of an old water tank from the steam era. North of town the line crosses Pigeon Creek on its way toward Long Lake and Mongo."
+    ]
+   },
+   {
+    "h": "The engine up front",
+    "p": [
+     "The railroad's Christmas Train photos show Nickel Plate Road No. 358 at the head of the train. It is an SD9 diesel, one of 20 the Nickel Plate bought to replace its steam engines, and the only operating Nickel Plate SD9 that looks as it did when new. Volunteers spent six years and more than 13,000 hours restoring it, and it returned to service in 2024. When it is in the shop, a vintage Indiana Northeastern diesel takes its place.",
+     "The two private cars sold for this train, Lawton Park and Centlivre Park, are the group's open-window cars. Its first-class cars include the Silver Diner, New York Central No. 48 and the Pullman car Kitchi Gammi Club, though not every train carries every car."
+    ]
+   },
+   {
+    "h": "Angola and the lakes",
+    "p": [
+     "Pleasant Lake is a few miles from Angola, a town founded in 1838 whose 1868 courthouse is topped by a fish weathervane, for a county that claims 101 lakes. Pokagon State Park, with its refrigerated toboggan slide and the Potawatomi Inn, is nearby too, which makes a Saturday train and a Sunday at the park an easy weekend for families from Fort Wayne."
+    ]
+   },
+   {
     "h": "Who runs it",
     "p": [
      "The train is a fundraiser run by the volunteers of the Fort Wayne Railroad Historical Society under its Indiana Rail Experience name, and all proceeds go to local railroad preservation. The same group ran the shorter Reindeer Run in Edon, Hudson and South Milford over Thanksgiving weekend."
@@ -353,14 +372,20 @@
    [
     "Can I get a refund?",
     "Yes, 30 or more days before travel. Later cancellations get a credit."
+   ],
+   [
+    "What locomotive pulls the Indiana Christmas Train?",
+    "The railroad's photos show Nickel Plate Road No. 358, a restored SD9 diesel; a vintage Indiana Northeastern diesel fills in when it is being serviced."
    ]
   ],
   "teaser": "A 90-minute Santa train from Pleasant Lake near Fort Wayne on eight December dates. Every date was down to limited availability.",
   "sources": [
    "https://www.indianarailexperience.org/christmas-trains/",
-   "https://fortwaynerailroad.ticketspice.com/christmas-train"
+   "https://fortwaynerailroad.ticketspice.com/christmas-train",
+   "https://www.indianarailexperience.org/tour-our-train/",
+   "https://www.indianarailexperience.org/our-route/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://fortwaynerailroad.ticketspice.com/christmas-train"
  },
  "in-reindeer-run": {
@@ -374,9 +399,28 @@
     ]
    },
    {
-    "h": "Go to Pleasant Lake instead",
+    "h": "Three towns on the old Wabash",
     "p": [
-     "The Indiana Christmas Train is the same organization's longer ride: 90 minutes from Pleasant Lake with Santa on every train, on December 5, 6, 12, 13, 19, 20, 21 and 22, 2026. When this page was checked, every one of those dates was down to limited availability. Deluxe Coach is $35 or $45 a seat, or $135 for a Family Package of four, and lap children 3 and under ride free in Deluxe Coach."
+     "All three Reindeer Run towns sit on what was the Wabash Railroad's Fourth District, the line the Indiana Northeastern now runs between Ohio and the end of track west of South Milford. Each has its own railroad story, and the train spent one day in each.",
+     "Edon, Ohio, got its rails in 1893, in time to carry travelers to the World's Columbian Exposition in Chicago, and its Wabash depot now sits preserved in a public park. Ashley was founded as a company town in 1892 and named for Wabash president O. D. Ashley; it was once a division point on the Detroit to Chicago line. Next door, Hudson is home to the Indiana Northeastern's main locomotive and maintenance shop. South Milford is where the whole railroad began: the owners of South Milford Grain formed the Pigeon River Railroad more than 30 years ago to save the nearly abandoned lines their elevator relied on, and that became the Indiana Northeastern."
+    ]
+   },
+   {
+    "h": "Where the trains boarded",
+    "p": [
+     "Edon trains boarded at 206 South Michigan Street; the Ashley and Hudson trains at 5530 West Indiana 4, Hudson; and South Milford's at 7570 790 E. Each town ran the train for a single day, with its own local holiday activities alongside, so the Reindeer Run felt more like a town party with a train in it than a trip out from a big station."
+    ]
+   },
+   {
+    "h": "Shorter, and cheaper, by design",
+    "p": [
+     "At one hour, the Reindeer Run was half an hour shorter than the flagship Christmas Train from Pleasant Lake, and a child's Deluxe Coach seat cost $17 against $35 or more. That made it a gentle first train ride for toddlers and a cheap outing for a big family. It ran behind a historic diesel, with one First Class car, the Silver Diner, for families who booked a $225 table for four with refreshments and holiday treats."
+    ]
+   },
+   {
+    "h": "In December, ride from Pleasant Lake",
+    "p": [
+     "The same volunteers' 90-minute Indiana Christmas Train runs from Pleasant Lake, near Angola, on eight dates between December 5 and 22. It costs more and was down to limited seats on every date when we checked, so book soon if you want it."
     ]
    },
    {
@@ -408,14 +452,23 @@
    [
     "How long was the Reindeer Run?",
     "About one hour."
+   ],
+   [
+    "Where did the Reindeer Run board in Hudson?",
+    "At 5530 West Indiana 4, Hudson, for the Ashley and Hudson trains on November 28."
+   ],
+   [
+    "Will the Reindeer Run come back?",
+    "The railroad calls it a new traveling holiday tradition for northeast Indiana and northwest Ohio and keeps a mailing list for future events."
    ]
   ],
   "teaser": "The Reindeer Run went to Edon, Hudson and South Milford over Thanksgiving weekend. The Pleasant Lake Christmas Train still runs in December.",
   "sources": [
    "https://www.indianarailexperience.org/reindeer-run/",
-   "https://www.indianarailexperience.org/christmas-trains/"
+   "https://www.indianarailexperience.org/christmas-trains/",
+   "https://www.indianarailexperience.org/our-route/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://www.indianarailexperience.org/christmas-trains/"
  }
 }
