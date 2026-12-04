@@ -859,3 +859,14 @@ document.querySelectorAll(".rtt-house-ad");})();`;
   ok("city pages");
 }
 console.log(`${n} train tests passed`);
+
+// FHDN referral links (Dec 4 2026): the Worker's map matches tools/trains/fhdn.json, and a mapped ride books through it
+{
+  const fs = await import("node:fs");
+  const FH = await import("../src/fhdn.js");
+  const J = JSON.parse(fs.readFileSync(new URL("../../tools/trains/fhdn.json", import.meta.url), "utf8"));
+  const assert = (await import("node:assert/strict")).default;
+  assert.deepEqual(FH.FHDN_RIDES, J.rides, "fhdn.js matches tools/trains/fhdn.json");
+  assert.equal(FH.fhdnLink("tvrail", 257268), "https://fareharbor.com/embeds/book/tvrail/items/257268/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&bookable-only=yes&full-items=yes&marketplace=yes&flow=no");
+  console.log("fhdn links ok");
+}
