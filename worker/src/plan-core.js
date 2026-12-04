@@ -826,15 +826,15 @@ var CSS = [
 '.rpl-intro__art{flex:none;width:64px;height:64px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 28%,#3a5288 0%,#1c2a4a 70%);box-shadow:0 0 0 3px #f2c14e}',
 '.rpl-intro__art svg,.rpl-intro__art img{display:block;width:64px;height:64px}',
 '.rpl-intro__t{flex:1;min-width:0}',
-'.rpl-intro p.rpl-intro__k{margin:0 0 4px !important;font:800 12.5px/1.3 "Nunito",sans-serif !important;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e !important}',
-'.rpl-intro h2.rpl-intro__h{margin:0 0 8px !important;font:600 24px/1.2 "Fraunces",Georgia,serif !important;color:#fff !important}',
-'.rpl-intro p.rpl-intro__p{margin:0 0 14px !important;font:400 16px/1.5 "Nunito",sans-serif !important;color:#dfe5f1 !important}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__k{margin:0 0 4px !important;font:800 12.5px/1.3 "Nunito",sans-serif !important;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e !important}',
+'html body .rpl-intro.rpl-intro h2.rpl-intro__h{margin:0 0 8px !important;font:600 24px/1.2 "Fraunces",Georgia,serif !important;color:#fff !important}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__p{margin:0 0 14px !important;font:400 16px/1.5 "Nunito",sans-serif !important;color:#dfe5f1 !important}',
 '.rpl-intro__b{display:flex;flex-wrap:wrap;gap:10px}',
 '.rpl-intro__b .rpl-btn{min-height:46px;padding:10px 20px}',
 '.rpl-intro__b .rpl-btn:not(.rpl-btn--main){background:transparent;border-color:rgba(255,255,255,.4);color:#fff}',
-'.rpl-intro p.rpl-intro__have{margin:12px 0 0 !important;font-size:15px !important}',
-'.rpl-intro .rpl-linkbtn{color:#f2c14e;padding:4px 0}',
-'@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}.rpl-intro h2.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__have{margin:12px 0 0 !important;font-size:15px !important}',
+'html body .rpl-intro .rpl-linkbtn{color:#f2c14e !important;padding:4px 0}',
+'@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}html body .rpl-intro.rpl-intro h2.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1319,7 +1319,8 @@ return h + '</div></div>';
 function introCard() {
 if (LANG !== 'en' || !/^(guide|city)$/.test(PAGE_TYPE) || document.querySelector('.rpl-intro')) return;
 var first = document.querySelector('section.rtt-pe-ride[data-cal]'); if (!first) return;
-var box0 = first.closest('.rtt-post') || first.parentNode, at = box0.querySelector('h2') || first;
+var posts = [], e0 = first; while ((e0 = e0.parentElement && e0.parentElement.closest('.rtt-post'))) posts.push(e0);
+var box0 = posts[posts.length - 1] || first.closest('.rtt-post') || first.parentNode, at = box0.querySelector('h2') || first;
 var box = document.createElement('aside'); box.className = 'rpl-intro'; box.setAttribute('aria-label', tr('intro_k'));
 box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><h2 class="rpl-intro__h">' + T('intro_h') + '</h2><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
 '<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + ICON.plus + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-btn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
