@@ -9332,15 +9332,15 @@ var RTT_REDIRECTS = {
 // slug, so the counts still find the event.
 /* Dec 4 2026 (Matt: "no index the entire Christmas Eve section from Google until I am done with it ... it needs to follow the
    same architecture where it is on Bing and ChatGPT and everyone else but not Google"): every church page (/churches/...)
-   and every Christmas Eve services page (the hub, the country collections and their city pages) is held out of Google
-   only: the googlebot meta and header say noindex, follow (as the this-weekend pages do, weekendNoGoogle), Bing, OAI-SearchBot
+   is held out of Google only. Narrowed to churches the same day after Search Console (last 30 days): the Christmas Eve hub,
+   country and city pages bring about 6,600 Google clicks, the church pages about 98, so the services pages stay indexable. The hold works like this: the googlebot meta and header say noindex, follow (as the this-weekend pages do, weekendNoGoogle), Bing, OAI-SearchBot
    and every visitor get the page as usual. The sitemaps Google reads drop these pages and /sitemap-bing-events.xml (in the
    Bing index, /sitemap-bing.xml) lists them. robots.txt is untouched: Google has to crawl a page to see the noindex.
    To release the section, set EVE_HOLD to false and deploy. */
 var EVE_HOLD = true;
 function isEveSection(path) {
   const p = normPath(path);
-  return /^\/churches\/[a-z0-9-]+$/.test(p) || isServicesPath(p);
+  return /^\/churches\/[a-z0-9-]+$/.test(p);
 }
 __name(isEveSection, "isEveSection");
 function dropEveFromSitemap(xml, held) {
