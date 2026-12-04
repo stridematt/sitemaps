@@ -68,7 +68,20 @@ test('JSON-LD: only entries for dropped churches are removed; the ItemList, @gra
   const out = JSON.parse(r.html.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'];
   const list = out.find((n) => n['@type'] === 'ItemList');
   assert.ok(list, 'ItemList kept');
-  assert.deepEqual(list.itemListElement.map((e) => e.item.name), ['Other', 'Unknown Kirche']);
+  assert.deepEqual(list.itemListElement.map((e) => e.item.name), ['Other', 'Unknown Kirche', 'Plymouth Church']);
   assert.deepEqual(out.filter((n) => n['@type'] === 'Event').map((e) => e.location.name), ['Other']);
   assert.ok(out.find((n) => n['@type'] === 'CollectionPage'));
+});
+
+test('JSON-LD: a church card the list lacks is added to the ItemList, positions renumbered', () => {
+  const ld = { '@graph': [ { '@type': 'ItemList', numberOfItems: 2, itemListElement: [
+    { '@type': 'ListItem', position: 1, item: { '@type': 'Church', name: 'Calvary Church', url: 'https://x.com/churches/calvary-church-new-york-ny' } },
+    { '@type': 'ListItem', position: 2, item: { '@type': 'Church', name: 'Other', url: 'https://x.com/churches/other-church-new-york-ny' } } ] } ] };
+  const html = page.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>');
+  const r = syncGuideHtml(html, { name: 'New York City' }, churches, services, 'America/New_York');
+  const list = JSON.parse(r.html.match(/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph'][0];
+  const names = list.itemListElement.map((e) => e.item.name);
+  assert.ok(names.includes('Other') && names.includes('Plymouth Church') && names.includes('Unknown Kirche') && !names.includes('Calvary Church'));
+  assert.equal(list.numberOfItems, names.length);
+  assert.deepEqual(list.itemListElement.map((e) => e.position), names.map((_, i) => i + 1));
 });

@@ -122,7 +122,30 @@ export function syncGuideHtml(html, city, churches, services, tz) {
     (x.item && typeof x.item === "object" && typeof x.item.name === "string" && goneNames.includes(x.item.name)) ||
     (x["@type"] === "Event" && x.location && !Array.isArray(x.location) && goneNames.includes(x.location.name)));
   const prune = (v) => Array.isArray(v) ? v.filter((x) => !isGone(x)).map(prune) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prune(x)])) : v;
-  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, c) => { try { return a + JSON.stringify(prune(JSON.parse(j))).replace(/</g, "\\u003c") + c; } catch (e) { return m; } });
+  // every church card on the page is a church in the structured list too (the page says "N churches listed", so the list holds N)
+  const cardChurches = [...out.matchAll(/<article class="c2-card"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => {
+    const name = m[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+    const href = (/href="(\/churches\/[a-z0-9-]+)"/.exec(m[1]) || [])[1];
+    return { name, href };
+  }).filter((x) => x.name);
+  const addMissing = (g) => {
+    const lists = [];
+    const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") { if (v["@type"] === "ItemList" && Array.isArray(v.itemListElement) && v.itemListElement.some((e) => e && e.item && /Church|Cathedral|Chapel|PlaceOfWorship/.test(String(e.item["@type"] || "")))) lists.push(v); Object.values(v).forEach(walk); } };
+    walk(g);
+    for (const l of lists) {
+      const have = new Set(l.itemListElement.map((e) => e && e.item && e.item.name));
+      for (const c of cardChurches) {
+        if (have.has(c.name)) continue;
+        const item = { "@type": "Church", name: c.name }; if (c.href) item.url = "https://www.rallytakesthetrain.com" + c.href;
+        l.itemListElement.push({ "@type": "ListItem", position: l.itemListElement.length + 1, item });
+        have.add(c.name);
+      }
+      l.itemListElement.forEach((e, i) => { if (e && typeof e === "object") e.position = i + 1; });
+      if ("numberOfItems" in l) l.numberOfItems = l.itemListElement.length;
+    }
+    return g;
+  };
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, c) => { try { return a + JSON.stringify(addMissing(prune(JSON.parse(j)))).replace(/</g, "\\u003c") + c; } catch (e) { return m; } });
   return { html: out, rows: N, was: oldN ? +oldN : null, dropped: gone, added: kept.filter((k) => k.add).length };
 }
 
