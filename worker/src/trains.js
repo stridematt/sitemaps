@@ -2071,9 +2071,10 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const pick = runs.length && t.book ? trPicker(t, byDay, day, tiers, st) : "";
   const prices = tiers.length ? `<h2 class="rtt-wk__h2" id="tr-prices">${TR_YEAR} ticket prices</h2><table class="rtt-tr__px"><thead><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${tiers.map(([l, pr, n]) => `<tr><th scope="row">${trEsc(l)}${n ? `<small>${trEsc(n)}</small>` : ""}</th><td>${+pr === 0 ? "Free" : "$" + (+pr % 1 ? (+pr).toFixed(2) : +pr)}</td></tr>`).join("")}</tbody></table>${t.fee_note ? `<p class="rtt-tr__note">${trEsc(t.fee_note)}</p>` : ""}` : "";
   const order = trStateOrder(t, T), oi = order.indexOf(t), prev = oi > 0 ? order[oi - 1] : order[order.length - 1], next = oi >= 0 && oi < order.length - 1 ? order[oi + 1] : order[0];
+  const bcM = trRideMetro(t, T);
   const wkN = (T.byState.get(t.state) || []).filter((x) => trRunsOn(x, trWeekend(day)).length).length;
   const body = `${trPageCss(deps)}${TR_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
-<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
+<nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
 <h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
 <div class="rtt-ride-tags">${trTags(t, day)}</div>
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
@@ -2081,7 +2082,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
 ${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="noopener" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${t.museum ? `<a class="rtt-tr__book rtt-tr__book--ghost" href="${trEsc(t.museum)}">About ${trEsc(trClip(t.railroad, 40))}</a>` : ""}
 ${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
-${sisHtml}${trRideMetros(t, T)}${trPolarWatchRead(t)}${trGifts(t, nmB)}
+${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}${trGifts(t, nmB)}
 ${trDayOutHtml(t, T, out, day)}
 ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Christmas trains in ${trEsc(sn)}` : `More Christmas trains near ${trEsc(t.town || sn)}`, trEsc(trClip(near.map(([x]) => trShortName(x)).join(", "), 90)), `<ul class="rtt-rp__near" role="list">${near.map(([x, d]) => trNearCard(x, day, d, x.st !== t.st, t)).join("")}</ul>`) : ""}
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", trEsc(trLivePeek(t, sn)), `<p class="rtt-rp__lvp">${trEsc(trLiveLine(t, sn, nmB, day))}</p><div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
@@ -2097,7 +2098,7 @@ ${trNextUp()}</nav></div></div>`;
       breadcrumb: { "@id": url + "#trains-breadcrumb" }, lastReviewed: (trState.data && trState.data.generated || "").slice(0, 10) || undefined, reviewedBy: { "@id": TR_ORG }, publisher: { "@id": TR_ORG },
       ...(img ? { primaryImageOfPage: img.objs[2] } : {}), relatedLink: [TR_SITE + trGuideUrl(t.state), TR_SITE + trWkUrl(t.state), TR_SITE + TR_HUB, ...near.map(([x]) => TR_SITE + x.page)],
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".rtt-ag__sum", ".rtt-wk__qa"] } },
-    trBreadcrumb(url, [["Home", "/"], ["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], [nm, t.page]]),
+    trBreadcrumb(url, [["Home", "/"], ["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], ...(bcM ? [[`Near ${trMetroTitleName(bcM)}`, trMetroUrl(bcM)]] : []), [nm, t.page]]),
     { "@type": "FAQPage", "@id": url + "#qa", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
   // an Event needs a start date (Google rejects one without); a ride whose railroad has not published its first date
   // is described as a TouristTrip until it does
@@ -2403,6 +2404,16 @@ var TR_METROS = [
   { slug: "san-francisco-bay-area", name: "the San Francisco Bay Area", short: "the Bay Area", st: "california", ab: "CA", lat: 37.7749, lng: -122.4194, ev: "/christmas-events/san-francisco-ca", from: "San Francisco" },
   { slug: "sacramento", name: "Sacramento", short: "Sacramento", st: "california", ab: "CA", lat: 38.5816, lng: -121.4944, ev: "/christmas-events/sacramento-ca", from: "downtown Sacramento" },
   { slug: "milwaukee", name: "Milwaukee", short: "Milwaukee", st: "wisconsin", ab: "WI", lat: 43.0389, lng: -87.9065, ev: "/christmas-events/milwaukee-wi", from: "downtown Milwaukee" },
+  { slug: "philadelphia", name: "Philadelphia", short: "Philadelphia", st: "pennsylvania", ab: "PA", lat: 39.9526, lng: -75.1652, ev: "/christmas-events/philadelphia-pa", from: "Center City" },
+  { slug: "washington-dc", name: "Washington, DC", short: "DC", st: "maryland", ab: "DC", lat: 38.9072, lng: -77.0369, ev: null, from: "the National Mall" },
+  { slug: "baltimore", name: "Baltimore", short: "Baltimore", st: "maryland", ab: "MD", lat: 39.2904, lng: -76.6122, ev: "/christmas-events/baltimore-md", from: "the Inner Harbor" },
+  { slug: "pittsburgh", name: "Pittsburgh", short: "Pittsburgh", st: "pennsylvania", ab: "PA", lat: 40.4406, lng: -79.9959, ev: "/christmas-events/pittsburgh-pa", from: "downtown Pittsburgh" },
+  { slug: "columbus", name: "Columbus", short: "Columbus", st: "ohio", ab: "OH", lat: 39.9612, lng: -82.9988, ev: "/christmas-events/columbus-oh", from: "downtown Columbus" },
+  { slug: "cleveland", name: "Cleveland", short: "Cleveland", st: "ohio", ab: "OH", lat: 41.4993, lng: -81.6944, ev: "/christmas-events/cleveland-oh", from: "downtown Cleveland" },
+  { slug: "detroit", name: "Detroit", short: "Detroit", st: "michigan", ab: "MI", lat: 42.3314, lng: -83.0458, ev: "/christmas-events/detroit-mi", from: "downtown Detroit" },
+  { slug: "charlotte", name: "Charlotte", short: "Charlotte", st: "north-carolina", ab: "NC", lat: 35.2271, lng: -80.8431, ev: "/christmas-events/charlotte-nc", from: "Uptown Charlotte" },
+  { slug: "denver", name: "Denver", short: "Denver", st: "colorado", ab: "CO", lat: 39.7392, lng: -104.9903, ev: "/christmas-events/denver-co", from: "downtown Denver" },
+  { slug: "minneapolis-st-paul", name: "Minneapolis-St. Paul", short: "the Twin Cities", st: "minnesota", ab: "MN", lat: 44.9778, lng: -93.265, ev: "/christmas-events/minneapolis-mn", from: "downtown Minneapolis" },
   { slug: "new-orleans", name: "New Orleans", short: "New Orleans", st: "louisiana", ab: "LA", lat: 29.9511, lng: -90.0715, ev: "/christmas-events/new-orleans-la", from: "the French Quarter" }
 ];
 function trCap1(x) { return x.replace(/^\w/, (c) => c.toUpperCase()); }
@@ -2701,16 +2712,55 @@ ${trNextUp()}</div></div><nav class="rtt-jump" aria-label="Jump to a section">${
 }
 // a row of city chips for the hub and the state guides
 // on a ride page: "From Chicago: about 35 miles west" and a link to that city's page
-function trRideMetros(t, T) {
+// the city page in a ride's breadcrumb: the nearest big-city page in the ride's own state that lists it
+// (Home > Christmas Train Rides > New York > Near New York City > Holiday Nostalgia Train)
+function trRideMetro(t, T) {
+  const all = trMetrosFor(t, T).map((m) => [m, trMetroLive(m, T).find((y) => y.t === t)]).sort((a, b) => a[1].mi - b[1].mi);
+  const own = all.filter(([m]) => m.st === t.state), cross = all.filter(([m, x]) => m.st !== t.state && x.mi <= 60);
+  return (own[0] || cross[0] || [null])[0];
+}
+var TR_RPMT_CSS = `<style id="rtt-rpmt-css">
+.rtt-rpmt{margin:18px 0 0;padding:18px 18px 16px;border-radius:20px;background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 75%);color:#c9d2e0}
+.rtt-post .rtt-rpmt__k{margin:0 0 4px!important;font:800 11.5px/1.3 "Nunito",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e!important}
+.rtt-post .rtt-rpmt__h{margin:0 0 6px!important;font:600 clamp(20px,3vw,24px)/1.25 "Fraunces",Georgia,serif!important;color:#fff!important}
+.rtt-post .rtt-rpmt__p{margin:0 0 10px!important;font:500 15.5px/1.55 "Nunito",sans-serif!important;color:#c9d2e0!important}
+.rtt-post .rtt-rpmt__p b{color:#fff}.rtt-post .rtt-rpmt__p a{color:#f2c14e!important;font-weight:800}
+.rtt-post ul.rtt-rpmt__l{list-style:none!important;margin:0 0 12px!important;padding:0!important;display:grid;gap:6px}
+.rtt-post ul.rtt-rpmt__l li{margin:0!important;padding:0!important}.rtt-post ul.rtt-rpmt__l li::before{content:none!important;display:none!important}
+.rtt-post .rtt-rpmt__l a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:10px 12px;border-radius:14px;background:#ffffff10;color:#fbf5ea!important;text-decoration:none!important}
+.rtt-post .rtt-rpmt__l a:hover{background:#ffffff1c}
+.rtt-rpmt__mi{grid-row:span 2;font:600 20px/1 "Fraunces",Georgia,serif;color:#f2c14e;text-align:center}.rtt-rpmt__mi small{display:block;font:800 10px/1.4 "Nunito",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#a9b4c6}
+.rtt-rpmt__n{font:700 15px/1.3 "Fraunces",Georgia,serif;color:#fff}.rtt-rpmt__m{font:600 12.5px/1.4 "Nunito",sans-serif;color:#a9b4c6}
+.rtt-rpmt__s{grid-row:span 2;font:800 11.5px/1.3 "Nunito",sans-serif;color:#7fc79b}.rtt-rpmt__s.is-few{color:#f2c14e}
+.rtt-rpmt__go{display:flex;flex-wrap:wrap;gap:8px 10px}
+.rtt-post a.rtt-rpmt__b{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 16px;border-radius:14px;background:#f2c14e;color:#152033!important;font:800 14.5px/1.25 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-post a.rtt-rpmt__b.is-ghost{background:transparent;border:2px solid #ffffff40;color:#fff!important}
+@media (max-width:620px){.rtt-post a.rtt-rpmt__b{width:100%;justify-content:space-between}}
+</style>`;
+function trRideMetros(t, T, day) {
   const ms = trMetrosFor(t, T); if (!ms.length) return "";
-  return `<p class="rtt-wk__a rtt-rp__metro" style="margin:14px 0 0!important">${ms.map((m) => {
+  day = day || trLocal(t.tz).day;
+  const bm = trRideMetro(t, T);
+  const order = ms.slice().sort((a, b) => (b === bm) - (a === bm));
+  const extra = order.slice(1, 3).map((m) => { const lv = trMetroLive(m, T), x = lv.find((y) => y.t === t); return `<a href="${trMetroUrl(m)}">${Math.max(5, Math.round(x.mi / 5) * 5)} miles from ${trEsc(m.from)}: all ${lv.length} trains near ${trEsc(trMetroTitleName(m))}</a>`; });
+  const cards = order.slice(0, 1).map((m) => {
     const lv = trMetroLive(m, T), x = lv.find((y) => y.t === t), i = lv.indexOf(x), mi = Math.max(5, Math.round(x.mi / 5) * 5), dr = trDriveLabel(x.mi), N = trEsc(trMetroTitleName(m));
-    const link = `<a href="${trMetroUrl(m)}">${i === 0 ? `the closest of ${lv.length} Christmas trains near ${N}` : `${lv.length} Christmas trains near ${N}, nearest first`}</a>`;
-    const sib = lv.filter((y) => y.t.town === t.town).indexOf(x);
-    return ((arr) => arr[(sib + trHash(m.slug + "|" + t.town)) % arr.length])([`<b>From ${trEsc(m.from)}:</b> about ${mi} miles ${x.dir}, roughly ${dr}${x.via ? ` by way of ${x.via}` : ""}. It is ${i === 0 ? "" : `number ${i + 1} of `}${link}.`,
-      `<b>Driving from ${trEsc(m.short)}?</b> Plan on about ${dr} (${mi} miles ${x.dir}${x.via ? `, via ${x.via}` : ""}). See ${i === 0 ? "why it is " : "how it compares with "}${link}.`,
-      `<b>${trEsc(trCap1(m.short))} families:</b> ${mi} miles ${x.dir} of ${trEsc(m.from)}, around ${dr} by car${x.via ? ` via ${x.via}` : ""}. ${i === 0 ? `It is ${link}` : `See all ${link}`}.`]);
-  }).join(" ")}</p>`;
+    const sib = lv.filter((y) => y.t.town === t.town).indexOf(x), pick = (arr) => arr[(sib + trHash(m.slug + "|" + t.town)) % arr.length];
+    const ord = ["", "", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth"][i + 1] || `number ${i + 1}`;
+    const h = i === 0 ? `The closest Christmas train to ${N}` : `The ${ord} closest of ${lv.length} Christmas trains near ${N}`;
+    const line = pick([`<b>From ${trEsc(m.from)}:</b> about ${mi} miles ${x.dir}, roughly ${dr}${x.via ? ` by way of ${trEsc(x.via)}` : ""}.`,
+      `<b>Driving from ${trEsc(m.short)}?</b> Plan on about ${dr} (${mi} miles ${x.dir}${x.via ? `, via ${trEsc(x.via)}` : ""}).`,
+      `<b>${trEsc(trCap1(m.short))} families:</b> ${mi} miles ${x.dir} of ${trEsc(m.from)}, around ${dr} by car${x.via ? ` via ${trEsc(x.via)}` : ""}.`]);
+    // this ride's neighbours on the city's list: the next one closer to the city and the next one farther out
+    // (with tickets), so each ride page shows its own place in the city's line-up
+    const ok = (y) => y !== x && y.t.page !== t.page && trCmpState(y.t, day)[0] <= 1;
+    const closer = lv.slice(0, i).reverse().find(ok), farther = lv.slice(i + 1).find(ok), others = [closer, farther].filter(Boolean);
+    const li = others.map((y) => { const nx = trNextRun(y.t, day), st = trCmpState(y.t, day); return `<li><a href="${trEsc(y.t.page)}" data-tr-go data-mt-from="${trEsc(m.slug)}"><span class="rtt-rpmt__mi">${Math.max(5, Math.round(y.mi / 5) * 5)}<small>mi</small></span><span class="rtt-rpmt__n">${trEsc(y.t.licensed && y.t.town ? `${String(y.t.town).split(" to ")[0]} Polar Express` : trShortName(y.t))}</span><span class="rtt-rpmt__s${st[2] === "few" ? " is-few" : ""}">${trEsc(st[1])}</span><span class="rtt-rpmt__m">${trEsc([`${String(y.t.town || "").split(" to ")[0]}, ${y.t.st}`, nx ? `next ${trDateShort(nx)}` : "", trPrice(y.t)].filter(Boolean).join(" · "))}</span></a></li>`; }).join("");
+    const evC = m.ev ? (() => { for (const v of Object.values(T.links || {})) for (const [p, n, c] of (v && v.cities) || []) if (p === m.ev) return c; for (const y of T.uniq) if (y.near_city && y.near_city[0] === m.ev) return y.near_city[2]; return null; })() : null;
+    return `<section class="rtt-rpmt" aria-labelledby="rpmt-${trEsc(m.slug)}"><p class="rtt-rpmt__k">Christmas trains near ${N}</p><h2 class="rtt-rpmt__h" id="rpmt-${trEsc(m.slug)}">${h}</h2><p class="rtt-rpmt__p">${line}${others.length ? ` ${closer && farther ? pick(["One stop closer to the city, and one farther out:", `Its neighbours on the ${trEsc(m.short)} list:`, "Either side of it by distance:"]) : closer ? "Closer to the city, with seats:" : "The next one out, with seats:"}` : ""}</p>${li ? `<ul class="rtt-rpmt__l" role="list">${li}</ul>` : ""}
+<div class="rtt-rpmt__go"><a class="rtt-rpmt__b" href="${trMetroUrl(m)}" data-mt-from-ride="${trEsc(t.id)}">Compare all ${lv.length} trains near ${N} by drive time<span aria-hidden="true">→</span></a>${m.ev ? `<a class="rtt-rpmt__b is-ghost" href="${trEsc(m.ev)}">${evC ? `${evC} ` : ""}Christmas events in ${N}<span aria-hidden="true">→</span></a>` : ""}</div></section>`;
+  }).join("");
+  return TR_RPMT_CSS + cards.replace(/<\/section>$/, extra.length ? `<p class="rtt-rpmt__p" style="margin:12px 0 0!important">Also ${extra.join(" · ")}.</p></section>` : "</section>");
 }
 function trMetroChips(T, list, label) {
   const ms = (list || TR_METROS).filter((m) => trMetroOk(m, T)); if (!ms.length) return "";
@@ -2744,6 +2794,7 @@ function trLdImgLicense(html) {
   });
 }
 function trEventLayer(html, t, T) {
+  const bcM = trRideMetro(t, T);
   const url = TR_SITE + t.page, day = trLocal(t.tz).day, sn = trStateName(t), nm = trShortName(t);
   let out = html;
   const titles = trTitleOpts(nm, t);
@@ -2752,7 +2803,7 @@ function trEventLayer(html, t, T) {
   const near = T.uniq.filter((x) => x !== t && x.lat != null).map((x) => [x, trMiles(t, x)]).filter(([, d]) => d < 200).sort((a, b) => a[1] - b[1]).slice(0, 4);
   const runs = t.exact && t.dates ? t.dates.filter((d) => d >= day) : [];
   const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-event" aria-labelledby="tr-ev">
-<nav class="rtt-tr__bc" aria-label="Breadcrumb"><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span><span>${trEsc(nm)}</span></nav>
+<nav class="rtt-tr__bc" aria-label="Breadcrumb"><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span>${trEsc(nm)}</span></nav>
 <h2 class="rtt-tr__h2" id="tr-ev">The train ride at a glance</h2><div class="rtt-ride-tags">${trTags(t, day)}</div>
 <dl class="rtt-tr__facts">${[["Railroad", trEsc(t.railroad)], ["Boards at", trEsc(t.station)], ["Season", trEsc(t.season)], ["Ride length", trEsc(t.length)], ["Price", trEsc(t.price)], ["Best ages", trEsc(t.best_ages)]].filter((x) => x[1]).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
 ${runs.length ? `<div class="rtt-tr__cal" aria-label="Running days">${runs.slice(0, 30).map((d) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}</i></span>`).join("")}</div>` : ""}
@@ -2802,7 +2853,7 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
       ev.keywords = mine.keywords;
       const place = trPlace(t);
       if (ev.location && typeof ev.location === "object" && !Array.isArray(ev.location)) { if (!ev.location.geo && place.geo) ev.location.geo = place.geo; if (place.amenityFeature) ev.location.amenityFeature = place.amenityFeature; }
-      g.push(trRailroad(t), trTrip(t, url), trBreadcrumb(url, [["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], [nm, t.page]]));
+      g.push(trRailroad(t), trTrip(t, url), trBreadcrumb(url, [["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], ...(bcM ? [[`Near ${trMetroTitleName(bcM)}`, trMetroUrl(bcM)]] : []), [nm, t.page]]));
       const trip = g[g.length - 2]; trip.subjectOf = { "@id": ev["@id"] || url + "#event" }; trip.itinerary.itemListElement[0].item = ev.location && ev.location["@id"] ? { "@id": ev.location["@id"] } : { "@type": "Place", name: t.station || t.town, address: trAddress(t) };
       if (!j["@graph"]) return `<script type="application/ld+json"${a}>${trJson({ "@context": "https://schema.org", "@graph": g })}</script>`;
       return `<script type="application/ld+json"${a}>${trJson(j)}</script>`;
@@ -3683,7 +3734,7 @@ function trCityLayer(html, T, path) {
   const day = trLocal(near[0][0].tz).day;
   const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-city" aria-labelledby="tr-city"><h2 class="rtt-tr__h2" id="tr-city">Christmas trains near ${trEsc(city)}</h2>
 <ul class="rtt-tr__list" role="list">${near.map(([t, d]) => trRow(t, day, { miles: d < 5 ? null : d, withState: true })).join("")}</ul>
-<a class="rtt-tr__all rtt-tr__all--ghost" href="${trGuideUrl(near[0][0].state)}"><span>Every Christmas train in ${trEsc(trStateName(near[0][0]))}</span><span aria-hidden="true">→</span></a></section>`;
+${(() => { const m = TR_METROS.find((x) => x.ev === path && trMetroOk(x, T)); return m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}"><span>All ${trMetroLive(m, T).length} Christmas trains near ${trEsc(trMetroTitleName(m))}, by drive time</span><span aria-hidden="true">→</span></a>` : ""; })()}<a class="rtt-tr__all rtt-tr__all--ghost" href="${trGuideUrl(near[0][0].state)}"><span>Every Christmas train in ${trEsc(trStateName(near[0][0]))}</span><span aria-hidden="true">→</span></a></section>`;
   const at = html.search(/<span class="rtt-fp__a" id="weekly-emails"|<section[^>]*id="weekly-emails"|<[a-z]+[^>]*id="weekly-emails"|<h2[^>]*id="faq"/);
   if (at < 0) return null;
   return html.slice(0, at) + block + html.slice(at);
@@ -3830,7 +3881,7 @@ async function trEventLinks(html, ctx, env) {
 }
 
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
-export { trMetroPage, trMetroEventsPick, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
+export { trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
 export { trPexAdJs, TR_PEX_SLIDE };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
