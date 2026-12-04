@@ -107,6 +107,7 @@ CREATE TABLE IF NOT EXISTS ce_streams (
   channel_id   TEXT,                       -- YouTube UC… id
   embed_ref    TEXT,                       -- YouTube uploads playlist (UU…) or playlist id the player loads
   channel_url  TEXT,
+  channel_name TEXT,                       -- how the channel is titled on YouTube
   streams_live INTEGER NOT NULL DEFAULT 0, -- streams its regular services live
   christmas_eve_confirmed INTEGER NOT NULL DEFAULT 0, -- the church says Christmas Eve will be streamed
   source_url   TEXT,
@@ -178,3 +179,25 @@ ORDER BY ci.flagship DESC, ci.name, c.name;
 CREATE VIEW IF NOT EXISTS ce_indexable_violations AS
 SELECT church_id, name, page_path FROM ce_churches c
 WHERE c.indexable = 1 AND NOT EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = c.church_id AND s.status = 'live');
+
+-- Videos a church page can play in place: a replay of its Christmas Eve service, a sermon, a concert. A page shows only
+-- rows read from the platform itself (verified_on is the day), newest Christmas first, then rank. Nothing is invented:
+-- title, length and publish date come from YouTube; `note` is our own one-line reason it is on the page.
+CREATE TABLE IF NOT EXISTS ce_videos (
+  video_id     TEXT PRIMARY KEY,           -- YouTube video id (11 chars)
+  church_id    TEXT NOT NULL REFERENCES ce_churches(church_id),
+  platform     TEXT NOT NULL DEFAULT 'youtube' CHECK (platform IN ('youtube')),
+  channel_id   TEXT,                       -- YouTube UC… id of the uploading channel
+  title        TEXT NOT NULL,
+  description  TEXT,                       -- first lines of the YouTube description (schema.org VideoObject.description)
+  published_at TEXT NOT NULL,              -- ISO 8601 with offset, as YouTube gives it
+  duration_sec INTEGER NOT NULL,
+  kind         TEXT NOT NULL CHECK (kind IN ('christmas_eve_service','sermon','concert','livestream','other')),
+  christmas_year INTEGER,                  -- the Christmas it belongs to (2022 for a Dec 2022 service)
+  rank         INTEGER NOT NULL DEFAULT 100, -- lower plays first
+  note         TEXT,                       -- our own line shown with the video
+  status       TEXT NOT NULL DEFAULT 'live' CHECK (status IN ('live','hidden')),
+  verified_on  TEXT NOT NULL,
+  source_url   TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_videos_church ON ce_videos (church_id, status, rank);
