@@ -1,5 +1,6 @@
 import assert from "node:assert";
-import { BA, BA_META, bookAhead, baHtml, baLink, baItems, baAvail } from "../src/bookahead.js";
+import { BA, BA_META, bookAhead, baHtml, baLink, baItems, baAvail, baFromRows, baWhen } from "../src/bookahead.js";
+import { maskOf } from "../src/offers.js";
 import { EXT_PAGES } from "../src/index.js";
 
 // every guide with picks is a live flagship (EXT_PAGES), so the hook runs there
@@ -61,5 +62,18 @@ assert.ok(/<li>Open after Christmas<\/li>/.test(o));
   assert.ok(!("128260" in j.items));
   assert.ok(calls.every((c) => c.startsWith("https://fareharbor.com/api/embed/") && c.includes("start_date=2026-12-04")));
   assert.equal((await baAvail(new Request("https://x.test/__rtt/ba-avail?p=/nope"), null, fake)).status, 404);
+}
+// guides fed from rally-offers: only visible offers, reviewed first, dates from the calendar, city from the path
+{
+  const now = Date.parse("2026-12-04T20:00:00Z");
+  const row = (item, extra = {}) => ({ id: "fareharbor:co:" + item, provider: "fareharbor", company: "co", item: String(item), name: "Pick " + item, operator: "Op", place: "Town", tz: "America/Chicago", kinds: "lights", basis: "person", price_text: "$20 a person", price_low: 20, tier: "auto", base: "2026-12-04", mask: maskOf("2026-12-04", ["2026-12-05", "2026-12-20"]), next_open: "2026-12-05", last_open: "2026-12-20", checked_at: "2026-12-04T19:00:00Z", fails: 0, pstatus: "on", pfails: 0, ...extra });
+  const g = baFromRows("/texas-events/el-paso/best-christmas-activities", [row(1), row(2, { tier: "reviewed", next_open: "2026-12-10" }), row(3, { checked_at: "2026-12-01T00:00:00Z" })], now);
+  assert.equal(g.city, "El Paso");
+  assert.deepEqual(g.items.map((x) => x[1]), [2, 1], "reviewed first, stale left out");
+  assert.equal(g.items[1][5], "Dec 5 to 20");
+  const h = baHtml("/texas-events/el-paso/best-christmas-activities", "2026-12-04", g);
+  assert.ok(h.includes("to book ahead in El Paso") && h.includes('data-ba="2"'));
+  assert.equal(baFromRows("/x/y/z", [row(4, { mask: maskOf("2026-12-04", ["2026-12-03"]) })], now), null, "nothing open: no section");
+  assert.equal(baWhen("2026-12-28", "2027-01-03"), "Dec 28 to Jan 3");
 }
 console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks");
