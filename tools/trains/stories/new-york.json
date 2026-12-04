@@ -89,7 +89,7 @@
     "h": "Restrooms, wheelchairs and the railroad behind it",
     "p": [
      "The restrooms on board are for emergencies; use the station's before you board. The train takes standard wheelchairs through doors up to 26 inches wide, so measure before booking and reserve wheelchair seating with the office. The train restrooms are not accessible, but the station's are. Only ADA service dogs may ride. The cookies contain milk and eggs.",
-     "The Adirondack Railroad is run by the Adirondack Railway Preservation Society, a volunteer nonprofit that began in 1992 with a four-mile excursion near Old Forge and has since carried almost two million passengers between the Mohawk Valley and the northern Adirondacks."
+     "Behind the show is a volunteer nonprofit railroad that has carried almost two million passengers since its first short runs in the early 1990s."
     ]
    }
   ],
@@ -120,7 +120,7 @@
    "https://adirondackrr.com/utica/polar-express/",
    "https://adirondackrr.com/history/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking."
  },
  "ny-medina": {
@@ -606,6 +606,24 @@
     "p": [
      "The Adirondack Railroad is run by the Adirondack Railway Preservation Society, a volunteer nonprofit, on the former New York Central Adirondack Division. It began in 1992 as a four-mile excursion near Old Forge and has grown, in partnership with the New York State Department of Transportation and more than 400,000 volunteer hours, into a line linking the Mohawk Valley at Utica with the northern Adirondacks. In 2022 it brought passenger trains back to Tupper Lake for the first time since 1980. The society helped restore the Thendara station, where Old Forge travelers change for town."
     ]
+   },
+   {
+    "h": "Old Forge in a day, by train",
+    "p": [
+     "The train's stop for the festival is Thendara, just outside Old Forge, and the railroad carries you on from the station into town, so you do not need a car at the far end. In Old Forge the afternoon belongs to Christmas on Main Street: decorated shops, carriage rides, the carillon bells and, at the end, the tree lighting. For food, the train's own snack car and the restaurants of Old Forge are your options, since the Thendara depot has little beyond snacks."
+    ]
+   },
+   {
+    "h": "Tickets, wheelchairs and big groups",
+    "p": [
+     "Collect tickets in Utica from 9:00 am, when the window opens for the 10:00 am train; earlier pickup is not possible. If someone in your party uses a wheelchair, choose the wheelchair option when booking or book by phone, and the railroad will seat you in a priority boarding area and board you early; doors are a maximum of 26 inches wide. Groups of 25 or more book through the railroad's office. For families who split across reservations, seat changes must be requested 48 hours before departure."
+    ]
+   },
+   {
+    "h": "If you cannot wait until next Thanksgiving",
+    "p": [
+     "For a long Adirondack train day outside the holidays, the railroad's High Peaks Limited leaves Utica at 8:30 am, passes through Thendara and continues to Tupper Lake, an 11-hour round trip through the mountains."
+    ]
    }
   ],
   "qa": [
@@ -624,15 +642,33 @@
    [
     "Is Santa on the Adirondack Christmas Train?",
     "The trip is built around Old Forge's Christmas on Main Street, not a Santa visit on board. For Santa, look at the railroad's Thendara Santa Train or its Utica Polar Express."
+   ],
+   [
+    "How do we get from the train to Old Forge?",
+    "The railroad provides transport between its Thendara station and Old Forge's Christmas on Main Street."
+   ],
+   [
+    "When can we pick up tickets in Utica?",
+    "From 9:00 am, one hour ahead of the train, at the Union Station window."
+   ],
+   [
+    "Is the Adirondack Christmas Train good for toddlers?",
+    "It is an 11.5-hour day built around a town festival, so it suits school-age children better. The Thendara Santa Train is a 90-minute alternative."
+   ],
+   [
+    "Can we sit with another family on a separate reservation?",
+    "Call the railroad at least 48 hours before departure; seats cannot be changed at the ticket window."
    ]
   ],
   "teaser": "An all-day Thanksgiving weekend trip from Utica to Old Forge's Christmas on Main Street and tree lighting. It ran November 27 to 29; the railroad's Polar Express runs from Utica until December 20.",
   "sources": [
    "https://adirondackrr.com/utica/adirondack-christmas-train/",
    "https://adirondackrr.com/history/",
-   "https://adirondackrr.com/utica/polar-express/"
+   "https://adirondackrr.com/utica/polar-express/",
+   "https://adirondackrr.com/faq-general/",
+   "https://adirondackrr.com/faq-thendara/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://adirondackrr.com/utica/adirondack-christmas-train/"
  },
  "ny-rush-holly-trolley": {
@@ -763,15 +799,34 @@
     ]
    },
    {
-    "h": "Still this December",
+    "h": "Turning around at Otter Lake",
     "p": [
-     "The railroad's Polar Express train ride from Utica's Union Station runs through December 20, 2026, with hot chocolate and cookies on the ride north, and the railroad warns it sells out. For an all-day trip with Old Forge's Christmas on Main Street, watch for the Adirondack Christmas Train from Utica next Thanksgiving weekend. Tupper Lake also has its own Christmas train on the weekends around Thanksgiving."
+     "The train runs south from Thendara to Otter Lake, but nobody gets off there: the railroad says there is no safe place to leave the train at Otter Lake. Instead the crew moves the engine to the other end and pulls the train back to Thendara, or in some conditions simply pushes it back. Children who like engines will want a window seat for the run-around. Santa and Mrs. Claus use the time on board to visit each family."
     ]
    },
    {
-    "h": "Thendara and the railroad",
+    "h": "At Thendara Station",
     "p": [
-     "Thendara is where the Adirondack Railroad began in 1992, as a four-mile excursion near Old Forge. The Adirondack Railway Preservation Society, a volunteer nonprofit, helped restore the Thendara station as a working piece of railroad history and has since grown the line, on the former New York Central Adirondack Division, into a route from Utica to Tupper Lake, with more than 400,000 volunteer hours and almost two million passengers carried."
+     "Thendara is the hamlet just south of Old Forge, and its depot is the Adirondack Railroad's original home: the line began here in 1992 as a four-mile excursion. The station sells bottled water and candy bars, but its gift shop is mostly railroad souvenirs and toys, so plan lunch in Old Forge or buy from the Cafe Car on board. There is no ATM, though the ticket window and shop take cards. Both the station and the train have restrooms, although the ones on the train may not be accessible.",
+     "Tickets are picked up in person at the ticket window, which opens an hour before departure and not earlier. Families bringing a standard-size wheelchair should say so when booking and arrive earlier than the usual half hour before departure, to allow time to board; the train's doors are up to 26 inches wide. The train runs in rain, and every car, the open-air car included, is covered."
+    ]
+   },
+   {
+    "h": "Next year, and other Thendara trains",
+    "p": [
+     "The Santa Train runs on Thanksgiving weekend, when Old Forge holds its Christmas on Main Street, so a family can pair the two. Outside the holidays, Thendara is a stop on the High Peaks Limited, which leaves Thendara at 11:00 am for Tupper Lake and makes a round trip of about 4.5 hours, a bigger outing for older children."
+    ]
+   },
+   {
+    "h": "1:00 or 3:00",
+    "p": [
+     "With about 90 minutes on board, the 1:00 pm train is back around 2:30 pm and the 3:00 pm train around 4:30 pm, close to dusk in late November in the Adirondacks. The earlier train leaves time to walk Old Forge afterward; the later one suits a family arriving from farther away that morning, or one that wants to head straight into town for the evening festivities."
+    ]
+   },
+   {
+    "h": "What it costs a family",
+    "p": [
+     "At 2026 prices, two adults and two children paid $74 in total: $22 for each adult and $15 for each child. Seniors were $20 and military $18. That made it the least expensive of the Adirondack Railroad's three Thanksgiving weekend Christmas trains, well under the all-day Utica trip and the Tupper Lake ride."
     ]
    }
   ],
@@ -791,15 +846,49 @@
    [
     "Is there an Adirondack Railroad Christmas train still running in December 2026?",
     "Yes. The Polar Express from Utica's Union Station runs through December 20, 2026."
+   ],
+   [
+    "Do you get off the train at Otter Lake?",
+    "No. The railroad says there is no safe place to get off at Otter Lake; the engine moves to the other end, or the train is pushed back, and you return to Thendara."
+   ],
+   [
+    "Where is Thendara?",
+    "A mile south of Old Forge, New York. The station is at 2568 State Route 28."
+   ],
+   [
+    "Is there food at Thendara Station?",
+    "Only bottled water and candy bars. The Cafe Car on the train sells food."
+   ],
+   [
+    "Can we bring a wheelchair on the Thendara Santa Train?",
+    "Yes, a standard-size wheelchair. Tell the railroad when booking and arrive earlier than the usual half hour to board."
+   ],
+   [
+    "Does the Thendara station take cards?",
+    "Yes. There is no ATM, but the ticket window and gift shop accept credit and debit cards."
+   ],
+   [
+    "What time does the 3:00 pm Thendara Santa Train get back?",
+    "Around 4:30 pm, after the 90-minute round trip to Otter Lake."
+   ],
+   [
+    "Is the Thendara Santa Train the Polar Express?",
+    "No. The railroad stresses it is its own Santa train with Santa and Mrs. Claus; the licensed Polar Express runs from Utica."
+   ],
+   [
+    "Does it run in rain or snow?",
+    "The railroad runs in the rain, and every car, including the open-air car, is covered."
    ]
   ],
   "teaser": "A 90-minute Thanksgiving weekend Santa ride from Thendara to Otter Lake with Santa and Mrs. Claus visiting every family. It ran November 27 to 29; the railroad's Utica Polar Express runs until December 20.",
   "sources": [
    "https://adirondackrr.com/thendara/santa-train/",
    "https://adirondackrr.com/history/",
-   "https://adirondackrr.com/utica/polar-express/"
+   "https://adirondackrr.com/utica/polar-express/",
+   "https://adirondackrr.com/faq-thendara/",
+   "https://adirondackrr.com/faq-general/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ny-tupper-lake-christmas-train": {
   "lede": "Tupper Lake's Adirondack Christmas Train is a 90-minute round trip from the Tupper Lake station at 37 Depot Street, where woodland creatures lead the way to Santa and Mrs. Claus, everyone gets a cookie and a holiday ornament, and hot cocoa waits back at the station. In 2026 it ran on the weekends around Thanksgiving, November 21 and 22 and November 27, 28 and 29, so it is over for this year.",
@@ -818,15 +907,39 @@
     ]
    },
    {
-    "h": "Still this December",
-    "p": [
-     "The Adirondack Railroad's Polar Express train ride runs from Utica's Union Station through December 20, 2026, with hot chocolate and cookies, and the railroad warns that it sells out. For winter trips after the holidays, the railroad has posted its 2027 winter schedule, including its Cabin Fever trains from Utica."
-    ]
-   },
-   {
     "h": "Trains back in Tupper Lake",
     "p": [
      "Passenger trains returned to Tupper Lake in 2022, for the first time since 1980, when the Adirondack Railroad extended its excursions north on the former New York Central Adirondack Division to create what it calls the longest excursion scenic railroad east of the Mississippi. A local group of railroad enthusiasts had built a replica of the Tupper Lake depot in 2007 in anticipation of the trains coming back. The railroad is run by the volunteer Adirondack Railway Preservation Society."
+    ]
+   },
+   {
+    "h": "Noon, 3:00 or 6:00",
+    "p": [
+     "In 2026 the first train left at noon, with 3:00 and 6:00 pm trains on some days. The 6:00 pm departure ran after dark in late November, so the woodland creatures and Santa visit came with lit windows and night outside; the noon train is the easier pick for a child who naps. Each trip is about an hour and a half, so the 6:00 pm train is back around 7:30 pm, in time for the hot cocoa at the station."
+    ]
+   },
+   {
+    "h": "Woodland creatures first",
+    "p": [
+     "What sets Tupper Lake's train apart from the railroad's Thendara Santa Train is the story: woodland creatures lead the way to Santa and Mrs. Claus, who then visit each family. Everyone on board, grown-ups included, gets a cookie and a holiday ornament, so a family of four goes home with four ornaments for the tree."
+    ]
+   },
+   {
+    "h": "Booking and changes",
+    "p": [
+     "Tickets are sold through the railroad's online booking or by phone and are collected in person at the Tupper Lake ticket window, which opens an hour before departure. If you need to sit with another party booked separately, call at least 48 hours before; the ticket window cannot move seats. Cash refunds cost 10 percent at least 7 days out and 30 percent after that; a full-value ride credit, good for a year, is the alternative. No-shows lose their fare."
+    ]
+   },
+   {
+    "h": "Other trains from Tupper Lake",
+    "p": [
+     "In the warmer months the railroad runs Tupper Lake Taps and Tracks, an evening train past Mt. Arab and Horseshoe Lake with live music and beer and wine for adults, and the High Peaks Limited links Tupper Lake with Thendara and Utica. For families, the Christmas train is the one children's event at this end of the line."
+    ]
+   },
+   {
+    "h": "Two weekends, five days",
+    "p": [
+     "Tupper Lake's train started earlier than the railroad's other Christmas trains: it ran Saturday and Sunday, November 21 and 22, the weekend before Thanksgiving, and then again Friday to Sunday, November 27 to 29. The Thendara Santa Train and the all-day trip from Utica kept to Thanksgiving weekend only. For a North Country family, that earlier weekend was the way to fit Santa in before the holiday travel began. Expect a similar pattern next year, and check the departure schedule page in the fall."
     ]
    }
   ],
@@ -846,14 +959,40 @@
    [
     "Is there an Adirondack Railroad Christmas train still running in December 2026?",
     "Yes. The Polar Express from Utica's Union Station runs through December 20, 2026."
+   ],
+   [
+    "Do adults get an ornament on the Tupper Lake Christmas train?",
+    "Yes. The railroad says everyone on the train receives a cookie and a holiday ornament."
+   ],
+   [
+    "When does the Tupper Lake ticket window open?",
+    "An hour before departure. Tickets cannot be picked up earlier."
+   ],
+   [
+    "How much did the Tupper Lake Christmas train cost for a family of four?",
+    "Two adults and two children 2 to 12 paid $100 at 2026 prices: $30 per adult and $20 per child."
+   ],
+   [
+    "Is the Tupper Lake train the Polar Express?",
+    "No. It is the Adirondack Railroad's own Christmas train with woodland creatures, Santa and Mrs. Claus."
+   ],
+   [
+    "When did passenger trains return to Tupper Lake?",
+    "In 2022, for the first time since 1980, when the Adirondack Railroad extended its excursions north."
+   ],
+   [
+    "Where is the Tupper Lake station?",
+    "At 37 Depot Street, Tupper Lake, a replica depot built by local railroad enthusiasts in 2007."
    ]
   ],
   "teaser": "A 90-minute ride from Tupper Lake where woodland creatures lead the way to Santa and Mrs. Claus, with a cookie and ornament for everyone and cocoa at the station. It ran on the weekends around Thanksgiving.",
   "sources": [
    "https://adirondackrr.com/tupper-lakes-adirondack-christmas-train/",
    "https://adirondackrr.com/history/",
-   "https://adirondackrr.com/utica/polar-express/"
+   "https://adirondackrr.com/utica/polar-express/",
+   "https://adirondackrr.com/faq-general/",
+   "https://adirondackrr.com/tupper-lake/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  }
 }

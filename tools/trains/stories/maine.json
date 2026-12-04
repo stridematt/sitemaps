@@ -145,6 +145,36 @@
     "p": [
      "The Boothbay Railway Village is at 586 Wiscasset Road, Route 27, Boothbay. It is a nonprofit, and ticket money supports the museum."
     ]
+   },
+   {
+    "h": "A two-foot railroad",
+    "p": [
+     "The North Pole Express runs on the museum's own narrow gauge, track just 24 inches apart, the size of the Maine Two-Footers that once ran more than 200 miles of line through rural Maine for timber and early tourism. The museum has more than three-quarters of a mile of it, and runs steam and diesel locomotives with vintage and replica Maine narrow gauge cars. Its steam engines are three German-built Henschel 0-4-0s from about 1913 to 1938; the founder, George McEvoy, found the first one through a classified ad in Trains magazine in 1964. The museum may use either a steam or a diesel engine for the Christmas trains."
+    ]
+   },
+   {
+    "h": "Two real stations",
+    "p": [
+     "Both ends of the trip are genuine Maine depots moved to the village: the 1912 Freeport Station, where you check in and write to Santa, and the 1871 Thorndike Station, which plays the North Pole. Children can see a real station from more than 150 years ago, and the village has 12 other buildings from Maine railroads, including car houses and an octagonal crossing shanty that once stood in Portland."
+    ]
+   },
+   {
+    "h": "First train or last train",
+    "p": [
+     "Trains leave every 45 minutes from 10:45 am, eight a day. If you book the 10:45 am train, do the cocoa, crafts and s'mores afterward; if you book the last train at 4:00 pm, arrive early and do them first, since the grounds close at 4:30 pm. A midday train lets you split them either side. The open-air car is the coldest seat and the enclosed passenger car the warmest."
+    ]
+   },
+   {
+    "h": "A grown-ups' night",
+    "p": [
+     "On Saturday, December 12, from 5:30 to 8:00 pm, the museum holds the North Pole Nightcap for adults 21 and over: a North Pole Express ride, a Christmas cocktail, then light hors d'oeuvres in the Town Hall, with a cash bar. It is a separate ticket from the family trains."
+    ]
+   },
+   {
+    "h": "Driving to Boothbay",
+    "p": [
+     "The museum is on Route 27, at 586 Wiscasset Road. From the south, follow Route 1 north through Bath and Wiscasset, and after the Sheepscot River bridge turn right onto Route 27 South for about 8 miles; the museum is on the left. From the Damariscotta side, turn left onto Route 27 South after Newcastle. Leave time for winter roads on the coast, since a missed train cannot be swapped."
+    ]
    }
   ],
   "qa": [
@@ -167,14 +197,33 @@
    [
     "Can I get a refund if we miss our train?",
     "No. Missed trains cannot be swapped and tickets are not refunded."
+   ],
+   [
+    "Is the Boothbay North Pole Express pulled by steam?",
+    "Sometimes. The museum may run a steam or a diesel locomotive; its steam engines are small Henschel 0-4-0s."
+   ],
+   [
+    "What is the North Pole on the Boothbay train?",
+    "The museum's 1871 Thorndike Station, where Santa jumps aboard."
+   ],
+   [
+    "Is there an adults-only North Pole Express?",
+    "Yes. The North Pole Nightcap on December 12, 5:30 to 8:00 pm, for ages 21 and up, with a cocktail and hors d'oeuvres."
+   ],
+   [
+    "Can we bring the dog?",
+    "Not to this event. The museum is pet friendly in its regular season but asks that pets stay home for the North Pole Express."
    ]
   ],
   "teaser": "Eight short Santa trains a day through Boothbay's railway village, with letters to Santa at the 1912 station. $21, and many cars are full.",
   "sources": [
    "https://railwayvillage.org/north-pole-express/",
-   "https://www.instantseats.com/index.cfm?fuseaction=home.venue&VenueID=365"
+   "https://www.instantseats.com/index.cfm?fuseaction=home.venue&VenueID=365",
+   "https://railwayvillage.org/explore/maine-railroad-history/",
+   "https://railwayvillage.org/event/north-pole-nightcap-2/",
+   "https://railwayvillage.org/directions/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://www.instantseats.com/index.cfm?fuseaction=home.venue&VenueID=365"
  },
  "me-kennebunkport-prelude": {
@@ -202,7 +251,43 @@
    {
     "h": "Prelude or the Santa trolley",
     "p": [
-     "Santa's Magical Trolley Ride, on December 9 and 10, has Santa driving the trolley, story time and s'mores for $25. The Prelude rides are shorter and have no Santa on board, but they run on two full weekends and Santa is on campus for photos on four days."
+     "the museum's Santa-driven trolley, on December 9 and 10, has Santa driving the trolley, story time and s'mores for $25. The Prelude rides are shorter and have no Santa on board, but they run on two full weekends and Santa is on campus for photos on four days."
+    ]
+   },
+   {
+    "h": "Getting a wheelchair or walker aboard",
+    "p": [
+     "The Visitors Center, its restrooms and the Museum Store are wheelchair accessible, with handicap parking beside the main entrance and hard surfaces from the lot to the boarding platform. Since 2020 the museum has used a Mobilift to help guests with mobility challenges onto trolleys; this season the compatible cars in the regular fleet are Boston Elevated 5821 and Wheeling, West Virginia 639. The museum aims to have one Mobilift-ready car running every day, but asks you to call ahead so the crew is ready. Paths out to the exhibit barns are packed gravel, not paved."
+    ]
+   },
+   {
+    "h": "A whole afternoon, not just a ride",
+    "p": [
+     "The ride is only about 25 minutes, but the ticket covers much more: the outdoor exhibits, the new model railroad building, the climate-controlled Craft Room and a real gingerbread village in the Visitors Center, hot chocolate, and marshmallows to toast at the outdoor fire pit. Families can come early or stay late around their trolley time between 9:30 am and 5:30 pm, which makes the Prelude a relaxed way to fill a December weekend afternoon in Kennebunkport."
+    ]
+   },
+   {
+    "h": "Which day for Santa photos",
+    "p": [
+     "Santa is not on the trolleys during Prelude, but he is on campus for photos on four of the six days: Sunday, December 6 from 3 to 5:30 pm, and Friday to Sunday, December 11 to 13, from 9:30 am to noon and 1 to 5:30 pm. If a photo matters, book a trolley time on one of those days and plan to visit Santa before or after your ride. Friday, December 4 and Saturday, December 5 have no Santa."
+    ]
+   },
+   {
+    "h": "Inside the Visitors Center",
+    "p": [
+     "While you wait for your trolley, the Visitors Center's 1,600-square-foot gallery holds the exhibit History in Motion: Public Transportation Connecting Maine Communities. It tells how trolleys changed life in Maine, starting in 1889, when Bangor Street Railways ran the state's first electric streetcars, only seven years after the first central power station opened in New York City. During Prelude the same building has the gingerbread village and the warm Craft Room, so it doubles as the family's base between the fire pit and the trolley."
+    ]
+   },
+   {
+    "h": "What it costs, and what if you cannot come",
+    "p": [
+     "At $15 a person, two adults and two children over 2 pay $60, with hot chocolate and marshmallows included. Refunds are given up to one day before your date. If you cannot use your tickets for another reason, the museum offers a free Family Day Pass for any general admission day in the 2027 or 2028 season, which turns a missed December visit into a summer trolley day."
+    ]
+   },
+   {
+    "h": "Rain, light snow or shine",
+    "p": [
+     "The museum runs the Prelude rides in rain, light snow or shine, so a gray December day is no reason to cancel. Dress for time outdoors at the fire pit and on the gravel paths between buildings, and bring mittens for marshmallow roasting. Only a blizzard or a major storm would make the museum call off a day."
     ]
    }
   ],
@@ -222,14 +307,48 @@
    [
     "Do the Seashore trolleys run in downtown Kennebunkport?",
     "No. They run on the museum's own railway about three miles from downtown."
+   ],
+   [
+    "Is the Seashore Trolley Museum wheelchair accessible?",
+    "The Visitors Center is, and a Mobilift helps guests onto compatible trolleys. Call ahead so the crew can have one ready."
+   ],
+   [
+    "Is Santa at the Prelude on December 4 and 5?",
+    "No. Santa is on campus on December 6 in the afternoon and December 11 to 13."
+   ],
+   [
+    "What if a storm cancels the Prelude rides?",
+    "The museum refunds or moves your tickets to another event day."
+   ],
+   [
+    "How much is the Christmas Prelude for a family of four?",
+    "$60 for two adults and two children over 2, at $15 a person."
+   ],
+   [
+    "Are there food trucks at the Prelude rides?",
+    "Yes, on some days: Hoss and Mary's on December 5, 6 and 12, and Gotta Be Frank on December 13."
+   ],
+   [
+    "How long are the Prelude trolley rides?",
+    "About 25 minutes through the museum's wooded campus."
+   ],
+   [
+    "Is the Christmas Prelude trolley heated?",
+    "The museum describes heated trolleys decked out in live holiday greens for its winter rides."
+   ],
+   [
+    "Can we arrive before our trolley time?",
+    "Yes. You are welcome to come early or stay late for the exhibits, Craft Room and gingerbread village."
    ]
   ],
   "teaser": "25-minute rides on real trolleys in live holiday greens during Christmas Prelude, $15 with cocoa and marshmallows. Santa on campus four days.",
   "sources": [
    "https://trolleymuseum.org/event/christmas-prelude-trolley-rides-2/",
-   "https://trolleymuseum.eventbrite.com/"
+   "https://trolleymuseum.eventbrite.com/",
+   "https://trolleymuseum.org/accessibility/",
+   "https://trolleymuseum.org/history/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://trolleymuseum.eventbrite.com/"
  },
  "me-kennebunkport-santa": {
@@ -238,7 +357,7 @@
    {
     "h": "What's included",
     "p": [
-     "Everything is in the $25 ticket: story time when you arrive, the trolley ride with Santa operating, hot chocolate and a jingle bell on board, s'mores by the fire pit afterward, weather permitting, and the Maine Central Model Railroad exhibit. Children 2 and under are free. Pajamas are encouraged. Seating is limited and reservations are required."
+     "Everything is in the $25 ticket: story time when you arrive, the trolley ride with Santa operating, hot chocolate and a jingle bell on board, s'mores by the fire pit afterward, weather permitting, and the Maine Central Model Railroad exhibit. Toddlers 2 and younger ride free. Pajamas are encouraged. Seating is limited and reservations are required."
     ]
    },
    {
@@ -251,13 +370,49 @@
    {
     "h": "Weekday dates",
     "p": [
-     "With Wednesday and Thursday afternoon slots, this works best for preschoolers or families who can take an afternoon off school. If those days don't fit, the museum's Christmas Prelude Trolley Rides run Friday to Sunday, December 4 to 6 and 11 to 13, at $15 a person, with Santa on campus for photos on December 6 and 11 to 13. Those are shorter rides without Santa driving, but they are cheaper and run on weekends. Both events share the same campus and model railroad."
+     "With Wednesday and Thursday afternoon slots, this works best for preschoolers or families who can take an afternoon off school. If those days don't fit, the museum's Prelude weekend rides run Friday to Sunday, December 4 to 6 and 11 to 13, at $15 a person, with Santa on campus for photos on December 6 and 11 to 13. Those are shorter rides without Santa driving, but they are cheaper and run on weekends. Both events share the same campus and model railroad."
     ]
    },
    {
-    "h": "About the museum",
+    "h": "The old line Santa drives",
     "p": [
-     "The Seashore Trolley Museum runs real trolleys on its own heritage railway, about three miles from downtown Kennebunkport, not the trolley-styled buses you see on the roads in town. The museum is run by the New England Electric Railway Historical Society. A Mobilift helps riders with mobility needs board the trolleys."
+     "The track Santa drives on is a piece of real trolley history. The Atlantic Shore Line, incorporated in 1900, was York County's electric trolley line and the second longest in Maine, with more than 87 miles of track linking Kennebunkport with Biddeford, Kennebunk, Sanford, Wells, Ogunquit, York and Kittery; in 1907 alone it carried nearly five million passengers. The Seashore Trolley Museum preserved four miles of its right of way between Town House Square and Biddeford, off Log Cabin Road, and built its demonstration railway on two of them. Santa's 30-minute ride runs on that line."
+    ]
+   },
+   {
+    "h": "After the ride: the model railroad",
+    "p": [
+     "The Maine Central Model Railroad exhibit included in the ticket is an HO-scale layout modeled on the Maine Central and the towns it served, with buildings based on Maine from about 1940 to 1960, and museum volunteers are adding trolley lines to it. It is a good indoor stop for small children after s'mores at the fire pit, especially on a cold afternoon."
+    ]
+   },
+   {
+    "h": "Wednesday or Thursday",
+    "p": [
+     "Wednesday, December 9 has trolleys at 1, 2 and 3 pm, and Thursday, December 10 at 2, 3 and 4 pm. The 4 pm Thursday slot is the latest and will finish around dusk, which suits families who want to see the decorated trolley lit against the early dark; the 1 pm Wednesday slot fits around a preschooler's morning. Each slot starts with story time, so arrive a little before your time."
+    ]
+   },
+   {
+    "h": "Trolleys in Kennebunkport, then and now",
+    "p": [
+     "Kennebunkport had real trolleys long before the museum. The Atlantic Shore Line's first stretch opened on July 4, 1900, a mile and a half from Town House Square to Dock Square, and by 1904 it ran on to Biddeford; its carbarn stood at Town House Square, across from today's Kennebunkport Historical Society. The trolley-shaped buses you may see in town today are imitations. The museum's cars are the originals, running on rails, which is part of the fun of telling a child that Santa is driving a real streetcar."
+    ]
+   },
+   {
+    "h": "Cost and who it suits",
+    "p": [
+     "At $25 a person, with children 2 and under free, a family of two adults and two older children pays $100, and everything is included: story time, the ride, cocoa, a jingle bell, s'mores and the model railroad. The 30-minute ride and short program suit preschool and early school-age children best; a baby rides free and gets the s'mores atmosphere without a ticket."
+    ]
+   },
+   {
+    "h": "Getting a mobility device on the trolley",
+    "p": [
+     "If someone in your family uses a wheelchair, phone the museum a few days before December 9 or 10 and ask whether Santa's trolley that day can take the lift; only some cars in the fleet work with it. Story time and the model trains are indoors in an accessible building, so those parts of the afternoon are easy either way."
+    ]
+   },
+   {
+    "h": "Booking on Eventbrite",
+    "p": [
+     "Tickets are sold for a specific start time through the museum's Eventbrite page, where fees are added to the $25 price at checkout. Buy one ticket for each person over 2. Save the confirmation on your phone, note your story time slot, and leave the drive from Kennebunk or Biddeford enough slack, since story time comes first and the trolley pulls in right after it."
     ]
    }
   ],
@@ -268,7 +423,7 @@
    ],
    [
     "How much is Santa's Magical Trolley Ride?",
-    "$25 per person; children 2 and under are free."
+    "$25 per person; under-3s ride free."
    ],
    [
     "How long is Santa's Magical Trolley Ride?",
@@ -281,15 +436,133 @@
    [
     "Can I get a refund on Santa trolley tickets?",
     "Eventbrite lists refunds up to one day before the event."
+   ],
+   [
+    "What line does the Santa trolley run on?",
+    "The museum's demonstration railway, built on two miles of the old Atlantic Shore Line trolley right of way in Kennebunkport."
+   ],
+   [
+    "Should kids wear pajamas to Santa's Magical Trolley Ride?",
+    "The museum encourages pajamas. The trolley is heated, but bring coats for story time and the fire pit."
+   ],
+   [
+    "Is the Santa trolley sold out?",
+    "Both December dates were still listed for sale when checked, but the museum notes a past year sold out in October."
+   ],
+   [
+    "Is the Seashore trolley a real trolley?",
+    "Yes. The museum runs original electric trolleys on its own railway; the trolley-styled vehicles on Kennebunkport's roads are imitation buses."
+   ],
+   [
+    "How much is the Santa trolley for a family of four?",
+    "$100 for two adults and two children over 2, at $25 a person."
+   ],
+   [
+    "Where is the Seashore Trolley Museum?",
+    "At 195 Log Cabin Road in Kennebunkport, about three miles from downtown."
+   ],
+   [
+    "Do children get anything to keep on the Santa trolley?",
+    "Yes. Everyone gets a jingle bell to ring on the ride, along with hot chocolate."
+   ],
+   [
+    "What happens if it rains?",
+    "The ride is in a heated trolley; s'mores by the fire pit happen weather permitting."
    ]
   ],
   "teaser": "Santa drives a heated trolley for a 30-minute ride in Kennebunkport, with cocoa and s'mores, $25. Two weekday dates remain.",
   "sources": [
    "https://trolleymuseum.org/event/santas-magical-trolley-ride-2/",
    "https://santatrolley.eventbrite.com",
-   "https://trolleymuseum.org/event/christmas-prelude-trolley-rides-2/"
+   "https://trolleymuseum.org/event/christmas-prelude-trolley-rides-2/",
+   "https://trolleymuseum.org/atlantic-shore-line-railway/",
+   "https://trolleymuseum.org/exhibits-at-seashore/model-railroad/",
+   "https://trolleymuseum.org/accessibility/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://santatrolley.eventbrite.com"
+ },
+ "me-unity": {
+  "lede": "The Kringle Flyer is the Belfast & Moosehead Lake Railroad's 2026 Santa train from its station at 210 Depot Street in Unity, Maine: a one-hour round trip with Santa and his elves, hot cocoa, a choice of homemade cookies, Christmas music and a small gift for every child. It runs on November 27 to 29 and the December weekends through the 20th, plus Monday and Tuesday, December 21 and 22. Tickets are $30 for adults and $15 for children 3 to 12, plus fees.",
+  "sections": [
+   {
+    "h": "Four trains a day on weekends",
+    "p": [
+     "On November 27, 28 and 29 and on December 5, 6, 12, 13, 19 and 20, trains leave at 10:00 am, noon, 2:00 and 4:00 pm. On Monday, December 21 and Tuesday, December 22, the schedule shifts to 11:00 am, 1:00 and 3:00 pm, handy once school is out for the holidays. The 4:00 pm weekend train comes back around 5:00 pm, after dark in a Maine December, while the 10:00 am train suits children who nap after lunch."
+    ]
+   },
+   {
+    "h": "What is on board",
+    "p": [
+     "Santa rides with his elves and visits the children, Christmas music plays, and everyone gets hot cocoa and a pick of homemade cookies. Each child goes home with a small gift. Every trip starts and ends at Unity station, so there is no second stop or bus to think about."
+    ]
+   },
+   {
+    "h": "Old cars, cold air",
+    "p": [
+     "The railroad says its cars are not climate controlled: they have windows that open, and there is an open-air car. Dress the children as if you were going for a winter walk, with hats and mittens, and bring a blanket for a toddler. Restrooms are at the station rather than on the train, so a stop before boarding is wise. Because of narrow aisles and the age of the cars, the train is not accessible for wheelchairs, walkers or scooters."
+    ]
+   },
+   {
+    "h": "Dogs welcome",
+    "p": [
+     "Unusually for a Santa train, well-behaved dogs are allowed on the Belfast & Moosehead Lake trains, as long as they stay out of the seats, and owners are asked to clean up after them on the station lawn. If the family dog is part of your Christmas photo, this is a train where that can happen."
+    ]
+   },
+   {
+    "h": "Arriving and the rules on time",
+    "p": [
+     "Trains leave on time by the railroad's clock, and missed trains are not refunded. The railroad encourages you to arrive no more than 15 minutes before departure. Walk-up tickets are limited for Christmas trains, so buy online. The trains run whatever the weather; if the railroad does cancel, it issues a gift card valid for a year rather than a refund."
+    ]
+   },
+   {
+    "h": "Changing plans",
+    "p": [
+     "Changes or cancellations made at least 10 days before departure carry a 15 percent fee; inside 10 days the fee is 30 percent. The railroad is a division of the Brooks Preservation Society, an all-volunteer nonprofit, and ticket money funds its restoration work."
+    ]
+   },
+   {
+    "h": "In Unity before or after",
+    "p": [
+     "The railroad points visitors to Mammie's Country Kitchen, directly across from the train station, as well as Unity House of Pizza and a few chain coffee and sandwich shops. For something else in town, it suggests the Maine Alpaca Experience, an Amish general store, Unity Pond Pottery and, on Saturdays, the Unity Market."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Kringle Flyer in 2026?",
+    "November 27 to 29 and December 5, 6, 12, 13, 19 and 20 at 10 am, noon, 2 and 4 pm, plus December 21 and 22 at 11 am, 1 and 3 pm, from 210 Depot Street, Unity."
+   ],
+   [
+    "How much is the Kringle Flyer?",
+    "$30 for adults and $15 for children 3 to 12, plus fees."
+   ],
+   [
+    "How long is the Kringle Flyer?",
+    "About an hour, round trip from Unity station."
+   ],
+   [
+    "Is the Kringle Flyer heated?",
+    "The railroad says its cars are not climate controlled, with opening windows and an open-air car, so dress warmly."
+   ],
+   [
+    "Can we bring our dog on the Kringle Flyer?",
+    "Yes. Well-behaved dogs are allowed, as long as they stay off the seats."
+   ],
+   [
+    "Are there restrooms on the train?",
+    "No. Restrooms are at the Unity station."
+   ],
+   [
+    "What if it snows?",
+    "The trains run regardless of weather. If the railroad cancels a train, you get a gift card good for a year."
+   ]
+  ],
+  "teaser": "An hour from Unity with Santa, elves, cocoa and homemade cookies, $15 for kids. Dogs are welcome on this one.",
+  "sources": [
+   "https://bmlrail.com/about/",
+   "https://bmlrail.com/ride-the-train/"
+  ],
+  "checked": "2026-12-03"
  }
 }

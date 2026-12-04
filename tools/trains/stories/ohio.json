@@ -505,6 +505,12 @@
     ]
    },
    {
+    "h": "A short ride for small children",
+    "p": [
+     "This is a short Santa train ride, and that is its strength for toddlers and preschoolers. The decorated train goes at most a mile and a half north, then backs up to the Wellington station, about three miles in all, and the whole trip takes roughly 30 to 45 minutes depending on conditions. There is no long stretch for a small child to sit through, and every child under 12 goes home with a reindeer bell."
+    ]
+   },
+   {
     "h": "On the day",
     "p": [
      "Pick up your tickets at the station office 15 to 30 minutes before departure; you cannot board with a printed ticket. The train runs in any weather and leaves on time. If anyone is sick, the railroad asks you not to ride. Because of its historic equipment, the railroad is not wheelchair accessible."
@@ -514,6 +520,18 @@
     "h": "A line saved from the scrap heap",
     "p": [
      "The Lorain and West Virginia was built in 1906 by the Wheeling and Lake Erie and the Wabash to serve the steel mill in Lorain. After mergers left it redundant and a washout in the 1960s cut it in two, the Norfolk and Western moved to abandon it in 1977. The volunteer Lake Shore Railway Association formed in 1979 to save it, bought the southern 7.8 miles in 1991 and started running trains in 1993 during the week of the Lorain County Fair. It has since rebuilt the southern six miles for excursions."
+    ]
+   },
+   {
+    "h": "Which train on the last weekend",
+    "p": [
+     "Saturday, December 12 has five departures, from 12:30 to 6:30 pm, and Sunday, December 13 has four, ending at 5:00 pm. The 5:00 and 6:30 pm Saturday trains run after dark in December, so they suit families who want to see the decorated train lit up; the 12:30 and 2:00 pm trains are easier with nappers. Because seating is limited and tickets are sold online only, the railroad says everything must be bought ahead."
+    ]
+   },
+   {
+    "h": "Coming back in the new year",
+    "p": [
+     "The same volunteers run a short list of seasonal trains from Wellington: an Easter train in April that stops in the woods for an egg hunt, Railroad Heritage caboose rides in June, Fall Foliage trips on October weekends, and a Pumpkin Patch Limited that stops at the railroad's own pumpkin patch. Tickets for each event go on sale 30 to 60 days ahead, and the railroad's mailing list is the way to hear when."
     ]
    }
   ],
@@ -533,6 +551,18 @@
    [
     "Is the Wellington Santa Train wheelchair accessible?",
     "No. The railroad says its historic equipment is not accessible."
+   ],
+   [
+    "How long is the Wellington Santa Train?",
+    "About 30 to 45 minutes: up to 1.5 miles north and back to the station, about 3 miles round trip."
+   ],
+   [
+    "Does every child get a gift on the Wellington Santa Train?",
+    "Every child under 12 receives a reindeer bell."
+   ],
+   [
+    "Is there an after-dark Santa Train in Wellington?",
+    "The 5:00 pm trains and the Saturday 6:30 pm train leave around or after dark in December."
    ]
   ],
   "teaser": "A short decorated train ride from Wellington with a visit from Santa and a reindeer bell for every child under 12. Last weekend December 12 and 13; tickets online only.",
@@ -541,6 +571,6 @@
    "https://www.lwvry.org/train-rides",
    "https://www.lwvry.org/about-us"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  }
 }
