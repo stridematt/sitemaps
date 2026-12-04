@@ -22,19 +22,43 @@
  "transit": "Nearby subway stops include Wall St (2, 3 and 4, 5) and Rector St (R, W).",
  "also": [
   {
-   "when": "Sun, Dec 13 \u00b7 7:00 PM",
+   "when": "Fri, Dec 4 · 7:00 PM",
+   "what": "Handel's Messiah, livestreamed",
+   "where": "online",
+   "note": "The in-person tickets are sold out"
+  },
+  {
+   "when": "Sun, Dec 13 · 7:00 PM",
    "what": "A Ceremony of Carols by candlelight",
    "where": "St. Paul's Chapel",
    "note": "Free tickets"
   },
   {
-   "when": "Sun, Dec 20 \u00b7 7:00 PM",
+   "when": "Thu, Dec 17 · 6:00 PM",
+   "what": "Comfort at Christmas",
+   "where": "Trinity Church",
+   "note": "Meditative music and prayer for people facing grief or loss"
+  },
+  {
+   "when": "Sat, Dec 19 · 2:00 and 3:30 PM",
+   "what": "Holiday Sing-Along: Sing, Choirs of Angels",
+   "where": "Trinity Church",
+   "note": "Tickets coming soon"
+  },
+  {
+   "when": "Sun, Dec 20 · 3:00 PM",
+   "what": "'Twas the Night Before Christmas, a reading",
+   "where": "Church of the Intercession",
+   "note": "Ends with a lantern procession to Clement Clarke Moore's grave"
+  },
+  {
+   "when": "Sun, Dec 20 · 7:00 PM",
    "what": "Christmas Compline by Candlelight",
    "where": "St. Paul's Chapel",
    "note": "Christmas anthems by the Trinity Choir"
   },
   {
-   "when": "Fri, Dec 25 \u00b7 11:15 AM",
+   "when": "Fri, Dec 25 · 11:15 AM",
    "what": "Holy Eucharist: The Nativity of Our Lord",
    "where": "Trinity Church",
    "note": "Christmas Day"
@@ -47,5 +71,63 @@
  "langs": {
   "17:00": "Spanish"
  },
- "city_id": "new-york-ny"
+ "city_id": "new-york-ny",
+ "story": {
+  "title": "Three centuries on Broadway and Wall Street",
+  "paras": [
+   "Trinity's story starts in 1697. A small group of Anglicans wanted a parish of their own on Manhattan, and the colony's Royal Governor, Benjamin Fletcher, granted them a charter that year on behalf of King William III. The first Trinity Church went up on Wall Street in 1698, facing west toward the Hudson River.",
+   "In 1705, Queen Anne made the church's land grant permanent by giving it 215 acres. The sanctuary you walk into today is a Neo-Gothic landmark, and the churchyard outside holds the graves of Alexander and Eliza Hamilton and of Angelica Schuyler Church. A Soldiers' Monument honors Revolutionary War soldiers thought to be buried at Trinity."
+  ],
+  "source": {
+   "label": "Trinity Church: A Historic House of Worship",
+   "url": "https://trinitychurchnyc.org/visit-history/places/trinity-church"
+  }
+ },
+ "know": [
+  {
+   "h": "Visiting hours",
+   "p": "Trinity lists its regular hours as 8:30 AM to 4 PM for the church and 8:30 AM to 6 PM for the churchyard. Christmas Eve hours can differ, so check with the church if you want to walk the churchyard before a service.",
+   "src": {
+    "label": "Trinity Church: A Historic House of Worship",
+    "url": "https://trinitychurchnyc.org/visit-history/places/trinity-church"
+   }
+  },
+  {
+   "h": "Where exactly",
+   "p": "Broadway at Wall Street, at the head of the Financial District. The Dec 24 services are in Trinity Church itself, not at St. Paul's Chapel."
+  }
+ ],
+ "families": {
+  "title": "For families with children",
+  "paras": [
+   "The 3 PM service is the Christmas Pageant, where Trinity Children and Youth perform the story of the Nativity. The church's page asks families who want to take part to register by December 6.",
+   "The 5 PM service is the Spanish-language Solemne Eucaristía de Navidad, and it also includes a Christmas pageant. Trinity also posts a short guide called Simple Ways to Observe Advent with Kids."
+  ],
+  "links": [
+   {
+    "label": "Trinity: Simple Ways to Observe Advent with Kids",
+    "url": "https://trinitychurchnyc.org/stories-news/simple-ways-observe-advent-kids"
+   },
+   {
+    "label": "Register for the 3 PM pageant",
+    "url": "https://mytrinity.trinitychurchnyc.org/OnlineReg/74"
+   }
+  ]
+ },
+ "faq_extra": [
+  [
+   "Can my child take part in the Christmas pageant at Trinity?",
+   "The 3 PM service is performed by Trinity Children and Youth, and the church's page says to register by December 6 to take part. Families who only want to watch do not need to register, as far as the church's page says, but check with Trinity."
+  ],
+  [
+   "Can I visit Alexander Hamilton's grave on Christmas Eve?",
+   "Hamilton, his wife Eliza and Angelica Schuyler Church are buried in Trinity's churchyard. Trinity lists regular churchyard hours of 8:30 AM to 6 PM, but Christmas Eve hours can differ, so confirm with the church."
+  ],
+  [
+   "What else does Trinity have on for Christmas?",
+   "A Ceremony of Carols on Dec 13, Comfort at Christmas on Dec 17, a Holiday Sing-Along on Dec 19, a Christmas Compline by Candlelight on Dec 20 and a Christmas Day Eucharist at 11:15 AM on Dec 25."
+  ]
+ ],
+ "train_tip": "Take the train to Trinity, the way Rally would. The 2, 3, 4 and 5 trains stop at Wall St and the R and W stop at Rector St, both a short walk from Broadway and Wall Street.",
+ "rally_says": "Rally's favorite part of a big city church is the walk there. Leave early, watch the lights in the Financial District, and bring a little one who can hold your hand on the steps."
 }

@@ -12,6 +12,9 @@ const fm = t => { const [h, m] = t.split(':').map(Number); return (h === 12 && m
 const mins = t => { const [h, m] = t.split(':').map(Number); return h * 60 + m; };
 const hav = (a, b) => { const R = 6371, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lng - a.lng) * r; const x = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); };
 const miles = km => (km * 0.621371);
+const IMG = JSON.parse(fs.readFileSync(path.join(__dirname, 'brand_images.json'), 'utf8'));
+const img = (k, w, alt, cls, lazy) => '<img class="' + (cls || '') + '" src="' + IMG[k].src.replace('%W', w) + '" width="' + w + '" height="' + w + '" alt="' + esc(alt) + '"' + (lazy ? ' loading="lazy"' : '') + ' decoding="async">';
+const para = a => (a || []).map(x => '<p>' + esc(x) + '</p>').join('');
 
 function lightOf(t, sun) { const d = mins(t) - sun; return d < -30 ? ['day', 'Daylight'] : d <= 30 ? ['dusk', 'Around sunset'] : ['dark', 'After dark']; }
 function flags(s) { const x = (s.name + ' ' + (s.tags || []).join(' ') + ' ' + (s.note || '')).toLowerCase(); return { family: /family|children|pageant|kids/.test(x), candle: /candle/.test(x), comm: /eucharist|communion|mass/.test(x) }; }
@@ -50,6 +53,7 @@ function build(churchId) {
     spanish.length ? ['Is there a Christmas Eve service in Spanish?', 'Yes. ' + list(spanish.map(s => s.name + ' at ' + fm(s.time))) + '.'] : null,
     ['Which service is the earliest and which is the latest?', 'The earliest is ' + first.name + ' at ' + fm(first.time) + '. The latest is ' + last.name + ' at ' + fm(last.time) + '.'],
     ['What is the address of ' + ch.name + '?', ch.name + ' is at ' + addr + '. ' + (prof.transit || '')],
+    ...(prof.faq_extra || []),
     ['Where do these times come from?', 'From ' + prof.website_label + ', the church\'s own page, checked ' + checkedLabel + '. Rally Takes the Train only lists a time as confirmed when the church\'s own page gives it for 2026. Plans can change, so check with the church before you go.']
   ].filter(Boolean);
 
@@ -92,54 +96,58 @@ function build(churchId) {
   const data = { svc: svc.map(s => ({ d: s.date, t: s.time, n: s.name })), off: prof.tz_offset, church: ch.name, addr, sun, tz: prof.tz_label };
 
   const css = `
-.cp{--ink:#1d2a24;--mut:#55645c;--bg:#fbf7ef;--card:#fff;--pine:#14483a;--pine2:#0e3329;--red:#a8262f;--gold:#c9962b;--line:#e6dcc7;font:16px/1.6 Georgia,'Times New Roman',serif;color:var(--ink);background:var(--bg);max-width:860px;margin:0 auto;padding:0 0 64px}
-.cp *{box-sizing:border-box}.cp a{color:var(--pine)}.cp h1,.cp h2,.cp h3{line-height:1.2;margin:0}
+.cp{--ink:#2b2622;--mut:#6f655d;--bg:#fbf5ea;--card:#fffdf8;--paper:#f7efe0;--line:#e8dccb;--red:#b8443a;--red2:#c2463f;--gold:#f2c14e;--green:#1e6b3a;font:17px/1.65 Nunito,system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);background:var(--bg);max-width:900px;margin:0 auto;padding:0 0 64px}
+.cp *{box-sizing:border-box}.cp a{color:var(--red)}.cp h1,.cp h2,.cp h3{font-family:Fraunces,Georgia,serif;line-height:1.18;margin:0;font-weight:700}
 .cp :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.cp-hero{background:radial-gradient(circle at 20% 0,#1d6a55 0,var(--pine) 45%,var(--pine2) 100%);color:#fff;padding:36px 22px 30px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
-.cp-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff3 1.2px,transparent 1.5px),radial-gradient(#fff2 1px,transparent 1.5px);background-size:46px 46px,29px 29px;background-position:0 0,13px 21px;opacity:.5;pointer-events:none}
-.cp-hero>*{position:relative}
-.cp-crumbs{font:13px system-ui,sans-serif;opacity:.85;margin:0 0 14px}.cp-crumbs a{color:#fff}
-.cp-eye{font:600 12px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f1d58a;margin:0 0 10px}
-.cp h1{font-size:clamp(28px,6vw,42px);font-weight:700}
-.cp-sub{margin:8px 0 0;color:#dfeee8}
-.cp-answer{margin:20px 0 0;background:#ffffff14;border:1px solid #ffffff30;border-radius:16px;padding:16px 18px;font-size:18px}
-.cp-answer b{color:#f1d58a}
-.cp-verify{display:inline-flex;gap:8px;align-items:center;margin:16px 0 0;background:#e8f5ee;color:#0d4a33;border-radius:999px;padding:7px 14px;font:600 13px system-ui,sans-serif}
-.cp-verify:before{content:"✓";background:#0d4a33;color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px}
-.cp-cta{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 0}
-.cp-btn,.cp-link{font:600 15px system-ui,sans-serif;border-radius:12px;padding:12px 16px;border:2px solid var(--pine);background:#fff;color:var(--pine);cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-.cp-btn.p,.cp-link.p{background:var(--gold);border-color:var(--gold);color:#1d1a0e}
-.cp-next{position:sticky;top:0;z-index:5;margin:0 0 0;background:var(--red);color:#fff;font:600 14px system-ui,sans-serif;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:center;text-align:center}
-.cp-next[hidden]{display:none}.cp-next b{font-size:15px}
-.cp-sec{padding:30px 20px 0}.cp-sec h2{font-size:24px;margin:0 0 6px}.cp-lead{color:var(--mut);margin:0 0 16px}
+.cp-next{position:sticky;top:0;z-index:5;background:var(--red);color:#fff;font:700 14px Nunito,system-ui,sans-serif;padding:10px 16px;text-align:center}.cp-next[hidden]{display:none}.cp-next b{font-size:15px}
+.cp-hero{display:grid;grid-template-columns:1fr;gap:18px;padding:30px 22px 26px;background:linear-gradient(180deg,var(--paper),var(--bg));border-bottom:2px dotted var(--line)}
+.cp-crumbs{font-size:14px;color:var(--mut);margin:0}.cp-crumbs a{color:var(--mut)}
+.cp-eye{font:800 12px/1.2 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin:0 0 8px}
+.cp h1{font-size:clamp(30px,6.5vw,46px);letter-spacing:-.01em}
+.cp-sub{margin:6px 0 0;color:var(--mut)}
+.cp-art{display:none}
+.cp-answer{margin:16px 0 0;font-size:19px;line-height:1.5}.cp-answer b{background:linear-gradient(transparent 62%,#f2c14e88 62%)}
+.cp-verify{display:inline-flex;gap:8px;align-items:center;margin:14px 0 0;background:#e6f2e8;color:#14502a;border-radius:999px;padding:7px 14px;font:800 13px Nunito,sans-serif}
+.cp-verify:before{content:"✓";background:var(--green);color:#fff;border-radius:50%;width:18px;height:18px;display:grid;place-items:center;font-size:11px}
+.cp-cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
+.cp-btn,.cp-link{font:800 15px Nunito,system-ui,sans-serif;border-radius:999px;padding:11px 18px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.cp-btn.p,.cp-link.p{background:var(--red);border-color:var(--red);color:#fff}
+.cp-sec{padding:34px 22px 0}.cp-sec h2{font-size:clamp(23px,4.6vw,30px);margin:0 0 8px}.cp-lead{color:var(--mut);margin:0 0 16px}
 .cp-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
-.cp-chip{font:600 14px system-ui,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;color:var(--ink)}
-.cp-chip[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:#fff}
-.cp-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;position:relative}
-.cp-card{display:grid;grid-template-columns:96px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 1px 0 #0001}
-.cp-card[hidden]{display:none}.cp-card.now{border-color:var(--red);box-shadow:0 0 0 3px #a8262f26}
+.cp-chip{font:800 14px Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;color:var(--ink)}
+.cp-chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.cp-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.cp-card{display:grid;grid-template-columns:98px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 2px 0 #e8dccb}
+.cp-card[hidden]{display:none}.cp-card.now{border-color:var(--red);box-shadow:0 0 0 3px #b8443a33}
 .cp-when{text-align:center;border-right:2px dotted var(--line);padding-right:12px}
-.cp-when time{display:block;font:700 22px/1.1 system-ui,sans-serif;color:var(--pine)}.cp-when span{font:12px system-ui,sans-serif;color:var(--mut)}
-.cp-what h3{font-size:19px}.cp-what p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.cp-when time{display:block;font:700 23px/1.1 Fraunces,Georgia,serif;color:var(--red)}.cp-when span{font-size:12px;color:var(--mut)}
+.cp-what h3{font-size:20px}.cp-what p{margin:5px 0 0;color:var(--mut);font-size:15.5px;line-height:1.5}
 .cp-tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.cp-tag{font:600 12px system-ui,sans-serif;border-radius:999px;padding:4px 10px;background:#eef2ef;color:#2c4a3e}
-.cp-tag.l-day{background:#fdf1cf;color:#6a4b00}.cp-tag.l-dusk{background:#fbe0cc;color:#7a3300}.cp-tag.l-dark{background:#dfe4f6;color:#22306b}
-.cp-tag.t-fam{background:#e4f4e6;color:#14502a}.cp-tag.t-can{background:#fde4e4;color:#8a1c24}.cp-tag.t-lang{background:#ece4fa;color:#3f2a7a}
-.cp-acts{margin:12px 0 0}.cp-acts .cp-btn{font-size:14px;padding:8px 12px;min-height:40px}
-.cp-sun{margin:14px 0 0;font:14px system-ui,sans-serif;color:var(--mut)}
+.cp-tag{font:800 12px Nunito,sans-serif;border-radius:999px;padding:4px 10px;background:#efe7d8;color:#4a3f35}
+.cp-tag.l-day{background:#fdf0c6;color:#6a4b00}.cp-tag.l-dusk{background:#fbdcc6;color:#7a3300}.cp-tag.l-dark{background:#dde2f4;color:#22306b}
+.cp-tag.t-fam{background:#e1f2e4;color:#14502a}.cp-tag.t-can{background:#fbdede;color:#8a1c24}.cp-tag.t-lang{background:#eadff8;color:#3f2a7a}
+.cp-acts{margin:12px 0 0}.cp-acts .cp-btn{font-size:14px;padding:7px 14px;min-height:40px}
+.cp-sun{margin:14px 0 0;font-size:15px;color:var(--mut)}
+.cp-story{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.cp-story p{margin:10px 0 0}.cp-cite{font-size:13px;color:var(--mut)}
 .cp-two{display:grid;gap:12px}
-.cp-box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
-.cp-box h3{font-size:18px;margin:0 0 8px}.cp-box p{margin:6px 0}
-.cp-also{list-style:none;margin:0;padding:0;display:grid;gap:10px}.cp-also li{display:grid;grid-template-columns:150px 1fr;gap:10px}.cp-also b{font:600 14px system-ui,sans-serif;color:var(--pine)}.cp-also i{color:var(--mut)}
-.cp-near{list-style:none;margin:0;padding:0;display:grid;gap:10px}.cp-near a{display:grid;gap:2px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;text-decoration:none;color:var(--ink)}.cp-near a:hover{border-color:var(--pine)}.cp-near span{color:var(--mut);font-size:14px}.cp-near i{font:12px system-ui,sans-serif;color:var(--pine);font-style:normal}
-.cp details{background:#fff;border:1px solid var(--line);border-radius:14px;margin:0 0 8px}.cp summary{cursor:pointer;padding:15px 16px;font-weight:700;min-height:44px}.cp details p{margin:0;padding:0 16px 16px;color:#2f3d36}
-.cp-src{font:13px system-ui,sans-serif;color:var(--mut);margin:12px 0 0}
+.cp-box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.cp-box h3{font-size:19px;margin:0 0 6px}.cp-box p{margin:6px 0}
+.cp-train{display:grid;gap:16px;background:#f9e9e6;border:1px solid #efcfc9;border-radius:22px;padding:20px;align-items:center}
+.cp-train img{width:100%;max-width:260px;height:auto;border-radius:16px;justify-self:center;border:4px solid #fff;box-shadow:0 3px 10px #0002}
+.cp-train h2{font-size:24px}.cp-train p{margin:8px 0 0}
+.cp-also{list-style:none;margin:0;padding:0;display:grid;gap:12px}.cp-also li{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:0 0 12px;border-bottom:1px dotted var(--line)}.cp-also b{font:800 14px Nunito,sans-serif;color:var(--red)}.cp-also i{color:var(--mut)}
+.cp-near{list-style:none;margin:0;padding:0;display:grid;gap:10px}.cp-near a{display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;text-decoration:none;color:var(--ink)}.cp-near a:hover{border-color:var(--red)}.cp-near b{font-family:Fraunces,Georgia,serif}.cp-near span{color:var(--mut);font-size:14.5px}.cp-near i{font:800 12px Nunito,sans-serif;color:var(--green);font-style:normal}
+.cp details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:0 0 8px}.cp summary{cursor:pointer;padding:15px 16px;font-weight:800;min-height:44px}.cp details p{margin:0;padding:0 16px 16px}
+.cp-src{font-size:13.5px;color:var(--mut);margin:12px 0 0}
 .cp-links{display:flex;gap:10px;flex-wrap:wrap}
-.cp-rally{margin:30px 20px 0;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;font:14px system-ui,sans-serif;color:var(--mut)}
-@media(min-width:700px){.cp-two{grid-template-columns:1fr 1fr}.cp-near{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.cp-card{grid-template-columns:78px 1fr;padding:14px}.cp-also li{grid-template-columns:1fr}}
+.cp-rally{margin:34px 22px 0;display:grid;gap:14px;grid-template-columns:96px 1fr;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:16px}
+.cp-rally img{width:96px;height:96px;border-radius:16px;object-fit:cover;border:3px solid #fff}.cp-rally h3{font-size:19px}.cp-rally p{margin:6px 0 0;font-size:15px;color:var(--mut)}
+.cp-fine{margin:16px 22px 0;font-size:13px;color:var(--mut)}
+@media(min-width:760px){.cp-hero{grid-template-columns:1fr 250px;align-items:center}.cp-art{display:block}.cp-art img{width:100%;height:auto;border-radius:20px;border:5px solid #fff;box-shadow:0 6px 18px #0002;transform:rotate(2deg)}.cp-two{grid-template-columns:1fr 1fr}.cp-near{grid-template-columns:repeat(3,1fr)}.cp-train{grid-template-columns:260px 1fr}}
+@media(max-width:480px){.cp-card{grid-template-columns:80px 1fr;padding:14px}.cp-also li{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
-@media print{.cp-next,.cp-chips,.cp-acts,.cp-cta,.cp-rally{display:none!important}.cp{background:#fff}.cp-hero{background:#fff;color:#000}.cp-hero *{color:#000!important}}
+@media print{.cp-next,.cp-chips,.cp-acts,.cp-cta,.cp-rally,.cp-art{display:none!important}.cp{background:#fff}}
 `;
   const js = `(function(){var D=JSON.parse(document.getElementById('cp-data').textContent),root=document.querySelector('.cp');
 function dt(s){return new Date(s.d+'T'+s.t+':00'+D.off)}
@@ -159,27 +167,33 @@ var all=document.getElementById('cp-all');if(all)all.addEventListener('click',fu
 var pr=document.getElementById('cp-print');if(pr)pr.addEventListener('click',function(){window.print()});
 })();`;
   const sunLabel = fm(String(Math.floor(sun / 60)).padStart(2, '0') + ':' + String(sun % 60).padStart(2, '0'));
+  const alt = { title: 'Watercolor portrait of Rally the corgi from the picture book Rally Takes the Train', p5: 'Watercolor illustration of Rally the corgi trotting down the aisle of a red train', cover: 'Cover of the picture book Rally Takes the Train, a corgi peeking out of a red train window' };
+  const sec = (id, title, inner, lead) => '<section class="cp-sec" aria-labelledby="' + id + '"><h2 id="' + id + '">' + esc(title) + '</h2>' + (lead ? '<p class="cp-lead">' + esc(lead) + '</p>' : '') + inner + '</section>';
+  const cite = o => o && o.source ? '<p class="cp-cite">Source: <a href="' + esc(o.source.url) + '" target="_blank" rel="noopener">' + esc(o.source.label) + '</a>, the church\'s own page.</p>' : '';
+  const story = prof.story ? sec('cp-s', prof.story.title, '<div class="cp-story">' + para(prof.story.paras) + cite(prof.story) + '</div>') : '';
+  const know = (prof.know || []).length ? sec('cp-k', 'Before you go', '<div class="cp-two">' + prof.know.map(k => '<div class="cp-box"><h3>' + esc(k.h) + '</h3><p>' + esc(k.p) + '</p></div>').join('') + '</div>') : '';
+  const fam = prof.families ? sec('cp-fa', prof.families.title, '<div class="cp-story">' + para(prof.families.paras) + '<p class="cp-links" style="margin-top:14px">' + (prof.families.links || []).map(l => '<a class="cp-link" href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>').join('') + '</p></div>') : '';
+  const train = prof.train_tip ? '<section class="cp-sec" aria-labelledby="cp-tr"><div class="cp-train">' + img('p5', 520, alt.p5, '', true) + '<div><p class="cp-eye">Rally\'s train tip</p><h2 id="cp-tr">Take the train to ' + esc(ch.name) + '</h2><p>' + esc(prof.train_tip) + '</p><p><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Plan the trip in Google Maps</a></p></div></div></section>' : '';
   const block = '<script type="application/ld+json">' + ld + '</script>' +
     '<style>' + css + '</style>' +
-    '<div class="cp" id="c3v1"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
-    '<header class="cp-hero"><nav class="cp-crumbs" aria-label="Breadcrumb"><a href="' + prof.city_path + '">Christmas Eve in ' + esc(prof.city_name) + '</a> › ' + esc(ch.name) + '</nav>' +
-    '<p class="cp-eye">Christmas Eve 2026 · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
+    '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
+    '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><a href="' + prof.city_path + '">Christmas Eve in ' + esc(prof.city_name) + '</a> › ' + esc(ch.name) + '</nav>' +
+    '<p class="cp-eye" style="margin-top:14px">Christmas Eve 2026 · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
     '<p class="cp-answer"><b>' + svc.length + ' services</b> on ' + esc(dateLabel) + ', from <b>' + fm(first.time) + '</b> to <b>' + fm(last.time) + '</b> ' + esc(prof.tz_label) + '. ' +
     (kids.length ? 'Families: ' + esc(list(kids.map(s => fm(s.time)))) + '. ' : '') + (candle.length ? 'Candlelight: ' + esc(list(candle.map(s => fm(s.time)))) + '.' : '') + '</p>' +
     '<p class="cp-verify">Confirmed on the church\'s own page · ' + esc(checkedLabel) + '</p>' +
-    '<div class="cp-cta"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Get directions</a><button type="button" class="cp-btn" id="cp-all">Add all ' + svc.length + ' to my calendar</button><a class="cp-link" href="' + esc(prof.church_page) + '" target="_blank" rel="noopener">Church\'s Christmas page</a></div></header>' +
-    '<main><section class="cp-sec" aria-labelledby="cp-t"><h2 id="cp-t">Pick your service</h2><p class="cp-lead">Every Christmas Eve service, in order. Tap a filter to find the right one for your family.</p><div class="cp-chips" role="group" aria-label="Filter services">' + chips + '</div><ol class="cp-list">' + cards + '</ol>' +
-    '<p class="cp-sun">Sunset in ' + esc(prof.city_name) + ' on Dec 24 is about <b>' + sunLabel + '</b>, so ' + svc.filter(s => s.l[0] === 'day').length + ' of these start in daylight and ' + svc.filter(s => s.l[0] === 'dark').length + ' start after dark.</p></section>' +
-    '<section class="cp-sec" aria-labelledby="cp-p"><h2 id="cp-p">Plan your night</h2><div class="cp-two">' +
-    '<div class="cp-box"><h3>Getting there</h3><p>' + esc(addr) + '</p><p>' + esc(prof.transit || '') + '</p><p><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Open directions in Google Maps</a></p></div>' +
-    '<div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div></div>' +
-    '<p class="cp-links" style="margin-top:12px"><button type="button" class="cp-btn" id="cp-print">Print this plan</button><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change? Tell us</a></p></section>' +
-    (also ? '<section class="cp-sec" aria-labelledby="cp-a"><h2 id="cp-a">More Christmas at ' + esc(ch.name) + '</h2><p class="cp-lead">Other services this season, from the church\'s own page.</p><ul class="cp-also">' + also + '</ul></section>' : '') +
-    (nearHtml ? '<section class="cp-sec" aria-labelledby="cp-n"><h2 id="cp-n">Nearby Christmas Eve services</h2><ul class="cp-near">' + nearHtml + '</ul><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="' + prof.city_path + '">All ' + esc(prof.city_name) + ' services</a><a class="cp-link" href="' + prof.tradition_path + '">' + esc(prof.tradition) + ' services in ' + esc(prof.city_name) + '</a></p></section>' : '') +
-    '<section class="cp-sec" aria-labelledby="cp-f"><h2 id="cp-f">Questions about Christmas Eve at ' + esc(ch.name) + '</h2>' + faqHtml + '<p class="cp-src">Source: ' + esc(prof.website_label) + ', the church\'s own page, checked ' + esc(checkedLabel) + '. Confirmed means the church\'s own page gives the time and says it is for 2026.</p></section></main>' +
-    '<aside class="cp-rally">A free public list from <a href="/our-story">Rally Takes the Train</a>, a children\'s book. We do not endorse any church or faith, and no church pays to be listed. Plans can change, so check with the church before you go.</aside></div>' +
+    '<div class="cp-cta"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Get directions</a><button type="button" class="cp-btn" id="cp-all">Add all ' + svc.length + ' to my calendar</button><a class="cp-link" href="' + esc(prof.church_page) + '" target="_blank" rel="noopener">Church\'s Christmas page</a></div></div>' +
+    '<div class="cp-art">' + img('title', 500, alt.title, '', false) + '</div></header>' +
+    '<main>' + sec('cp-t', 'Pick your service', '<div class="cp-chips" role="group" aria-label="Filter services">' + chips + '</div><ol class="cp-list">' + cards + '</ol><p class="cp-sun">Sunset in ' + esc(prof.city_name) + ' on Dec 24 is about <b>' + sunLabel + '</b>, so ' + svc.filter(s => s.l[0] === 'day').length + ' of these start in daylight and ' + svc.filter(s => s.l[0] === 'dark').length + ' start after dark.</p>', 'Every Christmas Eve service in order. Tap a filter to find the right one for your family.') +
+    story + fam + know + train +
+    (also ? sec('cp-a', 'More Christmas at ' + ch.name, '<ul class="cp-also">' + also + '</ul>', 'Other services and events this season, from the church\'s own page.') : '') +
+    sec('cp-p', 'Plan your night', '<div class="cp-two"><div class="cp-box"><h3>Getting there</h3><p>' + esc(addr) + '</p><p><a href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Open directions in Google Maps</a></p></div><div class="cp-box"><h3>Watching from home?</h3><p>' + esc(prof.watch.note) + '</p><p><a href="' + esc(prof.watch.url) + '" target="_blank" rel="noopener">' + esc(prof.watch.label) + '</a></p></div></div><p class="cp-links" style="margin-top:12px"><button type="button" class="cp-btn" id="cp-print">Print this plan</button><a class="cp-link" href="/update-christmas-eve-service?city=' + esc(city) + '">Spotted a change? Tell us</a></p>') +
+    (nearHtml ? sec('cp-n', 'Nearby Christmas Eve services', '<ul class="cp-near">' + nearHtml + '</ul><p class="cp-links" style="margin-top:12px"><a class="cp-link" href="' + prof.city_path + '">All ' + esc(prof.city_name) + ' services</a><a class="cp-link" href="' + prof.tradition_path + '">' + esc(prof.tradition) + ' services in ' + esc(prof.city_name) + '</a></p>') : '') +
+    sec('cp-f', 'Questions about Christmas Eve at ' + ch.name, faqHtml + '<p class="cp-src">Source: ' + esc(prof.website_label) + ', the church\'s own page, checked ' + esc(checkedLabel) + '. Confirmed means the church\'s own page gives the time and says it is for 2026.</p>') + '</main>' +
+    '<aside class="cp-rally" aria-label="From Rally Takes the Train">' + img('cover', 192, alt.cover, '', true) + '<div><h3>From Rally Takes the Train</h3><p>' + esc(prof.rally_says || 'Rally the corgi rides the train to find his courage in a dark tunnel. A 5-minute rhyming read-aloud in real watercolor, for the ride home from church.') + ' <a href="/shop/p/author-signed-copy-rally-takes-the-train">Get a signed copy</a> or <a href="/our-story">meet Rally</a>.</p></div></aside>' +
+    '<p class="cp-fine">A free public list. We do not endorse any church or faith, and no church pays to be listed. Plans can change, so check with the church before you go.</p></div>' +
     '<script type="application/json" id="cp-data">' + JSON.stringify(data).replace(/</g, '\\u003c') + '</script><script>' + js + '</' + 'script>';
-  const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Eve at ' + esc(ch.name) + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time) + '</title><meta name="description" content="' + esc(ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.') + '"><link rel="canonical" href="' + url + '"></head><body style="margin:0;background:#fbf7ef">' + block + '</body></html>';
+  const page = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas Eve at ' + esc(ch.name) + ' (2026): ' + svc.length + ' services, ' + fm(first.time) + ' to ' + fm(last.time) + '</title><meta name="description" content="' + esc(ch.name + ' Christmas Eve 2026: ' + list(times) + ' ' + prof.tz_label + '. Families, candlelight' + (spanish.length ? ', Spanish' : '') + ', directions and calendar. Confirmed on the church\'s own page ' + checkedLabel + '.') + '"><link rel="canonical" href="' + url + '"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"></head><body style="margin:0;background:#fbf5ea">' + block + '</body></html>';
   return { page, block, svc: svc.length };
 }
 if (require.main === module) {
