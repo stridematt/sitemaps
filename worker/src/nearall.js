@@ -176,8 +176,9 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   ]);
   const out = { ok: 1, where, day, wk, kind, rg, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind, L.mins, rg), tr: naTrains(T, me, day, rg), sv: naServices(places, sv, me), ce: naChurches(ceRows, me) };
   // Dec 4 2026: the closest city on Christmas Live with videos (livelink.js), so the panel can open the globe there
-  try { out.live = liveFor(await getGlobe(ctx), me); } catch (e) { out.live = null; }
-  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
+  let G = null; try { G = await getGlobe(ctx); out.live = liveFor(G, me); } catch (e) { out.live = null; }
+  // the globe's list not read yet: answer without it, but keep no copy, so the next search gets the live card
+  if (ctx && G) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
 export const NEAR_ALL_PATH = "/christmas-events-for-kids/near.json";
