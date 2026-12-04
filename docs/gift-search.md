@@ -24,6 +24,14 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
   art, outdoor, train gifts: 8 kinds x ages 1 to 10, all of which exist), and the kind that matches what they typed
   floats to the front. The old `?age=5&cat=books` links still work (they run a search for that kind). `#finder` still
   scrolls to the tool. GA4: `gift_guide_click` (`kind`, `age`).
+- **My gift list as a cart** (Dec 4 2026). Saving a gift (heart) shows a "Saved · N on your list" toast and bumps the
+  list bar. On phones the bar is full width at the bottom (safe-area aware, lifts above the Christmas plan bar). The
+  drawer has a grab handle (swipe down to close), a count, and a primary **Add all N gifts to my Amazon cart** button
+  that opens `amazon.com/gp/aws/cart/add.html?AssociateTag=rallytakesthe-20&ASIN.n=...` with every item that has an
+  ASIN (name-based picks have no ASIN and keep the Check price link). A Prime free trial nudge shows in the last
+  30 days. Shared lists get the same cart button. GA4: `gift_cart_click` (`count`, `asins`, `surface`); the Prime
+  nudge reuses `gift_fast_click` with `item: prime`, `surface: list`. Cart adds skip `/go/`, so they are not in
+  `gift_clicks`; use GA and Associates reports.
 - **Typed search** stays under the finder ("Or just type it"), with age-tailored prompts. `?q=` and `&age=` in the
   URL pre-fill it.
 - **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact search under
