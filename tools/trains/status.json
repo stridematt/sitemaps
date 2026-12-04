@@ -1032,5 +1032,48 @@
   "note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star.",
   "source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
   "checked": "2026-12-04"
+ },
+ "pa-elizabethtown-santa-express": {
+  "status": "update",
+  "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+  "note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train.",
+  "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
+  "checked": "2026-12-04"
+ },
+ "pa-williamsport-santa-express": {
+  "status": "update",
+  "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+  "note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19).",
+  "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
+  "checked": "2026-12-04"
+ },
+ "vt-lyndonville-north-pole-express": {
+  "status": "soldout",
+  "tickets": "Sold out: every 2026 train was waitlist only (checked December 4, 2026)",
+  "note": "The Freighthouse's FareHarbor calendar lists all six trains as waitlist.",
+  "source": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/calendar/",
+  "checked": "2026-12-04"
+ },
+ "pa-sunbury-holiday-express": {
+  "status": "update",
+  "tickets": "On sale: seats on every train, December 5 at noon and 2 pm and December 6 at noon, 2, 4 and 6 pm (checked December 4, 2026); tickets are non-refundable",
+  "note": "Fort Discovery's FareHarbor calendar.",
+  "source": "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/calendar/",
+  "checked": "2026-12-04"
+ },
+ "pa-gettysburg-santa-express": {
+  "status": "update",
+  "few_left": true,
+  "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+  "note": "Gettysburg Scenic Railway's FareHarbor calendar.",
+  "source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
+  "checked": "2026-12-04"
+ },
+ "az-cottonwood-holiday-hoedown": {
+  "status": "update",
+  "tickets": "On sale: seats on all 16 nights left, December 5 to 30 (checked December 4, 2026)",
+  "note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown.",
+  "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
+  "checked": "2026-12-04"
  }
 }

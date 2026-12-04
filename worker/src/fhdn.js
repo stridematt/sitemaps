@@ -245,6 +245,26 @@ export const FHDN_RIDES = {
  "az-williams": [
   "thetrain",
   728844
+ ],
+ "pa-elizabethtown-santa-express": [
+  "stonegablesestate",
+  613692
+ ],
+ "pa-williamsport-santa-express": [
+  "williamsportchamberofcommerce",
+  415162
+ ],
+ "pa-sunbury-holiday-express": [
+  "sunburyfortdiscovery",
+  500971
+ ],
+ "pa-gettysburg-santa-express": [
+  "gettysburgrailway",
+  681096
+ ],
+ "az-cottonwood-holiday-hoedown": [
+  "blazinm",
+  767828
  ]
 };
 // the Marketplace's own "Copy Referral Link" format

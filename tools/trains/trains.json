@@ -1,15 +1,15 @@
 {
- "generated": "2026-12-04T21:12Z",
+ "generated": "2026-12-04T22:24Z",
  "season": 2026,
  "total": {
-  "trains": 261,
+  "trains": 267,
   "states": 50,
   "licensed": 35,
-  "santa": 234,
+  "santa": 239,
   "steam": 25,
   "with_event_page": 46,
-  "dated": 256,
-  "departures": 5746
+  "dated": 262,
+  "departures": 5954
  },
  "states": {
   "alabama": {
@@ -47,11 +47,11 @@
   },
   "arizona": {
    "st": "AZ",
-   "trains": 5,
+   "trains": 6,
    "licensed": 1,
-   "santa": 4,
+   "santa": 5,
    "steam": 0,
-   "evening": 4,
+   "evening": 5,
    "free": 1,
    "first": "2026-11-27",
    "last": "2027-01-03",
@@ -502,14 +502,14 @@
   },
   "pennsylvania": {
    "st": "PA",
-   "trains": 27,
+   "trains": 31,
    "licensed": 0,
-   "santa": 25,
+   "santa": 29,
    "steam": 2,
-   "evening": 11,
+   "evening": 13,
    "free": 0,
    "first": "2026-11-21",
-   "last": "2026-12-30",
+   "last": "2027-01-02",
    "low": 2.0,
    "title": "Pennsylvania Christmas Train Rides 2026: Scranton & More"
   },
@@ -593,11 +593,11 @@
   },
   "vermont": {
    "st": "VT",
-   "trains": 4,
+   "trains": 5,
    "licensed": 2,
    "santa": 4,
    "steam": 0,
-   "evening": 3,
+   "evening": 4,
    "free": 0,
    "first": "2026-11-28",
    "last": "2026-12-20",
@@ -2223,7 +2223,8 @@
    ],
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-04"
+   "status_checked": "2026-12-04",
+   "near_city": null
   },
   {
    "about": [
@@ -4220,7 +4221,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -4584,7 +4586,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -5930,7 +5933,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -7928,7 +7932,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -8959,7 +8964,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -9321,7 +9327,8 @@
      "santa_seat",
      "Santa visits each family"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -9533,7 +9540,8 @@
     "checked": "2026-12-03",
     "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -9751,7 +9759,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -12700,7 +12709,8 @@
     "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
     "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench."
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -12924,7 +12934,8 @@
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -13472,7 +13483,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -14167,7 +14179,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -14366,7 +14379,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -14553,7 +14567,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -15195,7 +15210,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -16569,7 +16585,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -16848,7 +16865,8 @@
      "santa_seat",
      "Santa visits each family"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -17048,7 +17066,8 @@
     "checked": "2026-12-03",
     "book": "https://www.indianarailexperience.org/christmas-trains/"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -18206,7 +18225,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -18554,7 +18574,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -18795,7 +18816,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -18983,7 +19005,8 @@
     "book": "https://asvrr.org/event/dinner-train-a-tase-of-christmas-with-the-clauses-broadway-station/abilene-smoky-valley-railroad/",
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -19398,7 +19421,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -22415,7 +22439,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -24644,7 +24669,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -25431,7 +25457,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -28672,7 +28699,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -30097,7 +30125,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -30823,7 +30852,8 @@
      "stroller_no",
      "No strollers on board"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -31539,7 +31569,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -33477,7 +33508,8 @@
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/cumbrestoltec/?ref=https%3A%2F%2Fcumbrestoltec.com&flow=1702602"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -33634,7 +33666,8 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -34719,7 +34752,8 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -34888,7 +34922,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -35348,7 +35383,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -35743,7 +35779,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -35975,7 +36012,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -36085,7 +36123,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -36376,7 +36415,8 @@
     "checked": "2026-12-02",
     "tip": "Skip Bryson City's two-hour street parking and use the all-day lot across from the depot at 45 Mitchell Street; the evening outlasts the meters."
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -37439,7 +37479,13 @@
     "checked": "2026-12-04"
    },
    "notes": [],
-   "guide_town": "Aberdeen"
+   "guide_town": "Aberdeen",
+   "near_city": [
+    "/christmas-events/asheboro-nc",
+    "Asheboro",
+    2,
+    22
+   ]
   },
   {
    "about": [
@@ -39204,7 +39250,8 @@
    ],
    "status_note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book.",
    "status_source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
-   "status_checked": "2026-12-04"
+   "status_checked": "2026-12-04",
+   "near_city": null
   },
   {
    "about": [
@@ -40581,7 +40628,8 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -41156,7 +41204,8 @@
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -41371,7 +41420,8 @@
     "checked": "2026-12-03",
     "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -42004,7 +42054,8 @@
      "restroom_no",
      "No restroom on the train"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -43846,7 +43897,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -45061,7 +45113,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -46279,7 +46332,8 @@
     ],
     "checked": "2026-12-02"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -49373,7 +49427,8 @@
     "checked": "2026-12-02",
     "book": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -50332,7 +50387,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -51844,7 +51900,8 @@
      "no_refund",
      "No refunds"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -51987,7 +52044,8 @@
     "checked": "2026-12-03",
     "book": "https://www.simpletix.com/e/all-aboard-the-okemo-valley-holiday-expres-tickets-288619"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -52130,7 +52188,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -52647,7 +52706,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -53418,7 +53478,8 @@
      "santa_seat",
      "Santa visits each family"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -53624,7 +53685,8 @@
     "checked": "2026-12-02",
     "book": "https://book.peek.com/s/68bcf0ec-b5a6-41cd-831f-76c83794b135/A0py1"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -54927,7 +54989,8 @@
      "restroom_yes",
      "Restroom on board"
     ]
-   ]
+   ],
+   "near_city": null
   },
   {
    "about": [
@@ -55738,7 +55801,8 @@
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "about": [
@@ -55862,7 +55926,8 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": []
+   "notes": [],
+   "near_city": null
   },
   {
    "id": "ca-griffith-park-holiday-lights",
@@ -56450,6 +56515,1195 @@
     75,
     0
    ]
+  },
+  {
+   "licensed": false,
+   "times": [
+    "09:00",
+    "10:00",
+    "11:00",
+    "12:00",
+    "13:00",
+    "14:00",
+    "15:00",
+    "16:00",
+    "17:00"
+   ],
+   "dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30",
+    "2027-01-02"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "ages": null,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 40.15328,
+   "lng": -76.59865,
+   "geo_src": "town",
+   "id": "pa-elizabethtown-santa-express",
+   "state": "pennsylvania",
+   "st": "PA",
+   "guide": "/blog/christmas-train-ride-pennsylvania",
+   "headline": "Elizabethtown: the Santa Express at Stone Gables Estate",
+   "name": "Santa Express at Stone Gables Estate",
+   "town": "Elizabethtown",
+   "tag": "Santa train",
+   "railroad": "Stone Gables Estate",
+   "railroad_url": "https://www.stonegablesestate.com/",
+   "station": "Stone Gables Estate train platform, enter at Brittany's Hope, 1160 North Market Street, Elizabethtown",
+   "season": "Select days from late November to December 23, 2026, plus a 5:00 pm Christmas Light Train on select evenings to January 2, 2027",
+   "start": "2026-12-04",
+   "end": "2027-01-02",
+   "tz": "-05:00",
+   "length": "About 45 minutes",
+   "minutes": 45,
+   "included": "A narrated ride over a 400 foot wooden trestle, Christmas songs, a stop at Santa's Toy Shop in the engine house, and St. Nick with a gift for every child",
+   "price": "$25 for everyone 3 and up on the daytime Santa Express; $35 on the 5:00 pm Christmas Light Train; 2 and under free on a lap",
+   "price_low": 25.0,
+   "price_high": 35.0,
+   "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+   "best_ages": "All ages; 2 and under ride free on a lap",
+   "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
+   "santa": true,
+   "about": [
+    "Stone Gables Estate runs its Santa Express on the Harrisburg, Lincoln & Lancaster Railroad, a replica of an 1868 steam locomotive pulling replica 1848 and 1860s coaches through the 285 acre estate in Elizabethtown and over a new 400 foot wooden trestle. Christmas songs play in the coaches, the train stops at Santa's Toy Shop in the engine house, and St. Nick gives every child a gift.",
+    "Every ticket has to be bought online before you come, and you need to be at the platform 20 minutes early: latecomers are not seated and are not refunded. The train is not wheelchair accessible and strollers stay on the ground. A later 5:00 pm Christmas Light Train runs the same route at dusk."
+   ],
+   "station_address": {
+    "streetAddress": "1160 North Market Street",
+    "addressLocality": "Elizabethtown",
+    "postalCode": "17022",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-elizabethtown-santa-express",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
+    "https://fareharbor.com/embeds/book/stonegablesestate/items/681778/",
+    "https://www.stonegablesestate.com/"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/pennsylvania/santa-express-elizabethtown",
+   "near_city": [
+    "/christmas-events/york-pa",
+    "York",
+    4,
+    15
+   ],
+   "sched": {
+    "2026-12-04": [
+     "17:00"
+    ],
+    "2026-12-05": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-07": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-08": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-09": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-10": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-11": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-12": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-14": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-15": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-16": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-17": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-18": [
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-19": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-21": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-22": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-23": [
+     "09:00",
+     "10:00",
+     "11:00",
+     "12:00",
+     "13:00",
+     "14:00",
+     "15:00",
+     "16:00",
+     "17:00"
+    ],
+    "2026-12-26": [
+     "17:00"
+    ],
+    "2026-12-28": [
+     "17:00"
+    ],
+    "2026-12-29": [
+     "17:00"
+    ],
+    "2026-12-30": [
+     "17:00"
+    ],
+    "2027-01-02": [
+     "17:00"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-04",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-26"
+   ],
+   "tiers": [
+    [
+     "Santa Express, everyone 3 and up",
+     25.0,
+     "daytime trains"
+    ],
+    [
+     "Christmas Light Train, everyone 3 and up",
+     35.0,
+     "5:00 pm"
+    ],
+    [
+     "2 and under (on a lap)",
+     0.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 80,
+   "status_note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train.",
+   "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "Stone Gables Estate's Santa Express is a 45 minute narrated ride on the Harrisburg, Lincoln & Lancaster Railroad, the estate's own line through its 285 acres in Elizabethtown. A replica of an 1868 steam locomotive pulls replica coaches over a new 400 foot wooden trestle while Christmas songs play, and St. Nick comes aboard with a gift for every child.",
+    "sections": [
+     {
+      "h": "Daytime train or the 5:00 pm light train",
+      "p": [
+       "On Saturdays the Santa Express leaves every hour from 9:00 am to 4:00 pm. On the weekdays we checked it ran once, at 4:00 pm, and from Monday December 21 to Wednesday December 23 it runs the full hourly schedule again. The 5:00 pm Christmas Light Train is the same ride at dusk with the estate's lights on, and it keeps going after Christmas, on December 26, 28, 29 and 30 and January 2.",
+       "The daytime train is $25 for everyone 3 and up and the light train is $35; children 2 and under ride free on a lap. When we checked on December 4, the Saturdays of December 12 and 19, the weekdays of December 11 and 18 and the light train on December 26 had gone to a waitlist, while weekday afternoons and the three days before Christmas still had seats."
+      ]
+     },
+     {
+      "h": "What happens on the ride",
+      "p": [
+       "Christmas songs play through the coaches as the train crosses the estate, and partway round it stops at the engine house, where Santa's Toy Shop is decorated and animated for the season. St. Nick makes a surprise visit and hands each child a gift, and the estate welcomes photos.",
+       "On the days the Christmas Village at Ironstone Ranch opens, November 27 and 28 and December 12 and 28, from 10 am to 3:30 pm, your ticket gets you in. The estate suggests an extra hour or two for the village, so pick an early train if you want both."
+      ]
+     },
+     {
+      "h": "Getting there and the house rules",
+      "p": [
+       "Type 1160 North Market Street, Elizabethtown, into your GPS: you enter through Brittany's Hope, follow the signs to park and walk to the platform, then check in with the name on the booking. Be there at least 20 minutes before your train; the estate does not seat or refund late arrivals. Portable restrooms are near the platform.",
+       "The train is not wheelchair accessible, and strollers are welcome on the estate but cannot board. No food, drinks or animals other than service animals are allowed on the train. All sales are final unless the estate cancels, which it announces by email and on social media."
+      ]
+     },
+     {
+      "h": "Who runs it",
+      "p": [
+       "Stone Gables Estate is a faith-based ministry and business whose grounds also hold the Star Barn Village, St. Michael's Vineyard, the Herr's Mill Covered Bridge and the National Christmas Center. It gives all of its net profits to Brittany's Hope, a nonprofit that helps abandoned children around the world."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Stone Gables Santa Express in 2026?",
+      "On select days to December 23, 2026: hourly from 9:00 am to 4:00 pm on Saturdays and December 21 to 23, and at 4:00 pm on the weekdays in between. The 5:00 pm Christmas Light Train runs on select evenings to January 2, 2027."
+     ],
+     [
+      "How much is the Santa Express at Stone Gables Estate?",
+      "$25 for everyone 3 and up on the daytime train and $35 on the 5:00 pm Christmas Light Train. Children 2 and under ride free on a lap."
+     ],
+     [
+      "Where do you board the Stone Gables Santa Express?",
+      "Enter at Brittany's Hope, 1160 North Market Street, Elizabethtown, Pennsylvania, and follow the signs to the platform."
+     ],
+     [
+      "Is the Stone Gables Santa Express wheelchair accessible?",
+      "No. The estate says the train is not wheelchair accessible, and strollers cannot go on board."
+     ]
+    ],
+    "teaser": "A 45 minute Santa train over a 400 foot trestle at Stone Gables Estate in Elizabethtown, with St. Nick handing every child a gift. $25 by day, $35 on the 5:00 pm Christmas Light Train.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
+     "https://fareharbor.com/embeds/book/stonegablesestate/items/681778/",
+     "https://www.stonegablesestate.com/"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": [
+    [
+     "no_refund",
+     "No refunds"
+    ]
+   ]
+  },
+  {
+   "licensed": false,
+   "times": [
+    "10:00",
+    "11:45",
+    "13:30",
+    "15:15"
+   ],
+   "dates": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "ages": null,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 41.24002,
+   "lng": -77.03559,
+   "geo_src": "town",
+   "id": "pa-williamsport-santa-express",
+   "state": "pennsylvania",
+   "st": "PA",
+   "guide": "/blog/christmas-train-ride-pennsylvania",
+   "headline": "Williamsport: the Chamber's Santa Express",
+   "name": "Santa Express at Williamsport/Lycoming Chamber of Commerce",
+   "town": "Williamsport",
+   "tag": "Santa train",
+   "railroad": "Williamsport/Lycoming Chamber of Commerce",
+   "railroad_url": "https://www.williamsport.org/",
+   "station": "Behind the Burger King, 50 Maynard Street, Williamsport",
+   "season": "December 12, 13, 19 and 20, 2026",
+   "start": "2026-12-12",
+   "end": "2026-12-20",
+   "tz": "-05:00",
+   "length": "About 1 hour",
+   "minutes": 60,
+   "included": "An hour on a six-car holiday train with Santa and his friends, holiday music and a reading of The Polar Express",
+   "price": "$14 a person for everyone 3 and up; 2 and under ride free on a lap",
+   "price_low": 14.0,
+   "price_high": 14.0,
+   "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+   "best_ages": "All ages",
+   "book": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
+   "santa": true,
+   "about": [
+    "The Williamsport/Lycoming Chamber of Commerce brings Santa to town on a six-car holiday train over two December weekends. Each trip is about an hour, with Santa and his friends visiting every family, holiday music and a reading of The Polar Express.",
+    "Park at the back of the Burger King lot on Maynard Street and check in at the little tan train station shed for your tickets. Boarding starts about 15 minutes before each departure and the train leaves on time. It runs in snow or rain."
+   ],
+   "station_address": {
+    "streetAddress": "50 Maynard Street",
+    "addressLocality": "Williamsport",
+    "postalCode": "17701",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-williamsport-santa-express",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
+    "https://www.nshr.com/calendar/ride-121926"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/pennsylvania/santa-express-williamsport",
+   "near_city": [
+    "/christmas-events/lock-haven-pa",
+    "Lock Haven",
+    2,
+    23
+   ],
+   "sched": {
+    "2026-12-12": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ],
+    "2026-12-13": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ],
+    "2026-12-19": [
+     "10:00",
+     "11:45",
+     "13:30"
+    ],
+    "2026-12-20": [
+     "10:00",
+     "11:45",
+     "13:30",
+     "15:15"
+    ]
+   },
+   "tiers": [
+    [
+     "Everyone 3 and up",
+     14.0,
+     ""
+    ],
+    [
+     "2 and under (on a lap)",
+     0.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 15,
+   "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19).",
+   "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train that leaves from behind the Burger King on Maynard Street for about an hour, with Santa and his friends visiting every family, holiday music and a reading of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
+    "sections": [
+     {
+      "h": "Two weekends, four trains a day",
+      "p": [
+       "The 2026 trains run on Saturday and Sunday December 12 and 13 and December 19 and 20, at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm; on Saturday December 19 the last train is the 1:30. When we checked on December 4, every day still had seats online.",
+       "The Chamber's listing says children 2 to 10 get a complimentary goodie bag. Every child under 2 needs a free lap ticket of their own, so add one for the baby when you book."
+      ]
+     },
+     {
+      "h": "Before you go",
+      "p": [
+       "Park at the back of the Burger King lot and check in at the train station, a little tan shed, to collect your tickets. Boarding starts about 15 minutes before each departure and goes on until the train leaves, and it leaves on time, so do not cut it close. The Santa Express runs in snow or rain, so dress for the weather on the walk from the car."
+      ]
+     },
+     {
+      "h": "Who makes it happen",
+      "p": [
+       "The excursions are the Chamber's own holiday tradition, run with support from the Lycoming Valley Railroad and the SEDA-COG Joint Rail Authority, and paid for by local sponsors. Because the fare is the same for every seat and every train, the choice is only about the time that suits your day."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Williamsport Santa Express in 2026?",
+      "December 12, 13, 19 and 20, 2026, at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19), from behind the Burger King at 50 Maynard Street, Williamsport."
+     ],
+     [
+      "How much is the Williamsport Santa Express?",
+      "$14 a person for everyone 3 and up. Children 2 and under ride free on a lap but need a lap ticket."
+     ],
+     [
+      "How long is the Williamsport Santa Express?",
+      "About an hour."
+     ],
+     [
+      "Does the Williamsport Santa Express run in bad weather?",
+      "Yes. It runs in snow or rain."
+     ]
+    ],
+    "teaser": "An hour-long Santa train from behind the Burger King on Maynard Street, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with The Polar Express read on board.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
+     "https://www.nshr.com/calendar/ride-121926",
+     "https://www.nshr.com/calendar/ride-122025"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": []
+  },
+  {
+   "licensed": false,
+   "times": [
+    "10:00",
+    "12:00",
+    "14:00",
+    "16:00",
+    "18:00"
+   ],
+   "dates": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": true,
+   "few_left": false,
+   "ages": null,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 44.52964,
+   "lng": -71.99814,
+   "geo_src": "town",
+   "id": "vt-lyndonville-north-pole-express",
+   "state": "vermont",
+   "st": "VT",
+   "guide": "/blog/christmas-train-ride-vermont",
+   "headline": "Lyndonville: the North Pole Express from the Freighthouse",
+   "name": "The North Pole Express at the Lyndon Freighthouse",
+   "town": "Lyndonville",
+   "tag": "North Pole train",
+   "railroad": "Freighthouse Market & Cafe",
+   "railroad_url": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+   "station": "Freighthouse Market & Cafe, 1000 Broad Street, Lyndonville",
+   "season": "December 5 and 6, 2026",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "tz": "-05:00",
+   "length": "About 1 hour 30 minutes",
+   "minutes": 90,
+   "included": "A train to the North Pole run by Vermont Rail System for the Freighthouse",
+   "price": "Fares on the Freighthouse's ticket page",
+   "price_low": null,
+   "price_high": null,
+   "tickets": "Sold out: every 2026 train was waitlist only (checked December 4, 2026)",
+   "best_ages": "All ages",
+   "book": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+   "santa": false,
+   "about": [
+    "The Lyndon Freighthouse, the market and cafe in Lyndonville's old railroad freight house, charters a Vermont Rail System train each December for its North Pole Express. In 2026 it runs on one weekend: an evening train on Saturday December 5 and five trains on Sunday December 6, each about an hour and a half.",
+    "Every 2026 train had gone to a waitlist by December 4, so the only way on now is the waitlist on the Freighthouse's ticket page."
+   ],
+   "station_address": {
+    "streetAddress": "1000 Broad Street",
+    "addressLocality": "Lyndonville",
+    "postalCode": "05851",
+    "addressRegion": "VT",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-lyndonville-north-pole-express",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+    "https://web.railpictures.net/photo/719345",
+    "https://www.simpletix.com/e/the-north-pole-express-2024-tickets-186001"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/vermont/north-pole-express-lyndonville",
+   "sched": {
+    "2026-12-05": [
+     "18:00"
+    ],
+    "2026-12-06": [
+     "10:00",
+     "12:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 6,
+   "status_note": "The Freighthouse's FareHarbor calendar lists all six trains as waitlist.",
+   "status_source": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
+    "sections": [
+     {
+      "h": "One weekend, six trains",
+      "p": [
+       "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip is about an hour and a half, and the Saturday train and the last Sunday train run after dark."
+      ]
+     },
+     {
+      "h": "Sold out, with a waitlist",
+      "p": [
+       "When we checked on December 4, all six trains were waitlist only. The Freighthouse sells tickets online, and the waitlist on its ticket page is the only way left to get on a 2026 train. If you miss it, the ride has run on the first or second weekend of December for several years, so watch the Freighthouse's page next fall."
+      ]
+     },
+     {
+      "h": "Who runs it",
+      "p": [
+       "The train is run by Vermont Rail System on a charter for the Freighthouse, which sells the tickets and boards riders at its Broad Street building in the village of Lyndonville."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Lyndonville North Pole Express in 2026?",
+      "Saturday December 5 at 6:00 pm and Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm, from the Freighthouse at 1000 Broad Street, Lyndonville."
+     ],
+     [
+      "Is the Lyndonville North Pole Express sold out?",
+      "Yes. Every 2026 train was waitlist only when we checked on December 4."
+     ],
+     [
+      "How long is the Lyndonville North Pole Express?",
+      "About an hour and a half."
+     ]
+    ],
+    "teaser": "The Lyndon Freighthouse's North Pole Express, a Vermont Rail System charter from Broad Street in Lyndonville on one December weekend. Sold out for 2026, with a waitlist.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+     "https://web.railpictures.net/photo/719345",
+     "https://www.simpletix.com/e/the-north-pole-express-2024-tickets-186001",
+     "https://simpletix.com/e/the-north-pole-express-2023-tickets-146491"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": []
+  },
+  {
+   "licensed": false,
+   "times": [
+    "12:00",
+    "14:00",
+    "16:00",
+    "18:00"
+   ],
+   "dates": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "ages": null,
+   "steam": false,
+   "evening": true,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 40.86147,
+   "lng": -76.78669,
+   "geo_src": "town",
+   "id": "pa-sunbury-holiday-express",
+   "state": "pennsylvania",
+   "st": "PA",
+   "guide": "/blog/christmas-train-ride-pennsylvania",
+   "headline": "Sunbury: the Fort Discovery Holiday Express",
+   "name": "Fort Discovery Holiday Express",
+   "town": "Sunbury",
+   "tag": "Santa train",
+   "railroad": "Fort Discovery Playground with the North Shore Railroad",
+   "railroad_url": "https://www.nshr.com/",
+   "station": "Behind Zimmerman Motors, 1435 Market Street, Sunbury",
+   "season": "December 5 and 6, 2026",
+   "start": "2026-12-05",
+   "end": "2026-12-06",
+   "tz": "-05:00",
+   "length": "About 1 hour",
+   "minutes": 60,
+   "included": "An hour in restored vintage cars with lights and Christmas music, and Santa and friends visiting every child on the way back",
+   "price": "$14 a person for everyone 3 and up; 2 and under free on a lap",
+   "price_low": 14.0,
+   "price_high": 14.0,
+   "tickets": "On sale: seats on every train, December 5 at noon and 2 pm and December 6 at noon, 2, 4 and 6 pm (checked December 4, 2026); tickets are non-refundable",
+   "best_ages": "All ages",
+   "book": "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/",
+   "santa": true,
+   "about": [
+    "The Holiday Express has run in Sunbury since 1998 to raise money for Fort Discovery, the community-built playground on North Fourth Street. Restored vintage cars hung with lights leave from behind Zimmerman Motors on Market Street, with conductors in World War II dress, Christmas music, and Santa and his friends boarding at the halfway point to visit every child on the way back.",
+    "The 2026 trains run on Saturday December 5 and Sunday December 6, each about an hour. Children 2 and under ride free but must sit on a lap the whole way."
+   ],
+   "station_address": {
+    "streetAddress": "1435 Market Street",
+    "addressLocality": "Sunbury",
+    "postalCode": "17801",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-sunbury-holiday-express",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/",
+    "https://www.nshr.com/calendar/ride-120725",
+    "https://www.aol.com/articles/holiday-train-rides-draw-hundreds-181700802.html"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/pennsylvania/fort-discovery-holiday-express-sunbury",
+   "sched": {
+    "2026-12-05": [
+     "12:00",
+     "14:00"
+    ],
+    "2026-12-06": [
+     "12:00",
+     "14:00",
+     "16:00",
+     "18:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Everyone 3 and up",
+     14.0,
+     ""
+    ],
+    [
+     "2 and under (on a lap)",
+     0.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 6,
+   "status_note": "Fort Discovery's FareHarbor calendar.",
+   "status_source": "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "Sunbury's Holiday Express is an hour in restored vintage train cars hung with lights, leaving from behind Zimmerman Motors at 1435 Market Street. Conductors in World War II dress help everyone to their seats, Christmas music plays, and Santa and his friends board at the halfway point to visit every child on the way back.",
+    "sections": [
+     {
+      "h": "Six trains on one weekend",
+      "p": [
+       "In 2026 the Holiday Express runs on Saturday December 5 at noon and 2:00 pm and on Sunday December 6 at noon, 2:00, 4:00 and 6:00 pm. The 6:00 pm train runs after dark, when the lights in the cars matter most. When we checked on December 4 every train still had seats."
+      ]
+     },
+     {
+      "h": "Tickets",
+      "p": [
+       "Every rider 3 and up pays $14. Children 2 and under ride free, but they must sit on a parent's or caregiver's lap for the whole ride. Tickets are non-refundable, so check the date and time before you pay."
+      ]
+     },
+     {
+      "h": "Why it runs",
+      "p": [
+       "The Holiday Express began in 1998 as a fundraiser for Fort Discovery, the playground on North Fourth Street that the community built and still looks after, and the money from every ticket goes to it. The trains run on the North Shore Railroad, and on a cold Saturday hundreds of people have stood in line to ride."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Sunbury Holiday Express in 2026?",
+      "Saturday December 5 at noon and 2:00 pm and Sunday December 6 at noon, 2:00, 4:00 and 6:00 pm, from behind Zimmerman Motors, 1435 Market Street, Sunbury."
+     ],
+     [
+      "How much is the Fort Discovery Holiday Express?",
+      "$14 for everyone 3 and up. Children 2 and under ride free on a lap."
+     ],
+     [
+      "Is Santa on the Sunbury Holiday Express?",
+      "Yes. Santa and his friends join the train at the halfway point and visit every child on the return trip."
+     ]
+    ],
+    "teaser": "An hour in lit-up vintage cars from Market Street in Sunbury, with Santa boarding halfway to see every child, raising money for the Fort Discovery playground since 1998. $14 a seat.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/sunburyfortdiscovery/items/500971/",
+     "https://www.nshr.com/calendar/ride-120725",
+     "https://www.aol.com/articles/holiday-train-rides-draw-hundreds-181700802.html"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": [
+    [
+     "no_refund",
+     "No refunds"
+    ]
+   ]
+  },
+  {
+   "licensed": false,
+   "times": [
+    "15:00",
+    "16:00"
+   ],
+   "dates": [
+    "2026-12-05",
+    "2026-12-12",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": false,
+   "few_left": true,
+   "ages": null,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 39.8306,
+   "lng": -77.23415,
+   "geo_src": "town",
+   "id": "pa-gettysburg-santa-express",
+   "state": "pennsylvania",
+   "st": "PA",
+   "guide": "/blog/christmas-train-ride-pennsylvania",
+   "headline": "Gettysburg: the Santa Express from the 1884 depot",
+   "name": "Santa Express at Gettysburg Scenic Railway",
+   "town": "Gettysburg",
+   "tag": "Santa train",
+   "railroad": "Gettysburg Scenic Railway",
+   "railroad_url": "https://www.gettysburgrailway.com/",
+   "station": "Gettysburg depot, 106 North Washington Street, Gettysburg",
+   "season": "December 4, 5, 12, 18, 19 and 20, 2026",
+   "start": "2026-12-05",
+   "end": "2026-12-20",
+   "tz": "-05:00",
+   "length": "About 60 minutes round trip",
+   "minutes": 60,
+   "included": "Santa walking the decorated train for photos with every family, a gift bag and wish list for each child, and a reading of The Night Before Christmas",
+   "price": "$54.99 adults 13 and up; $46.99 children 2 to 12, seniors 65 and up and military; under 2 free",
+   "price_low": 46.99,
+   "price_high": 54.99,
+   "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+   "best_ages": "All ages",
+   "book": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
+   "santa": true,
+   "about": [
+    "Gettysburg Scenic Railway's Santa Express leaves the town's 1884 depot on North Washington Street for an hour's round trip in renovated 1950s passenger cars. Santa walks the decorated train to greet every family and pose for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read on the way.",
+    "Drop riders at the depot lot; general parking is off Constitution Avenue, and two grass lots across from Gettysburg College's Glatfelter Hall are free for riders."
+   ],
+   "station_address": {
+    "streetAddress": "106 North Washington Street",
+    "addressLocality": "Gettysburg",
+    "postalCode": "17325",
+    "addressRegion": "PA",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-gettysburg-santa-express",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
+    "https://www.gettysburgrailway.com/"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/pennsylvania/santa-express-gettysburg",
+   "near_city": [
+    "/christmas-events/hampton-pa",
+    "Hampton",
+    2,
+    12
+   ],
+   "sched": {
+    "2026-12-05": [
+     "15:00"
+    ],
+    "2026-12-12": [
+     "15:00"
+    ],
+    "2026-12-18": [
+     "16:00"
+    ],
+    "2026-12-19": [
+     "15:00"
+    ],
+    "2026-12-20": [
+     "15:00"
+    ]
+   },
+   "sold_dates": [
+    "2026-12-05",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
+   ],
+   "tiers": [
+    [
+     "Child (2-12)",
+     46.99,
+     ""
+    ],
+    [
+     "Senior (65+) or military",
+     46.99,
+     ""
+    ],
+    [
+     "Adult (13+)",
+     54.99,
+     ""
+    ],
+    [
+     "Under 2",
+     0.0,
+     "free with a paying adult"
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 5,
+   "status_note": "Gettysburg Scenic Railway's FareHarbor calendar.",
+   "status_source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "Gettysburg Scenic Railway's Santa Express leaves the town's 1884 depot at 106 North Washington Street for a one hour round trip in renovated 1950s passenger cars. Santa walks the decorated train to greet every family and pose for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read along the way.",
+    "sections": [
+     {
+      "h": "Dates, and how full it is",
+      "p": [
+       "The railroad lists the Santa Express on December 4, 5, 12, 18, 19 and 20, 2026. The trains we could see leave at 3:00 pm, with a 4:00 pm train on Friday December 18. When we checked on December 4, only the 3:00 pm train on Saturday December 12 still had seats; the rest had gone to a waitlist, which the booking page lets you join."
+      ]
+     },
+     {
+      "h": "Tickets",
+      "p": [
+       "Adults 13 and up are $54.99. Children 2 to 12, seniors 65 and up and active or retired military with ID are $46.99, and children under 2 ride free with a paying adult. The railroad's page does not list cocoa for this ride; it sells hot cocoa on a separate Cozy Cocoa & Coffee train."
+      ]
+     },
+     {
+      "h": "Parking at the depot",
+      "p": [
+       "Drop riders at the depot lot. General parking is off Constitution Avenue, and two grass lots across from Gettysburg College's Glatfelter Hall are free for riders, a short walk from the depot."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Gettysburg Santa Express in 2026?",
+      "December 4, 5, 12, 18, 19 and 20, 2026, mostly at 3:00 pm, from the depot at 106 North Washington Street, Gettysburg."
+     ],
+     [
+      "How much is the Gettysburg Santa Express?",
+      "$54.99 for adults 13 and up and $46.99 for children 2 to 12, seniors and military. Under 2 ride free."
+     ],
+     [
+      "How long is the Gettysburg Santa Express?",
+      "About 60 minutes round trip."
+     ]
+    ],
+    "teaser": "An hour's round trip from Gettysburg's 1884 depot in renovated 1950s cars, with Santa visiting every family and a gift bag for each child. Nearly sold out for 2026.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
+     "https://www.gettysburgrailway.com/",
+     "https://www.aaa.com/tripcanvas/thing-to-do/gettysburg-railway-historic-train-rides-5607695P1"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": []
+  },
+  {
+   "licensed": false,
+   "times": [
+    "17:00"
+   ],
+   "dates": [
+    "2026-12-05",
+    "2026-12-09",
+    "2026-12-12",
+    "2026-12-16",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20",
+    "2026-12-21",
+    "2026-12-22",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-27",
+    "2026-12-28",
+    "2026-12-29",
+    "2026-12-30"
+   ],
+   "exact": true,
+   "dated": true,
+   "free": false,
+   "sold_out": false,
+   "few_left": false,
+   "ages": null,
+   "steam": false,
+   "evening": true,
+   "dinner": true,
+   "sensory": false,
+   "museum_verified": false,
+   "event": null,
+   "museum": null,
+   "lat": 34.7392,
+   "lng": -112.0099,
+   "geo_src": "event",
+   "id": "az-cottonwood-holiday-hoedown",
+   "state": "arizona",
+   "st": "AZ",
+   "guide": "/blog/christmas-train-ride-arizona",
+   "headline": "Cottonwood: the Christmas Train at Blazin' M Ranch",
+   "name": "Holiday Hoedown Christmas Train at Blazin' M Ranch",
+   "town": "Cottonwood",
+   "tag": "Christmas train",
+   "railroad": "Blazin' M Ranch",
+   "railroad_url": "https://blazinm.com/",
+   "station": "Blazin' M Ranch, 1875 Mabery Ranch Road, Cottonwood",
+   "season": "22 nights from November 27 to December 30, 2026; gates open at 5:00 pm",
+   "start": "2026-12-05",
+   "end": "2026-12-30",
+   "tz": "-07:00",
+   "length": "The evening runs about 3 hours 30 minutes",
+   "minutes": 210,
+   "included": "A Christmas Train ride around the ranch past lights and displays, a visit with Santa, Western activities, a BBQ chicken and rib dinner and a live holiday comedy show",
+   "price": "$99 adults 13 to 64, $89 seniors 60 and up and military, $49 children 3 to 12, taxes and fees included; 2 and under free on a lap",
+   "price_low": 49.0,
+   "price_high": 99.0,
+   "tickets": "On sale: seats on all 16 nights left, December 5 to 30 (checked December 4, 2026)",
+   "best_ages": "All ages; 2 and under free on a lap without their own plate",
+   "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
+   "santa": true,
+   "about": [
+    "Blazin' M Ranch in Cottonwood folds a Christmas Train into its Holiday Hoedown: gates open at 5 pm, guests ride the train around the ranch past holiday lights and displays, stop to hand-feed the Highland cows, then visit the petting zoo and Santa before a BBQ dinner and a live holiday musical comedy show.",
+    "The whole evening is one ticket at the ranch's regular dinner show price, about three and a half hours from 5:00 to 8:30 pm, on 22 nights from November 27 to December 30, 2026."
+   ],
+   "station_address": {
+    "streetAddress": "1875 Mabery Ranch Road",
+    "addressLocality": "Cottonwood",
+    "postalCode": "86326",
+    "addressRegion": "AZ",
+    "addressCountry": "US"
+   },
+   "anchor": "ride-cottonwood-holiday-hoedown",
+   "image": null,
+   "extra_src": [
+    "https://fareharbor.com/embeds/book/blazinm/items/767828/",
+    "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
+   ],
+   "extra_checked": "2026-12-04",
+   "page": "/christmas-train-rides/arizona/holiday-hoedown-christmas-train-cottonwood",
+   "sched": {
+    "2026-12-05": [
+     "17:00"
+    ],
+    "2026-12-09": [
+     "17:00"
+    ],
+    "2026-12-12": [
+     "17:00"
+    ],
+    "2026-12-16": [
+     "17:00"
+    ],
+    "2026-12-17": [
+     "17:00"
+    ],
+    "2026-12-18": [
+     "17:00"
+    ],
+    "2026-12-19": [
+     "17:00"
+    ],
+    "2026-12-20": [
+     "17:00"
+    ],
+    "2026-12-21": [
+     "17:00"
+    ],
+    "2026-12-22": [
+     "17:00"
+    ],
+    "2026-12-23": [
+     "17:00"
+    ],
+    "2026-12-26": [
+     "17:00"
+    ],
+    "2026-12-27": [
+     "17:00"
+    ],
+    "2026-12-28": [
+     "17:00"
+    ],
+    "2026-12-29": [
+     "17:00"
+    ],
+    "2026-12-30": [
+     "17:00"
+    ]
+   },
+   "tiers": [
+    [
+     "Child (3-12)",
+     49.0,
+     "taxes and fees included"
+    ],
+    [
+     "Senior (60+) or military",
+     89.0,
+     ""
+    ],
+    [
+     "Adult (13-64)",
+     99.0,
+     ""
+    ],
+    [
+     "VIP",
+     125.0,
+     "front row, early dinner"
+    ],
+    [
+     "2 and under (on a lap)",
+     0.0,
+     ""
+    ]
+   ],
+   "sched_src": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
+   "sched_checked": "2026-12-04",
+   "departures": 16,
+   "status_note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown.",
+   "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
+   "status_checked": "2026-12-04",
+   "story": {
+    "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: the gates open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights and displays, stop to hand-feed the Highland cows, and visit the petting zoo and Santa before a BBQ dinner and a live holiday comedy show. It all comes on one ticket at the ranch's regular dinner show price.",
+    "sections": [
+     {
+      "h": "How the evening runs",
+      "p": [
+       "The Christmas Train is a ride around the ranch grounds rather than a trip on a railroad line, and it comes first, at the 5:00 pm gate opening. The Old West courtyard is open at the same time, and axe throwing, the mechanical bull and the shooting gallery are included in the ticket, along with the hand-carved miniatures of the Wood-n-West Gallery.",
+       "Dinner is at 6:30 pm in the climate-controlled dinner barn, served on tin plates: BBQ chicken and baby back ribs, cowboy beans, mashed potatoes and gravy, prickly pear coleslaw, biscuits with butter and honey, dessert, and lemonade, iced tea or coffee. The holiday show starts at 7:30 pm, and the night ends around 8:45."
+      ]
+     },
+     {
+      "h": "Dates and tickets",
+      "p": [
+       "The Holiday Hoedown runs on 22 nights from November 27 to December 30, 2026. The nights left after December 4 are December 5, 9 and 12, every night from December 16 to 23, and December 26 to 30, and all of them had seats when we checked.",
+       "Tickets are $99 for adults 13 to 64, $89 for seniors 60 and up, military and veterans, and $49 for children 3 to 12, with taxes and fees included. VIP seats with front row seating and an early dinner are $125. Children 2 and under are free on a lap but do not get their own plate or seat."
+      ]
+     },
+     {
+      "h": "Changes and refunds",
+      "p": [
+       "The ranch does not refund tickets unless you buy trip protection. You can change the date or remove guests up to 24 hours before your booking; inside that window a change costs $10 a booking."
+      ]
+     }
+    ],
+    "qa": [
+     [
+      "When is the Blazin' M Ranch Holiday Hoedown in 2026?",
+      "On 22 nights from November 27 to December 30, 2026; gates open at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona."
+     ],
+     [
+      "How much is the Holiday Hoedown at Blazin' M Ranch?",
+      "$99 for adults 13 to 64, $89 for seniors, military and veterans, and $49 for children 3 to 12, taxes and fees included. Children 2 and under are free on a lap."
+     ],
+     [
+      "Is Santa at the Blazin' M Ranch Holiday Hoedown?",
+      "Yes. The Christmas Train ride ends with a visit to the petting zoo and Santa before dinner."
+     ],
+     [
+      "How long is the Holiday Hoedown?",
+      "About three and a half hours, from 5:00 pm to around 8:45 pm."
+     ]
+    ],
+    "teaser": "A ranch Christmas night in Cottonwood: a Christmas Train ride past the lights, Santa, Highland cows, a BBQ dinner and a holiday comedy show, all on one ticket. From $49 for children.",
+    "sources": [
+     "https://fareharbor.com/embeds/book/blazinm/items/767828/",
+     "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
+    ],
+    "checked": "2026-12-04"
+   },
+   "notes": []
   }
  ],
  "city_near": {
@@ -56833,8 +58087,8 @@
     28
    ],
    [
-    "az-clarkdale",
-    99
+    "az-cottonwood-holiday-hoedown",
+    97
    ]
   ],
   "/christmas-events/apex-nc": [
@@ -56844,7 +58098,7 @@
    ],
    [
     "nc-aberdeen",
-    51
+    56
    ],
    [
     "nc-denton-country-christmas-train",
@@ -56969,12 +58223,12 @@
     17
    ],
    [
-    "nc-spencer",
-    34
+    "nc-aberdeen",
+    22
    ],
    [
-    "nc-aberdeen",
-    45
+    "nc-spencer",
+    34
    ]
   ],
   "/christmas-events/asheville-nc": [
@@ -58313,8 +59567,8 @@
     47
    ],
    [
-    "nc-spencer",
-    59
+    "nc-aberdeen",
+    50
    ]
   ],
   "/christmas-events/burlington-vt": [
@@ -58323,12 +59577,12 @@
     0
    ],
    [
-    "ny-tupper-lake-christmas-train",
-    63
+    "vt-lyndonville-north-pole-express",
+    61
    ],
    [
-    "vt-white-river-junction",
-    74
+    "ny-tupper-lake-christmas-train",
+    63
    ]
   ],
   "/christmas-events/burnsville-mn": [
@@ -58383,8 +59637,8 @@
     11
    ],
    [
-    "pa-newfreedom",
-    37
+    "pa-elizabethtown-santa-express",
+    18
    ]
   ],
   "/christmas-events/campbell-ca": [
@@ -58488,7 +59742,7 @@
    ],
    [
     "nc-aberdeen",
-    58
+    54
    ],
    [
     "nc-denton-country-christmas-train",
@@ -58544,7 +59798,7 @@
    ],
    [
     "nc-aberdeen",
-    56
+    60
    ],
    [
     "nc-denton-country-christmas-train",
@@ -58723,8 +59977,8 @@
     28
    ],
    [
-    "az-clarkdale",
-    102
+    "az-cottonwood-holiday-hoedown",
+    101
    ]
   ],
   "/christmas-events/chantilly-va": [
@@ -58789,7 +60043,7 @@
     50
    ],
    [
-    "sc-winnsboro-day",
+    "nc-aberdeen",
     60
    ]
   ],
@@ -59081,8 +60335,8 @@
     31
    ],
    [
-    "nc-tweetsie",
-    72
+    "nc-aberdeen",
+    55
    ]
   ],
   "/christmas-events/clermont-fl": [
@@ -59481,8 +60735,8 @@
     45
    ],
    [
-    "nc-tweetsie",
-    63
+    "nc-aberdeen",
+    62
    ]
   ],
   "/christmas-events/corunna-mi": [
@@ -60258,7 +61512,7 @@
    ],
    [
     "nc-aberdeen",
-    66
+    64
    ],
    [
     "nc-denton-country-christmas-train",
@@ -60571,11 +61825,11 @@
     58
    ],
    [
-    "ny-rush",
-    75
+    "pa-williamsport-santa-express",
+    60
    ],
    [
-    "ny-rush-holly-trolley",
+    "ny-rush",
     75
    ]
   ],
@@ -60659,8 +61913,8 @@
     13
    ],
    [
-    "pa-newfreedom",
-    40
+    "pa-elizabethtown-santa-express",
+    20
    ]
   ],
   "/christmas-events/enterprise-al": [
@@ -60869,12 +62123,12 @@
   ],
   "/christmas-events/fayetteville-nc": [
    [
-    "nc-aberdeen",
-    26
-   ],
-   [
     "nc-newhill",
     39
+   ],
+   [
+    "nc-aberdeen",
+    51
    ],
    [
     "nc-denton-country-christmas-train",
@@ -60929,12 +62183,12 @@
     32
    ],
    [
-    "az-clarkdale",
-    39
+    "az-cottonwood-holiday-hoedown",
+    38
    ],
    [
-    "az-scottsdale",
-    105
+    "az-clarkdale",
+    39
    ]
   ],
   "/christmas-events/flint-mi": [
@@ -60957,11 +62211,11 @@
     67
    ],
    [
-    "nc-aberdeen",
-    69
+    "sc-winnsboro-day",
+    75
    ],
    [
-    "sc-winnsboro-day",
+    "sc-winnsboro-twilight",
     75
    ]
   ],
@@ -61249,8 +62503,8 @@
     4
    ],
    [
-    "md-colesville",
-    33
+    "pa-gettysburg-santa-express",
+    29
    ]
   ],
   "/christmas-events/freeport-il": [
@@ -61340,7 +62594,7 @@
    ],
    [
     "nc-aberdeen",
-    49
+    58
    ],
    [
     "nc-denton-country-christmas-train",
@@ -61587,8 +62841,8 @@
     27
    ],
    [
-    "az-clarkdale",
-    101
+    "az-cottonwood-holiday-hoedown",
+    100
    ]
   ],
   "/christmas-events/gilroy-ca": [
@@ -61797,8 +63051,8 @@
     50
    ],
    [
-    "nc-spencer",
-    63
+    "nc-aberdeen",
+    51
    ]
   ],
   "/christmas-events/grand-island-ne": [
@@ -61979,8 +63233,8 @@
     43
    ],
    [
-    "nc-newhill",
-    57
+    "nc-aberdeen",
+    48
    ]
   ],
   "/christmas-events/greensburg-in": [
@@ -62133,8 +63387,8 @@
     22
    ],
    [
-    "pa-ebt",
-    43
+    "pa-gettysburg-santa-express",
+    29
    ]
   ],
   "/christmas-events/haines-city-fl": [
@@ -62239,16 +63493,16 @@
   ],
   "/christmas-events/hanover-pa": [
    [
+    "pa-gettysburg-santa-express",
+    13
+   ],
+   [
     "pa-newfreedom",
     16
    ],
    [
     "pa-stewartstown",
     21
-   ],
-   [
-    "pa-williamsgrove",
-    28
    ]
   ],
   "/christmas-events/harker-heights-tx": [
@@ -62281,8 +63535,8 @@
     10
    ],
    [
-    "pa-newfreedom",
-    39
+    "pa-elizabethtown-santa-express",
+    17
    ]
   ],
   "/christmas-events/harrisonburg-va": [
@@ -62569,8 +63823,8 @@
     31
    ],
    [
-    "nc-newhill",
-    62
+    "nc-aberdeen",
+    43
    ]
   ],
   "/christmas-events/highland-village-tx": [
@@ -62656,7 +63910,7 @@
    ],
    [
     "nc-aberdeen",
-    49
+    56
    ],
    [
     "nc-denton-country-christmas-train",
@@ -62709,12 +63963,12 @@
   ],
   "/christmas-events/hope-mills-nc": [
    [
-    "nc-aberdeen",
-    29
-   ],
-   [
     "nc-newhill",
     46
+   ],
+   [
+    "nc-aberdeen",
+    55
    ],
    [
     "nc-denton-country-christmas-train",
@@ -62951,7 +64205,7 @@
     50
    ],
    [
-    "sc-winnsboro-day",
+    "nc-aberdeen",
     54
    ]
   ],
@@ -63095,10 +64349,6 @@
    [
     "nc-newhill",
     109
-   ],
-   [
-    "nc-aberdeen",
-    119
    ]
   ],
   "/christmas-events/jamestown-ny": [
@@ -63302,7 +64552,7 @@
    ],
    [
     "nc-aberdeen",
-    72
+    48
    ]
   ],
   "/christmas-events/kansas-city-mo": [
@@ -63425,8 +64675,8 @@
     34
    ],
    [
-    "nc-newhill",
-    70
+    "nc-aberdeen",
+    52
    ]
   ],
   "/christmas-events/kettering-oh": [
@@ -63945,8 +65195,8 @@
     17
    ],
    [
-    "pa-middletown",
-    25
+    "pa-elizabethtown-santa-express",
+    18
    ]
   ],
   "/christmas-events/lancaster-tx": [
@@ -64247,10 +65497,6 @@
     46
    ],
    [
-    "nc-aberdeen",
-    102
-   ],
-   [
     "nc-newhill",
     112
    ]
@@ -64405,12 +65651,12 @@
     23
    ],
    [
-    "pa-ebt",
-    66
+    "pa-williamsport-santa-express",
+    23
    ],
    [
-    "pa-rockhill-santas-trolley",
-    66
+    "pa-sunbury-holiday-express",
+    40
    ]
   ],
   "/christmas-events/lockport-il": [
@@ -65145,12 +66391,12 @@
     35
    ],
    [
-    "nc-denton-country-christmas-train",
-    56
+    "nc-aberdeen",
+    55
    ],
    [
-    "nc-aberdeen",
-    66
+    "nc-denton-country-christmas-train",
+    56
    ]
   ],
   "/christmas-events/mechanicsburg-pa": [
@@ -65163,8 +66409,8 @@
     15
    ],
    [
-    "pa-newfreedom",
-    37
+    "pa-elizabethtown-santa-express",
+    22
    ]
   ],
   "/christmas-events/melbourne-fl": [
@@ -65323,8 +66569,8 @@
     21
    ],
    [
-    "az-clarkdale",
-    95
+    "az-cottonwood-holiday-hoedown",
+    94
    ]
   ],
   "/christmas-events/metairie-la": [
@@ -65605,8 +66851,8 @@
     44
    ],
    [
-    "sc-winnsboro-day",
-    61
+    "nc-aberdeen",
+    51
    ]
   ],
   "/christmas-events/mishawaka-in": [
@@ -65767,16 +67013,16 @@
   ],
   "/christmas-events/montpelier-vt": [
    [
+    "vt-lyndonville-north-pole-express",
+    34
+   ],
+   [
     "vt-burlington",
     36
    ],
    [
     "vt-white-river-junction",
     44
-   ],
-   [
-    "nh-lincoln-day",
-    47
    ]
   ],
   "/christmas-events/moorpark-ca": [
@@ -66065,10 +67311,6 @@
    [
     "sc-north-myrtle-beach",
     13
-   ],
-   [
-    "nc-aberdeen",
-    103
    ]
   ],
   "/christmas-events/nacogdoches-tx": [
@@ -66253,8 +67495,8 @@
     8
    ],
    [
-    "pa-newfreedom",
-    35
+    "pa-elizabethtown-santa-express",
+    16
    ]
   ],
   "/christmas-events/new-hartford-ny": [
@@ -68322,7 +69564,7 @@
    ],
    [
     "nc-aberdeen",
-    66
+    71
    ],
    [
     "nc-denton-country-christmas-train",
@@ -68740,7 +69982,7 @@
    ],
    [
     "nc-aberdeen",
-    108
+    118
    ]
   ],
   "/christmas-events/rogers-ar": [
@@ -69465,8 +70707,8 @@
     21
    ],
    [
-    "az-clarkdale",
-    74
+    "az-cottonwood-holiday-hoedown",
+    73
    ]
   ],
   "/christmas-events/scranton-pa": [
@@ -69631,16 +70873,16 @@
   ],
   "/christmas-events/shippensburg-pa": [
    [
+    "pa-gettysburg-santa-express",
+    21
+   ],
+   [
     "pa-ebt",
     24
    ],
    [
     "pa-rockhill-santas-trolley",
     24
-   ],
-   [
-    "pa-williamsgrove",
-    30
    ]
   ],
   "/christmas-events/shoreview-mn": [
@@ -70443,8 +71685,8 @@
     21
    ],
    [
-    "az-clarkdale",
-    94
+    "az-cottonwood-holiday-hoedown",
+    93
    ]
   ],
   "/christmas-events/temple-terrace-fl": [
@@ -71152,7 +72394,7 @@
    ],
    [
     "nc-aberdeen",
-    77
+    81
    ],
    [
     "nc-denton-country-christmas-train",
@@ -71843,10 +73085,6 @@
     54
    ],
    [
-    "nc-aberdeen",
-    109
-   ],
-   [
     "nc-newhill",
     117
    ]
@@ -71917,8 +73155,8 @@
     33
    ],
    [
-    "nc-tweetsie",
-    78
+    "nc-aberdeen",
+    56
    ]
   ],
   "/christmas-events/winter-garden-fl": [
@@ -72091,15 +73329,15 @@
   ],
   "/christmas-events/york-pa": [
    [
+    "pa-elizabethtown-santa-express",
+    15
+   ],
+   [
     "pa-middletown",
     16
    ],
    [
     "pa-newfreedom",
-    16
-   ],
-   [
-    "pa-stewartstown",
     16
    ]
   ],
@@ -72321,10 +73559,6 @@
    [
     "sc-north-myrtle-beach",
     0
-   ],
-   [
-    "nc-aberdeen",
-    100
    ]
   ],
   "/christmas-events/ofallon-mo": [
@@ -72363,12 +73597,12 @@
     25
    ],
    [
-    "az-williams",
-    48
+    "az-cottonwood-holiday-hoedown",
+    27
    ],
    [
-    "az-scottsdale",
-    71
+    "az-williams",
+    48
    ]
   ],
   "/christmas-events/roseville-ca": [
@@ -72799,8 +74033,8 @@
     34
    ],
    [
-    "az-clarkdale",
-    63
+    "az-cottonwood-holiday-hoedown",
+    62
    ]
   ],
   "/christmas-events/cedar-hill-tx": [
@@ -72872,7 +74106,7 @@
    ],
    [
     "nc-aberdeen",
-    59
+    56
    ],
    [
     "nc-denton-country-christmas-train",
@@ -72896,7 +74130,7 @@
    ],
    [
     "nc-aberdeen",
-    66
+    77
    ],
    [
     "nc-denton-country-christmas-train",
@@ -73355,8 +74589,8 @@
     14
    ],
    [
-    "az-clarkdale",
-    81
+    "az-cottonwood-holiday-hoedown",
+    80
    ]
   ],
   "/christmas-events/fowler-ca": [
@@ -73452,7 +74686,7 @@
    ],
    [
     "nc-aberdeen",
-    60
+    69
    ],
    [
     "nc-denton-country-christmas-train",
@@ -73631,12 +74865,12 @@
     31
    ],
    [
-    "nc-denton-country-christmas-train",
-    64
+    "nc-aberdeen",
+    61
    ],
    [
-    "nc-aberdeen",
-    68
+    "nc-denton-country-christmas-train",
+    64
    ]
   ],
   "/christmas-events/hollister-ca": [
@@ -73762,7 +74996,7 @@
    ],
    [
     "nc-aberdeen",
-    70
+    77
    ],
    [
     "nc-denton-country-christmas-train",
@@ -73969,8 +75203,8 @@
     45
    ],
    [
-    "az-clarkdale",
-    118
+    "az-cottonwood-holiday-hoedown",
+    117
    ]
   ],
   "/christmas-events/martinsville-in": [
@@ -74106,7 +75340,7 @@
    ],
    [
     "nc-aberdeen",
-    59
+    61
    ],
    [
     "nc-denton-country-christmas-train",
@@ -74366,7 +75600,7 @@
    ],
    [
     "nc-aberdeen",
-    44
+    42
    ],
    [
     "nc-denton-country-christmas-train",
@@ -74473,8 +75707,8 @@
     34
    ],
    [
-    "az-clarkdale",
-    107
+    "az-cottonwood-holiday-hoedown",
+    106
    ]
   ],
   "/christmas-events/ramsey-mn": [
@@ -74685,8 +75919,8 @@
     39
    ],
    [
-    "az-clarkdale",
-    112
+    "az-cottonwood-holiday-hoedown",
+    111
    ]
   ],
   "/christmas-events/sanger-ca": [
@@ -74819,12 +76053,12 @@
     28
    ],
    [
-    "nc-denton-country-christmas-train",
-    37
+    "nc-aberdeen",
+    29
    ],
    [
-    "nc-aberdeen",
-    41
+    "nc-denton-country-christmas-train",
+    37
    ]
   ],
   "/christmas-events/silver-spring-md": [
@@ -74862,7 +76096,7 @@
    ],
    [
     "nc-aberdeen",
-    67
+    81
    ],
    [
     "nc-denton-country-christmas-train",
@@ -75435,8 +76669,8 @@
     29
    ],
    [
-    "nc-newhill",
-    58
+    "nc-aberdeen",
+    36
    ]
   ],
   "/christmas-events/arlington-wa": [
@@ -76046,7 +77280,7 @@
    ],
    [
     "nc-aberdeen",
-    70
+    48
    ]
   ],
   "/christmas-events/cooper-city-fl": [
@@ -76223,8 +77457,8 @@
     41
    ],
    [
-    "nc-tweetsie",
-    65
+    "nc-aberdeen",
+    59
    ]
   ],
   "/christmas-events/davie-fl": [
@@ -76934,7 +78168,7 @@
    ],
    [
     "nc-aberdeen",
-    69
+    49
    ]
   ],
   "/christmas-events/harrison-township-mi": [
@@ -77113,8 +78347,8 @@
     46
    ],
    [
-    "nc-tweetsie",
-    67
+    "nc-aberdeen",
+    61
    ]
   ],
   "/christmas-events/huntington-ny": [
@@ -77731,7 +78965,7 @@
     49
    ],
    [
-    "sc-winnsboro-day",
+    "nc-aberdeen",
     56
    ]
   ],
@@ -77977,8 +79211,8 @@
     51
    ],
    [
-    "sc-winnsboro-day",
-    53
+    "nc-aberdeen",
+    52
    ]
   ],
   "/christmas-events/mooresville-nc": [
@@ -77991,7 +79225,7 @@
     40
    ],
    [
-    "nc-tweetsie",
+    "nc-aberdeen",
     60
    ]
   ],
@@ -78754,7 +79988,7 @@
    ],
    [
     "nc-aberdeen",
-    70
+    44
    ]
   ],
   "/christmas-events/sammamish-wa": [
@@ -79213,8 +80447,8 @@
     45
    ],
    [
-    "nc-newhill",
-    64
+    "nc-aberdeen",
+    56
    ]
   ],
   "/christmas-events/sunrise-fl": [
@@ -79266,7 +80500,7 @@
    ],
    [
     "nc-aberdeen",
-    63
+    37
    ]
   ],
   "/christmas-events/tigard-or": [
@@ -80055,16 +81289,16 @@
   ],
   "/christmas-events/hampton-pa": [
    [
+    "pa-gettysburg-santa-express",
+    12
+   ],
+   [
     "pa-williamsgrove",
     20
    ],
    [
     "pa-newfreedom",
     23
-   ],
-   [
-    "pa-middletown",
-    26
    ]
   ],
   "/christmas-events/hopkinton-ma": [
