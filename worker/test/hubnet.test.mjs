@@ -33,9 +33,9 @@ t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema",
   const d = o.match(/<meta name="description" content="([^"]*)"/)[1]; assert.ok(d.length <= 160, d.length); assert.match(d, /^Find Christmas events near you: 30,198/);
   assert.match(o, /<ol class="xn-how"/); assert.match(o, /placeholder="Town, city, state or ZIP code"/); assert.match(o, />Christmas events near you<\/h2>/);
   assert.ok(!o.includes("17,208")); assert.match(o, /9,120 of the 30,198 events are free/); assert.match(o, /setHead\('Christmas events near you'/);
-  assert.equal((o.match(/<details>/g) || []).length, 4); assert.match(o, /<summary>What Christmas events are on this weekend near me\?<\/summary>/);
+  assert.equal((o.match(/<details>/g) || []).length, 5); assert.match(o, /href="\/christmas-live-around-the-world"/); assert.match(o, /<summary>What Christmas events are on this weekend near me\?<\/summary>/);
   const J = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); const me = J["@graph"][0].mainEntity;
-  assert.deepEqual(me.map((q) => q.name), ["Where can I find Christmas events near me for kids, families and couples?", "What Christmas events are on this weekend near me?", "Are there free Christmas events near me?", "Q2"]);
+  assert.deepEqual(me.map((q) => q.name), ["Where can I find Christmas events near me for kids, families and couples?", "What Christmas events are on this weekend near me?", "Are there free Christmas events near me?", "Can I watch Christmas events live online?", "Q2"]);
   assert.match(me[0].acceptedAnswer.text, /ZIP code/);
   // the visible answers match the schema's (Google wants FAQ markup to match what readers see)
   for (const q of me) { const v = o.match(new RegExp("<summary>" + q.name.replace(/[?]/g, "\\?") + "</summary><p>([\\s\\S]*?)</p>")); assert.ok(v, q.name); assert.equal(v[1].replace(/<[^>]+>/g, "").replace(/&#39;|&rsquo;/g, "'"), q.acceptedAnswer.text); }
