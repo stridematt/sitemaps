@@ -993,7 +993,7 @@ trainRun(count());
 function trackHtml(sm) {
 var c = sm.n, pct = Math.min(1, c / GOAL) * 100, dots = '', i;
 for (i = 1; i <= GOAL; i++) dots += '<i class="' + (i <= c ? 'is-on' : '') + '" style="left:' + (i / GOAL * 100).toFixed(1) + '%"></i>';
-var txt = c < GOAL ? tr('goal_line', { n: c, g: GOAL, left: GOAL - c }, GOAL - c) : sm.text;
+var txt = sm.text;
 var trn = trainSvg(Math.min(c, 4), 42);
 return '<div class="rpl-track' + (trn ? ' has-train' : '') + '" aria-hidden="true"><span class="rpl-track__fill" style="width:' + pct.toFixed(1) + '%"></span>' + dots + (trn ? '<span class="rpl-track__train" style="left:' + pct.toFixed(1) + '%">' + trn + '</span>' : '') + '</div><p>' + esc(txt) + '</p>';
 }
@@ -1188,7 +1188,7 @@ h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
 '<div class="rpl-body"><div class="rpl-empty"><h3>' + T('empty_h') + '</h3><p>' + T('empty_p', { add: tr('add_to_my_plan') }) + '</p><button type="button" class="rpl-btn rpl-btn--main" data-close style="margin:0 auto;max-width:260px">' + T('browse_events') + '</button></div>' + suggestion() + '</div>';
 } else {
 var s = sorted(), sm = summary();
-h = head(T('title'), trackHtml(sm)) +
+h = head(T('share_title'), trackHtml(sm)) +
 '<div class="rpl-body">' + listHtml(s, false) + badgeHtml() + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
 '<div class="rpl-acts">' + (isSaved()
 ? (function () {
@@ -1201,7 +1201,7 @@ return '<button type="button" class="rpl-btn rpl-btn--main" data-ics>' + ICON.ca
 var nx = nextAfter(cur ? cur.k : ''), saveB = function (main) { return '<button type="button" class="rpl-btn' + (main ? ' rpl-btn--main' : '') + '" data-savebtn>' + ICON.save + T('save_my_plan') + '</button>'; },
 nextB = function (main) { return nx ? '<a class="rpl-btn' + (main ? ' rpl-btn--main' : '') + '" href="' + esc(itemUrl(nx.d)) + '" data-rpl-go="' + esc(nx.d.k) + '" data-next>' + (main ? T('pick_next_event') : T('next_event')) + ' <span aria-hidden="true">→</span></a>' : ''; },
 shareB = '<button type="button" class="rpl-btn" data-share' + (nx ? '' : ' style="grid-column:1/-1"') + '>' + ICON.share + T('send_to_someone') + '</button>';
-return count() < GOAL && nx ? nextB(true) + saveB(false) + shareB : saveB(true) + nextB(false) + shareB;
+return saveB(true) + nextB(false) + shareB;
 })()) + '</div>' +
 '</div>';
 }
