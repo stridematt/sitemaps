@@ -1,0 +1,10 @@
+{
+  "church_id": "church-of-the-heavenly-rest-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
+  "watch": {
+    "url": "https://www.heavenlyrest.org/sunday-service-livestream",
+    "label": "Heavenly Rest's livestream page",
+    "note": "Heavenly Rest livestreams its Sunday 11 AM Eucharist and its Christmas Day service. Its Christmas Eve listing does not say whether the 8:30 PM Eucharist is streamed."
+  }
+}

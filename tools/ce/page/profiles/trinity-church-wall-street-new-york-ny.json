@@ -159,7 +159,8 @@
       "23:00"
     ],
     "basis": "Trinity's event page for each Christmas Eve service lists \"Livestream Online\" as a location, next to Trinity Church.",
-    "regular": "Trinity also streams its Sunday 11:15 AM Holy Eucharist and weekday midday services, posts on-demand video for a while afterward, and links a service bulletin PDF on each video page."
+    "regular": "Trinity also streams its Sunday 11:15 AM Holy Eucharist and weekday midday services, posts on-demand video for a while afterward, and links a service bulletin PDF on each video page.",
+    "videos_label": "Worship videos and bulletins"
   },
   "nearby_events": [
     {

@@ -1,0 +1,21 @@
+{
+  "church_id": "the-church-of-the-holy-trinity-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+  "stream": {
+    "channel_url": "https://facebook.com/holytrinitynyc",
+    "videos_url": "https://facebook.com/holytrinitynyc",
+    "services": [
+      "17:00",
+      "19:00",
+      "23:00"
+    ],
+    "basis": "Holy Trinity's Christmas schedule says you can also join the Family Service, Lessons and Carols and Midnight Mass online on its Facebook page.",
+    "regular": ""
+  },
+  "watch": {
+    "url": "https://www.holytrinity-nyc.org/worship-leaflets",
+    "label": "Holy Trinity's service leaflets",
+    "note": "The church posts each service leaflet when it is available."
+  }
+}
