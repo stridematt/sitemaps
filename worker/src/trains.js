@@ -113,6 +113,9 @@ function trIndex(d, db) {
     }
     if (t.free && t.price && !/^\s*free\b/i.test(t.price)) t = { ...t, free: false };
     if (t.tickets) { const tk = trTicketsNow(t, trLocal(t.tz).day); if (tk !== t.tickets) t = { ...t, tickets: tk }; }
+    // Dec 4 2026: the lowest price a family pays for a seat, not a lap baby's, a fee or an add-on (trFromPrice). It only
+    // ever raises price_low, so cards, the Under $30 filter, sorting and the Offer all show a real seat price
+    { const fp = trFromPrice(t); if (fp > 0 && t.price_low != null && fp > t.price_low) t = { ...t, price_low: fp, price_high: t.price_high != null && t.price_high < fp ? fp : t.price_high }; }
     list.push(t);
   }
   const byState = new Map(), byPage = new Map(), byId = new Map();
@@ -300,19 +303,39 @@ function trSchedules(t) {
 // 2026: <Ride>" for the rest (Search Console: "boone iowa christmas train", "christmas train boone iowa", Dec 3 2026)
 // the lowest price a family actually pays for a seat: price_low can be a lap baby, a fee, a member or a park-entry
 // price, so the seat tiers come first, then the first price the railroad lists; last year's prices are never used
-var TR_NOSEAT = /lap|infant|babe|toddler|under \d|\b[0-3] and under|member|military|resident|fee|carousel|park|parking|carload|per car|drive|cab ride|private|add-?on|on top of/i;
+// words that mark a price as not a seat: a lap baby, a fee, parking, a member or resident rate, an add-on or a discount
+var TR_NOSEAT = /lap|infant|babe|toddler|member|military|resident|fee|parking|park entry|carousel|carload|per car|drive|cab ride|private|add-?on|on top of|\bmore\b|\boff\b(?!-?peak)|save|discount|extra/i;
+// a baby's age band ("2 and under", "under 3", "ages 0 to 2"), but not "children under 12"
+var TR_BABY = /\b[0-3] and under\b|\bunder [1-3]\b|\bunder 24 months|\bages? 0\b|\bages? [0-2] (?:to|-) ?[0-2]\b/i;
 function trFromPrice(t) {
   if (t.free) return 0;
   const txt = String(t.price || "");
   if (/\bin 20(?:1\d|2[0-5])\b/i.test(txt)) return 0;
   const num = (x) => Number(String(x).replace(/,/g, ""));
-  // every price in the railroad's wording, leaving out the clauses about fees, parking, laps and members
-  const all = [...txt.matchAll(/\$(\d[\d,]*(?:\.\d\d)?)/g)].map((m) => num(m[1]));
-  const ns = txt.split(/[;.](?!\d)|\band\b(?=[^$]*\$)/).filter((c) => !TR_NOSEAT.test(c)).flatMap((c) => [...c.matchAll(/\$(\d[\d,]*(?:\.\d\d)?)/g)].map((m) => num(m[1])));
-  const tiers = (t.tiers || []).filter((x) => x[1] > 0 && !TR_NOSEAT.test(x[0])).map((x) => x[1]);
-  // seat tiers win when the railroad's wording names the same price or no usable price; when they disagree, the wording wins
-  const tmin = tiers.length ? Math.min(...tiers) : 0, wmin = ns.length ? Math.min(...ns) : 0;
-  const n = tmin && (!wmin || all.includes(tmin)) ? tmin : wmin;
+  // each price in the railroad's wording, judged by the words around it: back to the last separator, on to the next
+  const all = [], ok = []; let prevBad = false;
+  // "$2,500" is one price; the comma after "$17," is not part of it
+  for (const m of txt.matchAll(/\$(\d{1,3}(?:,\d{3})+(?:\.\d\d)?|\d+(?:\.\d\d)?)/g)) {
+    const n = num(m[1]); all.push(n);
+    const lead = txt.slice(0, m.index), before = lead.split(/[;,(]|\$\d[\d,.]*/).pop();
+    const after = txt.slice(m.index + m[0].length).split(/[;,)]|\$/)[0];
+    // "Park entry $3 weekdays, $5 weekends" and "lap children $16 to $18": the second price belongs with the first
+    const cont = /^\s*(?:to|or|-)?\s*$/i.test(before) && /(?:,|\bto|\bor|-)\s*$/i.test(lead) && all.length > 1;
+    const bad = cont ? prevBad : TR_NOSEAT.test(before + " " + after) || TR_BABY.test(before + " " + after);
+    if (!bad) ok.push(n);
+    prevBad = bad;
+  }
+  // a tier counts unless it is a baby's or a fee: "Child (3 and up; 2 and under free)" is a child's seat
+  // a price for a pair, a group or a whole table is not a price per seat
+  const seat = (l) => { const main = String(l).replace(/\([^)]*\)/g, ""); return !TR_NOSEAT.test(main) && !/group of|table for|\bsection\b|\bpair\b|for (?:two|four|\d)|\(\d+\)/i.test(String(l)) && !(TR_BABY.test(main) && !/child|kid|adult|youth|senior|person|guest/i.test(main)); };
+  const tiers = (t.tiers || []).filter((x) => x[1] > 0 && seat(x[0])).map((x) => x[1]);
+  // the lower of the wording and the seat tiers; a tier the wording contradicts (names no such price) is left out
+  const tmin = tiers.length ? Math.min(...tiers) : 0, wmin = ok.length ? Math.min(...ok) : 0;
+  const tOk = tmin && (!wmin || all.includes(tmin)) ? tmin : 0, cands = [tOk, wmin].filter((x) => x > 0);
+  const n = cands.length ? Math.min(...cands) : 0;
+  // seats sold in pairs or groups that cost less than that: no single "from" price is honest, so none
+  const grp = (t.tiers || []).filter((x) => x[1] > 0 && /group of|\bpair\b|\(\d+\)|for (?:two|\d)/i.test(x[0])).map((x) => x[1]);
+  if (grp.length && Math.min(...grp) <= n) return 0;
   return n >= 1 ? n : 0;
 }
 function trTitleOpts(nm, t) {
