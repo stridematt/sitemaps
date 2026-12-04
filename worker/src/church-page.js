@@ -277,7 +277,7 @@ export function renderChurch(input) {
     (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
     '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
     '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><a href="' + prof.city_path + '">Christmas Eve in ' + esc(prof.city_name) + '</a> › ' + esc(ch.name) + '</nav>' +
-    '<p class="cp-eye" style="margin-top:14px">Christmas Eve 2026 · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
+    '<p class="cp-eye" style="margin-top:14px">' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })) + ' · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h1>Christmas Eve at ' + esc(ch.name) + '</h1><p class="cp-sub">' + esc(addr) + '</p>' +
     '<p class="cp-answer"><b>' + svc.length + ' services</b> on ' + esc(dateLabel) + ', from <b>' + fm(first.time) + '</b> to <b>' + fm(last.time) + '</b> ' + esc(prof.tz_label) + '. ' +
     (kids.length ? 'Families: ' + esc(list(kids.map(s => fm(s.time)))) + '. ' : '') + (candle.length ? 'Candlelight: ' + esc(list(candle.map(s => fm(s.time)))) + '.' : '') + '</p>' +
     '<p class="cp-verify">Confirmed on the church\'s own page · ' + esc(checkedLabel) + '</p>' +

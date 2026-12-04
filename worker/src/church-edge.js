@@ -132,6 +132,7 @@ export function applyChurchPage(html, r) {
   const closeAt = html.lastIndexOf("</div>", comments);
   if (closeAt < startAt || html.slice(closeAt + 6, comments).trim() !== "") return null;
   let out = html.slice(0, startAt) + r.block + html.slice(closeAt);
+  out = dropPostHeader(out);
   const setMeta = (re, build) => { out = out.replace(re, build); };
   setMeta(/<title>[^<]*<\/title>/, () => "<title>" + attrEsc(r.head.title).replace(/&quot;/g, '"') + "</title>");
   setMeta(/(<meta\s+name="description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
@@ -143,6 +144,27 @@ export function applyChurchPage(html, r) {
   return out;
 }
 
+// The Squarespace post header (its own title and the "Nov 20 / Written by" line) is removed: the page has its own h1 and
+// says the date from its data. Squarespace's BlogPosting JSON-LD (author, published date of the post) is dropped too,
+// because this page's own graph (WebPage, Church, Events) describes it. Each step leaves the page alone if the markup differs.
+export function dropPostHeader(html) {
+  const start = html.indexOf('<div class="blog-item-top-wrapper">');
+  if (start >= 0) {
+    let depth = 0, end = -1;
+    const re = /<div\b|<\/div>/g; re.lastIndex = start;
+    for (let m; (m = re.exec(html)); ) {
+      depth += m[0] === "</div>" ? -1 : 1;
+      if (depth === 0) { end = m.index + 6; break; }
+    }
+    const seg = end > 0 ? html.slice(start, end) : "";
+    if (seg && seg.includes('<h1 class="entry-title') && !seg.includes("blog-item-content")) html = html.slice(0, start) + html.slice(end);
+  }
+  html = html.replace(/<script type="application\/ld\+json">(\{[\s\S]*?\})<\/script>/g, (all, j) => {
+    try { const o = JSON.parse(j); return o && o["@type"] === "Article" && o.author ? "" : all; } catch (e) { return all; }
+  });
+  // full-width post, so the page's own layout (max 900 px, centred) is not squeezed into the narrow blog column
+  return html.replace('data-content-width="narrow"', 'data-content-width="full"').replace("--blog-item-custom-width: 60%;", "--blog-item-custom-width: 100%;");
+}
 const CACHE_TTL = 300;
 // The pipeline entry: html is the Squarespace page; returns { html, how } (how: edge | skip | error).
 export async function churchLayer(html, du, env, ctx, version) {
