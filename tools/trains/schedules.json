@@ -839,12 +839,12 @@
 "tiers": [],
 "fee": null,
 "minutes": null,
-"range": "12-12 to 12-22",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
+"source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 27
 },
 "ar-vanburen": {
@@ -889,12 +889,12 @@
 "tiers": [],
 "fee": null,
 "minutes": null,
-"range": "12-04 to 12-09",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
+"source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 23
 },
 "ar-eureka": {
@@ -1760,44 +1760,115 @@
 "2026-12-01": [],
 "2026-12-02": [],
 "2026-12-03": [],
-"2026-12-04": [],
-"2026-12-05": [],
-"2026-12-06": [],
+"2026-12-04": [
+"16:30",
+"18:30"
+],
+"2026-12-05": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-06": [
+"10:30",
+"13:30",
+"16:30"
+],
 "2026-12-07": [],
 "2026-12-08": [],
 "2026-12-09": [],
 "2026-12-10": [],
-"2026-12-11": [],
-"2026-12-12": [],
-"2026-12-13": [],
+"2026-12-11": [
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-12": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-13": [
+"10:30",
+"13:30",
+"16:30"
+],
 "2026-12-14": [],
 "2026-12-15": [],
 "2026-12-16": [],
-"2026-12-17": [],
-"2026-12-18": [],
-"2026-12-19": [],
-"2026-12-20": [],
-"2026-12-21": [],
-"2026-12-22": [],
-"2026-12-23": [],
+"2026-12-17": [
+"16:30"
+],
+"2026-12-18": [
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-19": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-20": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-21": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-22": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-23": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
 "2026-12-24": [],
 "2026-12-25": [],
-"2026-12-26": [],
-"2026-12-27": [],
-"2026-12-28": [],
-"2026-12-29": [],
-"2026-12-30": [],
-"2026-12-31": []
+"2026-12-26": [
+"10:30",
+"13:30",
+"16:30",
+"18:30"
+],
+"2026-12-27": [
+"10:30",
+"13:30",
+"16:30"
+],
+"2026-12-28": [
+"10:30",
+"16:30",
+"18:30"
+],
+"2026-12-29": [
+"10:30",
+"13:30"
+],
+"2026-12-30": [
+"10:30",
+"13:30"
+],
+"2026-12-31": [
+"10:30",
+"13:30"
+]
 },
 "sold": [
-"2026-12-01",
-"2026-12-07",
-"2026-12-08",
-"2026-12-09",
-"2026-12-10",
-"2026-12-14",
-"2026-12-24",
-"2026-12-25"
+"2026-12-01"
 ],
 "tiers": [
 [
@@ -1810,11 +1881,11 @@
 "minutes": 120,
 "range": null,
 "boards": null,
-"source": "https://www.skunktrain.com/trains/magical-christmas-train/",
+"source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 31
+"checked": "2026-12-04",
+"departures": 71
 },
 "ca-portola": {
 "sched": {
@@ -2047,16 +2118,45 @@
 "ca-ranchocordova": {
 "sched": {
 "2026-12-05": [
-"10:30"
+"10:30",
+"13:45",
+"14:45"
 ],
 "2026-12-06": [
-"10:30"
+"10:30",
+"12:00",
+"12:15",
+"12:45",
+"13:30",
+"14:00",
+"14:15",
+"14:30",
+"14:45"
 ],
 "2026-12-12": [
-"10:30"
+"10:30",
+"11:15",
+"11:30",
+"11:45",
+"13:15",
+"13:45",
+"14:00",
+"14:15",
+"14:45"
 ],
 "2026-12-13": [
-"10:30"
+"10:30",
+"11:30",
+"12:15",
+"12:45",
+"13:15",
+"13:30",
+"13:45",
+"14:00",
+"14:15",
+"14:30",
+"14:45",
+"15:00"
 ]
 },
 "sold": [],
@@ -2065,11 +2165,11 @@
 "minutes": 240,
 "range": null,
 "boards": null,
-"source": "https://www.svlsrm.org/schedule.php",
+"source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 4
+"checked": "2026-12-04",
+"departures": 33
 },
 "ca-losgatos": {
 "sched": {
@@ -3206,12 +3306,12 @@
 ],
 "fee": null,
 "minutes": 120,
-"range": "12-04 to 01-11",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
+"source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 88
 },
 "co-royalgorge": {
@@ -3675,12 +3775,12 @@
 ],
 "fee": null,
 "minutes": null,
-"range": "12-04 to 12-23",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 20
 },
 "ct-thomaston-lights": {
@@ -3774,12 +3874,12 @@
 ],
 "fee": null,
 "minutes": null,
-"range": "12-04 to 12-23",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 22
 },
 "ct-easthaven": {
@@ -4089,7 +4189,8 @@
 "10:30",
 "12:30",
 "14:00",
-"15:30"
+"15:30",
+"17:30"
 ]
 },
 "sold": [],
@@ -4098,11 +4199,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://wwrr.com/schedule/",
+"source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 21
+"checked": "2026-12-04",
+"departures": 22
 },
 "de-lights": {
 "sched": {
@@ -4142,7 +4243,8 @@
 ],
 "2026-12-13": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-17": [
 "17:30",
@@ -4170,27 +4272,33 @@
 ],
 "2026-12-26": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-27": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-28": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-29": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-30": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ],
 "2026-12-31": [
 "17:30",
-"19:00"
+"19:00",
+"20:30"
 ]
 },
 "sold": [],
@@ -4199,11 +4307,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://wwrr.com/schedule/",
+"source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 48
+"checked": "2026-12-04",
+"departures": 55
 },
 "de-yorklyn-holiday-trains": {
 "sched": {
@@ -4310,12 +4418,12 @@
 "tiers": [],
 "fee": null,
 "minutes": 225,
-"range": "12-04 to 12-22",
+"range": "11-27 to 12-22",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
+"source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 29
 },
 "fl-clewiston": {
@@ -4383,12 +4491,12 @@
 ],
 "fee": null,
 "minutes": 120,
-"range": "12-11 to 12-23",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+"source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 12
 },
 "fl-sebring-santa-express": {
@@ -4456,10 +4564,10 @@
 "minutes": 120,
 "range": null,
 "boards": null,
-"source": "https://sugarexpress.com/santa-express-sebring/",
+"source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 12
 },
 "fl-williston": {
@@ -4618,12 +4726,12 @@
 "tiers": [],
 "fee": null,
 "minutes": 60,
-"range": "12-05 to 12-24",
+"range": "11-27 to 12-24",
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 32
 },
 "ga-stonemountain": {
@@ -5647,28 +5755,82 @@
 "2026-12-01": [],
 "2026-12-02": [],
 "2026-12-03": [],
-"2026-12-04": [],
-"2026-12-05": [],
-"2026-12-06": [],
+"2026-12-04": [
+"19:30"
+],
+"2026-12-05": [
+"12:00",
+"14:00",
+"16:30",
+"18:30"
+],
+"2026-12-06": [
+"12:00",
+"18:30"
+],
 "2026-12-07": [],
 "2026-12-08": [],
 "2026-12-09": [],
 "2026-12-10": [],
-"2026-12-11": [],
-"2026-12-12": [],
-"2026-12-13": [],
+"2026-12-11": [
+"17:30",
+"19:30"
+],
+"2026-12-12": [
+"14:00"
+],
+"2026-12-13": [
+"12:00",
+"14:00",
+"16:30"
+],
 "2026-12-14": [],
 "2026-12-15": [],
 "2026-12-16": [],
 "2026-12-17": [],
-"2026-12-18": [],
-"2026-12-19": [],
-"2026-12-20": [],
-"2026-12-21": [],
-"2026-12-22": [],
-"2026-12-23": []
+"2026-12-18": [
+"17:30"
+],
+"2026-12-19": [
+"12:00",
+"16:30",
+"18:30"
+],
+"2026-12-20": [
+"12:00",
+"14:00",
+"16:30",
+"18:30"
+],
+"2026-12-21": [
+"14:00",
+"16:30",
+"18:30"
+],
+"2026-12-22": [
+"14:00",
+"16:30"
+],
+"2026-12-23": [
+"14:00",
+"16:30",
+"18:30"
+]
 },
-"sold": [],
+"sold": [
+"2026-12-04",
+"2026-12-05",
+"2026-12-06",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
 "tiers": [
 [
 "Standard, group of 2 (3 and up)",
@@ -5705,11 +5867,11 @@
 "minutes": 75,
 "range": null,
 "boards": null,
-"source": "https://nickelplateexpress.com/train-rides/reindeer-express/",
+"source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 40
+"from": "research",
+"checked": "2026-12-04",
+"departures": 57
 },
 "in-north-judson": {
 "sched": {
@@ -5827,10 +5989,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://hesston.org/ccx",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
+"source": "https://fareharbor.com/embeds/book/hesston/items/715919/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 8
 },
 "in-indianapolis": {
@@ -6309,7 +6471,14 @@
 "14:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-06",
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [
 [
 "Adult (13+)",
@@ -6326,10 +6495,10 @@
 "minutes": 90,
 "range": null,
 "boards": null,
-"source": "https://kyrail.org/train-rides/8/",
+"source": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 10
 },
 "ky-new-haven-evening": {
@@ -6353,7 +6522,14 @@
 "17:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-06",
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [
 [
 "Adult (13+)",
@@ -6370,10 +6546,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://kyrail.org/train-rides/9/",
+"source": "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 6
 },
 "ky-new-haven-brunch-with-santa": {
@@ -6402,10 +6578,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://kyrail.org/train-rides/10/",
+"source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 2
 },
 "ky-versailles": {
@@ -6431,16 +6607,21 @@
 "14:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-06",
+"2026-12-12",
+"2026-12-13"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://www.bluegrassrailroad.com/santas-holiday-express",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
+"source": "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 10
 },
 "ky-bardstown": {
@@ -7464,10 +7645,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://wsrr.org/train-fares/",
+"source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 40
 },
 "md-walkersville-christmas-lights-train": {
@@ -7488,10 +7669,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://wsrr.org/train-fares/",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
+"source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 3
 },
 "md-colesville": {
@@ -7748,18 +7929,26 @@
 ],
 "2026-12-05": [
 "11:30",
+"13:00",
+"15:00",
 "17:00"
 ],
 "2026-12-06": [
 "11:30",
+"13:30",
+"15:30",
 "17:00"
 ],
 "2026-12-13": [
 "11:30",
+"13:30",
+"15:30",
 "17:00"
 ],
 "2026-12-19": [
 "11:30",
+"13:00",
+"15:00",
 "17:00"
 ]
 },
@@ -7769,11 +7958,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://www.berkshiretrains.org/tickets",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 12
+"source": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
+"departures": 20
 },
 "ma-shelburne-falls": {
 "sched": {
@@ -8042,10 +8231,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": null,
-"status": null,
-"from": "guide",
-"checked": null,
+"source": "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 8
 },
 "mi-clinton": {
@@ -8538,16 +8727,21 @@
 "17:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-06",
+"2026-12-10",
+"2026-12-13",
+"2026-12-20"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
 "range": null,
 "boards": null,
-"source": null,
-"status": null,
-"from": "guide",
-"checked": null,
+"source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 5
 },
 "ms-gulfport-holiday-lights": {
@@ -8586,10 +8780,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://traintastic.com/events/holiday-lights/",
+"source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 7
 },
 "mo-st-louis": {
@@ -9373,12 +9567,12 @@
 "tiers": [],
 "fee": null,
 "minutes": 60,
-"range": "12-04 to 12-23",
+"range": "11-27 to 12-23",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
+"source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 17
 },
 "nh-conway-evening": {
@@ -9906,12 +10100,12 @@
 "tiers": [],
 "fee": null,
 "minutes": null,
-"range": "12-05 to 12-23",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
+"source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 24
 },
 "nj-woodstown": {
@@ -9990,12 +10184,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-04 to 12-23",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
+"source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 41
 },
 "nj-allaire": {
@@ -10218,10 +10412,10 @@
 "minutes": 30,
 "range": null,
 "boards": null,
-"source": "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/",
+"source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/580730/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 6
 },
 "ny-kingston": {
@@ -10583,12 +10777,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-04 to 12-20",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 34
 },
 "ny-arcade": {
@@ -10601,13 +10795,17 @@
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ],
 "2026-12-06": [
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ],
 "2026-12-10": [
 "17:00",
@@ -10621,13 +10819,17 @@
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ],
 "2026-12-13": [
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ],
 "2026-12-17": [
 "17:00",
@@ -10641,13 +10843,17 @@
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ],
 "2026-12-20": [
 "10:00",
 "11:00",
 "13:30",
-"14:30"
+"14:30",
+"17:00",
+"18:00"
 ]
 },
 "sold": [],
@@ -10656,31 +10862,37 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://www.aarailroad.com/",
+"source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 34
+"checked": "2026-12-04",
+"departures": 46
 },
 "ny-milford": {
 "sched": {
 "2026-12-05": [
-"11:00"
+"11:00",
+"15:00"
 ],
 "2026-12-06": [
-"11:00"
+"11:00",
+"15:00"
 ],
 "2026-12-12": [
-"11:00"
+"11:00",
+"15:00"
 ],
 "2026-12-13": [
-"11:00"
+"11:00",
+"15:00"
 ],
 "2026-12-19": [
-"11:00"
+"11:00",
+"15:00"
 ],
 "2026-12-20": [
-"11:00"
+"11:00",
+"15:00"
 ]
 },
 "sold": [],
@@ -10689,11 +10901,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://www.cooperstowntrain.com/",
+"source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 6
+"checked": "2026-12-04",
+"departures": 12
 },
 "ny-rush": {
 "sched": {
@@ -10796,12 +11008,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-05 to 12-13",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/nylerr/items/263027/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 12
 },
 "ny-oldforge": {
@@ -11797,12 +12009,12 @@
 ],
 "fee": null,
 "minutes": 75,
-"range": "12-04 to 12-23",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 40
 },
 "oh-nelsonville": {
@@ -11908,22 +12120,52 @@
 "oh-mount-perry-santa-train": {
 "sched": {
 "2026-12-05": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ],
 "2026-12-06": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ],
 "2026-12-12": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ],
 "2026-12-13": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ],
 "2026-12-19": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ],
 "2026-12-20": [
-"13:00"
+"13:00",
+"14:00",
+"15:00",
+"16:00",
+"17:00",
+"18:00"
 ]
 },
 "sold": [],
@@ -11948,11 +12190,11 @@
 "minutes": 40,
 "range": null,
 "boards": null,
-"source": "https://zwsr.org/events/santa-train",
+"source": "https://fareharbor.com/embeds/book/zwsr/items/539852/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 6
+"from": "research",
+"checked": "2026-12-04",
+"departures": 36
 },
 "oh-bellevue": {
 "sched": {
@@ -12490,10 +12732,10 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://orhf.org/holiday-express/",
+"source": "https://fareharbor.com/embeds/book/orhf/items/334096/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 95
 },
 "or-garibaldi": {
@@ -12585,12 +12827,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-04 to 12-23",
+"range": "Nov 27 - Dec 23, 2026",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org",
+"source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 27
 },
 "or-garibaldi-tree-lighting": {
@@ -12808,21 +13050,17 @@
 "13:30"
 ]
 },
-"sold": [
-"2026-12-11",
-"2026-12-12",
-"2026-12-13"
-],
+"sold": [],
 "tiers": [],
 "fee": null,
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 9
+"source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
+"departures": 10
 },
 "pa-strasburg": {
 "sched": {},
@@ -13069,12 +13307,12 @@
 "tiers": [],
 "fee": null,
 "minutes": 75,
-"range": "12-05 to 12-20",
+"range": null,
 "boards": null,
 "source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 24
 },
 "pa-colebrookdale": {
@@ -13447,24 +13685,33 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": null,
-"status": null,
-"from": "guide",
-"checked": null,
+"source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 36
 },
 "pa-newfreedom": {
 "sched": {
 "2026-12-05": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
 "18:00"
 ],
 "2026-12-06": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
+"17:30",
 "18:00"
 ],
 "2026-12-11": [
@@ -13475,14 +13722,24 @@
 ],
 "2026-12-12": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
+"17:30",
 "18:00"
 ],
 "2026-12-13": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
+"17:30",
 "18:00"
 ],
 "2026-12-18": [
@@ -13493,14 +13750,24 @@
 ],
 "2026-12-19": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
+"17:30",
 "18:00"
 ],
 "2026-12-20": [
 "10:00",
+"11:30",
+"13:00",
+"14:30",
 "15:00",
+"16:00",
 "17:00",
+"17:30",
 "18:00"
 ],
 "2026-12-22": [
@@ -13522,11 +13789,11 @@
 "minutes": null,
 "range": null,
 "boards": null,
-"source": "https://northerncentralrailway.com/holidays-at-northern-central-railway/",
-"status": "none",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 40
+"source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
+"status": "posted",
+"from": "research",
+"checked": "2026-12-04",
+"departures": 69
 },
 "pa-middletown": {
 "sched": {
@@ -13870,16 +14137,18 @@
 "16:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-13"
+],
 "tiers": [],
 "fee": null,
 "minutes": 120,
 "range": null,
 "boards": null,
-"source": "https://www.theironhorsesociety.org/santa",
+"source": "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 20
 },
 "pa-pittston-santa-claus-special": {
@@ -14104,7 +14373,8 @@
 "10:00",
 "11:30",
 "13:00",
-"15:00"
+"15:00",
+"16:30"
 ],
 "2026-12-13": [
 "12:00",
@@ -14120,7 +14390,8 @@
 "10:00",
 "11:30",
 "13:00",
-"15:00"
+"15:00",
+"16:30"
 ],
 "2026-12-20": [
 "12:00",
@@ -14161,11 +14432,11 @@
 "minutes": 60,
 "range": null,
 "boards": null,
-"source": "https://everettrailroad.com/excursions/santa-express-train-ride/",
+"source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
-"departures": 26
+"checked": "2026-12-04",
+"departures": 28
 },
 "pa-bellefonte": {
 "sched": {
@@ -14380,10 +14651,10 @@
 "minutes": 90,
 "range": null,
 "boards": null,
-"source": "https://www.scrm.org/santas-north-pole-express",
+"source": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 15
 },
 "sc-winnsboro-twilight": {
@@ -14407,16 +14678,21 @@
 "18:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-11",
+"2026-12-12",
+"2026-12-19"
+],
 "tiers": [],
 "fee": "Plus a $2 fee per ticket.",
 "minutes": 90,
 "range": null,
 "boards": null,
-"source": "https://www.scrm.org/santas-twilight-express",
+"source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
+"from": "research",
+"checked": "2026-12-04",
 "departures": 6
 },
 "sc-north-myrtle-beach": {
@@ -14739,6 +15015,7 @@
 "2026-12-10",
 "2026-12-12",
 "2026-12-13",
+"2026-12-18",
 "2026-12-19",
 "2026-12-20"
 ],
@@ -14776,12 +15053,12 @@
 ],
 "fee": null,
 "minutes": 75,
-"range": "11-20 to 12-23",
+"range": "Nov 13 - Dec 23, 2026",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+"source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 111
 },
 "tn-chattanooga-christmas-dinner-train": {
@@ -14789,11 +15066,57 @@
 "2026-11-06": [
 "18:45"
 ],
+"2026-12-10": [
+"18:45"
+],
+"2026-12-11": [
+"18:45"
+],
+"2026-12-12": [
+"18:45"
+],
+"2026-12-13": [
+"18:45"
+],
+"2026-12-18": [
+"18:45"
+],
+"2026-12-19": [
+"18:45"
+],
+"2026-12-20": [
+"18:45"
+],
+"2026-12-21": [
+"18:45"
+],
+"2026-12-22": [
+"18:45"
+],
+"2026-12-27": [
+"18:45"
+],
+"2026-12-30": [
+"18:45"
+],
 "2027-01-03": [
 "18:45"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-10",
+"2026-12-11",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-27",
+"2026-12-30",
+"2027-01-03"
+],
 "tiers": [
 [
 "Dining car table for 1-2",
@@ -14825,11 +15148,11 @@
 "minutes": 150,
 "range": null,
 "boards": null,
-"source": "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
+"source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 2
+"from": "research",
+"checked": "2026-12-04",
+"departures": 13
 },
 "tn-chattanooga-holiday-lights-train": {
 "sched": {
@@ -14905,12 +15228,12 @@
 ],
 "fee": null,
 "minutes": 65,
-"range": "12-26 to 01-10",
+"range": "Dec 26, 2026 - Jan 10, 2027",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+"source": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 32
 },
 "tn-delano-hiwassee-holiday": {
@@ -14976,12 +15299,12 @@
 ],
 "fee": null,
 "minutes": 60,
-"range": "12-05 to 12-22",
+"range": "Dec 5 - 22, 2026",
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+"source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 29
 },
 "tn-knoxville": {
@@ -15035,16 +15358,27 @@
 "12:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05",
+"2026-12-06",
+"2026-12-12",
+"2026-12-13",
+"2026-12-18",
+"2026-12-19",
+"2026-12-20",
+"2026-12-21",
+"2026-12-22",
+"2026-12-23"
+],
 "tiers": [],
 "fee": null,
 "minutes": 120,
 "range": null,
 "boards": null,
-"source": "https://www.threeriversrambler.com/christmastix",
+"source": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-02",
+"checked": "2026-12-04",
 "departures": 28
 },
 "tn-nashville": {
@@ -16444,6 +16778,7 @@
 "2026-12-05": [
 "13:00",
 "15:00",
+"17:00",
 "19:00"
 ],
 "2026-12-06": [
@@ -16541,13 +16876,13 @@
 "tiers": [],
 "fee": null,
 "minutes": 75,
-"range": "11-27 to 12-30",
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/potomaceagle/items/calendar/?full-items=yes&flow=724933",
+"source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
-"departures": 61
+"checked": "2026-12-04",
+"departures": 62
 },
 "wv-cass": {
 "sched": {
@@ -16718,10 +17053,15 @@
 "10:00",
 "11:30",
 "13:00",
-"14:30"
+"14:30",
+"16:00",
+"17:30",
+"19:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-05"
+],
 "tiers": [
 [
 "Infant (2 and under)",
@@ -16743,11 +17083,11 @@
 "minutes": 55,
 "range": null,
 "boards": null,
-"source": "https://www.midcontinent.org/santa-express/",
+"source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
 "status": "posted",
-"from": "guide",
-"checked": "2026-12-02",
-"departures": 20
+"from": "research",
+"checked": "2026-12-04",
+"departures": 23
 },
 "wi-east-troy": {
 "sched": {
@@ -17064,12 +17404,13 @@
 "sold": [],
 "tiers": [],
 "fee": null,
-"range": "12-03 to 01-03",
+"minutes": null,
+"range": null,
 "boards": null,
-"source": "https://fareharbor.com/embeds/book/griffithparktrainrides/",
+"source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-03",
+"checked": "2026-12-04",
 "departures": 101
 },
 "ca-travel-town-north-pole-railway": {
