@@ -4529,6 +4529,28 @@ async function trainsRoute(request, ctx, env, deps) {
     return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-trains": isWk ? "weekend" : "ride" } });
   } catch (e) { console.log("trains route", e && e.message); trDiag({ err: String(e && e.stack || e).slice(0, 400) }); return diag ? trDiagResponse("threw") : null; }
 }
+// ---------- last good copy (Dec 4 2026) ----------
+// A train page whose build fails (a database or cache call that throws, a request limit) falls back to the last page
+// that was built well, kept in KV for two days, instead of the plain Squarespace page. Saved at most every 20 minutes
+// per page per isolate.
+var TR_GOOD_PUT = new Map(), trLastErr = "";
+function trGoodKey(path) { return path === TR_HUB || path === "/blog/christmas-train-rides-by-state" || TR_GUIDE_RE.test(path) ? `tr-good${path}` : null; }
+function trGoodPut(env, ctx, key, html) {
+  if (!env || !env.RTT_ASSETS || !ctx || !html || html.length < 50000 || Date.now() - (TR_GOOD_PUT.get(key) || 0) < 12e5) return;
+  TR_GOOD_PUT.set(key, Date.now());
+  ctx.waitUntil(env.RTT_ASSETS.put(key, html, { expirationTtl: 172800, metadata: { at: Date.now() } }).catch(() => { }));
+}
+async function trGoodGet(env, key) { try { return env && env.RTT_ASSETS ? await env.RTT_ASSETS.get(key) : null; } catch (e) { return null; } }
+function trErrHeader(m) { return String(m || "").replace(/[^\x20-\x7e]/g, "").slice(0, 160); }
+// the whole request failed before the layer ran: the last good copy of a train page, or null
+async function trGoodFallback(request, env, err) {
+  try {
+    if (request.method !== "GET") return null;
+    const key = trGoodKey(new URL(request.url).pathname.replace(/\/+$/, "") || "/"); if (!key) return null;
+    const html = await trGoodGet(env, key); if (!html) return null;
+    return new Response(html, { status: 200, headers: { "content-type": "text/html;charset=utf-8", "cache-control": "no-cache", "x-rtt-fallback": "last-good", "x-rtt-err": trErrHeader(err) } });
+  } catch (e) { return null; }
+}
 // Layers on pages Squarespace serves: the state guides, the hub, the kids' page, train event pages and city pages.
 async function trainsLayer(request, res, ctx, env) {
   try {
@@ -4557,8 +4579,13 @@ async function trainsLayer(request, res, ctx, env) {
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
       else if (isEv && T.cityNear[path] && /Christmas Events in [^<]+ for Kids/.test(html)) { out = trCityLayer(html, T, path); kind = "city"; }
       else if (isEv && !T.cityNear[path] && !T.cityPages.has(path.split("/").pop())) { out = await trEventNearLayer(html, path, T, env); kind = "evnear"; }
-    } catch (e) { console.log("trains layer", kind, e && e.message); out = null; }
-    const r = new Response(out || html, res);
+    } catch (e) { console.log("trains layer", kind, e && e.message); out = null; trLastErr = String(e && e.message || e); }
+    // Dec 4 2026: a layer that fails used to send the plain Squarespace page; the last good finished page goes instead
+    const tk = trGoodKey(path);
+    if (out && tk) trGoodPut(env, ctx, tk, out);
+    let fb = null; if (!out && tk && (g || isHub || isBy)) fb = await trGoodGet(env, tk);
+    const r = new Response(out || fb || html, res);
+    if (fb) { r.headers.set("x-rtt-fallback", "last-good"); r.headers.set("x-rtt-err", trErrHeader(trLastErr || "layer returned nothing")); }
     r.headers.delete("content-length");
     if (kind) r.headers.set("x-rtt-trains", out ? kind : kind + "-off");
     if (out && ctx && env && env.EVENTS_DB && (kind === "guide" || kind === "hub")) ctx.waitUntil(trSaveCounts(env, path, kind === "guide" ? T.byState.get(g[1]) : T.uniq));
@@ -4600,5 +4627,6 @@ export { trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trM
 export { trPexAdJs, TR_PEX_SLIDE };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
+export { trGoodFallback };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
