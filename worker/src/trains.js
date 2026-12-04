@@ -3762,13 +3762,13 @@ var TR_PAGE_RE = /^\/christmas-train-rides\/([a-z-]+)\/([a-z0-9-]+)\/?$/;
 // tr-shell/<state>, refreshed at most hourly per isolate), and any state's frame will do: the header, menu and footer
 // are the same on every guide, and trShell replaces the title, description, canonical and body.
 var TR_DIAG = { at: 0, steps: [] };
-var TR_SHELL_PUT = new Map();
+var TR_SHELL_PUT = new Map(), TR_SHELL_BACKOFF = 0;
 function trDiag(x) { TR_DIAG.steps.push(x); if (TR_DIAG.steps.length > 12) TR_DIAG.steps.shift(); TR_DIAG.at = Date.now(); }
 async function trFetchGuide(st, request, env, ctx) {
   const hd = new Headers(); for (const k of ["user-agent", "accept", "accept-language"]) { const v = request.headers.get(k); if (v) hd.set(k, v); }
   if (!hd.get("accept")) hd.set("accept", "text/html");
   const key = `https://rtt-trains.internal/shell/${st}`, kv = env && env.RTT_ASSETS;
-  for (let i = 0; i < 2; i++) {
+  for (let i = 0; i < 2 && Date.now() > TR_SHELL_BACKOFF; i++) {
     try {
       const r = await fetch(new Request(new URL(trGuideUrl(st), request.url).toString(), { headers: hd }), { cf: { cacheEverything: true, cacheTtl: 300 } });
       const ct = r.headers.get("content-type") || "";
@@ -3776,17 +3776,17 @@ async function trFetchGuide(st, request, env, ctx) {
         const html = await r.text();
         if (html.includes('<main id="page"')) {
           try { await caches.default.put(key, new Response(html, { headers: { "cache-control": "public, max-age=86400" } })); } catch (e) { }
-          if (kv && Date.now() - (TR_SHELL_PUT.get(st) || 0) > 36e5) { TR_SHELL_PUT.set(st, Date.now()); const w = kv.put(`tr-shell/${st}`, html, { expirationTtl: 1209600 }).catch(() => { }); if (ctx) ctx.waitUntil(w); }
+          if (kv && Date.now() - (TR_SHELL_PUT.get(st) || 0) > 36e5) { TR_SHELL_PUT.set(st, Date.now()); const w = Promise.all([kv.put(`tr-shell/${st}`, html, { expirationTtl: 1209600 }), kv.put("tr-shell/any", html, { expirationTtl: 1209600 })]).catch(() => { }); if (ctx) ctx.waitUntil(w); }
           return html;
         }
         trDiag({ st, try: i, status: r.status, ct, len: html.length, main: false });
-      } else trDiag({ st, try: i, status: r.status, ct });
+      } else { trDiag({ st, try: i, status: r.status, ct }); if (r.status === 429) { TR_SHELL_BACKOFF = Date.now() + 6e4; break; } }
     } catch (e) { trDiag({ st, try: i, err: String(e && e.message || e).slice(0, 160) }); }
   }
   // the last good copy: this data center's cache (a day), then KV for this state, then KV for any state
   try { const hit = await caches.default.match(key); if (hit) { trDiag({ st, from: "cache" }); return await hit.text(); } } catch (e) { }
   if (kv) {
-    for (const k of [st, "illinois", "new-york", "california", "pennsylvania", "texas"]) {
+    for (const k of [st, "any"]) {
       try { const v = await kv.get(`tr-shell/${k}`); if (v && v.includes('<main id="page"')) { trDiag({ st, from: "kv:" + k }); return v; } } catch (e) { trDiag({ st, kvErr: String(e && e.message || e).slice(0, 120) }); }
     }
   }
@@ -3854,6 +3854,12 @@ async function trainsLayer(request, res, ctx, env) {
     const T = await getTrains(ctx, env); if (!T) return res;
     const evT = isEv ? T.byPage.get(path) : null;
     const html = await res.text();
+    // Dec 4 2026: Squarespace answers the Worker's own frame requests with 429; a guide a visitor just loaded is the
+    // same frame, so keep it (KV, at most hourly per state per isolate) for the ride, weekend and city pages
+    if (g && env && env.RTT_ASSETS && html.includes('<main id="page"') && Date.now() - (TR_SHELL_PUT.get(g[1]) || 0) > 36e5) {
+      TR_SHELL_PUT.set(g[1], Date.now()); ctx.waitUntil(env.RTT_ASSETS.put(`tr-shell/${g[1]}`, html, { expirationTtl: 1209600 }).catch(() => { }));
+      if (Date.now() - (TR_SHELL_PUT.get("any") || 0) > 6e5) { TR_SHELL_PUT.set("any", Date.now()); ctx.waitUntil(env.RTT_ASSETS.put("tr-shell/any", html, { expirationTtl: 1209600 }).catch(() => { })); }
+    }
     let out = null, kind = "";
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
