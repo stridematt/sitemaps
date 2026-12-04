@@ -199,5 +199,6 @@
       "url": "/christmas-train-rides/new-york/this-weekend"
     }
   ],
-  "crumb_name": "New York City"
+  "crumb_name": "New York City",
+  "guide_sync": true
 }
