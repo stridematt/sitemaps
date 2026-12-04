@@ -5,10 +5,10 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok", na
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 await t("lean: banners and promos out, the header line points to Christmas Live, AdSense waits", () => {
   const src = `<html><head><!-- RTT ad speed-up v1 (x) --><script>pre()</script><!-- /RTT ad speed-up v1 --><script>(function(w,d){var s=1;${ADS_LOAD_OLD} if(p==='/train-museums'||p==='/christmas-events-for-kids')SLOT='7180670681';})(window,document)</script>`
-    + `<!-- Rally house ad (Dec 1, 2026): x --><style>a{}</style><script src="https://rally-house-ad.billowing-wave-c5de.workers.dev/ad.js" data-after="aside.rtt-ad--ftop" defer></script></head>`
+    + `<!-- Rally house ad (Dec 1, 2026): x --><style>a{}</style><script src="https://rally-house-ad.billowing-wave-c5de.workers.dev/ad.js" data-after="aside.rtt-ad--ftop" defer type="d7c5-text/javascript"></script><script>keep2()</script></head>`
     + `<body><p class="xn-live" data-no-subnote><span>Live on Christmas Eve</span> <a href="#">Subscribe</a></p><p>keep</p></body></html>`;
   const o = hubAdsLean(src);
-  assert.ok(!o.includes("pre()")); assert.ok(!o.includes("rally-house-ad")); assert.ok(!o.includes("Subscribe")); assert.match(o, /<p class="xn-live"[^>]*>[\s\S]*Christmas Live[\s\S]*href="\/christmas-live-around-the-world"/); assert.ok(o.includes("<p>keep</p>"));
+  assert.ok(!o.includes("pre()")); assert.ok(!o.includes("rally-house-ad")); assert.ok(!o.includes("Subscribe")); assert.match(o, /<p class="xn-live"[^>]*>[\s\S]*Christmas Live[\s\S]*href="\/christmas-live-around-the-world"/); assert.ok(o.includes("<p>keep</p>")); assert.ok(o.includes("<script>keep2()</script>"));
   assert.ok(o.includes(ADS_LOAD_NEW) && !o.includes(ADS_LOAD_OLD)); assert.ok(o.includes("if(p==='/train-museums')SLOT="));
   assert.equal(hubAdsLean(o), o);
 });

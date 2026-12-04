@@ -15,7 +15,7 @@ const BLOCKS = [
   ["<!-- RTT house promos v1", "<!-- /RTT house promos v1 -->"],
   ["<!-- Rally house ad, site-wide", "<!-- /Rally house ad, site-wide -->"],
   ["<!-- RTT live globe promo v2", "<!-- /RTT live globe promo v2 -->"],
-  ["<!-- Rally house ad (Dec 1, 2026)", 'data-after="aside.rtt-ad--ftop" defer></script>'],
+  ["<!-- Rally house ad (Dec 1, 2026)", 'rally-house-ad.billowing-wave-c5de.workers.dev/ad.js"'],   // its tag can carry a Rocket Loader type
   ["<!-- RTT book ads between events", "<!-- /RTT book ads -->"],
   ["<!-- RALLY BLACK FRIDAY KINDLE POPUP", "<!-- /RALLY BLACK FRIDAY KINDLE POPUP -->"]
 ];
@@ -27,8 +27,10 @@ export function hubAdsLean(html) {
   if (out.includes('id="rtt-hub-ads"')) return out;
   for (const [a, b] of BLOCKS) {
     const i = out.indexOf(a); if (i < 0) continue;
-    const j = out.indexOf(b, i); if (j < 0 || j - i > 120000) continue;
-    out = out.slice(0, i) + out.slice(j + b.length);
+    let j = out.indexOf(b, i); if (j < 0 || j - i > 120000) continue;
+    j += b.length;
+    if (!b.endsWith(">")) { const e = out.indexOf("</script>", j); if (e < 0 || e - j > 400) continue; j = e + 9; }   // to the end of that script tag
+    out = out.slice(0, i) + out.slice(j);
   }
   // AdSense: no load with the page, and none of the page's in-content banners on the hub
   if (out.includes(ADS_LOAD_OLD)) out = out.replace(ADS_LOAD_OLD, ADS_LOAD_NEW);

@@ -9481,19 +9481,30 @@ function evgRefresh(env) {
       let flag = null;
       try { const r = await caches.default.match(EVG_FLAG_KEY); if (r) { const j = await r.json(); if (j && j.pages === EXT_PAGES.size && Date.now() - j.at < 30 * 60 * 1e3) flag = { set: new Set(j.slugs), pages: j.pages }; } } catch (e) { }
       if (!flag) {
-        const set = new Set(); let ok = 0;
-        await Promise.all([...EXT_PAGES].map(async (p) => {
+        /* Dec 4 2026: read the guides a few at a time and keep each guide's links in one saved object, so no single
+           request fetches all 55 (the request's subrequest budget ran out, no guide list was ever complete, and the
+           flag never loaded: the weekend list and the Bing events sitemap stayed empty). The list counts as complete
+           once every guide has been read in the last 6 hours; a guide that fails keeps its last links. */
+        const PART = EVG_FLAG_KEY + "?part=1", now = Date.now(), FRESH = 6 * 3600 * 1e3, BATCH = 12;
+        let part = { g: {} };
+        try { const r = await caches.default.match(PART); if (r) { const j = await r.json(); if (j && j.g) part = j; } } catch (e) { }
+        const todo = [...EXT_PAGES].filter((p) => !part.g[p] || now - part.g[p].at > FRESH).slice(0, BATCH);
+        await Promise.all(todo.map(async (p) => {
           try {
             const r = await fetch(RTT + p, { headers: { "user-agent": "rtt-hreflang flagship links" }, cf: { cacheTtl: 600, cacheEverything: true } });
             if (!r.ok) return;
-            const t = await r.text();
-            for (const m of t.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=["#?\/])/g)) set.add(m[1]);
-            ok++;
+            const t = await r.text(), one = new Set();
+            for (const m of t.matchAll(/\/christmas-events\/([a-z0-9-]+)(?=["#?\/])/g)) one.add(m[1]);
+            part.g[p] = { at: now, s: [...one] };
           } catch (e) { }
         }));
-        if (ok === EXT_PAGES.size) {   // every guide read, or the old list stays: a guide that failed to load must not lose its events
-          flag = { set, pages: ok };
-          try { await caches.default.put(EVG_FLAG_KEY, new Response(JSON.stringify({ at: Date.now(), pages: ok, slugs: [...set] }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } })); } catch (e) { }
+        for (const k of Object.keys(part.g)) if (!EXT_PAGES.has(k)) delete part.g[k];
+        try { await caches.default.put(PART, new Response(JSON.stringify(part), { headers: { "content-type": "application/json", "cache-control": "public, max-age=86400" } })); } catch (e) { }
+        const have = [...EXT_PAGES].filter((p) => part.g[p]);
+        if (have.length === EXT_PAGES.size) {
+          const set = new Set(); for (const p of have) for (const x of part.g[p].s) set.add(x);
+          flag = { set, pages: have.length };
+          try { await caches.default.put(EVG_FLAG_KEY, new Response(JSON.stringify({ at: Date.now(), pages: have.length, slugs: [...set] }), { headers: { "content-type": "application/json", "cache-control": "public, max-age=1800" } })); } catch (e) { }
         }
       }
       if (flag) evg.flag = flag;
