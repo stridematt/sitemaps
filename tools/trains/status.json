@@ -1007,7 +1007,40 @@
   "tickets": "On sale: December 4 and 5 are sold out online, and there are seats on all ten days from December 6 to 21 (checked December 4, 2026)",
   "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Child (2-12), coach",
+    39,
+    ""
+   ],
+   [
+    "Adult (13+), coach",
+    47,
+    ""
+   ],
+   [
+    "Child, first class",
+    58,
+    ""
+   ],
+   [
+    "Adult, first class",
+    68,
+    ""
+   ],
+   [
+    "Child, lounge class",
+    62,
+    "new for December 2026"
+   ],
+   [
+    "Adult, lounge class",
+    72,
+    "new for December 2026"
+   ]
+  ],
+  "price": "Coach $47 adult (13+), $39 child (2 to 12); First Class $68 and $58; Lounge Class $72 and $62; under 2 free on a lap"
  },
  "ca-santacruz": {
   "status": "update",
