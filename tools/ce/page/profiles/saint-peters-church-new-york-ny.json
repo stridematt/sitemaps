@@ -34,6 +34,14 @@
         "label": "Saint Peter's Church",
         "url": "https://www.saintpeters.org/"
       }
+    },
+    {
+      "h": "The architect",
+      "p": "The church building was designed by Hugh Stubbins, and the Nevelson Chapel sits inside it.",
+      "src": {
+        "label": "Saint Peter's Church: The Space",
+        "url": "https://www.saintpeters.org/the-space"
+      }
     }
   ],
   "transit": "The E and M stop at Lexington Avenue and 53rd Street, and the 6 stops at 51st Street.",

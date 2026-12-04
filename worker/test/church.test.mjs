@@ -130,7 +130,7 @@ await t('Squarespace title, date line and its Article schema are removed; the pa
   assert.ok(!out.includes('Old title') && !out.includes('Nov 20') && !out.includes('Kelsey') && !out.includes('"Article"'));
   assert.ok(out.includes('{"@type":"WebSite"}'), 'other schema kept');
   assert.equal((out.match(/<h1\b/g) || []).length, 1, 'exactly one h1');
-  assert.ok(out.includes('<h1>Christmas Eve at Trinity Church Wall Street, New York, NY</h1>') && out.includes('Thu, Dec 24, 2026 ·'));
+  assert.ok(/<h1 class="entry-title[^>]*>Christmas Eve at Trinity Church Wall Street, New York, NY \(2026\)<\/h1>/.test(out) && out.includes('Thu, Dec 24, 2026 ·') && out.includes('class="cp-h1 cp-vh"'), 'the banner carries the title');
   assert.ok(out.includes('data-content-width="full"'));
   const pg = '<section id="itemPagination" class="item-pagination"><a href="/churches/x"><h2 class="item-pagination-title">Christmas Eve at X, New York City (2026)</h2></a></section><footer>keep</footer>';
   const po = dropPostHeader(pg); assert.ok(!po.includes('item-pagination') && po.includes('<footer>keep</footer>'), 'prev/next footer removed');
