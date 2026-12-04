@@ -26,6 +26,7 @@ assert.ok(/2 Christmas experiences to book near Brooklyn/.test(sec.textContent) 
 assert.ok(/<b>\$21<\/b>per person/.test(sec.innerHTML) && /<b>\$225<\/b>per group/.test(sec.innerHTML));
 assert.ok(/aria-label="Open dates"><li>[^<]+<\/li><li>Sat Dec 12<\/li>/.test(sec.innerHTML), "date chips");
 assert.ok(/Only 2 dates/.test(sec.innerHTML), "few dates flagged");
+assert.ok(sec.querySelector(".rtt-ft__ph svg path"), "no photo: an illustrated tile for the kind");
 const a = sec.querySelector("a.rtt-ft__go");
 assert.equal(a.getAttribute("href"), "/__rtt/book/fareharbor:a:1?from=%2Fchristmas-events-for-kids");
 assert.equal(a.getAttribute("rel"), "sponsored noopener");
