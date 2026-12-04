@@ -8201,7 +8201,14 @@ function guideSeo(html) {
   const A = mdAgendaData(html, day, nm); if (!A) return html;
   const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
   const city = mdText(A.city); if (!city) return html;
-  const cnt = { city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 };
+  /* Dec 4 2026: the weekend count is every event on a weekend day the agenda covers. On a Friday night after the
+     last event (the agenda jumps to Saturday) and all day Saturday, Saturday is the agenda's first day and its later
+     days start on Sunday, so the old rule (later days start on Saturday) gave 0 and the title lost its number. */
+  const inWk = (d) => wk.includes(d), ws = new Map();
+  if (inWk(A.P.d0)) A.ids0.forEach((c, k) => ws.set(k, c));
+  if (thisWk || (A.P.days && A.P.days.length && A.P.days.every(inWk))) A.wAll.forEach((c, k) => ws.set(k, c));
+  const cnt = { city, day, wk, today: A.P.tomorrow ? 0 : A.ids0.size,   // after the last event of the day, "today" is 0, not tomorrow's list
+    weekend: ws.size, free: wk.length === 1 ? A.free0 : [...ws.values()].filter((c) => c.free).length };
   // Dec 4 2026: the French guide gets the same weekend title and description in French (frCitySeo)
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
