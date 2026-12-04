@@ -886,6 +886,7 @@ var CSS = [
 '.rpl-add--svc{min-height:40px;font-size:14.5px}',
 '#rpl .rpl-chips{gap:6px}#rpl .rpl-chip{min-height:34px;padding:5px 12px;font-size:14px}',
 '#rpl .rpl-build .rpl-bq h3{margin-bottom:6px;font-size:14.5px}',
+'#rpl .rpl-pk{grid-template-columns:minmax(0,1fr)}#rpl .rpl-pk__t{overflow:hidden}',
 '#rpl .rpl-bres .rpl-pk{gap:8px}#rpl .rpl-bres .rpl-pk li{padding:8px 8px 8px 8px;gap:10px;border-radius:14px}',
 '#rpl .rpl-bres .rpl-tile{width:42px;padding:4px 0 5px;border-radius:10px}#rpl .rpl-bres .rpl-tile b{font-size:18px}#rpl .rpl-bres .rpl-tile i,#rpl .rpl-bres .rpl-tile em{font-size:10.5px}',
 '#rpl .rpl-bres .rpl-pk__t b{font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
