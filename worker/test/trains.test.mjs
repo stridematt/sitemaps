@@ -187,6 +187,35 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("authority: one breadcrumb, state address redirects, hub state cards and kinds point at the guides");
 }
 
+
+// the train hub's search reads the query (Dec 4 2026): the stored submit() is replaced, the script still parses, and the
+// query logic answers the queries that failed before
+{
+  const stub = `<script>(function () { var window = {}; var root = {querySelectorAll: function () { return []; }}; var G = {s: {TX: "Texas", CO: "Colorado", OH: "Ohio"}, a: {}}, T = [{n: "Dallas", st: "TX", lat: 32.8, lon: -96.8}, {n: "Denver", st: "CO", lat: 39.7, lon: -105}, {n: "Grapevine", st: "TX", lat: 32.9, lon: -97.1}, {n: "Santa Fe", st: "NM", lat: 35.7, lon: -105.9}], R = [{ev: "North Pole Flyer", town: "Bertram", st: "TX", lat: 30.7, lon: -98.1}, {ev: "The Polar Express Train Ride", town: "Williams", st: "AZ", lat: 35.2, lon: -112.2}];
+  var state = {origin: null, label: "", stateFilter: null, filters: {}, shown: 12, sort: "soon"}, sortSel = {value: ""}, input = {value: "", focus: function () {}}, LOG = [];
+  function norm(s) { return (s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim(); }
+  function suggestions(q) { return T.filter(function (t) { return norm(t.n).indexOf(norm(q)) === 0; }).map(function (t) { return {type: "town", t: t, label: t.n + ", " + t.st}; }); }
+  function closeSug() {} function save() {} function render(sc, miss) { LOG.push([state.label, state.stateFilter, Object.keys(state.filters).filter(function (k) { return state.filters[k]; }).join(","), miss || ""]); }
+  function pick(x) { if (x.type === "state") { state.origin = null; state.stateFilter = x.st; state.label = G.s[x.st]; } else { var o = x.t || x.r; state.origin = {lat: o.lat, lon: o.lon}; state.label = x.t ? x.t.n + ", " + x.t.st : x.r.town + ", " + x.r.st; state.stateFilter = null; } render(); }
+  function submit() { var v = input.value.trim(); if (!v) { input.focus(); return; } var list = suggestions(v); if (list.length) pick(list[0]); else render(true, v); }
+  globalThis.__ts = function (q) { input.value = q; submit(); return LOG[LOG.length - 1]; };
+})();</script>`;
+  const h = TR.trHubSearchJs(`<html><head></head><body>${stub}</body></html>`);
+  assert.ok(h.includes("function tsIntent("), "the search reads the query first");
+  new Function(h.match(/<script>([\s\S]*?)<\/script>/)[1])();
+  const r = (q) => globalThis.__ts(q);
+  assert.deepEqual(r("dfw").slice(0, 2), ["Dallas, TX", null], "nicknames go to their city");
+  assert.deepEqual(r("santa train denver").slice(0, 3), ["Denver, CO", null, "santa"], "a kind of ride turns on its filter, the town is read");
+  assert.deepEqual(r("polar express in texas").slice(0, 3), ["Texas", "TX", "lic"], "a state with a kind");
+  assert.equal(r("North Pole Flyer")[0], "Bertram, TX", "a ride's own name opens the ride, not the Santa filter");
+  assert.equal(r("santa fe")[0], "Santa Fe, NM", "a town named after a kind is still the town");
+  assert.equal(r("grapvine")[0], "Grapevine, TX", "one typo");
+  assert.deepEqual(r("polar express williams").slice(0, 3), ["Williams, AZ", null, "lic"], "the town a ride leaves from");
+  assert.equal(r("75201")[0], "ZIP 75201", "a ZIP code");
+  assert.equal(r("zzzzqq")[3], "zzzzqq", "nothing found: the list resets and says so");
+  ok("train hub search reads the query");
+}
+
 /* 1h. site-wide code injection only where it runs (Dec 3 2026) */
 {
   const blocks = M.SITE_DIET.map(([sig]) => sig.startsWith("id=") ? `<script ${sig}>var a=1</script>` : sig.startsWith(".") ? `<style>${sig} x}</style>` : `<script>${sig} var b=2;</script>`).join("");
