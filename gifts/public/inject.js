@@ -67,7 +67,7 @@ var EMO=[[/shark|megalodon|ocean|fish|dolphin|whale|sea\b/i,'🦈'],[/dino|juras
     +'#rgs .more{margin-top:20px;text-align:center;font-size:1.02rem}#rgs .more a{font-weight:800;color:var(--r)}'
     +'#rgs .empty{padding:18px;border:1px dashed #d9c3bd;border-radius:14px;background:#fff}'
     +'#rgs .fine{margin-top:16px;font-size:.8rem;color:#6a6a62}'
-    +'@media(max-width:520px){#rgs{padding:28px 14px}#rgs button.go{width:100%}#rgs ul.list{grid-template-columns:1fr}#rgs .pill{min-width:44px;min-height:44px}}';
+    +'@media(max-width:600px){#rgs{padding:26px 14px 24px}#rgs.compact{margin:24px 0;padding:20px 14px}#rgs button.go{width:100%}#rgs .grid{grid-template-columns:1fr}#rgs .img{height:96px}#rgs .pills,#rgs .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#rgs .pills::-webkit-scrollbar,#rgs .chips::-webkit-scrollbar{display:none}#rgs .pill,#rgs .chip{flex:none;min-height:44px}#rgs .pill{min-width:44px}#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 60px)}#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs a.buy{padding:15px;font-size:1.02rem}#rgs .sum{scroll-margin-top:70px}}';
     document.head.appendChild(s);
   }
 
@@ -84,7 +84,7 @@ var EMO=[[/shark|megalodon|ocean|fish|dolphin|whale|sea\b/i,'🦈'],[/dino|juras
       +'<div class="lab chiplab">'+(compact?'Ideas to try':'Need ideas? Try one')+'</div><div class="chips"></div>'
       +'<div class="sum" role="status" aria-live="polite"></div><div class="res"></div>'
       +'<div class="more" hidden></div>'
-      +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Prices and availability are set by Amazon and can change.</p></div>';
+      +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Tap “Check price” to see today’s price and availability on Amazon, since both change often.</p></div>';
     var $=function(sel){return box.querySelector(sel)},q=$('input'),sum=$('.sum'),res=$('.res'),more=$('.more');
     function ga(n,p){try{if(window.gtag)gtag('event',n,p)}catch(e){}}
     function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
@@ -111,14 +111,14 @@ var EMO=[[/shark|megalodon|ocean|fish|dolphin|whale|sea\b/i,'🦈'],[/dino|juras
       var meta=[cat,ages,r.price?esc(r.price):''].filter(Boolean).join(' · ');
       var isPick=/\/go\/pick\//.test(r.href);
       return '<li><span class="ico" aria-hidden="true">'+ico+'</span><span class="txt"><b>'+esc(r.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</span>'
-        +'<a class="go2" rel="sponsored nofollow noopener" target="_blank" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">'+(isPick?'Find on Amazon':'See on Amazon')+' →</a></li>'}
+        +'<a class="go2" rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(r.title)+' on Amazon" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">'+'Check price →</a></li>'}
     function card(r){
       var img=r.image?'<img loading="lazy" alt="'+esc(r.title)+'" src="'+esc(r.image)+'">':emoji(r);
       return '<article class="card"><span class="badge">Kelsey’s pick</span><div class="img" aria-hidden="'+(r.image?'false':'true')+'">'+img+'</div><div class="body">'
       +'<h3>'+esc(r.title)+'</h3><div class="meta">'+(r.price?'<b>'+esc(r.price)+'</b> &middot; ':'')+esc(r.brand||'')+(r.bestFor?'<br>'+esc(r.bestFor):'')+'</div>'
       +(r.kelsey?'<blockquote>'+esc(r.kelsey)+'</blockquote>':'')
       +(r.worthKnowing?'<div class="know"><strong>Worth knowing:</strong> '+esc(r.worthKnowing)+'</div>':'')
-      +'<a class="buy" rel="sponsored nofollow noopener" target="_blank" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">See it on Amazon →</a></div></article>'}
+      +'<a class="buy" rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(r.title)+' on Amazon" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">Check price on Amazon →</a></div></article>'}
     function guideLink(a){a=Math.min(10,Math.max(1,+a));return '/gift-guides/best-christmas-gifts-for-'+a+'-year-olds'}
     function tags(j,full){var t=[];var u=j.understood||{};var a=u.age||ageNow;
       if(a)t.push('Age '+a);(u.interests||[]).forEach(function(i){t.push(i)});if(u.maxTier||bud)t.push(bud||'budget set');return t}
