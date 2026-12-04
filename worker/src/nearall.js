@@ -48,19 +48,21 @@ export function naMiles(a, b) {
   return 2 * 3958.8 * Math.asin(Math.sqrt(x));
 }
 // local day at a longitude (whole hours), good enough to say "today" for a place
-function naDay(lng, now) { return trLocal(`${lng < 0 ? "-" : "+"}${String(Math.min(12, Math.round(Math.abs(lng) / 15))).padStart(2, "0")}:00`, now).day; }
+function naLocal(lng, now) { return trLocal(`${lng < 0 ? "-" : "+"}${String(Math.min(12, Math.round(Math.abs(lng) / 15))).padStart(2, "0")}:00`, now); }
 function naKindOf(row, kind) {
   if (!kind) return true;
   if (row.kind && (NA_DBKIND[kind] || []).includes(row.kind)) return true;
   return !!(NA_KINDS[kind] && NA_KINDS[kind].test(row.name || ""));
 }
 // pure: rows from the events database to the "ev" block
-export function naEvents(rows, me, day, wk, kind) {
+export function naEvents(rows, me, day, wk, kind, mins) {
   const seen = new Set(), all = [];
   for (const x of rows || []) {
     if (!x || !x.slug || seen.has(x.slug)) continue;
     const mi = naMiles(me, x); if (!(mi <= 50)) continue;
     if (!naKindOf(x, kind)) continue;
+    // a one-day event today is over by 9 pm local (the database has no times): not shown as Today that late
+    if (mins >= 1260 && x.s === day && x.e === day && !((x.nocc || 0) > 0)) continue;
     seen.add(x.slug);
     const listed = (x.nocc || 0) > 0;
     // a series with listed dates runs next on its next listed date; without them, today once it has started
@@ -74,16 +76,20 @@ export function naEvents(rows, me, day, wk, kind) {
   if (near.length < 3) near = all;
   // soonest first; on the same day, one-day events (what makes that day special), then the closest
   near.sort((a, b) => (a.nx < b.nx ? -1 : a.nx > b.nx ? 1 : 0) || (b.one - a.one) || a.mi - b.mi);
-  return { n: near.length, today: near.filter((x) => x.nx === day).length, wk: near.filter((x) => x.w).length,
+  const kinds = {};
+  for (const x of near) for (const k of Object.keys(NA_KINDS)) if (naKindOf({ kind: x.k, name: x.nm }, k)) kinds[k] = (kinds[k] || 0) + 1;
+  return { n: near.length, kinds, today: near.filter((x) => x.nx === day).length, wk: near.filter((x) => x.w).length,
     free: near.filter((x) => x.free).length, r: near === all ? 50 : 25, list: near.slice(0, 40) };
 }
 function naNextRun(t, day) { if (t.exact && t.dates) return t.dates.find((d) => d >= day) || null; if (t.start && day < t.start) return t.start; if (t.end && day <= t.end) return day; return null; }
+// "The Christmas Train at The Christmas Train at Victory Camp" (a ride named after its railroad) reads once
+export function naName(n) { return String(n || "").replace(/^(.{6,}?) at \1 at /, "$1 at ").replace(/^(.{6,}?) at \1$/, "$1"); }
 export function naTrains(T, me, day) {
   if (!T || !T.uniq) return { n: 0, list: [] };
   const l = T.uniq.filter((t) => t.lat != null && t.status !== "cancelled" && t.status !== "postponed" && trDayState(t, day) !== "ended")
     .map((t) => ({ t, mi: naMiles(me, t) })).filter((x) => x.mi <= 250).sort((a, b) => a.mi - b.mi).slice(0, 4);
-  return { n: l.length, list: l.map(({ t, mi }) => ({ u: t.page, nm: t.name, town: t.town || "", st: t.st || "", mi: Math.round(mi),
-    nx: naNextRun(t, day) || "", santa: t.santa ? 1 : 0, low: t.price_low != null ? t.price_low : null, free: t.free ? 1 : 0, sold: t.sold_out ? 1 : 0 })) };
+  return { n: l.length, list: l.map(({ t, mi }) => ({ u: t.page, nm: naName(t.name), town: t.town || "", st: t.st || "", mi: Math.round(mi),
+    nx: naNextRun(t, day) || "", santa: t.santa ? 1 : 0, free: t.free ? 1 : 0, sold: t.sold_out ? 1 : 0 })) };
 }
 // pure: places near the point to the Christmas Eve guides that exist for them
 export function naServices(places, sv, me) {
@@ -109,8 +115,8 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   }
   const kind = /^(santa|lights|parade|show|market|crafts|story|train|eve)$/.test(u.searchParams.get("kind") || "") ? u.searchParams.get("kind") : "";
   lat = Math.round(lat * 10) / 10; lng = Math.round(lng * 10) / 10;
-  const me = { lat, lng }, day = naDay(lng, now), wk = trWeekend(day);
-  const key = `https://rtt-near.internal/v1/${day}/${lat}/${lng}/${kind}`;
+  const me = { lat, lng }, L = naLocal(lng, now), day = L.day, wk = trWeekend(day);
+  const key = `https://rtt-near.internal/v2/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
   const db = env && env.EVENTS_DB;
   const [evRows, places, T, sv] = await Promise.all([
@@ -119,7 +125,7 @@ export async function nearAllJson(request, env, ctx, deps, now) {
     getTrains(ctx, env).catch(() => null),
     deps && deps.getServices ? deps.getServices(ctx).catch(() => null) : null
   ]);
-  const out = { ok: 1, where, day, wk, kind, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind), tr: naTrains(T, me, day), sv: naServices(places, sv, me) };
+  const out = { ok: 1, where, day, wk, kind, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind, L.mins), tr: naTrains(T, me, day), sv: naServices(places, sv, me) };
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
