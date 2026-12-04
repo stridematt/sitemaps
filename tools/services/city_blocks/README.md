@@ -14,3 +14,18 @@ Every block is gated: it is emitted only when verified data supports it (`gate(f
 `apply_page.js` applies the blocks to a page's stored HTML. Replacements are functions (no `$1` tokens),
 every original `id` must survive, and the Dec 24 times table is regenerated from facts.
 Churches with unreliable geocodes keep lat/lon null and get no distance claims.
+
+## Church-page redesign (accordion ads, Events)
+
+`church_redesign.js` converts an existing church page (one hand-built code block) and is safe to re-run: it refuses a page it already changed or one that still has stray `$1`/`$2` tokens.
+
+- Removes the Rally book section and the old injected ad slots.
+- Collapses the "more from the church", "address and contact" and "questions" sections into `<details>`. The first time a reader opens one, `assets/accordion_ads.js` loads a single AdSense fluid unit inside it, labeled "Advertisement", with the ad-free pass link. Unfilled slots hide. Ads never sit in the summary button.
+- Rebuilds the JSON-LD so every verified service from the facts file is an `Event`, using the same `@id`s as the city page, and links the `Church` node to them.
+- A church with no verified service gets no Event nodes. Set it to noindex in Squarespace (`seoData.seoHidden = true`) so only churches with services are indexed.
+
+Assets are in `assets/` (`accordion_ads.css`, `accordion_ads.js`). The AdSense Auto ads anchor bar is controlled only in the AdSense console, not by this code.
+
+Always pass replacement strings to `String.replace` as functions. Literal `$1`/`$2` tokens once leaked into live pages from string replacements.
+
+Not in this PR yet: the city-page card/accordion and nearby-cities transforms. Those were applied to the live Chico page directly.
