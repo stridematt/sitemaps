@@ -552,6 +552,13 @@
      "For the 2:15 pm train, aim to park by 1:30 pm. Walk to the will call window for your paper tickets, which carry your name and car, then let the children look at the train while you buy cocoa at the station. Boarding comes next; in coach, keep the family together as you climb on, since benches cannot be saved. Once the train leaves, Santa, Mrs. Claus, the elves and the reindeer make their rounds. You are back on the platform about an hour and a half after departure, with a gift, a bell and a cookie per child to show for it.",
      "If the forecast is snowy, the museum only calls off trains when the state officially closes roads, in which case it offers a refund or a new date. Anything short of that, the train runs, so give yourself extra driving time instead of waiting for a cancellation."
     ]
+   },
+   {
+    "h": "Parking close to the platform",
+    "p": [
+     "The museum sells a Premium Parking Pass for $20, which gets you a space on the asphalt near the station; there are only 20 of them per train, so add one when you book if you are bringing grandparents or a sleeping toddler. Everyone else parks in the main lots, and with weekend traffic in the valley the museum asks you to be there 30 minutes before the train.",
+     "The Santa Express runs in snow: the museum cancels only if the State of Connecticut officially closes roads for weather, and in that case it offers refunds or rescheduling."
+    ]
    }
   ],
   "qa": [
@@ -622,6 +629,10 @@
    [
     "How early should we get to Thomaston Station?",
     "At least 30 minutes before departure, and more on weekends, to collect paper tickets at will call."
+   ],
+   [
+    "Is there parking close to the train for the Thomaston Santa Express?",
+    "Yes, for $20: a Premium Parking Pass gets a space on the asphalt near the station, limited to 20 per train."
    ]
   ],
   "teaser": "An afternoon Christmas train from Thomaston with Santa, Mrs. Claus, elves and reindeer, and a gift, bell and cookie for every child, Fridays to Sundays in December plus December 23.",

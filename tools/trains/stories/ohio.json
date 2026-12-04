@@ -305,6 +305,18 @@
     "p": [
      "The Zanesville and Western Scenic Railroad is volunteer-run, with volunteers working as conductors, engineers, guides and ticket agents. Its regular rides run on weekends from August through October, from noon to 4 pm on the hour, with themed trains such as a train robbery ride, and the Santa Train is its December event."
     ]
+   },
+   {
+    "h": "The Glass Rock Spur",
+    "p": [
+     "The Zanesville and Western runs its excursions on a historic branch known as the Glass Rock Spur, in the hills of southeast Ohio. Today's Santa Train goes out and back on it, about 40 minutes round trip, past woods and farmland, with the volunteer crew and Santa and Mrs. Claus on board."
+    ]
+   },
+   {
+    "h": "Tickets at the door",
+    "p": [
+     "You can book ahead on the railroad's FareHarbor page or buy tickets when you arrive, and trains leave every hour through the afternoon. If you book online and bring a toy or food donation, the discount is taken off when you check in. That makes it one of the few Christmas trains where a family can decide on the morning of the ride, which suits a December weekend when the weather is uncertain."
+    ]
    }
   ],
   "qa": [
@@ -327,14 +339,19 @@
    [
     "Is there a bathroom on the Mount Perry Santa Train?",
     "No. There is a portable toilet on the boarding platform."
+   ],
+   [
+    "Can we buy Mount Perry Santa Train tickets when we arrive?",
+    "Yes. The railroad sells tickets ahead online or at the time of arrival; if you bought online and bring a donation, the discount is applied at check-in."
    ]
   ],
   "teaser": "A 40-minute charity Santa ride in Mount Perry in open or indoor cars, with treats and gifts for the kids, cheaper if you bring a toy or food donation, and dogs welcome. December weekends, 1 to 6 pm.",
   "sources": [
    "https://zwsr.org/events/santa-train",
-   "https://fareharbor.com/embeds/book/zwsr/?full-items=yes"
+   "https://fareharbor.com/embeds/book/zwsr/?full-items=yes",
+   "https://zwsr.org/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "oh-nelsonville": {
   "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list.",

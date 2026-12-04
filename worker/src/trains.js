@@ -1731,6 +1731,10 @@ function trByline(t, nmB) {
 }
 function trLivePeek(t, sn) { return trV(t, "lpk", [`This week's Christmas around the world, to watch from ${t.town || sn}`, `Live tree lightings and Santa, free from ${t.town || sn}`, `Christmas streaming from other towns, for ${t.town || sn} families`, `Other towns' Christmas, live, for ${t.town || sn}`, `Free live Christmas from around the world`]); }
 function trV(t, key, arr) { return arr[trHash(String(t.id) + "|" + key) % arr.length]; }
+// rides that share a town (two Georgetown Loop trains, two Thomaston trains) get different wording for the same slot:
+// the choice is keyed on the town and offset by the ride's place among its siblings
+function trSib(t) { const T = trState && trState.ix; if (!T || !t || !t.town) return 0; const k = String(t.town).toLowerCase(); T._sib = T._sib || new Map(); if (!T._sib.has(k)) T._sib.set(k, T.uniq.filter((x) => !x.dup_of && String(x.town || "").toLowerCase() === k).map((x) => x.id).sort()); return Math.max(0, T._sib.get(k).indexOf(t.id)); }
+function trVS(t, key, arr) { return arr[(trHash(String(t.town || t.id) + "|" + key) + trSib(t)) % arr.length]; }
 function trHash(x) { let h = 0; for (const c of String(x)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
 function trLiveLine(t, sn, nmB, day) {
   const nx = trNextRun(t, day), town = t.town || sn;
@@ -1862,7 +1866,7 @@ function trPairLine(from, x, miles, day) {
   if (!from || !from.town) return "";
   const dir = trDir(from, x), mi = isFinite(miles) ? Math.max(5, Math.round(miles / 5) * 5) : null;
   const a = new Set((from.dates || []).filter((d) => d >= day)), both = (x.dates || []).filter((d) => d >= day && a.has(d));
-  const parts = [mi != null && dir ? trV({ id: from.id + "|" + x.id }, "pl", [`${mi} miles ${dir} of ${from.town}`, `a ${mi}-mile drive ${dir} from ${trShortName(from)}`, `${dir} of here, about ${mi} miles`]) : "", both.length ? `shares ${trPlural(both.length, "running day")} with ${trShortName(from)}${both.length <= 3 ? ` (${both.map(trMonDay).join(", ")})` : ""}` : (a.size && (x.dates || []).some((d) => d >= day) ? `runs on different days from ${from.town}'s train` : ""), x.licensed && from.licensed ? "another licensed Polar Express" : x.steam ? "steam hauled" : ""].filter(Boolean);
+  const parts = [mi != null && dir ? ((arr) => arr[(trHash(String(from.town) + "|" + x.id) + trSib(from)) % arr.length])([`${mi} miles ${dir} of ${from.town}`, `a ${mi}-mile drive ${dir} from ${trShortName(from)}`, `${dir} of here, about ${mi} miles`]) : "", both.length ? `shares ${trPlural(both.length, "running day")} with ${trShortName(from)}${both.length <= 3 ? ` (${both.map(trMonDay).join(", ")})` : ""}` : (a.size && (x.dates || []).some((d) => d >= day) ? `runs on different days from ${from.town}'s train` : ""), x.licensed && from.licensed ? "another licensed Polar Express" : x.steam ? "steam hauled" : ""].filter(Boolean);
   return parts.length ? trCap(parts.join("; ")) + "." : "";
 }
 function trNearCard(x, day, miles, withState, from) {
