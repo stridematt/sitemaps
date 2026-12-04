@@ -87,7 +87,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(!/compare before they drive/.test(h), "the template FAQ line is gone");
   assert.equal((h.match(/story times and breakfasts with Santa/g) || []).length, 1, "the events-guide pointer stays once");
   assert.ok(!/rtt-post__btn/.test(h), "the repeat book buy box is gone");
-  assert.match(h, /and every one has Santa on board|and \d have Santa on board/);
+  assert.doesNotMatch(h, /<p class="rtt-tr__lede"/, "one introduction: the guide's own, under the tiles");
+  assert.match(h, /<ul class="rtt-tr__who"/, "the picks stay");
   ok("state guide: comparison table, glance panel from the data, FAQ and promo tidy-up");
 }
 
@@ -133,7 +134,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const G5 = GUIDE.replace(/(<p>Intro\.<\/p>)/, `$1${book}${plan}`).replace(/(<\/section>)(?![\s\S]*<section class="rtt-pe-ride")/, `$1${tail}`).replace("<nav", '<nav><li><a href="#rally">Rally</a></li></nav><nav');
   const h = await TR.trGuideLayer(G5, "new-york", TR.trIndex({ ...DATA, state_links: links }, null), null);
   assert.ok(!/rtt-look-inside|Read Rally first|hxoymedx\/x\.png|class="rtt-art|id="rally"|href="#rally"|class="rtt-pf"|Black Friday, live today/.test(h), "the book and the Black Friday row are gone");
-  assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details><div class="rtt-plan rtt-plan--find"><form class="rtt-plan__find"/, "the planner folds, its town search stays open");
+  assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details>/, "the planner folds");
+  assert.doesNotMatch(h, /<form class="rtt-plan__find"/, "the town search goes (the board sorts by distance)");
   const rides = h.match(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g) || [];
   assert.ok(rides.length >= 3 && rides.every((r) => /<details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum"><h3[\s\S]*?<\/h3>[\s\S]*?<p class="rtt-ra__line">[\s\S]*?<\/summary><div class="rtt-fold__body rtt-ra__body">[\s\S]*<div class="rtt-ra__facts">[\s\S]*<dl>[\s\S]*<div class="rtt-fold__adslot"><\/div><div class="rtt-ride-cta">/.test(r)), "every ride: one drop-down, the name and one line closed; the facts, an ad slot and the button open");
   assert.ok(rides.every((r) => !/rtt-ride-ph/.test(r)), "no card art on the guide");
@@ -216,7 +218,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
     assert.ok(h.includes(`data-tr="${t.id}"`)); assert.ok(h.includes(`href="${t.page}" data-tr-go`), "every card links its own page");
   }
   assert.ok(h.includes(`href="/christmas-train-rides/new-york/this-weekend"`));
-  assert.ok(/All <b>4<\/b>/.test(h) && /Polar Express <b>1<\/b>/.test(h), "filter counts match the cards");
+  assert.ok(!/data-tr-f=/.test(h), "one set of filters: the board's (the summary's chips filtered cards far below)");
   const { def, ref } = ids(h);
   for (const r of ref) if (r.startsWith(SITE + "/blog/")) assert.ok(def.has(r), "every reference on the guide resolves: " + r);
   const evs = nodes(h).filter((x) => x["@type"] === "Event");
