@@ -1183,8 +1183,52 @@ async function trGuideLayer(html, st, T, env) {
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
   out = trAddNextUp(out);
+  try { out = trGuideTop(out, st, list, day); } catch (e) { console.log("guide top", e && e.message); }
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GUIDE_JS + out.slice(b);
   return out;
+}
+// Dec 4 2026 (Matt: "the breadcrumbs on all the state pages are wrong and it is using Squarespace tabs and not the Rally
+// on the train header"): the state guide opens like the city guides and the train pages. Squarespace's blog header (the
+// "Holiday Train Rides" category tab, the post date, the author line) becomes the Rally night header: the breadcrumb
+// first, an "Updated ... · N Christmas trains" line, the same single H1 with the year in gold, Christmas Live, and the
+// train scene. The breadcrumb that sat inside the article moves up into it, so the page has one.
+var TR_GH_CSS = `<style id="rtt-gh-css">
+.blog-item-top-wrapper.rtt-gh{position:relative;overflow:hidden;box-sizing:border-box;margin:8px auto 18px;padding:18px clamp(18px,4vw,36px) calc(var(--gh-scene,120px) + 14px);max-width:var(--gh-max,1040px);border-radius:24px;background:radial-gradient(120% 100% at 50% 0%,#22324a 0%,#152033 72%);color:#fbf5ea;text-align:left}
+.rtt-gh .rtt-tr__bc{position:relative;z-index:2;margin:0 0 10px!important;color:#a9b4c6}
+.rtt-gh .rtt-tr__bc a{color:#f2c14e!important}.rtt-gh .rtt-tr__bc span{color:#c9d2e0}
+.rtt-gh__eb{position:relative;z-index:2;margin:0 0 8px!important;font:800 12px/1.4 "Nunito",sans-serif!important;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e!important}
+.rtt-gh .blog-item-title{position:relative;z-index:2}
+.rtt-gh h1.entry-title{margin:0!important;font:600 clamp(30px,5.6vw,52px)/1.08 "Fraunces",Georgia,serif!important;letter-spacing:-.01em!important;color:#fff!important;text-align:left!important;text-transform:none!important}
+.rtt-gh h1.entry-title em{font-style:italic;color:#f2c14e}
+.rtt-gh__sub{position:relative;z-index:2;margin:10px 0 0!important;max-width:60ch;font:500 16px/1.5 "Nunito",sans-serif!important;color:#c9d2e0!important}
+.rtt-post a.rtt-gh__live,a.rtt-gh__live{position:relative;z-index:2;display:inline-flex;align-items:center;gap:10px;margin:14px 0 0;min-height:42px;padding:0 16px 0 12px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;color:#fff!important;font:700 14px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+a.rtt-gh__live:hover{background:#ffffff24}
+.rtt-gh__dot{width:9px;height:9px;border-radius:50%;background:#ff5a4d;box-shadow:0 0 0 0 rgba(255,90,77,.7);animation:rtt-gh-p 2s infinite}
+a.rtt-gh__live b{color:#f2c14e}
+@keyframes rtt-gh-p{0%{box-shadow:0 0 0 0 rgba(255,90,77,.7)}70%,100%{box-shadow:0 0 0 9px rgba(255,90,77,0)}}
+.rtt-gh .xn-scene{position:absolute;left:0;right:0;bottom:-1px;z-index:0;display:block;width:100%;height:var(--gh-scene,120px);pointer-events:none}
+@media (max-width:640px){.blog-item-top-wrapper.rtt-gh{--gh-scene:92px;margin:4px 0 14px;border-radius:20px;padding-top:14px}.rtt-gh .rtt-tr__bc{font-size:12.5px}}
+@media (prefers-reduced-motion:reduce){.rtt-gh__dot{animation:none}}
+@media print{.blog-item-top-wrapper.rtt-gh{background:none;color:#000;padding:0}.rtt-gh .xn-scene,a.rtt-gh__live{display:none}.rtt-gh h1.entry-title{color:#000!important}}
+</style>`;
+function trGuideTop(html, st, list, day) {
+  if (html.includes('class="blog-item-top-wrapper rtt-gh"')) return html;
+  const s0 = html.indexOf('<div class="blog-item-top-wrapper"'); const blk = trBlock(html, s0, "div"); if (!blk) return html;
+  const top = html.slice(blk[0], blk[1]);
+  const h = /<h1\b([^>]*)>([\s\S]*?)<\/h1>/.exec(top); if (!h) return html;
+  const sn = TR_STATE_NAMES[list[0].st] || st, c = trCounts(list, day);
+  // the breadcrumb inside the article (one per page): moved up, not copied
+  let out = html, bc = "";
+  const bs = out.indexOf('<nav class="rtt-tr__bc"', blk[1]);
+  if (bs > 0) { const be = out.indexOf("</nav>", bs); if (be > 0) { bc = out.slice(bs, be + 6); out = out.slice(0, bs) + out.slice(be + 6); } }
+  if (!bc) bc = `<nav class="rtt-tr__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><span aria-current="page">${trEsc(sn)}</span></nav>`;
+  else bc = bc.replace(/<span>([^<]*)<\/span><\/nav>$/, '<span aria-current="page">$1</span></nav>');
+  const ck = list.map(trChecked).filter(Boolean).sort().pop() || day;
+  const title = /</.test(h[2]) ? h[2] : trEsc(h[2]).replace(/\(?\b(20\d\d)\b\)?/, (m) => `<em>${m}</em>`);
+  const wk = c.weekend, live = `<a class="rtt-gh__live" href="${TR_LIVE_PATH}"><span class="rtt-gh__dot" aria-hidden="true"></span><span><b>Live on Christmas Eve:</b> watch Rally's train go around the world</span></a>`;
+  const hero = `<div class="blog-item-top-wrapper rtt-gh">${bc}<p class="rtt-gh__eb">Updated ${trEsc(trDateLong(ck).replace(/^[A-Za-z]+, /, ""))}, ${TR_YEAR} · ${trPlural(c.trains, "Christmas train")}${wk ? ` · ${wk} this weekend` : ""}</p><div class="blog-item-title"><h1${h[1]}>${title}</h1></div>${live}${TR_NIGHT_SCENE}</div>`;
+  out = out.slice(0, blk[0]) + hero + out.slice(blk[1]);
+  return out.replace("</head>", TR_GH_CSS + "</head>");
 }
 
 /* ---------- the ticket gate: the event pages' "Next stop" gate, about Christmas train alerts (Dec 2 2026, Matt) ---------- */
