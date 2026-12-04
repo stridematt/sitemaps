@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
-import { hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
+import { hubCopy, hubNumbersHtml, hubWeekendHtml, hubNetworkLd, networkLine, llmsNetwork, netWeekendPick, hubMd, netOk } from "../src/hubnet.js";
 const N = { day: "2026-12-03", wk: ["2026-12-05", "2026-12-06"], events: 30198, cities: 3276, countries: 46, free: 9120, weekend: 6400, trains: 412, trainStates: 47, churches: 20907, eveCities: 1839, guides: 55,
   list: Array.from({ length: 6 }, (_, i) => ({ slug: "ev-" + i, name: "Event & " + i, city: "City" + i, st: "TX", s: "2026-12-05", e: i ? "2026-12-06" : "2026-12-05", free: i % 2 })) };
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 t("netOk", () => { assert.ok(netOk(N)); assert.ok(!netOk({ ...N, events: 10 })); });
-t("numbers strip", () => { const h = hubNumbersHtml(N); assert.match(h, /30,198<\/b> Christmas events/); assert.match(h, /href="\/christmas-train-rides"/); assert.match(h, /20,907<\/b> churches/); assert.match(h, /datetime="2026-12-03"/); assert.ok(!/[—–!]/.test(h.replace(/<!--.*?-->/g, ""))); });
+t("numbers strip", () => { const h = hubNumbersHtml(N); assert.match(h, /30,198<\/b> Christmas events/); assert.match(h, /href="\/christmas-train-rides"/); assert.match(h, /20,907<\/b> churches/); assert.match(h, /\?w=wk#find/); assert.match(h, /datetime="2026-12-03"/); assert.ok(!/[—–!]/.test(h.replace(/<!--.*?-->/g, ""))); });
 t("weekend list escapes and dates", () => { const h = hubWeekendHtml(N); assert.match(h, /id="this-weekend"/); assert.match(h, /Event &amp; 0/); assert.match(h, /Sat, Dec 5 to Dec 6|Dec 5 and 6/); assert.equal((h.match(/<li>/g) || []).length, 6); assert.equal(hubWeekendHtml({ ...N, list: N.list.slice(0, 2) }), ""); });
 t("ld: dataset, weekend list, org", () => {
   const g = { "@context": "https://schema.org", "@graph": [{ "@type": "CollectionPage", "@id": "https://www.rallytakesthetrain.com/christmas-events-for-kids#page", hasPart: [{ "@id": "x#countries" }], dateModified: "2026-11-10T02:30:00-08:00" }] };
@@ -21,4 +21,25 @@ t("network line", () => { const h = networkLine(N); assert.match(h, /30,198 Chri
 t("llms block placement", () => { const src = "# Rally\n\nintro\n\nA full index of every page is below.\n## A\n"; const o = llmsNetwork(src, N); assert.ok(o.indexOf("## Christmas network by the numbers") < o.indexOf("A full index")); assert.equal(llmsNetwork(o, N), o); });
 t("weekend pick: one per city, indexable only", () => { const rows = [{ slug: "a", city: "X", st: "TX" }, { slug: "b", city: "X", st: "TX" }, { slug: "c", city: "Y", st: "CA" }, { slug: "d", city: "Z" }]; const p = netWeekendPick(rows, (s) => s !== "c"); assert.deepEqual(p.map((x) => x.slug), ["a", "d"]); });
 t("hub md", () => { const m = hubMd(N); assert.match(m, /^# Christmas events for kids/); assert.match(m, /Christmas events this weekend/); assert.match(m, /\[Event & 0\]\(https:\/\/www\.rallytakesthetrain\.com\/christmas-events\/ev-0\)/); assert.ok(!m.includes("## x")); });
+t("hub copy: steps, plain words, one set of numbers, FAQ on page and in schema", () => {
+  const ld = { "@context": "https://schema.org", "@graph": [{ "@type": "FAQPage", mainEntity: [{ "@type": "Question", name: "Where can I find Christmas events near me for kids, families and couples?", acceptedAnswer: { "@type": "Answer", text: "old" } }, { "@type": "Question", name: "Q2", acceptedAnswer: { "@type": "Answer", text: "a" } }] }] };
+  const src = `<html><head><meta name="description" content="old" /><meta property="og:description" content="old"/></head><body><p class="rtt-lp__eyebrow">Christmas 2026 in 111 countries, confirmed on every host&rsquo;s own page</p><p class="rtt-lp__lede">old lede</p>`
+    + `<label class="xn-label" for="xn-q">Where in the world are you celebrating?</label><input placeholder="City, state or country"><ul class="xn-hints" id="xn-hints" role="list"><li>Near me</li></ul>`
+    + `<h2 class="xn-res__h" id="xn-head" tabindex="-1">Christmas around the world</h2><p class="xn-res__sub" id="xn-sub">old</p>`
+    + `<p class="rtt-hx__p">17,208 events confirmed for 2026, 6,608 of them free. Pick what you're in the mood for, then search your city: every city guide can filter by kind.</p>`
+    + `<div class="rtt-lp__faq"><details><summary>Where can I find Christmas events near me for kids, families and couples?</summary><p>old</p></details><details><summary>Q2</summary><p>a</p></details></div>`
+    + `<script type="application/ld+json">${JSON.stringify(ld)}</script><script>setHead('Christmas around the world', "x");</script></body></html>`;
+  const o = hubCopy(src, N);
+  const d = o.match(/<meta name="description" content="([^"]*)"/)[1]; assert.ok(d.length <= 160, d.length); assert.match(d, /^Find Christmas events near you: 30,198/);
+  assert.match(o, /<ol class="xn-how"/); assert.match(o, /placeholder="Town, city, state or ZIP code"/); assert.match(o, />Christmas events near you<\/h2>/);
+  assert.ok(!o.includes("17,208")); assert.match(o, /9,120 of the 30,198 events are free/); assert.match(o, /setHead\('Christmas events near you'/);
+  assert.equal((o.match(/<details>/g) || []).length, 4); assert.match(o, /<summary>What Christmas events are on this weekend near me\?<\/summary>/);
+  const J = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]); const me = J["@graph"][0].mainEntity;
+  assert.deepEqual(me.map((q) => q.name), ["Where can I find Christmas events near me for kids, families and couples?", "What Christmas events are on this weekend near me?", "Are there free Christmas events near me?", "Q2"]);
+  assert.match(me[0].acceptedAnswer.text, /ZIP code/);
+  // the visible answers match the schema's (Google wants FAQ markup to match what readers see)
+  for (const q of me) { const v = o.match(new RegExp("<summary>" + q.name.replace(/[?]/g, "\\?") + "</summary><p>([\\s\\S]*?)</p>")); assert.ok(v, q.name); assert.equal(v[1].replace(/<[^>]+>/g, "").replace(/&#39;|&rsquo;/g, "'"), q.acceptedAnswer.text); }
+  assert.equal(hubCopy(o, N), o);   // once only
+  assert.ok(!/[—–!]|magical/i.test(o.replace(/<style[\s\S]*?<\/style>/g, "")));
+});
 console.log(n, "tests passed");

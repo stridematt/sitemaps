@@ -170,6 +170,9 @@ await t('tagged pages: every inline script still compiles; only the planned line
         if (code !== want && code === M.mdPerfFix(want)) want = code;
         // ...and the side-rail ad note fix in the footer script (mdAdNoteFix, every page)
         if (code !== want && (code === M.mdAdNoteFix(want) || code === M.mdPerfFix(M.mdAdNoteFix(want)))) want = code;
+        // the hub's default results heading (hubCopy, test/hubnet.test.mjs): "Christmas events near you"
+        const sh2 = /setHead\('Christmas (?:around the world|events near you)', [^;]*?\);/;
+        if (code !== want && sh2.test(code)) want = want.replace(sh2, () => code.match(sh2)[0]);
         assert.equal(code, want, path);
       }
       new vm.Script(code); // throws on a syntax error
@@ -410,7 +413,16 @@ await t('both sources down and nothing saved: site still works, untagged', async
   const ldOf = (h) => (h.match(/<script type="application\/ld\+json">(?:(?!<\/script>)[\s\S])*?christmas-events-for-kids#page(?:(?!<\/script>)[\s\S])*?<\/script>/) || [''])[0];
   const unNet = (h, e) => { const la = ldOf(h), le = ldOf(e); if (la && le && h.includes('id="xn-num-css"')) h = h.replace(la, () => le); return h.replace(/<style id="xn-num-css">[\s\S]*?<\/style>/, '').replace(/<link rel="alternate" type="text\/markdown" href="\/christmas-events-for-kids\.md"[^>]*>/, '').replace(/<div class="xn-num" id="by-the-numbers">[\s\S]*?<\/p><\/div>/, '').replace(/<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/section>/, '').replace('<a href="#this-weekend">This weekend</a>', '').replace(/<script data-cfasync="false" id="xn-wk-js">[\s\S]*?<\/script>/, ''); };
   const exp5 = M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids')));
-  assert.equal(unNet((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5), exp5);
+  const act5 = unNet((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), exp5);
+  if (!act5.includes('id="xn-how-css"')) assert.equal(act5, exp5);
+  else {
+    // the hub's copy (hubCopy, test/hubnet.test.mjs) rewrites words in place, so here the page must keep every section
+    // and its heading, with nothing lost
+    const ids = (h) => [...h.matchAll(/<(?:section|h1|h2)\b[^>]*\bid="([^"]+)"/g)].map((m) => m[1]).join(',');
+    assert.equal(ids(act5), ids(exp5));
+    assert.ok(Math.abs(act5.length - exp5.length) < exp5.length * 0.02, act5.length + ' vs ' + exp5.length);
+    assert.equal((act5.match(/<details>/g) || []).length - (exp5.match(/<details>/g) || []).length, (act5.match(/<summary>(?:What Christmas events are on this weekend|Are there free Christmas events) near me\?<\/summary>/g) || []).length);
+  }
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
   assert.equal(sm.headers.get('x-rtt-hreflang'), null);
 });

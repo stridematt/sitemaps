@@ -45,7 +45,7 @@ t('one plain HTML section, after the kinds of events, linked from the page menu,
   assert.ok(o.includes('href="/christmas-events/texas"') && o.includes('href="/christmas-events/illinois"'));
   assert.ok(/Houston<\/a> <small>54<\/small>/.test(o) && /Chicago<\/a> <small>1<\/small>/.test(o));
   assert.ok(/<h3 class="xn-cg__st"><a href="\/christmas-events\/texas">Texas<\/a><\/h3>/.test(o), 'each state is a heading linking its state guide');
-  assert.ok(o.includes('3 city guides by state') && o.includes('3 fact-checked city guides across 2 states'));
+  assert.ok(o.includes('3 in-depth guides, by state') && o.includes('3 in-depth city guides across 2 states'));
   const sec = o.slice(o.indexOf('id="city-guides"'));
   assert.ok(sec.indexOf('>Illinois<') < sec.indexOf('>Texas<'), 'states in A to Z order');
   assert.ok(sec.indexOf('>Austin<') < sec.indexOf('>Houston<'), 'cities in A to Z order');
