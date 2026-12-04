@@ -113,6 +113,13 @@ var HUB_FX_JS = [
   ["esc(pg ? BASE + pg.s : p.url)", "esc(pg ? ((D.mv && D.mv[pg.s]) || BASE + pg.s) : p.url)"],
   ["t2 = gc.list.slice().sort(function (a, b) { return (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, 2);",
     "var fxn = gc.list.filter(function (p) { return p.fx; }).length; t2 = gc.list.slice().sort(function (a, b) { return (b.fx ? 1 : 0) - (a.fx ? 1 : 0) || (b.flag || 0) - (a.flag || 0) || b.n - a.n || byName(a, b); }).slice(0, Math.max(2, fxn));"],
+  // Dec 3 2026: the country menu in A to Z order (countries added from the live data were appended unsorted at the end)
+  ["C.forEach(function (c) { h += '<option value=\"' + c.cc",
+    "C.slice().sort(byName).forEach(function (c) { h += '<option value=\"' + c.cc"],
+  // Dec 3 2026: "Near me" with location blocked, dismissed or unavailable: use the approximate location Cloudflare gives
+  // the train lists (U.S. only, no prompt) before showing "Location not available"
+  ["var fail = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };",
+    "var fail0 = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };\n    var fail = function () { if (!window.fetch) { fail0(); return; } fetch('/christmas-train-rides/near.json', {credentials: 'omit'}).then(function (x) { return x.ok ? x.json() : null; }).then(function (j) { if (!j || j.lat == null) { fail0(); return; } if (btn) btn.removeAttribute('aria-busy'); state.cc = ''; state.reg = ''; state.q = ''; input.value = ''; selC.value = ''; fillRegion(); state.near = {lat: j.lat, lng: j.lng}; state.nearErr = false; render(); syncUrl(); reveal(); track('events_nav_near', {via: 'ip'}); }, fail0); };"],
   // audited cities under the fact-checked heading and byline; everything else (the country row, any city not audited) under "Near you"
   [HUB_NEAR_OLD,
     "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD]
@@ -146,6 +153,93 @@ function hubAuditLd(html) {
   });
 }
 __name(hubAuditLd, "hubAuditLd");
+/* Dec 3 2026 (Matt: "make this page the best hub ever, useful, and make it drive SEO for people searching christmas
+   events near me"). Until now the flagship city guides were linked from the hub only by the finder script (under
+   "Near you", for visitors whose time zone says U.S.) and inside the closed A to Z list among 3,900 other links.
+   hubCityGuides adds one plain HTML section, the same for every visitor and for Google: every flagship guide, grouped
+   by state with its state guide, with the event count the finder shows (the hub's own data, healed from live.json).
+   A small script reads the visitor's approximate location (the same /christmas-train-rides/near.json the train lists
+   use: Cloudflare's location, no permission prompt, U.S. only) and names the three closest guides at the top.
+   The structured data follows: the CollectionPage's city list holds the flagship guides (the other city pages are held
+   out of Google, see eventNoGoogle), and each guide is a significant link. */
+function hubGuideList(D) {
+  if (!D || !Array.isArray(D.p) || !D.mv || !Array.isArray(D.fx)) return [];
+  const fx = new Set(D.fx), states = new Map(((D.r && D.r.US && D.r.US[1]) || []).map((r) => [r[0], r]));
+  const out = [], seen = new Set();
+  for (const a of D.p) {
+    for (const x of String(a[6] || "").split(",")) {
+      const url = D.mv[x.slice(x.indexOf(":") + 1)];
+      if (!url || !fx.has(url) || seen.has(url)) continue;
+      const st = states.get(a[4]); if (!st) continue;
+      seen.add(url);
+      out.push({ url, name: String(a[0]), n: +a[5] || 0, lat: typeof a[7] === "number" ? a[7] : null, lng: typeof a[8] === "number" ? a[8] : null, sc: st[0], state: String(st[1]), stateUrl: "/christmas-events/" + String(st[2] || "") });
+    }
+  }
+  return out;
+}
+__name(hubGuideList, "hubGuideList");
+var HUB_CG_CSS = `<style id="xn-cg-css">.xn-cg__near{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#eef3ef;color:#24392f;font:700 16px/1.5 "Nunito",sans-serif}.xn-cg__near a{color:#b8443a;text-decoration:underline;text-underline-offset:2px}.xn-cg__near small{font-weight:600;color:#5f5650}.xn-cg{list-style:none!important;margin:0 0 14px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.xn-cg>li{margin:0!important;padding:12px 14px!important;border:1px solid rgba(43,38,34,.12);border-radius:14px;background:#fff;font:500 15px/1.5 "Nunito",sans-serif}.xn-cg>li::before{display:none!important;content:none!important}.xn-cg__st{display:block;margin:0 0 4px;font:600 17px/1.3 "Fraunces",Georgia,serif;color:#24392f!important;text-decoration:none!important}.xn-cg__st:hover{text-decoration:underline!important}.xn-cg__c{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none!important}.xn-cg__c li{margin:0!important;padding:0!important}.xn-cg__c li::before{display:none!important;content:none!important}.xn-cg__c a{color:#b8443a;font-weight:800;text-decoration:underline;text-underline-offset:2px}.xn-cg__c small{color:#6b6259;font-weight:600;white-space:nowrap}@media (max-width:560px){.xn-cg{grid-template-columns:1fr}}</style>`;
+var HUB_CG_JS = `<script data-cfasync="false" id="xn-cg-js">(function(){var box=document.getElementById("xn-cg-near");if(!box||!window.fetch)return;var L=[].slice.call(document.querySelectorAll("#city-guides a[data-lat]"));if(!L.length)return;
+fetch("/christmas-train-rides/near.json",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||j.lat==null)return;var R=Math.PI/180,d=function(a){var la=+a.getAttribute("data-lat"),lo=+a.getAttribute("data-lng"),x=Math.sin((la-j.lat)*R/2),y=Math.sin((lo-j.lng)*R/2);return 7918*Math.asin(Math.sqrt(x*x+Math.cos(j.lat*R)*Math.cos(la*R)*y*y))};
+var s=L.map(function(a){return{a:a,d:d(a)}}).sort(function(p,q){return p.d-q.d}).slice(0,3);if(s[0].d>400)return;var e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+box.innerHTML="Closest to you: "+s.map(function(x){var n=x.a.getAttribute("data-n");return'<a href="'+e(x.a.getAttribute("href"))+'">'+e(x.a.textContent)+"</a>"+(n&&n!=="0"?" <small>("+e(n)+(n==="1"?" event":" events")+", about "+Math.max(5,Math.round(x.d/5)*5)+" miles)</small>":" <small>(about "+Math.max(5,Math.round(x.d/5)*5)+" miles)</small>")}).join(", ");box.hidden=false}).catch(function(){})})();</script>`;
+function hubCityGuidesHtml(list) {
+  if (!list || list.length < 3) return "";
+  const byState = new Map();
+  for (const g of list) { if (!byState.has(g.state)) byState.set(g.state, { url: g.stateUrl, list: [] }); byState.get(g.state).list.push(g); }
+  const states = [...byState.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"));
+  const n = list.length, s = states.length;
+  const li = states.map(([name, st]) => `<li><a class="xn-cg__st" href="${escAttr(st.url)}">${escText(name)}</a><ul class="xn-cg__c" role="list">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<li><a href="${escAttr(g.url)}"${g.lat != null && g.lng != null ? ` data-lat="${g.lat}" data-lng="${g.lng}"` : ""} data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)} ${g.n === 1 ? "event" : "events"}</small>` : ""}</li>`).join("")}</ul></li>`).join("");
+  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">Near you</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events near you, city by city</h2>`
+    + `<p class="rtt-hx__p">Our fact-checked guides for ${n} cities in ${s} ${s === 1 ? "state" : "states"}. Each one lists the Christmas events we could confirm in and around the city for 2026, with dates, prices, what&rsquo;s free and a link to every host. Tap a state for every town we cover there.</p>`
+    + `<p class="xn-cg__near" id="xn-cg-near" aria-live="polite" hidden></p><ul class="xn-cg" role="list">${li}</ul>`
+    + `<p class="rtt-hx__p">Not on the list yet? <a href="#find">Search for your town</a> or open your state above. Here is <a href="/how-we-verify-christmas-events">how we check every event</a>.</p></section>`;
+}
+__name(hubCityGuidesHtml, "hubCityGuidesHtml");
+function hubGuidesLd(html, list) {
+  if (!list || list.length < 10) return html;
+  return String(html).replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
+    if (!js.includes('"CollectionPage"') || !js.includes("/christmas-events-for-kids#cities")) return all;
+    let J; try { J = JSON.parse(js); } catch (e) { return all; }
+    const g = Array.isArray(J["@graph"]) ? J["@graph"] : null; if (!g) return all;
+    const pg = g.find((x) => x && x["@type"] === "CollectionPage" && String(x["@id"] || "").endsWith("/christmas-events-for-kids#page"));
+    const cl = g.find((x) => x && x["@type"] === "ItemList" && String(x["@id"] || "").endsWith("/christmas-events-for-kids#cities"));
+    if (!pg || !cl) return all;
+    const old = new Map();
+    for (const it of cl.itemListElement || []) { const w = it && (it.item || it); const u = w && (w["@id"] || w.url); if (u) old.set(String(u).replace(RTT, ""), it.item || null); }
+    const sorted = list.slice().sort((a, b) => b.n - a.n || a.name.localeCompare(b.name, "en"));
+    cl.name = "Fact-checked city guides to Christmas events for kids, 2026";
+    cl.itemListOrder = "https://schema.org/ItemListOrderDescending";
+    cl.itemListElement = sorted.map((x, i) => {
+      const prev = old.get(x.url);
+      const item = prev && typeof prev === "object" ? { ...prev, "@id": RTT + x.url } : { "@type": "WebPage", "@id": RTT + x.url, name: `Christmas events for kids in ${x.name}, ${x.state}` };
+      if (!item.about && x.lat != null) item.about = { "@type": "City", name: x.name, geo: { "@type": "GeoCoordinates", latitude: x.lat, longitude: x.lng }, containedInPlace: { "@id": "#s-" + x.sc.toLowerCase() } };
+      return { "@type": "ListItem", position: i + 1, item };
+    });
+    cl.numberOfItems = cl.itemListElement.length;
+    const sl = Array.isArray(pg.significantLink) ? pg.significantLink.slice() : pg.significantLink ? [pg.significantLink] : [];
+    for (const x of sorted) if (!sl.includes(RTT + x.url)) sl.push(RTT + x.url);
+    pg.significantLink = sl;
+    return o + JSON.stringify(J).replace(/<\//g, "<\\/") + c;
+  });
+}
+__name(hubGuidesLd, "hubGuidesLd");
+function hubCityGuides(html) {
+  if (!html || html.includes('id="city-guides"')) return html;
+  const m = html.match(/<script type="application\/json" id="xn-data">([\s\S]*?)<\/script>/); if (!m) return html;
+  let D; try { D = JSON.parse(m[1]); } catch (e) { return html; }
+  const list = hubGuideList(D), sec = hubCityGuidesHtml(list); if (!sec) return html;
+  let out = String(html);
+  const at = out.search(/<section class="rtt-hx__sec" id="by-kind"/), faq = out.search(/<section class="xn-qa" id="faq"/);
+  const where = at >= 0 ? at : faq; if (where < 0) return html;
+  out = out.slice(0, where) + sec + out.slice(where);
+  out = out.replace(/(<nav class="rtt-hx__nav"[^>]*>)/, '$1<a href="#city-guides">City guides</a>');
+  const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + HUB_CG_CSS + out.slice(h);
+  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + HUB_CG_JS + out.slice(b);
+  return hubGuidesLd(out, list);
+}
+__name(hubCityGuides, "hubCityGuides");
+export { hubCityGuides, hubGuideList, hubCityGuidesHtml, hubGuidesLd };
 function hubFlagshipJs(html) {
   let out = html;
   for (const [a, b] of HUB_FX_JS) if (out.includes(a)) out = out.split(a).join(b);
@@ -9508,6 +9602,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           const noIdx = RTT_NOINDEX.has(normPath(new URL(req.url).pathname));
           if (noIdx) { try { out = noindexPage(out); } catch (e) {} }
           try { out = mdAdNoteFix(out); } catch (e) {}
+          // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
+          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } }
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
