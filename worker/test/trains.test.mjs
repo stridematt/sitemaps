@@ -181,6 +181,23 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("authority: one breadcrumb, state address redirects, hub state cards and kinds point at the guides");
 }
 
+/* 1h. site-wide code injection only where it runs (Dec 3 2026) */
+{
+  const blocks = M.SITE_DIET.map(([sig]) => sig.startsWith("id=") ? `<script ${sig}>var a=1</script>` : sig.startsWith(".") ? `<style>${sig} x}</style>` : `<script>${sig} var b=2;</script>`).join("");
+  const page = `<html><head><script type="application/ld+json">{"x":"window.RTT_TG=(function(){"}</script><script>window.keep=1</script>${blocks}</head><body></body></html>`;
+  const left = (p) => M.SITE_DIET.filter(([sig]) => M.siteDiet(page, p).replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, "").includes(sig)).map(([, , n]) => n);
+  assert.deepEqual(left("/our-story"), [], "a page outside every section keeps none of them");
+  assert.ok(M.siteDiet(page, "/our-story").includes("window.keep=1") && M.siteDiet(page, "/our-story").includes('"x":"window.RTT_TG=(function(){"'), "other blocks and structured data stay");
+  const city = left("/christmas-events/denver-co");
+  for (const n of ["plan loader", "city page counter", "state and country tags"]) assert.ok(city.some((x) => x.startsWith(n)), n + " stays on a city page");
+  assert.ok(left("/ad-free").some((x) => /ad-free pass sales page/.test(x)));
+  assert.ok(left("/blog/thanksgiving-without-family-after-loss").some((x) => /Thanksgiving remembrance/.test(x)));
+  assert.ok(!left("/christmas-events/denver-co").some((x) => /Black Friday/.test(x)), "the Black Friday popup is gone everywhere");
+  assert.equal(M.siteDiet(page, "/cart"), page, "cart and checkout untouched");
+  assert.equal(M.siteDiet(M.siteDiet(page, "/shop"), "/shop"), M.siteDiet(page, "/shop"), "idempotent");
+  ok("site-wide code injection: each block only on the pages where it runs");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);

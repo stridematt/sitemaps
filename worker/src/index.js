@@ -8695,6 +8695,41 @@ var RTT_NOINDEX = new Set([
 var MIN_TEXT_SEL = [".rtt-post__meta", ".rtt-post__meta *", ".rb-more small", ".rb-more small *", ".rtt-host__k", ".rtt-bk__k", ".rtt-bk__d",
   ".rtt-gg__rib", ".rtt-gg__k", ".rtt-au__k", ".rtt-gn__k", ".rtt-py__badge", ".rtt-py__k", ".rtt-kp__free", ".rtt-kp__k", ".rhj__k"];
 var MIN_TEXT_CSS = `<style id="rtt-min12">${MIN_TEXT_SEL.map((x) => "body " + x).join(",")}{font-size:12px!important}</style>`;
+/* ---------- site-wide code injection, only where it runs (Dec 3 2026, Matt: page speed) ---------- */
+// Squarespace's header and footer code injection puts about 635 KB of scripts and styles into every page. Most blocks
+// check the address on their first line and return everywhere else, belong to a season that is over, or style a
+// widget that only exists in one section. The Worker leaves each such block out of the pages where it can never do
+// anything; it stays, unchanged, where it runs. Each signature matches exactly one block. Structured data (ld+json) and
+// scripts loaded by src are never touched. keep: the paths that need the block (null = no page needs it any more).
+var SITE_DIET = [
+  ["window.RTT_TG=(function(){", /thanksgiving/, "Thanksgiving remembrance strings (season over; the Thanksgiving posts keep them)"],
+  [".rh-tg{position:fixed", /thanksgiving/, "Thanksgiving overlay styles (same)"],
+  ["if(!window.__rbf26){window.__rbf26=!0;", null, "Black Friday 2026 popup: returns unless the date is 2026-11-28"],
+  ["!=='/ad-free')return;", /^\/ad-free$/, "ad-free pass sales page"],
+  ["if(!/^\\/ad-free\\/?$/.test(location.pathname))return;var END", /^\/ad-free$/, "ad-free sale banner"],
+  ["var m=location.pathname.match(/^\\/christmas-events\\/([^\\/]+)\\/?$/);", /^\/christmas-events\/[^/]+$/, "state and country tags"],
+  ['id="rtt-plan-loader"', /^\/christmas-events(\/|-for-kids|$)/, "plan loader"],
+  ['id="rtt-vt-loader"', /^\/christmas-events(\/|-for-kids|$)/, "view loader"],
+  ['id="rtt-city-num"', /^\/christmas-events\/[^/]+$/, "city page counter"],
+  ['id="rtt-prefill"', /^\/(verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel)$/, "organizer form prefill"],
+  ['id="rtt-org-l10n"', /^\/(christmas-events|verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel|how-we-verify)/, "organizer pages in every language, and organizer links on country pages"],
+  ['id="rtt-vf-v2"', /^\/christmas-events\//, "the verify box (aside.rtt-vf) on events pages"],
+  ["var m=path.match(/^\\/blog\\/([a-z0-9-]+)$/); if(!m) return;\n    var slug=m[1];\n    var G={\n      tg:", /^\/blog\/[a-z0-9-]+$/, "blog post groups"],
+  [".rha.rha--inline { --ink: #2b2622;", /halloween/, "Halloween train ticket alert widget styles"],
+  [".rta.rta--inline { --ink: #2b2622;", /^\/christmas-events\/[^/]+$/, "Christmas alert widget styles: the events notify box on /christmas-events/<page> (off on train pages)"],
+  ["var P='/christmas-events/',G=[\"am-ET;;;", /^\/(christmas-|santa-trains|weihnachtszuege|adventzuege|trains-de-noel|treni-di-natale)/, "language and hreflang tags for the events pages and the foreign-language train pages"],
+  ["document.querySelectorAll('section.rtt-pe-ride[data-cal]')", /^\/(blog|christmas-events|christmas-train-rides)\//, "past-date cleanup on ride cards"]
+];
+function siteDiet(html, path) {
+  if (!html) return html;
+  const p = (path || "/").replace(/\/+$/, "") || "/";
+  if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
+  return html.replace(/<(script|style)\b([^>]*)>([\s\S]*?)<\/\1>/g, (m, tag, attrs) => {
+    if (/ld\+json|\bsrc=/i.test(attrs)) return m;
+    for (const [sig, keep] of SITE_DIET) if (m.includes(sig)) return keep && keep.test(p) ? m : "";
+    return m;
+  });
+}
 function minText(html) {
   if (html.includes('id="rtt-min12"') || !/class="(?:[^"]* )?(?:rtt-|rb-|rhj)/.test(html)) return html;
   const h = html.indexOf("</head>"); if (h < 0) return html;
@@ -9311,6 +9346,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
+          try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
@@ -9389,5 +9425,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
