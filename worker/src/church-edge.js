@@ -22,6 +22,28 @@ const DENOMINATION = {
   "non-denominational": "Nondenominational", "church-of-christ": "Church of Christ", evangelical: "Evangelical",
 };
 
+// The hierarchy above a church, built from ce_cities (region, country) so every city gets it without a per-church list:
+// hub > United States > state > city. The state page is /christmas-eve-services/<state-name>. Outside the US only the hub and the city are listed.
+const US_STATES = { AL: "Alabama", AK: "Alaska", AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", CT: "Connecticut", DE: "Delaware", DC: "District of Columbia", FL: "Florida", GA: "Georgia", HI: "Hawaii", ID: "Idaho", IL: "Illinois", IN: "Indiana", IA: "Iowa", KS: "Kansas", KY: "Kentucky", LA: "Louisiana", ME: "Maine", MD: "Maryland", MA: "Massachusetts", MI: "Michigan", MN: "Minnesota", MS: "Mississippi", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NH: "New Hampshire", NJ: "New Jersey", NM: "New Mexico", NY: "New York", NC: "North Carolina", ND: "North Dakota", OH: "Ohio", OK: "Oklahoma", OR: "Oregon", PA: "Pennsylvania", RI: "Rhode Island", SC: "South Carolina", SD: "South Dakota", TN: "Tennessee", TX: "Texas", UT: "Utah", VT: "Vermont", VA: "Virginia", WA: "Washington", WV: "West Virginia", WI: "Wisconsin", WY: "Wyoming" };
+export function crumbsFor(city) {
+  const out = [{ name: "Christmas Eve services", path: "/christmas-eve-services-near-me" }];
+  if (!city.country || city.country === "US") {
+    out.push({ name: "United States", path: "/christmas-eve-services/united-states" });
+    const st = US_STATES[city.region];
+    if (st) out.push({ name: st, path: "/christmas-eve-services/" + st.toLowerCase().replace(/ /g, "-") });
+  }
+  out.push({ name: city.name, path: city.guide_path });
+  return out;
+}
+// The Christmas events nearest a church (city profile events carry lat/lng): each church gets its own three, not the city's first three.
+export function nearestEvents(events, ch, n = 3) {
+  const list = events || [];
+  if (!list.some((e) => e.lat != null)) return list;
+  return list.filter((e) => e.lat != null && e.lng != null)
+    .map((e) => Object.assign({}, e, { km: hav({ lat: ch.lat, lng: ch.lng }, { lat: e.lat, lng: e.lng }) })).sort((a, b) => a.km - b.km).slice(0, n)
+    .map((e) => { const o = Object.assign({}, e); delete o.lat; delete o.lng; delete o.km; return o; });
+}
+
 async function sha24(text) {
   const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(d)].slice(0, 12).map((x) => x.toString(16).padStart(2, "0")).join("");
@@ -58,7 +80,7 @@ const parseJson = (t) => { try { return t ? JSON.parse(t) : {}; } catch (e) { re
 // D1 rows -> the renderer's input. Returns null when this church has nothing to show (no verified Dec 24 service).
 export async function loadChurchInput(db, churchId) {
   const ch = await db.prepare(
-    "SELECT c.*, ci.name AS city_name, ci.guide_path AS guide_path, ci.tz AS city_tz FROM ce_churches c JOIN ce_cities ci ON ci.city_id = c.city_id WHERE c.church_id = ?1 AND c.status = 'live'").bind(churchId).first();
+    "SELECT c.*, ci.name AS city_name, ci.guide_path AS guide_path, ci.tz AS city_tz, ci.region AS city_region, ci.country AS city_country FROM ce_churches c JOIN ce_cities ci ON ci.city_id = c.city_id WHERE c.church_id = ?1 AND c.status = 'live'").bind(churchId).first();
   if (!ch || !ch.page_path || ch.lat == null) return null;
   const [svcR, strR, profR, nearR, srcR] = await db.batch([
     db.prepare("SELECT s.*, src.url AS src_url, src.checked_on AS src_checked FROM ce_services s LEFT JOIN ce_sources src ON src.source_id = s.source_id WHERE s.church_id = ?1 AND s.season = ?2 AND s.service_date = ?3 AND s.status = 'live' AND s.verified = 1 AND s.start_time IS NOT NULL ORDER BY s.start_time").bind(churchId, SEASON, EVE),
@@ -89,7 +111,7 @@ export async function loadChurchInput(db, churchId) {
     tradition: DENOMINATION[ch.denomination] || (ch.denomination ? ch.denomination.replace(/\b\w/g, (m) => m.toUpperCase()) : "Christian"),
     area: ch.area || ch.locality, tzid: tz, tz_label: TZ_LABEL[tz] || tz.split("/").pop().replace(/_/g, " "), tz_hours: off / 60, tz_offset: offsetStr(off),
     languages: langs, church_page: site, website_label: hostLabel(site), transit: "",
-    nearby_events: churchP.nearby_events || cityP.events || [], trains: churchP.trains || cityP.trains || [], hubs: churchP.hubs || cityP.hubs || [],
+    nearby_events: churchP.nearby_events || nearestEvents(cityP.events, ch), crumbs: crumbsFor({ name: ch.city_name, guide_path: ch.guide_path, region: ch.city_region, country: ch.city_country }), trains: churchP.trains || cityP.trains || [], hubs: churchP.hubs || cityP.hubs || [],
   }, cityP.defaults || {}, churchP);
   if (!prof.stream && stream && (stream.channel_id || stream.channel_url)) {
     prof.stream = {

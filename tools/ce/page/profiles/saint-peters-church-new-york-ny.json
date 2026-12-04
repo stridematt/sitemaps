@@ -6,5 +6,55 @@
     "url": "https://www.youtube.com/@SaintPetersNYC",
     "label": "Saint Peter's on YouTube",
     "note": "Saint Peter's shares its Sunday Masses and Jazz Vespers on Facebook and YouTube. Its Christmas schedule does not say whether Christmas Eve is streamed, so check its page."
-  }
+  },
+  "story": {
+    "title": "A Lutheran church with a jazz tradition",
+    "paras": [
+      "Saint Peter's Church sits at Lexington Avenue and 54th Street and describes itself as a place of hospitality and welcome, an affirmation of God's work in midtown Manhattan. It is a Lutheran congregation, and the building holds the Nevelson Chapel, a work by the artist Louise Nevelson.",
+      "Its Sunday Jazz Vespers at 5 PM has been a Saint Peter's tradition since 1965. On an ordinary Sunday the church also holds an English Mass at 11 AM and a Spanish-language Mass at 1 PM."
+    ],
+    "source": {
+      "label": "Saint Peter's Church: The Space",
+      "url": "https://www.saintpeters.org/the-space"
+    }
+  },
+  "know": [
+    {
+      "h": "Vespers or ChristMass",
+      "p": "The 5 PM Christmas Eve Vespers is the early service, and the 10:30 PM Solemn ChristMass, is the late one.",
+      "src": {
+        "label": "Saint Peter's Church: Christmas 2026",
+        "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+      }
+    },
+    {
+      "h": "Spanish-language worship",
+      "p": "Saint Peter's holds a Spanish-language Mass at 1 PM on Sundays. Ask the church about Spanish at the Christmas Eve services.",
+      "src": {
+        "label": "Saint Peter's Church",
+        "url": "https://www.saintpeters.org/"
+      }
+    }
+  ],
+  "transit": "The E and M stop at Lexington Avenue and 53rd Street, and the 6 stops at 51st Street.",
+  "faq_extra": [
+    [
+      "Is Saint Peter's Church Lutheran or Catholic?",
+      "Saint Peter's is a Lutheran church, even though its Christmas Eve service is called a ChristMass."
+    ]
+  ],
+  "ready": [
+    "Vespers at 5 PM is the earlier, gentler service. The ChristMass at 10:30 PM is the late one"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A jazz note",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

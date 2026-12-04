@@ -1,5 +1,55 @@
 {
   "church_id": "the-first-baptist-church-in-the-city-of-new-york-ny",
   "tradition": "Baptist",
-  "church_page": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24"
+  "church_page": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24",
+  "story": {
+    "title": "A Bible-teaching church on Broadway at 79th",
+    "paras": [
+      "First Baptist meets on the northwest corner of 79th Street and Broadway, on the Upper West Side. The church says it is committed first to teaching and preaching the Bible, and that everything it does is built around careful study of Scripture.",
+      "On a normal Sunday, worship begins at 11 AM with traditional hymns and contemporary choruses, then Scripture, prayer and a sermon that explains a passage and applies it. The service usually ends around 12:30 PM, so the Christmas Eve service is a different shape from a Sunday."
+    ],
+    "source": {
+      "label": "First Baptist Church: What to Expect",
+      "url": "https://www.firstnyc.org/what-to-expect"
+    }
+  },
+  "know": [
+    {
+      "h": "What a Sunday looks like",
+      "p": "Sunday school meets at 9:45 AM and worship at 11 AM, with a nursery for ages 0 to 2 and children's church for ages 3 to 6 during the service. Ask the church whether care is offered at the Christmas Eve service.",
+      "src": {
+        "label": "First Baptist Church: What to Expect",
+        "url": "https://www.firstnyc.org/what-to-expect"
+      }
+    },
+    {
+      "h": "One evening service",
+      "p": "First Baptist holds a single Christmas Eve service, at 6 PM, with a listed end time of 8 PM.",
+      "src": {
+        "label": "First Baptist: Christmas Eve Service, 6 PM",
+        "url": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24"
+      }
+    }
+  ],
+  "transit": "The 1 train stops at 79th Street and Broadway, at the church's own corner.",
+  "faq_extra": [
+    [
+      "Does First Baptist have programs for children?",
+      "On Sundays it runs a nursery for ages 0 to 2 and children's church for ages 3 to 6 during worship. Its pages do not say whether these run at the Christmas Eve service, so ask the church."
+    ]
+  ],
+  "ready": [
+    "Expect a service that follows the church's Sunday pattern of hymns, Scripture, prayer and a sermon"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A hymn you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A twinkling light",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

@@ -11,5 +11,67 @@
     ],
     "basis": "The Cathedral lists the Christmas Eve Festal Eucharist as in person and livestreamed.",
     "regular": ""
-  }
+  },
+  "story": {
+    "title": "A cathedral still being built",
+    "paras": [
+      "Work on the Cathedral of St. John the Divine began in 1892 and has never finished. The cathedral calls itself the largest Gothic cathedral in the world, meaning a church that is also a bishop's seat, and says that by length or inside volume it sits among the five largest church buildings anywhere.",
+      "It went up in phases, from east to west. The first architects planned a Romanesque and Byzantine building, and you can still see that in the crossing, the apse and the chapels. Later work followed a stricter Gothic plan. In the earliest years, worship took place in the crypt."
+    ],
+    "source": {
+      "label": "Cathedral of St. John the Divine: Explore the Cathedral",
+      "url": "https://www.stjohndivine.org/visit/explore-the-cathedral"
+    }
+  },
+  "know": [
+    {
+      "h": "Step-free entrance",
+      "p": "A ramp just north of the main doors, off Amsterdam Avenue, brings you into the ground floor. Lifts inside reach the apsidal chapels, the Great Choir and the High Altar.",
+      "src": {
+        "label": "Plan Your Visit",
+        "url": "https://www.stjohndivine.org/visit"
+      }
+    },
+    {
+      "h": "Travel light",
+      "p": "The cathedral says it has no luggage or coat check, so wear what you can carry on a cold December night.",
+      "src": {
+        "label": "About",
+        "url": "https://www.stjohndivine.org/about"
+      }
+    },
+    {
+      "h": "Before or after",
+      "p": "The Hungarian Pastry Shop and V&T Pizzeria sit between 110th and 111th Streets on Amsterdam Avenue, facing the Close, as the cathedral's own page points out.",
+      "src": {
+        "label": "About",
+        "url": "https://www.stjohndivine.org/about"
+      }
+    }
+  ],
+  "transit": "The 1 train stops at Cathedral Parkway (110th Street), a short walk from Amsterdam Avenue and 112th Street.",
+  "faq_extra": [
+    [
+      "Is the Cathedral of St. John the Divine wheelchair accessible?",
+      "Yes. The ground floor is reached by a ramp just north of the main doors on Amsterdam Avenue, and lifts serve the apsidal chapels, the Great Choir and the High Altar, according to the cathedral."
+    ],
+    [
+      "Is there a coat check at St. John the Divine?",
+      "No. The cathedral says it has no luggage or coat check, so bring only what you are happy to keep with you."
+    ]
+  ],
+  "ready": [
+    "There is no coat check at the cathedral, so travel light and dress warm"
+  ],
+  "bingo": [
+    "A soaring Gothic arch",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "The rose window",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
 }

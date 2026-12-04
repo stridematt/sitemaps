@@ -5,5 +5,71 @@
     "url": "https://www.youtube.com/@HopeEastVillage/streams",
     "label": "Hope East Village online services",
     "note": "These Christmas Eve services are at Hope East Village, 418 E. 11th Street. Hope also holds Christmas services at its West Side location on Sunday, December 20 at 11 AM and at Midtown on Sunday, December 27."
-  }
+  },
+  "story": {
+    "title": "One church, three Manhattan neighborhoods",
+    "paras": [
+      "Hope Church NYC meets in three parts of Manhattan: Midtown, the Upper West Side and the East Village. The East Village congregation gathers at 418 E. 11th Street, between First Avenue and Avenue A,.",
+      "On an ordinary Sunday the East Village church holds two services, at 10:00 AM and 11:45 AM, with music, preaching and children's programming at the first."
+    ],
+    "source": {
+      "label": "Hope Church NYC: East Village",
+      "url": "https://www.hopechurchnyc.org/east-village"
+    }
+  },
+  "know": [
+    {
+      "h": "Two Christmas Eve times",
+      "p": "Hope holds its Christmas Eve service twice, at 4:00 PM and at 5:30 PM.",
+      "src": {
+        "label": "Hope Church NYC: Christmas",
+        "url": "https://www.hopechurchnyc.org/christmas"
+      }
+    },
+    {
+      "h": "Which location",
+      "p": "Hope runs three locations. The address on this page, 418 E. 11th Street, is the East Village one, so check the church's Christmas page if you meant Midtown or the Upper West Side.",
+      "src": {
+        "label": "Hope Church NYC: East Village",
+        "url": "https://www.hopechurchnyc.org/east-village"
+      }
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Hope's family ministry runs a nursery, a tots program and a kids program through fifth grade. On a normal East Village Sunday the kids program is at 10:00 AM only, with none during the 11:45 service. That is the Sunday schedule, not Christmas Eve, so ask the church what it offers for children at the 4:00 and 5:30 PM services."
+    ],
+    "links": [
+      {
+        "label": "Hope Church NYC: Family Ministries",
+        "url": "https://www.hopechurchnyc.org/families-ministries"
+      }
+    ]
+  },
+  "transit": "The L train stops at First Avenue (at 14th Street), a few blocks north of the church.",
+  "faq_extra": [
+    [
+      "Which Hope Church location is this?",
+      "This page is for the East Village church at 418 E. 11th Street, between First Avenue and Avenue A. Hope also meets in Midtown and on the Upper West Side."
+    ],
+    [
+      "Does Hope Church have children's programming?",
+      "Yes, on Sundays: a nursery, tots and a kids program through fifth grade. At the East Village it runs at 10:00 AM only. Ask the church what is offered at the Christmas Eve services."
+    ]
+  ],
+  "ready": [
+    "Check the church's Christmas page for which Hope location holds your service"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A twinkling light",
+    "A wreath or garland",
+    "A little one yawns",
+    "A friendly neighbor says hello"
+  ]
 }
