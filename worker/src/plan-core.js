@@ -1321,6 +1321,7 @@ if (LANG !== 'en' || !/^(guide|city)$/.test(PAGE_TYPE) || document.querySelector
 var first = document.querySelector('section.rtt-pe-ride[data-cal]'); if (!first) return;
 var posts = [], e0 = first; while ((e0 = e0.parentElement && e0.parentElement.closest('.rtt-post'))) posts.push(e0);
 var box0 = posts[posts.length - 1] || first.closest('.rtt-post') || first.parentNode, at = box0.querySelector('h2') || first;
+while (at.parentNode && at.parentNode !== box0 && box0.contains(at.parentNode)) at = at.parentNode;   // the guide's own block, never inside a fold
 var box = document.createElement('aside'); box.className = 'rpl-intro'; box.setAttribute('aria-label', tr('intro_k'));
 box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><h2 class="rpl-intro__h">' + T('intro_h') + '</h2><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
 '<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + ICON.plus + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-btn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
