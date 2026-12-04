@@ -8747,6 +8747,10 @@ var NEW_PAGES_SITEMAP = "/sitemap-new-pages.xml";
    is in no index or robots.txt: Matt submits it in Bing Webmaster Tools. Nothing is dropped until the flagship links
    are loaded. */
 var BING_EVENTS_SITEMAP = "/sitemap-bing-events.xml";
+/* Dec 3 2026 (Matt: "for bing i want the rest of the site too"): one index for Bing Webmaster Tools with every file:
+   the whole site Google gets (the files of /sitemap.xml) plus the pages held out of Google (events, today pages) and
+   nothing else. Not in robots.txt or the Google index. */
+var BING_INDEX = "/sitemap-bing.xml";
 function evgHeldPath(p) {
   const m = EVG_PATH.exec(p); if (!m || !evg.flag) return false;
   const live = lstate.data, q = p.replace(/\/$/, "");
@@ -8767,7 +8771,7 @@ __name(dropHeldFromSitemap, "dropHeldFromSitemap");
 var SITEMAP_FILE = /^\/sitemap\d*\.xml$/;
 var NL = "\n";
 function isSitemapPath(p) {
-  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP || p === MD_WK_SITEMAP || p === BING_EVENTS_SITEMAP;
+  return SITEMAP_FILE.test(p) || p === NEW_PAGES_SITEMAP || p === MD_WK_SITEMAP || p === BING_EVENTS_SITEMAP || p === BING_INDEX;
 }
 __name(isSitemapPath, "isSitemapPath");
 function sitemapEntries(add) {
@@ -8870,6 +8874,17 @@ async function serveSitemap(path, request, ctx) {
   if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
   if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === BING_EVENTS_SITEMAP) return bingEventsSitemap(request, ctx, head, headers);
+  if (path === BING_INDEX) {
+    const raw = new Headers(request.headers); raw.delete("cookie"); raw.set("x-rtt-raw", "1");
+    const r = await fetch(new Request(SITE_ORIGIN + "/sitemap.xml", { method: "GET", headers: raw }), { cf: { cacheTtl: 600, cacheEverything: true } });
+    const t = r.status === 200 ? await r.text() : "";
+    const files = new Set([...t.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((x) => SITEMAP_FILE.test(x)));
+    if (!files.size) files.add("/sitemap.xml");
+    for (const x of [NEW_PAGES_SITEMAP, "/sitemap-train-pages.xml", MD_WK_SITEMAP, BING_EVENTS_SITEMAP]) files.add(x);   // the event image sitemap is an index itself (indexes cannot nest): submit it on its own
+    const day = refToday(Date.now() + 7 * 3600 * 1e3);
+    const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + [...files].map((x) => "  <sitemap>" + NL + "    <loc>" + SITE_ORIGIN + x + "</loc>" + NL + "    <lastmod>" + day + "</lastmod>" + NL + "  </sitemap>" + NL).join("") + "</sitemapindex>" + NL;
+    return new Response(head ? null : xml, { headers: { ...headers, "x-rtt-sitemap": `bing index ${files.size} files` } });
+  }
   const origin = await fetch(new Request(request.url, { method: "GET", headers: request.headers }), { cf: { cacheTtl: 600, cacheEverything: true } });
   if (origin.status !== 200 || !(origin.headers.get("content-type") || "").includes("xml")) return origin;
   const tagv = origin.headers.get("etag") || origin.headers.get("last-modified") || origin.headers.get("content-length") || "";
