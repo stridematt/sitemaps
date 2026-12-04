@@ -9254,6 +9254,54 @@ async function eventNoGoogle(resp, path, env, ctx) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(eventNoGoogle, "eventNoGoogle");
+/* Dec 3 2026 (Matt: "make sure past events are moving to past system wide automatically"): the cards already move to
+   "Events that already happened" (movePast). The hand-written plan sections of a flagship guide (the three days, the
+   Christmas break and the sensory-friendly lists) link cards too: a stop or list item whose every card link points at
+   an event that is over is taken out, a list left empty goes with its heading, and a day plan whose date has passed
+   says so. The same reference day as the cards (refToday). */
+function planPast(html, today) {
+  if (!html || !html.includes('class="h rtt-plan')) return html;
+  const ended = new Set(), slugEnded = new Set();
+  for (const m of html.matchAll(/<section class="rtt-pe-ride[^"]*" id="([^"]+)"([^>]*)>/g)) {
+    const last = lastDay(m[0]);
+    if (!last || last >= today) continue;
+    ended.add(m[1]);
+    const end = sectionEnd(html, m.index), blk = end > 0 ? html.slice(m.index, end) : "";
+    const sl = blk.match(/href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-events\/([a-z0-9-]+)"/);
+    if (sl) slugEnded.add(sl[1]);
+  }
+  const dead = (li) => {
+    const ids = [...li.matchAll(/href="#(ev-[^"]+)"/g)].map((x) => x[1]);
+    const sl = [...li.matchAll(/href="(?:https:\/\/www\.rallytakesthetrain\.com)?\/christmas-events\/([a-z0-9-]+)"/g)].map((x) => x[1]);
+    if (!ids.length && !sl.length) return false;
+    return ids.every((x) => ended.has(x)) && sl.every((x) => slugEnded.has(x));
+  };
+  let out = "", at = 0, n = 0;
+  for (const m of html.matchAll(/<section class="h rtt-plan(?![^"]*rtt-plan--train)[^"]*"[^>]*>/g)) {
+    if (m.index < at) continue;
+    const end = sectionEnd(html, m.index);
+    if (end < 0) continue;
+    let sec = html.slice(m.index, end);
+    if (ended.size) sec = sec.replace(/<li\b[^>]*>(?:(?!<li\b)[\s\S])*?<\/li>/g, (li) => dead(li) ? (n++, "") : li);
+    sec = sec.replace(/<div class="rtt-plan__g[^"]*"><h3>[^<]*<\/h3><ul>\s*<\/ul><\/div>/g, "").replace(/<h3>[^<]*<\/h3><ul>\s*<\/ul>/g, "");
+    // a day plan dated in the past: say so under its lede (the stops that are still on stay)
+    sec = sec.replace(/(<details class="rtt-pl__d" data-plan="[a-z]+"[^>]*>[\s\S]*?<p class="rtt-pl__lede">)((?:Saturday|Sunday|Friday|Monday|Tuesday|Wednesday|Thursday), (December|January) (\d{1,2})\b[^<]*<\/p>)(?!<p class="rtt-pl__past")/g, (all, a, b, mon, d) => {
+      const y = mon === "January" ? "2027" : "2026", iso = `${y}-${mon === "January" ? "01" : "12"}-${String(d).padStart(2, "0")}`;
+      return iso < today ? `${a}${b}<p class="rtt-pl__past" style="margin:6px 0 12px;padding:9px 12px;border-radius:10px;background:#fff6dc;color:#5c4a1e;font-size:14.5px;line-height:1.45">We planned this one for ${mon} ${d}. That day has passed, but the stops below are still on: check each card for its next date.</p>` : all;
+    });
+    out += html.slice(at, m.index) + sec; at = end;
+  }
+  return at ? out + html.slice(at) : html;
+}
+__name(planPast, "planPast");
+async function flagshipPlanPast(resp, path) {
+  if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = planPast(t, refToday());
+  const headers = new Headers(resp.headers);
+  if (out !== t) headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(flagshipPlanPast, "flagshipPlanPast");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -9265,6 +9313,7 @@ var index_default = {
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
+    try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
@@ -9425,5 +9474,5 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
