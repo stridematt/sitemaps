@@ -166,7 +166,23 @@ export function applyChurchPage(html, r, xh) {
   const code = xhCss && xhJs ? xhCss[0] + xhJs[0] : (xh || "");
   // the script starts only when its page marker exists (.cev2.c2q on city guides, .cev2 .ch on the old church items): it is pointed at this page's own .cp card instead
   const banner = code.replace(/'\.cev2(?:\.c2q| \.ch)'/g, "'.cp'");
-  let out = html.slice(0, startAt) + r.block + banner + html.slice(closeAt);
+  // The site-wide footer schema carries VideoObject nodes for the book's own videos. Those videos are not on a church page, so on
+  // these pages they are removed (only top-level VideoObject nodes of other blocks, and bare references to them): the page's
+  // video schema is then exactly the videos a visitor can play here.
+  const noSiteVideos = (seg) => seg.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, c) => {
+    if (j.indexOf("VideoObject") < 0) return m;
+    try {
+      const d = JSON.parse(j), g = d && d["@graph"];
+      if (!Array.isArray(g)) return m;
+      const ids = new Set(g.filter((n) => n && n["@type"] === "VideoObject" && n["@id"]).map((n) => n["@id"]));
+      if (!g.some((n) => n && n["@type"] === "VideoObject")) return m;
+      const isRef = (v) => v && typeof v === "object" && !Array.isArray(v) && Object.keys(v).length === 1 && ids.has(v["@id"]);
+      const clean = (v) => Array.isArray(v) ? v.filter((x) => !isRef(x)).map(clean) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).filter(([, x]) => !isRef(x) && !(Array.isArray(x) && x.length && x.every(isRef))).map(([k, x]) => [k, clean(x)])) : v;
+      d["@graph"] = g.filter((n) => !(n && n["@type"] === "VideoObject")).map(clean);
+      return a + JSON.stringify(d).replace(/</g, "\\u003c") + c;
+    } catch (e) { return m; }
+  });
+  let out = noSiteVideos(html.slice(0, startAt)) + r.block + banner + noSiteVideos(html.slice(closeAt));
   out = dropPostHeader(out, r.h1);
   const setMeta = (re, build) => { out = out.replace(re, build); };
   setMeta(/<title>[^<]*<\/title>/, () => "<title>" + attrEsc(r.head.title).replace(/&quot;/g, '"') + "</title>");

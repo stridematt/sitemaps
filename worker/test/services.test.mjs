@@ -109,4 +109,15 @@ t('services lead when the truth file has them: title, description, headline, sta
   assert.equal(healServicesGuide(g, sv2, '/christmas-eve-services/connecticut'), null);
 });
 
+t('hub links to the United States country guide (the states are listed by region, the country row is added once)', () => {
+  const sec = '<section class="xn-browse" id="by-state" aria-labelledby="h"><h2>By country</h2><h3 class="xn-grp">Northeast <span class="xn-grp__n">(9 states)</span></h3><ul class="xn-list" role="list"><li class="xn-item xn-item--place"><span class="xn-row__t"><a class="xn-row" href="/christmas-eve-services/connecticut"><span class="xn-row__n">Connecticut</span></a></span><span class="xn-cta xn-cta--place" aria-hidden="true">x<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></li></ul></section>';
+  const o = healServicesHub(hub + sec, sv);
+  assert.equal((o.match(/href="\/christmas-eve-services\/united-states"/g) || []).length, 1);
+  assert.match(o, /<span class="xn-row__n">All of the United States<\/span><span class="rtt-sr">, 9,000 churches, 740 cities<\/span>/);
+  assert.ok(o.indexOf('All of the United States') < o.indexOf('<h3 class="xn-grp">Northeast'), 'above the first region');
+  const again = healServicesHub(o, sv);
+  assert.equal(((again || o).match(/All of the United States/g) || []).length, 1, 'never added twice');
+  assert.doesNotMatch(healServicesHub(hub, sv), /All of the United States/, 'a hub without the by-state section is left alone');
+});
+
 console.log(`${n} services tests passed`);

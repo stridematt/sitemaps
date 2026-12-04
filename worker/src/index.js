@@ -1484,6 +1484,19 @@ function healServicesHub(html, sv) {
   rep(new RegExp(N + "( of our )" + N + "( cities)", "g"), (all, a, b, c, d) => fmtLike2(a, cw) + b + fmtLike2(c, ci) + d);
   rep(new RegExp(N + "( churches have posted)", "g"), (all, n2, b) => fmtLike2(n2, tm) + b);
   out = m ? t.replace("\0XN\0", () => keep) : t;
+  // hub -> country link (Dec 4 2026 audit): the United States block lists its states by region but had no row for the country
+  // guide itself, so the hub never linked to /christmas-eve-services/united-states while the UK, Canada and Australia lists
+  // start with an "All of ..." row. Added from the live counts; skipped when the page already links to the guide.
+  {
+    const US = "/christmas-eve-services/united-states", gUS = G[US];
+    if (gUS && gUS.cities > 0 && out.indexOf('href="' + US + '"') < 0) {
+      const svgUS = (out.match(/<span class="xn-cta xn-cta--place" aria-hidden="true">[^<]*(<svg[\s\S]*?<\/svg>)/) || [])[1] || "";
+      const nUS = (x) => Number(x).toLocaleString("en-US");
+      const lab = SV && gUS.services ? nUS(gUS.services) + " services" : nUS(gUS.churches) + " churches";
+      const row = '<ul class="xn-list" role="list"><li class="xn-item xn-item--place"><span class="xn-row__t"><a class="xn-row" href="' + US + '"><span class="xn-row__n">All of the United States</span><span class="rtt-sr">, ' + lab + ", " + nUS(gUS.cities) + ' cities</span></a></span><span class="xn-cta xn-cta--place" aria-hidden="true">' + lab + svgUS + "</span></li></ul>";
+      out = out.replace(/(<section class="xn-browse" id="by-state"[^>]*>(?:(?!<\/section>)[\s\S])*?)(<h3 class="xn-grp">Northeast\b)/, (all, x, y) => x + row + y);
+    }
+  }
   return out === html ? null : out;
 }
 __name(healServicesHub, "healServicesHub");

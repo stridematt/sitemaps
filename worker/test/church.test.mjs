@@ -271,3 +271,22 @@ if (existsSync(live)) await t('real saved Squarespace page: body swapped, page g
 });
 
 console.log(n + ' church tests passed');
+
+await t('site-wide book videos are not in a church page\'s schema; the page\'s own videos are', async () => {
+  const site = { '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': 'https://x/#org' }, { '@type': 'Book', '@id': 'https://x/#book', subjectOf: [{ '@id': 'https://x/#video-A' }], name: 'Rally' }, { '@type': 'VideoObject', '@id': 'https://x/#video-A', name: 'Book film' }] };
+  const r = await renderChurchPage(env, TRIN);
+  const out = applyChurchPage(SQSP('old') .replace('</body>', '<script type="application/ld+json">' + JSON.stringify(site) + '</script></body>'), r, '');
+  assert.ok(out);
+  assert.doesNotMatch(out, /Book film/);
+  assert.match(out, /"@type":"Book"/, 'the rest of the site schema stays');
+  assert.doesNotMatch(out, /#video-A/, 'no dangling reference');
+  assert.match(out, /#video-rb84ZE1Jb2A/, 'the church\'s own video is still there');
+});
+
+await t('titles: full form up to 80 characters, then the suffix goes; a name that says its city does not repeat it', async () => {
+  const fb = await renderChurchPage(env, 'the-first-baptist-church-in-the-city-of-new-york-ny');
+  assert.equal(fb.head.title, 'Christmas Eve at The First Baptist Church in the City of New York, NY (2026)');
+  const tr = await renderChurchPage(env, TRIN);
+  assert.equal(tr.head.title, 'Christmas Eve at Trinity Church Wall Street, New York, NY (2026): service times');
+});
+
