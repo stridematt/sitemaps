@@ -61,6 +61,14 @@ export function syncGuideHtml(html, city, churches, services, tz) {
     }
     out = out.replace(hl[1], () => body);
   }
+  // church cards: drop a card for a church that is no longer listed, and show the DB's times on the others
+  out = out.replace(/<article class="c2-card"[\s\S]*?<\/article>/g, (card) => {
+    const p = hrefPath(card);
+    if (!p || !known.has(p)) return card;
+    if (!elig.has(p)) return "";
+    const ts = elig.get(p).svc.map((x) => x.start_time).sort().map(fm).join(" · ");
+    return card.replace(/(<p class="c2q-tm">)[^<]*(<\/p>)/, (m, x, y) => x + ts + y);
+  });
   // counts in the copy
   if (oldN && String(oldN) !== String(N)) {
     out = out.replace(new RegExp("See all " + oldN + " service times", "g"), "See all " + N + " service times")
