@@ -145,6 +145,7 @@ always loads the core on `/christmas-live-around-the-world`, and `liveHook()` wa
 - **Add to plan** fetches the event page and adds it from its structured data (`addFromPage`, also `RallyPlan.addPage(url)`),
   keyed by the event slug with its breadcrumb city, exactly as on the event page; tapping again removes it;
 - a city-guide link ("See every Christmas event for kids in Cork") is left alone and has no button.
+The event page is read as soon as the video shows (not on a save-data connection), so **Add to plan** is instant, and a line under the buttons says when it is on ("Tue, Dec 8 · 4:30 pm"). An event with nothing still to come gets no button. After adding, the line reads "Added. 3 events on your plan." with **See my plan**, which closes the video and opens the plan (the video sits above everything, so the planner's own bar and toasts can't show there).
 The card re-renders for every video; the watcher only writes when something changed. GA4: `plan_add` with `source: live`,
 and `live_plan_add`. If the event page cannot be read, the button opens the event page instead.
 

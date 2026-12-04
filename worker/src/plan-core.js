@@ -938,6 +938,13 @@ var CSS = [
 '.rgm .rpl-livadd[hidden]{display:none}',
 '.rgm .rpl-livadd:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
 '@media (pointer:coarse){.rgm .rpl-livadd{min-height:44px}}',
+'.rgm .rpl-livemeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:10px 0 0;font:600 14px/1.35 "Nunito",system-ui,sans-serif;color:rgba(255,255,255,.88)}',
+'.rgm .rpl-livemeta[hidden]{display:none}',
+'.rgm .rpl-livemeta>span{display:inline-flex;align-items:center;gap:7px}',
+'.rgm .rpl-livemeta svg{width:15px;height:15px;flex:none;color:#f2c14e}',
+'.rgm .rpl-livesee{min-height:32px;padding:4px 0;border:0;background:none;color:#f2c14e;font:800 14px/1.2 "Nunito",system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}',
+'.rgm .rpl-livesee:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
+'@media (pointer:coarse){.rgm .rpl-livesee{min-height:44px}}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1562,59 +1569,93 @@ return false;
    "See event" and an "Add to plan" button goes before it; adding reads the event page's own structured data. */
 var LIVE_PAGE = /^\/christmas-live-around-the-world\/?$/.test(location.pathname);
 var PLAN_LABELS = ['Plan a visit', 'Préparer une visite', 'Besuch planen', 'Planear una visita', 'Pianifica una visita', 'Bezoek plannen', 'Planejar uma visita'];
-function addFromPage(url, src) {
-return fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text().then(function (t) { return { t: t, u: r.url || url }; }); }).then(function (x) {
+var PRE = {};   // event page -> promise of its plan item (null when it has nothing still to come)
+function dataFromPage(url) {
+if (PRE[url]) return PRE[url];
+return (PRE[url] = fetch(url, { credentials: 'same-origin' }).then(function (r) { return r.text().then(function (t) { return { t: t, u: r.url || url }; }); }).then(function (x) {
 var path = new URL(x.u, location.href).pathname.replace(/\/+$/, ''), doc = new DOMParser().parseFromString(x.t, 'text/html');
-var ev = ldNodes(doc)[0]; if (!ev) throw new Error('no event');
-var d = ldOne(ev, path, true); if (!d) throw new Error('over');
+var ev = ldNodes(doc)[0]; if (!ev) return null;
+var d = ldOne(ev, path, true); if (!d) return null;
 var m = path.match(/^\/christmas-events\/([a-z0-9-]+)$/);
 if (m) {   // an event page: keyed by its slug like everywhere else, its city from the breadcrumb
 d.k = m[1]; d.ty = '';
 var cr = doc.querySelectorAll('.rvx-crumb a'); d.c = cr.length ? cityKeyOf(cr[cr.length - 1].getAttribute('href')) : '';
 }
-if (!plan.items[d.k]) add(d, src || 'page');
-return d.k;
-});
+return d;
+}).catch(function () { delete PRE[url]; throw new Error('page'); }));
+}
+function addFromPage(url, src) {
+return dataFromPage(url).then(function (d) { if (!d) throw new Error('over'); if (!plan.items[d.k]) add(d, src || 'page'); return d.k; });
+}
+function whenLine(d) {   // "Tue, Dec 8 · 4:30 pm" or "Open through Sun, Jan 3"
+var t = today(), o = options(d).filter(function (q) { return q.date >= t; }); if (!o.length) return '';
+if (o.length > 7) return (d.f ? tr('free') + ' · ' : '') + tr('open_through', { day: fmtDay(o[o.length - 1].date) });
+return (d.f ? tr('free') + ' · ' : '') + fmtDay(o[0].date) + (o[0].st ? ' · ' + fmtRange(o[0].st, o[0].en) : '') + (o.length > 1 ? ' +' + (o.length - 1) : '');
 }
 function liveHook() {
-var q = 0, keyOf = {};
+var q = 0, data = {}, CAL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 10h18M8 3v4M16 3v4"/><rect x="3" y="5" width="18" height="16" rx="3"/></svg>';
+function keyFor(h) { var d = data[h]; return d ? d.k : (h.match(/^\/christmas-events\/([a-z0-9-]+)/) || [])[1]; }
 function paint(b) {
-var k = keyOf[b.getAttribute('data-href')], on = !!(k && plan.items[k]);
-if (b.getAttribute('data-busy')) return;
-var st = on ? 'on' : 'off'; if (b.getAttribute('data-st') === st) return;   // no change: no DOM write (the observer would wake again)
-b.setAttribute('data-st', st); b.setAttribute('aria-pressed', on ? 'true' : 'false');
-b.innerHTML = (on ? ICON.check + '<span>' + T('on_my_plan') + '</span>' : ICON.plus + '<span>' + T('add_to_plan') + '</span>');
+var h = b.getAttribute('data-href'), k = keyFor(h), on = !!(k && plan.items[k]), d = data[h], info = b.closest('.info') || b.parentNode.parentNode;
+var meta = info && info.querySelector('.rpl-livemeta');
+if (d === null) { if (!b.hidden) b.hidden = true; if (meta && !meta.hidden) meta.hidden = true; return; }   // nothing still to come: See event only
+if (!b.getAttribute('data-busy')) {
+var st = on ? 'on' : 'off';
+if (b.getAttribute('data-st') !== st) { b.setAttribute('data-st', st); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.innerHTML = on ? ICON.check + '<span>' + T('on_my_plan') + '</span>' : ICON.plus + '<span>' + T('add_to_plan') + '</span>'; }
+}
+if (!meta) return;
+var n = count(), want = on ? 'on|' + n : d ? 'd|' + whenLine(d) : '';
+if (meta.getAttribute('data-st') === want) return;
+meta.setAttribute('data-st', want);
+if (!want) { meta.hidden = true; meta.innerHTML = ''; return; }
+meta.hidden = false;
+meta.innerHTML = on ? '<span>' + ICON.check + T('t_added_count', { n: n }, n) + '</span><button type="button" class="rpl-livesee" data-livesee>' + T('go_see') + ' <span aria-hidden="true">→</span></button>'
+: '<span>' + CAL + esc(whenLine(d)) + '</span>';
+}
+function load(h, b) {
+if (h in data) return;
+var cn = navigator.connection; if (cn && cn.saveData) return;
+dataFromPage(h).then(function (d) { data[h] = d; if (b.getAttribute('data-href') === h) paint(b); }, function () { });
 }
 function fix() {
 q = 0;
 [].forEach.call(document.querySelectorAll('.rgm a.pl'), function (pl) {
 var href = (pl.getAttribute('href') || '').replace(/[?#].*$/, ''), m = href.match(/^\/christmas-events\/([a-z0-9-]+)\/?$/);
 var txt = pl.textContent.trim(), isEv = !!m && !pl.hidden && (PLAN_LABELS.indexOf(txt) >= 0 || pl.getAttribute('data-rpl-ev') === href);
-var b = pl.parentNode && pl.parentNode.querySelector('.rpl-livadd');
-if (!isEv) { if (b && !b.hidden) b.hidden = true; return; }
+var acts = pl.parentNode, b = acts && acts.querySelector('.rpl-livadd'), info = acts && acts.parentNode, meta = info && info.querySelector('.rpl-livemeta');
+if (!isEv) { if (b && !b.hidden) b.hidden = true; if (meta && !meta.hidden) meta.hidden = true; return; }
 if (pl.getAttribute('data-rpl-ev') !== href) pl.setAttribute('data-rpl-ev', href);
 var see = tr('see_event'); if (txt !== see) pl.textContent = see;
-if (!keyOf[href]) keyOf[href] = m[1];
 if (!b) {
 b = document.createElement('button'); b.type = 'button'; b.className = 'rpl-livadd';
-pl.parentNode.insertBefore(b, pl);
+acts.insertBefore(b, pl);
 b.addEventListener('click', function (e) {
 e.preventDefault(); e.stopPropagation(); touch();
-var h = b.getAttribute('data-href'), k = keyOf[h];
+var h = b.getAttribute('data-href'), k = keyFor(h);
 if (k && plan.items[k]) { remove(k, 'live'); paint(b); return; }
 b.setAttribute('data-busy', '1'); b.removeAttribute('data-st'); b.innerHTML = '<span>…</span>';
-addFromPage(h, 'live').then(function (key) { keyOf[h] = key; b.removeAttribute('data-busy'); paint(b); try { window.gtag && window.gtag('event', 'live_plan_add', { event_slug: key }); } catch (x) { } })
-.catch(function () { b.removeAttribute('data-busy'); paint(b); location.href = h; });
+addFromPage(h, 'live').then(function (key) { b.removeAttribute('data-busy'); paint(b); try { window.gtag && window.gtag('event', 'live_plan_add', { event_slug: key }); } catch (x) { } })
+.catch(function () { b.removeAttribute('data-busy'); location.href = h; });
 });
 }
-if (b.hidden) b.hidden = false;
-if (b.getAttribute('data-href') !== href) { b.setAttribute('data-href', href); b.removeAttribute('data-busy'); b.removeAttribute('data-st'); }
-paint(b);
+if (!meta && info) {
+meta = document.createElement('p'); meta.className = 'rpl-livemeta'; meta.hidden = true; meta.setAttribute('aria-live', 'polite');
+acts.insertAdjacentElement('afterend', meta);
+meta.addEventListener('click', function (e) {
+if (!e.target.closest('[data-livesee]')) return;
+track('plan_open_from_live', { plan_size: count() });
+var x = document.querySelector('.rgm .x'); if (x) x.click();
+setTimeout(function () { openSheet('plan', 'live'); }, 420);
+});
+}
+if (b.hidden && data[href] !== null) b.hidden = false;
+if (b.getAttribute('data-href') !== href) { b.setAttribute('data-href', href); b.removeAttribute('data-busy'); b.removeAttribute('data-st'); if (meta) meta.removeAttribute('data-st'); }
+paint(b); load(href, b);
 });
 }
 try { new MutationObserver(function () { if (!q) { q = 1; (window.requestAnimationFrame || setTimeout)(fix); } }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['href', 'hidden'] }); } catch (e) { }
 fix();
-window.addEventListener('storage', function (e) { if (e.key === KEY) [].forEach.call(document.querySelectorAll('.rpl-livadd'), paint); });
+window.addEventListener('storage', function (e) { if (e.key === KEY) setTimeout(function () { [].forEach.call(document.querySelectorAll('.rpl-livadd'), paint); }, 0); });   // the core reloads the plan first
 }
 
 function head(title, sub) { return '<div class="rpl-head">' + lights() + '<h2 id="rpl-h" tabindex="-1">' + title + '</h2>' + (sub || '') + '<button type="button" class="rpl-x" data-close aria-label="' + T('close') + '">×</button></div>'; }

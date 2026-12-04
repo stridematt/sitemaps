@@ -252,17 +252,22 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.equal(pl.textContent, "See event", "Plan a visit becomes See event");
   const b = d.querySelector(".rgm .acts .rpl-livadd");
   assert.ok(b && b.nextElementSibling === pl && /Add to plan/.test(b.textContent), "Add to plan sits before See event");
-  b.click(); await wait(30);
-  assert.equal(fetched, "/christmas-events/christmas-markets-at-the-marina-market-cork");
+  await wait(30);
+  assert.equal(fetched, "/christmas-events/christmas-markets-at-the-marina-market-cork", "the event page is read ahead, so Add is instant");
+  assert.match(d.querySelector(".rgm .rpl-livemeta").textContent, /Dec/, "the card shows when the event is on");
+  b.click(); await wait(10);
   const it = plan(w).items["christmas-markets-at-the-marina-market-cork"];
   assert.ok(it && it.c === "cork" && it.d[0][0] === "2099-12-01" && it.d[0][3] === "2099-12-23", "added from the event page's own data, keyed like everywhere else");
   assert.equal(b.getAttribute("aria-pressed"), "true");
+  assert.match(d.querySelector(".rgm .rpl-livemeta").textContent, /1 event on your plan/, "the card says it's on the plan");
+  assert.ok(d.querySelector(".rgm .rpl-livemeta [data-livesee]"), "with a way to see the plan");
   // the globe moves to the next video: its card re-renders the same link
-  pl.setAttribute("href", "/christmas-events/lightscape-encinitas-ca"); pl.textContent = "Plan a visit"; await wait(40);
+  pl.setAttribute("href", "/christmas-events/lightscape-encinitas-ca"); pl.textContent = "Plan a visit"; await wait(60);
   assert.equal(pl.textContent, "See event"); assert.equal(b.getAttribute("aria-pressed"), "false", "a new video, a fresh button");
   // a video with no event page links its city guide: no Add, the link keeps its words
   pl.setAttribute("href", "/christmas-events/cork"); pl.textContent = "See every Christmas event for kids in Cork"; await wait(40);
   assert.ok(b.hidden && /Cork/.test(pl.textContent), "city links stay as they are");
+  assert.ok(d.querySelector(".rgm .rpl-livemeta").hidden, "and show no date line");
   ok("Christmas Live: Add to plan on the video card, See event");
 }
 
