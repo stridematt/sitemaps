@@ -8,6 +8,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
+import { menuInject } from "./menu.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -9402,7 +9403,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return planInject(siteDietOnly(html, p), p);   // Create Your Christmas on every page (src/plan.js), once
+  return menuInject(planInject(siteDietOnly(html, p), p), p);   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
