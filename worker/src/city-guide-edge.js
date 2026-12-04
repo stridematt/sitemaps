@@ -115,7 +115,13 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   // map pins and JSON-LD for churches that are no longer listed
   const goneNames = gone.map((p) => known.get(p).name);
   out = out.replace(/(<script type="application\/json" id="c2-map-data">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const arr = JSON.parse(j).filter((x) => !goneNames.includes(x.n)); return a + JSON.stringify(arr) + c; } catch (e) { return m; } });
-  const prune = (v) => Array.isArray(v) ? v.filter((x) => { const s = JSON.stringify(x); return !gone.some((p) => s.includes(p + '"')) && !goneNames.some((n) => s.includes('"name":' + JSON.stringify(n))); }).map(prune) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prune(x)])) : v;
+  // only the entries for churches that are no longer listed are removed (a list, a church or one of its Events); a container such as the ItemList or the @graph is never dropped for holding one
+  const isGone = (x) => !!x && typeof x === "object" && !Array.isArray(x) && (
+    gone.some((p) => [x.url, x["@id"], x.item && x.item.url, x.item && x.item["@id"]].some((u) => typeof u === "string" && (u.endsWith(p) || u.includes(p + "#") || u.includes(p + '"')))) ||
+    (typeof x.name === "string" && goneNames.includes(x.name) && /Church|Cathedral|Chapel|PlaceOfWorship|Place$|Organization/.test(String(x["@type"] || ""))) ||
+    (x.item && typeof x.item === "object" && typeof x.item.name === "string" && goneNames.includes(x.item.name)) ||
+    (x["@type"] === "Event" && x.location && !Array.isArray(x.location) && goneNames.includes(x.location.name)));
+  const prune = (v) => Array.isArray(v) ? v.filter((x) => !isGone(x)).map(prune) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prune(x)])) : v;
   out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (m, a, j, c) => { try { return a + JSON.stringify(prune(JSON.parse(j))).replace(/</g, "\\u003c") + c; } catch (e) { return m; } });
   return { html: out, rows: N, was: oldN ? +oldN : null, dropped: gone, added: kept.filter((k) => k.add).length };
 }
