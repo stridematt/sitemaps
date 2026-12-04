@@ -905,7 +905,7 @@ var CSS = [
 '#rpl .rpl-tile--eve{background:#fff;color:#2b2622;box-shadow:0 1px 2px rgba(43,38,34,.08),inset 0 0 0 1px rgba(43,38,34,.08)}#rpl .rpl-tile--eve i{color:#b8443a}#rpl .rpl-tile--eve em{color:#5f5650}',
 '#rpl .rpl-x:focus-visible,#rpl .rpl-btn:focus-visible,#rpl .rpl-rm:focus-visible,#rpl .rpl-mini:focus-visible,#rpl .rpl-bar__open:focus-visible,#rpl .rpl-bar__add:focus-visible,#rpl .rpl-bar__next:focus-visible,#rpl .rpl-bar__x:focus-visible,#rpl .rpl-chip:focus-visible,#rpl .rpl-sd:focus-visible,#rpl .rpl-bskip:focus-visible,#rpl .rpl-bmore__t:focus-visible,#rpl .rpl-linkbtn:focus-visible,#rpl .rpl-more:focus-visible,#rpl .rpl-nm:focus-visible,#rpl select:focus-visible,#rpl input:focus-visible,#rpl a:focus-visible,#rpl button:focus-visible,.rpl-add:focus-visible,.rpl-q:focus-visible,.rpl-intro .rpl-btn:focus-visible,.rpl-intro .rpl-linkbtn:focus-visible{outline:3px solid #172235 !important;outline-offset:2px !important}',
 '#rpl .rpl-chip{border-color:#8a8079}#rpl .rpl-chip.is-on{border-color:#24553f}',
-'#rpl .rpl-sd{border-color:#a89f97}#rpl .rpl-sd i{color:#5a514a;font-size:12px}#rpl .rpl-sd u{font-size:12px}',
+'#rpl .rpl-sd{border-color:#8a8079}#rpl .rpl-sd i{color:#5a514a;font-size:12px}#rpl .rpl-sd u{font-size:12px}',
 '#rpl .rpl-bar__x{color:#5a514a}',
 '#rpl .rpl-bres .rpl-tile i,#rpl .rpl-bres .rpl-tile em,#rpl .rpl-bar__nt small,#rpl .rpl-eve__k{font-size:12px}',
 '#rpl select,#rpl input{font-size:16px}',
