@@ -1294,6 +1294,7 @@ var TR_GL2_CSS = `<style id="rtt-gl2-css">
 .rtt-gl2__bar{margin:0 0 12px}
 .rtt-gl2__f,.rtt-gl2__s{display:flex;gap:8px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0}
 .rtt-gl2__f::-webkit-scrollbar,.rtt-gl2__s::-webkit-scrollbar{display:none}
+@media (min-width:700px){.rtt-gl2__f,.rtt-gl2__s{flex-wrap:wrap;overflow:visible}}
 .rtt-gl2__s{margin-top:8px;align-items:center}
 .rtt-gl2__s>span{flex:none;font:800 12px/1 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#6b625b}
 .rtt-gl2 button.rtt-gl2__c{flex:none;min-height:38px;padding:8px 14px;border-radius:999px;border:1.5px solid rgba(43,38,34,.16);background:#fff;color:#2b2622;font:800 13.5px/1.2 "Nunito",sans-serif;cursor:pointer;white-space:nowrap}
@@ -1363,8 +1364,8 @@ function trGuideRebuild(html, st, list, day, T) {
   // "which ride is closest to you" sections the guide left open become drop-downs like the other reference sections
   for (const m of [...src.matchAll(/<h2 id="(which-[\w-]+|[\w-]*closest[\w-]*)"[^>]*>[\s\S]*?<\/h2>/g)].reverse()) {
     if (/<summary class="rtt-fold__sum">\s*$/.test(src.slice(Math.max(0, m.index - 60), m.index))) continue;
-    const rest = src.slice(m.index + m[0].length), z = rest.search(/<h2[\s>]|<section\b|<figure\b|<aside\b|<details\b|<div class="rtt-|<\/div>\s*<!--/);
-    if (z < 0) continue;
+    const rest = src.slice(m.index + m[0].length), z = trSecEnd(rest, /^<(?:section|figure|aside|details)\b|^<div class="rtt-/);
+    if (!z) continue;
     src = src.slice(0, m.index) + trFold(m[1], m[0], rest.slice(0, z).trim()) + rest.slice(z);
   }
   const folds = all(/<details class="rtt-fold" data-fold="(?!sources|ride|planner)[^"]+"[^>]*>/);
@@ -1408,6 +1409,13 @@ function trGuideRebuild(html, st, list, day, T) {
   const id = (/^<div class="rtt-post" id="([^"]+)"/.exec(html.slice(s0)) || [])[1];
   let out = html.slice(0, s0) + `${assets}\n<div class="rtt-post" id="${id}" data-tr-rebuilt="1">${body}</div>` + html.slice(e);
   out = out.replace("</head>", TR_GD_CSS + TR_GL2_CSS + "</head>");
+  // the jump bar follows the new order: the list is "All trains" (the separate "Compare" and "Rides" stops were the
+  // table and the cards), then the map, things to do and the questions, in page order
+  out = out.replace(/<nav class="rtt-jump"([^>]*)>([\s\S]*?)<\/nav>/, (m, a, inner) => {
+    const links = [...inner.matchAll(/<a href="#([^"]+)">([^<]*)<\/a>/g)].map((x) => [x[1], x[2]]).filter(([id]) => !/^ride-/.test(id) && out.includes(`id="${id}"`))
+      .map(([id, l]) => [id, id === "compare" ? "All trains" : l]);
+    links.sort((x, y) => out.indexOf(`id="${x[0]}"`) - out.indexOf(`id="${y[0]}"`));
+    return `<nav class="rtt-jump"${a}>${links.map(([id, l]) => `<a href="#${id}">${l}</a>`).join("")}</nav>`; });
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GL2_JS + out.slice(b);
   return out;
 }
@@ -3758,6 +3766,18 @@ function trByStateLayer(html, T) {
    search does that), the short version and the at-a-glance box (the tiles), the town search, the contents list, the
    watercolor book pages, the shop's stocking stuffers, the Black Friday, decorating and printables rows, and the book
    promo. */
+// where a heading's section ends: the next heading, section or listed block at the same depth, or the closing tag of
+// the element the heading sits in (never past it, so a fold never swallows its parent's closing tag)
+function trSecEnd(rest, stopRe) {
+  const re = /<(\/?)(div|section|aside|figure|details|ul|ol|table|form|nav)\b[^>]*>|<h2[\s>]/gi; let d = 0, m;
+  while ((m = re.exec(rest))) {
+    if (m[0].startsWith("<h2")) { if (!d) return m.index; continue; }
+    if (m[1]) { if (--d < 0) return m.index; continue; }
+    if (!d && stopRe && stopRe.test(m[0])) return m.index;
+    d++;
+  }
+  return rest.length;
+}
 function trByStateTidy(html, T, day) {
   let out = html;
   const cut = (re) => { for (let k = 0; k < 30; k++) { const r = trCut(out, re); if (!r[1]) break; out = r[0]; } };
@@ -3786,7 +3806,7 @@ function trByStateTidy(html, T, day) {
   // the reference sections fold
   for (const id of ["licensed-or-santa", "planning", "more-train-trips"]) {
     const m = new RegExp(`<h2 id="${id}"[^>]*>[\\s\\S]*?<\\/h2>`).exec(out); if (!m) continue;
-    const rest = out.slice(m.index + m[0].length), z = rest.search(/<h2[\s>]|<\/div>\s*(?:<!--|$)|<div class="rtt-post__(?:box|faq)"/); if (z < 0) continue;
+    const rest = out.slice(m.index + m[0].length), z = trSecEnd(rest, /^<div class="rtt-post__(?:box|faq)"/); if (!z) continue;
     out = out.slice(0, m.index) + trFold(id, m[0], rest.slice(0, z).trim()) + rest.slice(z);
   }
   // the questions: eight open, the rest behind one button (all of them stay in the FAQPage)
@@ -3806,7 +3826,7 @@ function trByStateTidy(html, T, day) {
 .rtt-post .rtt-bs__list span a{color:#b8443a!important;font-weight:800}
 .rtt-post .rtt-bs__list small{color:#8c2f26;font-weight:800}
 .rtt-post .rtt-hx{margin:22px 0}
-.rtt-post details.rtt-fold,.rtt-post .rtt-fold__sum{position:relative}
+details.rtt-fold,.rtt-fold__sum{position:relative}
 </style></head>`);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_FOLD_JS() + out.slice(b);
   return out;
