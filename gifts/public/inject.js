@@ -148,6 +148,13 @@
     +'#rgs .bslot p{margin:2px 0 8px;font-size:.88rem;color:#5a6a60}'
     +'#rgs .bfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#rgs .bfoot button{min-height:50px;padding:12px 18px;font-size:1rem;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit}'
     +'#rgs .bfoot .p{background:var(--r);color:#fff;border:0}#rgs .bfoot .s{background:#fff;color:var(--r);border:2px solid var(--r)}'
+    +'#rgs .how{list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}'
+    +'#rgs .how li{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:#fff;border:1px solid #ead9d4;color:#1f2a24}'
+    +'#rgs .how .hn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--r,#b3261e);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.95rem}'
+    +'#rgs .how b{display:block;font-size:1rem;margin-bottom:2px}#rgs .how .hd2{display:block;font-size:.88rem;line-height:1.4;color:#4a5a50}'
+    +'#rgs details.hiw{margin:6px 0 2px}#rgs details.hiw summary{min-height:44px;display:flex;align-items:center;gap:6px;cursor:pointer;font-weight:700;color:#1d5a34;list-style:none}#rgs details.hiw summary::-webkit-details-marker{display:none}'
+    +'#rgs details.hiw summary:before{content:"+";display:inline-flex;width:22px;height:22px;border-radius:50%;border:2px solid #1d5a34;align-items:center;justify-content:center;font-size:1rem;line-height:1}#rgs details.hiw[open] summary:before{content:"–"}'
+    +'#rgs details.hiw ul{margin:4px 0 8px;padding:0 0 0 18px;font-size:.92rem;line-height:1.5;color:#33433a}#rgs details.hiw li{margin:4px 0}'
     /* list bar + drawer (outside #rgs) */
     +'#rgs-bar{position:fixed;right:14px;bottom:14px;z-index:99990;display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:1rem;font-family:inherit;box-shadow:0 6px 20px #00000040;cursor:pointer}'
     +'#rgs-bar[hidden]{display:none}#rgs-bar .v{display:none}#rgs-bar .n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#b3261e;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}'
@@ -181,6 +188,7 @@
     +'#rgs .pill,#rgs .chip{flex:none;min-height:44px}#rgs .pill{min-width:44px}#rgs .bgrid{grid-template-columns:1fr}#rgs .bfoot button{flex:1 1 100%}'
     +'#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 110px)}'
     +'#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs .sum{scroll-margin-top:70px}'
+    +'#rgs .how{grid-template-columns:1fr;gap:8px}'
     +'#rgs-bar{left:10px;right:10px;justify-content:space-between;border-radius:16px;min-height:56px;padding:10px 16px 10px 16px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}#rgs-bar .v{display:inline}#rgs-toast{bottom:84px}'
     +'#rgs-dr .ls li{gap:8px;padding:8px 2px}#rgs-dr .ls .rm{width:44px;height:44px}#rgs-dr .ls a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:.84rem}'
     +'#rgs-dr .ft{padding-top:10px;gap:8px}#rgs-dr .ft a,#rgs-dr .ft button{flex:1 1 40%;min-height:48px}#rgs-dr .ls{min-height:120px}'
@@ -303,12 +311,25 @@
       +'</div><p class="ftip"><b>Tip:</b> Many big stores let you order online and pick up the same day. Check your local store’s app for pickup times.</p></div>';
   }
 
+  function howHTML(){
+    return '<ol class="how" aria-label="How the gift finder works">'
+      +'<li><span class="hn" aria-hidden="true">1</span><span><b>Tell us who it’s for</b><span class="hd2">Pick an age, a budget and what they love, or just type it.</span></span></li>'
+      +'<li><span class="hn" aria-hidden="true">2</span><span><b>Get Kelsey’s picks first</b><span class="hd2">Gifts she chose and wrote about come first, then more ideas from our guides that fit.</span></span></li>'
+      +'<li><span class="hn" aria-hidden="true">3</span><span><b>Save, share or buy</b><span class="hd2">Tap the heart to build a list, text it to family, or add it all to your Amazon cart.</span></span></li></ol>'
+      +'<details class="hiw"><summary>Good to know</summary><ul>'
+      +'<li><b>Prices.</b> Amazon changes prices and delivery dates all day, so we send you to Amazon to see today’s price, stock and “Arrives by” date.</li>'
+      +'<li><b>Kelsey’s pick</b> means she chose the gift and wrote about it. <b>More ideas</b> are other gifts from our guides that fit your answers.</li>'
+      +'<li><b>Full guides.</b> After you choose an age, the guide links open that age’s complete guide, with tips and the questions parents ask.</li>'
+      +'<li><b>Your list</b> is saved on this device. Share it with a link or a text, and the same list can go straight into an Amazon cart.</li>'
+      +'<li>We are an Amazon Associate and earn from qualifying purchases, at no extra cost to you.</li></ul></details>';
+  }
+
   function build(box,compact){
     var ageNow=AGE||'',bud='',interest='',step=AGE?2:1,reqId=0,last='';
     var heading=compact?('Didn’t see the one? Search more '+(KIND[kindKey]?KIND[kindKey]+' for ':'gifts for ')+AGE+' year olds'):'Find the perfect gift in 3 taps';
     var sub=compact?'Kelsey’s other picks first, then more ideas that fit. Add what they love, or tap an idea.':'Tell us the age, your budget and what they love. Kelsey’s picks come first.';
     box.className=compact?'compact':'';
-    box.innerHTML='<div class="in"><h2>'+heading+'</h2><p class="sub">'+sub+'</p>'+stripHTML()
+    box.innerHTML='<div class="in"><h2>'+heading+'</h2><p class="sub">'+sub+'</p>'+stripHTML()+(compact?'':howHTML())
       +(compact?'':'<div class="wiz" aria-live="polite"></div><div class="or">Or just type it</div>')
       +'<form class="row" role="search"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" aria-label="Describe who you are shopping for" placeholder="'+(compact?'e.g. loves dinosaurs and Bluey':'e.g. 6 year old who loves dinosaurs')+'">'
       +'<button class="go" type="submit">Find gifts</button></form>'
@@ -321,6 +342,7 @@
     var $=function(sel){return box.querySelector(sel)},q=$('input'),sum=$('.sum'),res=$('.res'),more=$('.more'),wizEl=$('.wiz');
 
     /* shipping strip */
+    var hw=$('details.hiw');if(hw)hw.addEventListener('toggle',function(){if(hw.open)ga('gift_howto_open',{surface:'hub'})});
     var fb=$('.fastbtn');
     if(fb){var fp=$('.fast');fb.addEventListener('click',function(){var o=fp.hidden;fp.hidden=!o;fb.setAttribute('aria-expanded',o?'true':'false');if(o)ga('gift_fast_open',{surface:isAge?'age_guide':'hub'})});
       fp.addEventListener('click',function(e){var a=e.target.closest('a');if(a)ga('gift_fast_click',{item:a.getAttribute('data-f'),surface:isAge?'age_guide':'hub'})})}

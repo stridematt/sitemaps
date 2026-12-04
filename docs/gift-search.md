@@ -24,6 +24,10 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
   art, outdoor, train gifts: 8 kinds x ages 1 to 10, all of which exist), and the kind that matches what they typed
   floats to the front. The old `?age=5&cat=books` links still work (they run a search for that kind). `#finder` still
   scrolls to the tool. GA4: `gift_guide_click` (`kind`, `age`).
+- **How it works** (Dec 4 2026, hub only). Under the heading: three numbered steps (tell us who it is for, get Kelsey's
+  picks first, save/share/buy) and a "Good to know" drawer covering prices (live on Amazon), what the Kelsey's pick
+  badge means (all 108 curated rows have her written note), what "More ideas" are, the full guide links, the saved
+  list, and the Associate disclosure. GA4: `gift_howto_open`.
 - **My gift list as a cart** (Dec 4 2026). Saving a gift (heart) shows a "Saved · N on your list" toast and bumps the
   list bar. On phones the bar is full width at the bottom (safe-area aware, lifts above the Christmas plan bar). The
   drawer has a grab handle (swipe down to close), a count, and a primary **Add all N gifts to my Amazon cart** button
@@ -163,6 +167,26 @@ now imported as `curated=0` rows (`gifts/demand/page_items*.psv`, built into `pa
   search that names it ("ornaments") and never shows up in a kid's age results.
 - Run it: `wrangler d1 execute rally-events --remote --file=gifts/demand/page_items.sql` (from `gifts/worker`, use `../demand/page_items.sql`).
 - To re-audit later, fetch each page and compare `/dp/<ASIN>` links with `gift_items.asin`.
+
+## Hub page sections and the database (audited Dec 4 2026)
+
+The hub's category headers map to search tags, so the topic a header names finds the products listed under it:
+
+| Hub header | Tag | Guide kind |
+|---|---|---|
+| Train gifts | `trains` | `train-gifts` |
+| Books | `books` | `books` |
+| STEM and learning | `science` | `stem-toys` |
+| Arts and crafts | `art` | `art-gifts` |
+| Outdoor and active | `outdoor` | `outdoor-toys` |
+| Family games | `games` | `games` |
+| Stocking stuffers | `stocking` | `stocking-stuffers` |
+
+`gifts/demand/align_hub_sections.sql` adds the tag to every product listed under a header (safe to re-run). The
+audit found all 45 products on the hub and all 107 distinct gifts on the ten age guides in `gift_items`, and every
+pick sits inside its age's range (`age_min` to `age_max`). Counts to keep honest: each age guide lists 11 or 12
+gifts plus Rally's own book (117 gift slots, 107 distinct gifts), not a flat twelve, and the decorations guide
+holds about 106 distinct products, not 165.
 
 ## Analytics (GA4)
 
