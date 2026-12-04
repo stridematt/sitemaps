@@ -197,11 +197,11 @@ export function hubCopy(html, N) {
 /* Dec 4 2026 (Matt: "only show 3 and then have a collapsible teaser to see more, to drive engagement and clicks without
    scrolling"). On the hub: Popular around the world, Cities with the most events (a country's view), Confirmed 2026
    events, Events coming soon, City guides in <state>, and Happening today show their first 3 rows and a "Show 9 more"
-   button. The other rows stay in the page (links Google still reads), only folded. Lists redrawn by the search are
+   button (Dec 4: also the 55 Newly updated and fact-checked city guides). The other rows stay in the page (links Google still reads), only folded. Lists redrawn by the search are
    folded again. */
 export const HUB_MORE_CSS = `<style id="xn-more-css">.xn-cut{display:none!important}.xn-morebtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:10px 0 18px;padding:13px 16px;border:1.5px dashed rgba(43,38,34,.25);border-radius:16px;background:rgba(255,255,255,.6);color:#2b2622;font:800 15px/1.2 "Nunito",system-ui,sans-serif;cursor:pointer}.xn-morebtn:hover{background:#fff;border-color:#b8443a;color:#b8443a}.xn-morebtn small{font-weight:700;color:#7a6f66}.xn-morebtn .xn-morebtn__a{transition:transform .2s}.xn-morebtn[aria-expanded="true"] .xn-morebtn__a{transform:rotate(180deg)}</style>`;
 export const HUB_MORE_JS = `<script data-cfasync="false" id="xn-more-js">(function(w,d){
-var SHOW=3,HEADS=/^(Popular around the world|Cities with the most events|Confirmed 2026 events|Events coming soon|City guides in)/;
+var SHOW=3,HEADS=/^(Popular around the world|Newly updated and fact-checked city guides|Cities with the most events|Confirmed 2026 events|Events coming soon|City guides in)/;
 function fold(ul,noun,where){if(!ul||ul.__xnMore)return;var rows=[].slice.call(ul.children).filter(function(x){return x.tagName==="LI"});if(rows.length<=SHOW+1)return;ul.__xnMore=1;
 var hid=rows.slice(SHOW);hid.forEach(function(x){x.classList.add("xn-cut")});
 var names=hid.slice(0,2).map(function(li){var a=li.querySelector(".xn-row__n,.rtt-tr__nm")||li.querySelector("a");return a?String(a.textContent||"").replace(/\\s+/g," ").trim().slice(0,28):""}).filter(Boolean);
