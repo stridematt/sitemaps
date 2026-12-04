@@ -1,12 +1,12 @@
 {
  "today": "2026-12-04",
- "sitemap_urls": 37053,
+ "sitemap_urls": 37040,
  "city_pages": 5209,
  "city_pages_unread": [
   "/christmas-events/sacramento-ca"
  ],
  "upcoming_unknown_city_unread": 28,
- "event_pages_listed": 31165,
+ "event_pages_listed": 31208,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -54,14 +54,14 @@
    100
   ],
   [
+   "/christmas-events/christmas-in-paris-with-kids",
+   76,
+   113
+  ],
+  [
    "/christmas-events/columbus-oh",
    33,
    40
-  ],
-  [
-   "/christmas-events/corpus-christi-tx",
-   29,
-   37
   ],
   [
    "/christmas-events/dallas-tx",
@@ -144,6 +144,11 @@
    43
   ],
   [
+   "/christmas-events/milwaukee-wi",
+   34,
+   42
+  ],
+  [
    "/christmas-events/nashville-tn",
    28,
    36
@@ -157,6 +162,11 @@
    "/christmas-events/new-york-ny",
    45,
    52
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris",
+   105,
+   113
   ],
   [
    "/christmas-events/oklahoma-city-ok",
@@ -189,11 +199,6 @@
    39
   ],
   [
-   "/christmas-events/raleigh-nc",
-   35,
-   43
-  ],
-  [
    "/christmas-events/reno-nv",
    29,
    35
@@ -214,16 +219,6 @@
    77
   ],
   [
-   "/christmas-events/san-diego-ca",
-   72,
-   76
-  ],
-  [
-   "/christmas-events/san-francisco-ca",
-   40,
-   47
-  ],
-  [
    "/christmas-events/san-jose-ca",
    44,
    52
@@ -242,6 +237,11 @@
    "/christmas-events/st-petersburg-fl",
    36,
    44
+  ],
+  [
+   "/christmas-events/tacoma-wa",
+   30,
+   36
   ],
   [
    "/christmas-events/tampa-fl",
@@ -569,6 +569,12 @@
    "2026-12-04",
    "/christmas-events/kansas-city-mo",
    "Christmas on the River in Downtown Parkville"
+  ],
+  [
+   "/christmas-events/christmas-show-spectacle-de-noel-paris-fr",
+   "2026-12-05",
+   "/christmas-events/christmas-in-paris-with-kids",
+   "Christmas Show (Spectacle de Noël)"
   ],
   [
    "/christmas-events/christmas-tree-lighting-at-danat-al-ain-resort-ae",
@@ -1295,6 +1301,7 @@
   "Puerto Rico": 3,
   "?": 3,
   "Germany": 2,
+  "France": 1,
   "United Arab Emirates": 1,
   "Hungary": 1
  },
@@ -1325,11 +1332,6 @@
    "Christmas Craft Workshop for Children with Kim Jenkinson at Shankill Library"
   ],
   [
-   "/christmas-events/jungle-bells-san-diego-ca",
-   "/christmas-events/san-diego-ca",
-   "Jungle Bells at the San Diego Zoo"
-  ],
-  [
    "/christmas-events/oneiroupoli-drama-gr",
    "/christmas-events/kavala-gr",
    "Ονειρούπολη -"
@@ -1345,7 +1347,7 @@
    "Tidings of Tradition: Christmas Tour 2026"
   ]
  ],
- "past_not_listed": 470,
+ "past_not_listed": 469,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
@@ -1364,15 +1366,7 @@
    "no event dates"
   ],
   [
-   "/christmas-events/athens-ga/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/atlanta-ga/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/aurora-co/this-weekend",
    "unreachable"
   ],
   [
@@ -1385,10 +1379,6 @@
   ],
   [
    "/christmas-events/baton-rouge-la/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/birmingham-al/this-weekend",
    "unreachable"
   ],
   [
@@ -1416,19 +1406,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/corpus-christi-tx/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/dallas-tx/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/denver-co/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/des-moines-ia/this-weekend",
    "unreachable"
   ],
   [
@@ -1449,10 +1431,6 @@
   ],
   [
    "/christmas-events/fort-worth-tx/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/gainesville-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -1488,19 +1466,7 @@
    "unreachable"
   ],
   [
-   "/christmas-events/lancaster-pa/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/lansing-mi/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/las-vegas-nv/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/little-rock-ar/this-weekend",
    "unreachable"
   ],
   [
@@ -1520,23 +1486,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/montgomery-al/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/nashville-tn/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/new-orleans-la/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/new-york-ny/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/norfolk-va/this-weekend",
    "unreachable"
   ],
   [
@@ -1556,7 +1510,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/plano-tx/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/portland-or/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/raleigh-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -1565,6 +1527,10 @@
   ],
   [
    "/christmas-events/reno-nv/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/richmond-va/this-weekend",
    "unreachable"
   ],
   [
@@ -1605,10 +1571,6 @@
   ],
   [
    "/christmas-events/sarasota-fl/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/scottsdale-az/this-weekend",
    "unreachable"
   ],
   [
@@ -1676,7 +1638,7 @@
    "no event dates"
   ],
   [
-   "/christmas-events/st-louis-mo/this-weekend",
+   "/christmas-events/springfield-mo/this-weekend",
    "unreachable"
   ],
   [
@@ -1700,15 +1662,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/waukegan-il/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/west-palm-beach-fl/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/winston-salem-nc/this-weekend",
+   "/christmas-events/wichita-ks/this-weekend",
    "unreachable"
   ]
  ]
