@@ -9901,7 +9901,7 @@ WHERE ed.season = 2026 AND ed.status != 'cancelled' AND ed.start_date <= ?2 AND 
 LIMIT 20000`;
 async function netData(ctx, env) {
   const day = trLocal("-05:00").day, wk = trWeekend(day);
-  const key = NET_KEY + day + "-" + new Date().getUTCHours();
+  const key = NET_KEY + "v2/" + day + "-" + new Date().getUTCHours();
   try { const r = await caches.default.match(key); if (r) return await r.json(); } catch (e) { }
   const [live, sv, T] = await Promise.all([getLive(ctx, env).catch(() => null), getServices(ctx).catch(() => null), getTrains(ctx, env).catch(() => null)]);
   const L = liveTotals(live), S = (sv && sv.total) || {};
@@ -9914,6 +9914,8 @@ async function netData(ctx, env) {
     try {
       const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
       N.weekend = rows.length;
+      // Dec 4 2026: events on today too (the hub's title and description name today and this weekend with their dates)
+      try { N.today = (((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(day, day).all()).results) || []).length; } catch (e) { N.today = 0; }
       const by = new Map(); for (const r of rows) { const k = (r.city || "") + "|" + (r.st || ""); by.set(k, (by.get(k) || 0) + 1); }
       rows.sort((a, b) => (by.get((b.city || "") + "|" + (b.st || "")) || 0) - (by.get((a.city || "") + "|" + (a.st || "")) || 0) || String(a.name).localeCompare(String(b.name)));
       if (evg.flag) N.list = netWeekendPick(rows, (s) => evg.flag.set.has(s), 12);
