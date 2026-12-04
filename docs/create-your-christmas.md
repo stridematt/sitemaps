@@ -18,7 +18,8 @@ able to add anything to it and should understand what it is.
 | v2.3 | Watch Christmas live opens the visitor's own city | #461 | Merged Dec 4 2026 |
 | v2.4 | Add to plan and See event on Christmas Live videos | this PR | Waiting for merge |
 | v2.5 | Gifts card in the plan, linked both ways with the gift list | #558 | Merged Dec 4 2026 |
-| v2.6 | Wish list in the plan's share link, a day to order gifts by, pre-filled gift ages | this PR | Waiting for merge |
+| v2.6 | Wish list in the plan's share link, a day to order gifts by, pre-filled gift ages | #560 | Merged Dec 4 2026 |
+| v2.7 | On city guides the plan's gift spot is just the book | this PR | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -228,6 +229,14 @@ only, like the gift guides. `RTT_PLAN_CONFIG.gifts = false` turns the card off.
   on the Gifts card, kids shows 5 to 10; each opens the hub already searched for that age.
 - **Tracking:** `plan_gift_click` gains where `strip` (state before, today, late), `ages` (state = the age) and
   `shared` (state wishlist); `plan_gift_share_toggle` (on).
+
+### City guides show the book (v2.7, Dec 4 2026)
+
+On the city guides (the explorer: page type `guide` or `city`) the plan's gift spot is only the book: a "Rally
+Takes the Train" card with the cover and "Get the book" (`bookHtml()`, `RTT_PLAN_CONFIG.bookUrl` and `bookImg`).
+No gift finder link, cart link, age buttons or gift day there, whatever is in the visitor's gift list. Train
+pages, Christmas Eve services, event pages and the gift pages keep the full Gifts card. Clicks are
+`plan_gift_click` with state `book`.
 
 ## Analytics (GA4 events)
 
