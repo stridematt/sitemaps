@@ -790,6 +790,9 @@ var CSS = [
 '.rtt-pe-ride.has-rplq>.ex-row{padding-right:58px !important}',
 '.rpl-q{position:absolute;right:12px;top:18px;z-index:2;display:grid;place-items:center;width:38px;height:38px;min-height:38px;gap:0;margin:0;padding:0;border-radius:50%;border:2px solid #24553f;background:#fffdf8;color:#24553f;cursor:pointer;box-shadow:0 2px 0 rgba(23,58,43,.18);transition:transform .12s ease,background .15s ease}',
 'html body section.rtt-pe-ride.has-rplq.has-rplq>button.rpl-q.rpl-add{display:grid !important}',
+// Dec 4 2026 (Matt: the + looked "messed up"): a site-wide 44px minimum height made the 38px-wide circle an oval; it is a true circle again
+'html body section.rtt-pe-ride>button.rpl-q.rpl-add{width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;max-height:40px !important;aspect-ratio:1;padding:0 !important;border-radius:50% !important;box-shadow:none}',
+'@media (pointer:coarse){html body section.rtt-pe-ride>button.rpl-q.rpl-add{width:44px !important;height:44px !important;min-width:44px !important;min-height:44px !important;max-height:44px !important}}',
 '.rpl-q:hover{background:#eef5ef;transform:scale(1.06)}.rpl-q:active{transform:scale(.94)}',
 '.rpl-q svg{width:18px;height:18px}',
 '.rpl-q[aria-pressed=true]{background:#24553f;color:#fff}',
