@@ -8943,7 +8943,7 @@ async function handle(request, ctx, env) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
     if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); } catch (e) { hx = index.sitemap; }   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
