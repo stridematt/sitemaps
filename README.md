@@ -20,6 +20,9 @@ www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang
 - **Create Your Christmas, the planner (Dec 3 2026):** [docs/create-your-christmas.md](docs/create-your-christmas.md):
   what visitors see, how it loads on every page from the Worker (`worker/src/plan.js`, `worker/src/plan-core.js`),
   Plan it for me, accessibility, the GA4 events, and how to change and test it.
+- **Browser notifications for Christmas Live (Dec 4 2026):** [docs/browser-notifications.md](docs/browser-notifications.md):
+  the `rally-push` and `rally-social` Workers (dashboard-edited, not in this repo), the `/rtl-sw.js` service worker,
+  the stay-on-screen fix, and what macOS and Safari control.
 - **How changes ship:** branch → PR → CI (28 worker tests) → the owner merges → Cloudflare Workers Builds deploys the
   Worker within minutes. Agents never merge, force-push, delete branches, edit the Worker in the dashboard, or paste
   tokens into chat (the GitHub token lives only in Cloudflare as `GH_DISPATCH_TOKEN`).
