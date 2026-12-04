@@ -796,14 +796,14 @@ French (`frCitySeo` in `worker/src/hubnet.js`).
 **English Frankfurt was the first flagship that never had a `/christmas-events/` page.** The Worker heals, folds and
 formats a city page only when it knows it by that address (`healerFor`, `MD_PAGES`, `MOVES`), so the English guide
 went out raw: no "Coming up", no top-picks fold, no explorer cards, and every leftover of the template it was built
-from (the "What Rally found" box, Rally's promise box, the corgi book box, both "Rally the corgi has N more" sign-up
+from (Rally's promise box, the corgi book box, both "Rally the corgi has N more" sign-up
 boxes with Paris's counts, the free and paid chips with Paris's counts, "Below is every event…"). Matt: "awful and do
 not match the nyc design at all". **Any new guide without an old address goes in `FLAGSHIP_OWN` (index.js) in the
 same PR as its routes.**
 
 **Build from the New York anatomy (3.5), never from an old city page.** The Frankfurt guides were assembled from the
 old Paris page and kept its boxes. `tools/intl/frankfurt/fix_nyc.py` is the clean-up that brought them in line:
-drop those boxes, add `nav#rtt-big` (top picks, St. Nicholas, free events, two questions), a free section ahead of
+drop those boxes (keep `div.rtt-post__tldr`, "What Rally found": the Worker turns it into the count box), add `nav#rtt-big` (top picks, St. Nicholas, free events, two questions), a free section ahead of
 the paid one on the German guide, "Christmas events near <City>" (German: "Weihnachten in der Nähe von <Stadt>") with
 the city pages within about 70 km, and plain card names (no "2026" or capitals from the old listings). The fold bars
 follow the page's language (`FOLD_T`: German and French). Before publishing, list the `h2`s of the new page beside
