@@ -1112,10 +1112,12 @@ steps.map(function (s) { return '<li><b class="rpl-how__n" aria-hidden="true">' 
 : '<button type="button" class="rpl-btn rpl-btn--main" data-close style="grid-column:1/-1">' + T('how_go') + '</button>') + '</div></div>';
 }
 function pickHtml() {
-var t = today(), h = head(T('pick_h'), '<p>' + T('n_events', { n: pickShow.length }, pickShow.length) + '</p>') + '<div class="rpl-body"><ul class="rpl-pk" role="list">';
+var t = today(), loc = pickShow.length > 1 && pickShow.every(function (d) { return d.loc && d.loc === pickShow[0].loc; }) ? pickShow[0].loc : '';
+var h = head(T('pick_h'), '<p>' + (loc ? esc(loc) + ' · ' : '') + T('n_events', { n: pickShow.length }, pickShow.length) + '</p>') + '<div class="rpl-body"><ul class="rpl-pk" role="list">';
 pickShow.forEach(function (d) {
 var it = { k: d.k, d: d.d }, o = options(it).filter(function (q) { return q.date >= t; }), on = !!plan.items[d.k], q = o[0];
-h += '<li><span class="rpl-pk__t"><b>' + esc(d.n) + '</b><small>' + (q ? (d.f ? T('free') + ' · ' : '') + esc(fmtDay(q.date)) + (q.st ? ' · ' + esc(fmtRange(q.st, q.en)) : '') + (o.length > 1 ? ' +' + (o.length - 1) : '') : '') + '</small></span>' +
+var nm = loc && d.n.slice(-(loc.length + 2)) === ', ' + loc ? d.n.slice(0, -(loc.length + 2)) : d.n;
+h += '<li><span class="rpl-pk__t"><b>' + esc(nm) + '</b><small>' + (q ? (d.f ? T('free') + ' · ' : '') + esc(fmtDay(q.date)) + (q.st ? ' · ' + esc(fmtRange(q.st, q.en)) : '') + (o.length > 1 ? ' +' + (o.length - 1) : '') : '') + '</small></span>' +
 '<button type="button" class="rpl-add" data-pk="' + esc(d.k) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + (on ? ICON.check + '<span>' + T('on_my_plan') + '</span>' : ICON.plus + '<span>' + T('add_to_plan') + '</span>') + '<span class="rpl-sr"> ' + esc(d.n) + '</span></button></li>';
 });
 return h + '</ul></div><div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-close>' + T('done') + '</button><button type="button" class="rpl-btn" data-back>' + T('go_see') + '</button></div></div>';
