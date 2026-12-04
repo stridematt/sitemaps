@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
-import { naEvents, naTrains, naServices, naName } from '../src/nearall.js';
+import { naEvents, naTrains, naServices, naName, naChurches } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -21,7 +21,14 @@ const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
     { u: '/christmas-events/a', nm: 'A', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-11', end: '2026-12-11', one: true, w: 0, free: 0 },
     { u: '/christmas-events/b', nm: 'B', city: 'Houston', st: 'TX', mi: 3, nx: '2026-12-12', end: '2026-12-12', one: true, w: 0, free: 0 }] },
   tr: { n: 1, list: [{ u: '/christmas-train-rides/texas/polar-express-rosenberg', nm: 'The Polar Express Train Ride', town: 'Rosenberg', st: 'TX', mi: 32, nx: '2026-12-05', low: 25, free: 0, sold: 0 }] },
-  sv: { n: 1, list: [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }] } };
+  sv: { n: 1, list: [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }] },
+  ce: { n: 4, fam: 1, cl: 2, late: 1, onl: 0, aft: 1, v: 1, list: [
+    { u: '/churches/chapelwood-houston-tx', nm: 'Chapelwood United Methodist', den: 'methodist', town: 'Houston', g: '/christmas-eve-services/houston-tx', city: 'Houston', mi: 2.1, v: 1, fam: 1, cl: 1, late: 0, onl: 0, aft: 1,
+      s: [['2026-12-24', '16:00', 'family', 1, 0, 0, 0], ['2026-12-24', '19:30', 'candlelight', 0, 1, 0, 0]] },
+    { u: '/churches/st-anne-houston-tx', nm: 'St. Anne Catholic Church', den: 'catholic', town: 'Houston', g: '/christmas-eve-services/houston-tx', city: 'Houston', mi: 3, v: 0, fam: 0, cl: 0, late: 1, onl: 0, aft: 0,
+      s: [['2026-12-24', '00:00', 'midnight', 0, 0, 1, 0], ['2026-12-25', '10:00', 'service', 0, 0, 0, 0]] },
+    { u: '/churches/c', nm: 'C', den: '', town: 'Bellaire', g: '', city: 'Houston', mi: 6, v: 0, fam: 0, cl: 1, late: 0, onl: 0, aft: 0, s: [['2026-12-24', '18:00', 'candlelight', 0, 1, 0, 0]] },
+    { u: '/churches/d', nm: 'D', den: '', town: 'Katy', g: '', city: 'Houston', mi: 20, v: 0, fam: 0, cl: 0, late: 0, onl: 0, aft: 0, s: [['2026-12-24', '', 'service', 0, 0, 0, 0]] }] } };
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
 
 function page(loc) {
@@ -178,7 +185,7 @@ await t('every place result shows events, Christmas trains and Christmas Eve ser
   assert.ok(o.includes('href="/christmas-events/zoo-lights-houston-tx"') && o.includes('On now, through Jan 4'));
   assert.ok(o.includes('Sun, Dec 6') && o.includes('Free'));
   assert.ok(o.includes('Christmas trains near Houston') && o.includes('/christmas-train-rides/texas/polar-express-rosenberg') && o.includes('from $25'));
-  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('88 churches, 37 with service times'));
+  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('Chapelwood United Methodist'));
   assert.ok(o.includes('See all ') && o.includes(' events in the Houston guide'));
   assert.ok(o.indexOf('xn-top') < o.indexOf('Christmas events around Houston'), 'under the best match');
   const z = await q('77002'); await new Promise((x) => setTimeout(x, 30));
@@ -244,6 +251,33 @@ await t('near.json polish: one-day events today drop after 9 pm, kind counts, tr
   assert.equal(naName('North Pole Express at Heart of Dixie Railroad Museum'), 'North Pole Express at Heart of Dixie Railroad Museum');
   const tr = naTrains({ uniq: [{ name: 'X', lat: 29.7, lng: -95.4, page: '/x', price_low: 3, end: '2026-12-20' }] }, me, '2026-12-03');
   assert.equal(tr.list[0].low, undefined);
+});
+
+await t('Christmas Eve: churches near the place with their own times, filters, and the city guide one tap away', async () => {
+  const q = page(HOU); const d = q.w.document;
+  await q('houston'); await new Promise((r) => setTimeout(r, 30));
+  const o = d.getElementById('xn-out').innerHTML;
+  assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('4 churches with times, 1 family, 2 candlelight, 1 late night'));
+  assert.ok(o.includes('href="/churches/chapelwood-houston-tx"') && o.includes('4 pm family · 7:30 pm candlelight') && o.includes('Methodist') && o.includes('Checked on its site'));
+  assert.ok(o.includes('midnight · Dec 25 10 am'));
+  assert.ok(o.includes('Every church in the Houston Christmas Eve guide'));
+  assert.equal(d.querySelector('[data-xn-k="eve"] .xn-cnt').textContent, '4');
+  d.querySelector('[data-xn-cef="late"]').dispatchEvent(new q.w.MouseEvent('click', { bubbles: true }));
+  const l = d.querySelector('[data-xn-cel]').innerHTML; assert.ok(l.includes('St. Anne') && !l.includes('Chapelwood'));
+  assert.ok(!d.querySelector('[data-xn-cef="onl"]'), 'no Online button when no church streams');
+});
+
+await t('near.json: churches from the service rows, closest first, with what they offer', async () => {
+  const me = { lat: 29.76, lng: -95.37 };
+  const rows = [
+    { id: 'a', name: 'A Church', page: '/churches/a', den: 'catholic', lat: 29.77, lng: -95.37, guide: '/christmas-eve-services/houston-tx', city: 'Houston', d: '2026-12-24', t: '16:00', kind: 'family', fam: 1, v: 1 },
+    { id: 'a', name: 'A Church', page: '/churches/a', lat: 29.77, lng: -95.37, d: '2026-12-24', t: '23:00', kind: 'service' },
+    { id: 'b', name: 'B Church', page: null, guide: '/christmas-eve-services/houston-tx', lat: 29.9, lng: -95.4, d: '2026-12-24', t: '19:00', kind: 'candlelight', cl: 1 },
+    { id: 'far', name: 'Far', lat: 31.5, lng: -95.4, d: '2026-12-24', t: '19:00' }];
+  const c = naChurches(rows, me);
+  assert.deepEqual(c.list.map((x) => x.u), ['/churches/a', '/christmas-eve-services/houston-tx']);
+  assert.equal(c.list[0].s.length, 2); assert.equal(c.list[0].late, 1); assert.equal(c.list[0].aft, 1); assert.equal(c.list[0].v, 1);
+  assert.deepEqual([c.n, c.fam, c.cl, c.late, c.v], [2, 1, 1, 1, 1]);
 });
 
 console.log(`\n${n} hub search tests passed`);

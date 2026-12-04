@@ -41,6 +41,35 @@ LIMIT 800`;
 const NA_PLACES_SQL = `SELECT name, slug, substr(subdivision_iso, 4) AS st, lat, lng FROM places
 WHERE kind = 'city' AND country_iso2 = 'US' AND lat BETWEEN ?1 AND ?2 AND lng BETWEEN ?3 AND ?4 LIMIT 400`;
 
+// Christmas Eve services from the ce_* tables (tools/ce): each church near the point with its service times this season
+const NA_CE_SQL = `SELECT ch.church_id AS id, ch.name AS name, ch.page_path AS page, ch.denomination AS den, ch.lat AS lat, ch.lng AS lng,
+  ch.locality AS town, ci.guide_path AS guide, ci.name AS city, ci.region AS st,
+  s.service_date AS d, s.start_time AS t, s.kind AS kind, s.candlelight AS cl, s.family AS fam, s.communion AS com, s.online AS onl, s.verified AS v
+FROM ce_churches ch
+JOIN ce_cities ci ON ci.city_id = ch.city_id AND ci.status != 'hidden'
+JOIN ce_services s ON s.church_id = ch.church_id AND s.season = ?1 AND s.status = 'live'
+WHERE ch.status = 'live' AND ch.lat BETWEEN ?2 AND ?3 AND ch.lng BETWEEN ?4 AND ?5
+ORDER BY ch.church_id, s.service_date, s.start_time
+LIMIT 3000`;
+// a service that is late at night: kind midnight / vigil, or starts 10 pm or later
+function naLate(x) { return x.kind === "midnight" || x.kind === "vigil" || (x.t && x.t >= "22:00"); }
+// pure: service rows to churches, closest first (25 miles, 50 when fewer than 3), with what each offers
+export function naChurches(rows, me) {
+  const by = new Map();
+  for (const x of rows || []) {
+    if (!x || !x.id || x.lat == null) continue;
+    let c = by.get(x.id);
+    if (!c) { const mi = naMiles(me, x); if (!(mi <= 50)) continue; c = { u: x.page || x.guide, nm: x.name, den: x.den || "", town: x.town || x.city || "", g: x.guide || "", city: x.city || "", mi: Math.round(mi * 10) / 10, v: 0, s: [] }; by.set(x.id, c); }
+    c.s.push([x.d, x.t || "", x.kind || "", x.fam ? 1 : 0, x.cl ? 1 : 0, naLate(x) ? 1 : 0, x.onl ? 1 : 0]);
+    if (x.v) c.v = 1;
+  }
+  let all = [...by.values()].map((c) => ({ ...c, fam: c.s.some((r) => r[3] || r[2] === "family" || r[2] === "pageant") ? 1 : 0, cl: c.s.some((r) => r[4] || r[2] === "candlelight") ? 1 : 0,
+    late: c.s.some((r) => r[5]) ? 1 : 0, onl: c.s.some((r) => r[6]) ? 1 : 0, aft: c.s.some((r) => r[1] && r[1] < "17:00") ? 1 : 0 }));
+  let near = all.filter((c) => c.mi <= 25); if (near.length < 3) near = all;
+  near.sort((a, b) => a.mi - b.mi);
+  const n = (k) => near.filter((c) => c[k]).length;
+  return { n: near.length, fam: n("fam"), cl: n("cl"), late: n("late"), onl: n("onl"), aft: n("aft"), v: n("v"), list: near.slice(0, 30) };
+}
 export function naMiles(a, b) {
   if (a.lat == null || b.lat == null) return Infinity;
   const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lng - a.lng) * r;
@@ -116,16 +145,17 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   const kind = /^(santa|lights|parade|show|market|crafts|story|train|eve)$/.test(u.searchParams.get("kind") || "") ? u.searchParams.get("kind") : "";
   lat = Math.round(lat * 10) / 10; lng = Math.round(lng * 10) / 10;
   const me = { lat, lng }, L = naLocal(lng, now), day = L.day, wk = trWeekend(day);
-  const key = `https://rtt-near.internal/v2/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
+  const key = `https://rtt-near.internal/v3/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
   const db = env && env.EVENTS_DB;
-  const [evRows, places, T, sv] = await Promise.all([
+  const [evRows, places, T, sv, ceRows] = await Promise.all([
     db ? db.prepare(NA_SQL).bind(NA_YEAR, day, lat - 0.75, lat + 0.75, lng - 0.95, lng + 0.95, wk[0], wk[1] || wk[0]).all().then((r) => r.results || []).catch((e) => { console.log("near ev", e && e.message); return []; }) : [],
     db ? db.prepare(NA_PLACES_SQL).bind(lat - 0.6, lat + 0.6, lng - 0.75, lng + 0.75).all().then((r) => (r.results || []).filter((p) => p.lat != null)).catch(() => []) : [],
     getTrains(ctx, env).catch(() => null),
-    deps && deps.getServices ? deps.getServices(ctx).catch(() => null) : null
+    deps && deps.getServices ? deps.getServices(ctx).catch(() => null) : null,
+    db ? db.prepare(NA_CE_SQL).bind(NA_YEAR, lat - 0.75, lat + 0.75, lng - 0.95, lng + 0.95).all().then((r) => r.results || []).catch((e) => { console.log("near ce", e && e.message); return []; }) : []
   ]);
-  const out = { ok: 1, where, day, wk, kind, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind, L.mins), tr: naTrains(T, me, day), sv: naServices(places, sv, me) };
+  const out = { ok: 1, where, day, wk, kind, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind, L.mins), tr: naTrains(T, me, day), sv: naServices(places, sv, me), ce: naChurches(ceRows, me) };
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
