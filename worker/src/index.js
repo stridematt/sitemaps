@@ -1729,6 +1729,38 @@ function movedRedirect(to, du, method) {
   return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-moved": "301" } });
 }
 __name(movedRedirect, "movedRedirect");
+/* ---- Dec 3 2026 (Matt: "the hub's code blocks ... should load after the page shows, or move out of the page"): the
+   finder's data (the xn-data JSON, about 350 KB) leaves the hub's HTML for its own file (/rtt/s/<hash>.json, named by
+   its content, cached for a year). The inline block stays, empty, with data-src; the finder script is wrapped so it
+   reads that file and then runs exactly as before. If the file cannot be stored, or the page does not look as
+   expected (one finder script that parses xn-data), nothing changes. ---- */
+var HUB_DATA_MIN = 20000;
+function hubDataWrap(body) {
+  return "(function(){var el=document.getElementById('xn-data');function run(){" + body + "\n}" +
+    "if(!el||el.textContent)return run();var u=el.getAttribute('data-src');if(!u||!window.fetch)return;" +
+    "var go=function(t){el.textContent=t;run();};var get=function(){return fetch(u).then(function(r){if(!r.ok)throw r.status;return r.text();});};" +
+    "get().then(go,function(){setTimeout(function(){get().then(go,function(){});},1500);});})();";
+}
+__name(hubDataWrap, "hubDataWrap");
+async function hubDataOut(html, kv) {
+  if (!kv || !html) return { html, moved: 0 };
+  const dre = /<script type="application\/json" id="xn-data">([\s\S]*?)<\/script>/;
+  const d = html.match(dre);
+  if (!d || d[1].length < HUB_DATA_MIN || (html.match(/id="xn-data"/g) || []).length !== 1) return { html, moved: 0 };
+  try { JSON.parse(d[1]); } catch (e) { return { html, moved: 0 }; }
+  const fre = /(<script\b[^>]*>)([\s\S]*?)(<\/script>)/g;
+  const finders = [...html.matchAll(fre)].filter((m) => m[2].includes("getElementById('xn-data')") && m[2].includes("JSON.parse(dataEl.textContent)") && !m[2].includes("function run(){"));
+  if (finders.length !== 1 || /\ssrc\s*=/i.test(finders[0][1])) return { html, moved: 0 };
+  const h = await extHash(d[1]);
+  if (!(await extStore(kv, h + ".json", d[1]))) return { html, moved: 0 };
+  const url = ASSET_PREFIX + h + ".json";
+  const f = finders[0];
+  let out = html.slice(0, f.index) + f[1] + hubDataWrap(f[2]) + f[3] + html.slice(f.index + f[0].length);
+  out = out.replace(dre, () => `<link rel="preload" href="${url}" as="fetch" crossorigin="anonymous" fetchpriority="low"><script type="application/json" id="xn-data" data-src="${url}"></script>`);
+  return { html: out, moved: d[1].length };
+}
+__name(hubDataOut, "hubDataOut");
+export { hubDataOut, hubDataWrap };
 /* ---- Dec 2 2026: shared scripts and styles out of the page (NYC pilot). Large inline <script> and <style> blocks are
    moved into files named by their content (/rtt/s/<hash>.js|.css, stored in KV rtt-page-assets, cached for a year by
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
@@ -1790,7 +1822,7 @@ async function externalizeImages(html, kv) {
   return { html: String(html).replace(/data:image\/(?:webp|png|jpe?g|gif);base64,[A-Za-z0-9+\/]+={0,2}/g, (d) => url.get(d) || d), images: url.size };
 }
 __name(externalizeImages, "externalizeImages");
-async function externalize(html, kv) {
+async function externalize(html, kv, opt = {}) {
   if (!kv || !html) return { html, moved: 0 };
   const im = await externalizeImages(html, kv);
   html = im.html;
@@ -1813,7 +1845,7 @@ async function externalize(html, kv) {
       }
       if (cAttrs !== undefined) {
         const attrs = cAttrs, body = cBody;
-        if (jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN) return all;
+        if (opt.css === false || jobs.length >= EXT_MAX_BLOCKS || body.length < EXT_MIN) return all;
         // relative url()/@import would resolve against the file, not the page: leave those inline
         if (extRelUrl(body)) return all;
         const id = extAttr(attrs, "id"), media = extAttr(attrs, "media");
@@ -2071,13 +2103,13 @@ function explorerPage(html) {
 }
 __name(explorerPage, "explorerPage");
 async function serveAsset(path, kv, method) {
-  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|webp|png|jpg|gif)$/);
+  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|json|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
   const img = EXT_IMG_TYPE[m[2]];
   const body = await kv.get(m[1] + "." + m[2], { cacheTtl: 86400, type: img ? "arrayBuffer" : "text" });
   if (body === null) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   return new Response(method === "HEAD" ? null : body, { headers: {
-    "content-type": img || (m[2] === "js" ? "text/javascript; charset=utf-8" : "text/css; charset=utf-8"),
+    "content-type": img || (m[2] === "js" ? "text/javascript; charset=utf-8" : m[2] === "json" ? "application/json; charset=utf-8" : "text/css; charset=utf-8"),
     "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
 }
 __name(serveAsset, "serveAsset");
@@ -8928,7 +8960,7 @@ var SITE_DIET = [
   ['id="rtt-vt-loader"', /^\/christmas-events(\/|-for-kids|$)/, "view loader"],
   ['id="rtt-city-num"', /^\/christmas-events\/[^/]+$/, "city page counter"],
   ['id="rtt-prefill"', /^\/(verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel)$/, "organizer form prefill"],
-  ['id="rtt-org-l10n"', /^\/(christmas-events|verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel|how-we-verify)/, "organizer pages in every language, and organizer links on country pages"],
+  ['id="rtt-org-l10n"', /^\/(christmas-events(?:\/|$)|verify-your-christmas-event|list-your-christmas-event|verifier-votre-evenement-de-noel|referencer-votre-evenement-de-noel|how-we-verify)/, "organizer pages in every language, and organizer links on country pages"],
   ['id="rtt-vf-v2"', /^\/christmas-events\//, "the verify box (aside.rtt-vf) on events pages"],
   ["var m=path.match(/^\\/blog\\/([a-z0-9-]+)$/); if(!m) return;\n    var slug=m[1];\n    var G={\n      tg:", /^\/blog\/[a-z0-9-]+$/, "blog post groups"],
   [".rha.rha--inline { --ink: #2b2622;", /halloween/, "Halloween train ticket alert widget styles"],
@@ -9624,8 +9656,15 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             try { const sp = await spriteIcons(out); out = sp.html; extIcons = sp.icons; } catch (e) { console.log("sprite", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/" + extIcons; } catch (e) { console.log("externalize", e && e.message); }
           }
+          // the hub: the finder's data in its own file, and the large scripts in cached files (styles stay inline so
+          // the first paint never waits on a file)
+          if (SHARED_MORE.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            try { const hd = await hubDataOut(out, env.RTT_ASSETS); out = hd.html; var hubData = hd.moved; } catch (e) { console.log("hub data", e && e.message); }
+            try { const x = await externalize(out, env.RTT_ASSETS, { css: false }); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/0"; } catch (e) { console.log("hub externalize", e && e.message); }
+          }
           const r = new Response(out, res);
           r.headers.delete("content-length");
+          if (typeof hubData === "number") r.headers.set("x-rtt-hub-data", String(hubData));
           if (typeof extMoved === "string") r.headers.set("x-rtt-ext", extMoved);
           if (typeof extMoved === "string" && KWX_WHY) r.headers.set("x-rtt-kwx", KWX_WHY.replace(/[^\x20-\x7e]/g, "?"));
           if (typeof aliasN === "number") r.headers.set("x-rtt-alias", String(aliasN));

@@ -3038,7 +3038,7 @@ function trKidsAudience(html) {
   let out = html;
   const year = (out.match(/Near Me (20\d\d)/) || [])[1] || String(TR_YEAR);
   const N = (out.match(/<title>[^<]*?([\d,]{4,}) Events<\/title>/) || [])[1];
-  const title = `Christmas Events for Kids, Families & Couples Near Me ${year}`;
+  const title = `Christmas Events Near Me ${year}: Kids, Families & Couples`;
   out = out.replace(/<title>[\s\S]*?<\/title>/, `<title>${title.replace(/&/g, "&amp;")}</title>`)
     .replace(/(<meta (?:property="og:title"|name="twitter:title"|itemprop="name") content=")[^"]*/g, (m, k) => k + title.replace(/&/g, "&amp;"));
   // description: counts kept as the healer wrote them
