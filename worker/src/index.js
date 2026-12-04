@@ -1,6 +1,7 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd } from "./hubnet.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -8884,7 +8885,7 @@ async function serveLlms(path, request, ctx, env) {
     } catch (e) {
     }
   }
-  if (!text) return originFetch(request); try { text = healLlms(text, await getLive(ctx, env), await getServices(ctx)); } catch (e) { console.log("llms counts", e && e.message); }
+  if (!text) return originFetch(request); try { text = healLlms(text, await getLive(ctx, env), await getServices(ctx)); } catch (e) { console.log("llms counts", e && e.message); } try { text = llmsNetwork(text, await netData(ctx, env)); } catch (e) { console.log("llms network", e && e.message); }
   try { text = rewriteMoves(text); } catch (e) { }   // Dec 2 2026: moved city pages (NYC) are listed at their new address
   return new Response(request.method === "HEAD" ? null : text, { headers: { ...LLMS_HEADERS, "x-rtt-llms": from } });
 }
@@ -9277,6 +9278,8 @@ async function handle(request, ctx, env) {
   // address serves the same copy, which names the new page as canonical
   if (path.endsWith(".md")) { const p0 = path.slice(0, -3), op = MOVES.from.get(p0) || (MOVES.to.has(p0) ? p0 : ""), np = MOVES.to.get(op) || (MOVES.from.has(p0) ? p0 : "");
     if (op && np && MD_PAGES.has(op)) return serveMd(op, request, ctx, env, np); }
+  // Dec 3 2026: the events hub as plain text (hubnet.js), with the network's numbers and this weekend
+  if (path === "/christmas-events-for-kids.md") { try { const md = hubMd(await netData(ctx, env)); if (md) return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex" } }); } catch (e) { console.log("hub md", e && e.message); } }
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
   const index = await getIndex(ctx);
@@ -9482,6 +9485,56 @@ function evgRefresh(env) {
   return evg.refreshing;
 }
 __name(evgRefresh, "evgRefresh");
+/* Dec 3 2026: one set of live numbers for the hub, the train and Christmas Eve hubs and llms.txt (hubnet.js). Saved
+   for an hour in the colo cache, so the database is asked at most about once an hour per data centre. */
+var NET_KEY = "https://rtt-net.internal/v1/";
+var NET_WK_SQL = `SELECT pg.slug AS slug, COALESCE(pg.title, e.canonical_name) AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st,
+  ed.start_date AS s, ed.end_date AS e, ed.is_free AS free
+FROM editions ed
+JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live' AND pg.lang LIKE 'en%'
+JOIN events_v3 e ON e.event_id = ed.event_id
+JOIN places p ON p.place_id = e.place_id
+WHERE ed.season = 2026 AND ed.status != 'cancelled' AND ed.start_date <= ?2 AND ed.end_date >= ?1
+  AND (EXISTS (SELECT 1 FROM occurrences o WHERE o.edition_id = ed.edition_id AND o.date BETWEEN ?1 AND ?2)
+    OR NOT EXISTS (SELECT 1 FROM occurrences o WHERE o.edition_id = ed.edition_id))
+LIMIT 20000`;
+async function netData(ctx, env) {
+  const day = trLocal("-05:00").day, wk = trWeekend(day);
+  const key = NET_KEY + day + "-" + new Date().getUTCHours();
+  try { const r = await caches.default.match(key); if (r) return await r.json(); } catch (e) { }
+  const [live, sv, T] = await Promise.all([getLive(ctx, env).catch(() => null), getServices(ctx).catch(() => null), getTrains(ctx, env).catch(() => null)]);
+  const L = liveTotals(live), S = (sv && sv.total) || {};
+  const N = { day, wk, events: L.E, cities: L.CW, countries: L.TC, free: Number(((live && live.total) || {}).free) || 0, weekend: 0,
+    trains: T && T.uniq ? T.uniq.length : 0, trainStates: T && T.byState ? T.byState.size : 0, churches: Number(S.churches) || 0, eveCities: Number(S.cities) || 0,
+    guides: EXT_PAGES.size, list: [] };
+  if (!evg.flag && ctx) ctx.waitUntil(evgRefresh(env));
+  if (env && env.EVENTS_DB) {
+    try {
+      const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
+      N.weekend = rows.length;
+      const by = new Map(); for (const r of rows) { const k = (r.city || "") + "|" + (r.st || ""); by.set(k, (by.get(k) || 0) + 1); }
+      rows.sort((a, b) => (by.get((b.city || "") + "|" + (b.st || "")) || 0) - (by.get((a.city || "") + "|" + (a.st || "")) || 0) || String(a.name).localeCompare(String(b.name)));
+      if (evg.flag) N.list = netWeekendPick(rows, (s) => evg.flag.set.has(s), 12);
+    } catch (e) { console.log("net weekend", e && e.message); }
+  }
+  if (netOk(N) && N.list.length && ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(N), { headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" } })).catch(() => {}));
+  return N;
+}
+__name(netData, "netData");
+/* puts the numbers in the hub's header, "this weekend" before "by kind", and the Dataset in the structured data */
+function hubNetwork(html, N) {
+  if (!netOk(N) || html.includes('id="by-the-numbers"')) return html;
+  let out = String(html);
+  const nums = hubNumbersHtml(N), lede = out.search(/<p class="rtt-lp__lede">/);
+  if (nums && lede > 0) { const e = out.indexOf("</p>", lede); if (e > 0) out = out.slice(0, e + 4) + nums + out.slice(e + 4); }
+  const wk = hubWeekendHtml(N);
+  if (wk) { const k = out.search(/<section class="rtt-hx__sec" id="by-kind"/); if (k > 0) { out = out.slice(0, k) + wk + out.slice(k); out = out.replace(/(<nav class="rtt-hx__nav"[^>]*>)/, '$1<a href="#this-weekend">This weekend</a>'); } else N = Object.assign({}, N, { list: [] }); }
+  out = hubNetworkLd(out, N);
+  const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + HUB_NUM_CSS + (out.includes('/christmas-events-for-kids.md"') ? "" : '<link rel="alternate" type="text/markdown" href="/christmas-events-for-kids.md" title="This guide as plain text">') + out.slice(h);
+  if (wk) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + HUB_WK_JS + out.slice(b); }
+  return out;
+}
+__name(hubNetwork, "hubNetwork");
 /* why an event page is held out of Google ("" = it stays), from the page and the two lists. Exported for the tests. */
 /* Dec 3 2026 (Matt, "the bigger move"): Google keeps only the event pages a flagship city guide links to. Every other
    event page is held out of Google; the reason label says which kind it is. As a city is rebuilt as a flagship, its
@@ -9693,7 +9746,11 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // city guides: a hub search link ending in #xf-<type> opens on that filter (xfHash, src/hubsearch.js)
           { const xp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(xp) || /^\/christmas-events\/[a-z0-9-]+$/.test(xp)) { try { out = xfHash(out); } catch (e) {} } }
           // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
-          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); } }
+          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); }
+            // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
+            try { const N = await netData(ctx, env); out = hubNetwork(out, N); } catch (e) { console.log("hub network", e && e.message); } }
+          // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
+          { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
