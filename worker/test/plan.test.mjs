@@ -75,6 +75,7 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   const links = [...d.querySelectorAll(".rpl-sheet a.rpl-nm")].map((a) => a.getAttribute("href"));
   assert.deepEqual(links, ["/christmas-events/winter-village-nyc"]);
   assert.ok(d.querySelector(".rpl-sheet [data-how]"), "How it works is one tap away in the plan");
+  assert.ok(!d.querySelector(".rpl-sheet .rpl-bd"), "no badges: a simpler plan");
   ok("city guide: Add on every card, nothing added unasked, guide path as city");
 }
 
@@ -117,7 +118,7 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.match(d.querySelector("#c1 .rpl-add").textContent, /On my plan \(1\)/);
   w.RallyPlan.open();
   assert.ok([...d.querySelectorAll(".rpl-sheet a.rpl-nm")].every((a) => a.getAttribute("href") === path), "items open the services page");
-  assert.ok(d.querySelector(".rpl-bdi.is-on"), "a Christmas Eve service earns the Christmas Eve badge");
+  assert.ok(!d.querySelector(".rpl-bd"), "badges are off: a simpler plan");
   ok("Christmas Eve services: per-church buttons and a chooser");
 }
 
@@ -154,13 +155,15 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   const d = w.document;
   const intro = d.querySelector(".rpl-intro");
   assert.ok(intro && intro.nextElementSibling.tagName === "H2", "the intro card sits above the guide's first heading");
-  assert.match(intro.textContent, /Build your family’s Christmas plan/);
+  assert.match(intro.textContent, /Plan your family’s Christmas/);
   intro.querySelector('[data-intro="build"]').click();
   assert.ok(d.querySelector(".rpl-sheet .rpl-build"), "Plan it for me opens");
   d.querySelector('[data-b="when:nwk"]').click();                       // next weekend only (this weekend off)
   d.querySelector('[data-b="when:wk"]').click();
   let picks = d.querySelectorAll(".rpl-bres .rpl-pk li");
   assert.equal(picks.length, 2, "one event per free day: Saturday and Sunday");
+  assert.ok(!d.querySelector('[data-b="love:trains"]'), "the extra choices start folded");
+  d.querySelector("[data-bmore]").click();
   d.querySelector('[data-b="love:trains"]').click();
   assert.match(d.querySelector(".rpl-bres").textContent, /Train show/, "loved kinds come first");
   d.querySelector('[data-b="who:date"]').click();

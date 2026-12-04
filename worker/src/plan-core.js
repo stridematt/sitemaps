@@ -835,6 +835,55 @@ var CSS = [
 'html body .rpl-intro.rpl-intro p.rpl-intro__have{margin:12px 0 0 !important;font-size:15px !important}',
 'html body .rpl-intro .rpl-linkbtn{color:#f2c14e !important;padding:4px 0}',
 '@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}html body .rpl-intro.rpl-intro h2.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
+'#rpl .rpl-bar{background:#fffdf8;color:#2b2622;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(43,38,34,.12);box-shadow:0 10px 30px -12px rgba(43,38,34,.35);padding:6px 6px 6px 8px}',
+'#rpl .rpl-bar__t{font-size:15px}#rpl .rpl-bar__t small{opacity:1;color:#6b625b;font-size:13px}',
+'#rpl .rpl-bar__go,#rpl .rpl-bar.is-empty .rpl-bar__go{background:#24553f;color:#fff;font-weight:700;padding:9px 15px}',
+'#rpl .rpl-bar__add{background:#24553f;color:#fff;font-weight:700}',
+'#rpl .rpl-bar__next{background:#f3ecdf;color:#2b2622 !important}#rpl .rpl-bar.is-added .rpl-bar__next{background:#24553f;color:#fff !important}',
+'#rpl .rpl-bar__x{background:transparent;color:#8a8079;width:30px;height:30px;font-size:18px}#rpl .rpl-bar__x:hover{background:#f3ecdf;color:#2b2622}',
+'#rpl .rpl-bar__n.has-face b{border-color:#fffdf8}',
+'#rpl .rpl-bar .rpl-bar__n.has-face,#rpl .rpl-bar__n.has-face svg,#rpl .rpl-bar__n.has-face img{width:42px;min-width:42px;height:42px}',
+'#rpl .rpl-bar__n.has-face svg,#rpl .rpl-bar__n.has-face img{box-shadow:none}',
+'#rpl .rpl-ov{background:rgba(43,38,34,.32)}',
+'#rpl .rpl-sheet{background:#fdfaf3}',
+'#rpl .rpl-head{background:#fdfaf3;color:#2b2622;padding:24px 56px 10px 20px;border-bottom:1px solid rgba(43,38,34,.08)}',
+'#rpl .rpl-head:before{background:rgba(43,38,34,.18)}',
+'#rpl .rpl-head h2{color:#2b2622;font-size:23px}',
+'#rpl .rpl-head p{color:#6b625b;font-weight:600;font-size:14.5px}',
+'#rpl .rpl-x{top:14px;width:38px;height:38px;background:#f3ecdf;color:#2b2622;font-size:20px}',
+'#rpl .rpl-x:focus-visible{outline-color:#2b2622}',
+'#rpl .rpl-track{display:none}',
+'#rpl .rpl-body{padding:14px 18px 6px}',
+'#rpl .rpl-card{box-shadow:none;border:1px solid rgba(43,38,34,.1)}',
+'#rpl .rpl-more{background:none;color:#24553f !important;padding:4px 0;min-height:32px;text-decoration:underline !important;text-underline-offset:3px}',
+'#rpl .rpl-more:hover{background:none;color:#1d4a35 !important}',
+'#rpl .rpl-btn--main{box-shadow:none}',
+'#rpl .rpl-foot{background:#fdfaf3;padding-top:10px}',
+'#rpl .rpl-toast{background:#2b2622}',
+'#rpl .rpl-bq{margin:0 0 14px}',
+'#rpl .rpl-bq h3,#rpl .rpl-bres h3{margin:0 0 8px;font:700 15px/1.3 "Nunito",sans-serif;letter-spacing:0;text-transform:none;color:#2b2622}',
+'#rpl .rpl-chip{min-height:36px;padding:6px 13px;font-size:14.5px;border-width:1px}',
+'#rpl .rpl-bmore{border-top:1px solid rgba(43,38,34,.1);padding-top:6px}',
+'#rpl .rpl-bmore__t{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:4px 0;border:0;background:none;color:#2b2622;font:700 15px/1.3 "Nunito",sans-serif;cursor:pointer;text-align:left}',
+'#rpl .rpl-bmore__c{margin-left:auto;font-size:20px;color:#6b625b}',
+'#rpl .rpl-bmore__n{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:#24553f;color:#fff;font-size:12px}',
+'#rpl .rpl-bmore.is-open h3{margin-top:8px}',
+'#rpl .rpl-bres{background:none;padding:4px 0 0;border-top:1px solid rgba(43,38,34,.1);border-radius:0}',
+'#rpl .rpl-bres h3{margin-top:12px;color:#24553f}',
+'#rpl .rpl-morebtn{border:1px dashed rgba(43,38,34,.3) !important;min-height:44px}',
+'#rpl .rpl-strip-l{letter-spacing:0;text-transform:none;font-size:14px;color:#2b2622}',
+'html body aside.rpl-intro{background:#fffdf8;color:#2b2622;border:1px solid rgba(43,38,34,.12);box-shadow:none;padding:18px 20px;gap:14px;align-items:center;margin:22px 0 26px}',
+'html body aside.rpl-intro .rpl-intro__art{width:52px;height:52px;box-shadow:none}html body aside.rpl-intro .rpl-intro__art svg,html body aside.rpl-intro .rpl-intro__art img{width:52px;height:52px}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__k{color:#b8443a !important;font-size:12px !important}',
+'html body .rpl-intro.rpl-intro h2.rpl-intro__h{color:#2b2622 !important;font-size:21px !important;margin:0 0 4px !important}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__p{color:#5a514a !important;font-size:15.5px !important;margin:0 0 12px !important}',
+'html body aside.rpl-intro .rpl-intro__b{align-items:center;gap:16px}',
+'html body aside.rpl-intro .rpl-btn--main{min-height:42px;padding:8px 18px;font-size:15px;box-shadow:none;background:#24553f;border-color:#24553f;color:#fff}',
+'html body aside.rpl-intro .rpl-linkbtn{color:#24553f !important;font-weight:700;padding:6px 0}',
+'html body aside.rpl-intro p.rpl-intro__have{margin:10px 0 0 !important}',
+'@media(max-width:560px){html body aside.rpl-intro{align-items:flex-start;padding:16px}html body aside.rpl-intro .rpl-intro__art{width:40px;height:40px}html body aside.rpl-intro .rpl-intro__art svg,html body aside.rpl-intro .rpl-intro__art img{width:40px;height:40px}html body aside.rpl-intro .rpl-btn--main{flex:0 1 auto}}',
+'.rpl-add{min-height:44px;border-width:1.5px;font-weight:700}',
+'.rpl-add--svc{min-height:40px;font-size:14.5px}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1167,7 +1216,7 @@ return h + '</ul></div><div class="rpl-foot"><div class="rpl-acts"><button type=
 }
 /* ---------- v2.1: Plan it for me, the guide intro card, the December strip ---------- */
 var EN3 = {
-'build_btn': 'Plan it for me', 'build_h': 'Plan it for me', 'build_sub': 'Tell Rally a little about your family. He builds the plan, you keep what you like.',
+'build_btn': 'Plan it for me', 'build_h': 'Plan it for me', 'build_sub': 'Pick a few things. Rally does the rest.',
 'b_who': 'Who’s coming?', 'who_little': 'Little kids', 'who_kids': 'Kids', 'who_family': 'Whole family', 'who_date': 'Date night',
 'b_love': 'What do you love?', 'b_when': 'When are you free?', 'when_wk': 'This weekend', 'when_nwk': 'Next weekend', 'when_eve': 'Weeknights', 'when_xmas': 'Christmas week', 'when_any': 'Any day',
 'b_extra': 'Anything else?', 'b_free': 'Free only', 'b_indoor': 'Indoors only',
@@ -1175,12 +1224,13 @@ var EN3 = {
 'b_skip': 'Not this one', 'b_add': { one: 'Add it to my plan', other: 'Add all {n} to my plan' }, 'b_added': 'Done! Your plan is ready. Change anything you like.',
 'b_day': 'For {day}', 'b_more_days': 'Find something for {day}',
 'ty_santa': 'Santa', 'ty_lights': 'Lights', 'ty_show': 'Shows', 'ty_trains': 'Trains', 'ty_market': 'Markets', 'ty_crafts': 'Crafts', 'ty_parade': 'Parades', 'ty_story': 'Story time', 'ty_food': 'Treats', 'ty_outing': 'Outings',
-'intro_k': 'Create Your Christmas', 'intro_h': 'Build your family’s Christmas plan in 30 seconds',
-'intro_p': 'Save any event below with one tap, or let Rally build a plan for the days you’re free. It sorts itself by date and goes straight into your calendar. Free, no account.',
+'intro_k': 'Create Your Christmas', 'intro_h': 'Plan your family’s Christmas',
+'intro_p': 'Tap + on any event to save it, or let Rally pick events for your free days.',
+'b_more': 'More options',
 'intro_have': { one: 'You have {n} event on your plan', other: 'You have {n} events on your plan' }, 'strip_l': 'Your December'
 };
 for (var k3 in EN3) EN[k3] = EN3[k3];
-var BUILD = { who: 'kids', love: {}, when: { wk: 1, nwk: 1 }, day: '', free: 0, indoor: 0, skip: {}, res: [] };
+var BUILD = { more: false, who: 'kids', love: {}, when: { wk: 1, nwk: 1 }, day: '', free: 0, indoor: 0, skip: {}, res: [] };
 function canBuild() { return LANG === 'en' && cityList.length >= 4 && /^(guide|city|event)$/.test(PAGE_TYPE); }
 function sameWeekend(off) {   // the Saturday and Sunday of this weekend (off 0) or the next one (off 1)
 var d = toDate(today()), dow = d.getDay(), sat = new Date(d);
@@ -1240,10 +1290,12 @@ cityList.forEach(function (d) { typesOf(d).forEach(function (x) { if (EN['ty_' +
 var tys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 10);
 var h = head(T('build_h'), '<p>' + T('build_sub') + '</p>') + '<div class="rpl-body"><div class="rpl-build">';
 h += '<div class="rpl-bq"><h3>' + T('b_who') + '</h3><div class="rpl-chips">' + ['little', 'kids', 'family', 'date'].map(function (x) { return chip('who:' + x, BUILD.who === x, tr('who_' + x)); }).join('') + '</div></div>';
-if (tys.length) h += '<div class="rpl-bq"><h3>' + T('b_love') + '</h3><div class="rpl-chips">' + tys.map(function (x) { return chip('love:' + x, !!BUILD.love[x], tr('ty_' + x)); }).join('') + '</div></div>';
 h += '<div class="rpl-bq"><h3>' + T('b_when') + '</h3><div class="rpl-chips">' + (BUILD.day ? chip('day:' + BUILD.day, true, tr('b_day', { day: fmtDay(BUILD.day) })) : '') +
 ['wk', 'nwk', 'eve', 'xmas', 'any'].map(function (x) { return chip('when:' + x, !BUILD.day && !!w[x], tr('when_' + x)); }).join('') + '</div></div>';
-h += '<div class="rpl-bq"><h3>' + T('b_extra') + '</h3><div class="rpl-chips">' + chip('x:free', !!BUILD.free, tr('b_free')) + chip('x:indoor', !!BUILD.indoor, tr('b_indoor')) + '</div></div>';
+var nOpt = Object.keys(BUILD.love).filter(function (k) { return BUILD.love[k]; }).length + BUILD.free + BUILD.indoor;
+h += '<div class="rpl-bq rpl-bmore' + (BUILD.more ? ' is-open' : '') + '"><button type="button" class="rpl-bmore__t" id="rpl-b-more" data-bmore aria-expanded="' + (BUILD.more ? 'true' : 'false') + '">' + T('b_more') + (nOpt ? ' <span class="rpl-bmore__n">' + nOpt + '</span>' : '') + '<span aria-hidden="true" class="rpl-bmore__c">' + (BUILD.more ? '−' : '+') + '</span></button>';
+if (BUILD.more) h += (tys.length ? '<h3>' + T('b_love') + '</h3><div class="rpl-chips">' + tys.map(function (x) { return chip('love:' + x, !!BUILD.love[x], tr('ty_' + x)); }).join('') + '</div>' : '') + '<h3>' + T('b_extra') + '</h3><div class="rpl-chips">' + chip('x:free', !!BUILD.free, tr('b_free')) + chip('x:indoor', !!BUILD.indoor, tr('b_indoor')) + '</div>';
+h += '</div>';
 h += '<div class="rpl-bres" aria-live="polite"><h3>' + (res.length ? T('b_found', { n: res.length }, res.length) : T('b_none')) + '</h3>';
 if (res.length) {
 h += '<ul class="rpl-pk" role="list">';
@@ -1279,6 +1331,7 @@ else if (g === 'x') BUILD[v] = BUILD[v] ? 0 : 1;
 track('plan_build_choice', { choice: g + ':' + v });
 renderSheet(); return true;
 }
+if (t.closest('[data-bmore]')) { BUILD.more = !BUILD.more; renderSheet(); return true; }
 if ((el = t.closest('[data-bskip]'))) { BUILD.skip[el.getAttribute('data-bskip')] = 1; track('plan_build_skip', {}); renderSheet(); return true; }
 if (t.closest('[data-badd]')) {
 var res = BUILD.res || []; if (!res.length) return true;
@@ -1324,7 +1377,7 @@ var box0 = posts[posts.length - 1] || first.closest('.rtt-post') || first.parent
 while (at.parentNode && at.parentNode !== box0 && box0.contains(at.parentNode)) at = at.parentNode;   // the guide's own block, never inside a fold
 var box = document.createElement('aside'); box.className = 'rpl-intro'; box.setAttribute('aria-label', tr('intro_k'));
 box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><h2 class="rpl-intro__h">' + T('intro_h') + '</h2><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
-'<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + ICON.plus + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-btn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
+'<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-linkbtn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
 at.parentNode.insertBefore(box, at);
 box.addEventListener('click', function (e) {
 var b = e.target.closest('[data-intro]'); if (!b) return; touch();
@@ -1410,19 +1463,18 @@ h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
 } else {
 var s = sorted(), sm = summary();
 h = head(T('share_title'), trackHtml(sm)) +
-'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + badgeHtml() + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
+'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
 '<div class="rpl-acts">' + (isSaved()
 ? (function () {
 var nx = nextAfter(cur ? cur.k : '');
 return '<button type="button" class="rpl-btn rpl-btn--main" data-ics>' + ICON.cal + T('add_to_my_calendar') + '</button>' +
-(nx ? '<a class="rpl-btn" href="' + esc(itemUrl(nx.d)) + '" data-rpl-go="' + esc(nx.d.k) + '" data-next>' + T('next_event') + ' <span aria-hidden="true">→</span></a>' : '') +
-'<button type="button" class="rpl-btn" data-share' + (nx ? '' : ' style="grid-column:1/-1"') + '>' + ICON.share + T('send_to_someone') + '</button>';
+'<button type="button" class="rpl-btn" data-share style="grid-column:1/-1">' + ICON.share + T('send_to_someone') + '</button>';
 })()
 : (function () {
 var nx = nextAfter(cur ? cur.k : ''), saveB = function (main) { return '<button type="button" class="rpl-btn' + (main ? ' rpl-btn--main' : '') + '" data-savebtn>' + ICON.save + T('save_my_plan') + '</button>'; },
 nextB = function (main) { return nx ? '<a class="rpl-btn' + (main ? ' rpl-btn--main' : '') + '" href="' + esc(itemUrl(nx.d)) + '" data-rpl-go="' + esc(nx.d.k) + '" data-next>' + (main ? T('pick_next_event') : T('next_event')) + ' <span aria-hidden="true">→</span></a>' : ''; },
 shareB = '<button type="button" class="rpl-btn" data-share' + (nx ? '' : ' style="grid-column:1/-1"') + '>' + ICON.share + T('send_to_someone') + '</button>';
-return saveB(true) + nextB(false) + shareB;
+return saveB(true) + '<button type="button" class="rpl-btn" data-share style="grid-column:1/-1">' + ICON.share + T('send_to_someone') + '</button>';
 })()) + '</div>' +
 '</div>';
 }
@@ -1576,7 +1628,7 @@ h += '<li class="rpl-bdi' + (b[q[0]] ? ' is-on' : '') + '">' + BDI[q[0]] + '<b>'
 return h + '</ul></div>';
 }
 var bdT = 0;
-function checkBadges() {
+function checkBadges() { if (CFG.badges !== true) return;
 if (bdT || !plan.touched || !count()) return;
 var b = badges(), had = plan.bd || {}, fresh = ['free', 'train', 'eve'].filter(function (k) { return b[k] && !had[k]; });
 if (!fresh.length) return;
