@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T09:24Z",
+ "generated": "2026-12-04T15:22Z",
  "season": 2026,
  "total": {
   "trains": 261,
@@ -198,7 +198,7 @@
    "free": 0,
    "first": "2026-11-14",
    "last": "2027-01-03",
-   "low": 5.0,
+   "low": 5,
    "title": "Indiana Christmas Trains & Polar Express 2026: French Lick"
   },
   "iowa": {
@@ -419,7 +419,7 @@
    "free": 0,
    "first": "2026-12-05",
    "last": "2026-12-24",
-   "low": 15.0,
+   "low": 15.84,
    "title": "New Mexico Christmas Train Rides 2026: Lamy, Chama & More"
   },
   "new-york": {
@@ -510,7 +510,7 @@
    "free": 0,
    "first": "2026-11-21",
    "last": "2026-12-30",
-   "low": 1.0,
+   "low": 2.0,
    "title": "Pennsylvania Christmas Train Rides 2026: Scranton & More"
   },
   "rhode-island": {
@@ -562,7 +562,7 @@
    "free": 0,
    "first": "2026-11-06",
    "last": "2027-01-10",
-   "low": 20.0,
+   "low": 17,
    "title": "Tennessee Christmas Train Rides 2026: Chattanooga, Delano & More"
   },
   "texas": {
@@ -1212,7 +1212,7 @@
    "near_city": [
     "/christmas-events/huntsville-al",
     "Huntsville",
-    15,
+    13,
     0
    ]
   },
@@ -1372,7 +1372,7 @@
    "near_city": [
     "/christmas-events/huntsville-al",
     "Huntsville",
-    15,
+    13,
     0
    ]
   },
@@ -1721,7 +1721,7 @@
    "near_city": [
     "/christmas-events/foley-al",
     "Foley",
-    4,
+    3,
     11
    ]
   },
@@ -1924,7 +1924,7 @@
    "near_city": [
     "/christmas-events/anchorage-ak",
     "Anchorage",
-    17,
+    16,
     0
    ]
   },
@@ -3080,7 +3080,7 @@
    "near_city": [
     "/christmas-events/springdale-ar",
     "Springdale",
-    15,
+    13,
     0
    ]
   },
@@ -3135,9 +3135,9 @@
    "length": "About 1 hour round trip, Van Buren to Rudy",
    "minutes": 60,
    "included": "Hot cocoa and cookies, Christmas music and stories, and a visit from Santa",
-   "price": "Similar to the Springdale train; see the railroad's booking page by date and seat",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $30 adults (13 and up) and $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50, dome $48 and $36; toddlers under 3 on a lap $2",
+   "price_low": 21.5,
+   "price_high": 48,
    "free": false,
    "tickets": "On sale now; as of Nov 2, 2026 every departure still has seats",
    "sold_out": false,
@@ -3199,6 +3199,35 @@
    "sched_src": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
    "sched_checked": "2026-12-03",
    "departures": 23,
+   "tiers": [
+    [
+     "Coach, child (3-12)",
+     21.5
+    ],
+    [
+     "Coach, adult (13+)",
+     30
+    ],
+    [
+     "Silver Feather downstairs, child",
+     27.5
+    ],
+    [
+     "Silver Feather downstairs, adult",
+     38
+    ],
+    [
+     "Silver Feather dome, child",
+     36
+    ],
+    [
+     "Silver Feather dome, adult",
+     48
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Arkansas & Missouri Railroad's Holiday Express Pajama Train runs from the old Frisco depot on Main Street in Van Buren, across the Arkansas River from Fort Smith, for one week only: December 3 to 9, 2026. The hour-long round trip heads to Rudy and back with hot cocoa and cookies, Christmas music and stories, and Santa greeting passengers and posing for photos. Coach is $30 for adults and $21.50 for children 3 to 12, and every Van Buren train still had seats when this page was checked.",
     "sections": [
@@ -3489,7 +3518,7 @@
    "near_city": [
     "/christmas-events/rogers-ar",
     "Rogers",
-    16,
+    15,
     24
    ]
   },
@@ -3579,7 +3608,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3588,11 +3617,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -3884,7 +3913,7 @@
    "near_city": [
     "/christmas-events/sacramento-ca",
     "Sacramento",
-    28,
+    27,
     0
    ]
   },
@@ -5505,9 +5534,9 @@
    "length": "About 2 hours, 16 miles round trip",
    "minutes": 120,
    "included": "Cocoa, cookies, games and music on the way to Mr. Skunk’s workshop, plus Santa",
-   "price": "Check the Skunk Train calendar; VIP tickets add early boarding and a keepsake gift",
-   "price_low": null,
-   "price_high": null,
+   "price": "$89.45 a seat; VIP seats $117.95 with early boarding; Noyo Presidential Class (21 and up) $203.50; dogs $16.49; lap infants free",
+   "price_low": 89.45,
+   "price_high": 203.5,
    "free": false,
    "tickets": "On sale on the Skunk Train calendar",
    "sold_out": false,
@@ -5574,14 +5603,24 @@
    ],
    "tiers": [
     [
-     "Per person",
-     89.45,
-     "from"
+     "Seat",
+     89.45
+    ],
+    [
+     "VIP seat",
+     117.95
+    ],
+    [
+     "Noyo Presidential Class (21+)",
+     203.5
     ]
    ],
    "sched_src": "https://www.skunktrain.com/trains/magical-christmas-train/",
    "sched_checked": "2026-12-02",
    "departures": 31,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Mr. Skunk and the Giant Christmas Tree is the Skunk Train's two-hour holiday ride from the Willits Depot, 299 East Commercial Street, into the Mendocino County redwoods. Elves lead carols and games while cocoa and cookies go around, and the train stops at Mr. Skunk's workshop at a decorated living redwood the railroad bills as the world's largest living Christmas tree. Dogs can ride too.",
     "sections": [
@@ -6312,9 +6351,9 @@
    "length": "A short ride on the club’s ride-on scale railroad",
    "minutes": 240,
    "included": "Santa Train rides on the club’s scale trains",
-   "price": "Not posted",
-   "price_low": null,
-   "price_high": null,
+   "price": "$12.72 for adults (11 and up) and children 3 to 10; 2 and under free",
+   "price_low": 12.72,
+   "price_high": 12.72,
    "free": false,
    "tickets": "No advance tickets posted as of Nov 2, 2026; rides are at the track",
    "sold_out": false,
@@ -6361,6 +6400,15 @@
    "sched_src": "https://www.svlsrm.org/schedule.php",
    "sched_checked": "2026-12-02",
    "departures": 4,
+   "tiers": [
+    [
+     "Adult (11+) or child (3-10)",
+     12.72
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Sacramento Valley Live Steamers Santa Train is a small, inexpensive outing: a ride on a scale railroad through Hagan Community Park in Rancho Cordova to Santa's Oasis, where Santa waits for photos with your family, then back to Cordova Station. It runs on two December weekends, 10:30 am to 2:30 pm, and tickets are about $13 each.",
     "sections": [
@@ -8495,9 +8543,9 @@
    "length": "About 2 hours round trip",
    "minutes": 120,
    "included": "Heated lounge and coach cars, a snow globe photo in the open-air car, half-narrated scenery, and a chance to meet Santa, Mrs. Claus or an elf",
-   "price": "From $80, fees included",
-   "price_low": 80.0,
-   "price_high": 80.0,
+   "price": "Holiday Coach (enclosed cars 1002 and 1004) $71.60, heated Coach 1007 $87.50, Lounge Car booth seats $98.10, all per person",
+   "price_low": 71.6,
+   "price_high": 98.1,
    "free": false,
    "tickets": "On sale now; as of Nov 2, 2026 every date still has seats; tends to sell out",
    "sold_out": false,
@@ -8685,14 +8733,24 @@
    },
    "tiers": [
     [
-     "All ages",
-     80.0,
-     "from"
+     "Holiday Coach (enclosed)",
+     71.6
+    ],
+    [
+     "Heated Coach 1007",
+     87.5
+    ],
+    [
+     "Lounge Car booth seat",
+     98.1
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
    "sched_checked": "2026-12-03",
    "departures": 88,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Leadville Railroad's Holiday Express is a two-hour round trip from the depot at 326 E. 7th St. in Leadville, up through the San Isabel National Forest at 10,152 feet, with a stop at Santa's Mountain Outpost where Santa comes aboard to greet riders and pose for photos. It runs most days into January, and when this page was checked almost every December date still had seats.",
     "sections": [
@@ -9800,9 +9858,9 @@
    "length": "About 90 minutes",
    "minutes": 90,
    "included": "Santa, Mrs. Claus, elves and reindeer visiting the cars, carols, and a gift, a bell and a cookie for every child",
-   "price": "Coach seats sold as a bench for two; lounge seats and private lounges cost more; see the museum's fare list",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+   "price_low": 37.1,
+   "price_high": 111.3,
    "free": false,
    "tickets": "On sale now; trains frequently sell out",
    "sold_out": false,
@@ -9876,44 +9934,28 @@
    },
    "tiers": [
     [
-     "Coach seat (group of 2)",
-     70.0,
-     ""
+     "Coach seats (2)",
+     74.2
     ],
     [
-     "Santa's Lounge",
-     80.0,
-     ""
+     "Naugatuck or Santa's Lounge seat",
+     84.8
     ],
     [
-     "Naugatuck Lounge",
-     80.0,
-     ""
+     "Sky Lounge swivel seat",
+     111.3
     ],
     [
-     "Hi-Level Coach (group of 2)",
-     140.0,
-     ""
-    ],
-    [
-     "Premium Coach (group of 2)",
-     140.0,
-     ""
-    ],
-    [
-     "Sky Lounge (group of 2)",
-     210.0,
-     ""
-    ],
-    [
-     "Lower Lounge (16-person private)",
-     1600.0,
-     ""
+     "Premium or High Level coach (2)",
+     148.4
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 20,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Railroad Museum of New England's Santa Express is its afternoon Christmas train from Thomaston Station: Santa, Mrs. Claus, elves and reindeer visit passengers as the train runs through the winter woods of the Naugatuck Valley, and every child gets a gift from Santa's toy bag, a bell and a cookie. It leaves at noon and 2:15 pm on Fridays, Saturdays and Sundays, December 4 to 6, 11 to 13 and 18 to 20, plus Wednesday December 23, 2026.",
     "sections": [
@@ -10142,9 +10184,9 @@
    "length": "An evening round trip with a stop at Santa's Workshop",
    "minutes": null,
    "included": "A lit train, a stop at Santa's Workshop to pick up Santa and Mrs. Claus, visits in every car, elves and reindeer, carols, and a gift, bell and cookie for each child",
-   "price": "Coach about $35 a seat (sold as a pair); lounge seats about $80; snack boxes and premium parking extra",
-   "price_low": 35.0,
-   "price_high": 80.0,
+   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+   "price_low": 37.1,
+   "price_high": 111.3,
    "free": false,
    "tickets": "On sale now; as of Nov 2, 2026 every date still has seats, though the Dec 5 5:00 pm train no longer shows any; frequently sells out",
    "sold_out": false,
@@ -10226,44 +10268,28 @@
    },
    "tiers": [
     [
-     "Coach seat (group of 2)",
-     70.0,
-     ""
+     "Coach seats (2)",
+     74.2
     ],
     [
-     "Santa's Lounge",
-     80.0,
-     ""
+     "Naugatuck or Santa's Lounge seat",
+     84.8
     ],
     [
-     "Naugatuck Lounge",
-     80.0,
-     ""
+     "Sky Lounge swivel seat",
+     111.3
     ],
     [
-     "Hi-Level Coach (group of 2)",
-     140.0,
-     ""
-    ],
-    [
-     "Premium Coach (group of 2)",
-     140.0,
-     ""
-    ],
-    [
-     "Sky Lounge (group of 2)",
-     210.0,
-     ""
-    ],
-    [
-     "Lower Lounge (16-person private)",
-     1600.0,
-     ""
+     "Premium or High Level coach (2)",
+     148.4
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 22,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm on December 3 to 6, 10 to 13 and 17 to 23, 2026.",
     "sections": [
@@ -10770,7 +10796,7 @@
    "near_city": [
     "/christmas-events/danbury-ct",
     "Danbury",
-    8,
+    7,
     0
    ]
   },
@@ -10844,16 +10870,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11150,16 +11176,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11314,9 +11340,9 @@
    "length": "About 60 to 65 minutes round trip",
    "minutes": 60,
    "included": "Santa riding the train, greeting everyone, posing for photos and giving every child a treat",
-   "price": "From $25 in coach; parlor car seats and a private caboose cost more; under 2 free",
-   "price_low": 25.0,
-   "price_high": 25.0,
+   "price": "$29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; under 2 free",
+   "price_low": 25,
+   "price_high": 29,
    "free": false,
    "tickets": "On sale now; reservations strongly encouraged",
    "sold_out": false,
@@ -11386,6 +11412,23 @@
    "sched_src": "https://wwrr.com/schedule/",
    "sched_checked": "2026-12-02",
    "departures": 21,
+   "tiers": [
+    [
+     "Child (2-12)",
+     25
+    ],
+    [
+     "Senior (60+)",
+     28
+    ],
+    [
+     "Adult (13-59)",
+     29
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707399/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
     "sections": [
@@ -11591,9 +11634,9 @@
    "length": "About 60 minutes",
    "minutes": 60,
    "included": "Heated, 100-year-old coaches covered in thousands of lights, and decorated homes and yards along the line; no Santa on this train",
-   "price": "From $18 in coach; parlor and caboose options cost more",
-   "price_low": 18.0,
-   "price_high": 18.0,
+   "price": "$20 adults 13 to 59, $19 seniors 60 and up, $18 children 2 to 12; under 2 free",
+   "price_low": 18,
+   "price_high": 20,
    "free": false,
    "tickets": "On sale now",
    "sold_out": false,
@@ -11714,6 +11757,23 @@
    "sched_src": "https://wwrr.com/schedule/",
    "sched_checked": "2026-12-02",
    "departures": 48,
+   "tiers": [
+    [
+     "Child (2-12)",
+     18
+    ],
+    [
+     "Senior (60+)",
+     19
+    ],
+    [
+     "Adult (13-59)",
+     20
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most dates from December 3 to 31, 2026. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
     "sections": [
@@ -12098,9 +12158,9 @@
    "length": "About 3 hours 45 minutes in all: 45 minutes each way plus about 2 and a half hours at the North Pole",
    "minutes": 225,
    "included": "Unlimited cookies and hot chocolate, campfires, holiday entertainment, a visit with Santa and a gift for every child",
-   "price": "Varies by date, class and age; open-air coach, enclosed First Class, or a private caboose for up to 16",
-   "price_low": null,
-   "price_high": null,
+   "price": "Open-window or open-air coach $37 to $57 adults and $30.50 to $48 children, depending on the date; lap babies under 1 free",
+   "price_low": 30.5,
+   "price_high": 57,
    "free": false,
    "tickets": "On sale now, with many departures sold out as of Nov 2, 2026: private cabooses sold out every night; Excursion Class sold out except Dec 11 at 5:15 and Dec 20 at 7:15; 5:15 pm coach sold out Nov 27 and 28, Dec 4 to 6, Dec 11 to 13 and Dec 18 to 22; First Class sold out at 5:15 on Nov 28, Dec 5 and Dec 19; 7:15 pm coach seats left every night it runs",
    "sold_out": false,
@@ -12197,6 +12257,21 @@
    "sched_src": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
    "sched_checked": "2026-12-03",
    "departures": 29,
+   "tiers": [
+    [
+     "Coach, child",
+     30.5,
+     "up to $48 by date"
+    ],
+    [
+     "Coach, adult",
+     37,
+     "up to $57 by date"
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. When this page was checked, Coach and First Class still showed dates through December 22, but some departures were full, Excursion Class was down to December 4, 5 and 18, and the private cabooses were sold out.",
     "sections": [
@@ -12526,9 +12601,9 @@
    "length": "About 2 hours round trip",
    "minutes": 120,
    "included": "Lights, holiday decorations and carols, cookies, and a visit from Santa midway with a commemorative gift for every child",
-   "price": "Fares on the operator’s site",
-   "price_low": null,
-   "price_high": null,
+   "price": "Deluxe coach $50 children 4 to 14 and $60 adults; open-air car $60; first class $95 to $105; Palmdale family table for four $340",
+   "price_low": 50,
+   "price_high": 105,
    "free": false,
    "tickets": "On sale now; seats left on all four dates as of Nov 2, 2026",
    "sold_out": false,
@@ -12620,6 +12695,9 @@
    "sched_src": "https://sugarexpress.com/santa-express-sebring/",
    "sched_checked": "2026-12-02",
    "departures": 12,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring on December 6, 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child. Every date still had seats on December 2.",
     "sections": [
@@ -13061,7 +13139,7 @@
    "near_city": [
     "/christmas-events/pensacola-fl",
     "Pensacola",
-    16,
+    15,
     15
    ]
   },
@@ -14567,18 +14645,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
-    "addressRegion": "GA",
-    "postalCode": "31401",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -17341,9 +17411,9 @@
    "length": "A short ride on one of the museum's railroads",
    "minutes": null,
    "included": "Santa in a real railroad caboose, hot cocoa at Doc's Soda Fountain, and a ride in open or enclosed coaches",
-   "price": "Train tickets from $5; no admission charge for the event and free parking",
-   "price_low": 5.0,
-   "price_high": 5.0,
+   "price": "Train tickets $9 adults (13 and up) and $5 children 4 to 12; 3 and under free; no admission charge for the event",
+   "price_low": 5,
+   "price_high": 9,
    "free": false,
    "tickets": "On sale now",
    "sold_out": false,
@@ -17394,6 +17464,19 @@
    "sched_src": "https://hesston.org/ccx",
    "sched_checked": "2026-12-02",
    "departures": 8,
+   "tiers": [
+    [
+     "Child (4-12)",
+     5
+    ],
+    [
+     "Adult (13+)",
+     9
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/hesston/items/715919/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
     "sections": [
@@ -17736,7 +17819,7 @@
    "near_city": [
     "/christmas-events/indianapolis-in",
     "Indianapolis",
-    30,
+    29,
     0
    ]
   },
@@ -18163,7 +18246,7 @@
    "near_city": [
     "/christmas-events/ames-ia",
     "Ames",
-    5,
+    4,
     13
    ]
   },
@@ -18874,7 +18957,7 @@
    "near_city": [
     "/christmas-events/wichita-ks",
     "Wichita",
-    40,
+    38,
     0
    ]
   },
@@ -19405,7 +19488,7 @@
    "near_city": [
     "/christmas-events/bardstown-ky",
     "Bardstown",
-    4,
+    3,
     13
    ]
   },
@@ -19687,9 +19770,9 @@
    "length": "A 30-minute train ride each way, about 2 hours 45 minutes in all",
    "minutes": 165,
    "included": "A train ride to Gethsemane, a shuttle to The Legacy at Log Still for a brunch buffet, activities and a meet and greet with Santa, and the train ride back",
-   "price": "Fares on the operator's site",
-   "price_low": null,
-   "price_high": null,
+   "price": "$73 adults (13 and up) and $58 children 2 to 12",
+   "price_low": 58,
+   "price_high": 73,
    "free": false,
    "tickets": "On sale now; seats left on both dates as of November 2, 2026; reservations required",
    "sold_out": false,
@@ -19729,19 +19812,20 @@
    },
    "tiers": [
     [
-     "Child (2 and up)",
-     58.0,
-     ""
+     "Child (2-12)",
+     58
     ],
     [
-     "Adult",
-     73.0,
-     ""
+     "Adult (13+)",
+     73
     ]
    ],
    "sched_src": "https://kyrail.org/train-rides/10/",
    "sched_checked": "2026-12-02",
    "departures": 2,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/kyrail/items/439788/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Brunch with Santa is the Kentucky Railway Museum's Sunday morning outing: a 30-minute train from New Haven to Gethsemane, a shuttle to The Legacy at Log Still for a buffet, crafts and Santa, and the train home. It runs December 13 and 20, 2026, at 9:45 am, and both Sundays still had room when we checked on December 2, when the museum's other Santa trains were full or nearly so.",
     "sections": [
@@ -19844,7 +19928,7 @@
    "near_city": [
     "/christmas-events/bardstown-ky",
     "Bardstown",
-    4,
+    3,
     13
    ]
   },
@@ -20223,7 +20307,7 @@
    "near_city": [
     "/christmas-events/bardstown-ky",
     "Bardstown",
-    4,
+    3,
     0
    ]
   },
@@ -20365,7 +20449,7 @@
    "near_city": [
     "/christmas-events/new-orleans-la",
     "New Orleans",
-    30,
+    29,
     0
    ]
   },
@@ -20422,10 +20506,18 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/new-orleans-streetcars-louisiana",
+   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
+   "museum_address": {
+    "name": "Louisiana Steam Train Association",
+    "streetAddress": "148 Museum Street",
+    "addressLocality": "Garyville",
+    "addressRegion": "LA",
+    "postalCode": "70051",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -20501,7 +20593,7 @@
    "near_city": [
     "/christmas-events/new-orleans-la",
     "New Orleans",
-    30,
+    29,
     0
    ]
   },
@@ -20636,7 +20728,7 @@
    "near_city": [
     "/christmas-events/new-orleans-la",
     "New Orleans",
-    30,
+    29,
     0
    ]
   },
@@ -22415,7 +22507,7 @@
    "near_city": [
     "/christmas-events/baltimore-md",
     "Baltimore",
-    38,
+    35,
     0
    ]
   },
@@ -23217,9 +23309,9 @@
    "length": "About 1 hour 10 minutes",
    "minutes": 70,
    "included": "An evening holiday lights train ride; the railroad has not posted more details",
-   "price": "Fares on the operator's site",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $30 adults (13 and up) and $28 children 2 to 12; table car seats for four $150; private cabooses from $500",
+   "price_low": 28,
+   "price_high": 30,
    "free": false,
    "tickets": "On sale now; seats left on all three nights as of November 2, 2026",
    "sold_out": false,
@@ -23263,6 +23355,23 @@
    "sched_src": "https://wsrr.org/train-fares/",
    "sched_checked": "2026-12-02",
    "departures": 3,
+   "tiers": [
+    [
+     "Coach, child (2-12)",
+     28
+    ],
+    [
+     "Coach, adult (13+)",
+     30
+    ],
+    [
+     "Table car (seats 4)",
+     150
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/wsrr/items/751583/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings, December 4, 11 and 18, 2026, at 6:00 pm from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display. All three dates were bookable when this page was checked.",
     "sections": [
@@ -24831,7 +24940,7 @@
    "near_city": [
     "/christmas-events/allendale-mi",
     "Allendale",
-    6,
+    5,
     6
    ]
   },
@@ -25365,7 +25474,7 @@
    "near_city": [
     "/christmas-events/ann-arbor-mi",
     "Ann Arbor",
-    7,
+    6,
     19
    ]
   },
@@ -26691,7 +26800,7 @@
    "near_city": [
     "/christmas-events/chanhassen-mn",
     "Chanhassen",
-    5,
+    3,
     3
    ]
   },
@@ -27240,7 +27349,7 @@
    "near_city": [
     "/christmas-events/gulfport-ms",
     "Gulfport",
-    4,
+    3,
     0
    ]
   },
@@ -27282,9 +27391,9 @@
    "length": "An evening event, 5:30 to 8:00 pm",
    "minutes": null,
    "included": "More than 2 million holiday lights, a holiday train ride, arts and crafts and Santa (Santa is there on the nights before Christmas, not on December 26)",
-   "price": "Fares on the operator's site",
-   "price_low": null,
-   "price_high": null,
+   "price": "$25 for everyone 3 and up; 2 and under free",
+   "price_low": 25,
+   "price_high": 25,
    "free": false,
    "tickets": "On sale now: pre-register online or buy at the door, as of November 2, 2026",
    "sold_out": false,
@@ -27339,6 +27448,9 @@
    "sched_src": "https://traintastic.com/events/holiday-lights/",
    "sched_checked": "2026-12-02",
    "departures": 7,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm on Fridays and Saturdays, December 4, 5, 11, 18 and 19, plus Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under. Every date was bookable when this page was checked.",
     "sections": [
@@ -27426,7 +27538,7 @@
    "near_city": [
     "/christmas-events/gulfport-ms",
     "Gulfport",
-    4,
+    3,
     0
    ]
   },
@@ -28035,7 +28147,7 @@
    "near_city": [
     "/christmas-events/neosho-mo",
     "Neosho",
-    4,
+    3,
     25
    ]
   },
@@ -28861,7 +28973,7 @@
    "museum": "/museums/nevada-state-railroad-museum-carson-city",
    "lat": 39.15306,
    "lng": -119.74737,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-carson-city-nv-christmas-dec-5-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "Santa Train at Nevada State Railroad Museum, Carson City",
    "ev_start": "2026-12-05T10:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -29042,7 +29154,7 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "Santa Train at Nevada State Railroad Museum, Boulder City",
    "ev_start": "2026-11-28T09:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -29291,7 +29403,7 @@
    "near_city": [
     "/christmas-events/henderson-nv",
     "Henderson",
-    16,
+    15,
     13
    ]
   },
@@ -29356,7 +29468,7 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "North Pole Express at Nevada State Railroad Museum, Boulder City",
    "ev_start": "2026-11-28T17:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -29581,7 +29693,7 @@
    "near_city": [
     "/christmas-events/henderson-nv",
     "Henderson",
-    16,
+    15,
     13
    ]
   },
@@ -29881,7 +29993,7 @@
    "museum": "/museums/virginia-and-truckee-railroad-virginia-city-nevada",
    "lat": 39.30747,
    "lng": -119.64827,
-   "image": "https://www.rallytakesthetrain.com/img/events/electric-holiday-train-o-lights-virginia-city-nv-christmas-nov-27-to-dec-19-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "the Electric Holiday Train O' Lights",
    "ev_start": "2026-11-27T17:00:00-08:00",
    "ev_end": "2026-12-19",
@@ -30344,9 +30456,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Christmas music, decorations, cookies, elves, and a visit from Santa and Mrs. Claus",
-   "price": "From $26.96 in Coach; First Class tables and Premier seats with a bell and first access to Santa photos cost more",
+   "price": "Coach $29.79 adults (13 and up) and $26.96 children 3 to 12; toddlers free; First Class tables and Premier seats cost more",
    "price_low": 26.96,
-   "price_high": 26.96,
+   "price_high": 29.79,
    "free": false,
    "tickets": "On sale now; reservations required; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -30420,6 +30532,19 @@
    "sched_src": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
    "sched_checked": "2026-12-03",
    "departures": 17,
+   "tiers": [
+    [
+     "Coach, child (3-12)",
+     26.96
+    ],
+    [
+     "Coach, adult (13+)",
+     29.79
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Every December date was bookable when this page was checked. Coach is about $27 for children.",
     "sections": [
@@ -31961,7 +32086,7 @@
    "near_city": [
     "/christmas-events/new-hope-pa",
     "New Hope",
-    7,
+    6,
     11
    ]
   },
@@ -32099,7 +32224,7 @@
    "near_city": [
     "/christmas-events/wayne-nj",
     "Wayne",
-    2,
+    1,
     0
    ]
   },
@@ -32147,9 +32272,9 @@
    "length": "See the railroad's site",
    "minutes": null,
    "included": "A decorated train with Santa visiting families on board",
-   "price": "Coach and First Class tickets on sale; see the booking page for prices",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $38.95 to $40.95 adults (13 and up) and $34.95 to $36.95 children 2 to 12, depending on the date; under 2 free",
+   "price_low": 34.95,
+   "price_high": 40.95,
    "free": false,
    "tickets": "On sale now for Nov 28 and 29; Dec 5 and 6, 11 to 13, 18 to 20 and 23; Coach seats left on every date as of Nov 2, 2026, while some lounge and private suite seats are sold out",
    "sold_out": false,
@@ -32218,6 +32343,21 @@
    "sched_src": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
    "sched_checked": "2026-12-03",
    "departures": 24,
+   "tiers": [
+    [
+     "Coach, child (2-12)",
+     34.95,
+     "up to $36.95 by date"
+    ],
+    [
+     "Coach, adult (13+)",
+     38.95,
+     "up to $40.95 by date"
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. When this page was checked, coach seats were still on sale from Richland on December 6, 13 and 20 and from Tuckahoe on December 5, 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
     "sections": [
@@ -32344,9 +32484,9 @@
    "length": "35 to 75 minutes, depending on the train",
    "minutes": 35,
    "included": "The 60-minute Santa Claus Special with a gift for every child, a 75-minute candlelight ride with Santa, a short family Christmas train, and a new Breakfast with Santa train",
-   "price": "Shortest rides from $29",
-   "price_low": 29.0,
-   "price_high": 29.0,
+   "price": "Santa Claus Special coach $45 adults (13 and up), $35 children 4 to 12, $5 toddlers 3 and under; first-class table cars and private cabooses cost more",
+   "price_low": 35,
+   "price_high": 45,
    "free": false,
    "tickets": "On sale now; Santa Claus Special seats left on every date as of Nov 2, 2026; Breakfast with Santa has only a few seats left on each date",
    "sold_out": false,
@@ -32435,14 +32575,20 @@
    },
    "tiers": [
     [
-     "Per ticket",
-     45.0,
-     "from"
+     "Coach, child (4-12)",
+     35
+    ],
+    [
+     "Coach, adult (13+)",
+     45
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
    "sched_checked": "2026-12-03",
    "departures": 41,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. When this page was checked, coach seats at $45 were still on sale for December 4, 6, 11, 13 and 18 to 23, 2026; December 5 and 12 were full in coach.",
     "sections": [
@@ -32516,7 +32662,7 @@
    "near_city": [
     "/christmas-events/swedesboro-nj",
     "Swedesboro",
-    2,
+    1,
     7
    ]
   },
@@ -33003,9 +33149,9 @@
    "length": "A short round trip from Chama to Dalton and back",
    "minutes": 30,
    "included": "An onboard visit with Santa, hot chocolate, a holiday cookie and a candy cane",
-   "price": "Coach $25 adults (11 and up) and $15 children 2 to 10; Deluxe $50 and $35; under 2 free on a lap",
-   "price_low": 15.0,
-   "price_high": 50.0,
+   "price": "$26.40 adults (11 and up) and $15.84 children 2 to 10; under 2 free",
+   "price_low": 15.84,
+   "price_high": 26.4,
    "free": false,
    "tickets": "On sale now; Coach seats left on all six trains as of Nov 2, 2026; Deluxe is sold out on the 10:00 am trains both days and down to a few seats on the others",
    "sold_out": false,
@@ -33049,34 +33195,20 @@
    },
    "tiers": [
     [
-     "Infant (under 2)",
-     0.0,
-     ""
+     "Child (2-10)",
+     15.84
     ],
     [
-     "Coach child (2-10)",
-     15.0,
-     ""
-    ],
-    [
-     "Coach adult (11+)",
-     25.0,
-     ""
-    ],
-    [
-     "Deluxe child (2-10)",
-     35.0,
-     ""
-    ],
-    [
-     "Deluxe adult (11+)",
-     50.0,
-     ""
+     "Adult (11+)",
+     26.4
     ]
    ],
    "sched_src": "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/",
    "sched_checked": "2026-12-02",
    "departures": 6,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/580730/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Cumbres and Toltec Scenic Railroad's Santa's Holiday Express runs from the Chama Depot, 500 Terrace Avenue, on just two days, Saturday and Sunday, December 5 and 6, 2026, at 10:00 am, 1:00 and 3:00 pm. Santa joins the train to meet children and pose for photos, with hot chocolate, holiday treats and candy canes. Coach is $25 for adults 11 and up and $15 for children 2 to 10. Every coach train was open when this page was checked; the deluxe car was nearly full.",
     "sections": [
@@ -33930,7 +34062,7 @@
    "near_city": [
     "/christmas-events/southold-ny",
     "Southold",
-    7,
+    6,
     21
    ]
   },
@@ -33979,9 +34111,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Cookies, hot chocolate and candy canes; seats range from single coach seats to a heated private lounge or the caboose",
-   "price": "2026 fares: Coach $40 adults (13+), $30 children 12 and under; Lounge Car $45 and $35; First Class $50 and $40 (private table for 4, $200); lap children 1 to 3 $16 to $18; infants under 1 free; private caboose for up to 15 $890; locomotive cab ride $200",
-   "price_low": 16.0,
-   "price_high": 50.0,
+   "price": "Standard cars $40 adults (13 and up) and $30 children 12 and under; Deluxe Coach and Lounge Car $45 and $35; First Class $50 and $40 (private table for four $200); lap children 1 to 3 $18; under 1 free",
+   "price_low": 30,
+   "price_high": 50,
    "free": false,
    "tickets": "On sale now; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -34071,64 +34203,36 @@
    },
    "tiers": [
     [
-     "Infant under 1 (lap)",
-     0.0,
-     ""
+     "Standard, child (12 and under)",
+     30
     ],
     [
-     "Lap child (1-3)",
-     16.0,
-     "$18 in some cars"
+     "Standard, adult (13+)",
+     40
     ],
     [
-     "Child (12 and under), standard coach",
-     30.0,
-     ""
+     "Deluxe Coach or Lounge, child",
+     35
     ],
     [
-     "Adult (13+), standard coach",
-     40.0,
-     ""
+     "Deluxe Coach or Lounge, adult",
+     45
     ],
     [
-     "Child, lounge car",
-     35.0,
-     ""
+     "First Class, child",
+     40
     ],
     [
-     "Adult, lounge car",
-     45.0,
-     ""
-    ],
-    [
-     "Child, first class",
-     40.0,
-     ""
-    ],
-    [
-     "Adult, first class",
-     50.0,
-     ""
-    ],
-    [
-     "First Class private table (4)",
-     200.0,
-     ""
-    ],
-    [
-     "Locomotive cab ride",
-     200.0,
-     ""
-    ],
-    [
-     "Private caboose (up to 15)",
-     890.0,
-     ""
+     "First Class, adult",
+     50
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 34,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
@@ -34449,9 +34553,9 @@
    "length": "About 2.5 hours, Milford to Cooperstown and back",
    "minutes": 150,
    "included": "Goodies, holiday lights, and Santa, Mrs. Claus and their helpers",
-   "price": "Check the railroad's booking page",
-   "price_low": null,
-   "price_high": null,
+   "price": "Standard coach $32 adults (13 and up), $27 seniors 62 and up and children 2 to 12; under 2 free; premium coach, lounge and table seats cost more",
+   "price_low": 27,
+   "price_high": 32,
    "free": false,
    "tickets": "On sale now; standard coach seats left on every train as of Nov 2, 2026, but Coach Tables and Lounge Seats are sold out on most trains",
    "sold_out": false,
@@ -34504,6 +34608,19 @@
    "sched_src": "https://www.cooperstowntrain.com/",
    "sched_checked": "2026-12-02",
    "departures": 6,
+   "tiers": [
+    [
+     "Standard coach, child (2-12) or senior",
+     27
+    ],
+    [
+     "Standard coach, adult (13+)",
+     32
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Cooperstown and Charlotte Valley Railroad's Santa Claus Express is a two and a half hour daytime ride from the restored 1869 depot at 136 East Main Street in Milford, 10 miles round trip along the upper Susquehanna, with Santa, Mrs. Claus and their helpers entertaining the children in a train lit and decorated inside and out. One detail to plan for: you can bring your own small gift for Santa to hand your child on board.",
     "sections": [
@@ -34772,16 +34889,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "Buffalo Transportation Pierce-Arrow Museum",
-    "streetAddress": "263 Michigan Avenue at 201 Seneca",
-    "addressLocality": "Buffalo",
+    "name": "New York Museum of Transportation",
+    "streetAddress": "6393 East River Road",
+    "addressLocality": "West Henrietta",
     "addressRegion": "NY",
-    "postalCode": "14203",
+    "postalCode": "14586",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -34891,9 +35008,9 @@
    "length": "About an hour, per local listings; confirm with the railroad",
    "minutes": 60,
    "included": "Santa and Mrs. Claus greet passengers on board",
-   "price": "Check the railroad's site",
-   "price_low": null,
-   "price_high": null,
+   "price": "$24 adults, $22 seniors 62 and up, $20 children 3 to 12; table for four $88; 2 and under free",
+   "price_low": 20,
+   "price_high": 24,
    "free": false,
    "tickets": "On sale now; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -34967,6 +35084,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/nylerr/items/263027/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 12,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/nylerr/items/263027/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The New York and Lake Erie Railroad's Santa Express is a one-hour round trip from the depot at 50 Commercial Street in Gowanda, in Cattaraugus County south of Buffalo. Santa walks from car to car greeting children and handing each one a small gift, with holiday music and decorations on board. Tickets are $24 for adults and $20 for children, and it runs on only four December days.",
     "sections": [
@@ -35879,7 +35999,7 @@
    "near_city": [
     "/christmas-events/new-york-ny",
     "New York City",
-    49,
+    45,
     0
    ]
   },
@@ -38313,9 +38433,9 @@
    "length": "1 hour 15 minutes",
    "minutes": 75,
    "included": "Santa and his elves, a souvenir bell and a holiday cookie for every child",
-   "price": "2026 fares: Coach (bench seats) from $40; Deluxe (individual seats) from $50",
-   "price_low": 40.0,
-   "price_high": 50.0,
+   "price": "Coach $45 to $55 adults and $40 to $50 children 2 to 17 and seniors 62 and up; Deluxe $55 to $65 and $50 to $60, depending on the date; under 2 $10",
+   "price_low": 40,
+   "price_high": 65,
    "free": false,
    "tickets": "Online sales paused: as of Nov 2, 2026 the railroad says its ticketing system is having issues and it hopes to have it back online soon; call (513) 933-8022",
    "sold_out": false,
@@ -38419,19 +38539,32 @@
    },
    "tiers": [
     [
-     "Coach Class",
-     40.0,
-     "from"
+     "Coach, child or senior",
+     40,
+     "up to $50 by date"
     ],
     [
-     "Deluxe Class",
-     50.0,
-     "from"
+     "Coach, adult",
+     45,
+     "up to $55 by date"
+    ],
+    [
+     "Deluxe, child or senior",
+     50,
+     "up to $60 by date"
+    ],
+    [
+     "Deluxe, adult",
+     55,
+     "up to $65 by date"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 40,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Lebanon Mason Monroe Railroad's North Pole Express is a 75-minute ride from the station at 16 East South Street in historic downtown Lebanon, in Warren County. Santa and his elves spend time with passengers in cars decorated with holiday lights, and every child gets a souvenir bell and a holiday cookie. It runs through December 23, 2026.",
     "sections": [
@@ -38745,9 +38878,9 @@
    "length": "About 40 minutes",
    "minutes": 40,
    "included": "A decorated train ride with Santa and Mrs. Claus, treats and a gift from Santa, with open-air or indoor seating",
-   "price": "Fares on the operator's site; a new toy or food pantry donation earns a discount",
-   "price_low": null,
-   "price_high": null,
+   "price": "$10 adults 14 and up, $7 children 3 to 13, indoor or outdoor seats; under 3 free",
+   "price_low": 7,
+   "price_high": 10,
    "free": false,
    "tickets": "On sale now online, or buy at the station when you arrive",
    "sold_out": false,
@@ -38800,24 +38933,24 @@
    "tiers": [
     [
      "Child 2 and under",
-     0.0,
-     ""
+     0
     ],
     [
      "Child (3-13)",
-     4.0,
-     ""
+     7
     ],
     [
      "Adult (14+)",
-     7.0,
-     ""
+     10
     ]
    ],
    "fee_note": "A new toy or food donation gets a discount.",
    "sched_src": "https://zwsr.org/events/santa-train",
    "sched_checked": "2026-12-02",
    "departures": 6,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/zwsr/items/539852/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Zanesville and Western Scenic Railroad's Santa Train is a 40-minute out-and-back ride from 5700 State Route 204 in Mount Perry, with Santa on board and treats and gifts for the children. It is inexpensive, with all proceeds going to charity, and cheaper still if you bring a new toy or a food donation. It runs December 5 and 6, 12 and 13, and 19 and 20, 2026, from 1 to 6 pm.",
     "sections": [
@@ -40139,9 +40272,9 @@
    "length": "About 45 minutes",
    "minutes": 45,
    "included": "A steam train ride along the Willamette River with Santa and his elves, plus admission to the Oregon Rail Heritage Center",
-   "price": "$35 adults, $25 children 3 to 13, under 3 free on a lap, $32 seniors and military; Family Pass $105 for two adults and two kids",
-   "price_low": 25.0,
-   "price_high": 105.0,
+   "price": "$37.10 adults (14 and up), $33.92 seniors 65 and up and military, $26.50 children 3 to 13; Family Pass $111.30 for two adults and two children; under 3 free",
+   "price_low": 26.5,
+   "price_high": 37.1,
    "free": false,
    "tickets": "On sale now; some departures 10% off; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -40304,35 +40437,29 @@
    },
    "tiers": [
     [
-     "Infant (under 3, on lap)",
-     0.0,
-     ""
-    ],
-    [
      "Child (3-13)",
-     25.0,
-     ""
+     26.5
     ],
     [
      "Senior (65+) or military",
-     32.0,
-     ""
+     33.92
     ],
     [
      "Adult (14+)",
-     35.0,
-     ""
+     37.1
     ],
     [
-     "Family pass (2 adults, 2 children)",
-     105.0,
-     ""
+     "Family Pass (2 adults, 2 children)",
+     111.3
     ]
    ],
    "fee_note": "Service charges apply to each ticket.",
    "sched_src": "https://orhf.org/holiday-express/",
    "sched_checked": "2026-12-02",
    "departures": 95,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. When this page was checked, every remaining date from December 4 to 27 still had trains for sale.",
     "sections": [
@@ -40453,9 +40580,9 @@
    "length": "About 1 hour, Garibaldi to Rockaway Beach and back",
    "minutes": 60,
    "included": "Hot cocoa and locally baked cookies at your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician playing carols",
-   "price": "Covered outdoor cars $33 adults and $23 kids; indoor cars $42 and $32; peak days a few dollars more; whole caboose $600 for up to 10",
-   "price_low": 23.0,
-   "price_high": 32.0,
+   "price": "Covered open cars $23 to $27 a ticket; indoor coach and table cars $32 to $38, depending on the date; caboose rental $500 to $600",
+   "price_low": 23,
+   "price_high": 38,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -40540,39 +40667,22 @@
    },
    "tiers": [
     [
-     "Infant on lap",
-     0.0,
-     ""
+     "Covered open car",
+     23,
+     "up to $27 by date"
     ],
     [
-     "Child, covered outdoor car",
-     23.0,
-     "$27 on peak dates"
-    ],
-    [
-     "Child, indoor car",
-     32.0,
-     "$38 on peak dates"
-    ],
-    [
-     "Adult, covered outdoor car",
-     33.0,
-     "$37 on peak dates"
-    ],
-    [
-     "Adult, indoor car",
-     42.0,
-     "$48 on peak dates"
-    ],
-    [
-     "Caboose rental",
-     500.0,
-     "$600 on peak dates"
+     "Indoor coach or table car",
+     32,
+     "up to $38 by date"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org",
    "sched_checked": "2026-12-03",
    "departures": 27,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. When this page was checked, it was still bookable on December 4, 5, 6, 11, 12, 13 and 18 to 23, 2026.",
     "sections": [
@@ -41380,9 +41490,9 @@
    "length": "About 2 hours 30 minutes, 12 miles round trip",
    "minutes": 150,
    "included": "The railroad's Long Run through the Sumpter Valley in winter, timed with Sumpter's Christmas Bazaar, Twilight Parade and tree lighting",
-   "price": "Fares from about $21 on the railroad's booking page; 2 and under free",
-   "price_low": 21.0,
-   "price_high": 21.0,
+   "price": "$30.57 adults 18 to 64, $27.29 seniors 65 and up and military, $20.74 children 3 to 17; infants free",
+   "price_low": 20.74,
+   "price_high": 30.57,
    "free": false,
    "tickets": "On sale now; the Saturday, December 12, 11:00 am train was down to its last seat and the 1:30 pm Saturday train was not bookable online as of Nov 2, 2026",
    "sold_out": false,
@@ -41442,6 +41552,23 @@
    "sched_src": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
    "sched_checked": "2026-12-02",
    "departures": 9,
+   "tiers": [
+    [
+     "Child (3-17)",
+     20.74
+    ],
+    [
+     "Senior (65+) or military",
+     27.29
+    ],
+    [
+     "Adult (18-64)",
+     30.57
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The advertised December 11 to 13 trains could no longer be booked when this page was checked, but the booking calendar was selling an added weekend, December 5 and 6, at 11:00 am and 1:30 pm. Book those now.",
     "sections": [
@@ -41560,7 +41687,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
+   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
@@ -41569,8 +41696,8 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Choo Choo Barn",
-    "streetAddress": "226 Gap Road (Route 741 East)",
+    "name": "Railroad Museum of Pennsylvania",
+    "streetAddress": "300 Gap Road (PA Route 741)",
     "addressLocality": "Strasburg",
     "addressRegion": "PA",
     "postalCode": "17579",
@@ -41741,18 +41868,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -41988,7 +42107,7 @@
    "near_city": [
     "/christmas-events/new-hope-pa",
     "New Hope",
-    7,
+    6,
     0
    ]
   },
@@ -42991,7 +43110,7 @@
    "near_city": [
     "/christmas-events/allentown-pa",
     "Allentown",
-    25,
+    24,
     16
    ]
   },
@@ -43577,9 +43696,9 @@
    "length": "See the railroad’s site",
    "minutes": null,
    "included": "A train ride and story experience with hot chocolate, cookies, a tree ornament and a visit with Santa",
-   "price": "2026 fares: $20 adults, $15 children; under 3 free on a lap; $1 handling fee per online ticket",
-   "price_low": 1.0,
-   "price_high": 20.0,
+   "price": "$21.20 adults (13 and up) and $15.90 children 3 to 12; under 3 free",
+   "price_low": 15.9,
+   "price_high": 21.2,
    "free": false,
    "tickets": "On sale now on FareHarbor; seats left on every departure as of Nov 2, 2026; advance tickets required",
    "sold_out": false,
@@ -43660,6 +43779,19 @@
     ]
    },
    "departures": 36,
+   "tiers": [
+    [
+     "Child (3-12)",
+     15.9
+    ],
+    [
+     "Adult (13+)",
+     21.2
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Christmas City Express is a two-hour Christmas evening or afternoon at the Ma and Pa Railroad Heritage Village, 1258 Muddy Creek Forks Road near Airville, in the hollow where the old Maryland and Pennsylvania Railroad followed Muddy Creek. It is a story first and a train ride second: crafts in the general store, a dramatic reading in the mill, a short motorcar train ride, then Santa, cookies and hot chocolate.",
     "sections": [
@@ -46189,9 +46321,9 @@
    "length": "About 1 hour round trip",
    "minutes": 60,
    "included": "Santa visits on board, a small gift for each child, hot cocoa and freshly baked cookies",
-   "price": "From $24",
-   "price_low": 24.0,
-   "price_high": 24.0,
+   "price": "Coach $32 adults 13 to 64, $28 seniors 65 and up, $24 children 2 to 12; first-class parlor seats $49; first-class tables $98 for two to $196 for four; under 2 free on a lap",
+   "price_low": 24,
+   "price_high": 49,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -46267,34 +46399,28 @@
    },
    "tiers": [
     [
-     "Under 2",
-     0.0,
-     ""
+     "Coach, child (2-12)",
+     24
     ],
     [
-     "Youth",
-     24.0,
-     ""
+     "Coach, senior (65+)",
+     28
     ],
     [
-     "Senior",
-     28.0,
-     ""
+     "Coach, adult (13-64)",
+     32
     ],
     [
-     "Adult",
-     32.0,
-     ""
-    ],
-    [
-     "First Class",
-     49.0,
-     ""
+     "First Class parlor seat",
+     49
     ]
    ],
    "sched_src": "https://everettrailroad.com/excursions/santa-express-train-ride/",
    "sched_checked": "2026-12-02",
    "departures": 26,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Everett Railroad's Santa Express is a one-hour round trip from its station at 244 Pullman Drive in Hollidaysburg, normally pulled by a steam locomotive. Santa walks the train and stops for photos with your own phone, every child gets a small gift, and everyone gets hot cocoa and fresh cookies. Pajamas are welcome.",
     "sections": [
@@ -47076,7 +47202,7 @@
    "near_city": [
     "/christmas-events/providence-ri",
     "Providence",
-    13,
+    12,
     13
    ]
   },
@@ -47136,18 +47262,10 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
-   "museum_address": {
-    "name": "Aiken Visitors Center and Train Museum",
-    "streetAddress": "406 Park Avenue SE",
-    "addressLocality": "Aiken",
-    "addressRegion": "SC",
-    "postalCode": "29801",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santas-north-pole-express-winnsboro",
    "sched": {
@@ -47280,7 +47398,7 @@
    "near_city": [
     "/christmas-events/columbia-sc",
     "Columbia",
-    18,
+    16,
     25
    ]
   },
@@ -47339,18 +47457,10 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
-   "museum_address": {
-    "name": "Aiken Visitors Center and Train Museum",
-    "streetAddress": "406 Park Avenue SE",
-    "addressLocality": "Aiken",
-    "addressRegion": "SC",
-    "postalCode": "29801",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro",
    "sched": {
@@ -47483,7 +47593,7 @@
    "near_city": [
     "/christmas-events/columbia-sc",
     "Columbia",
-    18,
+    16,
     25
    ]
   },
@@ -47734,7 +47844,7 @@
    "museum": "/museums/black-hills-central-railroad-1880-train-hill-city-south-dakota",
    "lat": 43.93182,
    "lng": -103.56874,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-south-dakota-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/1880-train-holiday-express-hill-city-sd-christmas-nov-25-to-jan-2-2027-16x9.jpg",
    "ev_name": "Holiday Express at 1880 Train (Black Hills Central Railroad)",
    "ev_start": "2026-11-25T11:00:00-06:00",
    "ev_end": "2027-01-02",
@@ -47990,9 +48100,9 @@
    "length": "About 75 minutes",
    "minutes": 75,
    "included": "Hot chocolate and a cookie, a holiday story, music and carols, a keepsake ornament for each family, a jingle bell for each child, and a visit from Santa",
-   "price": "$38 per guest on day trains and $45 on evening trains, ages 1 and up; under 1 free on a lap; Santa's Private Car tables $190 by day and $230 at night",
-   "price_low": 38.0,
-   "price_high": 230.0,
+   "price": "Coach $38 to $45 a person depending on the train, ages 1 and up; under 1 free; Elves & Bells daytime tables $175; Santa's Private Car $240 to $280",
+   "price_low": 38,
+   "price_high": 45,
    "free": false,
    "tickets": "Many evening trains are sold out, including every departure from 4:30 to 7:30 pm on November 28 and most of December 5 and 12; every date still had seats, mostly on afternoon and late trains, as of Nov 2, 2026",
    "sold_out": true,
@@ -48185,39 +48295,26 @@
    ],
    "tiers": [
     [
-     "Infant under 1 (lap)",
-     0.0,
-     ""
+     "Coach (ages 1+)",
+     38,
+     "up to $45 by train"
     ],
     [
-     "Traditional, day",
-     38.0,
-     "age 1+"
+     "Elves & Bells daytime table",
+     175
     ],
     [
-     "Traditional, evening",
-     45.0,
-     "age 1+"
-    ],
-    [
-     "Elves & Bells private table, day",
-     100.0,
-     "1-2 guests; $145 for 3, $175 for 4"
-    ],
-    [
-     "Santa's Private Car, day",
-     190.0,
-     "1-2 guests; $205 for 3, $240 for 4"
-    ],
-    [
-     "Santa's Private Car, evening",
-     230.0,
-     "1-2 guests; $240 for 3, $280 for 4"
+     "Santa's Private Car",
+     240,
+     "up to $280 by train"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "sched_checked": "2026-12-03",
    "departures": 111,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When this page was checked, the booking calendar still had seats on December 3, 4, 5, 11, 18, 21, 22 and 23; the weekend dates of December 6, 12, 13, 19 and 20 were full. Book one of those weekdays now, or join the waitlist for a full departure.",
     "sections": [
@@ -48507,9 +48604,9 @@
    "length": "About 60 to 65 minutes, a 6-mile round trip",
    "minutes": 60,
    "included": "An evening ride in heated vintage coaches past holiday light displays at the depots and along the route, through Missionary Ridge Tunnel, with a turntable demonstration and a souvenir boarding pass; no Santa and no onboard refreshments",
-   "price": "Fares on the operator’s site",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $26 adults (13 and up) and $17 children 2 to 12; under 2 free",
+   "price_low": 17,
+   "price_high": 26,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -48612,6 +48709,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "sched_checked": "2026-12-03",
    "departures": 32,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/tvrail/items/331580/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Holiday Christmas Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over four historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027, and every date was bookable when this page was checked.",
     "sections": [
@@ -48725,9 +48825,9 @@
    "length": "Less than an hour",
    "minutes": 60,
    "included": "A ride in heated vintage coaches through the Hiwassee River Gorge, a letter to Santa, a chocolate chip cookie and chocolate milk, a visit from Santa, and keepsakes including a boarding pass and a holiday bell",
-   "price": "Fares on the operator’s site",
-   "price_low": null,
-   "price_high": null,
+   "price": "Mistletoe coach $30 a person (age 1 and up); dome, observation and lounge seats $45; under 1 free",
+   "price_low": 30,
+   "price_high": 45,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -48819,6 +48919,9 @@
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "sched_checked": "2026-12-03",
    "departures": 29,
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/tvrail/items/262994/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. It runs December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and every date still had seats when this page was checked.",
     "sections": [
@@ -49085,7 +49188,7 @@
    "near_city": [
     "/christmas-events/knoxville-tn",
     "Knoxville",
-    29,
+    26,
     0
    ]
   },
@@ -49894,7 +49997,7 @@
    "museum": "/museums/grapevine-vintage-railroad-texas",
    "lat": 32.93497,
    "lng": -97.07591,
-   "image": "https://www.rallytakesthetrain.com/img/events/santas-north-pole-express-grapevine-tx-christmas-nov-27-to-dec-30-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-texas-2026-16x9.jpg",
    "ev_name": "Santa's North Pole Express at Grapevine Vintage Railroad",
    "ev_start": "2026-12-03",
    "ev_end": "2026-12-30",
@@ -49983,7 +50086,7 @@
    "near_city": [
     "/christmas-events/grapevine-tx",
     "Grapevine",
-    7,
+    6,
     0
    ]
   },
@@ -50052,7 +50155,7 @@
    "museum": "/museums/austin-steam-train-association-cedar-park-texas",
    "lat": 30.74198,
    "lng": -98.06235,
-   "image": "https://www.rallytakesthetrain.com/img/events/north-pole-flyer-bertram-tx-christmas-nov-28-to-dec-13-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-texas-2026-16x9.jpg",
    "ev_name": "North Pole Flyer at Austin Steam Train Association",
    "ev_start": "2026-11-28T08:30:00-06:00",
    "ev_end": "2026-12-13",
@@ -50367,7 +50470,7 @@
    "near_city": [
     "/christmas-events/league-city-tx",
     "League City",
-    6,
+    5,
     8
    ]
   },
@@ -50540,7 +50643,7 @@
    "near_city": [
     "/christmas-events/san-antonio-tx",
     "San Antonio",
-    75,
+    74,
     0
    ]
   },
@@ -50679,7 +50782,7 @@
    "near_city": [
     "/christmas-events/denison-tx",
     "Denison",
-    8,
+    7,
     0
    ]
   },
@@ -52202,7 +52305,7 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": null,
+   "museum": "/museums/huntington-railroad-museum-west-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
@@ -53186,7 +53289,7 @@
    "museum_verified": true,
    "name": "North Pole Limited at Northwest Railway Museum",
    "event": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "museum": "/museums/northwest-railway-museum-snoqualmie-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.48797,
    "lng": -121.76879,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-santa-train-north-bend-wa-christmas-nov-28-to-dec-20-2026-16x9.jpg",
@@ -53195,11 +53298,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Northwest Railway Museum",
-    "streetAddress": "38625 SE King Street",
-    "addressLocality": "Snoqualmie",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "98065",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -53334,7 +53437,7 @@
    "near_city": [
     "/christmas-events/issaquah-wa",
     "Issaquah",
-    5,
+    4,
     14
    ]
   },
@@ -53390,16 +53493,16 @@
    "museum_verified": true,
    "name": "Yuletide Express at Northwest Railway Museum",
    "event": null,
-   "museum": "/museums/northwest-railway-museum-snoqualmie-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.54324,
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Northwest Railway Museum",
-    "streetAddress": "38625 SE King Street",
-    "addressLocality": "Snoqualmie",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "98065",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -53534,7 +53637,7 @@
    "near_city": [
     "/christmas-events/issaquah-wa",
     "Issaquah",
-    5,
+    4,
     8
    ]
   },
@@ -53988,9 +54091,9 @@
    "length": "About 75 minutes, no layover",
    "minutes": 75,
    "included": "Milk and Mrs. Claus' cookies, storytelling and carols, and a gift from Santa for every child; crafts, letters to Santa and a live nativity at the station",
-   "price": "Standard Coach $62 adults and $52 children; First Class $72 and $62; lap children under 2 free",
-   "price_low": 52.0,
-   "price_high": 72.0,
+   "price": "Standard coach $77 adults (17 and up) and $67 children 2 to 16; first class costs more; lap children under 2 free",
+   "price_low": 67,
+   "price_high": 67,
    "free": false,
    "tickets": "On sale now; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -54130,6 +54233,19 @@
    "sched_src": "https://fareharbor.com/embeds/book/potomaceagle/items/calendar/?full-items=yes&flow=724933",
    "sched_checked": "2026-12-03",
    "departures": 61,
+   "tiers": [
+    [
+     "Standard coach, child (2-16)",
+     67
+    ],
+    [
+     "Standard coach, adult (17+)",
+     77
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Potomac Eagle Scenic Railroad's North Pole Express in Romney is a 75-minute train ride to the North Pole with storytelling, carols, milk and Mrs. Claus' cookies, and Santa boarding the train to give every child a gift. It runs most days from December 4 to 30, 2026, with trains between 1:00 and 7:00 pm. Standard coach is $77 for adults 17 and up and $67 for children 2 to 16. Nearly every train still had seats when this page was checked.",
     "sections": [
@@ -54883,7 +54999,7 @@
    "museum": "/museums/east-troy-railroad-museum-wisconsin",
    "lat": 42.78518,
    "lng": -88.39557,
-   "image": "https://www.rallytakesthetrain.com/img/events/daytime-christmas-trains-at-east-troy-railroad-museum-wi-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-wisconsin-2026-16x9.jpg",
    "ev_name": "Christmas Trains at East Troy Railroad Museum",
    "ev_start": "2026-11-28T17:00:00-06:00",
    "ev_end": "2026-12-20",
@@ -55005,7 +55121,7 @@
    "near_city": [
     "/christmas-events/new-berlin-wi",
     "New Berlin",
-    4,
+    3,
     19
    ]
   },
@@ -55274,10 +55390,19 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
-   "lat": null,
-   "lng": null,
+   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
+   "lat": 41.78513,
+   "lng": -107.22465,
    "image": null,
+   "museum_address": {
+    "name": "Historic Rawlins Union Pacific Depot",
+    "streetAddress": "400 W. Front Street",
+    "addressLocality": "Rawlins",
+    "addressRegion": "WY",
+    "postalCode": "82301",
+    "addressCountry": "US"
+   },
+   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -55410,9 +55535,9 @@
    "length": "A mile-long loop through tunnels and lit scenes; trains leave about every 20 minutes",
    "minutes": null,
    "included": "The night ride through the holiday lights; Santa is not part of this ride",
-   "price": "From $10 a person; 18 months and under ride free with a paid adult",
-   "price_low": 10.0,
-   "price_high": null,
+   "price": "$17.17 a person, all ages",
+   "price_low": 17.17,
+   "price_high": 17.17,
    "free": false,
    "tickets": "Sold by Griffith Park Train Rides",
    "sold_out": false,
@@ -55612,6 +55737,15 @@
    "sched_src": "https://fareharbor.com/embeds/book/griffithparktrainrides/",
    "sched_checked": "2026-12-03",
    "departures": 101,
+   "tiers": [
+    [
+     "Per person",
+     17.17
+    ]
+   ],
+   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and starts at $10. Santa is not part of it.",
     "sections": [
@@ -58036,6 +58170,12 @@
    [
     "az-scottsdale",
     54
+   ]
+  ],
+  "/christmas-events/casper-wy": [
+   [
+    "wy-cheyenne",
+    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -63474,11 +63614,11 @@
     87
    ],
    [
-    "co-golden",
-    110
+    "wy-cheyenne",
+    90
    ],
    [
-    "co-georgetown-day",
+    "co-golden",
     110
    ]
   ],
@@ -68166,6 +68306,12 @@
    [
     "nc-spencer",
     63
+   ]
+  ],
+  "/christmas-events/rock-springs-wy": [
+   [
+    "wy-cheyenne",
+    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -74799,8 +74945,8 @@
   "alabama": {
    "events": [
     "/christmas-events/alabama",
-    133,
-    64,
+    123,
+    56,
     18
    ],
    "cities": [
@@ -74812,7 +74958,7 @@
     [
      "/christmas-events/huntsville-al",
      "Huntsville",
-     15
+     13
     ],
     [
      "/christmas-events/decatur-al",
@@ -74827,17 +74973,17 @@
     [
      "/christmas-events/foley-al",
      "Foley",
-     4
-    ],
-    [
-     "/christmas-events/homewood-al",
-     "Homewood",
      3
     ],
     [
      "/christmas-events/vestavia-hills-al",
      "Vestavia Hills",
      3
+    ],
+    [
+     "/christmas-events/homewood-al",
+     "Homewood",
+     2
     ],
     [
      "/christmas-events/birmingham-al",
@@ -74847,21 +74993,21 @@
     [
      "/christmas-events/montgomery-al",
      "Montgomery",
-     26
+     24
     ],
     [
      "/christmas-events/prattville-al",
      "Prattville",
-     6
-    ],
-    [
-     "/christmas-events/millbrook-al",
-     "Millbrook",
-     4
+     5
     ],
     [
      "/christmas-events/auburn-al",
      "Auburn",
+     3
+    ],
+    [
+     "/christmas-events/dothan-al",
+     "Dothan",
      3
     ]
    ],
@@ -74885,15 +75031,15 @@
   "alaska": {
    "events": [
     "/christmas-events/alaska",
-    60,
-    27,
+    57,
+    25,
     9
    ],
    "cities": [
     [
      "/christmas-events/anchorage-ak",
      "Anchorage",
-     17
+     16
     ],
     [
      "/christmas-events/wasilla-ak",
@@ -74903,12 +75049,12 @@
     [
      "/christmas-events/kenai-ak",
      "Kenai",
-     4
+     3
     ],
     [
      "/christmas-events/seward-ak",
      "Seward",
-     2
+     1
     ],
     [
      "/christmas-events/girdwood-ak",
@@ -74943,15 +75089,15 @@
   "arizona": {
    "events": [
     "/christmas-events/arizona",
-    272,
-    154,
+    269,
+    153,
     37
    ],
    "cities": [
     [
      "/christmas-events/phoenix-az",
      "Phoenix",
-     29
+     28
     ],
     [
      "/christmas-events/scottsdale-az",
@@ -75029,25 +75175,25 @@
   "arkansas": {
    "events": [
     "/christmas-events/arkansas",
-    122,
-    50,
+    117,
+    46,
     17
    ],
    "cities": [
-    [
-     "/christmas-events/rogers-ar",
-     "Rogers",
-     16
-    ],
     [
      "/christmas-events/fort-smith-ar",
      "Fort Smith",
      15
     ],
     [
+     "/christmas-events/rogers-ar",
+     "Rogers",
+     15
+    ],
+    [
      "/christmas-events/springdale-ar",
      "Springdale",
-     15
+     13
     ],
     [
      "/christmas-events/fayetteville-ar",
@@ -75065,11 +75211,6 @@
      10
     ],
     [
-     "/christmas-events/benton-ar",
-     "Benton",
-     3
-    ],
-    [
      "/christmas-events/bryant-ar",
      "Bryant",
      3
@@ -75078,6 +75219,11 @@
      "/christmas-events/conway-ar",
      "Conway",
      3
+    ],
+    [
+     "/christmas-events/benton-ar",
+     "Benton",
+     2
     ],
     [
      "/christmas-events/maumelle-ar",
@@ -75092,7 +75238,7 @@
     [
      "/christmas-events/little-rock-ar",
      "Little Rock",
-     27
+     26
     ]
    ],
    "museum_guide": "/museums/train-museums-arkansas",
@@ -75111,9 +75257,9 @@
   "california": {
    "events": [
     "/christmas-events/california",
-    1292,
-    593,
-    198
+    1239,
+    555,
+    197
    ],
    "cities": [
     [
@@ -75129,7 +75275,7 @@
     [
      "/christmas-events/sacramento-ca",
      "Sacramento",
-     28
+     27
     ],
     [
      "/christmas-events/riverside-ca",
@@ -75180,12 +75326,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -75218,6 +75360,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -75225,8 +75371,8 @@
   "colorado": {
    "events": [
     "/christmas-events/colorado",
-    362,
-    138,
+    355,
+    136,
     46
    ],
    "cities": [
@@ -75238,21 +75384,21 @@
     [
      "/christmas-events/littleton-co",
      "Littleton",
-     17
+     16
     ],
     [
      "/christmas-events/lakewood-co",
      "Lakewood",
-     11
-    ],
-    [
-     "/christmas-events/westminster-co",
-     "Westminster",
-     10
+     9
     ],
     [
      "/christmas-events/lone-tree-co",
      "Lone Tree",
+     9
+    ],
+    [
+     "/christmas-events/westminster-co",
+     "Westminster",
      9
     ],
     [
@@ -75327,15 +75473,15 @@
   "connecticut": {
    "events": [
     "/christmas-events/connecticut",
-    107,
-    34,
+    103,
+    32,
     19
    ],
    "cities": [
     [
      "/christmas-events/hartford-ct",
      "Hartford",
-     24
+     23
     ],
     [
      "/christmas-events/new-haven-ct",
@@ -75350,17 +75496,17 @@
     [
      "/christmas-events/danbury-ct",
      "Danbury",
-     8
-    ],
-    [
-     "/christmas-events/fairfield-ct",
-     "Fairfield",
-     6
+     7
     ],
     [
      "/christmas-events/stamford-ct",
      "Stamford",
      6
+    ],
+    [
+     "/christmas-events/fairfield-ct",
+     "Fairfield",
+     5
     ],
     [
      "/christmas-events/meriden-ct",
@@ -75410,6 +75556,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -75417,8 +75567,8 @@
   "delaware": {
    "events": [
     "/christmas-events/delaware",
-    45,
-    7,
+    42,
+    5,
     6
    ],
    "cities": [
@@ -75430,16 +75580,16 @@
     [
      "/christmas-events/dover-de",
      "Dover",
-     14
-    ],
-    [
-     "/christmas-events/harrington-de",
-     "Harrington",
-     6
+     12
     ],
     [
      "/christmas-events/greenwood-de",
      "Greenwood",
+     5
+    ],
+    [
+     "/christmas-events/harrington-de",
+     "Harrington",
      5
     ],
     [
@@ -75469,8 +75619,8 @@
   "florida": {
    "events": [
     "/christmas-events/florida",
-    865,
-    396,
+    837,
+    379,
     89
    ],
    "cities": [
@@ -75487,7 +75637,7 @@
     [
      "/christmas-events/pensacola-fl",
      "Pensacola",
-     16
+     15
     ],
     [
      "/christmas-events/bradenton-fl",
@@ -75512,7 +75662,7 @@
     [
      "/christmas-events/orlando-fl",
      "Orlando",
-     59
+     57
     ],
     [
      "/christmas-events/fort-myers-fl",
@@ -75525,14 +75675,14 @@
      36
     ],
     [
-     "/christmas-events/jacksonville-fl",
-     "Jacksonville",
-     35
-    ],
-    [
      "/christmas-events/miami-fl",
      "Miami",
      35
+    ],
+    [
+     "/christmas-events/jacksonville-fl",
+     "Jacksonville",
+     33
     ]
    ],
    "museum_guide": "/museums/train-museums-florida",
@@ -75559,15 +75709,15 @@
   "georgia": {
    "events": [
     "/christmas-events/georgia",
-    332,
-    144,
+    318,
+    139,
     45
    ],
    "cities": [
     [
      "/christmas-events/atlanta-ga",
      "Atlanta",
-     50
+     48
     ],
     [
      "/christmas-events/savannah-ga",
@@ -75595,13 +75745,13 @@
      8
     ],
     [
-     "/christmas-events/marietta-ga",
-     "Marietta",
-     7
-    ],
-    [
      "/christmas-events/cumming-ga",
      "Cumming",
+     6
+    ],
+    [
+     "/christmas-events/marietta-ga",
+     "Marietta",
      6
     ],
     [
@@ -75615,13 +75765,13 @@
      5
     ],
     [
-     "/christmas-events/decatur-ga",
-     "Decatur",
+     "/christmas-events/dunwoody-ga",
+     "Dunwoody",
      4
     ],
     [
-     "/christmas-events/dunwoody-ga",
-     "Dunwoody",
+     "/christmas-events/norcross-ga",
+     "Norcross",
      4
     ]
    ],
@@ -75648,7 +75798,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
+     "/museums/thronateeska-heritage-center-albany-georgia",
      "Coastal Heritage Society"
     ]
    ],
@@ -75657,15 +75807,15 @@
   "hawaii": {
    "events": [
     "/christmas-events/hawaii",
-    19,
-    7,
+    18,
+    6,
     1
    ],
    "cities": [
     [
      "/christmas-events/honolulu-hi",
      "Honolulu",
-     19
+     18
     ]
    ],
    "museum_guide": "/museums/train-museums-hawaii",
@@ -75680,15 +75830,15 @@
   "idaho": {
    "events": [
     "/christmas-events/idaho",
-    53,
-    21,
+    51,
+    20,
     8
    ],
    "cities": [
     [
      "/christmas-events/boise-id",
      "Boise",
-     15
+     14
     ],
     [
      "/christmas-events/nampa-id",
@@ -75698,7 +75848,7 @@
     [
      "/christmas-events/pocatello-id",
      "Pocatello",
-     13
+     12
     ],
     [
      "/christmas-events/caldwell-id",
@@ -75733,20 +75883,20 @@
   "illinois": {
    "events": [
     "/christmas-events/illinois",
-    603,
-    217,
-    76
+    589,
+    210,
+    75
    ],
    "cities": [
     [
      "/christmas-events/chicago-il",
      "Chicago",
-     100
+     99
     ],
     [
      "/christmas-events/naperville-il",
      "Naperville",
-     22
+     21
     ],
     [
      "/christmas-events/champaign-il",
@@ -75759,11 +75909,6 @@
      17
     ],
     [
-     "/christmas-events/aurora-il",
-     "Aurora",
-     12
-    ],
-    [
      "/christmas-events/glen-ellyn-il",
      "Glen Ellyn",
      12
@@ -75772,11 +75917,6 @@
      "/christmas-events/joliet-il",
      "Joliet",
      12
-    ],
-    [
-     "/christmas-events/elmhurst-il",
-     "Elmhurst",
-     11
     ],
     [
      "/christmas-events/wheaton-il",
@@ -75789,8 +75929,18 @@
      10
     ],
     [
+     "/christmas-events/aurora-il",
+     "Aurora",
+     10
+    ],
+    [
      "/christmas-events/bloomingdale-il",
      "Bloomingdale",
+     10
+    ],
+    [
+     "/christmas-events/elmhurst-il",
+     "Elmhurst",
      10
     ],
     [
@@ -75819,20 +75969,20 @@
   "indiana": {
    "events": [
     "/christmas-events/indiana",
-    264,
-    82,
+    257,
+    80,
     42
    ],
    "cities": [
     [
      "/christmas-events/indianapolis-in",
      "Indianapolis",
-     30
+     29
     ],
     [
      "/christmas-events/south-bend-in",
      "South Bend",
-     24
+     23
     ],
     [
      "/christmas-events/zionsville-in",
@@ -75852,17 +76002,12 @@
     [
      "/christmas-events/greenwood-in",
      "Greenwood",
-     7
+     6
     ],
     [
      "/christmas-events/noblesville-in",
      "Noblesville",
      6
-    ],
-    [
-     "/christmas-events/plainfield-in",
-     "Plainfield",
-     5
     ],
     [
      "/christmas-events/carmel-in",
@@ -75877,6 +76022,11 @@
     [
      "/christmas-events/brownsburg-in",
      "Brownsburg",
+     4
+    ],
+    [
+     "/christmas-events/plainfield-in",
+     "Plainfield",
      4
     ],
     [
@@ -75913,20 +76063,20 @@
   "iowa": {
    "events": [
     "/christmas-events/iowa",
-    119,
-    39,
+    116,
+    37,
     18
    ],
    "cities": [
     [
      "/christmas-events/ames-ia",
      "Ames",
-     5
+     4
     ],
     [
      "/christmas-events/des-moines-ia",
      "Des Moines",
-     28
+     27
     ],
     [
      "/christmas-events/dubuque-ia",
@@ -75961,7 +76111,7 @@
     [
      "/christmas-events/cedar-falls-ia",
      "Cedar Falls",
-     4
+     3
     ],
     [
      "/christmas-events/altoona-ia",
@@ -75995,15 +76145,15 @@
   "kansas": {
    "events": [
     "/christmas-events/kansas",
-    143,
-    48,
+    139,
+    46,
     18
    ],
    "cities": [
     [
      "/christmas-events/wichita-ks",
      "Wichita",
-     40
+     38
     ],
     [
      "/christmas-events/olathe-ks",
@@ -76058,7 +76208,7 @@
     [
      "/christmas-events/bonner-springs-ks",
      "Bonner Springs",
-     4
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-kansas",
@@ -76073,8 +76223,8 @@
   "kentucky": {
    "events": [
     "/christmas-events/kentucky",
-    129,
-    60,
+    123,
+    57,
     19
    ],
    "cities": [
@@ -76091,7 +76241,7 @@
     [
      "/christmas-events/bardstown-ky",
      "Bardstown",
-     4
+     3
     ],
     [
      "/christmas-events/shepherdsville-ky",
@@ -76101,12 +76251,12 @@
     [
      "/christmas-events/louisville-ky",
      "Louisville",
-     36
+     34
     ],
     [
      "/christmas-events/bowling-green-ky",
      "Bowling Green",
-     15
+     14
     ],
     [
      "/christmas-events/la-grange-ky",
@@ -76163,15 +76313,15 @@
   "louisiana": {
    "events": [
     "/christmas-events/louisiana",
-    199,
-    64,
+    196,
+    63,
     17
    ],
    "cities": [
     [
      "/christmas-events/new-orleans-la",
      "New Orleans",
-     30
+     29
     ],
     [
      "/christmas-events/metairie-la",
@@ -76232,7 +76382,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/new-orleans-streetcars-louisiana",
+     "/museums/louisiana-steam-train-association-new-orleans-area",
      "New Orleans City Park"
     ]
    ],
@@ -76241,8 +76391,8 @@
   "maine": {
    "events": [
     "/christmas-events/maine",
-    23,
-    11,
+    22,
+    10,
     4
    ],
    "cities": [
@@ -76259,7 +76409,7 @@
     [
      "/christmas-events/kittery-me",
      "Kittery",
-     3
+     2
     ],
     [
      "/christmas-events/bangor-me",
@@ -76295,15 +76445,15 @@
   "maryland": {
    "events": [
     "/christmas-events/maryland",
-    204,
-    80,
+    197,
+    78,
     35
    ],
    "cities": [
     [
      "/christmas-events/baltimore-md",
      "Baltimore",
-     38
+     35
     ],
     [
      "/christmas-events/annapolis-md",
@@ -76333,11 +76483,6 @@
     [
      "/christmas-events/germantown-md",
      "Germantown",
-     8
-    ],
-    [
-     "/christmas-events/towson-md",
-     "Towson",
      7
     ],
     [
@@ -76351,13 +76496,18 @@
      6
     ],
     [
+     "/christmas-events/towson-md",
+     "Towson",
+     6
+    ],
+    [
      "/christmas-events/white-marsh-md",
      "White Marsh",
      6
     ],
     [
-     "/christmas-events/glen-burnie-md",
-     "Glen Burnie",
+     "/christmas-events/rockville-md",
+     "Rockville",
      5
     ]
    ],
@@ -76389,8 +76539,8 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    172,
-    62,
+    166,
+    58,
     29
    ],
    "cities": [
@@ -76412,7 +76562,7 @@
     [
      "/christmas-events/boston-ma",
      "Boston",
-     26
+     24
     ],
     [
      "/christmas-events/worcester-ma",
@@ -76479,15 +76629,15 @@
   "michigan": {
    "events": [
     "/christmas-events/michigan",
-    300,
-    134,
+    289,
+    128,
     52
    ],
    "cities": [
     [
      "/christmas-events/grand-rapids-mi",
      "Grand Rapids",
-     37
+     36
     ],
     [
      "/christmas-events/flint-mi",
@@ -76497,17 +76647,17 @@
     [
      "/christmas-events/ann-arbor-mi",
      "Ann Arbor",
-     7
-    ],
-    [
-     "/christmas-events/allendale-mi",
-     "Allendale",
      6
     ],
     [
      "/christmas-events/village-of-clarkston-mi",
      "Village of Clarkston",
      6
+    ],
+    [
+     "/christmas-events/allendale-mi",
+     "Allendale",
+     5
     ],
     [
      "/christmas-events/ortonville-mi",
@@ -76540,8 +76690,8 @@
      2
     ],
     [
-     "/christmas-events/wyoming-mi",
-     "Wyoming",
+     "/christmas-events/fenton-mi",
+     "Fenton",
      2
     ]
    ],
@@ -76573,9 +76723,9 @@
   "minnesota": {
    "events": [
     "/christmas-events/minnesota",
-    191,
-    72,
-    55
+    182,
+    68,
+    54
    ],
    "cities": [
     [
@@ -76587,11 +76737,6 @@
      "/christmas-events/saint-paul-mn",
      "Saint Paul",
      22
-    ],
-    [
-     "/christmas-events/woodbury-mn",
-     "Woodbury",
-     7
     ],
     [
      "/christmas-events/bloomington-mn",
@@ -76609,13 +76754,13 @@
      6
     ],
     [
-     "/christmas-events/maple-grove-mn",
-     "Maple Grove",
-     5
+     "/christmas-events/woodbury-mn",
+     "Woodbury",
+     6
     ],
     [
-     "/christmas-events/chanhassen-mn",
-     "Chanhassen",
+     "/christmas-events/maple-grove-mn",
+     "Maple Grove",
      5
     ],
     [
@@ -76636,6 +76781,11 @@
     [
      "/christmas-events/eagan-mn",
      "Eagan",
+     4
+    ],
+    [
+     "/christmas-events/rogers-mn",
+     "Rogers",
      4
     ]
    ],
@@ -76663,15 +76813,15 @@
   "mississippi": {
    "events": [
     "/christmas-events/mississippi",
-    64,
-    19,
+    58,
+    17,
     14
    ],
    "cities": [
     [
      "/christmas-events/gulfport-ms",
      "Gulfport",
-     4
+     3
     ],
     [
      "/christmas-events/columbus-ms",
@@ -76686,16 +76836,16 @@
     [
      "/christmas-events/meridian-ms",
      "Meridian",
-     12
-    ],
-    [
-     "/christmas-events/oxford-ms",
-     "Oxford",
-     10
+     11
     ],
     [
      "/christmas-events/jackson-ms",
      "Jackson",
+     9
+    ],
+    [
+     "/christmas-events/oxford-ms",
+     "Oxford",
      9
     ],
     [
@@ -76711,22 +76861,22 @@
     [
      "/christmas-events/olive-branch-ms",
      "Olive Branch",
-     4
-    ],
-    [
-     "/christmas-events/madison-ms",
-     "Madison",
-     3
-    ],
-    [
-     "/christmas-events/ridgeland-ms",
-     "Ridgeland",
      3
     ],
     [
      "/christmas-events/tupelo-ms",
      "Tupelo",
      3
+    ],
+    [
+     "/christmas-events/madison-ms",
+     "Madison",
+     2
+    ],
+    [
+     "/christmas-events/ridgeland-ms",
+     "Ridgeland",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-mississippi",
@@ -76736,8 +76886,8 @@
   "missouri": {
    "events": [
     "/christmas-events/missouri",
-    230,
-    87,
+    223,
+    83,
     31
    ],
    "cities": [
@@ -76764,21 +76914,16 @@
     [
      "/christmas-events/independence-mo",
      "Independence",
-     9
+     8
     ],
     [
      "/christmas-events/blue-springs-mo",
      "Blue Springs",
-     7
+     6
     ],
     [
      "/christmas-events/excelsior-springs-mo",
      "Excelsior Springs",
-     6
-    ],
-    [
-     "/christmas-events/parkville-mo",
-     "Parkville",
      6
     ],
     [
@@ -76792,13 +76937,18 @@
      5
     ],
     [
-     "/christmas-events/neosho-mo",
-     "Neosho",
-     4
+     "/christmas-events/parkville-mo",
+     "Parkville",
+     5
     ],
     [
      "/christmas-events/ballwin-mo",
      "Ballwin",
+     3
+    ],
+    [
+     "/christmas-events/neosho-mo",
+     "Neosho",
      3
     ]
    ],
@@ -76879,8 +77029,8 @@
   "nebraska": {
    "events": [
     "/christmas-events/nebraska",
-    71,
-    20,
+    69,
+    19,
     10
    ],
    "cities": [
@@ -76892,12 +77042,12 @@
     [
      "/christmas-events/lincoln-ne",
      "Lincoln",
-     23
+     22
     ],
     [
      "/christmas-events/kearney-ne",
      "Kearney",
-     5
+     4
     ],
     [
      "/christmas-events/papillion-ne",
@@ -76947,20 +77097,20 @@
   "nevada": {
    "events": [
     "/christmas-events/nevada",
-    77,
-    42,
+    75,
+    40,
     5
    ],
    "cities": [
     [
      "/christmas-events/reno-nv",
      "Reno",
-     30
+     29
     ],
     [
      "/christmas-events/henderson-nv",
      "Henderson",
-     16
+     15
     ],
     [
      "/christmas-events/carson-city-nv",
@@ -77002,7 +77152,7 @@
   "new-hampshire": {
    "events": [
     "/christmas-events/new-hampshire",
-    36,
+    35,
     7,
     10
    ],
@@ -77033,11 +77183,6 @@
      4
     ],
     [
-     "/christmas-events/portsmouth-nh",
-     "Portsmouth",
-     3
-    ],
-    [
      "/christmas-events/concord-nh",
      "Concord",
      2
@@ -77045,6 +77190,11 @@
     [
      "/christmas-events/hudson-nh",
      "Hudson",
+     2
+    ],
+    [
+     "/christmas-events/portsmouth-nh",
+     "Portsmouth",
      2
     ],
     [
@@ -77074,16 +77224,11 @@
   "new-jersey": {
    "events": [
     "/christmas-events/new-jersey",
-    165,
-    52,
+    157,
+    48,
     47
    ],
    "cities": [
-    [
-     "/christmas-events/jersey-city-nj",
-     "Jersey City",
-     10
-    ],
     [
      "/christmas-events/middletown-nj",
      "Middletown",
@@ -77100,14 +77245,14 @@
      8
     ],
     [
-     "/christmas-events/bergenfield-nj",
-     "Bergenfield",
-     7
+     "/christmas-events/jersey-city-nj",
+     "Jersey City",
+     8
     ],
     [
-     "/christmas-events/brick-nj",
-     "Brick",
-     7
+     "/christmas-events/bergenfield-nj",
+     "Bergenfield",
+     6
     ],
     [
      "/christmas-events/morristown-nj",
@@ -77118,6 +77263,11 @@
      "/christmas-events/west-orange-nj",
      "West Orange",
      6
+    ],
+    [
+     "/christmas-events/brick-nj",
+     "Brick",
+     5
     ],
     [
      "/christmas-events/paramus-nj",
@@ -77168,8 +77318,8 @@
   "new-mexico": {
    "events": [
     "/christmas-events/new-mexico",
-    77,
-    28,
+    76,
+    27,
     13
    ],
    "cities": [
@@ -77209,11 +77359,6 @@
      3
     ],
     [
-     "/christmas-events/farmington-nm",
-     "Farmington",
-     2
-    ],
-    [
      "/christmas-events/rio-rancho-nm",
      "Rio Rancho",
      2
@@ -77222,6 +77367,11 @@
      "/christmas-events/los-lunas-nm",
      "Los Lunas",
      2
+    ],
+    [
+     "/christmas-events/farmington-nm",
+     "Farmington",
+     1
     ],
     [
      "/christmas-events/las-cruces-nm",
@@ -77250,20 +77400,20 @@
   "new-york": {
    "events": [
     "/christmas-events/new-york",
-    345,
-    136,
+    334,
+    126,
     55
    ],
    "cities": [
     [
      "/christmas-events/new-york-ny",
      "New York City",
-     49
+     45
     ],
     [
      "/christmas-events/brooklyn-ny",
      "Brooklyn",
-     22
+     21
     ],
     [
      "/christmas-events/rochester-ny",
@@ -77288,7 +77438,7 @@
     [
      "/christmas-events/mineola-ny",
      "Mineola",
-     10
+     9
     ],
     [
      "/christmas-events/utica-ny",
@@ -77298,7 +77448,7 @@
     [
      "/christmas-events/southold-ny",
      "Southold",
-     7
+     6
     ],
     [
      "/christmas-events/wantagh-ny",
@@ -77347,7 +77497,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+     "/museums/new-york-museum-of-transportation-west-henrietta",
      "New York Museum of Transportation"
     ],
     [
@@ -77364,15 +77514,15 @@
   "north-carolina": {
    "events": [
     "/christmas-events/north-carolina",
-    385,
-    185,
+    374,
+    177,
     45
    ],
    "cities": [
     [
      "/christmas-events/raleigh-nc",
      "Raleigh",
-     36
+     35
     ],
     [
      "/christmas-events/durham-nc",
@@ -77402,7 +77552,7 @@
     [
      "/christmas-events/fuquay-varina-nc",
      "Fuquay-Varina",
-     7
+     6
     ],
     [
      "/christmas-events/garner-nc",
@@ -77496,8 +77646,8 @@
   "ohio": {
    "events": [
     "/christmas-events/ohio",
-    253,
-    118,
+    249,
+    117,
     46
    ],
    "cities": [
@@ -77610,8 +77760,8 @@
   "oklahoma": {
    "events": [
     "/christmas-events/oklahoma",
-    83,
-    50,
+    80,
+    48,
     18
    ],
    "cities": [
@@ -77656,13 +77806,13 @@
      15
     ],
     [
-     "/christmas-events/lawton-ok",
-     "Lawton",
-     7
-    ],
-    [
      "/christmas-events/enid-ok",
      "Enid",
+     6
+    ],
+    [
+     "/christmas-events/lawton-ok",
+     "Lawton",
      6
     ],
     [
@@ -77688,8 +77838,8 @@
   "oregon": {
    "events": [
     "/christmas-events/oregon",
-    152,
-    52,
+    151,
+    51,
     21
    ],
    "cities": [
@@ -77714,11 +77864,6 @@
      4
     ],
     [
-     "/christmas-events/wilsonville-or",
-     "Wilsonville",
-     3
-    ],
-    [
      "/christmas-events/philomath-or",
      "Philomath",
      3
@@ -77726,6 +77871,11 @@
     [
      "/christmas-events/milwaukie-or",
      "Milwaukie",
+     2
+    ],
+    [
+     "/christmas-events/wilsonville-or",
+     "Wilsonville",
      2
     ],
     [
@@ -77782,8 +77932,8 @@
   "pennsylvania": {
    "events": [
     "/christmas-events/pennsylvania",
-    249,
-    61,
+    242,
+    59,
     38
    ],
    "cities": [
@@ -77793,19 +77943,19 @@
      32
     ],
     [
-     "/christmas-events/philadelphia-pa",
-     "Philadelphia",
-     28
-    ],
-    [
      "/christmas-events/pittsburgh-pa",
      "Pittsburgh",
      28
     ],
     [
+     "/christmas-events/philadelphia-pa",
+     "Philadelphia",
+     27
+    ],
+    [
      "/christmas-events/allentown-pa",
      "Allentown",
-     25
+     24
     ],
     [
      "/christmas-events/west-chester-pa",
@@ -77828,35 +77978,31 @@
      7
     ],
     [
-     "/christmas-events/new-hope-pa",
-     "New Hope",
-     7
-    ],
-    [
      "/christmas-events/kennett-square-pa",
      "Kennett Square",
      6
     ],
     [
-     "/christmas-events/bridgeville-pa",
-     "Bridgeville",
-     4
+     "/christmas-events/new-hope-pa",
+     "New Hope",
+     6
     ],
     [
      "/christmas-events/malvern-pa",
      "Malvern",
+     4
+    ],
+    [
+     "/christmas-events/newtown-pa",
+     "Newtown",
      4
     ]
    ],
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/choo-choo-barn-strasburg-pennsylvania",
+     "/museums/railroad-museum-of-pennsylvania-strasburg",
      "Strasburg Rail Road"
-    ],
-    [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
     ],
     [
      "/museums/west-chester-railroad-pennsylvania",
@@ -77889,6 +78035,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -77896,15 +78046,15 @@
   "rhode-island": {
    "events": [
     "/christmas-events/rhode-island",
-    27,
-    14,
+    26,
+    13,
     6
    ],
    "cities": [
     [
      "/christmas-events/providence-ri",
      "Providence",
-     13
+     12
     ],
     [
      "/christmas-events/warwick-ri",
@@ -77939,15 +78089,15 @@
   "south-carolina": {
    "events": [
     "/christmas-events/south-carolina",
-    160,
-    75,
+    151,
+    68,
     28
    ],
    "cities": [
     [
      "/christmas-events/columbia-sc",
      "Columbia",
-     18
+     16
     ],
     [
      "/christmas-events/north-myrtle-beach-sc",
@@ -77957,17 +78107,17 @@
     [
      "/christmas-events/myrtle-beach-sc",
      "Myrtle Beach",
-     11
+     9
     ],
     [
      "/christmas-events/charleston-sc",
      "Charleston",
-     22
+     21
     ],
     [
      "/christmas-events/rock-hill-sc",
      "Rock Hill",
-     17
+     15
     ],
     [
      "/christmas-events/summerville-sc",
@@ -77982,7 +78132,7 @@
     [
      "/christmas-events/greenville-sc",
      "Greenville",
-     8
+     6
     ],
     [
      "/christmas-events/westminster-sc",
@@ -78008,7 +78158,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+     "/museums/best-friend-train-museum-charleston-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -78017,8 +78167,8 @@
   "south-dakota": {
    "events": [
     "/christmas-events/south-dakota",
-    35,
-    9,
+    34,
+    8,
     6
    ],
    "cities": [
@@ -78030,7 +78180,7 @@
     [
      "/christmas-events/sioux-falls-sd",
      "Sioux Falls",
-     18
+     17
     ],
     [
      "/christmas-events/brookings-sd",
@@ -78065,15 +78215,15 @@
   "tennessee": {
    "events": [
     "/christmas-events/tennessee",
-    214,
-    94,
+    207,
+    91,
     33
    ],
    "cities": [
     [
      "/christmas-events/knoxville-tn",
      "Knoxville",
-     29
+     26
     ],
     [
      "/christmas-events/chattanooga-tn",
@@ -78116,11 +78266,6 @@
      4
     ],
     [
-     "/christmas-events/farragut-tn",
-     "Farragut",
-     3
-    ],
-    [
      "/christmas-events/nolensville-tn",
      "Nolensville",
      3
@@ -78128,6 +78273,11 @@
     [
      "/christmas-events/brentwood-tn",
      "Brentwood",
+     2
+    ],
+    [
+     "/christmas-events/farragut-tn",
+     "Farragut",
      2
     ]
    ],
@@ -78151,20 +78301,20 @@
   "texas": {
    "events": [
     "/christmas-events/texas",
-    965,
-    388,
+    925,
+    363,
     111
    ],
    "cities": [
     [
      "/christmas-events/san-antonio-tx",
      "San Antonio",
-     75
+     74
     ],
     [
      "/christmas-events/dallas-tx",
      "Dallas",
-     50
+     47
     ],
     [
      "/christmas-events/plano-tx",
@@ -78174,12 +78324,12 @@
     [
      "/christmas-events/fort-worth-tx",
      "Fort Worth",
-     26
+     24
     ],
     [
      "/christmas-events/arlington-tx",
      "Arlington",
-     19
+     17
     ],
     [
      "/christmas-events/pearland-tx",
@@ -78360,8 +78510,8 @@
   "virginia": {
    "events": [
     "/christmas-events/virginia",
-    324,
-    148,
+    321,
+    145,
     53
    ],
    "cities": [
@@ -78396,11 +78546,6 @@
      6
     ],
     [
-     "/christmas-events/arlington-va",
-     "Arlington",
-     4
-    ],
-    [
      "/christmas-events/leesburg-va",
      "Leesburg",
      4
@@ -78414,6 +78559,11 @@
      "/christmas-events/herndon-va",
      "Herndon",
      4
+    ],
+    [
+     "/christmas-events/arlington-va",
+     "Arlington",
+     3
     ],
     [
      "/christmas-events/ashland-va",
@@ -78431,6 +78581,10 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
+    ],
+    [
+     "/museums/huntington-railroad-museum-west-virginia",
+     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -78438,8 +78592,8 @@
   "washington": {
    "events": [
     "/christmas-events/washington",
-    271,
-    102,
+    266,
+    98,
     32
    ],
    "cities": [
@@ -78456,7 +78610,7 @@
     [
      "/christmas-events/vancouver-wa",
      "Vancouver",
-     18
+     17
     ],
     [
      "/christmas-events/bellevue-wa",
@@ -78481,22 +78635,22 @@
     [
      "/christmas-events/mercer-island-wa",
      "Mercer Island",
-     7
+     6
     ],
     [
      "/christmas-events/issaquah-wa",
      "Issaquah",
-     5
-    ],
-    [
-     "/christmas-events/maple-valley-wa",
-     "Maple Valley",
      4
     ],
     [
      "/christmas-events/monroe-wa",
      "Monroe",
      4
+    ],
+    [
+     "/christmas-events/maple-valley-wa",
+     "Maple Valley",
+     3
     ],
     [
      "/christmas-events/yacolt-wa",
@@ -78515,7 +78669,7 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/northwest-railway-museum-snoqualmie-washington",
+     "/museums/pacific-northwest-railroad-archive-burien-washington",
      "Northwest Railway Museum"
     ],
     [
@@ -78579,8 +78733,8 @@
   "wisconsin": {
    "events": [
     "/christmas-events/wisconsin",
-    187,
-    65,
+    184,
+    63,
     29
    ],
    "cities": [
@@ -78592,16 +78746,11 @@
     [
      "/christmas-events/brookfield-wi",
      "Brookfield",
-     5
+     4
     ],
     [
      "/christmas-events/delafield-wi",
      "Delafield",
-     4
-    ],
-    [
-     "/christmas-events/new-berlin-wi",
-     "New Berlin",
      4
     ],
     [
@@ -78612,6 +78761,11 @@
     [
      "/christmas-events/greenfield-wi",
      "Greenfield",
+     3
+    ],
+    [
+     "/christmas-events/new-berlin-wi",
+     "New Berlin",
      3
     ],
     [
@@ -78637,7 +78791,7 @@
     [
      "/christmas-events/eau-claire-wi",
      "Eau Claire",
-     21
+     20
     ],
     [
      "/christmas-events/madison-wi",
@@ -78669,7 +78823,7 @@
   "wyoming": {
    "events": [
     "/christmas-events/wyoming",
-    31,
+    30,
     18,
     4
    ],
@@ -78680,25 +78834,25 @@
      15
     ],
     [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
-    ],
-    [
      "/christmas-events/casper-wy",
      "Casper",
-     11
+     10
     ],
     [
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
+    ],
+    [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/historic-rawlins-union-pacific-depot-wyoming",
      "Union Pacific Railroad"
     ]
    ],

@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -8,6 +8,7 @@ var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
+import { menuInject } from "./menu.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -16,6 +17,7 @@ import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
+import { bookAhead } from "./bookahead.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -1787,7 +1789,7 @@ export { hubDataOut, hubDataWrap };
    browsers). Each block keeps its exact place, attributes and blocking behaviour, so the page runs the same; only the
    HTML gets smaller (Google reads the first 2 MB of HTML; files it loads separately do not count). Structured data,
    JSON data blocks, and anything inside <svg>, <noscript>, <template> or <textarea> stay inline. ---- */
-var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities", "/ohio-events/columbus/best-christmas-activities", "/florida-events/jacksonville/best-christmas-activities", "/california-events/san-jose/best-christmas-activities", "/north-carolina-events/charlotte/best-christmas-activities", "/california-events/san-francisco/best-christmas-activities", "/indiana-events/indianapolis/best-christmas-activities", "/tennessee-events/nashville/best-christmas-activities", "/washington-events/seattle/best-christmas-activities", "/colorado-events/denver/best-christmas-activities", "/oklahoma-events/oklahoma-city/best-christmas-activities", "/texas-events/el-paso/best-christmas-activities", "/massachusetts-events/boston/best-christmas-activities", "/nevada-events/las-vegas/best-christmas-activities", "/michigan-events/detroit/best-christmas-activities", "/kentucky-events/louisville/best-christmas-activities", "/kansas-events/wichita/best-christmas-activities", "/missouri-events/kansas-city/best-christmas-activities", "/florida-events/orlando/best-christmas-activities", "/utah-events/salt-lake-city/best-christmas-activities", "/georgia-events/atlanta/best-christmas-activities", "/maryland-events/baltimore/best-christmas-activities", "/florida-events/st-petersburg/best-christmas-activities", "/michigan-events/grand-rapids/best-christmas-activities", "/north-carolina-events/raleigh/best-christmas-activities", "/florida-events/fort-myers/best-christmas-activities", "/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities", "/louisiana-events/baton-rouge/best-christmas-activities", "/north-carolina-events/winston-salem/best-christmas-activities", "/pennsylvania-events/lancaster/best-christmas-activities", "/oregon-events/portland/best-christmas-activities", "/nevada-events/reno/best-christmas-activities", "/louisiana-events/new-orleans/best-christmas-activities", "/washington-events/tacoma/best-christmas-activities", "/texas-events/corpus-christi/best-christmas-activities", "/north-carolina-events/greensboro/best-christmas-activities", "/tennessee-events/knoxville/best-christmas-activities"]);
+var EXT_PAGES = new Set(["/new-york-events/new-york-city/best-christmas-activities", "/california-events/los-angeles/best-christmas-activities", "/illinois-events/chicago/best-christmas-activities", "/texas-events/houston/best-christmas-activities", "/texas-events/san-antonio/best-christmas-activities", "/texas-events/austin/best-christmas-activities", "/texas-events/dallas/best-christmas-activities", "/arizona-events/phoenix/best-christmas-activities", "/pennsylvania-events/philadelphia/best-christmas-activities", "/california-events/san-diego/best-christmas-activities", "/ohio-events/columbus/best-christmas-activities", "/florida-events/jacksonville/best-christmas-activities", "/california-events/san-jose/best-christmas-activities", "/north-carolina-events/charlotte/best-christmas-activities", "/california-events/san-francisco/best-christmas-activities", "/indiana-events/indianapolis/best-christmas-activities", "/tennessee-events/nashville/best-christmas-activities", "/washington-events/seattle/best-christmas-activities", "/colorado-events/denver/best-christmas-activities", "/oklahoma-events/oklahoma-city/best-christmas-activities", "/texas-events/el-paso/best-christmas-activities", "/massachusetts-events/boston/best-christmas-activities", "/nevada-events/las-vegas/best-christmas-activities", "/michigan-events/detroit/best-christmas-activities", "/kentucky-events/louisville/best-christmas-activities", "/kansas-events/wichita/best-christmas-activities", "/missouri-events/kansas-city/best-christmas-activities", "/florida-events/orlando/best-christmas-activities", "/utah-events/salt-lake-city/best-christmas-activities", "/georgia-events/atlanta/best-christmas-activities", "/maryland-events/baltimore/best-christmas-activities", "/florida-events/st-petersburg/best-christmas-activities", "/michigan-events/grand-rapids/best-christmas-activities", "/north-carolina-events/raleigh/best-christmas-activities", "/florida-events/fort-myers/best-christmas-activities", "/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities", "/louisiana-events/baton-rouge/best-christmas-activities", "/north-carolina-events/winston-salem/best-christmas-activities", "/pennsylvania-events/lancaster/best-christmas-activities", "/oregon-events/portland/best-christmas-activities", "/nevada-events/reno/best-christmas-activities", "/louisiana-events/new-orleans/best-christmas-activities", "/washington-events/tacoma/best-christmas-activities", "/texas-events/corpus-christi/best-christmas-activities", "/north-carolina-events/greensboro/best-christmas-activities", "/tennessee-events/knoxville/best-christmas-activities", "/florida-events/gainesville/best-christmas-activities", "/iowa-events/des-moines/best-christmas-activities", "/georgia-events/savannah/best-christmas-activities", "/california-events/sacramento/best-christmas-activities", "/missouri-events/st-louis/best-christmas-activities", "/missouri-events/springfield/best-christmas-activities", "/pennsylvania-events/pittsburgh/best-christmas-activities", "/arkansas-events/little-rock/best-christmas-activities", "/colorado-events/aurora/best-christmas-activities", "/illinois-events/waukegan/best-christmas-activities", "/virginia-events/roanoke/best-christmas-activities", "/north-carolina-events/durham/best-christmas-activities", "/alabama-events/birmingham/best-christmas-activities", "/georgia-events/athens/best-christmas-activities", "/alabama-events/montgomery/best-christmas-activities", "/ohio-events/cincinnati/best-christmas-activities", "/texas-events/fort-worth/best-christmas-activities", "/arizona-events/scottsdale/best-christmas-activities", "/virginia-events/norfolk/best-christmas-activities", "/michigan-events/lansing/best-christmas-activities"]);
 var EXT_MIN = 1500;
 var EXT_MAX_BLOCKS = 200;
 var EXT_TTL = 60 * 60 * 24 * 45;
@@ -8143,6 +8145,18 @@ var MD_RAIL_HUB = `<style id="rtt-rail-css" data-hub>
 /* Dec 4 2026 (Matt: "the tutorial guide doesn't align"): on computers the hub's rail is as wide as the hub's search card
    and sits right over it (the city pages' rail is 760px wide, the hub's column about 1,080px) */
 var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width:var(--rhj-w,min(760px,calc(100vw - 48px)))!important;left:var(--rhj-x,50%)!important}}</style><script data-cfasync="false" id="rtt-rail-fit-js">(function(){function fit(){var f=document.getElementById("find");if(!f||innerWidth<861)return;var r=f.getBoundingClientRect();if(r.width<300)return;var de=document.documentElement.style;de.setProperty("--rhj-w",Math.round(r.width)+"px");de.setProperty("--rhj-x",Math.round(r.left+r.width/2)+"px")}fit();addEventListener("resize",fit);addEventListener("load",fit);setTimeout(fit,1500)})();</script>`;
+/* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): each flagship guide's
+   title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
+   and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
+function guideSeo(html) {
+  if (!/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
+  const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
+  const A = mdAgendaData(html, day, nm); if (!A) return html;
+  const wk = trWeekend(day), thisWk = A.P.days && A.P.days[0] === wk[0];
+  const city = mdText(A.city); if (!city) return html;
+  const seo = citySeo({ city, day, wk, today: A.ids0.size, weekend: thisWk ? A.wAll.size : 0, free: wk.length === 1 ? A.free0 : thisWk ? A.wFree : 0 });
+  return seoSwap(html, seo);
+}
 /* every city page gets the journey rail (owner request, Nov 30 2026: all cities) */
 var MD_RAIL_FR = null, MD_RAIL_DE = null, MD_RAIL_NL = null, MD_RAIL_IT = null, MD_RAIL_ES = null, MD_RAIL_PT = null;
 function mdAddRail(html) {
@@ -9317,6 +9331,40 @@ var RTT_REDIRECTS = {
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
 // slug, so the counts still find the event.
+/* Dec 4 2026 (Matt: "no index the entire Christmas Eve section from Google until I am done with it ... it needs to follow the
+   same architecture where it is on Bing and ChatGPT and everyone else but not Google"): every church page (/churches/...)
+   is held out of Google only. Narrowed to churches the same day after Search Console (last 30 days): the Christmas Eve hub,
+   country and city pages bring about 6,600 Google clicks, the church pages about 98, so the services pages stay indexable. The hold works like this: the googlebot meta and header say noindex, follow (as the this-weekend pages do, weekendNoGoogle), Bing, OAI-SearchBot
+   and every visitor get the page as usual. The sitemaps Google reads drop these pages and /sitemap-bing-events.xml (in the
+   Bing index, /sitemap-bing.xml) lists them. robots.txt is untouched: Google has to crawl a page to see the noindex.
+   To release the section, set EVE_HOLD to false and deploy. */
+var EVE_HOLD = true;
+function isEveSection(path) {
+  const p = normPath(path);
+  return /^\/churches\/[a-z0-9-]+$/.test(p);
+}
+__name(isEveSection, "isEveSection");
+function dropEveFromSitemap(xml, held) {
+  if (!EVE_HOLD || !xml || !xml.includes("</urlset>")) return xml;
+  return xml.replace(/[ \t]*<url>\s*<loc>https:\/\/www\.rallytakesthetrain\.com([^<]*)<\/loc>[\s\S]*?<\/url>\s*/g, (block, p) => {
+    if (!isEveSection(p)) return block;
+    if (held) held.push(p);
+    return "";
+  });
+}
+__name(dropEveFromSitemap, "dropEveFromSitemap");
+async function eveNoGoogle(resp, path) {
+  if (!EVE_HOLD || !resp || resp.status !== 200 || !isEveSection(path)) return resp;
+  const headers = new Headers(resp.headers);
+  const xr = headers.get("x-robots-tag") || "";
+  if (!/noindex|none/i.test(xr)) headers.set("x-robots-tag", xr ? xr + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+  headers.set("x-rtt-google", "held:eve");   // the same header the event pages carry, so a curl shows why
+  if (!/text\/html/.test(headers.get("content-type") || "")) return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers });
+  const t = await resp.text(), out = googleNoindex(t);
+  headers.delete("content-length");
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(eveNoGoogle, "eveNoGoogle");
 // New pages held out of search until Matt reviews them: noindex header and meta (remove a path to let it be indexed)
 var RTT_NOINDEX = new Set([
   // Dec 3 2026 (Matt: churches with no Christmas Eve times are thin, noindex them until they are researched): the one church page
@@ -9390,7 +9438,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return planInject(siteDietOnly(html, p), p);   // Create Your Christmas on every page (src/plan.js), once
+  return menuInject(planInject(siteDietOnly(html, p), p), p);   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
@@ -9574,7 +9622,7 @@ async function serveSitemap(path, request, ctx, env) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
-  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+  if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
   if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
@@ -9616,7 +9664,7 @@ async function serveSitemap(path, request, ctx, env) {
     }
   }
   try { xml = mdSitemap(xml, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)); } catch (e) { console.log("md sitemap", e && e.message); }
-  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } if (held.length) note += ` -google-held ${held.length}`; }
+  if (SITEMAP_FILE.test(path) && path !== "/sitemap.xml" || (path === "/sitemap.xml" && !idx)) { const held = []; try { xml = dropHeldFromSitemap(xml, held); } catch (e) { console.log("held sitemap", e && e.message); } try { xml = dropEveFromSitemap(xml); } catch (e) { } if (held.length) note += ` -google-held ${held.length}`; }
   try { xml = trSitemapIndex(xml); } catch (e) { console.log("train sitemap", e && e.message); }
   ctx.waitUntil(caches.default.put(key, new Response(xml, { headers: { "cache-control": "public, max-age=600", "x-rtt-sitemap": note } })).catch(() => {
   }));
@@ -9634,8 +9682,10 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   const idx = await get("/sitemap.xml");
   const files = [...idx.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, "&"), SITE_ORIGIN + "/").pathname).filter((p) => SITEMAP_FILE.test(p));
   const held = [], seen = new Set();
+  const eve = [];   // the Christmas Eve section (eveNoGoogle): Google's files drop it, this list keeps it for Bing
   for (const f of files.length ? files : ["/sitemap.xml"]) {
-    dropHeldFromSitemap(await get(f), held);
+    const x = await get(f);
+    dropHeldFromSitemap(x, held); dropEveFromSitemap(x, eve);
   }
   for (const [p] of cleanAdds(fix)) if (evgHeldPath(p)) held.push(p);   // held pages Squarespace does not list yet
   /* only pages the events database knows as live (event and city pages): a URL Squarespace still lists after the page
@@ -9643,7 +9693,7 @@ async function bingEventsSitemap(request, ctx, head, headers, env) {
   let liveSlugs = null;
   try { if (env && env.EVENTS_DB) { const rows = (await env.EVENTS_DB.prepare("SELECT slug FROM pages WHERE status='live'").all()).results || []; if (rows.length > 1e4) liveSlugs = new Set(rows.map((r) => String(r.slug))); } } catch (e) { liveSlugs = null; }
   if (liveSlugs) { const keep = held.filter((p) => liveSlugs.has(p.replace(/\/$/, "").split("/").pop()) || (lstate.data && lstate.data.pages && lstate.data.pages[p.replace(/\/$/, "")])); held.length = 0; held.push(...keep); }
-  const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
+  const list = held.concat(eve).filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
   const note = `bing events ${list.length}`;
@@ -9672,9 +9722,9 @@ async function handle(request, ctx, env) {
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+    if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
-    let hx = index.sitemap; try { hx = dropHeldFromSitemap(hx, null); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
+    let hx = index.sitemap; try { hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
       headers: {
         "content-type": "application/xml; charset=utf-8",
@@ -9901,7 +9951,7 @@ WHERE ed.season = 2026 AND ed.status != 'cancelled' AND ed.start_date <= ?2 AND 
 LIMIT 20000`;
 async function netData(ctx, env) {
   const day = trLocal("-05:00").day, wk = trWeekend(day);
-  const key = NET_KEY + day + "-" + new Date().getUTCHours();
+  const key = NET_KEY + "v2/" + day + "-" + new Date().getUTCHours();
   try { const r = await caches.default.match(key); if (r) return await r.json(); } catch (e) { }
   const [live, sv, T] = await Promise.all([getLive(ctx, env).catch(() => null), getServices(ctx).catch(() => null), getTrains(ctx, env).catch(() => null)]);
   const L = liveTotals(live), S = (sv && sv.total) || {};
@@ -9914,6 +9964,8 @@ async function netData(ctx, env) {
     try {
       const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
       N.weekend = rows.length;
+      // Dec 4 2026: events on today too (the hub's title and description name today and this weekend with their dates)
+      try { N.today = (((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(day, day).all()).results) || []).length; } catch (e) { N.today = 0; }
       const by = new Map(); for (const r of rows) { const k = (r.city || "") + "|" + (r.st || ""); by.set(k, (by.get(k) || 0) + 1); }
       rows.sort((a, b) => (by.get((b.city || "") + "|" + (b.st || "")) || 0) - (by.get((a.city || "") + "|" + (a.st || "")) || 0) || String(a.name).localeCompare(String(b.name)));
       if (evg.flag) N.list = netWeekendPick(rows, (s) => evg.flag.set.has(s), 12);
@@ -10042,6 +10094,15 @@ async function flagshipPlanPast(resp, path) {
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipPlanPast, "flagshipPlanPast");
+// "Book ahead" FareHarbor picks on the flagship guides (src/bookahead.js)
+async function flagshipBookAhead(resp, path) {
+  if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
+  const t = await resp.text(), out = bookAhead(t, normPath(path), refToday());
+  const headers = new Headers(resp.headers);
+  if (out !== t) { headers.delete("content-length"); headers.set("x-rtt-book", "1"); }
+  return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
+}
+__name(flagshipBookAhead, "flagshipBookAhead");
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -10052,8 +10113,10 @@ var index_default = {
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await flagshipBookAhead(out, new URL(request.url).pathname); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
@@ -10178,6 +10241,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const op = MOVES.from.get(normPath(new URL(req.url).pathname));
             if (op) { try { const al = aliasPage(out, op); out = al.html; var aliasN = al.scripts; } catch (e) { console.log("alias", e && e.message); } } }
           if (EXT_PAGES.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
+            // Dec 4 2026: the search result names this weekend (or today) with its dates and the guide's own counts
+            try { out = guideSeo(out); } catch (e) { console.log("guide seo", e && e.message); }
             try { out = explorerPage(out); } catch (e) { console.log("explorer", e && e.message); }
             try { out = await kidsWeather(out, MOVES.from.get(normPath(new URL(req.url).pathname)) || normPath(new URL(req.url).pathname), ctx, env); } catch (e) { console.log("kids weather", e && e.message); }
             var extIcons = 0;
@@ -10265,5 +10330,5 @@ export {
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
-export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

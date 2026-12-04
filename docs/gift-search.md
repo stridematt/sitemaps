@@ -8,19 +8,27 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
 
 ## What visitors see
 
-- A search box above the guide, with age pills (1 to 10+), budget pills (under $15, $30, $50, $100) and six example
-  chips. "Browse all 120 picks by age" jumps to the existing guide below it.
-- Result cards: a gift emoji placeholder (no photos yet), a "Kelsey's pick" or "More ideas" badge, and for Kelsey's
-  picks the price tier, brand, who it is best for, her note and "Worth knowing". Each card ends with a
-  "See it on Amazon" link (`rel="sponsored nofollow noopener"`).
-- The page also has a "Search gifts" link in its jump menu and a "Can't find it?" band that scrolls to the box.
-  `?q=` in the page URL pre-fills the search.
+- **Hub page** (`/best-christmas-gifts-for-kids`): the search sits just above the age section, so the guide comes
+  first. It has a text box, age pills (1 to 10+), budget pills (under $15, $30, $50, $100) and quick prompts.
+  The prompts change with the age: pick 3 and you get "Popular with 3 year olds" (Bluey, trains, pretend play...),
+  pick 8 and you get Lego Technic, strategy games and so on. Typing "6 year old into dinosaurs" or opening a link
+  with `?q=` and `&age=` does the same. "Start over" resets everything.
+- **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact "Didn't see
+  the one? Search more..." box under the list, with prompts that match the guide (stocking stuffers, games,
+  outdoor, art, STEM). Gifts already on that page are left out of the results.
+- **Results**: Kelsey's picks are cards (emoji placeholder, price tier, brand, best for, her note, "Worth
+  knowing"). Everything else is a compact "More ideas" row with category, ages and a "Find on Amazon" link. Links
+  use `rel="sponsored nofollow noopener"`. There is a loading state, a "no exact match" message that links to the
+  full age guide, and a link to "all the best gifts for N year olds".
+- The Black Friday and Cyber Monday banner is removed at runtime from Christmas guide pages.
+- Accessibility: labelled search, `aria-pressed` pills, live result summary, 44px tap targets on phones, reduced
+  motion respected.
 
 ## How it fits together
 
 | Piece | Where it lives | What it does |
 | --- | --- | --- |
-| Search box | `gifts/public/inject.js`, pasted into Squarespace Settings, Code Injection, Footer, as `<script id="rtt-gift-search">` (the block starts with an HTML comment saying how to delete it) | Builds the box, calls the API, draws the cards, sends the GA4 events. Only runs on `/best-christmas-gifts-for-kids`, never inside an iframe. |
+| Search box | `gifts/public/inject.js`, pasted into Squarespace Settings, Code Injection, Footer, as `<script id="rtt-gift-search">` (the block starts with an HTML comment saying how to delete it) | Builds the box, calls the API, draws the cards, sends the GA4 events (`gift_search`, `gift_chip`, `gift_click`, each with a `surface` of `hub` or `age_guide`). Runs on `/best-christmas-gifts-for-kids` and the `/gift-guides/best-christmas-*-for-N-year-olds` pages, never inside an iframe. |
 | API and redirect | Worker `rally-gift-hub` (`gifts/worker/src/index.js`) on `www.rallytakesthetrain.com/api/gifts/*` and `/go/*` | `GET /api/gifts/search?q=&age=` returns ranked results. `/go/<asin>` and `/go/pick/<id>` log the click and 302 to Amazon. |
 | Data | D1 database `rally-events`, tables prefixed `gift_` (`gifts/schema.sql`) | See "Tables". No existing table is touched. |
 | Guide page | Squarespace page "Christmas Gift Guides" (slug `/best-christmas-gifts-for-kids`), one HTML code block | The guide itself. Edited in the page editor. |

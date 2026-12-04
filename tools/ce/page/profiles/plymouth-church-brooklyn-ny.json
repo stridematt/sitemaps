@@ -1,0 +1,16 @@
+{
+  "church_id": "plymouth-church-brooklyn-ny",
+  "tradition": "Congregational",
+  "church_page": "https://www.plymouthchurch.org/advent-and-christmas",
+  "area": "Brooklyn Heights",
+  "stream": {
+    "channel_url": "https://www.plymouthchurch.org/watch-worship",
+    "videos_url": "https://www.plymouthchurch.org/watch-worship",
+    "services": [
+      "15:00",
+      "18:00"
+    ],
+    "basis": "Plymouth says its 3:00 PM Children's Service and 6:00 PM Celebration of Christmas Eve will be livestreamed on its Watch Worship page.",
+    "regular": "The 10:00 PM Candlelight Communion is not listed as streamed."
+  }
+}
