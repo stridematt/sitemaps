@@ -1,0 +1,13 @@
+{
+  "city": {"city_id": "wolcott-co", "name": "Wolcott", "region": "CO", "country": "US", "tz": "America/Denver", "guide_path": "/churches/smaller-towns-co", "note": "no city guide of its own: listed in the Colorado smaller-towns roundup"},
+  "church": {"church_id": "mountain-life-church-wolcott-us", "venue": "4 Eagle Ranch"},
+  "season": 2026, "verified_on": "2026-12-03",
+  "source": {"url": "https://mountainlife.church/christmaseve/", "kind": "church_site", "note": "Lead Pastor's email to Rally on 2026-12-03; matches the church's own Christmas Eve page"},
+  "services": [
+    {"date": "2026-12-24", "time": "13:00", "name": "Christmas Eve Service"},
+    {"date": "2026-12-24", "time": "15:00", "name": "Christmas Eve Service"},
+    {"date": "2026-12-24", "time": "17:00", "name": "Christmas Eve Candlelight Service", "candlelight": true},
+    {"date": "2026-12-24", "time": "19:00", "name": "Christmas Eve Candlelight Service", "candlelight": true}
+  ],
+  "changes": [{"what": "service_added", "detail": "Added the 7:00 PM candlelight service (full schedule 1, 3, 5, 7 PM Mountain Time) to the church page and the Colorado smaller-towns roundup", "source": "email from Mountain Life Church Lead Pastor"}]
+}
