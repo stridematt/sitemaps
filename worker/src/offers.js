@@ -178,7 +178,7 @@ export function visible(o, now = Date.now()) {
 // public card shape: no seller internals, dates already filtered to the venue's today
 export function card(o, from, to, now = Date.now(), origin = "") {
   const today = localDay(o.tz, now), ds = openDays(o.base, o.m, from && from > today ? from : today, to);
-  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: o.img ? `https://cdn.filestackcontent.com/resize=width:480,height:320,fit:crop/${o.img}` : "", cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
+  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: o.img ? `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${o.img}` : "", cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
 }
 
 // filters: from/to (YYYY-MM-DD), kinds (any of), featured (reviewed only)

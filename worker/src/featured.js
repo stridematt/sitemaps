@@ -20,8 +20,8 @@ export const FT_CSS = `<style id="rtt-ft-css">
 .rtt-ft__tag{display:inline-block;margin-right:8px;padding:3px 8px;border-radius:999px;background:#fff1d6;color:#7a4a00;font:800 11.5px/1.3 "Nunito",sans-serif;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
 .rtt-ft__l{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,78%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0;padding:2px 2px 10px;list-style:none;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
 .rtt-ft__c{scroll-snap-align:start;display:flex;flex-direction:column;margin:0;border:1px solid #eadfd3;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 1px 0 rgba(43,38,34,.05)}
-.rtt-ft__img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#f3ebe1}
-.rtt-ft__ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:3/2;background:linear-gradient(135deg,#7a1d22,#b3262d);color:#fff;font:800 15px/1.3 "Nunito",sans-serif;text-align:center;padding:12px}
+.rtt-ft__img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#f3ebe1}
+.rtt-ft__ph{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#7a1d22,#b3262d);color:#fff;font:800 15px/1.3 "Nunito",sans-serif;text-align:center;padding:12px}
 .rtt-ft__b{display:flex;flex-direction:column;gap:6px;padding:12px 12px 14px;flex:1}
 .rtt-ft__n{margin:0;font:800 16px/1.3 "Nunito",sans-serif;color:#2b2622}
 .rtt-ft__w{margin:0;font:600 13px/1.35 "Nunito",sans-serif;color:#6b625b}
@@ -44,7 +44,7 @@ function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+
 function money(n){return "$"+(n%1?n.toFixed(2):n)}
 function card(o,i){var t=today(),nx=o.next===t?"Open today":"Next open "+day(o.next),more=o.dates.length-1+o.more;
 var lm=o.from!=null?money(o.from):"",st=lm&&o.price.indexOf(lm+" ")===0,lead=lm?(st?lm:"From "+lm):"",det=st?o.price.slice(lm.length).trim():o.price;
-var img=o.image?'<img class="rtt-ft__img" src="'+e(o.image)+'" alt="" width="480" height="320" loading="lazy" decoding="async">':'<span class="rtt-ft__ph" aria-hidden="true">'+e(o.name)+'</span>';
+var img=o.image?'<img class="rtt-ft__img" src="'+e(o.image)+'" alt="" width="560" height="315" loading="lazy" decoding="async">':'<span class="rtt-ft__ph" aria-hidden="true">'+e(o.name)+'</span>';
 return '<li class="rtt-ft__c">'+img+'<div class="rtt-ft__b"><h4 class="rtt-ft__n">'+e(o.name)+'</h4><p class="rtt-ft__w">'+e(o.operator)+' · '+e(o.place)+(o.km!=null?' · '+Math.max(1,Math.round(o.km*0.621))+' mi':'')+'</p><p class="rtt-ft__d">'+e(nx)+(more>0?' · '+more+' more date'+(more>1?'s':''):'')+'</p><div class="rtt-ft__f"><p class="rtt-ft__p">'+(lead?'<b>'+e(lead)+'</b>':'')+e(det)+(o.basis==="group"?' (whole group)':'')+'</p><a class="rtt-ft__go" href="'+e(o.book)+'?from='+encodeURIComponent(location.pathname)+'" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ft="'+e(o.id)+'" data-pos="'+(i+1)+'">'+e(o.cta||"Get tickets")+'<span class="rtt-sr"> for '+e(o.name)+' (opens in a new tab)</span></a></div></div></li>'}
 window.__rttFt=function(box,pt,label,kind,free,when){var n=++seq,old=box.parentNode&&box.parentNode.querySelector("[data-rtt-ft]");if(old)old.remove();
 if(free||(kind&&!K[kind]))return;if(!window.fetch)return;
