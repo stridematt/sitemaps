@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand } from '../src/index.js';
 import { naEvents, naTrains, naServices, naName, naChurches, nfTokens, naRange } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
@@ -350,6 +350,24 @@ await t('the choices are in the address: shared links open the same results; gen
   assert.equal(FIND_CALLS.length, 0); assert.equal(d2.getElementById('xn-find').innerHTML, '');
   await q2('breakfast with santa'); await new Promise((r) => setTimeout(r, 400));
   assert.ok(FIND_CALLS.length > 0, 'a specific name still asks');
+});
+
+await t('the map: countries with the most events as text links, and the world outline as a lazy cached image', async () => {
+  const D = { c: [['US', 'United States', '', '', 'en:united-states', 3000, 2000, 12400], ['DE', 'Germany', '', '', 'en:christmas-in-germany-with-kids,de:weihnachten', 300, 280, 3100], ['GB', 'United Kingdom', '', '', 'en:united-kingdom', 200, 190, 2200], ['JP', 'Japan', '', '', 'en:japan,ja:x', 100, 90, 1900], ['ZZ', 'Nowhere', '', '', 'en:nowhere', 1, 0, 0], ['XX', 'No English', '', '', 'fr:x', 5, 5, 50]] };
+  const svg = '<svg class="xn-map__land" viewBox="0 0 1080 408" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + '<path d="M0 0L1 1"/>'.repeat(600) + '</svg>';
+  const page = `<html><head></head><body><section class="xn-map" id="map"><div class="stage">${svg}<canvas></canvas></div><ul class="xn-map__legend"></ul><div id="xn-map-out" aria-live="polite"></div></section><script type="application/json" id="xn-data">${JSON.stringify(D)}</script></body></html>`;
+  const o = hubMapTop(page);
+  assert.ok(o.includes('<p class="xn-map__top">Most Christmas events: <a href="/christmas-events/united-states">United States</a> <small>12,400</small>'));
+  assert.ok(o.indexOf('href="/christmas-events/christmas-in-germany-with-kids"') > o.indexOf('united-states'), 'biggest first, English guide');
+  const line = o.slice(o.indexOf('xn-map__top">'), o.indexOf('</p>', o.indexOf('xn-map__top">'))); assert.ok(!line.includes('Nowhere') && !line.includes('No English'));
+  assert.ok(o.indexOf('xn-map__top') < o.indexOf('id="xn-map-out"') && o.indexOf('id="xn-map-top-css"') < o.indexOf('</head>'));
+  assert.equal(hubMapTop(o), o);
+  let saved = null;
+  const r = await hubMapLand(o, {}, async (kv, k, v) => { saved = [k, v]; return true; }, async () => 'feedfacefeedfacefeedface');
+  assert.ok(r.html.includes('<img class="xn-map__land" src="/rtt/s/feedfacefeedfacefeedface.svg" alt="" aria-hidden="true" loading="lazy" decoding="async">'));
+  assert.ok(!r.html.includes('<path'), 'the outline left the page');
+  assert.equal(saved[0], 'feedfacefeedfacefeedface.svg'); assert.ok(saved[1].startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 408" preserveAspectRatio="none"><g fill="rgba(160,184,224,.13)"'));
+  const keep = await hubMapLand(o, {}, async () => false, async () => 'x'); assert.equal(keep.html, o, 'not stored, nothing changes');
 });
 
 console.log(`\n${n} hub search tests passed`);

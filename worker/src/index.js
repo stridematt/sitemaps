@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp } from "./hubsearch.js";
+import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
@@ -2107,13 +2107,13 @@ function explorerPage(html) {
 }
 __name(explorerPage, "explorerPage");
 async function serveAsset(path, kv, method) {
-  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|json|webp|png|jpg|gif)$/);
+  const m = path.slice(ASSET_PREFIX.length).match(/^([0-9a-f]{24})\.(js|css|json|svg|webp|png|jpg|gif)$/);
   if (!m || !kv) return new Response("Not found", { status: 404 });
   const img = EXT_IMG_TYPE[m[2]];
   const body = await kv.get(m[1] + "." + m[2], { cacheTtl: 86400, type: img ? "arrayBuffer" : "text" });
   if (body === null) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   return new Response(method === "HEAD" ? null : body, { headers: {
-    "content-type": img || (m[2] === "js" ? "text/javascript; charset=utf-8" : m[2] === "json" ? "application/json; charset=utf-8" : "text/css; charset=utf-8"),
+    "content-type": img || (m[2] === "js" ? "text/javascript; charset=utf-8" : m[2] === "json" ? "application/json; charset=utf-8" : m[2] === "svg" ? "image/svg+xml" : "text/css; charset=utf-8"),
     "cache-control": "public, max-age=31536000, immutable", "x-content-type-options": "nosniff", "access-control-allow-origin": "*" } });
 }
 __name(serveAsset, "serveAsset");
@@ -9685,7 +9685,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // city guides: a hub search link ending in #xf-<type> opens on that filter (xfHash, src/hubsearch.js)
           { const xp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(xp) || /^\/christmas-events\/[a-z0-9-]+$/.test(xp)) { try { out = xfHash(out); } catch (e) {} } }
           // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
-          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} }
+          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); } }
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
@@ -9710,6 +9710,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // the first paint never waits on a file)
           if (SHARED_MORE.has(normPath(new URL(req.url).pathname)) && env && env.RTT_ASSETS) {
             try { const hd = await hubDataOut(out, env.RTT_ASSETS); out = hd.html; var hubData = hd.moved; } catch (e) { console.log("hub data", e && e.message); }
+            try { const ml = await hubMapLand(out, env.RTT_ASSETS, extStore, extHash); out = ml.html; } catch (e) { console.log("map land", e && e.message); }
             try { const x = await externalize(out, env.RTT_ASSETS, { css: false }); out = x.html; var extMoved = x.moved + "/" + (x.images || 0) + "/0"; } catch (e) { console.log("hub externalize", e && e.message); }
           }
           const r = new Response(out, res);
@@ -9777,6 +9778,6 @@ export {
 // Also exported for the tests and the Squarespace sync tool (src/heal.js and src/services.js re-export these).
 // Only functions may be exported here: the Workers runtime refuses to start a Worker whose main module exports
 // anything else (a string or an array).
-export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate };
+export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
   isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
