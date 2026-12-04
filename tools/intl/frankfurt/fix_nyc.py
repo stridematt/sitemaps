@@ -99,7 +99,7 @@ def towns(lang):
     return f'<section class="h"><h2>Weihnachten in der Nähe von Frankfurt</h2><p class="rb-n"><b>Weitere Orte rund um Frankfurt:</b> {links}</p></section>\n'
 
 def common(h):
-    h = drop(h, '<div class="rtt-post__tldr', 'div')
+    # the "What Rally found" box stays: the Worker turns it into the count box ("23 Christmas events in Frankfurt, researched and confirmed")
     h = re.sub(r'<style>aside\.rtt-vf\.rtt-vf[^<]*</style>', '', h, count=1)
     h = drop(h, '<aside class="rtt-vf', 'aside')
     h = drop(h, '<aside class="rtt-meet', 'aside')
