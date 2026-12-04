@@ -49,4 +49,14 @@ const s5 = w.document.querySelector("section[data-rtt-ft]");
 assert.equal(s5.querySelectorAll(".rtt-ft__c[hidden]").length, 2);
 s5.querySelector(".rtt-ft__more").click();
 assert.equal(s5.querySelectorAll(".rtt-ft__c[hidden]").length, 0);
+// GA4: the ticket click has its own event name (to mark as a key event) and carries the item, price and section
+const ev = [];
+w.gtag = (...a) => ev.push(a);
+const link = w.document.querySelector("a.rtt-ft__go");
+link.addEventListener("click", (x) => x.preventDefault());
+link.click();
+const c = ev.find((x) => x[1] === "featured_ticket_click");
+assert.ok(c, "featured_ticket_click sent");
+assert.equal(c[2].section, "hub_featured"); assert.equal(c[2].item_id, "fareharbor:x:1"); assert.equal(c[2].position, 1);
+assert.equal(c[2].value, 21); assert.equal(c[2].currency, "USD"); assert.equal(c[2].search_place, "Brooklyn");
 console.log("ok featured");
