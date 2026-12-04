@@ -158,6 +158,29 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state guide usability: a/an, checked date, photo, seats nearby, calendar, family price, distance sort, jump bar");
 }
 
+/* 1g. authority from the hub to the state guides (Dec 3 2026) */
+{
+  // one breadcrumb on the guide, through the hub
+  const sqLd = `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "BlogPosting", "@id": SITE + "/blog/christmas-train-ride-new-york#post", breadcrumb: { "@id": SITE + "/blog/christmas-train-ride-new-york#breadcrumb" } }, { "@type": "BreadcrumbList", "@id": SITE + "/blog/christmas-train-ride-new-york#breadcrumb", itemListElement: [{ "@type": "ListItem", position: 2, name: "Christmas Train Rides by State", item: SITE + "/blog/christmas-train-rides-by-state" }] }] })}</script>`;
+  const h = await TR.trGuideLayer(GUIDE.replace("</head>", sqLd + "</head>"), "new-york", T, null);
+  const crumbs = [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => { try { const j = JSON.parse(m[1]); return (j["@graph"] || [j]).filter((n) => n["@type"] === "BreadcrumbList"); } catch (e) { return []; } });
+  assert.equal(crumbs.length, 1, "one BreadcrumbList");
+  assert.ok(crumbs[0].itemListElement.some((i) => i.item === SITE + "/christmas-train-rides"), "through the hub");
+  assert.ok(!/christmas-train-rides-by-state#?"?[^"]*"\}\]/.test(h) && h.includes('"breadcrumb":{"@id":"' + SITE + '/blog/christmas-train-ride-new-york#trains-breadcrumb"}'), "the post points at the hub breadcrumb");
+  // /christmas-train-rides/<state> goes to the guide
+  const r = await TR.trainsRoute(new Request(SITE + "/christmas-train-rides/new-york"), { waitUntil() {} }, {}, {});
+  assert.equal(r.status, 301); assert.equal(r.headers.get("location"), SITE + "/blog/christmas-train-ride-new-york");
+  assert.equal(await TR.trainsRoute(new Request(SITE + "/christmas-train-rides/atlantis"), { waitUntil() {} }, {}, {}), null, "unknown states pass through");
+  // the hub's state cards link the guide, not every ride; kinds list states
+  const HUB2 = SHELL(`<ul><li class="rtt-rc"><h3 class="rtt-rc__h"><a href="/blog/christmas-train-ride-new-york">Christmas trains in New York</a></h3><p class="rtt-rc__meta">x</p><details class="rtt-rc__rides"><summary>See all</summary><p>r</p></details></li></ul><section class="xm-map"></section>`);
+  const hub = TR.trHubLayer(HUB2, T);
+  assert.match(hub, /<a class="rtt-rc__all" href="\/blog\/christmas-train-ride-new-york">See all 4 Christmas train rides in New York/);
+  assert.ok(!/<li class="rtt-rc"[\s\S]*?class="rtt-rc__rides"[\s\S]*?<\/li>/.test(hub), "no ride list in the hub's state card");
+  const by = TR.trByStateLayer(HUB2.replace("<ul>", '<div class="rtt-post" id="rtt-post-christmas-train-rides-by-state"><ul>').replace("</ul>", "</ul></div>"), T);
+  assert.ok(!by || /class="rtt-rc__rides"/.test(by), "the by-state page keeps its ride lists");
+  ok("authority: one breadcrumb, state address redirects, hub state cards and kinds point at the guides");
+}
+
 /* 2. state guide: its own title and description, the audience, the hero, cards with their pages, structured data */
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);

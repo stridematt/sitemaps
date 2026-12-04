@@ -777,6 +777,22 @@ function trElEnd(html, i) {
   return -1;
 }
 function trCut(html, re) { const m = re.exec(html); if (!m) return [html, ""]; const e = trElEnd(html, m.index); return e < 0 ? [html, ""] : [html.slice(0, m.index) + html.slice(e), html.slice(m.index, e)]; }
+// one breadcrumb per guide (Dec 3 2026): Squarespace's post data names "Christmas Train Rides by State" as the parent and the
+// Worker's names the hub; two BreadcrumbLists left Google to choose. The hub path stays, matching the visible breadcrumb.
+function trOneBreadcrumb(html, url) {
+  return html.replace(/<script type="application\/ld\+json"(?![^>]*id="rtt-tr-ld")([^>]*)>([\s\S]*?)<\/script>/g, (m, attrs, body) => {
+    if (!body.includes('"BreadcrumbList"')) return m;
+    try {
+      const j = JSON.parse(body), g = j["@graph"]; if (!Array.isArray(g)) return m;
+      const drop = new Set(g.filter((n) => n && n["@type"] === "BreadcrumbList").map((n) => n["@id"]).filter(Boolean));
+      if (!drop.size) return m;
+      j["@graph"] = g.filter((n) => !(n && n["@type"] === "BreadcrumbList"));
+      const fix = (o) => { if (Array.isArray(o)) o.forEach(fix); else if (o && typeof o === "object") for (const k of Object.keys(o)) { const v = o[k]; if (k === "breadcrumb" && v && drop.has(v["@id"])) o[k] = { "@id": url + "#trains-breadcrumb" }; else fix(v); } };
+      fix(j["@graph"]);
+      return `<script type="application/ld+json"${attrs}>${trJson(j)}</script>`;
+    } catch (e) { return m; }
+  });
+}
 /* ---------- state guide usability round (Dec 3 2026, Matt: "do it all") ---------- */
 // a/an before the state names that start with a vowel sound ("an Ohio Christmas train"), the real last-checked date in
 // the fine print, the "short version" list out (the departures board says it all), a jump bar on phones, each ride's
@@ -1120,6 +1136,7 @@ async function trGuideLayer(html, st, T, env) {
   out = out.replace(/(<div class="rtt-route-facts">\s*<p class="rtt-route-facts__k">[^<]*<\/p>\s*<dl>)[\s\S]*?(<\/dl>)/, (m, a, b) => a + trGlanceFacts(st, list, day, T.byId) + b);
   out = trTidyGuide(out);
   out = trGuideFlow(out);
+  out = trOneBreadcrumb(out, url);
   out = trGuideUX(out, st, list, day, T, await trRideImages(env, trHomeRides(list, T.byId)));
   out = trGuideFolds(out, TR_STATE_NAMES[list[0].st] || st, st);
   out = trNoOutbound(out, list.concat(T.list));
@@ -2109,7 +2126,8 @@ ${near.length ? `<h2 class="rtt-tr__h2">More Christmas trains near ${trEsc(t.tow
 /* ---------- state cards (li.rtt-rc) on the hub and the by-state page ---------- */
 // Each card's count, Polar Express line and "See all N rides" list come from the rides, and every ride in the list links
 // its own page: the two strongest train pages pass authority to all 261 ride pages and to each state's today page.
-function trStateCards(html, T, day) {
+function trStateCards(html, T, day, opts) {
+  const toGuide = !!(opts && opts.toGuide);
   let n = 0;
   const out = html.replace(/<li class="rtt-rc"([^>]*)>([\s\S]*?)<\/li>(?=\s*(?:<li class="rtt-rc"|<\/ul>))/g, (m, attrs, inner) => {
     const g = /href="\/blog\/christmas-train-ride-([a-z-]+)"/.exec(inner); if (!g) return m;
@@ -2119,14 +2137,18 @@ function trStateCards(html, T, day) {
     const rides = list.map((t) => `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a>${t.town ? ` (${trEsc(t.town)})` : ""}`).join("; ");
     const nWk = list.filter((t) => trRunsOn(t, wk).length).length;
     let x = inner.replace(/<p class="rtt-rc__meta">[\s\S]*?<\/p>/, `<p class="rtt-rc__meta">${meta}</p>`);
-    x = /<details class="rtt-rc__rides">/.test(x)
+    // the hub (Dec 3 2026, Matt): one strong link to the state guide instead of every ride, so the hub's authority
+    // reaches the guides and they pass it on to their own rides; the by-state page keeps the full ride lists
+    const allTo = `<a class="rtt-rc__all" href="${trGuideUrl(g[1])}">See all ${trPlural(list.length, "Christmas train ride")} in ${trEsc(sn)} <span aria-hidden="true">→</span></a>`;
+    if (toGuide) x = x.replace(/<details class="rtt-rc__rides">[\s\S]*?<\/details>/, "") + `<p class="rtt-rc__go">${allTo}</p>`;
+    else x = /<details class="rtt-rc__rides">/.test(x)
       ? x.replace(/<details class="rtt-rc__rides">[\s\S]*?<\/details>/, `<details class="rtt-rc__rides"><summary>See all ${list.length} rides<span class="rtt-tr-sr"> in ${trEsc(sn)}</span></summary><p>${rides}</p></details>`)
       : x + `<details class="rtt-rc__rides"><summary>See all ${list.length} rides</summary><p>${rides}</p></details>`;
     x += `<p class="rtt-rc__wk"><a href="${trWkUrl(g[1])}">${nWk ? `${trPlural(nWk, "train")} this weekend` : "Today and this weekend"} in ${trEsc(sn)} <span aria-hidden="true">→</span></a></p>`;
     n++;
     return `<li class="rtt-rc"${attrs}>${x}</li>`;
   });
-  return n ? out.replace("</head>", `<style id="rtt-tr-rc">.rtt-rc__wk{margin:8px 0 0!important;font:800 14px/1.3 "Nunito",sans-serif}.rtt-rc__wk a{display:inline-flex;align-items:center;min-height:40px;color:#b8443a!important;text-decoration:none!important}.rtt-rc__rides p{line-height:1.9!important}.rtt-rc__rides p a{color:#b8443a!important;padding:2px 0}</style></head>`) : html;
+  return n ? out.replace("</head>", `<style id="rtt-tr-rc">.rtt-rc__go{margin:10px 0 0!important}.rtt-rc__all{display:inline-flex;align-items:center;gap:4px;min-height:40px;font:800 15px/1.3 "Nunito",sans-serif;color:#b8443a!important;text-decoration:underline;text-underline-offset:3px}.rtt-rc__wk{margin:8px 0 0!important;font:800 14px/1.3 "Nunito",sans-serif}.rtt-rc__wk a{display:inline-flex;align-items:center;min-height:40px;color:#b8443a!important;text-decoration:none!important}.rtt-rc__rides p{line-height:1.9!important}.rtt-rc__rides p a{color:#b8443a!important;padding:2px 0}</style></head>`) : html;
 }
 
 /* ---------- the hub (/christmas-train-rides), rebuilt Dec 1 2026 like the kids' events page ---------- */
@@ -2153,6 +2175,11 @@ function trRideLi(t, byTown) {
   const town = t.town ? `${t.town.split(" to ")[0]}, ${t.st}` : t.st;
   return byTown ? `<li><a href="${trEsc(t.page)}">${trEsc(town)}</a><span>${trEsc(trClip(t.railroad || "", 40))}</span></li>` : `<li><a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a><span>${trEsc(town)}</span></li>`;
 }
+// a kind's full list on the hub, by state: each state links its guide, where every one of those rides is
+function trKindStates(all) {
+  const m = new Map(); for (const t of all) m.set(t.state, (m.get(t.state) || []).concat(t));
+  return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([st, l]) => `<li><a href="${trGuideUrl(st)}">${trEsc(TR_STATE_NAMES[l[0].st] || st)}</a><span>${trEsc(l.length > 2 ? trPlural(l.length, "ride") : l.map((t) => t.town ? t.town.split(" to ")[0] : trShortName(t)).join(", "))}</span></li>`).join("");
+}
 function trTrainKinds(T, day) {
   const wk = trWeekend(day);
   const cards = TR_TKINDS.map(([k, tag, h, p, f]) => {
@@ -2165,7 +2192,7 @@ function trTrainKinds(T, day) {
     for (const t of live.length ? live : all) { const n = trShortName(t); if (!byTown && names.has(n)) continue; names.add(n); top.push(t); if (top.length === 4) break; }
     const rest = all.filter((t) => !top.includes(t)).sort((a, b) => a.st.localeCompare(b.st) || (a.town || "").localeCompare(b.town || "") || a.name.localeCompare(b.name));
     const label = { lic: "Polar Express rides", santa: "Santa trains", eve: "evening light trains", date: "dinner and date-night trains", steam: "steam trains", u30: "rides under $30", after: "trains after Christmas", sensory: "sensory-friendly rides" }[k];
-    return `<li class="rtt-hx__tk" data-k="${k}"><span class="rtt-hx__kk">${tag} <b>${all.length}</b></span><h3 class="rtt-hx__kh">${h}</h3><p class="rtt-hx__kp">${p}</p><ul class="rtt-hx__rides" role="list">${top.map((t) => trRideLi(t, byTown)).join("")}</ul>${rest.length ? `<details class="rtt-hx__all"><summary>All ${all.length} ${label}</summary><ul class="rtt-hx__rides" role="list">${rest.map((t) => trRideLi(t, byTown)).join("")}</ul></details>` : ""}</li>`;
+    return `<li class="rtt-hx__tk" data-k="${k}"><span class="rtt-hx__kk">${tag} <b>${all.length}</b></span><h3 class="rtt-hx__kh">${h}</h3><p class="rtt-hx__kp">${p}</p><ul class="rtt-hx__rides" role="list">${top.map((t) => trRideLi(t, byTown)).join("")}</ul>${rest.length ? `<details class="rtt-hx__all"><summary>All ${all.length} ${label}${byTown ? "" : ", by state"}</summary><ul class="rtt-hx__rides" role="list">${byTown ? rest.map((t) => trRideLi(t, byTown)).join("") : trKindStates(all)}</ul></details>` : ""}</li>`;
   }).join("");
   return `<section class="rtt-hx__sec" id="by-kind" aria-labelledby="hx-kind-h"><p class="rtt-hx__eb">Pick your ride</p><h2 class="rtt-hx__h" id="hx-kind-h">Christmas trains by kind</h2>
 <p class="rtt-hx__p">${T.uniq.length} rides for kids, families and couples. Each one has its own page with dates, times, prices and tickets.</p>
@@ -2402,7 +2429,7 @@ function trHubLayer(html, T) {
   out = trHubSearchData(out, T);
   out = trHubSearchJs(out);
   out = trHubNight(out, T, c, nS, day);
-  out = trStateCards(out, T, day);
+  out = trStateCards(out, T, day, { toGuide: true });
   // near you, running today, this weekend, watch live: before the map (where the kids' page has them)
   const wk = trWeekend(day), wkL = T.uniq.filter((t) => trRunsOn(t, wk).length && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || (b.santa - a.santa) || a.name.localeCompare(b.name));
   const today = T.uniq.filter((t) => trDayState(t, trLocal(t.tz).day) === "runs" && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || a.name.localeCompare(b.name));
@@ -3012,11 +3039,13 @@ async function trainsRoute(request, ctx, env, deps) {
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
-    if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path)) return null;
+    if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
     if (path === TR_HUB + "/near.json") return new Response(head ? null : JSON.stringify(trNearJson(request, T)), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=600", "x-rtt-trains": T.source } });
     if (path === TR_SITEMAP) return new Response(head ? null : trSitemap(T), { headers: { "content-type": "application/xml; charset=utf-8", "cache-control": "public, max-age=3600", "x-rtt-sitemap": `train pages` } });
+    // /christmas-train-rides/<state> (the parent the ride addresses imply) goes to the state's guide (Dec 3 2026)
+    { const sm = /^\/christmas-train-rides\/([a-z-]+)$/.exec(path); if (sm && T.byState.has(sm[1])) return new Response(null, { status: 301, headers: { location: TR_SITE + trGuideUrl(sm[1]), "cache-control": "public, max-age=86400" } }); }
     const [, st, leaf] = TR_PAGE_RE.exec(path);
     const isWk = leaf === "this-weekend", t = isWk ? null : T.byPage.get(path);
     if (!T.byState.has(st) || (!isWk && !t)) return null;
