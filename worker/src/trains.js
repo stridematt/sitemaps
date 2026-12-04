@@ -3761,13 +3761,15 @@ function trByStateLayer(html, T) {
 function trByStateTidy(html, T, day) {
   let out = html;
   const cut = (re) => { for (let k = 0; k < 30; k++) { const r = trCut(out, re); if (!r[1]) break; out = r[0]; } };
-  cut(/<div class="rtt-post__tldr"[^>]*>/); cut(/<nav class="rtt-route-crumb"[^>]*>/); cut(/<div class="rtt-route-facts"[^>]*>/); cut(/<div class="rtt-plan"[^>]*>/);
+  cut(/<div class="rtt-post__tldr"[^>]*>/); cut(/<nav class="rtt-route-crumb"[^>]*>/); cut(/<div class="rtt-route-facts"[^>]*>/); cut(/<div class="rtt-plan\b[^"]*"[^>]*>/);
+  out = out.replace(/<p class="rtt-post__meta">[\s\S]*?<\/p>/, "");
   cut(/<nav class="rtt-post__toc"[^>]*>/); cut(/<figure class="rtt-art\b[^"]*"[^>]*>/); cut(/<aside class="rtt-gift"[^>]*>/); cut(/<a class="rtt-decor-row"[^>]*>/);
   cut(/<div class="rtt-free"[^>]*>/); cut(/<div class="rtt-post__cta"[^>]*>/);
   out = out.replace(/<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/g, ""); cut(/<a class="rtt-bf-row"[^>]*>/);
   // the four numbers and the Polar Express rides by state, in place of the near-you list
   const live = T.uniq, c = trCounts(live, day), nS = new Set(live.map((t) => t.st)).size, lic = live.filter((t) => t.licensed);
   const licSt = [...lic.reduce((m, t) => m.set(t.state, [...(m.get(t.state) || []), t]), new Map()).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  out = out.replace(/\b\d{2}( licensed (?:rides|Polar Express rides|THE POLAR EXPRESS Train Rides) in )\d{1,2}( states)/g, `${lic.length}$1${licSt.length}$2`);
   const tiles = `<dl class="rtt-gd__tiles"><div><dt>Christmas trains</dt><dd>${c.trains}<small>in ${nS} states</small></dd></div><div><dt>Polar Express</dt><dd>${lic.length}<small>licensed rides in ${licSt.length} states</small></dd></div><div><dt>This weekend</dt><dd>${c.weekend}<small>trains running</small></dd></div><div><dt>Running today</dt><dd>${c.today}<small>${trEsc(trDateLong(day).replace(/^[A-Za-z]+, /, ""))}</small></dd></div></dl>`;
   const pe = `<section class="rtt-bs__pe" id="polar-express-by-state" aria-labelledby="bs-pe-h"><h2 id="bs-pe-h">Polar Express train rides by state</h2>
 <p class="rtt-bs__p">${trPlural(lic.length, "licensed THE POLAR EXPRESS Train Ride")} in ${trPlural(licSt.length, "state")} for ${TR_YEAR}. Tap a town for its dates, prices and tickets.</p>
@@ -3775,7 +3777,12 @@ function trByStateTidy(html, T, day) {
   out = out.replace(/(<section class="rtt-tr" id="rtt-tr-bystate"[^>]*>\s*<nav class="rtt-tr__bc"[\s\S]*?<\/nav>)[\s\S]*?(<\/section>)/, (m, a, z) => `${a}${tiles}<a class="rtt-tr__all" href="${TR_HUB}"><span>Find the Christmas train closest to you</span><span aria-hidden="true">→</span></a>${z}${pe}`);
   // every state by region: folded, the first region open
   { const i = out.search(/<div class="rtt-hf" id="find"/), e = i >= 0 ? trElEnd(out, i) : -1;
-    if (e > 0) out = out.slice(0, i) + `${TR_HX_CSS}${TR_HUB_CSS}<div class="rtt-hx" id="states">${trHubRegions(out.slice(i, e), true)}</div>` + out.slice(e); }
+    if (e > 0) { let k = 0;
+      // each region (<h2 id> name <span>(N states)</span>, its intro, its state cards) folds into one drop-down
+      const sec = out.slice(i, e).replace(/<section class="rtt-hf__rg"([^>]*)>\s*<h2 id="([^"]+)"[^>]*>([\s\S]*?)<\/h2>([\s\S]*?)<\/section>/g, (m, a, id, h, body) => {
+        const n = (body.match(/<h3 class="rtt-rc__h"/g) || []).length;
+        return `<section class="rtt-hf__rg"${a}><details class="rtt-hx__grp" id="${id}"${k++ ? "" : " open"}><summary><span class="rtt-cx__rg">${h.replace(/\s*<span>\(\d+ states?\)<\/span>/, "")}</span><small>${trPlural(n, "state")}</small></summary><div class="rtt-hx__in">${body}</div></details></section>`; });
+      out = out.slice(0, i) + `${TR_HX_CSS}${TR_HUB_CSS}<div class="rtt-hx" id="states">${trHubRegions(sec, true)}</div>` + out.slice(e); } }
   // the reference sections fold
   for (const id of ["licensed-or-santa", "planning", "more-train-trips"]) {
     const m = new RegExp(`<h2 id="${id}"[^>]*>[\\s\\S]*?<\\/h2>`).exec(out); if (!m) continue;
@@ -3799,6 +3806,7 @@ function trByStateTidy(html, T, day) {
 .rtt-post .rtt-bs__list span a{color:#b8443a!important;font-weight:800}
 .rtt-post .rtt-bs__list small{color:#8c2f26;font-weight:800}
 .rtt-post .rtt-hx{margin:22px 0}
+.rtt-post details.rtt-fold,.rtt-post .rtt-fold__sum{position:relative}
 </style></head>`);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_FOLD_JS() + out.slice(b);
   return out;
