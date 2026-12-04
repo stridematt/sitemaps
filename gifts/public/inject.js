@@ -14,6 +14,14 @@
   }
   if(!isHub&&!isAge)return;
 
+  /* The old "Find the perfect gift in 10 seconds" age+category form is replaced by this tool.
+     Hide it at once, remove it when the page is ready, and keep #finder pointing at the new tool. */
+  if(isHub){
+    var os=document.createElement('style');os.textContent='section#finder.rh-band{display:none!important}';document.head.appendChild(os);
+    var dropOld=function(){var f=document.getElementById('finder');if(f&&f.querySelector('#rgh-finder'))f.remove()};
+    dropOld();document.addEventListener('DOMContentLoaded',dropOld);window.addEventListener('load',dropOld);
+  }
+
   var TAG='rallytakesthe-20';
   var KIND={gifts:'',stocking:'stocking stuffers',games:'games',outdoor:'outdoor toys',art:'art gifts',stem:'STEM toys'};
   var kindKey=isAge?(am[1].indexOf('stocking')===0?'stocking':am[1].indexOf('games')===0?'games':am[1].indexOf('outdoor')===0?'outdoor':am[1].indexOf('art')===0?'art':am[1].indexOf('stem')===0?'stem':'gifts'):'gifts';
@@ -94,6 +102,7 @@
     +'#rgs .pills,#rgs .chips{display:flex;gap:6px;flex-wrap:wrap}'
     +'#rgs .pill,#rgs .chip{min-height:40px;padding:8px 14px;font-size:.95rem;background:#fff;border-radius:999px;cursor:pointer;color:var(--ink)}'
     +'#rgs .pill{font-weight:700;border:1.5px solid #d9c3bd}#rgs .chip{border:1px dashed #c9a79f}'
+    +'#rgs .guides{margin:12px 0 0}#rgs .gchips{display:flex;gap:6px;flex-wrap:wrap}#rgs .gchips a{display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;font-size:.92rem;font-weight:700;background:#fff;border:1.5px solid #d9c3bd;border-radius:999px;color:var(--ink);text-decoration:none}#rgs .gchips a:hover,#rgs .gchips a.on{border-color:var(--r);background:#fdeeea}#rgs .gchips a.on{box-shadow:inset 0 0 0 1px var(--r)}'
     +'#rgs .pill:hover{border-color:var(--r)}#rgs .pill.on{background:var(--r);border-color:var(--r);color:#fff}#rgs .chip:hover{background:#fdeeea}'
     /* results */
     +'#rgs .sum{margin:22px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;scroll-margin-top:90px;min-height:1.6em}'
@@ -162,7 +171,7 @@
     +'#rgs{padding:26px 14px 24px}#rgs.compact{margin:24px 0;padding:20px 14px}#rgs button.go{width:100%}'
     +'#rgs .wiz{padding:14px 12px 16px}#rgs .wg.ages{grid-template-columns:repeat(5,1fr);gap:8px}#rgs .wg.int{grid-template-columns:repeat(2,1fr)}'
     +'#rgs .wb{min-height:60px}#rgs .grid{grid-template-columns:1fr}'
-    +'#rgs .pills,#rgs .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#rgs .pills::-webkit-scrollbar,#rgs .chips::-webkit-scrollbar{display:none}'
+    +'#rgs .gchips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;scrollbar-width:none}#rgs .gchips::-webkit-scrollbar{display:none}#rgs .gchips a{flex:none;min-height:44px}#rgs .pills,#rgs .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#rgs .pills::-webkit-scrollbar,#rgs .chips::-webkit-scrollbar{display:none}'
     +'#rgs .pill,#rgs .chip{flex:none;min-height:44px}#rgs .pill{min-width:44px}#rgs .bgrid{grid-template-columns:1fr}#rgs .bfoot button{flex:1 1 100%}'
     +'#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 110px)}'
     +'#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs .sum{scroll-margin-top:70px}'
@@ -273,6 +282,7 @@
       +'<button class="go" type="submit">Find gifts</button></form>'
       +(compact?'<div class="lab">Budget</div><div class="pills" data-k="bud"></div>':'')
       +'<div class="lab chiplab">'+(compact?'Ideas to try':'Need ideas? Try one')+'</div><div class="chips"></div>'
+      +(compact?'':'<div class="guides" hidden></div>')
       +'<div class="beyond" hidden></div><div class="sum" role="status" aria-live="polite"></div><div class="res"></div>'
       +'<div class="more" hidden></div>'
       +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Tap “Check price” to see today’s price and availability on Amazon, since both change often.</p></div>';
@@ -295,8 +305,23 @@
     function renderChips(){
       var a=+ageNow,list=compact?CHIPS_AGE[kindKey]:(a&&CHIPS_BY_AGE[a]?CHIPS_BY_AGE[a]:CHIPS_HUB);
       var lab=$('.chiplab');if(lab)lab.textContent=compact?'Ideas to try':(a&&CHIPS_BY_AGE[a]?'Popular with '+a+' year olds':'Need ideas? Try one');
-      $('.chips').innerHTML=list.map(function(t){return '<button type="button" class="chip">'+esc(t)+'</button>'}).join('')}
+      $('.chips').innerHTML=list.map(function(t){return '<button type="button" class="chip">'+esc(t)+'</button>'}).join('');renderGuides&&renderGuides()}
     renderChips();
+
+    /* one tool: every result can be bought here, and every age/kind leads to its full guide page */
+    var GUIDES=[['gifts','All gifts'],['stocking-stuffers','Stocking stuffers'],['games','Family games'],['books','Books'],['stem-toys','STEM and learning'],['art-gifts','Arts and crafts'],['outdoor-toys','Outdoor and active'],['train-gifts','Train gifts']];
+    function guideUrl(kind,a){a=Math.min(10,Math.max(1,+a));return '/gift-guides/best-christmas-'+kind+'-for-'+a+'-year-olds'}
+    function kindFor(t){t=(t||'').toLowerCase();
+      if(/stocking/.test(t))return 'stocking-stuffers';if(/train|railway/.test(t))return 'train-gifts';
+      if(/\bbook|read|stor(y|ies)/.test(t))return 'books';if(/stem|science|coding|robot|lego|magnet|build|space|experiment/.test(t))return 'stem-toys';
+      if(/\bart|craft|draw|paint|slime|sticker|bracelet|color|crayon/.test(t))return 'art-gifts';if(/outdoor|bike|scooter|sport|water|ball|rocket|chalk/.test(t))return 'outdoor-toys';
+      if(/game|puzzle|card|board|dice|strategy/.test(t))return 'games';return ''}
+    function renderGuides(){var g=$('.guides');if(!g)return;var a=Math.min(10,Math.max(1,+ageNow||0));
+      if(!ageNow){g.hidden=true;g.innerHTML='';return}
+      var on=kindFor(q.value),list=GUIDES.slice();if(on){list.sort(function(x,y){return (y[0]===on)-(x[0]===on)})}
+      g.innerHTML='<div class="lab">Or read the full guide for '+a+' year olds</div><div class="gchips">'+list.map(function(k){
+        return '<a href="'+guideUrl(k[0],a)+'" data-k="'+k[0]+'"'+(k[0]===on?' class="on"':'')+'>'+k[1]+'</a>'}).join('')+'</div>';g.hidden=false}
+    box.addEventListener('click',function(e){var a=e.target.closest('.gchips a');if(a)ga('gift_guide_click',{kind:a.getAttribute('data-k'),age:ageNow||undefined,surface:isAge?'age_guide':'hub'})});
 
     /* three-tap wizard */
     var BUD=[['under $15','Under $15'],['under $30','Under $30'],['under $50','Under $50'],['under $100','Under $100'],['','Any budget']];
@@ -354,7 +379,7 @@
       o=o||{};
       var t=q.value.trim();if(!t&&(ageNow||bud))t='gifts';
       if(t.length<2){sum.innerHTML='<strong>Tell us a little about who you are shopping for.</strong>';return}
-      var full=t+(bud&&!/\$|under/i.test(t)?' '+bud:'');var id=++reqId;last=full;
+      var full=t+(bud&&!/\$|under/i.test(t)?' '+bud:'');var id=++reqId;last=full;renderGuides();
       sum.innerHTML='<strong>Looking through Kelsey’s list...</strong>';
       res.innerHTML='<div class="grid"><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>';more.hidden=true;
       fetch('/api/gifts/search?q='+encodeURIComponent(full)+(ageNow?'&age='+ageNow:'')).then(function(r){return r.json()}).then(function(j){
@@ -454,10 +479,13 @@
     if(mode==='before')anchor.parentNode.insertBefore(box,anchor);else anchor.parentNode.insertBefore(box,anchor.nextSibling);
     var ui=build(box,isAge);
     initList();
+    if(isHub){var fa=document.createElement('span');fa.id='finder';box.parentNode.insertBefore(fa,box)}
     if(isHub){
       var m=location.search.match(/[?&]q=([^&]+)/),am2=location.search.match(/[?&]age=(\d{1,2})/);
       if(am2){var av=String(Math.min(10,Math.max(1,+am2[1])));ui.setAge(av)}
+      var cm=location.search.match(/[?&]cat=([a-z-]+)/),CATQ={'train-gifts':'trains','books':'books','stem-toys':'science kits','art-gifts':'art','outdoor-toys':'outdoor toys','games':'games','stocking-stuffers':'stocking stuffers'};
       if(m){ui.q.value=decodeURIComponent(m[1].replace(/\+/g,' '));ui.run({})}
+      else if(am2&&cm&&CATQ[cm[1]]){ui.q.value=CATQ[cm[1]];ui.run({})}
     }
     return true;
   }
