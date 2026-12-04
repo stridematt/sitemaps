@@ -74,7 +74,7 @@
    {
     "h": "Seats come in fours",
     "p": [
-     "Every class is seated in groups of four, and parties that split unevenly get reseated. Coach is $47 for adults and $39 for children 2 to 12. First class, $68 and $58, adds table seating for four, a ceramic mug for each ticket holder two and up and one bag per reservation. Children under two ride free on a lap.",
+     "Every class is seated in groups of four, and parties that split unevenly get reseated. Coach is $47 for adults and $39 for children 2 to 12. First class, $68 and $58, adds table seating for four, a ceramic mug for each ticket holder two and up and one bag per reservation. Lounge Class is new for December 2026, at $72 for adults and $62 for children. Children under two ride free on a lap.",
      "Seats are assigned, and the railroad no longer takes requests to sit with another party. If several families are going together, have one person book everyone on a single reservation; it is the only way to be sure of sitting together, and of all getting on the same train. Buyers who book online during April can choose their own seats."
     ]
    },
@@ -90,6 +90,13 @@
     "p": [
      "The restrooms on board are for emergencies; use the station's before you board. The train takes standard wheelchairs through doors up to 26 inches wide, so measure before booking and reserve wheelchair seating with the office. The train restrooms are not accessible, but the station's are. Only ADA service dogs may ride. The cookies contain milk and eggs.",
      "Behind the show is a volunteer nonprofit railroad that has carried almost two million passengers since its first short runs in the early 1990s."
+    ]
+   },
+   {
+    "h": "While you wait, and after Christmas",
+    "p": [
+     "The opening scene is in the lobby of Union Station, 321 Main Street, and the station gift shop is open around the shows: Thursdays and Fridays from 3:00 to 7:30 pm, Saturdays and Sundays from 12:30 to 7:30 pm in December. The hot chocolate is a milk-based mix, so it is not suitable for a child who avoids dairy. Nobody pays less in a group: the railroad gives no group discounts on this ride, and asks the person who booked for several families to tell a station attendant when everyone has arrived so the group is boarded together.",
+     "If the Polar Express is full on your dates, the railroad runs a shorter trip from the same station after Christmas. Return Santa to the North Pole is about an hour, on December 26 and 27, with a contract for each child to fill in and hand to Santa for next year. Adults are $28, seniors $26, military and first responders $23 and children 3 to 12 $20."
     ]
    }
   ],
@@ -112,15 +119,16 @@
    ],
    [
     "How much is the Utica Polar Express?",
-    "Coach is $47 for adults and $39 for children 2 to 12; first class, with table seating and a mug, is $68 and $58. Children under two ride free."
+    "Coach is $47 for adults and $39 for children 2 to 12; first class, with table seating and a mug, is $68 and $58; Lounge Class, new for December 2026, is $72 and $62. Children under 2 ride free."
    ]
   ],
   "teaser": "Utica's Polar Express opens with a scene in Union Station's lobby before boarding for the trip north on the Adirondack line. Tickets go on sale April 1 and families sit together only on one reservation.",
   "sources": [
    "https://adirondackrr.com/utica/polar-express/",
-   "https://adirondackrr.com/history/"
+   "https://adirondackrr.com/history/",
+   "https://adirondackrr.com/utica/return-santa-to-the-north-pole/"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking."
  },
  "ny-medina": {
