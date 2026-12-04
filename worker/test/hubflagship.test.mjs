@@ -39,9 +39,15 @@ const hp = hubFlagshipJs(home);
 assert.ok(hp.includes("xn-checked") && hp.includes('else h += \'<h3 class="xn-grp">Near you</h3>'));
 const run = (list) => { const CBY = { US: { regs: [], list } }, NEAR = "US", placeRow = () => "<li>US</li>", cityRow = (p) => `<li>${p.name}</li>`; return new Function("D", "CBY", "NEAR", "placeRow", "cityRow", "t2in", hp.replace("t2 = [];", "t2 = t2in;") + "; return homeBody();")(D, CBY, NEAR, placeRow, cityRow, list); };
 const out = run([{ name: "Chicago", url: "/illinois-events/chicago/best-christmas-activities" }, { name: "Akron", url: "/christmas-events/akron-oh" }]);
-const [top, rest] = out.split('<h3 class="xn-grp">Near you</h3>');
+// Dec 4 2026: no "Near you" country row under the fact-checked guides; any other city under "More city guides near you"
+const [top, rest] = out.split('<h3 class="xn-grp">More city guides near you</h3>');
 assert.ok(top.includes("Newly updated and fact-checked city guides") && top.includes("<li>Chicago</li>") && !top.includes("Akron"));
-assert.ok(rest.includes("<li>US</li>") && rest.includes("<li>Akron</li>"));
+assert.ok(!out.includes("<li>US</li>") && !out.includes(">Near you<") && rest.includes("<li>Akron</li>"));
+assert.ok(!run([{ name: "Chicago", url: "/illinois-events/chicago/best-christmas-activities" }]).includes("More city guides near you"));
+// the about box: folded behind "Who we are and why we built this", the report line and byline always showing, the 2020 story
+const ai = hubAuditIntro(), dt = ai.indexOf('<details class="xn-aud__more">'), de = ai.indexOf("</details>");
+assert.ok(dt > 0 && ai.indexOf("Who we are and why we built this") > dt && ai.indexOf("Christmas Day 2020 was one of the hardest days for our family") < de && ai.indexOf("Here is our full story") < de);
+assert.ok(ai.indexOf('class="xn-aud__report"') > de && ai.indexOf('class="xn-aud__by"') > de && ai.indexOf('id="xn-checked"') < dt);
 const none = run([{ name: "London", url: "/christmas-events/london" }]);
 assert.ok(!none.includes("fact-checked") && none.startsWith('<h3 class="xn-grp">Near you</h3>'));   // no audited city: the old words
 assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-03">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));

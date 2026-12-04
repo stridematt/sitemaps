@@ -99,19 +99,31 @@ var HUB_AUDIT_INTRO = `<style>
 .xn-aud__promise{margin:0 0 12px;padding:12px 14px;border-left:4px solid #f2c14e;border-radius:0 12px 12px 0;background:#fff6dc;color:#24392f;font-weight:700}
 .xn-aud__report{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:#fdebe7;color:#5a2620}
 .xn-aud__by{margin:0!important;font-size:14px;color:#6b6259}
+.xn-aud__tease{margin:0 0 12px!important;font-size:16.5px;color:#3d3530}
+.xn-aud__more{margin:0 0 14px;border-radius:16px;background:#fbf6ea}
+.xn-aud__more>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:10px 16px;border-radius:16px;cursor:pointer;list-style:none;font:800 16px/1.3 "Nunito",sans-serif;color:#24392f}
+.xn-aud__more>summary::-webkit-details-marker{display:none}
+.xn-aud__more>summary:hover{background:#f6eed9}
+.xn-aud__more>summary:focus-visible{outline:3px solid #b8443a;outline-offset:2px}
+.xn-aud__chev{flex:none;width:10px;height:10px;border-right:2.5px solid #b8443a;border-bottom:2.5px solid #b8443a;transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s}
+.xn-aud__more[open]>summary .xn-aud__chev{transform:rotate(225deg) translate(-2px,-2px)}
+.xn-aud__more>.xn-aud__grid{padding:4px 16px 4px}
 @media (max-width:640px){.xn-aud{padding:18px 16px 14px}.xn-aud__grid{grid-template-columns:1fr;gap:14px}.xn-aud__fig img.xn-aud__photo{aspect-ratio:4/3}.xn-aud__book{width:42px;right:8px;top:-10px}}
 </style>
 <section class="xn-aud" aria-labelledby="xn-checked">
+<p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
+<p class="xn-aud__tease">Matthew and Kelsey Cecil, a husband and wife who love Christmas, research every one of these city guides themselves, and only include events they would take their own kids to.</p>
+<details class="xn-aud__more"><summary><span>Who we are and why we built this</span><span class="xn-aud__chev" aria-hidden="true"></span></summary>
 <div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
-<div class="xn-aud__body"><p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
-<p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Here is more on <a href="/our-story">our story</a>. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<div class="xn-aud__body"><p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
+<p>Christmas Day 2020 was one of the hardest days for our family. Instead of making it a sad day, we decided to bring joy to the world and help others experience Christmas magic the way we do. <a href="/our-story">Here is our full story</a>.</p>
 <p class="xn-aud__promise">We only include events in this guide that we would take our kids to.</p>
 <p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. For every event we checked:</p>
 <ul class="xn-aud__checks" role="list"><li>Dates</li><li>Days of the week</li><li>Prices</li><li>Links against the source</li></ul>
 <p>Each event card links to its host, so you can confirm the details before you go.</p>
+</div></div></details>
 <p class="xn-aud__report">If you find anything wrong, or need to report an event that is not safe for families, please email <a href="mailto:hello@rallytakesthetrain.com">hello@rallytakesthetrain.com</a>.</p>
 <p class="xn-aud__by">By <a href="/our-story" rel="author">Matthew Cecil and Kelsey Cecil</a> · Read <a href="/how-we-verify-christmas-events">how we verify Christmas events</a></p>
-</div></div>
 </section>`.replace(/\n/g, "");
 var HUB_NEAR_OLD = `h += '<h3 class="xn-grp">Near you</h3><ul class="xn-list" role="list">' + placeRow(gc, '', 'Your country') + t2.map(function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); }).join('') + '</ul>';`;
 var HUB_FX_JS = [
@@ -127,9 +139,9 @@ var HUB_FX_JS = [
   // the train lists (U.S. only, no prompt) before showing "Location not available"
   ["var fail = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };",
     "var fail0 = function () { state.near = null; state.nearErr = true; state.q = ''; input.value = ''; if (btn) btn.removeAttribute('aria-busy'); render(); reveal(); };\n    var fail = function () { if (!window.fetch) { fail0(); return; } fetch('/christmas-train-rides/near.json', {credentials: 'omit'}).then(function (x) { return x.ok ? x.json() : null; }).then(function (j) { if (!j || j.lat == null) { fail0(); return; } if (btn) btn.removeAttribute('aria-busy'); state.cc = ''; state.reg = ''; state.q = ''; input.value = ''; selC.value = ''; fillRegion(); state.near = {lat: j.lat, lng: j.lng}; state.nearErr = false; render(); syncUrl(); reveal(); track('events_nav_near', {via: 'ip'}); }, fail0); };"],
-  // audited cities under the fact-checked heading and byline; everything else (the country row, any city not audited) under "Near you"
+  // audited cities under the fact-checked heading and byline; any city not audited under "More city guides near you"
   [HUB_NEAR_OLD,
-    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul><h3 class=\"xn-grp\">Near you</h3><ul class=\"xn-list\" role=\"list\">' + placeRow(gc, '', 'Your country') + ot.map(rw).join('') + '</ul>';\n      else " + HUB_NEAR_OLD],
+    "var au = t2.filter(function (p) { return !!(D.au && D.au.indexOf(p.url) > -1); }), ot = t2.filter(function (p) { return au.indexOf(p) < 0; }), rw = function (p) { return cityRow(p, {ctx: gc.regs.length ? 'reg' : 'country', plain: true}); };\n      if (au.length) h += " + JSON.stringify(HUB_AUDIT_INTRO) + " + '<ul class=\"xn-list\" role=\"list\">' + au.map(rw).join('') + '</ul>' + (ot.length ? '<h3 class=\"xn-grp\">More city guides near you</h3><ul class=\"xn-list\" role=\"list\">' + ot.map(rw).join('') + '</ul>' : '');\n      else " + HUB_NEAR_OLD],   // Dec 4 2026 (Matt: "get rid of the Near you, it is pointless now"): no "United States, your country" row under the fact-checked guides
   ...HUB_SEARCH_JS
 ];
 /* The hub's CollectionPage names Matt and Kelsey as its authors and reviewers, with the Dec 3 2026 review date
