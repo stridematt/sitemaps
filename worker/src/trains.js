@@ -3312,6 +3312,21 @@ function trTrainKinds(T, day) {
 var TR_FAQ_CITIES = [["Los Angeles", 34.05, -118.24], ["San Diego", 32.72, -117.16], ["San Francisco", 37.77, -122.42], ["Seattle", 47.61, -122.33], ["Phoenix", 33.45, -112.07], ["Denver", 39.74, -104.99], ["Dallas", 32.78, -96.8], ["Houston", 29.76, -95.37], ["Chicago", 41.88, -87.63], ["Minneapolis", 44.98, -93.27], ["Detroit", 42.33, -83.05], ["Nashville", 36.16, -86.78], ["Atlanta", 33.75, -84.39], ["Charlotte", 35.23, -80.84], ["Washington, DC", 38.9, -77.04], ["Philadelphia", 39.95, -75.17], ["New York City", 40.71, -74.01], ["Boston", 42.36, -71.06], ["Kansas City", 39.1, -94.58], ["Louisville", 38.25, -85.76]];
 function trRideA(t, extra) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a> in ${trEsc((t.town || "").split(" to ")[0])}, ${t.st}${extra || ""}`; }
 function trList(a) { const sep = a.some((x) => /,/.test(String(x).replace(/<[^>]+>/g, ""))) ? ";" : ","; return a.length < 2 ? a.join("") : a.length === 2 ? `${a[0]} and ${a[1]}` : a.slice(0, -1).join(sep + " ") + sep + " and " + a[a.length - 1]; }
+// the CPKC Holiday Train: what most "christmas train schedule", "where is the christmas train" and "christmas train
+// tracker" searches mean. Facts from CPKC's 2026 announcement (Oct 13 2026): Nov 19 to Dec 20, 182 stops in six provinces
+// and 13 states, first stops in Missouri, Mississippi, Louisiana and Texas; free concerts and food bank drives, no rides.
+var TR_HT = { start: "2026-11-19", end: "2026-12-20", stops: 182, states: 13, url: "https://cpkcr.com/holidaytrain",
+  first: "Blue Springs, Missouri; Meridian and Jackson, Mississippi; Vicksburg, Monroe, Ruston, DeQuincy, Leesville and Zwolle, Louisiana; and Port Arthur, Texas" };
+function trHolidayTrainQa(day) {
+  if (TR_YEAR !== 2026) return [];
+  const on = day >= TR_HT.start && day <= TR_HT.end, over = day > TR_HT.end, link = `<a href="${TR_HT.url}" rel="noopener" target="_blank">CPKC's Holiday Train page</a>`;
+  const where = over ? `The CPKC Holiday Train finished its ${TR_YEAR} tour on December 20.` : `${on ? "It is on tour now:" : "It tours"} the CPKC Holiday Train runs from November 19 to December 20, ${TR_YEAR}, with ${TR_HT.stops} stops in six Canadian provinces and ${TR_HT.states} U.S. states.`;
+  return [
+    ["Where is the Christmas train right now?", `The lit-up "Christmas train" most people mean is the CPKC Holiday Train, a freight train covered in lights that stops for free concerts and food bank drives. ${where} ${over ? "" : `This year it goes farther south than ever, with first stops in ${TR_HT.first}. Each stop's day, time and place is on ${link}.`} It carries no passengers: to ride a Christmas train, search your town at the top of this page.`.replace(/\s+/g, " ").trim()],
+    [`What is the Christmas train schedule for ${TR_YEAR}?`, `For the CPKC Holiday Train (the concert train), ${over ? `the ${TR_YEAR} tour ran November 19 to December 20` : `the tour runs November 19 to December 20, ${TR_YEAR}, and every stop's time is on ${link}`}. For Christmas trains you can ride, every one of the rides on this page has its own ${TR_YEAR} schedule: tap a ride for its departures, or use This weekend to see what runs in your state.`],
+    ["Can you ride the CPKC Holiday Train?", `No. The CPKC Holiday Train has no passenger cars: it stops, opens a stage in a boxcar and puts on a free concert, and families bring food or money for the local food bank. To ride a lit-up train with Santa or the Polar Express, pick one near you on this page.`]
+  ];
+}
 function trHubFaq(T, day) {
   const c = trCounts(T.uniq, day), nS = new Set(T.uniq.map((t) => t.st)).size, live = T.uniq.filter((t) => trDayState(t, day) !== "ended");
   const wk = trWeekend(day), wkL = T.uniq.filter((t) => trRunsOn(t, wk).length);
@@ -3320,6 +3335,16 @@ function trHubFaq(T, day) {
   const qa = [];
   qa.push(["Where can I find a Christmas train ride near me?", `Type your town in the search at the top of this page, or tap Near me. Rally sorts all ${c.trains} Christmas train rides in ${nS} states by distance from you, from licensed Polar Express rides to Santa trains, evening light trains and dinner trains, for kids, families and couples. Every ride has its own page with its dates, times, prices and the railroad's ticket link. Looking for Santa visits, parades or markets instead? See <a href="/christmas-events-for-kids">Christmas events for kids, families and couples</a>.`]);
   if (wkL.length) qa.push(["Which Christmas trains are running this weekend?", `${trPlural(wkL.length, "Christmas train")} run this weekend, ${trDateShort(wk[0])}${wk[1] ? ` and ${trDateShort(wk[1]).replace(/^[A-Z][a-z]+ /, "")}` : ""}. The most are in ${trList(wkSt.slice(0, 4).map(([st, n]) => `<a href="${trWkUrl(st)}">${trEsc(TR_STATE_NAMES[(T.byState.get(st) || [{}])[0].st])} (${n})</a>`))}; every state's this-weekend page lists times and what's sold out.`]);
+  // Dec 4 2026 (Matt: "optimize the main page for how people actually search"): Search Console's queries for this page and
+  // the train pages (28 days to Dec 3) lead with "christmas train schedule 2026", "christmas train route", "where is the
+  // christmas train", "christmas train tracker" and "when is the christmas train coming": the CPKC Holiday Train, which
+  // carries no passengers. They get a straight answer and a way to a train families can ride. Then the Polar Express and
+  // Santa train "near me" searches, and the city questions last.
+  for (const x of trHolidayTrainQa(day)) qa.push(x);
+  const licN = T.uniq.filter((t) => t.licensed && trDayState(t, day) !== "ended"), santaN = T.uniq.filter((t) => t.santa && trDayState(t, day) !== "ended");
+  if (licN.length) qa.push(["Where is the closest Polar Express train ride to me?", `Tap Near me in the search at the top of this page, then the Polar Express button: Rally sorts the ${trPlural(licN.length, "licensed Polar Express ride")} still running this season by distance from you. You can also type a town, a ZIP code or "polar express" with a city, like "polar express denver". Each ride's page has its departures, prices and the railroad's ticket link.`]);
+  if (santaN.length) qa.push(["Where can I ride a Santa train near me?", `${trPlural(santaN.length, "Christmas train")} on this page have Santa on board or at the station this season. Tap Near me, then the Santa button, to list them closest first, or type "santa train" with your town.`]);
+  const cityQ = qa.length;
   for (const [city, lat, lng] of TR_FAQ_CITIES) {
     const near = live.filter((t) => t.lat != null).map((t) => [t, trMiles({ lat, lng }, t)]).sort((a, b) => a[1] - b[1]);
     const close = near.filter((x) => x[1] <= 150).slice(0, 5), use = close.length ? close : near.slice(0, 2);
@@ -3330,7 +3355,7 @@ function trHubFaq(T, day) {
   const lic = trSoonest(T.uniq.filter((t) => t.licensed), day).concat(T.uniq.filter((t) => t.licensed && trDayState(t, day) === "ended"));
   if (lic.length) qa.push([`Which towns have a Polar Express train ride in ${TR_YEAR}?`, `The licensed Polar Express runs from ${trPlural(lic.length, "station")} in ${TR_YEAR}: ${trList(lic.map((t) => `<a href="${trEsc(t.page)}">${trEsc((t.town || "").split(" to ")[0])}, ${t.st}</a>`))}.`]);
   const date = pick(TR_TKINDS[3][4], 6);
-  if (date.length) qa.push(["Which Christmas trains are good for couples or a date night?", `Evening and dinner trains make the best Christmas dates: ${trList(date.map((t) => trRideA(t)))}. Every evening light train on this page works as a date too: look for Evenings and Couples under Christmas trains by kind.`]);
+  if (date.length) qa.push(["Are there Christmas train rides for adults or a date night?", `Yes. Evening and dinner trains make the best Christmas dates: ${trList(date.map((t) => trRideA(t)))}. Every evening light train on this page works as a date too: look for Evenings and Couples under Christmas trains by kind.`]);
   const after = T.uniq.filter(TR_TKINDS[6][4]);
   if (after.length) qa.push(["Are there Christmas trains after Christmas Day?", `Yes. ${after.length} of the ${c.trains} rides still run on December 26 or later, including ${trList(trSoonest(after, day).slice(0, 5).map((t) => trRideA(t)))}. Tap Runs after Christmas in the search to see all of them by distance.`]);
   const cheap = T.uniq.filter(TR_TKINDS[5][4]), free = T.uniq.filter((t) => t.free);
@@ -3341,6 +3366,8 @@ function trHubFaq(T, day) {
   if (sens.length) qa.push(["Are there sensory-friendly Christmas train rides?", `Yes: ${trList(sens.slice(0, 6).map((t) => trRideA(t)))} ${sens.length === 1 ? "runs a" : "run"} quieter departures with softer music and lights. Each ride's page says how to book them.`]);
   const top = [...T.byState.entries()].map(([st, l]) => [st, l.filter((t) => !t.dup_of).length, l[0].st]).sort((a, b) => b[1] - a[1]).slice(0, 3);
   qa.push(["Which states have the most Christmas train rides?", `${trList(top.map(([st, n, code]) => `<a href="${trGuideUrl(st)}">${trEsc(TR_STATE_NAMES[code])}</a> (${n})`))} have the most in ${TR_YEAR}. Even states without a tourist railroad usually have a Christmas train within a few hours' drive: every state guide lists the closest ones over the state line.`]);
+  // the city questions after the rest
+  { const cut = qa.splice(cityQ, qa.filter((x, i) => i >= cityQ && /^What Christmas train rides are near /.test(x[0])).length); qa.push(...cut); }
   qa.push(["Do you sell tickets for these Christmas trains?", "No. Each ride's own page links to the railroad or museum that runs it, so you pay their price and get their confirmation. Rally checks every ride's dates, times and prices against the railroad's site and marks the ones that sell out."]);
   qa.push(["How is this page different from the Christmas train guide by state?", `This page is the search and the map: every Christmas train, closest to you first, with what runs today and this weekend. The <a href="/blog/christmas-train-rides-by-state">Christmas train guide by state</a> explains licensed and unlicensed rides, what tickets cost and how to book without the stress.`]);
   return qa;
@@ -3624,9 +3651,8 @@ function trHubLayer(html, T) {
     .replace(/(Every light is a Christmas train[^<]{0,40}<\/h2>[\s\S]{0,400}?)(\d{2,4})( lights)/, (m, a, n, b) => a + c.trains + b)
     .replace(/(map of )(\d{2,4})( lights)/g, (m, a, n, b) => a + c.trains + b)
     .replace(/(<h2 class="xm-map__h"[^>]*>)\d{2,4}( holiday trains)/, `$1${c.trains}$2`);
-  const title = [`Christmas Train Rides Near Me ${TR_YEAR}: ${c.trains} in ${nS} States`, `Christmas Train Rides Near Me ${TR_YEAR}: Every State`].find((x) => x.length <= 65);
-  const dl = c.departures ? `${c.departures.toLocaleString("en-US")} departures on ` : "";
-  const desc = `${dl}${c.trains} Christmas train rides in ${nS} states for ${TR_YEAR}, ${c.licensed} of them Polar Express. Every date, time and price, and what runs today near you.`;
+  const title = [`Christmas Train Rides Near Me ${TR_YEAR}: Polar Express & Santa Trains`, `Christmas Train Rides Near Me ${TR_YEAR}: ${c.trains} in ${nS} States`, `Christmas Train Rides Near Me ${TR_YEAR}: Every State`].find((x) => x.length <= 65);
+  const desc = `${c.trains} Christmas train rides near you for ${TR_YEAR}: Polar Express, Santa and dinner trains in ${nS} states, with every schedule, price and ticket link.`;
   out = trSetMeta(out, { title, desc: desc.length <= 160 ? desc : trClip(desc, 158) });
   T = { ...T, deps: c.departures ? { total: c.departures, left: c.departuresLeft } : null };
   out = trHubCopy(out, T, c, nS);
@@ -3642,7 +3668,7 @@ function trHubLayer(html, T) {
   // closest first, so the second "near you" list (located separately, so it could name another city) and the "running
   // today" list go; the "$1" house card and the how-it-works steps go too. This weekend by state, the city pages and
   // Christmas Live stay.
-  const block = `${TR_CSS}<style>.rtt-house-ad,.rtt-ad.rtt-ha-in{display:none!important}.rtt-hx details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}.rtt-hx details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 0;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}.rtt-hx details.rtt-gd__more>summary::-webkit-details-marker{display:none}.rtt-hx details.rtt-gd__more>summary::after{display:none!important}.rtt-hx details.rtt-gd__more[open]>summary{display:none}</style><section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-wk" data-tr-near>
+  const block = `${TR_CSS}<style>.fluid-engine:has(#rtt-christmas-train-rides){display:block!important;height:auto!important}.fluid-engine:has(#rtt-christmas-train-rides)>.fe-block{height:auto!important}.rtt-house-ad,.rtt-ad.rtt-ha-in{display:none!important}.rtt-hx details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}.rtt-hx details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 0;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}.rtt-hx details.rtt-gd__more>summary::-webkit-details-marker{display:none}.rtt-hx details.rtt-gd__more>summary::after{display:none!important}.rtt-hx details.rtt-gd__more[open]>summary{display:none}</style><section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-wk" data-tr-near>
 <h2 class="rtt-tr__h2" id="tr-wk">Christmas trains this weekend</h2>
 <p class="rtt-tr__lede">${c.weekend ? `${trPlural(c.weekend, "train")} run this weekend in ${trPlural(wkSt.length, "state")}. Each state's weekend page has the times and what's sold out.` : "Each state's weekend page has the times and what's sold out."}</p>
 <div class="rtt-tr__chips">${(wkSt.length ? wkSt : [...T.byState.keys()].map((s) => [s, 0])).slice(0, 18).map(([st, n]) => `<a class="rtt-tr__chip" href="${trWkUrl(st)}">${trEsc(TR_STATE_NAMES[(T.byState.get(st) || [{}])[0].st] || st)}${n ? ` <b>${n}</b>` : ""}</a>`).join("")}</div>
