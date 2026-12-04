@@ -211,6 +211,16 @@ The icon-only heart was not clear enough, so the list is now explained and label
 - **Fix:** prices that already start with "About" no longer render as "about About $50".
 - **GA4:** `gift_list_coach` (first save), `gift_list_cta` where: coach, results_banner, jump_nav; `gift_cart_click` surface: results_banner; `gift_list_add` surface: hub_board.
 
+## Hub engagement features (Dec 4 2026, third release)
+
+All in the widget, no page or Worker change:
+
+- **Instant picks** (`paintStarter()`): before any search, a swipeable row "Kelsey's #1 pick for every age" is built from the page's own `.rh-board__row` board, each with Save and Check price. It hides while results are showing. No API call, so nothing is logged in `gift_searches`.
+- **Welcome back** (`paintResume()`, key `rgs_last_v1`, 30 days): returning visitors see their last search and saved count with "Show those gifts" and "Open my list".
+- **Budget refine** above results (hub) and **"Shopping for another child?"** age buttons under results.
+- **The list is a checklist.** Items remember the child's age (`a`) and a bought flag (`b`). The drawer groups by age when there is more than one, shows "N of M bought", and the Amazon cart button only adds what is left. Shared links carry the age.
+- **GA4:** `gift_resume`, `gift_refine` (budget), `gift_next_child` (age), `gift_list_bought` (on), `gift_click` surface hub_starter, `gift_list_add` surface hub_starter.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
