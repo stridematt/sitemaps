@@ -9813,7 +9813,8 @@ async function handle(request, ctx, env) {
   }
   // a moved city's new page is healed (and counted) under its old address until the counts job knows the new one
   const hp = MOVES.from.get(path) || path;
-  const entry = method === "GET" ? index.byPath.get(hp) : null;
+  // hreflang follows the address being served; a moved page still under its old address in the counts uses that one
+  const entry = method === "GET" ? index.byPath.get(path) || index.byPath.get(hp) : null;
   if (method === "GET" && cachePlan(request)) {
     let live, kind;
     if (isServicesPath(path)) {
