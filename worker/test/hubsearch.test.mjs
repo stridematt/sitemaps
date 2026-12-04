@@ -33,8 +33,8 @@ const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
     { u: '/churches/d', nm: 'D', den: '', town: 'Katy', g: '', city: 'Houston', mi: 20, v: 0, fam: 0, cl: 0, late: 0, onl: 0, aft: 0, s: [['2026-12-24', '', 'service', 0, 0, 0, 0]] }] } };
 const t = async (name, fn) => { await fn(); n++; console.log('ok  ', name); };
 
-function page(loc) {
-  const dom = new JSDOM(`<body>${SKEL}<script type="application/json" id="xn-data">${DATA}</script></body>`, { runScripts: 'outside-only', url: 'https://www.rallytakesthetrain.com/christmas-events-for-kids' });
+function page(loc, url) {
+  const dom = new JSDOM(`<body>${SKEL}<script type="application/json" id="xn-data">${DATA}</script></body>`, { runScripts: 'outside-only', url: url || 'https://www.rallytakesthetrain.com/christmas-events-for-kids' });
   const w = dom.window;
   w.requestAnimationFrame = () => 0; w.scrollBy = () => {}; w.HTMLElement.prototype.scrollIntoView = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {} });
@@ -334,6 +334,22 @@ await t('near.json dates: events and trains on the days picked', async () => {
   const T = { uniq: [{ name: 'Exact', lat: 29.7, lng: -95.4, page: '/e', exact: true, dates: ['2026-12-12', '2026-12-19'] }, { name: 'Span', lat: 29.7, lng: -95.4, page: '/s', start: '2026-11-20', end: '2026-12-23' }] };
   assert.deepEqual(naTrains(T, me, '2026-12-03', rg).list.map((x) => x.u), ['/s']);
   assert.deepEqual(naTrains(T, me, '2026-12-03', naRange('2026-12-12', '2026-12-13', '2026-12-03')).list.map((x) => x.u + x.nx), ['/e2026-12-12', '/s2026-12-12']);
+});
+
+await t('the choices are in the address: shared links open the same results; generic words do not trigger a name search', async () => {
+  const q = page(HOU, 'https://www.rallytakesthetrain.com/christmas-events-for-kids?k=santa&w=wk&f=1');
+  const d = q.w.document; await new Promise((r) => setTimeout(r, 40));
+  assert.equal(d.getElementById('xn-head').textContent, 'Free Santa visits near you this weekend');
+  assert.equal(d.querySelector('[data-xn-k="santa"]').getAttribute('aria-pressed'), 'true');
+  assert.equal(d.querySelector('[data-xn-w="wk"]').getAttribute('aria-pressed'), 'true');
+  d.querySelector('[data-xn-k="lights"]').dispatchEvent(new q.w.MouseEvent('click', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 30));
+  assert.match(q.w.location.search, /k=lights/); assert.match(q.w.location.search, /w=wk/); assert.match(q.w.location.search, /f=1/);
+  const q2 = page(HOU); const d2 = q2.w.document; FIND_CALLS.length = 0;
+  await q2('santa this weekend'); await new Promise((r) => setTimeout(r, 400));
+  assert.equal(FIND_CALLS.length, 0); assert.equal(d2.getElementById('xn-find').innerHTML, '');
+  await q2('breakfast with santa'); await new Promise((r) => setTimeout(r, 400));
+  assert.ok(FIND_CALLS.length > 0, 'a specific name still asks');
 });
 
 console.log(`\n${n} hub search tests passed`);
