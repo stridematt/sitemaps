@@ -33,3 +33,15 @@ Not in this PR yet: the city-page card/accordion and nearby-cities transforms. T
 ### Outbound-link email pop-up
 
 `assets/church_link_gate.{css,js}` show Rally's "Next stop" pop-up when someone clicks an outside link on a church page (church site, Church Center, social, live stream). It reads "Get free Christmas train and event emails" and posts to the same Zapier hook and unlock key as the event-page gate, so a visitor who has already subscribed or tapped "No thanks" is not asked again. It is for Rally's own list only; nothing is shared with churches. Google Maps directions, tel: and mailto: links are never gated.
+
+### Church page layout (near-me design)
+`assets/church_layout.css` is appended as `<style id="c2v8">`. It puts church pages in the same shell as the near-me and NYC guides: a rounded 1080px night-scene hero card, a 602px reading column, white bordered section cards, and dark "Read it" pill disclosures. It overrides the earlier full-bleed rules, so it must come after `c2v7`.
+
+## Watch online (church pages)
+
+`church_watch.js` adds a "Watch {church} online" section after the service times, driven by `facts/watch.json`
+(YouTube uploads playlist per church, whether it streams live, the church page we checked, and the checked date).
+The player is a click-to-load facade (a youtube-nocookie iframe is created only on press), the copy never claims a
+Christmas Eve stream, and the channel is added to the Church JSON-LD `sameAs`. Churches without an entry are untouched.
+To add one: find the channel (`youtube-com` `videos/resolve_channel`), confirm on the church's own page whether it streams,
+add an entry, and re-run `redesignChurch`.
