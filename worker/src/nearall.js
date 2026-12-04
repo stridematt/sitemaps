@@ -11,6 +11,7 @@
    sv  the closest Christmas Eve service guides (U.S.), with how many churches and service times each lists.
    Cached 10 minutes per area (0.1 degree), kind and day. Nothing about the visitor is stored. */
 import { getTrains, trDayState, trLocal, trWeekend } from "./trains.js";
+import { getGlobe, liveFor } from "./livelink.js";
 
 const NA_YEAR = 2026;
 const NA_KINDS = {
@@ -163,7 +164,7 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   const kind = /^(santa|lights|parade|show|market|crafts|story|train|eve)$/.test(u.searchParams.get("kind") || "") ? u.searchParams.get("kind") : "";
   lat = Math.round(lat * 10) / 10; lng = Math.round(lng * 10) / 10;
   const me = { lat, lng }, L = naLocal(lng, now), day = L.day, wk = trWeekend(day), rg = naRange(u.searchParams.get("from"), u.searchParams.get("to"), day);
-  const key = `https://rtt-near.internal/v4/${rg ? rg.from + "_" + rg.to : "any"}/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
+  const key = `https://rtt-near.internal/v5/${rg ? rg.from + "_" + rg.to : "any"}/${day}/${L.mins >= 1260 ? "late" : "day"}/${lat}/${lng}/${kind}`;
   try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
   const db = env && env.EVENTS_DB;
   const [evRows, places, T, sv, ceRows] = await Promise.all([
@@ -174,6 +175,8 @@ export async function nearAllJson(request, env, ctx, deps, now) {
     db ? db.prepare(NA_CE_SQL).bind(NA_YEAR, lat - 0.75, lat + 0.75, lng - 0.95, lng + 0.95).all().then((r) => r.results || []).catch((e) => { console.log("near ce", e && e.message); return []; }) : []
   ]);
   const out = { ok: 1, where, day, wk, kind, rg, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind, L.mins, rg), tr: naTrains(T, me, day, rg), sv: naServices(places, sv, me), ce: naChurches(ceRows, me) };
+  // Dec 4 2026: the closest city on Christmas Live with videos (livelink.js), so the panel can open the globe there
+  try { out.live = liveFor(await getGlobe(ctx), me); } catch (e) { out.live = null; }
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }

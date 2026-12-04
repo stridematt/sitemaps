@@ -1,0 +1,223 @@
+import vocab from "./vocab.json" with { type: "json" };
+import { getItems, searchItems } from "./creators.js";
+
+const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10 };
+const STOP = new Set("a an and the for of to with who whose that loves love like likes likes into is are my our his her their kid kids child boy girl son daughter nephew niece grandson granddaughter year years old yo gift gifts present ideas idea something best good great under over around about".split(" "));
+const ASIN_RE = /^[A-Z0-9]{10}$/;
+
+const cors = (env, req) => {
+  const o = req.headers.get("Origin") || "";
+  const ok = env.ALLOWED_ORIGINS.split(",").includes(o);
+  return {
+    "Access-Control-Allow-Origin": ok ? o : env.ALLOWED_ORIGINS.split(",")[0],
+    "Access-Control-Allow-Methods": "GET,OPTIONS",
+    "Vary": "Origin",
+  };
+};
+const json = (data, env, req, status = 200, extra = {}) =>
+  new Response(JSON.stringify(data), { status, headers: { "Content-Type": "application/json", "Cache-Control": "no-store", ...cors(env, req), ...extra } });
+
+export function parseQuery(raw) {
+  const q = raw.toLowerCase().trim().slice(0, 200);
+  let age = null;
+  let m = q.match(/(\d{1,2})\s*(?:-|\s)?(?:year|yr|y\/o|yo)/) || q.match(/\bage[sd]?\s*(\d{1,2})\b/) || q.match(/\b(\d{1,2})\s*(?:and|&)?\s*(?:a half)?\s*(?:year)/);
+  if (m) age = +m[1];
+  else {
+    m = q.match(/\b(one|two|three|four|five|six|seven|eight|nine|ten)[\s-]*(?:year|yr)/);
+    if (m) age = WORDS[m[1]];
+  }
+  if (/\btoddler\b/.test(q) && !age) age = 2;
+  if (/\bbaby\b|\binfant\b/.test(q) && !age) age = 1;
+  if (age && (age < 1 || age > 12)) age = null;
+
+  let maxTier = null;
+  m = q.match(/(?:under|below|less than|up to|max|budget(?: of)?)\s*\$?\s*(\d{1,4})/) || q.match(/\$\s*(\d{1,4})\s*(?:or less|max|and under)/);
+  if (m) { const n = +m[1]; maxTier = n <= 25 ? 1 : n <= 50 ? 2 : n <= 100 ? 3 : 4; }
+  if (/\bcheap|stocking stuffer|small gift/.test(q) && !maxTier) maxTier = 1;
+
+  const interests = [];
+  for (const [tag, words] of Object.entries(vocab)) {
+    if (words.some((w) => new RegExp("(?<![a-z])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z])").test(q))) interests.push(tag);
+  }
+  const known = new Set(Object.values(vocab).flat());
+  const extra = q.replace(/[^a-z0-9\s-]/g, " ").split(/\s+/)
+    .filter((w) => w.length > 2 && !STOP.has(w) && !known.has(w) && !/^\d+$/.test(w) && !WORDS[w]);
+  return { q, age, maxTier, interests, extra };
+}
+
+async function searchCurated(env, p) {
+  const ageLo = p.age ? p.age - 1 : 0, ageHi = p.age ? p.age + 1 : 99;
+  const tagList = p.interests.length ? p.interests : [];
+  const params = [];
+  let tagScore = "0";
+  if (tagList.length) {
+    tagScore = `COALESCE((SELECT SUM(t.weight) FROM gift_tags t WHERE t.asin = i.asin AND t.tag IN (${tagList.map(() => "?").join(",")})), 0)`;
+    params.push(...tagList);
+  }
+  let ftsScore = "0", ftsJoin = "";
+  const terms = p.extra.slice(0, 5).map((w) => w.replace(/[^a-z0-9]/g, "")).filter(Boolean);
+  if (terms.length) {
+    ftsJoin = `LEFT JOIN (SELECT asin, -bm25(gift_fts) AS s FROM gift_fts WHERE gift_fts MATCH ?) f ON f.asin = i.asin`;
+    ftsScore = "COALESCE(f.s, 0)";
+  }
+  const ageScore = p.age ? `CASE WHEN ? BETWEEN i.age_min AND i.age_max THEN 3 WHEN ? BETWEEN ? AND ? THEN 1 ELSE -5 END` : "0";
+  const sql = `SELECT i.asin, i.title, i.brand, i.category, i.price_text, i.price_tier, i.best_for, i.kelsey_take, i.worth_knowing, i.age_min, i.age_max,
+      (${tagScore}) + (${ftsScore}) * 0.5 AS match_score,
+      (${tagScore}) + (${ftsScore}) * 0.5 + (${ageScore}) + (CASE WHEN ? IS NOT NULL AND i.price_tier IS NOT NULL AND i.price_tier > ? THEN -6 ELSE 0 END) AS score
+    FROM gift_items i ${ftsJoin}
+    WHERE i.active = 1
+    ORDER BY score DESC, i.title LIMIT 24`;
+  // Placeholder order in the SQL text: tags, age(4), price(2), then the FTS match in FROM.
+  const all = [...params, ...params];
+  if (p.age) all.push(p.age, p.age, ageLo, ageHi);
+  all.push(p.maxTier, p.maxTier);
+  if (terms.length) all.push(terms.map((t) => t + "*").join(" OR "));
+  const { results } = await env.DB.prepare(sql).bind(...all).all();
+  // Only keep results that actually matched something when the shopper gave us signals.
+  // A result must match an interest or keyword; age alone never qualifies. No signal at all = browse by age.
+  const hasSignal = tagList.length || terms.length;
+  return results.filter((r) => (hasSignal ? r.match_score > 0.4 : p.age ? r.score > 2 : false) && r.score > -3).slice(0, 12);
+}
+
+async function searchPicks(env, p, need, skip) {
+  if (need <= 0) return [];
+  let rows;
+  try { ({ results: rows } = await env.DB.prepare("SELECT id, name, category, age_min, age_max, tags FROM gift_picks WHERE active = 1").all()); } catch { return []; }
+  const terms = p.extra.slice(0, 5).map((w) => w.replace(/[^a-z0-9]/g, "")).filter((w) => w.length > 2);
+  const hasSignal = p.interests.length || terms.length;
+  const out = [];
+  for (const r of rows) {
+    if (skip.has(r.name)) continue;
+    const tags = JSON.parse(r.tags || "[]");
+    const name = r.name.toLowerCase();
+    let sc = 0;
+    for (const t of p.interests) if (tags.includes(t)) sc += 3;
+    for (const t of terms) if (name.includes(t)) sc += 2;
+    let fits = true;
+    if (p.age && r.age_min != null) {
+      if (p.age >= r.age_min && p.age <= r.age_max) sc += 2;
+      else if (p.age >= r.age_min - 1 && p.age <= r.age_max + 1) sc += 0.5;
+      else fits = false;
+    }
+    if (!fits) continue;
+    if (hasSignal ? sc < 2 : !(p.age && r.age_min != null)) continue;
+    out.push({ ...r, sc });
+  }
+  out.sort((a, b) => b.sc - a.sc || a.name.localeCompare(b.name));
+  return out.slice(0, need);
+}
+
+async function enrich(env, ctx, items) {
+  if (!env.CREATORS_CLIENT_ID || !items.length) return new Map();
+  const key = "items:" + items.map((i) => i.asin).sort().join(",");
+  const hit = await env.DB.prepare("SELECT payload FROM gift_api_cache WHERE cache_key=? AND expires_at > datetime('now')").bind(key).first();
+  let data;
+  if (hit) data = JSON.parse(hit.payload);
+  else {
+    try { data = await getItems(env, items.map((i) => i.asin)); } catch { return new Map(); }
+    ctx.waitUntil(env.DB.prepare("INSERT OR REPLACE INTO gift_api_cache(cache_key,payload,expires_at) VALUES(?,?,datetime('now', ?))")
+      .bind(key, JSON.stringify(data), `+${env.API_CACHE_MINUTES} minutes`).run());
+  }
+  return new Map(data.map((d) => [d.asin, d]));
+}
+
+async function discover(env, ctx, p) {
+  if (!env.CREATORS_CLIENT_ID) return [];
+  const kw = [...p.interests, ...p.extra].join(" ") || p.q;
+  const phrase = `${kw} gift for ${p.age ? p.age + " year old" : "kids"}`.slice(0, 120);
+  const key = "search:" + phrase + ":" + (p.maxTier || 0);
+  const hit = await env.DB.prepare("SELECT payload FROM gift_api_cache WHERE cache_key=? AND expires_at > datetime('now')").bind(key).first();
+  if (hit) return JSON.parse(hit.payload);
+  try {
+    const maxPrice = p.maxTier ? [2500, 5000, 10000, 100000][p.maxTier - 1] : undefined;
+    const items = await searchItems(env, phrase, { maxPrice });
+    ctx.waitUntil(env.DB.prepare("INSERT OR REPLACE INTO gift_api_cache(cache_key,payload,expires_at) VALUES(?,?,datetime('now', ?))")
+      .bind(key, JSON.stringify(items), `+${env.API_CACHE_MINUTES} minutes`).run());
+    return items;
+  } catch { return []; }
+}
+
+async function handleSearch(req, env, ctx) {
+  const url = new URL(req.url);
+  const raw = (url.searchParams.get("q") || "").trim();
+  if (raw.length < 2) return json({ error: "Tell us a little about who you're shopping for." }, env, req, 400);
+  const p = parseQuery(raw);
+  const a = parseInt(url.searchParams.get("age") || "");
+  if (a >= 1 && a <= 12) p.age = a;
+
+  const curated = await searchCurated(env, p);
+  const enriched = await enrich(env, ctx, curated);
+  let discovered = [];
+  if (curated.length < 6) {
+    const have = new Set(curated.map((c) => c.asin));
+    discovered = (await discover(env, ctx, p)).filter((d) => d.asin && !have.has(d.asin)).slice(0, 12 - curated.length);
+  }
+
+  const picks = await searchPicks(env, p, 12 - curated.length - discovered.length, new Set());
+  const norm = [...p.interests, ...p.extra].sort().join(" ") + (p.age ? " age" + p.age : "");
+  const ins = await env.DB.prepare("INSERT INTO gift_searches(query,norm_query,age,interests,budget_tier,curated_hits,api_hits,page_url) VALUES(?,?,?,?,?,?,?,?)")
+    .bind(raw.slice(0, 200), norm, p.age, JSON.stringify(p.interests), p.maxTier, curated.length, discovered.length + picks.length, (req.headers.get("Referer") || "").slice(0, 200)).run();
+  const sid = ins.meta.last_row_id;
+
+  const card = (x, i, picked) => ({
+    asin: x.asin, title: x.title, brand: x.brand || null,
+    image: enriched.get(x.asin)?.image || x.image || null,
+    price: enriched.get(x.asin)?.price || x.price || x.price_text || null,
+    bestFor: x.best_for || null, kelsey: x.kelsey_take || null, worthKnowing: x.worth_knowing || null,
+    picked, href: `/go/${x.asin}?sid=${sid}&pos=${i + 1}&src=search`,
+  });
+  const pickCard = (x, i) => ({
+    asin: null, title: x.name, brand: null, image: null, price: null, bestFor: null, kelsey: null, worthKnowing: null,
+    picked: false, href: `/go/pick/${x.id}?sid=${sid}&pos=${i + 1}&src=search`,
+  });
+  const results = [...curated.map((c, i) => card(c, i, true)), ...discovered.map((d, i) => card(d, curated.length + i, false)),
+    ...picks.map((x, i) => pickCard(x, curated.length + discovered.length + i))];
+  return json({
+    searchId: sid,
+    understood: { age: p.age, interests: p.interests, maxTier: p.maxTier },
+    results,
+    note: results.length ? null : "We're adding more gifts every day. Try an age plus one interest, like \"7 year old who loves dinosaurs\".",
+  }, env, req);
+}
+
+async function handleGo(req, env, ctx) {
+  const url = new URL(req.url);
+  const parts = url.pathname.split("/");
+  if (parts[2] === "pick") {
+    const id = parseInt(parts[3] || "");
+    const row = id ? await env.DB.prepare("SELECT name FROM gift_picks WHERE id=? AND active=1").bind(id).first() : null;
+    if (!row) return new Response("Not found", { status: 404 });
+    const sid = parseInt(url.searchParams.get("sid") || "") || null;
+    const pos = parseInt(url.searchParams.get("pos") || "") || null;
+    ctx.waitUntil(env.DB.prepare("INSERT INTO gift_clicks(asin,search_id,position,source) VALUES(?,?,?,?)").bind("PICK" + id, sid, pos, "search").run());
+    return new Response(null, {
+      status: 302,
+      headers: { Location: `https://www.amazon.com/s?k=${encodeURIComponent(row.name)}&tag=${env.PARTNER_TAG}`, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
+    });
+  }
+  const asin = parts[2]?.toUpperCase();
+  if (!asin || !ASIN_RE.test(asin)) return new Response("Not found", { status: 404 });
+  const sid = parseInt(url.searchParams.get("sid") || "") || null;
+  const pos = parseInt(url.searchParams.get("pos") || "") || null;
+  const src = ["search", "guide", "hub"].includes(url.searchParams.get("src")) ? url.searchParams.get("src") : "guide";
+  ctx.waitUntil(env.DB.prepare("INSERT INTO gift_clicks(asin,search_id,position,source) VALUES(?,?,?,?)").bind(asin, sid, pos, src).run());
+  // rel and noindex belong on the link too; the redirect itself is never indexable.
+  return new Response(null, {
+    status: 302,
+    headers: { Location: `https://www.amazon.com/dp/${asin}?tag=${env.PARTNER_TAG}`, "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "no-store" },
+  });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(env, req) });
+    try {
+      if (url.pathname === "/api/gifts/search") return await handleSearch(req, env, ctx);
+      if (url.pathname.startsWith("/go/")) return await handleGo(req, env, ctx);
+    } catch (e) {
+      return json({ error: "Something went wrong. Please try again." }, env, req, 500);
+    }
+    return new Response("Not found", { status: 404 });
+  },
+};
