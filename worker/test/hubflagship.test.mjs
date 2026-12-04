@@ -50,7 +50,7 @@ assert.ok(dt > 0 && ai.indexOf("Who we are and why we built this") > dt && ai.in
 assert.ok(ai.indexOf('class="xn-aud__report"') > de && ai.indexOf('class="xn-aud__by"') > de && ai.indexOf('id="xn-checked"') < dt);
 const none = run([{ name: "London", url: "/christmas-events/london" }]);
 assert.ok(!none.includes("fact-checked") && none.startsWith('<h3 class="xn-grp">Near you</h3>'));   // no audited city: the old words
-assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-03">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));
+assert.ok(hubAuditIntro().includes('<time datetime="2026-12-01">') && hubAuditIntro().includes('<time datetime="2026-12-04">') && hubAuditIntro().includes('href="/our-story"') && hubAuditIntro().includes('href="/how-we-verify-christmas-events"'));
 assert.ok(!/[–—!]/.test(hubAuditIntro().replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ")));   // visible text: no dashes or exclamation marks
 assert.ok(hubAuditIntro().includes('We only include events in this guide that we would take our kids to.') && hubAuditIntro().includes('/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg'));
 assert.ok(hubAuditIntro().includes('href="mailto:hello@rallytakesthetrain.com"') && hubAuditIntro().includes('href="/corgi-childrens-book"'));
@@ -61,7 +61,7 @@ const J = JSON.parse(hubAuditLd(page).match(/<script type="application\/ld\+json
 const cp = J["@graph"][0];
 assert.deepEqual(cp.author.map((x) => x["@id"]), ["https://www.rallytakesthetrain.com/#kelsey", "https://www.rallytakesthetrain.com/#matt"]);
 assert.deepEqual(cp.reviewedBy.map((x) => x["@id"]), cp.author.map((x) => x["@id"]));
-assert.equal(cp.lastReviewed, "2026-12-03"); assert.equal(cp.dateModified, "2026-12-03"); assert.equal(cp.name, "x");
+assert.equal(cp.lastReviewed, "2026-12-04"); assert.equal(cp.dateModified, "2026-12-04"); assert.equal(cp.name, "x");
 assert.ok(J["@graph"].some((n) => n["@id"].endsWith("#matt") && n.name === "Matthew Cecil"));
 assert.ok(J["@graph"].some((n) => n["@id"].endsWith("#cecil-family-photo") && n["@type"] === "ImageObject" && n.width === 1200) && J["@graph"].find((n) => n["@id"].endsWith("#matt")).image["@id"].endsWith("#cecil-family-photo"));
 assert.equal(hubAuditLd(hubAuditLd(page)), hubAuditLd(page));   // runs twice, same result

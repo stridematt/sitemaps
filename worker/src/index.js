@@ -73,7 +73,7 @@ var US_CODES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA
 var HUB_AUDITED_MORE = ["/florida-events/miami/best-christmas-activities", "/wisconsin-events/milwaukee/best-christmas-activities", "/texas-events/plano/best-christmas-activities", "/virginia-events/richmond/best-christmas-activities", "/florida-events/west-palm-beach/best-christmas-activities", "/new-mexico-events/albuquerque/best-christmas-activities", "/arizona-events/tucson/best-christmas-activities", "/florida-events/sarasota/best-christmas-activities", "/ohio-events/akron/best-christmas-activities", "/florida-events/tampa/best-christmas-activities"];
 function hubAudited() { return new Set([...EXT_PAGES, ...HUB_AUDITED_MORE]); }
 __name(hubAudited, "hubAudited");
-var HUB_AUDIT_FROM = "2026-12-01", HUB_AUDIT_TO = "2026-12-03";
+var HUB_AUDIT_FROM = "2026-12-01", HUB_AUDIT_TO = "2026-12-04";  /* Dec 4 2026: batch 7 (20 cities) fact checked Dec 4 */
 function hubFlagshipData(D, mv) {
   mv = mv || MOVES;
   const m = {};
@@ -113,14 +113,14 @@ var HUB_AUDIT_INTRO = `<style>
 @media (max-width:640px){.xn-aud{padding:18px 16px 14px}.xn-aud__grid{grid-template-columns:1fr;gap:14px}.xn-aud__fig img.xn-aud__photo{aspect-ratio:4/3}.xn-aud__book{width:42px;right:8px;top:-10px}}
 </style>
 <section class="xn-aud" aria-labelledby="xn-checked">
-<p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 3, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
+<p class="xn-aud__badge">Fact-checked <time datetime="${HUB_AUDIT_FROM}">Dec 1</time> to <time datetime="${HUB_AUDIT_TO}">Dec 4, 2026</time></p><h3 class="xn-grp" id="xn-checked">Newly updated and fact-checked city guides</h3>
 <p class="xn-aud__tease">Matthew and Kelsey Cecil, a husband and wife who love Christmas, research every one of these city guides themselves, and only include events they would take their own kids to.</p>
 <details class="xn-aud__more"><summary><span>Who we are and why we built this</span><span class="xn-aud__chev" aria-hidden="true"></span></summary>
 <div class="xn-aud__grid"><figure class="xn-aud__fig"><picture><source media="(max-width:640px)" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-4x3.jpg" width="1200" height="900"><img class="xn-aud__photo" src="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg" srcset="https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4-600.jpg 600w, https://www.rallytakesthetrain.com/img/events/matthew-and-kelsey-cecil-family-christmas-photo-3x4.jpg 1200w" sizes="(max-width:640px) 100vw, 230px" width="600" height="800" loading="lazy" decoding="async" alt="Matthew and Kelsey Cecil with their two kids beside a Christmas tree on the beach"></picture><a href="/corgi-childrens-book" aria-label="The picture book Rally Takes the Train"><img class="xn-aud__book" src="https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_100/v1791348614/Rally_Takes_The_Train.jpg" width="50" height="63" loading="lazy" decoding="async" alt="Cover of Rally Takes the Train"></a><figcaption>Matt, Kelsey and our kids</figcaption></figure>
 <div class="xn-aud__body"><p>We’re Matthew and Kelsey Cecil, husband and wife, and we love Christmas. Kelsey wrote the picture book <a href="/corgi-childrens-book"><em>Rally Takes the Train</em></a> about our family corgi, Rally, in memory of her parents and Rally. Every December we spend our weekends at Christmas events with our kids and our family, and we save a few for date nights, just the two of us. We research every one of these city guides ourselves.</p>
 <p>Christmas Day 2020 was one of the hardest days for our family. Instead of making it a sad day, we decided to bring joy to the world and help others experience Christmas magic the way we do. <a href="/our-story">Here is our full story</a>.</p>
 <p class="xn-aud__promise">We only include events in this guide that we would take our kids to.</p>
-<p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 3, 2026</time>. For every event we checked:</p>
+<p>We audited and fact-checked the city guides in this section between <time datetime="${HUB_AUDIT_FROM}">December 1</time> and <time datetime="${HUB_AUDIT_TO}">December 4, 2026</time>. For every event we checked:</p>
 <ul class="xn-aud__checks" role="list"><li>Dates</li><li>Days of the week</li><li>Prices</li><li>Links against the source</li></ul>
 <p>Each event card links to its host, so you can confirm the details before you go.</p>
 </div></div></details>
