@@ -29,6 +29,20 @@
      "The station and train are accessible by a mobile lift, with wheelchair spaces and companion seats in some coach cars. The 1940s first class cars are too narrow for wheelchairs, and there is no accessible restroom on the train, only in the station. Restrooms on board are limited, and staff may walk you to the nearest one in another car.",
      "Tickets are not refundable, but names can be changed before the event through the link in your confirmation. Children under two ride free on a lap with a named free infant ticket; they get a bell but no cocoa or cookie."
     ]
+   },
+   {
+    "h": "The paper mill railroad under the show",
+    "p": [
+     "The track the Polar Express uses was laid for paper, not passengers. The McEwan family built it to serve their paper mills around Whippany: the Whippany River Railroad was chartered on August 1, 1895 and built quickly between Morristown and Whippany, and a second company carried the line east to Essex Fells, where it met a branch of the Erie Railroad. The two were merged on August 28, 1903 as the Morristown & Erie, an 11 mile railroad whose last spike was driven on May 3, 1904. For years a sign near the station read \"Whippany Makes Paper... Paper Makes Whippany.\"",
+     "The railroad ran a modest passenger service of its own until cars took the riders away, and it has been the Morristown & Erie Railway since a reorganization on January 1, 1982. It still hauls freight on this line, and its locomotives pull the excursions out of Whippany."
+    ]
+   },
+   {
+    "h": "Look around the station before you board",
+    "p": [
+     "Whippany's stone passenger station opened on January 7, 1905, and it is the building you check in beside. Across the tracks is the 1904 freight house, an 18 by 60 foot building put up for the railroad by the local builders Hopler & Grimes. It stood next to the station until 1967, when it was moved over the tracks, and it is now the home of the Whippany Railway Museum.",
+     "The museum traces its start to 1965, when workers on a steam excursion line that ran here set out a few pieces of railroad memorabilia in half of that freight house. Its volunteers rebuilt the building and reopened on October 26, 1985. The wooden water tank that once filled Morristown & Erie steam engines still stands in its original spot in the yard, and so does the railroad's Caboose No. 1. The museum itself keeps Sunday hours from April to October, so in December you see all of this from the platform, which is worth ten minutes if you have arrived the hour early that the show asks for."
+    ]
    }
   ],
   "qa": [
@@ -51,15 +65,24 @@
    [
     "Is there a sensory friendly Polar Express in Whippany?",
     "Yes, this year on December 1 at 3:25 and 5:25 pm, with softer sound, limited strobe effects and normal car lighting. Watch for the dates again next season."
+   ],
+   [
+    "What railroad does the Whippany Polar Express run on?",
+    "The Morristown & Erie Railway, an 11 mile line built for Whippany's paper mills and merged under that name in 1903."
    ]
   ],
   "teaser": "New Jersey's Polar Express boards at Whippany Station on the Morristown & Erie, with coach seats facing the cast or 1940s first class recliners. Weekdays and November dates stay open long after weekends sell out.",
   "sources": [
    "https://whippanythepolarexpressride.com/faq/",
    "https://whippanythepolarexpressride.com/the-ride/",
-   "https://whippanythepolarexpressride.com/"
+   "https://whippanythepolarexpressride.com/",
+   "https://jcrhs.org/m&e.html",
+   "https://whippanyrailwaymuseum.net/about",
+   "https://whippanyrailwaymuseum.net/museum-structures/freight-house/",
+   "https://en.wikipedia.org/wiki/Whippany_Railway_Museum",
+   "https://www.thehistorygirl.com/2013/06/riding-rails-at-whippany-railway-museum.html"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "If your weekend is sold out, look at November and weekday trains; the organizer says those keep good availability well into the season."
  },
  "nj-phillipsburg": {
@@ -91,6 +114,20 @@
     "p": [
      "The railroad is operated by the New York Susquehanna & Western Technical & Historical Society, a volunteer nonprofit formed in 1988 to preserve the history of the Susquehanna and New Jersey railroading. Its members, from mechanics to college professors, run the trains and keep its steam program going, and the Polar Express is one of its big events alongside the River Train, the Warren County Winery Train and the gem-panning Susquehanna Mining Company trips the rest of the year. The line follows the Delaware River south toward Riegelsville."
     ]
+   },
+   {
+    "h": "The Bel-Del, a river line from the 1850s",
+    "p": [
+     "Locals call this track the Bel-Del, after the Belvidere Delaware Railroad. It was chartered on March 2, 1836, built north from Trenton along the east bank of the Delaware between 1850 and 1855, and reached Phillipsburg in 1854, two years after the Central Railroad of New Jersey arrived from Elizabethport. Coal made it busy: Lehigh Valley coal trains began crossing the river into Phillipsburg and running down the Bel-Del in January 1856.",
+     "The piece you ride is now the Belvidere & Delaware River Railway, an independent short line formed in 1995 when the track was bought from Conrail. It runs 16 miles south along the river to Milford, and it is the only passenger train in Phillipsburg."
+    ]
+   },
+   {
+    "h": "The steam engine in the yard",
+    "p": [
+     "The society's steam locomotive is No. 142, and it is younger than most of the parents on the train. It is a 2-8-2 of China's SY class, built in 1989 at the Tangshan Locomotive Works, and the town of Phillipsburg counts it among the last steam locomotives built anywhere in the world. It was made for the Valley Railroad in Essex, Connecticut, bought by the Susquehanna and given the number 142, and it came to Phillipsburg in 2004 to pull excursions along the river.",
+     "The railroad does not promise which engine pulls a given Polar Express, so treat a sight of 142 as a bonus and ask a crew member on the platform if a young engine fan wants to know what is on the front tonight."
+    ]
    }
   ],
   "qa": [
@@ -113,6 +150,10 @@
    [
     "When does the Phillipsburg Polar Express run?",
     "Friday to Sunday, November 27 to December 20: Fridays at 6 and 8 pm, Saturdays at 2, 4, 6 and 8 pm, and Sundays at 2, 4 and 6 pm, from Lehigh Junction."
+   ],
+   [
+    "What line does the Phillipsburg Polar Express run on?",
+    "The old Belvidere Delaware Railroad, the Bel-Del, which reached Phillipsburg in 1854 and follows the Delaware River south."
    ]
   ],
   "teaser": "What its railroad calls the New York area's original Polar Express leaves Lehigh Junction in Phillipsburg for a 90-minute trip with Liam Neeson reading the book. Tickets go on sale July 1 at midnight, and parking is by shuttle from Lot B.",
@@ -120,9 +161,14 @@
    "https://877trainride.com/polarexpress.htm",
    "https://877trainride.com/parking.htm",
    "https://877trainride.com/faq.html",
-   "https://877trainride.com/about.html"
+   "https://877trainride.com/about.html",
+   "https://www.lhry.org/beldel-history-for-passengers",
+   "https://en.wikipedia.org/wiki/Belvidere_Delaware_Railroad",
+   "https://en.wikipedia.org/wiki/Belvidere_and_Delaware_River_Railway",
+   "https://www.phillipsburgnj.org/tourism/train-ride",
+   "https://railpictures.net/photo/744445"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Park in Lot B by the free bridge and take the shuttle; the lot by the ticket booth is closed to parking on Polar Express nights."
  },
  "nj-allaire": {
