@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T11:44Z",
+ "generated": "2026-12-04T11:49Z",
  "season": 2026,
  "total": {
   "trains": 261,
@@ -198,7 +198,7 @@
    "free": 0,
    "first": "2026-11-14",
    "last": "2027-01-03",
-   "low": 5.0,
+   "low": 5,
    "title": "Indiana Christmas Trains & Polar Express 2026: French Lick"
   },
   "iowa": {
@@ -419,7 +419,7 @@
    "free": 0,
    "first": "2026-12-05",
    "last": "2026-12-24",
-   "low": 15.0,
+   "low": 15.84,
    "title": "New Mexico Christmas Train Rides 2026: Lamy, Chama & More"
   },
   "new-york": {
@@ -510,7 +510,7 @@
    "free": 0,
    "first": "2026-11-21",
    "last": "2026-12-30",
-   "low": 1.0,
+   "low": 2.0,
    "title": "Pennsylvania Christmas Train Rides 2026: Scranton & More"
   },
   "rhode-island": {
@@ -9874,8 +9874,8 @@
    "length": "About 90 minutes",
    "minutes": 90,
    "included": "Santa, Mrs. Claus, elves and reindeer visiting the cars, carols, and a gift, a bell and a cookie for every child",
-   "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
-   "price_low": 84.8,
+   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+   "price_low": 37.1,
    "price_high": 111.3,
    "free": false,
    "tickets": "On sale now; trains frequently sell out",
@@ -9892,16 +9892,16 @@
    "museum_verified": false,
    "name": "Santa Express at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -9950,7 +9950,11 @@
    },
    "tiers": [
     [
-     "Naugatuck Lounge seat",
+     "Coach seats (2)",
+     74.2
+    ],
+    [
+     "Naugatuck or Santa's Lounge seat",
      84.8
     ],
     [
@@ -9958,18 +9962,14 @@
      111.3
     ],
     [
-     "Coach seats, pair",
+     "Premium or High Level coach (2)",
      148.4
-    ],
-    [
-     "Coach seats, group of 4",
-     296.8
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 20,
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
    "status_checked": "2026-12-04",
    "story": {
@@ -10200,8 +10200,8 @@
    "length": "An evening round trip with a stop at Santa's Workshop",
    "minutes": null,
    "included": "A lit train, a stop at Santa's Workshop to pick up Santa and Mrs. Claus, visits in every car, elves and reindeer, carols, and a gift, bell and cookie for each child",
-   "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
-   "price_low": 84.8,
+   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
+   "price_low": 37.1,
    "price_high": 111.3,
    "free": false,
    "tickets": "On sale now; as of Nov 2, 2026 every date still has seats, though the Dec 5 5:00 pm train no longer shows any; frequently sells out",
@@ -10218,16 +10218,16 @@
    "museum_verified": false,
    "name": "Northern Lights Limited at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -10284,7 +10284,11 @@
    },
    "tiers": [
     [
-     "Naugatuck Lounge seat",
+     "Coach seats (2)",
+     74.2
+    ],
+    [
+     "Naugatuck or Santa's Lounge seat",
      84.8
     ],
     [
@@ -10292,18 +10296,14 @@
      111.3
     ],
     [
-     "Coach seats, pair",
+     "Premium or High Level coach (2)",
      148.4
-    ],
-    [
-     "Coach seats, group of 4",
-     296.8
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 22,
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
    "status_checked": "2026-12-04",
    "story": {
@@ -10886,16 +10886,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11192,16 +11192,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -12174,9 +12174,9 @@
    "length": "About 3 hours 45 minutes in all: 45 minutes each way plus about 2 and a half hours at the North Pole",
    "minutes": 225,
    "included": "Unlimited cookies and hot chocolate, campfires, holiday entertainment, a visit with Santa and a gift for every child",
-   "price": "Open-window or open-air coach $43 adults and $36.50 children; first class and private cars cost more; lap children under 1 free",
-   "price_low": 36.5,
-   "price_high": 36.5,
+   "price": "Open-window or open-air coach $37 to $57 adults and $30.50 to $48 children, depending on the date; lap babies under 1 free",
+   "price_low": 30.5,
+   "price_high": 57,
    "free": false,
    "tickets": "On sale now, with many departures sold out as of Nov 2, 2026: private cabooses sold out every night; Excursion Class sold out except Dec 11 at 5:15 and Dec 20 at 7:15; 5:15 pm coach sold out Nov 27 and 28, Dec 4 to 6, Dec 11 to 13 and Dec 18 to 22; First Class sold out at 5:15 on Nov 28, Dec 5 and Dec 19; 7:15 pm coach seats left every night it runs",
    "sold_out": false,
@@ -12276,14 +12276,16 @@
    "tiers": [
     [
      "Coach, child",
-     36.5
+     30.5,
+     "up to $48 by date"
     ],
     [
      "Coach, adult",
-     43
+     37,
+     "up to $57 by date"
     ]
    ],
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/",
    "status_checked": "2026-12-04",
    "story": {
@@ -14665,18 +14667,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
-    "addressRegion": "GA",
-    "postalCode": "31401",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -17445,9 +17439,9 @@
    "length": "A short ride on one of the museum's railroads",
    "minutes": null,
    "included": "Santa in a real railroad caboose, hot cocoa at Doc's Soda Fountain, and a ride in open or enclosed coaches",
-   "price": "Train tickets from $5; no admission charge for the event and free parking",
-   "price_low": 5.0,
-   "price_high": 5.0,
+   "price": "Train tickets $9 adults (13 and up) and $5 children 4 to 12; 3 and under free; no admission charge for the event",
+   "price_low": 5,
+   "price_high": 9,
    "free": false,
    "tickets": "On sale now",
    "sold_out": false,
@@ -17498,6 +17492,19 @@
    "sched_src": "https://hesston.org/ccx",
    "sched_checked": "2026-12-02",
    "departures": 8,
+   "tiers": [
+    [
+     "Child (4-12)",
+     5
+    ],
+    [
+     "Adult (13+)",
+     9
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/hesston/items/715919/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
     "sections": [
@@ -19791,9 +19798,9 @@
    "length": "A 30-minute train ride each way, about 2 hours 45 minutes in all",
    "minutes": 165,
    "included": "A train ride to Gethsemane, a shuttle to The Legacy at Log Still for a brunch buffet, activities and a meet and greet with Santa, and the train ride back",
-   "price": "Fares on the operator's site",
-   "price_low": null,
-   "price_high": null,
+   "price": "$73 adults (13 and up) and $58 children 2 to 12",
+   "price_low": 58,
+   "price_high": 73,
    "free": false,
    "tickets": "On sale now; seats left on both dates as of November 2, 2026; reservations required",
    "sold_out": false,
@@ -19833,19 +19840,20 @@
    },
    "tiers": [
     [
-     "Child (2 and up)",
-     58.0,
-     ""
+     "Child (2-12)",
+     58
     ],
     [
-     "Adult",
-     73.0,
-     ""
+     "Adult (13+)",
+     73
     ]
    ],
    "sched_src": "https://kyrail.org/train-rides/10/",
    "sched_checked": "2026-12-02",
    "departures": 2,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/kyrail/items/439788/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "Brunch with Santa is the Kentucky Railway Museum's Sunday morning outing: a 30-minute train from New Haven to Gethsemane, a shuttle to The Legacy at Log Still for a buffet, crafts and Santa, and the train home. It runs December 13 and 20, 2026, at 9:45 am, and both Sundays still had room when we checked on December 2, when the museum's other Santa trains were full or nearly so.",
     "sections": [
@@ -20526,18 +20534,10 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/louisiana-steam-train-association-new-orleans-area",
+   "museum": "/museums/new-orleans-streetcars-louisiana",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
-   "museum_address": {
-    "name": "Louisiana Steam Train Association",
-    "streetAddress": "148 Museum Street",
-    "addressLocality": "Garyville",
-    "addressRegion": "LA",
-    "postalCode": "70051",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/louisiana/celebration-in-the-oaks-new-orleans",
    "sched": {
@@ -25560,13 +25560,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -25795,13 +25795,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -25943,13 +25943,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -27616,7 +27616,7 @@
    "museum": "/museums/st-louis-union-station-missouri",
    "lat": 38.6357,
    "lng": -90.24458,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-st-louis-mo-christmas-nov-13-to-dec-30-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-missouri-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at St. Louis Union Station",
    "ev_start": "2026-11-13",
    "ev_end": "2026-12-30",
@@ -30476,9 +30476,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Christmas music, decorations, cookies, elves, and a visit from Santa and Mrs. Claus",
-   "price": "From $26.96 in Coach; First Class tables and Premier seats with a bell and first access to Santa photos cost more",
+   "price": "Coach $29.79 adults (13 and up) and $26.96 children 3 to 12; toddlers free; First Class tables and Premier seats cost more",
    "price_low": 26.96,
-   "price_high": 26.96,
+   "price_high": 29.79,
    "free": false,
    "tickets": "On sale now; reservations required; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -30552,6 +30552,19 @@
    "sched_src": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
    "sched_checked": "2026-12-03",
    "departures": 17,
+   "tiers": [
+    [
+     "Coach, child (3-12)",
+     26.96
+    ],
+    [
+     "Coach, adult (13+)",
+     29.79
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Every December date was bookable when this page was checked. Coach is about $27 for children.",
     "sections": [
@@ -32279,9 +32292,9 @@
    "length": "See the railroad's site",
    "minutes": null,
    "included": "A decorated train with Santa visiting families on board",
-   "price": "Coach and First Class tickets on sale; see the booking page for prices",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $38.95 to $40.95 adults (13 and up) and $34.95 to $36.95 children 2 to 12, depending on the date; under 2 free",
+   "price_low": 34.95,
+   "price_high": 40.95,
    "free": false,
    "tickets": "On sale now for Nov 28 and 29; Dec 5 and 6, 11 to 13, 18 to 20 and 23; Coach seats left on every date as of Nov 2, 2026, while some lounge and private suite seats are sold out",
    "sold_out": false,
@@ -32350,6 +32363,21 @@
    "sched_src": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
    "sched_checked": "2026-12-03",
    "departures": 24,
+   "tiers": [
+    [
+     "Coach, child (2-12)",
+     34.95,
+     "up to $36.95 by date"
+    ],
+    [
+     "Coach, adult (13+)",
+     38.95,
+     "up to $40.95 by date"
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. When this page was checked, coach seats were still on sale from Richland on December 6, 13 and 20 and from Tuckahoe on December 5, 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
     "sections": [
@@ -32476,8 +32504,8 @@
    "length": "35 to 75 minutes, depending on the train",
    "minutes": 35,
    "included": "The 60-minute Santa Claus Special with a gift for every child, a 75-minute candlelight ride with Santa, a short family Christmas train, and a new Breakfast with Santa train",
-   "price": "Coach seats $45 on the Santa Claus Special; first-class table cars and private cabooses cost more",
-   "price_low": 45,
+   "price": "Santa Claus Special coach $45 adults (13 and up), $35 children 4 to 12, $5 toddlers 3 and under; first-class table cars and private cabooses cost more",
+   "price_low": 35,
    "price_high": 45,
    "free": false,
    "tickets": "On sale now; Santa Claus Special seats left on every date as of Nov 2, 2026; Breakfast with Santa has only a few seats left on each date",
@@ -32567,14 +32595,18 @@
    },
    "tiers": [
     [
-     "Coach seat",
+     "Coach, child (4-12)",
+     35
+    ],
+    [
+     "Coach, adult (13+)",
      45
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
    "sched_checked": "2026-12-03",
    "departures": 41,
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/",
    "status_checked": "2026-12-04",
    "story": {
@@ -33137,9 +33169,9 @@
    "length": "A short round trip from Chama to Dalton and back",
    "minutes": 30,
    "included": "An onboard visit with Santa, hot chocolate, a holiday cookie and a candy cane",
-   "price": "Coach $25 adults (11 and up) and $15 children 2 to 10; Deluxe $50 and $35; under 2 free on a lap",
-   "price_low": 15.0,
-   "price_high": 50.0,
+   "price": "$26.40 adults (11 and up) and $15.84 children 2 to 10; under 2 free",
+   "price_low": 15.84,
+   "price_high": 26.4,
    "free": false,
    "tickets": "On sale now; Coach seats left on all six trains as of Nov 2, 2026; Deluxe is sold out on the 10:00 am trains both days and down to a few seats on the others",
    "sold_out": false,
@@ -33183,34 +33215,20 @@
    },
    "tiers": [
     [
-     "Infant (under 2)",
-     0.0,
-     ""
+     "Child (2-10)",
+     15.84
     ],
     [
-     "Coach child (2-10)",
-     15.0,
-     ""
-    ],
-    [
-     "Coach adult (11+)",
-     25.0,
-     ""
-    ],
-    [
-     "Deluxe child (2-10)",
-     35.0,
-     ""
-    ],
-    [
-     "Deluxe adult (11+)",
-     50.0,
-     ""
+     "Adult (11+)",
+     26.4
     ]
    ],
    "sched_src": "https://cumbrestoltec.com/unique-rail-experiences/chama-holiday-express/",
    "sched_checked": "2026-12-02",
    "departures": 6,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/580730/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Cumbres and Toltec Scenic Railroad's Santa's Holiday Express runs from the Chama Depot, 500 Terrace Avenue, on just two days, Saturday and Sunday, December 5 and 6, 2026, at 10:00 am, 1:00 and 3:00 pm. Santa joins the train to meet children and pose for photos, with hot chocolate, holiday treats and candy canes. Coach is $25 for adults 11 and up and $15 for children 2 to 10. Every coach train was open when this page was checked; the deluxe car was nearly full.",
     "sections": [
@@ -34113,9 +34131,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Cookies, hot chocolate and candy canes; seats range from single coach seats to a heated private lounge or the caboose",
-   "price": "2026 fares: Coach $40 adults (13+), $30 children 12 and under; Lounge Car $45 and $35; First Class $50 and $40 (private table for 4, $200); lap children 1 to 3 $16 to $18; infants under 1 free; private caboose for up to 15 $890; locomotive cab ride $200",
-   "price_low": 16.0,
-   "price_high": 50.0,
+   "price": "Standard cars $40 adults (13 and up) and $30 children 12 and under; Deluxe Coach and Lounge Car $45 and $35; First Class $50 and $40 (private table for four $200); lap children 1 to 3 $18; under 1 free",
+   "price_low": 30,
+   "price_high": 50,
    "free": false,
    "tickets": "On sale now; seats left on every train as of Nov 2, 2026",
    "sold_out": false,
@@ -34205,64 +34223,36 @@
    },
    "tiers": [
     [
-     "Infant under 1 (lap)",
-     0.0,
-     ""
+     "Standard, child (12 and under)",
+     30
     ],
     [
-     "Lap child (1-3)",
-     16.0,
-     "$18 in some cars"
+     "Standard, adult (13+)",
+     40
     ],
     [
-     "Child (12 and under), standard coach",
-     30.0,
-     ""
+     "Deluxe Coach or Lounge, child",
+     35
     ],
     [
-     "Adult (13+), standard coach",
-     40.0,
-     ""
+     "Deluxe Coach or Lounge, adult",
+     45
     ],
     [
-     "Child, lounge car",
-     35.0,
-     ""
+     "First Class, child",
+     40
     ],
     [
-     "Adult, lounge car",
-     45.0,
-     ""
-    ],
-    [
-     "Child, first class",
-     40.0,
-     ""
-    ],
-    [
-     "Adult, first class",
-     50.0,
-     ""
-    ],
-    [
-     "First Class private table (4)",
-     200.0,
-     ""
-    ],
-    [
-     "Locomotive cab ride",
-     200.0,
-     ""
-    ],
-    [
-     "Private caboose (up to 15)",
-     890.0,
-     ""
+     "First Class, adult",
+     50
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 34,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/corinthtrain/items/406203/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Saratoga Corinth and Hudson Railway's Candy Cane Express is a 60-minute Christmas ride from the Corinth station at 9 Railroad Place, south through the Southern Adirondacks and back, with Santa on board and candy canes, cookies and hot chocolate for the children. The railroad sells seats car by car, and the car you pick changes the price and the feel of the trip more than anything else.",
     "sections": [
@@ -34583,9 +34573,9 @@
    "length": "About 2.5 hours, Milford to Cooperstown and back",
    "minutes": 150,
    "included": "Goodies, holiday lights, and Santa, Mrs. Claus and their helpers",
-   "price": "From $27 in standard coach (the Gold Car); premium coach, lounge and table seats cost more",
+   "price": "Standard coach $32 adults (13 and up), $27 seniors 62 and up and children 2 to 12; under 2 free; premium coach, lounge and table seats cost more",
    "price_low": 27,
-   "price_high": 27,
+   "price_high": 32,
    "free": false,
    "tickets": "On sale now; standard coach seats left on every train as of Nov 2, 2026, but Coach Tables and Lounge Seats are sold out on most trains",
    "sold_out": false,
@@ -34640,11 +34630,15 @@
    "departures": 6,
    "tiers": [
     [
-     "Standard coach",
+     "Standard coach, child (2-12) or senior",
      27
+    ],
+    [
+     "Standard coach, adult (13+)",
+     32
     ]
    ],
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/",
    "status_checked": "2026-12-04",
    "story": {
@@ -34915,16 +34909,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
+   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "New York Museum of Transportation",
-    "streetAddress": "6393 East River Road",
-    "addressLocality": "West Henrietta",
+    "name": "Buffalo Transportation Pierce-Arrow Museum",
+    "streetAddress": "263 Michigan Avenue at 201 Seneca",
+    "addressLocality": "Buffalo",
     "addressRegion": "NY",
-    "postalCode": "14586",
+    "postalCode": "14203",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -36251,7 +36245,7 @@
    "museum": "/museums/n-c-transportation-museum-spencer-north-carolina",
    "lat": 35.7,
    "lng": -80.42115,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-north-carolina-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-spencer-nc-christmas-nov-6-to-dec-23-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at North Carolina Transportation Museum",
    "ev_start": "2026-11-06",
    "ev_end": "2026-12-23",
@@ -38459,9 +38453,9 @@
    "length": "1 hour 15 minutes",
    "minutes": 75,
    "included": "Santa and his elves, a souvenir bell and a holiday cookie for every child",
-   "price": "Coach $45 adults and $40 children 2 to 17 and seniors 62 and up; Deluxe $55 and $50; under 2 $10",
+   "price": "Coach $45 to $55 adults and $40 to $50 children 2 to 17 and seniors 62 and up; Deluxe $55 to $65 and $50 to $60, depending on the date; under 2 $10",
    "price_low": 40,
-   "price_high": 55,
+   "price_high": 65,
    "free": false,
    "tickets": "Online sales paused: as of Nov 2, 2026 the railroad says its ticketing system is having issues and it hopes to have it back online soon; call (513) 933-8022",
    "sold_out": false,
@@ -38566,25 +38560,29 @@
    "tiers": [
     [
      "Coach, child or senior",
-     40
+     40,
+     "up to $50 by date"
     ],
     [
      "Coach, adult",
-     45
+     45,
+     "up to $55 by date"
     ],
     [
      "Deluxe, child or senior",
-     50
+     50,
+     "up to $60 by date"
     ],
     [
      "Deluxe, adult",
-     55
+     55,
+     "up to $65 by date"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/calendar/",
    "sched_checked": "2026-12-03",
    "departures": 40,
-   "status_note": "Prices checked on the railroad's FareHarbor booking page.",
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
    "status_source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/",
    "status_checked": "2026-12-04",
    "story": {
@@ -40294,9 +40292,9 @@
    "length": "About 45 minutes",
    "minutes": 45,
    "included": "A steam train ride along the Willamette River with Santa and his elves, plus admission to the Oregon Rail Heritage Center",
-   "price": "$35 adults, $25 children 3 to 13, under 3 free on a lap, $32 seniors and military; Family Pass $105 for two adults and two kids",
-   "price_low": 25.0,
-   "price_high": 105.0,
+   "price": "$37.10 adults (14 and up), $33.92 seniors 65 and up and military, $26.50 children 3 to 13; Family Pass $111.30 for two adults and two children; under 3 free",
+   "price_low": 26.5,
+   "price_high": 37.1,
    "free": false,
    "tickets": "On sale now; some departures 10% off; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -40459,35 +40457,29 @@
    },
    "tiers": [
     [
-     "Infant (under 3, on lap)",
-     0.0,
-     ""
-    ],
-    [
      "Child (3-13)",
-     25.0,
-     ""
+     26.5
     ],
     [
      "Senior (65+) or military",
-     32.0,
-     ""
+     33.92
     ],
     [
      "Adult (14+)",
-     35.0,
-     ""
+     37.1
     ],
     [
-     "Family pass (2 adults, 2 children)",
-     105.0,
-     ""
+     "Family Pass (2 adults, 2 children)",
+     111.3
     ]
    ],
    "fee_note": "Service charges apply to each ticket.",
    "sched_src": "https://orhf.org/holiday-express/",
    "sched_checked": "2026-12-02",
    "departures": 95,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/orhf/items/334096/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. When this page was checked, every remaining date from December 4 to 27 still had trains for sale.",
     "sections": [
@@ -40608,9 +40600,9 @@
    "length": "About 1 hour, Garibaldi to Rockaway Beach and back",
    "minutes": 60,
    "included": "Hot cocoa and locally baked cookies at your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician playing carols",
-   "price": "Covered outdoor cars $33 adults and $23 kids; indoor cars $42 and $32; peak days a few dollars more; whole caboose $600 for up to 10",
-   "price_low": 23.0,
-   "price_high": 32.0,
+   "price": "Covered open cars $23 to $27 a ticket; indoor coach and table cars $32 to $38, depending on the date; caboose rental $500 to $600",
+   "price_low": 23,
+   "price_high": 38,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -40695,39 +40687,22 @@
    },
    "tiers": [
     [
-     "Infant on lap",
-     0.0,
-     ""
+     "Covered open car",
+     23,
+     "up to $27 by date"
     ],
     [
-     "Child, covered outdoor car",
-     23.0,
-     "$27 on peak dates"
-    ],
-    [
-     "Child, indoor car",
-     32.0,
-     "$38 on peak dates"
-    ],
-    [
-     "Adult, covered outdoor car",
-     33.0,
-     "$37 on peak dates"
-    ],
-    [
-     "Adult, indoor car",
-     42.0,
-     "$48 on peak dates"
-    ],
-    [
-     "Caboose rental",
-     500.0,
-     "$600 on peak dates"
+     "Indoor coach or table car",
+     32,
+     "up to $38 by date"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org",
    "sched_checked": "2026-12-03",
    "departures": 27,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. When this page was checked, it was still bookable on December 4, 5, 6, 11, 12, 13 and 18 to 23, 2026.",
     "sections": [
@@ -41735,7 +41710,7 @@
    "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
-   "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
    "ev_name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "ev_start": "2026-11-21",
    "ev_end": "2026-12-24",
@@ -41913,18 +41888,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -43749,9 +43716,9 @@
    "length": "See the railroad’s site",
    "minutes": null,
    "included": "A train ride and story experience with hot chocolate, cookies, a tree ornament and a visit with Santa",
-   "price": "2026 fares: $20 adults, $15 children; under 3 free on a lap; $1 handling fee per online ticket",
-   "price_low": 1.0,
-   "price_high": 20.0,
+   "price": "$21.20 adults (13 and up) and $15.90 children 3 to 12; under 3 free",
+   "price_low": 15.9,
+   "price_high": 21.2,
    "free": false,
    "tickets": "On sale now on FareHarbor; seats left on every departure as of Nov 2, 2026; advance tickets required",
    "sold_out": false,
@@ -43832,6 +43799,19 @@
     ]
    },
    "departures": 36,
+   "tiers": [
+    [
+     "Child (3-12)",
+     15.9
+    ],
+    [
+     "Adult (13+)",
+     21.2
+    ]
+   ],
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Christmas City Express is a two-hour Christmas evening or afternoon at the Ma and Pa Railroad Heritage Village, 1258 Muddy Creek Forks Road near Airville, in the hollow where the old Maryland and Pennsylvania Railroad followed Muddy Creek. It is a story first and a train ride second: crafts in the general store, a dramatic reading in the mill, a short motorcar train ride, then Santa, cookies and hot chocolate.",
     "sections": [
@@ -46361,9 +46341,9 @@
    "length": "About 1 hour round trip",
    "minutes": 60,
    "included": "Santa visits on board, a small gift for each child, hot cocoa and freshly baked cookies",
-   "price": "From $24",
-   "price_low": 24.0,
-   "price_high": 24.0,
+   "price": "Coach $32 adults 13 to 64, $28 seniors 65 and up, $24 children 2 to 12; first-class parlor seats $49; first-class tables $98 for two to $196 for four; under 2 free on a lap",
+   "price_low": 24,
+   "price_high": 49,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -46439,34 +46419,28 @@
    },
    "tiers": [
     [
-     "Under 2",
-     0.0,
-     ""
+     "Coach, child (2-12)",
+     24
     ],
     [
-     "Youth",
-     24.0,
-     ""
+     "Coach, senior (65+)",
+     28
     ],
     [
-     "Senior",
-     28.0,
-     ""
+     "Coach, adult (13-64)",
+     32
     ],
     [
-     "Adult",
-     32.0,
-     ""
-    ],
-    [
-     "First Class",
-     49.0,
-     ""
+     "First Class parlor seat",
+     49
     ]
    ],
    "sched_src": "https://everettrailroad.com/excursions/santa-express-train-ride/",
    "sched_checked": "2026-12-02",
    "departures": 26,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The Everett Railroad's Santa Express is a one-hour round trip from its station at 244 Pullman Drive in Hollidaysburg, normally pulled by a steam locomotive. Santa walks the train and stops for photos with your own phone, every child gets a small gift, and everyone gets hot cocoa and fresh cookies. Pajamas are welcome.",
     "sections": [
@@ -47308,10 +47282,18 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/train-museums-south-carolina",
+   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
+   "museum_address": {
+    "name": "Aiken Visitors Center and Train Museum",
+    "streetAddress": "406 Park Avenue SE",
+    "addressLocality": "Aiken",
+    "addressRegion": "SC",
+    "postalCode": "29801",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santas-north-pole-express-winnsboro",
    "sched": {
@@ -47503,10 +47485,18 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/train-museums-south-carolina",
+   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
+   "museum_address": {
+    "name": "Aiken Visitors Center and Train Museum",
+    "streetAddress": "406 Park Avenue SE",
+    "addressLocality": "Aiken",
+    "addressRegion": "SC",
+    "postalCode": "29801",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro",
    "sched": {
@@ -48146,9 +48136,9 @@
    "length": "About 75 minutes",
    "minutes": 75,
    "included": "Hot chocolate and a cookie, a holiday story, music and carols, a keepsake ornament for each family, a jingle bell for each child, and a visit from Santa",
-   "price": "$38 per guest on day trains and $45 on evening trains, ages 1 and up; under 1 free on a lap; Santa's Private Car tables $190 by day and $230 at night",
-   "price_low": 38.0,
-   "price_high": 230.0,
+   "price": "Coach $38 to $45 a person depending on the train, ages 1 and up; under 1 free; Elves & Bells daytime tables $175; Santa's Private Car $240 to $280",
+   "price_low": 38,
+   "price_high": 45,
    "free": false,
    "tickets": "Many evening trains are sold out, including every departure from 4:30 to 7:30 pm on November 28 and most of December 5 and 12; every date still had seats, mostly on afternoon and late trains, as of Nov 2, 2026",
    "sold_out": true,
@@ -48164,7 +48154,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-chattanooga-tn-christmas-nov-13-to-dec-23-2026-16x9.jpg",
@@ -48173,7 +48163,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -48341,39 +48331,26 @@
    ],
    "tiers": [
     [
-     "Infant under 1 (lap)",
-     0.0,
-     ""
+     "Coach (ages 1+)",
+     38,
+     "up to $45 by train"
     ],
     [
-     "Traditional, day",
-     38.0,
-     "age 1+"
+     "Elves & Bells daytime table",
+     175
     ],
     [
-     "Traditional, evening",
-     45.0,
-     "age 1+"
-    ],
-    [
-     "Elves & Bells private table, day",
-     100.0,
-     "1-2 guests; $145 for 3, $175 for 4"
-    ],
-    [
-     "Santa's Private Car, day",
-     190.0,
-     "1-2 guests; $205 for 3, $240 for 4"
-    ],
-    [
-     "Santa's Private Car, evening",
-     230.0,
-     "1-2 guests; $240 for 3, $280 for 4"
+     "Santa's Private Car",
+     240,
+     "up to $280 by train"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
    "sched_checked": "2026-12-03",
    "departures": 111,
+   "status_note": "Prices checked on every bookable date on the railroad's FareHarbor booking page.",
+   "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/",
+   "status_checked": "2026-12-04",
    "story": {
     "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When this page was checked, the booking calendar still had seats on December 3, 4, 5, 11, 18, 21, 22 and 23; the weekend dates of December 6, 12, 13, 19 and 20 were full. Book one of those weekdays now, or join the waitlist for a full departure.",
     "sections": [
@@ -48495,12 +48472,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -48681,12 +48658,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -48902,12 +48879,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -51858,12 +51835,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.15798,
    "lng": -79.06188,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -52136,12 +52113,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.01662,
    "lng": -77.99974,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -52364,10 +52341,18 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": null,
+   "museum": "/museums/alexandria-union-station-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
+   "museum_address": {
+    "name": "Alexandria Union Station",
+    "streetAddress": "110 Callahan Drive",
+    "addressLocality": "Alexandria",
+    "addressRegion": "VA",
+    "postalCode": "22314",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -55064,7 +55049,7 @@
    "museum": "/museums/east-troy-railroad-museum-wisconsin",
    "lat": 42.78518,
    "lng": -88.39557,
-   "image": "https://www.rallytakesthetrain.com/img/events/daytime-christmas-trains-at-east-troy-railroad-museum-wi-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-wisconsin-2026-16x9.jpg",
    "ev_name": "Christmas Trains at East Troy Railroad Museum",
    "ev_start": "2026-11-28T17:00:00-06:00",
    "ev_end": "2026-12-20",
@@ -81018,7 +81003,7 @@
      "Essex Steam Train & Riverboat"
     ],
     [
-     "/museums/new-england-civil-war-museum-rockville-connecticut",
+     "/museums/railroad-museum-of-new-england-thomaston-connecticut",
      "Railroad Museum of New England"
     ],
     [
@@ -81028,6 +81013,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -81276,7 +81265,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/georgia-state-railroad-museum-savannah",
+     "/museums/thronateeska-heritage-center-albany-georgia",
      "Coastal Heritage Society"
     ]
    ],
@@ -81915,7 +81904,7 @@
    "museum_guide": "/museums/train-museums-louisiana",
    "museums": [
     [
-     "/museums/louisiana-steam-train-association-new-orleans-area",
+     "/museums/new-orleans-streetcars-louisiana",
      "New Orleans City Park"
     ]
    ],
@@ -82325,7 +82314,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/lake-superior-railroad-museum-duluth-minnesota",
+     "/museums/north-shore-scenic-railroad-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -83046,7 +83035,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/new-york-museum-of-transportation-west-henrietta",
+     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
      "New York Museum of Transportation"
     ],
     [
@@ -83554,10 +83543,6 @@
      "Strasburg Rail Road"
     ],
     [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
-    ],
-    [
      "/museums/west-chester-railroad-pennsylvania",
      "West Chester Railroad"
     ],
@@ -83588,6 +83573,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -83707,7 +83696,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/train-museums-south-carolina",
+     "/museums/aiken-visitors-center-and-train-museum-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -83833,7 +83822,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -84128,8 +84117,12 @@
    "museum_guide": "/museums/train-museums-virginia",
    "museums": [
     [
-     "/museums/buckingham-branch-railroad-dillwyn-virginia",
+     "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
      "Virginia Scenic Railway"
+    ],
+    [
+     "/museums/alexandria-union-station-virginia",
+     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
