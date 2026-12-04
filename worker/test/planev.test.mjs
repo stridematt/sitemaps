@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import { planEvItem, planEvJson } from "../src/plan.js";
+const row = { slug: "o-natal-braga-pt", name: "O Natal Congelado", cs: "natal-com-criancas-braga", town: "Braga", venue: "Altice Forum", lat: 41.5454, lng: -8.4265, s: "2026-12-01", e: "2026-12-23", free: 0, ed: "E1" };
+let it = planEvItem(row, [{ date: "2026-12-08", st: "16:30:00", en: "18:00" }, { date: "2026-12-08", st: "20:00" }], "2026-12-04");
+assert.deepEqual(it.d, [["2026-12-08", "16:30", "18:00", ""]]); assert.deepEqual(it.ll, [41.545, -8.426]); assert.equal(it.l, "Altice Forum, Braga");
+it = planEvItem(row, [], "2026-12-04"); assert.deepEqual(it.d, [["2026-12-04", "", "", "2026-12-23"]], "no occurrences: the run from today");
+assert.equal(planEvItem(Object.assign({}, row, { e: "2026-11-30" }), [], "2026-12-04").d.length, 0, "over");
+const db = { prepare: (q) => ({ bind: (...a) => ({ first: async () => (/FROM pages/.test(q) && a[0] === "o-natal-braga-pt" ? row : null), all: async () => ({ results: [{ date: "2026-12-08", st: "16:30" }] }) }) }) };
+let r = await planEvJson(new URL("https://x/rtt/plan/ev.json?s=o-natal-braga-pt"), { EVENTS_DB: db }, null, new Date("2026-12-04T10:00:00Z"));
+assert.equal(r.status, 200); const j = await r.json(); assert.equal(j.k, "o-natal-braga-pt"); assert.equal(j.c, "natal-com-criancas-braga");
+assert.equal((await planEvJson(new URL("https://x/rtt/plan/ev.json?s=nope-x"), { EVENTS_DB: db }, null)).status, 404);
+assert.equal((await planEvJson(new URL("https://x/rtt/plan/ev.json?s=../etc"), { EVENTS_DB: db }, null)).status, 404);
+console.log("ok ev.json");
