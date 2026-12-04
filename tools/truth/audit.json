@@ -1,15 +1,25 @@
 {
  "today": "2026-12-03",
- "sitemap_urls": 38634,
+ "sitemap_urls": 38624,
  "city_pages": 5209,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 31177,
+ "event_pages_listed": 31185,
  "count_mismatch": [
+  [
+   "/christmas-events/atlanta-ga",
+   50,
+   59
+  ],
   [
    "/christmas-events/austin-tx",
    71,
    77
+  ],
+  [
+   "/christmas-events/baltimore-md",
+   38,
+   46
   ],
   [
    "/christmas-events/boston-ma",
@@ -52,6 +62,16 @@
    14
   ],
   [
+   "/christmas-events/fort-myers-fl",
+   36,
+   44
+  ],
+  [
+   "/christmas-events/grand-rapids-mi",
+   37,
+   43
+  ],
+  [
    "/christmas-events/houston-tx",
    48,
    49
@@ -65,6 +85,11 @@
    "/christmas-events/jacksonville-fl",
    35,
    44
+  ],
+  [
+   "/christmas-events/kansas-city-mo",
+   38,
+   45
   ],
   [
    "/christmas-events/las-vegas-nv",
@@ -92,14 +117,29 @@
    33
   ],
   [
+   "/christmas-events/orlando-fl",
+   59,
+   67
+  ],
+  [
    "/christmas-events/philadelphia-pa",
    28,
    41
   ],
   [
    "/christmas-events/phoenix-az",
-   28,
-   38
+   29,
+   39
+  ],
+  [
+   "/christmas-events/raleigh-nc",
+   36,
+   44
+  ],
+  [
+   "/christmas-events/salt-lake-city-ut",
+   46,
+   54
   ],
   [
    "/christmas-events/san-antonio-tx",
@@ -125,6 +165,16 @@
    "/christmas-events/seattle-wa",
    50,
    57
+  ],
+  [
+   "/christmas-events/st-petersburg-fl",
+   36,
+   44
+  ],
+  [
+   "/christmas-events/wichita-ks",
+   40,
+   48
   ]
  ],
  "uncounted_city_pages": [
@@ -1059,12 +1109,6 @@
    "Scrooge eta mamuak"
   ],
   [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
-  ],
-  [
    "/christmas-events/snowflake-lane-bellevue-wa",
    "2026-12-24",
    "/christmas-events/seattle-wa",
@@ -1199,7 +1243,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "Spain": 68,
-  "United States": 57,
+  "United States": 56,
   "Belgium": 22,
   "Portugal": 7,
   "Argentina": 6,
@@ -1256,6 +1300,11 @@
    "/christmas-events/recklinghaeuser-weihnachtscircus-recklinghausen-kinder-de",
    "/christmas-events/weihnachten-mit-kindern-recklinghausen",
    "Recklinghäuser Weihnachtscircus"
+  ],
+  [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
   ],
   [
    "/christmas-events/sights-and-sounds-of-christmas-in-san-marcos-tx",
@@ -1445,7 +1494,7 @@
   ],
   [
    "/christmas-events/asbury-park-nj/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/asheville-nc/this-weekend",
@@ -4305,7 +4354,7 @@
   ],
   [
    "/christmas-events/middleburg-va/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/middleton-wi/this-weekend",
@@ -4873,7 +4922,7 @@
   ],
   [
    "/christmas-events/navidad-con-ninos-manresa/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/navidad-con-ninos-murcia/this-weekend",
@@ -4997,7 +5046,7 @@
   ],
   [
    "/christmas-events/newberg-or/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/newburyport-ma/this-weekend",
@@ -6769,7 +6818,7 @@
   ],
   [
    "/christmas-events/tri-cities-wa/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/troy-mi/this-weekend",
@@ -6781,7 +6830,7 @@
   ],
   [
    "/christmas-events/tucson-az/this-weekend",
-   "gone"
+   "unreachable"
   ],
   [
    "/christmas-events/tulsa-ok/this-weekend",
