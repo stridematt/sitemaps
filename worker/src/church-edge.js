@@ -199,27 +199,30 @@ export async function churchLayer(html, du, env, ctx, version) {
   const m = /^\/churches\/([a-z0-9-]+)\/?$/.exec(du.pathname);
   if (!m || !env || !env.EVENTS_DB) return { html, how: "skip" };
   const id = m[1], preview = du.searchParams.get("rtt-edge") === "1";
+  const key = "https://rtt-church.internal/" + id + "?v=" + (version || "dev"), lastKey = "https://rtt-church.internal/" + id + "?v=last";
+  let cache = null; try { cache = caches.default; } catch (e) { }
+  // D1 and the first request after a deploy occasionally throw: every database step is tried twice before the page falls back
+  const twice = async (fn) => { try { return await fn(); } catch (e) { console.log("church step retry", id, e && e.message); await new Promise((z) => setTimeout(z, 200)); return await fn(); } };
   try {
-    let design = null;
     if (!preview) {
-      const row = await env.EVENTS_DB.prepare("SELECT design FROM ce_churches WHERE church_id = ?1 AND status = 'live'").bind(id).first();
-      design = row && row.design;
-      if (design !== EDGE_DESIGN) return { html, how: "skip" };
+      const row = await twice(() => env.EVENTS_DB.prepare("SELECT design FROM ce_churches WHERE church_id = ?1 AND status = 'live'").bind(id).first());
+      if (!row || row.design !== EDGE_DESIGN) return { html, how: "skip" };
     }
-    const key = "https://rtt-church.internal/" + id + "?v=" + (version || "dev");
-    let r = null, cache = null;
-    try { cache = caches.default; const hit = !preview && await cache.match(key); if (hit) r = await hit.json(); } catch (e) { }
+    let r = null;
+    try { const hit = !preview && cache && await cache.match(key); if (hit) r = await hit.json(); } catch (e) { }
     if (!r) {
-      // D1 and the first request after a deploy occasionally throw; one retry keeps the page on the database design
-      try { r = await renderChurchPage(env, id); } catch (e) { console.log("church render retry", id, e && e.message); await new Promise((z) => setTimeout(z, 150)); r = await renderChurchPage(env, id); }
+      r = await twice(() => renderChurchPage(env, id));
       if (!r) return { html, how: "skip" };
-      if (!preview && cache && ctx) ctx.waitUntil(cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })).catch(() => { }));
+      if (!preview && cache && ctx) ctx.waitUntil(Promise.all([cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })), cache.put(lastKey, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=86400" } }))]).catch(() => { }));
     }
     const out = applyChurchPage(html, r);
     if (!out) return { html, how: "skip" };
     return { html: out, how: preview ? "edge-preview" : "edge", preview };
   } catch (e) {
     console.log("church layer", id, e && e.message);
-    return { html, how: "error" };
+    const err = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 120);
+    // the last good copy of this church's database page (up to a day old) beats the old Squarespace page
+    try { const hit = !preview && cache && await cache.match(lastKey); if (hit) { const r = await hit.json(); const out = applyChurchPage(html, r); if (out) return { html: out, how: "edge-stale", err }; } } catch (e2) { }
+    return { html, how: "error", err };
   }
 }

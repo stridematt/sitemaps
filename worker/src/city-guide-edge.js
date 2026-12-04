@@ -88,7 +88,10 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   }
   // the headline numbers: confirmed churches, churches listed, first and last service, last verified, the answer paragraph and the meta descriptions
   {
-    const C = elig.size, L = Math.max(C, (out.match(/<article class="c2-card"/g) || []).length);
+    const cardsNow = out.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || [];
+    // churches the database does not know (no page of their own) still count when their card says the 2026 times are confirmed
+    const unknownOk = cardsNow.filter((c) => /class="c2q-st ok"/.test(c) && !known.has(hrefPath(c) || "")).length;
+    const C = elig.size + unknownOk, L = Math.max(C, cardsNow.length);
     const all = [...elig.values()].flatMap((e) => e.svc.map((x) => x.start_time)).sort();
     const vd = services.map((x) => x.verified_on).filter(Boolean).sort().pop();
     const oldC = (/<b>(\d+)<\/b><span>confirmed for 2026/.exec(out) || [])[1], oldL = (/<b>(\d+)<\/b><span>churches listed/.exec(out) || [])[1];
