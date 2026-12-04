@@ -160,14 +160,16 @@ async function handleSearch(req, env, ctx) {
   const sid = ins.meta.last_row_id;
 
   const card = (x, i, picked) => ({
-    asin: x.asin, title: x.title, brand: x.brand || null,
+    asin: x.asin, title: x.title, brand: x.brand || null, category: x.category || null,
+    ages: x.age_min != null ? (x.age_min === x.age_max ? String(x.age_min) : `${x.age_min} to ${x.age_max}`) : null,
     image: enriched.get(x.asin)?.image || x.image || null,
     price: enriched.get(x.asin)?.price || x.price || x.price_text || null,
     bestFor: x.best_for || null, kelsey: x.kelsey_take || null, worthKnowing: x.worth_knowing || null,
     picked, href: `/go/${x.asin}?sid=${sid}&pos=${i + 1}&src=search`,
   });
   const pickCard = (x, i) => ({
-    asin: null, title: x.name, brand: null, image: null, price: null, bestFor: null, kelsey: null, worthKnowing: null,
+    asin: null, title: x.name, brand: null, category: x.category || null,
+    ages: x.age_min != null ? (x.age_min === x.age_max ? String(x.age_min) : `${x.age_min} to ${x.age_max}`) : null, image: null, price: null, bestFor: null, kelsey: null, worthKnowing: null,
     picked: false, href: `/go/pick/${x.id}?sid=${sid}&pos=${i + 1}&src=search`,
   });
   const results = [...curated.map((c, i) => card(c, i, true)), ...discovered.map((d, i) => card(d, curated.length + i, false)),
