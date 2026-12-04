@@ -857,7 +857,7 @@ var CSS = [
 '#rpl .rpl-card{box-shadow:none;border:1px solid rgba(43,38,34,.1)}',
 '#rpl .rpl-more{background:none;color:#24553f !important;padding:4px 0;min-height:32px;text-decoration:underline !important;text-underline-offset:3px}',
 '#rpl .rpl-more:hover{background:none;color:#1d4a35 !important}',
-'#rpl .rpl-btn--main{box-shadow:none}',
+'#rpl .rpl-btn--main{box-shadow:none;background:#24553f;border-color:#24553f;color:#fff}#rpl .rpl-btn--main:hover{background:#1d4a35;border-color:#1d4a35}',
 '#rpl .rpl-foot{background:#fdfaf3;padding-top:10px}',
 '#rpl .rpl-toast{background:#2b2622}',
 '#rpl .rpl-bq{margin:0 0 14px}',
