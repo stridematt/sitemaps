@@ -199,6 +199,18 @@ On the 80 age guides (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`) th
 
 Release: upload the widget to R2 (see `gifts/img/README.md`). Rollback: re-upload the previous `inject.js`; the page falls back to its original cards because nothing in the page markup was edited.
 
+## Gift list made obvious (Dec 4 2026, second release)
+
+The icon-only heart was not clear enough, so the list is now explained and labeled everywhere:
+
+- **Labeled buttons.** Search result cards have a full-width "Save to my list" button under "Check price on Amazon"; result rows, the Christmas Eve box and book rows have a "Save" pill. Saved state reads "Saved" and the heart fills.
+- **Banner in results** (`[data-lc]`, `syncCoach()`): before the first save it shows the three steps (Save, open My gift list, add all to Amazon or text it). Once anything is saved it becomes "N gifts on your list" with "Add all N to my Amazon cart" and "View or share my list".
+- **First save coach** (`#rgs-coach`): the first save ever (flag `rgs_coach_v1` in localStorage) shows a card above the list button explaining where the list lives and what it does. Later saves show the short toast.
+- **List button always visible.** `#rgs-bar` no longer hides at zero: it reads "Start a gift list" (white pill) and opens the drawer, whose empty state shows the three steps and a "Find gifts to save" button.
+- **Hub extras** (`enhanceHub()`): Save pills on the "#1 gift for every age" board and a "My list (N)" link in the jump nav.
+- **Fix:** prices that already start with "About" no longer render as "about About $50".
+- **GA4:** `gift_list_coach` (first save), `gift_list_cta` where: coach, results_banner, jump_nav; `gift_cart_click` surface: results_banner; `gift_list_add` surface: hub_board.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
