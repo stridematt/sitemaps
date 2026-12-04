@@ -771,3 +771,11 @@ list is U.S. only (`hubGuideList` needs a U.S. state), so international flagship
 **D1 move:** `tools/moves/paris.sql` inserts the new row as `pending`, retires the old row, then sets the new row
 `live`, so the one-live-main-city-per-place-and-language index never sees two live rows (batch 7 failed on that index
 because West Sacramento's page carried Sacramento's place).
+
+**French search norms (Paris, Dec 4):** from Search Console, people in France search with the year and the place
+("marché de noël tour eiffel 2026", "parc floral noel 2026", "marché de noël alsacien paris", "la maison du père noël
+paris 2026", "que faire à paris ce week-end avec des enfants", "vacances de noël à paris"). The French page therefore has
+a Wednesday afternoon plan (no school on Wednesday afternoons), a school holiday section for the real dates (Saturday
+December 19, 2026 to Monday January 4, 2027, all zones), "en amoureux" rather than "à deux", FAQs that answer those
+searches, and non-breaking spaces before : ; ? !. The Worker gives the French flagship a weekend title and description in
+French (`frCitySeo` in `worker/src/hubnet.js`).

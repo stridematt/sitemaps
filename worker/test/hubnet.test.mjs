@@ -80,3 +80,16 @@ t("city guides: this weekend with dates and the guide's counts, within Google's 
   const o = seoSwap('<title>Old</title><meta property="og:title" content="Old"/><meta name="description" content="Old" />', h); assert.ok(o.includes("<title>Christmas Events in Houston This Weekend: Dec 5 &amp; 6</title>") && !o.includes('"Old"'));
 });
 console.log(n, "tests passed");
+
+// Dec 4 2026: the French guide's weekend title and description
+{
+  const { frCitySeo } = await import("../src/hubnet.js");
+  const fri = frCitySeo({ city: "Paris", aV: "à Paris", day: "2026-12-04", wk: ["2026-12-05", "2026-12-06"], today: 31, weekend: 58, free: 20 });
+  if (!/^Noël à Paris ce week-end \(5 et 6 décembre\)/.test(fri.title) || fri.title.length > 60) throw new Error("fr title " + fri.title);
+  if (!/samedi 5 et dimanche 6 décembre/.test(fri.desc) || fri.desc.length > 158 || !/ \?/.test(fri.desc)) throw new Error("fr desc " + fri.desc);
+  const sun = frCitySeo({ city: "Paris", aV: "à Paris", day: "2026-12-06", wk: ["2026-12-06"], today: 31, weekend: 0, free: 5 });
+  if (!/aujourd’hui, dimanche 6 décembre/.test(sun.title)) throw new Error("fr sunday " + sun.title);
+  const jan = frCitySeo({ city: "Paris", aV: "à Paris", day: "2026-12-28", wk: ["2027-01-02", "2027-01-03"], today: 1, weekend: 2, free: 1 });
+  if (!/\(2 et 3 janvier\)/.test(jan.title) || !/1 sortie aujourd’hui/.test(jan.desc) || !/1 gratuite\b/.test(jan.desc)) throw new Error("fr plurals " + jan.title + " | " + jan.desc);
+  console.log("ok   French guide: weekend title and description with the dates, French plurals and spacing");
+}
