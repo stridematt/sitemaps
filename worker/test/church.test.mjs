@@ -97,6 +97,14 @@ await t('applyChurchPage swaps only the post body and the head fields; unexpecte
   assert.equal(applyChurchPage(SQSP('x').replace('<section class="blog-item-comments">', '<section class="other">'), r), null);
 });
 
+await t('applyChurchPage keeps the night-sky banner style and script that sat in the old item body', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  const old = '<p>old</p><style id="rtt-xh-css">body.xh-cev{}</style><script id="rtt-xh-js-cev">var x=1;</script>';
+  const out = applyChurchPage(SQSP(old), r);
+  assert.ok(out.includes('id="rtt-xh-css"') && out.includes('id="rtt-xh-js-cev"') && out.includes('<div class="cev2" hidden><div class="ch"></div></div>'));
+  assert.ok(!applyChurchPage(SQSP('<p>old</p>'), r).includes('cev2'), 'nothing added when the old body had no banner code');
+});
+
 await t('calendar picker: choose one service or all, instead of a single add-everything button', async () => {
   const r = await renderChurchPage(env, TRIN);
   assert.match(r.block, /<select id="cp-calsel">/);

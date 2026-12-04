@@ -153,7 +153,12 @@ export function applyChurchPage(html, r) {
   if (comments < 0) return null;
   const closeAt = html.lastIndexOf("</div>", comments);
   if (closeAt < startAt || html.slice(closeAt + 6, comments).trim() !== "") return null;
-  let out = html.slice(0, startAt) + r.block + html.slice(closeAt);
+  // The night-sky banner (and the live-stream strip) is drawn by a style and a script that sit inside the old Squarespace item body, which is replaced here:
+  // carry them over, with a hidden .cev2 .ch marker that the script looks for before it adds body.xh-cev
+  const oldBody = html.slice(startAt, closeAt);
+  const xhCss = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(oldBody), xhJs = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(oldBody);
+  const banner = xhCss && xhJs ? '<div class="cev2" hidden><div class="ch"></div></div>' + xhCss[0] + xhJs[0] : "";
+  let out = html.slice(0, startAt) + r.block + banner + html.slice(closeAt);
   out = dropPostHeader(out, r.h1);
   const setMeta = (re, build) => { out = out.replace(re, build); };
   setMeta(/<title>[^<]*<\/title>/, () => "<title>" + attrEsc(r.head.title).replace(/&quot;/g, '"') + "</title>");
