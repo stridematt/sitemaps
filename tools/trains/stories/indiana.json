@@ -279,7 +279,8 @@
     "h": "A museum built on the old Erie line",
     "p": [
      "The Hoosier Valley Railroad Museum began in 1988 with a stub of track and one steam engine, Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha that the C&O retired in 1955 and that had stood in the city park at Peru, Indiana, before it came to North Judson. Volunteers then relaid track and switches on the abandoned Erie Railroad right of way through town, which is the line the Santa Train runs on today.",
-     "Since then the museum has moved railroad buildings onto the site, including Grasselli Tower, and built a backshop where restoration work goes on. It now has more than 50 pieces of rolling stock: freight cars, passenger cars, cabooses, working diesel engines and an Orton locomotive crane. If you arrive early for your train, the depot gift shop is open on Santa Train Saturdays from 9 am to 7 pm Central."
+     "Since then the museum has moved railroad buildings onto the site, including Grasselli Tower, and built a backshop where restoration work goes on. It now has more than 50 pieces of rolling stock: freight cars, passenger cars, cabooses, working diesel engines and an Orton locomotive crane. If you arrive early for your train, the depot gift shop is open on Santa Train Saturdays from 9 am to 7 pm Central.",
+     "A 100 foot turntable is stored in pieces, and the volunteers hope to put it back together one day. The repair shop went up in 1994 and 1995 and was extended in 2004 and 2008, and the museum says work to preserve No. 2789 is moving slowly."
     ]
    }
   ],
@@ -307,6 +308,10 @@
    [
     "Can we sit together on the Hoosier Valley Santa Train?",
     "Only if everyone's tickets are in the same car, so buy the whole group's seats in one class at once."
+   ],
+   [
+    "What is the steam engine at the Hoosier Valley Railroad Museum?",
+    "Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha retired in 1955. It is on display and does not pull the Santa Trains."
    ]
   ],
   "teaser": "One-hour Santa trains on three more Saturdays from North Judson, with a gift for every child. Coach from $20; First Class is sold out.",
@@ -314,9 +319,10 @@
    "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
    "https://www.hoosiervalley.org/about-us/policies",
    "https://www.hoosiervalley.org/about-us/what-to-expect",
+   "https://www.hoosiervalley.org/about-us",
    "https://www.hoosiervalley.org/about-us"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-04"
  },
  "in-pleasant-lake": {
   "lede": "The Indiana Christmas Train is a 90-minute round trip from Pleasant Lake, north of Fort Wayne, with Santa visiting every train. It runs on December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and when this page was checked the ticket office showed limited availability on every one of those dates, so if you want it this year, book now.",

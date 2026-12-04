@@ -375,6 +375,20 @@
     "p": [
      "The route was built for the coal found around Nelsonville in the mid-1800s. Chartered in 1862 as the Mineral Railroad and renamed the Columbus and Hocking Valley in 1867, it was laid to carry the valley's coal and salt to market, and the region's brick industry grew up beside it. The Hocking Valley Scenic Railway, a volunteer nonprofit founded in 1972, has run historic trains out of Nelsonville since then and restored many locomotives and passenger cars along the way."
     ]
+   },
+   {
+    "h": "From a cannon on the first train to the last freight",
+    "p": [
+     "The first freight train from Nelsonville reached Columbus on August 17, 1869, firing a cannon as it came up to each town on the way, and full service to Athens followed in the summer of 1870. By 1899 the line was the Hocking Valley Railway, which the scenic railway describes as the largest independent railroad wholly inside Ohio, running from Toledo on Lake Erie to Pomeroy and Gallipolis on the Ohio River.",
+     "The Chesapeake and Ohio absorbed it in 1930. Passenger trains east of Columbus ended on December 31, 1949, and freight through Nelsonville stopped in the early 1980s."
+    ]
+   },
+   {
+    "h": "The volunteers who kept it running",
+    "p": [
+     "The Hocking Valley Scenic Railway is a nonprofit run mostly by volunteers and has carried passengers out of Nelsonville since 1972. For its first ten years its only engine was No. 33, a steam locomotive from Michigan's Lake Superior and Ishpeming, so even a small shunting move meant raising steam. The first diesel came late in 1981 and the present depot was built in 1982.",
+     "Money was tight enough in the 1980s that the railway borrowed to open each season and scrapped its original branch line to pay for the Nelsonville to Logan track it uses now. No. 33 retired after 1996 and is on display at the Age of Steam Roundhouse Museum in Sugarcreek. Steam came back in 2015 with No. 3, a small 0-6-0 that works occasional specials; vintage diesels pull most trains, and some of the cars date to 1916."
+    ]
    }
   ],
   "qa": [
@@ -397,14 +411,19 @@
    [
     "Do I need paper tickets for the Hocking Valley Santa Train?",
     "Yes. Pick them up inside the depot; your confirmation email is not a ticket."
+   ],
+   [
+    "Is the Hocking Valley Santa Train a steam train?",
+    "Not usually. Vintage diesels pull most trains; the railway's small steam engine, No. 3, runs only on occasional specials."
    ]
   ],
   "teaser": "A 40-year tradition: a two-hour ride from Nelsonville through the Hocking River Valley in heated, decorated coaches, with Santa visiting every child and a candy cane after. Daytime and evening trains through December 20.",
   "sources": [
    "https://www.hvsry.org/train-rides/santa/",
+   "https://www.hvsry.org/about/",
    "https://www.hvsry.org/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-04"
  },
  "oh-orrville": {
   "lede": "Riding with Santa at the Orrville Railroad Heritage Society is a 40-minute ride in vintage coach 208 with Santa collecting the children's wish lists on the way to a decorated winter stop, then hot cocoa and cookies and a goodie bag for every child. It runs from the society's rail yard at 2174 South Crown Hill Road in Orrville, not from the downtown depot, on Saturdays and Friday evenings through December 19, 2026.",

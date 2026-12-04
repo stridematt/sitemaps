@@ -2183,6 +2183,20 @@
        "Williams is about two hours north of Phoenix Sky Harbor and 40 minutes west of Flagstaff's airport, so most families stay the night. The Polar Express package covers a room at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is at 3 pm, tickets come from the front desk, and the railway suggests getting there around 4 pm for the 5:30 train.",
        "Parking is free around the hotel and depot, but allow a few minutes to find a space on a full night. The depot is the oldest poured-concrete building in Arizona. Groups who want a car to themselves can charter the Ultimate Polar Express, a first-class historic car for 22 to 32 people with a private chef and Santa riding back with you, from $5,500 through the railway's rail concierge."
       ]
+     },
+     {
+      "h": "A railway older than the park",
+      "p": [
+       "The line you ride is older than Grand Canyon National Park. The first passengers reached the South Rim by train from Williams on September 17, 1901, eighteen years before Congress created the park in 1919. The Fray Marcos Hotel, the building the Williams Depot is part of, opened in 1908 with 22 guest rooms and quarters upstairs for the Harvey Girls who staffed it.",
+       "Cars nearly finished the railway off. A good road reached the rim in 1920, the last steam train ran in 1953, and in July 1968 the final scheduled train to the canyon carried three passengers. The Williams station sat abandoned from 1988 until Max and Thelma Biegert bought the line, and the depot reopened on September 17, 1989, 88 years to the day after the first train.",
+       "The Polar Express came in 2001. In 2009 the railway added the Christmas Eve Limited, a separate class that runs on one night a year, December 24. Xanterra has owned the railway since 2007, and the hotel's main dining room was renamed the Fred Harvey Restaurant in 2019."
+      ]
+     },
+     {
+      "h": "If the kids ask about the engine",
+      "p": [
+       "Williams still keeps steam. Locomotive No. 4960 came back in 1996 after a restoration that took more than 80,000 hours of work and $1.5 million, and since 2009 it has burned waste vegetable oil. No. 29 returned in 2004. The railway says its trains keep about 50,000 cars a year out of the national park, which is a good answer when someone asks why people still take a train to the canyon."
+      ]
      }
     ],
     "qa": [
@@ -2205,6 +2219,10 @@
      [
       "Can we stay overnight for the Williams Polar Express?",
       "Yes. Grand Canyon Railway's Polar Express package adds a night at the Grand Canyon Railway Hotel, dinner and breakfast at the Fred Harvey Restaurant, and the train. Check-in is from 3 pm, and the railway suggests arriving around 4 pm for the 5:30 train."
+     ],
+     [
+      "How long has the Polar Express run in Williams?",
+      "Since 2001. Grand Canyon Railway added the Christmas Eve Limited, which runs only on December 24, in 2009."
      ]
     ],
     "teaser": "Arizona's licensed Polar Express, in 1923 Pullman coaches out of the 1908 Williams depot. Book seats in pairs and come 90 minutes early for Santa in the Polar Room and Mrs. Claus's story time.",
@@ -2213,9 +2231,10 @@
      "https://www.thetrain.com/plan/polar-faqs/",
      "https://www.thetrain.com/the-train/equipment/",
      "https://www.thetrain.com/the-train/train-depots/",
-     "https://www.thetrain.com/events/ultimate-polar-express/"
+     "https://www.thetrain.com/events/ultimate-polar-express/",
+     "https://www.thetrain.com/the-train/history/"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-04",
     "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
    },
    "notes": [
@@ -17716,7 +17735,8 @@
       "h": "A museum built on the old Erie line",
       "p": [
        "The Hoosier Valley Railroad Museum began in 1988 with a stub of track and one steam engine, Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha that the C&O retired in 1955 and that had stood in the city park at Peru, Indiana, before it came to North Judson. Volunteers then relaid track and switches on the abandoned Erie Railroad right of way through town, which is the line the Santa Train runs on today.",
-       "Since then the museum has moved railroad buildings onto the site, including Grasselli Tower, and built a backshop where restoration work goes on. It now has more than 50 pieces of rolling stock: freight cars, passenger cars, cabooses, working diesel engines and an Orton locomotive crane. If you arrive early for your train, the depot gift shop is open on Santa Train Saturdays from 9 am to 7 pm Central."
+       "Since then the museum has moved railroad buildings onto the site, including Grasselli Tower, and built a backshop where restoration work goes on. It now has more than 50 pieces of rolling stock: freight cars, passenger cars, cabooses, working diesel engines and an Orton locomotive crane. If you arrive early for your train, the depot gift shop is open on Santa Train Saturdays from 9 am to 7 pm Central.",
+       "A 100 foot turntable is stored in pieces, and the volunteers hope to put it back together one day. The repair shop went up in 1994 and 1995 and was extended in 2004 and 2008, and the museum says work to preserve No. 2789 is moving slowly."
       ]
      }
     ],
@@ -17744,6 +17764,10 @@
      [
       "Can we sit together on the Hoosier Valley Santa Train?",
       "Only if everyone's tickets are in the same car, so buy the whole group's seats in one class at once."
+     ],
+     [
+      "What is the steam engine at the Hoosier Valley Railroad Museum?",
+      "Chesapeake & Ohio No. 2789, a 2-8-4 Kanawha retired in 1955. It is on display and does not pull the Santa Trains."
      ]
     ],
     "teaser": "One-hour Santa trains on three more Saturdays from North Judson, with a gift for every child. Coach from $20; First Class is sold out.",
@@ -17751,9 +17775,10 @@
      "https://www.hoosiervalley.org/train-rides/special-events/santa-trains",
      "https://www.hoosiervalley.org/about-us/policies",
      "https://www.hoosiervalley.org/about-us/what-to-expect",
+     "https://www.hoosiervalley.org/about-us",
      "https://www.hoosiervalley.org/about-us"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-04"
    },
    "notes": [
     [
@@ -39486,6 +39511,20 @@
       "p": [
        "The route was built for the coal found around Nelsonville in the mid-1800s. Chartered in 1862 as the Mineral Railroad and renamed the Columbus and Hocking Valley in 1867, it was laid to carry the valley's coal and salt to market, and the region's brick industry grew up beside it. The Hocking Valley Scenic Railway, a volunteer nonprofit founded in 1972, has run historic trains out of Nelsonville since then and restored many locomotives and passenger cars along the way."
       ]
+     },
+     {
+      "h": "From a cannon on the first train to the last freight",
+      "p": [
+       "The first freight train from Nelsonville reached Columbus on August 17, 1869, firing a cannon as it came up to each town on the way, and full service to Athens followed in the summer of 1870. By 1899 the line was the Hocking Valley Railway, which the scenic railway describes as the largest independent railroad wholly inside Ohio, running from Toledo on Lake Erie to Pomeroy and Gallipolis on the Ohio River.",
+       "The Chesapeake and Ohio absorbed it in 1930. Passenger trains east of Columbus ended on December 31, 1949, and freight through Nelsonville stopped in the early 1980s."
+      ]
+     },
+     {
+      "h": "The volunteers who kept it running",
+      "p": [
+       "The Hocking Valley Scenic Railway is a nonprofit run mostly by volunteers and has carried passengers out of Nelsonville since 1972. For its first ten years its only engine was No. 33, a steam locomotive from Michigan's Lake Superior and Ishpeming, so even a small shunting move meant raising steam. The first diesel came late in 1981 and the present depot was built in 1982.",
+       "Money was tight enough in the 1980s that the railway borrowed to open each season and scrapped its original branch line to pay for the Nelsonville to Logan track it uses now. No. 33 retired after 1996 and is on display at the Age of Steam Roundhouse Museum in Sugarcreek. Steam came back in 2015 with No. 3, a small 0-6-0 that works occasional specials; vintage diesels pull most trains, and some of the cars date to 1916."
+      ]
      }
     ],
     "qa": [
@@ -39508,14 +39547,19 @@
      [
       "Do I need paper tickets for the Hocking Valley Santa Train?",
       "Yes. Pick them up inside the depot; your confirmation email is not a ticket."
+     ],
+     [
+      "Is the Hocking Valley Santa Train a steam train?",
+      "Not usually. Vintage diesels pull most trains; the railway's small steam engine, No. 3, runs only on occasional specials."
      ]
     ],
     "teaser": "A 40-year tradition: a two-hour ride from Nelsonville through the Hocking River Valley in heated, decorated coaches, with Santa visiting every child and a candy cane after. Daytime and evening trains through December 20.",
     "sources": [
      "https://www.hvsry.org/train-rides/santa/",
+     "https://www.hvsry.org/about/",
      "https://www.hvsry.org/about/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-04"
    },
    "notes": []
   },
