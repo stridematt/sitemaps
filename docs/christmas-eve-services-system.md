@@ -248,3 +248,89 @@ Still open, each needs a decision or outside work:
 - **Page weight.** The hub HTML is about 1.7 MB and the guides 0.7 to 0.9 MB before compression, mostly inline data and
   site-wide scripts. Not changed in this audit; worth its own project (`cloudflare:web-perf`).
 - **The hub has no night-sky banner** (the country, state, city and church pages do). A design choice to confirm.
+
+---
+
+## 10. Lessons learned building this (read before you repeat it for another city)
+
+Each of these cost at least one failed deploy or one wrong number on the live site in December 2026. They are written
+as rules so the next build does not pay for them again.
+
+### Checking the live site
+
+1. **The shell cannot read the live site.** `curl` from a build machine gets `403`. Check live pages from a real
+   browser (same-origin `fetch` in the console, as `tools/ce/audit/flow_audit.js` does) or through a scraping tool.
+2. **The Worker fetching its own site needs a browser-like `User-Agent`.** Without one the origin returned an empty
+   answer and the banner code never arrived. `bannerCode` sends a UA and `x-rtt-raw: 1`.
+3. **`x-rtt-raw: 1` asks for the page before the Worker's own layers.** Use it when one layer needs another page's
+   source, and when simulating a change against real input.
+4. **Cloudflare Rocket Loader rewrites `<script>` tags** (it changes the `type` attribute). A regex that expects an
+   exact `<script id="...">` will miss. Match `<script id="..."[^>]*>` and write a plain tag back out.
+5. **Add a response header for anything that can silently fall back** (`x-rtt-church`, `x-rtt-church-err`,
+   `x-rtt-banner`). Four deploys were spent on the banner because nothing said which step had failed. The fifth added
+   the header and found it at once.
+
+### Changing a page that is half hand-built
+
+6. **Simulate on the real page before the deploy.** Unit tests use small fixtures; the real city page is 950 KB of
+   hand-built HTML and always has a case the fixture lacks. The method that worked: bundle the changed function with
+   esbuild, load it in the browser console on the live site, feed it the live page (`x-rtt-raw`) and the city's rows,
+   and run the audit checks on the output. This caught three bugs the tests had passed (rows with no `Event`, a doubled
+   "Christmas Eve Christmas Eve" name, a lost filter tag).
+7. **Run every transform twice.** The second pass must change nothing. Every layer here is applied to pages that may
+   already carry its output.
+8. **Compare names as people read them, not as HTML.** `St. Bartholomew's`, `St. Bartholomew&#x27;s` and
+   `St. Bartholomew’s` are one church. Decode entities and ignore apostrophes and punctuation before comparing
+   (`nameKey` in `city-guide-edge.js`). The same trap exists in any code that matches a card to a schema entry.
+9. **When you prune JSON-LD, remove entries, never containers.** A deep "drop anything that mentions this church"
+   deleted the whole `ItemList` and the hub counts fell to 14 churches. Remove the list item, the church node or the
+   `Event`, and keep the list and the `@graph`.
+10. **A number written in copy will go stale.** Every "N churches" phrase the page prints has to be in the recount
+    block, and the audit has to check it. When you add a new phrase with a number, add both.
+11. **A script that starts only when it finds a marker element needs that marker on the new page.** The banner script
+    looked for `.cev2.c2q`; church pages have `.cp`. The Worker rewrites the selector.
+
+### Data
+
+12. **An upsert must not overwrite a switch someone set by hand.** `design = 'edge1'` is set in D1, not in the data
+    files, so the city SQL must keep it (`CASE WHEN design LIKE 'edge%'`). Ask this of every column before adding it to
+    an `ON CONFLICT ... DO UPDATE`.
+13. **New table or column: make the Worker work without it first.** Read it in its own `try`, so merging the code
+    before running the migration cannot break a page. Then the order of "merge" and "run SQL" does not matter.
+14. **Counts flow up from the city page's JSON-LD.** If the hub or a state is wrong, look at the city page's
+    `ItemList` and `Event` nodes first, then run `services-counts`. Do not patch a number higher up.
+15. **Verified means read on the church's own page this season, with the URL and date recorded.** A time copied from
+    our own page is an import, not a verification (the Danish Seamen's Church row).
+16. **Every YouTube field is read from YouTube on the day** (title, upload date, duration, channel id). A scheduled
+    livestream is not a video yet: add it after it becomes a replay.
+
+### Church page behaviour
+
+17. **An ad element inside a hidden box does not load.** Create the ad slot at the moment it becomes visible (the
+    video ad is built when the visitor presses play).
+18. **Build calendar links on the server and test the edge times.** An 11 PM service ends the next day. A missing end
+    time gets one hour and the invite says it is an estimate. Always pass the time zone (`ctz`).
+19. **Site-wide schema is on every page, including pages where it is wrong.** The book's `VideoObject` nodes were on
+    every church page. Check the whole page's JSON-LD, not only the block you wrote.
+20. **Print needs its own check.** Hiding "the site header" with a `header` selector also hid the page's own
+    `<header>`. Render with print media and look at the result.
+21. **Keep the per-page HTML small.** CSS and JS are shared files named by their content hash, so a church's HTML is
+    only its content and schema. A test fails if the block passes 60 KB.
+
+### Shipping
+
+22. **Never commit `worker/deploy/rtt-hreflang.min.js`.** CI rebuilds it. Committing it is what caused the merge
+    conflicts earlier in the season.
+23. **Confirm the pull request is mergeable before asking for the merge**, and rebase on `origin/main` first.
+24. **One CI job reads live data** ("served city page matches runHealer"). It can fail on one run and pass on the
+    next for the same commit. Re-run it before treating it as a real failure. `heal.test.mjs` and `sqsp.test.mjs` fail
+    on `main` for unrelated reasons.
+25. **Terminal commands are written whole**, starting with `cd /Users/matt/sitemaps &&`, so they work from a new window.
+
+### The order that works for a new city
+
+1. Verify times on each church's own page, record the source (section 5, steps 1 to 3).
+2. Load the rows and the city profile with `guide_sync` on (steps 4 and 5).
+3. Look at one church page with `?rtt-edge=1`, then turn on `edge1` for the city (step 6).
+4. Run `services-counts`, then the flow audit. Fix every FAIL at the level it names.
+5. Add channels and videos last (section 6). They make the page richer and nothing else depends on them.
