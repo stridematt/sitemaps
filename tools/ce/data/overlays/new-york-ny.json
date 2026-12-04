@@ -184,13 +184,17 @@
     {
      "url": "https://trinitychurchnyc.org/music-events/whats-on/holiday-trinity-2026",
      "note": null
+    },
+    {
+     "url": "https://trinitychurchnyc.org/worship-congregation/advent-and-christmas",
+     "note": "Christmas Eve event pages list end times and Livestream Online"
     }
    ],
    "services": [
     {
      "date": "2026-12-24",
      "time": "15:00",
-     "end": null,
+     "end": "16:00",
      "name": "Family Eucharist and Christmas Pageant",
      "tags": [
       "family",
@@ -201,7 +205,7 @@
     {
      "date": "2026-12-24",
      "time": "17:00",
-     "end": null,
+     "end": "18:00",
      "name": "Solemne Eucaristía de Navidad en español and Christmas Pageant",
      "tags": [
       "family",
@@ -212,7 +216,7 @@
     {
      "date": "2026-12-24",
      "time": "19:00",
-     "end": null,
+     "end": "20:30",
      "name": "Holy Eucharist",
      "tags": [
       "communion"
@@ -222,7 +226,7 @@
     {
      "date": "2026-12-24",
      "time": "21:00",
-     "end": null,
+     "end": "22:00",
      "name": "Holy Eucharist",
      "tags": [
       "communion"

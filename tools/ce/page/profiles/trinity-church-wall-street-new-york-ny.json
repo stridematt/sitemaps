@@ -17,7 +17,7 @@
  "watch": {
   "url": "https://trinitychurchnyc.org/videos/worship",
   "label": "Trinity's worship videos",
-  "note": "Trinity posts worship services online. Its Christmas page does not say which Christmas Eve services are livestreamed, so check before you count on it."
+  "note": ""
  },
  "transit": "Nearby subway stops include Wall St (2, 3 and 4, 5) and Rector St (R, W).",
  "also": [
@@ -25,13 +25,15 @@
    "when": "Fri, Dec 4 · 7:00 PM",
    "what": "Handel's Messiah, livestreamed",
    "where": "online",
-   "note": "The in-person tickets are sold out"
+   "note": "The in-person tickets are sold out",
+   "url": "https://www.youtube.com/live/ItZX32BM12g"
   },
   {
    "when": "Sun, Dec 13 · 7:00 PM",
    "what": "A Ceremony of Carols by candlelight",
    "where": "St. Paul's Chapel",
-   "note": "Free tickets"
+   "note": "Free tickets",
+   "url": "https://www.eventbrite.com/e/a-ceremony-of-carols-tickets-1993625152498"
   },
   {
    "when": "Thu, Dec 17 · 6:00 PM",
@@ -43,7 +45,8 @@
    "when": "Sat, Dec 19 · 2:00 and 3:30 PM",
    "what": "Holiday Sing-Along: Sing, Choirs of Angels",
    "where": "Trinity Church",
-   "note": "Tickets coming soon"
+   "note": "Free tickets",
+   "url": "https://www.eventbrite.com/e/holiday-sing-along-sing-choirs-of-angels-tickets-1993626948871"
   },
   {
    "when": "Sun, Dec 20 · 3:00 PM",
@@ -65,8 +68,11 @@
   }
  ],
  "svc_notes": {
-  "15:00": "Children and youth perform the Nativity story.",
-  "17:00": "In Spanish, with the Christmas pageant."
+  "15:00": "Children's Christmas pageant and the first Eucharist of Christmas, with favorite hymns sung by the Trinity Youth Chorus and members of Trinity Choir, with NOVUS Brass.",
+  "17:00": "The same children's pageant and first Eucharist of Christmas, in Spanish, with hymns by the Trinity Youth Chorus and members of Trinity Choir, with NOVUS Brass.",
+  "19:00": "Festival Eucharist with favorite hymns and anthems from Trinity Choir, Trinity Youth Chorus and NOVUS Brass.",
+  "21:00": "The same Festival Eucharist, with Trinity Choir, Trinity Youth Chorus and NOVUS Brass.",
+  "23:00": "A Solemn Midnight Eucharist with favorite hymns and anthems from Trinity Choir."
  },
  "langs": {
   "17:00": "Spanish"
@@ -100,8 +106,8 @@
  "families": {
   "title": "For families with children",
   "paras": [
-   "The 3 PM service is the Christmas Pageant, where Trinity Children and Youth perform the story of the Nativity. The church's page asks families who want to take part to register by December 6.",
-   "The 5 PM service is the Spanish-language Solemne Eucaristía de Navidad, and it also includes a Christmas pageant. Trinity also posts a short guide called Simple Ways to Observe Advent with Kids."
+   "The 3 PM service is Trinity's Family Eucharist and Christmas Pageant. The church invites children and youth ages 5 to 18 to take part in its annual nativity play, joining either the 3 PM service or the 5 PM Spanish-language service. Trinity says costumes are provided and rehearsals take place during Sunday School.",
+   "Registration timing is unclear. The church's pageant page says to register by November 21, and its Christmas page says December 6. If your child wants to be in the pageant, email children@trinitychurchnyc.org to ask whether there is still room. Trinity also posts a short guide called Simple Ways to Observe Advent with Kids."
   ],
   "links": [
    {
@@ -109,15 +115,15 @@
     "url": "https://trinitychurchnyc.org/stories-news/simple-ways-observe-advent-kids"
    },
    {
-    "label": "Register for the 3 PM pageant",
-    "url": "https://mytrinity.trinitychurchnyc.org/OnlineReg/74"
+    "label": "Pageant details and sign-up",
+    "url": "https://trinitychurchnyc.org/events/christmas-pageant-december-24th-2026-0300pm"
    }
   ]
  },
  "faq_extra": [
   [
    "Can my child take part in the Christmas pageant at Trinity?",
-   "The 3 PM service is performed by Trinity Children and Youth, and the church's page says to register by December 6 to take part. Families who only want to watch do not need to register, as far as the church's page says, but check with Trinity."
+   "Trinity invites children and youth ages 5 to 18 to take part, at either the 3 PM service or the 5 PM Spanish-language service, and says costumes are provided. The church's pages give two different registration deadlines (November 21 and December 6), so email children@trinitychurchnyc.org to ask whether there is still room."
   ],
   [
    "Can I visit Alexander Hamilton's grave on Christmas Eve?",
@@ -126,8 +132,33 @@
   [
    "What else does Trinity have on for Christmas?",
    "A Ceremony of Carols on Dec 13, Comfort at Christmas on Dec 17, a Holiday Sing-Along on Dec 19, a Christmas Compline by Candlelight on Dec 20 and a Christmas Day Eucharist at 11:15 AM on Dec 25."
+  ],
+  [
+   "Can I watch a Trinity Christmas Eve service online?",
+   "Trinity's event page for each Christmas Eve service lists \"Livestream Online\" as a location next to Trinity Church. It also streams its regular Sunday and weekday worship on YouTube and its own website."
   ]
  ],
  "train_tip": "Take the train to Trinity, the way Rally would. The 2, 3, 4 and 5 trains stop at Wall St and the R and W stop at Rector St, both a short walk from Broadway and Wall Street.",
- "rally_says": "Rally's favorite part of a big city church is the walk there. Leave early, watch the lights in the Financial District, and bring a little one who can hold your hand on the steps."
+ "rally_says": "Rally's favorite part of a big city church is the walk there. Leave early, watch the lights in the Financial District, and bring a little one who can hold your hand on the steps.",
+ "svc_links": {
+  "15:00": "https://trinitychurchnyc.org/events/family-eucharist-and-christmas-pageant-december-24th-2026-0300pm",
+  "17:00": "https://trinitychurchnyc.org/events/solemne-eucaristia-de-navidad-en-espanol-and-christmas-pageant-december-24th-2026-0500pm",
+  "19:00": "https://trinitychurchnyc.org/events/christmas-eve-holy-eucharist-december-24th-2026-0700pm",
+  "21:00": "https://trinitychurchnyc.org/events/christmas-eve-holy-eucharist-december-24th-2026-0900pm",
+  "23:00": "https://trinitychurchnyc.org/events/christmas-eve-holy-eucharist-december-24th-2026-1100pm"
+ },
+ "stream": {
+  "channel_id": "UCZHjfd7-fmlTSYdvFFfS9qQ",
+  "channel_url": "https://www.youtube.com/@trinitychurchnyc",
+  "videos_url": "https://trinitychurchnyc.org/videos/worship",
+  "services": [
+   "15:00",
+   "17:00",
+   "19:00",
+   "21:00",
+   "23:00"
+  ],
+  "basis": "Trinity's event page for each Christmas Eve service lists \"Livestream Online\" as a location, next to Trinity Church.",
+  "regular": "Trinity also streams its Sunday 11:15 AM Holy Eucharist and weekday midday services, posts on-demand video for a while afterward, and links a service bulletin PDF on each video page."
+ }
 }
