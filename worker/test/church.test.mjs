@@ -2,7 +2,7 @@
 // Uses the real schema and the New York rows (tools/ce) in an in-memory SQLite database shaped like D1.
 import { readFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { dropPostHeader, loadChurchInput, renderChurchPage, applyChurchPage, churchLayer, churchAssets, tzOffsetMinutes } from '../src/church-edge.js';
+import { bannerCode, dropPostHeader, loadChurchInput, renderChurchPage, applyChurchPage, churchLayer, churchAssets, tzOffsetMinutes } from '../src/church-edge.js';
 import { CHURCH_CSS, CHURCH_JS } from '../src/church-page.js';
 
 let n = 0;
@@ -103,6 +103,21 @@ await t('applyChurchPage keeps the night-sky banner style and script that sat in
   const out = applyChurchPage(SQSP(old), r);
   assert.ok(out.includes('id="rtt-xh-css"') && out.includes('id="rtt-xh-js-cev"') && out.includes('<div class="cev2" hidden><div class="ch"></div></div>'));
   assert.ok(!applyChurchPage(SQSP('<p>old</p>'), r).includes('cev2'), 'nothing added when the old body had no banner code');
+});
+
+await t('banner code is read from the city guide page when the old body has none, and passed to the page', async () => {
+  const realFetch = globalThis.fetch; let seen = null;
+  globalThis.fetch = async (u, o) => { seen = { u: String(u), raw: o && o.headers && o.headers['x-rtt-raw'] }; return new Response('<style id="rtt-xh-css">a{}</style><script id="rtt-xh-js-cev">1</script>'); };
+  try {
+    const code = await bannerCode(new URL('https://www.rallytakesthetrain.com/churches/x'), null, null);
+    assert.ok(code.includes('rtt-xh-css') && code.includes('rtt-xh-js-cev'));
+    assert.ok(seen.u.endsWith('/christmas-eve-services/new-york-ny') && seen.raw === '1');
+    const r = await renderChurchPage(env, TRIN);
+    const out = applyChurchPage(SQSP('<p>old</p>'), r, code);
+    assert.ok(out.includes('id="rtt-xh-css"') && out.includes('<div class="cev2" hidden>'));
+    globalThis.fetch = async () => new Response('nope', { status: 500 });
+    assert.equal(await bannerCode(new URL('https://www.rallytakesthetrain.com/churches/x'), null, null), '');
+  } finally { globalThis.fetch = realFetch; }
 });
 
 await t('calendar picker: choose one service or all, instead of a single add-everything button', async () => {

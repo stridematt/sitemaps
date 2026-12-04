@@ -145,7 +145,7 @@ export async function renderChurchPage(env, churchId, opt = {}) {
 
 const attrEsc = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 // Put the rendered content into the Squarespace page. Returns null (caller keeps the original) when the markup is not the shape we expect.
-export function applyChurchPage(html, r) {
+export function applyChurchPage(html, r, xh) {
   const open = /<div class="blog-item-content e-content"[^>]*>/.exec(html);
   if (!open) return null;
   const startAt = open.index + open[0].length;
@@ -157,7 +157,8 @@ export function applyChurchPage(html, r) {
   // carry them over, with a hidden .cev2 .ch marker that the script looks for before it adds body.xh-cev
   const oldBody = html.slice(startAt, closeAt);
   const xhCss = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(oldBody), xhJs = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(oldBody);
-  const banner = xhCss && xhJs ? '<div class="cev2" hidden><div class="ch"></div></div>' + xhCss[0] + xhJs[0] : "";
+  const code = xhCss && xhJs ? xhCss[0] + xhJs[0] : (xh || "");
+  const banner = code ? '<div class="cev2" hidden><div class="ch"></div></div>' + code : "";
   let out = html.slice(0, startAt) + r.block + banner + html.slice(closeAt);
   out = dropPostHeader(out, r.h1);
   const setMeta = (re, build) => { out = out.replace(re, build); };
@@ -198,6 +199,29 @@ export function dropPostHeader(html, h1) {
   // full-width post, so the page's own layout (max 900 px, centred) is not squeezed into the narrow blog column
   return html.replace('data-content-width="narrow"', 'data-content-width="full"').replace("--blog-item-custom-width: 60%;", "--blog-item-custom-width: 100%;");
 }
+
+// The banner's style and script are not stored per church: they are read from the New York City guide page (which carries the same banner), kept for six hours,
+// and the last good copy is used if that page cannot be read
+const XH_SRC = "/christmas-eve-services/new-york-ny";
+export async function bannerCode(du, cache, ctx) {
+  const key = "https://rtt-church.internal/xh-banner?v=1", lastKey = "https://rtt-church.internal/xh-banner?v=last";
+  try { const hit = cache && await cache.match(key); if (hit) return await hit.text(); } catch (e) { }
+  try {
+    const res = await fetch(new URL(XH_SRC, du.origin).href, { headers: { "x-rtt-raw": "1" } });
+    const t = res.ok ? await res.text() : "";
+    const css = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(t), js = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(t);
+    if (css && js) {
+      const code = css[0] + js[0];
+      if (cache && ctx) {
+        ctx.waitUntil(cache.put(key, new Response(code, { headers: { "cache-control": "public, max-age=21600" } })).catch(() => { }));
+        ctx.waitUntil(cache.put(lastKey, new Response(code, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => { }));
+      }
+      return code;
+    }
+  } catch (e) { console.log("banner code", e && e.message); }
+  try { const hit = cache && await cache.match(lastKey); if (hit) return await hit.text(); } catch (e) { }
+  return "";
+}
 const CACHE_TTL = 300;
 // The pipeline entry: html is the Squarespace page; returns { html, how } (how: edge | skip | error).
 export async function churchLayer(html, du, env, ctx, version) {
@@ -220,14 +244,14 @@ export async function churchLayer(html, du, env, ctx, version) {
       if (!r) return { html, how: "skip" };
       if (!preview && cache && ctx) ctx.waitUntil(Promise.all([cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })), cache.put(lastKey, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=86400" } }))]).catch(() => { }));
     }
-    const out = applyChurchPage(html, r);
+    const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx));
     if (!out) return { html, how: "skip" };
     return { html: out, how: preview ? "edge-preview" : "edge", preview };
   } catch (e) {
     console.log("church layer", id, e && e.message);
     const err = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 120);
     // the last good copy of this church's database page (up to a day old) beats the old Squarespace page
-    try { const hit = !preview && cache && await cache.match(lastKey); if (hit) { const r = await hit.json(); const out = applyChurchPage(html, r); if (out) return { html: out, how: "edge-stale", err }; } } catch (e2) { }
+    try { const hit = !preview && cache && await cache.match(lastKey); if (hit) { const r = await hit.json(); const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx)); if (out) return { html: out, how: "edge-stale", err }; } } catch (e2) { }
     return { html, how: "error", err };
   }
 }
