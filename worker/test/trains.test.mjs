@@ -2,6 +2,7 @@
 // build fails if a page loses its own intent, its counts stop matching its rides, or its structured data breaks.
 // Run: node test/trains.test.mjs
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import * as M from "../src/index.js";
 import * as TR from "../src/trains.js";
 
@@ -796,5 +797,29 @@ document.querySelectorAll(".rtt-house-ad");})();`;
   const ev = nodes(h).find((x) => x["@type"] === "Event" && x["@id"].endsWith("#event"));
   assert.equal(ev.eventStatus, "https://schema.org/EventPostponed"); assert.ok(ev.startDate.startsWith(base.start)); assert.ok(!ev.subEvent);
   ok("postponed ride");
+}
+/* 9. Christmas trains near a big city (/christmas-train-rides/near/<city>), on the real data */
+{
+  const FULL = JSON.parse(fs.readFileSync(new URL("../../tools/trains/trains.json", import.meta.url), "utf8"));
+  const TF = TR.trIndex(FULL, null);
+  const chi = TR.TR_METROS.find((m) => m.slug === "chicago");
+  if (TR.trMetroOk(chi, TF)) {
+    const h = TR.trMetroPage(GUIDE, chi, TF, deps, null);
+    assert.ok(h, "Chicago page builds");
+    assert.ok(title(h).length <= 65 && /Near Chicago 2026/.test(title(h)), title(h)); assert.ok(desc(h).length <= 160, desc(h));
+    assert.equal((h.match(/<h1 class="rtt-wk__h1"/g) || []).length, 1);
+    const list = nodes(h).find((x) => x["@id"] === SITE + "/christmas-train-rides/near/chicago#rides");
+    const live = TR.trMetroRides(chi, TF).near.filter((x) => TR.trDayState(x.t, TR.trLocal(x.t.tz).day) !== "ended");
+    assert.equal(list.numberOfItems, live.length); for (const x of live) assert.ok(x.mi <= 100 && h.includes(`href="${x.t.page}"`), x.t.id);
+    const bc = nodes(h).find((x) => x["@type"] === "BreadcrumbList"); assert.deepEqual(bc.itemListElement.map((x) => x.name), ["Home", "Christmas Train Rides", "Near Chicago"]);
+    const faq = nodes(h).find((x) => x["@type"] === "FAQPage"); assert.ok(faq.mainEntity.length >= 5);
+    for (const q of faq.mainEntity) assert.ok(h.includes(q.name.replace(/&/g, "&amp;").replace(/'/g, "&#39;")) || h.includes(q.name), q.name);
+    assert.ok(!/undefined|NaN|—|–/.test(h.slice(h.indexOf("data-mt-page"), h.indexOf("rtt-jump"))), "no broken values or long dashes");
+    assert.ok(TR.trSitemap(TF).includes("/christmas-train-rides/near/chicago"), "in the sitemap");
+  }
+  // a city without 5 live rides within 100 miles gets no page (Matt: no thin pages)
+  const thin = { slug: "nowhere", name: "Nowhere", st: "new-york", ab: "NY", lat: 0, lng: 0, from: "nowhere" };
+  assert.equal(TR.trMetroOk(thin, TF), false);
+  ok("city pages");
 }
 console.log(`${n} train tests passed`);
