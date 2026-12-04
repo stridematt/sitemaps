@@ -4154,7 +4154,10 @@ async function serveWeekend(base, path, request, ctx, env) {
   const h = await mdCityHtml(base, request, ctx, env);
   let sv = null; try { sv = await getServices(ctx); } catch (e) { sv = null; }
   let wx = null; if (h) { try { const ll = await mdGeo(h.html, base, ctx, env); wx = ll ? await mdForecast(ll[0], ll[1], ctx) : null; } catch (e) { wx = null; } }
-  let page = null; try { page = h ? mdWeekendPage(h.html, base, sv, wx) : null; } catch (e) { console.log("weekend page", e && e.message); }
+  // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
+  // the city page for now, not a 404; that visit saves the copy (healed) and the next request here is built from it
+  if (!h) return new Response(null, { status: 302, headers: { location: SITE_ORIGIN + base, "cache-control": "no-store", "x-rtt-wk": "to-city" } });
+  let page = null; try { page = mdWeekendPage(h.html, base, sv, wx); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
