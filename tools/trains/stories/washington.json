@@ -10,10 +10,23 @@
     ]
    },
    {
+    "h": "Small private rooms for a family of four",
+    "p": [
+     "Besides the Parlor and Dining Room, the business car has two small private rooms for up to four people each. The railroad is honest that four adults is a tight fit, but two adults and two children ride comfortably, on sofa-style seats that the railroad compares to a private berth room on a modern train. It is a quiet middle ground between a shared coach table and booking the whole Parlor."
+    ]
+   },
+   {
     "h": "Dress for a 1950s level of heat",
     "p": [
      "The railroad is upfront: the equipment has limited heating by 1950s standards, so blankets, fuzzy pajamas and scarves are encouraged. The only restroom on the train is an RV-style portable toilet in the coach, and it is not accessible, so use the depot restrooms before boarding. Snacks and water are sold in the depot.",
      "Strollers and infant car seats stay at the depot because there is no room on the train. Children two and under ride free on a lap. The trip takes 75 minutes, and caribou cross the tracks just before the train reaches the North Pole, where Santa and his elves board for the ride home."
+    ]
+   },
+   {
+    "h": "The ride home with Santa",
+    "p": [
+     "The trip is set to the film's soundtrack. On the way out there is hot chocolate, treats and a reading of Chris Van Allsburg's book; at the North Pole Santa and his helpers greet the train and climb aboard, and on the return Santa visits each passenger and hands every child the first gift of Christmas, a silver sleigh bell. The chefs in each car lead Christmas carols on the ride back to the depot, and the golden ticket is yours to keep.",
+     "The depot gift shop sells Polar Express blankets, socks and scarves, handy given the limited heat on board, along with conductor and engineer hats, ornaments, snow globes, model trains and mugs, many of them sold only at Polar Express locations."
     ]
    },
    {
@@ -51,6 +64,10 @@
    [
     "How much is the Chehalis Polar Express?",
     "Regular coach is $69 a seat at tables of four. First class in the 1920s business car is sold as private spaces: the Parlor for six or seven and the Dining Room for eight."
+   ],
+   [
+    "What do children get on the Chehalis Polar Express?",
+    "Hot chocolate and a chocolate peppermint cookie, a golden ticket to keep and, from Santa on the ride home, a silver sleigh bell. First-class passengers also get a souvenir mug."
    ]
   ],
   "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
@@ -58,7 +75,7 @@
    "https://steamtrainride.com/the-polar-express/",
    "https://steamtrainride.com/about-our-history/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
  },
  "wa-elbe": {

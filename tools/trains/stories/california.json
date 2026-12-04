@@ -322,9 +322,24 @@
     ]
    },
    {
+    "h": "Beating the line",
+    "p": [
+     "The wait is the part of this ride that needs planning. Trains leave about every 20 minutes from 5:00 pm, but the railroad says the wait to board can be as short as 20 minutes or as long as 90 on its busiest evenings, Friday to Sunday, and that 5:00 to 7:00 pm is the peak on any night. Weekdays are much quieter.",
+     "Buying online ahead lets you skip the ticket line and go straight to the boarding line. On weekends the ticket line can start forming around 4:00 pm and take up to an hour, and the railroad says it has sold out weekend nights within 60 to 90 minutes of opening the window. The ticket booth at 4400 Crystal Springs Drive is also open from 10:00 am to 3:30 pm every day for advance sales.",
+     "Once you have tickets, the railroad promises a ride to every party that is complete and in line before the last train leaves, at 8:00 pm Monday to Thursday or 9:00 pm Friday to Sunday. If standing in a cold line with small children is the worry, the Priority Entry ticket is the railroad's answer."
+    ]
+   },
+   {
     "h": "If plans change or it rains",
     "p": [
      "Holiday tickets are non-refundable. If you cannot make your night, or the railroad shuts the ride for weather, staff will try to move you to another date if there is space. Check the railroad's weather updates when rain is forecast."
+    ]
+   },
+   {
+    "h": "The track by day and by night",
+    "p": [
+     "The Griffith Park and Southern has run trains in the park since 1948. Its miniature antique trains, running on modern fuel, cover about a mile of track, across a bridge, through a small forest and past the Old Western Town, and at Christmas that same loop is lined with lit scenes. Santa is not part of the evening, though the railroad says surprise guests often turn up.",
+     "In daylight the railroad also runs a T-6 simulator ride at the same station and the little train that circles the Travel Town Museum twice, up the road. A regular or value daytime ticket does not cover the Holiday Lights ride, which needs its own ticket for every rider over 18 months."
     ]
    },
    {
@@ -361,14 +376,23 @@
    [
     "Is parking free for the Griffith Park holiday train?",
     "Yes, in the lot next to the trains and an overflow lot nearby."
+   ],
+   [
+    "How long is the wait for the Griffith Park Holiday Lights Train?",
+    "From about 20 minutes to 90 minutes on the busiest Friday to Sunday nights; 5:00 to 7:00 pm is the peak every night. Priority Entry tickets cut the wait."
+   ],
+   [
+    "Is there a group discount for the Holiday Lights Train?",
+    "No. The railroad keeps prices low instead, but asks single groups of more than 20 to get in touch before coming."
    ]
   ],
   "teaser": "A 10-minute evening loop through thousands of lights on Griffith Park's one-mile train track, from $10, nightly from November 21 to January 3, with free parking and a cafe next door. No Santa.",
   "sources": [
    "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+   "https://www.griffithparktrainrides.com/",
    "https://northpolerailway.com/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ca-irvine": {
   "lede": "Irvine Park Railroad's Christmas Train is sold out for 2026. It runs from the station in Irvine Regional Park to the North Pole, where children meet Santa and get a photo, then back through the Tunnel of Lights to Santa's Village. If you missed it, two things are still open: Santa's Village, free to enter without a ticket, and the railroad's Train of Lights from December 26 to 30, with tickets on sale December 7.",
@@ -785,10 +809,30 @@
     ]
    },
    {
+    "h": "What there is beyond the train",
+    "p": [
+     "The Train Experience is the start, not the whole evening. Afterwards families follow the lights through Travel Town, where there are festive spots for family photos, the lit Historic Train Pavilion, hot cocoa and the themed food and craft booths. Face painting is on site.",
+     "For children the big draws are the Giant Gingerbread House slide and the chance to bounce with Frosty in the Jingle Jump Zone, the fire pits where you toast marshmallows and build your own s'mores under the lights, and three games: Ring the Bells, Snow Ball Frenzy and Wheel of Christmas Fortune. Santa is in his workshop, where a professional digital photo with him is sold as an add-on. Budget for these before you go, since General Admission covers the train, the pavilion lights and entry to the booths, and little else."
+    ]
+   },
+   {
+    "h": "Booking and parking",
+    "p": [
+     "Reservations are online only, and checkout offers General Parking, Gold Parking and a donation to the Travel Town Museum, so decide on parking when you book rather than on arrival. The event's own site lists the location as Travel Town in Griffith Park, Los Angeles 90027, on select nights through December 24, 2026.",
+     "Each ticket is for one date and one train time; that time is when you join the queue for the train car, so plan to arrive early enough to park, walk in and see some of the lights first."
+    ]
+   },
+   {
     "h": "How to time your evening",
     "p": [
      "The time on your ticket is when you join the train queue, not when you arrive. Come earlier to see the lights and booths, be at the queue on time, and stay until closing afterwards. The organizers suggest about 90 minutes for the whole visit, plus time for parking and any add-ons. Tickets are good only for the date and train time printed on them.",
      "Most of the event is outdoors and it runs rain or shine, so dress for the weather. Tickets are non-refundable, but you can reschedule to another 2026 date and time, if space allows, through the ticketing site."
+    ]
+   },
+   {
+    "h": "Travel Town on an ordinary day",
+    "p": [
+     "Travel Town is the city's railroad museum, with dozens of old-time locomotives and railroad cars to explore, and on regular days a miniature train run by Griffith Park Train Rides circles the museum grounds twice. A daytime visit is a good way to show children the real engines behind the Christmas evening, and the donation offered at North Pole Railway checkout goes to the museum."
     ]
    },
    {
@@ -819,6 +863,14 @@
    [
     "Can I get a refund for North Pole Railway?",
     "No, but you can reschedule to another 2026 date and time if space allows."
+   ],
+   [
+    "Is Santa at North Pole Railway?",
+    "Yes, at Santa's workshop. A professional digital photo with him is a paid add-on."
+   ],
+   [
+    "What is there for kids besides the train at Travel Town?",
+    "A Giant Gingerbread House slide, a bounce area with Frosty, s'mores fire pits, face painting and three games, most of them paid extras."
    ]
   ],
   "teaser": "A simulated 10-minute train trip to the North Pole in a real, parked train car at Travel Town, plus lights, booths, Santa's workshop and s'mores, from $24.99 on select nights to December 24. Most extras cost more.",
@@ -826,9 +878,10 @@
    "https://northpolerailway.com/",
    "https://zentix.com/events/86713ae9-8bf2-4ec4-b457-1a0f9ad80dc4",
    "https://zentix.com/help/brand/tfeg/north-pole-railway",
+   "https://www.griffithparktrainrides.com/",
    "https://www.griffithparktrainrides.com/holiday-lights-train-ride/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ca-truckee": {
   "lede": "The Truckee Donner Railroad Society's Santa Train ran on Saturday November 28, 2026, on its little Truckee River Railroad in Truckee River Regional Park, and the society's December calendar lists no further Santa dates. If you are in Truckee this month, its railroad displays and the Truckee 1927 model railroad public runs are the railway things still on.",
@@ -848,9 +901,17 @@
     ]
    },
    {
+    "h": "The logging railroads behind the model",
+    "p": [
+     "Truckee's railroad story is more than the main line over Donner Pass. The society's Trestle Tours follow the old grades of the logging and lumber lines that fed the town's mills; one past tour traced what is left of the Hobart Estates, Boca & Loyalton and Verdi Lumber Company railroads, with stops to look at old ties, rail, logging camp sites and trestles and short walks along the grades.",
+     "That is the world the Truckee 1927 model recreates in miniature, and it is worth telling older children before a public run, so they can look for the mills and the lumber trains among the layout's scenes."
+    ]
+   },
+   {
     "h": "Who runs it",
     "p": [
-     "The Truckee Donner Railroad Society is a volunteer nonprofit that preserves and explains railroading in the Truckee region. Besides the park railroad and the museums, it runs Trestle Tours, guided self-drive tours of old railroad grades, logging camp sites and trestles around Truckee, some with short hikes along the old lines. The Santa Train is one of its small community events, and like the park railroad it runs on volunteers and donations."
+     "The Truckee Donner Railroad Society is a volunteer nonprofit that preserves and explains railroading in the Truckee region. Besides the park railroad and the museums, it runs Trestle Tours, guided self-drive tours of old railroad grades, logging camp sites and trestles around Truckee, some with short hikes along the old lines. The Santa Train is one of its small community events, and like the park railroad it runs on volunteers and donations.",
+     "The society says the Santa run depends on good weather and on having enough volunteers, which is why it can shift a week. Families who want to help keep it going can join the Truckee Donner Railroad Society online; it is a 501(c)(3) non-profit, and membership and donations pay for the park railroad, the displays and the museums."
     ]
    }
   ],
@@ -866,6 +927,10 @@
    [
     "What railroad things are open in Truckee in December 2026?",
     "The Truckee 1927 model railroad runs for the public on December 3, 10 and 17 from 3 to 5 pm, and the society's outdoor railyard display and the Truckee Railroad Museum by the depot tell the town's railroad story."
+   ],
+   [
+    "Does the Truckee Santa Train run in bad weather?",
+    "No. The society says it depends on good weather and enough volunteers, and it moves the run a week later if the weather is bad."
    ]
   ],
   "teaser": "A free Santa ride on a little 7.5 inch gauge railroad in Truckee River Regional Park on the Saturday after Thanksgiving. It ran November 28; the society's model railroad runs December 3, 10 and 17.",
@@ -873,7 +938,7 @@
    "https://tdrrs.org/",
    "https://tdrrs.org/event?e=a7ae20bd-2614-459d-938b-c7dfd19157a6"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "ca-willits": {
   "lede": "Mr. Skunk and the Giant Christmas Tree is the Skunk Train's two-hour holiday ride from the Willits Depot, 299 East Commercial Street, into the Mendocino County redwoods. Elves lead carols and games while cocoa and cookies go around, and the train stops at Mr. Skunk's workshop at a decorated living redwood the railroad bills as the world's largest living Christmas tree. Dogs can ride too.",
