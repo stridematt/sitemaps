@@ -25,3 +25,18 @@ cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler r2 obje
 ```
 
 No footer edit is needed for a release. (The rtt-images Worker must have been deployed once with the `.js` change in `images-worker/`.)
+
+
+## Site-wide gift finder card (teaser)
+
+`gifts/public/teaser.js` is a 4 KB card that sends a parent from any Christmas page to the finder with the age already chosen (`/best-christmas-gifts-for-kids?age=N#rgs`). It makes no network requests and stores nothing.
+
+Release (same pattern as the widget):
+
+```
+cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler r2 object put rally-event-images/events/gift-hub-teaser.js --file gifts/public/teaser.js --content-type "application/javascript; charset=utf-8" --remote
+```
+
+Where it shows: the home page, `/christmas-*` pages (except trackers and church services), coloring pages, Santa train pages and Christmas blog posts, Oct 15 to Dec 25 only. To put it anywhere else, add a code block containing `<div data-rtt-gift-finder></div>` (optional `data-age="5"` and `data-title="..."`). Add `?rtt_gf=1` to any URL to preview it outside the season.
+
+The footer loader (`gifts/public/loader.html`) decides what to load: the full widget on gift pages, the teaser on the pages above, nothing elsewhere.
