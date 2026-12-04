@@ -233,6 +233,8 @@
     +'#rgs .nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:18px 0 0;padding:16px;border-radius:16px;background:#16244a;color:#fff}#rgs .nx b{display:block;font:600 1.1rem/1.3 Fraunces,Georgia,serif}#rgs .nx span{font-size:.9rem;color:#dfe5f3}#rgs .nxa{display:flex;flex-wrap:wrap;gap:6px}#rgs .nxa button{width:44px;height:44px;border-radius:12px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}#rgs .nxa button.on{background:#f2c14e;border-color:#f2c14e;color:#16244a}'
     +'#rgs-dr .ls .gh{padding:14px 2px 4px;border:0;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#b3261e}#rgs-dr .ls .bk{flex:none;width:44px;height:44px;margin-right:2px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}#rgs-dr .ls .bk:before{content:"";position:absolute}#rgs-dr .ls .bk{position:relative}#rgs-dr .ls .bk:after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid #b9c4bd;background:#fff}#rgs-dr .ls .bk[aria-checked=true]:after{background:#1d5a34;border-color:#1d5a34}#rgs-dr .ls .bk .ic{position:relative;z-index:1}'
     +'#rgs-dr .ls .bt1 .t{color:#7c8a82;text-decoration:line-through}#rgs-dr .ls .bt1 .t small{display:inline-block;margin-left:8px;text-decoration:none;font-weight:800;font-size:.72rem;color:#1d5a34;text-transform:uppercase;letter-spacing:.05em}#rgs-dr .ls .tip{border:0;padding:12px 2px 4px;font-size:.84rem;color:#5a6a60}#rgs-dr .alld{margin:0 0 6px;padding:14px 16px;border-radius:14px;background:#eaf5ee;color:#1d5a34;font-size:.95rem;line-height:1.45}'
+    +'#rgs-dr .shr{flex:1 1 100%;margin:0 0 4px;padding:14px;border-radius:14px;background:#fff8f7;border:1px solid #f0d5d1}#rgs-dr .shr label{display:block;font-weight:800;font-size:.95rem;color:#1f2a24;margin:0 0 6px}#rgs-dr .shr label span{font-weight:600;font-size:.8rem;color:#7c8a82;margin-left:6px}#rgs-dr .shr input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid #e3b1ab;border-radius:12px;background:#fff;color:#1f2a24;font-size:16px;font-family:inherit}#rgs-dr .shr input:focus{outline:0;border-color:#b3261e}'
+    +'#rgs-dr .pvl{margin:12px 0 6px;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#7a5a52}#rgs-dr .cartbox .shr{margin:0 18px}#rgs-dr .bk2{flex:1 1 100%!important;min-height:44px!important;border:0;background:none;color:#4a5a50;font-weight:700!important;font-size:.92rem!important;text-decoration:underline}#rgs-dr .ft .shb{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e}#rgs-dr .pv{max-height:min(230px,32vh);overflow:auto;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#e9f0ff;color:#16244a;font-size:.88rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}#rgs-dr .ft a[data-a=sms]{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e;gap:8px}'
     +'#rgs-bar[hidden]{display:none}#rgs-bar .v{display:none}#rgs-bar .n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#b3261e;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}'
     +'#rgs-bar.bump{animation:rgsb .45s ease}@keyframes rgsb{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}'
     +'#rgs-toast{position:fixed;left:50%;bottom:calc(78px + var(--rgs-lift,0px));transform:translateX(-50%);z-index:2147482600;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#1f2a24;color:#fff;font:700 .95rem/1.3 inherit;font-family:inherit;box-shadow:0 8px 24px #00000050;border:0;cursor:pointer;white-space:nowrap}#rgs-toast[hidden]{display:none}#rgs-toast b{color:#ffd9d4;text-decoration:underline;white-space:nowrap}'
@@ -283,8 +285,17 @@
   function idx(p){for(var i=0;i<LIST.length;i++)if(LIST[i].p===p)return i;return -1}
   function enc(a){var j=JSON.stringify(a.map(function(x){var r=[x.t.slice(0,90),x.p.replace('/go/','')];if(x.a)r.push(+x.a);return r}));return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function dec(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var a=JSON.parse(decodeURIComponent(escape(atob(s))));if(!Array.isArray(a))return[];return a.slice(0,40).map(function(x){var o={t:String(x[0]).slice(0,120),p:'/go/'+String(x[1])};if(+x[2]>=1&&+x[2]<=10)o.a=+x[2];return o}).filter(okItem)}catch(e){return[]}}
-  function shareUrl(){return location.origin+HUB+'?list='+enc(LIST)+'#my-list'}
-  function shareText(){return 'Gift ideas from Rally Takes the Train:\n'+LIST.map(function(x){return '• '+x.t}).join('\n')+'\n\nSee them with prices: '+shareUrl()}
+  /* Sharing: the sender can name who the list is for; the name travels in the link and warms up the text. */
+  var FKEY='rgs_for_v1',FOR='',sharedFor='';
+  function cleanName(v){return String(v||'').replace(/[^A-Za-z\u00C0-\u024F' .&-]/g,'').replace(/\s+/g,' ').replace(/^\s+/,'').slice(0,30)}
+  function poss(n){return n+(/s$/i.test(n)?'’':'’s')}
+  function shareItems(){var l=left(LIST);return l.length?l:LIST}
+  function shareUrl(){var f=cleanName(FOR).trim();return location.origin+HUB+'?list='+enc(shareItems())+(f?'&for='+encodeURIComponent(f):'')+'#my-list'}
+  function shareText(){var f=cleanName(FOR).trim(),it=shareItems(),one=it.length===1;
+    return 'Hi! '+(f?'I put together a little Christmas wish list for '+f:'I put together a little Christmas gift list')+' \uD83C\uDF84\n\n'+it.map(function(x){return '• '+x.t}).join('\n')
+      +'\n\nTap here to see '+(one?'it':'each one')+' with today’s price:\n'+shareUrl()
+      +'\n\n'+(f?'Thank you for helping make '+poss(f)+' Christmas so special \u2764\uFE0F':'Thank you for helping make Christmas so special \u2764\uFE0F')}
+  function shareTitle(){var f=cleanName(FOR).trim();return f?'Christmas wish list for '+f:'Christmas gift list'}
   function syncHearts(){
     [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0,was=b.getAttribute('aria-pressed')==='true',lg=b.getAttribute('data-lbl')==='long';if(on&&!was&&b.innerHTML){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic('heart',on)+(b.hasAttribute('data-lbl')?'<span class="lb">'+(lg?(on?'Saved to my list':'Save to my list'):(on?'Saved':'Save'))+'</span>':'');b.setAttribute('aria-label',(on?'Remove from my list: ':'Save to my list: ')+b.getAttribute('data-t'))});
     var bar=document.getElementById('rgs-bar');
@@ -363,14 +374,15 @@
     var dr=document.createElement('div');dr.id='rgs-dr';dr.hidden=true;
     dr.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="rgs-dt"><div class="gr" aria-hidden="true"></div><div class="hd"><h3 id="rgs-dt">My gift list</h3><button type="button" class="x" aria-label="Close">×</button></div><p class="nt"></p><div class="cartbox"></div><ul class="ls"></ul><div class="ft"></div></div>';
     document.body.appendChild(bar);document.body.appendChild(dr);
-    var last=null;
+    var last=null,shareMode=false;
     function open(){hideCoach();last=document.activeElement;dr.hidden=false;document.documentElement.style.overflow='hidden';render();dr.querySelector('.x').focus()}
-    function close(){dr.hidden=true;document.documentElement.style.overflow='';shared=null;if(last&&last.focus)try{last.focus()}catch(e){}}
+    function close(){shareMode=false;dr.hidden=true;document.documentElement.style.overflow='';shared=null;if(last&&last.focus)try{last.focus()}catch(e){}}
     function render(){
+      dr.querySelector('.ls').style.display='';if(shared||!LIST.length)shareMode=false;
       var items=shared||LIST,ls=dr.querySelector('.ls'),ft=dr.querySelector('.ft'),nt=dr.querySelector('.nt');
       var cb=dr.querySelector('.cartbox'),n0=items.length;
-      dr.querySelector('h3').innerHTML=(shared?'A gift list for you':'My gift list')+(n0?'<small>'+n0+(n0===1?' gift':' gifts')+'</small>':'');
-      nt.textContent=shared?'Someone shared these ideas with you. Tap Check price to see today’s price on Amazon.':(items.length?'Buy them in one go, or text the list to a spouse, grandparent or friend. Saved on this device, no account needed.':'');
+      dr.querySelector('h3').innerHTML=(shared?(sharedFor?'Gift ideas for '+esc(sharedFor):'A gift list for you'):'My gift list')+(n0?'<small>'+n0+(n0===1?' gift':' gifts')+'</small>':'');
+      nt.textContent=shared?(sharedFor?'Someone who loves '+sharedFor+' picked these out and shared them with you. Tap Check price to see today’s price on Amazon.':'Someone shared these ideas with you. Tap Check price to see today’s price on Amazon.'):(items.length?'Buy them in one go, or text the list to a spouse, grandparent or friend. Saved on this device, no account needed.':'');
       if(!items.length){cb.innerHTML='';ls.innerHTML='<li class="em0"><span class="em1" aria-hidden="true">'+ic('heart')+'</span><b>Your gift list is empty</b><ol class="emst"><li><span>1</span><div><b>Save</b>Tap '+ic('heart')+' Save on any gift you like.</div></li><li><span>2</span><div><b>Collect</b>Your picks wait here, on this device. No account needed.</div></li><li><span>3</span><div><b>Buy or share</b>Add them all to your Amazon cart in one tap, or text the list to family.</div></li></ol><button type="button" class="s em2" data-a="start">Find gifts to save</button></li>';ft.innerHTML='';return}
       var todo=left(items),nb=items.length-todo.length;
       if(!shared&&nb)dr.querySelector('h3').innerHTML='My gift list<small>'+nb+' of '+n0+' bought</small>';
@@ -384,8 +396,15 @@
       ls.innerHTML=ord.map(function(x){var hd='';if(na>1&&(x.a||0)!==lastA){lastA=x.a||0;hd='<li class="gh">'+(x.a?'For the '+x.a+' year old':'Other gifts')+'</li>'}
         return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
       if(shared){ft.innerHTML='<button type="button" class="s" data-a="addall">Save all to my list</button><button type="button" class="s" data-a="close">Close</button>'}
-      else{ft.innerHTML='<a class="s" data-a="sms" href="sms:?&body='+encodeURIComponent(shareText())+'">Text this list</a>'+(navigator.share?'<button type="button" class="s" data-a="share">Share</button>':'')+'<button type="button" class="s" data-a="copy">Copy link</button>'}
+      else if(shareMode){
+        dr.querySelector('h3').innerHTML='Share this list';nt.textContent='Add a name and we will write a warm note for you. You can edit it before you send.';
+        cb.innerHTML='<div class="shr"><label for="rgs-for">Who is this list for? <span>Optional</span></label><input id="rgs-for" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="e.g. Emma, or Emma &amp; Jack" value="'+esc(FOR)+'"><div class="pvl">What they will get</div><div class="pv" aria-live="polite"></div></div>';ls.innerHTML='';ls.style.display='none';
+        ft.innerHTML='<a class="s" data-a="sms" href="sms:?&body='+encodeURIComponent(shareText())+'">'+ic('heart',true)+' Text this list</a>'+(navigator.share?'<button type="button" class="s" data-a="share">Share</button>':'')+'<button type="button" class="s" data-a="copy">Copy link</button>'+'<button type="button" class="bk2" data-a="back">← Back to my list</button>';paintShare()}
+      else{ft.innerHTML='<button type="button" class="s shb" data-a="sharemode">'+ic('heart',true)+' Share this list with family</button>'}
     }
+    function paintShare(){var pv=dr.querySelector('.pv'),sm=dr.querySelector('[data-a=sms]');if(pv)pv.textContent=shareText().replace(/https?:\/\/\S+/,'rallytakesthetrain.com/…');if(sm)sm.setAttribute('href','sms:?&body='+encodeURIComponent(shareText()))}
+    dr.addEventListener('input',function(e){if(e.target.id!=='rgs-for')return;var v=cleanName(e.target.value);if(v!==e.target.value)e.target.value=v;FOR=v;try{localStorage.setItem(FKEY,v)}catch(x){}paintShare()});
+    dr.addEventListener('keydown',function(e){if(e.target.id==='rgs-for'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
     bar.addEventListener('click',open);
     toast.addEventListener('click',function(){toast.hidden=true;open()});
     (function(){var sh=dr.querySelector('.sh'),y0=null,dy=0;
@@ -401,11 +420,13 @@
       var a=e.target.closest('[data-a]');
       if(a){var k=a.getAttribute('data-a');
         if(k==='close')close();
+        else if(k==='sharemode'){shareMode=true;ga('gift_list_share_open',{count:LIST.length});render();var fi=document.getElementById('rgs-for');if(fi&&!fi.value&&innerWidth>700)fi.focus()}
+        else if(k==='back'){shareMode=false;render()}
         else if(k==='start'){close();var tg=document.querySelector('.gg2-list')||document.querySelector('#rgs .wiz')||document.getElementById('rgs');if(tg)tg.scrollIntoView({block:'start',behavior:'auto'})}
         else if(k==='addall'){(shared||[]).forEach(function(x){if(idx(x.p)<0&&LIST.length<40)LIST.push(x)});saveList();ga('gift_list_add_shared',{count:LIST.length});shared=null;syncHearts();render()}
-        else if(k==='sms'){ga('gift_list_share',{method:'sms',count:LIST.length})}
-        else if(k==='share'){ga('gift_list_share',{method:'native',count:LIST.length});navigator.share({title:'Gift ideas',text:'Gift ideas from Rally Takes the Train',url:shareUrl()}).catch(function(){})}
-        else if(k==='copy'){ga('gift_list_share',{method:'copy',count:LIST.length});var u=shareUrl();var done=function(){a.innerHTML=ic('check')+' Link copied'};
+        else if(k==='sms'){ga('gift_list_share',{method:'sms',count:LIST.length,named:FOR?1:0})}
+        else if(k==='share'){ga('gift_list_share',{method:'native',count:LIST.length,named:FOR?1:0});navigator.share({title:shareTitle(),text:shareText().replace(/\n*Tap here[\s\S]*?\n(https?:\/\/\S+)/,''),url:shareUrl()}).catch(function(){})}
+        else if(k==='copy'){ga('gift_list_share',{method:'copy',count:LIST.length,named:FOR?1:0});var u=shareUrl();var done=function(){a.innerHTML=ic('check')+' Link copied'};
           if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copy this link',u)});else window.prompt('Copy this link',u)}
         return}
       var ca=e.target.closest('[data-cart]');if(ca){ga('gift_cart_click',{count:LIST.length,asins:+ca.getAttribute('data-cart'),surface:shared?'shared_list':'my_list'});return}
@@ -416,6 +437,8 @@
     window.addEventListener('resize',placeBar);window.addEventListener('scroll',placeBar,{passive:true});
     listUI={dr:dr,open:open,render:render};
     syncHearts();
+    try{FOR=cleanName(localStorage.getItem(FKEY)||'')}catch(x){}
+    var fm=location.search.match(/[?&]for=([^&#]+)/);if(fm){try{sharedFor=cleanName(decodeURIComponent(fm[1])).trim()}catch(x){}}
     var m=location.search.match(/[?&]list=([^&]+)/);
     if(m){var d=dec(decodeURIComponent(m[1]));if(d.length){shared=d;ga('gift_list_open_shared',{count:d.length});open()}}
     else if(location.hash==='#my-list'&&LIST.length)open();
