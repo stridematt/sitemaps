@@ -122,6 +122,12 @@ export async function loadChurchInput(db, churchId) {
     if (!stream.channel_id) delete prof.stream.channel_id;
   }
   if (prof.stream && !prof.stream.channel_id) delete prof.stream.channel_id;
+  if (prof.stream && stream && stream.channel_name) prof.stream.channel_name = stream.channel_name;
+  // videos the page can play in place. Kept out of the batch above so a database without the table yet still renders the page.
+  try {
+    const vr = await db.prepare("SELECT video_id, title, description, published_at, duration_sec, kind, christmas_year, note FROM ce_videos WHERE church_id = ?1 AND status = 'live' ORDER BY rank, published_at DESC LIMIT 6").bind(churchId).all();
+    prof.videos = (vr.results || []).map((v) => ({ id: v.video_id, title: v.title, description: v.description || "", published: v.published_at, seconds: v.duration_sec, kind: v.kind, year: v.christmas_year, note: v.note || "" }));
+  } catch (e) { prof.videos = []; }
   const near = (nearR.results || []).map((n) => ({
     slug: n.church_id, name: n.name, page: n.page_path, km: hav({ lat: ch.lat, lng: ch.lng }, { lat: n.lat, lng: n.lng }),
     times: String(n.times).split(",").sort().map(fm),

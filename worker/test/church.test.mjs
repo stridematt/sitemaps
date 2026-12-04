@@ -11,12 +11,12 @@ const ce = (f) => new URL('../../tools/ce/' + f, import.meta.url);
 // needs node:sqlite (Node 22.13+) and the repo's tools/ce files; where either is missing the test skips instead of blocking a deploy
 let DatabaseSync = null;
 try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { }
-if (!DatabaseSync || !existsSync(ce('schema.sql')) || !existsSync(ce('out/new-york-ny.sql')) || !existsSync(ce('out/profiles.sql'))) { console.log('skip church tests (node:sqlite or tools/ce files not available here)'); process.exit(0); }
+if (!DatabaseSync || !existsSync(ce('schema.sql')) || !existsSync(ce('out/new-york-ny.sql')) || !existsSync(ce('out/profiles.sql')) || !existsSync(ce('out/videos.sql'))) { console.log('skip church tests (node:sqlite or tools/ce files not available here)'); process.exit(0); }
 
 // a D1-shaped wrapper over node:sqlite (prepare/bind/first/all, batch)
 function d1() {
   const db = new DatabaseSync(':memory:');
-  for (const f of ['schema.sql', 'out/new-york-ny.sql', 'out/profiles.sql']) db.exec(readFileSync(ce(f), 'utf8'));
+  for (const f of ['schema.sql', 'out/new-york-ny.sql', 'out/profiles.sql', 'out/videos.sql']) db.exec(readFileSync(ce(f), 'utf8'));
   const stmt = (sql, args = []) => ({
     bind: (...a) => stmt(sql, a),
     first: async () => db.prepare(sql).get(...args) || null,
@@ -122,13 +122,94 @@ await t('banner code is read from the city guide page when the old body has none
   } finally { globalThis.fetch = realFetch; }
 });
 
-await t('calendar picker: choose one service or all, instead of a single add-everything button', async () => {
+await t('calendar: every service has a prefilled Google Calendar link (with the right zone and end), plus an .ics option', async () => {
   const r = await renderChurchPage(env, TRIN);
   assert.match(r.block, /<select id="cp-calsel">/);
   assert.equal((r.block.match(/<option value="\d+">/g) || []).length, 5);
-  assert.match(r.block, /<option value="all">All 5 services<\/option>/);
-  assert.doesNotMatch(r.block, /Add all 5 to my calendar/);
+  assert.doesNotMatch(r.block, /<option value="all">/);
+  const g = [...r.block.matchAll(/href="(https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE[^"]+)"/g)].map((m) => m[1].replace(/&amp;/g, '&'));
+  assert.ok(g.length >= 6, 'one per card plus the picker: ' + g.length);
+  const u = new URL(g.find((x) => x.includes('20261224T230000')));
+  assert.equal(u.searchParams.get('ctz'), 'America/New_York');
+  assert.equal(u.searchParams.get('dates'), '20261224T230000/20261225T000000', 'an 11 PM service ends after midnight, on the next day');
+  assert.match(u.searchParams.get('text'), /Candlelight|Eucharist/);
+  assert.match(u.searchParams.get('details'), /rallytakesthetrain\.com\/churches\/trinity-church-wall-street-new-york-ny/);
+  assert.match(u.searchParams.get('location'), /89 Broadway/);
+  assert.match(r.block, /id="cp-allics"/);
   assert.match(CHURCH_JS, /getElementById\('cp-calsel'\)/);
+  assert.doesNotMatch(CHURCH_JS, /\(h\+1\)%24/, 'the old end-time bug (an 11 PM service ending at midnight the same day) is gone');
+});
+
+await t('removed: bingo, the book-selling train section and the bottom picture; sections start collapsed with teasers', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  assert.doesNotMatch(r.block, /bingo|Bingo|cp-rally|cp-train|Signed copy|signed copy/);
+  assert.doesNotMatch(CHURCH_JS + CHURCH_CSS, /bingo|cp-rally|cp-train/);
+  const secs = [...r.block.matchAll(/<details class="cp-sec"( open)?>/g)];
+  assert.ok(secs.length >= 8);
+  assert.equal(secs.filter((m) => m[1]).length, 1, 'only "Pick your service" starts open');
+  assert.equal((r.block.match(/class="cp-tease"/g) || []).length, secs.length - 1, 'every collapsed section has a teaser');
+  assert.ok((r.block.match(/class="cp-ad"/g) || []).length >= 3, 'ads sit between the collapsed sections');
+  assert.equal((r.block.match(/id="cp-print"/g) || []).length, 1, 'one print button');
+});
+
+await t('checklist is built only from this church\'s data', async () => {
+  const t1 = await renderChurchPage(env, TRIN), b1 = await renderChurchPage(env, BART);
+  const items = (x) => [...x.block.matchAll(/<input type="checkbox"><span>(.*?)<\/span>/g)].map((m) => m[1]);
+  assert.ok(!items(t1).some((x) => /warm coat|quiet book|Bring a friend|weather/.test(x)), 'no filler');
+  assert.ok(items(t1).some((x) => /Families are welcome at the 3:00 PM and 5:00 PM/.test(x)));
+  assert.ok(items(t1).some((x) => /Candlelight is at 11:00 PM/.test(x)));
+  assert.ok(items(t1).some((x) => /Save the livestream link/.test(x)));
+  assert.ok(!items(b1).some((x) => /Wall Street|trinitychurchnyc/.test(x)), 'nothing from another church');
+});
+
+await t('getting there: Google, transit and Apple directions, copy address, train links', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  const g = r.block.slice(r.block.indexOf('id="cp-p"'));
+  assert.match(g, /travelmode=transit/);
+  assert.match(g, /maps\.apple\.com\/\?daddr=/);
+  assert.match(g, /data-copy="Trinity Church Wall Street, 89 Broadway/);
+  assert.match(g, /Christmas trains to ride/);
+});
+
+await t('videos come from the database: player, ad while watching, subscribe button, VideoObject schema', async () => {
+  const i = await loadChurchInput(env.EVENTS_DB, TRIN);
+  assert.equal(i.prof.videos.length, 3);
+  assert.equal(i.prof.videos[0].id, 'rb84ZE1Jb2A', 'the Christmas Eve service replay leads');
+  assert.equal(i.prof.stream.channel_name, 'Trinity Church NYC');
+  const r = await renderChurchPage(env, TRIN);
+  assert.match(r.block, /id="cp-play" data-id="rb84ZE1Jb2A"/);
+  assert.match(r.block, /class="cp-vad" id="cp-vad" hidden>/, 'ad slot waits for play');
+  assert.doesNotMatch(r.block, /id="cp-vad"[^>]*>[^<]*<ins/, 'no ad element until the video plays (a hidden slot would break ads)');
+  assert.match(r.block, /youtube\.com\/@trinitychurchnyc\?sub_confirmation=1[^>]*>Watch online and subscribe on YouTube/);
+  assert.equal((r.block.match(/class="cp-vi"/g) || []).length, 3);
+  assert.match(CHURCH_JS, /youtube-nocookie\.com\/embed\//);
+  const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
+  const vs = ld['@graph'].filter((n) => n['@type'] === 'VideoObject');
+  assert.equal(vs.length, 3);
+  for (const v of vs) {
+    assert.ok(v.name && v.description && v.thumbnailUrl[0].startsWith('https://i.ytimg.com/vi/') && v.uploadDate && /^PT/.test(v.duration) && v.embedUrl.startsWith('https://www.youtube.com/embed/'));
+  }
+  assert.equal(vs[0].duration, 'PT1H36M40S');
+  assert.equal(vs[0].uploadDate, '2022-12-25T07:38:32-08:00');
+  const page = ld['@graph'].find((n) => n['@type'] === 'WebPage');
+  assert.equal(page.video.length, 3);
+});
+
+await t('a church with no videos in the database gets no video block and no VideoObject', async () => {
+  const r = await renderChurchPage(env, BART);
+  assert.doesNotMatch(r.block, /cp-vad|"VideoObject"/);
+});
+
+await t('share opens a sheet (copy, WhatsApp, Facebook, X, email, text) and the page prints open', async () => {
+  assert.match(CHURCH_JS, /wa\.me/);
+  assert.match(CHURCH_JS, /facebook\.com\/sharer/);
+  assert.match(CHURCH_JS, /twitter\.com\/intent\/tweet/);
+  assert.match(CHURCH_JS, /mailto:/);
+  assert.match(CHURCH_JS, /sms:/);
+  assert.match(CHURCH_JS, /navigator\.share/);
+  assert.match(CHURCH_JS, /beforeprint/);
+  assert.match(CHURCH_JS, /afterprint/);
+  assert.match(CHURCH_CSS, /@media print/);
 });
 
 await t('search head: times lead the description, tradition words only come from the data, long names keep the city', async () => {
