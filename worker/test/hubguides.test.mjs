@@ -71,7 +71,7 @@ t('without the data or the menu block, the page is left alone; with only the FAQ
 
 t('structured data: the city list is the flagship guides (no held city pages), and each guide is a significant link', () => {
   const big = { ...D, p: [], mv: {}, fx: [] };
-  for (const u of EXT_PAGES) { const s = u.split('/')[2]; big.p.push([s, '', '', 0, 'TX', 10, 'en:' + s, 30, -97, 0]); big.mv[s] = u; big.fx.push(u); }
+  for (const u of EXT_PAGES) { const s = u.split('/').slice(1, 3).join('-'); big.p.push([s, '', '', 0, 'TX', 10, 'en:' + s, 30, -97, 0]); big.mv[s] = u; big.fx.push(u); }
   const L = hubGuideList(big);
   const o = hubGuidesLd(ld([HOU, '/christmas-events/christmas-in-paris-with-kids']), L);
   const J = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

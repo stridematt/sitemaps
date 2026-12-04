@@ -16,5 +16,7 @@
  "vehicles": ["car","cars","truck","trucks","vehicle","vehicles","racer","racing","race","airplane","helicopter","monster truck"],
  "space": ["space","rocket","astronaut","planet","planets","stars","telescope"],
  "baby": ["sensory","fidget","teething","toddler","baby"],
- "stocking": ["stocking","stuffer","stuffers","small gift","under $15","cheap"]
+ "stocking": ["stocking","stuffer","stuffers","small gift","under $15","cheap"],
+ "christmasbooks": ["christmas book","christmas books","holiday book","holiday books"],
+ "christmaseve": ["christmas eve","eve box","christmas eve box"]
 }
