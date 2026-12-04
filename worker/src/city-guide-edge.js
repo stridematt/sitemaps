@@ -64,7 +64,18 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   // church cards: drop a card for a church that is no longer listed, and show the DB's times on the others
   out = out.replace(/<article class="c2-card"[\s\S]*?<\/article>/g, (card) => {
     const p = hrefPath(card);
-    if (!p || !known.has(p)) return card;
+    if (!p) {
+      // a directory card (no link, "last year's times") for a church the DB now has verified times for: rebuild it as a times card
+      const nm = ((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(card) || [])[1] || "").replace(/<[^>]*>/g, "").trim();
+      const hit = [...elig.values()].find((e) => e.c.name === nm);
+      if (!hit || !/data-f="[^"]*dir/.test(card)) return card;
+      const c = hit.c, id = (/ id="(c\d+)"/.exec(card) || [])[1] || "", fam = hit.svc.some((x) => x.family);
+      const host = String(c.website || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+      const addr = [c.street, c.locality, [c.region, c.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+      const ts2 = hit.svc.map((x) => x.start_time).sort().map(fm).join(" · ");
+      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h"><a href="' + c.page_path + '">' + esc(c.name) + "</a></h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts"><a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a></div></div></article>";
+    }
+    if (!known.has(p)) return card;
     if (!elig.has(p)) return "";
     const ts = elig.get(p).svc.map((x) => x.start_time).sort().map(fm).join(" · ");
     return card.replace(/(<p class="c2q-tm">)[^<]*(<\/p>)/, (m, x, y) => x + ts + y);
@@ -92,7 +103,7 @@ export async function cityGuideLayer(html, du, env) {
     if (!city) return { html, how: "skip" };
     const [pr, cr, sr] = await db.batch([
       db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id),
-      db.prepare("SELECT church_id, name, page_path, status FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
+      db.prepare("SELECT church_id, name, page_path, status, street, locality, region, postal_code, website FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
       db.prepare("SELECT church_id, start_time, title, family, venue_note FROM ce_services WHERE season = ?2 AND service_date = ?3 AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id, SEASON, EVE),
     ]);
     let prof = {}; try { prof = JSON.parse((pr.results[0] || {}).json || "{}"); } catch (e) { }
