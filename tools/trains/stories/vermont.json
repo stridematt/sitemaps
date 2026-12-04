@@ -231,5 +231,50 @@
   ],
   "checked": "2026-12-03",
   "book": "https://www.simpletix.com/e/all-aboard-the-okemo-valley-holiday-expres-tickets-288619"
+ },
+ "vt-lyndonville-north-pole-express": {
+  "lede": "Each December the Lyndon Freighthouse, the market and cafe at 1000 Broad Street in Lyndonville, charters a Vermont Rail System train for its North Pole Express. In 2026 it runs on a single weekend, and every seat had gone by December 4.",
+  "sections": [
+   {
+    "h": "One weekend, six trains",
+    "p": [
+     "The 2026 North Pole Express runs on Saturday December 5 at 6:00 pm and on Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm. Each trip is about an hour and a half, and the Saturday train and the last Sunday train run after dark."
+    ]
+   },
+   {
+    "h": "Sold out, with a waitlist",
+    "p": [
+     "When we checked on December 4, all six trains were waitlist only. The Freighthouse sells tickets online, and the waitlist on its ticket page is the only way left to get on a 2026 train. If you miss it, the ride has run on the first or second weekend of December for several years, so watch the Freighthouse's page next fall."
+    ]
+   },
+   {
+    "h": "Who runs it",
+    "p": [
+     "The train is run by Vermont Rail System on a charter for the Freighthouse, which sells the tickets and boards riders at its Broad Street building in the village of Lyndonville."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Lyndonville North Pole Express in 2026?",
+    "Saturday December 5 at 6:00 pm and Sunday December 6 at 10:00 am, noon, 2:00, 4:00 and 6:00 pm, from the Freighthouse at 1000 Broad Street, Lyndonville."
+   ],
+   [
+    "Is the Lyndonville North Pole Express sold out?",
+    "Yes. Every 2026 train was waitlist only when we checked on December 4."
+   ],
+   [
+    "How long is the Lyndonville North Pole Express?",
+    "About an hour and a half."
+   ]
+  ],
+  "teaser": "The Lyndon Freighthouse's North Pole Express, a Vermont Rail System charter from Broad Street in Lyndonville on one December weekend. Sold out for 2026, with a waitlist.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+   "https://web.railpictures.net/photo/719345",
+   "https://www.simpletix.com/e/the-north-pole-express-2024-tickets-186001",
+   "https://simpletix.com/e/the-north-pole-express-2023-tickets-146491"
+  ],
+  "checked": "2026-12-04"
  }
 }

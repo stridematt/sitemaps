@@ -305,5 +305,54 @@
   ],
   "checked": "2026-12-02",
   "book": "https://www.zeffy.com/en-US/ticketing/christmas-at-the-crossing-2"
+ },
+ "az-cottonwood-holiday-hoedown": {
+  "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: the gates open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights and displays, stop to hand-feed the Highland cows, and visit the petting zoo and Santa before a BBQ dinner and a live holiday comedy show. It all comes on one ticket at the ranch's regular dinner show price.",
+  "sections": [
+   {
+    "h": "How the evening runs",
+    "p": [
+     "The Christmas Train is a ride around the ranch grounds rather than a trip on a railroad line, and it comes first, at the 5:00 pm gate opening. The Old West courtyard is open at the same time, and axe throwing, the mechanical bull and the shooting gallery are included in the ticket, along with the hand-carved miniatures of the Wood-n-West Gallery.",
+     "Dinner is at 6:30 pm in the climate-controlled dinner barn, served on tin plates: BBQ chicken and baby back ribs, cowboy beans, mashed potatoes and gravy, prickly pear coleslaw, biscuits with butter and honey, dessert, and lemonade, iced tea or coffee. The holiday show starts at 7:30 pm, and the night ends around 8:45."
+    ]
+   },
+   {
+    "h": "Dates and tickets",
+    "p": [
+     "The Holiday Hoedown runs on 22 nights from November 27 to December 30, 2026. The nights left after December 4 are December 5, 9 and 12, every night from December 16 to 23, and December 26 to 30, and all of them had seats when we checked.",
+     "Tickets are $99 for adults 13 to 64, $89 for seniors 60 and up, military and veterans, and $49 for children 3 to 12, with taxes and fees included. VIP seats with front row seating and an early dinner are $125. Children 2 and under are free on a lap but do not get their own plate or seat."
+    ]
+   },
+   {
+    "h": "Changes and refunds",
+    "p": [
+     "The ranch does not refund tickets unless you buy trip protection. You can change the date or remove guests up to 24 hours before your booking; inside that window a change costs $10 a booking."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Blazin' M Ranch Holiday Hoedown in 2026?",
+    "On 22 nights from November 27 to December 30, 2026; gates open at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona."
+   ],
+   [
+    "How much is the Holiday Hoedown at Blazin' M Ranch?",
+    "$99 for adults 13 to 64, $89 for seniors, military and veterans, and $49 for children 3 to 12, taxes and fees included. Children 2 and under are free on a lap."
+   ],
+   [
+    "Is Santa at the Blazin' M Ranch Holiday Hoedown?",
+    "Yes. The Christmas Train ride ends with a visit to the petting zoo and Santa before dinner."
+   ],
+   [
+    "How long is the Holiday Hoedown?",
+    "About three and a half hours, from 5:00 pm to around 8:45 pm."
+   ]
+  ],
+  "teaser": "A ranch Christmas night in Cottonwood: a Christmas Train ride past the lights, Santa, Highland cows, a BBQ dinner and a holiday comedy show, all on one ticket. From $49 for children.",
+  "sources": [
+   "https://fareharbor.com/embeds/book/blazinm/items/767828/",
+   "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
+  ],
+  "checked": "2026-12-04"
  }
 }
