@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T11:49Z",
+ "generated": "2026-12-04T12:24Z",
  "season": 2026,
  "total": {
   "trains": 261,
@@ -2918,7 +2918,7 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": "/christmas-events/holiday-express-pajama-train-springdale-ar",
-   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.19144,
    "lng": -94.15506,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-express-pajama-train-springdale-ar-christmas-nov-28-to-dec-19-2026-16x9.jpg",
@@ -2926,14 +2926,6 @@
    "ev_start": "2026-12-12T11:00:00-06:00",
    "ev_end": "2026-12-22",
    "address": {},
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
    "sched": {
@@ -3161,18 +3153,10 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 35.45118,
    "lng": -94.354,
    "image": null,
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
    "sched": {
@@ -3624,7 +3608,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3633,11 +3617,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -10530,7 +10514,7 @@
    "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.29345,
    "lng": -72.85899,
-   "image": "https://www.rallytakesthetrain.com/img/events/next-stop-santa-trolley-rides-east-haven-ct-christmas-nov-27-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-connecticut-2026-16x9.jpg",
    "ev_name": "Next Stop, Santa! at Shore Line Trolley Museum",
    "ev_start": "2026-11-29T11:00:00-05:00",
    "ev_end": "2026-12-20",
@@ -14667,10 +14651,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
+    "addressRegion": "GA",
+    "postalCode": "31401",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -15305,7 +15297,7 @@
    "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-monticello-railway-museum-il-christmas-nov-20-to-dec-6-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-illinois-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at Monticello Railway Museum",
    "ev_start": "2026-11-13T17:00:00-06:00",
    "ev_end": "2026-12-06",
@@ -15551,7 +15543,7 @@
    "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
-   "image": "https://www.rallytakesthetrain.com/img/events/lunch-with-santa-on-the-train-monticello-il-christmas-dec-12-13-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-illinois-2026-16x9.jpg",
    "ev_name": "Lunch with Santa on the Train at Make It Monticello at the Monticello Railway Museum",
    "ev_start": "2026-12-12T10:00:00-06:00",
    "ev_end": "2026-12-13",
@@ -18898,7 +18890,7 @@
    "museum": null,
    "lat": 37.69064,
    "lng": -97.34584,
-   "image": "https://www.rallytakesthetrain.com/img/events/watsons-christmas-express-wichita-ks-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-kansas-2026-16x9.jpg",
    "ev_name": "Watson's Christmas Express at City of Wichita Park and Recreation",
    "ev_start": "2026-11-28",
    "ev_end": "2026-12-20",
@@ -22791,7 +22783,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -22800,11 +22792,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Railway Historical Society Museum",
-    "streetAddress": "41 North Main Street",
-    "addressLocality": "Union Bridge",
+    "name": "Western Maryland Scenic Railroad",
+    "streetAddress": "13 Canal Street",
+    "addressLocality": "Cumberland",
     "addressRegion": "MD",
-    "postalCode": "21791",
+    "postalCode": "21502",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -28091,7 +28083,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": null,
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.92147,
    "lng": -93.92711,
    "image": null,
@@ -28993,7 +28985,7 @@
    "museum": "/museums/nevada-state-railroad-museum-carson-city",
    "lat": 39.15306,
    "lng": -119.74737,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-carson-city-nv-christmas-dec-5-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "Santa Train at Nevada State Railroad Museum, Carson City",
    "ev_start": "2026-12-05T10:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -29174,7 +29166,7 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-train-at-the-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "Santa Train at Nevada State Railroad Museum, Boulder City",
    "ev_start": "2026-11-28T09:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -29488,7 +29480,7 @@
    "museum": "/museums/nevada-state-railroad-museum-boulder-city",
    "lat": 35.84376,
    "lng": -114.91155,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv-christmas-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-nevada-2026-16x9.jpg",
    "ev_name": "North Pole Express at Nevada State Railroad Museum, Boulder City",
    "ev_start": "2026-11-28T17:00:00-08:00",
    "ev_end": "2026-12-20",
@@ -34909,16 +34901,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "Buffalo Transportation Pierce-Arrow Museum",
-    "streetAddress": "263 Michigan Avenue at 201 Seneca",
-    "addressLocality": "Buffalo",
+    "name": "New York Museum of Transportation",
+    "streetAddress": "6393 East River Road",
+    "addressLocality": "West Henrietta",
     "addressRegion": "NY",
-    "postalCode": "14203",
+    "postalCode": "14586",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -41707,7 +41699,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
+   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
@@ -41716,11 +41708,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "National Toy Train Museum",
-    "streetAddress": "300 Paradise Lane",
-    "addressLocality": "Ronks",
+    "name": "Choo Choo Barn",
+    "streetAddress": "226 Gap Road (Route 741 East)",
+    "addressLocality": "Strasburg",
     "addressRegion": "PA",
-    "postalCode": "17572",
+    "postalCode": "17579",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -46916,7 +46908,7 @@
    "museum": "/museums/pennsylvania-trolley-museum-washington",
    "lat": 40.17416,
    "lng": -80.24679,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa-christmas-nov-27-to-dec-20-2026-16x9.jpg",
    "ev_name": "Santa Trolley at Pennsylvania Trolley Museum",
    "ev_start": "2026-12-05T09:00:00-05:00",
    "ev_end": "2026-12-20",
@@ -47282,16 +47274,16 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+   "museum": "/museums/anderson-county-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "Aiken Visitors Center and Train Museum",
-    "streetAddress": "406 Park Avenue SE",
-    "addressLocality": "Aiken",
+    "name": "Anderson County Museum",
+    "streetAddress": "202 East Greenville Street",
+    "addressLocality": "Anderson",
     "addressRegion": "SC",
-    "postalCode": "29801",
+    "postalCode": "29621",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -47485,16 +47477,16 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+   "museum": "/museums/anderson-county-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "Aiken Visitors Center and Train Museum",
-    "streetAddress": "406 Park Avenue SE",
-    "addressLocality": "Aiken",
+    "name": "Anderson County Museum",
+    "streetAddress": "202 East Greenville Street",
+    "addressLocality": "Anderson",
     "addressRegion": "SC",
-    "postalCode": "29801",
+    "postalCode": "29621",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -48476,14 +48468,6 @@
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
-   "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
-    "streetAddress": "4119 Cromwell Road",
-    "addressLocality": "Chattanooga",
-    "addressRegion": "TN",
-    "postalCode": "37421",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/christmas-dinner-train-chattanooga",
    "sched": {
@@ -48662,14 +48646,6 @@
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
-   "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
-    "streetAddress": "4119 Cromwell Road",
-    "addressLocality": "Chattanooga",
-    "addressRegion": "TN",
-    "postalCode": "37421",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/holiday-lights-train-chattanooga",
    "sched": {
@@ -48883,14 +48859,6 @@
    "lat": 35.25645,
    "lng": -84.56173,
    "image": null,
-   "museum_address": {
-    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
-    "streetAddress": "4119 Cromwell Road",
-    "addressLocality": "Chattanooga",
-    "addressRegion": "TN",
-    "postalCode": "37421",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano",
    "sched": {
@@ -49088,14 +49056,6 @@
    "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
    "address": {},
-   "museum_address": {
-    "name": "Three Rivers Rambler",
-    "streetAddress": "2560 University Commons Way",
-    "addressLocality": "Knoxville",
-    "addressRegion": "TN",
-    "postalCode": "37919",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/tennessee/christmas-lantern-express-knoxville",
    "sched": {
@@ -49284,18 +49244,9 @@
    "name": "Santa Express at Tennessee Central Railway Museum",
    "event": null,
    "museum": "/museums/tennessee-central-railway-museum-nashville",
-   "lat": 36.14925,
-   "lng": -86.73302,
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Tennessee Central Railway Museum",
-    "streetAddress": "220 Willow Street",
-    "addressLocality": "Nashville",
-    "addressRegion": "TN",
-    "postalCode": "37210",
-    "addressCountry": "US"
-   },
-   "geo_src": "zip",
    "page": "/christmas-train-rides/tennessee/santa-express-nashville",
    "sched": {
     "2026-11-28": [
@@ -49395,13 +49346,7 @@
     ],
     "checked": "2026-12-03"
    },
-   "notes": [],
-   "near_city": [
-    "/christmas-events/brentwood-tn",
-    "Brentwood",
-    2,
-    11
-   ]
+   "notes": []
   },
   {
    "about": [
@@ -49461,14 +49406,6 @@
    "ev_start": "2026-11-13",
    "ev_end": "2026-12-23",
    "address": {},
-   "museum_address": {
-    "name": "Galveston Railroad Museum",
-    "streetAddress": "2602 Santa Fe Place",
-    "addressLocality": "Galveston",
-    "addressRegion": "TX",
-    "postalCode": "77550",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-galveston",
    "tiers": [
@@ -49660,14 +49597,6 @@
    "lat": 31.75451,
    "lng": -95.64695,
    "image": null,
-   "museum_address": {
-    "name": "Texas State Railroad",
-    "streetAddress": "789 Park Road 70",
-    "addressLocality": "Palestine",
-    "addressRegion": "TX",
-    "postalCode": "75801",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/texas/polar-express-train-ride-palestine",
    "sched": {
@@ -50033,7 +49962,7 @@
    "museum": "/museums/grapevine-vintage-railroad-texas",
    "lat": 32.93497,
    "lng": -97.07591,
-   "image": "https://www.rallytakesthetrain.com/img/events/santas-north-pole-express-grapevine-tx-christmas-nov-27-to-dec-30-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-texas-2026-16x9.jpg",
    "ev_name": "Santa's North Pole Express at Grapevine Vintage Railroad",
    "ev_start": "2026-12-03",
    "ev_end": "2026-12-30",
@@ -50191,7 +50120,7 @@
    "museum": "/museums/austin-steam-train-association-cedar-park-texas",
    "lat": 30.74198,
    "lng": -98.06235,
-   "image": "https://www.rallytakesthetrain.com/img/events/north-pole-flyer-bertram-tx-christmas-nov-28-to-dec-13-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-texas-2026-16x9.jpg",
    "ev_name": "North Pole Flyer at Austin Steam Train Association",
    "ev_start": "2026-11-28T08:30:00-06:00",
    "ev_end": "2026-12-13",
@@ -52341,18 +52270,10 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/alexandria-union-station-virginia",
+   "museum": null,
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
-   "museum_address": {
-    "name": "Alexandria Union Station",
-    "streetAddress": "110 Callahan Drive",
-    "addressLocality": "Alexandria",
-    "addressRegion": "VA",
-    "postalCode": "22314",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -55440,19 +55361,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -57566,15 +57478,15 @@
   ],
   "/christmas-events/bowling-green-ky": [
    [
-    "tn-nashville",
-    60
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     66
    ],
    [
     "ky-new-haven-day",
+    66
+   ],
+   [
+    "ky-new-haven-evening",
     66
    ]
   ],
@@ -57618,16 +57530,16 @@
   ],
   "/christmas-events/brentwood-tn": [
    [
-    "tn-nashville",
-    11
-   ],
-   [
     "al-huntsville-northstar",
     90
    ],
    [
     "al-huntsville-santa",
     90
+   ],
+   [
+    "tn-chattanooga",
+    107
    ]
   ],
   "/christmas-events/brewerton-ny": [
@@ -58222,12 +58134,6 @@
     54
    ]
   ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
-   ]
-  ],
   "/christmas-events/casselberry-fl": [
    [
     "fl-sebring-santa-express",
@@ -58704,12 +58610,6 @@
     47
    ]
   ],
-  "/christmas-events/clarksville-tn": [
-   [
-    "tn-nashville",
-    45
-   ]
-  ],
   "/christmas-events/clearwater-fl": [
    [
     "fl-parrish",
@@ -58914,16 +58814,16 @@
   ],
   "/christmas-events/columbia-tn": [
    [
-    "tn-nashville",
-    40
-   ],
-   [
     "al-huntsville-northstar",
     67
    ],
    [
     "al-huntsville-santa",
     67
+   ],
+   [
+    "tn-chattanooga",
+    108
    ]
   ],
   "/christmas-events/columbus-ga": [
@@ -59078,15 +58978,15 @@
   ],
   "/christmas-events/cookeville-tn": [
    [
-    "tn-nashville",
-    68
-   ],
-   [
     "ky-stearns",
     69
    ],
    [
     "tn-chattanooga",
+    76
+   ],
+   [
+    "tn-chattanooga-christmas-dinner-train",
     76
    ]
   ],
@@ -60894,16 +60794,16 @@
   ],
   "/christmas-events/franklin-tn": [
    [
-    "tn-nashville",
-    18
-   ],
-   [
     "al-huntsville-northstar",
     85
    ],
    [
     "al-huntsville-santa",
     85
+   ],
+   [
+    "tn-chattanooga",
+    108
    ]
   ],
   "/christmas-events/frederick-md": [
@@ -62124,15 +62024,15 @@
   ],
   "/christmas-events/hendersonville-tn": [
    [
-    "tn-nashville",
-    13
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     109
    ],
    [
     "ky-new-haven-day",
+    109
+   ],
+   [
+    "ky-new-haven-evening",
     109
    ]
   ],
@@ -62390,15 +62290,15 @@
   ],
   "/christmas-events/hopkinsville-ky": [
    [
-    "tn-nashville",
-    63
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     118
    ],
    [
     "ky-new-haven-day",
+    118
+   ],
+   [
+    "ky-new-haven-evening",
     118
    ]
   ],
@@ -63664,11 +63564,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -63858,15 +63758,15 @@
   ],
   "/christmas-events/lebanon-tn": [
    [
-    "tn-nashville",
-    22
-   ],
-   [
     "tn-chattanooga",
     100
    ],
    [
     "tn-chattanooga-christmas-dinner-train",
+    100
+   ],
+   [
+    "tn-chattanooga-holiday-lights-train",
     100
    ]
   ],
@@ -65546,16 +65446,16 @@
   ],
   "/christmas-events/mount-juliet-tn": [
    [
-    "tn-nashville",
-    13
-   ],
-   [
     "al-huntsville-northstar",
     104
    ],
    [
     "al-huntsville-santa",
     104
+   ],
+   [
+    "tn-chattanooga",
+    106
    ]
   ],
   "/christmas-events/mount-laurel-nj": [
@@ -65654,16 +65554,16 @@
   ],
   "/christmas-events/murfreesboro-tn": [
    [
-    "tn-nashville",
-    27
-   ],
-   [
     "al-huntsville-northstar",
     81
    ],
    [
     "al-huntsville-santa",
     81
+   ],
+   [
+    "tn-chattanooga",
+    86
    ]
   ],
   "/christmas-events/murphy-tx": [
@@ -68358,12 +68258,6 @@
     63
    ]
   ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
-   ]
-  ],
   "/christmas-events/rockford-il": [
    [
     "il-union",
@@ -69656,16 +69550,16 @@
   ],
   "/christmas-events/spring-hill-tn": [
    [
-    "tn-nashville",
-    30
-   ],
-   [
     "al-huntsville-northstar",
     74
    ],
    [
     "al-huntsville-santa",
     74
+   ],
+   [
+    "tn-chattanooga",
+    105
    ]
   ],
   "/christmas-events/springdale-ar": [
@@ -72884,10 +72778,6 @@
   ],
   "/christmas-events/fairview-tn": [
    [
-    "tn-nashville",
-    25
-   ],
-   [
     "al-huntsville-northstar",
     92
    ],
@@ -73106,15 +72996,15 @@
   ],
   "/christmas-events/gallatin-tn": [
    [
-    "tn-nashville",
-    22
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     101
    ],
    [
     "ky-new-haven-day",
+    101
+   ],
+   [
+    "ky-new-haven-evening",
     101
    ]
   ],
@@ -73158,15 +73048,15 @@
   ],
   "/christmas-events/goodlettsville-tn": [
    [
-    "tn-nashville",
-    13
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     110
    ],
    [
     "ky-new-haven-day",
+    110
+   ],
+   [
+    "ky-new-haven-evening",
     110
    ]
   ],
@@ -73444,16 +73334,16 @@
   ],
   "/christmas-events/la-vergne-tn": [
    [
-    "tn-nashville",
-    13
-   ],
-   [
     "al-huntsville-northstar",
     92
    ],
    [
     "al-huntsville-santa",
     92
+   ],
+   [
+    "tn-chattanooga",
+    99
    ]
   ],
   "/christmas-events/lakeway-tx": [
@@ -73844,16 +73734,16 @@
   ],
   "/christmas-events/nolensville-tn": [
    [
-    "tn-nashville",
-    14
-   ],
-   [
     "al-huntsville-northstar",
     87
    ],
    [
     "al-huntsville-santa",
     87
+   ],
+   [
+    "tn-chattanooga",
+    101
    ]
   ],
   "/christmas-events/northfield-mn": [
@@ -74564,16 +74454,16 @@
   ],
   "/christmas-events/smyrna-tn": [
    [
-    "tn-nashville",
-    17
-   ],
-   [
     "al-huntsville-northstar",
     88
    ],
    [
     "al-huntsville-santa",
     88
+   ],
+   [
+    "tn-chattanooga",
+    95
    ]
   ],
   "/christmas-events/sonoma-ca": [
@@ -74648,15 +74538,15 @@
   ],
   "/christmas-events/springfield-tn": [
    [
-    "tn-nashville",
-    25
-   ],
-   [
     "ky-new-haven-brunch-with-santa",
     107
    ],
    [
     "ky-new-haven-day",
+    107
+   ],
+   [
+    "ky-new-haven-evening",
     107
    ]
   ],
@@ -80701,7 +80591,7 @@
    "museum_guide": "/museums/train-museums-arkansas",
    "museums": [
     [
-     "/museums/arkansas-and-missouri-railroad-springdale",
+     "/museums/missouri-pacific-depot-museum-newport-arkansas",
      "Arkansas & Missouri Railroad"
     ],
     [
@@ -80783,12 +80673,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -80821,6 +80707,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -81265,7 +81155,7 @@
      "SAM Shortline Excursion Train"
     ],
     [
-     "/museums/thronateeska-heritage-center-albany-georgia",
+     "/museums/georgia-state-railroad-museum-savannah",
      "Coastal Heritage Society"
     ]
    ],
@@ -82044,7 +81934,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+     "/museums/western-maryland-scenic-railroad-cumberland",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -82487,6 +82377,10 @@
     [
      "/museums/iron-mountain-railway-jackson-missouri",
      "St. Louis Iron Mountain & Southern Railway"
+    ],
+    [
+     "/museums/missouri-pacific-depot-museum-newport-arkansas",
+     "Arkansas & Missouri Railroad"
     ]
    ],
    "museum_count": 9
@@ -83035,7 +82929,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+     "/museums/new-york-museum-of-transportation-west-henrietta",
      "New York Museum of Transportation"
     ],
     [
@@ -83539,7 +83433,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/national-toy-train-museum-strasburg-pennsylvania",
+     "/museums/choo-choo-barn-strasburg-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -83696,7 +83590,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/aiken-visitors-center-and-train-museum-south-carolina",
+     "/museums/anderson-county-museum-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -83769,8 +83663,33 @@
      11
     ],
     [
+     "/christmas-events/farragut-tn",
+     "Farragut",
+     3
+    ],
+    [
+     "/christmas-events/oak-ridge-tn",
+     "Oak Ridge",
+     2
+    ],
+    [
+     "/christmas-events/sevierville-tn",
+     "Sevierville",
+     2
+    ],
+    [
+     "/christmas-events/maryville-tn",
+     "Maryville",
+     1
+    ],
+    [
      "/christmas-events/franklin-tn",
      "Franklin",
+     10
+    ],
+    [
+     "/christmas-events/murfreesboro-tn",
+     "Murfreesboro",
      10
     ],
     [
@@ -83792,31 +83711,6 @@
      "/christmas-events/goodlettsville-tn",
      "Goodlettsville",
      5
-    ],
-    [
-     "/christmas-events/lebanon-tn",
-     "Lebanon",
-     4
-    ],
-    [
-     "/christmas-events/fairview-tn",
-     "Fairview",
-     4
-    ],
-    [
-     "/christmas-events/farragut-tn",
-     "Farragut",
-     3
-    ],
-    [
-     "/christmas-events/nolensville-tn",
-     "Nolensville",
-     3
-    ],
-    [
-     "/christmas-events/brentwood-tn",
-     "Brentwood",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-tennessee",
@@ -84119,10 +84013,6 @@
     [
      "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
      "Virginia Scenic Railway"
-    ],
-    [
-     "/museums/alexandria-union-station-virginia",
-     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -84368,6 +84258,11 @@
      15
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      11
@@ -84376,17 +84271,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
