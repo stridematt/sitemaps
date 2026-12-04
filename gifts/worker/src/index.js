@@ -61,9 +61,9 @@ async function searchCurated(env, p) {
     ftsScore = "COALESCE(f.s, 0)";
   }
   const ageScore = p.age ? `CASE WHEN ? BETWEEN i.age_min AND i.age_max THEN 3 WHEN ? BETWEEN ? AND ? THEN 1 ELSE -5 END` : "0";
-  const sql = `SELECT i.asin, i.title, i.brand, i.category, i.price_text, i.price_tier, i.best_for, i.kelsey_take, i.worth_knowing, i.age_min, i.age_max,
+  const sql = `SELECT i.asin, i.title, i.brand, i.category, i.price_text, i.price_tier, i.best_for, i.kelsey_take, i.worth_knowing, i.age_min, i.age_max, i.curated,
       (${tagScore}) + (${ftsScore}) * 0.5 AS match_score,
-      (${tagScore}) + (${ftsScore}) * 0.5 + (${ageScore}) + (CASE WHEN ? IS NOT NULL AND i.price_tier IS NOT NULL AND i.price_tier > ? THEN -6 ELSE 0 END) AS score
+      (${tagScore}) + (${ftsScore}) * 0.5 + (${ageScore}) + (CASE WHEN ? IS NOT NULL AND i.price_tier IS NOT NULL AND i.price_tier > ? THEN -6 ELSE 0 END) + (CASE WHEN i.curated = 1 THEN 2 ELSE 0 END) AS score
     FROM gift_items i ${ftsJoin}
     WHERE i.active = 1
     ORDER BY score DESC, i.title LIMIT 24`;
@@ -172,7 +172,7 @@ async function handleSearch(req, env, ctx) {
     ages: x.age_min != null ? (x.age_min === x.age_max ? String(x.age_min) : `${x.age_min} to ${x.age_max}`) : null, image: null, price: null, bestFor: null, kelsey: null, worthKnowing: null,
     picked: false, href: `/go/pick/${x.id}?sid=${sid}&pos=${i + 1}&src=search`,
   });
-  const results = [...curated.map((c, i) => card(c, i, true)), ...discovered.map((d, i) => card(d, curated.length + i, false)),
+  const results = [...curated.map((c, i) => card(c, i, !!c.curated)), ...discovered.map((d, i) => card(d, curated.length + i, false)),
     ...picks.map((x, i) => pickCard(x, curated.length + discovered.length + i))];
   return json({
     searchId: sid,

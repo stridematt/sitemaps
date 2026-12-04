@@ -17,6 +17,13 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
 - **Three-tap gift finder** on the hub: age (1 to 10+), budget (under $15, $30, $50, $100, any), then "what are
   they into", with tiles that change with the age. It ends in "Our top picks": three cards, Kelsey's picks first,
   and a "Show N more ideas" button for the rest. "Change answers" and "Start over" reset it.
+- **One finder, two exits** (Dec 4 2026). The old "Find the perfect gift in 10 seconds" age and category form
+  (`section#finder` / `#rgh-finder`) is gone: the widget hides it at once and removes it when the page is ready.
+  This tool does both jobs. Results are buyable (Check price on Amazon). Once an age is chosen, a "Or read the full
+  guide for N year olds" row links to the matching guide pages (all gifts, stocking stuffers, games, books, STEM,
+  art, outdoor, train gifts: 8 kinds x ages 1 to 10, all of which exist), and the kind that matches what they typed
+  floats to the front. The old `?age=5&cat=books` links still work (they run a search for that kind). `#finder` still
+  scrolls to the tool. GA4: `gift_guide_click` (`kind`, `age`).
 - **Typed search** stays under the finder ("Or just type it"), with age-tailored prompts. `?q=` and `&age=` in the
   URL pre-fill it.
 - **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact search under
@@ -67,8 +74,8 @@ database id replaced by a placeholder.
 1. `parseQuery` pulls out an age ("7 year old", "age 7", "seven year old", toddler, baby), a budget ("under $30",
    "stocking stuffer" means under $25) and interests. Interests come from `vocab.json` (tag to words, matched on
    word boundaries), and any other words are kept as free-text terms.
-2. Kelsey's curated gifts (`gift_items`, 108 rows): scored by interest tags, full-text match on the words we wrote
-   (`gift_fts`), age fit and budget fit. A result must match an interest or a word. Age alone never qualifies,
+2. The product table (`gift_items`: 108 curated rows plus 594 imported from our own gift pages, see below): scored by interest tags, full-text match on the words we wrote
+   (`gift_fts`), age fit and budget fit. Curated rows get +2 and are the only rows that carry the "Kelsey's pick" badge. A result must match an interest or a word. Age alone never qualifies,
    except when the shopper gave only an age, which browses by age.
 3. If fewer than 6 curated results and the Creators API credentials exist, Amazon search results fill in
    (`discover`). **Off until credentials exist.**
@@ -134,9 +141,24 @@ Plan once it is live: run the `gift_keyword_grid` queue through `searchItems`, s
 (no stored Amazon prices, titles or images, which Amazon's terms limit), fetch live details when a card is shown,
 and badge these as "More ideas". Confirm the current caching rules in the Operating Agreement first.
 
+## Every product on our pages is in the database
+
+Audit of 162 gift pages (Dec 4 2026) found 703 distinct Amazon products. 108 were in `gift_items`; the other 594 are
+now imported as `curated=0` rows (`gifts/demand/page_items*.psv`, built into `page_items.sql` by
+`import_page_items.py`; `INSERT OR IGNORE`, so Kelsey's rows are never touched and it is safe to re-run).
+
+- Where they came from: the 8 age-guide and category pages, the stocking stuffer, games, outdoor, art, STEM, books
+  and train pages for each age, the hub's book list, the decorations and advent guides, and the Black Friday and
+  Cyber Monday deal pages (those now redirect visitors, but the products are still Kelsey's picks).
+- No prices are stored. The Black Friday sale prices are stale and Amazon limits how long price data can be kept.
+- Home decor (trees, lights, wreaths, ornaments, nutcrackers) is stored with ages 18 to 99, so it only answers a
+  search that names it ("ornaments") and never shows up in a kid's age results.
+- Run it: `wrangler d1 execute rally-events --remote --file=gifts/demand/page_items.sql` (from `gifts/worker`, use `../demand/page_items.sql`).
+- To re-audit later, fetch each page and compare `/dp/<ASIN>` links with `gift_items.asin`.
+
 ## Analytics (GA4)
 
-`gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Also `gift_fast_open` / `gift_fast_click` (item: prime, audible, kindle, rally, trains, events), `gift_beyond_open` (kind: box or books), `gift_box_add_all`. Clicks are
+`gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Also `gift_fast_open` / `gift_fast_click` (item: prime, audible, kindle, rally, trains, events), `gift_beyond_open` (kind: box or books), `gift_box_add_all`, `gift_guide_click` (kind, age). Clicks are
 also logged server side in `gift_clicks` with the search id and position, so revenue in Associates reports can be
 joined by date and ASIN.
 
