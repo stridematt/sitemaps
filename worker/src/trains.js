@@ -3046,7 +3046,7 @@ ${cityEvHtml}<p class="rtt-wk__a">${m.ev ? (cityEv && cityEv.length ? "" : `Stay
 ${mapHtml}
 <section class="rtt-wk__sec" id="picks" aria-labelledby="mt-picks"><h2 class="rtt-wk__h2" id="mt-picks">The best Christmas train near ${trEsc(NM)} for your family</h2>${pickHtml}</section>
 <section class="rtt-wk__sec" id="compare" aria-labelledby="mt-cmp"><h2 class="rtt-wk__h2" id="mt-cmp">Compare them by drive time, date and price</h2>${table}</section>
-${wkSec}${cards}${doneSec}${evSec}${trGuideGifts(m.st, NM)}${faq}
+${wkSec}${cards}${doneSec}${evSec}${faq}
 <a class="rtt-ag__all rtt-wk__guide" href="${TR_HUB}"><span>Christmas train rides in every state</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a>
 ${trNextUp()}</div></div><nav class="rtt-jump" aria-label="Jump to a section">${jump.map(([h, l]) => `<a href="#${h}">${l}</a>`).join("")}</nav>${TR_JUMP_JS}${TR_MT_JS}${TR_FOLD_JS()}`;
   // structured data
@@ -3742,6 +3742,7 @@ function trByStateLayer(html, T) {
   out = trNoOutbound(out, T.list);
   // Dec 4 2026: the same Rally header as the state guides (breadcrumb first, no Squarespace category tab or date), and
   // no string of lights, "$1" house card or tag line
+  out = trOneBreadcrumb(out, TR_SITE + "/blog/christmas-train-rides-by-state");
   try { out = trByStateTidy(out, T, day); } catch (e) { console.log("by-state tidy", e && e.message); }
   try { out = trGuideTop(out, "By state", T.uniq, day); } catch (e) { console.log("by-state top", e && e.message); }
   out = out.replace("</head>", "<style>svg.rtt-lights,.rtt-post>.rtt-house-ad,.rtt-post>.rtt-ad--ftop.rtt-ha-in,.blog-item-wrapper .blog-meta-item--tags{display:none!important}</style></head>");
