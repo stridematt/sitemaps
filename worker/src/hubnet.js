@@ -152,14 +152,38 @@ export function hubFaqAdds(N) {
 }
 const Q1 = "Where can I find Christmas events near me for kids, families and couples?";
 const A1 = "Type your town, city, state or ZIP code in the search box at the top of this page, or tap Near me. You will see the Christmas events closest to you first. Tap a day (Today, This weekend) or a kind of event (Santa, Lights, Free) to narrow the list, then open any event for its time, price and a link to the host's own page. You can also choose your country from the menu or tap a light on the world map.";
+/* Dec 4 2026 (Matt: "optimize the SEO title and description for today and this weekend searches, with the exact dates,
+   for max conversion"). The dates are U.S. Eastern days, like the rest of the hub's numbers.
+   Fri: "Christmas Events Near Me Today & This Weekend: Dec 4 to 6"; Sat: "... Today & Tomorrow: Dec 5 & 6";
+   Sun: "... Today, Sunday Dec 6"; Mon to Thu: "... This Weekend, Dec 12 & 13 (and Today)". */
+const WDL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const dd = (d) => new Date(d + "T12:00:00Z");
+export function hubSeo(N) {
+  const t = dd(N.day), wd = t.getUTCDay(), w0 = N.wk[0], w1 = N.wk[N.wk.length - 1];
+  const mo = MON[t.getUTCMonth()], dn = (d) => dd(d).getUTCDate(), md = (d) => `${MON[dd(d).getUTCMonth()]} ${dn(d)}`;
+  const same = dd(w1).getUTCMonth() === t.getUTCMonth();
+  const D = (d) => `${md(d)}`, today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, nT = N.today ? f(N.today) + " " : "", nW = N.weekend ? f(N.weekend) + " " : "";
+  const w1s = same ? String(dn(w1)) : md(w1);
+  let title, lead;
+  if (wd === 5) { title = `Christmas Events Near Me Today & This Weekend: ${mo} ${t.getUTCDate()} to ${w1s}`; lead = `${nT}Christmas events near you today (${today}) and ${nW}this weekend (${D(w0)} and ${w1s})`; }
+  else if (wd === 6) { title = `Christmas Events Near Me Today & Tomorrow: ${mo} ${t.getUTCDate()} & ${w1s}`; lead = `${nW}Christmas events near you this weekend: today (${today}) and tomorrow (Sun, ${md(w1)})`; }
+  else if (wd === 0) { title = `Christmas Events Near Me Today, Sunday ${mo} ${t.getUTCDate()}`; lead = `${nT}Christmas events near you today (${today})`; }
+  else { const s1 = dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1); title = `Christmas Events Near Me This Weekend, ${D(w0)} & ${s1}`; lead = `${nW}Christmas events near you this weekend (Sat, ${D(w0)} and Sun, ${md(w1)}) and ${nT}today (${today})`; }
+  let desc = `${lead}: Santa visits, tree lightings, light shows and markets, with times, prices and what's free.`;
+  if (desc.length > 158) desc = `${lead}: Santa, tree lightings, lights and markets, with times and prices.`;
+  if (desc.length > 158) desc = `${lead}: Santa, lights and markets, with times and prices.`;
+  return { title, desc };
+}
 export function hubCopy(html, N) {
   if (!netOk(N) || html.includes('id="xn-how-css"')) return html;
   let out = String(html);
   const day = SD(N.day);
   // search result snippet: what you get, then the numbers (155 characters or fewer)
-  let desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets, light shows and parades. ${f(N.free)} are free.`;
-  if (desc.length > 158) desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets and parades. Updated ${day}.`;
+  // the search result: today and this weekend with their exact dates (hubSeo)
+  const seo = hubSeo(N), desc = seo.desc;
   out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(desc) + b);
+  out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
+  out = out.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b);
   // the header: what this is, and what to do
   out = out.replace(/<p class="rtt-lp__eyebrow">[^<]*(?:<[^/][^>]*>[^<]*<\/[a-z]+>[^<]*)*<\/p>/, `<p class="rtt-lp__eyebrow">Christmas 2026 · Updated ${day} · Every event checked on the host&rsquo;s own page</p>`);
   out = out.replace(/<p class="rtt-lp__lede">[\s\S]*?<\/p>/, `<p class="rtt-lp__lede">Type your town below to see the Christmas events near you: Santa visits, tree lightings, Christmas markets, light shows, parades and The Nutcracker. ${f(N.events)} events in ${f(N.cities)} cities across ${f(N.countries)} countries, each with the date, time, price and a link to the host. ${f(N.free)} of them are free.</p>`);
