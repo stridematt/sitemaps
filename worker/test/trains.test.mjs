@@ -880,3 +880,16 @@ console.log(`${n} train tests passed`);
   assert.equal(FH.fhdnLink("tvrail", 257268), "https://fareharbor.com/embeds/book/tvrail/items/257268/?asn=fhdn&asn-ref=rallytakesthetrain-usd&ref=rallytakesthetrain-usd&bookable-only=yes&full-items=yes&marketplace=yes&flow=no");
   console.log("fhdn links ok");
 }
+
+// Dec 4 2026: no organizer phone numbers or emails, in the data or on the guide cards
+{
+  const assert = (await import("node:assert/strict")).default;
+  assert.equal(TR.trScrub("Book by phone at (775) 289-2085 or online."), "Book by phone or online.");
+  assert.equal(TR.trScrub("free, the train is accessible (call 844-743-3759 for ADA seating), and"), "free, the train is accessible, and");
+  assert.equal(TR.trScrub("should call (603) 745-2135 ahead of time."), "should call the railroad ahead of time.");
+  assert.equal(TR.trScrub("Ticket problems go to tickets@mrym.org by email;"), "Ticket problems go to the railroad by email;");
+  assert.equal(TR.trScrub("December 5, 2026 at 5:30 pm; $2,500 to $5,000"), "December 5, 2026 at 5:30 pm; $2,500 to $5,000");
+  const g = TR.trScrubHtml('<a href="tel:555-123-4567">x</a><section class="rtt-pe-ride"><p>Call 262-642-3263 with questions. <a href="https://x.test/555-123-4567">site</a></p></section>');
+  assert.ok(g.includes("Call the railroad with questions.") && g.includes('href="https://x.test/555-123-4567"') && g.includes('href="tel:555-123-4567"'));
+  console.log("ok no phone numbers or emails");
+}
