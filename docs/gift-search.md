@@ -17,7 +17,7 @@ Kelsey's hand-picked gifts always come first. Everything else is labelled "More 
   the one? Search more..." box under the list, with prompts that match the guide (stocking stuffers, games,
   outdoor, art, STEM). Gifts already on that page are left out of the results.
 - **Results**: Kelsey's picks are cards (emoji placeholder, price tier, brand, best for, her note, "Worth
-  knowing"). Everything else is a compact "More ideas" row with category, ages and a "Find on Amazon" link. Links
+  knowing"). Everything else is a compact "More ideas" row with category, ages and a "Check price" link. Links
   use `rel="sponsored nofollow noopener"`. There is a loading state, a "no exact match" message that links to the
   full age guide, and a link to "all the best gifts for N year olds".
 - The Black Friday and Cyber Monday banner is removed at runtime from Christmas guide pages.
