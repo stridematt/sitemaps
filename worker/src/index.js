@@ -1,5 +1,6 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy } from "./hubnet.js";
+import { hubAdsLean } from "./hubads.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -9764,9 +9765,11 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // city guides: a hub search link ending in #xf-<type> opens on that filter (xfHash, src/hubsearch.js)
           { const xp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(xp) || /^\/christmas-events\/[a-z0-9-]+$/.test(xp)) { try { out = xfHash(out); } catch (e) {} } }
           // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
-          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); }
+          if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); }
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
-            try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); } }
+            try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); }
+            // Dec 4 2026: no banners on the hub; one in-feed ad once a visitor uses a feature (hubads.js)
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}

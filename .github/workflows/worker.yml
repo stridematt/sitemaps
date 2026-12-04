@@ -86,6 +86,7 @@ jobs:
           node test/hubdata.test.mjs || rc=1
           node test/hubsearch.test.mjs || rc=1
           node test/hubnet.test.mjs || rc=1
+          node test/hubads.test.mjs || rc=1
           exit $rc
 
       - name: Full tests (Miniflare, the bundle as deployed)
