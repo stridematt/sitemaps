@@ -276,11 +276,22 @@ function trSchedules(t) {
 }
 // Page titles always carry the town (and the state when it fits): 30+ rides are all "The Polar Express Train Ride",
 // and a title without the town is the same title on every one of them.
+// ride titles lead with how people search: "Polar Express Hood River, OR 2026" for licensed rides, "<Town> Christmas Train
+// 2026: <Ride>" for the rest (Search Console: "boone iowa christmas train", "christmas train boone iowa", Dec 3 2026)
 function trTitleOpts(nm, t) {
-  const town = String(t.town || "").split(" to ")[0], st = t.st, sh = nm.replace(/\s+(?:at|on)\s+.*$/i, "");
-  const o = town ? [`${nm} ${town}, ${st} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${town} ${TR_YEAR}: Dates, Tickets & Prices`, `${nm} ${town}, ${st} ${TR_YEAR}: Dates & Tickets`, `${nm} ${town} ${TR_YEAR}: Dates & Tickets`,
-    `${sh} ${town}, ${st} ${TR_YEAR}: Dates & Tickets`, `${sh} ${town} ${TR_YEAR}: Dates & Tickets`, `${sh} ${town}, ${st} ${TR_YEAR}`] : [];
-  return [...o, `${nm} ${TR_YEAR}: Dates, Tickets & Prices`, `${trClip(sh, 45)} ${town} ${TR_YEAR}`.replace(/\s+/g, " ")];
+  const town = /^closest from /i.test(t.town || "") ? "" : String(t.town || "").split(" to ")[0], st = t.st, Y = TR_YEAR;
+  let sh = nm.replace(/\s+(?:at|on)\s+.*$/i, "").replace(/!/g, "").trim();
+  if (/^(?:the )?(?:christmas|holiday|santa)$/i.test(sh)) sh = "";
+  const sn = TR_STATE_NAMES[st] || st, kind = /trolley/i.test(nm) ? "Christmas Trolley" : t.santa && !t.evening ? "Santa Train" : "Christmas Train";
+  const o = [];
+  if (town && t.licensed) o.push(`Polar Express ${town}, ${st} ${Y}: Dates, Tickets & Prices`, `Polar Express ${town}, ${sn} ${Y}: Dates & Tickets`, `Polar Express ${town}, ${st} ${Y}: Dates & Tickets`, `Polar Express ${town} ${Y}: Dates & Tickets`);
+  else if (town && !sh) o.push(`${town}, ${st} ${t.santa && !t.evening ? "Santa Train" : "Christmas Train"} ${Y}: Dates, Tickets & Prices`, `${town}, ${st} ${t.santa && !t.evening ? "Santa Train" : "Christmas Train"} ${Y}: Dates & Tickets`);
+  else if (town && (sh.toLowerCase().includes(town.toLowerCase()) || /^(?:the )?(?:santa|christmas|holiday) (?:train|express|trolley|special)s?$/i.test(sh))) {
+    const lead = sh.toLowerCase().includes(town.toLowerCase()) ? `${sh}, ${st}` : `${town}, ${st} ${sh.replace(/^the /i, "")}`;
+    o.push(`${lead} ${Y}: Dates, Tickets & Prices`, `${lead} ${Y}: Dates & Tickets`);
+  } else if (town) o.push(`${town}, ${st} ${kind} ${Y}: ${sh} Dates & Tickets`, `${town} ${kind} ${Y}: ${sh} Dates & Tickets`, `${sh}, ${town} ${st} ${Y}: Dates & Tickets`, `${town}, ${st} ${kind} ${Y}: ${sh}`, `${sh} ${town}, ${st} ${Y}: Dates & Tickets`, `${sh} ${town} ${Y}: Dates & Tickets`);
+  if (town) o.push(`${town}, ${st} ${kind} ${Y}: Dates & Tickets`, `${town} ${kind} ${Y}: Dates & Tickets`);
+  return [...o, `${nm} ${Y}: Dates, Tickets & Prices`, `${trClip(sh || nm, 45)} ${town} ${Y}`.replace(/\s+/g, " ")];
 }
 function trEvent(t, day, url, eventId) {
   const id = eventId || url + "#event";
@@ -437,20 +448,42 @@ function trPickAudience(list, day) {
 function trLink(t) { return `<a href="${trEsc(t.page)}">${trEsc(trShortName(t))}</a>${t.town ? ` in ${trEsc(t.town)}` : ""}`; }
 
 /* ---------- state guide (/blog/christmas-train-ride-<state>) ---------- */
-function trTitleState(sn, c) {
-  const opts = c.licensed
-    ? [`${sn} Christmas Train Rides ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${TR_YEAR}: Polar Express & More`]
-    : [`${sn} Christmas Train Rides ${TR_YEAR}: ${c.trains} for Kids, Families & Couples`, `${sn} Christmas Trains ${TR_YEAR}: ${c.trains} for Kids, Families & Couples`, `${sn} Christmas Train Rides ${TR_YEAR}: ${c.trains} Santa Trains Near You`, `${sn} Christmas Trains ${TR_YEAR}: ${c.trains} Rides Near You`];
-  if (c.licensed && c.trains === c.licensed) opts.unshift(`${sn} Polar Express Train Rides ${TR_YEAR}: Dates & Tickets`);
-  return opts.find((x) => x.length <= 65) || opts[opts.length - 1];
+// Dec 3 2026 (Search Console): state guides sit at positions 5 to 9 for "christmas train <state>", "polar express <state>"
+// and "polar express <town>" with low click rates. Titles and descriptions now name the towns with the licensed Polar
+// Express (or, without one, the state's best-known Christmas train towns) and say what is still on sale and when checked.
+function trTownList(list, n) {
+  const lic = [...new Set(list.filter((t) => t.licensed && t.town).map((t) => String(t.town).split(" to ")[0]))];
+  const rest = [...new Set(list.filter((t) => !t.licensed && t.town).sort((a, b) => (b.steam - a.steam) || (b.departures || 0) - (a.departures || 0) || a.name.localeCompare(b.name)).map((t) => String(t.town).split(" to ")[0]))];
+  return { lic: lic.slice(0, n), rest: rest.filter((x) => !lic.includes(x)).slice(0, n) };
 }
-function trDescState(sn, c) {
-  const bits = [c.licensed ? `${trPlural(c.licensed, "licensed Polar Express ride")}` : null, c.santa ? `${c.santa} with Santa` : null, c.steam ? `${c.steam} steam` : null].filter(Boolean).join(", ");
+function trJoin(a) { return a.length < 2 ? a.join("") : `${a.slice(0, -1).join(", ")} & ${a[a.length - 1]}`; }
+function trTitleState(sn, c, list) {
+  const L = list ? trTownList(list, 3) : { lic: [], rest: [] }, Y = TR_YEAR;
+  const opts = [];
+  if (c.licensed && L.lic.length) {
+    for (let k = Math.min(3, L.lic.length); k >= 1; k--) {
+      const tw = trJoin(L.lic.slice(0, k));
+      opts.push(`${sn} Christmas Trains & Polar Express ${Y}: ${tw}`, `Polar Express ${sn} ${Y}: ${tw} + ${c.trains - c.licensed} Santa Trains`, `${sn} Polar Express & Christmas Trains ${Y}: ${tw}`);
+    }
+  }
+  if (!c.licensed && L.rest.length) for (let k = Math.min(3, L.rest.length); k >= 1; k--) { const tw = L.rest.slice(0, k).join(", "); opts.push(`${sn} Christmas Train Rides ${Y}: ${tw} & More`, `${sn} Christmas Trains ${Y}: ${tw} & More`); }
+  if (c.licensed) opts.push(`${sn} Christmas Train Rides ${Y}: Polar Express & ${c.trains - c.licensed} More`, `${sn} Christmas Trains ${Y}: Polar Express & More`);
+  opts.push(`${sn} Christmas Train Rides ${Y}: ${c.trains} for Kids, Families & Couples`, `${sn} Christmas Trains ${Y}: ${c.trains} Rides Near You`);
+  if (c.licensed && c.trains === c.licensed) opts.unshift(`${sn} Polar Express Train Rides ${Y}: ${trJoin(L.lic.slice(0, 2))}`);
+  return opts.find((x) => x.length <= 65 && x.length >= 30) || opts.find((x) => x.length <= 65) || opts[opts.length - 1];
+}
+function trDescState(sn, c, list, day) {
+  const L = list ? trTownList(list, 3) : { lic: [], rest: [] };
+  const open = list && day ? list.filter((t) => trCmpState(t, day)[0] <= 1).length : null;
+  const ck = list ? list.map(trChecked).filter(Boolean).sort().pop() : "";
+  const lead = c.licensed && L.lic.length ? `The Polar Express in ${trJoin(L.lic)}, plus ${c.trains - c.licensed} more ${sn} Christmas trains` : `${c.trains} ${sn} Christmas trains${L.rest.length ? ` in ${trJoin(L.rest)} and more` : ""}`;
+  const tail = [open != null ? `${open} still on sale` : "", isFinite(c.low) ? `from $${c.low}` : "", ck ? `checked ${trMonDay(ck)}` : ""].filter(Boolean).join(", ");
   const opts = [
-    `${c.trains} Christmas train rides in ${sn} for ${TR_YEAR}${bits ? `: ${bits}` : ""}${isFinite(c.low) ? `, from $${c.low}` : ""}. Dates, prices and tickets for kids, families and couples near you.`,
-    `${c.trains} Christmas train rides in ${sn} for ${TR_YEAR}${bits ? `: ${bits}` : ""}. Dates, prices and tickets for kids, families and couples.`,
+    `${lead} for ${TR_YEAR}: dates, times, prices and sold-out days${tail ? `, ${tail}` : ""}.`,
+    `${lead} for ${TR_YEAR}: dates, prices and tickets${tail ? `, ${tail}` : ""}.`,
+    `${lead}: ${TR_YEAR} dates, prices and tickets.`,
     `${c.trains} Christmas train rides in ${sn} for ${TR_YEAR}: dates, prices and tickets for kids, families and couples.`];
-  return opts.find((x) => x.length <= 160) || trClip(opts[2], 158);
+  return opts.find((x) => x.length <= 160) || trClip(opts[opts.length - 1], 158);
 }
 function trGuideHero(st, list, day, U, T0) {
   const sn = TR_STATE_NAMES[list[0].st] || st, c = trCounts(list, day), wk = trWeekend(day);
@@ -1114,7 +1147,7 @@ async function trGuideLayer(html, st, T, env) {
   const list = T.byState.get(st); if (!list || !list.length) return null;
   const url = TR_SITE + trGuideUrl(st), day = trLocal(list[0].tz).day, sn = TR_STATE_NAMES[list[0].st];
   const c = trCounts(list, day), img = await trImage(env, `trains/${st}`);
-  let out = trSetMeta(html, { title: trTitleState(sn, c), desc: trDescState(sn, c), img });
+  let out = trSetMeta(html, { title: trTitleState(sn, c, list), desc: trDescState(sn, c, list, day), img });
   out = out.replace(/(<h1 class="entry-title[^"]*"[^>]*>)[\s\S]*?(<\/h1>)/, `$1Christmas Train Rides in ${trEsc(sn)} for Kids, Families and Couples (${TR_YEAR})$2`);
   const at = out.search(/<div class="rtt-post" id="rtt-post-christmas-train-ride-/);
   if (at < 0) return null;
@@ -2000,8 +2033,16 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const tail = off ? ` ${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}` : ` ${TR_YEAR}: Dates & Tickets`;
   const titles = !off ? trTitleOpts(nm, t) : [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}`, `${nm}${tail}`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
   const title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
-  const descs = off && t.status_note ? [`${nm} in ${t.town}, ${t.st}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`] : [`${nm} in ${t.town}, ${t.st}, ${TR_YEAR}: ${trSpan(t) || "dates"}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for kids, families and couples.`,
-    `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${trPrice(t) ? `, ${trPrice(t).toLowerCase()}` : ""}. Dates, tickets and tips for families.`];
+  // Dec 3 2026: lead with the town search pattern, then what a searcher needs today (next train, seats, price)
+  const dTown = String(t.town || "").split(" to ")[0], dLead = t.licensed && dTown ? `The Polar Express in ${dTown}, ${t.st}` : dTown && nm.toLowerCase().includes(dTown.toLowerCase()) ? `${nm}, ${t.st}` : `${nm} in ${t.town}, ${t.st}`;
+  const dNext = trDeps(t).map(([d]) => d).find((d) => d >= day), dCs = trCmpState(t, day);
+  const dNow = dCs[2] === "ended" ? `Over for ${TR_YEAR}` : [dNext && t.exact && new Set(trDeps(t).map(([d]) => d)).size > 1 ? `next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(dNext)]} ${trMonDay(dNext).replace(/^(\w{3})\w+/, "$1")}` : "", dCs[2] === "sold" ? "sold out" : dCs[2] === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
+  const dPrice = trPrice(t) ? trPrice(t).replace(/^(\w)/, (m) => m.toLowerCase()) : "";
+  const descs = off && t.status_note ? [`${dLead}: ${t.status_note} What it is like, and other Christmas trains near ${t.town}.`, `${dLead}: ${t.status_note} Other Christmas trains near ${dTown || t.town}.`, `${dLead}: ${t.status_note}`] : [
+    `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. ${t.santa ? "Santa on board. " : ""}Times, tickets and what to know for families.`,
+    `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. Times, tickets and tips for families.`,
+    `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}. Times, tickets and tips for families.`,
+    `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${dPrice ? `, ${dPrice}` : ""}. Dates, tickets and tips for families.`];
   const desc = descs.find((x) => x.length <= 160) || trClip(descs[descs.length - 1], 158);
   const [own, moved] = trStoryOwn(t, T), sisHtml = trSisterHtml(t, T, day, moved);
   const faq = own && own.qa && own.qa.length ? own.qa : trFaq(t, day);

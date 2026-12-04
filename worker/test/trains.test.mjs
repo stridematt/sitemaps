@@ -202,8 +202,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
 {
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
   assert.ok(h);
-  assert.ok(title(h).length <= 65, title(h)); assert.match(title(h), /New York Christmas Train Rides 2026: Polar Express & 3 More|Polar Express &amp; 3 More/);
-  assert.ok(desc(h).length <= 160 && /kids, families and couples/.test(desc(h)), desc(h));
+  assert.ok(title(h).length <= 65, title(h)); assert.match(title(h), /New York Christmas Trains &(?:amp;)? Polar Express 2026: Utica/, "the licensed ride's town in the title (Search Console, Dec 3 2026)");
+  assert.ok(desc(h).length <= 160 && /^The Polar Express in Utica, plus 3 more New York Christmas trains for 2026: .*still on sale/.test(desc(h)), desc(h));
   assert.match(h, /<h1 class="entry-title[^>]*>Christmas Train Rides in New York for Kids, Families and Couples \(2026\)<\/h1>/);
   assert.equal((h.match(/<h1\b/g) || []).length, 1);
   assert.ok(h.indexOf('id="rtt-tr-guide"') > h.indexOf("</svg>") && h.indexOf('id="rtt-tr-guide"') < h.indexOf("<p>Intro."), "the hero opens the article, after the lights");
@@ -245,7 +245,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
   assert.ok(h);
   assert.equal((h.match(/<h1\b/g) || []).length, 1);
-  assert.ok(title(h).length <= 65 && /The Polar Express Train Ride Utica 2026: Dates, Tickets & Prices/.test(title(h)), title(h));
+  assert.ok(title(h).length <= 65 && /^Polar Express Utica, NY 2026: Dates, Tickets & Prices$/.test(title(h)), title(h));
   assert.ok(desc(h).length <= 160);
   assert.match(h, new RegExp(`<link rel="canonical" href="${SITE}${t.page}"`));
   assert.ok(!/BlogPosting/.test(h), "the guide's article data does not follow it onto the ride page");
