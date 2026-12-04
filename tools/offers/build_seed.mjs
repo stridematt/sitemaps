@@ -23,7 +23,7 @@ for (const [path, [, items]] of Object.entries(BA)) {
     const id = `fareharbor:${co}:${item}`, kinds = (m[3] + (m[2] === "group" && !/\bprivate\b/.test(m[3]) ? " private" : "")).trim();
     out.push(`INSERT INTO offers (id, provider, company, item, name, operator, place, lat, lng, cell4, cell5, cc, region, tz, city_path, kinds, ages, duration, basis, price_text, currency, blurb, image, tier, status) VALUES (${[id, "fareharbor", co, String(item), name, by, where, g[0], g[1], geohash(g[0], g[1], 4), geohash(g[0], g[1], 5), "US", rg, TZ_ID[item] || tz, path, kinds, m[1], m[0], m[2], price, "USD", blurb, img, "reviewed", "live"].map(q).join(", ")})`
       + ` ON CONFLICT(id) DO UPDATE SET name=excluded.name, operator=excluded.operator, place=excluded.place, lat=excluded.lat, lng=excluded.lng, cell4=excluded.cell4, cell5=excluded.cell5, tz=excluded.tz, city_path=excluded.city_path, kinds=excluded.kinds, ages=excluded.ages, duration=excluded.duration, basis=excluded.basis, price_text=excluded.price_text, blurb=excluded.blurb, image=excluded.image, updated_at=datetime('now');`);
-    out.push(`INSERT OR IGNORE INTO offer_avail (offer_id, price_low) VALUES (${q(id)}, ${q(low)});`);
+    out.push(`INSERT INTO offer_avail (offer_id, price_low) VALUES (${q(id)}, ${q(low)}) ON CONFLICT(offer_id) DO UPDATE SET price_low=excluded.price_low;`);
     n++;
   }
 }

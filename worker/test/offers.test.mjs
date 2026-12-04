@@ -56,7 +56,11 @@ for (let i = 0; i < 3; i++) { const r = await offersTick(env, now, fake); total 
 assert.equal(total, 61, "every offer checked once across runs of 40");
 assert.ok(calls.every((c) => c.startsWith("https://fareharbor.com/api/embed/")));
 const a = await db.prepare("SELECT * FROM offer_avail WHERE offer_id='fareharbor:empirestatecarriageride:725436'").first();
-assert.equal(a.next_open, "2026-12-05"); assert.equal(a.open_days, 2); assert.equal(a.price_low, 25); assert.equal(a.price_high, 45);
+assert.equal(a.next_open, "2026-12-05"); assert.equal(a.open_days, 2); assert.equal(a.price_low, 225, "a reviewed price is kept");
+db.exec("UPDATE offers SET tier='auto' WHERE id='fareharbor:austinboatadventures:694005'; UPDATE offer_avail SET due_at='1970-01-01T00:00:00Z' WHERE offer_id='fareharbor:austinboatadventures:694005'");
+await offersTick(env, now, fake);
+const au = await db.prepare("SELECT * FROM offer_avail WHERE offer_id='fareharbor:austinboatadventures:694005'").first();
+assert.equal(au.price_low, 25); assert.equal(au.price_high, 45); assert.ok(au.priced_at, "auto offers take the seller's price");
 assert.equal(a.due_at, "2026-12-04T22:00:00Z");
 const bad = await db.prepare("SELECT * FROM offer_avail WHERE offer_id='fareharbor:brooklynunpluggedtours:128260'").first();
 assert.equal(bad.fails, 1); assert.equal(bad.checked_at, null);
@@ -84,7 +88,7 @@ assert.equal((await bookRedirect(new Request("https://x.test/__rtt/book/javascri
 
 const h = await (await offersHealth(env, now)).json();
 assert.equal(h.offers.find((x) => x.status === "live").n, 61);
-assert.ok(h.runs.length === 2 && h.top_clicks_7d[0].n === 2 && h.stale === 1);
+assert.ok(h.runs.length === 3 && h.top_clicks_7d[0].n === 2 && h.stale === 1);
 
 // without the database everything stays quiet
 assert.equal(await offersTick({}, now, fake), null);
