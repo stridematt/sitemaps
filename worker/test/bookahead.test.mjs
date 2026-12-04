@@ -87,6 +87,9 @@ console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks
   assert.ok(PROVIDERS.fareharbor.link({ company: "x", item: 1, currency: "EUR" }).includes("asn=fhdn-eur"));
   assert.equal(baMoney(41, "EUR"), "€41"); assert.equal(baMoney(93.85, "EUR", "fr"), "93,85 €"); assert.equal(baMoney(21), "$21");
   assert.equal(baWhen("2026-12-05", "2026-12-31", "fr"), "du 5 au 31 déc.");
+  // Dec 4 2026: German (Frankfurt)
+  assert.equal(baMoney(33.61, "EUR", "de"), "33,61\u00a0€"); assert.equal(baWhen("2026-12-05", "2026-12-31", "de"), "5. bis 31. Dez.");
+  assert.equal(baWhen("2026-12-05", "2027-01-03", "de"), "5. Dez. bis 3. Jan."); assert.equal(baWhen("2026-12-06", null, "de"), "6. Dez.");
   assert.equal(baWhen("2026-12-05", "2027-01-01", "fr"), "du 5 déc. au 1er janv.");
   const FRP = "/noel-avec-les-enfants/paris", ENP = BA_ALIAS[FRP].path;
   assert.ok(EXT_PAGES.has(FRP) && EXT_PAGES.has(ENP));
@@ -101,5 +104,13 @@ console.log("ok book ahead", Object.keys(BA).length, "guides,", ids.size, "picks
   assert.ok(f.includes("Visites et sorties de Noël à réserver à Paris") && f.includes("<b>93,85 €</b>le tuk-tuk") && f.includes("du 5 au 30 déc.") && f.includes("Voir les dates"));
   assert.ok(f.includes("Prochaine date") && !f.includes("Next open") && f.includes('"inLanguage":"fr"'));
   assert.equal(baFromRows(FRP, [row], now, "fr"), null, "no French text: not on the French guide");
+  // Dec 4 2026: the German Frankfurt guide reads the English Frankfurt guide's offers in German
+  const DEP = "/weihnachten-mit-kindern/frankfurt", DEN = BA_ALIAS[DEP].path;
+  assert.ok(EXT_PAGES.has(DEP) && EXT_PAGES.has(DEN) && BA_ALIAS[DEP].lang === "de");
+  const de = { t_name: "Adventswanderung", t_place: "Frankfurt", t_price_text: "93,85 € pro Gruppe", t_blurb: "Eine Stunde.", t_duration: "1 Std.", t_ages: "Ab 2 Jahren" };
+  const g = bookAhead(pg, DEP, "2026-12-04", baFromRows(DEP, [{ ...row, city_path: DEN, ...de }], now, "de"));
+  assert.ok(g.includes("Weihnachtliche Touren und Erlebnisse in Frankfurt") && g.includes("5. bis 30. Dez.") && g.includes("Termine ansehen"));
+  assert.ok(g.includes("Nächster Termin") && !g.includes("Next open") && !g.includes("Prochaine") && g.includes('"inLanguage":"de"'));
+  assert.equal(baFromRows(DEP, [row], now, "de"), null, "no German text: not on the German guide");
 }
 console.log("bookahead Paris ok");

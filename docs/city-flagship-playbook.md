@@ -654,6 +654,13 @@ share image, town headings and "A story for the drive home". Rebuild it like thi
 6. Internal links in and out, all train pages and museums, the nearby-towns paragraph, and merge duplicates (6).
    Test every link for a direct 200.
 7. Worker: add the path to `EXT_PAGES`, check that the `FOLDS` labels name the city, then test and open a PR (7).
+7b. **Book ahead (FareHarbor offers), required for every new city page** (Matt, Dec 4 2026: "make it part of the
+   process for all new city pages"). Run `tools/offers/scan_city.js` in the FareHarbor Marketplace tab with the city's
+   box and its Christmas words, check the candidates' open dates from a fareharbor.com tab, write
+   `tools/offers/cities/<city>.json` (every listing read, what was kept and why the rest were left out, even when
+   nothing is kept), and run `node tools/offers/build_city.mjs <city>`. Ship the SQL in the city's PR and give Matt the
+   `rally-offers` command. A second-language guide needs its `BA_ALIAS` row (bookahead.js) and `offer_text` in that
+   language (English, French and German are built in). Section 14.x has the details.
 8. QA (9). Fix and re-check.
 9. Release the new event pages from `RTT_NOINDEX` once Matt has reviewed them.
 10. Write what you did and anything new you learned into this file.
@@ -704,6 +711,10 @@ So a city build never fights it:
 20. The "Watch Christmas happen live" card is under the intro and every Christmas Live link has `?city=`.
 21. Open one of the city's event pages: the rail shows and its live card names the right town.
 22. On the hub, search the city: the panel shows its events and a live card; the city sits in the folded lists.
+23. Book ahead: `tools/offers/cities/<city>.json` exists with a dated scan. When offers were kept, the guide shows
+    `#rtt-book` within about 10 minutes of the SQL run (and the second-language guide shows it in its own words);
+    `/__rtt/ba-avail?p=<path>` answers `"src":"db"`. When none were kept, the file says why, and the city is scanned
+    again on the next pass (FareHarbor adds Christmas listings through December).
 
 ---
 
@@ -787,4 +798,14 @@ The "Book ahead" section and the hub's Featured row both read the **rally-offers
 1. **Find the listings** in the FareHarbor Marketplace (partner.fareharbor.com, signed in as hello@). The list API is `partner-be.fareharbor.com/api/item/?page_size=100&ne_lat=…&ne_lng=…&sw_lat=…&sw_lng=…` (same-origin from the dashboard tab). Read every listing in the city box for Christmas words in name, summary and headline, in English and the local language (Noël, Weihnachten, Navidad). Keep only family outings with open dates this season (`fareharbor.com/api/embed/<co>/bookability/v1/`, run from a fareharbor.com tab) and read each price list (`price-preview/per-item/v2`).
 2. **Currency decides the affiliate link.** The Marketplace gives EUR listings `asn=fhdn-eur` (USD ones `asn=fhdn`); the `ref` stays `rallytakesthetrain-usd`. `fhAsn(currency)` in `offers.js` builds it, so set `currency` right on every offer.
 3. **One offer row, one city_path (the English guide).** The other-language guide is an alias in `BA_ALIAS` (bookahead.js) that reads the English guide's offers in its own words from `offer_text` (one row per offer and language). An offer with no `offer_text` row stays off that guide. Prices in French are written `41 €` with a narrow no-break space, dates "du 5 au 31 déc.".
-4. **Ship as SQL** from a builder script (`tools/offers/build_paris.mjs` is the model): `cc`, `region`, `tz` (Europe/Paris), `currency`, English copy on `offers`, the translation on `offer_text`. Matt runs it with `npx wrangler d1 execute rally-offers --remote --file tools/offers/<city>-<date>.sql`. The offers cron fills open dates within about 10 minutes; nothing shows until then (no checked dates means not visible).
+German (Frankfurt, Dec 4 2026) is built in too: `41 €` with a no-break space, dates "5. bis 31. Dez.", the page
+script says "Nächster Termin". A new language needs its words in `BA_T`, a page script like `BA_JS_DE` and a branch in
+`baWhen` and `baMoney`.
+
+**Frankfurt, Dec 4 2026: nothing kept.** 43 listings in the box (49.90 to 50.30 N, 8.30 to 9.10 E), 2 with Christmas
+words: the Fackel-Glühwein-Wanderung (cult-touren 130931, no open dates) and the Advent walk with Icelandic ponies
+(cult-touren 154154, one date, meets in Dietzenbach, outside Frankfurt, and the listing doesn't say whether that date is
+the Advent walk). Both guides are wired (`BA_ALIAS`), so offers show as soon as a row is added.
+
+4. **Ship as SQL** from the builder (`node tools/offers/build_city.mjs <city>` reads `tools/offers/cities/<city>.json`;
+   `tools/offers/build_paris.mjs` was the first one): `cc`, `region`, `tz` (Europe/Paris), `currency`, English copy on `offers`, the translation on `offer_text`. Matt runs it with `npx wrangler d1 execute rally-offers --remote --file tools/offers/<city>-<date>.sql`. The offers cron fills open dates within about 10 minutes; nothing shows until then (no checked dates means not visible).

@@ -214,6 +214,7 @@ const SYM = { USD: "$", EUR: "€", GBP: "£", CAD: "C$", AUD: "A$" };
 // "$21", "€41", or in French "41 €" and "93,85 €" (narrow no-break space before the sign, comma decimals)
 export function baMoney(n, cur = "USD", lang = "en") {
   const v = Number.isInteger(n) ? String(n) : n.toFixed(2), c = String(cur || "USD").toUpperCase(), sym = SYM[c] || c + " ";
+  if (lang === "de") return v.replace(".", ",") + "\u00a0" + (SYM[c] || c);   // German: "41 €", "93,85 €"
   return lang === "fr" ? v.replace(".", ",") + "\u202f" + (SYM[c] || c) : sym + v;
 }
 const money = (n) => baMoney(n);
@@ -240,6 +241,17 @@ const BA_T = {
     ldName: (c) => `Visites et sorties de Noël à réserver à ${c}`, tourist: "Familles",
     kinds: { lights: "Illuminations", water: "Sur l’eau", santa: "Père Noël", animals: "Animaux", show: "Spectacles", history: "Histoire", private: "Rien que vous" } },
 };
+// Dec 4 2026: German for the German guides (Frankfurt), same shape as French
+BA_T.de = { after: "Nach Weihnachten frei", see: "Preise ansehen", onPage: "auf der Buchungsseite", from: "Ab ", group: "Ein Preis für die ganze Gruppe",
+  btn: "Termine ansehen", sr: (n) => ` und ${n} bei FareHarbor buchen (neuer Tab)`, low: "Günstigster Preis", soon: "Bald vorbei",
+  more: (n, c) => `${n} weitere Angebote in ${c} anzeigen`, all: "Alle", under: (m) => `Unter ${m}`, only: "Nur anzeigen",
+  kicker: "Vorab buchen", h: (c) => `Weihnachtliche Touren und Erlebnisse in ${c} zum Vorab-Buchen`,
+  lede1: (c) => `Ein weihnachtliches Angebot bei ${c} verkauft Tickets mit festem Termin online, deshalb lohnt es sich, vorher zu buchen. Die Termine darunter kommen aus dem Buchungskalender.`,
+  lede: (n, c) => `${n} weihnachtliche Touren und Ausflüge in und um ${c} verkaufen Tickets mit festem Termin, und die besten Abende sind zuerst weg. Jede Karte zeigt den nächsten freien Termin laut Buchungskalender, den Preis und ob er pro Person oder für die ganze Gruppe gilt.`,
+  none: "Dazu passt nichts. Tippen Sie auf Alle, um alles zu sehen.",
+  aff: "Die Termine kommen aus dem Buchungskalender des jeweiligen Anbieters und werden mehrmals am Tag geprüft; die Buchungsseite zeigt immer den aktuellen Preis. Die Tickets verkauft jeder Anbieter über FareHarbor. Wenn Sie über diese Links buchen, erhält Rally eventuell eine Provision von FareHarbor, ohne Mehrkosten für Sie. Sie entscheidet nie darüber, was wir zeigen.",
+  ldName: (c) => `Weihnachtliche Touren und Erlebnisse in ${c} zum Vorab-Buchen`, tourist: "Familien",
+  kinds: { lights: "Lichter", water: "Auf dem Wasser", santa: "Nikolaus", animals: "Tiere", show: "Shows", history: "Geschichte", private: "Nur Ihre Gruppe" } };
 const baT = (lang) => BA_T[lang] || BA_T.en;
 const SHOW = 3;
 
@@ -371,6 +383,9 @@ if(!window.fetch)return;fetch("/__rtt/ba-avail?p="+encodeURIComponent(location.p
 // French: "Prochaine date : sam. 5 déc. · 11 autres dates"
 const BA_JS_FR = BA_JS_EN.replace(/var D=\[[\s\S]*?var NONE="No open dates right now";/, () => 'var D=["dim.","lun.","mar.","mer.","jeu.","ven.","sam."],M=["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+" "+(+p[2]===1?"1er":+p[2])+" "+M[+p[1]-1]}\nfunction nx(t,ds){return (ds[0]===t?"Libre aujourd’hui":"Prochaine date\u00a0: "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" autre"+(ds.length>2?"s":"")+" date"+(ds.length>2?"s":""):"")}var NONE="Aucune date libre pour le moment";');
 if (BA_JS_FR === BA_JS_EN) throw new Error("book ahead: French script not built");
+// German: "Nächster Termin: Sa., 5. Dez. · 11 weitere Termine"
+const BA_JS_DE = BA_JS_EN.replace(/var D=\[[\s\S]*?var NONE="No open dates right now";/, () => 'var D=["So.","Mo.","Di.","Mi.","Do.","Fr.","Sa."],M=["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+", "+(+p[2])+". "+M[+p[1]-1]}\nfunction nx(t,ds){return (ds[0]===t?"Heute frei":"Nächster Termin: "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" weitere"+(ds.length>2?"":"r")+" Termin"+(ds.length>2?"e":""):"")}var NONE="Gerade keine freien Termine";');
+if (BA_JS_DE === BA_JS_EN) throw new Error("book ahead: German script not built");
 const BA_JS = BA_JS_EN;
 
 export function baHtml(path, today, src = null) {
@@ -396,7 +411,7 @@ export function baHtml(path, today, src = null) {
   }
   const lede = esc(n === 1 ? T.lede1(city) : T.lede(n, city));
   const ld = JSON.stringify(baLd(path, city, items, cur, lang)).replace(/</g, "\\u003c");
-  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">${T.kicker}</p><h2 id="rtt-book-h">${esc(T.h(city))}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">${T.none}</p><p class="rtt-ba__aff">${esc(T.aff)}</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${lang === "fr" ? BA_JS_FR : BA_JS}`;
+  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">${T.kicker}</p><h2 id="rtt-book-h">${esc(T.h(city))}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">${T.none}</p><p class="rtt-ba__aff">${esc(T.aff)}</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${lang === "fr" ? BA_JS_FR : lang === "de" ? BA_JS_DE : BA_JS}`;
 }
 
 // Insert the section after the trains section (before the confirmed-count box). Falls back to before the free
@@ -460,6 +475,11 @@ const MON_FR = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "aoû
 const dFr = (d) => (+d.slice(8, 10) === 1 ? "1er" : String(+d.slice(8, 10)));
 export function baWhen(next, last, lang = "en") {
   if (!next) return "";
+  if (lang === "de") {   // "5. Dez.", "5. bis 31. Dez.", "5. Dez. bis 3. Jan."
+    const M = ["Jan.", "Feb.", "März", "Apr.", "Mai", "Juni", "Juli", "Aug.", "Sept.", "Okt.", "Nov.", "Dez."], d = (x) => +x.slice(8, 10) + ".", m = (x) => M[+x.slice(5, 7) - 1];
+    if (!last || last === next) return `${d(next)} ${m(next)}`;
+    return next.slice(5, 7) === last.slice(5, 7) ? `${d(next)} bis ${d(last)} ${m(last)}` : `${d(next)} ${m(next)} bis ${d(last)} ${m(last)}`;
+  }
   if (lang === "fr") {   // "5 déc.", "du 5 au 31 déc.", "du 5 déc. au 3 janv."
     if (!last || last === next) return `${dFr(next)} ${MON_FR[+next.slice(5, 7) - 1]}`;
     return next.slice(5, 7) === last.slice(5, 7) ? `du ${dFr(next)} au ${dFr(last)} ${MON_FR[+last.slice(5, 7) - 1]}` : `du ${dFr(next)} ${MON_FR[+next.slice(5, 7) - 1]} au ${dFr(last)} ${MON_FR[+last.slice(5, 7) - 1]}`;
@@ -471,6 +491,7 @@ export function baWhen(next, last, lang = "en") {
 // Offers without a translation stay off the translated guide rather than showing in English.
 export const BA_ALIAS = {
   "/noel-avec-les-enfants/paris": { path: "/france-events/paris/best-christmas-activities", lang: "fr", city: "Paris" },
+  "/weihnachten-mit-kindern/frankfurt": { path: "/germany-events/frankfurt/best-christmas-activities", lang: "de", city: "Frankfurt" },
 };
 export function baFromRows(path, rows, now = Date.now(), lang = "en") {
   if (lang !== "en") rows = rows.filter((r) => r.t_name).map((r) => ({ ...r, name: r.t_name, place: r.t_place || r.place, price_text: r.t_price_text || "", blurb: r.t_blurb || "", duration: r.t_duration || "", ages: r.t_ages || "" }));
