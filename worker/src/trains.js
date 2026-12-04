@@ -3046,7 +3046,7 @@ ${cityEvHtml}<p class="rtt-wk__a">${m.ev ? (cityEv && cityEv.length ? "" : `Stay
 ${mapHtml}
 <section class="rtt-wk__sec" id="picks" aria-labelledby="mt-picks"><h2 class="rtt-wk__h2" id="mt-picks">The best Christmas train near ${trEsc(NM)} for your family</h2>${pickHtml}</section>
 <section class="rtt-wk__sec" id="compare" aria-labelledby="mt-cmp"><h2 class="rtt-wk__h2" id="mt-cmp">Compare them by drive time, date and price</h2>${table}</section>
-${wkSec}${cards}${doneSec}${evSec}${trGuideGifts(m.st, NM)}${faq}
+${wkSec}${cards}${doneSec}${evSec}${faq}
 <a class="rtt-ag__all rtt-wk__guide" href="${TR_HUB}"><span>Christmas train rides in every state</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a>
 ${trNextUp()}</div></div><nav class="rtt-jump" aria-label="Jump to a section">${jump.map(([h, l]) => `<a href="#${h}">${l}</a>`).join("")}</nav>${TR_JUMP_JS}${TR_MT_JS}${TR_FOLD_JS()}`;
   // structured data
@@ -3742,12 +3742,67 @@ function trByStateLayer(html, T) {
   out = trNoOutbound(out, T.list);
   // Dec 4 2026: the same Rally header as the state guides (breadcrumb first, no Squarespace category tab or date), and
   // no string of lights, "$1" house card or tag line
+  out = trOneBreadcrumb(out, TR_SITE + "/blog/christmas-train-rides-by-state");
+  try { out = trByStateTidy(out, T, day); } catch (e) { console.log("by-state tidy", e && e.message); }
   try { out = trGuideTop(out, "By state", T.uniq, day); } catch (e) { console.log("by-state top", e && e.message); }
   out = out.replace("</head>", "<style>svg.rtt-lights,.rtt-post>.rtt-house-ad,.rtt-post>.rtt-ad--ftop.rtt-ha-in,.blog-item-wrapper .blog-meta-item--tags{display:none!important}</style></head>");
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_NEAR_JS.replace("rtt-tr-near-js", "rtt-tr-near-js-b") + out.slice(b);
   return out;
 }
 
+/* ---------- the by-state page, tidied (Dec 4 2026, Matt: "whatever gets the best SEO, usability and helpfulness") ----------
+   The page keeps its address (it is what "Christmas train rides by state" and "Polar Express train rides by state"
+   searches land on, and every state guide links to it) and becomes a directory: the Rally header, four numbers, the
+   licensed Polar Express rides state by state, every state by region (folded, each state with its rides), then the two
+   reference sections as drop-downs, the questions and the sources. Out: the "$1" card and the near-you list (the hub's
+   search does that), the short version and the at-a-glance box (the tiles), the town search, the contents list, the
+   watercolor book pages, the shop's stocking stuffers, the Black Friday, decorating and printables rows, and the book
+   promo. */
+function trByStateTidy(html, T, day) {
+  let out = html;
+  const cut = (re) => { for (let k = 0; k < 30; k++) { const r = trCut(out, re); if (!r[1]) break; out = r[0]; } };
+  cut(/<div class="rtt-post__tldr"[^>]*>/); cut(/<nav class="rtt-route-crumb"[^>]*>/); cut(/<div class="rtt-route-facts"[^>]*>/); cut(/<div class="rtt-plan"[^>]*>/);
+  cut(/<nav class="rtt-post__toc"[^>]*>/); cut(/<figure class="rtt-art\b[^"]*"[^>]*>/); cut(/<aside class="rtt-gift"[^>]*>/); cut(/<a class="rtt-decor-row"[^>]*>/);
+  cut(/<div class="rtt-free"[^>]*>/); cut(/<div class="rtt-post__cta"[^>]*>/);
+  out = out.replace(/<!--rtt-bf-row-->[\s\S]*?<!--\/rtt-bf-row-->/g, ""); cut(/<a class="rtt-bf-row"[^>]*>/);
+  // the four numbers and the Polar Express rides by state, in place of the near-you list
+  const live = T.uniq, c = trCounts(live, day), nS = new Set(live.map((t) => t.st)).size, lic = live.filter((t) => t.licensed);
+  const licSt = [...lic.reduce((m, t) => m.set(t.state, [...(m.get(t.state) || []), t]), new Map()).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+  const tiles = `<dl class="rtt-gd__tiles"><div><dt>Christmas trains</dt><dd>${c.trains}<small>in ${nS} states</small></dd></div><div><dt>Polar Express</dt><dd>${lic.length}<small>licensed rides in ${licSt.length} states</small></dd></div><div><dt>This weekend</dt><dd>${c.weekend}<small>trains running</small></dd></div><div><dt>Running today</dt><dd>${c.today}<small>${trEsc(trDateLong(day).replace(/^[A-Za-z]+, /, ""))}</small></dd></div></dl>`;
+  const pe = `<section class="rtt-bs__pe" id="polar-express-by-state" aria-labelledby="bs-pe-h"><h2 id="bs-pe-h">Polar Express train rides by state</h2>
+<p class="rtt-bs__p">${trPlural(lic.length, "licensed THE POLAR EXPRESS Train Ride")} in ${trPlural(licSt.length, "state")} for ${TR_YEAR}. Tap a town for its dates, prices and tickets.</p>
+<ul class="rtt-bs__list" role="list">${licSt.map(([st, l]) => `<li><a class="rtt-bs__st" href="${trGuideUrl(st)}">${trEsc(TR_STATE_NAMES[l[0].st] || st)}</a><span>${l.map((t) => { const s = trCmpState(t, day); return `<a href="${trEsc(t.page)}">${trEsc(t.town || trShortName(t))}</a>${s[0] >= 2 ? ` <small>${trEsc(s[1].toLowerCase())}</small>` : ""}`; }).join(", ")}</span></li>`).join("")}</ul></section>`;
+  out = out.replace(/(<section class="rtt-tr" id="rtt-tr-bystate"[^>]*>\s*<nav class="rtt-tr__bc"[\s\S]*?<\/nav>)[\s\S]*?(<\/section>)/, (m, a, z) => `${a}${tiles}<a class="rtt-tr__all" href="${TR_HUB}"><span>Find the Christmas train closest to you</span><span aria-hidden="true">→</span></a>${z}${pe}`);
+  // every state by region: folded, the first region open
+  { const i = out.search(/<div class="rtt-hf" id="find"/), e = i >= 0 ? trElEnd(out, i) : -1;
+    if (e > 0) out = out.slice(0, i) + `${TR_HX_CSS}${TR_HUB_CSS}<div class="rtt-hx" id="states">${trHubRegions(out.slice(i, e), true)}</div>` + out.slice(e); }
+  // the reference sections fold
+  for (const id of ["licensed-or-santa", "planning", "more-train-trips"]) {
+    const m = new RegExp(`<h2 id="${id}"[^>]*>[\\s\\S]*?<\\/h2>`).exec(out); if (!m) continue;
+    const rest = out.slice(m.index + m[0].length), z = rest.search(/<h2[\s>]|<\/div>\s*(?:<!--|$)|<div class="rtt-post__(?:box|faq)"/); if (z < 0) continue;
+    out = out.slice(0, m.index) + trFold(id, m[0], rest.slice(0, z).trim()) + rest.slice(z);
+  }
+  // the questions: eight open, the rest behind one button (all of them stay in the FAQPage)
+  out = out.replace(/(<div class="rtt-post__faq"[^>]*>)([\s\S]*?)(<\/div>)/, (m, a, inner, z) => {
+    const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
+    return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`; });
+  // the sources fold
+  out = out.replace(/<p class="rtt-post__box-k">Sources<\/p>\s*(<ul>[\s\S]*?<\/ul>)/, (m, ul) => `<details class="rtt-fold" data-fold="sources"><summary class="rtt-fold__sum"><p class="rtt-post__box-k" style="margin:0">Sources (${(ul.match(/<li\b/g) || []).length})</p><span class="rtt-fold__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body">${ul}</div></details>`);
+  out = out.replace("</head>", `${TR_FOLD_CSS}${TR_GD_CSS}<style id="rtt-bs-css">
+.rtt-post .rtt-bs__pe{margin:26px 0!important;padding:22px 20px!important;border-radius:20px;background:#fffdf9;border:1.5px solid #eadfce}
+.rtt-post .rtt-bs__pe h2{margin:0 0 6px!important;font:600 clamp(23px,3.4vw,29px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-post .rtt-bs__p{margin:0 0 12px!important;font:600 14.5px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-post ul.rtt-bs__list{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:0}
+.rtt-post ul.rtt-bs__list li{display:grid;grid-template-columns:minmax(110px,32%) 1fr;gap:4px 12px;margin:0!important;padding:9px 0!important;border-top:1px solid rgba(43,38,34,.08);font:600 15px/1.45 "Nunito",sans-serif}
+.rtt-post ul.rtt-bs__list li::before{content:none!important;display:none!important}
+.rtt-post a.rtt-bs__st{color:#2b2622!important;font-weight:800;text-decoration:none!important}
+.rtt-post .rtt-bs__list span a{color:#b8443a!important;font-weight:800}
+.rtt-post .rtt-bs__list small{color:#8c2f26;font-weight:800}
+.rtt-post .rtt-hx{margin:22px 0}
+</style></head>`);
+  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_FOLD_JS() + out.slice(b);
+  return out;
+}
 /* ---------- the homepage: the site's top landing page feeds the Christmas hubs ---------- */
 function trHomeLayer(html, T) {
   const day = trLocal("-05:00").day, c = trCounts(T.uniq, day);
