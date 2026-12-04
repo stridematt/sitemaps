@@ -160,3 +160,66 @@ export async function nearAllJson(request, env, ctx, deps, now) {
   return out;
 }
 export const NEAR_ALL_PATH = "/christmas-events-for-kids/near.json";
+
+/* Dec 3 2026 (Matt: "make it better"): search by name. Parents type what they heard about ("zoo lights", "polar express
+   galveston", "nutcracker houston", "st anne", "chapelwood"), not only a city.
+   GET /christmas-events-for-kids/find.json?q=&lat=&lng=  (lat/lng: the place in view; else the visitor, U.S. only)
+   ev  live English event pages still to come whose title has every word (dropping words from the end until something
+       matches, never below one), closest first when a place is known
+   ch  churches with Christmas Eve times (ce_churches) by name
+   tr  Christmas train rides by name, railroad or town
+   Cached 10 minutes per query, area and day. */
+const NF_STOP = new Set("the a an of and at in on for to near me christmas xmas holiday holidays event events kids kid family families 2026 with".split(" "));
+export function nfTokens(q) {
+  return String(q || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/['’`]/g, "").replace(/[^a-z0-9]+/g, " ").trim()
+    .split(" ").filter((w) => w.length >= 2 && !NF_STOP.has(w)).slice(0, 5);
+}
+const nfLike = (n, col) => Array.from({ length: n }, (_, i) => `lower(${col}) LIKE ?${i + 1}`).join(" AND ");
+export async function findJson(request, env, ctx, now) {
+  const u = new URL(request.url), cf = request.cf || {};
+  const toks = nfTokens(u.searchParams.get("q"));
+  if (!toks.length) return { ok: 1, ev: [], ch: [], tr: [] };
+  let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
+  if (!isFinite(lat) || !isFinite(lng)) { lat = cf.latitude != null && (!cf.country || cf.country === "US") ? +cf.latitude : null; lng = lat != null ? +cf.longitude : null; }
+  const me = lat != null ? { lat: Math.round(lat * 10) / 10, lng: Math.round(lng * 10) / 10 } : null;
+  const day = naLocal(me ? me.lng : -90, now).day;
+  const key = `https://rtt-near.internal/find1/${day}/${me ? me.lat + "/" + me.lng : "x"}/${encodeURIComponent(toks.join(" "))}`;
+  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  const db = env && env.EVENTS_DB;
+  const dist = (x) => (me && x.lat != null ? Math.round(naMiles(me, x)) : null);
+  const byDist = (a, b) => (a.mi == null ? 1e9 : a.mi) - (b.mi == null ? 1e9 : b.mi);
+  let ev = [];
+  if (db) for (let n = toks.length; n >= 1 && !ev.length; n--) {
+    const sql = `SELECT pg.slug AS slug, pg.title AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st, p.lat AS lat, p.lng AS lng,
+      ed.start_date AS s, ed.end_date AS e, ed.is_free AS free
+      FROM pages pg JOIN editions ed ON ed.event_id = pg.event_id AND ed.season = ${NA_YEAR} AND ed.end_date >= ?${n + 1} AND ed.status != 'cancelled'
+      JOIN events_v3 e ON e.event_id = pg.event_id LEFT JOIN places p ON p.place_id = e.place_id
+      WHERE pg.kind = 'event' AND pg.status = 'live' AND pg.lang LIKE 'en%' AND ${nfLike(n, "pg.title")} LIMIT 300`;
+    try { const r = await db.prepare(sql).bind(...toks.slice(0, n).map((t) => `%${t}%`), day).all(); ev = r.results || []; } catch (e) { console.log("find ev", e && e.message); break; }
+    if (n < toks.length && me) ev = ev.filter((x) => dist(x) != null && dist(x) <= 150);   // a looser match must at least be near
+  }
+  const seen = new Set();
+  ev = ev.filter((x) => x.slug && !seen.has(x.slug) && seen.add(x.slug)).map((x) => ({ u: "/christmas-events/" + x.slug, nm: x.name || x.slug, city: x.city || "", st: x.st || "", mi: dist(x), s: x.s || "", e: x.e || "", free: x.free ? 1 : 0 })).sort(byDist).slice(0, 8);
+  let ch = [];
+  if (db) {
+    try {
+      const r = await db.prepare(`SELECT ch.name AS name, ch.page_path AS page, ci.guide_path AS guide, ch.locality AS town, ci.region AS st, ch.lat AS lat, ch.lng AS lng,
+        (SELECT group_concat(t, ',') FROM (SELECT DISTINCT s.start_time AS t FROM ce_services s WHERE s.church_id = ch.church_id AND s.season = ${NA_YEAR} AND s.status = 'live' AND s.start_time IS NOT NULL ORDER BY s.start_time)) AS times
+        FROM ce_churches ch JOIN ce_cities ci ON ci.city_id = ch.city_id WHERE ch.status = 'live' AND ${nfLike(toks.length, "ch.name")} LIMIT 60`).bind(...toks.map((t) => `%${t}%`)).all();
+      ch = (r.results || []).map((x) => ({ u: x.page || x.guide, nm: x.name, town: x.town || "", st: x.st || "", mi: dist(x), t: x.times ? x.times.split(",") : [] })).sort(byDist).slice(0, 5);
+    } catch (e) { console.log("find ch", e && e.message); }
+  }
+  let tr = [];
+  try {
+    const T = await getTrains(ctx, env);
+    if (T && T.uniq) {
+      const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, " ");
+      tr = T.uniq.filter((t) => { const h = norm([t.name, t.railroad, t.town, t.state, t.tag].join(" ")); return toks.every((w) => h.includes(w)); })
+        .map((t) => ({ u: t.page, nm: naName(t.name), town: t.town || "", st: t.st || "", mi: dist(t) })).sort(byDist).slice(0, 5);
+    }
+  } catch (e) { }
+  const out = { ok: 1, q: toks.join(" "), ev, ch, tr };
+  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
+  return out;
+}
+export const FIND_PATH = "/christmas-events-for-kids/find.json";

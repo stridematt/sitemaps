@@ -1,4 +1,4 @@
-import { nearAllJson, NEAR_ALL_PATH } from "./nearall.js";
+import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -9627,6 +9627,10 @@ var index_default = {
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
       // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
+      if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        const j = await findJson(request, env, ctx);
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
+      }
       if (du.pathname === NEAR_ALL_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await nearAllJson(request, env, ctx, { getServices });
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
