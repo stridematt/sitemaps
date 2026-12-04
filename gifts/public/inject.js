@@ -629,5 +629,41 @@
     }
     return true;
   }
+  /* Age guides: turn each ItemList entry into a Product (or Book) built from the gift's own card on the page.
+     Name, brand, Kelsey's description and the cover image come straight from what a reader sees. No prices,
+     ratings or reviews are added, because the page does not carry any it could honestly state. Runs once. */
+  function enrichSchema(){
+    var ok=false;
+    [].forEach.call(document.querySelectorAll('script[type="application/ld+json"]'),function(sc){
+      var j;try{j=JSON.parse(sc.textContent)}catch(e){return}
+      var g=j['@graph']||[j],il=null;
+      g.forEach(function(x){if(x&&x['@type']==='ItemList'&&x.itemListElement&&x.itemListElement.length>3)il=x});
+      if(!il)return;
+      var done=0,changed=false;
+      il.itemListElement.forEach(function(li){
+        if(li.item){done++;return}
+        var id=String(li.url||'').split('#')[1],el=id&&document.getElementById(id);
+        if(!el)return;
+        var h=el.querySelector('h3'),name=h?h.textContent.replace(/\s+/g,' ').trim():li.name;
+        if(!name)return;
+        var item={'@type':'Product',name:name,url:li.url};
+        var own=/gg2-item--rally/.test(el.className);
+        if(own){item['@type']='Book';item.author={'@type':'Person',name:'Kelsey Lizee Cecil'}}
+        else{
+          var mt=el.querySelector('.gg2-meta'),parts=mt?mt.textContent.split('·'):[];
+          if(parts.length>1&&parts[0].trim())item.brand={'@type':'Brand',name:parts[0].trim()};
+        }
+        var ps=el.querySelectorAll('.gg2-item__b > p'),d='';
+        for(var i=0;i<ps.length;i++){if(!/gg2-(meta|fit|note)/.test(ps[i].className)&&ps[i].textContent.trim().length>40){d=ps[i].textContent.replace(/\s+/g,' ').trim();break}}
+        if(d)item.description=d.length>300?d.slice(0,297).replace(/\s+\S*$/,'')+'...':d;
+        var im=el.querySelector('img.gg2-cover');if(im&&im.src)item.image=im.src;
+        li.item=item;delete li.name;delete li.url;changed=true;done++;
+      });
+      if(changed)sc.textContent=JSON.stringify(j);
+      if(done)ok=true;
+    });
+    return ok;
+  }
+  if(isAge){var sn=0,st2=setInterval(function(){if(enrichSchema()||++sn>40)clearInterval(st2)},250)}
   if(!mount()){var n=0,t=setInterval(function(){if(mount()||++n>40)clearInterval(t)},250)}
 })();
