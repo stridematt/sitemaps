@@ -243,7 +243,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = await TR.trGuideLayer(GUIDE, "new-york", T, null);
   assert.ok(h);
   assert.ok(title(h).length <= 65, title(h)); assert.match(title(h), /New York Christmas Trains &(?:amp;)? Polar Express 2026: Utica/, "the licensed ride's town in the title (Search Console, Dec 3 2026)");
-  assert.ok(desc(h).length <= 160 && /^The Polar Express in Utica, plus 3 more New York Christmas trains for 2026: .*still on sale/.test(desc(h)), desc(h));
+  assert.ok(desc(h).length <= 160 && /^The Polar Express in Utica, plus 3 more New York Christmas trains for 2026[:.] .*(still on sale|run this weekend)/.test(desc(h)), desc(h));
   assert.match(h, /<h1 class="entry-title[^>]*>Christmas Train Rides in New York for Kids, Families and Couples \(2026\)<\/h1>/);
   assert.equal((h.match(/<h1\b/g) || []).length, 1);
   assert.ok(h.indexOf('class="rtt-gd__tiles"') > h.indexOf('<svg class="rtt-lights"') && h.indexOf('id="rtt-tr-guide"') > h.indexOf('class="rtt-gd__tiles"') && h.indexOf('id="rtt-tr-guide"') < h.indexOf('id="compare"'), "the lights, the tiles, the picks, then the list");
@@ -285,7 +285,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const h = TR.trRidePage(GUIDE, t, T, "2026-12-02", deps, null);
   assert.ok(h);
   assert.equal((h.match(/<h1\b/g) || []).length, 1);
-  assert.ok(title(h).length <= 65 && /^Polar Express Utica, NY 2026: Dates, Tickets & Prices$/.test(title(h)), title(h));
+  assert.ok(title(h).length <= 65 && /^Polar Express Utica, NY 2026: Tickets from \$39, Dates & Times$/.test(title(h)), title(h));
   assert.ok(desc(h).length <= 160);
   assert.match(h, new RegExp(`<link rel="canonical" href="${SITE}${t.page}"`));
   assert.ok(!/BlogPosting/.test(h), "the guide's article data does not follow it onto the ride page");
@@ -647,7 +647,7 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /<nav class="rtt-rp__more"[\s\S]*id="rtt-next-up"[\s\S]*<\/nav>/, "next up card inside keep exploring");
   assert.doesNotMatch(h, /What to know before you go/, "the story replaces the guide card text");
   const faqNode = nodes(h).find((x) => x["@type"] === "FAQPage");
-  assert.deepEqual(faqNode.mainEntity.map((q) => q.name), ["Which car is best?"]);
+  assert.deepEqual(faqNode.mainEntity.map((q) => q.name), ["How much are Polar Express Utica tickets?", "Which car is best?"]);
   assert.equal(nodes(h).find((x) => x["@type"] === "Event").description, story.lede);
   // the card on the state guide: one teaser paragraph, short paragraphs kept
   const inner = `<h3>Name</h3><p>Short line</p><p>${"Long guide text. ".repeat(5)}</p><p>${"More guide text. ".repeat(5)}</p>`;
