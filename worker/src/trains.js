@@ -1322,12 +1322,46 @@ function trGuideDesign(html, tiles) {
   const putBefore = (re, s) => { if (!s) return false; const i = out.search(re); if (i < 0) return false; out = out.slice(0, i) + s + out.slice(i); return true; };
   // 1. the four numbers first
   if (tiles) putBefore(/<section class="rtt-tr" id="rtt-tr-guide"/, tiles);
+  // 1b. one introduction and one set of filters (Dec 4 2026, Matt: "critique the hierarchy, see what is left over from old
+  //     designs"): the summary keeps its picks and the weekend button; the templated "Rally found N rides" paragraph (the
+  //     tiles say it), its filter chips (they filtered cards thousands of pixels away; the board has its own), the weekend
+  //     list (the board and the cards say it again) and the state-line chips (the foot of the page has them) go. The
+  //     guide's own introduction moves up under the tiles, and the map's one-line caption goes.
+  out = out.replace(/<section class="rtt-tr" id="rtt-tr-guide"[^>]*>[\s\S]*?<\/section>/, (sec) => {
+    let h = sec.replace(/ aria-labelledby="tr-top"/, ' aria-label="Rally\'s picks"');
+    h = h.replace(/<p class="rtt-tr__lede"[^>]*>[\s\S]*?<\/p>\s*/, "");
+    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-top">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips"[^>]*>[\s\S]*?<\/div>\s*<p class="rtt-tr__note"[^>]*><\/p>\s*/, "");
+    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-wk">[\s\S]*?<\/h2>\s*<ul class="rtt-tr__list"[^>]*>[\s\S]*?<\/ul>\s*/, "");
+    h = h.replace(/<h2 class="rtt-tr__h2" id="tr-line">[\s\S]*?<\/h2>\s*<div class="rtt-tr__chips">[\s\S]*?<\/div>\s*/, "");
+    h = h.replace(/<a class="rtt-tr__all rtt-tr__all--ghost"[\s\S]*?<\/a>\s*/, "");
+    h = h.replace(/<a class="rtt-tr__all" href=/, '<a class="rtt-tr__all" id="tr-wk" href=');
+    return h;
+  });
+  { const lede = take(/<p class="rtt-post__lede"[^>]*>/); if (lede && !putBefore(/<section class="rtt-tr" id="rtt-tr-guide"/, lede)) putBefore(/<h2 id="faq"/, lede); }
+  out = out.replace(/(<figure id="map" class="rtt-smap"[\s\S]*?<\/figure>)\s*<p>[^<]{0,200}<\/p>/, "$1");
   // 2. out: reading time, "at a glance" (now the tiles), the contents list (the jump bar), the board's second set of picks
   out = out.replace(/<p class="rtt-post__meta">[\s\S]*?<\/p>/, "");
   take(/<div class="rtt-route-facts"[^>]*>/); take(/<nav class="rtt-post__toc"[^>]*>/); take(/<ul class="rtt-cmp__picks"[^>]*>/);
   // 3. the planner and the town search go under the board; Museum Verified goes right before the rides
-  if (/<div class="rtt-cmp" id="compare"/.test(out)) { const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/), find = take(/<div class="rtt-plan rtt-plan--find"[^>]*>/); putAfter(/<div class="rtt-cmp" id="compare"/, plan + find, true); }
+  if (/<div class="rtt-cmp" id="compare"/.test(out)) { const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/); take(/<div class="rtt-plan rtt-plan--find"[^>]*>/); putAfter(/<div class="rtt-cmp" id="compare"/, plan, true); }
   if (/<section class="rtt-pe-ride"/.test(out)) { x = take(/<aside class="rtt-mv"[^>]*>/); putBefore(/<section class="rtt-wk__sec" id="near-cities"|<section class="rtt-pe-ride"/, x); }
+  // the introduction's own closing lines (some guides end their first block with one) stay with it
+  out = out.replace(/(<section class="rtt-tr" id="rtt-tr-guide"[\s\S]*?<\/section>)(\s*(?:<style\b[^>]*>[^<]*<\/style>\s*)*)((?:<p>(?:(?!<\/?(?:div|section|h2|style)\b)[\s\S])*?<\/p>\s*){1,3})(?=<\/div>)/, "$3$1$2");
+  // 3b. the map, the board and the planner come straight after the summary, before the guide's own sections, so every
+  //     state opens the same way (some guides put a "which ride is closest" section or a licensed-rides heading first)
+  if (/<section class="rtt-tr" id="rtt-tr-guide"/.test(out) && /<div class="rtt-cmp" id="compare"/.test(out)) {
+    const mp = take(/<figure id="map" class="rtt-smap"[^>]*>/), cmp = take(/<div class="rtt-cmp" id="compare"[^>]*>/);
+    let js = ""; out = out.replace(/<script id="rtt-cmp-js">[\s\S]*?<\/script>/, (m) => { js = m; return ""; });
+    const plan = take(/<details class="rtt-fold rtt-fold--plan"[^>]*>/);
+    putAfter(/<section class="rtt-tr" id="rtt-tr-guide"[^>]*>/, mp + cmp + js + plan);
+  }
+  // 3c. "which ride is closest to you" sections still open elsewhere fold with the other reference drop-downs
+  for (const m of [...out.matchAll(/<h2 id="(which-[\w-]+|[\w-]*closest[\w-]*)"[^>]*>[\s\S]*?<\/h2>/g)].reverse()) {
+    if (/<summary class="rtt-fold__sum">\s*$/.test(out.slice(Math.max(0, m.index - 60), m.index))) continue;
+    const rest = out.slice(m.index + m[0].length), end = rest.search(/<h2[\s>]|<section\b|<figure\b|<aside\b|<details\b|<div class="rtt-(?:cmp|free|route-more|post__box|post__faq|plan)|<\/div>\s*<!--/);
+    if (end < 0) continue;
+    out = out.slice(0, m.index) + trFold(m[1], m[0], rest.slice(0, end).trim()) + rest.slice(end);
+  }
   // 4. after the rides: the reference drop-downs, then things to do, the gifts and the printables, then the questions.
   //    A block only moves when its new place is on the page; otherwise it stays where it was.
   const rides = [...out.matchAll(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g)];
@@ -1337,11 +1371,21 @@ function trGuideDesign(html, tiles) {
     out = out.slice(0, at) + folds.join("") + out.slice(at);
     if (/<section class="rtt-gf"[^>]*>/.test(out)) putAfter(/<section class="rtt-gf"[^>]*>/, take(/<aside class="rtt-gift"[^>]*>/));
     const gift = /<aside class="rtt-gift"[^>]*>/.test(out) ? /<aside class="rtt-gift"[^>]*>/ : /<section class="rtt-gf"[^>]*>/;
-    if (gift.test(out)) { const free = take(/<div class="rtt-free"[^>]*>/), decor = take(/<a class="rtt-decor-row"[^>]*>/); putAfter(gift, free + decor); }
-    if (/<div class="rtt-post__faq"[^>]*>/.test(out)) { const more = take(/<div class="rtt-route-more"[^>]*>/), src = take(/<div class="rtt-post__box"[^>]*>/); putAfter(/<div class="rtt-post__faq"[^>]*>/, more + src); }
+    if (gift.test(out)) {
+      const free = take(/<div class="rtt-free"[^>]*>/), decor = take(/<a class="rtt-decor-row"[^>]*>/);
+      let more = take(/<div class="rtt-route-more"[^>]*>/); const src = take(/<div class="rtt-post__box"[^>]*>/);
+      // the neighbouring states are in "Keep exploring" at the foot of the page
+      more = more.replace(/\s*<li><a href="\/blog\/christmas-train-ride-[a-z-]+">Christmas trains in [^<]+<\/a><\/li>/g, "");
+      putAfter(gift, free + decor + more + src);
+    }
+    // the questions come right after "Make a day of it", before the gifts
+    if (/<section class="rtt-dx"/.test(out) && /<div class="rtt-post__faq"/.test(out)) {
+      const fh = take(/<h2 id="faq"[^>]*>/), fq = take(/<div class="rtt-post__faq"[^>]*>/);
+      putAfter(/<section class="rtt-dx"[^>]*>/, fh + fq);
+    }
   }
   // 5. eight questions open, the rest behind one button
-  out = out.replace(/(<div class="rtt-post__faq"[^>]*>)([\s\S]*?)(<\/div>)(?=\s*(?:<div class="rtt-route-more"|<div class="rtt-post__box"|<\/div>|<section|<script|$))/, (m, a, inner, z) => {
+  out = out.replace(/(<div class="rtt-post__faq"[^>]*>)([\s\S]*?)(<\/div>)(?=\s*(?:<div class="rtt-route-more"|<div class="rtt-post__box"|<\/div>|<section|<aside|<script|$))/, (m, a, inner, z) => {
     const qs = inner.match(/<details>[\s\S]*?<\/details>/g) || []; if (qs.length <= 10 || inner.replace(/<details>[\s\S]*?<\/details>/g, "").trim()) return m;
     return `${a}${qs.slice(0, 8).join("")}<details class="rtt-gd__more"><summary>Show all ${qs.length} questions</summary>${qs.slice(8).join("")}</details>${z}`;
   });
