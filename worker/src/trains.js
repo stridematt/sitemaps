@@ -2312,8 +2312,8 @@ function trNearCard(x, day, miles, withState, from) {
   const mi = isFinite(miles) ? Math.max(5, Math.round(miles / 5) * 5) : null;
   const pair = trPairLine(from, x, miles, day);
   // the card names the ride and how it relates to this one (distance, shared days); its dates and prices are one tap away
-  const nx = trNextRun(x, day), meta = [x.town ? `${x.town}, ${x.st}` : x.st, trDayState(x, day) === "ended" ? `over for ${TR_YEAR}` : nx ? `next train ${trDateShort(nx)}` : ""].filter(Boolean).join(" · ");
-  return `<li data-tr="${trEsc(x.id)}"><a class="rtt-rp__nc" href="${trEsc(x.page)}" data-tr-go>${mi != null ? `<span class="rtt-rp__mi"><b>${mi}</b>miles</span>` : ""}<span class="rtt-rp__nb"><span class="rtt-rp__nt">${trEsc(trShortName(x))}</span><span class="rtt-rp__nm">${trEsc(meta)}</span>${pair ? `<span class="rtt-rp__np">${trEsc(pair)}</span>` : ""}</span><span class="rtt-rp__ng" aria-hidden="true">→</span></a></li>`;
+  const meta = [x.town ? `${x.town}, ${x.st}` : x.st, trDayState(x, day) === "ended" ? `over for ${TR_YEAR}` : ""].filter(Boolean).join(" · ");
+  return `<li data-tr="${trEsc(x.id)}"><a class="rtt-rp__nc" href="${trEsc(x.page)}" data-tr-go>${mi != null ? `<span class="rtt-rp__mi"><b>${mi}</b>miles</span>` : ""}<span class="rtt-rp__nb"><span class="rtt-rp__nt">${trEsc(trShortName(x))}</span><span class="rtt-rp__nm">${trEsc(meta)}</span></span><span class="rtt-rp__ng" aria-hidden="true">→</span></a></li>`;
 }
 var TR_AD = { client: "ca-pub-9969492367151468", slot: "8923300643", layout: "-hh+z+68-1u-8p" };
 function trAccJs() { return `<script id="rtt-rp-acc-js">(function(){var R=document.querySelector(".rtt-wk[data-tr-ride]");if(!R)return;
@@ -2487,7 +2487,7 @@ function trTixQa(t, day) {
   const sale = cs === "ended" ? `The ${TR_YEAR} season is over.` : t.sold_out || cs === "sold" ? `Every ${TR_YEAR} date shows sold out for now; ${rr} sometimes releases returned seats.` : cs === "few" ? "Only a few seats are left on some dates, so book soon." : /on sale/i.test(t.tickets || "") && !/not (?:yet )?on sale|no longer on sale|goes? on sale|will (?:go|be) on sale|coming soon/i.test(t.tickets || "") ? "Tickets are on sale now." : "";
   // Dec 4 2026: a FareHarbor (FHDN) ride books through the railroad's FareHarbor page, not "its own site"
   const where = t.fhdn ? `${rr} sells every ticket through FareHarbor; Rally never sells tickets itself.` : `Buy only from ${rr}${t.book ? `${/s$/.test(rr) ? "'" : "'s"} own site` : ""}: Rally never sells tickets.`;
-  return [`How much are ${nm} tickets?`, [price, sale, cs === "ended" || cs === "sold" ? "" : trSeasonNow(t, day), where].filter(Boolean).join(" ")];
+  return [`How much are ${nm} tickets?`, [price, sale, cs === "ended" || cs === "sold" ? "" : trSeasonNow(t, day)].filter(Boolean).join(" ")];
 }
 function trTixBox(t, day, tix) {
   if (!tix) return "";
