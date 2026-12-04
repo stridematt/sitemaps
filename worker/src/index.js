@@ -1,3 +1,4 @@
+import { nearAllJson, NEAR_ALL_PATH } from "./nearall.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -9617,6 +9618,11 @@ var index_default = {
       // that is not a page go straight to the origin, untouched; .md, .xml and .txt keep their own handling below.
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
+      // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
+      if (du.pathname === NEAR_ALL_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        const j = await nearAllJson(request, env, ctx, { getServices });
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
+      }
       { const trR = await trainsRoute(request, ctx, env, mdTrainDeps()); if (trR) return await discover(request, trR); }
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);

@@ -1,0 +1,126 @@
+/* Dec 3 2026 (Matt: "pull in events and make it interconnected ... Christmas trains, events, Christmas Eve services so the
+   whole site ties together"): what is around one place, for the hub search.
+
+   GET /christmas-events-for-kids/near.json?lat=&lng=[&kind=santa|lights|parade|show|market|crafts|story|train|eve]
+   (no lat/lng: the visitor's approximate location from Cloudflare, U.S. only)
+
+   ev  Christmas events from the events database (live English event pages) within 25 miles (50 when fewer than 3),
+       still to come, soonest first: name, page, town, miles, next day, free, kind; with counts for today, this weekend
+       and free. The day a series next runs comes from its listed dates (occurrences) when it has them.
+   tr  the closest Christmas train rides still running (getTrains, the same list as the ride pages), with their next day.
+   sv  the closest Christmas Eve service guides (U.S.), with how many churches and service times each lists.
+   Cached 10 minutes per area (0.1 degree), kind and day. Nothing about the visitor is stored. */
+import { getTrains, trDayState, trLocal, trWeekend } from "./trains.js";
+
+const NA_YEAR = 2026;
+const NA_KINDS = {
+  santa: /\b(santa|father christmas|north pole|elf|elves|st\.? nicholas)\b/i,
+  lights: /\b(lights?|lighting|illumination|lightscape|glow|luminaria)\b/i,
+  parade: /\bparade/i,
+  show: /\b(nutcracker|christmas carol|ballet|concert|musical|theat(er|re)|show|symphony|choir|messiah)\b/i,
+  market: /\b(market|markt|bazaar|craft fair|christkindl)/i,
+  crafts: /\b(craft|crafts|gingerbread|ornament|cookie decorating|workshop)\b/i,
+  story: /\b(story ?time|stories|storytelling)\b/i
+};
+// the events database's own kinds (events_v3.kind) for each search kind
+const NA_DBKIND = { santa: ["santa", "nicholas"], lights: ["lights"], parade: ["parade"], show: ["show"], market: ["market"], crafts: ["workshop"], story: [] };
+const NA_SQL = `SELECT pg.slug AS slug, COALESCE(pg.title, e.canonical_name) AS name, e.kind AS kind, p.name AS city,
+  substr(p.subdivision_iso, 4) AS st, COALESCE(v.lat, p.lat) AS lat, COALESCE(v.lng, p.lng) AS lng,
+  ed.start_date AS s, ed.end_date AS e, ed.is_free AS free,
+  (SELECT MIN(o.date) FROM occurrences o WHERE o.edition_id = ed.edition_id AND o.date >= ?2) AS nx,
+  (SELECT COUNT(*) FROM occurrences o WHERE o.edition_id = ed.edition_id) AS nocc,
+  (SELECT COUNT(*) FROM occurrences o WHERE o.edition_id = ed.edition_id AND o.date IN (?7, ?8)) AS wkocc
+FROM editions ed
+JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live' AND pg.lang LIKE 'en%'
+JOIN events_v3 e ON e.event_id = ed.event_id
+JOIN places p ON p.place_id = e.place_id
+LEFT JOIN venues v ON v.venue_id = e.venue_id
+WHERE ed.season = ?1 AND ed.end_date >= ?2 AND ed.status != 'cancelled'
+  AND p.lat BETWEEN ?3 AND ?4 AND p.lng BETWEEN ?5 AND ?6
+LIMIT 800`;
+const NA_PLACES_SQL = `SELECT name, slug, substr(subdivision_iso, 4) AS st, lat, lng FROM places
+WHERE kind = 'city' AND country_iso2 = 'US' AND lat BETWEEN ?1 AND ?2 AND lng BETWEEN ?3 AND ?4 LIMIT 400`;
+
+export function naMiles(a, b) {
+  if (a.lat == null || b.lat == null) return Infinity;
+  const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lng - a.lng) * r;
+  const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) ** 2;
+  return 2 * 3958.8 * Math.asin(Math.sqrt(x));
+}
+// local day at a longitude (whole hours), good enough to say "today" for a place
+function naDay(lng, now) { return trLocal(`${lng < 0 ? "-" : "+"}${String(Math.min(12, Math.round(Math.abs(lng) / 15))).padStart(2, "0")}:00`, now).day; }
+function naKindOf(row, kind) {
+  if (!kind) return true;
+  if (row.kind && (NA_DBKIND[kind] || []).includes(row.kind)) return true;
+  return !!(NA_KINDS[kind] && NA_KINDS[kind].test(row.name || ""));
+}
+// pure: rows from the events database to the "ev" block
+export function naEvents(rows, me, day, wk, kind) {
+  const seen = new Set(), all = [];
+  for (const x of rows || []) {
+    if (!x || !x.slug || seen.has(x.slug)) continue;
+    const mi = naMiles(me, x); if (!(mi <= 50)) continue;
+    if (!naKindOf(x, kind)) continue;
+    seen.add(x.slug);
+    const listed = (x.nocc || 0) > 0;
+    // a series with listed dates runs next on its next listed date; without them, today once it has started
+    const nx = listed ? x.nx : (x.s && x.s > day ? x.s : day);
+    if (!nx) continue;   // every listed date has passed
+    const w = listed ? (x.wkocc || 0) > 0 : !!(wk.length && x.s <= wk[wk.length - 1] && x.e >= wk[0]);
+    all.push({ u: "/christmas-events/" + x.slug, nm: x.name || x.slug, city: x.city || "", st: x.st || "", mi: Math.round(mi * 10) / 10,
+      nx, end: x.e || "", one: !!(x.s && x.s === x.e), w: w ? 1 : 0, free: x.free ? 1 : 0, k: x.kind || "" });
+  }
+  let near = all.filter((x) => x.mi <= 25);
+  if (near.length < 3) near = all;
+  // soonest first; on the same day, one-day events (what makes that day special), then the closest
+  near.sort((a, b) => (a.nx < b.nx ? -1 : a.nx > b.nx ? 1 : 0) || (b.one - a.one) || a.mi - b.mi);
+  return { n: near.length, today: near.filter((x) => x.nx === day).length, wk: near.filter((x) => x.w).length,
+    free: near.filter((x) => x.free).length, r: near === all ? 50 : 25, list: near.slice(0, 40) };
+}
+function naNextRun(t, day) { if (t.exact && t.dates) return t.dates.find((d) => d >= day) || null; if (t.start && day < t.start) return t.start; if (t.end && day <= t.end) return day; return null; }
+export function naTrains(T, me, day) {
+  if (!T || !T.uniq) return { n: 0, list: [] };
+  const l = T.uniq.filter((t) => t.lat != null && t.status !== "cancelled" && t.status !== "postponed" && trDayState(t, day) !== "ended")
+    .map((t) => ({ t, mi: naMiles(me, t) })).filter((x) => x.mi <= 250).sort((a, b) => a.mi - b.mi).slice(0, 4);
+  return { n: l.length, list: l.map(({ t, mi }) => ({ u: t.page, nm: t.name, town: t.town || "", st: t.st || "", mi: Math.round(mi),
+    nx: naNextRun(t, day) || "", santa: t.santa ? 1 : 0, low: t.price_low != null ? t.price_low : null, free: t.free ? 1 : 0, sold: t.sold_out ? 1 : 0 })) };
+}
+// pure: places near the point to the Christmas Eve guides that exist for them
+export function naServices(places, sv, me) {
+  const cities = (sv && sv.cities) || {}, out = [], seen = new Set();
+  for (const p of places || []) {
+    const st = String(p.st || "").toLowerCase(), base = String(p.slug || "").replace(/^us-[a-z]{2}\//, "");
+    for (const c of [`${base}-${st}`, base]) {
+      const path = "/christmas-eve-services/" + c, v = cities[path];
+      if (!c || !v || seen.has(path)) continue;
+      seen.add(path); out.push({ u: path, city: p.name, st: p.st, mi: Math.round(naMiles(me, p)), ch: v[0] || 0, tm: v[1] || 0 }); break;
+    }
+  }
+  out.sort((a, b) => a.mi - b.mi);
+  return { n: out.length, list: out.slice(0, 3) };
+}
+export async function nearAllJson(request, env, ctx, deps, now) {
+  const u = new URL(request.url), cf = request.cf || {};
+  let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
+  let where = "";
+  if (!isFinite(lat) || !isFinite(lng) || Math.abs(lat) > 90 || Math.abs(lng) > 180) {
+    if (cf.latitude == null || (cf.country && cf.country !== "US")) return { ok: 0 };
+    lat = +cf.latitude; lng = +cf.longitude; where = cf.city || cf.region || "";
+  }
+  const kind = /^(santa|lights|parade|show|market|crafts|story|train|eve)$/.test(u.searchParams.get("kind") || "") ? u.searchParams.get("kind") : "";
+  lat = Math.round(lat * 10) / 10; lng = Math.round(lng * 10) / 10;
+  const me = { lat, lng }, day = naDay(lng, now), wk = trWeekend(day);
+  const key = `https://rtt-near.internal/v1/${day}/${lat}/${lng}/${kind}`;
+  try { const hit = await caches.default.match(key); if (hit) return await hit.json(); } catch (e) { }
+  const db = env && env.EVENTS_DB;
+  const [evRows, places, T, sv] = await Promise.all([
+    db ? db.prepare(NA_SQL).bind(NA_YEAR, day, lat - 0.75, lat + 0.75, lng - 0.95, lng + 0.95, wk[0], wk[1] || wk[0]).all().then((r) => r.results || []).catch((e) => { console.log("near ev", e && e.message); return []; }) : [],
+    db ? db.prepare(NA_PLACES_SQL).bind(lat - 0.6, lat + 0.6, lng - 0.75, lng + 0.75).all().then((r) => (r.results || []).filter((p) => p.lat != null)).catch(() => []) : [],
+    getTrains(ctx, env).catch(() => null),
+    deps && deps.getServices ? deps.getServices(ctx).catch(() => null) : null
+  ]);
+  const out = { ok: 1, where, day, wk, kind, ev: naEvents(evRows, me, day, wk, kind === "train" || kind === "eve" ? "" : kind), tr: naTrains(T, me, day), sv: naServices(places, sv, me) };
+  if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
+  return out;
+}
+export const NEAR_ALL_PATH = "/christmas-events-for-kids/near.json";
