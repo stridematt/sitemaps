@@ -135,7 +135,8 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.ok(!/rtt-look-inside|Read Rally first|hxoymedx\/x\.png|class="rtt-art|id="rally"|href="#rally"|class="rtt-pf"|Black Friday, live today/.test(h), "the book and the Black Friday row are gone");
   assert.match(h, /<details class="rtt-fold rtt-fold--plan" data-fold="planner" id="planner">[\s\S]*?When each New York Christmas train runs[\s\S]*?<\/details><div class="rtt-plan rtt-plan--find"><form class="rtt-plan__find"/, "the planner folds, its town search stays open");
   const rides = h.match(/<section class="rtt-pe-ride"[\s\S]*?<\/section>/g) || [];
-  assert.ok(rides.length >= 3 && rides.every((r) => /<h3[\s\S]*<details class="rtt-fold rtt-fold--ride" data-fold="ride"><summary[\s\S]*<dl>[\s\S]*<\/details>[\s\S]*rtt-ride-cta/.test(r)), "every ride: heading open, facts in a drop-down, the ticket link after it");
+  assert.ok(rides.length >= 3 && rides.every((r) => /<details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum"><h3[\s\S]*?<\/h3>[\s\S]*?<p class="rtt-ra__line">[\s\S]*?<\/summary><div class="rtt-fold__body rtt-ra__body">[\s\S]*<div class="rtt-ra__facts">[\s\S]*<dl>[\s\S]*<div class="rtt-fold__adslot"><\/div><div class="rtt-ride-cta">/.test(r)), "every ride: one drop-down, the name and one line closed; the facts, an ad slot and the button open");
+  assert.ok(rides.every((r) => !/rtt-ride-ph/.test(r)), "no card art on the guide");
   assert.ok(h.lastIndexOf('<section class="rtt-pe-ride"') < h.indexOf('id="day-out"') && h.indexOf('id="day-out"') < h.indexOf('class="rtt-gf"'), "Make a day of it after the rides, then the gift guides");
   assert.match(h, /<div class="rtt-route-more"><p>More<\/p><\/div>/, "the more-for-families box stays");
   ok("state guide flow: no book, rides fold their facts, planner folds, day out after the rides");
@@ -152,8 +153,9 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   assert.match(h, /own pages on <time datetime="2026-12-02">December 2, 2026<\/time>/, "the real last-checked date");
   assert.ok(!/class="rtt-post__tldr"/.test(h) && !/rtt-route-crumb/.test(h), "the short version and the second breadcrumb are gone");
   assert.match(h, /role="group" aria-label="Map of New York"/, "a map with links is a group");
-  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-lat="[^"]+"[^>]*><figure class="rtt-ride-ph"><img src="[^"]*utica-train-16x9\.jpg" alt="The Utica Polar Express at the depot"/, "the ride's photo");
-  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-arcade"[\s\S]*?<p class="rtt-ride-alt"><b>Sold out\.<\/b> Still has seats nearby: <a href="\/christmas-[a-z-]+\/[a-z-]+/, "a sold-out ride points at one with seats");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-utica"[^>]*data-lat="[^"]+"[^>]*data-ra="1"><details/, "the ride folds (its photo stays on its own page)");
+  assert.doesNotMatch(h, /utica-train-16x9\.jpg" alt="The Utica Polar Express at the depot"/, "no ride photo on the guide");
+  assert.match(h, /<section class="rtt-pe-ride"[^>]*data-tr="ny-arcade"[\s\S]*?<p class="rtt-ra__line"><b class="is-sold">Sold out<\/b> · seats left at [^<]+ \(\d+ mi\)<\/p>[\s\S]*?<a class="rtt-ride-cta__go rtt-ra__alt" href="\/christmas-[a-z-]+\/[a-z-]+[^"]*" data-tr-go>Seats left: [\s\S]*?<a class="rtt-ra__sec" href="[^"]*arcade/, "a sold-out ride sends families to one with seats first, its own page second");
   assert.match(h, /<tr data-tr-cmp="sold"[\s\S]*?<a class="rtt-cmp__alt" href="\/christmas-[^"]+" data-tr-go>Try /, "and so does its board row");
   assert.match(h, /<a class="rtt-ride-cal" href="data:text\/calendar;charset=utf-8,BEGIN%3AVCALENDAR[^"]+" download="[^"]+\.ics"/, "add to calendar");
   assert.match(h, /<tr data-tr-cmp="[^"]+" data-f="[^"]*" data-pa="40" data-pk="30"/); assert.match(h, /class="rtt-cmp__st" data-st="a"/); assert.match(h, /Sort by distance from me/);

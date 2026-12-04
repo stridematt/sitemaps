@@ -793,11 +793,11 @@ var TR_FOLD_JS = () => `<script id="rtt-fold-js">(function(){
 function noAds(){try{if(window.rttNoAds||document.documentElement.classList.contains("rtt-adfree")||localStorage.getItem("rtt-adfree")||sessionStorage.getItem("rtt-af-v")==="1")return true}catch(e){}return false}
 var asked=false,n=0,MAX=3,faq=false;
 function lib(){if(asked||document.querySelector('script[src*="adsbygoogle.js"]')){asked=true;return}asked=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${TR_AD.client}";document.head.appendChild(s)}
-function ad(box,isFaq){if(noAds()||n>=MAX||box.querySelector(".rtt-fold__ad")||(isFaq&&faq))return;n++;if(isFaq)faq=true;var w=document.createElement("aside");w.className="rtt-fold__ad rtt-ad";w.setAttribute("aria-label","Advertisement");w.innerHTML='<span class="rtt-fold__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';box.appendChild(w);lib();var go=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}};go();setTimeout(function(){var i=w.querySelector("ins");if(i&&!i.getAttribute("data-adsbygoogle-status"))go()},4000)}
+function ad(box,isFaq){if(noAds()||n>=MAX||box.querySelector(".rtt-fold__ad")||(isFaq&&faq))return;n++;if(isFaq)faq=true;var w=document.createElement("aside");w.className="rtt-fold__ad rtt-ad";w.setAttribute("aria-label","Advertisement");w.innerHTML='<span class="rtt-fold__adl">Advertisement</span><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="${TR_AD.layout}" data-ad-client="${TR_AD.client}" data-ad-slot="${TR_AD.slot}"></ins>';(box.querySelector(".rtt-fold__adslot")||box).appendChild(w);lib();var go=function(){try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}};go();setTimeout(function(){var i=w.querySelector("ins");if(i&&!i.getAttribute("data-adsbygoogle-status"))go()},4000)}
 function seen(d,k){if(d.getAttribute("data-seen"))return;d.setAttribute("data-seen","1");try{window.gtag&&gtag("event","guide_section_open",{section:k})}catch(e){}}
 [].forEach.call(document.querySelectorAll("details.rtt-fold"),function(d){d.addEventListener("toggle",function(){if(!d.open)return;seen(d,d.getAttribute("data-fold"));ad(d.querySelector(".rtt-fold__body"),false)})});
 [].forEach.call(document.querySelectorAll(".rtt-post__faq details"),function(d){d.addEventListener("toggle",function(){if(d.open)ad(d,true)})});
-function openTo(h){if(!h)return;var t=document.getElementById(h);var d=t&&t.closest("details.rtt-fold");if(d&&!d.open){d.open=true}}
+function openTo(h){if(!h)return;var t=document.getElementById(h);var d=t&&(t.closest("details.rtt-fold")||t.querySelector&&t.querySelector(":scope>details.rtt-fold"));if(d&&!d.open){d.open=true}}
 openTo(location.hash.slice(1));window.addEventListener("hashchange",function(){openTo(location.hash.slice(1))});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)openTo(a.getAttribute("href").slice(1))},true);
 })();</script>`;
@@ -1183,10 +1183,68 @@ async function trGuideLayer(html, st, T, env) {
   out = trFixGuideItemList(out, url, list);
   out = out.replace("</head>", trGuideLd(url, st, list, day, img) + "</head>");
   out = trAddNextUp(out);
+  try { out = trGuideRideAcc(out, T, day); } catch (e) { console.log("guide rides", e && e.message); }
   try { out = trGuideDesign(out, trGuideTiles(st, list, day, T)); } catch (e) { console.log("guide design", e && e.message); }
   try { out = trGuideTop(out, st, list, day); } catch (e) { console.log("guide top", e && e.message); }
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_GUIDE_JS + out.slice(b);
   return out;
+}
+/* ---------- ride cards fold (Dec 4 2026, Matt: "find a way to make these collapsable, I hate how it looks with the picture
+   showing. Input an ad when they open and drive them to the most useful page") ----------
+   Each ride on a state guide is one drop-down. Closed: the name, the tags and one line (next train, price, tickets), about
+   a fifth of the old height, no card art. Open: the summary, the nearby ride with seats, the facts, an ad (the guide's
+   drop-down ad, same cap), then the button. The button goes where the family is best served: the ride's own page while it
+   has tickets; for a ride that is sold out or over, the nearest ride with seats first, and this ride's page second. */
+var TR_RA_CSS = `<style id="rtt-ra-css">
+.rtt-post section.rtt-pe-ride[data-ra]{padding:0!important;overflow:hidden}
+.rtt-post details.rtt-ra__d{margin:0!important;padding:0!important;border:0!important;background:none!important}
+.rtt-post .rtt-ra__sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:start;padding:16px 18px!important;cursor:pointer;list-style:none}
+.rtt-post .rtt-ra__sum::-webkit-details-marker{display:none}
+.rtt-post .rtt-ra__sum>*{grid-column:1}
+.rtt-post .rtt-ra__sum h3{margin:0!important;font-size:clamp(18px,2.4vw,21px)!important;line-height:1.25!important}
+.rtt-post .rtt-ra__sum .rtt-ride-tags{margin:4px 0 0!important}
+.rtt-post details.rtt-ra__d:not([open])>.rtt-ra__sum .rtt-tr__tag--note{display:none}
+.rtt-post .rtt-ra__line{margin:2px 0 0!important;font:700 14px/1.45 "Nunito",sans-serif!important;color:#4a423c!important}
+.rtt-post .rtt-ra__line b{color:#24553f}.rtt-post .rtt-ra__line b.is-sold,.rtt-post .rtt-ra__line b.is-ended,.rtt-post .rtt-ra__line b.is-post{color:#8c2f26}.rtt-post .rtt-ra__line b.is-few{color:#8a5a00}
+.rtt-post .rtt-ra__chev{grid-column:2;grid-row:1/span 3;align-self:center;width:34px;height:34px;border-radius:50%;background:#152033;position:relative;flex:none}
+.rtt-post .rtt-ra__chev::after{content:"";position:absolute;left:12px;top:10px;width:8px;height:8px;border-right:2.5px solid #f2c14e;border-bottom:2.5px solid #f2c14e;transform:rotate(45deg);transition:transform .15s}
+.rtt-post details[open]>.rtt-ra__sum .rtt-ra__chev::after{transform:rotate(-135deg);top:14px}
+.rtt-post .rtt-ra__body{padding:0 18px 18px!important}
+.rtt-post .rtt-ra__body .rtt-ra__facts{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#f6f7fb}
+.rtt-post .rtt-ra__body .rtt-ra__facts dl{margin:0!important}
+.rtt-post .rtt-ra__body .rtt-fold__adslot:empty{display:none}
+.rtt-post .rtt-ra__body .rtt-fold__adslot{margin:14px 0 0}
+.rtt-post .rtt-ride-cta .rtt-ride-cta__go.rtt-ra__alt{background:#24553f;box-shadow:0 2px 0 #173b2b}
+.rtt-post .rtt-ride-cta .rtt-ride-cta__go.rtt-ra__alt:hover{background:#1c4433}
+.rtt-post .rtt-ride-cta .rtt-ra__sec{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:10px 16px;border-radius:999px;border:2px solid rgba(43,38,34,.16);color:#2b2622!important;font:800 14px/1.25 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-post .rtt-ride-cta .rtt-ra__sec:hover{border-color:#b8443a;color:#b8443a!important}
+@media (prefers-reduced-motion:reduce){.rtt-post .rtt-ra__chev::after{transition:none}}
+</style>`;
+function trGuideRideAcc(html, T, day) {
+  if (!html || html.includes('class="rtt-ra__d"')) return html;
+  let n = 0;
+  const out = html.replace(/<section class="rtt-pe-ride"([^>]*)data-tr="([^"]+)"([^>]*)>([\s\S]*?)<\/section>/g, (m, a1, id, a2, inner) => {
+    const t0 = T.byId.get(id), t = t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; if (!t) return m;
+    let x = inner.replace(/<figure class="rtt-ride-ph"[\s\S]*?<\/figure>/, "");
+    const h3 = (/<h3\b[\s\S]*?<\/h3>/.exec(x) || [""])[0], tags = (/<div class="rtt-ride-tags">[\s\S]*?<\/div>/.exec(x) || [""])[0];
+    if (!h3) return m;
+    x = x.replace(h3, "").replace(tags, "");
+    const h3c = tags ? h3.replace(/\s*<span class="rtt-pe-soldout">[^<]*<\/span>/, "") : h3;
+    // the facts drop-down opens into plain facts inside the card
+    x = x.replace(/<details class="rtt-fold rtt-fold--ride"[^>]*>\s*<summary[\s\S]*?<\/summary>\s*<div class="rtt-fold__body">([\s\S]*?)<\/div>\s*<\/details>/, '<div class="rtt-ra__facts">$1</div>');
+    const s = trCmpState(t, day), nx = trUnEnt(trCmpNext(t, day).replace(/<small>[\s\S]*$/, "")), pr = trPrice(t);
+    const line = [nx && !/^Ended/.test(nx) ? (/^(?:Through|Starts) /.test(nx) ? nx : `Next: ${nx}`) : "", pr && s[0] < 3 && pr !== s[1] ? pr : "", `<b class="is-${s[2]}">${trEsc(s[1])}</b>`].filter(Boolean).join(" · ");
+    const nm = trShortName(t);
+    // the most useful page: the ride with seats nearby when this one is sold out or over
+    const alt = trRideAlt(t, T, day);
+    const line2 = alt ? `<b class="is-${s[2]}">${trEsc(s[1])}</b> · seats left at ${trEsc(trShortName(alt.x))}, ${trEsc(alt.x.town || trStateName(alt.x))} (${alt.mi} mi)` : line;
+    if (alt) x = x.replace(/<p class="rtt-ride-alt">[\s\S]*?<\/p>/, "");
+    if (alt) x = x.replace(/<a class="rtt-ride-cta__go" href="[^"]*"[^>]*>[\s\S]*?<\/a>/, (go) => `<a class="rtt-ride-cta__go rtt-ra__alt" href="${trEsc(alt.x.page)}" data-tr-go>Seats left: ${trEsc(trShortName(alt.x))}, ${trEsc(alt.x.town || trStateName(alt.x))}<span aria-hidden="true"> →</span></a>` + go.replace('class="rtt-ride-cta__go"', 'class="rtt-ra__sec"').replace(/>See every date, time and prices(<span aria-hidden="true"> →<\/span>)?/, `>${s[2] === "ended" ? "How it works, for next year" : `${trEsc(nm)} dates`}`));
+    x = x.includes('<div class="rtt-ride-cta">') ? x.replace('<div class="rtt-ride-cta">', '<div class="rtt-fold__adslot"></div><div class="rtt-ride-cta">') : x + '<div class="rtt-fold__adslot"></div>';
+    n++;
+    return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details></section>`;
+  });
+  return n ? out.replace("</head>", TR_RA_CSS + "</head>") : html;
 }
 /* ---------- state guide design (Dec 4 2026, Matt: "fix the design of the state pages to be as good as the weekend, city
    and train pages, they are super ugly") ----------
