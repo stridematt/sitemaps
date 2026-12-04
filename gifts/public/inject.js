@@ -368,7 +368,7 @@
       +'</div><p class="ftip"><b>Tip:</b> Many big stores let you order online and pick up the same day. Check your local store’s app for pickup times.</p></div>';
   }
 
-  var PHOTO='https://sitemaps.rallytakesthetrain.com/gifts/img/rally-family-christmas-';
+  var PHOTO='https://www.rallytakesthetrain.com/img/events/gift-hub-family-';
   function shareImg(){
     try{
       var u=PHOTO+'wide.jpg';
