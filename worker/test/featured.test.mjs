@@ -22,7 +22,7 @@ assert.ok(/lat=40\.710&lng=-74\.000&featured=1&limit=8&k=lights&from=2026-12-05&
 const sec = w.document.querySelector("section[data-rtt-ft]");
 assert.ok(sec && sec.nextElementSibling === box, "row sits before the around box");
 assert.equal(sec.querySelectorAll(".rtt-ft__c").length, 2);
-assert.ok(/2 to book near Brooklyn/.test(sec.textContent) && /Featured/.test(sec.textContent) && /Open this weekend and bookable now · Christmas lights/.test(sec.textContent));
+assert.ok(/2 Christmas experiences to book near Brooklyn/.test(sec.textContent) && /Featured · Book ahead/.test(sec.textContent) && /Christmas lights, open this weekend with tickets on sale now/.test(sec.textContent));
 assert.ok(/<b>\$21<\/b>per person/.test(sec.innerHTML) && /<b>\$225<\/b>per group/.test(sec.innerHTML));
 assert.ok(/aria-label="Open dates"><li>[^<]+<\/li><li>Sat Dec 12<\/li>/.test(sec.innerHTML), "date chips");
 assert.ok(/Only 2 dates/.test(sec.innerHTML), "few dates flagged");

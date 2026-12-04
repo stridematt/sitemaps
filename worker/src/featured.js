@@ -15,31 +15,40 @@ const KIND_LABEL = { santa: "Santa", lights: "Christmas lights", parade: "Parade
 const KIND = { santa: "santa", lights: "lights", parade: "parade", show: "show", market: "market", christkindlmarket: "market", crafts: "craft", train: "train" };
 
 export const FT_CSS = `<style id="rtt-ft-css">
-.rtt-ft{margin:4px 0 20px;padding:14px;border:1px solid #f0dcc4;border-radius:18px;background:#fffaf2}
-.rtt-ft__h{margin:0 0 4px;font:800 17px/1.3 "Nunito",sans-serif;color:#2b2622}
-.rtt-ft__tag{display:inline-block;margin-right:7px;padding:2px 8px;border-radius:999px;background:#b3262d;color:#fff;font:800 11px/1.4 "Nunito",sans-serif;letter-spacing:.05em;text-transform:uppercase;vertical-align:2px}
-.rtt-ft__s{margin:0 0 12px;font:600 13px/1.4 "Nunito",sans-serif;color:#6b625b}
-.rtt-ft__l{display:grid;gap:10px;margin:0;padding:0;list-style:none}
-.rtt-ft__c{display:grid;grid-template-columns:84px 1fr;gap:12px;margin:0;padding:10px;border:1px solid #eadfd3;border-radius:14px;background:#fff}
-.rtt-ft__c[hidden]{display:none}
-.rtt-ft__img,.rtt-ft__ph{width:84px;height:84px;border-radius:10px;object-fit:cover;background:#f3ebe1}
-.rtt-ft__ph{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#7a1d22,#b3262d);color:#fff;font:800 26px/1 "Nunito",sans-serif}
-.rtt-ft__b{min-width:0;display:flex;flex-direction:column;gap:4px}
-.rtt-ft__n{margin:0;font:800 15.5px/1.3 "Nunito",sans-serif;color:#2b2622;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.rtt-ft__w{margin:0;font:600 12.5px/1.35 "Nunito",sans-serif;color:#6b625b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rtt-ft__ds{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0;padding:0;list-style:none}
-.rtt-ft__ds li{margin:0;padding:3px 8px;border-radius:7px;background:#e7f3ea;color:#1f5f33;font:800 12px/1.3 "Nunito",sans-serif}
-.rtt-ft__ds li.is-more{background:#f3ebe1;color:#6b625b}
-.rtt-ft__ds li.is-few{background:#fff1d6;color:#7a4a00}
-.rtt-ft__f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
-.rtt-ft__p{margin:0;font:600 12.5px/1.25 "Nunito",sans-serif;color:#6b625b;min-width:0}
-.rtt-ft__p b{font:800 16px/1.2 "Nunito",sans-serif;color:#2b2622;margin-right:4px}
-.rtt-ft__go{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:999px;background:#b3262d;color:#fff!important;font:800 14px/1 "Nunito",sans-serif;text-decoration:none!important;white-space:nowrap}
-.rtt-ft__go:hover{background:#8e1d23}.rtt-ft__go:focus-visible,.rtt-ft__more:focus-visible{outline:3px solid #2b2622;outline-offset:2px}
-.rtt-ft__more{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:10px;border:2px solid #b3262d;border-radius:999px;background:#fff;color:#b3262d;font:800 14.5px/1 "Nunito",sans-serif;cursor:pointer}
-.rtt-ft__x{margin:10px 0 0;font:500 12px/1.45 "Nunito",sans-serif;color:#6b625b}
-@media (min-width:760px){.rtt-ft__l{grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-ft__c{grid-template-columns:96px 1fr}.rtt-ft__img,.rtt-ft__ph{width:96px;height:96px}}
-@media (prefers-reduced-motion:no-preference){.rtt-ft__go{transition:background .15s}}
+section.rtt-ft.rtt-ft{margin:6px 0 22px!important;padding:14px 14px 12px!important;border:1px solid #ecdcc6;border-radius:18px;background:#fffaf2;font-family:Nunito,-apple-system,"Segoe UI",sans-serif!important}
+.rtt-ft .rtt-ft__k{display:flex;align-items:center;gap:6px;margin:0 0 4px!important;font:800 11.5px/1.3 Nunito,sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#9a3b32!important}
+.rtt-ft .rtt-ft__k svg{width:14px;height:14px;flex:0 0 auto}
+.rtt-ft .rtt-ft__h{margin:0!important;padding:0!important;font:700 16px/1.35 Nunito,sans-serif!important;font-style:normal!important;color:#2b2622!important;letter-spacing:0!important}
+.rtt-ft .rtt-ft__s{margin:2px 0 12px!important;font:600 13px/1.4 Nunito,sans-serif!important;color:#6b625b!important}
+.rtt-ft .rtt-ft__l{display:grid;gap:10px;margin:0!important;padding:0!important;list-style:none!important}
+.rtt-ft .rtt-ft__c{position:relative;display:grid;grid-template-columns:80px 1fr;gap:12px;margin:0!important;padding:10px!important;border:1px solid #eadfd3;border-radius:14px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.rtt-ft .rtt-ft__c::before{content:none!important}
+.rtt-ft .rtt-ft__c:hover{border-color:#d8c4ad;box-shadow:0 6px 16px -12px rgba(36,57,47,.6)}
+.rtt-ft .rtt-ft__c[hidden]{display:none!important}
+.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:80px!important;height:80px!important;margin:0!important;border-radius:11px;object-fit:cover;background:#f3ebe1}
+.rtt-ft .rtt-ft__ph{display:flex;align-items:center;justify-content:center;background:#24392f;color:#f3e3c3;font:800 26px/1 Nunito,sans-serif}
+.rtt-ft .rtt-ft__b{min-width:0;display:flex;flex-direction:column;gap:4px}
+.rtt-ft .rtt-ft__n{margin:0!important;padding:0!important;font:800 15px/1.3 Nunito,sans-serif!important;font-style:normal!important;letter-spacing:0!important;color:#2b2622!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rtt-ft .rtt-ft__w{margin:0!important;font:600 12.5px/1.35 Nunito,sans-serif!important;color:#6b625b!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rtt-ft .rtt-ft__ds{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 0!important;padding:0!important;list-style:none!important}
+.rtt-ft .rtt-ft__ds li{margin:0!important;padding:2px 8px!important;border-radius:7px;background:#e8f1ea;color:#24533a!important;font:800 12px/1.35 Nunito,sans-serif!important}
+.rtt-ft .rtt-ft__ds li::before{content:none!important}
+.rtt-ft .rtt-ft__ds li.is-more{background:#f3ebe1;color:#6b625b!important}
+.rtt-ft .rtt-ft__ds li.is-few{background:#fff1d6;color:#7a4a00!important}
+.rtt-ft .rtt-ft__f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
+.rtt-ft .rtt-ft__p{margin:0!important;font:600 12.5px/1.25 Nunito,sans-serif!important;color:#6b625b!important;min-width:0}
+.rtt-ft .rtt-ft__p b{display:block;font:800 17px/1.15 Nunito,sans-serif!important;color:#2b2622!important;white-space:nowrap}
+.rtt-ft a.rtt-ft__go{position:static;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px 0 16px!important;border:0;border-radius:999px;background:#24392f!important;color:#fff!important;font:700 14.5px/1 Nunito,sans-serif!important;text-decoration:none!important;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(36,57,47,.9)}
+.rtt-ft a.rtt-ft__go svg{width:17px;height:17px;transition:transform .15s}
+.rtt-ft a.rtt-ft__go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.rtt-ft .rtt-ft__c:hover a.rtt-ft__go{background:#18291f!important}.rtt-ft .rtt-ft__c:hover a.rtt-ft__go svg{transform:translateX(2px)}
+.rtt-ft a.rtt-ft__go:focus-visible{outline:3px solid #b3262d;outline-offset:2px}
+.rtt-ft button.rtt-ft__more{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;margin:10px 0 0!important;padding:0 16px!important;border:1.5px solid #24392f;border-radius:999px;background:#fff;color:#24392f!important;font:700 14.5px/1 Nunito,sans-serif!important;cursor:pointer}
+.rtt-ft button.rtt-ft__more:hover{background:#24392f;color:#fff!important}
+.rtt-ft .rtt-ft__x{margin:10px 2px 0!important;font:500 12px/1.45 Nunito,sans-serif!important;color:#7a6f66!important}
+@media (min-width:760px){.rtt-ft .rtt-ft__l{grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-ft .rtt-ft__c{grid-template-columns:92px 1fr}.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:92px!important;height:92px!important}}
+@media (max-width:520px){section.rtt-ft.rtt-ft{padding:12px 10px 10px!important;margin-left:-4px!important;margin-right:-4px!important}.rtt-ft .rtt-ft__c{grid-template-columns:64px 1fr;gap:10px;padding:9px!important}.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:64px!important;height:64px!important}.rtt-ft .rtt-ft__ds{gap:4px}.rtt-ft .rtt-ft__ds li{padding:2px 7px!important;font-size:11.5px!important}.rtt-ft a.rtt-ft__go{min-height:42px;padding:0 12px 0 14px!important;font-size:14px!important}.rtt-ft a.rtt-ft__go svg{width:15px;height:15px}}
+@media (prefers-reduced-motion:reduce){.rtt-ft *{transition:none!important}}
 </style>`;
 
 // window.__rttFt(box, pt, label, kindKey, free, when): fetches and draws the row before the "around" box.
@@ -56,14 +65,14 @@ var chips=ds.map(function(d){return '<li>'+e(chip(d))+'</li>'}).join("")+(rest>0
 var lm=o.from!=null?money(o.from):"",st=lm&&o.price.indexOf(lm+" ")===0,unit=o.basis==="group"?"per group":"per person",lead=lm?(st?lm:"from "+lm):"";
 var facts=[o.place,o.km!=null?Math.max(1,Math.round(o.km*0.621))+" mi":"",o.duration,o.ages].filter(Boolean).join(" · ");
 var img=o.image?'<img class="rtt-ft__img" src="'+e(o.image)+'" alt="" width="96" height="96" loading="lazy" decoding="async">':'<span class="rtt-ft__ph" aria-hidden="true">'+e((o.name||"?").charAt(0))+'</span>';
-return '<li class="rtt-ft__c"'+(i>=SHOW?' hidden':'')+'>'+img+'<div class="rtt-ft__b"><h4 class="rtt-ft__n">'+e(o.name)+'</h4><p class="rtt-ft__w">'+e(facts)+'</p><ul class="rtt-ft__ds" aria-label="Open dates">'+chips+'</ul><div class="rtt-ft__f"><p class="rtt-ft__p">'+(lead?'<b>'+e(lead)+'</b>'+e(unit):e(o.price))+'</p><a class="rtt-ft__go" href="'+e(o.book)+'?from='+encodeURIComponent(location.pathname)+'" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ft="'+e(o.id)+'" data-pos="'+(i+1)+'">'+e(o.cta||"Get tickets")+'<span class="rtt-sr"> for '+e(o.name)+' (opens in a new tab)</span></a></div></div></li>'}
-function sub(kind,when){var w=!when?"":when.k==="today"?" today":when.k==="tomorrow"?" tomorrow":when.k==="wk"?" this weekend":when.k==="nwk"?" next weekend":" on "+chip(when.from);return "Open"+w+" and bookable now"+(kind&&LBL[kind]?" · "+LBL[kind]:"")+". Dates are checked against each booking calendar several times a day."}
-window.__rttFt=function(box,pt,label,kind,free,when){var n=++seq,old=box.parentNode&&box.parentNode.querySelector("section[data-rtt-ft]");if(old)old.remove();
+return '<li class="rtt-ft__c"'+(i>=SHOW?' hidden':'')+'>'+img+'<div class="rtt-ft__b"><p class="rtt-ft__n">'+e(o.name)+'</p><p class="rtt-ft__w">'+e(facts)+'</p><ul class="rtt-ft__ds" aria-label="Open dates">'+chips+'</ul><div class="rtt-ft__f"><p class="rtt-ft__p">'+(lead?'<b>'+e(lead)+'</b>'+e(unit):e(o.price))+'</p><a class="rtt-ft__go" href="'+e(o.book)+'?from='+encodeURIComponent(location.pathname)+'" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ft="'+e(o.id)+'" data-pos="'+(i+1)+'">'+e(o.cta||"Get tickets")+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg><span class="rtt-sr"> for '+e(o.name)+' (opens in a new tab)</span></a></div></div></li>'}
+function sub(kind,when){var w=!when?"":when.k==="today"?" today":when.k==="tomorrow"?" tomorrow":when.k==="wk"?" this weekend":when.k==="nwk"?" next weekend":" on "+chip(when.from);return (kind&&LBL[kind]?LBL[kind]+", open":"Open")+w+" with tickets on sale now. Dates checked several times a day."}
+window.__rttFt=function(box,pt,label,kind,free,when){SHOW=window.matchMedia&&matchMedia("(min-width:760px)").matches?4:3;var n=++seq,old=box.parentNode&&box.parentNode.querySelector("section[data-rtt-ft]");if(old)old.remove();
 if(free||(kind&&!K[kind]))return;if(!window.fetch)return;
 var q="lat="+pt.lat.toFixed(3)+"&lng="+pt.lng.toFixed(3)+"&featured=1&limit=8"+(kind?"&k="+K[kind]:"")+(when&&when.from?"&from="+when.from+"&to="+(when.to||when.from):"");
 fetch("/__rtt/offers?"+q,{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(n!==seq||!box.isConnected||!j||!j.offers||!j.offers.length)return;
 var L=j.offers,s=document.createElement("section");s.className="rtt-ft";s.setAttribute("data-rtt-ft","");s.setAttribute("aria-labelledby","rtt-ft-h");
-s.innerHTML='<h3 class="rtt-ft__h" id="rtt-ft-h"><span class="rtt-ft__tag">Featured</span>'+(L.length===1?'1 to book':L.length+' to book')+' near '+e(label)+'</h3><p class="rtt-ft__s">'+e(sub(kind,when))+'</p><ul class="rtt-ft__l" role="list">'+L.map(card).join("")+'</ul>'+(L.length>SHOW?'<button type="button" class="rtt-ft__more" aria-expanded="false">Show '+(L.length-SHOW)+' more to book</button>':'')+'<p class="rtt-ft__x">Rally may earn a commission when you book through these links. It never changes the price you pay.</p>';
+s.innerHTML='<p class="rtt-ft__k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>Featured · Book ahead</p><p class="rtt-ft__h" id="rtt-ft-h" role="heading" aria-level="3">'+(L.length===1?'1 Christmas experience to book':L.length+' Christmas experiences to book')+' near '+e(label)+'</p><p class="rtt-ft__s">'+e(sub(kind,when))+'</p><ul class="rtt-ft__l" role="list">'+L.map(card).join("")+'</ul>'+(L.length>SHOW?'<button type="button" class="rtt-ft__more" aria-expanded="false">Show '+(L.length-SHOW)+' more</button>':'')+'<p class="rtt-ft__x">Rally may earn a commission when you book through these links. It never changes the price you pay.</p>';
 box.parentNode.insertBefore(s,box);
 var mb=s.querySelector(".rtt-ft__more");if(mb)mb.addEventListener("click",function(){[].forEach.call(s.querySelectorAll(".rtt-ft__c[hidden]"),function(c){c.hidden=false});mb.remove();try{if(window.gtag)window.gtag("event","featured_more",{n:L.length})}catch(x){}});
 try{if(window.gtag)window.gtag("event","featured_view",{n:L.length,kind:kind||"all",when:when?when.k||"date":"any",place:String(label).slice(0,60)})}catch(x){}}).catch(function(){})};
