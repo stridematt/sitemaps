@@ -7,7 +7,7 @@
 // An item disappears from the page the day after `until` (its last open date), and the section goes when none are
 // left. Prices are shown as checked; FareHarbor's booking page always has the live price.
 import { FHDN_AFF } from "./fhdn.js";
-import { openDays, localDay } from "./offers.js";
+import { openDays, localDay, visible, tileRow } from "./offers.js";
 
 export const BA_CHECKED = "2026-12-04";
 
@@ -254,27 +254,27 @@ export const BA_CSS = `<style id="rtt-ba-css">
 @media (prefers-reduced-motion:no-preference){#rtt-book .rtt-ba__b{transition:background .15s}}
 </style>`;
 
-function baBasis(it) {
-  const m = BA_META[it[1]] || [];
+function baBasis(it, META = BA_META) {
+  const m = META[it[1]] || [];
   return m[2] === "group" ? "group" : "person";
 }
 
-function baCard(it, badge, day) {
+function baCard(it, badge, day, META = BA_META) {
   const [co, id, name, by, where, when, until, price, low, blurb, img] = it;
-  const m = BA_META[id] || ["", "", "person", ""];
+  const m = META[id] || ["", "", "person", ""];
   const grp = m[2] === "group";
   const pic = img ? `<img class="rtt-ba__img" src="${FS}resize=width:160,height:160,fit:crop/${img}" alt="" width="72" height="72" loading="lazy" decoding="async">` : "";
   const facts = [`<li class="is-next" data-ba-next hidden></li>`, `<li>${esc(when)}</li>`];
   if (m[0]) facts.push(`<li>${esc(m[0])}</li>`);
   if (m[1]) facts.push(`<li>${esc(m[1])}</li>`);
   if (until >= "2026-12-26") facts.push(`<li>Open after Christmas</li>`);
-  const lm = money(low), starts = price.startsWith(lm + " ") || price === lm;
-  const lead = starts ? lm : `From ${lm}`, detail = starts ? price.slice(lm.length).trim() : price;
-  return `<li class="rtt-ba__c" id="book-${id}" data-ba="${id}" data-k="${esc(m[3])}${grp ? " private" : ""}" data-low="${low}" data-basis="${grp ? "group" : "person"}">`
+  const lm = low ? money(low) : "", starts = !!lm && (price.startsWith(lm + " ") || price === lm);
+  const lead = !lm ? "See prices" : starts ? lm : `From ${lm}`, detail = !lm ? "on the booking page" : starts ? price.slice(lm.length).trim() : price;
+  return `<li class="rtt-ba__c" id="book-${id}" data-ba="${id}" data-k="${esc(m[3])}${grp ? " private" : ""}" data-low="${low || ""}" data-basis="${grp ? "group" : "person"}">`
     + (badge ? `<span class="rtt-ba__badge">${esc(badge)}</span>` : "")
     + `<div class="rtt-ba__top">${pic}<div><h3>${esc(name)}</h3><p class="rtt-ba__w">${esc(by)} · ${esc(where)}</p></div></div>`
     + `<ul class="rtt-ba__facts">${facts.join("")}</ul>`
-    + `<p class="rtt-ba__d">${esc(blurb)}</p>`
+    + (blurb ? `<p class="rtt-ba__d">${esc(blurb)}</p>` : "")
     + `<div class="rtt-ba__f"><p class="rtt-ba__p"><b>${esc(lead)}</b>${esc(detail)}${grp ? `<span class="rtt-ba__grp">One price for your group</span>` : ""}</p>`
     + `<a class="rtt-ba__b" href="${esc(baLink(co, id))}" target="_blank" rel="sponsored noopener" data-ke-skip data-rtt-ba="${id}">See dates<span class="rtt-ba__sr"> and book ${esc(name)} on FareHarbor (opens in a new tab)</span></a></div></li>`;
 }
@@ -288,11 +288,12 @@ export function baItems(path, today) {
 
 // badges: "Lowest price" on the cheapest per-person pick and "Book soon" on the pick whose season ends first
 // (only when there are 3 or more picks, so a badge always means something)
-function baBadges(items, today) {
+function baBadges(items, today, META = BA_META) {
   const b = new Map();
   if (items.length < 3) return b;
-  const per = items.filter((it) => baBasis(it) === "person");
-  if (per.length) { const c = per.reduce((a, x) => (x[8] < a[8] ? x : a)); b.set(c[1], "Lowest price"); }
+  const per = items.filter((it) => baBasis(it, META) === "person");
+  const priced = per.filter((x) => x[8] > 0);
+  if (priced.length) { const c = priced.reduce((a, x) => (x[8] < a[8] ? x : a)); b.set(c[1], "Lowest price"); }
   const soon = items.reduce((a, x) => (x[6] < a[6] ? x : a));
   if (!b.has(soon[1]) && soon[6] <= addDays(today, 10)) b.set(soon[1], "Ends soon");
   return b;
@@ -328,27 +329,28 @@ export function baLd(path, city, items) {
 // next open date of each pick from /__rtt/ba-avail (FareHarbor's own calendar, cached by the Worker). If that call
 // fails nothing changes: the cards already carry their date range.
 const BA_JS = `<script id="rtt-ba-js">(function(){var r=document.getElementById("rtt-book");if(!r)return;var cards=[].slice.call(r.querySelectorAll("[data-ba]")),more=r.querySelector(".rtt-ba__more");
-function show(k){var n=0;cards.forEach(function(c){var on=!k||(k==="under30"?(c.getAttribute("data-basis")==="person"&&+c.getAttribute("data-low")<=30):(" "+c.getAttribute("data-k")+" ").indexOf(" "+k+" ")>=0);c.hidden=!on;if(on)n++});if(more&&k)more.open=true;r.classList.toggle("is-empty",!n)}
+function show(k){var n=0;cards.forEach(function(c){var on=!k||(k==="under30"?(c.getAttribute("data-basis")==="person"&&+c.getAttribute("data-low")>0&&+c.getAttribute("data-low")<=30):(" "+c.getAttribute("data-k")+" ").indexOf(" "+k+" ")>=0);c.hidden=!on;if(on)n++});if(more&&k)more.open=true;r.classList.toggle("is-empty",!n)}
 [].forEach.call(r.querySelectorAll("[data-ba-k]"),function(b){b.addEventListener("click",function(){var k=b.getAttribute("data-ba-k"),on=b.getAttribute("aria-pressed")!=="true";[].forEach.call(r.querySelectorAll("[data-ba-k]"),function(x){x.setAttribute("aria-pressed",x===b&&on?"true":(x.getAttribute("data-ba-k")===""&&!on?"true":"false"))});show(on?k:"");try{if(window.gtag)window.gtag("event","book_ahead_filter",{filter:k||"all"})}catch(e){}})});
 r.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-rtt-ba]");if(!a)return;try{if(window.gtag)window.gtag("event","book_ahead_ticket_click",{section:"city_guide_book_ahead",item_id:a.getAttribute("data-rtt-ba"),item_name:(a.closest("[data-ba]")&&a.closest("[data-ba]").querySelector("h3")||{}).textContent||"",link_url:a.href,page_path:location.pathname})}catch(x){}});
 var D=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];function lab(s){var p=s.split("-"),d=new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));return D[d.getUTCDay()]+", "+M[+p[1]-1]+" "+(+p[2])}
 function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 if(!window.fetch)return;fetch("/__rtt/ba-avail?p="+encodeURIComponent(location.pathname),{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){if(!j||!j.items)return;var t=today();cards.forEach(function(c){var v=j.items[c.getAttribute("data-ba")],el=c.querySelector("[data-ba-next]");if(!v||!el)return;var ds=(v.dates||[]).filter(function(d){return d>=t});if(!ds.length){el.className="is-none";el.textContent="No open dates right now";el.hidden=false;c.parentNode.appendChild(c);return}el.textContent=(ds[0]===t?"Open today":"Next open "+lab(ds[0]))+(ds.length>1?" · "+(ds.length-1)+" more date"+(ds.length>2?"s":""):"");el.hidden=false})}).catch(function(){})})();</script>`;
 
-export function baHtml(path, today) {
-  const got = baItems(path, today);
+export function baHtml(path, today, src = null) {
+  const got = src || baItems(path, today);
+  const META = (got && got.meta) || BA_META;
   if (!got) return "";
   const { city, items } = got;
-  const badges = baBadges(items, today);
-  const cards = items.map((it) => baCard(it, badges.get(it[1]), today));
+  const badges = baBadges(items, today, META);
+  const cards = items.map((it) => baCard(it, badges.get(it[1]), today, META));
   const head = cards.slice(0, SHOW).join(""), rest = cards.slice(SHOW);
   const more = rest.length ? `<details class="rtt-ba__more"><summary>Show ${rest.length} more to book in ${esc(city)}</summary><ol class="rtt-ba__l">${rest.join("")}</ol></details>` : "";
   const n = items.length;
   // filter chips only when there is something to choose between
   let bar = "";
   if (n >= 5) {
-    const has = (k) => items.filter((it) => { const m = BA_META[it[1]] || []; return (" " + (m[3] || "") + (m[2] === "group" ? " private" : "") + " ").includes(" " + k + " "); }).length;
-    const cheap = items.filter((it) => baBasis(it) === "person" && it[8] <= 30).length;
+    const has = (k) => items.filter((it) => { const m = META[it[1]] || []; return (" " + (m[3] || "") + (m[2] === "group" ? " private" : "") + " ").includes(" " + k + " "); }).length;
+    const cheap = items.filter((it) => baBasis(it, META) === "person" && it[8] > 0 && it[8] <= 30).length;
     const chips = [`<li><button type="button" class="rtt-ba__chip" data-ba-k="" aria-pressed="true">All<b>${n}</b></button></li>`];
     if (cheap >= 2 && cheap < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="under30" aria-pressed="false">Under $30<b>${cheap}</b></button></li>`);
     for (const [k, label] of KINDS) { const c = has(k); if (c >= 2 && c < n) chips.push(`<li><button type="button" class="rtt-ba__chip" data-ba-k="${k}" aria-pressed="false">${label}<b>${c}</b></button></li>`); }
@@ -358,14 +360,14 @@ export function baHtml(path, today) {
     ? `One Christmas outing near ${esc(city)} sells timed tickets online, so it's worth booking before you go. The dates under it come from the booking calendar.`
     : `${n} Christmas tours and outings in and near ${esc(city)} sell timed tickets, and the best nights go first. Each card shows the next open date from the booking calendar, the price, and whether that price is per person or for your whole group.`;
   const ld = JSON.stringify(baLd(path, city, items)).replace(/</g, "\\u003c");
-  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">Nothing matches that. Tap All to see every pick.</p><p class="rtt-ba__aff">Prices as we saw them on December 4; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${BA_JS}`;
+  return `${BA_CSS}<section class="h rtt-plan rtt-plan--book" id="rtt-book" aria-labelledby="rtt-book-h"><p class="rtt-plan__k">Book ahead</p><h2 id="rtt-book-h">Christmas tours and experiences to book ahead in ${esc(city)}</h2><p class="rtt-plan__lede">${lede}</p>${bar}<ol class="rtt-ba__l">${head}</ol>${more}<p class="rtt-ba__none">Nothing matches that. Tap All to see every pick.</p><p class="rtt-ba__aff">Dates come from each booking calendar and are checked several times a day; the booking page always has today's price. Tickets are sold by each company through FareHarbor. If you book through these links, Rally may earn a commission from FareHarbor at no extra cost to you. It never decides what we list.</p></section><script type="application/ld+json" id="rtt-ba-ld">${ld}</script>${BA_JS}`;
 }
 
 // Insert the section after the trains section (before the confirmed-count box). Falls back to before the free
 // events heading. Never inserts twice.
-export function bookAhead(html, path, today) {
-  if (!BA[path] || html.includes('id="rtt-book"')) return html;
-  const sec = baHtml(path, today);
+export function bookAhead(html, path, today, src = null) {
+  if ((!src && !BA[path]) || html.includes('id="rtt-book"')) return html;
+  const sec = baHtml(path, today, src);
   if (!sec) return html;
   let at = html.indexOf('<section class="rtt-conf');
   if (at < 0) at = html.indexOf('<aside class="rtt-conf');
@@ -404,12 +406,38 @@ export async function baAvail(request, ctx, fetcher = fetch, now = Date.now(), e
 }
 
 async function baAvailDb(request, env, now) {
-  const path = new URL(request.url).searchParams.get("p") || "", g = BA[path];
-  if (!g) return null;
-  const ids = g[1].map((it) => `fareharbor:${it[0]}:${it[1]}`);
-  const rows = (await env.OFFERS_DB.prepare(`SELECT o.item, o.tz, a.base, a.mask, a.checked_at, a.fails FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.id IN (${ids.map((_, i) => "?" + (i + 1)).join(",")})`).bind(...ids).all()).results || [];
+  const path = new URL(request.url).searchParams.get("p") || "";
+  const rows = (await env.OFFERS_DB.prepare("SELECT o.item, o.tz, a.base, a.mask, a.checked_at, a.fails FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.city_path = ?1 AND o.status = 'live'").bind(path).all()).results || [];
   if (!rows.some((r) => r.checked_at)) return null;
   const items = {};
   for (const r of rows) if (r.checked_at && Date.parse(r.checked_at) > now - 14 * 3600e3 && !(r.fails >= 3)) items[r.item] = { dates: openDays(r.base, r.mask, localDay(r.tz, now)) };
   return new Response(JSON.stringify({ items, at: new Date(now).toISOString(), src: "db" }), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex", "x-rtt-ba": "db" } });
+}
+
+/* ---------- the guide's picks from rally-offers (Dec 4 2026: every fact-checked guide) ----------
+   Every live offer whose city_path is this guide, shown only while it is visible (open date today or later, checked
+   recently, seller healthy). Cached at the edge for 10 minutes per guide. Falls back to the hand-kept BA list. */
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function shortDay(d) { return MON[+d.slice(5, 7) - 1] + " " + (+d.slice(8, 10)); }
+export function baWhen(next, last) {
+  if (!next) return "";
+  if (!last || last === next) return shortDay(next);
+  return next.slice(5, 7) === last.slice(5, 7) ? `${shortDay(next)} to ${+last.slice(8, 10)}` : `${shortDay(next)} to ${shortDay(last)}`;
+}
+export function baFromRows(path, rows, now = Date.now()) {
+  const vis = rows.filter((r) => visible(tileRow(r), now));
+  if (!vis.length) return null;
+  vis.sort((a, b) => (a.tier === "reviewed" ? 0 : 1) - (b.tier === "reviewed" ? 0 : 1) || String(a.next_open).localeCompare(String(b.next_open)));
+  const meta = {}, items = vis.map((r) => {
+    meta[r.item] = [r.duration || "", r.ages || "", r.basis === "group" ? "group" : "person", r.kinds || ""];
+    return [r.company, +r.item, r.name, r.operator || "", r.place || "", baWhen(r.next_open, r.last_open), r.last_open || r.next_open, r.price_text || "", r.price_low || 0, r.blurb || "", r.image || ""];
+  });
+  const city = (BA[path] && BA[path][0]) || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
+  return { city, items, meta };
+}
+export async function baFromDb(env, path, now = Date.now()) {
+  const db = env && env.OFFERS_DB; if (!db) return null;
+  const rows = (await db.prepare(`SELECT o.id, o.provider, o.company, o.item, o.name, o.operator, o.place, o.lat, o.lng, o.cc, o.region, o.tz, o.city_path, o.event_slug, o.kinds, o.ages, o.duration, o.basis, o.price_text, o.currency, o.blurb, o.image, o.cta, o.tier, a.base, a.mask, a.next_open, a.last_open, a.open_days, a.price_low, a.price_high, a.checked_at, a.fails, p.status AS pstatus, p.fails AS pfails
+    FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider WHERE o.city_path = ?1 AND o.status = 'live'`).bind(path).all()).results || [];
+  return baFromRows(path, rows, now);
 }

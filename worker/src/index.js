@@ -18,7 +18,7 @@ import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { churchLayer } from "./church-edge.js";
 import { cityGuideLayer } from "./city-guide-edge.js";
-import { bookAhead, baAvail, BA_AVAIL_PATH } from "./bookahead.js";
+import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
 
@@ -10142,14 +10142,26 @@ async function flagshipPlanPast(resp, path) {
 }
 __name(flagshipPlanPast, "flagshipPlanPast");
 // "Book ahead" FareHarbor picks on the flagship guides (src/bookahead.js)
-async function flagshipBookAhead(resp, path) {
+async function flagshipBookAhead(resp, path, env) {
   if (!resp || resp.status !== 200 || !EXT_PAGES.has(normPath(path)) || !/text\/html/.test(resp.headers.get("content-type") || "")) return resp;
-  const t = await resp.text(), out = bookAhead(t, normPath(path), refToday());
+  let src = null;
+  try { src = await baGuideCached(env, normPath(path)); } catch (e) { src = null; }
+  const t = await resp.text(), out = bookAhead(t, normPath(path), refToday(), src);
   const headers = new Headers(resp.headers);
   if (out !== t) { headers.delete("content-length"); headers.set("x-rtt-book", "1"); }
   return new Response(out, { status: resp.status, statusText: resp.statusText, headers });
 }
 __name(flagshipBookAhead, "flagshipBookAhead");
+// the guide's offers, cached 10 minutes per guide at the edge (null when rally-offers has none for it)
+async function baGuideCached(env, path) {
+  if (!env || !env.OFFERS_DB) return null;
+  const key = new Request("https://rtt-cache.internal/ba-guide?p=" + encodeURIComponent(path) + "&b=" + Math.floor(Date.now() / 6e5));
+  const cache = typeof caches !== "undefined" ? caches.default : null;
+  if (cache) { const hit = await cache.match(key); if (hit) { const j = await hit.json(); return j && j.items ? j : null; } }
+  const src = await baFromDb(env, path);
+  if (cache) await cache.put(key, new Response(JSON.stringify(src || {}), { headers: { "cache-control": "public, max-age=600" } }));
+  return src;
+}
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -10164,7 +10176,7 @@ var index_default = {
     try { out = await eveNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
-    try { out = await flagshipBookAhead(out, new URL(request.url).pathname); } catch (e) { }
+    try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {

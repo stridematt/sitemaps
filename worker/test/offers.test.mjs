@@ -93,4 +93,18 @@ assert.ok(h.runs.length === 3 && h.top_clicks_7d[0].n === 2 && h.stale === 1);
 // without the database everything stays quiet
 assert.equal(await offersTick({}, now, fake), null);
 assert.deepEqual((await (await offersApi(new Request("https://x.test/__rtt/offers?lat=1&lng=2"), {}, null, now)).json()).offers, []);
+// the Dec 4 sweep loads cleanly on top of the seed, every row on a fact-checked guide, no long dashes
+{
+  const db2 = d1();
+  db2.exec(readFileSync(new URL("../offers/schema.sql", import.meta.url), "utf8"));
+  db2.exec(readFileSync(new URL("../../tools/offers/seed.sql", import.meta.url), "utf8"));
+  db2.exec(readFileSync(new URL("../../tools/offers/sweep-2026-12-04.sql", import.meta.url), "utf8"));
+  const n = (await db2.prepare("SELECT COUNT(*) n FROM offers WHERE status='live' AND tier='reviewed'").first()).n;
+  assert.equal(n, 61 + 214);
+  const { EXT_PAGES } = await import("../src/index.js");
+  const paths = (await db2.prepare("SELECT DISTINCT city_path p FROM offers").all()).results.map((r) => r.p);
+  assert.ok(paths.every((p) => EXT_PAGES.has(p)), "every offer sits on a fact-checked guide");
+  const bad = (await db2.prepare("SELECT name FROM offers").all()).results.filter((r) => /[\u2013\u2014!]/.test(r.name));
+  assert.deepEqual(bad, []);
+}
 console.log("ok offers");
