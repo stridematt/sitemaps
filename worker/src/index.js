@@ -9621,7 +9621,7 @@ async function serveSitemap(path, request, ctx, env) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
-  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+  if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
   if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
@@ -9721,7 +9721,7 @@ async function handle(request, ctx, env) {
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
     if (!index.sitemap) index.sitemap = buildSitemap(index.data);
-    if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+    if (!evg.flag) { try { await evgRefresh(env); } catch (e) { } }
     if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
     let hx = index.sitemap; try { hx = dropEveFromSitemap(dropHeldFromSitemap(hx, null)); if (hx !== index.sitemap) hx = hx.replace(/[ \t]*<xhtml:link rel="alternate" hreflang="[^"]*" href="https:\/\/www\.rallytakesthetrain\.com([^"]*)"\/>\n?/g, (m, p) => evgHeldPath(p) ? "" : m); } catch (e) { hx = index.sitemap; }   // and no hreflang link points Google at a held page   // pages held out of Google are not listed for it
     return new Response(method === "HEAD" ? null : hx, {
