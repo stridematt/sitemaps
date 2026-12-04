@@ -260,5 +260,425 @@
   "note": "The museum's booking page lists December 12 and 19 at 10:00 am only.",
   "source": "https://ct-trolley.vbotickets.com/event/storytime_trolley_with_santa_2026/214664",
   "checked": "2026-12-03"
+ },
+ "ar-vanburen": {
+  "status": "update",
+  "price": "Coach $30 adults (13 and up) and $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50, dome $48 and $36; toddlers under 3 on a lap $2",
+  "price_low": 21.5,
+  "price_high": 48,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Coach, child (3-12)",
+    21.5
+   ],
+   [
+    "Coach, adult (13+)",
+    30
+   ],
+   [
+    "Silver Feather downstairs, child",
+    27.5
+   ],
+   [
+    "Silver Feather downstairs, adult",
+    38
+   ],
+   [
+    "Silver Feather dome, child",
+    36
+   ],
+   [
+    "Silver Feather dome, adult",
+    48
+   ]
+  ]
+ },
+ "ca-willits": {
+  "status": "update",
+  "price": "$89.45 a seat; VIP seats $117.95 with early boarding; Noyo Presidential Class (21 and up) $203.50; dogs $16.49; lap infants free",
+  "price_low": 89.45,
+  "price_high": 203.5,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Seat",
+    89.45
+   ],
+   [
+    "VIP seat",
+    117.95
+   ],
+   [
+    "Noyo Presidential Class (21+)",
+    203.5
+   ]
+  ]
+ },
+ "ca-ranchocordova": {
+  "status": "update",
+  "price": "$12.72 for adults (11 and up) and children 3 to 10; 2 and under free",
+  "price_low": 12.72,
+  "price_high": 12.72,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Adult (11+) or child (3-10)",
+    12.72
+   ]
+  ]
+ },
+ "co-leadville": {
+  "status": "update",
+  "price": "Holiday Coach (enclosed cars 1002 and 1004) $71.60, heated Coach 1007 $87.50, Lounge Car booth seats $98.10, all per person",
+  "price_low": 71.6,
+  "price_high": 98.1,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Holiday Coach (enclosed)",
+    71.6
+   ],
+   [
+    "Heated Coach 1007",
+    87.5
+   ],
+   [
+    "Lounge Car booth seat",
+    98.1
+   ]
+  ]
+ },
+ "ct-thomaston-santa": {
+  "status": "update",
+  "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
+  "price_low": 84.8,
+  "price_high": 111.3,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Naugatuck Lounge seat",
+    84.8
+   ],
+   [
+    "Sky Lounge swivel seat",
+    111.3
+   ],
+   [
+    "Coach seats, pair",
+    148.4
+   ],
+   [
+    "Coach seats, group of 4",
+    296.8
+   ]
+  ]
+ },
+ "ct-thomaston-lights": {
+  "status": "update",
+  "price": "Naugatuck Lounge $84.80 a seat; Sky Lounge swivel seats $111.30; Premium and High Level coach seats sold in pairs ($148.40) or fours ($296.80); private Lower Lounge $1,696",
+  "price_low": 84.8,
+  "price_high": 111.3,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Naugatuck Lounge seat",
+    84.8
+   ],
+   [
+    "Sky Lounge swivel seat",
+    111.3
+   ],
+   [
+    "Coach seats, pair",
+    148.4
+   ],
+   [
+    "Coach seats, group of 4",
+    296.8
+   ]
+  ]
+ },
+ "de-santa": {
+  "status": "update",
+  "price": "$29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; under 2 free",
+  "price_low": 25,
+  "price_high": 29,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/wwrr/items/707399/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Child (2-12)",
+    25
+   ],
+   [
+    "Senior (60+)",
+    28
+   ],
+   [
+    "Adult (13-59)",
+    29
+   ]
+  ]
+ },
+ "de-lights": {
+  "status": "update",
+  "price": "$20 adults 13 to 59, $19 seniors 60 and up, $18 children 2 to 12; under 2 free",
+  "price_low": 18,
+  "price_high": 20,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Child (2-12)",
+    18
+   ],
+   [
+    "Senior (60+)",
+    19
+   ],
+   [
+    "Adult (13-59)",
+    20
+   ]
+  ]
+ },
+ "fl-parrish": {
+  "status": "update",
+  "price": "Open-window or open-air coach $43 adults and $36.50 children; first class and private cars cost more; lap children under 1 free",
+  "price_low": 36.5,
+  "price_high": 36.5,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/frrm/items/400247/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Coach, child",
+    36.5
+   ],
+   [
+    "Coach, adult",
+    43
+   ]
+  ]
+ },
+ "fl-sebring-santa-express": {
+  "status": "update",
+  "price": "Deluxe coach $50 children 4 to 14 and $60 adults; open-air car $60; first class $95 to $105; Palmdale family table for four $340",
+  "price_low": 50,
+  "price_high": 105,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/",
+  "checked": "2026-12-04"
+ },
+ "md-walkersville-christmas-lights-train": {
+  "status": "update",
+  "price": "Coach $30 adults (13 and up) and $28 children 2 to 12; table car seats for four $150; private cabooses from $500",
+  "price_low": 28,
+  "price_high": 30,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/wsrr/items/751583/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Coach, child (2-12)",
+    28
+   ],
+   [
+    "Coach, adult (13+)",
+    30
+   ],
+   [
+    "Table car (seats 4)",
+    150
+   ]
+  ]
+ },
+ "ms-gulfport-holiday-lights": {
+  "status": "update",
+  "price": "$25 for everyone 3 and up; 2 and under free",
+  "price_low": 25,
+  "price_high": 25,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/",
+  "checked": "2026-12-04"
+ },
+ "nj-woodstown": {
+  "status": "update",
+  "price": "Coach seats $45 on the Santa Claus Special; first-class table cars and private cabooses cost more",
+  "price_low": 45,
+  "price_high": 45,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Coach seat",
+    45
+   ]
+  ]
+ },
+ "ny-milford": {
+  "status": "update",
+  "price": "From $27 in standard coach (the Gold Car); premium coach, lounge and table seats cost more",
+  "price_low": 27,
+  "price_high": 27,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Standard coach",
+    27
+   ]
+  ]
+ },
+ "ny-gowanda": {
+  "status": "update",
+  "price": "$24 adults, $22 seniors 62 and up, $20 children 3 to 12; table for four $88; 2 and under free",
+  "price_low": 20,
+  "price_high": 24,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/nylerr/items/263027/",
+  "checked": "2026-12-04"
+ },
+ "oh-lebanon": {
+  "status": "update",
+  "price": "Coach $45 adults and $40 children 2 to 17 and seniors 62 and up; Deluxe $55 and $50; under 2 $10",
+  "price_low": 40,
+  "price_high": 55,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Coach, child or senior",
+    40
+   ],
+   [
+    "Coach, adult",
+    45
+   ],
+   [
+    "Deluxe, child or senior",
+    50
+   ],
+   [
+    "Deluxe, adult",
+    55
+   ]
+  ]
+ },
+ "oh-mount-perry-santa-train": {
+  "status": "update",
+  "price": "$10 adults 14 and up, $7 children 3 to 13, indoor or outdoor seats; under 3 free",
+  "price_low": 7,
+  "price_high": 10,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/zwsr/items/539852/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Child 2 and under",
+    0
+   ],
+   [
+    "Child (3-13)",
+    7
+   ],
+   [
+    "Adult (14+)",
+    10
+   ]
+  ]
+ },
+ "or-mcewen": {
+  "status": "update",
+  "price": "$30.57 adults 18 to 64, $27.29 seniors 65 and up and military, $20.74 children 3 to 17; infants free",
+  "price_low": 20.74,
+  "price_high": 30.57,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Child (3-17)",
+    20.74
+   ],
+   [
+    "Senior (65+) or military",
+    27.29
+   ],
+   [
+    "Adult (18-64)",
+    30.57
+   ]
+  ]
+ },
+ "tn-chattanooga-holiday-lights-train": {
+  "status": "update",
+  "price": "Coach $26 adults (13 and up) and $17 children 2 to 12; under 2 free",
+  "price_low": 17,
+  "price_high": 26,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/",
+  "checked": "2026-12-04"
+ },
+ "tn-delano-hiwassee-holiday": {
+  "status": "update",
+  "price": "Mistletoe coach $30 a person (age 1 and up); dome, observation and lounge seats $45; under 1 free",
+  "price_low": 30,
+  "price_high": 45,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/",
+  "checked": "2026-12-04"
+ },
+ "wv-romney": {
+  "status": "update",
+  "price": "Standard coach $77 adults (17 and up) and $67 children 2 to 16; first class costs more; lap children under 2 free",
+  "price_low": 67,
+  "price_high": 67,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/potomaceagle/items/368992/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Standard coach, child (2-16)",
+    67
+   ],
+   [
+    "Standard coach, adult (17+)",
+    77
+   ]
+  ]
+ },
+ "ca-griffith-park-holiday-lights": {
+  "status": "update",
+  "price": "$17.17 a person, all ages",
+  "price_low": 17.17,
+  "price_high": 17.17,
+  "note": "Prices checked on the railroad's FareHarbor booking page.",
+  "source": "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/",
+  "checked": "2026-12-04",
+  "tiers": [
+   [
+    "Per person",
+    17.17
+   ]
+  ]
  }
 }
