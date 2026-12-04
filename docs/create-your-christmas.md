@@ -14,6 +14,7 @@ able to add anything to it and should understand what it is.
 | v1 | Squarespace file `rtt-plan-core-1i.js`, loaded only on `/christmas-events/` pages | — | Retired Dec 3 2026 |
 | v2 | Runs site-wide from the Worker; Add on every event; no unasked event; How it works | #435 | Merged Dec 3 2026 |
 | v2.1 | Plan it for me, guide intro card, December strip, lighter design, accessibility and phone pass | #440 | Waiting for merge |
+| v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #440 | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -106,6 +107,24 @@ City keys: an old guide is keyed by its slug (`new-york-ny`); any other page is 
   - the season badges (`CFG.badges = true` turns them back on);
   - the Next event button in the plan;
   - swiping between event pages (`CFG.swipe = true` turns it back on).
+
+### Christmas near you, and Watch Christmas live (v2.2)
+
+The plan (and How it works, on pages without events) has a **Christmas near you** box with one button: **Show events near me**.
+- The browser asks for location; it is rounded to 2 decimals (about 1 km), kept on the device (`plan.loc`, 30 days),
+  and sent only to the hub's own lookup: `/christmas-events-for-kids/near.json?lat=&lng=` (`worker/src/nearall.js`).
+  If the visitor says no, the same lookup runs without coordinates (Cloudflare's approximate location, U.S. only).
+- It lists up to 5 events still to come (closest first, from the events database), up to 2 Christmas train rides, and a
+  link to the nearest Christmas Eve services guide. Each event and train has a **+**. Items are keyed by their page path.
+- The answer is cached in `sessionStorage` for 10 minutes; a returning visitor with a saved location sees the list
+  without being asked again.
+
+Under it, plain rows replace the old navy "Are you free Christmas Eve?" card:
+**Watch Christmas live** (`/christmas-live-around-the-world`) and, until Christmas, **Christmas Eve with Rally** (the tracker).
+
+English only for now (`nearOn()`); other languages keep the old card and suggestions.
+GA4: `plan_near_ask`, `plan_near_granted`, `plan_near_denied`, `plan_near_loaded` (`source`, `n`), `plan_near_click`,
+`plan_live_click`. Funnel: `plan_open` → `plan_near_ask` → `plan_near_granted` → `plan_add` with `source: near`.
 
 ### Languages
 

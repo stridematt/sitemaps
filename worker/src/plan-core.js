@@ -914,6 +914,23 @@ var CSS = [
 '@media (forced-colors:active){.rpl-chip.is-on,.rpl-sd.has,.rpl-q[aria-pressed=true],.rpl-add[aria-pressed=true]{outline:2px solid CanvasText}}',
 '#rpl .rpl-bar__n .rpl-rally,#rpl .rpl-face svg,#rpl .rpl-bar__n.has-face .rpl-face svg,#rpl .rpl-bar__n.has-face .rpl-face img{animation-iteration-count:3 !important}',
 '.rpl-intro__art *{animation:none !important}',
+'#rpl .rpl-near{margin:4px 0 16px;padding:14px 14px 12px;border-radius:16px;background:#fff;border:1px solid rgba(43,38,34,.12)}',
+'#rpl .rpl-near__top{display:flex;align-items:center;justify-content:space-between;gap:10px}',
+'#rpl p.rpl-near__h{margin:0 0 4px;font:600 18px/1.25 "Fraunces",Georgia,serif;color:#2b2622}',
+'#rpl p.rpl-near__p{margin:0 0 12px;font-size:15px;line-height:1.45;color:#5a514a}',
+'#rpl .rpl-near__go{width:100%}',
+'#rpl .rpl-near .rpl-pk{margin:8px 0 6px;gap:0}',
+'#rpl .rpl-near .rpl-pk li{padding:10px 0;border:0;border-top:1px solid rgba(43,38,34,.08);border-radius:0;background:none}',
+'#rpl .rpl-near .rpl-pk li:first-child{border-top:0}',
+'#rpl a.rpl-near__a{display:block;font:700 15.5px/1.3 "Nunito",sans-serif;color:#2b2622;text-decoration:none}#rpl a.rpl-near__a:hover{text-decoration:underline}',
+'#rpl .rpl-near .rpl-q{position:static;flex:none}',
+'#rpl .rpl-links{list-style:none !important;margin:0 0 14px !important;padding:0 !important;border-radius:16px;background:#fff;border:1px solid rgba(43,38,34,.12)}',
+'#rpl .rpl-links li{margin:0 !important;padding:0 !important;border-top:1px solid rgba(43,38,34,.08)}#rpl .rpl-links li:first-child{border-top:0}#rpl .rpl-links li::before{content:none !important}',
+'#rpl a.rpl-lnk{display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 16px;color:#2b2622 !important;text-decoration:none !important}',
+'#rpl a.rpl-lnk b{display:block;font:700 15.5px/1.3 "Nunito",sans-serif}#rpl a.rpl-lnk small{display:block;margin-top:2px;font:400 14px/1.4 "Nunito",sans-serif;color:#5a514a}',
+'#rpl a.rpl-lnk>span:first-child{flex:1;min-width:0}#rpl a.rpl-lnk>span:last-child{flex:none;color:#24553f;font-size:18px}',
+'#rpl a.rpl-lnk:hover b{text-decoration:underline}',
+'#rpl a.rpl-lnk--in{margin:6px -14px -12px;border-top:1px solid rgba(43,38,34,.08);border-radius:0 0 16px 16px}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -1156,7 +1173,7 @@ ba.innerHTML = act === 'add' ? ICON.plus + '<span>' + T('add_to_plan') + '</span
 if (nxt) { bn.hidden = false; bn.setAttribute('href', itemUrl(nxt.d)); bn.setAttribute('data-k', nxt.d.k); var pg = progress(); bn.setAttribute('aria-label', tr('aria_next', { name: nxt.d.n }) + (pg.total ? '. ' + tr('x_of_y', { a: pg.done, b: pg.total }) : '')); bn.innerHTML = '<span class="rpl-bar__nt">' + T('next') + ' <i aria-hidden="true">→</i>' + (pg.total ? '<small>' + T('x_of_y', { a: pg.done, b: pg.total }) + '</small>' : '') + '</span>'; }
 else bn.hidden = true;
 }
-[].forEach.call(document.querySelectorAll('.rpl-add:not(.rpl-grp):not([data-pk])'), paintBtn);
+[].forEach.call(document.querySelectorAll('.rpl-add:not(.rpl-grp):not([data-pk]):not([data-nadd])'), paintBtn);
 [].forEach.call(document.querySelectorAll('.rpl-grp'), paintGrp);
 try { paintIntro(); } catch (e) { }
 [].forEach.call(document.querySelectorAll('[data-rpl-card]'), paintCard);
@@ -1227,7 +1244,7 @@ var add = tr('add_to_my_plan'), has = count() > 0, steps = [['1', 'how_1h', 'how
 return head(T('title'), '<p>' + T('how_sub') + '</p>') +
 '<div class="rpl-body"><div class="rpl-how__art">' + trainSvg(Math.min(Math.max(count(), 1), 3), 60) + '</div><ol class="rpl-how">' +
 steps.map(function (s) { return '<li><b class="rpl-how__n" aria-hidden="true">' + s[0] + '</b><div><h3>' + T(s[1]) + '</h3><p>' + T(s[2], { add: add }) + '</p></div></li>'; }).join('') +
-'</ol>' + (has ? '' : suggestion()) + '<p class="rpl-fine">' + T('no_tickets') + ' ' + priv() + '</p></div>' +
+'</ol>' + (has ? '' : nearOn() && !cityList.length ? nearHtml() : suggestion()) + '<p class="rpl-fine">' + T('no_tickets') + ' ' + priv() + '</p></div>' +
 '<div class="rpl-foot"><div class="rpl-acts">' + (has ? '<button type="button" class="rpl-btn rpl-btn--main" data-back style="grid-column:1/-1">' + T('back_to_plan') + '</button>'
 : canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-build style="grid-column:1/-1">' + ICON.plus + T('build_btn') + '</button>'
 : pickList.length > 1 ? '<button type="button" class="rpl-btn rpl-btn--main" data-pick style="grid-column:1/-1">' + ICON.plus + T('pick_h') + '</button>'
@@ -1424,6 +1441,96 @@ var p = document.querySelector('.rpl-intro__have'); if (!p) return;
 var n = count(); p.hidden = !n;
 if (n) p.innerHTML = '<button type="button" class="rpl-linkbtn" data-intro="plan">' + T('intro_have', { n: n }, n) + ' →</button>';
 }
+/* ---------- v2.2: events near you (the hub's near.json) and Watch Christmas live ---------- */
+var EN4 = {
+'near_h': 'Christmas near you', 'near_p': 'Share your location and Rally lists what’s on near you, closest first. It’s only used for this search.',
+'near_btn': 'Show events near me', 'near_wait': 'Finding Christmas events near you…', 'near_err': 'That didn’t work.', 'near_city': 'Search by city instead',
+'near_none': 'Nothing close by yet.', 'near_change': 'Change', 'near_mi': '{n} mi', 'near_found': { one: '{n} event near you', other: '{n} events near you' },
+'near_eve': 'Christmas Eve services in {city}', 'near_eve_n': { one: '{n} church', other: '{n} churches' },
+'live_h': 'Watch Christmas live', 'live_p': 'Tree lightings, markets and Santa happening right now. Find ideas for your plan.',
+'eve2_h': 'Christmas Eve with Rally', 'eve2_p': 'Watch Rally deliver presents to kids around the world.'
+};
+for (var k4 in EN4) EN[k4] = EN4[k4];
+var NEAR = { st: '', data: null, list: [] }, LIVE_URL = CFG.liveUrl || '/christmas-live-around-the-world', HUB_URL = '/christmas-events-for-kids';
+var PIN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg>';
+function nearOn() { return LANG === 'en'; }
+function nearRender() { if (ov && ov.classList.contains('is-on') && (mode === 'plan' || mode === 'how')) renderSheet(); }
+function nearLoad(lat, lng, src) {
+NEAR.st = 'loading'; nearRender();
+var u = HUB_URL + '/near.json' + (lat != null ? '?lat=' + lat.toFixed(2) + '&lng=' + lng.toFixed(2) : '');
+fetch(u, { credentials: 'omit' }).then(function (r) { return r.json(); }).then(function (j) {
+if (!j || !j.ok) throw new Error('near');
+NEAR.data = j; NEAR.st = 'ok';
+try { sessionStorage.setItem('rpl-near', JSON.stringify({ t: Date.now(), j: j })); } catch (e) { }
+var n = (j.ev && j.ev.n) || 0; track('plan_near_loaded', { source: src, n: n, page_type: PAGE_TYPE });
+nearRender(); announce(n ? tr('near_found', { n: n }, n) : tr('near_none'));
+}).catch(function () { NEAR.st = 'err'; nearRender(); announce(tr('near_err')); });
+}
+function nearAsk() {
+track('plan_near_ask', { page_type: PAGE_TYPE });
+if (!navigator.geolocation) return nearLoad(null, null, 'approx');
+NEAR.st = 'loading'; nearRender();
+navigator.geolocation.getCurrentPosition(function (p) {
+var la = Math.round(p.coords.latitude * 100) / 100, ln = Math.round(p.coords.longitude * 100) / 100;   // about 1 km: enough for "near you"
+plan.loc = { lat: la, lng: ln, t: Date.now() }; save(); track('plan_near_granted', {});
+nearLoad(la, ln, 'gps');
+}, function () { track('plan_near_denied', {}); nearLoad(null, null, 'approx'); }, { maximumAge: 36e5, timeout: 12000 });
+}
+function nearInit() {
+if (!nearOn() || NEAR.data || NEAR.st === 'loading') return;
+try { var c = JSON.parse(sessionStorage.getItem('rpl-near') || 'null'); if (c && c.j && Date.now() - c.t < 6e5) { NEAR.data = c.j; NEAR.st = 'ok'; return; } } catch (e) { }
+if (plan.loc && Date.now() - plan.loc.t < 30 * 864e5) nearLoad(plan.loc.lat, plan.loc.lng, 'saved');
+}
+function nearItems() {
+var j = NEAR.data || {}, out = [], t = today();
+((j.ev && j.ev.list) || []).forEach(function (x) {
+if (!x.u || !x.nx || plan.items[x.u]) return;
+var nx = x.nx < t ? t : x.nx, end = !x.one && x.end && x.end > nx ? x.end : '';
+out.push({ k: x.u, n: x.nm, l: [x.city, x.st].filter(Boolean).join(', '), m: '', d: [[nx, '', '', end]], c: x.u, f: x.free ? 1 : 0, ty: x.k || '', mi: x.mi, one: !!x.one });
+});
+var ev = out.slice(0, 5);
+((j.tr && j.tr.list) || []).slice(0, 2).forEach(function (x) {
+if (!x.u || !x.nx || plan.items[x.u] || ev.length >= 7) return;
+ev.push({ k: x.u, n: x.nm, l: [x.town, x.st].filter(Boolean).join(', '), m: '', d: [[x.nx < t ? t : x.nx, '', '', '']], c: x.u, f: x.free ? 1 : 0, ty: 'trains', mi: x.mi, one: true });
+});
+return ev;
+}
+function nearHtml() {
+if (!nearOn()) return '';
+if (!NEAR.data) {
+if (NEAR.st === 'loading') return '<div class="rpl-near" aria-busy="true"><p class="rpl-near__h">' + T('near_h') + '</p><p class="rpl-near__p">' + T('near_wait') + '</p></div>';
+return '<div class="rpl-near"><p class="rpl-near__h">' + T('near_h') + '</p><p class="rpl-near__p">' + T('near_p') + '</p>' +
+'<button type="button" class="rpl-btn rpl-btn--main rpl-near__go" data-near>' + PIN + T('near_btn') + '</button>' +
+(NEAR.st === 'err' ? '<p class="rpl-near__p">' + T('near_err') + ' <a href="' + HUB_URL + '">' + T('near_city') + '</a></p>' : '') + '</div>';
+}
+var list = NEAR.list = nearItems(), sv = (NEAR.data.sv && NEAR.data.sv.list || [])[0];
+var h = '<div class="rpl-near"><div class="rpl-near__top"><p class="rpl-near__h">' + T('near_h') + '</p><button type="button" class="rpl-linkbtn" data-near>' + T('near_change') + '</button></div>';
+if (!list.length && !sv) return h + '<p class="rpl-near__p">' + T('near_none') + ' <a href="' + HUB_URL + '">' + T('near_city') + '</a></p></div>';
+h += '<ul class="rpl-pk" role="list">';
+list.forEach(function (d, i) {
+var day = d.one || !d.d[0][3] ? fmtDay(d.d[0][0]) : tr('open_through', { day: fmtDay(d.d[0][3]) });
+h += '<li><span class="rpl-pk__t"><a class="rpl-near__a" href="' + esc(d.k) + '">' + esc(d.n) + '</a><small>' + (d.f ? T('free') + ' · ' : '') + esc(day) + ' · ' + esc(d.l.split(',')[0]) + ' · ' + T('near_mi', { n: d.mi }) + '</small></span>' +
+'<button type="button" class="rpl-add rpl-q rpl-near__add" data-nadd="' + i + '" aria-pressed="false" title="' + T('add_to_my_plan') + '">' + ICON.plus + '<span class="rpl-sr">' + T('add_to_my_plan') + ': ' + esc(d.n) + '</span></button></li>';
+});
+h += '</ul>';
+if (sv) h += '<a class="rpl-lnk rpl-lnk--in" href="' + esc(sv.u) + '"><span><b>' + T('near_eve', { city: sv.city }) + '</b><small>' + T('near_eve_n', { n: sv.ch }, sv.ch) + ' · ' + T('near_mi', { n: sv.mi }) + '</small></span><span aria-hidden="true">→</span></a>';
+return h + '</div>';
+}
+function moreHtml(where) {
+var rows = [['live', LIVE_URL, 'live_h', 'live_p']];
+if (eveDate() && CFG.eve !== false) rows.push(['eve', EVE_URL, 'eve2_h', 'eve2_p']);
+return '<ul class="rpl-links" role="list">' + rows.map(function (r) {
+return '<li><a class="rpl-lnk" href="' + esc(r[1]) + '" data-' + r[0] + '="' + where + '"><span><b>' + T(r[2]) + '</b><small>' + T(r[3]) + '</small></span><span aria-hidden="true">→</span></a></li>';
+}).join('') + '</ul>';
+}
+function onNearClick(t) {
+var el;
+if (t.closest('[data-near]')) { nearAsk(); return true; }
+if ((el = t.closest('[data-nadd]'))) { var d = NEAR.list[+el.getAttribute('data-nadd')]; if (d) { add(d, 'near'); renderSheet(); var nf = sheet.querySelector('[data-nadd]') || sheet.querySelector('#rpl-h'); if (nf) nf.focus(); } return true; }
+if ((el = t.closest('[data-live]'))) { track('plan_live_click', { where: el.getAttribute('data-live'), plan_size: count() }); return false; }
+if (t.closest('.rpl-near__a')) { track('plan_near_click', {}); return false; }
+return false;
+}
 
 function head(title, sub) { return '<div class="rpl-head">' + lights() + '<h2 id="rpl-h" tabindex="-1">' + title + '</h2>' + (sub || '') + '<button type="button" class="rpl-x" data-close aria-label="' + T('close') + '">×</button></div>'; }
 function priv() { return '<a href="' + esc(CFG.privacyUrl || '/privacy') + '" target="_blank" rel="noopener">' + T('privacy') + '<span class="rpl-sr"> ' + T('new_tab') + '</span></a>'; }
@@ -1450,7 +1557,7 @@ return head(T('saved_h'), '<p>' + T('n_events', { n: count() }, count()) + '</p>
 '<div class="rpl-body"><div class="rpl-ask"><div class="rpl-ask__art">' + trainSvg(Math.min(count(), 3), 64) + '</div><p class="rpl-ask__p">' + esc(msg) + '</p>' +
 '<div class="rpl-link" style="max-width:400px;margin:0 auto"><label class="rpl-sr" for="rpl-lk">' + T('plan_link') + '</label><input id="rpl-lk" readonly value="' + esc(shareUrl('copy')) + '"><button type="button" class="rpl-mini" data-copy>' + T('copy_link') + '</button></div>' +
 (changed ? '<p class="rpl-ask__p" style="margin-top:14px;font-size:15px">' + T('plan_changed') + '</p><button type="button" class="rpl-btn" data-resend style="margin:0 auto;max-width:400px;width:100%">' + T('email_new_plan') + '</button>' : '') +
-extra + '</div>' + eveHtml('saved') + '</div>' +
+extra + '</div>' + (nearOn() ? moreHtml('saved') : eveHtml('saved')) + '</div>' +
 '<div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-ics>' + ICON.cal + T('add_to_my_calendar') + '</button><button type="button" class="rpl-btn" data-back style="grid-column:1/-1">' + T('back_to_plan') + '</button></div></div>';
 }
 function calHtml() {
@@ -1495,7 +1602,7 @@ h = head(T('title'), '<p>' + T('nothing_yet') + '</p>') +
 } else {
 var s = sorted(), sm = summary();
 h = head(T('share_title'), trackHtml(sm)) +
-'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + eveHtml('plan') + suggestion() + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
+'<div class="rpl-body">' + stripHtml(s) + listHtml(s, false) + (canBuild() ? '<button type="button" class="rpl-btn rpl-morebtn" data-build>' + ICON.plus + T('build_btn') + '</button>' : '') + (nearOn() ? nearHtml() + moreHtml('plan') : eveHtml('plan') + suggestion()) + '<p class="rpl-fine">' + (isSaved() ? '<button type="button" class="rpl-linkbtn" data-savebtn>' + T('plan_saved') + '</button> · ' : '') + '<button type="button" class="rpl-linkbtn" data-how>' + T('go_how') + '</button> · ' + T('no_tickets') + ' ' + priv() + '</p>' + '</div><div class="rpl-foot">' + shareHtml() +
 '<div class="rpl-acts">' + (isSaved()
 ? (function () {
 var nx = nextAfter(cur ? cur.k : '');
@@ -1518,6 +1625,7 @@ if (top > 0) { sc = sheet.querySelector('.rpl-body'); if (sc) sc.scrollTop = top
 var bodyTop = 0;
 function openSheet(m, src) {
 bodyTop = 0;
+try { nearInit(); } catch (e) { }
 touch(); mode = m || 'plan'; lastFocus = document.activeElement; toastEl.classList.remove('is-on'); if (mode === 'plan' && !plan.opened) { plan.opened = 1; save(); } renderSheet();
 ov.classList.add('is-on'); bar.classList.remove('is-on');
 setTimeout(function () { sheet.focus(); }, 30);
@@ -1531,6 +1639,7 @@ function onSheetClick(e) {
 var t = e.target, el;
 if (t.closest('[data-close]')) return closeSheet();
 if (onBuildClick(t)) return;
+if (onNearClick(t)) return;
 if ((el = t.closest('[data-rm]'))) { remove(el.getAttribute('data-rm'), 'plan'); return; }
 if (t.closest('[data-yt],[data-eve]') && !plan.be) { plan.be = 1; save(); }
 if ((el = t.closest('[data-yt]'))) { track('plan_youtube_click', { where: el.getAttribute('data-yt'), plan_size: count() }); return; }
