@@ -1,0 +1,260 @@
+name: hreflang
+
+on:
+  push:
+    paths:
+      - 'tools/**'
+      - 'hreflang-sitemap.xml'
+  # Cloudflare starts runs on time (worker/src/scheduler.js): counts every hour at :50, the full run (counts
+  # and upkeep) every 3 hours at :20. GitHub's own schedule stays as the backup; the gate job below stops a
+  # scheduled run in seconds when Cloudflare already started one in the last 25 minutes.
+  schedule:
+    - cron: '23 */3 * * *' # backup: counts and upkeep
+    - cron: '53 * * * *'   # backup: counts only
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'full = counts and upkeep; counts = counts only'
+        type: choice
+        options: [full, counts]
+        default: full
+
+permissions:
+  contents: write
+  issues: write
+  actions: read
+
+# Each job queues on its own, so a new counts run never waits for the slower upkeep job of the run before it.
+jobs:
+  validate:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hreflang-validate
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check clusters.json and that the sitemap was rebuilt
+        run: |
+          python3 tools/build_hreflang.py
+          git diff --exit-code hreflang-sitemap.xml || (echo "::error::hreflang-sitemap.xml is out of date. Run python3 tools/build_hreflang.py and commit it." && exit 1)
+
+  # The counts: what every page's numbers come from. First and on its own, about 10 minutes.
+  # A scheduled run steps aside when the Cloudflare scheduler already started one recently (or one is running):
+  # GitHub often starts scheduled runs late, which would otherwise repeat the same work.
+  gate:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          since=$(date -u -d '25 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
+          n=$(gh api "repos/${{ github.repository }}/actions/workflows/hreflang.yml/runs?event=workflow_dispatch&per_page=5" \
+                --jq "[.workflow_runs[] | select(.created_at >= \"$since\" or .status != \"completed\")] | length" || echo 0)
+          if [ "${n:-0}" -gt 0 ]; then echo "Cloudflare started a run in the last 25 minutes; this scheduled run steps aside."; echo "run=0" >> "$GITHUB_OUTPUT"
+          else echo "run=1" >> "$GITHUB_OUTPUT"; fi
+
+  counts:
+    needs: gate
+    if: needs.gate.outputs.run == '1'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hreflang-counts
+      cancel-in-progress: false
+    env:
+      # Lets our own requests past Cloudflare bot protection (custom rule "Allow Rally pipeline").
+      RTT_BOT_KEY: ${{ secrets.RTT_BOT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore the upkeep job's saved state (page titles; the counts state before the jobs were split)
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: auto-pair-state-${{ github.run_id }}
+          restore-keys: auto-pair-state-
+
+      - name: Restore the counts state
+        uses: actions/cache/restore@v4
+        with:
+          path: .state/truth.json
+          key: truth-state-${{ github.run_id }}
+          restore-keys: truth-state-
+
+      - name: Rebuild the live counts (events, free events, cities) from the site
+        run: |
+          mkdir -p .state
+          git pull -q --rebase || true
+          python3 tools/truth/build_truth.py --state .state/truth.json
+          if git diff --quiet -- tools/truth/live.json && [ -z "$(git status --porcelain tools/sqsp/ids.json tools/truth/counted_events.json tools/truth/geo.json tools/truth/found.json)" ]; then
+            echo "Counts unchanged."
+            exit 0
+          fi
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/truth/live.json tools/sqsp/ids.json tools/truth/counted_events.json tools/truth/geo.json tools/truth/found.json
+          git commit -q -m "Live counts: $(python3 -c "import json;t=json.load(open('tools/truth/live.json'))['total'];print(f\"{t['events']:,} events, {t['free']:,} free, {t['cities']:,} cities\")")"
+          # Quick counts commit live.json while this run reads pages. This run re-read every page, so its numbers win
+          # a conflict (-X theirs keeps the commit being replayed). New cities from quick counts are kept through
+          # tools/truth/new_cities.json, which only quick counts writes. A failed rebase is aborted, never left half done.
+          for i in 1 2 3; do
+            if git pull -q --rebase -X theirs; then git push && break; fi
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+
+      - name: Tell search engines which pages changed (IndexNow)
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          f = '.state/changed-pages.txt'
+          urls = [u for u in (open(f).read().split('\n') if os.path.exists(f) else []) if u.startswith('https://www.rallytakesthetrain.com/')]
+          key = '769b49195b15aba74934cd930ea399db'   # public: the key file served on the site
+          for i in range(0, len(urls), 500):
+              body = json.dumps({'host': 'www.rallytakesthetrain.com', 'key': key, 'keyLocation': f'https://www.rallytakesthetrain.com/{key}.txt', 'urlList': urls[i:i + 500]}).encode()
+              try:
+                  r = urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow', data=body, headers={'content-type': 'application/json; charset=utf-8'}), timeout=60)
+                  print('IndexNow', len(urls[i:i + 500]), 'pages:', r.status)
+              except Exception as e:
+                  print('IndexNow failed:', e)
+          if os.path.exists(f):
+              os.remove(f)
+          print(len(urls), 'changed pages')
+          PY
+
+      - name: Save the counts state
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state/truth.json
+          key: truth-state-${{ github.run_id }}
+
+  # Upkeep: hreflang pairs, llms.txt, the sitemap audit and the sitemap fix. Slower, and nothing waits for it.
+  auto-pair:
+    needs: gate
+    if: needs.gate.outputs.run == '1' && ((github.event_name == 'schedule' && github.event.schedule == '23 */3 * * *') || (github.event_name == 'workflow_dispatch' && inputs.mode != 'counts'))
+    runs-on: ubuntu-latest
+    concurrency:
+      group: hreflang-auto-pair
+      cancel-in-progress: false
+    env:
+      # Lets our own requests past Cloudflare bot protection (custom rule "Allow Rally pipeline").
+      RTT_BOT_KEY: ${{ secrets.RTT_BOT_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore the list of pages already checked
+        uses: actions/cache/restore@v4
+        with:
+          path: .state
+          key: auto-pair-state-${{ github.run_id }}
+          restore-keys: auto-pair-state-
+
+      - name: Pair new translated pages
+        run: |
+          mkdir -p .state
+          python3 tools/auto_pair.py --state .state/auto-pair.json --report report.md
+          set +e
+          python3 tools/find_unpaired.py > patterns.md
+          echo "PATTERNS=$?" >> "$GITHUB_ENV"
+
+      - name: Commit any new pairs
+        run: |
+          if git diff --quiet -- tools/clusters.json hreflang-sitemap.xml; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          python3 tools/build_hreflang.py --check
+          n=$(grep -c '^- ' <(sed -n '/^## Added/,/^## /p' report.md) || true)
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/clusters.json hreflang-sitemap.xml
+          { echo "Auto-pair: $n new hreflang page(s)"; echo; sed -n '/^## Added/,/^## Needs/p' report.md | grep '^- ' | head -100; } > msg.txt
+          git commit -q -F msg.txt
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
+
+      - name: Open, update or close the review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="hreflang: pages to review"
+          needs=$(grep -c '^## Needs a look' report.md || true)
+          { echo "Last checked: $(date -u '+%Y-%m-%d %H:%M UTC')"; echo; cat report.md; if [ "$PATTERNS" = "1" ]; then echo; cat patterns.md; fi; } > issue.md
+          num=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number')
+          if [ "$needs" != "0" ] || [ "$PATTERNS" = "1" ]; then
+            if [ -n "$num" ]; then gh issue edit "$num" --body-file issue.md
+            else gh issue create --title "$title" --body-file issue.md; fi
+          elif [ -n "$num" ]; then
+            gh issue close "$num" --comment "Everything is paired now."
+          fi
+
+      - name: Rebuild llms.txt from the live site
+        # a failure here must not stop the trains, audit and sitemap steps below
+        continue-on-error: true
+        run: |
+          git pull -q --rebase || true
+          python3 tools/llms/build_llms.py --cache .state/llms-titles.json
+          if git diff --quiet -- llms.txt llms-full.txt; then
+            echo "llms.txt unchanged."
+            exit 0
+          fi
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add llms.txt llms-full.txt
+          git commit -q -m "llms.txt: rebuilt from the live site"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
+
+      - name: Rebuild the Christmas trains data from the state guides (tools/trains)
+        run: |
+          git pull -q --rebase || true
+          python3 tools/trains/build_trains.py || exit 0
+          if [ -z "$(git status --porcelain tools/trains/trains.json tools/trains/seed.sql)" ]; then
+            echo "Trains unchanged."
+            exit 0
+          fi
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/trains/trains.json tools/trains/seed.sql
+          git commit -q -m "Christmas trains: $(python3 -c "import json;t=json.load(open('tools/trains/trains.json'))['total'];print(f\"{t['trains']} rides in {t['states']} states\")")"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
+
+      - name: Audit the counts against the sitemap (event pages no city page lists)
+        run: |
+          git pull -q --rebase || true
+          python3 tools/truth/audit_sitemap.py || exit 0
+          if [ -z "$(git status --porcelain tools/truth/audit.json)" ]; then exit 0; fi
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/truth/audit.json
+          git commit -q -m "Counts audit against the sitemap"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
+
+      - name: Keep sitemap.xml complete (add missing pages, drop 404s and redirects)
+        run: |
+          git pull -q --rebase || true
+          python3 tools/sitemap/build_fix.py --state .state/sitemap.json
+          if [ -z "$(git status --porcelain tools/sitemap/fix.json)" ]; then
+            echo "Sitemap fix unchanged."
+            exit 0
+          fi
+          git config user.name "rtt-hreflang bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tools/sitemap/fix.json
+          git commit -q -m "sitemap.xml: $(python3 -c "import json;f=json.load(open('tools/sitemap/fix.json'));print(f\"{len(f['add'])} pages added, {len(f['remove'])} dead URLs dropped\")")"
+          for i in 1 2 3; do git pull -q --rebase && git push && break; sleep 10; done
+
+      - name: Leave the counts state to the counts job
+        if: always()
+        run: rm -f .state/truth.json .state/changed-pages.txt
+
+      - name: Save the list of pages already checked
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .state
+          key: auto-pair-state-${{ github.run_id }}

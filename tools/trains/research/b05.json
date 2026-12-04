@@ -1,0 +1,249 @@
+{
+"hi-ewa": {
+"s": "none",
+"src": "https://fareharbor.com/embeds/book/hawaiianrailway/items/765161/",
+"m": 90
+},
+"id-rexburg": {
+"s": "posted",
+"src": "https://www.rexburg.org/page/christmas-in-rexburg",
+"d": {
+"12-01": ""
+},
+"note": "5:30 to 8:30 pm"
+},
+"id-reardan": {
+"s": "posted",
+"src": "https://www.inlandnwrailmuseum.com/events/santa-train-rides-2026-12-12-10-00",
+"d": {
+"12-12": "10:00 11:00"
+}
+},
+"il-monticello": {
+"s": "posted",
+"src": "https://www.mrym.org/polar-express",
+"r": "11-13 to 12-06, Fri to Sun",
+"d": {
+"11-13": "",
+"11-14": "",
+"11-15": "",
+"11-20": "",
+"11-21": "",
+"11-22": "",
+"11-27": "",
+"11-28": "",
+"11-29": "",
+"12-04": "",
+"12-05": "",
+"12-06": ""
+},
+"x": [
+"all"
+],
+"p": [
+[
+"Coach (2 and up)",
+48,
+"per rider"
+],
+[
+"Special Coach (2 and up)",
+60,
+"per rider"
+],
+[
+"Deluxe (table of four)",
+340,
+"per table"
+],
+[
+"Private Presidential Room (up to 8)",
+800,
+""
+],
+[
+"Private Observation Lounge (up to 12)",
+1500,
+""
+]
+],
+"m": 60
+},
+"il-monticello-lunch": {
+"s": "posted",
+"src": "https://www.eventbrite.com/e/lunch-with-santa-on-the-train-by-make-it-monticello-tickets-1998786822191",
+"d": {
+"12-12": "10:00",
+"12-13": ""
+},
+"p": [
+[
+"Coach Class",
+27,
+""
+],
+[
+"Coach Class Plus",
+37,
+""
+],
+[
+"Dining Car Experience",
+200,
+""
+],
+[
+"Private Car Experience",
+750,
+""
+]
+],
+"m": 60
+},
+"il-union": {
+"s": "posted",
+"src": "https://www.irm.org/event/happy-holiday-railway/",
+"d": {
+"12-05": ""
+}
+},
+"il-southelgin": {
+"s": "posted",
+"src": "https://foxtrolley.org/visit/special-events/santas-trolley-express/",
+"d": {
+"12-04": "17:30 18:35 19:40",
+"12-05": "10:30 11:35 12:40 13:45 15:25 16:30 17:35 18:40",
+"12-06": "10:30 11:35 12:40 13:45 15:25 16:30 17:35 18:40",
+"12-11": "17:30 18:35 19:40",
+"12-12": "10:30 12:40 13:45 15:25 16:30 17:35 18:40",
+"12-13": "10:30 11:35 12:40 13:45 15:25 18:40",
+"12-18": "17:30 18:35 19:40",
+"12-19": "10:30 11:35 12:40 13:45 15:25 16:30 17:35 18:40",
+"12-20": "10:30 13:45 15:25 16:30 17:35 18:40"
+},
+"x": [
+"12-04",
+"12-11",
+"12-18"
+],
+"p": [
+[
+"Ticket",
+45,
+"per person"
+]
+],
+"m": 60
+},
+"il-wheaton": {
+"s": "posted",
+"src": "https://www.eventbrite.com/e/santa-express-train-2-friday-december-11-at-945a-tickets-2000637363209",
+"d": {
+"12-11": "09:45"
+},
+"x": [
+"12-11"
+],
+"m": 195
+},
+"in-french-lick": {
+"s": "posted",
+"src": "https://frenchlicktrain.com/events/",
+"d": {
+"12-04": "",
+"12-05": "",
+"12-06": "",
+"12-11": "",
+"12-12": "",
+"12-13": "",
+"12-18": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": "",
+"12-23": ""
+},
+"x": [
+"12-04",
+"12-05",
+"12-06",
+"12-11",
+"12-12",
+"12-13",
+"12-18",
+"12-19",
+"12-20",
+"12-21",
+"12-22",
+"12-23"
+]
+},
+"in-pleasant-lake": {
+"s": "posted",
+"src": "https://www.indianarailexperience.org/christmas-trains/",
+"d": {
+"12-05": "",
+"12-06": "",
+"12-12": "",
+"12-13": "",
+"12-19": "",
+"12-20": "",
+"12-21": "",
+"12-22": ""
+},
+"p": [
+[
+"Deluxe Coach",
+35,
+""
+],
+[
+"Cocktail Class (21+)",
+69,
+""
+],
+[
+"Pullman Lounge",
+115,
+""
+],
+[
+"Family Package (seats 4)",
+135,
+""
+],
+[
+"Private Pullman Booth (seats 2)",
+145,
+""
+],
+[
+"Cocktail Class Table (seats 4)",
+270,
+""
+],
+[
+"First Class Table (seats 4)",
+275,
+""
+],
+[
+"Christmas Kitchen Private Table (seats 4)",
+395,
+""
+],
+[
+"Lawton Park Private Car (seats 28)",
+1500,
+""
+],
+[
+"Centlivre Park Private Car (seats 28)",
+1700,
+""
+]
+],
+"f": "Prices do not include processing fees.",
+"m": 90
+}
+}

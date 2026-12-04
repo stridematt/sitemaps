@@ -1,0 +1,4 @@
+Pillow>=11.0
+fonttools>=4.50
+Babel>=2.14
+langdetect>=1.0.9

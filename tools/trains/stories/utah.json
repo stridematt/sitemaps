@@ -1,0 +1,61 @@
+{
+ "ut-heber": {
+  "lede": "Heber Valley Railroad's North Pole Express is almost sold out for 2026. When this page was checked, most December trains were sold out and many others had a single seat left. The clear exception was Saturday, December 5, at 2:00 pm, with 32 seats. Every train from December 22 on that we checked, including December 26 and 28, was sold out. Seats range from $50 to $130 depending on the car.",
+  "sections": [
+   {
+    "h": "What the ride is",
+    "p": [
+     "A 90-minute round trip from the depot at 450 South 600 West, Heber City, to the North Pole, with sing-alongs, hosts, elves and cocoa chefs. Everyone gets hot cocoa, a chocolate chip cookie and water, and on the way back Santa boards, greets each child and gives them a gift. Infants 1 and under need a lap ticket, which includes the same treats, gift and souvenir mug.",
+     "The 2026 season began in mid-November with dress rehearsals and runs into late December, with daytime trains at 11:30 am and 2:00 pm on Saturdays and some holiday weekdays, and evening trains at 5:00 and 7:30 pm."
+    ]
+   },
+   {
+    "h": "Prices",
+    "p": [
+     "Prices vary by car and date. Standard coach seats are $50 to $70 for adults, $30 to $40 for children and $15 for infants. Seats in the luxury observation and parlor cars cost $100 to $130, and a table for four is $320. Whole private cars are also sold."
+    ]
+   },
+   {
+    "h": "Before you go",
+    "p": [
+     "Arrive 30 to 45 minutes early; trains leave on time and run in all weather, so allow extra time through Provo or Parley's Canyon. Seats are assigned by car, so buy a group's tickets on one order. Car seats and strollers are not allowed on the train; leave them at the ticket office. The train cannot take wheelchairs or walkers; passengers who use them must be helped aboard by their group. All coaches are heated and have toilets. There are no refunds, but cancelled tickets get a two-year credit. The railroad warns against buying resold tickets from private parties."
+    ]
+   },
+   {
+    "h": "Check for released seats",
+    "p": [
+     "The railroad released extra seats on select dates in October, and the booking calendar shows single seats on many trains, so check it again close to your date. Seats sold out on the calendar showed as Sold Out; open ones showed the number of spots left."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Heber Valley North Pole Express sold out?",
+    "Nearly. When checked, most trains were sold out or down to one seat; December 5 at 2:00 pm had 32 seats."
+   ],
+   [
+    "How much is the Heber Valley North Pole Express?",
+    "$50 to $130 a seat depending on the car; children's coach seats are $30 to $40 and infants $15."
+   ],
+   [
+    "How long is the North Pole Express in Heber?",
+    "90 minutes round trip."
+   ],
+   [
+    "Can I bring a stroller on the Heber North Pole Express?",
+    "No. Strollers and car seats stay at the ticket office."
+   ],
+   [
+    "Does the Heber Valley Railroad give refunds?",
+    "No, but it gives a two-year credit for cancelled tickets."
+   ]
+  ],
+  "teaser": "Nearly sold out: Heber Valley's 90-minute North Pole Express with a gift from Santa. December 5 at 2 pm still had 32 seats.",
+  "sources": [
+   "https://hebervalleyrr.antix.io/event/northpoleexpress",
+   "https://hebervalleyrr.antix.io/"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://hebervalleyrr.antix.io/event/northpoleexpress"
+ }
+}

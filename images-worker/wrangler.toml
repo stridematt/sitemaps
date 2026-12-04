@@ -1,0 +1,62 @@
+# rtt-images: Google Images + social image layer for the event pages. Matches what is live in Cloudflare (deployed 2026-11-29).
+# Not connected to Workers Builds yet: deploy with `npx wrangler deploy` from this folder (see the README section).
+# A deploy replaces this Worker's routes with the list below. It never touches rtt-hreflang's routes.
+name = "rtt-images"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true   # the pipeline uploads through rtt-images.<subdomain>.workers.dev (needs the UPLOAD_KEY secret)
+
+routes = [
+  { pattern = "www.rallytakesthetrain.com/christmas-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/img/events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/event-image-sitemap*", zone_name = "rallytakesthetrain.com" },
+  # per-state collections (one route per state as it launches)
+  { pattern = "www.rallytakesthetrain.com/new-york-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/california-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/illinois-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/texas-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/arizona-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/pennsylvania-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/iowa-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/arkansas-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/alabama-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/france-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/noel-avec-les-enfants/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/louisiana-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/oregon-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/wisconsin-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/virginia-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/new-mexico-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/kansas-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/missouri-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/utah-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/georgia-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/maryland-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/kentucky-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/michigan-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/nevada-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/massachusetts-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/oklahoma-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/colorado-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/ohio-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/florida-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/north-carolina-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/indiana-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/tennessee-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/washington-events/*", zone_name = "rallytakesthetrain.com" },
+]
+
+# Every page request is handed to rtt-hreflang first, so counts, hreflang tags and the edge cache keep working.
+services = [{ binding = "SITE", service = "rtt-hreflang" }]
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "rally-event-images"
+
+[[d1_databases]]
+binding = "EVENTS_DB"
+database_name = "rally-events"
+database_id = "b02b08f8-ba97-419f-ab1c-a9c658365e96"
+
+# Secret (set with `npx wrangler secret put UPLOAD_KEY`, never committed): UPLOAD_KEY protects /__img/put and /__img/meta.
+# Optional variable IMG_OFF = "1" makes every page pass through unchanged.

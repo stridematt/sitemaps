@@ -1,0 +1,65 @@
+{
+ "hi-ewa": {
+  "lede": "The Hawaiian Railway Society's 2026 Holiday Express in Ewa Beach is sold out. The society's homepage says so, and its booking calendar showed no December availability when this page was checked. If you already have tickets, the ride is a 90-minute evening trip from 91-1001 Renton Road on a train decorated with hundreds of lights, with a special guest waiting at the station at the end.",
+  "sections": [
+   {
+    "h": "If you have tickets",
+    "p": [
+     "Guests are welcome to wear holiday pajamas. The ride is 90 minutes non-stop, with no bathroom on the train and no bathroom break, and it does not stop at Ko Olina, so use the restroom before boarding. A live narrator rides along with holiday cheer."
+    ]
+   },
+   {
+    "h": "About the railway",
+    "p": [
+     "The Hawaiian Railway Society is a nonprofit that has restored 6.5 miles of the old Oahu Railway and Land Company line from Ewa Beach to Kahe Point, the only operating historic railroad on Oahu. Its regular two-hour narrated ride, $20, runs on Wednesdays, Saturdays and Sundays, with a premium ride in the restored 1900 parlor car No. 64 on the second Sunday of each month for $35.",
+     "The regular ride runs at about 15 miles an hour through Oahu's Leeward side, with views of the Waianae Mountains and the ocean at Kahe Point, and a narrated history of the sugar plantation days. Most rides include a snack stop in Ko Olina, except the Sunday 1:00 pm train. Private charters are also available every day of the week."
+    ]
+   },
+   {
+    "h": "Other things to do there",
+    "p": [
+     "The society's Toy Train Museum, built over three years and 5,000 volunteer hours from Peter Caderas' personal collection, has free admission, with donations welcome; it lists hours of Wednesday, noon to 1:00 pm. A regular daytime train ride is still a way to ride the railway this December, even without the holiday lights."
+    ]
+   },
+   {
+    "h": "For next year",
+    "p": [
+     "The Holiday Express sold out in 2026. Watch the society's homepage for next season's announcement, and book as soon as tickets go on sale.",
+     "The railway is a registered national and state historic site with three fully restored vintage diesel locomotives, and the society says rides are its way of keeping Oahu's railroad history in motion."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Is the Hawaiian Railway Holiday Express sold out?",
+    "Yes. The 2026 Holiday Express is sold out."
+   ],
+   [
+    "How long is the Hawaiian Railway Holiday Express?",
+    "90 minutes, non-stop."
+   ],
+   [
+    "Is there a bathroom on the Holiday Express train in Ewa?",
+    "No. There is no bathroom on the train and no stop."
+   ],
+   [
+    "Can I still ride the Hawaiian Railway in December?",
+    "The regular two-hour narrated ride runs Wednesdays, Saturdays and Sundays for $20."
+   ],
+   [
+    "Where does the Hawaiian Railway leave from?",
+    "91-1001 Renton Road, Ewa Beach, Oahu."
+   ],
+   [
+    "Can I wear pajamas on the Hawaiian Railway Holiday Express?",
+    "Yes. Guests are welcome to dress comfortably in holiday pajamas."
+   ]
+  ],
+  "teaser": "Sold out for 2026: Oahu's 90-minute Holiday Express on a train covered in lights. The regular daytime ride still runs.",
+  "sources": [
+   "https://www.hawaiianrailway.com/",
+   "https://fareharbor.com/embeds/book/hawaiianrailway/items/765161/?full-items=yes&flow=1393959"
+  ],
+  "checked": "2026-12-03"
+ }
+}

@@ -1,0 +1,117 @@
+/* Event explorer (NYC pilot). Only active once the script has run (html.ex-on); without it the page is unchanged. */
+.ex{margin:28px 0 18px;padding:18px 18px 14px;background:#fff;border:1px solid #eadfcd;border-radius:18px;font-family:Nunito,system-ui,sans-serif;color:#2b2622;scroll-margin-top:96px}
+.ex-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 12px}
+.ex-title{font-family:Fraunces,Georgia,serif;font-size:22px;font-weight:600;line-height:1.2}
+.ex-n0{font-size:14px;font-weight:700;color:#7a6f66;white-space:nowrap}
+.ex-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ex-chip{appearance:none;border:1px solid #e2d6c3;background:#fbf8f3;color:#2b2622;border-radius:999px;padding:8px 14px;font:700 14px/1 Nunito,system-ui,sans-serif;cursor:pointer;min-height:38px}
+.ex-chip:hover{border-color:#cdbba0}
+.ex-chip.on{background:#2b2622;border-color:#2b2622;color:#fff}
+.ex-tog.on{background:#b3261e;border-color:#b3261e}
+.ex-sel{border:1px solid #e2d6c3;background:#fbf8f3;border-radius:999px;padding:8px 12px;font:700 14px Nunito,system-ui,sans-serif;color:#2b2622;min-height:38px}
+.ex-q{display:block;width:100%;box-sizing:border-box;border:1px solid #e2d6c3;border-radius:12px;padding:11px 14px;font:16px Nunito,system-ui,sans-serif;background:#fff;color:#2b2622}
+.ex-q:focus,.ex-chip:focus-visible,.ex-sel:focus-visible,.ex-row:focus-visible{outline:2px solid #b3261e;outline-offset:2px}
+.ex-empty{margin:12px 0 0;font-size:15px}.ex-reset{border:0;background:none;color:#b3261e;font:700 15px Nunito,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0}
+.ex-hide{display:none!important}
+html.ex-on section.rtt-pe-ride.ex-x{display:none!important}
+html.ex-on section.rtt-pe-ride.ex-c:not(.ex-open){padding:0!important;min-height:0!important;margin-top:0!important;margin-bottom:10px!important;overflow:hidden}
+html.ex-on section.rtt-pe-ride.ex-c:not(.ex-open)>:not(.ex-row){display:none!important}
+html.ex-on section.rtt-pe-ride.ex-open{scroll-margin-top:96px}
+.ex-row{display:flex;align-items:center;gap:14px;width:100%;box-sizing:border-box;margin:0;padding:12px 14px;border:0;background:transparent;text-align:left;cursor:pointer;font-family:Nunito,system-ui,sans-serif;color:#2b2622}
+section.rtt-pe-ride.ex-open>.ex-row{margin:-4px 0 10px;padding:0 0 12px;border-bottom:1px solid #eadfcd;border-radius:0}
+.ex-d{flex:none;width:56px;padding:6px 0;border-radius:12px;background:#f5efe4;text-align:center;font-size:11px;font-weight:700;line-height:1.25;color:#7a6f66;text-transform:uppercase;letter-spacing:.02em}
+.ex-d b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.1;color:#2b2622;text-transform:none;letter-spacing:0}
+.ex-d--on{background:#e7f3ea}.ex-d--on b{font-size:17px;color:#1f6b3a;padding:2px 0}
+.ex-d--past{background:#f1eeea;opacity:.8}
+.ex-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ex-n{font-size:16.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ex-s{font-size:14px;color:#6f655d;line-height:1.35;overflow-wrap:anywhere}
+.ex-live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#d93025;margin:0 6px 1px 0;vertical-align:middle;animation:exp 1.6s ease-in-out infinite}
+@keyframes exp{50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.ex-live{animation:none}}
+.ex-t{flex:none;font-size:13px;font-weight:800;padding:5px 10px;border-radius:999px;background:#f5efe4;color:#5b4f45;white-space:nowrap}
+.ex-t--free{background:#e7f3ea;color:#1f6b3a}
+.ex-ch{flex:none;width:10px;height:10px;border-right:2.5px solid #9a8e84;border-bottom:2.5px solid #9a8e84;transform:rotate(45deg);margin:-4px 4px 0 2px;transition:transform .15s}
+section.ex-open>.ex-row .ex-ch{transform:rotate(225deg);margin-top:4px}
+section.ex-past .ex-n{font-weight:700;color:#6f655d}
+@media (max-width:600px){.ex{padding:14px 12px 12px;border-radius:14px}.ex-row{gap:10px;padding:10px}.ex-d{width:50px}.ex-n{font-size:15.5px}.ex-t{font-size:12px;padding:4px 8px}}
+.ex-ad{margin:16px 0 18px!important;padding:12px 0 0!important;border-top:1px solid #eadfcd;min-height:140px}
+.ex-ad .rtt-ad__label{display:flex!important;justify-content:space-between;align-items:center;margin:0 0 8px!important;font:700 11px/1.2 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#8a7f77!important}
+.ex-ad .rtt-af-link{font-size:11px!important;letter-spacing:.04em;text-transform:none;color:#8a7f77!important;text-decoration:underline}
+.ex-ad:has(ins[data-ad-status="unfilled"]){display:none!important}
+/* The site-wide rtt-perf rule gives every card content-visibility:auto with a 1000px placeholder. Explorer rows are
+   ~80px, so the browser skipped painting most of them (blank boxes after the first event). Rows are cheap: draw them. */
+.ex-on section.rtt-pe-ride{content-visibility:visible;contain-intrinsic-size:none}
+
+/* folded blocks (foldPage): same bar as the FAQs, its own button words */
+.rtt-fold{margin:14px 0 6px}
+.rtt-fold .rtt-faqbox__go::before{content:attr(data-o)}
+.rtt-fold[open] .rtt-faqbox__go::before{content:"Close"}
+.rtt-fold>.rtt-fold__b{margin-top:14px}
+.rtt-fold>.rtt-fold__b>:first-child{margin-top:0}
+/* inside the top-picks box (#rtt-big), whose own summary styles would make the bar a dark button */
+#rtt-big details.rtt-fold>summary{justify-content:flex-start!important;min-height:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#2b2622!important;box-shadow:none!important;font:inherit!important}
+#rtt-big details.rtt-fold>summary::after{content:none!important;display:none!important}
+
+/* opened cards (tidy in explorer.js): one calm layout, no sparkles */
+.ex-c .rtt-xh .rtt-xt-go,.ex-c .rtt-xh h3{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:-1px!important;padding:0!important;border:0!important}
+.ex-c .rtt-xh{display:block!important;margin:2px 0 14px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+.ex-c .rtt-xh>div{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.ex-c .rtt-xh .rtt-pe-ride__op{margin:0!important;display:flex;flex-wrap:wrap;gap:6px}
+.ex-c .rtt-xh .rtt-md-sig{margin:0!important;font:700 13.5px/1.3 "Nunito",sans-serif!important}
+.ex-c details.rtt-xd.ex-story{margin:0 0 16px!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+.ex-c details.rtt-xd.ex-story>summary{display:none!important}
+.ex-c .ex-story .rtt-xd__b{padding:0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+.ex-c .ex-story .rtt-xd__b>p{margin:0 0 12px!important;font-size:17px!important;line-height:1.65!important;color:#3b342e!important}
+.ex-c .ex-story .rtt-xd__b>p.rtt-ev__tip{margin:4px 0 0!important;padding:12px 16px!important;border-left:3px solid #b8443a!important;border-radius:0 14px 14px 0!important;background:#fff6ea!important;font-size:16px!important;line-height:1.6!important}
+.ex-c .ex-story .rtt-ev__tip b{display:block;margin:0 0 4px;font:800 11.5px/1.2 "Nunito",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#b8443a}
+.ex-c.ex-open ul.rtt-xc{display:grid!important;grid-template-columns:1fr 1fr;gap:10px!important;margin:0 0 14px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;list-style:none!important}
+.ex-c.ex-open ul.rtt-xc>li{display:block!important;margin:0!important;padding:12px 14px!important;border:1px solid #efe3cf!important;border-radius:14px!important;background:#fffdf8!important;font-size:15.5px!important;line-height:1.45!important}
+.ex-c.ex-open ul.rtt-xc>li:nth-child(-n+2){grid-column:1/-1}
+.ex-c ul.rtt-xc .ex-k{display:block;margin:0 0 3px;font:800 11px/1.2 "Nunito",sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#9a8670}
+.ex-c.ex-open ul.rtt-xc .rtt-xc__i{display:none!important}
+.ex-c .ex-acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.ex-c .ex-acts>*{flex:1 1 150px;min-width:0;margin:0!important}
+.ex-c .ex-acts .rtt-cal{display:block}
+.ex-c .ex-acts .rtt-cal:has(.rtt-cal__m:not([hidden])){flex-basis:100%}
+.ex-c .ex-acts .rtt-cal__b,.ex-c .ex-acts a.rtt-alc-go,.ex-c .ex-acts button.rtt-shc{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:46px!important;margin:0!important;padding:0 14px!important;border:1.5px solid #e6d8c3!important;border-radius:999px!important;background:#fff!important;color:#2b2622!important;font:800 14px/1.1 "Nunito",sans-serif!important;text-decoration:none!important;box-shadow:none!important;cursor:pointer}
+.ex-c .ex-acts .rtt-cal__b:hover,.ex-c .ex-acts a.rtt-alc-go:hover,.ex-c .ex-acts button.rtt-shc:hover{border-color:#b8443a!important;color:#b8443a!important}
+.ex-c .ex-acts .rtt-alc-go>span:not(.ex-lbl),.ex-c .ex-acts .rtt-shc__t,.ex-c .ex-acts .rtt-shc__sp{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}
+.ex-c .ex-acts .rtt-shc__i{display:inline-flex!important;width:auto!important;height:auto!important;background:none!important;color:inherit!important;box-shadow:none!important}
+.ex-c .ex-acts .rtt-shc__i svg,.ex-c .ex-acts .rtt-alc-go svg,.ex-c .ex-acts .rtt-cal__b svg{width:17px;height:17px;flex:none}
+.ex-c .ex-acts .ex-lbl{position:static!important}
+.ex-c.ex-open a.rtt-mdl{margin:12px 0 0!important;padding:6px 2px!important;border:0!important;background:none!important;box-shadow:none!important;gap:10px!important}
+.ex-c.ex-open a.rtt-mdl .rtt-mdl__i{width:30px!important;height:30px!important;border-radius:9px!important}
+.ex-c.ex-open a.rtt-mdl .rtt-mdl__i svg{width:16px;height:16px}
+.ex-c.ex-open a.rtt-mdl .rtt-mdl__s{display:none!important}
+.ex-c.ex-open a.rtt-mdl .rtt-mdl__t{font-size:14.5px!important}
+.ex-c .ex-fine{margin:14px 0 0!important;padding:12px 0 0!important;background:none!important;border:0!important;border-top:1px solid #f0e6d6!important;border-radius:0!important;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13.5px!important;line-height:1.45;color:#6f6458}
+.ex-c .ex-fine dt{font-weight:800;color:#8a7a68}
+.ex-c .ex-fine dt,.ex-c .ex-fine dd{margin:0!important;background:none!important;padding:0!important;border:0!important}
+.ex-c .ex-fine .ex-dup{display:none!important}
+.ex-c .rtt-xd__sp,.ex-c .rtt-shc__sp{display:none!important}
+@media (max-width:560px){.ex-c .ex-acts>*{flex-basis:100%}.ex-c .ex-story .rtt-xd__b>p{font-size:16.5px!important}}
+
+/* Dec 2 2026: phone and accessibility pass (WCAG 2.2 AA) */
+.ex .ex-q{box-sizing:border-box!important;max-width:100%!important}
+.ex-d{color:#5f564e;font-size:12px}
+.ex-d--past{opacity:1;color:#6b625a}.ex-d--past b{color:#5f564e}
+.rtt-post .rtt-ag .rtt-ag__cta-l{background:#c8281e!important;font-size:12px!important}
+.rtt-post.rtt-post .rtt-ag .rtt-ag__f,.rtt-post.rtt-post .rtt-ag .rtt-ag__ok,.rtt-post .rtt-ag time,.rtt-post.rtt-post .rtt-ag .rtt-ag__list a.rtt-ag__w{font-size:12px!important}
+#rtt-big .rb-d i,#rtt-big .rb-d em,#rtt-big .rb-m u,#rtt-big .rb-k{font-size:12px!important}
+.rtt-post a:focus-visible,.rtt-post button:focus-visible,.rtt-post summary:focus-visible,.rtt-post select:focus-visible,.rtt-post input:focus-visible,.ex a:focus-visible,.ex button:focus-visible{outline:3px solid #b8443a!important;outline-offset:2px!important}
+@media (prefers-reduced-motion:reduce){.rtt-post *,.rtt-post *::before,.rtt-post *::after,.ex *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+.ex-c .ex-acts .rtt-cal__b .ex-lbl{display:none}
+@media (max-width:560px){
+.ex-c.ex-open ul.rtt-xc{grid-template-columns:1fr}
+.ex-c .ex-acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ex-c .ex-acts .rtt-cal:has(.rtt-cal__m:not([hidden])){grid-column:1/-1}
+.ex-c .ex-acts .rtt-cal__b,.ex-c .ex-acts a.rtt-alc-go,.ex-c .ex-acts button.rtt-shc{flex-direction:column!important;gap:4px!important;min-height:64px!important;padding:8px 6px!important;border-radius:16px!important;font-size:12.5px!important;text-align:center}
+.ex-c .ex-acts .rtt-cal__b:has(.ex-lbl)>span:not(.ex-lbl){display:none!important}
+.ex-c .ex-acts .rtt-cal__b .ex-lbl{display:inline!important}
+}
+.ex-c ul.rtt-xc .ex-k{color:#6f604f;font-size:12px}
+.ex-c .ex-fine dt{color:#6f604f}
+.ex-c .ex-story .rtt-ev__tip b{font-size:12px}
+.rtt-post .rtt-cta__b{font-size:12px!important}
+.rtt-plan .rtt-plan__k,.rtt-hist .rtt-hist__k{font-size:12px!important}

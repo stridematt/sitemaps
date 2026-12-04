@@ -1,0 +1,70 @@
+{
+  "church_id": "st-bartholomews-church-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://stbarts.org/worship/advent-and-christmastide/",
+  "stream": {
+    "channel_id": "UCEhlkeXKAekLq29RXOYzpEw",
+    "channel_url": "https://www.youtube.com/@stbartsnyc",
+    "videos_url": "https://stbarts.org/worship/livestream/",
+    "services": [
+      "16:00",
+      "19:00"
+    ],
+    "basis": "St. Bart's lists a livestream for the 4:00 PM Christmas Pageant and Eucharist and the 7:00 PM Festival Eucharist.",
+    "regular": "St. Bart's also livestreams its Sunday 11 AM worship on YouTube and Facebook Live."
+  },
+  "story": {
+    "title": "A Byzantine church on Park Avenue",
+    "paras": [
+      "St. Bartholomew's was founded in January 1835. The interior was decorated in the Byzantine style, with large mosaics in the narthex and over the high altar. The church describes itself today as an inclusive Episcopal community in the heart of Midtown.",
+      "Its Christmas Eve schedule runs the whole day, from a quiet noon Eucharist, through a children's pageant at 4 PM, to the Festival Eucharists at 7 PM and 11 PM."
+    ],
+    "source": {
+      "label": "St. Bart's: History and Architecture",
+      "url": "https://stbarts.org/connect/history-and-architecture/"
+    }
+  },
+  "know": [
+    {
+      "h": "Accessible entrance",
+      "p": "The church's accessible entrance is currently at 109 East 50th Street. Accessible restrooms are off the lobby inside the Park Avenue entrance.",
+      "src": {
+        "label": "St. Bart's: Directions and Parking",
+        "url": "https://stbarts.org/connect/directions-and-parking/"
+      }
+    },
+    {
+      "h": "A quiet start",
+      "p": "The 12:05 PM Quiet Christmas Eucharist is the earliest service of the day, a calm option before the evening ones.",
+      "src": {
+        "label": "St. Bart's: Advent and Christmastide",
+        "url": "https://stbarts.org/worship/advent-and-christmastide/"
+      }
+    }
+  ],
+  "transit": "The 6 train stops at 51st Street and Lexington Avenue, and the E and M stop at Lexington Avenue and 53rd Street. Both are a short walk to Park Avenue.",
+  "faq_extra": [
+    [
+      "Where is the accessible entrance at St. Bartholomew's?",
+      "The church says its accessible entrance is currently at 109 East 50th Street, with accessible restrooms off the lobby inside the Park Avenue entrance."
+    ],
+    [
+      "Does St. Bart's have a children's Christmas Eve service?",
+      "Yes. The 4:00 PM service is the Christmas Pageant and Eucharist."
+    ]
+  ],
+  "ready": [
+    "If you need step-free entry, the accessible entrance is at 109 East 50th Street"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "Byzantine mosaics",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
+}

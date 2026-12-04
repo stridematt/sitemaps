@@ -1,0 +1,340 @@
+{
+"md-cumberland": {
+"s": "posted",
+"src": "https://wmsr.com/the-polar-express-train-ride",
+"r": "11-21 to 12-24",
+"p": [
+[
+"Coach Class",
+40,
+""
+],
+[
+"First Class",
+90,
+""
+],
+[
+"Paducah Club lounge seat",
+110,
+""
+],
+[
+"Table Class, 2-top",
+153,
+""
+],
+[
+"Table Class, 4-top",
+305,
+""
+],
+[
+"Paducah Club, 4-top",
+375,
+""
+],
+[
+"Dome Class, 4-top",
+555,
+""
+],
+[
+"Dome Class, 8-top",
+1070,
+""
+]
+],
+"f": "$5 heritage fee",
+"m": 60
+},
+"md-walkersville": {
+"s": "posted",
+"src": "https://wsrr.org/train-fares/",
+"p": [
+[
+"Coach child (2-12)",
+28,
+""
+],
+[
+"Coach senior (55+)",
+29,
+""
+],
+[
+"Coach adult",
+30,
+""
+],
+[
+"Parlor car (2+)",
+50,
+""
+],
+[
+"Private caboose (up to 15)",
+500,
+""
+],
+[
+"Private caboose XL (up to 20)",
+600,
+""
+],
+[
+"Lounge car (up to 20)",
+850,
+""
+]
+]
+},
+"md-walkersville-christmas-lights-train": {
+"s": "none",
+"src": "https://wsrr.org/train-fares/"
+},
+"md-colesville": {
+"s": "posted",
+"src": "https://www.dctrolley.org/calendar",
+"d": {
+"11-28": "",
+"11-29": "",
+"12-05": "",
+"12-06": "",
+"12-12": "",
+"12-13": "",
+"12-19": "",
+"12-20": "",
+"12-22": "",
+"12-23": ""
+},
+"p": [
+[
+"Children 2 and under",
+0,
+""
+],
+[
+"Per person",
+15,
+""
+]
+],
+"note": "10:30 am to 5 pm"
+},
+"ma-buzzards-bay": {
+"s": "posted",
+"src": "https://www.capetrain.com/rides/the-polar-express-train-ride/",
+"p": [
+[
+"Babe in arms",
+10,
+"with a paying adult"
+],
+[
+"Child (3-12), Standard, matinee",
+54,
+""
+],
+[
+"Adult (13+), Standard, matinee",
+64,
+""
+],
+[
+"Child, Standard",
+69,
+""
+],
+[
+"Adult, Standard",
+79,
+""
+],
+[
+"Child, First Class, matinee",
+89,
+""
+],
+[
+"Adult, First Class, matinee",
+99,
+""
+],
+[
+"Child, First Class",
+104,
+""
+],
+[
+"Adult, First Class",
+114,
+""
+],
+[
+"Deluxe 4-top table, matinee",
+390,
+""
+],
+[
+"Premium 4-top table, matinee",
+435,
+""
+],
+[
+"Deluxe 4-top table",
+440,
+""
+],
+[
+"Premium 4-top table",
+535,
+""
+],
+[
+"Premium 6-top table, matinee",
+695,
+""
+],
+[
+"Premium 6-top table",
+795,
+""
+]
+],
+"m": 90
+},
+"ma-carver": {
+"s": "posted",
+"src": "https://tickets.edaville.com/wonderland",
+"p": [
+[
+"Holiday Express (general admission, diesel)",
+38.15,
+""
+],
+[
+"Pajama Express (first class, steam)",
+68.15,
+""
+]
+]
+},
+"ma-adams": {
+"s": "none",
+"src": "https://www.berkshiretrains.org/tickets"
+},
+"mi-owosso": {
+"s": "posted",
+"src": "https://michigansteamtrain.com/north-pole-express/",
+"d": {
+"11-20": "17:00",
+"11-21": "10:00 17:00",
+"11-22": "10:00 17:00",
+"11-27": "17:00",
+"11-28": "10:00 17:00",
+"11-29": "10:00 17:00",
+"12-04": "17:00",
+"12-05": "10:00 17:00",
+"12-06": "10:00 17:00",
+"12-11": "17:00",
+"12-12": "10:00 17:00",
+"12-13": "10:00 17:00",
+"12-18": "17:00",
+"12-19": "10:00 17:00",
+"12-20": "10:00 17:00"
+},
+"x": [
+"all"
+],
+"p": [
+[
+"Coach Class seat",
+85,
+""
+],
+[
+"Cocoa Class (2 seats at a shared table)",
+250,
+"$480 for a private table of 4"
+],
+[
+"Claus Club (table of 4)",
+550,
+""
+],
+[
+"Caboose (12 seats)",
+3200,
+""
+]
+],
+"f": "9% of the total purchase",
+"m": 285
+},
+"mi-coopersville": {
+"s": "posted",
+"src": "https://mitrain.net/train-rides/santa-train/",
+"r": "weekends between Thanksgiving and Christmas",
+"p": [
+[
+"Infant under 1 (no seat)",
+0,
+""
+],
+[
+"Coach child (1-12)",
+33,
+""
+],
+[
+"Coach (13+)",
+38,
+""
+],
+[
+"Premium child (1-12)",
+47,
+""
+],
+[
+"Wheelchair seat",
+47,
+""
+],
+[
+"Premium (13+)",
+49,
+""
+]
+],
+"m": 90
+},
+"mi-flint": {
+"s": "unreachable"
+},
+"mn-duluth": {
+"s": "posted",
+"src": "https://duluthtrains.com/event/christmas-city-express/",
+"r": "11-27 to 12-20",
+"p": [
+[
+"Child (3 and up; 2 and under free)",
+38,
+""
+],
+[
+"Adult coach",
+42,
+""
+],
+[
+"Dome car (all ages)",
+52,
+""
+]
+],
+"f": "$5.00 fee",
+"m": 90
+}
+}

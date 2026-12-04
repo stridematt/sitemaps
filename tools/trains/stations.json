@@ -1,0 +1,68 @@
+{
+ "about": "Boarding addresses for rides whose railroad office or museum is somewhere else, checked on the railroads' own pages. Applied by build_trains.py apply_stations; the Worker uses station_address first in the Event location.",
+ "rides": {
+  "la-new-orleans": {
+   "address": {
+    "streetAddress": "1001 Loyola Avenue",
+    "addressLocality": "New Orleans",
+    "postalCode": "70113"
+   },
+   "source": "https://www.nolathepolarexpressride.com/faqs/"
+  },
+  "ny-calverton": {
+   "address": {
+    "streetAddress": "5835 Middle Country Road",
+    "addressLocality": "Calverton",
+    "postalCode": "11933"
+   },
+   "source": "https://northforktrolley.com/polarexpress/faq.php"
+  },
+  "ma-buzzards-bay": {
+   "address": {
+    "streetAddress": "70 Main Street",
+    "addressLocality": "Buzzards Bay",
+    "postalCode": "02532"
+   },
+   "source": "https://www.capetrain.com/rides/the-polar-express-train-ride/"
+  },
+  "ri-woonsocket": {
+   "address": {
+    "streetAddress": "1 Depot Square",
+    "addressLocality": "Woonsocket",
+    "postalCode": "02895"
+   },
+   "source": "https://bvtcri.org/polar-express"
+  },
+  "nv-carson-polar": {
+   "address": {
+    "streetAddress": "4650 Eastgate Siding Road",
+    "addressLocality": "Carson City",
+    "postalCode": "89701"
+   },
+   "source": "https://vtrailway.com/train-excursions/polar-express/"
+  },
+  "vt-burlington": {
+   "address": {
+    "streetAddress": "1 Main Street",
+    "addressLocality": "Burlington",
+    "postalCode": "05401"
+   },
+   "source": "https://www.loopnet.com/property/1-main-st-burlington-vt-05401/50007-11403516985"
+  },
+  "vt-white-river-junction": {
+   "address": {
+    "addressLocality": "White River Junction",
+    "postalCode": "05001"
+   },
+   "source": "https://hartfordvtpolarexpress.com/"
+  },
+  "ca-sacramento": {
+   "address": {
+    "streetAddress": "930 Front Street",
+    "addressLocality": "Sacramento",
+    "postalCode": "95814"
+   },
+   "source": "https://www.californiarailroad.museum/visit/the-polar-express-train-ride"
+  }
+ }
+}

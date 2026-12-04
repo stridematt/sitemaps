@@ -1,0 +1,67 @@
+{
+ "sd-hill-city": {
+  "lede": "The 1880 Train's Holiday Express is a one-hour round trip from the Hill City depot, 222 Railroad Avenue, to the North Pole, where Santa boards for the ride back and visits each child. Riders get hot cocoa, a sugar cookie and a candy cane, and every child gets a bell to ring for Santa and time with Mrs. Claus and Santa. It runs on select dates from November 25 through January 2. Tickets are $50 for adults and $33 for children 2 to 12; 1 and under ride free.",
+  "sections": [
+   {
+    "h": "First class and the adults-only car",
+    "p": [
+     "First class, $83 for adults and $60 for children, with $25 for children 1 and under, rides in the Hilyo and Rochford cars with tables, unlimited hot chocolate in a keepsake mug, a first class bell for each child and more time with Santa and Mrs. Claus. The Spiked car, $73 and for adults 21 and up only, runs on select 4:15 pm trains.",
+     "Standard Holiday Express tickets include assigned seating, hot chocolate, a sugar cookie, a candy cane, a small bell for each child and the visit with Santa and Mrs. Claus. The Spiked car adds spiked cocoa in a keepsake thermal cup."
+    ]
+   },
+   {
+    "h": "Out with cocoa, back with Santa",
+    "p": [
+     "The ride has two halves. On the way out to the North Pole, riders have their cocoa, sugar cookie and candy cane, and each child gets a bell to ring for Santa. At the North Pole Santa boards and spends the trip back to Hill City visiting each child, with Mrs. Claus along too. A family that wants more time with them can book first class, where the railroad promises extra time with Santa and Mrs. Claus, a premium bell, and hot chocolate refilled as often as you like, with whipped cream, marshmallows or both."
+    ]
+   },
+   {
+    "h": "Seats",
+    "p": [
+     "Seating is assigned, and you choose seats when you book online. To sit together, everyone must be on one reservation, and seats cannot be changed once chosen, so have your final headcount before you book. People added later are not guaranteed seats with your party."
+    ]
+   },
+   {
+    "h": "Before you go",
+    "p": [
+     "All Special Experiences, including the Holiday Express, leave from the Hill City depot, not Keystone. Pick up tickets 30 minutes before departure. All sales are final unless your train does not run, and the train runs in any weather, so plan for winter roads. Group rates are not offered for special event rides. The railroad warns its food may contain or have touched common allergens."
+    ]
+   },
+   {
+    "h": "Dates",
+    "p": [
+     "The 1880 Train lists the Holiday Express on select dates from November 25 through January 2, which means it still runs after Christmas, into the first days of the new year. Check the booking calendar for the dates and times on offer, since not every day has a train, and choose Hill City as your departure depot."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the 1880 Train Holiday Express in 2026?",
+    "On select dates from November 25, 2026 through January 2, 2027, from the Hill City depot."
+   ],
+   [
+    "How much is the 1880 Train Holiday Express?",
+    "$50 for adults and $33 for children 2 to 12; 1 and under free. First class is $83 and $60."
+   ],
+   [
+    "How long is the Holiday Express?",
+    "About one hour round trip."
+   ],
+   [
+    "Does the Holiday Express leave from Keystone?",
+    "No. All special experiences leave from Hill City."
+   ],
+   [
+    "Can I get a refund on 1880 Train Holiday Express tickets?",
+    "No. All sales are final unless the train does not operate."
+   ]
+  ],
+  "teaser": "An hour to the North Pole from Hill City with cocoa, a bell for Santa and Mrs. Claus, $33 for kids. Runs into January.",
+  "sources": [
+   "https://1880train.com/events/holiday-express",
+   "https://booking.1880train.com/1880/hill-city"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://booking.1880train.com/1880/hill-city"
+ }
+}

@@ -1,0 +1,570 @@
+{
+ "or-hood-river": {
+  "lede": "Mount Hood Railroad runs Oregon's Polar Express from its depot in Hood River, a century-old short line through the Hood River Valley's orchards and forests, on select days from November 20 to January 2. The round trip takes about 90 minutes, with a festive welcome in the depot before boarding and a layover at Pine Grove, and the drive from Portland on I-84 is the part to plan.",
+  "sections": [
+   {
+    "h": "Park at 113 Portway Avenue, not the depot",
+    "p": [
+     "On Polar Express days every family goes straight to the overflow lot at 113 Portway Avenue in Hood River and rides a shuttle to the depot. Pay for parking when you book; it saves time on arrival. Double-check your map app: the railroad warns that a town called Mt. Angel has a similar street address and sends people the wrong way.",
+     "There is I-84 construction in 2026, so anyone driving east from Portland should leave early and check traffic and weather; the railroad suggests Highway 14 on the Washington side as an alternative if I-84 is slow. Arrive 45 to 60 minutes before departure for the shuttle, will call and the pre-show in the depot."
+    ]
+   },
+   {
+    "h": "Four kinds of seat",
+    "p": [
+     "Standard is booth seating without a table, $59 to $79 for adults and $49 to $69 for children 2 to 12. Parlor puts you in chairs at a table for up to four, $69 to $89 and $59 to $79, and is the only class that can take a wheelchair. Premium has comfortable seats with a tabletop and a Polar Express tumbler to keep, $79 to $99 and $69 to $89. VIP is a booth at a table for four with a ceramic mug, $89 to $109 and $79 to $99. Each price range runs from value to peak days.",
+     "Seats are sold one at a time and assigned by the railroad. In VIP and Parlor, a party of fewer than four may share a table with strangers, so book in fours if you want it to yourselves. Lap children up to two are $10."
+    ]
+   },
+   {
+    "h": "Coffee and wood-fired pizza at the depot",
+    "p": [
+     "Before boarding you can get coffee from the Kailea Coffee Company cart or pizza from the Solstice Wood Fire Pizza cart at the depot, and you can pre-order a gift basket from The Fruit Company when you book. You may bring your own snacks and drinks on board, but no alcohol. On the train everyone gets cocoa and a cookie, and Santa and his elves come through on the way back to give each child a bell from the sleigh.",
+     "Restrooms on board are limited, and a staff member may walk you to one during a pause in the show."
+    ]
+   },
+   {
+    "h": "Refunds only with trip protection",
+    "p": [
+     "Without trip protection, tickets cannot be refunded or rescheduled. With it, you can cancel up to 24 hours before departure for a full refund minus service fees. If the railroad cannot run, you get a full refund or a new date.",
+     "Wheelchairs up to 27 inches wide board by lift into the Parlor cars; electric wheelchairs cannot be loaded, and the train's restroom doors are too narrow for wheelchairs. Note any boarding help you need, such as with a walker, in the comments when booking. Pets are not allowed, and the railroad warns of a $100 fine and possibly not reboarding after the Pine Grove layover."
+    ]
+   },
+   {
+    "h": "A 1906 lumber line with a switchback",
+    "p": [
+     "Oregon Lumber Co. built the Mount Hood Railroad to haul timber out of the valley, reaching Dee in 1906 and Parkdale in 1909, and the upper valley's fruit orchards later became its freight too. It is still a working 22-mile short line that hands cars to Union Pacific at Hood River and hauls lumber for Mt Hood Forest Products.",
+     "The line out of town crosses the Hood River, passes a small waterfall and stops at a switchback, one of the few still in use in America, where the train reverses direction to climb a 3% grade through orchards toward Pine Grove. Children who watch out of the window will feel the train stop and start back the other way; that is the switchback, not a breakdown."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "Where do you park for the Mount Hood Railroad Polar Express?",
+    "At the overflow lot at 113 Portway Avenue in Hood River, with a shuttle to the depot. Pay for parking when you book, and make sure your map is not sending you to Mt. Angel."
+   ],
+   [
+    "How long is the Hood River Polar Express?",
+    "About 90 minutes round trip. Arrive 45 to 60 minutes early for the shuttle, will call and the pre-show in the depot."
+   ],
+   [
+    "Which class on the Mount Hood Railroad Polar Express takes wheelchairs?",
+    "Only Parlor, for wheelchairs up to 27 inches wide, loaded by lift. Electric wheelchairs cannot be loaded."
+   ],
+   [
+    "Can I get a refund on Mount Hood Railroad Polar Express tickets?",
+    "Only if you added trip protection, which allows a full refund minus service fees up to 24 hours before departure."
+   ],
+   [
+    "Is there food at the Hood River Polar Express?",
+    "Yes. The Kailea Coffee Company cart and the Solstice Wood Fire Pizza cart are at the depot, and you may bring your own snacks and drinks on board, but no alcohol."
+   ]
+  ],
+  "teaser": "Oregon's Polar Express leaves Hood River for a 90-minute trip through the valley, running into January. Park at the Portway Avenue overflow lot and allow extra time for I-84 construction from Portland.",
+  "sources": [
+   "https://www.mthoodrr.com/train-rides/polar-express-christmas-train/",
+   "https://www.mthoodrr.com/about/",
+   "https://www.mthoodrr.com/freight/",
+   "https://www.mthoodrr.com/train-rides/hood-river-summer-train/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
+ },
+ "or-garibaldi-tree-lighting": {
+  "lede": "The Rockaway Beach Tree Lighting Train has already run for 2026: it was one night only, Friday, November 27. Families who want a holiday steam train on the north Oregon coast this month should book the same railroad's Candy Cane Express from Garibaldi, which was still bookable on twelve December dates when this page was checked.",
+  "sections": [
+   {
+    "h": "What the tree lighting train was",
+    "p": [
+     "Once a year the Oregon Coast Scenic Railroad runs a decorated steam train from Garibaldi to the Rockaway Beach tree lighting, so riders skip the parking on one of the town's busiest nights. In 2026 it left Garibaldi at 5:00 pm and reached Rockaway Beach at 5:30 pm, with live Christmas music and a visit from Santa on board. The tree was lit at the Rockaway Beach Wayside at 6:00 pm, and riders had time for the entertainment and the shops before the 7:15 pm train back, which reached Garibaldi at 7:45 pm.",
+     "Indoor seats were $40 for ages 13 and up and $32 for children 3 to 12; outdoor seats were $34 and $26; children 2 and under rode free. Unlike the Candy Cane Express, it did not include cookies and cocoa."
+    ]
+   },
+   {
+    "h": "How the evening fit together",
+    "p": [
+     "The timetable was built around the ceremony. Half an hour on the train got riders to Rockaway Beach at 5:30 pm, half an hour before the lights went on at 6:00 pm, and the return left at 7:15 pm sharp, which gave families about an hour and three quarters in town for the lighting, the live entertainment at the wayside and the shops. The train was back in Garibaldi by 7:45 pm, early enough for small children.",
+     "The railroad's point was parking. The tree lighting is one of Rockaway Beach's best attended nights, and riding in from Garibaldi meant leaving the car in Garibaldi and stepping off the train in the middle of town."
+    ]
+   },
+   {
+    "h": "Where the train stopped in Rockaway Beach",
+    "p": [
+     "The railroad's Rockaway Beach depot is at 103 S First Street, next to the red Visitor Information caboose along Highway 101. It has no wheelchair lift, so riders who used the lift to board in Garibaldi needed to plan for getting off at Rockaway Beach; the railroad asked anyone needing the lift to call ahead."
+    ]
+   },
+   {
+    "h": "The cars on the tree lighting train",
+    "p": [
+     "Riders chose a car rather than a seat: the covered open car, with a roof but no windows and the only place dogs could ride; a 1950s table car with tables and chairs; a 1920s coach with cushioned seats; or a 1910 dining car with tables. All but the covered car are fully enclosed. Because seats were not numbered, a group on several bookings had to pick the same car to sit together."
+    ]
+   },
+   {
+    "h": "Book the Candy Cane Express instead",
+    "p": [
+     "The Candy Cane Express is a one-hour round trip from Garibaldi to Rockaway Beach with cocoa and cookies brought to your seat, letters to Santa, Santa handing out candy canes and a live musician. Indoor seats run $42 to $48 for adults and $32 to $38 for children; the covered outdoor car is $33 to $37 and $23 to $27. It was still bookable on December 4, 5, 6, 11, 12, 13 and 18 to 23."
+    ]
+   },
+   {
+    "h": "If you want it next year",
+    "p": [
+     "Watch for the date near the end of November. On this train the railroad assigns cars but not seats, so book your whole group on one reservation to sit together. A portable lift makes the train wheelchair accessible; call ahead and arrive 30 minutes early. Restrooms on the historic cars are not accessible. Dogs may ride in the covered open car.",
+     "Rockaway Beach holds its tree lighting at the Rockaway Beach Wayside every year, so riding the train is the way to avoid circling for a parking spot on the night."
+    ]
+   },
+   {
+    "h": "Other trains from Garibaldi and Rockaway Beach",
+    "p": [
+     "The railroad's year-round trip is the Oregon Coastal Excursion between Garibaldi and Rockaway Beach: 30 minutes each way along Tillamook Bay and the coastal estuaries, with on-board narration and at least a 30-minute layover to walk to the beach, shops and restaurants. In summer it is usually pulled by McCloud River Railroad steam locomotive No. 25, about 100 years old, and on select days children aged 10 to 18 can ride in the locomotive cab with an adult. Tickets for 2027 are due on sale soon.",
+     "Grown-ups have their own trains too: a steam-powered Moonlight Excursion from Garibaldi north to Wheeler at sunset for riders 21 and over, and a once-a-year St. Patrick's Pub Train from Rockaway Beach with live Irish music."
+    ]
+   },
+   {
+    "h": "Hearing about next year's date first",
+    "p": [
+     "The tree lighting train runs once a year, so it is easy to miss. The railroad's season pass includes advance notice of special event trains along with unlimited rides on selected excursions and 10% off merchandise, and the railroad posts its event trains on its website. Groups of 20 or more get 10% off, and whole cars can be chartered on scheduled trains."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When was the Rockaway Beach Tree Lighting Train in 2026?",
+    "Friday, November 27, 2026, leaving Garibaldi at 5:00 pm for the 6:00 pm tree lighting in Rockaway Beach."
+   ],
+   [
+    "Is there another holiday train from Garibaldi in December?",
+    "Yes. The Candy Cane Express runs on select days through December 23, 2026."
+   ],
+   [
+    "How much was the tree lighting train?",
+    "Indoor seats were $40 for adults and $32 for children 3 to 12; outdoor seats were $34 and $26."
+   ],
+   [
+    "Was Santa on the tree lighting train?",
+    "Yes. There was a visit from Santa and live Christmas music on the way to Rockaway Beach."
+   ],
+   [
+    "How long did the tree lighting train stay in Rockaway Beach?",
+    "From 5:30 pm until the 7:15 pm return, about an hour and three quarters for the 6:00 pm lighting, the entertainment and the shops."
+   ],
+   [
+    "Is there a wheelchair lift at Rockaway Beach?",
+    "No. The railroad's only lift is at the Garibaldi depot, so call ahead if you need it."
+   ],
+   [
+    "Where does the train stop in Rockaway Beach?",
+    "At the railroad's depot at 103 S First Street, next to the red Visitor Information caboose on Highway 101."
+   ],
+   [
+    "Could dogs ride the tree lighting train?",
+    "Yes, in the covered open car, which has a roof but no windows. Only task-trained service animals were allowed in the enclosed cars."
+   ],
+   [
+    "Did the tree lighting train include cocoa and cookies?",
+    "No. The railroad said this trip did not have the complimentary cookies and cocoa served on the Candy Cane Express, though Rockaway Beach's shops were open during the stop."
+   ]
+  ],
+  "teaser": "The Rockaway Beach tree lighting train ran on November 27. The Candy Cane Express from Garibaldi still runs in December.",
+  "sources": [
+   "https://oregoncoastscenic.org/train-rides/tree-lighting-train/",
+   "https://oregoncoastscenic.org/about/",
+   "https://oregoncoastscenic.org/train-rides/oregon-coast-excursion/",
+   "https://oregoncoastscenic.org/groups-charters/",
+   "https://oregoncoastscenic.org/kepner-memorial-collection/",
+   "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
+ },
+ "or-garibaldi": {
+  "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. When this page was checked, it was still bookable on December 4, 5, 6, 11, 12, 13 and 18 to 23, 2026.",
+  "sections": [
+   {
+    "h": "What the hour includes",
+    "p": [
+     "The Candy Cane Express is a straight round trip: out of Garibaldi along the Tillamook coast, a turn at Rockaway Beach, and back, about an hour in all. There is no layover at Rockaway Beach, so nobody gets off at the far end.",
+     "The railroad lists what every ticket brings to your seat: hot cocoa and locally baked cookies, materials for writing a letter to Santa, a candy cane handed out by Santa himself, and access to the small gift shop on board. A live musician plays Christmas classics for everyone to sing along with, and the train is decorated inside and out. The railroad bills it as steam powered, with the usual note that motive power can change without notice."
+    ]
+   },
+   {
+    "h": "Indoor or outdoor seats",
+    "p": [
+     "You pick a car when you book. Indoor cars are 1950s dining cars with tables, a 1920s coach, or a 1910 table car, all enclosed. The covered outdoor car has a roof but no windows, costs less, and is the only car where dogs may ride.",
+     "Indoor seats are $42 for ages 13 and up and $32 for children 3 to 12 at regular prices, rising to $48 and $38 at peak times. Covered outdoor seats are $33 and $23, or $37 and $27 at peak. Children 2 and under ride free on a lap but must be booked with an adult. A family of up to ten can rent the whole caboose for $500, or $600 at peak."
+    ]
+   },
+   {
+    "h": "Seats and groups",
+    "p": [
+     "You can choose seat numbers from a seat map, or the system assigns them. If your group is on separate reservations, book the same car and compare seat numbers if you want to sit together. The railroad may move seats to fit groups together and will email new tickets if it does."
+    ]
+   },
+   {
+    "h": "Boarding in Garibaldi",
+    "p": [
+     "The Garibaldi depot is at 306 American Avenue, on the southbound side of Highway 101 across from the Dairy Queen and next to Lumberman's Park. Every Candy Cane Express starts and ends here, which matters for wheelchair users: the railroad's lift is at Garibaldi, and there is none at Rockaway Beach.",
+     "If anyone in your party needs the lift, arrive at least 30 minutes before the train and note it in the comments when you book so the crew is ready. Wheelchairs must be 28 inches wide or less to fit the historic cars, and the on-board restrooms are not accessible."
+    ]
+   },
+   {
+    "h": "A caboose to yourselves",
+    "p": [
+     "For a family party or two families together, the railroad rents out its whole caboose on the Candy Cane Express. It seats eight comfortably and ten at most, and the price covers everyone up to ten. The caboose rides right behind the steam locomotive, cocoa and cookies are served at the start, and Santa makes a private visit to the caboose at the end of the trip.",
+     "Two things to know before booking it: the caboose has no restroom, and it is not wheelchair accessible. On its regular excursions the railroad notes that the caboose is isolated from the rest of the train while it is moving."
+    ]
+   },
+   {
+    "h": "Dogs on the Christmas train",
+    "p": [
+     "This is one of the few Santa trains where the family dog can come. Dogs ride in the covered outdoor car, which has a roof but no windows; only task-trained service animals are allowed in the indoor cars. The covered car is also the cheaper seat, so a family with a dog can save a few dollars and keep everyone together, as long as everyone is dressed for a December evening on the coast."
+    ]
+   },
+   {
+    "h": "Who runs the train",
+    "p": [
+     "The Oregon Coast Scenic Railroad is a non-profit heritage railroad and museum dedicated to the logging railroads of the Pacific Northwest. Its volunteers collect rare logging equipment, repair it and put it back into service, and its regular rides are narrated trips about the history and wildlife of the north coast. It is working toward a second wheelchair lift to go with the one in Garibaldi.",
+     "Its shops in Garibaldi and Tillamook also hold the Kepner Memorial Collection. Fred Kepner, born December 20, 1947, founded the Great Western Railroad Museum in the late 1970s and saved more than a dozen steam locomotives; the railroad bought his collection and keeps the engines that stayed on display in his memory."
+    ]
+   },
+   {
+    "h": "Groups and next year",
+    "p": [
+     "Groups of 20 or more get 10% off a whole order, and whole cars, which hold 40 to 90 people, can be chartered on the Candy Cane Express at group prices by calling the office. A season pass gives unlimited rides on selected excursions, 10% off merchandise and early notice of special event trains, the simplest way to hear about next year's Christmas dates first."
+    ]
+   },
+   {
+    "h": "Also on this line",
+    "p": [
+     "The railroad's Rockaway Beach Tree Lighting Train ran on November 27. There is an on-board gift shop on the Candy Cane Express, and cars can be rented at group prices by calling the railroad."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Candy Cane Express in Garibaldi?",
+    "Select days from November 27 to December 23, 2026. When checked, it was bookable on December 4, 5, 6, 11, 12, 13 and 18 to 23."
+   ],
+   [
+    "How much is the Oregon Coast Candy Cane Express?",
+    "Indoor seats are $42 to $48 for adults and $32 to $38 for children 3 to 12; covered outdoor seats are $33 to $37 and $23 to $27. Under 3 rides free on a lap."
+   ],
+   [
+    "Can dogs ride the Candy Cane Express?",
+    "Yes, in the covered outdoor car only."
+   ],
+   [
+    "How long is the Candy Cane Express?",
+    "About one hour, Garibaldi to Rockaway Beach and back."
+   ],
+   [
+    "Is the Candy Cane Express wheelchair accessible?",
+    "Yes, with a lift at Garibaldi. Arrive 30 minutes early. Onboard restrooms are not accessible."
+   ],
+   [
+    "Do you get off at Rockaway Beach on the Candy Cane Express?",
+    "No. It is a round trip with no layover; the train turns at Rockaway Beach and comes straight back to Garibaldi."
+   ],
+   [
+    "Where is the Candy Cane Express depot?",
+    "In Garibaldi, at 306 American Avenue on the southbound side of Highway 101, across from the Dairy Queen and next to Lumberman's Park."
+   ],
+   [
+    "Can we rent the caboose on the Candy Cane Express?",
+    "Yes. It holds up to ten people and includes cocoa and cookies and a private Santa visit at the end; it has no restroom and is not wheelchair accessible."
+   ]
+  ],
+  "teaser": "A one-hour coastal steam ride from Garibaldi with cocoa, cookies, carols and Santa. Twelve December dates were still bookable, from $23 for kids.",
+  "sources": [
+   "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
+   "https://oregoncoastscenic.org/about/",
+   "https://oregoncoastscenic.org/kepner-memorial-collection/",
+   "https://oregoncoastscenic.org/groups-charters/",
+   "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org"
+ },
+ "or-lebanon-grouchy-christmas": {
+  "lede": "A Very Grouchy Christmas Ride is Santiam Excursion Trains' one-afternoon holiday special in Lebanon: about an hour on the train on Sunday, December 20, 2026, with crafts, popcorn, free hot chocolate and a special guest the railroad promises is not Santa. It replaces that day's Candy Cane Express, with two departures at 2:00 and 4:00 pm.",
+  "sections": [
+   {
+    "h": "A Christmas ride with a grump instead of Santa",
+    "p": [
+     "The railroad's own line for this ride is that the special guest is not Santa, and the name tells you the mood: a ride about the grumpy side of Christmas, played for laughs. Around the guest, the hour on board has arts and crafts, popcorn and free hot chocolate.",
+     "That makes it a good fit for a family that has already done a Santa train this year, or for older children who are past sitting on Santa's lap but still want a Christmas train. It is less suited to a toddler on a first visit who has been promised Santa."
+    ]
+   },
+   {
+    "h": "If your children want Santa",
+    "p": [
+     "Choose the Candy Cane Express instead, which runs on the days either side: Saturday, December 19, and Monday to Wednesday, December 21 to 23, at 11:00 am, 1:00 and 3:00 pm, at $29 for adults and $24 for children. The 3:00 pm train on December 19 was already sold out when we checked, but the weekday trains were not."
+    ]
+   },
+   {
+    "h": "2:00 or 4:00",
+    "p": [
+     "Each ride is about an hour, so the 2:00 pm train is back in mid-afternoon and the 4:00 pm train around 5:00, close to dark in late December. The earlier train is the easier choice with a napping toddler; the later one leaves the morning free for the brunch train or a slow start after Saturday's plans.",
+     "Crafts take small hands time. The depot doors open 30 minutes before each train, and getting there then lets children settle before it moves."
+    ]
+   },
+   {
+    "h": "Prices",
+    "p": [
+     "Adults are $30, children $23, seniors $23, military $23 and toddlers $3. Every rider, including toddlers, needs a ticket in the booking system.",
+     "Senior and military tickets are the same price as a child's on this ride, so a mixed family of grandparents and grandchildren pays $23 for most of its members. The toddler ticket at $3 is a separate line in the booking system, so add babies before checking out."
+    ]
+   },
+   {
+    "h": "December 20 at the Lebanon depot",
+    "p": [
+     "The Grouchy ride is one of three trains that Sunday. The morning belongs to grown-ups and families with a bigger budget: a Christmas Brunch Train leaves at 10:00, at $68 for adults, $53 for children and seniors and $12 for toddlers. The Grouchy trains follow in the afternoon.",
+     "Groups can take a private caboose on either Grouchy departure for $325, and both caboose slots were open when this page was checked. That price covers the caboose for the departure, not each person."
+    ]
+   },
+   {
+    "h": "Booking and getting there",
+    "p": [
+     "Tickets are sold through the railroad's online timeline, which shows what is left on each departure and opens a waitlist when one fills. Two trains on one afternoon is not many, so if a time you want is gone, join the waitlist and look at the Candy Cane Express days around it.",
+     "The depot is at 750 S 3rd Street in downtown Lebanon, in the Willamette Valley east of Albany. One more family train follows before Christmas: the Christmas Eve Pajama Train on December 24, at 2:00 and 4:30 pm."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is A Very Grouchy Christmas Ride?",
+    "Sunday, December 20, 2026, at 2:00 and 4:00 pm, from the Santiam Excursion Trains depot in downtown Lebanon, Oregon."
+   ],
+   [
+    "How much is A Very Grouchy Christmas Ride?",
+    "$30 for adults, $23 for children, seniors and military, and $3 for toddlers."
+   ],
+   [
+    "Is Santa on A Very Grouchy Christmas Ride?",
+    "No. The railroad says the special guest is not Santa. For Santa, book the Candy Cane Express on December 19 or 21 to 23."
+   ],
+   [
+    "What is included on the Grouchy ride?",
+    "About an hour on the train with arts and crafts, popcorn, free hot chocolate and the special guest."
+   ],
+   [
+    "Can we rent a private car for the Grouchy ride?",
+    "Yes. A private caboose is $325 per departure and was available on both rides when checked."
+   ],
+   [
+    "Is there a family train on Christmas Eve in Lebanon?",
+    "Yes. The Christmas Eve Pajama Train leaves at 2:00 and 4:30 pm on December 24, at $32 for adults and $25 for children."
+   ]
+  ],
+  "teaser": "A one-day grumpy-themed holiday ride in Lebanon on December 20 at 2:00 and 4:00 pm, $23 for kids. Both departures were bookable.",
+  "sources": [
+   "https://x2-checkout.xola.app/flows/mvp?button=69bb2a340cef780b8b087b1e&type=timeline&theme=light",
+   "https://santiamexcursions.com/family-rides/"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://santiamexcursions.com/all-rides/"
+ },
+ "or-lebanon": {
+  "lede": "Santiam Excursion Trains runs its Candy Cane Express from the depot at 750 S 3rd Street, Lebanon, at 11:00 am, 1:00 and 3:00 pm on December 5, 6, 12, 13, 19, 21, 22 and 23, 2026. When this page was checked most departures still had seats. The 1:00 and 3:00 pm trains on December 6 and the 3:00 pm train on December 19 were sold out.",
+  "sections": [
+   {
+    "h": "Prices",
+    "p": [
+     "Adults are $29, children $24, seniors $22, and veterans or active military $7. Toddlers ride for $0 but still need a ticket in the booking system. A private caboose for your group is $325 per departure; many caboose slots were already on a waitlist.",
+     "Senior, military and toddler tickets are separate lines in the booking system, so add every person in your party, including babies, before you check out. Prices shown in the booking system are per person; the caboose is priced per departure, whatever the size of your group."
+    ]
+   },
+   {
+    "h": "What happens on the Candy Cane Express",
+    "p": [
+     "Santiam Excursion Trains keeps its description short, but the rider comments it quotes on its own site describe Santa and Mrs. Claus coming through the train, popcorn and hot cocoa. Trains leave every two hours, at 11:00 am, 1:00 pm and 3:00 pm, so each ride fits comfortably between the departures either side of it.",
+     "The railroad is better known the rest of the year for dinner trains, steam rides and railbikes out of Lebanon, and the Candy Cane Express is its weekend and pre-Christmas family train. The three daytime trains suit small children; the 6:00 pm VIP evenings are the after-dark version at a higher price."
+    ]
+   },
+   {
+    "h": "VIP evenings",
+    "p": [
+     "The VIP Candy Cane Express runs at 6:00 pm on December 11, 18, 22 and 23. Tickets are $80 for adults, $55 for children, $60 for seniors and $30 for military, with toddlers free. All four evenings were still bookable."
+    ]
+   },
+   {
+    "h": "Other holiday trains here",
+    "p": [
+     "On Sunday, December 20, the railroad runs a Christmas Brunch Train at 10:00 am and A Very Grouchy Christmas Ride at 2:00 and 4:00 pm in place of the Candy Cane Express. On Christmas Eve, a Pajama Train leaves at 2:00 and 4:30 pm, at $32 for adults and $25 for children. The Ugly Sweater Express on December 19 and the New Year's Eve train are for adults 21 and up."
+    ]
+   },
+   {
+    "h": "Before you go",
+    "p": [
+     "Book through the railroad's own ticket timeline, which shows sold-out trains and waitlists as they happen. The depot is in downtown Lebanon, east of Albany. If you are choosing between days, none of the Candy Cane Express trains on the weekdays of December 21, 22 and 23 were sold out when this page was checked, while two weekend dates already had sold-out trains.",
+     "Toddler tickets cost nothing on the Candy Cane Express but still need to be added, so do not skip them. If a train you want shows as sold out, the booking timeline is also where waitlists open."
+    ]
+   },
+   {
+    "h": "Doors, tickets and changing dates",
+    "p": [
+     "The depot doors open 30 minutes before each train, and trains leave on time, so aim to arrive at the half hour. You do not need printed tickets: bring ID or show the confirmation on your phone.",
+     "Refunds are generally not offered, but the railroad will usually move tickets to another date for a small fee. It will not do that on the day of the ride, so if a cold or a snow forecast is looming, call before the morning of the trip."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Candy Cane Express in Lebanon, Oregon?",
+    "December 5, 6, 12, 13, 19, 21, 22 and 23, 2026, at 11:00 am, 1:00 and 3:00 pm, from 750 S 3rd Street, Lebanon."
+   ],
+   [
+    "How much is the Santiam Candy Cane Express?",
+    "$29 for adults, $24 for children, $22 for seniors and $7 for military. Toddlers ride for $0 with a ticket."
+   ],
+   [
+    "Is the Santiam Candy Cane Express sold out?",
+    "Not entirely. When checked, the 1:00 and 3:00 pm trains on December 6 and the 3:00 pm train on December 19 were sold out; other departures had seats."
+   ],
+   [
+    "Is there a Christmas Eve train in Lebanon?",
+    "Yes. The Christmas Eve Pajama Train leaves at 2:00 and 4:30 pm on December 24, 2026."
+   ],
+   [
+    "Do we need printed tickets for the Lebanon Candy Cane Express?",
+    "No. Bring ID or show your confirmation on your phone at the depot, which opens 30 minutes before each train."
+   ],
+   [
+    "Can we change our Candy Cane Express date?",
+    "Usually, for a small fee, but not on the day of the ride. The railroad generally does not give refunds."
+   ]
+  ],
+  "teaser": "Lebanon's Candy Cane Express runs three times a day on eight December dates, with adult seats at $29. A few trains are already sold out.",
+  "sources": [
+   "https://santiamexcursions.com/all-rides/",
+   "https://x2-checkout.xola.app/flows/mvp?button=69bb2a340cef780b8b087b1e&type=timeline&theme=light",
+   "https://santiamexcursions.com/family-rides/"
+  ],
+  "checked": "2026-12-03",
+  "book": "https://santiamexcursions.com/all-rides/"
+ },
+ "or-mcewen": {
+  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The advertised December 11 to 13 trains could no longer be booked when this page was checked, but the booking calendar was selling an added weekend, December 5 and 6, at 11:00 am and 1:30 pm. Book those now.",
+  "sections": [
+   {
+    "h": "Which dates you can still get",
+    "p": [
+     "The railroad's events page lists trains from Friday, December 11 at 4:00 pm through Sunday, December 13 at 1:30 pm. When we checked in early November, the Saturday 11:00 am train was down to its last seat, and on December 2 none of those three days could be booked online. The same booking item was instead selling Saturday, December 5 and Sunday, December 6, with both the 11:00 am and 1:30 pm departures available each day.",
+     "If you were hoping for the later weekend, contact the railroad to ask about cancellations; otherwise take the December 5 or 6 trains while they last."
+    ]
+   },
+   {
+    "h": "Prices",
+    "p": [
+     "Adults 18 to 64 are $30.57, children 3 to 17 are $20.74, seniors 65 and up and military are $27.29, and children 2 and under ride free. Those prices include fees."
+    ]
+   },
+   {
+    "h": "What to expect",
+    "p": [
+     "This is Oregon's only narrow-gauge, steam-powered railroad, though during high fire danger it may use a diesel engine. The coaches are heated by stoves, and the ride runs through the Sumpter Valley in winter. There are no bathrooms on the train, so use the facilities before boarding. Well-behaved pets may ride on a lap or with a restraint. All times are Pacific.",
+     "Dress warmly for the walk to the coaches and the waits at the depot. The railroad notes that all dates, events and prices are subject to change, another reason to book through the calendar and keep your confirmation."
+    ]
+   },
+   {
+    "h": "Make a weekend of it",
+    "p": [
+     "The railroad suggests pairing the ride with local holiday traditions, including a Christmas bazaar, a twilight parade and a tree lighting. The McEwen depot sits beside Baker County's Day Park, and the railroad's Sumpter station is 5.5 miles farther west at the Dredge State Heritage Area, though the Christmas Train runs from McEwen."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Sumpter Valley Christmas Train in 2026?",
+    "December 5 and 6, 2026, at 11:00 am and 1:30 pm were the dates still on sale when checked, from the McEwen Depot near Baker City. The December 11 to 13 trains could no longer be booked."
+   ],
+   [
+    "Is the Sumpter Valley Christmas Train sold out?",
+    "The December 11 to 13 trains could no longer be booked online on December 2, 2026. December 5 and 6 still had seats."
+   ],
+   [
+    "How much is the Sumpter Valley Christmas Train?",
+    "$30.57 for adults, $20.74 for ages 3 to 17, $27.29 for seniors and military, free under 3. Fees are included."
+   ],
+   [
+    "How long is the Sumpter Valley Christmas Train?",
+    "About two and a half hours, 12 miles round trip."
+   ],
+   [
+    "Is there a bathroom on the Sumpter Valley train?",
+    "No. Use the facilities before you board."
+   ],
+   [
+    "Can dogs ride the Sumpter Valley Christmas Train?",
+    "Yes, well-behaved pets on a lap or with a restraint."
+   ]
+  ],
+  "teaser": "A two-and-a-half-hour narrow-gauge Christmas train near Baker City with Santa and cocoa. The December 11 to 13 trains can no longer be booked; December 5 and 6 can.",
+  "sources": [
+   "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
+   "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
+   "https://www.sumptervalleyrailroad.org/"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697"
+ },
+ "or-portland": {
+  "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. When this page was checked, every remaining date from December 4 to 27 still had trains for sale.",
+  "sections": [
+   {
+    "h": "Dates and times",
+    "p": [
+     "Trains run Fridays to Sundays from December 4 to 20, then Monday to Wednesday, December 21 to 23, and Saturday and Sunday, December 26 and 27. Weekend departures are at 10:00 am, 11:30 am, 1:00, 2:30, 4:00, 5:30 and 7:00 pm. On Fridays and on December 21 only the 4:00, 5:30 and 7:00 pm trains run; on December 22 and 23 trains start at 2:30 pm, and on December 26 and 27 at 11:30 am. Daytime trains are better for scenery and wildlife; the early dusk trains show off the lights. Some departures are marked on the schedule with a 10% discount."
+    ]
+   },
+   {
+    "h": "Prices",
+    "p": [
+     "Adults 14 and up are $35, children 3 to 13 are $25, seniors 65 and up and military are $32, and children under 3 ride free on a lap. A Family Pass for two adults and two children is $105. A service charge is added to each ticket. Your train ticket includes admission to the Center, so you can look at the big locomotives and the gift shop before or after the ride."
+    ]
+   },
+   {
+    "h": "Before you go",
+    "p": [
+     "Check in at the Will Call desk at least 20 minutes before departure; boarding starts 15 minutes before and trains leave on time. Freight trains crossing the Central Eastside can cause long delays, so leave extra time. Parking is free in the lot under the Highway 99 viaduct.",
+     "There are no restrooms on the train, so use the ones in the Center. Hot cocoa, coffee, water and cookies are sold inside and can come on board; nothing is sold on the train. The cars are heated. Boarding means climbing seven steps and walking about 85 feet to a seat, and wheelchairs, mobility devices and strollers cannot go on the cars; the Center stores them while you ride. Only trained service animals are allowed."
+    ]
+   },
+   {
+    "h": "Changes and refunds",
+    "p": [
+     "You can exchange tickets for another day or time up to six days before your trip, if there is room. Refunds are available if you ask 14 days ahead. No-shows pay full price. If the foundation cancels for weather, you get a full refund or credit."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "When is the Holiday Express in Portland in 2026?",
+    "Fridays to Sundays from November 27 to December 20, plus December 21 to 23 and December 26 and 27, 2026, from the Oregon Rail Heritage Center, 2250 SE Water Ave., Portland."
+   ],
+   [
+    "How much is the Portland Holiday Express?",
+    "$35 for adults, $25 for children 3 to 13, $32 for seniors and military, free under 3 on a lap, or $105 for a family of four. Service charges are extra."
+   ],
+   [
+    "Is Santa on the Holiday Express?",
+    "Yes. Santa and his elves ride every train and walk through the cars. You can take photos."
+   ],
+   [
+    "Can I bring a stroller on the Holiday Express?",
+    "No. Strollers and wheelchairs stay in the Center while you ride."
+   ],
+   [
+    "Is there a bathroom on the Holiday Express train?",
+    "No. Use the restrooms inside the Oregon Rail Heritage Center."
+   ]
+  ],
+  "teaser": "Portland's steam-powered Santa train along the Willamette, with heritage center admission included. Every remaining date still had trains.",
+  "sources": [
+   "https://orhf.org/holiday-express/",
+   "https://orhf.org/faqs/",
+   "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265"
+  ],
+  "checked": "2026-12-02",
+  "book": "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265"
+ }
+}

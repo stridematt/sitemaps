@@ -1,0 +1,7 @@
+.state/
+tools/__pycache__/
+__pycache__/
+worker/test/fixtures/
+
+# Christmas train images (rendered by tools/trains/images.py; they go to R2 from the r2-upload-trains branch)
+tools/trains/img/

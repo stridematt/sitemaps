@@ -1,0 +1,20 @@
+{
+ "dinosaur": ["dinosaur","dinosaurs","dino","dinos","t-rex","trex","fossil","fossils","jurassic"],
+ "trains": ["train","trains","railway","railroad","locomotive","choo","thomas","brio"],
+ "bluey": ["bluey"],
+ "lego": ["lego","duplo","minifigure","minifigures"],
+ "minecraft": ["minecraft","creeper","pixel"],
+ "building": ["building","blocks","bricks","construction","magna","tiles","magnetic","builder"],
+ "science": ["science","stem","experiment","experiments","chemistry","geode","geodes","microscope","engineering","physics","robot","robots","robotic","coding","code"],
+ "art": ["art","arts","crafts","craft","drawing","draw","paint","painting","crayola","coloring","creative","stamper"],
+ "books": ["book","books","reading","story","stories","picture book","read"],
+ "music": ["music","musical","guitar","piano","drum","drums","singing","instrument","instruments"],
+ "outdoor": ["outdoor","outside","bike","scooter","ride-on","ride","active","sports","soccer","playground","backyard","capture the flag"],
+ "pretend": ["pretend","dress-up","playset","kitchen","dollhouse","doll","dolls","store","grocery","role play","imaginative"],
+ "games": ["game","games","board game","puzzle","puzzles","chess","strategy","card game","family game"],
+ "animals": ["animal","animals","dog","dogs","corgi","cat","puppy","horse","unicorn","plush","stuffed","stuffie"],
+ "vehicles": ["car","cars","truck","trucks","vehicle","vehicles","racer","racing","race","airplane","helicopter","monster truck"],
+ "space": ["space","rocket","astronaut","planet","planets","stars","telescope"],
+ "baby": ["sensory","fidget","teething","toddler","baby"],
+ "stocking": ["stocking","stuffer","stuffers","small gift","under $15","cheap"]
+}

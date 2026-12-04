@@ -1,0 +1,152 @@
+{
+"ca-portola": {
+"s": "none",
+"src": "https://wplives.org/"
+},
+"ia-boone": {
+"s": "none",
+"src": "https://bsvrr.com/"
+},
+"me-unity": {
+"s": "none",
+"src": "https://bmlrail.com/ride-the-train"
+},
+"mi-clinton": {
+"s": "posted",
+"src": "https://southernmichiganrailroad.com/santa-express.html",
+"x": [
+"all"
+],
+"p": [
+[
+"Toddler (0-2)",
+0,
+""
+],
+[
+"Child (3-15)",
+15,
+""
+],
+[
+"Senior (65+)",
+15,
+""
+],
+[
+"Adult (16-64)",
+20,
+""
+],
+[
+"Private Conrail caboose (up to 8)",
+150,
+""
+],
+[
+"Private DWP caboose (up to 10)",
+175,
+""
+]
+],
+"m": 75,
+"note": "All 2026 Santa Express tickets are sold out."
+},
+"mn-duluth-christmas-tree-train": {
+"s": "posted",
+"src": "https://duluthtrains.com/event/treetrain/",
+"p": [
+[
+"Child, coach",
+30,
+"plus processing fees"
+],
+[
+"Adult, coach",
+40,
+"plus processing fees"
+]
+],
+"f": "Dome car upgrade $15. Trees from $44.95, wreaths $35.95. Plus processing fees.",
+"m": 240
+},
+"mn-duluth-julebyen-express": {
+"s": "posted",
+"src": "https://duluthtrains.com/event/julebyen-express-train/",
+"p": [
+[
+"Child 2 and under, coach",
+0,
+""
+],
+[
+"Child (3-13), coach",
+15,
+"$20 on Saturday"
+],
+[
+"Adult, coach",
+20,
+"$25 on Saturday"
+],
+[
+"Infant (0-2), dome",
+15,
+""
+],
+[
+"Child (3-13), dome",
+20,
+"$25 on Saturday"
+],
+[
+"Adult, dome",
+30,
+"$35 on Saturday"
+]
+]
+},
+"mo-monett": {
+"s": "none",
+"src": "https://www.amrailroad.com/excursions/holiday-specialty-rides"
+},
+"mt-lewistown": {
+"s": "posted",
+"src": "https://montanadinnertrain.com/north-pole-train",
+"p": [
+[
+"12 months and under",
+0,
+""
+],
+[
+"Ticket",
+80,
+"per person"
+]
+],
+"m": 90
+},
+"ne-grand-island": {
+"s": "posted",
+"src": "https://stuhrmuseum.org/north-pole-express-tickets/",
+"p": [
+[
+"Child, Stuhr member",
+30,
+""
+],
+[
+"Child, non-member",
+40,
+""
+]
+],
+"f": "Plus a 10% fee.",
+"m": 75
+},
+"nj-flemington": {
+"s": "none",
+"src": "https://www.blackriverrailroad.com/train-rides/santa-express-train/"
+}
+}

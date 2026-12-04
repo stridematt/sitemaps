@@ -1,0 +1,204 @@
+{
+  "format": "city-profile",
+  "city_id": "new-york-ny",
+  "events": [
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "note": "Gifts made by real people, open through Dec 24",
+      "tag": "Free",
+      "lat": 40.7359,
+      "lng": -73.9903
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "note": "A free five-minute stop in Midtown",
+      "tag": "Free",
+      "lat": 40.758,
+      "lng": -73.9795
+    },
+    {
+      "title": "Columbus Circle Holiday Market",
+      "url": "/christmas-events/columbus-circle-holiday-market-new-york-ny",
+      "when": "Dec 1 to Dec 31",
+      "where": "Columbus Circle",
+      "note": "The smaller market at the corner of Central Park",
+      "tag": "Free",
+      "lat": 40.7681,
+      "lng": -73.9819
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "note": "Antique toy trains for little train fans",
+      "tag": "Trains",
+      "lat": 40.7794,
+      "lng": -73.9741
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "note": "Ages 3 and up",
+      "tag": "Families",
+      "lat": 40.7925,
+      "lng": -73.9519
+    },
+    {
+      "title": "Bank of America Winter Village at Bryant Park",
+      "url": "/christmas-events/bank-of-america-winter-village-at-bryant-park-new-york-ny",
+      "when": "Oct 28 to Jan 3",
+      "where": "Bryant Park, Midtown",
+      "note": "Free to enter, open through Jan 3",
+      "tag": "Free",
+      "lat": 40.7536,
+      "lng": -73.9832
+    },
+    {
+      "title": "Grand Central Holiday Fair",
+      "url": "/christmas-events/grand-central-holiday-fair-new-york-ny",
+      "when": "Nov 9 to Dec 24",
+      "where": "Vanderbilt Hall, Grand Central",
+      "note": "A holiday fair inside the terminal, through Dec 24",
+      "tag": "Market",
+      "lat": 40.7527,
+      "lng": -73.9772
+    },
+    {
+      "title": "Christmas Spectacular starring the Radio City Rockettes",
+      "url": "/christmas-events/christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny",
+      "when": "Nov 4 to Jan 4",
+      "where": "Radio City Music Hall",
+      "note": "Several shows a day, tickets needed",
+      "tag": "Show",
+      "lat": 40.7599,
+      "lng": -73.9799
+    },
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "note": "Ice skating in Midtown, tickets needed",
+      "tag": "Skating",
+      "lat": 40.7587,
+      "lng": -73.9787
+    },
+    {
+      "title": "Herald Holiday Fair with Christmas Carousel",
+      "url": "/christmas-events/herald-holiday-fair-with-christmas-carousel-at-greeley-square-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "Greeley Square, Herald Square",
+      "note": "A holiday fair with a Christmas carousel",
+      "tag": "Market",
+      "lat": 40.7487,
+      "lng": -73.9884
+    },
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche",
+      "tag": "Museum",
+      "lat": 40.7794,
+      "lng": -73.9632
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "note": "A holiday tree decorated with folded paper",
+      "tag": "Free",
+      "lat": 40.7813,
+      "lng": -73.974
+    },
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "note": "An evening light trail through the garden, tickets needed",
+      "tag": "Lights",
+      "lat": 40.6694,
+      "lng": -73.9625
+    },
+    {
+      "title": "Dyker Heights Christmas Lights Tour",
+      "url": "/christmas-events/dyker-heights-christmas-lights-tour-brooklyn-ny",
+      "when": "Nov 27 to Jan 6",
+      "where": "Dyker Heights, Brooklyn",
+      "note": "A tour of the neighborhood's decorated houses",
+      "tag": "Lights",
+      "lat": 40.6195,
+      "lng": -74.0108
+    },
+    {
+      "title": "George Balanchine's The Nutcracker",
+      "url": "/christmas-events/george-balanchines-the-nutcracker-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "David H. Koch Theater, Lincoln Center",
+      "note": "New York City Ballet, recommended for ages 5 and up",
+      "tag": "Show",
+      "lat": 40.7725,
+      "lng": -73.9835
+    },
+    {
+      "title": "Selfies with Santa at Brookfield Place",
+      "url": "/christmas-events/selfies-with-santa-at-brookfield-place-new-york-ny",
+      "when": "Dec 5 to Dec 24",
+      "where": "Brookfield Place, Battery Park City",
+      "note": "Complimentary, in Lower Manhattan",
+      "tag": "Free",
+      "lat": 40.7127,
+      "lng": -74.0152
+    }
+  ],
+  "trains": [
+    {
+      "title": "The Holiday Nostalgia Train on the subway",
+      "url": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
+      "note": "1930s subway cars in regular service on Sundays, 10 AM to 5 PM, for just a normal fare"
+    },
+    {
+      "title": "All Christmas trains near New York City",
+      "url": "/christmas-train-rides/near/new-york-city",
+      "note": "Compare the rides by drive time"
+    },
+    {
+      "title": "Christmas trains near Long Island",
+      "url": "/christmas-train-rides/near/long-island",
+      "note": "For a Polar Express day trip"
+    },
+    {
+      "title": "Christmas train rides in New York State",
+      "url": "/blog/christmas-train-ride-new-york",
+      "note": "Our guide to the whole state"
+    }
+  ],
+  "hubs": [
+    {
+      "label": "Best Christmas activities in New York City",
+      "url": "/new-york-events/new-york-city/best-christmas-activities"
+    },
+    {
+      "label": "Christmas events in New York City this weekend",
+      "url": "/christmas-events/new-york-ny/this-weekend"
+    },
+    {
+      "label": "Christmas train rides in New York this weekend",
+      "url": "/christmas-train-rides/new-york/this-weekend"
+    }
+  ],
+  "crumb_name": "New York City",
+  "guide_sync": true
+}

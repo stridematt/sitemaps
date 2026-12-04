@@ -1,0 +1,64 @@
+{
+ "ri-woonsocket": {
+  "lede": "The Blackstone Valley Polar Express has run from the historic depot at One Depot Square in Woonsocket for more than 25 years, produced by the nonprofit Blackstone Valley Tourism Council. It is a three-hour evening on weekends from November 6 to December 20: a stage show in an outdoor Christmas Village, then a 90-minute ride in cars of just 32 to 88 seats to view the North Pole and back.",
+  "sections": [
+   {
+    "h": "Small cars, and a seat for every taste",
+    "p": [
+     "The cars are small on purpose, so every family is close to the show. First class is $77 to $110 for adults and $75 to $104 for children 12 and under. Premium puts you in the Dasher car, 32 seats, or the Dancer car, 40 seats, with bigger seats and more legroom than first class, at $112 to $138 and $107 to $134. Platinum is the Prancer car, 56 seats at tables of four sold only as a whole table, with ceramic mugs, at $117 to $143 a seat; the council notes there are just 16 inches from seat back to table edge. Prices change by date, and every order adds an $8 processing fee.",
+     "Only infants 12 months and under can ride on a lap, as a $10 upgrade on an adult ticket, and they do not get cocoa or a cookie."
+    ]
+   },
+   {
+    "h": "The evening starts outside",
+    "p": [
+     "The check-in window opens an hour before the time on your ticket, and that time is when the stage show starts in the Christmas Village, not when the train leaves. Boarding begins about 15 minutes later, outdoors from the village, and the train leaves at the top of the hour. The village has photo backdrops, a three-dimensional Polar Express engine and elf house, gift shops, a family activity area and snack shacks selling popcorn, cotton candy, soft pretzels and churros.",
+     "Inside the depot there are Letters to Santa, a coloring zone and a gift shop, and after the ride you can stay for a photo with Santa. For the 6:30 show, the village opens at 5:30 but the depot only around 6, and the village closes after that train returns, so do it all before boarding. Pajamas are encouraged, but you are outdoors for a while, so dress for the weather."
+    ]
+   },
+   {
+    "h": "A Crumbl cookie, and a vegan one if you ask early",
+    "p": [
+     "The cookie is a custom Hot Chocolate cookie from Crumbl in Smithfield, with Swiss Miss cocoa. A vegan and gluten-free cookie from Under The Willow Bakery in Cumberland and a vegan hot chocolate are available in limited numbers, but only if you email the council with your date and count at least two weeks ahead; asking on the train is too late. Every child gets a silver bell, a golden ticket and a songbook.",
+     "Nobody gets off at the North Pole. It is 45 minutes out to view it and 45 minutes back, with the show going on in the car the whole way."
+    ]
+   },
+   {
+    "h": "Parking, transfers and the Comet car",
+    "p": [
+     "There is no parking at the depot this year. Use the free downtown lots: 50 High Street, a minute's walk; 170 Main Street, two minutes; 70 Main Street, five; or Market Square at 25 South Main Street, eight. Highway work in the area can add delays, and the train will not wait.",
+     "Sales are final and the train runs in any weather, but tickets can be transferred to another family through your Etix account. Nearly all trips sell out. The Comet car is the one with wheelchair seating, reached by a ramp for non-motorized chairs; doors and aisles are 20 inches wide, and a train-sized wheelchair is available for passengers who can transfer. Seats 3, 4, 7, 8, 9 and 10 are next to or in front of the wheelchair spaces."
+    ]
+   }
+  ],
+  "qa": [
+   [
+    "How long is the Blackstone Valley Polar Express?",
+    "About three hours in all: a stage show in the outdoor Christmas Village, then a 90-minute round trip to view the North Pole, plus time for photos with Santa after."
+   ],
+   [
+    "Where do we park for the Woonsocket Polar Express?",
+    "In the free downtown lots at 50 High Street, 170 Main Street, 70 Main Street or Market Square. There is no parking at the depot."
+   ],
+   [
+    "Is there a gluten-free cookie on the Blackstone Valley Polar Express?",
+    "Yes, a vegan and gluten-free cookie and vegan cocoa, in limited numbers. Email the Blackstone Valley Tourism Council at least two weeks before your trip to request them."
+   ],
+   [
+    "Can I transfer Blackstone Valley Polar Express tickets?",
+    "Yes. Sales are final with no refunds or exchanges, but you can give or sell tickets to another family through your Etix account."
+   ],
+   [
+    "Do babies need a ticket on the Blackstone Valley Polar Express?",
+    "Only infants 12 months and under ride on a lap, as a $10 upgrade on an adult ticket. Older children need their own seat."
+   ]
+  ],
+  "teaser": "Rhode Island's Polar Express has run from Woonsocket's depot for over 25 years, with a Christmas Village stage show and small cars of 32 to 88 seats. Park in the free downtown lots; there is no depot parking.",
+  "sources": [
+   "https://bvtcri.org/polar-express",
+   "https://bvtcri.org/"
+  ],
+  "checked": "2026-12-02",
+  "tip": "Email the council two weeks ahead if you need the vegan or gluten-free cookie; asking on the train is too late."
+ }
+}

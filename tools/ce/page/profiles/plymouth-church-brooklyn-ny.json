@@ -1,0 +1,78 @@
+{
+  "church_id": "plymouth-church-brooklyn-ny",
+  "tradition": "Congregational",
+  "church_page": "https://www.plymouthchurch.org/advent-and-christmas",
+  "area": "Brooklyn Heights",
+  "stream": {
+    "channel_url": "https://www.plymouthchurch.org/watch-worship",
+    "videos_url": "https://www.plymouthchurch.org/watch-worship",
+    "services": [
+      "15:00",
+      "18:00"
+    ],
+    "basis": "Plymouth says its 3:00 PM Children's Service and 6:00 PM Celebration of Christmas Eve will be livestreamed on its Watch Worship page.",
+    "regular": "The 10:00 PM Candlelight Communion is not listed as streamed."
+  },
+  "story": {
+    "title": "Where Lincoln sat, in Brooklyn Heights",
+    "paras": [
+      "Twenty-one men and women founded Plymouth Church in Brooklyn Heights and called Henry Ward Beecher, an abolitionist preacher, as their first pastor. The church remembers that Abraham Lincoln worshipped here, and its basement as a stopping place on the Underground Railroad.",
+      "Plymouth's own history page also recalls Branch Rickey, a member who ran the Brooklyn Dodgers, praying in the pastor's office before he decided to invite Jackie Robinson to integrate baseball. Beecher Garden holds a statue of Beecher and a relief of Lincoln, both by Gutzon Borglum, who later carved Mount Rushmore."
+    ],
+    "source": {
+      "label": "Plymouth Church: Our History",
+      "url": "https://www.plymouthchurch.org/history"
+    }
+  },
+  "know": [
+    {
+      "h": "Three services for three kinds of night",
+      "p": "The 3 PM Children's Service is for young families, the 6 PM service is the early-evening one, and the 10 PM Candlelight Communion is the late one.",
+      "src": {
+        "label": "Plymouth Church: Advent and Christmas",
+        "url": "https://www.plymouthchurch.org/advent-and-christmas"
+      }
+    },
+    {
+      "h": "Read the history first",
+      "p": "Plymouth's own history pages cover Beecher, Lincoln's pew and the Underground Railroad, and are worth a look before you go.",
+      "src": {
+        "label": "Plymouth Church: More History",
+        "url": "https://www.plymouthchurch.org/more-history"
+      }
+    },
+    {
+      "h": "The Lincoln pew",
+      "p": "Plymouth's history page points to pew 89 as the pew where Abraham Lincoln sat.",
+      "src": {
+        "label": "Plymouth Church: Our History",
+        "url": "https://www.plymouthchurch.org/history"
+      }
+    }
+  ],
+  "transit": "The 2 and 3 stop at Clark Street, the A and C at High Street, and the 4 and 5 at Borough Hall. All three are a short walk through Brooklyn Heights.",
+  "faq_extra": [
+    [
+      "Is Plymouth Church part of Manhattan?",
+      "No. Plymouth Church is in Brooklyn Heights, across the East River from Manhattan, and is listed with the New York City services on this site."
+    ],
+    [
+      "Which Plymouth Christmas Eve service is for young children?",
+      "The 3:00 PM Children's Service. The 6:00 PM service and the 10:00 PM Candlelight Communion are the evening services."
+    ]
+  ],
+  "ready": [
+    "Plan for the walk through Brooklyn Heights, since the church sits a few blocks from the nearest subway stops"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "Beecher Garden",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
+}

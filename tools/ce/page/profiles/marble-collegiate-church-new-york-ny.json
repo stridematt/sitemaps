@@ -1,0 +1,62 @@
+{
+  "church_id": "marble-collegiate-church-new-york-ny",
+  "watch": {
+    "url": "https://www.marblechurch.org/watch",
+    "label": "Watch Marble Collegiate online",
+    "note": "Marble's own Watch page. Check the church for what is streamed on Christmas Eve."
+  },
+  "story": {
+    "title": "The oldest congregation in the city, in a marble church",
+    "paras": [
+      "Marble's roots reach back to 1628, when the Rev. Jonas Michaelius arrived from Holland to organize the congregation that became the Collegiate Church of New York. Marble calls itself part of the oldest congregation in New York with continuous worship. The church building on Fifth Avenue was dedicated on October 11, 1854, and takes its name from the white marble of its front.",
+      "Inside, the balconies hang without any visible support, which the church believes was a first for an American church, and the original mahogany pews with swinging doors are still used. New York City designated the church a landmark in 1967."
+    ],
+    "source": {
+      "label": "Marble Collegiate Church: History",
+      "url": "https://www.marblechurch.org/history"
+    }
+  },
+  "know": [
+    {
+      "h": "Step-free entrance",
+      "p": "The 29th Street ramp opens along with the Fifth Avenue doors, usually about half an hour before a service.",
+      "src": {
+        "label": "Marble Collegiate Church: Visitor Info",
+        "url": "https://www.marblechurch.org/visitor-info"
+      }
+    },
+    {
+      "h": "In the churchyard",
+      "p": "A bronze statue of Dr. Norman Vincent Peale stands in the Fifth Avenue churchyard, along with a bell cast in Amsterdam in 1795.",
+      "src": {
+        "label": "Marble Collegiate Church: History",
+        "url": "https://www.marblechurch.org/history"
+      }
+    }
+  ],
+  "transit": "The N, R and W stop at 28th Street and Broadway, and the 6 stops at 28th Street on Park Avenue South. Both are a short walk from Fifth Avenue and 29th Street.",
+  "faq_extra": [
+    [
+      "Is Marble Collegiate Church wheelchair accessible?",
+      "The church says the 29th Street ramp opens with the Fifth Avenue doors, usually about half an hour before a service."
+    ],
+    [
+      "When was the Marble Collegiate Church building dedicated?",
+      "On October 11, 1854. The front is white Tuckahoe marble, which gives the church its name."
+    ]
+  ],
+  "ready": [
+    "Use the 29th Street ramp if you need step-free entry. It usually opens half an hour before the service"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A marble front",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
+}

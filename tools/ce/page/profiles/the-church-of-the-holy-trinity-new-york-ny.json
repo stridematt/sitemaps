@@ -1,0 +1,83 @@
+{
+  "church_id": "the-church-of-the-holy-trinity-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+  "stream": {
+    "channel_url": "https://facebook.com/holytrinitynyc",
+    "videos_url": "https://facebook.com/holytrinitynyc",
+    "services": [
+      "17:00",
+      "19:00",
+      "23:00"
+    ],
+    "basis": "Holy Trinity's Christmas schedule says you can also join the Family Service, Lessons and Carols and Midnight Mass online on its Facebook page.",
+    "regular": ""
+  },
+  "watch": {
+    "url": "https://www.holytrinity-nyc.org/worship-leaflets",
+    "label": "Holy Trinity's service leaflets",
+    "note": "The church posts each service leaflet when it is available."
+  },
+  "story": {
+    "title": "French Gothic on East 88th Street",
+    "paras": [
+      "Holy Trinity grew from Serena Rhinelander's wish to build a memorial to her father and grandfather. The architect J. Stewart Barney designed the complex in a 13th-century French Gothic style, finishing the mission house in 1897 and the church in 1899.",
+      "A cloister joins the buildings around a garden. The complex is faced in golden brick and terra-cotta."
+    ],
+    "source": {
+      "label": "Church of the Holy Trinity: Architecture",
+      "url": "https://www.holytrinity-nyc.org/architecture"
+    }
+  },
+  "know": [
+    {
+      "h": "Three services",
+      "p": "The 5 PM Family Service, the 7 PM Lessons and Carols and the 11 PM Midnight Mass cover a family hour, a service of readings and music, and the late Mass.",
+      "src": {
+        "label": "Holy Trinity: Christmas Schedule 2026",
+        "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026"
+      }
+    },
+    {
+      "h": "The prelude comes first",
+      "p": "Holy Trinity says its 10:30 PM prelude comes before the 11 PM Midnight Mass, so the music starts half an hour before the service.",
+      "src": {
+        "label": "Holy Trinity: Christmas Schedule 2026",
+        "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026"
+      }
+    },
+    {
+      "h": "The block",
+      "p": "The complex runs about 150 feet along East 88th Street, with a cloister and garden joining the buildings.",
+      "src": {
+        "label": "Church of the Holy Trinity: Architecture",
+        "url": "https://www.holytrinity-nyc.org/architecture"
+      }
+    }
+  ],
+  "transit": "The 4, 5 and 6 stop at 86th Street and Lexington Avenue, and the Q stops at 86th Street and Second Avenue.",
+  "faq_extra": [
+    [
+      "Is the Church of the Holy Trinity on the Upper East Side?",
+      "Yes, at 316 East 88th Street in the Yorkville neighborhood. It is an Episcopal church."
+    ],
+    [
+      "Is there a prelude before Midnight Mass at Holy Trinity?",
+      "Yes. The church lists a 10:30 PM prelude before the 11:00 PM Midnight Mass."
+    ]
+  ],
+  "ready": [
+    "For Midnight Mass, the prelude starts at 10:30 PM, half an hour before the 11 PM service"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "The cloister garden",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
+}

@@ -1,0 +1,80 @@
+# Deployed by Cloudflare Workers Builds on every merge to main that touches worker/ (connected 2026-11-21; GitHub app access granted).
+name = "rtt-hreflang"
+main = "src/index.js"
+compatibility_date = "2026-11-18"
+workers_dev = false
+
+# Routes: exactly the routes live in Cloudflare (kept in sync with tools/worker-routes.txt). A deploy from this file
+# replaces the Worker's routes with this list, so a route added in the dashboard must be added here too.
+routes = [
+  { pattern = "www.rallytakesthetrain.com/christmas-*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/messes-de-noel*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/santa-trains*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/weihnachtszuege*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/trains-de-noel*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/treni-di-natale*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/gottesdienste-heiligabend-deutschland*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/misa-de-nochebuena-mexico*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/pasterka-wigilia-polska*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/slujbe-de-craciun-romania*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/misa-del-gallo-espana*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/missa-do-galo-brasil*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/messe-vigilia-di-natale-italia*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/hreflang-sitemap.xml", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/llms.txt", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/llms-full.txt", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/sitemap.xml", zone_name = "rallytakesthetrain.com" },
+  # Squarespace's split files (sitemap0.xml, sitemap1.xml, ...) and sitemap-new-pages.xml; other /sitemap* paths pass straight through.
+  { pattern = "www.rallytakesthetrain.com/sitemap*", zone_name = "rallytakesthetrain.com" },
+  # Pages that state the guide's totals (healHome, healList in src/index.js). Exact paths: /home must not catch /homeschool...
+  { pattern = "www.rallytakesthetrain.com/", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/home", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/merry-christmas-in-different-languages", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/list-your-christmas-event*", zone_name = "rallytakesthetrain.com" },
+  # The Ad-Free pass page (with a * so ?from=signup matches too: a route without one skips any address with a query): no "we emailed you" line, and a "Back to <city>" button for people who came from a city guide.
+  { pattern = "www.rallytakesthetrain.com/ad-free*", zone_name = "rallytakesthetrain.com" },
+  # Every other page of the site (Nov 30 2026): the side-rail ad cards and the large-preview robots tag on every page. Less
+  # specific than every route above and than the other Workers' routes (rtt-images, rally-indexnow, rally-tg, ...), so they
+  # all keep their paths; the Worker hands Squarespace's API, files, editor, cart and checkout straight to the origin.
+  { pattern = "www.rallytakesthetrain.com/*", zone_name = "rallytakesthetrain.com" },
+]
+
+# The events directory: the site's headline event count comes from it (read only, see getDbCounts in src/index.js).
+[[d1_databases]]
+binding = "EVENTS_DB"
+database_name = "rally-events"
+database_id = "b02b08f8-ba97-419f-ab1c-a9c658365e96"
+
+# Scheduler (src/scheduler.js): every 10 minutes, start the GitHub jobs on time. Needs the GH_DISPATCH_TOKEN secret.
+[[d1_databases]]
+binding = "OFFERS_DB"
+database_name = "rally-offers"
+database_id = "8d6aa372-7fda-44f8-9c13-0f131108318d"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+# Page assets (Dec 2 2026): shared scripts and styles moved out of big pages, served at /rtt/s/<hash>.js|.css.
+[[kv_namespaces]]
+binding = "RTT_ASSETS"
+id = "df3c9020f76545b790ac4ba5d31d6147"
+
+[[kv_namespaces]]
+binding = "SCHEDULER_KV"
+id = "3cc6bc64dfd847d78c6203888a132b40"
+
+# Match the live Worker (set in the dashboard): logs and Workers issues on.
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+
+# The deployed version's id stamps the healed-page cache, so a new deploy never serves pages healed by older code.
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+# Tests run before every deploy (Workers Builds and wrangler deploy): a failing test stops the deploy.
+# These need no saved pages; the full suite (with saved pages and Miniflare) runs in GitHub Actions.
+[build]
+command = "node test/services.test.mjs && node test/sitemap.test.mjs && node test/counts.test.mjs && node test/go.test.mjs && node test/today.test.mjs && node test/trains.test.mjs && node test/church.test.mjs"

@@ -1,0 +1,577 @@
+{
+ "format": "city-overlay",
+ "city_id": "new-york-ny",
+ "verified_on": "2026-12-03",
+ "note": "Read on each church's own site on 2026-12-03. Nothing inferred.",
+ "churches": {
+  "cathedral-of-st-john-the-divine-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://stjohndivine.org/calendar/58070/christmas-eve-festal-eucharist",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "22:30",
+     "end": "23:55",
+     "name": "Christmas Eve Festal Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": "In person and livestreamed"
+    }
+   ]
+  },
+  "fifth-avenue-presbyterian-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.fapc.org/worship/calendar",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Family Service",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "19:30",
+     "end": null,
+     "name": "Christmas Eve Early Evening Service",
+     "tags": [],
+     "note": "Sanctuary and livestream"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Christmas Eve Late Service",
+     "tags": [],
+     "note": null
+    }
+   ]
+  },
+  "marble-collegiate-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.marblechurch.org/advent",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:30",
+     "end": null,
+     "name": "Christmas Eve Worship",
+     "tags": [],
+     "note": "Prelude at 6:10 PM"
+    }
+   ]
+  },
+  "plymouth-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://plymouthchurch.org/advent-and-christmas",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "15:00",
+     "end": null,
+     "name": "Christmas Eve Children's Service",
+     "tags": [
+      "family"
+     ],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "The Celebration of Christmas Eve",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Candlelight Communion",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": null
+    }
+   ]
+  },
+  "prince-of-peace-lutheran-church-new-york-ny": {
+   "suppress_reason": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
+   "sources": [],
+   "services": []
+  },
+  "the-brick-presbyterian-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.brickchurch.org/events-1/christmas-eve-day-services-4",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Children's Christmas Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Candlelight Communion Service",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": "Prelude music at 9:30 PM"
+    }
+   ]
+  },
+  "trinity-church-wall-street-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://trinitychurchnyc.org/music-events/whats-on/holiday-trinity-2026",
+     "note": null
+    },
+    {
+     "url": "https://trinitychurchnyc.org/worship-congregation/advent-and-christmas",
+     "note": "Christmas Eve event pages list end times and Livestream Online"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "15:00",
+     "end": "16:00",
+     "name": "Family Eucharist and Christmas Pageant",
+     "tags": [
+      "family",
+      "communion"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": "18:00",
+     "name": "Solemne Eucaristía de Navidad en español and Christmas Pageant",
+     "tags": [
+      "family",
+      "communion"
+     ],
+     "note": "Spanish language"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "19:00",
+     "end": "20:30",
+     "name": "Holy Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "21:00",
+     "end": "22:00",
+     "name": "Holy Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Candlelight Eucharist",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": null
+    }
+   ]
+  },
+  "saint-thomas-church-fifth-avenue-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.saintthomaschurch.org/events/categories/worship-services/",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "A Festival of Nine Lessons and Carols",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Music for Organ",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:30",
+     "end": null,
+     "name": "Procession and Solemn Eucharist of the Nativity",
+     "tags": [
+      "communion"
+     ],
+     "note": null
+    }
+   ]
+  },
+  "st-bartholomews-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://stbarts.org/worship/advent-and-christmastide/",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "12:05",
+     "end": null,
+     "name": "A Quiet Christmas Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Pageant and Eucharist",
+     "tags": [
+      "family",
+      "communion"
+     ],
+     "note": "Livestream available"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "19:00",
+     "end": null,
+     "name": "Festival Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": "Choral prelude 6:30 PM; livestream available"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Festival Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": "Choral prelude 10:30 PM"
+    }
+   ]
+  },
+  "the-church-of-the-holy-trinity-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+     "note": "Corrected Dec 4: Midnight Mass is at 11:00 PM; 10:30 PM is the prelude of carols. Each service can also be joined online on Facebook."
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Family Service",
+     "tags": [
+      "family",
+      "communion"
+     ],
+     "note": "Carols and a simple celebration of Holy Communion; also online on Facebook"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "19:00",
+     "end": null,
+     "name": "Christmas Eve Lessons and Carols",
+     "tags": [],
+     "note": "Optional Holy Communion follows; also online on Facebook"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Christmas Eve Midnight Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "Prelude of carols at 10:30 PM; also online on Facebook"
+    }
+   ]
+  },
+  "hope-church-nyc-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.hopechurchnyc.org/christmas",
+     "note": null
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": "Hope East Village; nursery offered"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "17:30",
+     "end": null,
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": "Hope East Village; nursery offered"
+    }
+   ],
+   "church": {
+    "street": "418 E. 11th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10009",
+    "lat": 40.7287756,
+    "lng": -73.9831231
+   }
+  },
+  "the-riverside-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/",
+     "note": "Church posted the time; more details to come"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:30",
+     "name": "Christmas Eve Service for Children and Families",
+     "tags": [
+      "family"
+     ],
+     "note": "Nave and online"
+    }
+   ]
+  },
+  "calvary-church-new-york-ny": {
+   "sources": [],
+   "services": [],
+   "suppress_reason": "Website on file (calvarygr.org) belongs to Calvary Church in Grand Rapids, MI. Times removed; needs the right New York church identified."
+  },
+  "saint-peters-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.saintpeters.org/parish-life/christmas-2026",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7586362,
+    "lng": -73.9706764
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Vespers: Christmas from Around the World",
+     "tags": [],
+     "note": "Festival of readings and carols with Saint Peter's Choir and jazz singer Tabreeca Woodside"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:30",
+     "end": null,
+     "name": "Christmas Eve Solemn ChristMass (Midnight Mass)",
+     "tags": [
+      "communion"
+     ],
+     "note": "English-language Mass"
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "the-first-baptist-church-in-the-city-of-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7842704,
+    "lng": -73.9802365,
+    "street": "265 W 79th St",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10024"
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": "20:00",
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "christ-church-nyc-united-methodist-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.christchurchnyc.online/events",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.7638795,
+    "lng": -73.9696528
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:00",
+     "name": "Christmas Eve Family Service",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:30",
+     "end": "19:30",
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "church-of-the-heavenly-rest-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "church": {
+    "lat": 40.783806,
+    "lng": -73.9585431
+   },
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "20:30",
+     "end": "21:45",
+     "name": "Christmas Eve Holy Eucharist",
+     "tags": [
+      "communion"
+     ],
+     "note": "Choral prelude begins at 8:30 PM"
+    }
+   ],
+   "verified_on": "2026-12-04"
+  },
+  "plymouth-church-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.plymouthchurch.org/advent-and-christmas",
+     "note": "Read Dec 4, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "15:00",
+     "end": null,
+     "name": "Christmas Eve Children's Service",
+     "tags": [
+      "family"
+     ],
+     "note": "Carols, the Christmas story and a visit to the nativity; livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "The Celebration of Christmas Eve",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Candlelight Communion",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": "A quiet service of candles and communion"
+    }
+   ],
+   "verified_on": "2026-12-04"
+  }
+ }
+}

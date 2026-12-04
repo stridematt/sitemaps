@@ -1,0 +1,238 @@
+# Gift search on the Christmas gift guide (Dec 4 2026)
+
+A search box on https://www.rallytakesthetrain.com/best-christmas-gifts-for-kids that turns the gift guide into a
+gift finder: type who you are shopping for ("7 year old who loves dinosaurs") or pick an age, a budget and an
+interest, and get gift ideas that link to Amazon with the Associates tag `rallytakesthe-20`.
+
+Kelsey's hand-picked gifts always come first. Everything else is labelled "More ideas".
+
+## What visitors see
+
+- **Shipping strip** (hub and age guide pages, shown from 45 days out until Christmas): a live "N days until
+  Christmas" line, a reminder that Amazon shows an "Arrives before Christmas" date on every product, and a
+  "Need it fast?" button. It opens ideas that do not wait for a truck: Amazon eGift Card, kids Kindle books, the
+  Rally Takes the Train Kindle edition, Christmas train rides, Christmas events, and a local-pickup tip. The strip
+  deliberately does not state Amazon cutoff dates, because Amazon does not publish fixed ones; it points to the
+  date Amazon shows on each product.
+- **Three-tap gift finder** on the hub: age (1 to 10+), budget (under $15, $30, $50, $100, any), then "what are
+  they into", with tiles that change with the age. It ends in "Our top picks": three cards, Kelsey's picks first,
+  and a "Show N more ideas" button for the rest. "Change answers" and "Start over" reset it.
+- **One finder, two exits** (Dec 4 2026). The old "Find the perfect gift in 10 seconds" age and category form
+  (`section#finder` / `#rgh-finder`) is gone: the widget hides it at once and removes it when the page is ready.
+  This tool does both jobs. Results are buyable (Check price on Amazon). Once an age is chosen, a "Or read the full
+  guide for N year olds" row links to the matching guide pages (all gifts, stocking stuffers, games, books, STEM,
+  art, outdoor, train gifts: 8 kinds x ages 1 to 10, all of which exist), and the kind that matches what they typed
+  floats to the front. The old `?age=5&cat=books` links still work (they run a search for that kind). `#finder` still
+  scrolls to the tool. GA4: `gift_guide_click` (`kind`, `age`).
+- **How it works** (Dec 4 2026, hub only). Under the heading: three numbered steps (tell us who it is for, get Kelsey's
+  picks first, save/share/buy) and a "Good to know" drawer covering prices (live on Amazon), what the Kelsey's pick
+  badge means (all 108 curated rows have her written note), what "More ideas" are, the full guide links, the saved
+  list, and the Associate disclosure. GA4: `gift_howto_open`.
+- **My gift list as a cart** (Dec 4 2026). Saving a gift (heart) shows a "Saved · N on your list" toast and bumps the
+  list bar. On phones the bar is full width at the bottom (safe-area aware, lifts above the Christmas plan bar). The
+  drawer has a grab handle (swipe down to close), a count, and a primary **Add all N gifts to my Amazon cart** button
+  that opens `amazon.com/gp/aws/cart/add.html?AssociateTag=rallytakesthe-20&ASIN.n=...` with every item that has an
+  ASIN (name-based picks have no ASIN and keep the Check price link). A Prime free trial nudge shows in the last
+  30 days. Shared lists get the same cart button. GA4: `gift_cart_click` (`count`, `asins`, `surface`); the Prime
+  nudge reuses `gift_fast_click` with `item: prime`, `surface: list`. Cart adds skip `/go/`, so they are not in
+  `gift_clicks`; use GA and Associates reports.
+- **Typed search** stays under the finder ("Or just type it"), with age-tailored prompts. `?q=` and `&age=` in the
+  URL pre-fill it.
+- **Age and category guide pages** (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`): a compact search under
+  the list with budget pills and prompts that match the guide. Gifts already on that page are left out.
+- **Cards without photos** (until the Creators API works): a coloured accent bar and an emoji tile by kind of gift,
+  category, a "Kelsey's pick" or "Good fit" badge, price, ages and brand chips, "Best for", Kelsey's note with her
+  initial, "Worth knowing", and a "Check price on Amazon" button. Lower-ranked ideas are compact rows with a
+  "Check price" button. When `image` is present in the API result it is shown in place of the emoji.
+- **Saved list**: a heart on every gift, a floating "My list" button (it moves up if the site's "My Christmas
+  plan" bar is showing), and a bottom sheet with "Text this list", "Share" and "Copy link". The list is stored in
+  the visitor's browser (`localStorage` key `rgs_list_v1`). The share link is
+  `/best-christmas-gifts-for-kids?list=<encoded>`; opening it shows "A gift list for you" with Check price links and
+  "Add all to my list". Shared lists are validated: only `/go/<ASIN>` and `/go/pick/<id>` paths are accepted and
+  titles are escaped.
+- **Need it fast?** panel: Prime free trial (bounty), Audible free trial (bounty), kids Kindle books, Kelsey's own
+  Kindle edition, Christmas train rides, Christmas events. The eGift card tile was removed because Amazon Gift Cards
+  pay no commission.
+- **More ways to give** (hidden until picks are live): "Build a Christmas Eve box" and "Christmas books". The widget
+  calls `GET /api/gifts/box?age=N`; if it returns no picks, nothing shows. The box has seven slots (pajamas, a
+  Christmas story, cocoa and treats, a quiet activity, movie night, keepsake and magic, one small gift) with up to
+  four picks each, and "Add a starter box to my list" saves the first pick of each slot.
+- The Black Friday and Cyber Monday banner is removed at runtime from Christmas guide pages.
+- Accessibility: labelled search, `aria-pressed` toggles, live result summary, 44px tap targets, sheet closes with
+  Escape, reduced motion respected. On phones the pills and prompts scroll sideways.
+
+GA4 events: `gift_search` (`via` is `wizard` or `typed`), `gift_wizard_step`, `gift_wizard_done`, `gift_chip`,
+`gift_click`, `gift_show_more`, `gift_fast_open`, `gift_fast_click`, `gift_list_add`, `gift_list_remove`,
+`gift_list_share` (`method`), `gift_list_open_shared`, `gift_list_add_shared`. `surface` is `hub`, `age_guide`,
+`my_list` or `shared_list`.
+
+## How it fits together
+
+| Piece | Where it lives | What it does |
+| --- | --- | --- |
+| Search box | `gifts/public/inject.js`, pasted into Squarespace Settings, Code Injection, Footer, as `<script id="rtt-gift-search">` (the block starts with an HTML comment saying how to delete it) | Builds the box, calls the API, draws the cards, sends the GA4 events (`gift_search`, `gift_chip`, `gift_click`, each with a `surface` of `hub` or `age_guide`). Runs on `/best-christmas-gifts-for-kids` and the `/gift-guides/best-christmas-*-for-N-year-olds` pages, never inside an iframe. |
+| API and redirect | Worker `rally-gift-hub` (`gifts/worker/src/index.js`) on `www.rallytakesthetrain.com/api/gifts/*` and `/go/*` | `GET /api/gifts/search?q=&age=` returns ranked results. `/go/<asin>` and `/go/pick/<id>` log the click and 302 to Amazon. |
+| Data | D1 database `rally-events`, tables prefixed `gift_` (`gifts/schema.sql`) | See "Tables". No existing table is touched. |
+| Guide page | Squarespace page "Christmas Gift Guides" (slug `/best-christmas-gifts-for-kids`), one HTML code block | The guide itself. Edited in the page editor. |
+
+The Worker is deployed with Wrangler from the owner's machine (`npx wrangler deploy` in the `rally-gift-hub` folder).
+It is a separate Worker from `rtt-hreflang` and is not built by Workers Builds. `gifts/worker/wrangler.toml` has the
+database id replaced by a placeholder.
+
+## How a search is answered
+
+`handleSearch` in `gifts/worker/src/index.js`:
+
+1. `parseQuery` pulls out an age ("7 year old", "age 7", "seven year old", toddler, baby), a budget ("under $30",
+   "stocking stuffer" means under $25) and interests. Interests come from `vocab.json` (tag to words, matched on
+   word boundaries), and any other words are kept as free-text terms.
+2. The product table (`gift_items`: 108 curated rows plus 594 imported from our own gift pages, see below): scored by interest tags, full-text match on the words we wrote
+   (`gift_fts`), age fit and budget fit. Curated rows that match an interest are ranked ahead of every imported row, and they are the only rows that carry the "Kelsey's pick" badge. A result must match an interest or a word. Age alone never qualifies,
+   except when the shopper gave only an age, which browses by age.
+3. If fewer than 6 curated results and the Creators API credentials exist, Amazon search results fill in
+   (`discover`). **Off until credentials exist.**
+4. Approved picks (`gift_picks`, 195 rows) fill the rest, up to 12 results in total. A pick needs an interest or a
+   word in its name to match, and its age range must contain the searched age (plus or minus 1). Picks without an
+   age range match any age.
+5. The search is logged in `gift_searches`, including zero-result searches. `gift_curation_queue` (a view) lists the
+   searches nobody could answer well, which is Kelsey's to-do list.
+
+## Approved picks (`gift_picks`)
+
+These are products from editorial toy lists (Good Housekeeping and Days With Grey: age pages, STEM and stocking
+stuffers) that Kelsey's review sheet marked Yes. They have no ASIN yet, so they are stored as a name, category,
+age range and tags (`gifts/demand/build_picks.py` builds `gifts/demand/picks.sql`).
+
+- The card links to `/go/pick/<id>`, which redirects to
+  `https://www.amazon.com/s?k=<name>&tag=rallytakesthe-20`: an Amazon search for the product, not its own page.
+- Clicks are logged in `gift_clicks` as `PICK<id>`.
+- Once the Creators API works, each pick should be resolved to an ASIN, then promoted into `gift_items` with
+  `curated = 0` and shown with a photo and live price.
+
+### Christmas books and Christmas Eve box picks
+
+`gifts/demand/extras.py` holds the candidates (23 books, 31 box items). They are inserted with `active = 0` and
+`source = 'candidate'`, so nothing shows until Kelsey approves.
+
+1. `wrangler d1 execute rally-events --remote --file=gifts/demand/extras_candidates.sql`
+2. Kelsey marks each row Yes, No or Maybe in her review sheet.
+3. Put the names marked Yes in a text file, one per line (the Pick column must match exactly), then run
+   `python3 gifts/demand/extras.py approve --file approved.txt > approve.sql` and
+   `wrangler d1 execute rally-events --remote --file=approve.sql`.
+4. Deploy the Worker (`/api/gifts/box` and the `christmasbooks` / `christmaseve` vocab tags are new).
+
+Categories: `christmas-books` for books, `box-pajamas`, `box-treats`, `box-activity`, `box-movie`, `box-magic`,
+`box-gift` for the box. Books also fill the box's story slot.
+
+## Tables (all prefixed `gift_`)
+
+- `gift_items`, `gift_tags`, `gift_fts`: the curated catalog (ASIN, Kelsey's words, ages, tags).
+- `gift_picks`: approved products without ASINs (above).
+- `gift_searches`, `gift_clicks`, `gift_curation_queue`: demand and click signals.
+- `gift_api_cache`: short-lived Creators API cache (60 minutes, `API_CACHE_MINUTES`). Rows are never served past
+  their expiry.
+- `gift_demand` (272 products from the toy lists) and `gift_keyword_grid` (about 1,000 queries: product names plus
+  interest and age combinations). The grid is the queue for the bulk catalog job below. These were loaded from
+  generated SQL and are not in this repo.
+
+## Creators API (not live yet)
+
+Amazon retired the Product Advertising API on May 15 2026. Its replacement is the Creators API (OAuth2 client
+credentials), and `gifts/worker/src/creators.js` talks to it. Status on Dec 4 2026:
+
+- Associates Central shows "Have an Approved Associates Account" as not met for `rallytakesthe-20`, so no
+  credential can be created yet. A support request is open with Amazon.
+- The primary account owner creates the application and credential (Tools, Creators API). Credentials go in as
+  Worker secrets: `npx wrangler secret put CREATORS_CLIENT_ID` and `CREATORS_CLIENT_SECRET`. Never in chat, a repo
+  or `wrangler.toml`.
+- The `searchItems` request and response shapes in `creators.js` are marked `VERIFY`. They have not been run
+  against the real API.
+- Limits to plan around: 1 request a second and 8,640 a day for the first 30 days.
+
+Plan once it is live: run the `gift_keyword_grid` queue through `searchItems`, store only ASIN, tags and age range
+(no stored Amazon prices, titles or images, which Amazon's terms limit), fetch live details when a card is shown,
+and badge these as "More ideas". Confirm the current caching rules in the Operating Agreement first.
+
+## Every product on our pages is in the database
+
+Audit of 162 gift pages (Dec 4 2026) found 703 distinct Amazon products. 108 were in `gift_items`; the other 594 are
+now imported as `curated=0` rows (`gifts/demand/page_items*.psv`, built into `page_items.sql` by
+`import_page_items.py`; `INSERT OR IGNORE`, so Kelsey's rows are never touched and it is safe to re-run).
+
+- Where they came from: the 8 age-guide and category pages, the stocking stuffer, games, outdoor, art, STEM, books
+  and train pages for each age, the hub's book list, the decorations and advent guides, and the Black Friday and
+  Cyber Monday deal pages (those now redirect visitors, but the products are still Kelsey's picks).
+- No prices are stored. The Black Friday sale prices are stale and Amazon limits how long price data can be kept.
+- Home decor (trees, lights, wreaths, ornaments, nutcrackers) is stored with ages 18 to 99, so it only answers a
+  search that names it ("ornaments") and never shows up in a kid's age results.
+- Run it: `wrangler d1 execute rally-events --remote --file=gifts/demand/page_items.sql` (from `gifts/worker`, use `../demand/page_items.sql`).
+- To re-audit later, fetch each page and compare `/dp/<ASIN>` links with `gift_items.asin`.
+
+## Hub page sections and the database (audited Dec 4 2026)
+
+The hub's category headers map to search tags, so the topic a header names finds the products listed under it:
+
+| Hub header | Tag | Guide kind |
+|---|---|---|
+| Train gifts | `trains` | `train-gifts` |
+| Books | `books` | `books` |
+| STEM and learning | `science` | `stem-toys` |
+| Arts and crafts | `art` | `art-gifts` |
+| Outdoor and active | `outdoor` | `outdoor-toys` |
+| Family games | `games` | `games` |
+| Stocking stuffers | `stocking` | `stocking-stuffers` |
+
+`gifts/demand/align_hub_sections.sql` adds the tag to every product listed under a header (safe to re-run). The
+audit found all 45 products on the hub and all 107 distinct gifts on the ten age guides in `gift_items`, and every
+pick sits inside its age's range (`age_min` to `age_max`). Counts to keep honest: each age guide lists 11 or 12
+gifts plus Rally's own book (117 gift slots, 107 distinct gifts), not a flat twelve, and the decorations guide
+holds about 106 distinct products, not 165.
+
+## Analytics (GA4)
+
+`gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Also `gift_fast_open` / `gift_fast_click` (item: prime, audible, kindle, rally, trains, events), `gift_beyond_open` (kind: box or books), `gift_box_add_all`, `gift_guide_click` (kind, age). Clicks are
+also logged server side in `gift_clicks` with the search id and position, so revenue in Associates reports can be
+joined by date and ASIN.
+
+## Black Friday and Cyber Monday removed (Dec 4 2026)
+
+From the guide page, in the page's code block:
+
+- the "217 Amazon deals" band, the jump-menu link, the ten "Deals" buttons on the age cards, the "More holiday fun"
+  tile, and the Black Friday FAQ (replaced with "How can I find Christmas gifts for kids on a budget?", in the page
+  and in the FAQPage JSON-LD);
+- the expired "Free on Kindle this weekend" line, and the matching free-Kindle `Offer` in the Book JSON-LD (the
+  button now says "Get the Kindle edition");
+- the Black Friday guide entry in the page's `hasPart` list;
+- "plus Black Friday deals" from the Squarespace SEO description (page settings).
+
+"Last updated" shows Dec 4 and `dateModified` is 2026-12-04. All JSON-LD blocks still parse.
+
+Not touched, on purpose:
+
+- `/gift-guides/best-black-friday-gifts-*` still exist and are indexed. Decide between a 301 to the main guide and
+  leaving them.
+- Site-wide header code still holds Black Friday copy: the top-of-page Prime trial card on event pages (class
+  `rtt-ad--book`, ribbon "Black Friday"), and a commented-out Kindle popup. The sitemap and llms files in this repo
+  were not changed.
+
+## Changing or testing it
+
+- **New curated gift:** add it to `gift_items` with tags and a row in `gift_fts` (see `seed.sql` in the gift hub folder on the owner's computer, not in this repo,
+  for the shape). Kelsey's words go in `kelsey_take` and `worth_knowing`.
+- **More approved picks:** add rows to `gift_picks` (`name` is unique) and run
+  `npx wrangler d1 execute rally-events --remote --file=<file>.sql`. Re-running `picks.sql` is safe.
+- **Retire a pick:** set `active = 0`.
+- **Change search behavior:** edit `gifts/worker/src/index.js` and `npx wrangler deploy`. `parseQuery` is exported.
+- **Check it is live:** from any page on the site, `fetch('/api/gifts/search?q=barbie')` should return results, and
+  picks have hrefs that start with `/go/pick/`.
+- **Undo the box:** delete the `rtt-gift-search` block from the Squarespace footer injection.
+- Brand colors in the widget (`#b3261e`, `#1d5a34`) are guesses, not taken from the site's palette.
+
+## Known limits
+
+- No product photos or live prices until the Creators API is approved.
+- Picks link to an Amazon search, not a product page, so they convert worse than ASIN links will.
+- Only the 108 curated gifts have Kelsey's notes. Budget filtering ignores picks (they have no price tier).
+- The guide page and the box are two separate things: the box is injected from the footer, not part of the page's
+  code block, so a rebuild of the page does not remove it.

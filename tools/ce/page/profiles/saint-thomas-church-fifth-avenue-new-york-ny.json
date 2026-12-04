@@ -1,0 +1,64 @@
+{
+  "church_id": "saint-thomas-church-fifth-avenue-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://www.saintthomaschurch.org/advent-and-christmas-at-saint-thomas-church/",
+  "watch": {
+    "url": "https://www.saintthomaschurch.org/livestream/",
+    "label": "Saint Thomas Church's livestream page",
+    "note": "The church posts on-demand webcasts of its Sunday 11 AM and 4 PM services, weekday choral services and sermons, and lists upcoming livestreams there. Its YouTube channel is Saint Thomas Church 5th Avenue."
+  },
+  "story": {
+    "title": "A Gothic church and a choir of boys",
+    "paras": [
+      "Saint Thomas Church celebrated its bicentennial in October 2023. The parish describes the building as one of the finest Gothic churches in North America and an oasis of prayer in Midtown, open every day of the year.",
+      "It is home to the Saint Thomas Choir School, a boarding school for boys in grades three to eight where the choristers make up the whole student body. The church says it is one of only three boarding schools where the choristers make up the whole student body, and Westminster Abbey is another. Inside is a memorial to British and Commonwealth victims of September 11, with words from Queen Elizabeth II."
+    ],
+    "source": {
+      "label": "Saint Thomas Church: Who's Who",
+      "url": "https://www.saintthomaschurch.org/parish-life/connect/whos-who/"
+    }
+  },
+  "know": [
+    {
+      "h": "Open every day",
+      "p": "The church says it is open every day of the year, so you can step in and see the building even outside a service.",
+      "src": {
+        "label": "Saint Thomas Church: Who's Who",
+        "url": "https://www.saintthomaschurch.org/parish-life/connect/whos-who/"
+      }
+    },
+    {
+      "h": "Four services, four kinds of music",
+      "p": "The day runs from a Festival of Nine Lessons and Carols at 4 PM, through the 6 PM Vigil Mass and a 10 PM organ recital, to the 10:30 PM Solemn Eucharist.",
+      "src": {
+        "label": "Saint Thomas Church: Advent and Christmas",
+        "url": "https://www.saintthomaschurch.org/advent-and-christmas-at-saint-thomas-church/"
+      }
+    }
+  ],
+  "transit": "The E and M stop at Fifth Avenue and 53rd Street, right at the church.",
+  "faq_extra": [
+    [
+      "Is Saint Thomas Church open during the day on Christmas Eve?",
+      "The church says it is open every day of the year. Check its Christmas page for the hours around the services."
+    ],
+    [
+      "What is the Saint Thomas Choir School?",
+      "A boarding school for boys in grades three to eight whose students are the church's treble choristers. The church says it is one of only three left in the world where the choristers make up the whole student body."
+    ]
+  ],
+  "ready": [
+    "Pick the service by its music: carols at 4, the Vigil Mass at 6, an organ recital at 10, then the Solemn Eucharist at 10:30"
+  ],
+  "bingo": [
+    "A glowing candle",
+    "Someone in red",
+    "A carol you know",
+    "A bell rings",
+    "Rally says hi!",
+    "A boy chorister",
+    "A wreath or garland",
+    "A little one yawns",
+    "Someone says Merry Christmas"
+  ]
+}

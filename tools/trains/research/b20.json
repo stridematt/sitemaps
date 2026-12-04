@@ -1,0 +1,188 @@
+{
+"sd-hill-city": {
+"s": "posted",
+"src": "https://1880train.com/events/holiday-express",
+"p": [
+[
+"1 and under",
+0,
+""
+],
+[
+"Child (2-12)",
+33,
+""
+],
+[
+"Adult",
+50,
+""
+],
+[
+"First Class, 1 and under",
+25,
+""
+],
+[
+"First Class child (2-12)",
+60,
+""
+],
+[
+"Spiked! (21+)",
+73,
+"adults only"
+],
+[
+"First Class adult",
+83,
+""
+]
+],
+"m": 60
+},
+"tn-chattanooga-christmas-dinner-train": {
+"s": "posted",
+"src": "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
+"p": [
+[
+"Dining car table for 1-2",
+280,
+"per table"
+],
+[
+"Pullman section (2)",
+360,
+"per table"
+],
+[
+"Dining car table for 3",
+375,
+"per table"
+],
+[
+"Dining car table for 4",
+450,
+"per table"
+],
+[
+"B&O private car #98 (up to 8)",
+2600,
+"per car"
+]
+],
+"f": "Ages 10 and up.",
+"m": 150
+},
+"tx-bertram": {
+"s": "posted",
+"src": "https://www.austinsteamtrain.org/north-pole-flyer-info-2/",
+"p": [
+[
+"Lap child (under 3)",
+12,
+""
+],
+[
+"Coach",
+57,
+"per ticket"
+],
+[
+"Lounge",
+67,
+"per ticket"
+]
+],
+"m": 120
+},
+"tx-alvin": {
+"s": "posted",
+"src": "https://thechristmastrain.com/train-tickets/",
+"p": [
+[
+"Age 2 and under",
+0,
+""
+],
+[
+"Ticket (3+), regular dates",
+12.5,
+"online"
+],
+[
+"Ticket (3+), peak dates",
+15,
+""
+]
+],
+"m": 30
+},
+"vt-white-river-junction": {
+"s": "posted",
+"src": "https://hartfordvtpolarexpress.com/index.php/buy-your-tickets-here/",
+"p": [
+[
+"Child 1 and under (lap)",
+0,
+""
+],
+[
+"Regular (no table)",
+45,
+""
+],
+[
+"Premium (table seat)",
+50,
+""
+]
+],
+"f": "A handling fee is added at checkout.",
+"m": 60
+},
+"vt-chester": {
+"s": "none",
+"src": "https://www.yourplaceinvermont.com/okemo-valley-holiday-express/"
+},
+"va-alexandria": {
+"s": "posted",
+"src": "https://www.whistlestophobbies.com/annual-santa-train/",
+"x": [
+"12-21"
+],
+"p": [
+[
+"Ticket",
+29.99,
+""
+]
+],
+"m": 180
+},
+"wi-east-troy": {
+"s": "none",
+"src": "https://www.easttroyrr.org/christmas-trains.html"
+},
+"wi-trego": {
+"s": "posted",
+"src": "https://spoonertrainride.com/train-rides/santa-pizza-train/",
+"p": [
+[
+"Child (2-12)",
+40,
+""
+],
+[
+"Adult (13+)",
+50,
+""
+]
+],
+"m": 120
+},
+"wa-yacolt": {
+"s": "none",
+"src": "https://tickets.bycx.org/tickets/Christmas"
+}
+}
