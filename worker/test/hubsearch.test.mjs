@@ -9,7 +9,7 @@ import { naEvents, naTrains, naServices } from '../src/nearall.js';
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
 const SKEL = `<article id="rtt-christmas-events-kids"><input id="xn-q"><button id="xn-clear"></button><select id="xn-country"></select>
-<span id="xn-region-wrap" hidden><label id="xn-region-label"></label><select id="xn-region"></select></span><ul id="xn-hints"><li></li></ul>
+<span id="xn-region-wrap" hidden><label id="xn-region-label"></label><select id="xn-region"></select></span><ul id="xn-hints"><li><button data-xn-near>Near me</button></li><li>or try</li><li><button class="xn-hint" data-xn-try="London">London</button></li><li><button class="xn-hint" data-xn-try="Paris">Paris</button></li></ul>
 <div id="xn-results"><nav id="xn-trail"></nav><h2 id="xn-head" tabindex="-1"></h2><p id="xn-sub"></p><p id="xn-stat"></p><p id="xn-status"></p><div id="xn-out"></div></div></article>`;
 let n = 0;
 const NEAR_CALLS = [];
@@ -44,6 +44,7 @@ function page(loc) {
     return { head: d.getElementById('xn-head').textContent, top: (d.querySelector('#xn-out [data-xn-top]') || {}).textContent || '',
       links: [...d.querySelectorAll('#xn-out a[data-xn-city]')].map((a) => a.getAttribute('href')), html: d.getElementById('xn-out').innerHTML };
   };
+  q.w = w;
   return q;
 }
 const HOU = { lat: 29.76, lng: -95.37 };
@@ -203,6 +204,32 @@ await t('near.json: events soonest first within 25 miles, weekend and free count
   const tr = naTrains(T, me, '2026-12-03'); assert.deepEqual(tr.list.map((x) => x.u), ['/p']); assert.equal(tr.list[0].nx, '2026-12-03');
   const sv = naServices([{ name: 'Houston', slug: 'houston', st: 'TX', lat: 29.76, lng: -95.37 }, { name: 'Nowhere', slug: 'nowhere', st: 'TX', lat: 29.8, lng: -95.3 }], { cities: { '/christmas-eve-services/houston-tx': [88, 37] } }, me);
   assert.deepEqual(sv.list, [{ u: '/christmas-eve-services/houston-tx', city: 'Houston', st: 'TX', mi: 0, ch: 88, tm: 37 }]);
+});
+
+await t('quick selectors: Santa, Trains, This weekend and Free work with or without a place', async () => {
+  const q = page(HOU); const d = q.w.document;
+  await new Promise((r) => setTimeout(r, 30));
+  const chips = [...d.querySelectorAll('.xn-what [data-xn-k], .xn-what [data-xn-t]')].map((b) => b.textContent);
+  assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'This weekend', 'Free']);
+  assert.ok(d.querySelector('.xn-what').nextElementSibling === d.getElementById('xn-hints'), 'right above Near me');
+  assert.equal(d.querySelector('[data-xn-try]').textContent, 'Houston', 'nearby guides replace London and Paris');
+  assert.ok(![...d.querySelectorAll('[data-xn-try]')].some((b) => b.textContent === 'London'));
+  const click = async (sel) => { d.querySelector(sel).dispatchEvent(new q.w.MouseEvent('click', { bubbles: true })); await new Promise((r) => setTimeout(r, 40)); };
+  NEAR_CALLS.length = 0;
+  await click('[data-xn-k="santa"]');
+  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits near you');
+  assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa')));
+  assert.equal(d.querySelector('[data-xn-k="santa"]').getAttribute('aria-pressed'), 'true');
+  await click('[data-xn-t="wk"]');
+  assert.equal(d.getElementById('xn-head').textContent, 'Santa visits this weekend near you');
+  assert.equal(d.querySelector('[data-xn-arf="wk"]').getAttribute('aria-pressed'), 'true');
+  const h = await q('houston'); assert.match(h.links[0], /#xf-santa$/);
+  await click('[data-xn-k="santa"]'); await click('[data-xn-t="wk"]');
+  assert.ok(!(await q('houston')).links[0].includes('#'));
+  await q(''); await click('[data-xn-k="train"]');
+  assert.ok(d.getElementById('xn-out').innerHTML.includes('href="/christmas-train-rides"'));
+  await click('[data-xn-k="train"]');
+  assert.equal(d.getElementById('xn-out').innerHTML.includes('Christmas train rides near you'), false, 'back to the start');
 });
 
 console.log(`\n${n} hub search tests passed`);
