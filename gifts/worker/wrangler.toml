@@ -1,0 +1,21 @@
+name = "rally-gift-hub"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+# Reuse the existing database. Replace database_id with the id shown by `wrangler d1 list`.
+[[d1_databases]]
+binding = "DB"
+database_name = "rally-events"
+database_id = "REPLACE_WITH_YOUR_D1_ID"
+
+[vars]
+PARTNER_TAG = "rallytakesthe-20"
+MARKETPLACE = "www.amazon.com"
+ALLOWED_ORIGINS = "https://www.rallytakesthetrain.com,https://rallytakesthetrain.com"
+# Credential version from Associates Central: 3.1 = NA (api.amazon.com token endpoint)
+CREATORS_TOKEN_URL = "https://api.amazon.com/auth/o2/token"
+CREATORS_BASE = "https://creatorsapi.amazon"
+API_CACHE_MINUTES = "60"
+
+# Secrets (never in this file):  wrangler secret put CREATORS_CLIENT_ID / CREATORS_CLIENT_SECRET
+# Route (after DNS is set):  routes = [{ pattern = "www.rallytakesthetrain.com/api/gifts/*", zone_name = "rallytakesthetrain.com" }, { pattern = "www.rallytakesthetrain.com/go/*", zone_name = "rallytakesthetrain.com" }]
