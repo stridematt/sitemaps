@@ -300,7 +300,7 @@ function trSchedules(t) {
 // 2026: <Ride>" for the rest (Search Console: "boone iowa christmas train", "christmas train boone iowa", Dec 3 2026)
 // the lowest price a family actually pays for a seat: price_low can be a lap baby, a fee, a member or a park-entry
 // price, so the seat tiers come first, then the first price the railroad lists; last year's prices are never used
-var TR_NOSEAT = /lap|infant|babe|toddler|under \d|\b[0-3] and under|member|military|resident|fee|carousel|park|parking|carload|per car|drive|cab ride|private|add-?on/i;
+var TR_NOSEAT = /lap|infant|babe|toddler|under \d|\b[0-3] and under|member|military|resident|fee|carousel|park|parking|carload|per car|drive|cab ride|private|add-?on|on top of/i;
 function trFromPrice(t) {
   if (t.free) return 0;
   const txt = String(t.price || "");
@@ -310,9 +310,9 @@ function trFromPrice(t) {
   const all = [...txt.matchAll(/\$(\d[\d,]*(?:\.\d\d)?)/g)].map((m) => num(m[1]));
   const ns = txt.split(/[;.](?!\d)|\band\b(?=[^$]*\$)/).filter((c) => !TR_NOSEAT.test(c)).flatMap((c) => [...c.matchAll(/\$(\d[\d,]*(?:\.\d\d)?)/g)].map((m) => num(m[1])));
   const tiers = (t.tiers || []).filter((x) => x[1] > 0 && !TR_NOSEAT.test(x[0])).map((x) => x[1]);
-  // seat tiers win, unless the lowest one is below every price the railroad's wording gives and the wording doesn't name it
+  // seat tiers win when the railroad's wording names the same price or no usable price; when they disagree, the wording wins
   const tmin = tiers.length ? Math.min(...tiers) : 0, wmin = ns.length ? Math.min(...ns) : 0;
-  const n = tmin && (!wmin || all.includes(tmin) || tmin >= wmin) ? tmin : wmin;
+  const n = tmin && (!wmin || all.includes(tmin)) ? tmin : wmin;
   return n >= 1 ? n : 0;
 }
 function trTitleOpts(nm, t) {
@@ -2422,9 +2422,9 @@ function trTixQa(t, day) {
   const nm = trTixName(t), rr = t.railroad || "the railroad", cs = trCmpState(t, day)[2];
   const price = t.free ? "It's free" + (t.price && /donat/i.test(t.price) ? `: ${t.price.replace(/^free[,:;.]?\s*/i, "")}` : ".") : t.price ? `${trCap(String(t.price).replace(/\.$/, ""))}.` : t.price_low != null ? `From ${trMoney(t.price_low)} a ticket.` : "";
   if (!price) return null;
-  const sale = cs === "ended" ? `The ${TR_YEAR} season is over.` : t.sold_out || cs === "sold" ? `Every ${TR_YEAR} date shows sold out for now; ${rr} sometimes releases returned seats.` : cs === "few" ? "Only a few seats are left on some dates, so book soon." : /on sale/i.test(t.tickets || "") ? "Tickets are on sale now." : "";
+  const sale = cs === "ended" ? `The ${TR_YEAR} season is over.` : t.sold_out || cs === "sold" ? `Every ${TR_YEAR} date shows sold out for now; ${rr} sometimes releases returned seats.` : cs === "few" ? "Only a few seats are left on some dates, so book soon." : /on sale/i.test(t.tickets || "") && !/not (?:yet )?on sale|no longer on sale|goes? on sale|will (?:go|be) on sale|coming soon/i.test(t.tickets || "") ? "Tickets are on sale now." : "";
   const where = `Buy only from ${rr}${t.book ? `${/s$/.test(rr) ? "'" : "'s"} own site` : ""}: Rally never sells tickets.`;
-  return [`How much are ${nm} tickets?`, [price, sale, cs === "ended" ? "" : trSeasonNow(t, day), where].filter(Boolean).join(" ")];
+  return [`How much are ${nm} tickets?`, [price, sale, cs === "ended" || cs === "sold" ? "" : trSeasonNow(t, day), where].filter(Boolean).join(" ")];
 }
 function trTixBox(t, day, tix) {
   if (!tix) return "";
@@ -3691,17 +3691,21 @@ function trHubBookHtml(T, day) {
   if (live.length < 20) return "";
   const cs = live.map((t) => trCmpState(t, day)[2]), sold = cs.filter((x) => x === "sold").length, few = cs.filter((x) => x === "few").length;
   const lic = live.filter((t) => t.licensed), tierd = live.filter((t) => (t.tiers || []).some((x) => /value|off-?peak|matinee|weekday|downtime/i.test(x[0])) || /value|off-?peak|matinee|weekday/i.test(t.price || ""));
-  const firstC = live.filter((t) => (t.tiers || []).some((x) => /first class|deluxe|dome|premium|parlor|table/i.test(x[0])) || /first class|deluxe|dome|premium|parlor/i.test(t.price || ""));
+  const firstC = live.filter((t) => (t.tiers || []).some((x) => /first class|deluxe|dome|premium|parlor|vip|lounge/i.test(x[0])) || /first class|deluxe|dome|premium|parlor|vip|lounge/i.test(t.price || ""));
+  // how much more often weekend dates sell out than weekday ones, from the sold-out dates Rally recorded
+  const wkd = (d) => [0, 5, 6].includes(trWd(d)); let sw = 0, aw = 0, sd = 0, ad = 0;
+  for (const t of T.uniq) { if (t.dup_of) continue; for (const d of t.dates || []) wkd(d) ? aw++ : ad++; for (const d of t.sold_dates || []) wkd(d) ? sw++ : sd++; }
+  const ratio = aw && ad && sd ? (sw / aw) / (sd / ad) : 0;
   const lap = live.filter((t) => /lap/i.test(t.price || "") || /lap/i.test(t.best_ages || "") || (t.tiers || []).some((x) => /lap/i.test(x[0])));
   const sens = live.filter((t) => t.sensory), checked = (trState.data && trState.data.generated || "").slice(0, 10);
   const li = [
-    ["Book as early as you can.", `Of the ${live.length} Christmas trains still running this season, ${sold ? `${trPlural(sold, "shows", "show")} sold out on every date` : "none is fully sold out yet"}${few ? ` and ${few} ${few === 1 ? "has" : "have"} only a few seats left on some dates` : ""}${checked ? `, as of Rally's check on ${trMonDay(checked)}` : ""}. Weekend and evening trains in mid-December go first.`],
-    ["Pick a weekday or an early train to pay less.", `${trPlural(tierd.length, "ride")} on this page ${tierd.length === 1 ? "charges" : "charge"} less on value, off-peak, weekday or matinee departures than on peak weekend nights.`],
-    ["Coach is enough for most families.", `${trPlural(firstC.length, "ride")} ${firstC.length === 1 ? "sells" : "sell"} first class, dome, table or premium seats. On many rides the Santa visit, cocoa and story are the same in every car, and the extra money buys a table, a quieter car or a better view.`],
+    ["Book as early as you can.", `Of the ${live.length} Christmas trains still running this season, ${sold ? `${trPlural(sold, "shows", "show")} sold out on every date` : "none is fully sold out yet"}${few ? ` and ${few} ${few === 1 ? "has" : "have"} only a few seats left on some dates` : ""}${checked ? ` in Rally's latest checks` : ""}.${ratio >= 1.5 ? ` Friday, Saturday and Sunday dates sell out about ${Math.round(ratio)} times as often as weekdays.` : ""}`],
+    ["Pick a weekday or an early train to pay less.", `${trPlural(tierd.length, "ride")} on this page ${tierd.length === 1 ? "charges" : "charge"} less on value, off-peak, weekday or matinee departures than on their busiest dates.`],
+    ["Coach is enough for most families.", `${trPlural(firstC.length, "ride")} ${firstC.length === 1 ? "sells" : "sell"} first class, dome, premium or VIP seats as well as coach. The ticket pages describe what the upgrade adds, often a table, snacks or a better view, so check whether it's worth it for your family.`],
     ["Check the rule for babies and toddlers.", `${trPlural(lap.length, "ride")} ${lap.length === 1 ? "lets" : "let"} the youngest ride on a lap, often free, but some count every rider, lap babies included, so read the ticket page before you pay.`],
-    ["Buy only from the railroad.", `Each ride's page on Rally links to the railroad or museum that runs it. Resale sites can charge more, and only the railroad can move your date or tell you about returned seats. Rally never sells tickets.`],
-    ...(lic.length ? [["Know which Polar Express is the real one.", `${trPlural(lic.length, "station")} ${lic.length === 1 ? "runs" : "run"} the licensed Polar Express this season. Rides called North Pole Express or Santa Express are not the licensed show, and many of them cost less.`]] : []),
-    ["Arrive early and dress for the platform.", "Most railroads ask you to check in 30 to 60 minutes before departure, and trains leave on time. Platforms are often outdoors and unheated, so bring coats over the pajamas."],
+    ["Buy only from the railroad.", `Each ride's page on Rally links to the railroad or museum that runs it. Resale sites can charge more, and date changes and returned seats go through the railroad. Rally never sells tickets.`],
+    ...(lic.length ? [["Know which Polar Express is the real one.", `${trPlural(lic.length, "station")} ${lic.length === 1 ? "runs" : "run"} the licensed Polar Express this season. Rides called North Pole Express or Santa Express are a different show.`]] : []),
+    ["Arrive early and dress for the platform.", "Railroads ask families to arrive 15 to 45 minutes before departure, most often 30, and some won't board latecomers. Many platforms are outdoors, so bring coats over the pajamas."],
     ...(sens.length ? [["Ask about a quieter train.", `${trPlural(sens.length, "ride")} ${sens.length === 1 ? "runs" : "run"} a sensory-friendly departure with softer sound and lights, for kids who need a calmer ride.`]] : [])];
   return `<section class="rtt-hx__sec" id="how-to-book" aria-labelledby="book-h"><p class="rtt-hx__eb">Before you buy</p><h2 class="rtt-hx__h" id="book-h">How to book a Christmas train ride: ${li.length} tips</h2>
 <ol class="rtt-hx__book" style="margin:10px 0 0!important;padding-left:1.3em!important;font:500 16px/1.6 'Nunito',sans-serif;color:#2b2622">${li.map(([b, x]) => `<li style="margin:0 0 10px!important"><b>${trEsc(b)}</b> ${trEsc(x)}</li>`).join("")}</ol></section>`;
