@@ -19954,6 +19954,25 @@
           ]
         }
       ]
+    },
+    {
+      "name": "auto:best-christmas-activities",
+      "x_default": "https://www.rallytakesthetrain.com/germany-events/frankfurt/best-christmas-activities",
+      "pages": [
+        {
+          "url": "https://www.rallytakesthetrain.com/germany-events/frankfurt/best-christmas-activities",
+          "hreflang": [
+            "en"
+          ]
+        },
+        {
+          "url": "https://www.rallytakesthetrain.com/weihnachten-mit-kindern/frankfurt",
+          "hreflang": [
+            "de",
+            "de-DE"
+          ]
+        }
+      ]
     }
   ]
 }
