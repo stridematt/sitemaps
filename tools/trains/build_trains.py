@@ -249,7 +249,8 @@ def parse_guide(state, html, raw=None):
         season = text(dl.get('Season', ''))
         days, wd, ok, exact, vague = parse_dates(season)
         zone = TZ[abbr]
-        zw = re.search(r'\b(Eastern|Central|Mountain|Pacific)\b', season)
+        # a zone named after a clock time ("8:00 pm Central", "4:00 pm Central Time"), not a place (Stone Mountain was read as Mountain time)
+        zw = re.search(r'\b[ap]m (Eastern|Central|Mountain|Pacific)\b', season)
         if zw:
             zone = ZONE_WORD[zw.group(1).lower()]
         price = text(dl.get('Price', ''))
