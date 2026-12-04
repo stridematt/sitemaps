@@ -203,12 +203,15 @@ export function dropPostHeader(html, h1) {
 // The banner's style and script are not stored per church: they are read from the New York City guide page (which carries the same banner), kept for six hours,
 // and the last good copy is used if that page cannot be read
 const XH_SRC = "/christmas-eve-services/new-york-ny";
+export let bannerNote = "";
 export async function bannerCode(du, cache, ctx) {
+  bannerNote = "none";
   const key = "https://rtt-church.internal/xh-banner?v=1", lastKey = "https://rtt-church.internal/xh-banner?v=last";
-  try { const hit = cache && await cache.match(key); if (hit) return await hit.text(); } catch (e) { }
+  try { const hit = cache && await cache.match(key); if (hit) { bannerNote = "cache"; return await hit.text(); } } catch (e) { }
   try {
-    const res = await fetch(new URL(XH_SRC, du.origin).href, { headers: { "x-rtt-raw": "1" } });
+    const res = await fetch(new URL(XH_SRC, du.origin).href, { headers: { "x-rtt-raw": "1", "user-agent": "Mozilla/5.0 (compatible; RallyTakesTheTrain-edge/1.0; +https://www.rallytakesthetrain.com)", accept: "text/html" } });
     const t = res.ok ? await res.text() : "";
+    bannerNote = "fetch " + res.status + " " + t.length;
     const css = /<style id="rtt-xh-css"[^>]*>[\s\S]*?<\/style>/.exec(t), js = /<script id="rtt-xh-js-cev"[^>]*>([\s\S]*?)<\/script>/.exec(t);
     if (css && js) {
       // Cloudflare's Rocket Loader rewrites the script's type in that response; it is written back as a plain script
@@ -219,7 +222,7 @@ export async function bannerCode(du, cache, ctx) {
       }
       return code;
     }
-  } catch (e) { console.log("banner code", e && e.message); }
+  } catch (e) { bannerNote = "error " + (e && e.message); console.log("banner code", e && e.message); }
   try { const hit = cache && await cache.match(lastKey); if (hit) return await hit.text(); } catch (e) { }
   return "";
 }
