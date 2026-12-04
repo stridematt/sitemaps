@@ -112,7 +112,9 @@ export async function refreshOne(o, now, f = fetch) {
   try {
     const dates = await P.dates(o, today, to, f);
     const next = dates[0] || null, out = { ok: true, base: today, mask: maskOf(today, dates), next_open: next, last_open: dates[dates.length - 1] || null, open_days: dates.length };
-    const stale = !o.priced_at || Date.parse(o.priced_at) < now - 24 * 3600e3;
+    // reviewed offers keep the price a person checked (their written price line); the seller's cheapest customer type
+    // can be an add-on or a child seat, so automatic prices are only for auto-tier offers
+    const stale = o.tier !== "reviewed" && (!o.priced_at || Date.parse(o.priced_at) < now - 24 * 3600e3);
     if (next && stale) { try { const p = await P.price(o, next, f); if (p) { out.price_low = p.low; out.price_high = p.high; out.priced = true; } } catch (e) { } }
     out.due_at = nextDue(now, next, today, 0);
     return out;
@@ -126,7 +128,7 @@ export async function offersTick(env, now = Date.now(), f = fetch) {
   const db = env && env.OFFERS_DB; if (!db) return null;
   const t0 = Date.now(), iso = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
   const due = (await db.prepare(
-    `SELECT o.id, o.provider, o.company, o.item, o.tz, o.cell4, a.priced_at, a.fails FROM offer_avail a JOIN offers o ON o.id = a.offer_id
+    `SELECT o.id, o.provider, o.company, o.item, o.tz, o.cell4, o.tier, a.priced_at, a.fails FROM offer_avail a JOIN offers o ON o.id = a.offer_id
      JOIN providers p ON p.id = o.provider WHERE o.status IN ('live','candidate') AND p.status = 'on' AND a.due_at <= ?1 ORDER BY a.due_at LIMIT ?2`).bind(iso, BATCH).all()).results || [];
   if (!due.length) return { checked: 0 };
   const res = await pool(due, CONC, (o) => refreshOne(o, now, f));
@@ -176,7 +178,7 @@ export function visible(o, now = Date.now()) {
 // public card shape: no seller internals, dates already filtered to the venue's today
 export function card(o, from, to, now = Date.now(), origin = "") {
   const today = localDay(o.tz, now), ds = openDays(o.base, o.m, from && from > today ? from : today, to);
-  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: o.img ? `https://cdn.filestackcontent.com/resize=width:480,height:320,fit:crop/${o.img}` : "", cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
+  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: o.img ? `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${o.img}` : "", cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
 }
 
 // filters: from/to (YYYY-MM-DD), kinds (any of), featured (reviewed only)

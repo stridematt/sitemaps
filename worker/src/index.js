@@ -20,6 +20,7 @@ import { churchLayer } from "./church-edge.js";
 import { cityGuideLayer } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
+import { hubFeatured } from "./featured.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -348,6 +349,7 @@ function healHub(html, live, opts = {}) {
   }
   if (!mapped) return null;
   out = hubFlagshipJs(out);
+  out = hubFeatured(out);
   out = hubAuditLd(out);
   out = out.replace(
     "cities: a[5], live: a[6], regs: [], list: []}",
