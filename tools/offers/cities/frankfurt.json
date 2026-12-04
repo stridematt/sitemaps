@@ -1,0 +1,14 @@
+{
+  "city": "Frankfurt",
+  "path": "/germany-events/frankfurt/best-christmas-activities",
+  "alias": { "path": "/weihnachten-mit-kindern/frankfurt", "lang": "de" },
+  "cc": "DE", "region": "HE", "tz": "Europe/Berlin", "currency": "EUR",
+  "scans": [
+    { "date": "2026-12-04", "box": { "ne_lat": 50.30, "ne_lng": 9.10, "sw_lat": 49.90, "sw_lng": 8.30 }, "listings": 43, "christmas": 2,
+      "left_out": [
+        { "item": "cult-touren:130931", "name": "Fackel-Glühwein-Wanderung Frankfurt", "why": "no open dates (Dec 4 to Feb 28)" },
+        { "item": "cult-touren:154154", "name": "Familienwanderung mit Islandponys (Adventswanderung)", "why": "meets in Dietzenbach, outside Frankfurt (Matt: Frankfurt only); one date, Dec 6, and the listing still shows 2025 dates, so it isn't clear the Dec 6 walk is the Advent walk" }
+      ] }
+  ],
+  "offers": []
+}
