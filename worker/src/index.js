@@ -16,7 +16,7 @@ import { nlMdJs, nlRail, nlWkJs } from "./nl-client.js";
 import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
-import { churchLayer } from "./church-edge.js";
+import { bannerNote as _bn, churchLayer } from "./church-edge.js";
 import { cityGuideLayer } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
@@ -10362,6 +10362,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           if (noIdx) r.headers.set("x-robots-tag", "noindex, follow");
           if (churchHow) r.headers.set("x-rtt-church", churchHow);
           if (typeof churchErr === "string" && churchErr) r.headers.set("x-rtt-church-err", churchErr);
+          if (typeof churchHow === "string" && churchHow.indexOf("edge") === 0 && _bn) r.headers.set("x-rtt-banner", _bn);
           if (guideHow && guideHow !== "skip") r.headers.set("x-rtt-guide", guideHow);
           if (churchPrev) r.headers.set("x-robots-tag", "noindex, follow");
           return r;
