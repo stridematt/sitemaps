@@ -63,6 +63,7 @@ function redesignChurch(html, slug, F, B) {
   let h = html; const log = [];
   let sp = sectionSpan(h, /<section class="book"/); if (!sp) throw new Error(slug + ': book section not found');
   h = h.slice(0, sp[0]) + h.slice(sp[1]); log.push('book removed');
+  h = h.replace(/<aside class="story"[\s\S]*?<\/aside>/g, () => ''); // Meet Rally house ad
   h = h.replace(/<aside class="c2q-ad"[\s\S]*?<\/aside>/g, () => '');
   h = h.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, m => (m.length < 3000 && m.indexOf('aside.c2q-ad') > -1) ? '' : m);
   h = h.replace(/<style\b[^>]*>[\s\S]*?<\/style>/g, m => (m.length < 1000 && m.indexOf('.c2q-hb') > -1) ? '' : m);
