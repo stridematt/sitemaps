@@ -123,6 +123,19 @@
     "p": [
      "Come early. Cocoa and Christmas cookies are served free in the decorated train yard before you board, and tickets are held at will call, so plan on 30 minutes before departure. Parking is free in the main lot. Children get a railroad coloring book, crayons included, along with Santa's gift. The railroad's accessible car is under restoration this year, so if anyone in your group uses a wheelchair or scooter, call before you book. The train runs rain or shine."
     ]
+   },
+   {
+    "h": "What each car costs",
+    "p": [
+     "Prices depend on the car, not just the class. In the coach cars (Deluxe Coach, Diplomat, Valhalla and Woodland) it is $55 for adults 13 to 64 and seniors, $45 for children 2 to 12 and $20 for toddlers under 2; the Woodland has no à la carte service, so pick another coach if you want to buy snacks on board. The family-class Dining Car and Beaver Car are $60 for adults and seniors, $50 for children and $25 for toddlers. First class in the Parlor Car or Lounge Car is a flat $105 a seat at any age.",
+     "For two adults and two children aged 2 to 12, that works out to $200 in coach, $220 at a family-class table and $420 in first class. The railroad notes that fares shown are approximate and can vary by excursion, so confirm on the booking page."
+    ]
+   },
+   {
+    "h": "The first ironworks in Pennsylvania",
+    "p": [
+     "Between Pottstown and Boyertown the line passes Pine Forge, which began as Thomas Rutter's bloomery, the first ironworks in Pennsylvania, became Rutter's Forge in 1720 and was renamed Pine Forge by the Potts family in 1745. Near Boyertown it runs by the old Colebrook Dale Furnace site, Pennsylvania's first cold blast furnace, built by Rutter in 1720 and named after Abraham Darby's Coalbrookdale furnace in England; the railroad takes its name from it. Together, the railroad says, that forge and furnace started the state's iron industry."
+    ]
    }
   ],
   "qa": [
@@ -137,6 +150,18 @@
    [
     "How early should we arrive at Boyertown station?",
     "About 30 minutes before departure, to collect tickets at will call and have the free cocoa and cookies in the train yard."
+   ],
+   [
+    "How much is Santa's Polar Bear Express for a family of four?",
+    "About $200 in coach for two adults and two children 2 to 12, $220 in the Dining or Beaver Car and $420 in first class."
+   ],
+   [
+    "Where is the Colebrookdale Railroad's Boyertown station?",
+    "At 64 South Washington Street in Boyertown."
+   ],
+   [
+    "Can I buy snacks in every car?",
+    "In every car except the Woodland, which has no à la carte service."
    ]
   ],
   "teaser": "A one-hour ride from Boyertown in restored Edwardian coaches through the valley where Pennsylvania's iron industry began, with Santa, a gift and a coloring book for every child.",
@@ -144,7 +169,7 @@
    "https://www.colebrookdalerailroad.com/secret-valley/santas-polar-bear-express/",
    "https://www.colebrookdalerailroad.com/history-2/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-colebrookdale-night": {
   "lede": "'Twas the Night Before Christmas is the Colebrookdale's quiet train: 90 minutes in the dark out of Boyertown, kids in pajamas, and Santa reading the old poem aloud in a heated Edwardian coach. It runs on just two Friday nights, December 11 and 18.",
@@ -168,6 +193,24 @@
     "p": [
      "The Colebrookdale is an old iron-country branch, running through the valley where the Potts family built some of Pennsylvania's first furnaces and forges in the 1700s. At night you will not see the old mill sites or Pottsgrove Manor, but you will feel how deep into the country the line goes, which is the reason a 90-minute trip here feels longer and calmer than the miles suggest."
     ]
+   },
+   {
+    "h": "Fares for the evening train",
+    "p": [
+     "The 90-minute trip costs a little more than the daytime Santa ride. Coach seats in the Deluxe Coach, Diplomat, Valhalla or Woodland are $65 for adults and seniors, $55 for children 2 to 12 and $20 for toddlers. The Dining Car and Beaver Car, the family-class tables, are $75, $65 and $25. The Parlor Car is $105 and for ages 13 and up only. A family of two adults and two children pays about $240 in coach or $280 at a family-class table."
+    ]
+   },
+   {
+    "h": "Boyertown's iron and the cars you ride",
+    "p": [
+     "Boyertown was an iron town. The Colebrookdale Iron Company, just south of town on Farmington Avenue, was founded in 1835, and its founder, Joseph Bailey, was the main backer of the railroad. Union Manufacturing in Boyertown made iron stoves that heated railroad cabooses. The old Colebrook Dale Furnace site, Pennsylvania's first cold blast furnace from 1720, is near the station too, so a night train out of Boyertown runs through the valley where the state's iron industry began."
+    ]
+   },
+   {
+    "h": "If you want dinner or more Santa",
+    "p": [
+     "The reading is the heart of this trip; the railroad says Santa may appear with a gift for every child, but it is not promised. If you want a sure Santa visit with a meal, the Colebrookdale's two-hour Winter Wonderland Adventure serves dinner in its dining-class cars and has Santa on board with a gift for every child in all cars, though there is no reading of the poem on that train."
+    ]
    }
   ],
   "qa": [
@@ -182,6 +225,18 @@
    [
     "Should kids wear pajamas?",
     "Yes. The ride is built around a bedtime reading of 'Twas the Night Before Christmas, and pajamas are part of it."
+   ],
+   [
+    "How much is 'Twas the Night Before Christmas in Boyertown?",
+    "Coach is $65 for adults, $55 for children 2 to 12 and $20 for toddlers; the Dining and Beaver cars are $75, $65 and $25."
+   ],
+   [
+    "Is Santa guaranteed on 'Twas the Night Before Christmas?",
+    "No. The railroad says rumor has it Santa will appear with a gift for every child. The Winter Wonderland Adventure has Santa on board for sure."
+   ],
+   [
+    "Who reads the poem?",
+    "The railroad's pages describe Santa, or one of Santa's helpers, reading it aloud during the trip."
    ]
   ],
   "teaser": "Two Friday nights only: a 90-minute pajama ride out of Boyertown with Santa reading the poem in a heated Edwardian coach. Calm, dark and made for bedtime.",
@@ -189,7 +244,7 @@
    "https://www.colebrookdalerailroad.com/excursions/twas-the-night-before-christmas-90-minutes/",
    "https://www.colebrookdalerailroad.com/history-2/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-reading-santa-claus-special": {
   "lede": "Reading & Northern ends its Santa tour where its passenger trains begin, at Reading Outer Station on Pottsville Pike, running the Santa Claus Special every day from December 19 through Christmas Eve. It is an 80-minute round trip in heated coaches with holiday music and Santa stopping to see every child.",
@@ -204,8 +259,58 @@
    {
     "h": "Making it work the week before Christmas",
     "p": [
-     "Departures are at 10:30 am, 1:00 pm and 3:30 pm on Saturday, December 19, through Thursday, December 24. The weekday dates are the gift here, since many schools are out and the trains are calmer than the weekend. On Christmas Eve, the 10:30 am train leaves the afternoon free for everything else the day holds.",
-     "All seats are standard coach: $25 for adults and $9 for children 3 to 12, and children 2 and under get a free ticket. Buy ahead online, bring the email confirmation, and pick up tickets at the station. Boarding starts 30 minutes before departure."
+     "Departures are at 10:30 am, 1:00 pm and 3:30 pm on Saturday, December 19, through Thursday, December 24, six days in a row. The four weekdays are useful if your children are already on break, and the run ends on Christmas Eve itself.",
+     "Fares are the same in every car because the whole train is standard coach: $25 a grown-up, $9 for each child from 3 to 12, and a free ticket for anyone 2 or younger. Order ahead online, carry the email confirmation, and collect the tickets at the station. Boarding starts 30 minutes before departure."
+    ]
+   },
+   {
+    "h": "Where Reading & Northern began",
+    "p": [
+     "The Santa tour ends close to where the railroad started. Reading & Northern began in September 1983 as the Blue Mountain & Reading, running 13 miles of track between Hamburg and Temple, just north of the city, under founder and owner Andy Muller Jr. Reading is still the start of its Reading Division. Today the railroad runs more than 400 miles from Reading to Mehoopany and employs more than 350 people.",
+     "Its passenger side has grown fast too: ridership went from 250,000 in 2022 to more than 340,000 in 2024. A December weekday Santa trip from Reading Outer Station is one of the easier ways to ride it without the fall foliage crowds."
+    ]
+   },
+   {
+    "h": "Seats are first come",
+    "p": [
+     "Seating on the Santa Claus Special is general admission, and the railroad asks groups of eight or more to be at the station at least 30 minutes before departure, which is when boarding opens. If you are meeting grandparents or cousins, arrive together at the start of boarding so you can sit near each other. Parking at Reading Outer Station is free."
+    ]
+   },
+   {
+    "h": "Access and weather",
+    "p": [
+     "Reading & Northern says not all of its stations or passenger cars are accessible. If someone in your group uses a wheelchair or other mobility equipment, call the Passenger Department before you buy, so they can tell you what will work at Reading Outer Station. Trains run year round in all weather, so snow on the day does not cancel your ride."
+    ]
+   },
+   {
+    "h": "Christmas Eve from Reading",
+    "p": [
+     "Reading is one of the few places this railroad runs Santa on December 24. All three departures run that day. The morning train has you home for lunch with the afternoon free; the 3:30 pm train returns close to dark, if you want a Christmas Eve ride that leads straight into the evening."
+    ]
+   },
+   {
+    "h": "After the holidays",
+    "p": [
+     "Reading Outer Station is also where the railroad's all-day Reading to Jim Thorpe excursion begins, stopping at Port Clinton and Tamaqua on the way and giving you more than four hours in Jim Thorpe. It runs on December 26 and 27 as well as earlier December weekends, so it can be a present in itself for a train-mad child."
+    ]
+   },
+   {
+    "h": "Engine 2102 was built in this city",
+    "p": [
+     "The steam engine that drew crowds to Reading Outer Station in 2022 is a Reading native. No. 2102 is a T-1 class 4-8-4 built in October 1945 at the Reading Company's locomotive shops in Reading, using parts from a 1923 Baldwin engine. It hauled freight through the 1940s and 1950s, then pulled the passenger Iron Horse Rambles until they ended in October 1964.",
+     "It was sold to owners in Ohio in 1967, came back to Reading in 1985, and was bought by Andy Muller Jr. in 1986. After the rebuild, he lit its firebox on April 4, 2022 at the railroad's Port Clinton steam shop, and two days later it rolled out under its own power. If your child asks why grown-ups get excited about trains here, that is a good story to tell on the platform."
+    ]
+   },
+   {
+    "h": "Six days, eighteen departures",
+    "p": [
+     "Reading runs the Santa Claus Special three times a day for six straight days, December 19 to 24, which makes eighteen chances to ride. The weekend pair is Saturday the 19th and Sunday the 20th; the weekday run is Monday the 21st through Christmas Eve on Thursday the 24th. That spread makes Reading the easiest stop on the tour to fit around a busy holiday week, a late school day or a visiting relative's arrival."
+    ]
+   },
+   {
+    "h": "If your child wants steam next",
+    "p": [
+     "The Santa train is pulled by the railroad's regular power, but Reading & Northern does run steam. No. 2102 led its Iron Horse Ramble excursions, including the opening of the Nesquehoning station, and was the headline of the railroad's 2025 Year of Steam; the smaller No. 425 has pulled passenger trains since 2007. The railroad posts upcoming steam trips on its train schedule page and its social accounts rather than far in advance, so a steam ride makes a good promise for the new year rather than a Christmas week plan."
     ]
    }
   ],
@@ -216,34 +321,122 @@
    ],
    [
     "How much is the Reading Santa train?",
-    "$25 for adults and $9 for children 3 to 12, all standard coach. Children 2 and under get a free ticket."
+    "Adults pay $25 and children 3 to 12 pay $9. Every seat is standard coach, and children 2 or younger get a free ticket."
    ],
    [
     "Is the Reading Santa train a steam train?",
     "No, it is a coach trip. Reading Outer Station is home to the railroad's restored steam engine No. 2102, which runs on special excursions."
+   ],
+   [
+    "Is the Reading Santa train wheelchair accessible?",
+    "Reading & Northern says not all stations or cars are accessible, and asks you to call the Passenger Department before buying if you need help."
+   ],
+   [
+    "Does the Reading Santa train run on Christmas Eve?",
+    "Yes. On Thursday, December 24, trains leave Reading Outer Station at 10:30 am, 1:00 pm and 3:30 pm."
+   ],
+   [
+    "Are seats reserved on the Reading Santa train?",
+    "No. Seating is general admission, so arrive when boarding opens 30 minutes before departure if you want to sit together."
+   ],
+   [
+    "How big is Reading & Northern?",
+    "More than 400 miles of railroad from Reading to Mehoopany, with more than 350 employees, according to the railroad."
+   ],
+   [
+    "Where was steam engine 2102 built?",
+    "At the Reading Company's locomotive shops in Reading, in October 1945, according to Reading & Northern."
+   ],
+   [
+    "How many Santa trains run from Reading?",
+    "Eighteen: three a day, at 10:30 am, 1:00 pm and 3:30 pm, from December 19 to December 24, 2026."
+   ],
+   [
+    "Is parking free at Reading Outer Station?",
+    "Yes. Reading & Northern says parking is free at all of its boarding locations, and Reading Outer Station is at 3501 Pottsville Pike."
+   ],
+   [
+    "Do we need to print anything for the Reading Santa train?",
+    "No printing needed. Bring the email confirmation; it is not the ticket itself, and you trade it for tickets at the station."
+   ],
+   [
+    "Does Reading & Northern run steam trains?",
+    "Yes, on special excursions. No. 2102 led the Iron Horse Rambles and the 2025 Year of Steam, and No. 425 has run since 2007. Check the railroad's schedule for upcoming dates."
    ]
   ],
   "teaser": "Reading & Northern's Santa train comes home to Reading Outer Station for the six days before Christmas, Christmas Eve included. An 80-minute ride in heated coaches with Santa visiting every child.",
   "sources": [
    "https://www.rbmnrr-passenger.com/santa-reading",
-   "https://www.rbmnrr-passenger.com/steam-program"
+   "https://www.rbmnrr-passenger.com/steam-program",
+   "https://rbmnrr-passenger.com/faq",
+   "https://rbmnrr-passenger.com/schedule",
+   "https://www.rbmnrr.com/history"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-tamaqua-santa-claus-special": {
   "lede": "For one weekend, December 5 and 6, Reading & Northern's Santa Claus Special leaves from the Tamaqua station on North Railroad Street, in the heart of Schuylkill County's coal country. Santa visits every child in heated coaches during an 80-minute round trip with holiday music.",
   "sections": [
    {
-    "h": "Coal country by rail",
+    "h": "Tickets and timing",
     "p": [
-     "Tamaqua grew up around anthracite and the railroads that hauled it, and Reading & Northern still runs freight and passenger trains through the region today. Through the year the railroad runs longer excursions from stations across the region to Jim Thorpe, so the Santa train is a short taste of a much bigger railroad.",
-     "If you want to make a weekend of it, the railroad's official flag stop, The Village at Houser's Crossing, is also in Tamaqua. It has trackside vacation homes and an RV site beside the line, and guests can board Reading & Northern trains to Jim Thorpe from its own private station. It is a rare chance for a train-loving family to fall asleep next to a working railroad."
+     "Every seat is standard coach. An adult ticket is $25, a child aged 3 to 12 pays $9, and children 2 and under ride free but must still hold a ticket. Buy online by clicking the departure you want, then bring the email confirmation to Tamaqua Station, where the paper tickets wait for you. Tamaqua is the first full weekend of the tour, so it is the one to book if you want Santa done early in the month."
     ]
    },
    {
-    "h": "Tickets and timing",
+    "h": "One weekend only in Tamaqua",
     "p": [
-     "Trains leave at 10:30 am, 1:00 pm and 3:30 pm both days. All seats are standard coach, $25 for adults and $9 for children 3 to 12. Children 2 and under ride free but need a ticket. Boarding begins 30 minutes before departure, and you pick up tickets at the station with your email confirmation. Tamaqua is the first full weekend of the tour, so it is the one to book if you want Santa done early in the month."
+     "Tamaqua gets the Santa Claus Special on Saturday, December 5 and Sunday, December 6, and that is all. With three trains a day, that makes six departures in total, far fewer than the six-day run in Reading the week before Christmas. If you live in the Tamaqua area and want Santa on your home track, book as soon as you know which day works, and do not count on a second chance later in the month."
+    ]
+   },
+   {
+    "h": "How Reading & Northern came to Tamaqua",
+    "p": [
+     "The railroad behind this Santa train grew into coal country in 1990, when it took over Conrail's branch lines in the anthracite region and renamed itself the Reading Blue Mountain and Northern, with operations starting on December 15, 1990. In 2021 it bought a 19-mile Carbon County line that joined its Reading and Lehigh divisions under its own ownership.",
+     "Coal still moves on these rails: the railroad hauled more than a million tons of anthracite in 2023, 2024 and 2025. When your Santa train rolls out of Tamaqua, it is running on a working freight railroad of more than 400 miles, not a museum loop, which older children tend to find more impressive than the tinsel."
+    ]
+   },
+   {
+    "h": "Which of the three trains",
+    "p": [
+     "The round trip is 80 minutes, so the 10:30 am train is back at about 11:50 am, the 1:00 pm train at about 2:20 pm and the 3:30 pm train at about 4:50 pm, when the early December light is going. Boarding opens half an hour before each one. The morning train suits preschoolers who nap after lunch; the 3:30 pm train is the one for school-age children who would like to come back as the town gets dark."
+    ]
+   },
+   {
+    "h": "Yes, the dog can come",
+    "p": [
+     "Reading & Northern's passenger rules welcome well-behaved pets free of charge on excursions of 80 minutes or less, and the Santa Claus Special is exactly 80 minutes. If your family photo with Santa would not be complete without the dog, this is one of the few Santa trains where that is allowed. Keep it on a leash and close to your seat; registered service animals are welcome on every trip."
+    ]
+   },
+   {
+    "h": "Coming back after Christmas",
+    "p": [
+     "Tamaqua Station at 18 North Railroad Street is also a stop on the long excursion that starts at Reading Outer Station and runs to Jim Thorpe, with more than four hours to wander Jim Thorpe before heading home. In December it runs on several weekends and again on December 26 and 27, so a child who loved the Santa ride has a longer trip to look forward to over the school break."
+    ]
+   },
+   {
+    "h": "Staying the night at Houser's Crossing",
+    "p": [
+     "The Village at Houser's Crossing, at 34 Carbon Lane in Tamaqua, is the railroad's official flag stop: four vacation homes and one trackside RV site with their own small passenger station. On its regular schedule, guests board there at 10:00 am for Jim Thorpe and are back at 5:00 pm, on weekends year round and on Fridays in September, November and December. Round-trip riders get discounted Lehigh Gorge Scenic Railway tickets outside fall foliage season. By car it is about 20 minutes to Nesquehoning and Port Clinton and about 25 minutes to the Jim Thorpe station."
+    ]
+   },
+   {
+    "h": "If December 5 and 6 do not work",
+    "p": [
+     "The same railroad's Santa trains carry on after Tamaqua's weekend. Minersville has them on December 12 and 13, and the Lehigh Gorge trains out of Jim Thorpe carry Santa on many December days through the 24th. Jim Thorpe is also the station the railroad points to for step-free boarding, since its passenger department says ADA lifts are only there. For a toddler, the 80-minute Tamaqua ride on your own weekend is still the easiest of the three."
+    ]
+   },
+   {
+    "h": "Steam has been through Tamaqua too",
+    "p": [
+     "Tamaqua has a place in the story of the railroad's big steam engine, No. 2102. In August 1991 it led the Anthracite Express, a round trip of about 75 miles from Tamaqua to Port Clinton and Reading with nearly 800 passengers aboard. After its rebuild, its first test runs in April 2022 took it north from the Port Clinton shop to Tamaqua, Nesquehoning and Jim Thorpe.",
+     "The Santa Claus Special is not a steam train, but a child who has just met Santa in Tamaqua may like to hear that one of the last T-1 steam engines in the world has rolled through the same station."
+    ]
+   },
+   {
+    "h": "A Tamaqua Santa morning, start to finish",
+    "p": [
+     "For the 10:30 am train, plan to park by 9:50 am, walk to the station at 18 North Railroad Street and swap your email confirmation for tickets as boarding opens at 10:00 am. Settle in, take coats off once the heated coach warms everyone up, and keep the camera handy for when Santa reaches your seats. You are back on the platform at about 11:50 am, in time for lunch in town before anyone gets hungry and cross."
     ]
    }
   ],
@@ -254,34 +447,112 @@
    ],
    [
     "Do babies need a ticket on the Tamaqua Santa train?",
-    "Yes. Children 2 and under ride free, but they must have a ticket."
+    "Yes. A baby or toddler up to age 2 rides free, but the railroad says they must have a ticket to ride, so add them to your order."
    ],
    [
     "Can we stay overnight near the railroad in Tamaqua?",
     "Yes. The Village at Houser's Crossing in Tamaqua is Reading & Northern's official flag stop, with trackside vacation homes and an RV site."
+   ],
+   [
+    "Can I bring my dog on the Tamaqua Santa train?",
+    "Reading & Northern allows well-behaved pets, free, on trips of 80 minutes or less, which includes the Santa Claus Special."
+   ],
+   [
+    "What time does the 3:30 pm Tamaqua Santa train get back?",
+    "At about 4:50 pm, since every Santa Claus Special is an 80-minute round trip."
+   ],
+   [
+    "Is there a train from Tamaqua to Jim Thorpe?",
+    "Yes. Tamaqua is a boarding stop on Reading & Northern's all-day Reading to Jim Thorpe excursion, which runs on set dates including December 26 and 27."
+   ],
+   [
+    "Who runs the Tamaqua Santa train?",
+    "Reading & Northern, a working freight railroad that took over the anthracite region's Conrail branches in 1990 and runs passenger excursions from towns along them."
+   ],
+   [
+    "Is the Tamaqua Santa train a steam train?",
+    "No. It runs in heated standard coaches. The big T-1 engine 2102 has passed through Tamaqua on special trips, but the Santa trains use regular coaches."
+   ],
+   [
+    "Where do I pick up tickets in Tamaqua?",
+    "At Tamaqua Station, 18 North Railroad Street, when boarding opens 30 minutes before your train. Show the email confirmation you got when you bought online."
+   ],
+   [
+    "Which Tamaqua Santa train is best for a toddler?",
+    "The 10:30 am train, back about 11:50 am, fits most morning schedules before an afternoon nap."
+   ],
+   [
+    "How far is Houser's Crossing from Jim Thorpe?",
+    "The railroad puts it about 25 minutes by car from the Jim Thorpe station."
    ]
   ],
   "teaser": "One weekend only, December 5 and 6, from the Tamaqua station in coal country: 80 minutes in heated coaches with Santa visiting every child.",
   "sources": [
    "https://www.rbmnrr-passenger.com/santa-tamaqua",
-   "https://www.rbmnrr-passenger.com/stations"
+   "https://www.rbmnrr-passenger.com/stations",
+   "https://rbmnrr-passenger.com/faq",
+   "https://rbmnrr-passenger.com/schedule",
+   "https://www.rbmnrr.com/history",
+   "https://www.rbmnrr-passenger.com/steam-program"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-minersville-santa-claus-special": {
   "lede": "Minersville, just west of Pottsville, gets Reading & Northern's Santa Claus Special on the second weekend of December, the 12th and 13th. Trains leave the Minersville station on East Sunbury Street for an 80-minute round trip in heated coaches, with music and Santa coming down the aisle to every child.",
   "sections": [
    {
-    "h": "A small-town stop on a big railroad",
+    "h": "Plan your morning",
     "p": [
-     "Reading & Northern runs its Santa train as a tour, moving it from town to town across eastern Pennsylvania through December. That is what makes the Minersville weekend fun: for two days a full passenger train pulls into a small Schuylkill County coal town, and it is a much smaller scene than Reading Outer Station in Christmas week.",
-     "The tour runs from Thanksgiving weekend to Christmas Eve: Tamaqua on December 5 and 6, Minersville on the 12th and 13th, then Pittston and Reading in the week before Christmas. If you miss Minersville, one of the others is not far."
+     "Departures are at 10:30 am, 1:00 pm and 3:30 pm on both days, and boarding starts 30 minutes before. There is one class only, standard coach. Plan on $25 per adult and $9 per child between 3 and 12; under-3s go free with a zero-dollar ticket. Buy ahead online and bring your email confirmation to collect tickets at the station. Pottsville is a few minutes east if you want lunch or a walk around town before the 1:00 pm train."
     ]
    },
    {
-    "h": "Plan your morning",
+    "h": "Minersville's weekend in the tour",
     "p": [
-     "Departures are at 10:30 am, 1:00 pm and 3:30 pm on both days, and boarding starts 30 minutes before. All seats are standard coach: $25 for adults, $9 for children 3 to 12, and children 2 and under get a free ticket. Buy ahead online and bring your email confirmation to collect tickets at the station. Pottsville is a few minutes east if you want lunch or a walk around town before the 1:00 pm train."
+     "The Santa Claus Special moves around Reading & Northern's system through December, and Minersville has it for one weekend: Saturday, December 12 and Sunday, December 13. Three trains a day means six chances in all. For families in western Schuylkill County it is the closest stop of the tour, so there is no need to drive to Reading or Jim Thorpe for a Santa train."
+    ]
+   },
+   {
+    "h": "A coal railroad at Christmas",
+    "p": [
+     "Minersville is hard coal country, and Reading & Northern is still a coal hauler as well as a passenger line. That makes this weekend a good chance to explain to children that the railroad Santa rides on is the same one that carries anthracite out of these hills the rest of the year, and that the tracks were here long before the tinsel.",
+     "The company's owner, Andy Muller Jr., has also brought steam back to the line. Engine No. 425 was back in service pulling passenger trains by the end of 2007, and No. 2102 led the railroad's Iron Horse Ramble trips during its 2025 Year of Steam. Those are special excursions, separate from the Santa train."
+    ]
+   },
+   {
+    "h": "No steam this year",
+    "p": [
+     "In 2024 Minersville hosted the railroad's only steam-powered Santa trains, pulled by former Jersey Central 0-6-0 No. 113 and sold through Railway Restoration Project 113. The 2026 Minersville page describes standard coach trips with holiday music in heated coaches and does not mention steam, so tell a steam-loving child to expect a regular train this year."
+    ]
+   },
+   {
+    "h": "Snacks, drinks and restrooms",
+    "p": [
+     "Reading & Northern lets passengers bring their own food and non-alcoholic drinks on board, so a bag of snacks for the ride is fine, and there are restrooms on all of its trains. On some excursions it also sells snacks and drinks for cash, but do not count on that for an 80-minute Santa trip."
+    ]
+   },
+   {
+    "h": "Fitting it into a Saturday or Sunday",
+    "p": [
+     "Each trip is 80 minutes, so you are back at the platform at roughly 11:50 am, 2:20 pm or 4:50 pm depending on the train you pick. Boarding starts 30 minutes before each, at the Minersville Train Station, 113 East Sunbury Street. Arriving right at boarding time also gives you a few minutes to swap your email confirmation for paper tickets before the train fills."
+    ]
+   },
+   {
+    "h": "Getting the Santa photo",
+    "p": [
+     "The railroad's own page for Minersville tells families to have their cameras ready, because Santa walks the aisle and stops to visit each child, and, in its words, the young at heart too. Charge your phone before you leave home, keep it out of the bag once the train starts, and sit your youngest on the aisle side so Santa can reach them easily. Grandparents count as young at heart."
+    ]
+   },
+   {
+    "h": "What happens on the ride",
+    "p": [
+     "You board at the Minersville station half an hour before departure and find seats in one of the heated standard coaches. Holiday music plays as the train sets off, and during the trip Santa makes his way through the cars to visit each child. The whole round trip takes 80 minutes and finishes back where it started, so there is no second station or bus to think about. For a child under 5, that is about the right length: long enough to settle and look out the window, short enough to end before anyone melts down."
+    ]
+   },
+   {
+    "h": "About the 2024 steam Santa trains",
+    "p": [
+     "Families who rode in 2024 may remember a steam engine. That year the railroad said Minersville would have its only steam-powered Santa trains, behind the small former Jersey Central 0-6-0 No. 113, with tickets sold by Railway Restoration Project 113 and at Minersville Borough Hall on Sunbury Street rather than through the railroad. In 2026, tickets are sold online through Reading & Northern's own Minersville page."
     ]
    }
   ],
@@ -296,30 +567,111 @@
    ],
    [
     "How much are tickets?",
-    "$25 for adults and $9 for children 3 to 12, all standard coach. Children 2 and under get a free ticket."
+    "Grown-ups are $25 and children aged 3 to 12 are $9 in standard coach, the only class. Toddlers 2 and under need a ticket, but it is free."
+   ],
+   [
+    "Is the Minersville Santa train pulled by a steam engine?",
+    "Not in 2026, as far as the railroad's page says. Minersville had steam Santa trains in 2024, behind former Jersey Central No. 113, but this year's page lists standard coach trips."
+   ],
+   [
+    "Can we bring snacks on the Minersville Santa train?",
+    "Yes. Reading & Northern allows your own food and non-alcoholic drinks on board, and every train has restrooms."
+   ],
+   [
+    "What if we miss the Minersville weekend?",
+    "The same Santa train runs from Pittston on December 19 to 22 and from Reading on December 19 to 24, at the same times and fares."
+   ],
+   [
+    "Who is Andy Muller Jr.?",
+    "The founder, owner and CEO of Reading & Northern. He began restoring the railroad's steam engines; No. 425 was back pulling passenger trains by the end of 2007."
+   ],
+   [
+    "Where do I buy Minersville Santa train tickets in 2026?",
+    "Online, on Reading & Northern's Minersville Santa Claus Special page, by clicking the departure under your date. Bring the email confirmation to the station."
+   ],
+   [
+    "Does the Minersville train go somewhere and stop?",
+    "No. It is an 80-minute round trip that comes back to the Minersville station."
+   ],
+   [
+    "Are there restrooms on the Minersville Santa train?",
+    "Yes. Reading & Northern says restrooms are available on all of its trains."
+   ],
+   [
+    "Can grandparents get a visit from Santa too?",
+    "The railroad's Minersville page says Santa visits each child and the young at heart, so grown-ups are not left out."
+   ],
+   [
+    "Does the Minersville train run if it snows?",
+    "Reading & Northern says its trains run year round in all weather."
    ]
   ],
   "teaser": "Reading & Northern's Santa train stops in Minersville on December 12 and 13. Smaller crowds than the big stations, same 80-minute ride with Santa.",
   "sources": [
    "https://www.rbmnrr-passenger.com/santa-minersville",
-   "https://www.rbmnrr-passenger.com/stations"
+   "https://www.rbmnrr-passenger.com/stations",
+   "https://rbmnrr-passenger.com/faq",
+   "https://www.rbmnrr-passenger.com/news/2024/santa-trains",
+   "https://www.rbmnrr.com/history"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-pittston-santa-claus-special": {
   "lede": "In the Wyoming Valley between Scranton and Wilkes-Barre, Reading & Northern runs its Santa Claus Special from the Pittston station on North Main Street for four days, December 19 to 22. It is an 80-minute ride in heated coaches, and Santa visits every child on board.",
   "sections": [
    {
-    "h": "The northern end of the line",
+    "h": "Tickets and boarding",
     "p": [
-     "Pittston is one of Reading & Northern's northern stations. Through the year the railroad runs excursions from here south to Jim Thorpe, down through the mountains toward the Lehigh Gorge, so the Santa train leaves from a station that knows long trips. For families in the Scranton and Wilkes-Barre area, it means a real railroad Christmas ride without driving down to the coal towns farther south.",
-     "The two weekdays, Monday and Tuesday, December 21 and 22, are the ones to watch. Many schools are already on break, and weekday trains tend to be calmer than Saturday."
+     "Departures are at 10:30 am, 1:00 pm and 3:30 pm each day, with boarding 30 minutes before. A family of two adults and two school-age children pays $68, since adults are $25 and children 3 to 12 are $9 in the train's single standard coach class; a toddler 2 or under adds a free ticket."
     ]
    },
    {
-    "h": "Tickets and boarding",
+    "h": "Board at the right station",
     "p": [
-     "Departures are at 10:30 am, 1:00 pm and 3:30 pm each day, with boarding 30 minutes before. All seats are standard coach: $25 for adults and $9 for children 3 to 12, and children 2 and under get a free ticket. Buy online, bring the email confirmation and pick up your tickets at the station."
+     "Pittston's stop is called the Wilkes-Barre/Scranton Regional Railroad Station, at 718 North Main Street, and in 2026 Reading & Northern also runs Santa trains from a separate Wilkes-Barre station on December 23 and 24. The railroad is firm that you must board at the station printed on your ticket, so check that your confirmation says Pittston before you set off, especially if you are using the station's long name in your map app."
+    ]
+   },
+   {
+    "h": "A station the railroad built itself",
+    "p": [
+     "The Pittston station is new. Reading & Northern paid for it with its own money and opened it on May 27, 2023, with weekend excursions to Jim Thorpe. The track here is part of the Lehigh Division, more than 100 miles of mostly former Lehigh Valley Railroad line from Lehighton through Wilkes-Barre and Scranton that the railroad bought in 1996.",
+     "For families in Scranton and Wilkes-Barre that means a modern station with free parking and a real main line, a short drive from home. Older children who like maps can follow the old Lehigh Valley route south from here toward Jim Thorpe, the trip the regular excursions make."
+    ]
+   },
+   {
+    "h": "Your email is not your ticket",
+    "p": [
+     "When you buy online you get an email confirmation, and the railroad says that confirmation is not the actual ticket. Bring it to the station and exchange it for tickets at boarding. Tickets are non-refundable; if your plans change, call the Passenger Department before your date to exchange them. Parking is free at the station."
+    ]
+   },
+   {
+    "h": "Four days, two of them weekdays",
+    "p": [
+     "The Pittston run is Saturday, December 19, through Tuesday, December 22. Monday and Tuesday are the days to look at if school is already out, with three departures each day. Count on 80 minutes on board, so even the last train of the day has you home in time for dinner."
+    ]
+   },
+   {
+    "h": "The longer train from Pittston",
+    "p": [
+     "Pittston is the starting point of Reading & Northern's all-day Pittston to Jim Thorpe excursion, which also picks up at Penobscot Station in Mountain Top and at White Haven and gives you more than four hours in Jim Thorpe. It runs on several December weekends and again on December 27 and 28. If the Santa ride is a hit, that is the next step up for older children."
+    ]
+   },
+   {
+    "h": "Pittston or the new Wilkes-Barre trains",
+    "p": [
+     "Families in the Wyoming Valley have two Reading & Northern Santa stations this year. Pittston runs December 19 to 22. The railroad's Wilkes-Barre Regional Railroad Station at Market Square, 500 Old Train Station Road, is new for 2026 and runs on Wednesday, December 23 and Christmas Eve, at the same three times, with adults at $25 and an introductory $5 fare for children 3 to 12. Pick Pittston for the weekend dates and Wilkes-Barre if you want the cheaper child fare or a ride in the last two days before Christmas."
+    ]
+   },
+   {
+    "h": "Twelve departures over four days",
+    "p": [
+     "Three trains a day for four days gives Pittston twelve Santa departures: Saturday, December 19, Sunday the 20th, Monday the 21st and Tuesday the 22nd. On the weekend the railroad's all-day Pittston to Jim Thorpe excursion is also scheduled from this station, on December 19 and 20, so give yourself a few extra minutes for parking those two days. The weekday trains run on their own."
+    ]
+   },
+   {
+    "h": "On the train",
+    "p": [
+     "Inside, the coaches are heated, holiday music plays and Santa works his way down the train to see each child. Restrooms are on board, and you can bring your own snacks and non-alcoholic drinks. If you are bringing a well-behaved dog, Reading & Northern allows pets free on trips of 80 minutes or less, which this is."
     ]
    }
   ],
@@ -334,15 +686,54 @@
    ],
    [
     "How much is the Pittston Santa train?",
-    "$25 for adults and $9 for children 3 to 12. Children 2 and under get a free ticket."
+    "$68 covers two adults and two children aged 3 to 12: $25 an adult and $9 a child. Children 2 and under need a free ticket."
+   ],
+   [
+    "Where exactly do I board the Pittston Santa train?",
+    "At the Wilkes-Barre/Scranton Regional Railroad Station, 718 North Main Street, Pittston. The railroad's separate Wilkes-Barre station runs its own Santa trains on December 23 and 24."
+   ],
+   [
+    "Can I get a refund on Pittston Santa train tickets?",
+    "No. Tickets are non-refundable, but you can call the Passenger Department before your date to exchange them."
+   ],
+   [
+    "Is parking free at the Pittston station?",
+    "Yes. Reading & Northern says parking is free at all of its boarding locations."
+   ],
+   [
+    "When did the Pittston station open?",
+    "On May 27, 2023. Reading & Northern built it with its own money."
+   ],
+   [
+    "Can I bring snacks on the Pittston Santa train?",
+    "Yes. Reading & Northern allows your own food and non-alcoholic drinks, and there are restrooms on board."
+   ],
+   [
+    "Are there Santa trains in Pittston on a Monday?",
+    "Yes. Monday, December 21 and Tuesday, December 22 both have trains at 10:30 am, 1:00 pm and 3:30 pm."
+   ],
+   [
+    "Can we bring our dog on the Pittston Santa train?",
+    "Yes, if it is well behaved. Reading & Northern allows pets free on excursions of 80 minutes or less."
+   ],
+   [
+    "Is the Pittston station accessible?",
+    "Reading & Northern says not all stations and cars are accessible, so call its Passenger Department before buying if you need help boarding."
+   ],
+   [
+    "What is the nearest Santa train to Scranton on Christmas Eve?",
+    "Reading & Northern's Wilkes-Barre station, at Market Square, runs Santa trains on December 23 and 24 at 10:30 am, 1:00 pm and 3:30 pm."
    ]
   ],
   "teaser": "Four days, December 19 to 22, from Pittston between Scranton and Wilkes-Barre, including two weekdays. 80 minutes in heated coaches with Santa.",
   "sources": [
    "https://www.rbmnrr-passenger.com/santa-pittston",
-   "https://www.rbmnrr-passenger.com/stations"
+   "https://www.rbmnrr-passenger.com/stations",
+   "https://rbmnrr-passenger.com/faq",
+   "https://rbmnrr-passenger.com/schedule",
+   "https://www.rbmnrr.com/history"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-bellefonte": {
   "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19.",
@@ -659,6 +1050,12 @@
     ]
    },
    {
+    "h": "Who is on board",
+    "p": [
+     "This is the WK&S's big Christmas weekend, and it brings the whole cast: Santa, Mrs. Claus, Frosty the Snowman and the elves. Santa walks through the train handing a free gift to each child, and the railroad promises special treats for everyone on board, grown-ups included. The train, the gift shop and the restrooms are all heated, so a cold Berks County morning is fine. Bring a camera: with Frosty and Mrs. Claus on the train there are more photo chances than on a Santa-only ride."
+    ]
+   },
+   {
     "h": "A small Reading branch line in the Berks County hills",
     "p": [
      "The WK&S runs on three and a half miles of the Reading Company's old Schuylkill and Lehigh branch, a farm line locals nicknamed the Slow and Lonesome. The round trip passes fields and an orchard, crosses Ontelaunee Creek and runs through the old towns of Trexler and Wanamakers, and the curves are sharp enough to see your own train from the window.",
@@ -678,6 +1075,12 @@
      "Special event sales are final and there are no refunds. If you cannot use your Santa tickets, the railroad honors them on any regularly scheduled train within 12 months of the original date. Coupons, discounts and group rates do not apply to special events, and trips run rain or shine.",
      "The coaches are not ADA accessible because of the age of the equipment, and the railroad asks families with special needs to contact it ahead so it can try to help."
     ]
+   },
+   {
+    "h": "Picking an hour",
+    "p": [
+     "With a train every hour from 11 am to 3 pm and a 40-minute round trip, you can fit the ride around a nap or lunch either side. The 11 am train has the morning light on the fields; the 3 pm train is the last of the day. You can board up to 15 minutes before departure, and arriving a little earlier leaves time for the model railroad in the yellow coach before you ride."
+    ]
    }
   ],
   "qa": [
@@ -696,6 +1099,14 @@
    [
     "What if we cannot make our WK&S Santa train?",
     "There are no refunds, but unused special event tickets are honored on any regularly scheduled WK&S train within 12 months."
+   ],
+   [
+    "Is Frosty on the Kempton Santa train?",
+    "Yes. Santa, Mrs. Claus, Frosty the Snowman and the elves all ride the Santa Claus Express."
+   ],
+   [
+    "How long is the WK&S Santa train?",
+    "The railroad's round trip is about 40 minutes."
    ]
   ],
   "teaser": "One weekend only, December 5 and 6: a 40-minute ride on an old Reading farm branch with Santa, Mrs. Claus, Frosty and the elves, a gift for every child, and the model railroad open in the yellow coach.",
@@ -704,7 +1115,7 @@
    "https://kemptontrain.com/about-the-railroad/",
    "https://kemptontrain.com/faqs/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-kempton-mrs-claus-bakery": {
   "lede": "A Night with Mrs. Claus at the North Pole Bakery is the Wanamaker, Kempton and Southern's one-evening Christmas trip, on Friday, December 4 only. Families ride a caboose from Kempton, singing on the way, to a bakery where Mrs. Claus has cookies ready to decorate, hot chocolate poured and a Christmas story to read.",
@@ -714,6 +1125,12 @@
     "p": [
      "The train leaves Kempton at 4:30, 5:15, 6:00 and 6:45 pm on December 4, and reservations are required. Because the trip runs in a caboose, each departure is small, so book as soon as you know your evening; the railroad sells these tickets only on its own website and does not accept tickets from third parties.",
      "Adults and children 3 to 11 are $18 each, and children 2 and under are $2. Collect your printed ticket at the Kempton ticket office before boarding: the confirmation email does not get you on the train. Trains leave on time."
+    ]
+   },
+   {
+    "h": "A ride in the dark",
+    "p": [
+     "Every departure on this night leaves between 4:30 and 6:45 pm in early December, so the trip runs at dusk or in full dark. That changes the feel of the WK&S: instead of farm fields and Ontelaunee Creek, children see the lit station and the glow of the caboose windows. The 4:30 pm train is the one with the last bit of daylight, and the 6:45 pm train is the latest and darkest, back in time for a later bedtime. Departures are 45 minutes apart, so the whole evening is four small groups rather than one big crowd."
     ]
    },
    {
@@ -729,6 +1146,24 @@
      "There are no restrooms on the train, so use the heated restrooms at the station first. Outside of the bakery's own cookies and cocoa, the railroad allows only bottled water on its cars. The station snack shack takes cash only, and parking is free beside the station at 42 Community Center Drive.",
      "Special event tickets are final with no refunds, but an unused ticket is good on any regular WK&S train within 12 months. The historic cars are not ADA accessible; the railroad asks families with special needs to get in touch first. If you would rather meet Santa himself, the same railroad's Santa Claus Express runs the next two days, December 5 and 6."
     ]
+   },
+   {
+    "h": "Who it suits",
+    "p": [
+     "This is a gentle evening for preschoolers and early school-age children: a short caboose ride, a cookie to decorate, cocoa and a story read aloud. The railroad's own page invites children to bring Mommy and Daddy, and parents sit with their child at the decorating table. A child under 3 rides for $2, so younger siblings can come along cheaply even if they only eat the cookie. Wear clothes that can take some icing, and bring wipes for sticky hands before the ride back."
+    ]
+   },
+   {
+    "h": "Mrs. Claus on Friday, Santa on the weekend",
+    "p": [
+     "December 4 is the Friday before the WK&S Santa Claus Express weekend, so a family can do both: Mrs. Claus and the bakery on Friday evening, then Santa, Frosty and the elves on Saturday or Sunday daytime trains. At $18 a ticket for anyone 3 and older, both events for two adults and two children come to $144. Gift certificates, bought online under Buy Tickets, can be used toward either; present them when you buy."
+    ]
+   },
+   {
+    "h": "Paying and getting there",
+    "p": [
+     "Special event tickets are sold only on the railroad's website, and the railroad takes Visa, Mastercard, Discover and cash. The station is at 42 Community Center Drive in Kempton, in the northern tip of Berks County, with free parking right next to it. Leave a little extra time on a dark country road, since trains leave on schedule and cannot wait for latecomers."
+    ]
    }
   ],
   "qa": [
@@ -743,6 +1178,18 @@
    [
     "How much are Mrs. Claus bakery train tickets?",
     "$18 for adults and children 3 to 11, and $2 for children 2 and under. Reservations are required on the railroad's website."
+   ],
+   [
+    "Is A Night with Mrs. Claus after dark?",
+    "Yes. Caboose trips leave at 4:30, 5:15, 6:00 and 6:45 pm on December 4, so the ride is at dusk or in the dark."
+   ],
+   [
+    "Does Santa come to the Mrs. Claus night?",
+    "The railroad's page describes Mrs. Claus, the bakery, cookies, hot chocolate and a story. For Santa, book the Santa Claus Express on December 5 or 6."
+   ],
+   [
+    "How much is the Mrs. Claus night for a baby?",
+    "Children 2 and under are $2."
    ]
   ],
   "teaser": "One Friday evening, December 4: a singing caboose ride from Kempton to Mrs. Claus's bakery for cookie decorating, hot chocolate and a Christmas story.",
@@ -751,7 +1198,7 @@
    "https://kemptontrain.com/about-the-railroad/",
    "https://kemptontrain.com/faqs/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-03"
  },
  "pa-kutztown": {
   "lede": "The Allentown and Auburn Railroad runs its Santa trains from the Kutztown train station at 232 Railroad Street, an 8-mile round trip through Berks County farm country to Topton and back in a little over an hour. Santa and Mrs. Claus ride along, every child gets a candy cane, and the train is small enough that you pick your own car on the platform.",
@@ -1336,44 +1783,93 @@
   "checked": "2026-12-02"
  },
  "pa-tunkhannock-santa-claus-special": {
-  "lede": "Reading and Northern opened its 2026 Santa Claus Special season in Tunkhannock on Thanksgiving weekend, Saturday November 28 and Sunday November 29, from Riverside Park. Those trains have run. If you missed them, the same 80-minute Santa train, at the same fares, still runs from Pittston and from Wilkes-Barre before Christmas.",
+  "lede": "Reading & Northern opened its 2026 Santa Claus Special tour in Tunkhannock, the Wyoming County seat northwest of Scranton, on Thanksgiving weekend: Saturday, November 28 and Sunday, November 29, from Riverside Park. Those six trains have run. This page keeps what the Tunkhannock ride was like and points you to the nearest Santa trains still to come before Christmas.",
   "sections": [
    {
     "h": "What the Tunkhannock train was",
     "p": [
-     "Each 80-minute round trip left at 10:30 am, 1:00 pm or 3:30 pm. Santa visited every child in heated standard coaches while holiday music played. Reading and Northern Santa trains are standard coach only, at $25 for adults and $9 for children 3 to 12, with a free ticket for children 2 and under, and boarding begins 30 minutes before departure."
+     "Three trains a day left Riverside Park, at 10:30 am, 1:00 pm and 3:30 pm, each an 80-minute round trip in heated standard coaches with holiday music and Santa stopping to see every child. Fares were the railroad's usual Santa prices: $25 an adult, $9 a child from 3 to 12, and a free ticket for children 2 and under. Boarding began half an hour before each departure.",
+     "Tunkhannock did one thing the other stops do not. Besides buying online, families could buy tickets in person, cash or check only, at Greenwood's Furniture on East Tioga Street, and park in town for the walk to the park."
     ]
    },
    {
-    "h": "The closest Santa trains still to come",
+    "h": "Why the tour starts here",
     "p": [
-     "Pittston is the nearest: trains leave the Pittston station at 718 North Main Street at 10:30 am, 1:00 and 3:30 pm on December 19, 20, 21 and 22, 2026, with the same 80-minute ride, the same fares and Santa visiting each child in warm coaches. Buy online by departure time, bring your email confirmation, and pick up your tickets at the station.",
-     "Wilkes-Barre is new for 2026: trains leave the Wilkes-Barre Regional Railroad Station at Market Square, 500 Old Train Station Road, at 10:30 am, 1:00 and 3:30 pm on Wednesday December 23 and Thursday December 24. Adults are $25 and children 3 to 12 pay a special introductory $5. Reading and Northern also runs Santa trains from Reading from December 19 to 24 and from Jim Thorpe on the Lehigh Gorge line on 13 dates up to Christmas Eve, all listed on its Santa Claus Specials page."
+     "Tunkhannock is not a passenger town for Reading & Northern the rest of the year; it is freight country. The railroad built a sand terminal here on open land in 2021, the first unit train arrived in May 2022, and the terminal handled 2,000 carloads in 2025. Its main line reaches on to Mehoopany, the far end of a system of more than 400 miles that starts in Reading.",
+     "In 2024 the railroad said it ran the Tunkhannock Santa trains together with the Tunkhannock Business & Professional Association, as its first community trains of the season. That partnership is why a small riverside town gets a full Santa train on Thanksgiving weekend."
     ]
    },
    {
-    "h": "About the railroad",
+    "h": "Still to come: Pittston",
     "p": [
-     "The Reading Blue Mountain and Northern is a working freight railroad that runs passenger excursions from several towns on its system. Its Santa tour moves along that system through the season, starting in Tunkhannock and finishing on Christmas Eve in Reading, Wilkes-Barre and Jim Thorpe. The passenger department notes that ADA lifts are only at Jim Thorpe station, so families who need step-free boarding should choose the Lehigh Gorge Santa trains."
+     "The nearest Santa trains left on the same railroad run from the Pittston station at 718 North Main Street on December 19 to 22. It is the same ride as Tunkhannock's, at the same fares and times."
+    ]
+   },
+   {
+    "h": "Still to come: Wilkes-Barre, Reading and Jim Thorpe",
+    "p": [
+     "New for 2026, the railroad's Wilkes-Barre Regional Railroad Station at Market Square, 500 Old Train Station Road, runs Santa trains on Wednesday, December 23 and Christmas Eve, with an introductory $5 fare for children 3 to 12. Farther south, Reading Outer Station has them every day from December 19 to 24, and the railroad's Lehigh Gorge line out of Jim Thorpe has Santa on thirteen December dates, the last of them Christmas Eve.",
+     "Jim Thorpe is worth knowing about for one more reason: the passenger department says its ADA lifts are only at the Jim Thorpe station, so families who need step-free boarding should choose the Lehigh Gorge Santa trains."
+    ]
+   },
+   {
+    "h": "For next Thanksgiving",
+    "p": [
+     "If you want to ride from Tunkhannock next year, watch the railroad's Santa Claus Specials page in the fall, since this stop opens the season and its dates come early."
+    ]
+   },
+   {
+    "h": "If you choose Jim Thorpe instead",
+    "p": [
+     "The Lehigh Gorge Scenic Railway's Santa Claus Specials run on December 4 to 6, 11 to 13 and 18 to 24, at the same three times, and they offer more choice of seats than the community trains did: standard coach at the usual $25 and $9, Crown Class at $27 and $10, the Vista Class dome at $35 and $21, and a First Class lounge at $54 and $45 with a snack and drink. Children 2 and under get a free ticket in any class. Seating is first come, first served, so a big family should board early.",
+     "Plan for parking. The railroad recommends arriving at least an hour before departure in Jim Thorpe, because all of the town's parking is owned and run by Carbon County rather than the railroad, and December is a peak time."
     ]
    }
   ],
   "qa": [
    [
     "Is the Tunkhannock Santa train still running in 2026?",
-    "No. Reading and Northern ran it on November 28 and 29, 2026. Its next Santa trains near Tunkhannock leave Pittston on December 19 to 22."
+    "No. Reading & Northern ran it on November 28 and 29, 2026. The nearest Santa trains still to come leave Pittston on December 19 to 22."
    ],
    [
-    "Where is the nearest Reading and Northern Santa train to Tunkhannock?",
-    "Pittston, from the station at 718 North Main Street, on December 19, 20, 21 and 22, 2026, at 10:30 am, 1:00 and 3:30 pm."
+    "Where did the Tunkhannock Santa train leave from?",
+    "Riverside Park in Tunkhannock, with parking in town."
    ],
    [
-    "How much is a Reading and Northern Santa Claus Special?",
-    "$25 for adults and $9 for children 3 to 12 in standard coach. Children 2 and under get a free ticket."
+    "Could you buy Tunkhannock tickets in person?",
+    "Yes. Besides online sales, tickets were sold at Greenwood's Furniture on East Tioga Street, cash or check only."
    ],
    [
     "Is there a Reading and Northern Santa train on Christmas Eve?",
-    "Yes. On December 24, 2026, Santa trains leave Wilkes-Barre, Reading and Jim Thorpe at 10:30 am, 1:00 and 3:30 pm."
+    "Yes. On December 24, 2026, Santa trains leave Wilkes-Barre, Reading and Jim Thorpe."
+   ],
+   [
+    "Which Reading and Northern Santa train has step-free boarding?",
+    "The Lehigh Gorge Scenic Railway trains from Jim Thorpe. The railroad says its ADA lifts are only at the Jim Thorpe station."
+   ],
+   [
+    "Does Reading and Northern have freight in Tunkhannock?",
+    "Yes. It opened a sand terminal there, with the first unit train in May 2022 and 2,000 carloads in 2025."
+   ],
+   [
+    "How much is the Lehigh Gorge Santa train?",
+    "Standard coach is $25 for adults and $9 for children 3 to 12; Crown Class, the Vista dome and the First Class lounge cost more. Children 2 and under ride free."
+   ],
+   [
+    "Is Wilkes-Barre a new Santa train stop?",
+    "Yes. Reading and Northern says 2026 is Santa's first year visiting Wilkes-Barre, on December 23 and 24."
+   ],
+   [
+    "Who ran the Tunkhannock Santa trains with the railroad?",
+    "In 2024 Reading and Northern said it ran them together with the Tunkhannock Business & Professional Association, as the first community Santa trains of the season."
+   ],
+   [
+    "How early should we get to Jim Thorpe for a Santa train?",
+    "The railroad recommends at least an hour before departure, because Jim Thorpe's parking is run by Carbon County and fills up at holiday time."
+   ],
+   [
+    "Is there a dome car on any Reading and Northern Santa train?",
+    "Yes, on the Lehigh Gorge Santa trains from Jim Thorpe: Vista Class dome seats are $35 for adults and $21 for children 3 to 12."
    ]
   ],
   "teaser": "Reading and Northern's Tunkhannock Santa trains ran on Thanksgiving weekend. The same 80-minute Santa ride still runs from Pittston on December 19 to 22 and from Wilkes-Barre on December 23 and 24.",
@@ -1382,9 +1878,11 @@
    "https://www.rbmnrr-passenger.com/santa-pittston",
    "https://www.rbmnrr-passenger.com/santa-claus-special-wilkesbarre",
    "https://www.lgsry.com/faqs",
-   "https://www.lgsry.com/holiday-trains"
+   "https://www.lgsry.com/holiday-trains",
+   "https://www.rbmnrr.com/history",
+   "https://www.rbmnrr-passenger.com/news/2024/santa-trains"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "book": "https://www.rbmnrr-passenger.com/santa-claus-special"
  },
  "pa-williamsgrove": {
