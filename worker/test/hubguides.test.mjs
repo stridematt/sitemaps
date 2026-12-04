@@ -36,20 +36,21 @@ t('the guide list comes from the hub data: flagship cities only, with their stat
   assert.ok(!L.some((x) => x.name === 'Brooklyn'), 'a city with no flagship guide is not listed');
 });
 
-t('one plain HTML section, before the kinds of events, linked from the page menu, the same for everyone', () => {
+t('one plain HTML section, after the kinds of events, linked from the page menu, the same for everyone', () => {
   const o = hubCityGuides(page());
   assert.equal((o.match(/id="city-guides"/g) || []).length, 1);
-  assert.ok(o.indexOf('id="city-guides"') < o.indexOf('id="by-kind"'));
-  assert.ok(o.includes('<a href="#city-guides">City guides</a><a href="#by-kind">'));
+  assert.ok(o.indexOf('id="city-guides"') > o.indexOf('id="by-kind"'));
+  assert.ok(/<a href="#by-kind">[^<]*<\/a><a href="#city-guides">All city guides<\/a>/.test(o));
   for (const u of [HOU, AUS, CHI]) assert.ok(o.includes(`href="${u}"`), u);
   assert.ok(o.includes('href="/christmas-events/texas"') && o.includes('href="/christmas-events/illinois"'));
-  assert.ok(/Houston<\/a> <small>54 events<\/small>/.test(o) && /Chicago<\/a> <small>1 event<\/small>/.test(o));
-  assert.ok(o.includes('guides for 3 cities in 2 states'));
+  assert.ok(/Houston<\/a> <small>54<\/small>/.test(o) && /Chicago<\/a> <small>1<\/small>/.test(o));
+  assert.ok(/<h3 class="xn-cg__st"><a href="\/christmas-events\/texas">Texas<\/a><\/h3>/.test(o), 'each state is a heading linking its state guide');
+  assert.ok(o.includes('3 city guides by state') && o.includes('3 fact-checked city guides across 2 states'));
   const sec = o.slice(o.indexOf('id="city-guides"'));
   assert.ok(sec.indexOf('>Illinois<') < sec.indexOf('>Texas<'), 'states in A to Z order');
   assert.ok(sec.indexOf('>Austin<') < sec.indexOf('>Houston<'), 'cities in A to Z order');
-  assert.ok(o.includes('id="xn-cg-near"') && /id="xn-cg-near"[^>]*hidden/.test(o), 'the closest-to-you line starts hidden');
-  assert.ok(o.indexOf('id="xn-cg-css"') < o.indexOf('</head>') && o.includes('id="xn-cg-js"'));
+  assert.ok(!o.includes('xn-cg-near') && !o.includes('xn-cg-js'), 'no closest-to-you line: the search does that now');
+  assert.ok(o.indexOf('id="xn-cg-css"') < o.indexOf('</head>'));
   assert.equal(hubCityGuides(o), o, 'added once');
 });
 

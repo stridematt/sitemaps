@@ -181,22 +181,19 @@ function hubGuideList(D) {
   return out;
 }
 __name(hubGuideList, "hubGuideList");
-var HUB_CG_CSS = `<style id="xn-cg-css">.xn-cg__near{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#eef3ef;color:#24392f;font:700 16px/1.5 "Nunito",sans-serif}.xn-cg__near a{color:#b8443a;text-decoration:underline;text-underline-offset:2px}.xn-cg__near small{font-weight:600;color:#5f5650}.xn-cg{list-style:none!important;margin:0 0 14px!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.xn-cg>li{margin:0!important;padding:12px 14px!important;border:1px solid rgba(43,38,34,.12);border-radius:14px;background:#fff;font:500 15px/1.5 "Nunito",sans-serif}.xn-cg>li::before{display:none!important;content:none!important}.xn-cg__st{display:block;margin:0 0 4px;font:600 17px/1.3 "Fraunces",Georgia,serif;color:#24392f!important;text-decoration:none!important}.xn-cg__st:hover{text-decoration:underline!important}.xn-cg__c{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0;padding:0;list-style:none!important}.xn-cg__c li{margin:0!important;padding:0!important}.xn-cg__c li::before{display:none!important;content:none!important}.xn-cg__c a{color:#b8443a;font-weight:800;text-decoration:underline;text-underline-offset:2px}.xn-cg__c small{color:#6b6259;font-weight:600;white-space:nowrap}@media (max-width:560px){.xn-cg{grid-template-columns:1fr}}</style>`;
-var HUB_CG_JS = `<script data-cfasync="false" id="xn-cg-js">(function(){var box=document.getElementById("xn-cg-near");if(!box||!window.fetch)return;var L=[].slice.call(document.querySelectorAll("#city-guides a[data-lat]"));if(!L.length)return;
-fetch("/christmas-train-rides/near.json",{credentials:"omit"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||j.lat==null)return;var R=Math.PI/180,d=function(a){var la=+a.getAttribute("data-lat"),lo=+a.getAttribute("data-lng"),x=Math.sin((la-j.lat)*R/2),y=Math.sin((lo-j.lng)*R/2);return 7918*Math.asin(Math.sqrt(x*x+Math.cos(j.lat*R)*Math.cos(la*R)*y*y))};
-var s=L.map(function(a){return{a:a,d:d(a)}}).sort(function(p,q){return p.d-q.d}).slice(0,3);if(s[0].d>400)return;var e=function(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
-box.innerHTML="Closest to you: "+s.map(function(x){var n=x.a.getAttribute("data-n");return'<a href="'+e(x.a.getAttribute("href"))+'">'+e(x.a.textContent)+"</a>"+(n&&n!=="0"?" <small>("+e(n)+(n==="1"?" event":" events")+", about "+Math.max(5,Math.round(x.d/5)*5)+" miles)</small>":" <small>(about "+Math.max(5,Math.round(x.d/5)*5)+" miles)</small>")}).join(", ");box.hidden=false}).catch(function(){})})();</script>`;
+var HUB_CG_CSS = `<style id="xn-cg-css">.xn-cg{list-style:none!important;margin:6px 0 14px!important;padding:0!important;columns:3 280px;column-gap:28px}.xn-cg__row{break-inside:avoid;margin:0 0 14px!important;padding:0!important}.xn-cg__row::before{display:none!important}.xn-cg__st{margin:0 0 3px!important;font:800 17px/1.3 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important}.xn-cg__st a{color:#2b2622!important;text-decoration:none!important}.xn-cg__st a:hover{color:#b8443a!important;text-decoration:underline!important}.xn-cg__c{margin:0!important;font:600 15px/1.65 "Nunito",sans-serif!important;color:#5f5650}.xn-cg__c a{color:#b8443a!important;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}.xn-cg__g{white-space:nowrap}.xn-cg__c small{font-size:12px;font-weight:700;color:#8a8079;margin-left:2px}.xn-cg__more{margin-top:4px!important}</style>`;
 function hubCityGuidesHtml(list) {
   if (!list || list.length < 3) return "";
   const byState = new Map();
   for (const g of list) { if (!byState.has(g.state)) byState.set(g.state, { url: g.stateUrl, list: [] }); byState.get(g.state).list.push(g); }
   const states = [...byState.entries()].sort((a, b) => a[0].localeCompare(b[0], "en"));
-  const n = list.length, s = states.length;
-  const li = states.map(([name, st]) => `<li><a class="xn-cg__st" href="${escAttr(st.url)}">${escText(name)}</a><ul class="xn-cg__c" role="list">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<li><a href="${escAttr(g.url)}"${g.lat != null && g.lng != null ? ` data-lat="${g.lat}" data-lng="${g.lng}"` : ""} data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)} ${g.n === 1 ? "event" : "events"}</small>` : ""}</li>`).join("")}</ul></li>`).join("");
-  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">Near you</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events near you, city by city</h2>`
-    + `<p class="rtt-hx__p">Our fact-checked guides for ${n} cities in ${s} ${s === 1 ? "state" : "states"}. Each one lists the Christmas events we could confirm in and around the city for 2026, with dates, prices, what&rsquo;s free and a link to every host. Tap a state for every town we cover there.</p>`
-    + `<p class="xn-cg__near" id="xn-cg-near" aria-live="polite" hidden></p><ul class="xn-cg" role="list">${li}</ul>`
-    + `<p class="rtt-hx__p">Not on the list yet? <a href="#find">Search for your town</a> or open your state above. Here is <a href="/how-we-verify-christmas-events">how we check every event</a>.</p></section>`;
+  const n = list.length, s = states.length, ev = list.reduce((a, g) => a + (g.n || 0), 0);
+  // one compact line per state: the state guide, then its city guides (A to Z) with their event counts
+  const li = states.map(([name, st]) => `<li class="xn-cg__row"><h3 class="xn-cg__st"><a href="${escAttr(st.url)}">${escText(name)}</a></h3><p class="xn-cg__c">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<span class="xn-cg__g"><a href="${escAttr(g.url)}" data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)}</small>` : ""}</span>`).join('<span aria-hidden="true"> · </span>')}</p></li>`).join("");
+  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">Every city guide</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events near you: ${n} city guides by state</h2>`
+    + `<p class="rtt-hx__p">${ev ? `${num(ev)} Christmas events in ` : ""}${n} fact-checked city guides across ${s} ${s === 1 ? "state" : "states"}, each with the events we confirmed in and around the city for 2026: dates, times, prices, what&rsquo;s free and a link to every host. Open a state for every town we cover there, or <a href="#find">search by town, ZIP code, kind of event or date</a>.</p>`
+    + `<ul class="xn-cg" role="list">${li}</ul>`
+    + `<p class="rtt-hx__p xn-cg__more">Your town is not listed? <a href="#find">Search for it</a> and we show the closest guides, Christmas trains and Christmas Eve services. Here is <a href="/how-we-verify-christmas-events">how we check every event</a>.</p></section>`;
 }
 __name(hubCityGuidesHtml, "hubCityGuidesHtml");
 function hubGuidesLd(html, list) {
@@ -233,12 +230,16 @@ function hubCityGuides(html) {
   let D; try { D = JSON.parse(m[1]); } catch (e) { return html; }
   const list = hubGuideList(D), sec = hubCityGuidesHtml(list); if (!sec) return html;
   let out = String(html);
-  const at = out.search(/<section class="rtt-hx__sec" id="by-kind"/), faq = out.search(/<section class="xn-qa" id="faq"/);
-  const where = at >= 0 ? at : faq; if (where < 0) return html;
+  // Dec 3 2026: after "Christmas events by kind" (the search above now finds the guide near the reader); the links
+  // stay plain HTML for Google
+  const kind = out.search(/<section class="rtt-hx__sec" id="by-kind"/), faq = out.search(/<section class="xn-qa" id="faq"/);
+  let where = -1;
+  if (kind >= 0) { const e = out.indexOf("</section>", kind); if (e > 0) where = e + 10; }
+  if (where < 0) where = faq; if (where < 0) return html;
   out = out.slice(0, where) + sec + out.slice(where);
-  out = out.replace(/(<nav class="rtt-hx__nav"[^>]*>)/, '$1<a href="#city-guides">City guides</a>');
+  out = out.replace(/(<nav class="rtt-hx__nav"[^>]*>[\s\S]*?<a href="#by-kind">[^<]*<\/a>)/, '$1<a href="#city-guides">All city guides</a>');
+  if (!out.includes('href="#city-guides"')) out = out.replace(/(<nav class="rtt-hx__nav"[^>]*>)/, '$1<a href="#city-guides">All city guides</a>');
   const h = out.search(/<\/head>/i); if (h > 0) out = out.slice(0, h) + HUB_CG_CSS + out.slice(h);
-  const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + HUB_CG_JS + out.slice(b);
   return hubGuidesLd(out, list);
 }
 __name(hubCityGuides, "hubCityGuides");
