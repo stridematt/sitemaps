@@ -3338,7 +3338,7 @@ function trHubFaq(T, day) {
 }
 function trHubFaqHtml(qa) {
   return `<section class="rtt-hx__sec" id="faq" aria-labelledby="faq-h"><p class="rtt-hx__eb">Good to know</p><h2 class="rtt-hx__h" id="faq-h">Christmas trains near you: questions families ask</h2>
-<div class="rtt-lp__faq rtt-hx__faq">${qa.map(([q, a]) => `<details><summary>${trEsc(q)}</summary><p>${a}</p></details>`).join("")}</div></section>`;
+<div class="rtt-lp__faq rtt-hx__faq">${(() => { const d = qa.map(([q, a]) => `<details><summary>${trEsc(q)}</summary><p>${a}</p></details>`); return d.length > 10 ? d.slice(0, 8).join("") + `<details class="rtt-gd__more"><summary>Show all ${d.length} questions</summary>${d.slice(8).join("")}</details>` : d.join(""); })()}</div></section>`;
 }
 var trPlain = (h) => String(h).replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&rsquo;/g, "’").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
 // the search's ride list (#xm-data): every ride links to its own page, no railroad links, and rides missing from the
@@ -3535,13 +3535,11 @@ function trHubLayer(html, T) {
   const wk = trWeekend(day), wkL = T.uniq.filter((t) => trRunsOn(t, wk).length && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || (b.santa - a.santa) || a.name.localeCompare(b.name));
   const today = T.uniq.filter((t) => trDayState(t, trLocal(t.tz).day) === "runs" && !t.sold_out).sort((a, b) => (b.licensed - a.licensed) || a.name.localeCompare(b.name));
   const wkSt = [...T.uniq.filter((t) => trRunsOn(t, wk).length).reduce((m, t) => m.set(t.state, (m.get(t.state) || 0) + 1), new Map()).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
-  const block = `${TR_CSS}<section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-near" data-tr-near>
-<h2 class="rtt-tr__h2" id="tr-near">Christmas trains near you <span data-tr-where></span></h2>
-<p class="rtt-tr__lede" data-tr-lede>Rally checked <b>${c.trains} Christmas train rides</b> in ${nS} states for ${TR_YEAR}: ${c.licensed} licensed Polar Express rides and ${c.santa} with Santa. <b>${c.weekend} run this weekend.</b></p>
-<ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
-<h2 class="rtt-tr__h2" id="tr-today">Running today${today.length ? ` <span class="rtt-tr__n">${today.length}</span>` : ""}</h2>
-<p class="rtt-tr__lede" data-tr-today-lede>${today.length ? `${trPlural(today.length, "Christmas train")} run${today.length === 1 ? "s" : ""} today, ${trDateLong(day)}.` : `No Christmas trains run today, ${trDateLong(day)}. These run next.`}</p>
-<ul class="rtt-tr__list" role="list" data-tr-today>${(today.length ? today : trSoonest(T.uniq, day)).slice(0, 6).map((t) => trRow(t, day, { withState: true })).join("")}</ul>
+  // Dec 4 2026 (Matt: "make sure everything is next level"): the search above already lists the rides near the visitor,
+  // closest first, so the second "near you" list (located separately, so it could name another city) and the "running
+  // today" list go; the "$1" house card and the how-it-works steps go too. This weekend by state, the city pages and
+  // Christmas Live stay.
+  const block = `${TR_CSS}<style>.rtt-house-ad,.rtt-ad.rtt-ha-in{display:none!important}.rtt-hx details.rtt-gd__more{margin:0!important;padding:0!important;border:0!important;background:none!important}.rtt-hx details.rtt-gd__more>summary{display:flex;justify-content:center;align-items:center;min-height:46px;margin:14px 0 0;padding:11px 16px;border-radius:14px;background:#152033;color:#fff;font:800 14.5px/1.25 "Nunito",sans-serif;cursor:pointer;list-style:none}.rtt-hx details.rtt-gd__more>summary::-webkit-details-marker{display:none}.rtt-hx details.rtt-gd__more>summary::after{display:none!important}.rtt-hx details.rtt-gd__more[open]>summary{display:none}</style><section class="rtt-tr" id="rtt-tr-hub" aria-labelledby="tr-wk" data-tr-near>
 <h2 class="rtt-tr__h2" id="tr-wk">Christmas trains this weekend</h2>
 <p class="rtt-tr__lede">${c.weekend ? `${trPlural(c.weekend, "train")} run this weekend in ${trPlural(wkSt.length, "state")}. Each state's weekend page has the times and what's sold out.` : "Each state's weekend page has the times and what's sold out."}</p>
 <div class="rtt-tr__chips">${(wkSt.length ? wkSt : [...T.byState.keys()].map((s) => [s, 0])).slice(0, 18).map(([st, n]) => `<a class="rtt-tr__chip" href="${trWkUrl(st)}">${trEsc(TR_STATE_NAMES[(T.byState.get(st) || [{}])[0].st] || st)}${n ? ` <b>${n}</b>` : ""}</a>`).join("")}</div>
@@ -3569,7 +3567,7 @@ ${trMetroChips(T)}` : ""}
   if (hfB && cxB && cxB[0] > hfB[1]) {
     const mapB = trBlock(out, out.indexOf('<section class="xm-map"'), "section");
     const from = mapB ? mapB[1] : hfB[0];
-    const between = out.slice(mapB ? mapB[1] : hfB[0], hfB[0]); // the how-it-works steps (kept), the promo templates (gone already)
+    const between = out.slice(mapB ? mapB[1] : hfB[0], hfB[0]).replace(/<ol class="xm-steps"[\s\S]*?<\/ol>/, ""); // the how-it-works steps go; the promo templates went already
     const hfH = trHubRegions(out.slice(hfB[0], hfB[1]), true), cxH = trHubTowns(out.slice(cxB[0], cxB[1]), T);
     const nav = `<nav class="rtt-hx__nav" aria-label="On this page"><a href="#by-kind">Kinds of trains</a><a href="#states">By state</a><a href="#by-town">Town by town</a><a href="#faq">Questions</a><a href="#more-train-trips">More train trips</a></nav>`;
     const qa = trHubFaq(T, day);
@@ -3742,6 +3740,10 @@ function trByStateLayer(html, T) {
   out = out.replace("</head>", `<script type="application/ld+json" id="rtt-tr-ld">${trJson({ "@context": "https://schema.org", "@graph": [trBreadcrumb(url, [["Home", "/"], ["Christmas Train Rides", TR_HUB], ["By state", "/blog/christmas-train-rides-by-state"]]),
     { "@type": "ItemList", "@id": url + "#states", name: `Christmas train rides by state, ${TR_YEAR}`, numberOfItems: T.byState.size, itemListElement: [...T.byState.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([st, l], i) => ({ "@type": "ListItem", position: i + 1, name: `Christmas train rides in ${TR_STATE_NAMES[l[0].st]} (${l.length})`, url: TR_SITE + trGuideUrl(st) })) }] })}</script></head>`);
   out = trNoOutbound(out, T.list);
+  // Dec 4 2026: the same Rally header as the state guides (breadcrumb first, no Squarespace category tab or date), and
+  // no string of lights, "$1" house card or tag line
+  try { out = trGuideTop(out, "By state", T.uniq, day); } catch (e) { console.log("by-state top", e && e.message); }
+  out = out.replace("</head>", "<style>svg.rtt-lights,.rtt-post>.rtt-house-ad,.rtt-post>.rtt-ad--ftop.rtt-ha-in,.blog-item-wrapper .blog-meta-item--tags{display:none!important}</style></head>");
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + TR_NEAR_JS.replace("rtt-tr-near-js", "rtt-tr-near-js-b") + out.slice(b);
   return out;
 }
