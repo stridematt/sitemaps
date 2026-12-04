@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy } from "./hubnet.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -193,8 +193,8 @@ function hubCityGuidesHtml(list) {
   const n = list.length, s = states.length, ev = list.reduce((a, g) => a + (g.n || 0), 0);
   // one compact line per state: the state guide, then its city guides (A to Z) with their event counts
   const li = states.map(([name, st]) => `<li class="xn-cg__row"><h3 class="xn-cg__st"><a href="${escAttr(st.url)}">${escText(name)}</a></h3><p class="xn-cg__c">${st.list.sort((a, b) => a.name.localeCompare(b.name, "en")).map((g) => `<span class="xn-cg__g"><a href="${escAttr(g.url)}" data-n="${g.n}">${escText(g.name)}</a>${g.n ? ` <small>${num(g.n)}</small>` : ""}</span>`).join('<span aria-hidden="true"> · </span>')}</p></li>`).join("");
-  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">Every city guide</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events near you: ${n} city guides by state</h2>`
-    + `<p class="rtt-hx__p">${ev ? `${num(ev)} Christmas events in ` : ""}${n} fact-checked city guides across ${s} ${s === 1 ? "state" : "states"}, each with the events we confirmed in and around the city for 2026: dates, times, prices, what&rsquo;s free and a link to every host. Open a state for every town we cover there, or <a href="#find">search by town, ZIP code, kind of event or date</a>.</p>`
+  return `<section class="rtt-hx__sec" id="city-guides" aria-labelledby="xn-cg-h"><p class="rtt-hx__eb">In-depth city guides</p><h2 class="rtt-hx__h" id="xn-cg-h">Christmas events by city: ${n} in-depth guides, by state</h2>`
+    + `<p class="rtt-hx__p">${ev ? `${num(ev)} Christmas events in ` : ""}${n} in-depth city guides across ${s} ${s === 1 ? "state" : "states"}, each with the events we confirmed in and around the city for 2026: dates, times, prices, what&rsquo;s free and a link to every host. Open a state for every town we cover there, or <a href="#find">search by town, ZIP code, kind of event or date</a>.</p>`
     + `<ul class="xn-cg" role="list">${li}</ul>`
     + `<p class="rtt-hx__p xn-cg__more">Your town is not listed? <a href="#find">Search for it</a> and we show the closest guides, Christmas trains and Christmas Eve services. Here is <a href="/how-we-verify-christmas-events">how we check every event</a>.</p></section>`;
 }
@@ -9524,7 +9524,8 @@ async function netData(ctx, env) {
   const N = { day, wk, events: L.E, cities: L.CW, countries: L.TC, free: Number(((live && live.total) || {}).free) || 0, weekend: 0,
     trains: T && T.uniq ? T.uniq.length : 0, trainStates: T && T.byState ? T.byState.size : 0, churches: Number(S.churches) || 0, eveCities: Number(S.cities) || 0,
     guides: EXT_PAGES.size, list: [] };
-  if (!evg.flag && ctx) ctx.waitUntil(evgRefresh(env));
+  // the weekend list needs the flagship guides' links (pages Google may index): wait for them a moment the first time
+  if (!evg.flag) { try { await Promise.race([evgRefresh(env), new Promise((r) => setTimeout(r, 2500))]); } catch (e) { } }
   if (env && env.EVENTS_DB) {
     try {
       const rows = ((await env.EVENTS_DB.prepare(NET_WK_SQL).bind(wk[0], wk[wk.length - 1]).all()).results) || [];
@@ -9765,7 +9766,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // the hub: every flagship city guide in plain HTML, by state, and in the structured data (hubCityGuides)
           if (normPath(new URL(req.url).pathname) === "/christmas-events-for-kids") { try { out = hubCityGuides(out); } catch (e) { console.log("city guides", e && e.message); } try { out = hubHouseAdUp(out); } catch (e) {} try { out = hubMapTop(out); } catch (e) { console.log("map top", e && e.message); }
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
-            try { const N = await netData(ctx, env); out = hubNetwork(out, N); } catch (e) { console.log("hub network", e && e.message); } }
+            try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}

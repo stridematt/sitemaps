@@ -23,9 +23,9 @@ export function netOk(N) { return !!(N && N.events > 1000 && N.cities > 100 && N
 export function hubNumbersHtml(N) {
   if (!netOk(N)) return "";
   const it = [
-    [N.events, "Christmas events", "#city-guides"], [N.cities, "cities", "#other-countries"], [N.countries, "countries", "#other-countries"],
-    [N.free, "free events", "#by-kind"], [N.weekend, "this weekend", "#this-weekend"], [N.trains, "Christmas train rides", "/christmas-train-rides"],
-    [N.churches, "churches for Christmas Eve", "/christmas-eve-services-near-me"], [N.guides, "fact-checked city guides", "#city-guides"]
+    [N.events, "Christmas events", "#find"], [N.cities, "cities", "#other-countries"], [N.countries, "countries", "#other-countries"],
+    [N.free, "free events", "/christmas-events-for-kids?f=1#find"], [N.weekend, "on this weekend", "/christmas-events-for-kids?w=wk#find"], [N.trains, "Christmas train rides", "/christmas-train-rides"],
+    [N.churches, "churches with Christmas Eve times", "/christmas-eve-services-near-me"], [N.guides, "in-depth city guides", "#city-guides"]
   ].filter((x) => x[0] > 0);
   return `<div class="xn-num" id="by-the-numbers"><h2 class="rtt-sr">Rally's Christmas network by the numbers</h2><ul class="xn-num__l" role="list">`
     + it.map(([n, l, u]) => `<li><a href="${u}"><b>${f(n)}</b> ${esc(l)}</a></li>`).join("")
@@ -129,4 +129,62 @@ export function hubMd(N) {
   }
   L.push(``, `## Find more`, ``, `- Christmas events by city, state and country: ${RTT}/christmas-events-for-kids`, `- Christmas train rides: ${RTT}/christmas-train-rides`, `- Christmas Eve services near you: ${RTT}/christmas-eve-services-near-me`, `- Every page on the site: ${RTT}/llms.txt`, ``);
   return L.join("\n");
+}
+
+/* Dec 4 2026 (Matt: "make the copy SEO next level, and so that literally anyone could understand what to do here").
+   The hub's words, in one place: what the page is, what to do (type your town, pick a day or a kind, open an event),
+   and the same numbers everywhere. Each change is skipped when its old text is not there, so an origin edit never breaks
+   the page. Runs on the hub only, after the healer (so it has the last word) and before the scripts move to files. */
+const SD = (d) => { const t = new Date(d + "T12:00:00Z"); return isNaN(t) ? d : `${MON[t.getUTCMonth()]} ${t.getUTCDate()}`; };
+export const HUB_HOW_CSS = `<style id="xn-how-css">.xn-how{list-style:none!important;margin:12px 0 4px!important;padding:0!important;display:flex;flex-wrap:wrap;gap:6px 18px;counter-reset:xh}.xn-how li{margin:0!important;padding:0 0 0 30px!important;position:relative;font:600 15px/1.45 "Nunito",sans-serif;color:inherit;counter-increment:xh}.xn-how li::before{content:counter(xh)!important;display:flex!important;align-items:center;justify-content:center;position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#b8443a;color:#fff;font:800 13px/1 "Nunito",sans-serif}.xn-how b{font-weight:800}</style>`;
+export function hubFaqAdds(N) {
+  const out = [];
+  if (N.weekend) out.push(["What Christmas events are on this weekend near me?",
+    `Type your town in the search box at the top of this page, then tap This weekend. You will see what is on near you on Saturday and Sunday, closest first, with times and prices. This weekend (${SD(N.wk[0])}${N.wk[1] ? " and " + SD(N.wk[1]).split(" ")[1] : ""}) the guide has ${f(N.weekend)} Christmas events.`]);
+  if (N.free) out.push(["Are there free Christmas events near me?",
+    `Yes. ${f(N.free)} of the ${f(N.events)} Christmas events in the guide are free: tree lightings, parades, library story times, light walks and many Santa visits. Type your town at the top of this page and tap Free to see only the free ones near you.`]);
+  return out;
+}
+const Q1 = "Where can I find Christmas events near me for kids, families and couples?";
+const A1 = "Type your town, city, state or ZIP code in the search box at the top of this page, or tap Near me. You will see the Christmas events closest to you first. Tap a day (Today, This weekend) or a kind of event (Santa, Lights, Free) to narrow the list, then open any event for its time, price and a link to the host's own page. You can also choose your country from the menu or tap a light on the world map.";
+export function hubCopy(html, N) {
+  if (!netOk(N) || html.includes('id="xn-how-css"')) return html;
+  let out = String(html);
+  const day = SD(N.day);
+  // search result snippet: what you get, then the numbers (155 characters or fewer)
+  let desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets, light shows and parades. ${f(N.free)} are free.`;
+  if (desc.length > 158) desc = `Find Christmas events near you: ${f(N.events)} in ${f(N.cities)} cities, from Santa visits and tree lightings to markets and parades. Updated ${day}.`;
+  out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(desc) + b);
+  // the header: what this is, and what to do
+  out = out.replace(/<p class="rtt-lp__eyebrow">[^<]*(?:<[^/][^>]*>[^<]*<\/[a-z]+>[^<]*)*<\/p>/, `<p class="rtt-lp__eyebrow">Christmas 2026 · Updated ${day} · Every event checked on the host&rsquo;s own page</p>`);
+  out = out.replace(/<p class="rtt-lp__lede">[\s\S]*?<\/p>/, `<p class="rtt-lp__lede">Type your town below to see the Christmas events near you: Santa visits, tree lightings, Christmas markets, light shows, parades and The Nutcracker. ${f(N.events)} events in ${f(N.cities)} cities across ${f(N.countries)} countries, each with the date, time, price and a link to the host. ${f(N.free)} of them are free.</p>`);
+  // the search box: plain words, and three steps under it
+  out = out.replace('<label class="xn-label" for="xn-q">Where in the world are you celebrating?</label>', '<label class="xn-label" for="xn-q">Where are you celebrating Christmas?</label>');
+  out = out.replace('placeholder="City, state or country"', 'placeholder="Town, city, state or ZIP code"');
+  out = out.replace(/(<ul class="xn-hints" id="xn-hints"[\s\S]*?<\/ul>)/, `$1<ol class="xn-how" aria-label="How to find Christmas events near you"><li><b>Type your town</b> or ZIP code, or tap Near me.</li><li><b>Pick a day or a kind</b>: Today, This weekend, Santa, Lights, Free.</li><li><b>Open an event</b> for its time, price and the host&rsquo;s link.</li></ol>`);
+  // the results heading before a search (and the script's own copy, so clearing the search shows it again)
+  const sub = `${f(N.events)} Christmas events in ${f(N.cities)} cities. Type your town above or tap Near me to see the closest first, or browse every country below.`;
+  out = out.replace(/(<h2 class="xn-res__h" id="xn-head"[^>]*>)Christmas around the world(<\/h2>)/, "$1Christmas events near you$2");
+  out = out.replace(/(<p class="xn-res__sub" id="xn-sub">)[\s\S]*?(<\/p>)/, (_, a, b) => a + sub + b);
+  out = out.replace(/setHead\('Christmas around the world', [^;]*?\);/g, () => `setHead('Christmas events near you', ${JSON.stringify(sub)});`);
+  // events by kind: one set of numbers on the page, and what tapping does
+  out = out.replace(/(<p class="rtt-hx__p">)[\d,]+ events confirmed for 2026, [\d,]+ of them free\. Pick what you're in the mood for, then search your city: every city guide can filter by kind\.(<\/p>)/,
+    (_, a, b) => `${a}Not sure what to look for? Tap a kind of event, then type your town, and we show only that kind near you. ${f(N.free)} of the ${f(N.events)} events are free.${b}`);
+  out = out.replace(/(<button type="button" class="xn-map__near" data-xn-near>(?:<svg[\s\S]*?<\/svg>)?)Find guides near me(<\/button>)/, "$1Find events near me$2");
+  // questions: the first answer says exactly what to do; two more for this weekend and free, on the page and in the FAQPage
+  const adds = hubFaqAdds(N);
+  out = out.replace(/(<details><summary>Where can I find Christmas events near me for kids, families and couples\?<\/summary><p>)[\s\S]*?(<\/p><\/details>)/, (_, a, b) =>
+    a + esc(A1).replace(/Near me/, "<strong>Near me</strong>") + b + adds.filter(([q]) => !out.includes(`<summary>${q}</summary>`)).map(([q, a2]) => `<details><summary>${esc(q)}</summary><p>${esc(a2)}</p></details>`).join(""));
+  out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
+    if (!js.includes('"FAQPage"') || !js.includes(Q1)) return all;
+    let J; try { J = JSON.parse(js); } catch (e) { return all; }
+    const g = Array.isArray(J["@graph"]) ? J["@graph"] : [J], fq = g.find((x) => x && x["@type"] === "FAQPage"); if (!fq || !Array.isArray(fq.mainEntity)) return all;
+    const i = fq.mainEntity.findIndex((q) => q && q.name === Q1); if (i < 0) return all;
+    fq.mainEntity[i].acceptedAnswer = { "@type": "Answer", text: A1 };
+    const have = new Set(fq.mainEntity.map((q) => q && q.name));
+    fq.mainEntity.splice(i + 1, 0, ...adds.filter(([q]) => !have.has(q)).map(([q, a2]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a2 } })));
+    return o + JSON.stringify(J).replace(/<\//g, "<\\/") + c;
+  });
+  const h = out.indexOf("</head>"); if (h > 0) out = out.slice(0, h) + HUB_HOW_CSS + out.slice(h);
+  return out;
 }
