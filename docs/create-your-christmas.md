@@ -17,7 +17,8 @@ able to add anything to it and should understand what it is.
 | v2.2 | Christmas near you (location), Watch Christmas live, no navy promo card | #449 | Merged Dec 4 2026 |
 | v2.3 | Watch Christmas live opens the visitor's own city | #461 | Merged Dec 4 2026 |
 | v2.4 | Add to plan and See event on Christmas Live videos | this PR | Waiting for merge |
-| v2.5 | Gifts card in the plan, linked both ways with the gift list | this PR | Waiting for merge |
+| v2.5 | Gifts card in the plan, linked both ways with the gift list | #558 | Merged Dec 4 2026 |
+| v2.6 | Wish list in the plan's share link, a day to order gifts by, pre-filled gift ages | this PR | Waiting for merge |
 
 ## Why v1 wasn't used
 
@@ -210,6 +211,23 @@ only, like the gift guides. `RTT_PLAN_CONFIG.gifts = false` turns the card off.
   `sessionStorage.rgs_from = plan`, and every gift event that follows in that visit carries `entry: plan`, so
   searches, saves and Amazon clicks that began in the plan can be counted. `gift_plan_click` (has_plan) counts the
   other direction.
+
+### Gifts, phase 2 (v2.6, Dec 4 2026)
+
+- **One share link.** When the visitor has gifts saved and not yet bought, the plan's share link adds `&gl=` (up to
+  12 gifts, in the gift finder's own list encoding) and `&gf=` (who it is for, from `rgs_for_v1`), and the share
+  text ends "Plus 3 gift ideas for Emma." The share panel has a ticked switch, "Include my gift list", so the
+  sender can leave it out. The person who opens the link sees the plan, then a **Wish list** card ("Gift ideas for
+  Emma") that opens the hub with the shared list. `gl` and `gf` are separate from the hub's own `list` and `for`
+  so the gift list does not pop open over a shared plan.
+- **A day to order gifts by** (`giftDeadlineHtml()`, `RTT_PLAN_CONFIG.giftBy`, default `12-17`). Under the Your
+  December strip: "Order gifts by Thu, Dec 17 · 13 days left", then "Order gifts today", then "Cutting it close on
+  gifts?" until Christmas Eve. The day is marked on the strip. It promises nothing about delivery: it points at
+  Amazon's own "Arrives by" date. Hidden once every saved gift is ticked as bought.
+- **Pre-filled ages.** Plan it for me's "who's coming" is kept as `plan.who`. Little kids shows age buttons 1 to 4
+  on the Gifts card, kids shows 5 to 10; each opens the hub already searched for that age.
+- **Tracking:** `plan_gift_click` gains where `strip` (state before, today, late), `ages` (state = the age) and
+  `shared` (state wishlist); `plan_gift_share_toggle` (on).
 
 ## Analytics (GA4 events)
 
