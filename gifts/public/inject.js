@@ -183,10 +183,10 @@
     +'#rgs .heart{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #ead9d4;background:#fff;color:#b3261e;font-size:1.3rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}'
     +'#rgs .heart[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}'
     +'#rgs ul.list .heart.sv{width:auto;height:auto;min-height:44px;padding:0 13px;border-radius:10px;gap:6px;font-size:.88rem;font-weight:800;white-space:nowrap}#rgs .heart.sv .ic{font-size:1.05rem}'
-    +'#rgs .card .save{margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px;border:2px solid #ead9d4;border-radius:12px;background:#fff;color:#b3261e;font-weight:800;font-size:.95rem;cursor:pointer}#rgs .card .save:hover{border-color:#b3261e}#rgs .card .save[aria-pressed=true]{background:#fdecea;border-color:#b3261e}'
+    +'#rgs .acts{margin-top:auto;display:flex;flex-direction:column;gap:8px}#rgs .acts a.buy{margin-top:0}#rgs .save .l2{display:none}#rgs .card .save{margin-top:0;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;padding:10px;border:2px solid #ead9d4;border-radius:12px;background:#fff;color:#b3261e;font-weight:800;font-size:.95rem;cursor:pointer}#rgs .card .save:hover{border-color:#b3261e}#rgs .card .save[aria-pressed=true]{background:#fdecea;border-color:#b3261e}'
     +'[data-heart].pop .ic{animation:rgsp .4s ease}@keyframes rgsp{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){[data-heart].pop .ic{animation:none}}'
     +'#rgs .lc{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin:0 0 14px;padding:14px 16px;border:1.5px dashed #e3b1ab;border-radius:16px;background:#fff}#rgs .lc.on{border-style:solid;border-color:#b3261e;background:#fff8f7}'
-    +'#rgs .lci{flex:none;width:42px;height:42px;border-radius:50%;background:#fdecea;color:#b3261e;display:flex;align-items:center;justify-content:center;font-size:1.3rem}#rgs .lct{flex:1 1 300px;min-width:0}#rgs .lct>b{display:block;font-size:1.02rem;line-height:1.3;color:#1f2a24}#rgs .lct>span{display:block;font-size:.9rem;color:#4a5a50;line-height:1.45;margin-top:2px}'
+    +'#rgs .lci{flex:none;width:42px;height:42px;border-radius:50%;background:#fdecea;color:#b3261e;display:flex;align-items:center;justify-content:center;font-size:1.3rem}#rgs .lct{flex:1 1 300px;min-width:0}#rgs .lct>b{display:block;font-size:1.02rem;line-height:1.3;color:#1f2a24}#rgs .lct>span.lcm{display:none}#rgs .lct>span{display:block;font-size:.9rem;color:#4a5a50;line-height:1.45;margin-top:2px}'
     +'#rgs .lct ol{margin:8px 0 0;padding:0;list-style:none;counter-reset:lc;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#rgs .lct li{counter-increment:lc;position:relative;padding:0 0 0 30px;font-size:.88rem;line-height:1.4;color:#33403a}#rgs .lct li:before{content:counter(lc);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:#b3261e;color:#fff;font-weight:800;font-size:.78rem;display:flex;align-items:center;justify-content:center}#rgs .lct em{font-style:normal;font-weight:800;color:#b3261e;white-space:nowrap}'
     +'#rgs .lca{display:flex;flex-wrap:wrap;gap:8px}#rgs .lcb,#rgs .lcs{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 16px;border-radius:12px;font-weight:800;font-size:.92rem;cursor:pointer;text-decoration:none}#rgs .lcb{background:#b3261e;color:#fff;border:2px solid #b3261e}#rgs .lcs{background:#fff;color:#b3261e;border:2px solid #b3261e}'
     +'.rgb-save{display:inline-flex;align-items:center;gap:5px;margin-left:10px;min-height:32px;padding:4px 11px;border-radius:999px;border:1.5px solid #e3b1ab;background:#fff;color:#b3261e;font:800 12.5px/1 Poppins,Nunito,system-ui,sans-serif;cursor:pointer;vertical-align:middle;white-space:nowrap}.rgb-save[aria-pressed=true]{background:#b3261e;border-color:#b3261e;color:#fff}.rgb-save svg{width:14px;height:14px}'
@@ -233,6 +233,8 @@
     +'#rgs .nx{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 18px;margin:18px 0 0;padding:16px;border-radius:16px;background:#16244a;color:#fff}#rgs .nx b{display:block;font:600 1.1rem/1.3 Fraunces,Georgia,serif}#rgs .nx span{font-size:.9rem;color:#dfe5f3}#rgs .nxa{display:flex;flex-wrap:wrap;gap:6px}#rgs .nxa button{width:44px;height:44px;border-radius:12px;border:2px solid #ffffff55;background:transparent;color:#fff;font-weight:800;font-size:1rem;cursor:pointer}#rgs .nxa button.on{background:#f2c14e;border-color:#f2c14e;color:#16244a}'
     +'#rgs-dr .ls .gh{padding:14px 2px 4px;border:0;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#b3261e}#rgs-dr .ls .bk{flex:none;width:44px;height:44px;margin-right:2px;border:0;background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem}#rgs-dr .ls .bk:before{content:"";position:absolute}#rgs-dr .ls .bk{position:relative}#rgs-dr .ls .bk:after{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid #b9c4bd;background:#fff}#rgs-dr .ls .bk[aria-checked=true]:after{background:#1d5a34;border-color:#1d5a34}#rgs-dr .ls .bk .ic{position:relative;z-index:1}'
     +'#rgs-dr .ls .bt1 .t{color:#7c8a82;text-decoration:line-through}#rgs-dr .ls .bt1 .t small{display:inline-block;margin-left:8px;text-decoration:none;font-weight:800;font-size:.72rem;color:#1d5a34;text-transform:uppercase;letter-spacing:.05em}#rgs-dr .ls .tip{border:0;padding:12px 2px 4px;font-size:.84rem;color:#5a6a60}#rgs-dr .alld{margin:0 0 6px;padding:14px 16px;border-radius:14px;background:#eaf5ee;color:#1d5a34;font-size:.95rem;line-height:1.45}'
+    +'#rgs-dr .shr{flex:1 1 100%;margin:0 0 4px;padding:14px;border-radius:14px;background:#fff8f7;border:1px solid #f0d5d1}#rgs-dr .shr label{display:block;font-weight:800;font-size:.95rem;color:#1f2a24;margin:0 0 6px}#rgs-dr .shr label span{font-weight:600;font-size:.8rem;color:#7c8a82;margin-left:6px}#rgs-dr .shr input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 14px;border:2px solid #e3b1ab;border-radius:12px;background:#fff;color:#1f2a24;font-size:16px;font-family:inherit}#rgs-dr .shr input:focus{outline:0;border-color:#b3261e}'
+    +'#rgs-dr .pvl{margin:12px 0 6px;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#7a5a52}#rgs-dr .cartbox .shr{margin:0 18px}#rgs-dr .bk2{flex:1 1 100%!important;min-height:44px!important;border:0;background:none;color:#4a5a50;font-weight:700!important;font-size:.92rem!important;text-decoration:underline}#rgs-dr .ft .shb{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e}#rgs-dr .pv{max-height:min(230px,32vh);overflow:auto;padding:10px 14px;border-radius:16px 16px 16px 4px;background:#e9f0ff;color:#16244a;font-size:.88rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}#rgs-dr .ft a[data-a=sms]{flex:1 1 100%;background:#b3261e;color:#fff;border-color:#b3261e;gap:8px}'
     +'#rgs-bar[hidden]{display:none}#rgs-bar .v{display:none}#rgs-bar .n{min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:#b3261e;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}'
     +'#rgs-bar.bump{animation:rgsb .45s ease}@keyframes rgsb{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}'
     +'#rgs-toast{position:fixed;left:50%;bottom:calc(78px + var(--rgs-lift,0px));transform:translateX(-50%);z-index:2147482600;max-width:calc(100vw - 24px);display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#1f2a24;color:#fff;font:700 .95rem/1.3 inherit;font-family:inherit;box-shadow:0 8px 24px #00000050;border:0;cursor:pointer;white-space:nowrap}#rgs-toast[hidden]{display:none}#rgs-toast b{color:#ffd9d4;text-decoration:underline;white-space:nowrap}'
@@ -269,8 +271,12 @@
     +'#rgs-bar{left:10px;right:10px;justify-content:space-between;border-radius:16px;min-height:56px;padding:10px 16px 10px 16px;bottom:calc(10px + var(--rgs-lift,0px) + env(safe-area-inset-bottom,0px))}#rgs-bar .v{display:inline}#rgs-toast{bottom:calc(84px + var(--rgs-lift,0px))}'
     +'#rgs-dr .ls li{gap:8px;padding:8px 2px}#rgs-dr .ls .rm{width:44px;height:44px}#rgs-dr .ls a{display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;font-size:.84rem}'
     +'#rgs-dr .ft{padding-top:10px;gap:8px}#rgs-dr .ft a,#rgs-dr .ft button{flex:1 1 40%;min-height:48px}#rgs-dr .ls{min-height:120px}'
-    +'#rgs .heart{width:48px;height:48px}#rgs .lct ol{grid-template-columns:1fr}#rgs .lca{width:100%}#rgs .lca>*{flex:1 1 100%}'
-    +'#rgs-bar.empty{left:auto;right:10px;border-radius:999px;min-height:48px}#rgs-coach{right:10px;left:10px;width:auto;bottom:calc(84px + var(--rgs-lift,0px) + env(safe-area-inset-bottom,0px))}.rgb-save{margin:6px 0 0;display:flex;width:max-content}}';
+    +'#rgs .heart{width:48px;height:48px}#rgs .lct ol{display:none}#rgs .lct>span.lcm{display:block}#rgs .lc{padding:12px 14px;gap:10px 12px;flex-wrap:nowrap;align-items:flex-start}#rgs .lc.on{flex-wrap:wrap}#rgs .lci{width:36px;height:36px;font-size:1.1rem}#rgs .lct{flex:1 1 0}#rgs .lct>b{font-size:.98rem}#rgs .lca{width:100%}#rgs .lca>*{flex:1 1 100%}'
+    +'#rgs .acts{flex-direction:row}#rgs .acts a.buy{flex:1 1 0;min-width:0;padding:12px 8px;font-size:.9rem;white-space:nowrap}#rgs .card .save{width:auto;flex:none;padding:10px 14px;min-height:48px}#rgs .save .l1{display:none}#rgs .save .l2{display:inline}'
+    +'#rgs .rf{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 -14px 12px;padding:0 14px}#rgs .rf::-webkit-scrollbar{display:none}#rgs .rf .pill{flex:none;min-height:44px}#rgs .rdisc{font-size:.78rem;margin-bottom:10px}'
+    +'#rgs-bar,#rgs-bar.empty{left:auto;right:10px;border-radius:999px;min-height:52px;padding:8px 16px;justify-content:center}#rgs-bar .v{display:none!important}'
+    +'#rgs-dr .hd{order:0}#rgs-dr .nt{order:1}#rgs-dr .ls{order:2;min-height:96px}#rgs-dr .cartbox{order:3;border-top:1px solid #eee3df;padding-top:8px}#rgs-dr .ft{order:4}#rgs-dr .cart{margin:0 14px;padding:0;background:none;border:0}#rgs-dr .cart p{margin:6px 2px 0;font-size:.76rem;line-height:1.35}#rgs-dr .prime{margin:6px 14px 0;padding:8px 12px;font-size:.78rem;line-height:1.35}#rgs-dr .cartbox:empty{display:none}#rgs-dr .nt{font-size:.86rem}#rgs-dr .cartbox .shr{margin:0 14px;border-top:0}#rgs-dr .alld{margin:0 14px}'
+    +'#rgs-bar.empty{min-height:48px}#rgs-coach{right:10px;left:10px;width:auto;bottom:calc(84px + var(--rgs-lift,0px) + env(safe-area-inset-bottom,0px))}.rgb-save{margin:6px 0 0;display:flex;width:max-content}}';
     document.head.appendChild(s);
   }
 
@@ -283,10 +289,19 @@
   function idx(p){for(var i=0;i<LIST.length;i++)if(LIST[i].p===p)return i;return -1}
   function enc(a){var j=JSON.stringify(a.map(function(x){var r=[x.t.slice(0,90),x.p.replace('/go/','')];if(x.a)r.push(+x.a);return r}));return btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
   function dec(s){try{s=String(s).replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';var a=JSON.parse(decodeURIComponent(escape(atob(s))));if(!Array.isArray(a))return[];return a.slice(0,40).map(function(x){var o={t:String(x[0]).slice(0,120),p:'/go/'+String(x[1])};if(+x[2]>=1&&+x[2]<=10)o.a=+x[2];return o}).filter(okItem)}catch(e){return[]}}
-  function shareUrl(){return location.origin+HUB+'?list='+enc(LIST)+'#my-list'}
-  function shareText(){return 'Gift ideas from Rally Takes the Train:\n'+LIST.map(function(x){return '• '+x.t}).join('\n')+'\n\nSee them with prices: '+shareUrl()}
+  /* Sharing: the sender can name who the list is for; the name travels in the link and warms up the text. */
+  var FKEY='rgs_for_v1',FOR='',sharedFor='';
+  function cleanName(v){return String(v||'').replace(/[^A-Za-z\u00C0-\u024F' .&-]/g,'').replace(/\s+/g,' ').replace(/^\s+/,'').slice(0,30)}
+  function poss(n){return n+(/s$/i.test(n)?'’':'’s')}
+  function shareItems(){var l=left(LIST);return l.length?l:LIST}
+  function shareUrl(){var f=cleanName(FOR).trim();return location.origin+HUB+'?list='+enc(shareItems())+(f?'&for='+encodeURIComponent(f):'')+'#my-list'}
+  function shareText(){var f=cleanName(FOR).trim(),it=shareItems(),one=it.length===1;
+    return 'Hi! '+(f?'I put together a little Christmas wish list for '+f:'I put together a little Christmas gift list')+' \uD83C\uDF84\n\n'+it.map(function(x){return '• '+x.t}).join('\n')
+      +'\n\nTap here to see '+(one?'it':'each one')+' with today’s price:\n'+shareUrl()
+      +'\n\n'+(f?'Thank you for helping make '+poss(f)+' Christmas so special \u2764\uFE0F':'Thank you for helping make Christmas so special \u2764\uFE0F')}
+  function shareTitle(){var f=cleanName(FOR).trim();return f?'Christmas wish list for '+f:'Christmas gift list'}
   function syncHearts(){
-    [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0,was=b.getAttribute('aria-pressed')==='true',lg=b.getAttribute('data-lbl')==='long';if(on&&!was&&b.innerHTML){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic('heart',on)+(b.hasAttribute('data-lbl')?'<span class="lb">'+(lg?(on?'Saved to my list':'Save to my list'):(on?'Saved':'Save'))+'</span>':'');b.setAttribute('aria-label',(on?'Remove from my list: ':'Save to my list: ')+b.getAttribute('data-t'))});
+    [].forEach.call(document.querySelectorAll('[data-heart]'),function(b){var on=idx(b.getAttribute('data-p'))>=0,was=b.getAttribute('aria-pressed')==='true',lg=b.getAttribute('data-lbl')==='long';if(on&&!was&&b.innerHTML){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}b.setAttribute('aria-pressed',on?'true':'false');b.innerHTML=ic('heart',on)+(b.hasAttribute('data-lbl')?'<span class="lb">'+(lg?'<span class="l1">'+(on?'Saved to my list':'Save to my list')+'</span><span class="l2">'+(on?'Saved':'Save')+'</span>':(on?'Saved':'Save'))+'</span>':'');b.setAttribute('aria-label',(on?'Remove from my list: ':'Save to my list: ')+b.getAttribute('data-t'))});
     var bar=document.getElementById('rgs-bar');
     if(bar){var n=LIST.length;bar.hidden=false;bar.classList.toggle('empty',!n);bar.querySelector('.hi').innerHTML=ic('heart',!!n);bar.querySelector('.lb').textContent=n?'My gift list':'Start a gift list';bar.querySelector('.n').textContent=n;bar.setAttribute('aria-label',n?'Open my gift list, '+n+(n===1?' gift':' gifts')+' saved':'Start a gift list: see how it works');placeBar()}
     syncCoach();
@@ -318,7 +333,7 @@
     var els=document.querySelectorAll('[data-lc]');if(!els.length)return;
     var n=LIST.length,as=cartAsins(left(LIST)),h;
     if(n){h='<span class="lci" aria-hidden="true">'+ic('heart',true)+'</span><div class="lct"><b>'+n+(n===1?' gift':' gifts')+' on your list</b><span>Keep saving, or finish up: one tap puts '+(n===1?'it':'them all')+' in your Amazon cart.</span></div><div class="lca">'+(as.length?'<a class="lcb" rel="sponsored nofollow noopener" target="_blank" data-cart="'+as.length+'" href="'+esc(cartUrl(as))+'">'+ic('cart')+' Add '+(as.length===1?'it':'all '+as.length)+' to my Amazon cart</a>':'')+'<button type="button" class="lcs" data-lc-open>View or share my list</button></div>'}
-    else{h='<span class="lci" aria-hidden="true">'+ic('heart')+'</span><div class="lct"><b>Buying more than one gift? Make a list as you go.</b><ol><li>Tap <em>'+ic('heart')+' Save</em> on any gift you like</li><li>Open <em>My gift list</em> when you are done</li><li>Add everything to your Amazon cart in one tap, or text the list to family</li></ol></div>'}
+    else{h='<span class="lci" aria-hidden="true">'+ic('heart')+'</span><div class="lct"><b>Buying more than one gift? Make a list as you go.</b><span class="lcm">Tap <em>'+ic('heart')+' Save</em> on gifts you like. Then buy them all in one tap, or text the list to family.</span><ol><li>Tap <em>'+ic('heart')+' Save</em> on any gift you like</li><li>Open <em>My gift list</em> when you are done</li><li>Add everything to your Amazon cart in one tap, or text the list to family</li></ol></div>'}
     [].forEach.call(els,function(e){e.className='lc'+(n?' on':'');e.innerHTML=h});
   }
   function flash(n){
@@ -363,14 +378,15 @@
     var dr=document.createElement('div');dr.id='rgs-dr';dr.hidden=true;
     dr.innerHTML='<div class="sh" role="dialog" aria-modal="true" aria-labelledby="rgs-dt"><div class="gr" aria-hidden="true"></div><div class="hd"><h3 id="rgs-dt">My gift list</h3><button type="button" class="x" aria-label="Close">×</button></div><p class="nt"></p><div class="cartbox"></div><ul class="ls"></ul><div class="ft"></div></div>';
     document.body.appendChild(bar);document.body.appendChild(dr);
-    var last=null;
+    var last=null,shareMode=false;
     function open(){hideCoach();last=document.activeElement;dr.hidden=false;document.documentElement.style.overflow='hidden';render();dr.querySelector('.x').focus()}
-    function close(){dr.hidden=true;document.documentElement.style.overflow='';shared=null;if(last&&last.focus)try{last.focus()}catch(e){}}
+    function close(){shareMode=false;dr.hidden=true;document.documentElement.style.overflow='';shared=null;if(last&&last.focus)try{last.focus()}catch(e){}}
     function render(){
+      dr.querySelector('.ls').style.display='';if(shared||!LIST.length)shareMode=false;
       var items=shared||LIST,ls=dr.querySelector('.ls'),ft=dr.querySelector('.ft'),nt=dr.querySelector('.nt');
       var cb=dr.querySelector('.cartbox'),n0=items.length;
-      dr.querySelector('h3').innerHTML=(shared?'A gift list for you':'My gift list')+(n0?'<small>'+n0+(n0===1?' gift':' gifts')+'</small>':'');
-      nt.textContent=shared?'Someone shared these ideas with you. Tap Check price to see today’s price on Amazon.':(items.length?'Buy them in one go, or text the list to a spouse, grandparent or friend. Saved on this device, no account needed.':'');
+      dr.querySelector('h3').innerHTML=(shared?(sharedFor?'Gift ideas for '+esc(sharedFor):'A gift list for you'):'My gift list')+(n0?'<small>'+n0+(n0===1?' gift':' gifts')+'</small>':'');
+      nt.textContent=shared?(sharedFor?'Someone who loves '+sharedFor+' picked these out and shared them with you. Tap Check price to see today’s price on Amazon.':'Someone shared these ideas with you. Tap Check price to see today’s price on Amazon.'):(items.length?'Buy them in one go, or text the list to a spouse, grandparent or friend. Saved on this device, no account needed.':'');
       if(!items.length){cb.innerHTML='';ls.innerHTML='<li class="em0"><span class="em1" aria-hidden="true">'+ic('heart')+'</span><b>Your gift list is empty</b><ol class="emst"><li><span>1</span><div><b>Save</b>Tap '+ic('heart')+' Save on any gift you like.</div></li><li><span>2</span><div><b>Collect</b>Your picks wait here, on this device. No account needed.</div></li><li><span>3</span><div><b>Buy or share</b>Add them all to your Amazon cart in one tap, or text the list to family.</div></li></ol><button type="button" class="s em2" data-a="start">Find gifts to save</button></li>';ft.innerHTML='';return}
       var todo=left(items),nb=items.length-todo.length;
       if(!shared&&nb)dr.querySelector('h3').innerHTML='My gift list<small>'+nb+' of '+n0+' bought</small>';
@@ -384,8 +400,15 @@
       ls.innerHTML=ord.map(function(x){var hd='';if(na>1&&(x.a||0)!==lastA){lastA=x.a||0;hd='<li class="gh">'+(x.a?'For the '+x.a+' year old':'Other gifts')+'</li>'}
         return hd+'<li'+(x.b?' class="bt1"':'')+'>'+(shared?'':'<button type="button" class="bk" role="checkbox" aria-checked="'+(x.b?'true':'false')+'" aria-label="'+(x.b?'Bought: ':'Mark as bought: ')+esc(x.t)+'" data-p="'+esc(x.p)+'">'+(x.b?ic('check'):'')+'</button>')+'<span class="t">'+esc(x.t)+(x.b?'<small>Bought</small>':'')+'</span><a rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(x.t)+' on Amazon" href="'+esc(x.p)+'?src=list" data-p="'+esc(x.p)+'" data-t="'+esc(x.t)+'">Check price →</a>'+(shared?'':'<button type="button" class="rm" aria-label="Remove '+esc(x.t)+'" data-p="'+esc(x.p)+'">×</button>')+'</li>'}).join('')+(shared||!items.length?'':'<li class="tip">Tap the circle when you have bought a gift. It stays on your list, checked off.</li>');
       if(shared){ft.innerHTML='<button type="button" class="s" data-a="addall">Save all to my list</button><button type="button" class="s" data-a="close">Close</button>'}
-      else{ft.innerHTML='<a class="s" data-a="sms" href="sms:?&body='+encodeURIComponent(shareText())+'">Text this list</a>'+(navigator.share?'<button type="button" class="s" data-a="share">Share</button>':'')+'<button type="button" class="s" data-a="copy">Copy link</button>'}
+      else if(shareMode){
+        dr.querySelector('h3').innerHTML='Share this list';nt.textContent='Add a name and we will write a warm note for you. You can edit it before you send.';
+        cb.innerHTML='<div class="shr"><label for="rgs-for">Who is this list for? <span>Optional</span></label><input id="rgs-for" type="text" maxlength="30" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="e.g. Emma, or Emma &amp; Jack" value="'+esc(FOR)+'"><div class="pvl">What they will get</div><div class="pv" aria-live="polite"></div></div>';ls.innerHTML='';ls.style.display='none';
+        ft.innerHTML='<a class="s" data-a="sms" href="sms:?&body='+encodeURIComponent(shareText())+'">'+ic('heart',true)+' Text this list</a>'+(navigator.share?'<button type="button" class="s" data-a="share">Share</button>':'')+'<button type="button" class="s" data-a="copy">Copy link</button>'+'<button type="button" class="bk2" data-a="back">← Back to my list</button>';paintShare()}
+      else{ft.innerHTML='<button type="button" class="s shb" data-a="sharemode">'+ic('heart',true)+' Share this list with family</button>'}
     }
+    function paintShare(){var pv=dr.querySelector('.pv'),sm=dr.querySelector('[data-a=sms]');if(pv)pv.textContent=shareText().replace(/https?:\/\/\S+/,'rallytakesthetrain.com/…');if(sm)sm.setAttribute('href','sms:?&body='+encodeURIComponent(shareText()))}
+    dr.addEventListener('input',function(e){if(e.target.id!=='rgs-for')return;var v=cleanName(e.target.value);if(v!==e.target.value)e.target.value=v;FOR=v;try{localStorage.setItem(FKEY,v)}catch(x){}paintShare()});
+    dr.addEventListener('keydown',function(e){if(e.target.id==='rgs-for'&&e.key==='Enter'){e.preventDefault();e.target.blur()}});
     bar.addEventListener('click',open);
     toast.addEventListener('click',function(){toast.hidden=true;open()});
     (function(){var sh=dr.querySelector('.sh'),y0=null,dy=0;
@@ -401,11 +424,13 @@
       var a=e.target.closest('[data-a]');
       if(a){var k=a.getAttribute('data-a');
         if(k==='close')close();
+        else if(k==='sharemode'){shareMode=true;ga('gift_list_share_open',{count:LIST.length});render();var fi=document.getElementById('rgs-for');if(fi&&!fi.value&&innerWidth>700)fi.focus()}
+        else if(k==='back'){shareMode=false;render()}
         else if(k==='start'){close();var tg=document.querySelector('.gg2-list')||document.querySelector('#rgs .wiz')||document.getElementById('rgs');if(tg)tg.scrollIntoView({block:'start',behavior:'auto'})}
         else if(k==='addall'){(shared||[]).forEach(function(x){if(idx(x.p)<0&&LIST.length<40)LIST.push(x)});saveList();ga('gift_list_add_shared',{count:LIST.length});shared=null;syncHearts();render()}
-        else if(k==='sms'){ga('gift_list_share',{method:'sms',count:LIST.length})}
-        else if(k==='share'){ga('gift_list_share',{method:'native',count:LIST.length});navigator.share({title:'Gift ideas',text:'Gift ideas from Rally Takes the Train',url:shareUrl()}).catch(function(){})}
-        else if(k==='copy'){ga('gift_list_share',{method:'copy',count:LIST.length});var u=shareUrl();var done=function(){a.innerHTML=ic('check')+' Link copied'};
+        else if(k==='sms'){ga('gift_list_share',{method:'sms',count:LIST.length,named:FOR?1:0})}
+        else if(k==='share'){ga('gift_list_share',{method:'native',count:LIST.length,named:FOR?1:0});navigator.share({title:shareTitle(),text:shareText().replace(/\n*Tap here[\s\S]*?\n(https?:\/\/\S+)/,''),url:shareUrl()}).catch(function(){})}
+        else if(k==='copy'){ga('gift_list_share',{method:'copy',count:LIST.length,named:FOR?1:0});var u=shareUrl();var done=function(){a.innerHTML=ic('check')+' Link copied'};
           if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,function(){window.prompt('Copy this link',u)});else window.prompt('Copy this link',u)}
         return}
       var ca=e.target.closest('[data-cart]');if(ca){ga('gift_cart_click',{count:LIST.length,asins:+ca.getAttribute('data-cart'),surface:shared?'shared_list':'my_list'});return}
@@ -416,6 +441,8 @@
     window.addEventListener('resize',placeBar);window.addEventListener('scroll',placeBar,{passive:true});
     listUI={dr:dr,open:open,render:render};
     syncHearts();
+    try{FOR=cleanName(localStorage.getItem(FKEY)||'')}catch(x){}
+    var fm=location.search.match(/[?&]for=([^&#]+)/);if(fm){try{sharedFor=cleanName(decodeURIComponent(fm[1])).trim()}catch(x){}}
     var m=location.search.match(/[?&]list=([^&]+)/);
     if(m){var d=dec(decodeURIComponent(m[1]));if(d.length){shared=d;ga('gift_list_open_shared',{count:d.length});open()}}
     else if(location.hash==='#my-list'&&LIST.length)open();
@@ -605,7 +632,7 @@
       +(r.bestFor?'<p class="best">'+(/^best for/i.test(r.bestFor)?'':'<b>Best for:</b> ')+esc(r.bestFor)+'</p>':'')
       +(r.kelsey?'<blockquote><span class="kav" aria-hidden="true">K</span>'+esc(r.kelsey)+'</blockquote>':'')
       +(r.worthKnowing?'<div class="know"><strong>Worth knowing:</strong> '+esc(r.worthKnowing)+'</div>':'')
-      +buyLink(r,'buy')+heart(r,true)+'</article>'}
+      +'<div class="acts">'+buyLink(r,'buy')+heart(r,true)+'</div></article>'}
     function guideLink(a){a=Math.min(10,Math.max(1,+a));return '/gift-guides/best-christmas-gifts-for-'+a+'-year-olds'}
     function tags(j){var t=[];var u=j.understood||{};var a=u.age||ageNow;
       if(a)t.push('Age '+a);(u.interests||[]).forEach(function(i){t.push(i)});if(u.maxTier||bud)t.push(bud?budLabel(bud):'budget set');return t}
