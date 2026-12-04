@@ -34,4 +34,16 @@ t("city page: card after the lede, links rewritten; event page: card in the hero
   const state = `<html lang="en-US"><head></head><body><p class="rtt-post__lede">x</p></body></html>`; assert.equal(livePage(state, "/christmas-events/california", G), state);
 });
 t("page place: event pages never take the metro name", () => { const q = pagePlace('<article id="rvx" data-city="San Diego"></article>', "/christmas-events/lightscape-encinitas-ca"); assert.equal(q.name, undefined); assert.equal(q.evslug, "lightscape-encinitas-ca"); });
+t("rows: each event's Watch live opens on its own town; the rest on the page's city; today-and-this-weekend pages too", () => {
+  const G2 = globeIndex({ cities: [{ hub: "houston-tx", city: "Houston", lat: 29.76, lng: -95.37, n: 2 }, { hub: "pasadena-tx", city: "Pasadena", lat: 29.69, lng: -95.2, n: 4 }] });
+  const wk = `<html lang="en-US"><head></head><body><a href="/christmas-live-around-the-world">nav</a><div class="rtt-ag rtt-wk" data-wk-page data-city="Houston"><p class="rtt-ag__sum">Sum</p>`
+    + `<a class="rtt-ag__row" href="/christmas-events/santa-breakfast-pasadena-tx">Breakfast</a><a class="rtt-ag__w" href="/christmas-live-around-the-world" data-md-live data-mode="live">Watch live</a>`
+    + `<a class="rtt-ag__row" href="/christmas-events/zoo-lights-houston-tx">Zoo</a><a class="rtt-ag__w" href="/christmas-live-around-the-world" data-md-live data-mode="live">Watch live</a>`
+    + `<a class="rtt-ag__row" href="/christmas-events/parade-katy-tx">Katy</a><a class="rtt-mdl rtt-mdl--preview" href="/christmas-live-around-the-world" data-md-live>Preview</a></div></body></html>`;
+  const o = livePage(wk, "/christmas-events/houston-tx/this-weekend", G2);
+  assert.match(o, /\?city=houston-tx">nav/); assert.match(o, /\?city=pasadena-tx" data-md-live data-mode="live">Watch live/);
+  assert.equal((o.match(/\?city=houston-tx" data-md-live data-mode="live">Watch live/g) || []).length, 1);
+  assert.match(o, /\?city=houston-tx" data-md-live>Preview/);   // Katy has no videos: the page's city
+  assert.match(o, /<p class="rtt-ag__sum">Sum<\/p><a class="rtt-golive"[^>]*data-rtt-live-cta="today_top"/);
+});
 console.log(n, "live link tests passed");

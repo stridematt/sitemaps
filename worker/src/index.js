@@ -4166,6 +4166,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
+  // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
+  try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
   // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
