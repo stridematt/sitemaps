@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
-import { hubFlagshipJs, xfHash, XN_Z3, geoShard } from '../src/index.js';
+import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp } from '../src/index.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -121,6 +121,16 @@ await t('/rtt/geo/us/<xx>.json comes from GitHub once and is kept', async () => 
   const b = await geoShard('/rtt/geo/us/wa.json', 'GET', ctx, cache, get); assert.equal(b.status, 200); assert.equal(calls, 1);
   assert.equal((await geoShard('/rtt/geo/us/zz.json', 'GET', ctx, cache, get)).status, 404);
   assert.equal((await geoShard('/rtt/geo/us/../x', 'GET', ctx, cache, get)).status, 404);
+});
+
+await t('hub: the house ad moves above the search box, also when it arrives late', async () => {
+  const page = '<html><head></head><body><article id="rtt-christmas-events-kids"><div id="xn-night"></div><div id="find"></div><aside class="rtt-ad rtt-ad--ftop"></aside></article></body></html>';
+  const h = hubHouseAdUp(page); assert.ok(h.includes('id="rtt-ha-hub"')); assert.equal(hubHouseAdUp(h), h);
+  assert.equal(hubHouseAdUp('<body>other page</body>'), '<body>other page</body>');
+  const dom = new JSDOM(h, { runScripts: 'dangerously' }); const d = dom.window.document;
+  const ad = d.createElement('div'); ad.className = 'rtt-house-ad rtt-house-ad--auto'; d.querySelector('aside').after(ad);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.deepEqual([...d.getElementById('rtt-christmas-events-kids').children].map((e) => e.id || e.className.split(' ')[0]), ['xn-night', 'rtt-house-ad', 'find', 'rtt-ad']);
 });
 
 console.log(`\n${n} hub search tests passed`);

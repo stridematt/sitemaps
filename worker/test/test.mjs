@@ -138,7 +138,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"'));   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-ha-hub"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"'));   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -404,7 +404,8 @@ await t('both sources down and nothing saved: site still works, untagged', async
   assert.equal(r.status, 200);
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
   // plus the flagship prefetch rules (flagshipPrefetch, Dec 3 2026), which go on the hub whatever the data sources do
-  assert.equal(await r.text(), M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids'))));
+  // the hub's house-ad move (hubHouseAdUp, test/hubsearch.test.mjs) is added on purpose
+  assert.equal((await r.text()).replace(/<script data-cfasync="false" id="rtt-ha-hub">[\s\S]*?<\/script>/, ''), M.noDeadline(M.flagshipPrefetch(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/christmas-events-for-kids.html', 'utf8')))))), '/christmas-events-for-kids'))));
   const sm = await mf5.dispatchFetch(SITE + '/hreflang-sitemap.xml');
   assert.equal(sm.headers.get('x-rtt-hreflang'), null);
 });

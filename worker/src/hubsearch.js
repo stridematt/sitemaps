@@ -47,3 +47,13 @@ export async function geoShard(path, method, ctx, cache = caches.default, get = 
   ctx.waitUntil(cache.put(key, new Response(body, { headers })).catch(() => { }));
   return new Response(method === "HEAD" ? null : body, { headers });
 }
+/* Dec 3 2026 (Matt: "move the house ad above where are you celebrating"): on the hub, Rally's own ad (the house ad,
+   loaded by rally-house-ad/ad.js after the first ad slot, below the search box) moves above the search box, between
+   the night-sky header and "Where in the world are you celebrating?". It is watched for 20 seconds, because ad.js
+   adds it after the page has loaded. */
+export const HUB_HA_UP_JS = `<script data-cfasync="false" id="rtt-ha-hub">(function(){var R=document.getElementById("rtt-christmas-events-kids"),F=document.getElementById("find");if(!R||!F||!window.MutationObserver)return;var c=document.createElement("style");c.textContent="#rtt-christmas-events-kids>.rtt-house-ad.rtt-ha-up{position:relative;z-index:2;margin-bottom:20px}#rtt-christmas-events-kids>.rtt-ha-up+#find{margin-top:0}";document.head.appendChild(c);var mv=function(){var h=R.querySelector(":scope>.rtt-house-ad");if(h&&h.nextElementSibling!==F){h.classList.add("rtt-ha-up");R.insertBefore(h,F);}};mv();var o=new MutationObserver(mv);o.observe(R,{childList:true});setTimeout(function(){o.disconnect();},20000);})();</script>`;
+export function hubHouseAdUp(html) {
+  if (!html || html.indexOf('id="rtt-christmas-events-kids"') < 0 || html.indexOf('id="find"') < 0 || html.indexOf('id="rtt-ha-hub"') > -1) return html;
+  const b = html.lastIndexOf("</body>"); if (b < 0) return html;
+  return html.slice(0, b) + HUB_HA_UP_JS + html.slice(b);
+}
