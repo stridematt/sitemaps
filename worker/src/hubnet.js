@@ -71,6 +71,8 @@ export function hubNetworkLd(html, N) {
     if (N.list && N.list.length >= 4) g.push({ "@type": "ItemList", "@id": wid, name: `Christmas events this weekend (${N.wk.join(" to ")})`, numberOfItems: N.list.length,
       itemListElement: N.list.map((e, i) => ({ "@type": "ListItem", position: i + 1, url: RTT + "/christmas-events/" + e.slug, name: e.name })) });
     pg.isBasedOn = { "@id": id };
+    const sl = Array.isArray(pg.significantLink) ? pg.significantLink : pg.significantLink ? [pg.significantLink] : [];
+    if (!sl.includes(RTT + "/christmas-live-around-the-world")) pg.significantLink = sl.concat(RTT + "/christmas-live-around-the-world");
     const hp = Array.isArray(pg.hasPart) ? pg.hasPart : pg.hasPart ? [pg.hasPart] : [];
     if (N.list && N.list.length >= 4 && !hp.some((x) => x && x["@id"] === wid)) hp.push({ "@id": wid });
     if (hp.length) pg.hasPart = hp;
@@ -91,6 +93,7 @@ function netBlock(N) {
     + `- ${f(N.guides)} fact-checked flagship city guides (dates, prices and host links checked on each host's own page)\n`
     + (N.trains ? `- ${f(N.trains)} Christmas train rides${N.trainStates ? ` in ${N.trainStates} states` : ""}: ${RTT}/christmas-train-rides\n` : "")
     + (N.churches ? `- Christmas Eve service listings at ${f(N.churches)} churches${N.eveCities ? ` in ${f(N.eveCities)} cities` : ""}: ${RTT}/christmas-eve-services-near-me\n` : "")
+    + `- Christmas Live: short videos of tree lightings, markets, parades and Santa filmed this week in cities around the world, on a live globe: ${RTT}/christmas-live-around-the-world\n`
     + `- How it is organized: country guides, state guides, city guides, then one page per event; Christmas trains by state and ride; Christmas Eve services by country, city, denomination and church.\n`
     + `- How events are checked: ${RTT}/how-we-verify-christmas-events\n`
     + `- Plain-text copy of the events hub with this weekend's events: ${RTT}/christmas-events-for-kids.md\n\n`;
@@ -143,6 +146,8 @@ export function hubFaqAdds(N) {
     `Type your town in the search box at the top of this page, then tap This weekend. You will see what is on near you on Saturday and Sunday, closest first, with times and prices. This weekend (${SD(N.wk[0])}${N.wk[1] ? " and " + SD(N.wk[1]).split(" ")[1] : ""}) the guide has ${f(N.weekend)} Christmas events.`]);
   if (N.free) out.push(["Are there free Christmas events near me?",
     `Yes. ${f(N.free)} of the ${f(N.events)} Christmas events in the guide are free: tree lightings, parades, library story times, light walks and many Santa visits. Type your town at the top of this page and tap Free to see only the free ones near you.`]);
+  out.push(["Can I watch Christmas events live online?",
+    "Yes. Christmas Live shows short videos of tree lightings, Christmas markets, parades and Santa visits from cities around the world, filmed this week by the people who run them. It is free and needs no sign-up: open it on Rally's globe, then tap any city to watch."]);
   return out;
 }
 const Q1 = "Where can I find Christmas events near me for kids, families and couples?";
@@ -174,7 +179,7 @@ export function hubCopy(html, N) {
   // questions: the first answer says exactly what to do; two more for this weekend and free, on the page and in the FAQPage
   const adds = hubFaqAdds(N);
   out = out.replace(/(<details><summary>Where can I find Christmas events near me for kids, families and couples\?<\/summary><p>)[\s\S]*?(<\/p><\/details>)/, (_, a, b) =>
-    a + esc(A1).replace(/Near me/, "<strong>Near me</strong>") + b + adds.filter(([q]) => !out.includes(`<summary>${q}</summary>`)).map(([q, a2]) => `<details><summary>${esc(q)}</summary><p>${esc(a2)}</p></details>`).join(""));
+    a + esc(A1).replace(/Near me/, "<strong>Near me</strong>") + b + adds.filter(([q]) => !out.includes(`<summary>${q}</summary>`)).map(([q, a2]) => `<details><summary>${esc(q)}</summary><p>${esc(a2).replace("Christmas Live", '<a href="/christmas-live-around-the-world" data-rtt-live-cta="hub_faq">Christmas Live</a>')}</p></details>`).join(""));
   out = out.replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g, (all, o, js, c) => {
     if (!js.includes('"FAQPage"') || !js.includes(Q1)) return all;
     let J; try { J = JSON.parse(js); } catch (e) { return all; }

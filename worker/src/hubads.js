@@ -1,7 +1,6 @@
 /* Dec 4 2026 (Matt: "remove those banner ads and the Rally live block from this page. I want ads inserted when users are
    taking action. Don't weigh the page down."). The events hub only (/christmas-events-for-kids):
-   1. hubAdsLean: takes the banner and promo blocks out of the page (the Rally house banner, the live globe promo, the
-      Christmas Eve Express live line in the header, the expired Black Friday cards and pop-up, the book cards, the house
+   1. hubAdsLean: takes the banner and promo blocks out of the page (the Rally house banner, the live globe promo banner, the expired Black Friday cards and pop-up, the book cards, the house
       promos, the AdSense extras), stops the early download of Google's ad script, and keeps AdSense from loading
       with the page: the AdSense block now waits for window.rttHubAdLoad(), and the page's own in-content banners are off.
    2. HUB_ADS_JS: the first time a visitor uses a feature (types in the search, taps Near me, a quick chip, a day, a kind,
@@ -34,13 +33,16 @@ export function hubAdsLean(html) {
   // AdSense: no load with the page, and none of the page's in-content banners on the hub
   if (out.includes(ADS_LOAD_OLD)) out = out.replace(ADS_LOAD_OLD, ADS_LOAD_NEW);
   out = out.replace("||p==='/christmas-events-for-kids')SLOT=", ")SLOT=");
-  // the Christmas Eve Express live line in the header
-  out = out.replace(/<p class="xn-live"[^>]*>[\s\S]*?<\/p>/, "");
+  // the header's live line: Christmas Live (the globe on this site) instead of the YouTube Christmas Eve Express
+  // subscribe button. Plain text and one link, in the line's own styles: nothing to download (Matt, Dec 4: "I want
+  // Christmas Live to get traffic")
+  out = out.replace(/<p class="xn-live"[^>]*>[\s\S]*?<\/p>/, HUB_LIVE_LINE);
   const b = out.lastIndexOf("</body>");
   if (b > 0) out = out.slice(0, b) + HUB_ADS_CSS + HUB_ADS_JS + out.slice(b);
   return out;
 }
 
+export const HUB_LIVE_LINE = `<p class="xn-live" data-no-subnote><span class="xn-live__t"><span class="xn-live__dot" aria-hidden="true"></span><strong>Christmas Live</strong><span class="xn-live__rest">: tree lightings, markets and Santa from cities around the world, filmed this week.</span></span> <a class="xn-live__go" href="/christmas-live-around-the-world" data-rtt-live-cta="hub_hero">Watch now<span class="xn-live__on"> on Rally&rsquo;s globe</span> <span aria-hidden="true">&rarr;</span></a></p>`;
 export const HUB_ADS_CSS = `<style id="rtt-hub-ads-css">aside.rtt-ad--feed{display:block;box-sizing:border-box;margin:16px 0;padding:10px 0 12px;border-top:1px solid rgba(43,38,34,.1);border-bottom:1px solid rgba(43,38,34,.1);text-align:left}aside.rtt-ad--feed .rtt-ad__label{margin:0 0 6px!important;font:700 11px/1.6 Nunito,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase!important;color:#8a7f77!important}aside.rtt-ad--feed:has(ins[data-ad-status="unfilled"]),html.rtt-adfree aside.rtt-ad--feed,html.rtt-kids-mode aside.rtt-ad--feed{display:none!important}@media print{aside.rtt-ad--feed{display:none!important}}</style>`;
 
 export const HUB_ADS_JS = `<script data-cfasync="false" id="rtt-hub-ads">(function(w,d){
@@ -60,5 +62,6 @@ function start(){watch("xn-out");watch("xn-find");
 if(/[?&](q|k|w|f|c)=/.test(location.search))load(); /* a shared search opens with results: that visitor is using the search */
 var q=d.getElementById("xn-q");if(q)q.addEventListener("input",function(){if(q.value.trim().length>=2)load()});
 d.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-xn-near],[data-xn-try],[data-hx-kind],[data-xn-k],[data-xn-w],[data-xn-t],[data-xn-wk-go],.xn-map__stage,.xn-hint");if(t)load()},true)}
+d.addEventListener("click",function(e){var l=e.target.closest&&e.target.closest("[data-rtt-live-cta]");if(l)try{w.gtag&&w.gtag("event","live_promo_click",{page_type:"hub",cta:l.getAttribute("data-rtt-live-cta"),page_path:location.pathname})}catch(x){}});
 if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",start);else start();
 })(window,document);</script>`;

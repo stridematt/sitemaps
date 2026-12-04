@@ -1,3 +1,4 @@
+import { XN_Z3 } from "./hubsearch.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
 //
@@ -3374,6 +3375,89 @@ function trHubSearchData(html, T) {
   return html.replace(re, (all, a, b, c) => a + JSON.stringify(G).replace(/</g, "\\u003c") + c);
 }
 // the search script: cards open the ride's page (no railroad button), no book and shop cards between results
+/* ---------- the train hub's search, made as smart as the events hub's (Dec 4 2026, Matt: "improve the search from the main
+   hub to make it as good as the Christmas events one, but for trains") ----------
+   Measured on the live search before (20 real queries): a ZIP code, "near me", "dfw", "nola", "okc", "kc", "twin cities",
+   "orange county", "tampa bay", "bay area", "santa train denver", "christmas train rides near seattle", "polar express
+   in texas" and a typo ("grapvine") all found nothing, and the list underneath kept the last city's results; "polar
+   express" opened Williams, AZ and "steam" opened Steamboat Springs. The query is now read first (tsIntent):
+   - kinds of ride (Polar Express, steam, Santa, sensory-friendly, after Christmas, under $30, an hour or less) turn on
+     the matching filters and come out of the query; on their own they list those rides closest to the visitor
+   - filler words (christmas, train rides, near, in, for kids...) come out
+   - a ZIP code goes to its area (ZIP3 centroids, the same table as the events hub)
+   - "near me" uses the visitor's location (the Near me button), metro nicknames go to their city (dfw, kc, nola, okc,
+     twin cities, orange county, tampa bay, bay area, socal...), a state name lists that state
+   - a ride's own name opens that ride; a town is matched as before, then with one typo allowed, then in the U.S. place
+     list (/rtt/geo/us/<xx>.json) so any U.S. town works
+   - nothing found: the list resets to every ride, soonest first, instead of keeping the last search's city */
+var TR_TS_JS = (z3) => String.raw`
+  var TS_Z3 = ${JSON.stringify(z3)};
+  var TS_FILL = {}; ('christmas xmas holiday holidays train trains ride rides railroad railway railroads excursion excursions trip trips near nearby around in for kids kid family families the a an best closest nearest top tickets ticket to with and of on at my area show find me 2026 2027 events event').split(' ').forEach(function (w) { TS_FILL[w] = 1; });
+  var TS_KIND = [[/ (the )?polar express | polar /, 'lic'], [/ steam( engine| locomotive)?s? /, 'steam'], [/ santa( claus)?s? | north pole /, 'santa'], [/ sensory( friendly)? | autism | autistic /, 'sensory'], [/ after christmas | new years? /, 'after'], [/ cheap | budget | affordable | under (\$ )?30 /, 'u30'], [/ short | toddlers? | an hour or less | under an hour /, 'short']];
+  var TS_ALIAS = {dfw: 'dallas|TX', 'dallas fort worth': 'dallas|TX', kc: 'kansas city|MO', kcmo: 'kansas city|MO', nola: 'new orleans|LA', phx: 'phoenix|AZ', atx: 'austin|TX', htx: 'houston|TX', satx: 'san antonio|TX', chi: 'chicago|IL', chitown: 'chicago|IL', chicagoland: 'chicago|IL', slc: 'salt lake city|UT', okc: 'oklahoma city|OK', 'tampa bay': 'tampa|FL', 'twin cities': 'minneapolis|MN', msp: 'minneapolis|MN', 'orange county': 'anaheim|CA', oc: 'anaheim|CA', 'inland empire': 'riverside|CA', 'long island': 'hicksville|NY', dmv: 'washington|DC', 'dc area': 'washington|DC', triangle: 'raleigh|NC', 'the triangle': 'raleigh|NC', 'silicon valley': 'san jose|CA', 'south bay': 'san jose|CA', 'east bay': 'oakland|CA', 'bay area': 'san francisco|CA', 'sf bay area': 'san francisco|CA', socal: 'los angeles|CA', 'southern california': 'los angeles|CA', norcal: 'sacramento|CA', 'northern california': 'sacramento|CA', 'motor city': 'detroit|MI', 'mile high': 'denver|CO', 'front range': 'denver|CO', 'big apple': 'new york city|NY', 'nyc area': 'new york city|NY', cle: 'cleveland|OH', cbus: 'columbus|OH', cincy: 'cincinnati|OH', indy: 'indianapolis|IN', jax: 'jacksonville|FL', abq: 'albuquerque|NM', pdx: 'portland|OR', sacto: 'sacramento|CA', stl: 'st louis|MO', bmore: 'baltimore|MD', pgh: 'pittsburgh|PA', burgh: 'pittsburgh|PA', mia: 'miami|FL', 'south florida': 'miami|FL', 'central florida': 'orlando|FL', lv: 'las vegas|NV', 'hampton roads': 'virginia beach|VA', 'puget sound': 'seattle|WA', 'hill country': 'austin|TX', 'lehigh valley': 'allentown|PA', poconos: 'stroudsburg|PA', 'the poconos': 'stroudsburg|PA', 'cape cod': 'barnstable|MA', 'north jersey': 'newark|NJ', 'south jersey': 'cherry hill|NJ', 'upstate ny': 'albany|NY', 'upstate new york': 'albany|NY', 'the bay': 'san francisco|CA', 'new england': 'boston|MA', 'the smokies': 'gatlinburg|TN', 'smoky mountains': 'gatlinburg|TN'};
+  var TS_ST = {}; Object.keys(G.s).forEach(function (k) { TS_ST[norm(G.s[k])] = k; TS_ST[k.toLowerCase()] = TS_ST[k.toLowerCase()] || k; });
+  function tsLev(a, b, max) { if (Math.abs(a.length - b.length) > max) return 99; var p = []; for (var j = 0; j <= b.length; j++) p[j] = j; for (var i = 1; i <= a.length; i++) { var c = [i], lo = i; for (var j = 1; j <= b.length; j++) { c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); if (c[j] < lo) lo = c[j]; } if (lo > max) return 99; p = c; } return p[b.length]; }
+  function tsTown(name, st) { for (var i = 0; i < T.length; i++) if (norm(T[i].n) === name && (!st || T[i].st === st)) return T[i]; return null; }
+  function tsIntent(v) {
+    var n = ' ' + norm(v) + ' ', I = {kinds: [], near: false, zip: null, q: ''};
+    var z = n.match(/ (\d{5})( \d{4})? /); if (z) { I.zip = z[1]; n = n.replace(z[0], ' '); }
+    if (/ (near me|nearby|close to me|closest to me|around me|my location|near my location|close by) /.test(n)) { I.near = true; n = n.replace(/ (near me|nearby|close to me|closest to me|around me|my location|near my location|close by) /g, ' '); }
+    TS_KIND.forEach(function (k) { if (k[0].test(n)) { I.kinds.push(k[1]); n = n.replace(k[0], ' '); } });
+    var w = n.trim().split(/\s+/).filter(Boolean);
+    // a nickname that has a filler word in it ("bay area", "dc area") is read before the filler words come out
+    I.q = w.join(' '); if (!TS_ALIAS[I.q] && !G.a[I.q]) I.q = w.filter(function (x) { return !TS_FILL[x]; }).join(' ');
+    return I;
+  }
+  function tsFilters(kinds) {
+    Object.keys(state.filters).forEach(function (f) { state.filters[f] = false; });
+    kinds.forEach(function (f) { state.filters[f] = true; });
+    [].forEach.call(root.querySelectorAll('[data-f]'), function (b) { b.setAttribute('aria-pressed', state.filters[b.getAttribute('data-f')] ? 'true' : 'false'); });
+  }
+  function tsAt(lat, lon, label) { state.origin = {lat: lat, lon: lon}; state.label = label; state.stateFilter = null; state.sort = 'near'; state.shown = 12; sortSel.value = 'near'; save(); render(true); }
+  function tsAll(miss) { state.origin = null; state.stateFilter = null; state.label = ''; state.sort = 'soon'; state.shown = 12; sortSel.value = 'soon'; render(true, miss); }
+  function tsNear(cb) { if (!window.fetch) { cb(null); return; } fetch('/christmas-train-rides/near.json', {credentials: 'omit'}).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) { cb(j && j.lat != null ? j : null); }, function () { cb(null); }); }
+  function tsNearMe() { var nb = [].filter.call(root.querySelectorAll('button'), function (x) { return /^near me$/i.test(x.textContent.trim()); })[0]; if (nb) { nb.click(); return; } tsNear(function (j) { if (j) tsAt(j.lat, j.lng, j.where || 'you'); else tsAll(); }); }
+  function tsPlace(name, st, cb) {
+    if (!window.fetch || name.length < 3) { cb(null); return; }
+    fetch('/rtt/geo/us/' + name.slice(0, 2) + '.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (S) {
+      var rows = S && S[name]; if (rows && st) rows = rows.filter(function (r) { return r[1] === st; });
+      if (!rows || !rows.length) { var best = null, bd = 99, max = name.length >= 8 ? 2 : 1; Object.keys(S || {}).forEach(function (k) { var d = tsLev(name, k, max); if (d < bd && S[k].some(function (r) { return !st || r[1] === st; })) { bd = d; best = k; } }); rows = best ? S[best].filter(function (r) { return !st || r[1] === st; }) : null; }
+      cb(rows && rows.length ? rows[0] : null);
+    }, function () { cb(null); });
+  }
+  function submit() {
+    var v = input.value.trim(); if (!v) { input.focus(); return; }
+    closeSug(); var raw = norm(v), I = tsIntent(v); save();
+    try { window.gtag && gtag('event', 'train_search', {q: raw.slice(0, 60), kinds: I.kinds.join(','), zip: I.zip ? 1 : 0, near: I.near ? 1 : 0}); } catch (e) {}
+    // a town typed in full ("santa fe", "santa claus in") wins over the kinds inside its name
+    var rw = raw.split(' '), rst = null, rnm = raw; if (rw.length > 1 && TS_ST[rw[rw.length - 1]] && TS_ST[rw[rw.length - 1]].length === 2) { rst = TS_ST[rw[rw.length - 1]]; rnm = rw.slice(0, -1).join(' '); }
+    var tx = G.a[raw] ? null : tsTown(rnm, rst); if (tx && tsIntent(v).kinds.length) { tsFilters([]); pick({type: 'town', t: tx, label: tx.n + ', ' + tx.st}); return; }
+    // a ride's own name ("north pole flyer") wins over the kinds inside it
+    if (raw.length >= 5) { for (var i = 0; i < R.length; i++) if (norm(R[i].ev) === raw || (raw.split(' ').length > 1 && norm(R[i].ev).indexOf(raw) > -1 && !I.kinds.length)) { tsFilters([]); pick({type: 'ride', r: R[i], label: R[i].ev}); return; } }
+    tsFilters(I.kinds);
+    if (I.zip) { var c = TS_Z3[I.zip.slice(0, 3)]; if (c) { input.value = v; tsAt(c[0], c[1], 'ZIP ' + I.zip); return; } }
+    var q = I.q;
+    if (!q) { if (I.near || I.kinds.length) { if (I.near) { tsNearMe(); return; } tsNear(function (j) { if (j) tsAt(j.lat, j.lng, j.where || 'you'); else tsAll(); }); return; } tsAll(v); return; }
+    if (TS_ALIAS[q]) { var a = TS_ALIAS[q].split('|'), t0 = tsTown(norm(a[0]), a[1]); if (t0) { pick({type: 'town', t: t0, label: t0.n + ', ' + t0.st}); return; } tsPlace(norm(a[0]), a[1], function (p) { if (p) tsAt(p[2], p[3], p[0] + ', ' + p[1]); else tsAll(v); }); return; }
+    if (G.a[q]) { var ga = suggestions(q).filter(function (x) { return x.type === 'town'; })[0]; if (ga) { pick(ga); return; } }
+    if (TS_ST[q]) { pick({type: 'state', st: TS_ST[q], label: G.s[TS_ST[q]]}); return; }
+    // exactly what was typed first: a town of that name, then the town a ride leaves from ("polar express williams")
+    var te = tsTown(q, null); if (te) { pick({type: 'town', t: te, label: te.n + ', ' + te.st}); return; }
+    for (var ri = 0; ri < R.length; ri++) if (norm(R[ri].town) === q) { tsAt(R[ri].lat, R[ri].lon, R[ri].town + ', ' + R[ri].st); return; }
+    var list = suggestions(q).filter(function (s) { return s.type !== 'ride' || I.kinds.length === 0; });
+    if (list.length) { pick(list[0]); return; }
+    // "town st", "town state": the state at the end
+    var w = q.split(' '), st = null, nm = q;
+    for (var k = 2; k >= 1 && !st; k--) { if (w.length > k) { var tail = w.slice(-k).join(' '); if (TS_ST[tail]) { st = TS_ST[tail]; nm = w.slice(0, -k).join(' '); } } }
+    var t1 = tsTown(nm, st); if (t1) { pick({type: 'town', t: t1, label: t1.n + ', ' + t1.st}); return; }
+    // one typo (two in a long name), same first letter, the bigger town first
+    var best = null, bd = 99, mx = nm.length >= 8 ? 2 : 1;
+    for (var j = 0; j < T.length; j++) { if (st && T[j].st !== st) continue; var tn = norm(T[j].n); if (tn.charAt(0) !== nm.charAt(0)) continue; var d = tsLev(nm, tn, mx); if (d < bd) { bd = d; best = T[j]; } }
+    if (best) { pick({type: 'town', t: best, label: best.n + ', ' + best.st}); return; }
+    // any U.S. town, from the place list
+    tsPlace(nm, st, function (p) { if (p) { input.value = v; tsAt(p[2], p[3], p[0] + ', ' + p[1]); } else tsAll(v); });
+  }
+`;
 function trHubSearchJs(html) {
   const before = html;
   let out = html.replace("len: a[15] }", "len: a[15], pg: a[16], nx: a[17] || [], stt: a[18] || '', fr: a[19] || '' }")
@@ -3391,6 +3475,17 @@ function trHubSearchJs(html) {
     if (end > 0 && /xm-card/.test(out.slice(at, end))) out = out.slice(0, at) + TR_CARD_FN + out.slice(end);
     out = out.replace(/grid\.querySelectorAll\('\.xm-card'\)/g, "grid.querySelectorAll('.tc')");
     if (out.includes(TR_CARD_FN)) out = out.replace("</head>", TR_CARD_CSS + "</head>");
+  }
+  // the search reads the query first (TR_TS_JS): kinds of ride, ZIP codes, near me, nicknames, states, typos, any U.S. town
+  const sb = out.indexOf("function submit() {");
+  if (sb > 0 && !out.includes("function tsIntent(")) {
+    let d = 0, end = -1;
+    for (let i = out.indexOf("{", sb); i < out.length; i++) { const ch = out[i]; if (ch === "{") d++; else if (ch === "}") { d--; if (!d) { end = i + 1; break; } } }
+    if (end > 0 && /suggestions\(v\)/.test(out.slice(sb, end))) {
+      out = out.slice(0, sb) + TR_TS_JS(XN_Z3) + out.slice(end);
+      out = out.replace('placeholder="Your town, state or railroad"', 'placeholder="Town, ZIP code, state or ride"');
+      out = out.replace(/var l = q \? suggestions\(q\) : \[\];\s*if \(l\.length\) pick\(l\[0\], !fromUrl\);\s*else render\(false\);/, "if (q && fromUrl) { input.value = q; submit(); } else { var l = q ? suggestions(q) : []; if (l.length) pick(l[0], true); else render(false); }");
+    }
   }
   return out === before ? html : out;
 }
@@ -4058,14 +4153,14 @@ function trKidsLayer(html, T) {
 <p class="rtt-tr__lede" data-tr-now-lede>Every Christmas event on today, with times, prices and what's free, updated through the day.</p>
 <ul class="rtt-tr__now" role="list" data-tr-now-list></ul>
 <div class="rtt-tr__cities" data-tr-now-cities>${TR_NOW_CITIES.map(([n, u]) => `<a class="rtt-tr__chip" href="${u}">${trEsc(n)}</a>`).join("")}</div>
+<h2 class="rtt-tr__h2" id="tr-live">Watch Christmas live around the world</h2>
+<p class="rtt-tr__lede">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe.</p>
+<div class="rtt-tr__live" data-tr-live></div>
+<a class="rtt-tr__all" href="/christmas-live-around-the-world" data-rtt-live-cta="hub_section"><span>Watch Christmas Live now</span><span aria-hidden="true">→</span></a>
 <h2 class="rtt-tr__h2" id="tr-kids">Christmas trains this weekend <span data-tr-where></span></h2>
 <p class="rtt-tr__lede">A Christmas train is the event most families remember. Rally checked <b>${c.trains} Christmas train rides</b> in ${new Set(T.uniq.map((t) => t.st)).size} states, and <b>${c.weekend} run this weekend</b>, ${c.licensed} of them licensed Polar Express rides across the season.</p>
 <ul class="rtt-tr__list" role="list" data-tr-list>${wkL.slice(0, 6).map((t) => trRow(t, day, { withState: true, when: "This weekend" })).join("")}</ul>
 <a class="rtt-tr__all" href="${TR_HUB}"><span>Find the Christmas train closest to you</span><span aria-hidden="true">→</span></a>
-<h2 class="rtt-tr__h2" id="tr-live">Watch Christmas live around the world</h2>
-<p class="rtt-tr__lede">Tree lightings, markets, parades and Santa, filmed this week by the people who run them. Free, on Rally's globe.</p>
-<div class="rtt-tr__live" data-tr-live></div>
-<a class="rtt-tr__all rtt-tr__all--ghost" href="/christmas-live-around-the-world"><span>Open the live Christmas globe</span><span aria-hidden="true">→</span></a>
 </section>`;
   let out = html;
   // right after the search results header, before the world map
@@ -4122,7 +4217,7 @@ function ago(t){var m=Math.max(1,Math.round((Date.now()-Date.parse(t))/6e4));ret
 function esc(x){return String(x||"").replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
 fetch("${TR_LIVE_API}",{credentials:"omit"}).then(function(x){return x.ok?x.json():null}).then(function(j){var a=(j&&j.posts)||[];
 a=a.filter(function(v){return v.id&&v.thumb&&v.event}).slice(0,6);if(!a.length){box.parentNode&&box.remove();return;}
-box.innerHTML=a.map(function(v){var href=v.page?"/christmas-events/"+encodeURIComponent(v.page):"/christmas-live-around-the-world";
+box.innerHTML=a.map(function(v){var href="/christmas-live-around-the-world"; /* Dec 4 2026: every card opens Christmas Live */
 var fresh=(Date.now()-Date.parse(v.posted_at))<3*3600e3;
 return '<a href="'+href+'" data-tr-live-go><span class="rtt-tr__lv">'+(fresh?'<b>New</b>':'')+'<img loading="lazy" referrerpolicy="no-referrer" alt="'+esc(v.event)+(v.city?", "+esc(v.city):"")+'" src="${TR_LIVE_API.replace("/api/live", "/t/")}'+encodeURIComponent(v.id)+'" onerror="this.parentNode.parentNode.remove()"></span><span>'+esc(v.event)+'</span><i>'+esc(v.city||"")+(v.posted_at?" · "+ago(v.posted_at):"")+'</i></a>';}).join("");
 box.addEventListener("click",function(e){var x=e.target.closest("a[data-tr-live-go]");if(x)try{if(window.gtag)window.gtag("event","kids_live_click",{href:x.getAttribute("href")});}catch(er){}});
@@ -4362,6 +4457,7 @@ async function trEventLinks(html, ctx, env) {
 export { trDayOutPick, trDayOutHtml, trEventNearHtml, trRideCities, trCityName };
 export { trMetroPage, trMetroEventsPick, trRideMetro, TR_METROS, trMetroUrl, trMetroOk, trMetroRides, trMetrosFor, trDriveLabel, trBearing };
 export { trPexAdJs, TR_PEX_SLIDE };
+export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
