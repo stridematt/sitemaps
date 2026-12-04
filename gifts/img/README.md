@@ -40,3 +40,7 @@ cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler r2 obje
 Where it shows: the home page, `/christmas-*` pages (except trackers and church services), coloring pages, Santa train pages and Christmas blog posts, Oct 15 to Dec 25 only. To put it anywhere else, add a code block containing `<div data-rtt-gift-finder></div>` (optional `data-age="5"` and `data-title="..."`). Add `?rtt_gf=1` to any URL to preview it outside the season.
 
 The footer loader (`gifts/public/loader.html`) decides what to load: the full widget on gift pages, the teaser on the pages above, nothing elsewhere.
+
+## Hub hero
+
+`gifts/hero/hero.html` is the hero at the top of `/best-christmas-gifts-for-kids`: the family photo, the three trust points, the byline with an updated date, and the stats, with no animation and no scripts. It lives in the Squarespace page's code block, in place of the old snow banner (`<header class="rhh ...">`) and the old `<div class="rh-intro">`. The widget header under it no longer shows the photo, so the photo appears once. Change the "Updated" date and the "Dec 4" stat together when the guide is refreshed.

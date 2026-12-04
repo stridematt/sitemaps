@@ -108,7 +108,7 @@
     var s=document.createElement('style');s.id='rgs-css';s.textContent=
     '#rgs{--r:#b3261e;--g:#1d5a34;--ink:#2b2622;background:linear-gradient(180deg,#fff7f4,#fff);padding:40px 18px 34px;font-family:Nunito,-apple-system,system-ui,sans-serif;color:var(--ink);border-top:1px solid #f0dcd6;border-bottom:1px solid #f0dcd6;scroll-margin-top:90px}'
     +'#rgs.hub{padding-top:28px;background:#fbf5ec;border-top:0;border-bottom:1px solid #eadfce}'
-    +'#rgs .rg-hero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:clamp(18px,4vw,44px);align-items:center;margin:0 0 30px}'
+    +'#rgs .rg-hero.rg-solo{grid-template-columns:1fr;margin:0 0 20px}#rgs .rg-hero{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:clamp(18px,4vw,44px);align-items:center;margin:0 0 30px}'
     +'#rgs .rg-eye{margin:0 0 10px;font:italic 600 1.05rem/1.2 Fraunces,Georgia,serif;color:#d4543f;letter-spacing:.01em}'
     +'#rgs .rg-hero h2{font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.08;letter-spacing:-.015em;margin:0 0 14px;color:#1b1a17}'
     +'#rgs .rg-hero h2 em{font-weight:500;color:#d4543f}'
@@ -390,11 +390,11 @@
   }
   function heroHTML(){
     shareImg();
-    return '<div class="rg-hero"><div class="rg-copy"><p class="rg-eye">Christmas gift guide, 2026</p>'
+    return '<div class="rg-hero rg-solo"><div class="rg-copy"><p class="rg-eye">Christmas gift guide, 2026</p>'
       +'<h2>Find the perfect gift in <em>3 taps</em></h2>'
       +'<p class="sub">Tell us the age, your budget and what they love. Kelsey’s own picks come first, then more ideas that fit.</p>'
       +'</div>'
-      +'<figure class="rg-ph"><img src="'+PHOTO+'960.jpg" srcset="'+PHOTO+'560.jpg 560w, '+PHOTO+'960.jpg 960w" sizes="(max-width:600px) 90vw, 360px" width="960" height="1265" alt="Kelsey and Matt with their two kids on the beach beside a small Christmas tree" decoding="async" fetchpriority="high"><figcaption>Kelsey, Matt and the kids</figcaption></figure></div>';
+      +'</div>';
   }
   function howHTML(){
     return '<ol class="how" aria-label="How the gift finder works">'
