@@ -89,9 +89,24 @@ async function getTrains(ctx, env) {
   if (!trState.ix || trState.ix.db !== db) trState.ix = trIndex(trState.data, db);
   return trState.ix;
 }
+// Dec 4 2026 (Matt): never post an organizer's phone number or email. Same rules as scrub() in tools/trains/build_trains.py;
+// here they also clean the ride cards on the state guides, whose text is stored on Squarespace.
+var TR_PH = "(?:1-)?\\(?\\b\\d{3}\\)?[-.\\s]\\d{3}[-.\\s]\\d{4}\\b", TR_EM = "[\\w.+-]+@[\\w-]+\\.[a-z]{2,}";
+var TR_SCRUB = [[new RegExp("\\s*\\((?:call )?" + TR_PH + "[^)]*\\)", "g"), ""], [new RegExp("[^.;>]*\\b(?:line|number) is " + TR_PH + "\\.\\s*", "g"), ""],
+  [new RegExp("\\b([Cc])all(ing)? " + TR_PH, "g"), (m, c, ing) => `${c}all${ing || ""} the railroad`], [new RegExp(",? at " + TR_PH, "g"), ""], [new RegExp("[:,] " + TR_PH, "g"), ""],
+  [new RegExp(TR_PH, "g"), "the railroad's phone line"], [new RegExp(TR_EM, "gi"), "the railroad"]];
+function trScrub(v) {
+  if (Array.isArray(v)) return v.map(trScrub);
+  if (typeof v !== "string" || !/\d{3}[-.\s)]\s?\d{3}[-.\s]\d{4}|@/.test(v)) return v;
+  for (const [re, to] of TR_SCRUB) v = v.replace(re, to);
+  return v.replace(/ {2,}/g, " ").trim();
+}
+// the text between tags only, so links and attributes are never touched
+function trScrubHtml(h) { return h.replace(/<section class="rtt-pe-ride[\s\S]*?<\/section>/g, (sec) => /\d{3}[-.\s)]\s?\d{3}[-.\s]\d{4}|@/.test(sec) ? sec.replace(/>([^<]+)</g, (m, x) => { const y = trScrub(x); return y === x ? m : `>${/^\s/.test(x) ? " " : ""}${y}${/\s$/.test(x) ? " " : ""}<`; }) : sec); }
 function trIndex(d, db) {
   const list = [];
-  for (const t0 of d.trains) {
+  for (const t00 of d.trains) {
+    const t0 = { ...t00, about: trScrub(t00.about), tickets: trScrub(t00.tickets) };
     const o = db && db.get(t0.id);
     if (o && o.status && o.status !== "live") continue;
     const off0 = t0.status === "postponed" || t0.status === "cancelled";
@@ -1258,6 +1273,7 @@ async function trGuideLayer(html, st, T, env) {
   for (const t of list) for (const o of T.uniq) if (o.state !== st && o.lat != null && t.lat != null && trMiles(t, o) <= 75) nb.set(o.state, (nb.get(o.state) || new Set()).add(o.id));
   const U = [...nb.entries()].map(([o, ids]) => [o, (T.byState.get(o) || []).length]).sort((a, b) => b[1] - a[1]).slice(0, 6);
   out = out.slice(0, ins) + trGuideHero(st, list, day, U, (o) => (T.byState.get(o) || [{}])[0].st) + out.slice(ins);
+  out = trScrubHtml(out);
   out = trGuideCards(out, list, day);
   // the November comparison table and glance panel are replaced by today's data; template FAQ lines and repeat book promos go
   let cmpDone = false;
@@ -4644,5 +4660,5 @@ export { trPexAdJs, TR_PEX_SLIDE };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
-export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
+export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trScrub, trScrubHtml, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
