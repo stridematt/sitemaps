@@ -260,6 +260,42 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   ok("state weekend page");
 }
 
+/* 4b. the weekend page answers the weekend first and links events, Christmas Live and the train pages (Dec 3 2026) */
+{
+  const links = { "new-york": { events: ["/christmas-events/new-york", 812, 301, 140], cities: [["/christmas-events/albany-ny", "Albany", 9]], museum_guide: "/museums/train-museums-new-york", museum_count: 30 } };
+  const D5 = { ...DATA, state_links: links, trains: DATA.trains.map((x) => x.id === "ny-utica" ? { ...x, museum: "/museums/adirondack-railroad-utica-new-york", near_city: ["/christmas-events/utica-ny", "Utica", 12, 1], tiers: [["Adult", 47, ""], ["Child", 39, ""]], sold_dates: ["2026-12-06"] } : x) };
+  const T5 = TR.trIndex(D5, null), url = SITE + "/christmas-train-rides/new-york/this-weekend";
+  const h = TR.trWeekendPage(GUIDE, "new-york", T5, deps, null);
+  const main = h.slice(h.search(/<main[\s>]/), h.lastIndexOf("</main>"));
+  // the answer first, from the data
+  assert.match(main, /Saturday, December 5: 2 trains, first departure 10 am \(Santa Trains, Rush\), last at 7:30 pm \(The Polar Express Train Ride\)\./);
+  assert.match(main, /<dt>Saturday<\/dt><dd>2<small>3 departures, 10 am to 7:30 pm<\/small>/);
+  assert.match(main, /<dt>Family of four<\/dt><dd>\$172/);
+  assert.match(main, /<b>Opens this weekend<\/b>/); assert.match(main, /<b>This weekend only<\/b><a href="[^"]+" data-wk-go="ride">Santa Trains<\/a> in Rush has no other 2026 dates\./);
+  assert.match(main, /<dt>Sunday, Dec 6<\/dt><dd>5 pm, 7:30 pm<em>Sold out<\/em>/, "a sold-out day is marked on the card");
+  assert.ok(!/Runs today/.test(main), "a Saturday row never says today on a Thursday");
+  assert.match(main, /data-wk-f/); assert.match(main, /data-fold="wk-plan"/); assert.match(h, /id="rtt-fold-js"/); assert.match(main, /download="ny-utica-2026-12-05\.ics"/);
+  // internal links: events guide and town guides, Christmas Live, ride pages, the guide, museums, the hub
+  for (const u of ["/christmas-events/new-york", "/christmas-events/utica-ny", "/christmas-live-around-the-world", "/blog/christmas-train-ride-new-york", "/christmas-train-rides", "/museums/train-museums-new-york", "/museums/adirondack-railroad-utica-new-york", T5.byId.get("ny-utica").page, T5.byId.get("ny-rush").page])
+    assert.ok(main.includes(`href="${u}"`), "links " + u);
+  assert.ok(!/rel="nofollow"/.test(main));
+  assert.ok((main.match(/href="\/christmas-live-around-the-world"/g) || []).length >= 3, "Christmas Live in the page, the day-out card and the FAQ");
+  // schema: one breadcrumb, the weekend list points at each ride page's Event, the FAQ matches the page
+  const ns = nodes(h), bc = ns.filter((x) => x["@type"] === "BreadcrumbList");
+  assert.equal(bc.length, 1); assert.deepEqual(bc[0].itemListElement.map((x) => x.name), ["Home", "Christmas Train Rides", "New York", "This weekend"]);
+  const wk = ns.find((x) => x["@id"] === url + "#weekend");
+  assert.equal(wk.numberOfItems, 3);
+  for (const li of wk.itemListElement) { assert.ok([...T5.list].some((r) => SITE + r.page === li.url), "each item is a ride page"); assert.equal(li.item.superEvent["@id"], li.url + "#event"); }
+  assert.equal(wk.itemListElement.find((li) => li.item.startDate.startsWith("2026-12-06")).item.offers.availability, "https://schema.org/SoldOut");
+  const faq = ns.find((x) => x["@type"] === "FAQPage"), plain = main.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+  assert.ok(faq.mainEntity.length >= 5);
+  for (const q of faq.mainEntity) { assert.ok(main.includes(`<h3 class="rtt-wk__q">${q.name.replace(/&/g, "&amp;")}</h3>`), q.name); assert.ok(plain.includes(q.acceptedAnswer.text), "answer word for word: " + q.name); }
+  assert.ok(faq.mainEntity.some((q) => /Christmas Live/.test(q.acceptedAnswer.text)));
+  const txt = main.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<[^>]+>/g, " ");
+  assert.doesNotMatch(txt, /[–—!]/, "no long dashes or exclamation marks");
+  ok("state weekend page: the weekend answer, filters, ride cards, links to events, Christmas Live and train pages, schema");
+}
+
 /* 5. a ride's event page keeps its own data and gains the railroad, departures and a train breadcrumb */
 {
   const t = T.byId.get("ny-rush"), url = SITE + t.page;
