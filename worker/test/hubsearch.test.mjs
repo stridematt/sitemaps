@@ -15,7 +15,7 @@ let n = 0;
 const NEAR_CALLS = [], FIND_CALLS = [];
 const FIND_FIX = { ok: 1, ev: [{ u: '/christmas-events/txu-zoo-lights-houston-tx', nm: 'TXU Energy presents Zoo Lights', city: 'Houston', st: 'TX', mi: 3, s: '2026-11-20', e: '2027-01-03', free: 0 }],
   tr: [], ch: [{ u: '/churches/chapelwood-houston-tx', nm: 'Chapelwood United Methodist', town: 'Houston', st: 'TX', mi: 2, t: ['16:00', '19:30'] }] };
-const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'],
+const NEAR_FIX = { ok: 1, day: '2026-12-03', wk: ['2026-12-05', '2026-12-06'], live: { hub: 'houston-tx', city: 'Houston', n: 2, near: false, mi: 0 },
   ev: { n: 5, today: 1, wk: 2, free: 2, list: [
     { u: '/christmas-events/zoo-lights-houston-tx', nm: 'Zoo Lights', city: 'Houston', st: 'TX', mi: 1.2, nx: '2026-12-03', end: '2027-01-04', one: false, w: 1, free: 0 },
     { u: '/christmas-events/santa-breakfast-houston-tx', nm: 'Breakfast with Santa', city: 'Pasadena', st: 'TX', mi: 11, nx: '2026-12-06', end: '2026-12-06', one: true, w: 1, free: 1 },
@@ -191,6 +191,9 @@ await t('every place result shows events, Christmas trains and Christmas Eve ser
   assert.ok(o.includes('Christmas Eve services near Houston') && o.includes('Chapelwood United Methodist'));
   assert.ok(o.includes('See all ') && o.includes(' events in the Houston guide'));
   assert.ok(o.indexOf('xn-top') < o.indexOf('Christmas events around Houston'), 'under the best match');
+  // Christmas Live opens on the closest city with videos, right after the events (Dec 4 2026)
+  assert.ok(o.includes('href="/christmas-live-around-the-world?city=houston-tx"') && o.includes('Watch Christmas happen live in Houston') && o.includes('2 videos'), 'live card');
+  assert.ok(o.indexOf('Watch Christmas happen live') > o.indexOf('Christmas events around Houston') && o.indexOf('Watch Christmas happen live') < o.indexOf('Christmas trains near Houston'), 'live card after the events');
   const z = await q('77002'); await new Promise((x) => setTimeout(x, 30));
   assert.ok((await q('77002')).html.includes('Christmas events around 77002'));
   await q('santa houston'); assert.ok(NEAR_CALLS.some((u) => u.includes('kind=santa')));

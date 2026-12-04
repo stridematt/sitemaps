@@ -1,6 +1,7 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
+import { livePage, getGlobe, liveFor, LIVE_CSS } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -9780,7 +9781,7 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             // Dec 3 2026: the network's depth, stated once and the same everywhere: the numbers, this weekend, the Dataset
             try { const N = await netData(ctx, env); out = hubNetwork(out, N); try { out = hubCopy(out, N); } catch (e) { console.log("hub copy", e && e.message); } } catch (e) { console.log("hub network", e && e.message); }
             // Dec 4 2026: no banners on the hub; one in-feed ad once a visitor uses a feature (hubads.js)
-            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } }
+            try { out = hubAdsLean(out); } catch (e) { console.log("hub ads", e && e.message); } { const hd = out.indexOf("</head>"); if (hd > 0 && !out.includes('id="rtt-golive-css"')) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd); } }
           // the train and Christmas Eve hubs: one line with the same numbers, linking back to the events hub
           { const np = normPath(new URL(req.url).pathname); if ((np === "/christmas-train-rides" || np === SERVICES_HUB) && !out.includes('class="rtt-net"')) { try { const N = await netData(ctx, env); const line = networkLine(N); if (line) { const k = out.search(/<footer\b/); if (k > 0) out = out.slice(0, k) + line + out.slice(k); } } catch (e) { console.log("net line", e && e.message); } } }
           try { out = mdTopBar(out); } catch (e) {}
@@ -9790,6 +9791,12 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
+          // Dec 4 2026: city and event pages open Christmas Live on their own city ("Watch Christmas happen live in Encinitas")
+          { const lp = normPath(new URL(req.url).pathname), op = MOVES.from.get(lp) || lp;
+            if (/^\/christmas-events\/[a-z0-9-]+$/.test(op) && !/^\/christmas-events\/(category|tag)$/.test(op)) { try { const G = await getGlobe(ctx); let ex = null;
+              // an event page: its place from the events database (name and coordinates), for the closest city with videos
+              if (G && out.includes('id="rvx"') && env && env.EVENTS_DB) { try { ex = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { ex = null; } }
+              out = livePage(out, op, G, ex || null); } catch (e) { console.log("live page", e && e.message); } } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
