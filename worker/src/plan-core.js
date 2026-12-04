@@ -914,6 +914,17 @@ var CSS = [
 '#rpl .rpl-gift__go:focus-visible,#rpl .rpl-gift__cart:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
 '#rpl .rpl-gift__b>p.rpl-gift__f{margin:10px 0 0;font-size:12px;color:#6b625a}',
 '@media(max-width:480px){#rpl .rpl-gift__a>a{flex:1 1 100%}}',
+'#rpl .rpl-gift__ages{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}#rpl .rpl-gift__ages span{flex:1 1 100%;font:800 13px/1.3 "Nunito",sans-serif;color:#2b2622}',
+'#rpl .rpl-gift__ages a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;border-radius:12px;border:2px solid rgba(43,38,34,.18);background:#fff;color:#2b2622 !important;font:800 16px/1 "Nunito",sans-serif;text-decoration:none !important}',
+'#rpl .rpl-gift__ages a:hover,#rpl .rpl-gift__ages a:focus-visible{border-color:#24553f;outline:0}',
+'#rpl .rpl-gday{display:flex;align-items:center;gap:10px;margin:10px 0 0;padding:10px 12px;border-radius:14px;background:#fffdf8;border:1px solid rgba(43,38,34,.12);color:#2b2622 !important;text-decoration:none !important;text-align:left}',
+'#rpl .rpl-gday__ic{flex:none;width:36px;height:36px;border-radius:50%;background:#fbe9e6;color:#b8443a;display:flex;align-items:center;justify-content:center}#rpl .rpl-gday__ic svg{width:18px;height:18px}',
+'#rpl .rpl-gday__t{flex:1;min-width:0}#rpl .rpl-gday__t b{display:block;font:800 15px/1.3 "Nunito",sans-serif}#rpl .rpl-gday__t small{display:block;font-size:13px;line-height:1.4;color:#5a514a}',
+'#rpl .rpl-gday__go{flex:none;font:800 14px/1.2 "Nunito",sans-serif;color:#24553f;white-space:nowrap}',
+'#rpl .rpl-gday:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}',
+'#rpl .rpl-gshare{display:flex;align-items:center;gap:10px;min-height:44px;margin:0 0 10px;font:700 15px/1.35 "Nunito",sans-serif;color:#2b2622;text-align:left;cursor:pointer}#rpl .rpl-gshare input{flex:none;width:22px;height:22px;accent-color:#24553f}',
+'#rpl .rpl-sd.is-g{border-color:#b8443a;box-shadow:inset 0 -3px 0 #b8443a}',
+'@media(max-width:420px){#rpl .rpl-gday{flex-wrap:wrap}#rpl .rpl-gday__go{flex:1 1 100%;padding-left:46px}}',
 '#rpl .rpl-eve__card p.rpl-eve__miss{color:#2b2622;border-top-color:rgba(43,38,34,.1)}',
 '#rpl .rpl-eve__yt{background:#f3ecdf}',
 '#rpl .rpl-tile--eve{background:#fff;color:#2b2622;box-shadow:0 1px 2px rgba(43,38,34,.08),inset 0 0 0 1px rgba(43,38,34,.08)}#rpl .rpl-tile--eve i{color:#b8443a}#rpl .rpl-tile--eve em{color:#5f5650}',
@@ -1268,6 +1279,52 @@ function giftOn() { return LANG === 'en' && CFG.gifts !== false; }
 function giftList() { try { var a = JSON.parse(localStorage.getItem('rgs_list_v1') || '[]'); return Array.isArray(a) ? a.filter(function (x) { return x && typeof x.t === 'string' && /^\/go\/(pick\/\d{1,6}|[A-Z0-9]{10})$/.test(x.p || ''); }).slice(0, 40) : []; } catch (e) { return []; } }
 function giftDays() { var now = new Date(), x = new Date(now.getFullYear(), 11, 25), d = Math.ceil((x - now) / 864e5); return d > 0 && d <= 60 ? d : 0; }
 function hasTrain() { return keys().some(function (k) { var it = plan.items[k]; return it.ty === 'trains' || /train/.test(k); }); }
+/* Phase 2: the plan's share link carries the wish list (gl = the gift finder's own list encoding, gf = who it is for),
+   the December strip shows a day to order gifts by, and Plan it for me's "who is coming" pre-fills the gift ages. */
+var GIFT_BY = CFG.giftBy || '12-17';
+var SHARED_GL = '', SHARED_GF = '';
+(function () { try { var m = location.search.match(/[?&]gl=([A-Za-z0-9_-]{8,7000})(?:&|$)/), f = location.search.match(/[?&]gf=([^&#]{1,120})/); if (m) SHARED_GL = m[1]; if (f) SHARED_GF = giftName(decodeURIComponent(f[1])); } catch (e) { } })();
+function giftName(v) { return String(v || '').replace(/[^A-Za-zÀ-ɏ' .&-]/g, '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '').slice(0, 30); }
+function giftFor() { try { return giftName(localStorage.getItem('rgs_for_v1') || ''); } catch (e) { return ''; } }
+var GIFT_SHARE = true;
+function giftTodo() { return giftOn() && GIFT_SHARE ? giftList().filter(function (x) { return !x.b; }).slice(0, 12) : []; }
+function giftEnc(a) { try { var j = JSON.stringify(a.map(function (x) { var r = [x.t.slice(0, 90), x.p.replace('/go/', '')]; if (x.a) r.push(+x.a); return r; })); return btoa(unescape(encodeURIComponent(j))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) { return ''; } }
+function giftDecN(s0) { try { var x = String(s0).replace(/-/g, '+').replace(/_/g, '/'); while (x.length % 4) x += '='; var a = JSON.parse(decodeURIComponent(escape(atob(x)))); return Array.isArray(a) ? Math.min(40, a.length) : 0; } catch (e) { return 0; } }
+function giftShareQs() { var l = giftTodo(), e = l.length ? giftEnc(l) : '', f = giftFor(); return e ? '&gl=' + e + (f ? '&gf=' + encodeURIComponent(f) : '') : ''; }
+function shareTxt(c) { var t = tr('share_text', { n: c }, c), n = giftTodo().length, f = giftFor(); return n ? t + ' Plus ' + n + (n === 1 ? ' gift idea' : ' gift ideas') + (f ? ' for ' + f : '') + '.' : t; }
+function giftShareAll() { return giftOn() ? giftList().filter(function (x) { return !x.b; }).length : 0; }
+function giftShareToggle() {
+var n = Math.min(12, giftShareAll()), f = giftFor(); if (!n) return '';
+return '<label class="rpl-gshare"><input type="checkbox" data-gshare' + (GIFT_SHARE ? ' checked' : '') + '><span>Include my gift list (' + n + (n === 1 ? ' gift idea' : ' gift ideas') + (f ? ' for ' + esc(f) : '') + ')</span></label>';
+}
+document.addEventListener('change', function (e) {
+var t = e.target; if (!t || !t.getAttribute || t.getAttribute('data-gshare') == null) return;
+GIFT_SHARE = !!t.checked; track('plan_gift_share_toggle', { on: GIFT_SHARE ? 1 : 0 });
+var sp = document.getElementById('rpl-share'); if (!sp) return;
+var tmp = document.createElement('div'); tmp.innerHTML = shareHtml(); var nw = tmp.firstChild; nw.hidden = false; sp.parentNode.replaceChild(nw, sp);
+var cb = nw.querySelector('[data-gshare]'); if (cb) cb.focus();
+});
+function sharedGiftHtml() {
+if (LANG !== 'en' || !SHARED_GL) return '';
+var n = giftDecN(SHARED_GL); if (!n) return '';
+return '<div class="rpl-gift" data-gift-card="shared"><div class="rpl-gift__ic">' + GIFT_SVG + '</div><div class="rpl-gift__b"><p class="rpl-gift__k">Wish list</p><h3>' + esc(SHARED_GF ? 'Gift ideas for ' + SHARED_GF : 'Gift ideas from this family') + '</h3><p>' + n + (n === 1 ? ' gift' : ' gifts') + ' picked out and not bought yet. See each one with today’s price.</p>' +
+'<div class="rpl-gift__a"><a class="rpl-gift__go" href="' + GIFT_HUB + '?list=' + SHARED_GL + (SHARED_GF ? '&for=' + encodeURIComponent(SHARED_GF) : '') + '#my-list" data-gift="shared:wishlist">See the gift ideas <span aria-hidden="true">→</span></a></div></div></div>';
+}
+function giftByDate() { var y = new Date().getFullYear(); return y + '-' + GIFT_BY; }
+function giftDeadlineHtml() {
+if (!giftOn()) return '';
+var t = today(), by = giftByDate(), y = t.slice(0, 4), l = giftList(), todo = l.filter(function (x) { return !x.b; });
+if (t > y + '-12-24' || t < y + '-11-01' || (l.length && !todo.length)) return '';
+var left = Math.round((toDate(by) - toDate(t)) / 864e5), h, sub, st;
+if (left > 0) { st = 'before'; h = 'Order gifts by ' + fmtDay(by); sub = left + (left === 1 ? ' day' : ' days') + ' left. Amazon shows an “Arrives by” date on every product.'; }
+else if (left === 0) { st = 'today'; h = 'Order gifts today'; sub = 'Today is a good last day to order. Check the “Arrives by” date on Amazon.'; }
+else { st = 'late'; h = 'Cutting it close on gifts?'; sub = 'Check the “Arrives by” date on Amazon before you buy.'; }
+return '<a class="rpl-gday" href="' + GIFT_HUB + (todo.length ? '#my-list' : '#finder') + '" data-gift="strip:' + st + '"><span class="rpl-gday__ic" aria-hidden="true">' + GIFT_SVG + '</span><span class="rpl-gday__t"><b>' + esc(h) + '</b><small>' + esc(sub) + '</small></span><span class="rpl-gday__go">' + (todo.length ? 'My gift list' : 'Find gifts') + ' <span aria-hidden="true">→</span></span></a>';
+}
+function giftAges() {
+var w = plan.who, a = w === 'little' ? [1, 2, 3, 4] : w === 'kids' ? [5, 6, 7, 8, 9, 10] : null; if (!a) return '';
+return '<div class="rpl-gift__ages" role="group" aria-label="How old are they?"><span>How old are they?</span>' + a.map(function (n) { return '<a href="' + GIFT_HUB + '?q=gifts&amp;age=' + n + '" data-gift="ages:' + n + '" aria-label="Gifts for age ' + n + '">' + n + '</a>'; }).join('') + '</div>';
+}
 function giftHtml(where) {
 if (!giftOn()) return '';
 var l = giftList(), n = l.length, todo = l.filter(function (x) { return !x.b; }), nb = n - todo.length, as = [], dl = giftDays(), st, h3, p, btn, href, cart = '';
@@ -1285,7 +1342,7 @@ st = 'train'; h3 = 'A train gift to open on the ride home'; p = 'Kelsey’s trai
 st = 'start'; h3 = 'Outings planned. Gifts next?'; p = 'Pick an age, a budget and what they love. Kelsey’s picks come up in 3 taps, and you can save them to a list to buy or share.'; btn = 'Find a gift in 3 taps'; href = GIFT_HUB + '#finder';
 }
 return '<div class="rpl-gift" data-gift-card="' + st + '"><div class="rpl-gift__ic">' + GIFT_SVG + '</div><div class="rpl-gift__b"><p class="rpl-gift__k">Gifts' + (dl ? ' · ' + dl + (dl === 1 ? ' day' : ' days') + ' to go' : '') + '</p><h3>' + esc(h3) + '</h3><p>' + esc(p) + '</p>' +
-'<div class="rpl-gift__a"><a class="rpl-gift__go" href="' + esc(href) + '" data-gift="' + where + ':' + st + '">' + esc(btn) + ' <span aria-hidden="true">→</span></a>' + cart + '</div>' +
+((st === 'start' || st === 'train') ? giftAges() : '') + '<div class="rpl-gift__a"><a class="rpl-gift__go" href="' + esc(href) + '" data-gift="' + where + ':' + st + '">' + esc(btn) + ' <span aria-hidden="true">→</span></a>' + cart + '</div>' +
 (cart ? '<p class="rpl-gift__f">As an Amazon Associate we earn from qualifying purchases.</p>' : '') + '</div></div>';
 }
 function planSig() { return sorted().map(function (x) { return x.it.k + (x.pk && x.pk.date ? x.pk.date : ''); }).join('|'); }
@@ -1431,7 +1488,7 @@ function onBuildClick(t) {
 var el;
 if ((el = t.closest('[data-b]'))) {
 var p = el.getAttribute('data-b').split(':'), g = p[0], v = p[1];
-if (g === 'who') BUILD.who = v;
+if (g === 'who') { BUILD.who = v; plan.who = v; save(); }
 else if (g === 'love') BUILD.love[v] = !BUILD.love[v];
 else if (g === 'day') BUILD.day = '';
 else if (g === 'when') {
@@ -1452,7 +1509,7 @@ res.forEach(function (r) {
 var d = r.d; plan.items[d.k] = { k: d.k, n: d.n, l: d.l, m: d.m, d: d.d, c: d.c, f: d.f, ty: d.ty, p: r.date, t: Date.now() };
 track('plan_add', { event_slug: d.k, plan_size: count(), source: 'build', kind: kindOf(d), page_type: PAGE_TYPE });
 });
-track('plan_build_add', { n: res.length, who: BUILD.who, plan_size: count() });
+plan.who = BUILD.who; track('plan_build_add', { n: res.length, who: BUILD.who, plan_size: count() });
 save(); mode = 'plan'; bodyTop = 0; refresh();
 if (count() >= GOAL && !plan.done) { plan.done = 1; save(); celebrate(); }
 toast(tr('b_added'));
@@ -1477,9 +1534,10 @@ var h = '<div class="rpl-strip-w"><p class="rpl-strip-l" id="rpl-strip-l">' + T(
 for (d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
 var k = iso(d), n = by[k] || 0, md = k.slice(5), x = md === '12-24' || md === '12-25';
 var lab = fmtDay(k) + (n ? ': ' + tr('n_events', { n: n }, n) : canBuild() ? '. ' + tr('b_more_days', { day: fmtDay(k) }) : '');
-h += '<button type="button" class="rpl-sd' + (n ? ' has' : '') + (x ? ' is-x' : '') + (k === t ? ' is-t' : '') + '" data-sd="' + k + '"' + (n || canBuild() ? '' : ' disabled') + ' aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><i>' + esc(df({ weekday: 'narrow' }).format(d)) + '</i><b>' + d.getDate() + '</b><u>' + (n ? n : '') + '</u></button>';
+var gd = giftOn() && k === giftByDate(); if (gd) lab += '. Order gifts by today';
+h += '<button type="button" class="rpl-sd' + (gd ? ' is-g' : '') + (n ? ' has' : '') + (x ? ' is-x' : '') + (k === t ? ' is-t' : '') + '" data-sd="' + k + '"' + (n || canBuild() ? '' : ' disabled') + ' aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><i>' + esc(df({ weekday: 'narrow' }).format(d)) + '</i><b>' + d.getDate() + '</b><u>' + (n ? n : '') + '</u></button>';
 }
-return h + '</div></div>';
+return h + '</div>' + giftDeadlineHtml() + '</div>';
 }
 function introCard() {
 if (LANG !== 'en' || !/^(guide|city)$/.test(PAGE_TYPE) || document.querySelector('.rpl-intro')) return;
@@ -1798,7 +1856,7 @@ if ((mode === 'ask' || mode === 'saved' || mode === 'cal') && !count()) mode = '
 if (mode === 'shared' && shared) {
 var n = shared.length;
 h = head(T('shared_h'), '<p>' + T('shared_p', { n: n }, n) + '</p>') +
-'<div class="rpl-body">' + listHtml(shared, true) + '</div>' +
+'<div class="rpl-body">' + listHtml(shared, true) + sharedGiftHtml() + '</div>' +
 '<div class="rpl-foot"><div class="rpl-acts"><button type="button" class="rpl-btn rpl-btn--main" data-keep style="grid-column:1/-1">' + (count() ? T('add_these') : T('keep_this_plan')) + '</button>' + (Object.keys(goSel).some(function (k) { return goSel[k]; }) ? '<button type="button" class="rpl-btn" data-tell style="grid-column:1/-1">' + HEART.replace('<svg ', '<svg width="18" height="18" ') + T('go_tell') + '</button>' : '') + '</div><p class="rpl-fine">' + T('change_after') + '</p></div>';
 } else if (mode === 'ask') h = askHtml();
 else if (mode === 'saved') h = savedHtml();
@@ -1937,7 +1995,7 @@ by[c].push(encodeURIComponent(x.it.k) + (x.pk && x.pk.date ? '.' + x.pk.date.sli
 });
 order.sort(function (a, b) { return by[b].length - by[a].length; });
 var main = order[0] && order[0] !== 'x' ? order[0] : cityKeyOf(location.pathname);
-return location.origin + cityUrl(main) + '?plan=' + encodeURIComponent(order.map(function (c) { return c + '|' + by[c].join(','); }).join(';')) + '&utm_source=' + (src || 'plan_link') + '&utm_medium=share&utm_campaign=christmas_plan';
+return location.origin + cityUrl(main) + '?plan=' + encodeURIComponent(order.map(function (c) { return c + '|' + by[c].join(','); }).join(';')) + '&utm_source=' + (src || 'plan_link') + '&utm_medium=share&utm_campaign=christmas_plan' + giftShareQs();
 }
 function copy(text, msg) {
 function done() { toast(msg); }
@@ -2108,21 +2166,21 @@ var c = count(); track('plan_share', { plan_size: c, method: 'picture' });
 planPicture(function (blob) {
 if (!blob) return;
 var file = null; try { file = new File([blob], 'our-christmas.png', { type: 'image/png' }); } catch (e) { }
-if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: tr('share_text', { n: c }, c) + ' ' + shareUrl('picture') }).catch(function () { }); return; }
+if (file && navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], text: shareTxt(c) + ' ' + shareUrl('picture') }).catch(function () { }); return; }
 var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'our-christmas.png'; document.body.appendChild(a); a.click();
 setTimeout(function () { try { URL.revokeObjectURL(a.href); a.parentNode.removeChild(a); } catch (e) { } }, 4000);
 toast(tr('pic_saved'));
 });
 }
 function shareHtml() {
-var c = count(), txt = tr('share_text', { n: c }, c), e = encodeURIComponent, items = [];
+var c = count(), txt = shareTxt(c), e = encodeURIComponent, items = [];
 if (LANG === 'ja') items.push(['line', 'LINE', 'https://social-plugins.line.me/lineit/share?url=' + e(shareUrl('line'))]);
 else items.push(['whatsapp', 'WhatsApp', 'https://wa.me/?text=' + e(txt + ' ' + shareUrl('whatsapp'))]);
 items.push(['facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u=' + e(shareUrl('facebook'))]);
 items.push(['x', 'X', 'https://twitter.com/intent/tweet?text=' + e(txt) + '&url=' + e(shareUrl('x'))]);
 items.push(['email', tr('share_email'), 'mailto:?subject=' + e(tr('share_title')) + '&body=' + e(txt + '\n\n' + shareUrl('email'))]);
 if (TOUCH) items.push(['sms', tr('share_sms'), 'sms:?&body=' + e(txt + ' ' + shareUrl('sms'))]);
-var h = '<div class="rpl-share" id="rpl-share" hidden><p class="rpl-share__h">' + T('share_h') + '</p><div class="rpl-share__g">';
+var h = '<div class="rpl-share" id="rpl-share" hidden><p class="rpl-share__h">' + T('share_h') + '</p>' + giftShareToggle() + '<div class="rpl-share__g">';
 if (document.createElement('canvas').getContext) h += '<button type="button" class="rpl-sh rpl-sh--pic" data-sh="picture"><svg viewBox="0 0 24 24" fill="none" stroke="#f2c14e" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4.500" width="18" height="15" rx="3"/><circle cx="8.500" cy="10" r="1.800"/><path d="M4 17l5-4.500 4 3.500 3-2.500 4 3.500"/></svg><span>' + T('pic_btn') + '</span></button>';
 items.forEach(function (it) { h += '<a class="rpl-sh" data-sh="' + it[0] + '" href="' + esc(it[2]) + '"' + (/^http/.test(it[2]) ? ' target="_blank" rel="noopener"' : '') + '>' + SHI[it[0]] + '<span>' + esc(it[1]) + '</span></a>'; });
 h += '<button type="button" class="rpl-sh" data-sh="copy">' + SHI.copy + '<span>' + T('copy_link') + '</span></button>';
@@ -2133,7 +2191,7 @@ function shareVia(m) {
 if (m === 'picture') return sharePicture();
 var c = count(); track('plan_share', { plan_size: c, method: m });
 if (m === 'copy') copy(shareUrl('copy'), tr('link_copied_paste'));
-else if (m === 'native') navigator.share({ title: tr('share_title'), text: tr('share_text', { n: c }, c), url: shareUrl('share_sheet') }).catch(function () { });
+else if (m === 'native') navigator.share({ title: tr('share_title'), text: shareTxt(c), url: shareUrl('share_sheet') }).catch(function () { });
 }
 function sharePlan() {
 var p = sheet.querySelector('#rpl-share'), b = sheet.querySelector('[data-share]');

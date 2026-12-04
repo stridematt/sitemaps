@@ -154,8 +154,56 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   g.querySelector(".rpl-gift__go").click();
   assert.ok((w.__ev || []).some((a) => a[1] === "plan_gift_click" && a[2].state === "list" && a[2].gifts === 3), "the click is tracked");
   assert.equal(w.sessionStorage.getItem("rgs_from"), "plan", "the gift pages know the visit came from the plan");
-  ok("Christmas train: one button, a day to pick; gifts card in the plan");
+  // phase 2: the share link carries the wish list (un-bought only), with a visible switch to leave it out
+  w.localStorage.setItem("rgs_for_v1", "Emma<x>");
+  w.RallyPlan.open();
+  d.querySelector(".rpl-sheet [data-share]").click();
+  const hrefOf = (k) => decodeURIComponent(d.querySelector('#rpl-share [data-sh="' + k + '"]').getAttribute("href"));
+  assert.match(hrefOf("email"), /Plus 2 gift ideas for Emmax\./, "the share text says the gift ideas ride along");
+  const gl = hrefOf("email").match(/&gl=([A-Za-z0-9_-]+)&gf=Emmax/);
+  assert.ok(gl, "the link carries the list and who it is for");
+  assert.deepEqual(JSON.parse(Buffer.from(gl[1].replace(/-/g, "+").replace(/_/g, "/"), "base64").toString()), [["A", "B0AAAAAAA1"], ["C", "pick/12"]], "only gifts not yet bought");
+  const sw = d.querySelector("#rpl-share [data-gshare]");
+  assert.ok(sw && sw.checked && /Include my gift list \(2 gift ideas for Emmax\)/.test(sw.parentNode.textContent));
+  sw.checked = false; sw.dispatchEvent(new w.Event("change", { bubbles: true }));
+  assert.ok(!/[&]gl=/.test(hrefOf("email")) && !/gift idea/.test(hrefOf("email")) && !d.getElementById("rpl-share").hidden, "switch off: the list stays private");
+  // the day to order gifts by, under the December strip
+  const gday = d.querySelector(".rpl-sheet .rpl-strip-w .rpl-gday");
+  const inSeason = (() => { const t = new Date(), m = t.getMonth(), dd = t.getDate(); return m === 10 || (m === 11 && dd <= 24); })();
+  assert.equal(!!gday, inSeason, "the gift day shows from November to Christmas Eve");
+  if (gday) assert.equal(gday.getAttribute("href"), "/best-christmas-gifts-for-kids#my-list");
+  ok("Christmas train: one button, a day to pick; gifts card in the plan; wish list in the share link");
 }
+
+/* phase 2: a shared plan with a wish list shows the family's gift ideas; "who is coming" pre-fills gift ages */
+{
+  const list = Buffer.from(JSON.stringify([["Gravity Maze", "B0AAAAAAA1", 7], ["Story Time Chess", "B0AAAAAAA4", 4]])).toString("base64").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  const card = (id, slug, n, day) => `<section class="rtt-pe-ride" id="${id}" data-xf-fl="free" data-xf-ty="lights" data-cal='${JSON.stringify({ n, l: "Bryant Park, New York, NY", d: [[day, "17:00", "20:00", ""]] })}'><button class="ex-row" type="button">${n}</button><h3>${n}</h3><a class="rtt-pe-ride__book" data-rtt-evp="${slug}" href="/christmas-events/${slug}">Details</a></section>`;
+  const path = "/new-york-events/new-york-city/best-christmas-activities", body = `<h1>NYC</h1>${card("ev-a", "tree-lighting-nyc", "Tree lighting", Y + "-12-05")}${card("ev-b", "winter-village-nyc", "Winter Village", Y + "-12-06")}`;
+  const w0 = await run(path, body, (x) => { x.localStorage.setItem("rgs_list_v1", JSON.stringify([{ t: "Gravity Maze", p: "/go/B0AAAAAAA1", a: 7 }, { t: "Story Time Chess", p: "/go/B0AAAAAAA4", a: 4 }])); x.localStorage.setItem("rgs_for_v1", "Emma"); });
+  w0.document.querySelector("#ev-a .rpl-q").click();
+  const link = w0.RallyPlan.link();
+  assert.ok(link.includes("&gl=" + list + "&gf=Emma"), "the sender's link carries the wish list");
+  const w = await run(link.replace("https://www.rallytakesthetrain.com", ""), body);
+  await wait(300);
+  const d = w.document, g = d.querySelector('.rpl-sheet .rpl-gift[data-gift-card="shared"]');
+  {
+    assert.ok(d.querySelector(".rpl-sheet"), "the shared plan opens");
+
+    assert.ok(g, "the shared plan shows the wish list card");
+    assert.match(g.querySelector("h3").textContent, /^Gift ideas for Emma$/);
+    assert.match(g.textContent, /2 gifts picked out/);
+    assert.equal(g.querySelector("a").getAttribute("href"), "/best-christmas-gifts-for-kids?list=" + list + "&for=Emma#my-list");
+  }
+  const w2 = await run("/christmas-train-rides/x/y", `<div class="rtt-wk"><h1 class="rtt-wk__h1">Ride</h1><div class="rtt-ride-tags">t</div></div>${ld({ "@context": "https://schema.org", "@type": "Event", name: "Ride", startDate: Y + "-12-05", location: { "@type": "Place", name: "Depot" } })}`,
+    (x) => x.localStorage.setItem("rtt-plan-v1", JSON.stringify({ who: "little", touched: 1, items: { "/christmas-train-rides/x/y": { k: "/christmas-train-rides/x/y", n: "Ride", l: "Depot", d: [[Y + "-12-05", "", "", ""]], c: "/christmas-train-rides/x/y", ty: "trains", p: Y + "-12-05", t: 1 } } })));
+  w2.RallyPlan.open();
+  const ages = [...w2.document.querySelectorAll(".rpl-sheet .rpl-gift__ages a")];
+  assert.deepEqual(ages.map((a) => a.textContent), ["1", "2", "3", "4"], "little kids: ages 1 to 4, one tap each");
+  assert.equal(ages[2].getAttribute("href"), "/best-christmas-gifts-for-kids?q=gifts&age=3");
+  ok("shared plan carries the wish list; who is coming pre-fills gift ages");
+}
+
 
 
 /* Plan it for me, the intro card and the December strip (v2.1) */
