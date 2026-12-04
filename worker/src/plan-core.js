@@ -827,14 +827,14 @@ var CSS = [
 '.rpl-intro__art svg,.rpl-intro__art img{display:block;width:64px;height:64px}',
 '.rpl-intro__t{flex:1;min-width:0}',
 'html body .rpl-intro.rpl-intro p.rpl-intro__k{margin:0 0 4px !important;font:800 12.5px/1.3 "Nunito",sans-serif !important;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e !important}',
-'html body .rpl-intro.rpl-intro h2.rpl-intro__h{margin:0 0 8px !important;font:600 24px/1.2 "Fraunces",Georgia,serif !important;color:#fff !important}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__h{margin:0 0 8px !important;font:600 24px/1.2 "Fraunces",Georgia,serif !important;color:#fff !important}',
 'html body .rpl-intro.rpl-intro p.rpl-intro__p{margin:0 0 14px !important;font:400 16px/1.5 "Nunito",sans-serif !important;color:#dfe5f1 !important}',
 '.rpl-intro__b{display:flex;flex-wrap:wrap;gap:10px}',
 '.rpl-intro__b .rpl-btn{min-height:46px;padding:10px 20px}',
 '.rpl-intro__b .rpl-btn:not(.rpl-btn--main){background:transparent;border-color:rgba(255,255,255,.4);color:#fff}',
 'html body .rpl-intro.rpl-intro p.rpl-intro__have{margin:12px 0 0 !important;font-size:15px !important}',
 'html body .rpl-intro .rpl-linkbtn{color:#f2c14e !important;padding:4px 0}',
-'@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}html body .rpl-intro.rpl-intro h2.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
+'@media(max-width:560px){.rpl-intro{padding:18px 16px;gap:12px}.rpl-intro__art{width:46px;height:46px}.rpl-intro__art svg,.rpl-intro__art img{width:46px;height:46px}html body .rpl-intro.rpl-intro p.rpl-intro__h{font-size:21px !important}.rpl-intro__b .rpl-btn{flex:1 1 auto}}',
 '#rpl .rpl-bar{background:#fffdf8;color:#2b2622;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid rgba(43,38,34,.12);box-shadow:0 10px 30px -12px rgba(43,38,34,.35);padding:6px 6px 6px 8px}',
 '#rpl .rpl-bar__t{font-size:15px}#rpl .rpl-bar__t small{opacity:1;color:#6b625b;font-size:13px}',
 '#rpl .rpl-bar__go,#rpl .rpl-bar.is-empty .rpl-bar__go{background:#24553f;color:#fff;font-weight:700;padding:9px 15px}',
@@ -875,7 +875,7 @@ var CSS = [
 'html body aside.rpl-intro{background:#fffdf8;color:#2b2622;border:1px solid rgba(43,38,34,.12);box-shadow:none;padding:18px 20px;gap:14px;align-items:center;margin:22px 0 26px}',
 'html body aside.rpl-intro .rpl-intro__art{width:52px;height:52px;box-shadow:none}html body aside.rpl-intro .rpl-intro__art svg,html body aside.rpl-intro .rpl-intro__art img{width:52px;height:52px}',
 'html body .rpl-intro.rpl-intro p.rpl-intro__k{color:#b8443a !important;font-size:12px !important}',
-'html body .rpl-intro.rpl-intro h2.rpl-intro__h{color:#2b2622 !important;font-size:21px !important;margin:0 0 4px !important}',
+'html body .rpl-intro.rpl-intro p.rpl-intro__h{color:#2b2622 !important;font-size:21px !important;margin:0 0 4px !important}',
 'html body .rpl-intro.rpl-intro p.rpl-intro__p{color:#5a514a !important;font-size:15.5px !important;margin:0 0 12px !important}',
 'html body aside.rpl-intro .rpl-intro__b{align-items:center;gap:16px}',
 'html body aside.rpl-intro .rpl-btn--main{min-height:42px;padding:8px 18px;font-size:15px;box-shadow:none;background:#24553f;border-color:#24553f;color:#fff}',
@@ -903,6 +903,17 @@ var CSS = [
 '#rpl .rpl-eve__card p.rpl-eve__miss{color:#2b2622;border-top-color:rgba(43,38,34,.1)}',
 '#rpl .rpl-eve__yt{background:#f3ecdf}',
 '#rpl .rpl-tile--eve{background:#fff;color:#2b2622;box-shadow:0 1px 2px rgba(43,38,34,.08),inset 0 0 0 1px rgba(43,38,34,.08)}#rpl .rpl-tile--eve i{color:#b8443a}#rpl .rpl-tile--eve em{color:#5f5650}',
+'#rpl .rpl-x:focus-visible,#rpl .rpl-btn:focus-visible,#rpl .rpl-rm:focus-visible,#rpl .rpl-mini:focus-visible,#rpl .rpl-bar__open:focus-visible,#rpl .rpl-bar__add:focus-visible,#rpl .rpl-bar__next:focus-visible,#rpl .rpl-bar__x:focus-visible,#rpl .rpl-chip:focus-visible,#rpl .rpl-sd:focus-visible,#rpl .rpl-bskip:focus-visible,#rpl .rpl-bmore__t:focus-visible,#rpl .rpl-linkbtn:focus-visible,#rpl .rpl-more:focus-visible,#rpl .rpl-nm:focus-visible,#rpl select:focus-visible,#rpl input:focus-visible,#rpl a:focus-visible,#rpl button:focus-visible,.rpl-add:focus-visible,.rpl-q:focus-visible,.rpl-intro .rpl-btn:focus-visible,.rpl-intro .rpl-linkbtn:focus-visible{outline:3px solid #172235 !important;outline-offset:2px !important}',
+'#rpl .rpl-chip{border-color:#8a8079}#rpl .rpl-chip.is-on{border-color:#24553f}',
+'#rpl .rpl-sd{border-color:#a89f97}#rpl .rpl-sd i{color:#5a514a;font-size:12px}#rpl .rpl-sd u{font-size:12px}',
+'#rpl .rpl-bar__x{color:#5a514a}',
+'#rpl .rpl-bres .rpl-tile i,#rpl .rpl-bres .rpl-tile em,#rpl .rpl-bar__nt small,#rpl .rpl-eve__k{font-size:12px}',
+'#rpl select,#rpl input{font-size:16px}',
+'@media (pointer:coarse){#rpl .rpl-chip{min-height:44px;padding:8px 14px}#rpl .rpl-bskip,#rpl .rpl-bar__x,#rpl .rpl-x{width:44px;height:44px}#rpl .rpl-sd{width:46px;min-height:60px}#rpl .rpl-more,#rpl .rpl-linkbtn,#rpl .rpl-bmore__t{min-height:44px}html body aside.rpl-intro .rpl-linkbtn{min-height:44px}.rpl-q.rpl-q{width:44px;height:44px;min-height:44px}.rtt-pe-ride.has-rplq>.ex-row{padding-right:64px !important}}',
+'@media (prefers-reduced-motion:reduce){.rpl-q,.rpl-chip{transition:none !important}.rpl-q:hover,.rpl-q:active,.rpl-chip:active{transform:none !important}.rpl-it.is-flash .rpl-card{animation:none !important}#rpl .rpl-ov,#rpl .rpl-sheet,#rpl .rpl-bar,#rpl .rpl-toast{transition:none !important}}',
+'@media (forced-colors:active){.rpl-chip.is-on,.rpl-sd.has,.rpl-q[aria-pressed=true],.rpl-add[aria-pressed=true]{outline:2px solid CanvasText}}',
+'#rpl .rpl-bar__n .rpl-rally,#rpl .rpl-face svg,#rpl .rpl-bar__n.has-face .rpl-face svg,#rpl .rpl-bar__n.has-face .rpl-face img{animation-iteration-count:3 !important}',
+'.rpl-intro__art *{animation:none !important}',
 '@media(prefers-reduced-motion:reduce){.rpl-bar.is-sheen:after,.rpl-bar.is-new,.rpl-in{animation:none !important}.rpl-face svg{animation:none !important}.rpl-eve__card:before{animation:none}.rpl-bar__n .rpl-rally{animation:none !important}.rpl-bar,.rpl-sheet,.rpl-ov,.rpl-add,.rpl-toast{transition:none}.rpl-spark,.rpl-bar.is-bump .rpl-bar__n{animation:none;display:none}.rpl-bar.is-bump .rpl-bar__n{display:grid}}'
 ].join('\n');
 var ICON = {
@@ -929,7 +940,7 @@ if ((sessionStorage.getItem('rtt-vt-css') || '').length !== CSS.length) sessionS
 });
 root.innerHTML = '<div class="rpl-bar" role="region" aria-label="' + T('share_title') + '"><p class="rpl-bar__swipe" hidden><span><i aria-hidden="true">←</i> ' + T('swipe_left') + '</span><span>' + T('swipe_right') + ' <i aria-hidden="true">→</i></span></p><button type="button" class="rpl-bar__open" aria-haspopup="dialog"><span class="rpl-bar__n" aria-hidden="true">0</span><span class="rpl-bar__lbl" aria-hidden="true"></span><span class="rpl-bar__t"></span><span class="rpl-bar__go" aria-hidden="true"></span></button><button type="button" class="rpl-bar__add" hidden></button><a class="rpl-bar__next" hidden></a><button type="button" class="rpl-bar__x" hidden>×</button></div>' +
 '<div class="rpl-ov"><div class="rpl-sheet" role="dialog" aria-modal="true" aria-labelledby="rpl-h" tabindex="-1"></div></div>' +
-'<div class="rpl-toast" role="status" aria-live="polite"></div>';
+'<div class="rpl-toast" role="status" aria-live="polite"></div><div class="rpl-sr" id="rpl-live" role="status" aria-live="polite" aria-atomic="true"></div>';
 document.body.appendChild(root);
 bar = root.querySelector('.rpl-bar'); if (ARRIVED) { bar.classList.add('is-inst'); setTimeout(function () { bar.classList.remove('is-inst'); }, 700); } ov = root.querySelector('.rpl-ov'); sheet = root.querySelector('.rpl-sheet'); toastEl = root.querySelector('.rpl-toast');
 bar.querySelector('.rpl-bar__open').addEventListener('click', function () { if (!count() && !cur) { if (canBuild()) return openBuild('bar'); track('plan_how_open', { source: 'bar', page_type: PAGE_TYPE }); return openSheet('how', 'bar'); } if (wantsSave() && plan.opened) openSave('bar'); else openSheet('plan', 'bar'); });
@@ -1007,7 +1018,7 @@ else { add(data); bump(); }
 paintBtn(b); return b;
 }
 var quick = [];
-function placeQuick() { quick.forEach(function (x) { var r = x[1]; if (r.offsetHeight) x[0].style.top = Math.round(r.offsetTop + (r.offsetHeight - 38) / 2) + 'px'; }); }
+function placeQuick() { quick.forEach(function (x) { var r = x[1]; if (r.offsetHeight) x[0].style.top = Math.round(r.offsetTop + (r.offsetHeight - (x[0].offsetHeight || 38)) / 2) + 'px'; }); }
 function paintBtn(b) {
 var k = b.getAttribute('data-rpl-k'), on = !!plan.items[k], d = onPage[k] || plan.items[k] || {};
 b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1133,7 +1144,7 @@ else chip.innerHTML = face ? '<span class="rpl-face">' + face + '</span><b>' + n
 bar.querySelector('.rpl-bar__t').innerHTML = (n ? T('share_title') : T('title')) + (sub ? '<small>' + esc(sub) + '</small>' : '');
 bar.querySelector('.rpl-bar__go').textContent = !n ? tr(canBuild() ? 'build_btn' : 'go_how') : wantsSave() && plan.opened ? tr('save_my_plan') : tr('go_see');
 var lbl = bar.querySelector('.rpl-bar__lbl'); lbl.innerHTML = esc(tr(wantsSave() ? 'lbl_save_plan' : 'lbl_my_plan')).replace(' ', '<br>'); lbl.classList.toggle('is-save', wantsSave());
-bar.querySelector('.rpl-bar__open').setAttribute('aria-label', tr('aria_open_plan', { n: n }, n));
+bar.querySelector('.rpl-bar__open').setAttribute('aria-label', n ? tr('aria_open_plan', { n: n }, n) : tr('title') + ': ' + tr(canBuild() ? 'build_btn' : 'go_how'));
 var sw = !!cur && TOUCH && SWIPE && !!nextAfter(cur.k);
 bar.classList.toggle('is-swipe', sw); bar.querySelector('.rpl-bar__swipe').hidden = !sw;
 if (cur) {
@@ -1302,22 +1313,24 @@ for (pass = 0; pass < 2; pass++) cand.forEach(take);
 out.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
 return out;
 }
+function announce(msg) { var l = document.getElementById('rpl-live'); if (!l) return; l.textContent = ''; setTimeout(function () { l.textContent = msg; }, 80); }
+function announceRes() { var n = (BUILD.res || []).length; announce(n ? tr('b_found', { n: n }, n) : tr('b_none')); }
 function chip(id, on, label) { return '<button type="button" class="rpl-chip' + (on ? ' is-on' : '') + '" id="rpl-b-' + id.replace(':', '-') + '" data-b="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(label) + '</button>'; }
 function buildHtml() {
 var res = BUILD.res = buildPlan(), cnt = {}, w = BUILD.when;
 cityList.forEach(function (d) { typesOf(d).forEach(function (x) { if (EN['ty_' + x]) cnt[x] = (cnt[x] || 0) + 1; }); });
 var tys = Object.keys(cnt).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 10);
 var h = head(T('build_h'), '<p>' + T('build_sub') + '</p>') + '<div class="rpl-body"><div class="rpl-build">';
-h += '<div class="rpl-bq"><h3>' + T('b_who') + '</h3><div class="rpl-chips">' + ['little', 'kids', 'family', 'date'].map(function (x) { return chip('who:' + x, BUILD.who === x, tr('who_' + x)); }).join('') + '</div></div>';
-h += '<div class="rpl-bq"><h3>' + T('b_when') + '</h3><div class="rpl-chips">' + (BUILD.day ? chip('day:' + BUILD.day, true, tr('b_day', { day: fmtDay(BUILD.day) })) : '') +
+h += '<div class="rpl-bq"><h3 id="rpl-bq-who">' + T('b_who') + '</h3><div class="rpl-chips" role="group" aria-labelledby="rpl-bq-who">' + ['little', 'kids', 'family', 'date'].map(function (x) { return chip('who:' + x, BUILD.who === x, tr('who_' + x)); }).join('') + '</div></div>';
+h += '<div class="rpl-bq"><h3 id="rpl-bq-when">' + T('b_when') + '</h3><div class="rpl-chips" role="group" aria-labelledby="rpl-bq-when">' + (BUILD.day ? chip('day:' + BUILD.day, true, tr('b_day', { day: fmtDay(BUILD.day) })) : '') +
 ['wk', 'nwk', 'eve', 'xmas', 'any'].map(function (x) { return chip('when:' + x, !BUILD.day && !!w[x], tr('when_' + x)); }).join('') + '</div></div>';
 var nOpt = Object.keys(BUILD.love).filter(function (k) { return BUILD.love[k]; }).length + BUILD.free + BUILD.indoor;
 h += '<div class="rpl-bq rpl-bmore' + (BUILD.more ? ' is-open' : '') + '"><button type="button" class="rpl-bmore__t" id="rpl-b-more" data-bmore aria-expanded="' + (BUILD.more ? 'true' : 'false') + '">' + T('b_more') + (nOpt ? ' <span class="rpl-bmore__n">' + nOpt + '</span>' : '') + '<span aria-hidden="true" class="rpl-bmore__c">' + (BUILD.more ? '−' : '+') + '</span></button>';
-if (BUILD.more) h += (tys.length ? '<h3>' + T('b_love') + '</h3><div class="rpl-chips">' + tys.map(function (x) { return chip('love:' + x, !!BUILD.love[x], tr('ty_' + x)); }).join('') + '</div>' : '') + '<h3>' + T('b_extra') + '</h3><div class="rpl-chips">' + chip('x:free', !!BUILD.free, tr('b_free')) + chip('x:indoor', !!BUILD.indoor, tr('b_indoor')) + '</div>';
+if (BUILD.more) h += (tys.length ? '<h3 id="rpl-bq-love">' + T('b_love') + '</h3><div class="rpl-chips" role="group" aria-labelledby="rpl-bq-love">' + tys.map(function (x) { return chip('love:' + x, !!BUILD.love[x], tr('ty_' + x)); }).join('') + '</div>' : '') + '<h3 id="rpl-bq-x">' + T('b_extra') + '</h3><div class="rpl-chips" role="group" aria-labelledby="rpl-bq-x">' + chip('x:free', !!BUILD.free, tr('b_free')) + chip('x:indoor', !!BUILD.indoor, tr('b_indoor')) + '</div>';
 h += '</div>';
-h += '<div class="rpl-bres" aria-live="polite"><h3>' + (res.length ? T('b_found', { n: res.length }, res.length) : T('b_none')) + '</h3>';
+h += '<div class="rpl-bres"><h3 id="rpl-bres-h">' + (res.length ? T('b_found', { n: res.length }, res.length) : T('b_none')) + '</h3>';
 if (res.length) {
-h += '<ul class="rpl-pk" role="list">';
+h += '<ul class="rpl-pk" role="list" aria-labelledby="rpl-bres-h">';
 res.forEach(function (r) {
 var o = options(r.d).filter(function (q) { return q.date === r.date; })[0] || {}, d = toDate(r.date);
 h += '<li><div class="rpl-tile" aria-hidden="true">' + tile(d) + '</div><span class="rpl-pk__t"><b>' + esc(r.d.n) + '</b><small>' + (r.d.f ? T('free') + ' · ' : '') + esc(fmtDay(r.date)) + (o.st ? ' · ' + esc(fmtRange(o.st, o.en)) : '') + (r.d.l ? ' · ' + esc(r.d.l.split(',')[0]) : '') + '</small></span>' +
@@ -1348,10 +1361,10 @@ else { BUILD.when.any = false; BUILD.when[v] = !BUILD.when[v]; }
 }
 else if (g === 'x') BUILD[v] = BUILD[v] ? 0 : 1;
 track('plan_build_choice', { choice: g + ':' + v });
-renderSheet(); return true;
+renderSheet(); announceRes(); return true;
 }
-if (t.closest('[data-bmore]')) { BUILD.more = !BUILD.more; renderSheet(); return true; }
-if ((el = t.closest('[data-bskip]'))) { BUILD.skip[el.getAttribute('data-bskip')] = 1; track('plan_build_skip', {}); renderSheet(); return true; }
+if (t.closest('[data-bmore]')) { BUILD.more = !BUILD.more; renderSheet(); var bm = sheet.querySelector('#rpl-b-more'); if (bm) bm.focus(); return true; }
+if ((el = t.closest('[data-bskip]'))) { BUILD.skip[el.getAttribute('data-bskip')] = 1; track('plan_build_skip', {}); renderSheet(); var nf = sheet.querySelector('[data-bskip]') || sheet.querySelector('[data-badd]:not([disabled])') || sheet.querySelector('#rpl-b-more'); if (nf) nf.focus(); announceRes(); return true; }
 if (t.closest('[data-badd]')) {
 var res = BUILD.res || []; if (!res.length) return true;
 if (!plan.touched) { plan.touched = 1; track('plan_start', { plan_size: count() }); }
@@ -1380,7 +1393,7 @@ s.forEach(function (x) { if (x.pk && x.pk.date) { by[x.pk.date] = (by[x.pk.date]
 if (last && toDate(last) > end) end = toDate(last);
 if ((end - start) / 864e5 > 45) end = new Date(start.getTime() + 45 * 864e5);
 if (end < start) return '';
-var h = '<div class="rpl-strip-w"><p class="rpl-strip-l">' + T('strip_l') + '</p><div class="rpl-strip">', d;
+var h = '<div class="rpl-strip-w"><p class="rpl-strip-l" id="rpl-strip-l">' + T('strip_l') + '</p><div class="rpl-strip" role="group" aria-labelledby="rpl-strip-l">', d;
 for (d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
 var k = iso(d), n = by[k] || 0, md = k.slice(5), x = md === '12-24' || md === '12-25';
 var lab = fmtDay(k) + (n ? ': ' + tr('n_events', { n: n }, n) : canBuild() ? '. ' + tr('b_more_days', { day: fmtDay(k) }) : '');
@@ -1395,7 +1408,7 @@ var posts = [], e0 = first; while ((e0 = e0.parentElement && e0.parentElement.cl
 var box0 = posts[posts.length - 1] || first.closest('.rtt-post') || first.parentNode, at = box0.querySelector('h2') || first;
 while (at.parentNode && at.parentNode !== box0 && box0.contains(at.parentNode)) at = at.parentNode;   // the guide's own block, never inside a fold
 var box = document.createElement('aside'); box.className = 'rpl-intro'; box.setAttribute('aria-label', tr('intro_k'));
-box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><h2 class="rpl-intro__h">' + T('intro_h') + '</h2><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
+box.innerHTML = '<div class="rpl-intro__art" aria-hidden="true">' + (faceSvg() || '') + '</div><div class="rpl-intro__t"><p class="rpl-intro__k">' + T('intro_k') + '</p><p class="rpl-intro__h">' + T('intro_h') + '</p><p class="rpl-intro__p">' + T('intro_p') + '</p>' +
 '<div class="rpl-intro__b">' + (canBuild() ? '<button type="button" class="rpl-btn rpl-btn--main" data-intro="build">' + T('build_btn') + '</button>' : '') + '<button type="button" class="rpl-linkbtn" data-intro="how">' + T('go_how') + '</button></div><p class="rpl-intro__have" hidden></p></div>';
 at.parentNode.insertBefore(box, at);
 box.addEventListener('click', function (e) {

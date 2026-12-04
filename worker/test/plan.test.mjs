@@ -170,9 +170,15 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.ok(!/Santa breakfast/.test(d.querySelector(".rpl-bres").textContent), "date night leaves Santa out");
   d.querySelector('[data-b="x:free"]').click();
   assert.ok([...d.querySelectorAll(".rpl-bres .rpl-pk li")].every((li) => /Free/.test(li.textContent)), "free only");
+  assert.ok(d.querySelector('.rpl-chips[role="group"][aria-labelledby="rpl-bq-who"]'), "chip groups are labelled");
+  assert.ok(d.querySelector("#rpl-live[role=status]"), "a lasting live region for screen readers");
+  await wait(120);
+  assert.match(d.querySelector("#rpl-live").textContent, /Rally’s plan|Nothing matches/, "results are announced");
+  assert.ok(!intro.querySelector("h2"), "the intro card adds no heading to the guide's outline");
   const first = d.querySelector("[data-bskip]").getAttribute("data-bskip");
   d.querySelector("[data-bskip]").click();
   assert.ok(!d.querySelector(`[data-bskip="${first}"]`), "Not this one swaps it out");
+  assert.ok(d.activeElement && (d.activeElement.hasAttribute("data-bskip") || d.activeElement.hasAttribute("data-badd")), "focus stays in the list after a swap");
   const n = d.querySelectorAll(".rpl-bres .rpl-pk li").length;
   d.querySelector("[data-badd]").click();
   const items = Object.values(plan(w).items);
