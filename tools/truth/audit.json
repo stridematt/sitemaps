@@ -1,12 +1,12 @@
 {
  "today": "2026-12-04",
- "sitemap_urls": 3991,
- "city_pages": 5209,
+ "sitemap_urls": 3988,
+ "city_pages": 5099,
  "city_pages_unread": [
   "/christmas-events/sacramento-ca"
  ],
  "upcoming_unknown_city_unread": 26,
- "event_pages_listed": 31205,
+ "event_pages_listed": 30873,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -17,6 +17,11 @@
    "/christmas-events/albuquerque-nm",
    34,
    42
+  ],
+  [
+   "/christmas-events/atlanta-ga",
+   48,
+   57
   ],
   [
    "/christmas-events/austin-tx",
@@ -74,9 +79,19 @@
    49
   ],
   [
+   "/christmas-events/detroit-mi",
+   31,
+   39
+  ],
+  [
    "/christmas-events/el-paso-tx",
    8,
    14
+  ],
+  [
+   "/christmas-events/fort-myers-fl",
+   36,
+   44
   ],
   [
    "/christmas-events/grand-rapids-mi",
@@ -336,7 +351,15 @@
    "unreachable"
   ],
   [
-   "/christmas-events/austin-tx/this-weekend",
+   "/christmas-events/athens-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/atlanta-ga/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/aurora-co/this-weekend",
    "unreachable"
   ],
   [
@@ -352,10 +375,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/charlotte-nc/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/chicago-il/this-weekend",
    "unreachable"
   ],
@@ -368,15 +387,15 @@
    "unreachable"
   ],
   [
-   "/christmas-events/corpus-christi-tx/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/dallas-tx/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/detroit-mi/this-weekend",
+   "/christmas-events/des-moines-ia/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/durham-nc/this-weekend",
    "unreachable"
   ],
   [
@@ -384,11 +403,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/fort-myers-fl/this-weekend",
+   "/christmas-events/gainesville-fl/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/fort-worth-tx/this-weekend",
+   "/christmas-events/grand-rapids-mi/this-weekend",
    "unreachable"
   ],
   [
@@ -400,10 +419,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/houston-tx/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/indianapolis-in/this-weekend",
    "unreachable"
   ],
@@ -412,11 +427,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/kansas-city-mo/this-weekend",
+   "/christmas-events/knoxville-tn/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/knoxville-tn/this-weekend",
+   "/christmas-events/lancaster-pa/this-weekend",
    "unreachable"
   ],
   [
@@ -425,6 +440,10 @@
   ],
   [
    "/christmas-events/las-vegas-nv/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/little-rock-ar/this-weekend",
    "unreachable"
   ],
   [
@@ -444,15 +463,19 @@
    "unreachable"
   ],
   [
-   "/christmas-events/montgomery-al/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/nashville-tn/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/new-orleans-la/this-weekend",
+   "/christmas-events/new-york-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/noel-avec-les-enfants-paris/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/norfolk-va/this-weekend",
    "unreachable"
   ],
   [
@@ -460,7 +483,7 @@
    "unreachable"
   ],
   [
-   "/christmas-events/philadelphia-pa/this-weekend",
+   "/christmas-events/orlando-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -480,10 +503,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/raleigh-nc/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/reno-nv/this-weekend",
    "unreachable"
   ],
@@ -500,23 +519,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/san-antonio-tx/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/san-diego-ca/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/san-francisco-ca/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/san-jose-ca/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/sarasota-fl/this-weekend",
    "unreachable"
   ],
   [
@@ -540,10 +547,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/tacoma-wa/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/tampa-fl/this-weekend",
    "unreachable"
   ],
@@ -552,11 +555,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/west-palm-beach-fl/this-weekend",
+   "/christmas-events/weihnachten-mit-kindern-frankfurt/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/wichita-ks/this-weekend",
+   "/christmas-events/west-palm-beach-fl/this-weekend",
    "unreachable"
   ],
   [
