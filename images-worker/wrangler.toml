@@ -22,6 +22,8 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/alabama-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/france-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/noel-avec-les-enfants/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/germany-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/weihnachten-mit-kindern/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/louisiana-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/oregon-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/wisconsin-events/*", zone_name = "rallytakesthetrain.com" },
