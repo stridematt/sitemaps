@@ -23,8 +23,10 @@ export const HUB_SEARCH_JS = [
   ["k.length > q.length ? lev(q, k.slice(0, q.length), 1) + 0.5 : 99", "k.length > q.length && lev(q, k.slice(0, q.length), 1) <= 1 ? lev(q, k.slice(0, q.length), 1) + 0.5 : 99"]
 ];
 /* city guides (flagship and /christmas-events/<city>): a link from the hub search ending in #xf-<type> opens the guide
-   on that filter chip, once the page's own filter script is ready (it sets aria-pressed) */
-export const XF_HASH_JS = `<script data-cfasync="false" id="rtt-xf-hash">(function(){var m=/^#xf-([a-z]+)$/.exec(location.hash||"");if(!m)return;var n=0;(function go(){var c=document.querySelector('button.rtt-xf__chip[data-xf-type="'+m[1]+'"]');if(c&&c.getAttribute("aria-pressed")==="true"){try{c.scrollIntoView({block:"center"});}catch(e){}return;}if(c)c.click();if(++n<60)setTimeout(go,250);})();})();</script>`;
+   on that kind of event: on a flagship guide the explorer's "Type of event" menu (select.ex-sel), elsewhere the filter
+   chip, once the page's own filter script is ready (it sets aria-pressed). The chip waits 2 seconds, so a flagship guide's explorer
+   menu (added by a later script) is used when it comes. */
+export const XF_HASH_JS = `<script data-cfasync="false" id="rtt-xf-hash">(function(){var m=/^#xf-([a-z]+)$/.exec(location.hash||"");if(!m)return;var n=0;(function go(){var s=document.querySelector("select.ex-sel");if(s){if(s.querySelector('option[value="'+m[1]+'"]')&&s.value!==m[1]){s.value=m[1];s.dispatchEvent(new Event("change",{bubbles:true}));try{s.scrollIntoView({block:"center"});}catch(e){}}return;}var c=document.querySelector('button.rtt-xf__chip[data-xf-type="'+m[1]+'"]');if(c&&c.getAttribute("aria-pressed")==="true"){try{c.scrollIntoView({block:"center"});}catch(e){}return;}if(c&&n>=8)c.click();if(++n<60)setTimeout(go,250);})();})();</script>`;
 export function xfHash(html) {
   if (!html || html.indexOf("rtt-xf__chip") < 0 || html.indexOf('id="rtt-xf-hash"') > -1) return html;
   const b = html.lastIndexOf("</body>"); if (b < 0) return html;
