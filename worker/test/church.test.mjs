@@ -97,6 +97,15 @@ await t('applyChurchPage swaps only the post body and the head fields; unexpecte
   assert.equal(applyChurchPage(SQSP('x').replace('<section class="blog-item-comments">', '<section class="other">'), r), null);
 });
 
+await t('calendar picker: choose one service or all, instead of a single add-everything button', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  assert.match(r.block, /<select id="cp-calsel">/);
+  assert.equal((r.block.match(/<option value="\d+">/g) || []).length, 5);
+  assert.match(r.block, /<option value="all">All 5 services<\/option>/);
+  assert.doesNotMatch(r.block, /Add all 5 to my calendar/);
+  assert.match(CHURCH_JS, /getElementById\('cp-calsel'\)/);
+});
+
 await t('search head: times lead the description, tradition words only come from the data, long names keep the city', async () => {
   const r = await renderChurchPage(env, TRIN);
   assert.match(r.head.description, /^Christmas Eve 2026 at Trinity Church Wall Street in New York, NY: 3:00 PM, 5:00 PM/);
