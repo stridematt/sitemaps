@@ -107,10 +107,10 @@ await t('applyChurchPage keeps the night-sky banner style and script that sat in
 
 await t('banner code is read from the city guide page when the old body has none, and passed to the page', async () => {
   const realFetch = globalThis.fetch; let seen = null;
-  globalThis.fetch = async (u, o) => { seen = { u: String(u), raw: o && o.headers && o.headers['x-rtt-raw'] }; return new Response('<style id="rtt-xh-css">a{}</style><script id="rtt-xh-js-cev">1</script>'); };
+  globalThis.fetch = async (u, o) => { seen = { u: String(u), raw: o && o.headers && o.headers['x-rtt-raw'] }; return new Response('<style id="rtt-xh-css">a{}</style><script id="rtt-xh-js-cev" type="abc123-text/javascript">1</script>'); };
   try {
     const code = await bannerCode(new URL('https://www.rallytakesthetrain.com/churches/x'), null, null);
-    assert.ok(code.includes('rtt-xh-css') && code.includes('rtt-xh-js-cev'));
+    assert.ok(code.includes('<style id="rtt-xh-css">') && code.includes('<script id="rtt-xh-js-cev">1</script>'), 'plain script tag, Rocket Loader type removed');
     assert.ok(seen.u.endsWith('/christmas-eve-services/new-york-ny') && seen.raw === '1');
     const r = await renderChurchPage(env, TRIN);
     const out = applyChurchPage(SQSP('<p>old</p>'), r, code);

@@ -209,9 +209,10 @@ export async function bannerCode(du, cache, ctx) {
   try {
     const res = await fetch(new URL(XH_SRC, du.origin).href, { headers: { "x-rtt-raw": "1" } });
     const t = res.ok ? await res.text() : "";
-    const css = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(t), js = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(t);
+    const css = /<style id="rtt-xh-css"[^>]*>[\s\S]*?<\/style>/.exec(t), js = /<script id="rtt-xh-js-cev"[^>]*>([\s\S]*?)<\/script>/.exec(t);
     if (css && js) {
-      const code = css[0] + js[0];
+      // Cloudflare's Rocket Loader rewrites the script's type in that response; it is written back as a plain script
+      const code = css[0].replace(/^<style[^>]*>/, '<style id="rtt-xh-css">') + '<script id="rtt-xh-js-cev">' + js[1] + "</script>";
       if (cache && ctx) {
         ctx.waitUntil(cache.put(key, new Response(code, { headers: { "cache-control": "public, max-age=21600" } })).catch(() => { }));
         ctx.waitUntil(cache.put(lastKey, new Response(code, { headers: { "cache-control": "public, max-age=2592000" } })).catch(() => { }));
