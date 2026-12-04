@@ -1028,7 +1028,7 @@ bar.querySelector('.rpl-bar__open').setAttribute('aria-label', tr('aria_open_pla
 var sw = !!cur && TOUCH && SWIPE && !!nextAfter(cur.k);
 bar.classList.toggle('is-swipe', sw); bar.querySelector('.rpl-bar__swipe').hidden = !sw;
 if (cur) {
-var on = !!plan.items[cur.k], nxt = nextAfter(cur.k), ba = bar.querySelector('.rpl-bar__add'), bn = bar.querySelector('.rpl-bar__next');
+var on = !!plan.items[cur.k], nxt = cur.k.charAt(0) === '/' ? null : nextAfter(cur.k), ba = bar.querySelector('.rpl-bar__add'), bn = bar.querySelector('.rpl-bar__next');
 var act = !on ? 'add' : isSaved() ? 'see' : 'save';
 ba.hidden = false; ba.removeAttribute('aria-pressed'); ba.setAttribute('data-act', act); bar.classList.toggle('is-added', on);
 bar.classList.toggle('is-tight', tr(act === 'add' ? 'add_to_plan' : act === 'save' ? 'save_my_plan' : 'go_see').length > 13);
