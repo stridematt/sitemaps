@@ -90,11 +90,26 @@ await t('applyChurchPage swaps only the post body and the head fields; unexpecte
   const r = await renderChurchPage(env, TRIN);
   const out = applyChurchPage(SQSP('<p>old hand-built block</p>'), r);
   assert.ok(out && !out.includes('old hand-built block') && out.includes('id="cp-data"'));
-  assert.ok(out.includes('<title>Christmas Eve at Trinity Church Wall Street'));
+  assert.ok(out.includes('<title>Christmas Eve at Trinity Church Wall Street, New York, NY (2026): service times</title>'), 'city is in the title');
   assert.ok(out.includes('link rel="canonical" href="https://www.rallytakesthetrain.com/churches/' + TRIN));
   assert.ok(out.includes('<section class="blog-item-comments">'), 'rest of the page intact');
   assert.equal(applyChurchPage('<html><body>no blog markup</body></html>', r), null);
   assert.equal(applyChurchPage(SQSP('x').replace('<section class="blog-item-comments">', '<section class="other">'), r), null);
+});
+
+await t('search head: times lead the description, tradition words only come from the data, long names keep the city', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  assert.match(r.head.description, /^Christmas Eve 2026 at Trinity Church Wall Street in New York, NY: 3:00 PM, 5:00 PM/);
+  assert.match(r.head.description, /Candlelight, family services and Spanish\. Confirmed on the church's own page/);
+  assert.ok(!/midnight mass|lessons and carols|love feast/i.test(r.head.description), 'no tradition the church does not list');
+  assert.ok(r.head.title.length <= 80 && r.head.title.includes('New York, NY'));
+  const answer = r.block.match(/class="cp-answer">(.*?)<\/p>/)[1];
+  assert.ok(answer.includes('3:00 PM, 5:00 PM, 7:00 PM, 9:00 PM and 11:00 PM'), 'first screen lists every time');
+  const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
+  const wp = ld['@graph'].find((n) => n['@type'] === 'WebPage');
+  assert.equal(wp.name, r.head.title); assert.equal(wp.description, r.head.description);
+  const bart = await renderChurchPage(env, 'st-bartholomews-church-new-york-ny');
+  assert.ok(bart && !/Midnight Mass|lessons and carols|love feast/i.test(bart.head.description + bart.head.title) && bart.head.description.includes('New York, NY'));
 });
 
 await t('Squarespace title, date line and its Article schema are removed; the page has one h1 of its own', async () => {
@@ -106,7 +121,7 @@ await t('Squarespace title, date line and its Article schema are removed; the pa
   assert.ok(!out.includes('Old title') && !out.includes('Nov 20') && !out.includes('Kelsey') && !out.includes('"Article"'));
   assert.ok(out.includes('{"@type":"WebSite"}'), 'other schema kept');
   assert.equal((out.match(/<h1\b/g) || []).length, 1, 'exactly one h1');
-  assert.ok(out.includes('<h1>Christmas Eve at Trinity Church Wall Street</h1>') && out.includes('Thu, Dec 24, 2026 ·'));
+  assert.ok(out.includes('<h1>Christmas Eve at Trinity Church Wall Street, New York, NY</h1>') && out.includes('Thu, Dec 24, 2026 ·'));
   assert.ok(out.includes('data-content-width="full"'));
   const pg = '<section id="itemPagination" class="item-pagination"><a href="/churches/x"><h2 class="item-pagination-title">Christmas Eve at X, New York City (2026)</h2></a></section><footer>keep</footer>';
   const po = dropPostHeader(pg); assert.ok(!po.includes('item-pagination') && po.includes('<footer>keep</footer>'), 'prev/next footer removed');
