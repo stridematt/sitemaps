@@ -225,7 +225,11 @@ export function renderChurch(input) {
   // Search head: city in the title, times first in the description, and a tradition word only when a service really has it.
   const loc = ch.locality ? ch.locality + (ch.region ? ', ' + ch.region : '') : prof.city_name;
   const mk = n => 'Christmas Eve at ' + n + ', ' + loc + ' (2026): service times';
-  const titleText = [ch.name, ch.short_name].filter(Boolean).map(mk).find(t => t.length <= 66) || mk(ch.short_name || ch.name);
+  // Title: "... (2026): service times" when it fits in 80 characters; a longer one drops the suffix instead of being cut mid-word by Google.
+  // A name that already says its city ("The First Baptist Church in the City of New York") does not get the city twice.
+  const nm0 = ch.short_name || ch.name, saysCity = !!ch.locality && nm0.toLowerCase().includes(ch.locality.toLowerCase());
+  const short = n => 'Christmas Eve at ' + n + (saysCity && n === nm0 ? (ch.region ? ', ' + ch.region : '') : ', ' + loc) + ' (2026)';
+  const titleText = [ch.name, ch.short_name].filter(Boolean).map(mk).find(t => t.length <= 66) || (!saysCity && mk(nm0).length <= 80 ? mk(nm0) : short(nm0) + (short(nm0).length <= 65 ? ': service times' : ''));
   const has = re => svc.some(s => re.test(s.name + ' ' + (s.tags || []).join(' ')));
   const trad = [has(/midnight mass/i) ? 'Midnight Mass' : '', has(/lessons\s*(and|&)\s*carols/i) ? 'lessons and carols' : '', has(/love feast/i) ? 'love feast' : '', candle.length ? 'candlelight' : '', kids.length ? 'family services' : '', spanish.length ? 'Spanish' : ''].filter(Boolean);
   const descText = 'Christmas Eve 2026 at ' + ch.name + ' in ' + loc + ': ' + list(times) + ' ' + prof.tz_label + (trad.length ? '. ' + trad[0].charAt(0).toUpperCase() + trad[0].slice(1) + (trad.length > 1 ? ', ' + list(trad.slice(1)) : '') : '') + '. Confirmed on the church\'s own page ' + checkedLabel + '.';

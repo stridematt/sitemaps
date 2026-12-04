@@ -11,15 +11,28 @@ import { EVE, tzOffsetMinutes } from "./church-edge.js";
 const SEASON = 2026;
 const hhmm = (t) => { t = String(t || "").trim(); if (/^noon$/i.test(t)) return "12:00"; if (/^midnight$/i.test(t)) return "00:00"; const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(t); if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return String(h).padStart(2, "0") + ":" + m[2]; };
 const bucket = (t) => (t < "17:00" && t >= "06:00" ? "g2" : t >= "22:00" || t < "06:00" ? "g4" : "g3");
+// text of an HTML fragment as people read it: tags out, every entity decoded (&amp; &#39; &#x27; &rsquo; ...), spaces folded
+const NAMED = { amp: "&", apos: "'", quot: '"', lt: "<", gt: ">", nbsp: " ", rsquo: "\u2019", lsquo: "\u2018", ndash: "\u2013", mdash: "\u2014" };
+export const plain = (h) => String(h || "").replace(/<[^>]*>/g, "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e) => e[0] === "#" ? String.fromCodePoint(/^#x/i.test(e) ? parseInt(e.slice(2), 16) : +e.slice(1)) : (e.toLowerCase() in NAMED ? NAMED[e.toLowerCase()] : m)).replace(/\s+/g, " ").trim();
+// one church, however its name is typed: case, straight or curly apostrophes and punctuation do not make a second church
+const nameKey = (n) => plain(n).toLowerCase().replace(/[\u2018\u2019'`]/g, "").replace(/[^a-z0-9]+/g, " ").trim();
 const offStr = (m) => { const s = m < 0 ? "-" : "+", a = Math.abs(m); return s + String(Math.floor(a / 60)).padStart(2, "0") + ":" + String(a % 60).padStart(2, "0"); };
 
 export function syncGuideHtml(html, city, churches, services, tz) {
   const elig = new Map();
-  for (const s of services) { const c = churches.find((x) => x.church_id === s.church_id); if (c && c.status === "live" && c.page_path) { if (!elig.has(c.page_path)) elig.set(c.page_path, { c, svc: [] }); elig.get(c.page_path).svc.push(s); } }
+  // a church with its own page is keyed by that path. A verified church with no page yet is keyed "name:<name>": its times are
+  // shown without a link, and it is never dropped (only churches with a page are "known" to the drop rule below)
+  const keyOf = (c) => c.page_path || "name:" + nameKey(c.name);
+  for (const s of services) { const c = churches.find((x) => x.church_id === s.church_id); if (c && c.status === "live" && c.name) { const k = keyOf(c); if (!elig.has(k)) elig.set(k, { c, svc: [] }); elig.get(k).svc.push(s); } }
   const known = new Map(churches.filter((c) => c.page_path).map((c) => [c.page_path, c]));
   const gone = [...known.keys()].filter((p) => !elig.has(p));
   const want = new Set(); for (const [p, e] of elig) for (const s of e.svc) want.add(p + "|" + s.start_time);
   const hrefPath = (frag) => { const m = /href="(\/churches\/[a-z0-9-]+)"/.exec(frag); return m ? m[1] : null; };
+  const nameOf = (c, p) => (p.startsWith("name:") ? esc(c.name) : '<a href="' + p + '">' + esc(c.name) + "</a>");
+  // the key of a table row or highlight line: its church link, else the church name it shows
+  const rowKey = (r) => hrefPath(r) || "name:" + nameKey((/<th[^>]*>([\s\S]*?)<\/th>/.exec(r) || [])[1] || "");
+  const liKey = (li) => hrefPath(li) || "name:" + nameKey(li.replace(/<b>[\s\S]*?<\/b>/, "").replace(/<span class="c2q-note">[\s\S]*?<\/span>/g, ""));
+  const addedSvc = [];
   const off = tzOffsetMinutes(tz || "America/New_York", EVE);
   let out = html;
   // the table: keep rows the DB agrees with (or churches it does not know), add the missing ones in time order
@@ -28,7 +41,7 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   const rows = tb[2].match(/<tr>[\s\S]*?<\/tr>/g) || [];
   const have = new Set(), kept = [];
   for (const r of rows) {
-    const p = hrefPath(r), t = (/datetime="[^T"]+T(\d\d:\d\d)/.exec(r) || [])[1];
+    const p = rowKey(r), t = (/datetime="[^T"]+T(\d\d:\d\d)/.exec(r) || [])[1];
     if (p && known.has(p) && !want.has(p + "|" + t)) continue;
     if (p && t) have.add(p + "|" + t);
     kept.push({ t, h: r });
@@ -36,7 +49,8 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   for (const [p, e] of elig) for (const s of e.svc) {
     if (have.has(p + "|" + s.start_time)) continue;
     const note = [s.family ? "family service" : "", s.venue_note || ""].filter(Boolean).join("; ");
-    kept.push({ t: s.start_time, h: '<tr><td class="tm"><time datetime="' + EVE + "T" + s.start_time + ":00" + offStr(off) + '">' + fm(s.start_time) + '</time></td><th scope="row"><a href="' + p + '">' + esc(e.c.name) + "</a></th><td>" + esc(s.title || "Christmas Eve service") + "</td><td>" + esc(city.name) + '</td><td class="n">' + esc(note) + "</td></tr>", add: true });
+    kept.push({ t: s.start_time, h: '<tr><td class="tm"><time datetime="' + EVE + "T" + s.start_time + ":00" + offStr(off) + '">' + fm(s.start_time) + '</time></td><th scope="row">' + nameOf(e.c, p) + "</th><td>" + esc(s.title || "Christmas Eve service") + "</td><td>" + esc(city.name) + '</td><td class="n">' + esc(note) + "</td></tr>", add: true });
+    addedSvc.push({ c: e.c, s });
   }
   kept.sort((a, b) => String(a.t).localeCompare(String(b.t)));
   const N = kept.length;
@@ -48,14 +62,14 @@ export function syncGuideHtml(html, city, churches, services, tz) {
     let body = hl[1];
     const seen = new Set();
     body = body.replace(/<li>[\s\S]*?<\/li>/g, (li) => {
-      const p = hrefPath(li), t = hhmm((/<b>([^<]*)<\/b>/.exec(li) || [])[1]);
+      const p = liKey(li), t = hhmm((/<b>([^<]*)<\/b>/.exec(li) || [])[1]);
       if (p && known.has(p) && !want.has(p + "|" + t)) return "";
       if (p && t) seen.add(p + "|" + t);
       return li;
     });
     for (const [p, e] of elig) for (const s of e.svc) {
       if (seen.has(p + "|" + s.start_time)) continue;
-      const li = "<li><b>" + fm(s.start_time) + '</b><span><a href="' + p + '">' + esc(e.c.name) + '</a> <span class="c2q-note">' + esc(s.title || "") + "</span></span></li>";
+      const li = "<li><b>" + fm(s.start_time) + '</b><span>' + nameOf(e.c, p) + ' <span class="c2q-note">' + esc(s.title || "") + "</span></span></li>";
       const g = bucket(s.start_time), re = new RegExp('(<div class="' + g + '">[\\s\\S]*?<ul>)([\\s\\S]*?)(</ul>)');
       body = body.replace(re, (m, a, b, c) => { const items = (b.match(/<li>[\s\S]*?<\/li>/g) || []).concat(li).map((x) => ({ t: hhmm((/<b>([^<]*)<\/b>/.exec(x) || [])[1]) || "99:99", x })).sort((u, v) => u.t.localeCompare(v.t)); return a + items.map((i) => i.x).join("") + c; });
     }
@@ -66,14 +80,14 @@ export function syncGuideHtml(html, city, churches, services, tz) {
     const p = hrefPath(card);
     if (!p) {
       // a directory card (no link, "last year's times") for a church the DB now has verified times for: rebuild it as a times card
-      const nm = ((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(card) || [])[1] || "").replace(/<[^>]*>/g, "").trim();
-      const hit = [...elig.values()].find((e) => e.c.name === nm);
+      const nm = nameKey((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(card) || [])[1] || "");
+      const hit = [...elig.values()].find((e) => nameKey(e.c.name) === nm);
       if (!hit || !/data-f="[^"]*dir/.test(card)) return card;
       const c = hit.c, id = (/ id="(c\d+)"/.exec(card) || [])[1] || "", fam = hit.svc.some((x) => x.family);
       const host = String(c.website || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
       const addr = [c.street, c.locality, [c.region, c.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
       const ts2 = hit.svc.map((x) => x.start_time).sort().map(fm).join(" · ");
-      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h"><a href="' + c.page_path + '">' + esc(c.name) + "</a></h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts"><a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a></div></div></article>";
+      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h">' + (c.page_path ? '<a href="' + c.page_path + '">' + esc(c.name) + "</a>" : esc(c.name)) + "</h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts">' + (c.page_path ? '<a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : /^https?:\/\//.test(c.website || "") ? '<a class="c2-btn go" href="' + esc(c.website) + '" target="_blank" rel="noopener">Church website<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : "") + "</div></div></article>";
     }
     if (!known.has(p)) return card;
     if (!elig.has(p)) return "";
@@ -90,7 +104,8 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   {
     const cardsNow = out.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || [];
     // churches the database does not know (no page of their own) still count when their card says the 2026 times are confirmed
-    const unknownOk = cardsNow.filter((c) => /class="c2q-st ok"/.test(c) && !known.has(hrefPath(c) || "")).length;
+    const cardKey = (c) => hrefPath(c) || "name:" + nameKey((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(c) || [])[1] || "");
+    const unknownOk = cardsNow.filter((c) => /class="c2q-st ok"/.test(c) && !known.has(cardKey(c)) && !elig.has(cardKey(c))).length;
     const C = elig.size + unknownOk, L = Math.max(C, cardsNow.length);
     const all = [...elig.values()].flatMap((e) => e.svc.map((x) => x.start_time)).sort();
     const vd = services.map((x) => x.verified_on).filter(Boolean).sort().pop();
@@ -112,9 +127,16 @@ export function syncGuideHtml(html, city, churches, services, tz) {
       out = out.replace(new RegExp("\\b" + oldL + " churches in ([^,\"]+), " + oldC + " with 2026", "g"), (m, pl) => L + " churches in " + pl + ", " + C + " with 2026");
     }
   }
+  // the other places the page states how many churches it lists (filter status, "show all" button, the traditions answer)
+  {
+    const L2 = (out.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || []).length;
+    if (L2) out = out.replace(/(Showing all |Show all )\d+( churches)/g, (m, a, b) => a + L2 + b).replace(/([Tt]he )\d+( churches on this page)/g, (m, a, b) => a + L2 + b);
+  }
   // map pins and JSON-LD for churches that are no longer listed
   const goneNames = gone.map((p) => known.get(p).name);
-  out = out.replace(/(<script type="application\/json" id="c2-map-data">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const arr = JSON.parse(j).filter((x) => !goneNames.includes(x.n)); return a + JSON.stringify(arr) + c; } catch (e) { return m; } });
+  let pins = null;
+  out = out.replace(/(<script type="application\/json" id="c2-map-data">)([\s\S]*?)(<\/script>)/, (m, a, j, c) => { try { const arr = JSON.parse(j).filter((x) => !goneNames.includes(x.n)); pins = arr.length; return a + JSON.stringify(arr) + c; } catch (e) { return m; } });
+  if (pins != null) out = out.replace(/(aria-label="Map of )\d+( church)(es)?/g, (m, a, b) => a + pins + b + (pins === 1 ? "" : "es"));
   // only the entries for churches that are no longer listed are removed (a list, a church or one of its Events); a container such as the ItemList or the @graph is never dropped for holding one
   const isGone = (x) => !!x && typeof x === "object" && !Array.isArray(x) && (
     gone.some((p) => [x.url, x["@id"], x.item && x.item.url, x.item && x.item["@id"]].some((u) => typeof u === "string" && (u.endsWith(p) || u.includes(p + "#") || u.includes(p + '"')))) ||
@@ -124,24 +146,50 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   const prune = (v) => Array.isArray(v) ? v.filter((x) => !isGone(x)).map(prune) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, prune(x)])) : v;
   // every church card on the page is a church in the structured list too (the page says "N churches listed", so the list holds N)
   const cardChurches = [...out.matchAll(/<article class="c2-card"[^>]*>[\s\S]*?<h3[^>]*>([\s\S]*?)<\/h3>/g)].map((m) => {
-    const name = m[1].replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&#0?39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+    const name = plain(m[1]);
     const href = (/href="(\/churches\/[a-z0-9-]+)"/.exec(m[1]) || [])[1];
     return { name, href };
   }).filter((x) => x.name);
+  const isChurchList = (v) => v["@type"] === "ItemList" && Array.isArray(v.itemListElement) && v.itemListElement.some((e) => e && e.item && /Church|Cathedral|Chapel|PlaceOfWorship/.test(String(e.item["@type"] || "")));
+  let eventsDone = false;
   const addMissing = (g) => {
     const lists = [];
-    const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") { if (v["@type"] === "ItemList" && Array.isArray(v.itemListElement) && v.itemListElement.some((e) => e && e.item && /Church|Cathedral|Chapel|PlaceOfWorship/.test(String(e.item["@type"] || "")))) lists.push(v); Object.values(v).forEach(walk); } };
+    const walk = (v) => { if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === "object") { if (isChurchList(v)) lists.push(v); Object.values(v).forEach(walk); } };
     walk(g);
     for (const l of lists) {
-      const have = new Set(l.itemListElement.map((e) => e && e.item && e.item.name));
+      // one entry per church: a name that differs only by an HTML entity or an apostrophe is the same church (keep the fuller entry)
+      const seen = new Map();
+      for (const e of l.itemListElement) {
+        const k = e && e.item && typeof e.item.name === "string" ? nameKey(e.item.name) : null;
+        if (!k) { seen.set(Symbol("x"), e); continue; }
+        const old = seen.get(k);
+        if (!old || Object.keys(e.item).length > Object.keys(old.item).length) { e.item.name = plain(e.item.name); seen.set(k, e); }
+      }
+      l.itemListElement = [...seen.values()];
+      const have = new Set(l.itemListElement.map((e) => e && e.item && typeof e.item.name === "string" ? nameKey(e.item.name) : ""));
       for (const c of cardChurches) {
-        if (have.has(c.name)) continue;
+        if (have.has(nameKey(c.name))) continue;
         const item = { "@type": "Church", name: c.name }; if (c.href) item.url = "https://www.rallytakesthetrain.com" + c.href;
         l.itemListElement.push({ "@type": "ListItem", position: l.itemListElement.length + 1, item });
-        have.add(c.name);
+        have.add(nameKey(c.name));
       }
       l.itemListElement.forEach((e, i) => { if (e && typeof e === "object") e.position = i + 1; });
       if ("numberOfItems" in l) l.numberOfItems = l.itemListElement.length;
+    }
+    // a time this layer added to the table gets its Event too, so the page's schema, its table and the site counts (which read the Events) agree
+    if (lists.length && !eventsDone && addedSvc.length && g && Array.isArray(g["@graph"])) {
+      eventsDone = true;
+      const haveEv = new Set(g["@graph"].filter((n) => n && n["@type"] === "Event").map((n) => { const loc = Array.isArray(n.location) ? n.location[0] : n.location; return nameKey(loc && loc.name) + "@" + String(n.startDate || "").slice(0, 16); }));
+      for (const { c, s: sv } of addedSvc) {
+        const start = EVE + "T" + sv.start_time + ":00" + offStr(off), k = nameKey(c.name) + "@" + start.slice(0, 16);
+        if (haveEv.has(k)) continue;
+        haveEv.add(k);
+        const li = lists[0].itemListElement.find((e) => e && e.item && nameKey(e.item.name) === nameKey(c.name));
+        const loc = li ? Object.fromEntries(Object.entries(li.item).filter(([key]) => ["@type", "name", "address", "geo", "url"].includes(key))) : { "@type": "Church", name: c.name };
+        const ev = { "@type": "Event", name: "Christmas Eve " + (sv.title || "service") + ", " + c.name, startDate: start, eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: loc, organizer: { "@type": "Church", name: c.name } };
+        if (c.page_path) ev.url = "https://www.rallytakesthetrain.com" + c.page_path; else if (/^https?:\/\//.test(c.website || "")) ev.organizer.url = c.website;
+        g["@graph"].push(ev);
+      }
     }
     return g;
   };

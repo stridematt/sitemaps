@@ -1,5 +1,9 @@
 # Christmas Eve services database (D1 `rally-events`, tables `ce_*`)
 
+**Start here:** [docs/christmas-eve-services-system.md](../../docs/christmas-eve-services-system.md) explains the whole flow
+(hub, country, state, city, church), how to add a city, a church page or videos, and how to audit the result
+(`tools/ce/audit/flow_audit.js`). This file is the reference for the tables and the build scripts.
+
 One place for every church, service time, source and livestream, so pages, schema, counts and sitemaps all read the
 same rows and a city can be rebuilt from data instead of hand-edited HTML.
 
@@ -10,6 +14,9 @@ same rows and a city can be rebuilt from data instead of hand-edited HTML.
 | `extract_guides.py` | Reads each flagship city guide into `data/guides.json` (the churches and times that have no page of their own). |
 | `flagship.json` | The flagship cities (the Worker's `EXT_PAGES`) with their time zone, plus the Chico pilot. |
 | `data/overlays/` | Hand-verified facts: Chico (`chico-ca.json`), Mountain Life Wolcott, and the YouTube channels (`watch.json`). |
+| `data/videos.json` + `videos_sql.py` | YouTube channels and videos per church (every field read from YouTube) -> `out/videos.sql` (`ce_streams`, `ce_videos`). |
+| `migrations/` | One-off SQL for a live database that predates a schema change. Run once, in date order. |
+| `audit/flow_audit.js` | Paste into the browser console on the live site: checks one hub > country > state > city > church flow. |
 | `build_sql.py` | Turns the above into idempotent SQL, one file per city in `out/`. `--check` loads everything into SQLite and checks it. |
 
 ## Run it
@@ -20,6 +27,7 @@ for f in tools/ce/out/*.sql; do npx wrangler d1 execute rally-events --remote --
 ```
 
 Every file can be re-run: churches and services are upserted, and a church's 2026 service rows are replaced as a whole.
+A church on the database-built page keeps `design = 'edge1'` when its city file is re-run.
 Refresh the data first with `python3 tools/ce/extract.py && python3 tools/ce/extract_guides.py && python3 tools/ce/build_sql.py --check`.
 
 ## What is trusted

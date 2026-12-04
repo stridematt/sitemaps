@@ -1,0 +1,248 @@
+# Christmas Eve services: how the whole flow works, and how to add the next city
+
+Written December 4, 2026 after a full audit of one flow, top to bottom:
+
+```
+/christmas-eve-services-near-me                      hub
+  /christmas-eve-services/united-states              country guide
+    /christmas-eve-services/new-york                 state guide
+      /christmas-eve-services/new-york-ny            city guide
+        /churches/<church>-new-york-ny               church page (14 in New York City)
+```
+
+Read this before touching any of those pages. It is written so that someone (or a smaller model) who has never seen
+the repo can add a city, add a church, add videos, and check the result, without guessing. New York City is the
+reference: when in doubt, make the new city behave like `new-york-ny`.
+
+Related files: `tools/ce/README.md` (the database tables), `docs/church-pages-playbook.md` (search data and the SEO
+plan for church pages), `docs/city-flagship-playbook.md` (the city guide design).
+
+---
+
+## 1. The one rule
+
+**The database is the truth. Pages show what the database says, and counts are read from the pages.**
+
+- A service time is shown as "confirmed" only when `ce_services.verified = 1`, which means a person read it on the
+  church's own page or calendar this season, and the source is in `ce_sources`.
+- Nothing is inferred. A missing value is `NULL` and the page leaves that part out.
+- Numbers on the hub, country and state pages are never typed by hand. They come from `tools/services/live_services.json`,
+  which a workflow rebuilds every hour by reading the city pages as the public sees them.
+
+If two pages disagree about a number, one of the layers below is broken. Run the audit (section 7) to find which.
+
+---
+
+## 2. Who builds what
+
+Every page is a Squarespace page that the Cloudflare Worker `rtt-hreflang` changes on the way out. Source is
+`worker/src/`. CI rebuilds the bundle `worker/deploy/rtt-hreflang.min.js` after a merge: **never commit the bundle**.
+
+| Level | Squarespace holds | The Worker does | Code |
+|---|---|---|---|
+| Hub | The layout, the finder, lists of countries, states and cities | Rewrites every count from `live_services.json`; adds the "All of the United States" row | `healServicesHub` in `worker/src/index.js` |
+| Country, state | The layout and the table of cities | Rewrites every count and table row from `live_services.json` | `healServicesGuide` in `worker/src/index.js` |
+| City | A hand-built guide: highlights, full table of times, church cards, map, JSON-LD | For a city with `guide_sync` on: drops churches and times the database no longer has, adds verified ones, recounts every number, fixes the schema | `worker/src/city-guide-edge.js` |
+| Church | A blog post (only its URL and the site frame are used) | Replaces the whole post body with a page built from database rows | `worker/src/church-edge.js` (loads rows, swaps the body) and `worker/src/church-page.js` (HTML, CSS, JS, JSON-LD) |
+
+Rules for Worker code on these pages:
+
+- **No site-wide code as a shortcut.** A church-page feature lives in `church-page.js`. It does not reuse or edit
+  shared site scripts.
+- **Fail safe.** Every layer returns the Squarespace page unchanged if anything is unexpected. Response headers say
+  what happened: `x-rtt-church: edge` (built from the database), `x-rtt-church-err` (a database error, last good copy
+  served), `x-rtt-banner` (where the banner code came from).
+- The night-sky banner on church pages is taken at run time from the New York City guide page and cached for six
+  hours (`bannerCode` in `church-edge.js`). Country, state and city pages carry it in their own body.
+
+---
+
+## 3. The database (D1 `rally-events`, tables `ce_*`)
+
+Schema: `tools/ce/schema.sql`. One-off changes to a live database: `tools/ce/migrations/`.
+
+| Table | One row is | Used by |
+|---|---|---|
+| `ce_cities` | A city guide (`guide_path`, time zone) | city sync, church pages |
+| `ce_churches` | A church. `page_path` is its `/churches/...` URL or `NULL` if it has no page. `design = 'edge1'` turns on the database-built page | everything |
+| `ce_services` | One service on one date at one time. `verified = 1` only when read on the church's own page | city sync, church pages |
+| `ce_sources` | Where a time was read, and when | church pages ("confirmed on ...") |
+| `ce_streams` | A church's channel (YouTube id, URL, name) and whether Christmas Eve is confirmed to stream | church pages ("Watch online and subscribe") |
+| `ce_videos` | One YouTube video a church page can play in place | church pages (player, `VideoObject` schema) |
+| `ce_profiles` | Editorial JSON for one church, or `city:<city_id>` for what a whole city shares | church pages, and `guide_sync` for the city |
+
+Where the rows come from (all in `tools/ce/`):
+
+| What | Edit this | Then run | Produces |
+|---|---|---|---|
+| Churches and services of a city | `data/overlays/<city>.json` (verified facts) | `python3 tools/ce/build_sql.py --check` | `out/<city>.sql` |
+| Church and city profiles | `page/profiles/<church_id>.json`, `page/city_profiles/<city_id>.json` | `python3 tools/ce/profiles_sql.py` | `out/profiles.sql` |
+| YouTube channels and videos | `data/videos.json` | `python3 tools/ce/videos_sql.py` | `out/videos.sql` |
+
+Load a file into the live database (always the full command, from a fresh terminal):
+
+```
+cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler d1 execute rally-events --remote --file tools/ce/out/new-york-ny.sql --yes
+```
+
+Every `out/*.sql` file can be run again at any time. Re-running a city file keeps `design = 'edge1'` (fixed
+December 4: before that, re-running a city file silently switched its church pages back to the old design).
+
+---
+
+## 4. How the numbers travel (hub, country, state)
+
+1. `tools/services/build_services.py` runs hourly (workflow `services-counts`, needs the secret `RTT_BOT_KEY`). For
+   each city page it reads the JSON-LD: churches are the `ItemList` entries, churches with times and the number of
+   services are the `Event` nodes dated December 2026.
+2. A city with `guide_sync` is read through the live site, so the counter sees what the Worker serves, not the older
+   Squarespace source.
+3. It writes `tools/services/live_services.json`: per city `[churches, churches with times, by tradition, services]`,
+   and totals per guide.
+4. The Worker reads that file and rewrites every count on the hub and the guides.
+
+So the city page's JSON-LD is what every number above it depends on. Three things must hold on a city page, and the
+city sync now enforces all three:
+
+- one `ItemList` entry per church card, no church twice;
+- one `Event` per row of the times table;
+- every "N churches" and "N service times" phrase in the copy equals those.
+
+To refresh the counts right after a change instead of waiting an hour: GitHub > Actions > `services-counts` > Run workflow.
+
+---
+
+## 5. Add a city (make it work like New York City)
+
+1. **City row and churches.** Add the city to `tools/ce/flagship.json` (id, guide path, IANA time zone). Run
+   `python3 tools/ce/extract.py && python3 tools/ce/extract_guides.py`.
+2. **Verify times.** For each church, open its own Christmas page or calendar. Record only what it says for 2026 in
+   `tools/ce/data/overlays/<city>.json` (copy the shape of `new-york-ny.json`): time, title, family, candlelight,
+   language, source URL, the date you checked. A church you could not verify gets no verified rows. Do not copy last
+   year's times as verified.
+3. **Build and check.** `python3 tools/ce/build_sql.py --check`. It loads everything into SQLite and fails on bad rows.
+4. **City profile.** Create `tools/ce/page/city_profiles/<city_id>.json` (copy `new-york-ny.json`): nearby events,
+   trains, hub links, `crumb_name`, and `"guide_sync": true`. Run `python3 tools/ce/profiles_sql.py`.
+5. **Load.** Run `out/<city>.sql`, then `out/profiles.sql` (command in section 3).
+6. **Turn on church pages.** Only churches that have a `/churches/` page and at least one verified service:
+
+   ```
+   cd /Users/matt/sitemaps && npx wrangler d1 execute rally-events --remote --yes --command "UPDATE ce_churches SET design='edge1' WHERE city_id='<city_id>' AND status='live' AND page_path IS NOT NULL AND church_id IN (SELECT church_id FROM ce_services WHERE season=2026 AND service_date='2026-12-24' AND verified=1 AND status='live')"
+   ```
+
+   To look before it is public, add `?rtt-edge=1` to a church URL (served noindex). To turn one off:
+   `UPDATE ce_churches SET design=NULL WHERE church_id='...'`.
+7. **Refresh counts** (section 4) and **run the audit** (section 7). Fix every FAIL before calling the city done.
+
+A church with verified times but no `/churches/` page (a new Squarespace post has not been made yet) still appears on
+the city guide: its times are listed without a link and its card says "2026 times confirmed" with a link to the
+church's own website. To give it a full page, create the Squarespace blog post at `/churches/<church_id>`, set
+`page_path` in the overlay, rebuild, reload, then step 6.
+
+---
+
+## 6. Make a church page rich
+
+A church page works with no editorial content at all (services, calendar, directions, checklist, nearby churches and
+FAQ all come from rows). Each of these adds a section, and each is optional:
+
+| To add | Put it in | Notes |
+|---|---|---|
+| Story, family notes, "before you go", extra FAQ, other events at the church | `page/profiles/<church_id>.json` | Only facts from the church's own pages, with the source URL. Sections with no data are not rendered |
+| "Watch online and subscribe on YouTube" | `data/videos.json` > `channels` | The channel id starts with `UC`. `christmas_eve_confirmed` is 1 only if the church says it will stream Christmas Eve |
+| In-page video and `VideoObject` schema | `data/videos.json` > `videos` | See below |
+
+**Choosing videos.** Up to six per church, `rank` 1 plays first. Order of preference: (1) a full Christmas Eve service
+replay from the most recent year available, (2) a Christmas concert or lessons and carols, (3) a short Christmas Eve
+sermon. Never a video from another church or a third-party upload. A livestream that has not happened yet is not
+added until it is a replay.
+
+**Every field comes from YouTube, not from memory:** title, description (first lines), `published_at` with its
+offset, `duration_sec`, `channel_id`. With the Firecrawl connector that is provider `youtube-com`, capability
+`videos/video_details` (one video) and `videos/channel_videos` (list a channel). `note` is our own one line saying
+why the video is on the page. `verified_on` is the day you checked.
+
+Then: `python3 tools/ce/videos_sql.py` and load `tools/ce/out/videos.sql`. The page shows the player, loads YouTube
+only when the visitor presses play, and shows a Google ad when the video starts. The ad slot is created at that
+moment on purpose: an ad element inside a hidden box does not load.
+
+Things the renderer does that you should not undo:
+
+- Only "Pick your service" starts open. Other sections are collapsed with a one-line teaser and ads between them.
+- Calendar: each service has a Google Calendar link built on the server (correct time zone; a service with no
+  published end time gets one hour and the invite says the end is an estimate; an 11 PM service ends the next day).
+- The checklist is built only from that church's rows. Do not add generic items.
+- Site-wide schema for the book's own videos is removed on church pages, so the page's video schema is exactly the
+  videos a visitor can play there.
+- Title: `Christmas Eve at <church>, <city>, <state> (2026): service times` when it fits in 80 characters; longer
+  names drop the suffix, and a name that already contains the city does not get the city twice.
+- Print (`Print` button or the browser's print): a clean one-column sheet, all sections open, no ads or buttons.
+
+Preview a church page locally exactly as the Worker builds it:
+`node --no-warnings tools/ce/page/preview.mjs <church_id>` writes `tools/ce/page/out/<church_id>.html`.
+
+---
+
+## 7. Check the work: the flow audit
+
+`tools/ce/audit/flow_audit.js` reads the five levels of one flow and prints `ok` or `FAIL` for each check. Open any
+page of the site in Chrome, paste the file into the DevTools console, press Enter. Change the `FLOW` paths at the top
+for another city. It only reads pages.
+
+What it checks, and what each failure means:
+
+| Check | If it fails |
+|---|---|
+| Each page: 200, one `h1`, title 21 to 80 characters, description, self canonical, indexable, JSON-LD parses | A head or template problem on that page |
+| Hub links to the country and state; each level links down and back up | Internal linking is broken at that level. The hub's United States row is added by `healServicesHub` |
+| City: no church twice in the `ItemList`; entries = cards | The schema list and the visible list disagree. Counts above the city will be wrong. See `addMissing` in `city-guide-edge.js` |
+| City: `Event` nodes = rows of the times table | A time is shown without schema, or the reverse. The site-wide service count will be wrong |
+| City: every "N churches", "N with 2026 times", "See all N service times" and the map label agree with the page | A number in the copy is stale. The recount block in `city-guide-edge.js` must cover that phrase |
+| State row for the city = the city page | The hourly counter has not run since the last change, or it is reading the city differently. Run `services-counts` |
+| Church: `x-rtt-church: edge`, no error header | The church is not on the database-built page (`design`), or D1 failed |
+| Church: its services = its rows on the city page | City and church disagree about that church's times |
+| Church: one open section, teasers, a Google Calendar link per service, ad slots, no removed sections | The renderer regressed |
+| Church: `VideoObject` count = videos playable on the page | Schema claims a video the page does not have |
+
+Also run the unit tests before every pull request: `cd worker && node --test test/*.test.mjs`. Two files,
+`heal.test.mjs` and `sqsp.test.mjs`, fail on `main` for unrelated reasons; everything else must pass.
+
+---
+
+## 8. Shipping a change
+
+1. Branch from `origin/main`. Change `worker/src/` and tests. Do not include `worker/deploy/rtt-hreflang.min.js`.
+2. If the change needs new columns or tables: add a file in `tools/ce/migrations/`, update `schema.sql` to match, and
+   make the Worker tolerate the old schema (wrap the new query in `try`), so the order of "merge" and "run SQL"
+   cannot break a page.
+3. Open the pull request and confirm GitHub reports it mergeable before asking for the merge. Matt merges.
+4. After the deploy, run the flow audit on the live site.
+
+---
+
+## 9. What the December 4 audit found and fixed
+
+| # | Level | Bug | Fix |
+|---|---|---|---|
+| 1 | City | Six churches were in the schema `ItemList` twice (38 entries for 32 cards). Names with an apostrophe were read from the card HTML as `&#x27;` and not recognised as the same church. The hourly counter then reported 39 churches for New York City on the state page and in the hub totals | Names are compared with entities decoded and apostrophes ignored; existing duplicates are merged |
+| 2 | City | "Showing all 35 churches", "Show all 35 churches", "The 35 churches on this page" and "Map of 27 churches" were stale (32 cards, 25 pins) | Recounted on every request |
+| 3 | City | Fifth Avenue Presbyterian has three verified 2026 times in the database but no `/churches/` page, so the guide showed it as unconfirmed with none of its times | Verified churches without a page are listed (no link), counted once, never dropped |
+| 4 | City | A time the Worker added to the table had no `Event` in the schema, so the counter could not see it | An `Event` is added for each added time |
+| 5 | Hub | No link from the hub to `/christmas-eve-services/united-states` (the UK, Canada and Australia lists each start with their country row) | "All of the United States" row added above the regions |
+| 6 | Church | Every church page carried five `VideoObject` nodes for the book's own films, which are not on the page | Removed on church pages only |
+| 7 | Church | Titles up to 101 characters; "The First Baptist Church in the City of New York, New York, NY" | Title rule in section 6 |
+| 8 | Data | Re-running a city's SQL file reset `design`, switching its church pages back to the old layout | The upsert keeps an `edge` design |
+| 9 | Church | Calendar file ended an 11 PM service at midnight of the same day (shipped earlier the same day in #536) | End moves to the next day |
+
+Still open, each needs a decision or outside work:
+
+- **Danish Seamen's Church (New York City).** The city guide shows a confirmed 2:00 PM service. The database row is
+  not verified (it was imported from the page, and no 2026 source is recorded). Either verify it on dskny.org and add
+  it to the overlay with its source, or change the card on the Squarespace page to "last year's times".
+- **Fifth Avenue Presbyterian** has verified times and no church page. Create the Squarespace post to give it one
+  (section 5, last paragraph).
+- **Only Trinity has a channel name and videos.** St. Bartholomew's and the Cathedral of St. John the Divine already
+  have channel ids in their profiles; the other eleven New York City churches need a channel check and a video pick.
+- **Page weight.** The hub HTML is about 1.7 MB and the guides 0.7 to 0.9 MB before compression, mostly inline data and
+  site-wide scripts. Not changed in this audit; worth its own project (`cloudflare:web-perf`).
+- **The hub has no night-sky banner** (the country, state, city and church pages do). A design choice to confirm.
