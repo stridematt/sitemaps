@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { JSDOM } from 'jsdom';
 import { hubFlagshipJs, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate } from '../src/index.js';
-import { naEvents, naTrains, naServices } from '../src/nearall.js';
+import { naEvents, naTrains, naServices, naName } from '../src/nearall.js';
 
 const FINDER = readFileSync(new URL('./fixtures/hub-finder.js', import.meta.url), 'utf8');
 const DATA = readFileSync(new URL('./fixtures/hub-finder-data.json', import.meta.url), 'utf8');
@@ -209,7 +209,9 @@ await t('near.json: events soonest first within 25 miles, weekend and free count
 await t('quick selectors: Santa, Trains, This weekend and Free work with or without a place', async () => {
   const q = page(HOU); const d = q.w.document;
   await new Promise((r) => setTimeout(r, 30));
-  const chips = [...d.querySelectorAll('.xn-what [data-xn-k], .xn-what [data-xn-t]')].map((b) => b.textContent);
+  const chips = [...d.querySelectorAll('.xn-what [data-xn-k], .xn-what [data-xn-t]')].map((b) => b.firstChild.textContent);
+  assert.equal(d.querySelector('[data-xn-t="wk"] .xn-cnt').textContent, '2', 'this weekend count from near.json');
+  assert.equal(d.querySelector('[data-xn-k="train"] .xn-cnt').textContent, '1');
   assert.deepEqual(chips, ['Santa', 'Lights', 'Parades', 'Shows', 'Markets', 'Trains', 'Christmas Eve', 'This weekend', 'Free']);
   assert.ok(d.querySelector('.xn-what').nextElementSibling === d.getElementById('xn-hints'), 'right above Near me');
   assert.equal(d.querySelector('[data-xn-try]').textContent, 'Houston', 'nearby guides replace London and Paris');
@@ -230,6 +232,18 @@ await t('quick selectors: Santa, Trains, This weekend and Free work with or with
   assert.ok(d.getElementById('xn-out').innerHTML.includes('href="/christmas-train-rides"'));
   await click('[data-xn-k="train"]');
   assert.equal(d.getElementById('xn-out').innerHTML.includes('Christmas train rides near you'), false, 'back to the start');
+});
+
+await t('near.json polish: one-day events today drop after 9 pm, kind counts, train names read once, no train prices', async () => {
+  const me = { lat: 29.76, lng: -95.37 }, wk = ['2026-12-05', '2026-12-06'];
+  const rows = [{ slug: 'tl', name: 'Tree Lighting', lat: 29.76, lng: -95.37, s: '2026-12-03', e: '2026-12-03', nocc: 0 }, { slug: 'sb', name: 'Breakfast with Santa', lat: 29.76, lng: -95.37, s: '2026-12-06', e: '2026-12-06', nocc: 0 }];
+  assert.deepEqual(naEvents(rows, me, '2026-12-03', wk, '', 600).list.map((x) => x.u), ['/christmas-events/tl', '/christmas-events/sb']);
+  const late = naEvents(rows, me, '2026-12-03', wk, '', 1290); assert.deepEqual(late.list.map((x) => x.u), ['/christmas-events/sb']);
+  assert.equal(late.kinds.santa, 1); assert.equal(naEvents(rows, me, '2026-12-03', wk, '', 600).kinds.lights, 1);
+  assert.equal(naName('The Christmas Train at The Christmas Train at Victory Camp'), 'The Christmas Train at Victory Camp');
+  assert.equal(naName('North Pole Express at Heart of Dixie Railroad Museum'), 'North Pole Express at Heart of Dixie Railroad Museum');
+  const tr = naTrains({ uniq: [{ name: 'X', lat: 29.7, lng: -95.4, page: '/x', price_low: 3, end: '2026-12-20' }] }, me, '2026-12-03');
+  assert.equal(tr.list[0].low, undefined);
 });
 
 console.log(`\n${n} hub search tests passed`);
