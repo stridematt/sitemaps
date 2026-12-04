@@ -249,7 +249,7 @@ export const BA_CSS = `<style id="rtt-ba-css">
 #rtt-book .rtt-ba__none{display:none;margin:12px 0 0!important;font-size:15px!important}
 #rtt-book.is-empty .rtt-ba__none{display:block}
 #rtt-book p.rtt-ba__aff{margin-top:14px!important;font:500 13px/1.5 "Nunito",sans-serif!important;color:#6b625b!important}
-@media (min-width:760px){#rtt-book .rtt-ba__l{grid-template-columns:1fr 1fr}#rtt-book .rtt-ba__c{display:flex;flex-direction:column}#rtt-book .rtt-ba__f{margin-top:auto}#rtt-book p.rtt-ba__d{margin-bottom:12px!important}}
+#rtt-book .rtt-ba__c{display:block}
 @media (prefers-reduced-motion:no-preference){#rtt-book .rtt-ba__b{transition:background .15s}}
 </style>`;
 
