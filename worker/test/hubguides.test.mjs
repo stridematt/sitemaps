@@ -100,4 +100,23 @@ t('finder: the country menu is sorted, and Near me falls back to the approximate
   assert.ok(hubFlagshipData({ c: [], p: [] }).fx.length >= EXT_PAGES.size);
 });
 
+t('international flagships join automatically, by country, one entry per city with its other language beside it', () => {
+  const PEN = '/france-events/paris/best-christmas-activities', PFR = '/noel-avec-les-enfants/paris';
+  const DI = { ...D, c: [['US', 'United States'], ['FR', 'France', '', '', 'en:christmas-in-france-with-kids,fr:noel-avec-les-enfants-france']],
+    p: [...D.p, ['Paris', '', '', 1, '', 120, 'en:christmas-in-paris-with-kids,fr:noel-avec-les-enfants-paris', 48.85, 2.35, 33], ['Lyon', '', '', 1, '', 40, 'fr:noel-lyon', 45.76, 4.84, 0]],
+    mv: { ...D.mv, 'christmas-in-paris-with-kids': PEN, 'noel-avec-les-enfants-paris': PFR }, fx: [...D.fx, PEN, PFR] };
+  const L = hubGuideList(DI), p = L.find((x) => x.name === 'Paris');
+  assert.equal(L.length, 4, 'Paris once; Lyon has no flagship');
+  assert.equal(p.url, PEN); assert.deepEqual(p.alt, [{ url: PFR, lang: 'fr' }]); assert.equal(p.state, 'France'); assert.equal(p.stateUrl, '/christmas-events/christmas-in-france-with-kids');
+  const h = hubCityGuidesHtml(L);
+  assert.ok(h.includes('by state and country') && h.includes('across 2 states and 1 country'));
+  assert.ok(h.indexOf('>Texas<') < h.indexOf('>France<'), 'countries after the states');
+  assert.ok(h.includes(`<a class="xn-cg__alt" href="${PFR}" hreflang="fr" lang="fr">en français</a>`));
+  const pad = Array.from({ length: 8 }, (_, i) => ({ url: '/x-events/c' + i + '/best-christmas-activities', name: 'C' + i, n: 1, lat: 30, lng: -97, sc: 'TX', state: 'Texas', stateUrl: '/christmas-events/texas' }));
+  const o = hubGuidesLd(ld([HOU]), [...L, ...pad]), J = JSON.parse(o.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const cl = J['@graph'].find((x) => x['@id'].endsWith('#cities')), it = cl.itemListElement.find((x) => x.item['@id'] === RTT + PEN).item;
+  assert.ok(it.name.endsWith('Paris, France') && it.about.containedInPlace.name === 'France');
+  assert.ok(J['@graph'][0].significantLink.includes(RTT + PFR), 'the French guide is a significant link too');
+});
+
 console.log(n, 'passed');
