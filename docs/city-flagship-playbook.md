@@ -728,3 +728,46 @@ All of it lives in the cloud workspace under `/home/claude` (keep it there betwe
    post's layout and the new HTML, PUT its `seoData`, `publishOn` today.
 6. **Repo**: `batch/mk_batchN.py` writes `tools/moves/batchN.sql`, adds the paths to `EXT_PAGES` and the new states'
    routes to `images-worker/wrangler.toml`. Matt merges, runs the SQL with wrangler and deploys the images Worker.
+
+---
+
+## 14. International flagships: two languages, one event list (Paris, Dec 4 2026)
+
+Matt: "the biggest European markets where Christmas is huge", in English and the local language. Paris was first.
+
+**Addresses (best SEO, chosen with Matt):** one domain, no subdomain. English in a country collection, the local
+language in a collection named by its own keyword:
+
+| Page | Address | Collection |
+|---|---|---|
+| English | `/france-events/paris/best-christmas-activities` | France Events `6b13093474c9df196f2daae4` |
+| French | `/noel-avec-les-enfants/paris` | Noël avec les enfants `6b130981b3c1d821ee98a249` (urlId `noel-avec-les-enfants`) |
+| German (next) | `/germany-events/<city>/best-christmas-activities` and `/weihnachten-mit-kindern/<city>` | to make |
+
+Squarespace refuses a two-letter language folder: the URL slug `fr` gave "Couldn't update collection: Invalid URL".
+Setting a slug that short or reserved fails silently in the dialog until you press Save, so read the collection back
+with `GetCollection` after saving (title, `urlId`, both SEO toggles, both code boxes).
+
+**One event list for both languages.** Every current event is on both pages, with the same host link, dates and times,
+so each counts once and the two pages are true language versions (hreflang pairs them through the events database:
+same `place_id`, different `lang`). Paris: English 83 + French 115 cards paired by host link and first date; 29 French
+only events got English cards and pages, 9 new events (Hôtel de Ville, La Villette, Galeries Lafayette, Samaritaine,
+Saint-Germain, Bel Hiver, Vincennes, Gare de l'Est, Grande Armée) went on both. 113 current events on each page.
+The 53 arrondissement-level French events stay on their arrondissement pages (they roll up to Paris).
+
+**Event pages for the other language.** The English pages are built by the sa/ pipeline from cards
+(`city2/parse.py`, `conv_intl.py`, `enrich_listed.py`, `build_intl.py`). The French pages use the same builder fed
+French content, then `tools/intl/flagship/frjson.py` (page fields) and `frpost.py` (template strings, matched to the live
+French event pages). Scripts and a README in `tools/intl/flagship/`.
+
+**Publishing event pages through the API:** a post's `excerpt` is an object `{html, raw}`, not a string; sending a
+string answers 400 with an empty body. Create with `tags: []`, `categories: []`, then PUT the SEO data, excerpt, tags
+and categories. Long loops time out the admin tab after 45 seconds: start them as a background promise and poll.
+
+**The Worker:** a moved international city page is healed under its old address (`MOVES.from`), so the French
+language detection (`noel-avec-les-enfants-` paths, `MD_PAGES`) keeps working at the new address. The hub's city guide
+list is U.S. only (`hubGuideList` needs a U.S. state), so international flagships are not on it yet.
+
+**D1 move:** `tools/moves/paris.sql` inserts the new row as `pending`, retires the old row, then sets the new row
+`live`, so the one-live-main-city-per-place-and-language index never sees two live rows (batch 7 failed on that index
+because West Sacramento's page carried Sacramento's place).
