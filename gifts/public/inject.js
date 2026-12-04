@@ -129,6 +129,16 @@
     +'#rgs .more{margin-top:20px;text-align:center;font-size:1.02rem}#rgs .more a{font-weight:800;color:var(--r)}'
     +'#rgs .empty{padding:18px;border:1px dashed #d9c3bd;border-radius:14px;background:#fff}'
     +'#rgs .fine{margin-top:16px;font-size:.8rem;color:#6a6a62}'
+    +'#rgs .beyond{margin:6px 0 4px}#rgs .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}'
+    +'#rgs .bt{display:flex;gap:12px;align-items:center;text-align:left;min-height:68px;padding:12px 14px;border:2px solid #ecd2cb;border-radius:14px;background:#fff;color:var(--ink);cursor:pointer;font-size:1rem}'
+    +'#rgs .bt:hover,#rgs .bt[aria-expanded=true]{border-color:var(--r);background:#fdeeea}#rgs .bt .be{font-size:1.8rem;line-height:1}'
+    +'#rgs .bt b{display:block;font-size:1rem;line-height:1.25}#rgs .bt small{display:block;font-size:.84rem;color:#5a6a60;line-height:1.35;font-weight:500}'
+    +'#rgs .bpanel{margin:12px 0 4px;padding:16px;border-radius:16px;background:#fff;border:1px solid #efd9d2;box-shadow:0 2px 12px #00000008}'
+    +'#rgs .bpanel h3{margin:0 0 4px;font-size:1.25rem}#rgs .bpanel .bsub{margin:0 0 6px;font-size:.95rem;color:#4a5a50}'
+    +'#rgs .bslot{margin:16px 0 0}#rgs .bslot h4{margin:0;font-size:1.02rem;display:flex;align-items:center;gap:8px}#rgs .bslot h4 .be{font-size:1.4rem}'
+    +'#rgs .bslot p{margin:2px 0 8px;font-size:.88rem;color:#5a6a60}'
+    +'#rgs .bfoot{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}#rgs .bfoot button{min-height:50px;padding:12px 18px;font-size:1rem;font-weight:800;border-radius:12px;cursor:pointer;font-family:inherit}'
+    +'#rgs .bfoot .p{background:var(--r);color:#fff;border:0}#rgs .bfoot .s{background:#fff;color:var(--r);border:2px solid var(--r)}'
     /* list bar + drawer (outside #rgs) */
     +'#rgs-bar{position:fixed;right:14px;bottom:14px;z-index:99990;display:flex;align-items:center;gap:8px;min-height:52px;padding:10px 18px;border:0;border-radius:999px;background:#b3261e;color:#fff;font-weight:800;font-size:1rem;font-family:inherit;box-shadow:0 6px 20px #00000040;cursor:pointer}'
     +'#rgs-bar[hidden]{display:none}'
@@ -153,7 +163,7 @@
     +'#rgs .wiz{padding:14px 12px 16px}#rgs .wg.ages{grid-template-columns:repeat(5,1fr);gap:8px}#rgs .wg.int{grid-template-columns:repeat(2,1fr)}'
     +'#rgs .wb{min-height:60px}#rgs .grid{grid-template-columns:1fr}'
     +'#rgs .pills,#rgs .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding:2px 14px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}#rgs .pills::-webkit-scrollbar,#rgs .chips::-webkit-scrollbar{display:none}'
-    +'#rgs .pill,#rgs .chip{flex:none;min-height:44px}#rgs .pill{min-width:44px}'
+    +'#rgs .pill,#rgs .chip{flex:none;min-height:44px}#rgs .pill{min-width:44px}#rgs .bgrid{grid-template-columns:1fr}#rgs .bfoot button{flex:1 1 100%}'
     +'#rgs ul.list{grid-template-columns:1fr}#rgs ul.list li{flex-wrap:wrap}#rgs .txt{flex:1 1 calc(100% - 110px)}'
     +'#rgs a.go2{flex:1 1 100%;text-align:center;padding:13px}#rgs .sum{scroll-margin-top:70px}'
     +'#rgs-bar{right:10px}}';
@@ -240,10 +250,11 @@
   }
   function stripHTML(){
     var d=daysLeft();if(d<0||d>45)return '';
-    var msg=d>1?'<b>'+d+' days until Christmas.</b> Amazon shows an “Arrives before Christmas” date on every product, so check it before you buy.':(d===1?'<b>Christmas is tomorrow.</b> Amazon eGift cards and Kindle books arrive in minutes.':'<b>Merry Christmas!</b> Amazon eGift cards and Kindle books arrive in minutes.');
+    var msg=d>1?'<b>'+d+' days until Christmas.</b> Amazon shows an “Arrives before Christmas” date on every product, so check it before you buy.':(d===1?'<b>Christmas is tomorrow.</b> Kindle books and audiobooks arrive in minutes.':'<b>Merry Christmas!</b> Kindle books and audiobooks arrive in minutes.');
     return '<div class="ship"><div class="st">⏰ '+msg+'</div><button type="button" class="fastbtn" aria-expanded="false">⚡ Need it fast?</button></div>'
       +'<div class="fast" hidden><h3>Gifts that do not wait for a truck</h3><p>These arrive in minutes, or you pick them up yourself.</p><div class="fgrid">'
-      +'<a rel="sponsored nofollow noopener" target="_blank" href="'+az('amazon egift card')+'" data-f="egift"><span class="fe">💌</span><span><b>Amazon eGift Card</b><span class="fd">Sent by email, so it can arrive the same day. Let them choose.</span></span></a>'
+      +'<a rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.com/prime?tag='+TAG+'" data-f="prime"><span class="fe">🚚</span><span><b>Try Prime free</b><span class="fd">New members get free fast shipping on eligible gifts, so a late order can still make it. Cancel anytime. We earn a small bonus if you join.</span></span></a>'
+      +'<a rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.com/hz/audible/mlp?tag='+TAG+'" data-f="audible"><span class="fe">🎧</span><span><b>Audiobooks, free trial</b><span class="fd">Kids’ stories that start playing tonight, with nothing to wrap. Free for new members. We earn a small bonus if you join.</span></span></a>'
       +'<a rel="sponsored nofollow noopener" target="_blank" href="'+az('kids picture books kindle').replace('&tag=','&i=digital-text&tag=')+'" data-f="kindle"><span class="fe">📱</span><span><b>Kids Kindle books</b><span class="fd">Read tonight on a tablet or phone. No wrapping, no waiting.</span></span></a>'
       +'<a rel="sponsored nofollow noopener" target="_blank" href="https://www.amazon.com/dp/B0BLJG8VKL?tag='+TAG+'" data-f="rally"><span class="fe">🚂</span><span><b>Rally Takes the Train</b><span class="fd">Kelsey’s own picture book, Kindle edition, delivered right away.</span></span></a>'
       +'<a href="/christmas-train-rides" data-f="trains"><span class="fe">🎟️</span><span><b>Give a Christmas train ride</b><span class="fd">An experience they open on Christmas morning. Find a ride near you.</span></span></a>'
@@ -262,7 +273,7 @@
       +'<button class="go" type="submit">Find gifts</button></form>'
       +(compact?'<div class="lab">Budget</div><div class="pills" data-k="bud"></div>':'')
       +'<div class="lab chiplab">'+(compact?'Ideas to try':'Need ideas? Try one')+'</div><div class="chips"></div>'
-      +'<div class="sum" role="status" aria-live="polite"></div><div class="res"></div>'
+      +'<div class="beyond" hidden></div><div class="sum" role="status" aria-live="polite"></div><div class="res"></div>'
       +'<div class="more" hidden></div>'
       +'<p class="fine">As an Amazon Associate we earn from qualifying purchases. Tap “Check price” to see today’s price and availability on Amazon, since both change often.</p></div>';
     var $=function(sel){return box.querySelector(sel)},q=$('input'),sum=$('.sum'),res=$('.res'),more=$('.more'),wizEl=$('.wiz');
@@ -320,7 +331,7 @@
     function heart(r){var p=pathOf(r.href);return '<button type="button" class="heart" data-heart data-p="'+esc(p)+'" data-t="'+esc(r.title)+'" aria-pressed="false">♡</button>'}
     function buyLink(r,cls){return '<a class="'+cls+'" rel="sponsored nofollow noopener" target="_blank" aria-label="Check the current price of '+esc(r.title)+' on Amazon" href="'+esc(r.href)+'" data-asin="'+esc(r.asin||'')+'">'+(cls==='buy'?'Check price on Amazon →':'Check price →')+'</a>'}
     function row(r){
-      var a=acc(r),ico=r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'" style="width:100%;height:100%;object-fit:cover">':a[1];
+      var a=acc(r),ico=r.image?'<img loading="lazy" alt="" src="'+esc(r.image)+'" style="width:100%;height:100%;object-fit:cover">':(r.emo||a[1]);
       var cat=r.category?esc(String(r.category).replace(/-/g,' ')):'';
       var meta=[cat,ageText(r),r.price?esc(r.price):''].filter(Boolean).join(' · ');
       return '<li style="--t:'+a[3]+'"><span class="ico" aria-hidden="true">'+ico+'</span><span class="txt"><b>'+esc(r.title)+'</b>'+(meta?'<span>'+meta+'</span>':'')+'</span>'+heart(r)+buyLink(r,'go2')+'</li>'}
@@ -383,6 +394,45 @@
       var sm=e.target.closest('.showmore');if(sm){var w=res.querySelector('.restwrap');w.hidden=false;sm.hidden=true;ga('gift_show_more',{surface:isAge?'age_guide':'hub'});return}
       var h=e.target.closest('[data-heart]');if(h){toggle(h.getAttribute('data-t'),h.getAttribute('data-p'));return}
       var a=e.target.closest('a.buy,a.go2');if(a)ga('gift_click',{asin:a.getAttribute('data-asin')||undefined,href:a.getAttribute('href'),search_term:last,surface:isAge?'age_guide':'hub'})});
+
+    /* more ways to give: Christmas Eve box + Christmas books (hidden until Kelsey's picks are live) */
+    var SLOTEMO={pajamas:'🩳',book:'📖',treats:'🍪',activity:'🧩',movie:'🎬',magic:'✨',gift:'🎁'};
+    var bey=$('.beyond'),bpanel=null,bopen='';
+    function boxRow(it,emo){return row({title:it.title,href:it.href,ages:it.ages,category:'',emo:emo})}
+    function paintBeyond(d){
+      if(!bey||!d||(!(d.slots||[]).length&&!d.books))return;
+      var t='';
+      if((d.slots||[]).length>=3)t+='<button type="button" class="bt" data-b="box" aria-expanded="false"><span class="be" aria-hidden="true">📦</span><span><b>Build a Christmas Eve box</b><small>Pajamas, a story, cocoa and more</small></span></button>';
+      if(d.books>=3)t+='<button type="button" class="bt" data-b="books" aria-expanded="false"><span class="be" aria-hidden="true">📚</span><span><b>Christmas books</b><small>Picture books and chapter books by age</small></span></button>';
+      if(!t)return;
+      bey.innerHTML='<div class="lab">More ways to give</div><div class="bgrid">'+t+'</div><div class="bpanel" hidden aria-live="polite"></div>';
+      bey.hidden=false;bpanel=bey.querySelector('.bpanel');
+      bey.addEventListener('click',function(e){
+        var h=e.target.closest('[data-heart]');if(h){toggle(h.getAttribute('data-t'),h.getAttribute('data-p'));return}
+        var l=e.target.closest('a.go2');if(l){ga('gift_click',{href:l.getAttribute('href'),surface:'beyond_'+bopen,item:bopen});return}
+        var ad=e.target.closest('[data-bf=addbox]');if(ad){var n=0;(bpanel._first||[]).forEach(function(it){var p=pathOf(it.href);if(idx(p)<0&&LIST.length<40){LIST.push({t:it.title,p:p});n++}});saveList();syncHearts();ga('gift_box_add_all',{count:n});ad.textContent='Added to my list ✓';return}
+        var b=e.target.closest('.bt');if(!b)return;var k=b.getAttribute('data-b');
+        if(bopen===k){bpanel.hidden=true;bopen='';[].forEach.call(bey.querySelectorAll('.bt'),function(x){x.setAttribute('aria-expanded','false')});return}
+        bopen=k;[].forEach.call(bey.querySelectorAll('.bt'),function(x){x.setAttribute('aria-expanded',x===b?'true':'false')});
+        ga('gift_beyond_open',{kind:k,age:ageNow||undefined,surface:isAge?'age_guide':'hub'});
+        bpanel.hidden=false;bpanel.innerHTML='<div class="sk"></div>';
+        fetch('/api/gifts/box'+(ageNow?'?age='+ageNow:'')).then(function(r){return r.json()}).then(function(j){
+          if(bopen!==k)return;var who=ageNow?' for a '+esc(ageNow)+' year old':'';
+          if(k==='books'){
+            bpanel.innerHTML='<h3>Christmas books'+who+'</h3><p class="bsub">Kelsey’s picks. Tap the heart to save one, or check today’s price on Amazon.</p><ul class="list">'+(j.bookList||[]).map(function(it){return boxRow(it,'📖')}).join('')+'</ul>';
+          }else{
+            var first=[];
+            bpanel.innerHTML='<h3>Build a Christmas Eve box'+who+'</h3><p class="bsub">A Christmas Eve box is a small box opened the night before. Pick one thing from each part, or skip any you do not need.</p>'
+              +(j.slots||[]).map(function(s){if(s.items[0])first.push(s.items[0]);return '<div class="bslot"><h4><span class="be" aria-hidden="true">'+(SLOTEMO[s.key]||'🎁')+'</span>'+esc(s.label)+'</h4><p>'+esc(s.blurb)+'</p><ul class="list">'+s.items.map(function(it){return boxRow(it,SLOTEMO[s.key])}).join('')+'</ul></div>'}).join('')
+              +'<div class="bfoot"><button type="button" class="p" data-bf="addbox">Add a starter box to my list</button></div>';
+            bpanel._first=first;
+          }
+          syncHearts();
+          var r=bpanel.getBoundingClientRect();if(r.top>innerHeight*.75||r.top<0){bpanel.scrollIntoView({behavior:'auto',block:'start'})}
+        }).catch(function(){bpanel.innerHTML='<p class="bsub">That list is taking a break. Please try again in a moment.</p>'});
+      });
+    }
+    fetch('/api/gifts/box').then(function(r){return r.ok?r.json():null}).then(paintBeyond).catch(function(){});
     return {q:q,run:run,setAge:function(v){ageNow=v;if(step===1)step=2;wiz();renderChips()}};
   }
 
