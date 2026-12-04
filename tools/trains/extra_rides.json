@@ -222,7 +222,7 @@
    "tag": "Santa train",
    "railroad": "Williamsport/Lycoming Chamber of Commerce",
    "railroad_url": "https://www.williamsport.org/",
-   "station": "Behind the Burger King, 50 Maynard Street, Williamsport",
+   "station": "Williamsport Lumber Yards, 2 Rose Street, Williamsport",
    "season": "December 12, 13, 19 and 20, 2026",
    "start": "2026-12-12",
    "end": "2026-12-20",
@@ -239,10 +239,10 @@
    "santa": true,
    "about": [
     "The Williamsport/Lycoming Chamber of Commerce brings Santa to town on a six-car holiday train over two December weekends. Each trip is about an hour, with Santa and his friends visiting every family, holiday music and a reading of The Polar Express.",
-    "Park at the back of the Burger King lot on Maynard Street and check in at the little tan train station shed for your tickets. Boarding starts about 15 minutes before each departure and the train leaves on time. It runs in snow or rain."
+    "Park in the main lot at the Williamsport Lumber Yards on Rose Street and check in with your confirmation or QR code. Boarding starts about 15 minutes before each departure and the train leaves on time. It runs in snow or rain, and tickets cannot be refunded."
    ],
    "station_address": {
-    "streetAddress": "50 Maynard Street",
+    "streetAddress": "2 Rose Street",
     "addressLocality": "Williamsport",
     "postalCode": "17701",
     "addressRegion": "PA",
@@ -292,14 +292,14 @@
    "tz": "-05:00",
    "length": "About 1 hour 30 minutes",
    "minutes": 90,
-   "included": "A train to the North Pole run by Vermont Rail System for the Freighthouse",
+   "included": "A ride north in decorated vintage coaches to pick up the elves, Mrs. Claus and Santa, with narration, carols, a cookie, hot cocoa and a souvenir",
    "price": "Fares on the Freighthouse's ticket page",
    "price_low": null,
    "price_high": null,
    "tickets": "Sold out: every 2026 train was waitlist only (checked December 4, 2026)",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
-   "santa": false,
+   "santa": true,
    "about": [
     "The Lyndon Freighthouse, the market and cafe in Lyndonville's old railroad freight house, charters a Vermont Rail System train each December for its North Pole Express. In 2026 it runs on one weekend: an evening train on Saturday December 5 and five trains on Sunday December 6, each about an hour and a half.",
     "Every 2026 train had gone to a waitlist by December 4, so the only way on now is the waitlist on the Freighthouse's ticket page."
@@ -356,7 +356,7 @@
    "tz": "-05:00",
    "length": "About 1 hour",
    "minutes": 60,
-   "included": "An hour in restored vintage cars with lights and Christmas music, and Santa and friends visiting every child on the way back",
+   "included": "An hour in heated vintage cars hung with lights, Christmas music, and Santa and friends visiting every child on the way back",
    "price": "$14 a person for everyone 3 and up; 2 and under free on a lap",
    "price_low": 14.0,
    "price_high": 14.0,

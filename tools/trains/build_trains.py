@@ -828,6 +828,12 @@ def apply_update(r, s):
     for k in ('town', 'station', 'headline', 'lat', 'lng', 'geo_src', 'included', 'about'):
         if s.get(k) is not None:
             r[k] = s[k]
+    if s.get('tickets') and s.get('status') == 'update':
+        # Dec 4 2026: the checked ticket line replaces the guide's, so the sold-out and few-left flags follow it too (the
+        # guide's "Sold out at 4:00 pm on December 13..." had marked Bellefonte's whole season sold out)
+        tk = s['tickets']
+        r['sold_out'] = bool(re.search(r'\bsold out\b|over for \d{4}|sales are closed', tk, re.I)) and not re.search(r'(?:seats|tickets) (?:left|remain)|available|on sale|seats on', tk, re.I)
+        r['few_left'] = bool(s.get('few_left')) or bool(re.search(r'few (?:seats|tickets)|selling fast|sells out fast|limited|nearly sold out|almost sold out', tk, re.I))
     if s.get('status') == 'soldout':
         r['sold_out'], r['few_left'] = True, False
         r['sold_dates'] = sorted(r.get('sched') or r.get('dates') or [])
