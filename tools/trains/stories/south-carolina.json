@@ -80,6 +80,26 @@
     ]
    },
    {
+    "h": "Come early: the museum is open",
+    "p": [
+     "The daytime trains all leave inside the museum's opening hours. On special event days the gallery, display train, ticket office and gift shop open at 9:30 am, half an hour earlier than usual, so families on the 10:00 or 11:00 am train can look around before checking in. The grounds have walk-through stationary cars, running scale model trains, picnic tables and free parking, and the museum building has restrooms and ramps.",
+     "With no restrooms on the train and a ride that can run past 90 minutes, that early arrival is also the best time for a last bathroom stop."
+    ]
+   },
+   {
+    "h": "Picking among five departures",
+    "p": [
+     "With trains at 10:00 am, 11:00 am, noon, 2:00 pm and 3:00 pm, there is a time for most nap schedules. The 10:00 and 11:00 am trains suit toddlers who nap after lunch; the 2:00 and 3:00 pm trains suit those who nap in the late morning. There is no 1:00 pm train, which leaves the middle of the day free for lunch. On December 19, the afternoon trains had sold out first, so morning is the better bet for that Saturday."
+    ]
+   },
+   {
+    "h": "A granite railroad",
+    "p": [
+     "The track the Santa train runs on was built to haul Winnsboro Blue granite. It was the Rockton and Rion Railway, 11.5 miles long, which Martin Marietta Aggregates gave to the museum in October 1983. Volunteers rebuilt it as the Rockton, Rion and Western, and today run about five miles of it for passenger trips. The museum, founded in 1973 by rail enthusiasts from Columbia and Charleston, is listed on the National Register of Historic Places and is run by volunteers.",
+     "Older children may like to know that among the museum's equipment is steam locomotive No. 44, from the Hampton and Branchville Railroad."
+    ]
+   },
+   {
     "h": "Evening option",
     "p": [
      "The museum's Santa's Twilight Express runs on Friday and Saturday evenings at 6:00 pm, $32, with hot chocolate, cookies and stories in the dining car as well as the Santa visit. When this page was checked it was down to one or two seats on December 4, 12 and 18 and sold out on the other dates."
@@ -106,13 +126,19 @@
    [
     "Can I bring a stroller on the Santa train?",
     "No. Strollers stay in your car."
+   ],
+   [
+    "What time does the museum open on Santa train days?",
+    "9:30 am on special event days, half an hour before the first 10:00 am train."
    ]
   ],
   "teaser": "A 90-minute Santa train in Winnsboro where Santa talks to every child, $25. December 5 still has the most seats.",
   "sources": [
    "https://www.scrm.org/santas-north-pole-express",
    "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
-   "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes"
+   "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
+   "https://www.scrm.org/our-history",
+   "https://www.scrm.org/the-museum"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes"
@@ -123,8 +149,20 @@
    {
     "h": "How the evening works",
     "p": [
-     "Riders are split into two seatings. One group has hot chocolate, chocolate chip cookies and stories in the historic dining car while the other visits with Santa and sings carols in a coach. Halfway through, the train stops and the groups swap. The ride lasts about 90 minutes, or until Santa has talked to every child. Pajamas are welcome, and children can bring letters to Santa.",
-     "The museum's gallery, display train, ticket office and gift shop are open Wednesday to Saturday, 10:00 am to 4:00 pm, opening at 9:30 am on special event days, and are closed on major holidays. The Twilight train leaves at 6:00 pm, after those hours."
+     "Everyone boards the 6:00 pm train and is split into two seatings. The first group starts in the historic dining car with hot chocolate, chocolate chip cookies and stories, while the second visits with Santa and sings carols in a coach. Halfway along the line the train stops and the two groups trade places, so every child gets both halves. Santa keeps going until he has spoken with each child, which can stretch the trip past an hour and a half.",
+     "Children may come in pajamas, and a letter for Santa is a good thing to have in a coat pocket."
+    ]
+   },
+   {
+    "h": "Friday or Saturday night",
+    "p": [
+     "The six evenings are three Friday and Saturday pairs: December 4 and 5, 11 and 12, and 18 and 19. Friday trains mean a late night before a free Saturday, which is easier for school-age children than a Saturday night before church or chores. When we checked, the last single seats were on the Fridays of December 4 and 18 and on Saturday, December 12."
+    ]
+   },
+   {
+    "h": "The dining car",
+    "p": [
+     "Half of every Twilight trip is spent in the museum's 1924 Pullman dining car, built for the Southern Railway and used across South Carolina. The museum calls it the Lake Rion and runs it in cooler weather. It has large picture windows and fixed tables for four, which is where the hot chocolate, chocolate chip cookies and stories happen."
     ]
    },
    {
@@ -134,15 +172,21 @@
     ]
    },
    {
-    "h": "Before you go",
+    "h": "Rules for an evening ride",
     "p": [
-     "Check in at the ticket office for boarding passes at least 20 minutes before departure; boarding gates close 10 minutes before the train leaves. There are no restrooms on the train, so use the museum's first. Strollers are not allowed on board, so leave them in the car. The historic equipment is not fully wheelchair accessible; the museum asks you to call before booking if you need assistance. Exchanges and transfers cost $2 a ticket."
+     "Get to the ticket office at least 20 minutes before the 6:00 pm departure to collect boarding passes; the gates shut 10 minutes before the train goes. The cars have no restrooms. Strollers are not allowed at this event. The historic cars are not fully wheelchair accessible, and the museum asks riders who need help to call before booking. Changing or transferring a ticket costs $2."
+    ]
+   },
+   {
+    "h": "Driving in after dark",
+    "p": [
+     "The museum is at 110 Industrial Park Road, Winnsboro, about 25 miles from Columbia. The museum's own building closes at 4:00 pm, so on a Twilight evening the depot side of the visit is check-in and the train, not the gallery. Families coming from farther away can stay over: the museum points visitors to the Songbird Manor and Hotel Everett in Winnsboro and Pecan Hill Estate in nearby Ridgeway, and Rally's Columbia guide has 18 more Christmas events to fill the next day."
     ]
    },
    {
     "h": "If it is gone",
     "p": [
-     "The daytime Santa's North Pole Express runs Saturdays, December 5, 12 and 19, with coach at $25 for ages 3 and up and lap children free. On December 5 every daytime train still had seats when this page was checked, and the 10:00 and 11:00 am trains on December 19 were open."
+     "The museum's daytime Santa's North Pole Express runs on Saturdays, December 5, 12 and 19, with coach seats at $25 for ages 3 and up and lap children free. It had seats on every December 5 train when this page was checked, and the morning trains on December 19 were open too. It skips the dining car half of the evening unless you buy a $30 dining car seat."
     ]
    }
   ],
@@ -168,17 +212,24 @@
     "Exchanges and transfers cost $2 a ticket."
    ],
    [
-    "Is there a bathroom on Santa's Twilight Express?",
-    "No. Use the museum's restrooms before boarding."
+    "Can we see the museum before the Twilight Express?",
+    "Not inside. The gallery and gift shop close at 4:00 pm, two hours before the 6:00 pm train."
+   ],
+   [
+    "Will my family sit together in the dining car?",
+    "Tables seat four and do not move, so larger parties may be split across tables and small parties may share one."
    ]
   ],
   "teaser": "Evening Santa train with cocoa, cookies and stories in a dining car, $32. Only four seats were left across three dates.",
   "sources": [
    "https://www.scrm.org/santas-twilight-express",
    "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
-   "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes"
+   "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
+   "https://www.scrm.org/the-museum",
+   "https://www.scrm.org/lodging"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
+  "tip": "Count the baby when you book: every rider on the Twilight Express pays $32, lap babies included, and an infant carrier has to sit on a seat rather than on the table."
  }
 }
