@@ -1,0 +1,16 @@
+{
+  "church_id": "st-bartholomews-church-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://stbarts.org/worship/advent-and-christmastide/",
+  "stream": {
+    "channel_id": "UCEhlkeXKAekLq29RXOYzpEw",
+    "channel_url": "https://www.youtube.com/@stbartsnyc",
+    "videos_url": "https://stbarts.org/worship/livestream/",
+    "services": [
+      "16:00",
+      "19:00"
+    ],
+    "basis": "St. Bart's lists a livestream for the 4:00 PM Christmas Pageant and Eucharist and the 7:00 PM Festival Eucharist.",
+    "regular": "St. Bart's also livestreams its Sunday 11 AM worship on YouTube and Facebook Live."
+  }
+}

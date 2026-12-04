@@ -1,0 +1,15 @@
+{
+  "church_id": "cathedral-of-st-john-the-divine-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://stjohndivine.org/spiritual-life/advent-christmas-service-schedule-2026/",
+  "stream": {
+    "channel_id": "UCMkEmTeCUErK3y2cwftQCDg",
+    "channel_url": "https://www.youtube.com/@CathedralSaintJohn",
+    "videos_url": "https://stjohndivine.org/watch-listen",
+    "services": [
+      "22:30"
+    ],
+    "basis": "The Cathedral lists the Christmas Eve Festal Eucharist as in person and livestreamed.",
+    "regular": ""
+  }
+}

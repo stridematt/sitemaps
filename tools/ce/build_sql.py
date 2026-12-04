@@ -88,6 +88,7 @@ def city_of(slug, cities):
     best = None
     for cid in cities:
         if slug.endswith('-' + cid) and (best is None or len(cid) > len(best)): best = cid
+    if best is None and slug.endswith('-brooklyn-ny') and 'new-york-ny' in cities: best = 'new-york-ny'  # Brooklyn churches share the NYC guide
     return best
 
 
@@ -103,6 +104,7 @@ def load_city_overlays():
 
 def overlay_sql(L, slug, ov, verified_on, tz):
     """Replace a church's imported services with the overlay's verified ones (or none, if the overlay suppresses the church). Returns (services, verified)."""
+    verified_on = ov.get('verified_on') or verified_on  # a church read on a later day carries its own date
     L.append("DELETE FROM ce_services WHERE church_id=%s AND season=%d;" % (q(slug), SEASON))
     srcs = ov.get('sources') or []
     for u in srcs:
@@ -116,6 +118,10 @@ def overlay_sql(L, slug, ov, verified_on, tz):
         L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, end_time, tz, title, kind, language, candlelight, family, communion, venue_note, verified, verified_on, source_id, status) VALUES (%s,%d,%s,%s,%s,%s,%s,%s,'en',%d,%d,%d,%s,1,%s,(SELECT source_id FROM ce_sources WHERE church_id=%s AND url=%s AND checked_on=%s),'live');"
                  % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
+    cf = ov.get('church') or {}
+    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'website', 'area') if c in cf]
+    if cols:
+        L.append("UPDATE ce_churches SET %s WHERE church_id=%s;" % (', '.join('%s=%s' % (c, q(cf[c])) for c in cols), q(slug)))
     if ov.get('suppress_reason'):
         L.append("INSERT INTO ce_changes (at, church_id, what, detail, source) SELECT %s, %s, 'suppressed', %s, 'research run' WHERE NOT EXISTS (SELECT 1 FROM ce_changes WHERE church_id=%s AND what='suppressed' AND detail=%s);" % (q(verified_on), q(slug), q(ov['suppress_reason']), q(slug), q(ov['suppress_reason'])))
     if n:

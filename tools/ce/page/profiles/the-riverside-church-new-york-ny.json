@@ -1,0 +1,13 @@
+{
+  "church_id": "the-riverside-church-new-york-ny",
+  "church_page": "https://www.trcnyc.org/adventandchristmas/",
+  "stream": {
+    "channel_url": "https://youtube.com/TheRiversideChurch",
+    "videos_url": "https://www.trcnyc.org/watch/",
+    "services": [
+      "16:00"
+    ],
+    "basis": "Riverside lists its Christmas Eve Service for Children and Families as in the nave and online.",
+    "regular": ""
+  }
+}
