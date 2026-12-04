@@ -37,7 +37,7 @@ section.rtt-ft.rtt-ft{margin:6px 0 22px!important;padding:14px 14px 12px!importa
 .rtt-ft .rtt-ft__ds li.is-few{background:#fff1d6;color:#7a4a00!important}
 .rtt-ft .rtt-ft__f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 .rtt-ft .rtt-ft__p{margin:0!important;font:600 12.5px/1.25 Nunito,sans-serif!important;color:#6b625b!important;min-width:0}
-.rtt-ft .rtt-ft__p b{font:800 17px/1.2 Nunito,sans-serif!important;color:#2b2622!important;margin-right:3px}
+.rtt-ft .rtt-ft__p b{display:block;font:800 17px/1.15 Nunito,sans-serif!important;color:#2b2622!important;white-space:nowrap}
 .rtt-ft a.rtt-ft__go{position:static;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 13px 0 16px!important;border:0;border-radius:999px;background:#24392f!important;color:#fff!important;font:700 14.5px/1 Nunito,sans-serif!important;text-decoration:none!important;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(36,57,47,.9)}
 .rtt-ft a.rtt-ft__go svg{width:17px;height:17px;transition:transform .15s}
 .rtt-ft a.rtt-ft__go::after{content:"";position:absolute;inset:0;border-radius:14px}
@@ -47,7 +47,7 @@ section.rtt-ft.rtt-ft{margin:6px 0 22px!important;padding:14px 14px 12px!importa
 .rtt-ft button.rtt-ft__more:hover{background:#24392f;color:#fff!important}
 .rtt-ft .rtt-ft__x{margin:10px 2px 0!important;font:500 12px/1.45 Nunito,sans-serif!important;color:#7a6f66!important}
 @media (min-width:760px){.rtt-ft .rtt-ft__l{grid-template-columns:repeat(2,minmax(0,1fr))}.rtt-ft .rtt-ft__c{grid-template-columns:92px 1fr}.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:92px!important;height:92px!important}}
-@media (max-width:370px){.rtt-ft .rtt-ft__c{grid-template-columns:64px 1fr}.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:64px!important;height:64px!important}.rtt-ft a.rtt-ft__go{padding:0 11px 0 13px!important}}
+@media (max-width:520px){section.rtt-ft.rtt-ft{padding:12px 10px 10px!important;margin-left:-4px!important;margin-right:-4px!important}.rtt-ft .rtt-ft__c{grid-template-columns:64px 1fr;gap:10px;padding:9px!important}.rtt-ft .rtt-ft__img,.rtt-ft .rtt-ft__ph{width:64px!important;height:64px!important}.rtt-ft .rtt-ft__ds{gap:4px}.rtt-ft .rtt-ft__ds li{padding:2px 7px!important;font-size:11.5px!important}.rtt-ft a.rtt-ft__go{min-height:42px;padding:0 12px 0 14px!important;font-size:14px!important}.rtt-ft a.rtt-ft__go svg{width:15px;height:15px}}
 @media (prefers-reduced-motion:reduce){.rtt-ft *{transition:none!important}}
 </style>`;
 
