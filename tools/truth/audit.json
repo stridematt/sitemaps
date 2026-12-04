@@ -1,10 +1,10 @@
 {
  "today": "2026-12-03",
- "sitemap_urls": 3162,
- "city_pages": 4737,
+ "sitemap_urls": 3165,
+ "city_pages": 5069,
  "city_pages_unread": [],
  "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 29771,
+ "event_pages_listed": 30775,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -34,7 +34,7 @@
   [
    "/christmas-events/baton-rouge-la",
    32,
-   36
+   37
   ],
   [
    "/christmas-events/boston-ma",
@@ -94,7 +94,7 @@
   [
    "/christmas-events/greensboro-nc",
    29,
-   37
+   38
   ],
   [
    "/christmas-events/houston-tx",
@@ -119,12 +119,12 @@
   [
    "/christmas-events/knoxville-tn",
    29,
-   31
+   32
   ],
   [
    "/christmas-events/lancaster-pa",
    32,
-   37
+   39
   ],
   [
    "/christmas-events/las-vegas-nv",
@@ -154,7 +154,7 @@
   [
    "/christmas-events/new-orleans-la",
    30,
-   38
+   39
   ],
   [
    "/christmas-events/new-york-ny",
@@ -199,7 +199,7 @@
   [
    "/christmas-events/reno-nv",
    30,
-   35
+   36
   ],
   [
    "/christmas-events/richmond-va",
@@ -274,40 +274,16 @@
   [
    "/christmas-events/winston-salem-nc",
    32,
-   38
+   40
   ]
  ],
  "uncounted_city_pages": [],
  "upcoming_not_listed": [
   [
-   "/christmas-events/christmas-train-at-irvine-park-railroad-orange-ca",
-   "2026-12-23",
-   "/christmas-events/irvine-ca",
-   "Irvine Park Railroad Christmas Train"
-  ],
-  [
-   "/christmas-events/flying-santa-at-the-hull-lifesaving-museum-ma",
-   "2026-12-06",
-   "",
-   "Flying Santa at the Hull Lifesaving Museum"
-  ],
-  [
    "/christmas-events/holiday-at-the-arboretum-dallas-tx",
    "2027-01-03",
    "/christmas-events/dallas-tx",
    "Holiday at the Arboretum"
-  ],
-  [
-   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
-   "2026-12-27",
-   "/christmas-events/st-petersburg-fl",
-   "Holiday Lights and Carnival Rides in Largo Central Park"
-  ],
-  [
-   "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
-   "2026-12-06",
-   "",
-   "Open House with Santa at the Railroad Museum of Long Island in Riverhead"
   ],
   [
    "/christmas-events/redmond-lights-wa",
@@ -320,17 +296,10 @@
    "2027-01-03",
    "/christmas-events/detroit-mi",
    "Wild Lights"
-  ],
-  [
-   "/christmas-events/winter-markt-and-tree-lighting-birmingham-mi",
-   "2026-12-04",
-   "/christmas-events/detroit-mi",
-   "Winter Markt & Tree Lighting"
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "United States": 6,
-  "?": 2
+  "United States": 3
  },
  "card_without_link": [
   [
@@ -354,7 +323,7 @@
    "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 9,
+ "past_not_listed": 8,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
@@ -489,10 +458,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "unreachable"
-  ],
-  [
    "/christmas-events/oklahoma-city-ok/this-weekend",
    "unreachable"
   ],
@@ -510,10 +475,6 @@
   ],
   [
    "/christmas-events/plano-tx/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
    "unreachable"
   ],
   [
@@ -553,10 +514,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj",
-   "unreachable"
-  ],
-  [
    "/christmas-events/sarasota-fl/this-weekend",
    "unreachable"
   ],
@@ -574,10 +531,6 @@
   ],
   [
    "/christmas-events/tampa-fl/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
    "unreachable"
   ],
   [
