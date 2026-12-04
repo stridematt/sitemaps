@@ -24,6 +24,8 @@ gift guide pages. To release a new widget version, after the PR is merged and pu
 cd /Users/matt/sitemaps && git checkout main && git pull && npx wrangler r2 object put rally-event-images/events/gift-hub-widget.js --file gifts/public/inject.js --content-type "application/javascript; charset=utf-8" --remote
 ```
 
+Dec 4 2026 release: age guide cards are now equal height and mobile first, every card has a Save button, and the age pages carry a gift list banner, an "Add all to my Amazon cart" block and a sidebar box (see `docs/gift-search.md`). After uploading, hard reload an age page (the file is cached for 5 minutes) and check that the cards line up, Save fills the heart, and the cart link opens Amazon.
+
 No footer edit is needed for a release. (The rtt-images Worker must have been deployed once with the `.js` change in `images-worker/`.)
 
 

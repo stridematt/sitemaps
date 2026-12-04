@@ -188,6 +188,21 @@ pick sits inside its age's range (`age_min` to `age_max`). Counts to keep honest
 gifts plus Rally's own book (117 gift slots, 107 distinct gifts), not a flat twelve, and the decorations guide
 holds about 106 distinct products, not 165.
 
+## Age guide cards and gift list (Dec 4 2026)
+
+On the 80 age guides (`/gift-guides/best-christmas-<kind>-for-<N>-year-olds`) the widget (`gifts/public/inject.js`, `enhanceCards()`) restyles the existing `.gg2-item` cards without changing the page's own HTML, so the Squarespace content, Product/Book schema (`enrichSchema()`) and Kelsey's text are untouched.
+
+- **Same-size cards.** Two columns on desktop and tablet, one on phones. Title, "best for" line and Kelsey's take are clamped to fixed heights, the long description and "why kids love it" collapse under a "Why kids love it" toggle, and the button row is pinned to the bottom, so every card in a row is the same height. Buttons are 48px tall; the toggle is 44px.
+- **Save on every card.** A Save button sits next to "See it on Amazon". It uses the existing saved list (`rgs_list_v1`), keyed by `/go/<ASIN>`, so a list started on an age page shows up on the hub and in the drawer, and the drawer's one-tap Amazon cart link and Text/Copy link work for it.
+- **List is a feature of the page.** A "Make a gift list in one tap" banner above the cards (Save all N picks, then My list), a block under the cards that turns into "Add all N gifts to my Amazon cart" once something is saved, and a "My gift list" box in the desktop sidebar (the sidebar is hidden under 980px).
+- **GA4.** `gift_list_add` and `gift_list_remove` now carry `surface: age_card`; new events `gift_list_save_all` (count, surface: age_top or age_bottom), `gift_list_cta` (where: age_top, age_bottom, age_side) and `gift_cart_click` (count, asins, surface: age_bottom). Compare `gift_list_add` and `gift_cart_click` against outbound Amazon clicks on the age pages after the release.
+
+Release: upload the widget to R2 (see `gifts/img/README.md`). Rollback: re-upload the previous `inject.js`; the page falls back to its original cards because nothing in the page markup was edited.
+
+## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
+
+Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
+
 ## Analytics (GA4)
 
 `gift_search` (query, age, budget), `gift_chip` (example chip clicked), `gift_click` (ASIN, search term). Also `gift_fast_open` / `gift_fast_click` (item: prime, audible, kindle, rally, trains, events), `gift_beyond_open` (kind: box or books), `gift_box_add_all`, `gift_guide_click` (kind, age). Clicks are
