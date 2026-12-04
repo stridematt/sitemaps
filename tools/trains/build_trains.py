@@ -858,6 +858,7 @@ def apply_cross_state(rides):
         if not r or not h or r.get('dup_of'):
             continue
         r['dup_of'], r['also_in'] = home, h['state']
+        r['tz'] = h.get('tz') or r.get('tz')  # Dec 3 2026: a listing across the state line keeps its home ride's time zone (Reardan is Pacific)
         if r['state'] not in h.setdefault('also_listed', []):
             h['also_listed'].append(r['state'])
 

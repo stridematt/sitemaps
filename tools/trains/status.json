@@ -209,5 +209,13 @@
   "note": "Union Pacific's Big Boy Holiday Tour ran from Cheyenne to Denver on November 21, 2026.",
   "source": "https://www.up.com/press-releases/heritage-steam/big-boy-holiday-tour-260917",
   "checked": "2026-12-03"
+ },
+ "nv-ely": {
+  "status": "update",
+  "price": "Adults from $41; child (4 to 12) and group fares lower",
+  "price_low": 41.0,
+  "source": "https://nnry.com/train-rides/",
+  "checked": "2026-12-03",
+  "note": "Fares corrected from the railroad's ride page."
  }
 }
