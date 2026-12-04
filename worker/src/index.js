@@ -8754,7 +8754,8 @@ var BING_INDEX = "/sitemap-bing.xml";
 function evgHeldPath(p) {
   const m = EVG_PATH.exec(p); if (!m || !evg.flag) return false;
   const live = lstate.data, q = p.replace(/\/$/, "");
-  if (live && ((live.pages && live.pages[q]) || (live.guides && live.guides[q]))) return false;
+  if (live && live.guides && live.guides[q]) return false;
+  if (live && live.pages && live.pages[q]) return true;   // the older city pages are held out of Google too
   if (EXT_PAGES.has(q) || RTT_REDIRECTS[q] || RTT_REDIRECTS_DUP2[q]) return false;
   return !evg.flag.set.has(m[1]);
 }
@@ -8831,7 +8832,7 @@ __name(fixSitemapIndex, "fixSitemapIndex");
    of their own while Squarespace's sitemap0.xml is full, then any page Squarespace has not listed yet. */
 function newPagesSitemap(fix, day) {
   const seen = new Set(), today = /^\d{4}-\d\d-\d\d$/.test(day || "") ? day : new Date().toISOString().slice(0, 10);
-  const add = [...EXT_PAGES].map((p) => [p, today]).concat(cleanAdds(fix)).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);
+  const add = [...EXT_PAGES].map((p) => [p, today]).concat(cleanAdds(fix).filter(([p]) => !(evg.flag && lstate.data && evgHeldPath(p)))).filter(([p]) => !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // pages held out of Google go to the Bing file instead
   return {
     xml: '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + sitemapEntries(add) + "</urlset>" + NL,
     added: add.length
@@ -8866,13 +8867,13 @@ async function serveSitemap(path, request, ctx) {
   const head = request.method === "HEAD";
   const headers = { "content-type": "application/xml; charset=utf-8", "cache-control": "no-cache" };
   const fix = await loadSitemapFix(ctx);
+  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
+  if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === MD_WK_SITEMAP) return new Response(head ? null : mdTodaySitemap(refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3)), { headers: { ...headers, "x-rtt-sitemap": `today pages ${MD_PAGES.size}` } });
   if (path === NEW_PAGES_SITEMAP) {
     const r = newPagesSitemap(fix, refToday(Date.now() + 12 * 3600 * 1e3 - 5 * 3600 * 1e3));
     return new Response(head ? null : r.xml, { headers: { ...headers, "x-rtt-sitemap": `new pages ${r.added}` } });
   }
-  if (!evg.flag) { try { await evgRefresh(null); } catch (e) { } }
-  if (!lstate.data) { try { await refreshLive(ctx); } catch (e) { } }
   if (path === BING_EVENTS_SITEMAP) return bingEventsSitemap(request, ctx, head, headers);
   if (path === BING_INDEX) {
     const raw = new Headers(request.headers); raw.delete("cookie"); raw.set("x-rtt-raw", "1");
@@ -8929,6 +8930,7 @@ async function bingEventsSitemap(request, ctx, head, headers) {
   for (const f of files.length ? files : ["/sitemap.xml"]) {
     dropHeldFromSitemap(await get(f), held);
   }
+  for (const [p] of cleanAdds(fix)) if (evgHeldPath(p)) held.push(p);   // held pages Squarespace does not list yet
   const list = held.filter((p) => !dead.has(p) && !seen.has(p) && seen.add(p)).slice(0, MAX_SITEMAP_URLS);   // dead (404/410/redirecting) URLs stay out, as in the main files
   if (!list.length) return new Response("Not ready", { status: 503, headers: { "retry-after": "300", "cache-control": "no-cache", "x-rtt-sitemap": "bing events 0" } });   // never cache or serve an empty list
   const xml = '<?xml version="1.0" encoding="UTF-8"?>' + NL + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + NL + list.map((p) => "  <url><loc>" + SITE_ORIGIN + escapeXml(p) + "</loc></url>" + NL).join("") + "</urlset>" + NL;
@@ -9190,7 +9192,16 @@ async function eventNoGoogle(resp, path, env, ctx) {
   const tag = (v) => { const h = new Headers(resp.headers); h.set("x-rtt-google", v); return new Response(resp.body, { status: resp.status, statusText: resp.statusText, headers: h }); };
   if (!evg.flag) return tag("open:no-flagships");
   const live = lstate.data;
-  if (live && ((live.pages && live.pages[path.replace(/\/$/, "")]) || (live.guides && live.guides[path.replace(/\/$/, "")]))) return tag("index:city");
+  if (live && live.guides && live.guides[path.replace(/\/$/, "")]) return tag("index:guide");
+  /* Dec 3 2026 (Matt: "hide these from google", the older /christmas-events/<city> pages): every city page in this
+     section is held out of Google until its city is rebuilt as a flagship guide (those live under /<state>-events/).
+     Bing and every visitor keep the page as it is. */
+  if (live && live.pages && live.pages[path.replace(/\/$/, "")]) {
+    const t0 = await resp.text(), h0 = new Headers(resp.headers), xr0 = h0.get("x-robots-tag") || "";
+    if (!/noindex|none/i.test(xr0)) h0.set("x-robots-tag", xr0 ? xr0 + ", googlebot: noindex, follow" : "googlebot: noindex, follow");
+    h0.set("x-rtt-google", "held:city"); h0.delete("content-length");
+    return new Response(googleNoindex(t0), { status: resp.status, statusText: resp.statusText, headers: h0 });
+  }
   const t = await resp.text();
   const why = evgReason(t, m[1], evg, today);
   const headers = new Headers(resp.headers);
