@@ -2085,7 +2085,7 @@ var FOLDS = [
   { open: /<section class="h rtt-plan rtt-plan--break\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "What’s on December 26 to 30", btn: "See the list", ad: 1 },
   { open: /<section class="h rtt-plan rtt-plan--calm\b[^"]*"[^>]*>/, tag: "section", keep: /<p class="rtt-plan__lede">[\s\S]*?<\/p>/, label: "The sensory-friendly list", btn: "See the list", ad: 1 },
   // towns near the city
-  { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*(?:Christmas events near|Weihnachten in der Nähe von) )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: (vis) => "Towns near " + ((/(?:Christmas events near|Weihnachten in der Nähe von) ([^<]+?)\s*<\/h2>/i.exec(vis) || [])[1] || "here"), btn: "See towns", count: /<a\b/g, unit: "towns" },
+  { open: /<section class="h\b[^"]*"[^>]*>(?=\s*<h2[^>]*>[^<]*(?:Christmas events near|Weihnachten in der Nähe von|Noël avec les enfants près de) )/, tag: "section", keep: /<h2[\s\S]*?<\/h2>/, label: (vis) => "Towns near " + ((/(?:Christmas events near|Weihnachten in der Nähe von|Noël avec les enfants près de) ([^<]+?)\s*<\/h2>/i.exec(vis) || [])[1] || "here"), btn: "See towns", count: /<a\b/g, unit: "towns" },
 ];
 /* Dec 4 2026: the fold bars in the page's own language (German Frankfurt guide showed "Read it" and "See the picks") */
 var FOLD_T = {
