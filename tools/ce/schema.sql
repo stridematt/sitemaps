@@ -51,7 +51,8 @@ CREATE TABLE IF NOT EXISTS ce_churches (
   lat REAL, lng REAL,
   phone        TEXT,                       -- E.164 when known
   website      TEXT,
-  indexable    INTEGER NOT NULL DEFAULT 0, -- 1 only when it has at least one verified Christmas Eve service
+  research_status TEXT NOT NULL DEFAULT 'needs_research' CHECK (research_status IN ('needs_research','imported','verified')), -- no service times yet | times imported from the site, not yet verified | verified on the church's own page
+  indexable    INTEGER NOT NULL DEFAULT 0, -- 0 for needs_research: a church with no service times is thin and is never indexed (no page, or noindex) until it is researched
   design       TEXT,                       -- page design version applied (c2v8 = near-me layout)
   last_verified TEXT,                      -- YYYY-MM-DD of the latest verification of any of its services
   status       TEXT NOT NULL DEFAULT 'live' CHECK (status IN ('live','hidden','gone')),
@@ -154,3 +155,15 @@ SELECT s.church_id, s.season, s.service_date, s.start_time, s.tz, s.title, s.kin
 FROM ce_services s LEFT JOIN ce_sources src ON src.source_id = s.source_id
 WHERE s.verified = 1 AND s.status = 'live'
 ORDER BY s.church_id, s.service_date, s.start_time;
+
+-- Churches still to research: no service times anywhere on the site. Thin, so never indexed until they have times.
+CREATE VIEW IF NOT EXISTS ce_research_queue AS
+SELECT c.city_id, ci.name AS city, ci.flagship, c.church_id, c.name, c.street, c.website, c.page_path
+FROM ce_churches c JOIN ce_cities ci ON ci.city_id = c.city_id
+WHERE c.status = 'live' AND c.research_status = 'needs_research'
+ORDER BY ci.flagship DESC, ci.name, c.name;
+
+-- Must always be empty: an indexable church with no service times.
+CREATE VIEW IF NOT EXISTS ce_indexable_violations AS
+SELECT church_id, name, page_path FROM ce_churches c
+WHERE c.indexable = 1 AND NOT EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = c.church_id AND s.status = 'live');

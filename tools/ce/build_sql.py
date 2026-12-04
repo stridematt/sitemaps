@@ -231,6 +231,7 @@ def build(only=None):
             for ch in wol['changes']:
                 L.append("INSERT INTO ce_changes (at, church_id, what, detail, source) SELECT %s, %s, %s, %s, %s WHERE NOT EXISTS (SELECT 1 FROM ce_changes WHERE church_id=%s AND what=%s AND detail=%s);"
                          % (q(wol['verified_on']), q(wol['church']['church_id']), q(ch['what']), q(ch['detail']), q(ch['source']), q(wol['church']['church_id']), q(ch['what']), q(ch['detail'])))
+        L.append("UPDATE ce_churches SET research_status = CASE WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live' AND s.verified = 1) THEN 'verified' WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live') THEN 'imported' ELSE 'needs_research' END, indexable = CASE WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live') THEN 1 ELSE 0 END WHERE city_id = %s;" % (SEASON, SEASON, SEASON, q(cid)))
         L.append("INSERT INTO ce_runs (kind, city_id, tool, finished_at, churches, services, verified, note) VALUES ('import', %s, 'tools/ce/build_sql.py', datetime('now'), %d, %d, %d, %s);"
                  % (q(cid), len(chs) + nguide + (2 if cid == 'chico-ca' else 0), nserv, nver, q('imported from the live church pages; only overlay services are verified')))
         out[cid] = ('\n'.join(L) + '\n', len(chs) + nguide, nserv, nver)
@@ -254,6 +255,7 @@ def main():
         for cid in sorted(out): db.executescript(out[cid][0])
         for cid in sorted(out): db.executescript(out[cid][0])  # second pass: idempotent
         print(db.execute('select count(*) from ce_cities').fetchone(), db.execute('select count(*) from ce_churches').fetchone(), db.execute('select count(*), sum(verified) from ce_services').fetchone())
+        print('indexable violations:', db.execute('select count(*) from ce_indexable_violations').fetchone(), 'research queue:', db.execute('select count(*) from ce_research_queue').fetchone(), db.execute('select research_status,count(*) from ce_churches group by 1').fetchall())
         print('fk problems:', db.execute('pragma foreign_key_check').fetchall()[:3])
         for r in db.execute("select name,churches,churches_with_verified,verified_services,candlelight_services from ce_city_counts where flagship=0 or city_id='chicago-il'"): print(r)
 
