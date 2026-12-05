@@ -179,24 +179,32 @@ export function hubSeo(N) {
    Sat: "Christmas Events in Houston Today & Tomorrow: Dec 5 & 6"; Sun: "... Today, Sunday Dec 6"; every other day:
    "Christmas Events in Houston This Weekend: Dec 5 & 6" (the description adds today's count). */
 export function citySeo(c) {
+  /* Dec 5 2026 (Matt: "use super metrics to optimize the seo titles and descriptions for all flagship guides to
+     maximize ctrs for this weekend"). Search Console, flagship guides, Nov 29 to Dec 5: "christmas activities near me"
+     202 impressions at 3% CTR and "christmas activities" 100 at 3%, against "christmas events near me" 200 at 12.5%;
+     "things to do" queries click well (27%) and "for kids", "today", "tomorrow", "parades" and "free" recur. The old
+     titles never said "activities", so the title now carries "Events & Activities" (city first when the long form
+     does not fit 60 characters) and the description opens with the count, the exact dates and "things to do",
+     then names kids, parades and free. */
   const t = dd(c.day), wd = t.getUTCDay(), wk = c.wk || [], w0 = wk[0], w1 = wk[wk.length - 1];
   const mo = MON[t.getUTCMonth()], dn = (d) => dd(d).getUTCDate(), md = (d) => `${MON[dd(d).getUTCMonth()]} ${dn(d)}`;
   const pair = w0 && w1 && w0 !== w1 ? `${md(w0)} & ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)}` : w0 ? md(w0) : "";
-  const today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, nT = c.today ? f(c.today) + " " : "", nW = c.weekend ? f(c.weekend) + " " : "";
+  const today = `${WDL[wd].slice(0, 3)}, ${mo} ${t.getUTCDate()}`, C = c.city;
+  const N = (n, w) => (n ? `${f(n)} Christmas ${w}` : `Christmas ${w}`);
   const fit = (xs) => xs.find((x) => x.length <= 60) || xs[xs.length - 1];
+  const fr = c.free ? `, ${f(c.free)} free` : "";
   let title, lead;
   if (wd === 6 && w0 === c.day) {
-    title = fit([`Christmas Events in ${c.city} Today & Tomorrow: ${pair}`, `${c.city} Christmas Events Today & Tomorrow: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
-    lead = `${nW}Christmas events in ${c.city} this weekend: today (${today}) and tomorrow (Sun, ${md(w1)})`;
+    title = fit([`Christmas Events & Activities in ${C} Today & Tomorrow`, `${C} Christmas Events & Activities Today & Tomorrow`, `${C} Christmas Activities Today & Tomorrow`, `${C} Christmas Events Today & Tomorrow: ${pair}`, `${C} Christmas Events: ${pair}`]);
+    lead = `${N(c.weekend, "events and things to do")} in ${C} today (${today}) and tomorrow (Sun, ${md(w1)})${fr}`;
   } else if (wd === 0) {
-    title = fit([`Christmas Events in ${c.city} Today, Sunday ${mo} ${t.getUTCDate()}`, `${c.city} Christmas Events Today, ${mo} ${t.getUTCDate()}`]);
-    lead = `${nT}Christmas events in ${c.city} today (${today})`;
+    title = fit([`Christmas Events & Activities in ${C} Today, Sunday ${mo} ${t.getUTCDate()}`, `${C} Christmas Events & Activities Today, ${mo} ${t.getUTCDate()}`, `${C} Christmas Events Today, ${mo} ${t.getUTCDate()}`]);
+    lead = `${N(c.today, "events and things to do")} in ${C} today (${today})${fr}`;
   } else {
-    title = fit([`Christmas Events in ${c.city} This Weekend: ${pair}`, `${c.city} Christmas Events This Weekend: ${pair}`, `${c.city} Christmas Events: ${pair}`]);
-    lead = `${nW}Christmas events in ${c.city} this weekend (${md(w0)} and ${dd(w0).getUTCMonth() === dd(w1).getUTCMonth() ? dn(w1) : md(w1)})${c.free ? `, ${f(c.free)} free,` : ""}${c.today ? ` plus ${nT}today (${today})` : ""}`;
+    title = fit([`Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
+    lead = `${N(c.weekend, "events and things to do")} in ${C} this weekend (${pair})${fr}${c.today ? `, plus ${f(c.today)} today` : ""}`;
   }
-  const fr = c.free && !/ free,/.test(lead) ? `, ${f(c.free)} free` : "";
-  const ds = [`${lead}${fr}: Santa visits, tree lightings, light shows and markets, with times and prices.`, `${lead}${fr}: Santa, lights and markets, with times and prices.`, `${lead}: Santa, lights and markets, with times and prices.`, `${lead}.`];
+  const ds = [". Santa, parades, light shows and markets for kids, with times and prices.", ". Santa, parades and lights for kids, with times and prices.", ". Santa, parades and lights, with times and prices.", ". Santa, parades and lights for kids.", "."].map((x) => lead + x);
   return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
 }
 /* Dec 4 2026 (Matt: "drive this weekend SEO title and descriptions with dates", French Paris guide): the same weekend
