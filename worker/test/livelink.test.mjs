@@ -50,7 +50,7 @@ t("Christmas Live: the gift guide card takes the top ad slot, once, in the page'
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
   const o = liveGifts(pg);
   assert.match(o, /<\/header>\n<style id="rtt-live-gifts-css">[\s\S]*<aside id="rtt-live-gifts"[\s\S]*<\/script>\n\n<div class="rally-globe"/, "between the header and the globe");
-  assert.match(o, /aside\.rtt-ad\.rtt-ad--top\{display:none!important\}/, "the top ad slot is hidden on this page");
+  assert.match(o, /aside\.rtt-ad\.rtt-ad--top,#rtt-live-gifts-js\+:not\(\.rally-globe\),[^{]*\{display:none!important\}/, "the top ad slot is hidden on this page, by class and by position");
   assert.equal((o.match(/data-lg="\d+"/g) || []).length, 10, "an age button for 1 to 10");
   assert.ok(o.includes('href="/best-christmas-gifts-for-kids?q=gifts&amp;age=7" data-lg="7"') && o.includes('href="/best-christmas-gifts-for-kids" data-lg="all"'));
   assert.match(o, /html\.rtt-adfree #rtt-live-gifts\{display:none\}/, "pass holders do not see it");
