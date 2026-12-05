@@ -3964,6 +3964,27 @@
        "The California State Railroad Museum first opened in 1976 and is part of Old Sacramento State Historic Park, with more than 225,000 square feet of exhibit space. Its main building holds 21 restored locomotives and cars, among them a Pullman-style sleeping car and a dining car set with railroad china, along with exhibits on the Chinese workers who built the railroads of the West.",
        "The Polar Express boards at the passenger station down Front Street, so a child who wants to see those engines up close should plan a daytime visit to the main building as well."
       ]
+     },
+     {
+      "h": "The station is a 1976 rebuild of an 1870s one",
+      "p": [
+       "The Central Pacific Passenger Station where the evening begins looks a century and a half old and is not. It is a reconstruction of the Central Pacific Railroad's 1870s passenger station on Front Street, and it was the first piece of the museum to open, in 1976. The rebuilt freight depot beside it followed in 1987.",
+       "The museum itself goes back further than the buildings. In 1937 a group of rail enthusiasts around San Francisco Bay formed the Pacific Coast Chapter of the Railway & Locomotive Historical Society and began pressing for a railroad museum. They eventually gave the state parks department 30 historic locomotives and cars to start one. The big Railroad History Museum on I Street opened in 1981."
+      ]
+     },
+     {
+      "h": "The railroad your train runs on",
+      "p": [
+       "The Polar Express leaves the station on the museum's own line, the Sacramento Southern, which runs south from Old Sacramento along the levee on the east bank of the Sacramento River. It began as a Southern Pacific subsidiary incorporated in 1903. Construction ran from 1906 to 1912, the first train ran in 1909, and the finished branch reached Walnut Grove, 24.3 miles down the river, before being pushed on to Isleton by 1929.",
+       "Passenger trains on the branch ended in 1932. Southern Pacific abandoned the line on October 10, 1978, the museum began buying the property around then, and excursions started in the early 1980s. A plan to extend the rides farther south toward Hood was dropped in favor of a paved path, the Del Rio Trail. From April to October the same track carries the museum's 40 minute, 6 mile river excursions, a shorter daytime taste of the same track."
+      ]
+     },
+     {
+      "h": "What to see if you come back by day",
+      "p": [
+       "The main building holds 21 restored locomotives and cars, the oldest from 1862. The showpiece is the Sierra Scene, a full size mock-up of railroad construction at Donner Pass around 1867 with the locomotive Gov. Stanford at its center. Two Virginia & Truckee engines, No. 12 Genoa, built in 1873, and No. 13 Empire, have been restored to the way they looked in the 1800s, and there is a large O scale model railroad for children who have had enough of the full size kind.",
+       "Engines and cars that are not on show are kept and repaired in what is left of the old Southern Pacific shops at the Sacramento Railyards nearby. Since 1992 the museum has also run Railtown 1897 in Jamestown, which stages a Polar Express of its own, and in June 2017 it became a Smithsonian affiliate."
+      ]
      }
     ],
     "qa": [
@@ -3986,15 +4007,25 @@
      [
       "Can I get a refund on Sacramento Polar Express tickets?",
       "No. All sales are final, but the California State Railroad Museum Foundation gives a tax letter for the full amount if you donate unused tickets back at least 48 hours before departure."
+     ],
+     [
+      "Is the Central Pacific Passenger Station in Old Sacramento original?",
+      "No. It is a reconstruction of the Central Pacific Railroad's 1870s station, opened in 1976 as the first part of the California State Railroad Museum."
+     ],
+     [
+      "What railroad does the Sacramento Polar Express run on?",
+      "The museum's Sacramento Southern Railroad, a former Southern Pacific branch that first carried trains in 1909 and runs along the Sacramento River levee."
      ]
     ],
     "teaser": "Sacramento's Polar Express leaves Old Sacramento with seven different cars, from loveseat coaches to an enclosed sleigh car and a 1920s observation car. The station is unheated, so dress warm, and Santa waits in the Eagle Theater after the ride.",
     "sources": [
      "https://www.californiarailroad.museum/events/polar-express",
      "https://californiarailroad.museum/visit/excursion-train-rides",
-     "https://californiarailroad.museum/visit/about-us"
+     "https://californiarailroad.museum/visit/about-us",
+     "https://en.wikipedia.org/wiki/California_State_Railroad_Museum",
+     "https://en.wikipedia.org/wiki/Sacramento_Southern_Railroad"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-04",
     "tip": "Pre-book Polar Express parking on the museum's page or use the I Street lot under I-5; Old Sacramento's street meters run out in 90 minutes or less."
    },
    "notes": [
@@ -22917,6 +22948,27 @@
        "The museum's train rides use the first mile of commercial track laid in the United States, and the museum describes its collection as the oldest and most comprehensive American railroad collection in the world. It took its new name in July 2026 ahead of its 2027 bicentennial, with an amphitheater and a new Innovation Hall planned for January 2027.",
        "A daytime visit is a different trip from the Polar Express evening, built around the locomotives rather than the story, and parking for regular visits is free and on site."
       ]
+     },
+     {
+      "h": "What happened at Mount Clare",
+      "p": [
+       "The ground under the Polar Express is counted as a birthplace of American railroading. The Baltimore and Ohio began building here in 1829. On May 22, 1830 a horse pulled the first B&O train from Mount Clare to Ellicott Mills, now Ellicott City, 13 miles away, which is counted as the start of regular railroad passenger service in the United States. Fourteen years later, on May 24, 1844, Samuel Morse's first telegraph message, sent from Washington, was received at this site.",
+       "The brick Mount Clare station that stands today dates from 1851. The shops around it grew into the oldest railroad manufacturing complex in the nation: the B&O built locomotives, freight and passenger cars and bridges here, worked out air-conditioned passenger cars with the Carrier Corporation in the late 1920s, and turned out its last steam locomotive in 1948. Shop work ended in 1974 and most of the buildings were pulled down by 1976. The museum keeps 40 acres of the old works. In 2021 the station was named a National Park Service Underground Railroad Network to Freedom site, after the museum documented 24 people who used the B&O to escape slavery, eight of them through Mount Clare."
+      ]
+     },
+     {
+      "h": "The Roundhouse, and the night its roof fell in",
+      "p": [
+       "The round building at the heart of the museum is not a locomotive roundhouse in the usual sense. The architect Ephraim Francis Baldwin designed it in 1884 as a shop for servicing the B&O's passenger cars. The railroad stopped using it in 1953 and opened its museum inside on July 4 of that year, as the Baltimore & Ohio Transportation Museum, to house engines and relics it had been saving for decades for publicity.",
+       "Early on February 17, 2003, snow from the Presidents' Day storm brought down half of the roof. The central columns held, but the iron ties gave way and wreckage fell on locomotives and cars, some of them from the 1830s. The building reopened with a new roof on November 13, 2004, and by September 2015 every damaged exhibit had been restored. The roof over the Roundhouse today is that rebuilt one."
+      ]
+     },
+     {
+      "h": "From company attic to national museum",
+      "p": [
+       "The museum outlived the railroad that founded it. The Chessie System and then CSX kept the collection together, and in 1990 CSX handed the property and everything in it to a new nonprofit with a $5 million endowment. The museum became a Smithsonian affiliate in 1999, and it has been a National Historic Landmark since 1961.",
+       "Today it holds about 250 locomotives and cars and 15,000 smaller objects, with the largest group of 19th century locomotives in the country. The museum's mile of track also carries daytime rides from April to December. During the weeks between Thanksgiving and New Year, local model railroad clubs build big layouts on the Roundhouse floor, which fits with the model train layouts at the North Pole after your ride."
+      ]
      }
     ],
     "qa": [
@@ -22939,14 +22991,24 @@
      [
       "Is there food at the Baltimore Polar Express?",
       "Yes, at the Candy Cane Cafe in the museum's North Pole after the ride, which also sells s'mores kits for the open fire. Outside food is not allowed."
+     ],
+     [
+      "What is the history of the Polar Express site in Baltimore?",
+      "It is Mount Clare, where the Baltimore and Ohio began building in 1829 and where the first regular railroad passenger service in the United States started on May 22, 1830. The station dates from 1851 and the Roundhouse from 1884."
+     ],
+     [
+      "Was the B&O Railroad Museum roundhouse damaged?",
+      "Yes. Half of the roof collapsed under snow on February 17, 2003. It reopened on November 13, 2004."
      ]
     ],
     "teaser": "Baltimore's Polar Express is a two-hour evening at the birthplace of American railroading, ending at a North Pole with crafts, model trains and s'mores. Park at 1100 James Street and enter on Arlington, not Pratt.",
     "sources": [
      "https://nationalrailroad.org/events/polar-express-4/",
-     "https://nationalrailroad.org/about/"
+     "https://nationalrailroad.org/about/",
+     "https://en.wikipedia.org/wiki/B%26O_Railroad_Museum",
+     "https://en.wikipedia.org/wiki/Mount_Clare_Shops"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-04",
     "tip": "Park at 1100 James Street and walk in through the North Car Shop on Arlington Street; the museum's Pratt Street front door is not the event entrance."
    },
    "notes": [],
@@ -24383,6 +24445,27 @@
        "Tickets are non-refundable. To reschedule, contact the reservations office at least four days before your trip. Walker's Shortbread and hot chocolate are served, and the cookies are not guaranteed nut free; you can bring your own treat and the dancing chefs will deliver it to your child. This is not a dining train, so eat before or after.",
        "A lift serves the first class and deluxe cars. First class takes wheelchairs of any size, and two first class cars have accessible restrooms; book a First Class Wheelchair ticket. The two deluxe cars each take up to two wheelchairs no wider than 26 inches, with no accessible restroom. Standard and premium seating both involve stairs."
       ]
+     },
+     {
+      "h": "A depot older than the canal beside it",
+      "p": [
+       "Trains have stopped at this spot since 1848, when the Cape Cod Branch Railroad built a station it called Cohasset Narrows. The Old Colony Railroad renamed it Buzzards Bay on August 1, 1879. The Old Colony liked to dress up its stations, and by 1891 this one had a flower garden around a 12 foot fountain stocked with goldfish, turtles and frogs.",
+       "The station building on the site was put up by the New York, New Haven and Hartford Railroad in 1912, when the water beside it was still the Monument River. The river was dug out to make the Cape Cod Canal, which opened in 1916, and the tracks and junction were rearranged around it. The depot once stood right at the rails; so much extra track has been lifted since that it now sits back from the line. The state refurbished it in 1988, and it doubles as an office and seasonal visitor center for the local chamber of commerce. An old interlocking tower still stands on the site."
+      ]
+     },
+     {
+      "h": "The lift bridge at the end of the platform",
+      "p": [
+       "The tall steel towers next to the depot belong to the Cape Cod Canal Railroad Bridge, and they are hard to miss. It is a vertical lift bridge: the 544 foot span rides up and down between towers 271 feet high, balanced by a counterweight of about 1,100 tons at each end, and leaves 135 feet of clearance for ships when it is raised. Work began on December 18, 1933 as a Public Works Administration job and the bridge opened on December 29, 1935, replacing a bascule bridge built in 1910.",
+       "When it was finished it had the longest vertical lift span in the world, and it is still the second longest in the United States. The Army Corps of Engineers owns and runs it along with the canal, and rebuilt its cables and machinery in a $30 million overhaul finished in 2003. If you arrive the 45 minutes early that the railroad asks for, you have time to show it to the children from the depot grounds."
+      ]
+     },
+     {
+      "h": "Who has run trains here",
+      "p": [
+       "The route is the Cape Main Line, now owned by the state transportation department. Three railroads in turn ran regular passenger trains on it from 1854 to 1959, the last of them the New Haven, which ran daily Boston trains and seasonal day and night Cape Codder trains to New York. Amtrak brought the Cape Codder name back from 1986 to 1996.",
+       "Cape Cod Central Railroad was founded in 1999 to carry on the tourist trains after an earlier operator stopped in 1998. It belongs to Cape Rail Inc., which also runs the freight on the line through the Massachusetts Coastal Railroad. Cape Rail was sold to the Iowa Pacific in 2012 and became independent again after that company's bankruptcy. In 2018 the railroad bought two former New Haven FL9 locomotives from the Connecticut transportation department. Most of its trains start from Hyannis, with some from Buzzards Bay and West Barnstable."
+      ]
      }
     ],
     "qa": [
@@ -24405,14 +24488,25 @@
      [
       "When do the Cape Cod Polar Express trains leave?",
       "At 2 pm on select matinee dates, and at 4:30 and 7 pm, with a 6 pm train on some Thursdays, from Buzzards Bay on select days November 22 to December 23."
+     ],
+     [
+      "How old is the Buzzards Bay train station?",
+      "The present depot was built by the New Haven Railroad in 1912. A station has stood there since 1848, when it was called Cohasset Narrows."
+     ],
+     [
+      "What is the big bridge next to the Buzzards Bay Polar Express depot?",
+      "The Cape Cod Canal Railroad Bridge, a vertical lift bridge with a 544 foot span that opened on December 29, 1935."
      ]
     ],
     "teaser": "Cape Cod's Polar Express leaves Buzzards Bay for a 90-minute trip north to a secret North Pole, with seats from double-decker rows to booths upstairs in a dome car. The 2 pm matinees cost less and suit toddlers.",
     "sources": [
      "https://www.capetrain.com/rides/the-polar-express-train-ride/",
-     "https://www.capetrain.com/about/polar-express-frequently-asked-questions/"
+     "https://www.capetrain.com/about/polar-express-frequently-asked-questions/",
+     "https://en.wikipedia.org/wiki/Buzzards_Bay_station",
+     "https://en.wikipedia.org/wiki/Cape_Cod_Canal_Railroad_Bridge",
+     "https://en.wikipedia.org/wiki/Cape_Cod_Central_Railroad"
     ],
-    "checked": "2026-12-02",
+    "checked": "2026-12-04",
     "tip": "Keep the whole party in one class and one reservation; two classes ride in two different cars, and seats cannot be changed at the depot."
    },
    "notes": [
@@ -53911,6 +54005,27 @@
        "Tickets cannot be refunded, cancelled or moved to other dates. You can give them to another family, who must bring the transaction number matching the buyer's last name. Trains run Fridays in December at 4:30 and 7 pm and weekends at 2, 4:30 and 7 pm.",
        "The railroad began in 1986, when Chehalis residents set out to restore a 1916 Baldwin logging locomotive, Cowlitz, Chehalis & Cascade No. 15, that had sat in a city park for 30 years. Passenger trains started in 1989. No. 15 needs specialized repairs and is not running, so the Polar Express is pulled by diesel No. 6; the steam engine is on display at the depot."
       ]
+     },
+     {
+      "h": "The Old Lady's first 70 years",
+      "p": [
+       "Locals call No. 15 the Old Lady. Baldwin built her in Philadelphia in 1916 as No. 200 for the Clear Lake Lumber Company in Skagit County. When the payments were missed she was repossessed and sold to the Cowlitz, Chehalis & Cascade, which gave her the number she still wears. She is reported to have come to Chehalis in 1926, was retired in 1955 and was parked in Recreation Park.",
+       "What started the railroad was a visit to town by the Mt. Rainier Scenic Railroad, which gave Chehalis residents the idea of running their own engine. They hauled No. 15 to that railroad's shops in Mineral, and the restoration, paid for with about $100,000 in grants, donations and volunteer labor, was finished on April 28, 1989. She was found in early 2019 to have serious boiler damage. A 2024 evaluation put the cost of restoring each of the museum's two steam locomotives at about $1 million, which is why your children will see her standing still."
+      ]
+     },
+     {
+      "h": "A line that has been washed out and rebuilt",
+      "p": [
+       "The route was laid by the Puget Sound & Willapa Harbor Railway and opened on November 8, 1915, later becoming part of the Milwaukee Road. The excursion trains have about 10 miles of it, across farmland and over wooden trestles above the Chehalis River and the Newaukum. When trains began in 1989 the track still belonged to Weyerhaeuser; in 1996 the Port of Chehalis helped the railroad buy it with a $420,000 state transportation grant.",
+       "The rivers have not been kind to it. The floods of December 2007 did heavy damage, repaired with a $1.5 million federal grant, and washouts struck again in February 2022. A month later the museum lost its liability insurance after two collisions and stopped running altogether. It reopened in 2023, replaced more than 1,000 ties and retamped the line, reached an operating agreement with the Goose Lake Railway, and began carrying passengers again in April 2024."
+      ]
+     },
+     {
+      "h": "Why every seat is gone",
+      "p": [
+       "The comeback explains the sold out sign. In 2025 the museum reported more than 10,100 tickets sold across its excursions and events, close to its record of 10,250 riders in 2006, and about four of every five riders came from outside Lewis County. A Polar Express with tables for four and a single business car does not have many seats to go around.",
+       "More is coming. The museum owned an 85 foot turntable that it never installed, because the yard is low ground that floods, and it has traded it to the Northwest Railway Museum in Snoqualmie for a 1950s Pullman coach built for the Santa Fe. The coach arrived in August 2026. The depot stands just south of the Veterans Memorial Museum, close to Interstate 5 and State Route 6, and No. 15 is on display there even in a year when you could not get tickets."
+      ]
      }
     ],
     "qa": [
@@ -53937,14 +54052,23 @@
      [
       "What do children get on the Chehalis Polar Express?",
       "Hot chocolate and a chocolate peppermint cookie, a golden ticket to keep and, from Santa on the ride home, a silver sleigh bell. First-class passengers also get a souvenir mug."
+     ],
+     [
+      "Why is steam engine No. 15 not pulling the Chehalis Polar Express?",
+      "Serious boiler damage was found in early 2019. A 2024 evaluation put restoration at about $1 million for each of the museum's two steam locomotives."
+     ],
+     [
+      "Did the Chehalis-Centralia Railroad close?",
+      "It stopped running in March 2022 after losing its insurance, reopened the museum in 2023 and resumed train rides in April 2024."
      ]
     ],
     "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
     "sources": [
      "https://steamtrainride.com/the-polar-express/",
-     "https://steamtrainride.com/about-our-history/"
+     "https://steamtrainride.com/about-our-history/",
+     "https://en.wikipedia.org/wiki/Chehalis%E2%80%93Centralia_Railroad"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-04",
     "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
    },
    "notes": [
