@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T06:22Z",
+ "generated": "2026-12-05T09:22Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -10152,16 +10152,16 @@
    "museum_verified": false,
    "name": "Santa Express at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -10478,16 +10478,16 @@
    "museum_verified": false,
    "name": "Northern Lights Limited at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11146,16 +11146,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11452,16 +11452,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/connecticut-trolley-museum-east-windsor",
+   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Connecticut Trolley Museum",
-    "streetAddress": "58 North Road",
-    "addressLocality": "East Windsor",
+    "name": "Shore Line Trolley Museum",
+    "streetAddress": "17 River Street",
+    "addressLocality": "East Haven",
     "addressRegion": "CT",
-    "postalCode": "06088",
+    "postalCode": "06512",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14944,16 +14944,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
     "addressRegion": "GA",
-    "postalCode": "31548",
+    "postalCode": "31401",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -20962,7 +20962,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -28682,7 +28682,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -34020,7 +34020,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.09638,
    "lng": -75.22598,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-new-york-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-utica-ny-christmas-nov-22-to-dec-20-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS™ Train Ride at Adirondack Railroad",
    "ev_start": "2026-12-04T17:00:00-05:00",
    "ev_end": "2026-12-21",
@@ -42459,20 +42459,20 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
+   "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
    "ev_name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "ev_start": "2026-11-21",
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Railroad Museum of Pennsylvania",
-    "streetAddress": "300 Gap Road (PA Route 741)",
-    "addressLocality": "Strasburg",
+    "name": "National Toy Train Museum",
+    "streetAddress": "300 Paradise Lane",
+    "addressLocality": "Ronks",
     "addressRegion": "PA",
-    "postalCode": "17579",
+    "postalCode": "17572",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -42640,18 +42640,10 @@
    "museum_verified": false,
    "name": "Santa's North Pole Express through Bucks County",
    "event": null,
-   "museum": "/museums/new-hope-railroad-pennsylvania",
+   "museum": null,
    "lat": 40.36136,
    "lng": -74.9568,
    "image": null,
-   "museum_address": {
-    "name": "New Hope Railroad",
-    "streetAddress": "32 West Bridge Street",
-    "addressLocality": "New Hope",
-    "addressRegion": "PA",
-    "postalCode": "18938",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santas-north-pole-express-through-bucks-county-new-hope",
    "sched": {
@@ -45290,7 +45282,7 @@
    "museum": "/museums/lehigh-gorge-scenic-railway-jim-thorpe-pennsylvania",
    "lat": 40.85721,
    "lng": -75.77634,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-pennsylvania-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/santa-claus-specials-on-the-lehigh-gorge-scenic-railway-jim-thorpe-pa-christmas-nov-27-to-dec-24-2026-16x9.jpg",
    "ev_name": "Santa Claus Specials at Lehigh Gorge Scenic Railway (Reading & Northern)",
    "ev_start": "2026-11-27T10:30:00-05:00",
    "ev_end": "2026-12-24",
@@ -48095,16 +48087,16 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-cotton-museum-bishopville",
+   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
+    "name": "Aiken Visitors Center and Train Museum",
+    "streetAddress": "406 Park Avenue SE",
+    "addressLocality": "Aiken",
     "addressRegion": "SC",
-    "postalCode": "29010",
+    "postalCode": "29801",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -48301,16 +48293,16 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-cotton-museum-bishopville",
+   "museum": "/museums/aiken-visitors-center-and-train-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "South Carolina Cotton Museum",
-    "streetAddress": "121 W Cedar Lane",
-    "addressLocality": "Bishopville",
+    "name": "Aiken Visitors Center and Train Museum",
+    "streetAddress": "406 Park Avenue SE",
+    "addressLocality": "Aiken",
     "addressRegion": "SC",
-    "postalCode": "29010",
+    "postalCode": "29801",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -53236,10 +53228,18 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": null,
+   "museum": "/museums/richmond-railroad-museum-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
+   "museum_address": {
+    "name": "Richmond Railroad Museum",
+    "streetAddress": "102 Hull Street",
+    "addressLocality": "Richmond",
+    "addressRegion": "VA",
+    "postalCode": "23224",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -54220,7 +54220,7 @@
    "museum_verified": true,
    "name": "North Pole Limited at Northwest Railway Museum",
    "event": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
+   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
    "lat": 47.48797,
    "lng": -121.76879,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-santa-train-north-bend-wa-christmas-nov-28-to-dec-20-2026-16x9.jpg",
@@ -54229,11 +54229,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Inland Northwest Rail Museum",
+    "streetAddress": "27300 Sprinkle Rd N",
+    "addressLocality": "Reardan",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "99029",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -54424,16 +54424,16 @@
    "museum_verified": true,
    "name": "Yuletide Express at Northwest Railway Museum",
    "event": null,
-   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
+   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
    "lat": 47.54324,
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Inland Northwest Rail Museum",
+    "streetAddress": "27300 Sprinkle Rd N",
+    "addressLocality": "Reardan",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "99029",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -77670,7 +77670,7 @@
      "Essex Steam Train & Riverboat"
     ],
     [
-     "/museums/new-england-civil-war-museum-rockville-connecticut",
+     "/museums/railroad-museum-of-new-england-thomaston-connecticut",
      "Railroad Museum of New England"
     ],
     [
@@ -77680,10 +77680,6 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
-    ],
-    [
-     "/museums/connecticut-trolley-museum-east-windsor",
-     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -77920,6 +77916,10 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
+    ],
+    [
+     "/museums/georgia-state-railroad-museum-savannah",
+     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -78500,12 +78500,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -79089,6 +79084,10 @@
     [
      "/museums/missouri-pacific-depot-museum-newport-arkansas",
      "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/kansas-city-southern-historical-society-shreveport-area-louisiana",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -80121,12 +80120,8 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/railroad-museum-of-pennsylvania-strasburg",
+     "/museums/national-toy-train-museum-strasburg-pennsylvania",
      "Strasburg Rail Road"
-    ],
-    [
-     "/museums/new-hope-railroad-pennsylvania",
-     "New Hope Railroad"
     ],
     [
      "/museums/west-chester-railroad-pennsylvania",
@@ -80159,6 +80154,10 @@
     [
      "/museums/middletown-and-hummelstown-railroad-pennsylvania",
      "Middletown & Hummelstown Railroad"
+    ],
+    [
+     "/museums/williams-grove-railroad-mechanicsburg-pennsylvania",
+     "Williams Grove Historical Steam Engine Association"
     ]
    ],
    "museum_count": 38
@@ -80278,7 +80277,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/south-carolina-cotton-museum-bishopville",
+     "/museums/aiken-visitors-center-and-train-museum-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -80701,6 +80700,10 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
+    ],
+    [
+     "/museums/richmond-railroad-museum-virginia",
+     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -80785,16 +80788,12 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/pacific-northwest-railroad-archive-burien-washington",
+     "/museums/inland-northwest-rail-museum-reardan-washington",
      "Northwest Railway Museum"
     ],
     [
      "/museums/chelatchie-prairie-railroad-yacolt-washington",
      "Chelatchie Prairie Railroad"
-    ],
-    [
-     "/museums/inland-northwest-rail-museum-reardan-washington",
-     "Inland Northwest Rail Museum"
     ]
    ],
    "museum_count": 16
