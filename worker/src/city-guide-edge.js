@@ -23,7 +23,10 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   // a church with its own page is keyed by that path. A verified church with no page yet is keyed "name:<name>": its times are
   // shown without a link, and it is never dropped (only churches with a page are "known" to the drop rule below)
   const keyOf = (c) => c.page_path || "name:" + nameKey(c.name);
-  for (const s of services) { const c = churches.find((x) => x.church_id === s.church_id); if (c && c.status === "live" && c.name) { const k = keyOf(c); if (!elig.has(k)) elig.set(k, { c, svc: [] }); elig.get(k).svc.push(s); } }
+  // The live database can hold an older second row for the same church (same name, no page, left from before its id changed).
+  // The row with a page is the church; a pageless row with the same name is ignored, or its times would be listed twice.
+  const pagedNames = new Set(churches.filter((x) => x.status === "live" && x.page_path).map((x) => nameKey(x.name)));
+  for (const s of services) { const c = churches.find((x) => x.church_id === s.church_id); if (c && c.status === "live" && c.name && (c.page_path || !pagedNames.has(nameKey(c.name)))) { const k = keyOf(c); if (!elig.has(k)) elig.set(k, { c, svc: [] }); elig.get(k).svc.push(s); } }
   const known = new Map(churches.filter((c) => c.page_path).map((c) => [c.page_path, c]));
   const gone = [...known.keys()].filter((p) => !elig.has(p));
   const want = new Set(); for (const [p, e] of elig) for (const s of e.svc) want.add(p + "|" + s.start_time);

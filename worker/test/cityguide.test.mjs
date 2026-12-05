@@ -164,3 +164,15 @@ test('JSON-LD: an Event on the night for a known church at a time the database d
   const ply = evs.filter((e) => e.location.name === 'Plymouth Church' && e.startDate.startsWith('2026-12-24')).map((e) => e.startDate.slice(11, 16)).sort();
   assert.deepEqual(ply, ['15:00', '22:00'], 'exactly the database times, once each');
 });
+
+test('an older pageless row with the same name as a church that has a page does not double its times or unlink its card', () => {
+  const ply = churches.find((c) => /Plymouth/.test(c.name));
+  const ch = churches.concat([{ church_id: 'plymouth-old', name: 'Plymouth Church', page_path: null, status: 'live' }]);
+  const sv = services.concat(services.filter((x) => x.church_id === ply.church_id).map((x) => Object.assign({}, x, { church_id: 'plymouth-old' })));
+  const a = syncGuideHtml(page, { name: 'New York City' }, churches, services, 'America/New_York');
+  const b = syncGuideHtml(page, { name: 'New York City' }, ch, sv, 'America/New_York');
+  assert.equal(b.rows, a.rows);
+  assert.equal(b.html, a.html);
+  const card = /<article class="c2-card" id="c3"[\s\S]*?<\/article>/.exec(b.html)[0];
+  assert.match(card, /<h3[^>]*><a href="\/churches\/plymouth-church-brooklyn-ny">/);
+});
