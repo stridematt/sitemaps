@@ -1,0 +1,30 @@
+{
+ "city": "Port Saint Lucie",
+ "path": "/florida-events/port-saint-lucie/best-christmas-activities",
+ "cc": "US",
+ "region": "FL",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 27.51,
+    "ne_lng": -80.07,
+    "sw_lat": 27.07,
+    "sw_lng": -80.63
+   },
+   "listings": 57,
+   "christmas": 2,
+   "note": "57 listings in the box, 2 with Christmas words, 1 named as Christmas outings, 1 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "getupandgokayaking",
+     "name": "Self vessel launch",
+     "why": "not a Christmas outing"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

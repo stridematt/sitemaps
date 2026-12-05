@@ -1,0 +1,24 @@
+{
+ "city": "Syracuse",
+ "path": "/new-york-events/syracuse/best-christmas-activities",
+ "cc": "US",
+ "region": "NY",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 43.27,
+    "ne_lng": -75.87,
+    "sw_lat": 42.83,
+    "sw_lng": -76.43
+   },
+   "listings": 58,
+   "christmas": 1,
+   "note": "58 listings in the box, 1 with Christmas words, 0 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

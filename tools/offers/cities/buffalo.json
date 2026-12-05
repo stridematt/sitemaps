@@ -1,0 +1,30 @@
+{
+ "city": "Buffalo",
+ "path": "/new-york-events/buffalo/best-christmas-activities",
+ "cc": "US",
+ "region": "NY",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 43.11,
+    "ne_lng": -78.57,
+    "sw_lat": 42.67,
+    "sw_lng": -79.13
+   },
+   "listings": 204,
+   "christmas": 15,
+   "note": "204 listings in the box, 15 with Christmas words, 7 named as Christmas outings, 1 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "niagaracc",
+     "name": "Holiday Naked Layer Cake",
+     "why": "adult baking class"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

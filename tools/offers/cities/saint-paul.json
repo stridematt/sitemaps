@@ -1,0 +1,74 @@
+{
+ "city": "Saint Paul",
+ "path": "/minnesota-events/saint-paul/best-christmas-activities",
+ "cc": "US",
+ "region": "MN",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 45.17,
+    "ne_lng": -92.81,
+    "sw_lat": 44.73,
+    "sw_lng": -93.37
+   },
+   "listings": 704,
+   "christmas": 155,
+   "note": "704 listings in the box, 155 with Christmas words, 63 named as Christmas outings, 30 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "thesantaexperiencemn",
+     "name": "Santa Sam visits",
+     "why": "kept once, on the Minneapolis guide (Bloomington is closer to Minneapolis)"
+    },
+    {
+     "item": "cheerspablo-woodbury:7 items",
+     "name": "Christmas painting nights",
+     "why": "paint and sip studio, not listed as kids classes"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "transportationmuseum",
+   "item": 661363,
+   "operator": "Minnesota Transportation Museum",
+   "lat": 44.962308,
+   "lng": -93.095285,
+   "kinds": "train santa",
+   "basis": "person",
+   "low": 12.84,
+   "image": "XRR0AmKBSo28NBG7bReH",
+   "en": {
+    "name": "Santa's Train Shop and Caboose Rides",
+    "place": "Jackson Street Roundhouse, Saint Paul",
+    "price": "$21.40 adults, $12.84 kids, $58.85 for a family of 4",
+    "blurb": "Ride a caboose at the Jackson Street Roundhouse, then meet Santa in the train shop. The family of four bundle is the best value.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  },
+  {
+   "company": "transportationmuseum",
+   "item": 678451,
+   "operator": "Minnesota Transportation Museum",
+   "lat": 44.962308,
+   "lng": -93.095285,
+   "kinds": "train santa craft",
+   "basis": "person",
+   "low": 10.7,
+   "image": "ShC90Z7GQ9GKwvYtw6un",
+   "en": {
+    "name": "Santa's Sensory Friendly Train Shop Day",
+    "place": "Jackson Street Roundhouse, Saint Paul",
+    "price": "$21.40 adults, $12.84 kids, $10.70 toddlers",
+    "blurb": "A calmer Santa visit at the Roundhouse, with a caboose ride, crafts, a warm drink and unhurried time with Santa.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  }
+ ]
+}

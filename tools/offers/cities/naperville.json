@@ -1,0 +1,55 @@
+{
+ "city": "Naperville",
+ "path": "/illinois-events/naperville/best-christmas-activities",
+ "cc": "US",
+ "region": "IL",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 41.97,
+    "ne_lng": -87.87,
+    "sw_lat": 41.53,
+    "sw_lng": -88.43
+   },
+   "listings": 124,
+   "christmas": 14,
+   "note": "124 listings in the box, 14 with Christmas words, 9 named as Christmas outings, 5 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "theblock59:681613",
+     "name": "Skate with Santa",
+     "why": "already live on the Chicago guide (Dec 4 sweep)"
+    },
+    {
+     "item": "thekitchentablewc:3 items",
+     "name": "Young Chefs holiday cooking clubs (West Chicago)",
+     "why": "already live on the Chicago guide"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "theblock59",
+   "item": 763278,
+   "operator": "The Block 59",
+   "lat": 41.765002,
+   "lng": -88.203723,
+   "kinds": "santa food",
+   "basis": "person",
+   "low": 12,
+   "image": "HGuPsQNQRb68BpVeaNbf",
+   "en": {
+    "name": "Cocoa with Mrs. Claus",
+    "place": "The Block 59, Naperville",
+    "price": "$14 adults, $12 kids",
+    "blurb": "Hot cocoa, Stan's Donuts, Mrs. Claus and a snowman, then skating outdoors at The Block 59.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  }
+ ]
+}
