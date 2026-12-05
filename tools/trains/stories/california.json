@@ -100,6 +100,27 @@
      "The California State Railroad Museum first opened in 1976 and is part of Old Sacramento State Historic Park, with more than 225,000 square feet of exhibit space. Its main building holds 21 restored locomotives and cars, among them a Pullman-style sleeping car and a dining car set with railroad china, along with exhibits on the Chinese workers who built the railroads of the West.",
      "The Polar Express boards at the passenger station down Front Street, so a child who wants to see those engines up close should plan a daytime visit to the main building as well."
     ]
+   },
+   {
+    "h": "The station is a 1976 rebuild of an 1870s one",
+    "p": [
+     "The Central Pacific Passenger Station where the evening begins looks a century and a half old and is not. It is a reconstruction of the Central Pacific Railroad's 1870s passenger station on Front Street, and it was the first piece of the museum to open, in 1976. The rebuilt freight depot beside it followed in 1987.",
+     "The museum itself goes back further than the buildings. In 1937 a group of rail enthusiasts around San Francisco Bay formed the Pacific Coast Chapter of the Railway & Locomotive Historical Society and began pressing for a railroad museum. They eventually gave the state parks department 30 historic locomotives and cars to start one. The big Railroad History Museum on I Street opened in 1981."
+    ]
+   },
+   {
+    "h": "The railroad your train runs on",
+    "p": [
+     "The Polar Express leaves the station on the museum's own line, the Sacramento Southern, which runs south from Old Sacramento along the levee on the east bank of the Sacramento River. It began as a Southern Pacific subsidiary incorporated in 1903. Construction ran from 1906 to 1912, the first train ran in 1909, and the finished branch reached Walnut Grove, 24.3 miles down the river, before being pushed on to Isleton by 1929.",
+     "Passenger trains on the branch ended in 1932. Southern Pacific abandoned the line on October 10, 1978, the museum began buying the property around then, and excursions started in the early 1980s. A plan to extend the rides farther south toward Hood was dropped in favor of a paved path, the Del Rio Trail. From April to October the same track carries the museum's 40 minute, 6 mile river excursions, a shorter daytime taste of the same track."
+    ]
+   },
+   {
+    "h": "What to see if you come back by day",
+    "p": [
+     "The main building holds 21 restored locomotives and cars, the oldest from 1862. The showpiece is the Sierra Scene, a full size mock-up of railroad construction at Donner Pass around 1867 with the locomotive Gov. Stanford at its center. Two Virginia & Truckee engines, No. 12 Genoa, built in 1873, and No. 13 Empire, have been restored to the way they looked in the 1800s, and there is a large O scale model railroad for children who have had enough of the full size kind.",
+     "Engines and cars that are not on show are kept and repaired in what is left of the old Southern Pacific shops at the Sacramento Railyards nearby. Since 1992 the museum has also run Railtown 1897 in Jamestown, which stages a Polar Express of its own, and in June 2017 it became a Smithsonian affiliate."
+    ]
    }
   ],
   "qa": [
@@ -122,15 +143,25 @@
    [
     "Can I get a refund on Sacramento Polar Express tickets?",
     "No. All sales are final, but the California State Railroad Museum Foundation gives a tax letter for the full amount if you donate unused tickets back at least 48 hours before departure."
+   ],
+   [
+    "Is the Central Pacific Passenger Station in Old Sacramento original?",
+    "No. It is a reconstruction of the Central Pacific Railroad's 1870s station, opened in 1976 as the first part of the California State Railroad Museum."
+   ],
+   [
+    "What railroad does the Sacramento Polar Express run on?",
+    "The museum's Sacramento Southern Railroad, a former Southern Pacific branch that first carried trains in 1909 and runs along the Sacramento River levee."
    ]
   ],
   "teaser": "Sacramento's Polar Express leaves Old Sacramento with seven different cars, from loveseat coaches to an enclosed sleigh car and a 1920s observation car. The station is unheated, so dress warm, and Santa waits in the Eagle Theater after the ride.",
   "sources": [
    "https://www.californiarailroad.museum/events/polar-express",
    "https://californiarailroad.museum/visit/excursion-train-rides",
-   "https://californiarailroad.museum/visit/about-us"
+   "https://californiarailroad.museum/visit/about-us",
+   "https://en.wikipedia.org/wiki/California_State_Railroad_Museum",
+   "https://en.wikipedia.org/wiki/Sacramento_Southern_Railroad"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Pre-book Polar Express parking on the museum's page or use the I Street lot under I-5; Old Sacramento's street meters run out in 90 minutes or less."
  },
  "ca-perris": {

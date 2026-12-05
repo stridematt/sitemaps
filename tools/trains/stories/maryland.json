@@ -36,6 +36,27 @@
      "The museum's train rides use the first mile of commercial track laid in the United States, and the museum describes its collection as the oldest and most comprehensive American railroad collection in the world. It took its new name in July 2026 ahead of its 2027 bicentennial, with an amphitheater and a new Innovation Hall planned for January 2027.",
      "A daytime visit is a different trip from the Polar Express evening, built around the locomotives rather than the story, and parking for regular visits is free and on site."
     ]
+   },
+   {
+    "h": "What happened at Mount Clare",
+    "p": [
+     "The ground under the Polar Express is counted as a birthplace of American railroading. The Baltimore and Ohio began building here in 1829. On May 22, 1830 a horse pulled the first B&O train from Mount Clare to Ellicott Mills, now Ellicott City, 13 miles away, which is counted as the start of regular railroad passenger service in the United States. Fourteen years later, on May 24, 1844, Samuel Morse's first telegraph message, sent from Washington, was received at this site.",
+     "The brick Mount Clare station that stands today dates from 1851. The shops around it grew into the oldest railroad manufacturing complex in the nation: the B&O built locomotives, freight and passenger cars and bridges here, worked out air-conditioned passenger cars with the Carrier Corporation in the late 1920s, and turned out its last steam locomotive in 1948. Shop work ended in 1974 and most of the buildings were pulled down by 1976. The museum keeps 40 acres of the old works. In 2021 the station was named a National Park Service Underground Railroad Network to Freedom site, after the museum documented 24 people who used the B&O to escape slavery, eight of them through Mount Clare."
+    ]
+   },
+   {
+    "h": "The Roundhouse, and the night its roof fell in",
+    "p": [
+     "The round building at the heart of the museum is not a locomotive roundhouse in the usual sense. The architect Ephraim Francis Baldwin designed it in 1884 as a shop for servicing the B&O's passenger cars. The railroad stopped using it in 1953 and opened its museum inside on July 4 of that year, as the Baltimore & Ohio Transportation Museum, to house engines and relics it had been saving for decades for publicity.",
+     "Early on February 17, 2003, snow from the Presidents' Day storm brought down half of the roof. The central columns held, but the iron ties gave way and wreckage fell on locomotives and cars, some of them from the 1830s. The building reopened with a new roof on November 13, 2004, and by September 2015 every damaged exhibit had been restored. The roof over the Roundhouse today is that rebuilt one."
+    ]
+   },
+   {
+    "h": "From company attic to national museum",
+    "p": [
+     "The museum outlived the railroad that founded it. The Chessie System and then CSX kept the collection together, and in 1990 CSX handed the property and everything in it to a new nonprofit with a $5 million endowment. The museum became a Smithsonian affiliate in 1999, and it has been a National Historic Landmark since 1961.",
+     "Today it holds about 250 locomotives and cars and 15,000 smaller objects, with the largest group of 19th century locomotives in the country. The museum's mile of track also carries daytime rides from April to December. During the weeks between Thanksgiving and New Year, local model railroad clubs build big layouts on the Roundhouse floor, which fits with the model train layouts at the North Pole after your ride."
+    ]
    }
   ],
   "qa": [
@@ -58,14 +79,24 @@
    [
     "Is there food at the Baltimore Polar Express?",
     "Yes, at the Candy Cane Cafe in the museum's North Pole after the ride, which also sells s'mores kits for the open fire. Outside food is not allowed."
+   ],
+   [
+    "What is the history of the Polar Express site in Baltimore?",
+    "It is Mount Clare, where the Baltimore and Ohio began building in 1829 and where the first regular railroad passenger service in the United States started on May 22, 1830. The station dates from 1851 and the Roundhouse from 1884."
+   ],
+   [
+    "Was the B&O Railroad Museum roundhouse damaged?",
+    "Yes. Half of the roof collapsed under snow on February 17, 2003. It reopened on November 13, 2004."
    ]
   ],
   "teaser": "Baltimore's Polar Express is a two-hour evening at the birthplace of American railroading, ending at a North Pole with crafts, model trains and s'mores. Park at 1100 James Street and enter on Arlington, not Pratt.",
   "sources": [
    "https://nationalrailroad.org/events/polar-express-4/",
-   "https://nationalrailroad.org/about/"
+   "https://nationalrailroad.org/about/",
+   "https://en.wikipedia.org/wiki/B%26O_Railroad_Museum",
+   "https://en.wikipedia.org/wiki/Mount_Clare_Shops"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Park at 1100 James Street and walk in through the North Car Shop on Arlington Street; the museum's Pratt Street front door is not the event entrance."
  },
  "md-cumberland": {
