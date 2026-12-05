@@ -1,0 +1,30 @@
+{
+ "city": "Virginia Beach",
+ "path": "/virginia-events/virginia-beach/best-christmas-activities",
+ "cc": "US",
+ "region": "VA",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 37.07,
+    "ne_lng": -75.75,
+    "sw_lat": 36.63,
+    "sw_lng": -76.31
+   },
+   "listings": 183,
+   "christmas": 5,
+   "note": "183 listings in the box, 5 with Christmas words, 1 named as Christmas outings, 1 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "bergeysbarnyard:773726",
+     "name": "Christmas On The Farm (Chesapeake)",
+     "why": "already live on the Norfolk guide (Dec 4 sweep); an offer can sit on one guide"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

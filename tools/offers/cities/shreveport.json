@@ -1,0 +1,24 @@
+{
+ "city": "Shreveport",
+ "path": "/louisiana-events/shreveport/best-christmas-activities",
+ "cc": "US",
+ "region": "LA",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 32.74,
+    "ne_lng": -93.47,
+    "sw_lat": 32.3,
+    "sw_lng": -94.03
+   },
+   "listings": 8,
+   "christmas": 1,
+   "note": "8 listings in the box, 1 with Christmas words, 0 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

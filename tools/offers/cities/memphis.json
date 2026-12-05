@@ -1,0 +1,24 @@
+{
+ "city": "Memphis",
+ "path": "/tennessee-events/memphis/best-christmas-activities",
+ "cc": "US",
+ "region": "TN",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 35.37,
+    "ne_lng": -89.77,
+    "sw_lat": 34.93,
+    "sw_lng": -90.33
+   },
+   "listings": 67,
+   "christmas": 3,
+   "note": "67 listings in the box, 3 with Christmas words, 0 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

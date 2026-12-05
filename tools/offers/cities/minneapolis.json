@@ -1,0 +1,70 @@
+{
+ "city": "Minneapolis",
+ "path": "/minnesota-events/minneapolis/best-christmas-activities",
+ "cc": "US",
+ "region": "MN",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 45.2,
+    "ne_lng": -92.99,
+    "sw_lat": 44.76,
+    "sw_lng": -93.55
+   },
+   "listings": 437,
+   "christmas": 58,
+   "note": "437 listings in the box, 58 with Christmas words, 49 named as Christmas outings, 24 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "thesantaexperiencemn:403459",
+     "name": "Santa Sam visit for 1 to 5 kids (Bloomington)",
+     "why": "kept; the other 18 Santa Sam items are time slots and group sizes of the same visit"
+    },
+    {
+     "item": "transportationmuseum:661363, 678451",
+     "name": "Santa's Train Shop and Caboose Rides",
+     "why": "kept on the Saint Paul guide, where the Roundhouse is"
+    },
+    {
+     "item": "pillsbury:2 items",
+     "name": "Naughty and Nice Holiday Dining",
+     "why": "21 and over"
+    },
+    {
+     "item": "fiberworksmpls:2 items",
+     "name": "Aprons for Holiday Cooking",
+     "why": "adult sewing class"
+    },
+    {
+     "item": "cheerspablo-coonrapids",
+     "name": "Grinch painting",
+     "why": "paint and sip studio in Coon Rapids"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "thesantaexperiencemn",
+   "item": 403459,
+   "operator": "The Santa Experience",
+   "lat": 44.8536366,
+   "lng": -93.2412652,
+   "kinds": "santa",
+   "basis": "group",
+   "low": 39.21,
+   "image": "n4O3fRmYR4yap2QO36jg",
+   "en": {
+    "name": "Santa Sam Visit",
+    "place": "Bloomington",
+    "price": "$39.21 a visit for up to 5 kids",
+    "blurb": "Book an arrival time for a Santa visit in Bloomington so the wait is shorter. One booking covers up to five kids.",
+    "duration": "",
+    "ages": "Kids"
+   }
+  }
+ ]
+}

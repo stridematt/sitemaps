@@ -1,0 +1,30 @@
+{
+ "city": "Riverside",
+ "path": "/california-events/riverside/best-christmas-activities",
+ "cc": "US",
+ "region": "CA",
+ "tz": "America/Los_Angeles",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 34.17,
+    "ne_lng": -117.12,
+    "sw_lat": 33.73,
+    "sw_lng": -117.68
+   },
+   "listings": 107,
+   "christmas": 7,
+   "note": "107 listings in the box, 7 with Christmas words, 1 named as Christmas outings, 1 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "sweetescapegame:SBCUSD",
+     "name": "Santa Claus Inc. Winter Distribution",
+     "why": "a school district giveaway, not a public booking"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

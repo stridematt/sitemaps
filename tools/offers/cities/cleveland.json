@@ -1,0 +1,24 @@
+{
+ "city": "Cleveland",
+ "path": "/ohio-events/cleveland/best-christmas-activities",
+ "cc": "US",
+ "region": "OH",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 41.72,
+    "ne_lng": -81.41,
+    "sw_lat": 41.28,
+    "sw_lng": -81.97
+   },
+   "listings": 74,
+   "christmas": 5,
+   "note": "74 listings in the box, 5 with Christmas words, 1 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

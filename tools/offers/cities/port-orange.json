@@ -1,0 +1,35 @@
+{
+ "city": "Port Orange",
+ "path": "/florida-events/port-orange/best-christmas-activities",
+ "cc": "US",
+ "region": "FL",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 29.33,
+    "ne_lng": -80.72,
+    "sw_lat": 28.89,
+    "sw_lng": -81.28
+   },
+   "listings": 353,
+   "christmas": 21,
+   "note": "353 listings in the box, 21 with Christmas words, 13 named as Christmas outings, 5 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "daytonaslingshotrentals:2 items",
+     "name": "Slingshot rentals",
+     "why": "vehicle rentals"
+    },
+    {
+     "item": "marinediscoverycenter:3 items",
+     "name": "School holiday camp",
+     "why": "day camp, not a Christmas outing"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

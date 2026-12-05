@@ -1,0 +1,55 @@
+{
+ "city": "Omaha",
+ "path": "/nebraska-events/omaha/best-christmas-activities",
+ "cc": "US",
+ "region": "NE",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 41.48,
+    "ne_lng": -95.72,
+    "sw_lat": 41.04,
+    "sw_lng": -96.28
+   },
+   "listings": 150,
+   "christmas": 21,
+   "note": "150 listings in the box, 21 with Christmas words, 19 named as Christmas outings, 14 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "corkycanvas:10 items",
+     "name": "Christmas paint classes, Dec 6 to 24",
+     "why": "single-date paint and sip nights at $30 to $40, not listed as kids classes"
+    },
+    {
+     "item": "uprrmuseum:3 items",
+     "name": "Union Pacific Railroad Museum self-guided visits",
+     "why": "group and school visits, not a Christmas outing"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "houseofconundrum",
+   "item": 501033,
+   "operator": "House of Conundrum",
+   "lat": 41.252646,
+   "lng": -95.950134,
+   "kinds": "show",
+   "basis": "person",
+   "low": 30,
+   "image": "8z7vmBATQT2VmG3MeaF8",
+   "en": {
+    "name": "Reindeer Games Escape Room",
+    "place": "Omaha",
+    "price": "$30 a player",
+    "blurb": "A Christmas escape room for 2 to 5 players: help the elves fix Santa's workshop before he gets back.",
+    "duration": "",
+    "ages": "Teams of 2 to 5"
+   }
+  }
+ ]
+}

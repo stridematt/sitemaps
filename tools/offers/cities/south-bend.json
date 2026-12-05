@@ -1,0 +1,24 @@
+{
+ "city": "South Bend",
+ "path": "/indiana-events/south-bend/best-christmas-activities",
+ "cc": "US",
+ "region": "IN",
+ "tz": "America/Indiana/Indianapolis",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 41.9,
+    "ne_lng": -85.97,
+    "sw_lat": 41.46,
+    "sw_lng": -86.53
+   },
+   "listings": 7,
+   "christmas": 0,
+   "note": "7 listings in the box, 0 with Christmas words, 0 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

@@ -1,0 +1,24 @@
+{
+ "city": "Stockton",
+ "path": "/california-events/stockton/best-christmas-activities",
+ "cc": "US",
+ "region": "CA",
+ "tz": "America/Los_Angeles",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 38.18,
+    "ne_lng": -121.01,
+    "sw_lat": 37.74,
+    "sw_lng": -121.57
+   },
+   "listings": 28,
+   "christmas": 2,
+   "note": "28 listings in the box, 2 with Christmas words, 0 named as Christmas outings, 0 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

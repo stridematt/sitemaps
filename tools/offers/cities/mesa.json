@@ -1,0 +1,75 @@
+{
+ "city": "Mesa",
+ "path": "/arizona-events/mesa/best-christmas-activities",
+ "cc": "US",
+ "region": "AZ",
+ "tz": "America/Phoenix",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 33.64,
+    "ne_lng": -111.5,
+    "sw_lat": 33.2,
+    "sw_lng": -112.06
+   },
+   "listings": 456,
+   "christmas": 51,
+   "note": "456 listings in the box, 51 with Christmas words, 32 named as Christmas outings, 23 with open dates Dec 5 to Jan 6",
+   "left_out": [
+    {
+     "item": "desertbelle:682735",
+     "name": "Christmas Parade of Lights",
+     "why": "last date today (Dec 5) and already on the Scottsdale guide"
+    },
+    {
+     "item": "scottsdalesegwaytours:3 items",
+     "name": "Scottsdazzle Segway, limo and e-bike light tours",
+     "why": "in Scottsdale, one already on the Scottsdale guide"
+    },
+    {
+     "item": "blasianllc:10 items",
+     "name": "Community light tours",
+     "why": "start in Phoenix, priced per vehicle ($400)"
+    },
+    {
+     "item": "azsleepyteepee:6 items",
+     "name": "Grinchmas and other teepee setups",
+     "why": "teepee rentals (excluded since the Dec 4 sweep)"
+    },
+    {
+     "item": "desertpaddleboards:146502",
+     "name": "Santa Paddle",
+     "why": "in Tempe, already on the Phoenix guide"
+    },
+    {
+     "item": "others",
+     "name": "e-bike, UTV and kayak rentals",
+     "why": "not Christmas outings"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "rydables-mesa",
+   "item": 610268,
+   "operator": "Rydables Mesa",
+   "lat": 33.419926,
+   "lng": -111.828656,
+   "kinds": "lights ride",
+   "basis": "person",
+   "low": 25,
+   "image": "N3RyvQbWQnK26lONutel",
+   "en": {
+    "name": "Rydables Rudolph Run",
+    "place": "Downtown Mesa",
+    "price": "$55 adults, $25 kids",
+    "blurb": "Ride with the Reindeer Fleet past the lights in downtown Mesa, singing Christmas songs along the way.",
+    "duration": "",
+    "ages": ""
+   }
+  }
+ ]
+}

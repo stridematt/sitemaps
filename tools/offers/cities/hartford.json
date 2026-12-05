@@ -1,0 +1,44 @@
+{
+ "city": "Hartford",
+ "path": "/connecticut-events/hartford/best-christmas-activities",
+ "cc": "US",
+ "region": "CT",
+ "tz": "America/New_York",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-05",
+   "box": {
+    "ne_lat": 41.98,
+    "ne_lng": -72.4,
+    "sw_lat": 41.54,
+    "sw_lng": -72.96
+   },
+   "listings": 131,
+   "christmas": 4,
+   "note": "131 listings in the box, 4 with Christmas words, 2 named as Christmas outings, 1 with open dates Dec 5 to Jan 6",
+   "left_out": []
+  }
+ ],
+ "offers": [
+  {
+   "company": "symefamilyfarm",
+   "item": 412830,
+   "operator": "Syme Family Farm",
+   "lat": 41.903618,
+   "lng": -72.542723,
+   "kinds": "walk",
+   "basis": "group",
+   "low": 87.68,
+   "image": "o12iPRgaVAIaaePp2pgM",
+   "en": {
+    "name": "Cut Your Own Christmas Tree",
+    "place": "East Windsor",
+    "price": "$87.68 a tree",
+    "blurb": "Pick a Balsam or Canaan fir and cut it yourself at this family farm in East Windsor, then look around the Christmas Barn.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  }
+ ]
+}
