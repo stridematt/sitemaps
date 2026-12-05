@@ -1,15 +1,15 @@
 {
  "today": "2026-12-05",
- "sitemap_urls": 4439,
- "city_pages": 4737,
+ "sitemap_urls": 4620,
+ "city_pages": 5107,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
   "/christmas-events/port-saint-lucie-fl",
   "/christmas-events/sacramento-ca",
   "/christmas-events/saint-paul-mn"
  ],
- "upcoming_unknown_city_unread": 26,
- "event_pages_listed": 29728,
+ "upcoming_unknown_city_unread": 71,
+ "event_pages_listed": 30813,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -162,21 +162,6 @@
    36
   ],
   [
-   "/christmas-events/new-orleans-la",
-   29,
-   38
-  ],
-  [
-   "/christmas-events/new-york-ny",
-   43,
-   50
-  ],
-  [
-   "/christmas-events/noel-avec-les-enfants-paris",
-   104,
-   112
-  ],
-  [
    "/christmas-events/oklahoma-city-ok",
    27,
    33
@@ -297,12 +282,7 @@
    38
   ]
  ],
- "uncounted_city_pages": [
-  [
-   "/christmas-events/noel-avec-les-enfants-paris-20e",
-   6
-  ]
- ],
+ "uncounted_city_pages": [],
  "upcoming_not_listed": [
   [
    "/christmas-events/a-christmas-carol-in-english-at-the-kulturhaus-frankfurt-de",
@@ -323,6 +303,12 @@
    "Advent Crafts at Zoo Frankfurt (Adventsbasteln)"
   ],
   [
+   "/christmas-events/bel-hiver-a-saint-denis-parade-marche-de-noel-et-patinoires",
+   "2027-01-04",
+   "",
+   "Bel Hiver à Saint-Denis : parade, marché de Noël et patinoires"
+  ],
+  [
    "/christmas-events/christmas-market-express-on-historic-trams-and-buses-frankfurt-de",
    "2026-12-13",
    "",
@@ -335,16 +321,28 @@
    "Christmas Steam Train on the Harbor Railway (Weihnachten auf der Hafenbahn)"
   ],
   [
-   "/christmas-events/christmas-train-at-irvine-park-railroad-orange-ca",
-   "2026-12-23",
-   "/christmas-events/irvine-ca",
-   "Irvine Park Railroad Christmas Train"
+   "/christmas-events/columbus-circle-holiday-market-new-york-ny",
+   "2026-12-31",
+   "",
+   "Columbus Circle Holiday Market"
+  ],
+  [
+   "/christmas-events/cpkc-holiday-train-at-union-depot-saint-paul-mn",
+   "2026-12-13",
+   "/christmas-events/minneapolis-mn",
+   "CPKC Holiday Train at Union Depot"
   ],
   [
    "/christmas-events/dont-forget-me-santa-a-play-for-little-ones-weihnachtsmann-vergiss-frankfurt-de",
    "2026-12-13",
    "",
    "Don’t Forget Me, Santa, a Play for Little Ones (Weihnachtsmann vergiss mich nicht)"
+  ],
+  [
+   "/christmas-events/european-christmas-market-saint-paul-mn",
+   "2026-12-19",
+   "/christmas-events/minneapolis-mn",
+   "European Christmas Market"
   ],
   [
    "/christmas-events/family-christmas-concert-at-the-alte-oper-familienweihnachtskonzert-frankfurt-de",
@@ -357,12 +355,6 @@
    "2026-12-06",
    "",
    "Family Nativity Workshop at the Frankfurt Opera (Familienworkshop Krippenspiel)"
-  ],
-  [
-   "/christmas-events/flying-santa-at-the-hull-lifesaving-museum-ma",
-   "2026-12-06",
-   "",
-   "Flying Santa at the Hull Lifesaving Museum"
   ],
   [
    "/christmas-events/frankfurt-childrens-christmas-market-on-the-mainkai-kinder-weihnachtsmarkt-de",
@@ -383,6 +375,24 @@
    "Frankfurt Christmas Market on the Römerberg (Frankfurter Weihnachtsmarkt)"
   ],
   [
+   "/christmas-events/friday-movie-night-the-polar-express-saint-paul-mn",
+   "2026-12-18",
+   "/christmas-events/minneapolis-mn",
+   "Friday Movie Night: The Polar Express!"
+  ],
+  [
+   "/christmas-events/glow-holiday-festival-saint-paul-mn",
+   "2027-01-03",
+   "/christmas-events/minneapolis-mn",
+   "GLOW Holiday Festival"
+  ],
+  [
+   "/christmas-events/grand-meander-saint-paul-mn",
+   "2026-12-05",
+   "/christmas-events/minneapolis-mn",
+   "Grand Meander"
+  ],
+  [
    "/christmas-events/great-christmas-circus-frankfurt-de",
    "2027-01-03",
    "",
@@ -401,16 +411,28 @@
    "Holiday at the Arboretum"
   ],
   [
-   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
-   "2026-12-27",
-   "/christmas-events/st-petersburg-fl",
-   "Holiday Lights and Carnival Rides in Largo Central Park"
+   "/christmas-events/holiday-tree-lighting-and-movie-night-saint-paul-mn",
+   "2026-12-05",
+   "/christmas-events/minneapolis-mn",
+   "Holiday Tree Lighting and Movie Night"
   ],
   [
-   "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
-   "2026-12-06",
+   "/christmas-events/lightscape-brooklyn-ny",
+   "2027-01-03",
+   "/christmas-events/new-york-ny",
+   "Lightscape"
+  ],
+  [
+   "/christmas-events/night-trains-santa-nights-saint-paul-mn",
+   "2026-12-19",
+   "/christmas-events/minneapolis-mn",
+   "Night Trains: Santa Nights"
+  ],
+  [
+   "/christmas-events/noel-a-la-samaritaine-facades-enneigees-et-marche-de-noel-paris",
+   "2027-01-05",
    "",
-   "Open House with Santa at the Railroad Museum of Long Island in Riverhead"
+   "Noël à la Samaritaine : façades enneigées et marché de Noël"
   ],
   [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
@@ -429,6 +451,18 @@
    "2026-12-20",
    "",
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
+  ],
+  [
+   "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+   "2027-01-03",
+   "",
+   "Saks Fifth Avenue Holiday Light Show and Windows"
+  ],
+  [
+   "/christmas-events/sensory-friendly-santa-gretna-la",
+   "2026-12-12",
+   "",
+   "Sensory Friendly Santa"
   ],
   [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
@@ -455,6 +489,12 @@
    "Stories, Theater and Concerts on the Christmas Boat (Weihnachtsschiff)"
   ],
   [
+   "/christmas-events/sundays-at-landmark-santas-workshop-saint-paul-mn",
+   "2026-12-13",
+   "/christmas-events/minneapolis-mn",
+   "Sundays at Landmark: Santa's Workshop"
+  ],
+  [
    "/christmas-events/the-day-christmas-was-forgotten-a-christmas-play-by-kids-for-kids-frankfurt-de",
    "2026-12-13",
    "",
@@ -473,6 +513,30 @@
    "The Snow Queen at the Alte Oper (Die Schneekönigin)"
   ],
   [
+   "/christmas-events/union-square-holiday-market-new-york-ny",
+   "2026-12-24",
+   "",
+   "Union Square Holiday Market"
+  ],
+  [
+   "/christmas-events/village-de-noel-de-la-villette-paris",
+   "2026-12-27",
+   "",
+   "Village de Noël de La Villette"
+  ],
+  [
+   "/christmas-events/village-de-noel-de-saint-germain-des-pres-paris",
+   "2027-01-06",
+   "",
+   "Village de Noël de Saint-Germain-des-Prés"
+  ],
+  [
+   "/christmas-events/village-de-noel-sur-le-parvis-de-lhotel-de-ville-paris",
+   "2027-01-03",
+   "",
+   "Village de Noël sur le parvis de l’Hôtel de Ville"
+  ],
+  [
    "/christmas-events/wild-lights-royal-oak-mi",
    "2027-01-03",
    "/christmas-events/detroit-mi",
@@ -486,8 +550,8 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 25,
-  "United States": 5
+  "?": 32,
+  "United States": 12
  },
  "card_without_link": [
   [
@@ -511,14 +575,10 @@
    "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 18,
+ "past_not_listed": 30,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
-   "unreachable"
-  ],
-  [
-   "/christmas-events/albuquerque-nm/this-weekend",
    "unreachable"
   ],
   [
@@ -554,6 +614,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/buffalo-ny/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/charlotte-nc/this-weekend",
    "unreachable"
   ],
@@ -567,6 +631,10 @@
   ],
   [
    "/christmas-events/cincinnati-oh/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cleveland-oh/this-weekend",
    "unreachable"
   ],
   [
@@ -610,6 +678,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/fresno-ca/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/gainesville-fl/this-weekend",
    "unreachable"
   ],
@@ -622,7 +694,7 @@
    "unreachable"
   ],
   [
-   "/christmas-events/holiday-nostalgia-rides-new-york-ny",
+   "/christmas-events/hartford-ct/this-weekend",
    "unreachable"
   ],
   [
@@ -670,6 +742,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/memphis-tn/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/mesa-az/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/miami-fl/this-weekend",
    "unreachable"
   ],
@@ -678,7 +758,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/minneapolis-mn/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/montgomery-al/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/naperville-il/this-weekend",
    "unreachable"
   ],
   [
@@ -702,11 +790,11 @@
    "unreachable"
   ],
   [
-   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
+   "/christmas-events/oklahoma-city-ok/this-weekend",
    "unreachable"
   ],
   [
-   "/christmas-events/oklahoma-city-ok/this-weekend",
+   "/christmas-events/omaha-ne/this-weekend",
    "unreachable"
   ],
   [
@@ -730,10 +818,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
-   "unreachable"
-  ],
-  [
    "/christmas-events/portland-or/this-weekend",
    "unreachable"
   ],
@@ -747,6 +831,10 @@
   ],
   [
    "/christmas-events/richmond-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/riverside-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -774,7 +862,7 @@
    "unreachable"
   ],
   [
-   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj",
+   "/christmas-events/santa-rosa-ca/this-weekend",
    "unreachable"
   ],
   [
@@ -794,6 +882,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/shreveport-la/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/south-bend-in/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/springfield-mo/this-weekend",
    "unreachable"
   ],
@@ -806,6 +902,14 @@
    "unreachable"
   ],
   [
+   "/christmas-events/stockton-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/syracuse-ny/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/tacoma-wa/this-weekend",
    "unreachable"
   ],
@@ -814,11 +918,15 @@
    "unreachable"
   ],
   [
-   "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
+   "/christmas-events/topeka-ks/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/tucson-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/virginia-beach-va/this-weekend",
    "unreachable"
   ],
   [
