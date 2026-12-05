@@ -64,7 +64,7 @@ export const CHURCH_CSS = `
 .cp-cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0}
 .cp-btn,.cp-link{font:800 15px Nunito,system-ui,sans-serif;border-radius:999px;padding:11px 18px;border:2px solid var(--red);background:#fff;color:var(--red);cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .cp-btn.p,.cp-link.p{background:var(--red);border-color:var(--red);color:#fff}
-.cp-cal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;margin:2px 0 0}.cp-cal label{font:800 13px Nunito,sans-serif;color:var(--ink,#3b2a24);flex-basis:100%}.cp-cal select{flex:1 1 220px;min-width:0;max-width:100%;min-height:44px;border:2px solid var(--red);border-radius:999px;padding:0 14px;font:700 15px Nunito,sans-serif;background:#fff;color:var(--ink,#3b2a24)}
+.cp-cal{display:flex;gap:8px;align-items:center;flex-wrap:wrap;width:100%;margin:2px 0 0}.cp-cal label{font:800 13px Nunito,sans-serif;color:var(--ink,#3b2a24);flex-basis:100%}.cp-cal select{flex:1 1 220px;min-width:0;max-width:100%;min-height:44px;border:2px solid var(--red);border-radius:999px;padding:0 14px;font:700 16px Nunito,sans-serif;background:#fff;color:var(--ink,#3b2a24)}
 .cp-sec{padding:34px 22px 0}.cp-sec h2{font-size:clamp(23px,4.6vw,30px);margin:0 0 8px}.cp-lead{color:var(--mut);margin:0 0 16px}
 .cp-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .cp-chip{font:800 14px Nunito,sans-serif;border:2px solid var(--line);background:#fff;border-radius:999px;padding:9px 15px;min-height:44px;cursor:pointer;color:var(--ink)}
@@ -132,9 +132,33 @@ export const CHURCH_CSS = `
 .cp-unpin{display:none;position:absolute;top:0;right:0;z-index:2;width:44px;height:44px;border:0;border-radius:0 0 0 12px;background:#000b;color:#fff;font-size:22px;line-height:1;cursor:pointer}.cp-pf.pin .cp-unpin{display:block}
 .cp-vi{min-height:44px}.cp-lnk{display:inline-flex;align-items:center;min-height:44px}.cp-jump a{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:759px){.cp{padding-bottom:calc(96px + var(--cp-bot,0px))}.cp-bar{display:grid}.cp-btn,.cp-link,.cp-chips button,.cp-tools button{min-height:44px}}
-@media(max-width:480px){.cp-hero{padding:22px 16px 20px}.cp-sec{padding:28px 16px 0}.cp-jump{padding:10px 16px}.cp-watch{padding:22px 16px 6px}.cp-story{padding:16px}.cp-watch .cp-player{margin-left:-16px;margin-right:-16px;border-radius:0}.cp-play{padding:10px 14px;gap:6px}.cp-play b{font-size:17px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cp-play i{font-size:13px;line-height:1.3}.cp-dot span{font-size:10.5px}.cp-tri{width:50px;height:50px}.cp-tri:after{left:19px;top:12px;border-left-width:18px;border-top-width:13px;border-bottom-width:13px}.cp-vi{grid-template-columns:104px 1fr}.cp-vi img{width:104px;height:59px}.cp-wacts .cp-link,.cp-wacts .cp-btn{flex:1 1 100%;justify-content:center;text-align:center}.cp-cal select{width:100%;max-width:100%}.cp-bar{gap:6px;padding-left:8px;padding-right:8px}.cp-bar a,.cp-bar button{font-size:14px}}
+/* ---------- phones: edge to edge, nothing that slides ---------- */
+html:has(.cp){overflow-x:hidden}body:has(.cp){overflow-x:clip}
+.cp{-webkit-text-size-adjust:100%;text-size-adjust:100%}.cp button,.cp a,.cp summary,.cp select,.cp label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.cp-jump,.cp-chips{overscroll-behavior-x:contain}
+.cp-bar{transition:bottom .25s ease}.cp-next{min-height:41px;box-sizing:border-box}
+@media(max-width:759px){
+.cp{--gx:max(16px,env(safe-area-inset-left));--gy:max(16px,env(safe-area-inset-right));width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);overflow-x:clip;box-sizing:border-box}
+.cp-next,.cp-jump{position:static}
+.cp-hero{padding:18px var(--gy) 20px var(--gx)}.cp-sec{padding:26px var(--gy) 0 var(--gx)}.cp-watch{padding:22px var(--gy) 6px var(--gx)}.cp-tools{padding:10px var(--gy) 0 var(--gx)}.cp-ad{margin:26px var(--gy) 0 var(--gx)}.cp-fine{margin:16px var(--gy) 0 var(--gx)}
+.cp-jump{padding:10px var(--gy) 10px var(--gx);scroll-padding-left:var(--gx);scroll-snap-type:x proximity}.cp-jump a{scroll-snap-align:start}
+.cp-watch .cp-player{margin-left:calc(-1*var(--gx));margin-right:calc(-1*var(--gy));border-radius:0}
+.cp-story,.cp-box,.cp-find{border-radius:18px;padding:16px}.cp-card{grid-template-columns:76px 1fr;gap:12px;padding:14px;border-radius:18px}
+.cp-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1*var(--gx));margin-right:calc(-1*var(--gy));padding:0 var(--gy) 2px var(--gx)}.cp-chips::-webkit-scrollbar{display:none}.cp-chips>*{flex:none}
+/* the bottom bar already has Directions and Share, and the answer line already gives the count and times: the hero stays short so the player is one swipe away */
+.cp-cta{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}.cp-cta>*{margin:0;justify-content:center;text-align:center}.cp .cp-cta>a:first-child,.cp .cp-cta>.cp-share,.cp-stats{display:none}.cp .cp-btn,.cp .cp-link{min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box}
+.cp-cal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.cp-cal label,.cp-cal select,.cp-cal #cp-gcal{grid-column:1/-1}.cp-cal .cp-btn{justify-content:center;text-align:center}.cp-cal>.cp-btn:last-child:nth-child(4){grid-column:1/-1}
+.cp-acts{display:grid;grid-template-columns:1fr;gap:8px}.cp-acts .cp-btn{justify-content:center;text-align:center}
+.cp-tl{margin-left:22px;margin-right:22px}
+.cp-bar{gap:6px;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-shadow:0 -6px 18px #0000001a}.cp-bar a,.cp-bar button{min-height:44px;font-size:14px;padding:0 4px}
+.cp-play i{max-width:none}.cp-pf.pin{top:auto;bottom:calc(var(--cp-bot,0px) + 72px + env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));width:min(58vw,300px)}
+.cp{padding-bottom:calc(84px + var(--cp-bot,0px) + env(safe-area-inset-bottom))}
+.cp-sheetb{max-height:86vh;overflow:auto;overscroll-behavior:contain}
+}
+@media(max-width:359px){.cp-stats{grid-template-columns:repeat(2,1fr)}.cp-bar a,.cp-bar button{font-size:13px}.cp-card{grid-template-columns:1fr}}
+@media(max-width:480px){.cp-play{padding:10px 14px;gap:6px}.cp-play b{font-size:17px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.cp-play i{font-size:13px;line-height:1.3}.cp-dot span{font-size:10.5px}.cp-tri{width:50px;height:50px}.cp-tri:after{left:19px;top:12px;border-left-width:18px;border-top-width:13px;border-bottom-width:13px}.cp-vi{grid-template-columns:104px 1fr}.cp-vi img{width:104px;height:59px}.cp-wacts .cp-link,.cp-wacts .cp-btn{flex:1 1 100%;justify-content:center;text-align:center}.cp-cal select{width:100%;max-width:100%}.cp-bar{gap:6px;padding-left:8px;padding-right:8px}.cp-bar a,.cp-bar button{font-size:14px}}
 @media(min-width:760px){.cp-hero{grid-template-columns:1fr 250px;align-items:center}.cp-art{display:block}.cp-art img{width:100%;height:auto;border-radius:20px;border:5px solid #fff;box-shadow:0 6px 18px #0002;transform:rotate(2deg)}.cp-two{grid-template-columns:1fr 1fr}.cp-near{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:480px){.cp-card{grid-template-columns:80px 1fr;padding:14px}.cp-also li{grid-template-columns:1fr;gap:2px}}
+@media(max-width:480px){.cp-also li{grid-template-columns:1fr;gap:2px}}
 @media(prefers-reduced-motion:reduce){.cp *{animation:none!important;transition:none!important}}
 @page{margin:14mm 13mm}
 .cp-pr{display:none}
@@ -174,7 +198,7 @@ if(all)all.addEventListener('click',function(){var s=one();dl('christmas-eve-'+s
 if(al)al.addEventListener('click',function(){dl('christmas-eve-services.ics',ics(D.svc))});
 function edges(){var h=document.querySelector('#header,header.header'),t=0,b=0;if(h){var hs=getComputedStyle(h),hr=h.getBoundingClientRect();if((hs.position==='fixed'||hs.position==='sticky')&&hr.top<=0&&hr.bottom>0&&hr.height<160)t=Math.round(hr.bottom)}
 [].forEach.call(document.querySelectorAll('.rpl-bar'),function(e){var r=e.getBoundingClientRect(),c=getComputedStyle(e);if(c.position==='fixed'&&c.display!=='none'&&c.visibility!=='hidden'&&r.height>0&&r.height<140&&r.top>innerHeight*.6&&r.top<innerHeight)b=Math.max(b,Math.round(innerHeight-r.top))});
-root.style.setProperty('--cp-top',t+'px');root.style.setProperty('--cp-bot',b+'px');root.style.setProperty('--cp-nx',(bar&&!bar.hidden?bar.offsetHeight:0)+'px')}
+var k=t+'|'+b+'|'+(bar&&!bar.hidden?bar.offsetHeight:0);if(k===edges.k)return;edges.k=k;root.style.setProperty('--cp-top',t+'px');root.style.setProperty('--cp-bot',b+'px');root.style.setProperty('--cp-nx',k.split('|')[2]+'px')}
 edges();addEventListener('resize',edges);addEventListener('scroll',edges,{passive:true});setInterval(edges,3000);
 var vad=document.getElementById('cp-vad'),vplay=document.getElementById('cp-play'),pf=document.getElementById('cp-pf'),pw=document.getElementById('cp-player'),wst=document.getElementById('cp-wstat'),lv=document.getElementById('cp-live'),rm=document.getElementById('cp-remind'),playing=false,unpinned=false,liveSvc=null;
 function showAd(){if(!vad||!vad.hidden||!D.ad)return;vad.hidden=false;vad.innerHTML='<small>Advertisement</small><ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="'+D.ad.k+'" data-ad-client="'+D.ad.c+'" data-ad-slot="'+D.ad.s+'"></ins>';try{(window.adsbygoogle=window.adsbygoogle||[]).push({})}catch(e){}}
@@ -387,7 +411,7 @@ export function renderChurch(input) {
   const AD = adUnit(true, 1), AD2 = adUnit(false, 2), AD3 = adUnit(false, 3);
   const block = '<script type="application/ld+json">' + ld + '</script>' +
     (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
-    '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite" hidden></div>' +
+    '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite">Next service: <b>' + fm(svc[0].time) + '</b> · ' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' })) + '</div>' +
     '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + [{ name: 'Home', path: '/' }].concat(prof.crumbs && prof.crumbs.length ? prof.crumbs : [{ name: 'Christmas Eve services', path: '/christmas-eve-services-near-me' }, { name: prof.city_name, path: prof.city_path }]).map(c => '<li><a href="' + esc(c.path) + '">' + esc(c.name) + '</a></li>').join('') + '<li><span aria-current="page">' + esc(ch.short_name || ch.name) + '</span></li></ol></nav>' +
     '<p class="cp-eye" style="margin-top:14px">' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })) + ' · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><h2 class="cp-h1 cp-vh">Christmas Eve at ' + esc(ch.name) + ', ' + esc(loc) + '</h2><p class="cp-sub">' + esc(addr) + '</p>' +
     '<p class="cp-answer"><b>' + svc.length + ' service' + (svc.length > 1 ? 's' : '') + '</b> on ' + esc(dateLabel) + ': <b>' + esc(list(times)) + '</b> ' + esc(prof.tz_label) + '. ' +

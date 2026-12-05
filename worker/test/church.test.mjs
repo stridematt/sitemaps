@@ -346,3 +346,14 @@ await t('a broadcast the church has scheduled on YouTube plays as the live video
   } finally { await run("DELETE FROM ce_videos WHERE video_id = 'LIVE2026xxx' RETURNING video_id"); }
 });
 
+await t('phones: the page runs edge to edge, nothing of ours is sticky at the top, and focusing a control cannot zoom the page', async () => {
+  const phone = CHURCH_CSS.slice(CHURCH_CSS.indexOf('/* ---------- phones'));
+  assert.match(phone, /@media\(max-width:759px\)\{\s*\.cp\{[^}]*width:100vw;max-width:100vw;margin-left:calc\(50% - 50vw\)/, 'breaks out of the site template\'s side padding');
+  assert.match(phone, /\.cp-next,\.cp-jump\{position:static\}/, 'the site header changes height while scrolling, so bars pinned under it would jump');
+  assert.match(CHURCH_CSS, /html:has\(\.cp\)\{overflow-x:hidden\}/, 'the page cannot be dragged sideways');
+  assert.match(CHURCH_CSS, /\.cp-cal select\{[^}]*font:700 16px/, 'iOS zooms the page for a control under 16px');
+  assert.match(phone, /\.cp-pf\.pin\{top:auto;bottom:/, 'the pinned player sits above the bottom bar on phones');
+  const r = await renderChurchPage(env, TRIN);
+  assert.match(r.block, /id="cp-next" role="status" aria-live="polite">Next service: <b>3:00 PM<\/b>/, 'the bar has its text from the first byte, so nothing shifts when the script starts');
+});
+
