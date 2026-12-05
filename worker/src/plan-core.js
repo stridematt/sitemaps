@@ -904,7 +904,6 @@ var CSS = [
 '#rpl .rpl-eve__k{color:#b8443a}#rpl .rpl-eve__card h3{color:#2b2622;font-size:19px}#rpl .rpl-eve__card p{color:#5a514a}',
 '#rpl .rpl-eve__go{background:#24553f;color:#fff !important}#rpl .rpl-eve__go:hover{background:#1d4a35}',
 '#rpl .rpl-gift{display:flex;gap:12px;align-items:flex-start;margin:14px 0 14px;padding:14px 16px 16px;border-radius:18px;background:#fffdf8;border:1px solid rgba(43,38,34,.12);text-align:left}',
-'#rpl .rpl-gift__cv{flex:none;width:64px;height:64px;border-radius:12px;object-fit:cover;box-shadow:0 2px 8px rgba(43,38,34,.18)}',
 '#rpl .rpl-gift__ic{flex:none;width:44px;height:44px;border-radius:50%;background:#fbe9e6;color:#b8443a;display:flex;align-items:center;justify-content:center}',
 '#rpl .rpl-gift__b{flex:1;min-width:0}#rpl .rpl-gift__k{margin:0 0 2px;font:800 12px/1.3 "Nunito",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#b8443a}',
 '#rpl .rpl-gift h3{margin:0 0 4px;font-size:19px;line-height:1.25;color:#2b2622}#rpl .rpl-gift__b>p{margin:0;font-size:15px;line-height:1.45;color:#5a514a}',
@@ -1313,7 +1312,7 @@ return '<div class="rpl-gift" data-gift-card="shared"><div class="rpl-gift__ic">
 }
 function giftByDate() { var y = new Date().getFullYear(); return y + '-' + GIFT_BY; }
 function giftDeadlineHtml() {
-if (!giftOn() || giftBookOnly()) return '';
+if (!giftOn()) return '';
 var t = today(), by = giftByDate(), y = t.slice(0, 4), l = giftList(), todo = l.filter(function (x) { return !x.b; });
 if (t > y + '-12-24' || t < y + '-11-01' || (l.length && !todo.length)) return '';
 var left = Math.round((toDate(by) - toDate(t)) / 864e5), h, sub, st;
@@ -1326,16 +1325,8 @@ function giftAges() {
 var w = plan.who, a = w === 'little' ? [1, 2, 3, 4] : w === 'kids' ? [5, 6, 7, 8, 9, 10] : null; if (!a) return '';
 return '<div class="rpl-gift__ages" role="group" aria-label="How old are they?"><span>How old are they?</span>' + a.map(function (n) { return '<a href="' + GIFT_HUB + '?q=gifts&amp;age=' + n + '" data-gift="ages:' + n + '" aria-label="Gifts for age ' + n + '">' + n + '</a>'; }).join('') + '</div>';
 }
-/* On the city guides (the explorer) the gift spot is simply the book (Matt, Dec 4 2026). */
-var BOOK_URL = CFG.bookUrl || 'https://www.amazon.com/dp/B0BLJG8VKL', BOOK_IMG = CFG.bookImg || 'https://res.cloudinary.com/hxoymedx/image/upload/f_auto,q_auto,c_limit,w_160/v1791348614/Rally_Takes_The_Train.jpg';
-function giftBookOnly() { return /^(guide|city)$/.test(PAGE_TYPE); }
-function bookHtml(where) {
-return '<div class="rpl-gift rpl-gift--book" data-gift-card="book"><img class="rpl-gift__cv" src="' + esc(BOOK_IMG) + '" alt="Rally Takes the Train, the picture book" width="64" height="64" loading="lazy" decoding="async"><div class="rpl-gift__b"><p class="rpl-gift__k">A gift from Rally</p><h3>Rally Takes the Train</h3><p>The picture book behind this guide. Rally the corgi rides his first train and finds his courage in a dark tunnel. Hand-painted in watercolor, for ages 0 to 8.</p>' +
-'<div class="rpl-gift__a"><a class="rpl-gift__go" href="' + esc(BOOK_URL) + '" target="_blank" rel="noopener" data-gift="' + where + ':book">Get the book <span aria-hidden="true">→</span><span class="rpl-sr"> (opens in a new tab)</span></a></div></div></div>';
-}
 function giftHtml(where) {
 if (!giftOn()) return '';
-if (giftBookOnly()) return bookHtml(where);
 var l = giftList(), n = l.length, todo = l.filter(function (x) { return !x.b; }), nb = n - todo.length, as = [], dl = giftDays(), st, h3, p, btn, href, cart = '';
 todo.forEach(function (x) { var m = /^\/go\/([A-Z0-9]{10})$/.exec(x.p); if (m && as.indexOf(m[1]) < 0) as.push(m[1]); });
 if (n && todo.length) {
@@ -1543,7 +1534,7 @@ var h = '<div class="rpl-strip-w"><p class="rpl-strip-l" id="rpl-strip-l">' + T(
 for (d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
 var k = iso(d), n = by[k] || 0, md = k.slice(5), x = md === '12-24' || md === '12-25';
 var lab = fmtDay(k) + (n ? ': ' + tr('n_events', { n: n }, n) : canBuild() ? '. ' + tr('b_more_days', { day: fmtDay(k) }) : '');
-var gd = giftOn() && !giftBookOnly() && k === giftByDate(); if (gd) lab += '. Order gifts by today';
+var gd = giftOn() && k === giftByDate(); if (gd) lab += '. Order gifts by today';
 h += '<button type="button" class="rpl-sd' + (gd ? ' is-g' : '') + (n ? ' has' : '') + (x ? ' is-x' : '') + (k === t ? ' is-t' : '') + '" data-sd="' + k + '"' + (n || canBuild() ? '' : ' disabled') + ' aria-label="' + esc(lab) + '" title="' + esc(lab) + '"><i>' + esc(df({ weekday: 'narrow' }).format(d)) + '</i><b>' + d.getDate() + '</b><u>' + (n ? n : '') + '</u></button>';
 }
 return h + '</div>' + giftDeadlineHtml() + '</div>';

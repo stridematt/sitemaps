@@ -57,7 +57,6 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.equal(Object.keys(plan(w).items).length, 0, "no event added for the parent");
   d.querySelector("#ev-a .rpl-q").click();
   assert.ok(plan(w).items["tree-lighting-nyc"], "the + adds");
-
   assert.equal(d.querySelector("#ev-a .rpl-add:not(.rpl-q)").getAttribute("aria-pressed"), "true", "the card button follows");
   d.querySelector("#ev-a .rpl-q").click();
   assert.equal(Object.keys(plan(w).items).length, 0, "and removes");
@@ -185,13 +184,6 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   w0.document.querySelector("#ev-a .rpl-q").click();
   const link = w0.RallyPlan.link();
   assert.ok(link.includes("&gl=" + list + "&gf=Emma"), "the sender's link carries the wish list");
-  { // on a city guide (the explorer) the plan's gift spot is just the book
-    w0.RallyPlan.open();
-    const g = w0.document.querySelector(".rpl-sheet .rpl-gift");
-    assert.ok(g && g.getAttribute("data-gift-card") === "book" && /^Rally Takes the Train$/.test(g.querySelector("h3").textContent), "the book, even with a gift list");
-    assert.equal(g.querySelector(".rpl-gift__go").getAttribute("href"), "https://www.amazon.com/dp/B0BLJG8VKL");
-    assert.ok(!w0.document.querySelector(".rpl-sheet .rpl-gift__cart, .rpl-sheet .rpl-gday, .rpl-sheet .rpl-gift__ages"), "no cart link, gift day or age buttons on the explorer");
-  }
   const w = await run(link.replace("https://www.rallytakesthetrain.com", ""), body);
   await wait(300);
   const d = w.document, g = d.querySelector('.rpl-sheet .rpl-gift[data-gift-card="shared"]');
