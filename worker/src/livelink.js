@@ -118,10 +118,11 @@ export function livePage(html, path, G, extra) {
 /* Dec 4 2026 (Matt: "swap this ad on the top of Christmas Live and put a super mobile friendly, enticing CTA button to
    drive people to the gift guides"). On the Christmas Live page only: the top ad slot (the house banner or the Google
    banner that the site's ad script puts under the page header) is hidden, and this card takes its place, in the page's
-   HTML so nothing moves. One tap on an age opens the gift finder already showing gifts for that age. Ad-free pass
+   HTML so nothing moves. The house banner script renames the slot's classes, so the slot is also matched by
+   position: whatever sits between this card and the globe is hidden. One tap on an age opens the gift finder already showing gifts for that age. Ad-free pass
    holders do not see it (html.rtt-adfree). */
 export const LIVE_GIFTS_HTML = `<style id="rtt-live-gifts-css">
-aside.rtt-ad.rtt-ad--top{display:none!important}
+aside.rtt-ad.rtt-ad--top,#rtt-live-gifts-js+:not(.rally-globe),#rtt-live-gifts-js+:not(.rally-globe)+:not(.rally-globe){display:none!important}
 #rtt-live-gifts{box-sizing:border-box;max-width:900px;margin:18px auto 22px;padding:18px 20px 20px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,#24376b 0%,#16244a 62%);color:#fff;font-family:Nunito,system-ui,-apple-system,sans-serif;text-align:left;box-shadow:0 10px 26px rgba(15,20,45,.22)}
 #rtt-live-gifts *{box-sizing:border-box}
 html.rtt-adfree #rtt-live-gifts{display:none}
