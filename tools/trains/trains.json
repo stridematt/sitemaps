@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05T00:23Z",
+ "generated": "2026-12-05T03:22Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -3721,7 +3721,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3730,11 +3730,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -14960,16 +14960,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/georgia-state-railroad-museum-savannah",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
+    "name": "Georgia State Railroad Museum",
+    "streetAddress": "655 Louisville Road",
+    "addressLocality": "Savannah",
     "addressRegion": "GA",
-    "postalCode": "31548",
+    "postalCode": "31401",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -15846,7 +15846,7 @@
    "museum": "/museums/monticello-railway-museum-illinois",
    "lat": 40.03354,
    "lng": -88.57411,
-   "image": "https://www.rallytakesthetrain.com/img/events/lunch-with-santa-on-the-train-monticello-il-christmas-dec-12-13-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-illinois-2026-16x9.jpg",
    "ev_name": "Lunch with Santa on the Train at Make It Monticello at the Monticello Railway Museum",
    "ev_start": "2026-12-12T10:00:00-06:00",
    "ev_end": "2026-12-13",
@@ -19310,7 +19310,7 @@
    "museum": null,
    "lat": 37.69064,
    "lng": -97.34584,
-   "image": "https://www.rallytakesthetrain.com/img/events/watsons-christmas-express-wichita-ks-nov-28-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-kansas-2026-16x9.jpg",
    "ev_name": "Watson's Christmas Express at City of Wichita Park and Recreation",
    "ev_start": "2026-11-28",
    "ev_end": "2026-12-20",
@@ -20978,7 +20978,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -23235,7 +23235,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -23244,11 +23244,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Railway Historical Society Museum",
-    "streetAddress": "41 North Main Street",
-    "addressLocality": "Union Bridge",
+    "name": "Western Maryland Scenic Railroad",
+    "streetAddress": "13 Canal Street",
+    "addressLocality": "Cumberland",
     "addressRegion": "MD",
-    "postalCode": "21791",
+    "postalCode": "21502",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -26033,13 +26033,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -26268,13 +26268,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -26416,13 +26416,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
+   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "Lake Superior Railroad Museum",
-    "streetAddress": "506 W. Michigan St",
+    "name": "North Shore Scenic Railroad",
+    "streetAddress": "506 W Michigan St.",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -28698,16 +28698,16 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+   "museum": "/museums/st-louis-union-station-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
    "museum_address": {
-    "name": "Belton",
-    "streetAddress": "Grandview & Kansas City Railroad",
-    "addressLocality": "Belton",
+    "name": "St. Louis Union Station",
+    "streetAddress": "1820 Market Street",
+    "addressLocality": "St. Louis",
     "addressRegion": "MO",
-    "postalCode": "64012",
+    "postalCode": "63103",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -31960,7 +31960,7 @@
    "museum": "/museums/whippany-railway-museum-new-jersey",
    "lat": 40.82328,
    "lng": -74.41869,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-whippany-nj-christmas-nov-1-to-dec-30-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-new-jersey-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at Morristown & Erie Railway with Rail Events Productions",
    "ev_start": "2026-12-01T15:25:00-05:00",
    "ev_end": "2026-12-30",
@@ -38967,10 +38967,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/elyria-oh",
-    "Elyria",
-    1,
-    16
+    "/christmas-events/lorain-oh",
+    "Lorain",
+    4,
+    20
    ]
   },
   {
@@ -40249,7 +40249,7 @@
    "museum": "/museums/oklahoma-railway-museum-oklahoma-city",
    "lat": 35.46708,
    "lng": -97.51366,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-oklahoma-city-ok-christmas-nov-20-to-dec-31-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-oklahoma-2026-16x9.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at Oklahoma Railway Museum",
    "ev_start": "2026-12-03T16:00:00-06:00",
    "ev_end": "2026-12-31",
@@ -42483,7 +42483,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
+   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -42492,8 +42492,8 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Railroad Museum of Pennsylvania",
-    "streetAddress": "300 Gap Road (PA Route 741)",
+    "name": "Choo Choo Barn",
+    "streetAddress": "226 Gap Road (Route 741 East)",
     "addressLocality": "Strasburg",
     "addressRegion": "PA",
     "postalCode": "17579",
@@ -48119,7 +48119,7 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/charleston-and-savannah-railway-historical-exhibits-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
@@ -48317,7 +48317,7 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/charleston-and-savannah-railway-historical-exhibits-south-carolina",
+   "museum": "/museums/best-friend-train-museum-charleston-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
@@ -53244,16 +53244,16 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/eastern-shore-railway-museum-parksley-virginia",
+   "museum": "/museums/manassas-railroad-depot-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
    "museum_address": {
-    "name": "Eastern Shore Railway Museum",
-    "streetAddress": "18568 Dunne Avenue",
-    "addressLocality": "Parksley",
+    "name": "Manassas Railroad Depot",
+    "streetAddress": "9431 West Street",
+    "addressLocality": "Manassas",
     "addressRegion": "VA",
-    "postalCode": "23421",
+    "postalCode": "20110",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -56340,7 +56340,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -77079,272 +77079,6 @@
     "mi-owosso",
     59
    ]
-  ],
-  "/christmas-events/avon-lake-oh": [
-   [
-    "oh-cvsr",
-    21
-   ],
-   [
-    "oh-wellington",
-    26
-   ],
-   [
-    "oh-bellevue",
-    45
-   ]
-  ],
-  "/christmas-events/brunswick-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-wellington",
-    22
-   ],
-   [
-    "oh-orrville",
-    28
-   ]
-  ],
-  "/christmas-events/burton-oh": [
-   [
-    "oh-cvsr",
-    26
-   ],
-   [
-    "oh-orrville",
-    54
-   ],
-   [
-    "oh-wellington",
-    60
-   ]
-  ],
-  "/christmas-events/chagrin-falls-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-orrville",
-    45
-   ],
-   [
-    "oh-wellington",
-    48
-   ]
-  ],
-  "/christmas-events/cleveland-heights-oh": [
-   [
-    "oh-cvsr",
-    10
-   ],
-   [
-    "oh-wellington",
-    42
-   ],
-   [
-    "oh-orrville",
-    47
-   ]
-  ],
-  "/christmas-events/cuyahoga-falls-oh": [
-   [
-    "oh-cvsr",
-    14
-   ],
-   [
-    "oh-orrville",
-    26
-   ],
-   [
-    "oh-wellington",
-    35
-   ]
-  ],
-  "/christmas-events/elyria-oh": [
-   [
-    "oh-wellington",
-    16
-   ],
-   [
-    "oh-cvsr",
-    25
-   ],
-   [
-    "oh-bellevue",
-    39
-   ]
-  ],
-  "/christmas-events/kent-oh": [
-   [
-    "oh-cvsr",
-    21
-   ],
-   [
-    "oh-orrville",
-    30
-   ],
-   [
-    "oh-wellington",
-    45
-   ]
-  ],
-  "/christmas-events/lakewood-oh": [
-   [
-    "oh-cvsr",
-    11
-   ],
-   [
-    "oh-wellington",
-    32
-   ],
-   [
-    "oh-orrville",
-    44
-   ]
-  ],
-  "/christmas-events/mayfield-heights-oh": [
-   [
-    "oh-cvsr",
-    13
-   ],
-   [
-    "oh-wellington",
-    47
-   ],
-   [
-    "oh-orrville",
-    49
-   ]
-  ],
-  "/christmas-events/medina-oh": [
-   [
-    "oh-wellington",
-    19
-   ],
-   [
-    "oh-orrville",
-    20
-   ],
-   [
-    "oh-cvsr",
-    21
-   ]
-  ],
-  "/christmas-events/north-olmsted-oh": [
-   [
-    "oh-cvsr",
-    15
-   ],
-   [
-    "oh-wellington",
-    24
-   ],
-   [
-    "oh-orrville",
-    40
-   ]
-  ],
-  "/christmas-events/north-royalton-oh": [
-   [
-    "oh-cvsr",
-    7
-   ],
-   [
-    "oh-wellington",
-    27
-   ],
-   [
-    "oh-orrville",
-    32
-   ]
-  ],
-  "/christmas-events/painesville-oh": [
-   [
-    "oh-cvsr",
-    31
-   ],
-   [
-    "oh-wellington",
-    64
-   ],
-   [
-    "oh-orrville",
-    66
-   ]
-  ],
-  "/christmas-events/parma-oh": [
-   [
-    "oh-cvsr",
-    5
-   ],
-   [
-    "oh-wellington",
-    30
-   ],
-   [
-    "oh-orrville",
-    37
-   ]
-  ],
-  "/christmas-events/shaker-heights-oh": [
-   [
-    "oh-cvsr",
-    8
-   ],
-   [
-    "oh-wellington",
-    42
-   ],
-   [
-    "oh-orrville",
-    45
-   ]
-  ],
-  "/christmas-events/strongsville-oh": [
-   [
-    "oh-cvsr",
-    11
-   ],
-   [
-    "oh-wellington",
-    23
-   ],
-   [
-    "oh-orrville",
-    32
-   ]
-  ],
-  "/christmas-events/westlake-oh": [
-   [
-    "oh-cvsr",
-    16
-   ],
-   [
-    "oh-wellington",
-    26
-   ],
-   [
-    "oh-orrville",
-    42
-   ]
-  ],
-  "/christmas-events/willoughby-oh": [
-   [
-    "oh-cvsr",
-    22
-   ],
-   [
-    "oh-wellington",
-    54
-   ],
-   [
-    "oh-orrville",
-    58
-   ]
   ]
  },
  "state_links": {
@@ -77732,12 +77466,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -77770,6 +77500,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -78198,6 +77932,10 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
+    ],
+    [
+     "/museums/georgia-state-railroad-museum-savannah",
+     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -78778,12 +78516,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -78920,7 +78653,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+     "/museums/western-maryland-scenic-railroad-cumberland",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -79190,7 +78923,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/lake-superior-railroad-museum-duluth-minnesota",
+     "/museums/north-shore-scenic-railroad-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -79363,10 +79096,6 @@
     [
      "/museums/iron-mountain-railway-jackson-missouri",
      "St. Louis Iron Mountain & Southern Railway"
-    ],
-    [
-     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -80044,9 +79773,9 @@
   "ohio": {
    "events": [
     "/christmas-events/ohio",
-    288,
-    130,
-    64
+    249,
+    117,
+    46
    ],
    "cities": [
     [
@@ -80100,14 +79829,14 @@
      4
     ],
     [
-     "/christmas-events/mayfield-heights-oh",
-     "Mayfield Heights",
-     4
+     "/christmas-events/kettering-oh",
+     "Kettering",
+     3
     ],
     [
-     "/christmas-events/medina-oh",
-     "Medina",
-     4
+     "/christmas-events/lancaster-oh",
+     "Lancaster",
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-ohio",
@@ -80399,7 +80128,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/railroad-museum-of-pennsylvania-strasburg",
+     "/museums/choo-choo-barn-strasburg-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -80556,7 +80285,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/charleston-and-savannah-railway-historical-exhibits-south-carolina",
+     "/museums/best-friend-train-museum-charleston-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -80981,7 +80710,7 @@
      "Virginia Scenic Railway"
     ],
     [
-     "/museums/eastern-shore-railway-museum-parksley-virginia",
+     "/museums/manassas-railroad-depot-virginia",
      "Virginia Railway Express"
     ]
    ],
@@ -81246,7 +80975,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
@@ -81326,7 +81055,6 @@
   "austin-mn",
   "austin-tx",
   "avon-in",
-  "avon-lake-oh",
   "avondale-az",
   "bakersfield-ca",
   "baldwin-park-ca",
@@ -81436,7 +81164,6 @@
   "brownsburg-in",
   "brownstown-mi",
   "brownsville-tx",
-  "brunswick-oh",
   "bryan-tx",
   "bryant-ar",
   "buckeye-az",
@@ -81447,7 +81174,6 @@
   "burlington-nc",
   "burlington-vt",
   "burnsville-mn",
-  "burton-oh",
   "butte-mt",
   "byron-mi",
   "caldwell-id",
@@ -81492,7 +81218,6 @@
   "centerville-oh",
   "centerville-ut",
   "centreville-va",
-  "chagrin-falls-oh",
   "chamblee-ga",
   "champaign-il",
   "champlin-mn",
@@ -81531,7 +81256,6 @@
   "cleburne-tx",
   "clemmons-nc",
   "clermont-fl",
-  "cleveland-heights-oh",
   "cleveland-oh",
   "clifton-nj",
   "climax-springs-mo",
@@ -81585,7 +81309,6 @@
   "cumberland-md",
   "cumming-ga",
   "cupertino-ca",
-  "cuyahoga-falls-oh",
   "dale-city-va",
   "dallas-or",
   "dallas-tx",
@@ -81671,7 +81394,6 @@
   "elmhurst-il",
   "elmira-ny",
   "elmont-ny",
-  "elyria-oh",
   "emporia-ks",
   "endicott-ny",
   "englewood-co",
@@ -81960,7 +81682,6 @@
   "kennett-square-pa",
   "kennewick-wa",
   "kenosha-wi",
-  "kent-oh",
   "kent-wa",
   "kernersville-nc",
   "kettering-oh",
@@ -82013,7 +81734,6 @@
   "lakeway-tx",
   "lakewood-ca",
   "lakewood-co",
-  "lakewood-oh",
   "lakewood-wa",
   "lampasas-tx",
   "lancaster-ca",
@@ -82128,7 +81848,6 @@
   "maryville-tn",
   "mauldin-sc",
   "maumelle-ar",
-  "mayfield-heights-oh",
   "maywood-nj",
   "mcallen-tx",
   "mcdonough-ga",
@@ -82139,7 +81858,6 @@
   "mebane-nc",
   "mechanicsburg-pa",
   "medford-or",
-  "medina-oh",
   "melbourne-fl",
   "melissa-tx",
   "melrose-ma",
@@ -82428,11 +82146,9 @@
   "north-little-rock-ar",
   "north-myrtle-beach-sc",
   "north-ogden-ut",
-  "north-olmsted-oh",
   "north-plainfield-nj",
   "north-platte-ne",
   "north-port-fl",
-  "north-royalton-oh",
   "northbrook-il",
   "northfield-mn",
   "northglenn-co",
@@ -82495,7 +82211,6 @@
   "ozark-mo",
   "pacific-grove-ca",
   "paducah-ky",
-  "painesville-oh",
   "palatine-il",
   "palm-bay-fl",
   "palm-beach-fl",
@@ -82514,7 +82229,6 @@
   "park-ridge-il",
   "parker-co",
   "parkville-mo",
-  "parma-oh",
   "pasadena-ca",
   "pasadena-md",
   "pasadena-tx",
@@ -82728,7 +82442,6 @@
   "severna-park-md",
   "sevierville-tn",
   "seward-ak",
-  "shaker-heights-oh",
   "shakopee-mn",
   "shawnee-ks",
   "shawnee-ok",
@@ -82801,7 +82514,6 @@
   "stony-point-ny",
   "stow-oh",
   "streamwood-il",
-  "strongsville-oh",
   "stuart-fl",
   "suffolk-va",
   "suisun-city-ca",
@@ -82923,7 +82635,6 @@
   "westerly-ri",
   "westfield-in",
   "westfield-nj",
-  "westlake-oh",
   "westland-mi",
   "westminster-ca",
   "westminster-co",
@@ -82945,7 +82656,6 @@
   "wichita-ks",
   "williamsburg-va",
   "willingboro-nj",
-  "willoughby-oh",
   "wilmette-il",
   "wilmington-de",
   "wilmington-nc",
