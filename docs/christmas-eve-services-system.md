@@ -362,6 +362,19 @@ as rules so the next build does not pay for them again.
     "unavailable" player on ours. Trinity's YouTube channel has carried concerts but no regular services since 2023, so
     its 2026 Christmas Eve stream may be on trinitychurchnyc.org only: check the channel's Live tab before the day.
 
+31. **On phones the page runs edge to edge.** The site template pads every blog post 23 px a side; the church block
+    breaks out with `width:100vw;margin-left:calc(50% - 50vw)` and sets its own 16 px gutters (wider in a notch, via
+    `env(safe-area-inset-*)`). Video is full width.
+32. **Nothing of ours is sticky at the top on phones.** The site header changes height as the visitor scrolls (the
+    announcement strip collapses), so a bar pinned beneath it jumps. The bottom action bar is the one fixed control,
+    and the pinned video sits just above it.
+33. **Things that make a phone page "move around":** a form control under 16 px (iOS zooms the page on focus), text
+    that appears when the script starts (render it on the server), any element wider than the screen (set
+    `overflow-x:hidden` on `html` for these pages as a backstop), and bars that re-measure on scroll. Measure layout
+    shift with a `PerformanceObserver` for `layout-shift` and read which element moved.
+34. **Do not repeat the bottom bar in the hero.** On phones the hero drops Directions, Share and the stats grid so the
+    player is one swipe from the top.
+
 ### Shipping
 
 22. **Never commit `worker/deploy/rtt-hreflang.min.js`.** CI rebuilds it. Committing it is what caused the merge
