@@ -1,15 +1,22 @@
 {
  "today": "2026-12-04",
- "sitemap_urls": 4423,
- "city_pages": 4756,
- "city_pages_unread": [],
- "upcoming_unknown_city_unread": 0,
- "event_pages_listed": 29851,
+ "sitemap_urls": 4439,
+ "city_pages": 4737,
+ "city_pages_unread": [
+  "/christmas-events/sacramento-ca"
+ ],
+ "upcoming_unknown_city_unread": 26,
+ "event_pages_listed": 29793,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
    33,
    41
+  ],
+  [
+   "/christmas-events/albuquerque-nm",
+   34,
+   42
   ],
   [
    "/christmas-events/atlanta-ga",
@@ -50,6 +57,11 @@
    "/christmas-events/christmas-in-paris-with-kids",
    76,
    113
+  ],
+  [
+   "/christmas-events/columbus-oh",
+   33,
+   40
   ],
   [
    "/christmas-events/corpus-christi-tx",
@@ -217,6 +229,11 @@
    77
   ],
   [
+   "/christmas-events/san-diego-ca",
+   72,
+   76
+  ],
+  [
    "/christmas-events/san-francisco-ca",
    40,
    47
@@ -257,6 +274,11 @@
    41
   ],
   [
+   "/christmas-events/weihnachten-mit-kindern-frankfurt",
+   24,
+   23
+  ],
+  [
    "/christmas-events/west-palm-beach-fl",
    33,
    41
@@ -280,12 +302,6 @@
  ],
  "upcoming_not_listed": [
   [
-   "/christmas-events/a-christmas-carol-auf-englisch-im-kulturhaus-frankfurt-de",
-   "2026-12-06",
-   "",
-   "A Christmas Carol auf Englisch im Kulturhaus Frankfurt"
-  ],
-  [
    "/christmas-events/a-christmas-carol-in-english-at-the-kulturhaus-frankfurt-de",
    "2026-12-06",
    "",
@@ -302,12 +318,6 @@
    "2026-12-06",
    "",
    "Advent Crafts at Zoo Frankfurt (Adventsbasteln)"
-  ],
-  [
-   "/christmas-events/adventskalender-am-historischen-museum-frankfurt-de",
-   "2026-12-24",
-   "",
-   "Adventskalender am Historischen Museum"
   ],
   [
    "/christmas-events/christmas-market-express-on-historic-trams-and-buses-frankfurt-de",
@@ -394,30 +404,6 @@
    "Holiday Lights and Carnival Rides in Largo Central Park"
   ],
   [
-   "/christmas-events/holidays-at-legoland-carlsbad-ca",
-   "2027-01-03",
-   "/christmas-events/san-diego-ca",
-   "Holidays at LEGOLAND"
-  ],
-  [
-   "/christmas-events/lightscape-encinitas-ca",
-   "2027-01-03",
-   "/christmas-events/san-diego-ca",
-   "Lightscape"
-  ],
-  [
-   "/christmas-events/lightshow-spectacular-coronado-ca",
-   "2027-01-03",
-   "/christmas-events/san-diego-ca",
-   "Lightshow Spectacular"
-  ],
-  [
-   "/christmas-events/maerchen-theater-und-konzerte-auf-dem-weihnachtsschiff-frankfurt-de",
-   "2026-12-22",
-   "",
-   "Märchen, Theater und Konzerte auf dem Weihnachtsschiff"
-  ],
-  [
    "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
    "2026-12-06",
    "",
@@ -484,12 +470,6 @@
    "The Snow Queen at the Alte Oper (Die Schneekönigin)"
   ],
   [
-   "/christmas-events/weihnachten-auf-der-hafenbahn-frankfurt-de",
-   "2026-12-13",
-   "",
-   "Weihnachten auf der Hafenbahn"
-  ],
-  [
    "/christmas-events/wild-lights-royal-oak-mi",
    "2027-01-03",
    "/christmas-events/detroit-mi",
@@ -509,8 +489,8 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 29,
-  "United States": 9
+  "?": 25,
+  "United States": 6
  },
  "card_without_link": [
   [
@@ -524,12 +504,17 @@
    "City Hall Christmas Tree Lighting"
   ],
   [
+   "/christmas-events/jungle-bells-san-diego-ca",
+   "/christmas-events/san-diego-ca",
+   "Jungle Bells at the San Diego Zoo"
+  ],
+  [
    "/christmas-events/seaworld-orlando-christmas-celebration-fl",
    "/christmas-events/orlando-fl",
    "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 15,
+ "past_not_listed": 17,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
@@ -696,6 +681,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/montgomery-al/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/nashville-tn/this-weekend",
    "unreachable"
   ],
@@ -822,14 +811,6 @@
   [
    "/christmas-events/tacoma-wa/this-weekend",
    "unreachable"
-  ],
-  [
-   "/christmas-events/tag/Boston",
-   "gone"
-  ],
-  [
-   "/christmas-events/tag/Massachusetts",
-   "gone"
   ],
   [
    "/christmas-events/tampa-fl/this-weekend",
