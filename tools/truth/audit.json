@@ -3,10 +3,13 @@
  "sitemap_urls": 4439,
  "city_pages": 4737,
  "city_pages_unread": [
-  "/christmas-events/sacramento-ca"
+  "/christmas-events/port-orange-fl",
+  "/christmas-events/port-saint-lucie-fl",
+  "/christmas-events/sacramento-ca",
+  "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 26,
- "event_pages_listed": 29793,
+ "event_pages_listed": 29728,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
