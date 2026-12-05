@@ -294,6 +294,27 @@
      "Collect your golden tickets at the Trolley Depot window just past the Scott's Pointe entrance, at least 15 minutes before departure; arrive 30 minutes ahead to park and catch the pre-boarding performance five minutes before departure. Departures are exact and missed trips cannot be moved. Parking is free.",
      "You can cancel up to seven days before your trip for a $25 fee, or drop a few tickets for $5 each; inside seven days there are no refunds. The ride runs in rain and snow. Lakeview Grill, on the same grounds, gives Polar Express ticket holders 10% off dinner."
     ]
+   },
+   {
+    "h": "A trolley company first, a Polar Express second",
+    "p": [
+     "North Fork Trolley is a road company, and its trolleys are buses built to look like old streetcars, with oak benches for about 30 people and no rails under them. The rail history site American-Rails traces it to Tom Ingald, a retired Suffolk County police officer who rode a tourist trolley on a trip to Boston and thought the idea would work among the vineyards at home. It gives the opening date as October 1, 2003. Wine tours came first, and by 2011, it says, Ingald put wedding shuttles at about three quarters of the weekend work.",
+     "Weddings and wine stop in winter, and that gap is where the Christmas ride came from. A tour planner for the company told the Express Magazine in 2024 that the event began as a way to keep the staff busy and in good spirits through the slow season. The ride is licensed through Rail Events Inc., the firm that licenses The Polar Express to railroads and museums, and that article counted it as the only Long Island venue among some 45 in the country. The rest of the year the company works from the Hampton Jitney terminal on Edwards Avenue in Calverton."
+    ]
+   },
+   {
+    "h": "The ride has moved, and so has the North Pole",
+    "p": [
+     "If you rode a few years ago, expect a different evening. In 2024 families checked in at a bowling alley in Riverhead, rode about 23 minutes to a North Pole in Wading River, and had cocoa served on the trolley while Santa climbed aboard. The ride now starts at Scott's Pointe, and the cocoa, the show and Santa all happen off the trolley at the North Pole stop. That change is why the company's rules about strollers, restrooms and the short walk matter more than they used to.",
+     "Scott's Pointe is not a station either. Dan's Papers describes it as a family-owned adventure park that began about 25 years ago as a small waterski lake and now has a surf pool, laser tag, rock climbing and mini golf, along with the Lakeview Grill. The Trolley Station sits in the large central building, which is useful to know on a cold night with small children: you wait indoors."
+    ]
+   },
+   {
+    "h": "What a rider saw in December 2025",
+    "p": [
+     "A Dan's Papers writer who took four children aged 2 to 7 last season described the order of the night. It opens before you board, with a boy in a bed on a platform who cannot sleep and runs outside, and the audience follows him to two waiting trolleys that hold about 32 people each. Recorded engine and rail sounds play on the way. At the North Pole, white lights outline the buildings, a hobo character introduces the show in a meeting house, the chefs dance in with the hot chocolate, and Santa hands out the bells. A snow machine was running as her group walked back to the trolley.",
+     "That season the company ran six shows on Thursdays, seven on Fridays, nine on Saturdays and eight on Sundays, so Saturday has the most seats, and the company has called it its busiest day. Calverton itself is a hamlet in the Town of Riverhead, at the start of the North Fork, and nearly every family arrives by car, which is why the free parking matters."
+    ]
    }
   ],
   "qa": [
@@ -316,15 +337,26 @@
    [
     "Where is the Polar Express on Long Island?",
     "At the North Fork Trolley's Trolley Station inside Scott's Pointe, 5835 Middle Country Road in Calverton. Parking is free."
+   ],
+   [
+    "Does the Calverton Polar Express run on rails?",
+    "No. North Fork Trolley uses trolley-style buses that drive on public roads from Scott's Pointe to its North Pole."
+   ],
+   [
+    "Who runs the Polar Express on Long Island?",
+    "North Fork Trolley Company, a Calverton wine tour and wedding trolley business that American-Rails says opened on October 1, 2003. The ride is licensed through Rail Events Inc."
    ]
   ],
   "teaser": "Long Island's Polar Express rides vintage trolleys from Scott's Pointe in Calverton to a North Pole where families get off for the show and Santa. Parents with infants can follow in their own car.",
   "sources": [
    "https://northforktrolley.com/polarexpress/index.php",
    "https://northforktrolley.com/polarexpress/faq.php",
-   "https://northforktrolley.com/polarexpress/tickets.php"
+   "https://northforktrolley.com/polarexpress/tickets.php",
+   "https://www.danspapers.com/2025/12/polar-express-scotts-pointe-calverton",
+   "https://www.27east.com/magazines/the-magic-of-the-polar-express-returns-to-the-north-fork-2310505",
+   "https://www.american-rails.com/northforkpolar.html"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Driving with a baby? A parent with an infant can follow the trolley to the North Pole by car; ask for the vehicle ticket at check-in."
  },
  "ny-arcade": {

@@ -92,6 +92,28 @@
      "Without the travel protection option at checkout, tickets are not refundable. With it, you can cancel for a full refund up to 24 hours before showtime. Exchanges for another date are free with enough notice, until the show sells out. You can hand tickets to friends, but tell the museum the new owner's name and email; tickets are virtual, and the museum warns that fake ones have been sold.",
      "This is the museum founded by Robert W. Richardson, who started collecting Colorado's narrow gauge cars in the late 1940s as the mountain railroads shut down, and moved his collection from Alamosa to Golden in 1958. Parking at 17155 W. 44th Avenue is free. Wheelchair seating, including on the moving train, must be bought as accessible seating; the two first class cars have a wide platform and end door for access."
     ]
+   },
+   {
+    "h": "Two engines that carry the show",
+    "p": [
+     "The museum names two steam locomotives as its main operating engines, and says the bigger one, Denver & Rio Grande Western No. 491, serves its large events, The Polar Express among them. No. 491 was built in Colorado in the spring of 1928, a joint job between the Stearns-Roger Manufacturing Company of Denver and the Rio Grande's own Burnham Shops. The museum calls it the largest operating narrow gauge steam locomotive in the western hemisphere. It worked for the Rio Grande until 1963, was given to the state historical society, came to Golden on loan in 1985, became the museum's own in June 2013 and steamed again on August 28, 2014.",
+     "The other is No. 346, which the museum counts as the oldest operating steam locomotive in Colorado. Baldwin built it in 1881. In 1936, while on loan to the Colorado & Southern, it ran away on Kenosha Pass and was wrecked, then was rebuilt in Denver and kept working until 1947. Museum founder Bob Richardson bought it in 1950. The number is painted on the cab, so the children can see which one has come for them as it rolls in."
+    ]
+   },
+   {
+    "h": "A museum that started with a motel",
+    "p": [
+     "Richardson did not do it alone. He and Cornelius W. Hauck opened the museum in Golden in 1959, at a time when the mountain lines were dying fast: the Uintah Railway had closed in 1939, the Silverton Northern in 1942, the Midland Terminal in 1949 and the Rio Grande Southern in 1951. Richardson put up a copy of a narrow gauge depot to be the main building, laid track with volunteers for his first 50 pieces of equipment, and ran the Iron Horse Motel on the grounds to pay the bills. The motel stood where the roundhouse is today.",
+     "A nonprofit foundation took over in 1964. Richardson retired in 1991, and the buildings families walk past on a Polar Express night came soon after: the research library in 1997, the loop of track the train circles in 1999, and the roundhouse and turntable in 2000."
+    ]
+   },
+   {
+    "h": "What you are walking past in the dark",
+    "p": [
+     "The five-stall roundhouse is a working shop named for Hauck, and the museum says its volunteer machinists, carpenters, painters and upholsterers put in more than 1,200 hours a month there. The turntable in front of it is 74 feet long and was built in 1900 by the American Bridge Company; it came from the end of a Burlington branch line at St. Francis, Kansas, and is balanced so well that two people can turn a locomotive by pushing.",
+     "The water tank that fills the steam engines holds about 10,000 gallons and is called No Agua, after a water stop on the Rio Grande's Chili Line in New Mexico. Somewhere in the yard are three of the seven Galloping Geese, the railcars the Rio Grande Southern made by setting a freight box on a car frame, and Burlington No. 5629, built in 1940 and the largest steam engine on the property. A show night leaves no time to tour any of it, so if the children want more, come back on a regular museum day.",
+     "A daytime visit also turns up the engines with the best stories. Denver, Leadville & Gunnison No. 191, built by Baldwin early in 1880, is the oldest steam locomotive in the state. Rio Grande Southern No. 20 was built in 1899 and named Portland after a Cripple Creek gold mine. Manitou & Pikes Peak No. 1 has a toothed wheel underneath that grips a rack in the track, which is how it climbed grades of up to 25 percent. Rio Grande diesel No. 5771 pulled the Rio Grande Zephyr between Denver and Salt Lake City until 1983, and in 1984 it and No. 5762 took the Ski Train from Denver to Winter Park."
+    ]
    }
   ],
   "qa": [
@@ -114,15 +136,26 @@
    [
     "Is parking free at the Colorado Railroad Museum Polar Express?",
     "Yes. Parking at 17155 W. 44th Avenue in Golden is free; check-in is across from the main driveway gate."
+   ],
+   [
+    "Which steam engine pulls the Polar Express at the Colorado Railroad Museum?",
+    "The museum says Denver & Rio Grande Western No. 491, built in Colorado in 1928, serves its large events including The Polar Express, alongside No. 346, built in 1881."
+   ],
+   [
+    "When did the Colorado Railroad Museum open?",
+    "Robert W. Richardson and Cornelius W. Hauck opened it in Golden in 1959. The roundhouse and turntable were finished in 2000."
    ]
   ],
   "teaser": "Golden's Polar Express is a three-act night: a cabaret and Hot Chocolate show in a heated pavilion, a coal-fired steam train to the North Pole, then a personal visit with Santa. It has sold out ahead every year since 2020.",
   "sources": [
    "https://coloradorailroadmuseum.org/polar-express/",
    "https://coloradorailroadmuseum.org/polar-express/faq/",
-   "https://coloradorailroadmuseum.org/museum-history/"
+   "https://coloradorailroadmuseum.org/museum-history/",
+   "https://coloradorailroadmuseum.org/locomotives/",
+   "https://coloradorailroadmuseum.org/roundhouse/",
+   "https://coloradorailroadmuseum.org/railyard/"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier."
  },
  "co-antonito": {

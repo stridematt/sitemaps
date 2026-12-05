@@ -129,6 +129,27 @@
      "Polar Express tickets are not refundable, including for missed trains or bad weather. If you cancel, you get an in-house credit that never expires and can be used on the railroad's other trains, such as the Frostburg Flyer up Helmstetter's Curve to Frostburg, the winter brunch trains or the summer ice cream trains, but not on a future Polar Express.",
      "Wheelchairs can be carried only in standard coach, boarding at the Cumberland depot, because the historic cars are not all accessible. Contact the ticket office before booking so it can plan for you."
     ]
+   },
+   {
+    "h": "The 1913 station you board from",
+    "p": [
+     "The depot at 13 Canal Street is worth a look before the conductor calls. The Western Maryland Railway put it up in 1913 to a design by the Baltimore architect C. M. Anderson, on ground made by filling in the basin where the Chesapeake and Ohio Canal ended. It is a long brick block, nine bays by three, that shows two tall floors to the tracks and three to the town. On June 15, 1913 the railroad began daily through trains between Baltimore and Chicago by way of Cumberland, and for some years its best trains, the Chicago Limited and the Baltimore Limited, carried Pullman sleeping cars.",
+     "The passenger trains thinned out after the Depression. Service to Baltimore ended in 1953 and the last local trains, to Elkins, West Virginia, stopped in 1959. Railroad dispatchers kept working upstairs until 1976, then the building was leased and later sold to a tire company as a warehouse, and the city finally bought it for one dollar. It went on the National Register of Historic Places on June 19, 1973, was partly restored in 1990 for the new scenic railroad, and was fully restored after the Canal Place authority was set up in 1996. The National Park Service's visitor center for the C&O Canal is on the first floor."
+    ]
+   },
+   {
+    "h": "No. 1309, the last steam engine Baldwin built for an American railroad",
+    "p": [
+     "The engine the railroad hopes to put on some Polar Express trains is famous in its own right. Baldwin Locomotive Works finished No. 1309 in November 1949 for the Chesapeake & Ohio, the last steam locomotive it built for domestic service. The C&O had ordered 25 of the type in 1948 to move coal, then cut the order to ten when coal traffic fell in 1949, and 1309 was the tenth. It is a 2-6-6-2 Mallet, an articulated design with two sets of driving wheels that uses its steam twice, and with its tender it weighs about 643,000 pounds.",
+     "It worked the coal fields of West Virginia and Kentucky for only seven years, was retired in 1956, sat near a roundhouse at Peach Creek, West Virginia, and went on outdoor display at the B&O Railroad Museum in Baltimore in 1975. Western Maryland Scenic bought it in 2014 for its scrap value, $50,000, and shipped it to Cumberland in pieces on two heavy flatcars. The rebuild at the railroad's shop in Ridgeley, West Virginia, just across the Potomac, took years longer than planned. No. 1309 moved under its own steam on December 31, 2020, crossed the river under steam for the first time on November 19, 2021, and pulled its first passengers that December."
+    ]
+   },
+   {
+    "h": "A main line turned excursion railroad",
+    "p": [
+     "The Western Maryland Railway ran from 1852 to 1983. It reached Cumberland in 1906, and the scenic trains use the line it then built west, known as the Connellsville Extension. Excursions began in 1988, when Jack Showalter's Allegany Central Railroad started running steam and diesel trips from Cumberland up to Frostburg behind two former Canadian Pacific steam engines. At the end of 1991 the operation took the name Western Maryland Scenic Railroad.",
+     "Rail fans know the line for Helmstetter's Curve, the big bend on the climb to Frostburg where Showalter's engines were photographed every week, and where No. 1309 made her test runs in 2021."
+    ]
    }
   ],
   "qa": [
@@ -151,15 +172,27 @@
    [
     "Where can we stay for the Cumberland Polar Express?",
     "The Fairfield Inn & Suites is a three-minute walk from the station and offers special rates, and the Wills Hotel is about five minutes away in downtown Cumberland."
+   ],
+   [
+    "How old is the Polar Express station in Cumberland, Maryland?",
+    "The Western Maryland Railway Station at 13 Canal Street opened in 1913 and has been on the National Register of Historic Places since 1973."
+   ],
+   [
+    "What is locomotive 1309 at the Western Maryland Scenic Railroad?",
+    "A 2-6-6-2 Mallet built by Baldwin in November 1949 for the Chesapeake & Ohio, the last steam locomotive Baldwin built for domestic service. The scenic railroad bought it in 2014 and returned it to steam in December 2020."
    ]
   ],
   "teaser": "Western Maryland's Polar Express leaves downtown Cumberland through Christmas Eve, with seats from a $40 coach chair to an eight-top in the dome car. Late 8:30 pm coach trains help on sold-out peak nights.",
   "sources": [
    "https://wmsr.com/the-polar-express-train-ride",
    "https://wmsr.com/faqs-polar-express-train-ride",
-   "https://wmsr.com/our-history"
+   "https://wmsr.com/our-history",
+   "https://en.wikipedia.org/wiki/Cumberland_station_(Western_Maryland_Railway)",
+   "https://en.wikipedia.org/wiki/Western_Maryland_Scenic_Railroad_1309",
+   "https://wmsr.com/1309-restoration/",
+   "https://www.hmdb.org/m.asp?m=139111"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "If the evening trains on your date are gone, look for the 8:30 pm coach-only value departures the railroad adds on peak dates."
  },
  "md-colesville": {
