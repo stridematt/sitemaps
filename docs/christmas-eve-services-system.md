@@ -332,6 +332,11 @@ as rules so the next build does not pay for them again.
 16. **Every YouTube field is read from YouTube on the day** (title, upload date, duration, channel id). A scheduled
     livestream is not a video yet: add it after it becomes a replay.
 
+16b. **The live database can hold rows the repo no longer produces.** The SQL files upsert and never delete, so a church
+    whose id changed leaves its old row behind (same name, no page). Code that reads `ce_churches` must expect two rows
+    for one church: the row with a page wins. This doubled Plymouth Church's times on the city guide for a day, and a
+    simulation with repo data could not see it. After a fix that reads the database differently, check the live page.
+
 ### Church page behaviour
 
 17. **An ad element inside a hidden box does not load.** Create the ad slot at the moment it becomes visible (the

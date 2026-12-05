@@ -49,6 +49,9 @@
   // ---- the city page agrees with itself ----
   const cards = [...city.d.querySelectorAll('article.c2-card')], okCards = cards.filter((c) => c.querySelector('.c2q-st.ok'));
   const rows = [...city.d.querySelectorAll('details.c2q-all tbody tr')];
+  const rowKeys = rows.map((r) => nameKey(r.querySelector('th').textContent) + '@' + ((r.querySelector('time') || { getAttribute: () => '' }).getAttribute('datetime') || '').slice(11, 16));
+  check(new Set(rowKeys).size === rowKeys.length, 'city: no service is in the times table twice (' + rowKeys.filter((k, i) => rowKeys.indexOf(k) !== i).join(', ') + ')');
+  check(okCards.filter((c) => !c.querySelector('h3 a')).every((c) => !rows.some((r) => r.querySelector('th a') && nameKey(r.querySelector('th').textContent) === nameKey(c.querySelector('h3').textContent))), 'city: a church with a page has its card linked');
   const il = city.of('ItemList').find((l) => (l.itemListElement || []).some((e) => e.item && /Church|Cathedral|Chapel|PlaceOfWorship/.test(String(e.item['@type']))));
   const ilNames = il ? il.itemListElement.map((e) => nameKey(e.item && e.item.name)) : [];
   check(!!il, 'city: church ItemList exists in the schema');
