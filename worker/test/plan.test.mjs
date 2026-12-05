@@ -184,6 +184,13 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   w0.document.querySelector("#ev-a .rpl-q").click();
   const link = w0.RallyPlan.link();
   assert.ok(link.includes("&gl=" + list + "&gf=Emma"), "the sender's link carries the wish list");
+  { // city guides route to the gift page like every other page, and the Amazon link carries our tag
+    w0.RallyPlan.open();
+    const g = w0.document.querySelector(".rpl-sheet .rpl-gift");
+    assert.equal(g.getAttribute("data-gift-card"), "list");
+    assert.equal(g.querySelector(".rpl-gift__go").getAttribute("href"), "/best-christmas-gifts-for-kids#my-list", "routes to the gift page");
+    assert.match(g.querySelector(".rpl-gift__cart").getAttribute("href"), /AssociateTag=rallytakesthe-20&ASIN\.1=B0AAAAAAA1/, "the Amazon link is our affiliate link");
+  }
   const w = await run(link.replace("https://www.rallytakesthetrain.com", ""), body);
   await wait(300);
   const d = w.document, g = d.querySelector('.rpl-sheet .rpl-gift[data-gift-card="shared"]');

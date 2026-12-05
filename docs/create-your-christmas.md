@@ -18,7 +18,8 @@ able to add anything to it and should understand what it is.
 | v2.3 | Watch Christmas live opens the visitor's own city | #461 | Merged Dec 4 2026 |
 | v2.4 | Add to plan and See event on Christmas Live videos | this PR | Waiting for merge |
 | v2.5 | Gifts card in the plan, linked both ways with the gift list | #558 | Merged Dec 4 2026 |
-| v2.6 | Wish list in the plan's share link, a day to order gifts by, pre-filled gift ages | this PR | Waiting for merge |
+| v2.6 | Wish list in the plan's share link, a day to order gifts by, pre-filled gift ages | #560 | Merged Dec 4 2026 |
+| v2.7 | City guides showed only the book in the plan's gift spot | #562 | Merged, then undone the same day: every page routes to the gift page with our Amazon affiliate link |
 
 ## Why v1 wasn't used
 
