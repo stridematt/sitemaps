@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -45,5 +45,16 @@ t("rows: each event's Watch live opens on its own town; the rest on the page's c
   assert.equal((o.match(/\?city=houston-tx" data-md-live data-mode="live">Watch live/g) || []).length, 1);
   assert.match(o, /\?city=houston-tx" data-md-live>Preview/);   // Katy has no videos: the page's city
   assert.match(o, /<p class="rtt-ag__sum">Sum<\/p><a class="rtt-golive"[^>]*data-rtt-live-cta="today_top"/);
+});
+t("Christmas Live: the gift guide card takes the top ad slot, once, in the page's HTML", () => {
+  const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
+  const o = liveGifts(pg);
+  assert.match(o, /<\/header>\n<style id="rtt-live-gifts-css">[\s\S]*<aside id="rtt-live-gifts"[\s\S]*<\/script>\n\n<div class="rally-globe"/, "between the header and the globe");
+  assert.match(o, /aside\.rtt-ad\.rtt-ad--top\{display:none!important\}/, "the top ad slot is hidden on this page");
+  assert.equal((o.match(/data-lg="\d+"/g) || []).length, 10, "an age button for 1 to 10");
+  assert.ok(o.includes('href="/best-christmas-gifts-for-kids?q=gifts&amp;age=7" data-lg="7"') && o.includes('href="/best-christmas-gifts-for-kids" data-lg="all"'));
+  assert.match(o, /html\.rtt-adfree #rtt-live-gifts\{display:none\}/, "pass holders do not see it");
+  assert.equal(liveGifts(o), o, "once");
+  assert.equal(liveGifts("<html><body><p>x</p></body></html>"), "<html><body><p>x</p></body></html>", "no header: untouched");
 });
 console.log(n, "live link tests passed");

@@ -114,3 +114,49 @@ export function livePage(html, path, G, extra) {
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + LIVE_CLICK_JS + out.slice(b);
   return out;
 }
+
+/* Dec 4 2026 (Matt: "swap this ad on the top of Christmas Live and put a super mobile friendly, enticing CTA button to
+   drive people to the gift guides"). On the Christmas Live page only: the top ad slot (the house banner or the Google
+   banner that the site's ad script puts under the page header) is hidden, and this card takes its place, in the page's
+   HTML so nothing moves. One tap on an age opens the gift finder already showing gifts for that age. Ad-free pass
+   holders do not see it (html.rtt-adfree). */
+export const LIVE_GIFTS_HTML = `<style id="rtt-live-gifts-css">
+aside.rtt-ad.rtt-ad--top{display:none!important}
+#rtt-live-gifts{box-sizing:border-box;max-width:900px;margin:18px auto 22px;padding:18px 20px 20px;border-radius:22px;background:radial-gradient(120% 140% at 100% 0%,#24376b 0%,#16244a 62%);color:#fff;font-family:Nunito,system-ui,-apple-system,sans-serif;text-align:left;box-shadow:0 10px 26px rgba(15,20,45,.22)}
+#rtt-live-gifts *{box-sizing:border-box}
+html.rtt-adfree #rtt-live-gifts{display:none}
+#rtt-live-gifts .lg-top{display:flex;align-items:center;gap:14px}
+#rtt-live-gifts .lg-ic{flex:none;width:52px;height:52px;border-radius:50%;background:#f2c14e;color:#16244a;display:flex;align-items:center;justify-content:center}
+#rtt-live-gifts .lg-k{margin:0 0 2px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#f2c14e}
+#rtt-live-gifts .lg-h{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px;line-height:1.2;color:#fff}
+#rtt-live-gifts .lg-h em{font-style:italic;color:#f2c14e}
+#rtt-live-gifts .lg-p{margin:10px 0 0;font-size:16px;line-height:1.5;color:#dfe5f3}
+#rtt-live-gifts .lg-q{margin:14px 0 8px;font-size:14px;font-weight:800;color:#fff}
+#rtt-live-gifts .lg-ages{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
+#rtt-live-gifts .lg-ages a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff!important;font-weight:800;font-size:18px;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+#rtt-live-gifts .lg-ages a:hover,#rtt-live-gifts .lg-ages a:focus-visible{background:#f2c14e;border-color:#f2c14e;color:#16244a!important;outline:0}
+#rtt-live-gifts .lg-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin:14px 0 0;padding:12px 20px;border-radius:999px;background:#f2c14e;color:#16244a!important;font-weight:800;font-size:17px;text-decoration:none!important;box-shadow:0 6px 16px rgba(242,193,78,.28)}
+#rtt-live-gifts .lg-go:hover{background:#ffd56a}
+#rtt-live-gifts .lg-go:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(min-width:940px){#rtt-live-gifts .lg-ages{grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}}
+@media(min-width:760px){#rtt-live-gifts{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:8px 32px;align-items:center;padding:22px 28px}#rtt-live-gifts .lg-r .lg-q{margin-top:0}#rtt-live-gifts .lg-h{font-size:26px}}
+@media(max-width:759px){#rtt-live-gifts{margin:14px 12px 18px}#rtt-live-gifts .lg-h{font-size:22px}}
+@media(max-width:480px){#rtt-live-gifts .lg-p{display:none}#rtt-live-gifts .lg-q{margin-top:12px}}
+</style>
+<aside id="rtt-live-gifts" aria-label="Christmas gift guides" data-nosnippet>
+<div class="lg-l"><div class="lg-top"><span class="lg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11" rx="1.5"/><path d="M2.5 6h19v3h-19zM12 6v14M12 6c-1.500-3-5-3.500-5-1.200C7 6 9.500 6 12 6zm0 0c1.500-3 5-3.500 5-1.200C17 6 14.500 6 12 6z"/></svg></span>
+<div><p class="lg-k">Christmas gift guides<span id="rtt-live-gifts-d"></span></p><p class="lg-h">Find the perfect gift in <em>one tap</em></p></div></div>
+<p class="lg-p">Kelsey&rsquo;s picks for every age from 1 to 10: trains, books, games and STEM. Save the ones you like to a list.</p></div>
+<div class="lg-r"><p class="lg-q" id="rtt-live-gifts-q">How old are they?</p>
+<ul class="lg-ages" aria-labelledby="rtt-live-gifts-q">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `<li><a href="/best-christmas-gifts-for-kids?q=gifts&amp;age=${n}" data-lg="${n}" aria-label="Gifts for age ${n}">${n}</a></li>`).join("")}</ul>
+<a class="lg-go" href="/best-christmas-gifts-for-kids" data-lg="all">See all the gift guides <span aria-hidden="true">&rarr;</span></a></div>
+</aside>
+<script data-cfasync="false" id="rtt-live-gifts-js">(function(){try{var b=document.getElementById('rtt-live-gifts');if(!b)return;var n=new Date(),x=new Date(n.getFullYear(),11,25),d=Math.ceil((x-n)/864e5),e=document.getElementById('rtt-live-gifts-d');if(e&&d>0&&d<=45)e.textContent=' \\u00b7 '+d+(d===1?' day':' days')+' to go';b.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('[data-lg]');if(!a)return;try{sessionStorage.setItem('rgs_from','live')}catch(x){}if(typeof gtag==='function')gtag('event','live_gift_cta',{age:a.getAttribute('data-lg')})})}catch(e){}})();</script>`;
+export function liveGifts(html) {
+  const out = String(html);
+  if (out.includes('id="rtt-live-gifts"')) return out;
+  const m = /<header id="rlg-top">[\s\S]{0,20000}?<\/header>/.exec(out);
+  if (!m) return out;
+  const at = m.index + m[0].length;
+  return out.slice(0, at) + "\n" + LIVE_GIFTS_HTML + out.slice(at);
+}
