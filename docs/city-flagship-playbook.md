@@ -735,10 +735,18 @@ All of it lives in the cloud workspace under `/home/claude` (keep it there betwe
 4. **Build the post**: `batch/build_city.sh <slug> <state>-events <city> <ST> "<City>"` runs `finalize.py` (new cards'
    JSON-LD from their event pages in `/home/claude/evcache/`), `apply_fixes.py` (price and date fixes) and
    `assemble.py` (new stored HTML) and prints any dangling `#ev-` link and the size.
+   Since batch 8 it also drops season-planner rows that link to a card no longer on the page, and points the
+   TL;DR's `#free-events` links at the card list (`#city-<slug>`) when the old post has no free and paid split
+   (Saint Paul). Then check the live page for any `#` link with no matching id.
 5. **Publish** (admin tab): new state collection if needed (section 0.1.1), then POST the post into it with the old
    post's layout and the new HTML, PUT its `seoData`, `publishOn` today.
 6. **Repo**: `batch/mk_batchN.py` writes `tools/moves/batchN.sql`, adds the paths to `EXT_PAGES` and the new states'
    routes to `images-worker/wrangler.toml`. Matt merges, runs the SQL with wrangler and deploys the images Worker.
+
+Done so far: batch 8 (Dec 5 2026, PR #578): Shreveport, Memphis, Virginia Beach, Syracuse, Riverside, Omaha, Mesa,
+Minneapolis, Hartford, Buffalo, Stockton, South Bend, Fresno, Cleveland, Topeka, Santa Rosa, Port Saint Lucie,
+Port Orange, Naperville, Saint Paul. New state collections: nebraska-events `6b1462a878c1bd2bcec334f6`,
+minnesota-events `6b14634c78c1bd2bcec344af`, connecticut-events `6b1463a59436e3519b1e7bf3`.
 
 ---
 
