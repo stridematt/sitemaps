@@ -233,6 +233,10 @@ Under 600px wide: result cards put "Check price on Amazon" and a "Save" pill sid
 
 The outing planner shows a Gifts card that sends plan users to the hub, and the gift list shows the visitor's plan. Details and tracking are in `docs/create-your-christmas.md` ("Gifts in the plan"). On the gift side: `#my-list` now opens the list on a hash change as well as on load, and gift events carry `entry: plan` for visits that came from the plan.
 
+## Christmas Live sends people to the gift guides (Dec 4 2026)
+
+On `/christmas-live-around-the-world` the Worker (`liveGifts()` in `worker/src/livelink.js`) hides the top ad slot (the house banner or Google banner under the page header) and puts a gift guide card there instead, in the page's HTML: "Find the perfect gift in one tap", age buttons 1 to 10 (each opens the hub already searched for that age) and "See all the gift guides". Ad-free pass holders do not see it. Clicks send `live_gift_cta` (age) and tag the visit, so the gift events that follow carry `entry: live`. To bring the old banner back, remove the `liveGifts` call in `worker/src/index.js`.
+
 ## SEO titles and descriptions on the 80 age guides (Dec 4 2026)
 
 Titles and descriptions were rewritten from Search Console data. The full record, with old values and how to roll back, is in `docs/gift-seo-changes.md`.
