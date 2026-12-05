@@ -29,6 +29,27 @@
      "Tickets are non-refundable. To reschedule, contact the reservations office at least four days before your trip. Walker's Shortbread and hot chocolate are served, and the cookies are not guaranteed nut free; you can bring your own treat and the dancing chefs will deliver it to your child. This is not a dining train, so eat before or after.",
      "A lift serves the first class and deluxe cars. First class takes wheelchairs of any size, and two first class cars have accessible restrooms; book a First Class Wheelchair ticket. The two deluxe cars each take up to two wheelchairs no wider than 26 inches, with no accessible restroom. Standard and premium seating both involve stairs."
     ]
+   },
+   {
+    "h": "A depot older than the canal beside it",
+    "p": [
+     "Trains have stopped at this spot since 1848, when the Cape Cod Branch Railroad built a station it called Cohasset Narrows. The Old Colony Railroad renamed it Buzzards Bay on August 1, 1879. The Old Colony liked to dress up its stations, and by 1891 this one had a flower garden around a 12 foot fountain stocked with goldfish, turtles and frogs.",
+     "The station building on the site was put up by the New York, New Haven and Hartford Railroad in 1912, when the water beside it was still the Monument River. The river was dug out to make the Cape Cod Canal, which opened in 1916, and the tracks and junction were rearranged around it. The depot once stood right at the rails; so much extra track has been lifted since that it now sits back from the line. The state refurbished it in 1988, and it doubles as an office and seasonal visitor center for the local chamber of commerce. An old interlocking tower still stands on the site."
+    ]
+   },
+   {
+    "h": "The lift bridge at the end of the platform",
+    "p": [
+     "The tall steel towers next to the depot belong to the Cape Cod Canal Railroad Bridge, and they are hard to miss. It is a vertical lift bridge: the 544 foot span rides up and down between towers 271 feet high, balanced by a counterweight of about 1,100 tons at each end, and leaves 135 feet of clearance for ships when it is raised. Work began on December 18, 1933 as a Public Works Administration job and the bridge opened on December 29, 1935, replacing a bascule bridge built in 1910.",
+     "When it was finished it had the longest vertical lift span in the world, and it is still the second longest in the United States. The Army Corps of Engineers owns and runs it along with the canal, and rebuilt its cables and machinery in a $30 million overhaul finished in 2003. If you arrive the 45 minutes early that the railroad asks for, you have time to show it to the children from the depot grounds."
+    ]
+   },
+   {
+    "h": "Who has run trains here",
+    "p": [
+     "The route is the Cape Main Line, now owned by the state transportation department. Three railroads in turn ran regular passenger trains on it from 1854 to 1959, the last of them the New Haven, which ran daily Boston trains and seasonal day and night Cape Codder trains to New York. Amtrak brought the Cape Codder name back from 1986 to 1996.",
+     "Cape Cod Central Railroad was founded in 1999 to carry on the tourist trains after an earlier operator stopped in 1998. It belongs to Cape Rail Inc., which also runs the freight on the line through the Massachusetts Coastal Railroad. Cape Rail was sold to the Iowa Pacific in 2012 and became independent again after that company's bankruptcy. In 2018 the railroad bought two former New Haven FL9 locomotives from the Connecticut transportation department. Most of its trains start from Hyannis, with some from Buzzards Bay and West Barnstable."
+    ]
    }
   ],
   "qa": [
@@ -51,14 +72,25 @@
    [
     "When do the Cape Cod Polar Express trains leave?",
     "At 2 pm on select matinee dates, and at 4:30 and 7 pm, with a 6 pm train on some Thursdays, from Buzzards Bay on select days November 22 to December 23."
+   ],
+   [
+    "How old is the Buzzards Bay train station?",
+    "The present depot was built by the New Haven Railroad in 1912. A station has stood there since 1848, when it was called Cohasset Narrows."
+   ],
+   [
+    "What is the big bridge next to the Buzzards Bay Polar Express depot?",
+    "The Cape Cod Canal Railroad Bridge, a vertical lift bridge with a 544 foot span that opened on December 29, 1935."
    ]
   ],
   "teaser": "Cape Cod's Polar Express leaves Buzzards Bay for a 90-minute trip north to a secret North Pole, with seats from double-decker rows to booths upstairs in a dome car. The 2 pm matinees cost less and suit toddlers.",
   "sources": [
    "https://www.capetrain.com/rides/the-polar-express-train-ride/",
-   "https://www.capetrain.com/about/polar-express-frequently-asked-questions/"
+   "https://www.capetrain.com/about/polar-express-frequently-asked-questions/",
+   "https://en.wikipedia.org/wiki/Buzzards_Bay_station",
+   "https://en.wikipedia.org/wiki/Cape_Cod_Canal_Railroad_Bridge",
+   "https://en.wikipedia.org/wiki/Cape_Cod_Central_Railroad"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Keep the whole party in one class and one reservation; two classes ride in two different cars, and seats cannot be changed at the depot."
  },
  "ma-adams": {

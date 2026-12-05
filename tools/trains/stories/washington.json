@@ -42,6 +42,27 @@
      "Tickets cannot be refunded, cancelled or moved to other dates. You can give them to another family, who must bring the transaction number matching the buyer's last name. Trains run Fridays in December at 4:30 and 7 pm and weekends at 2, 4:30 and 7 pm.",
      "The railroad began in 1986, when Chehalis residents set out to restore a 1916 Baldwin logging locomotive, Cowlitz, Chehalis & Cascade No. 15, that had sat in a city park for 30 years. Passenger trains started in 1989. No. 15 needs specialized repairs and is not running, so the Polar Express is pulled by diesel No. 6; the steam engine is on display at the depot."
     ]
+   },
+   {
+    "h": "The Old Lady's first 70 years",
+    "p": [
+     "Locals call No. 15 the Old Lady. Baldwin built her in Philadelphia in 1916 as No. 200 for the Clear Lake Lumber Company in Skagit County. When the payments were missed she was repossessed and sold to the Cowlitz, Chehalis & Cascade, which gave her the number she still wears. She is reported to have come to Chehalis in 1926, was retired in 1955 and was parked in Recreation Park.",
+     "What started the railroad was a visit to town by the Mt. Rainier Scenic Railroad, which gave Chehalis residents the idea of running their own engine. They hauled No. 15 to that railroad's shops in Mineral, and the restoration, paid for with about $100,000 in grants, donations and volunteer labor, was finished on April 28, 1989. She was found in early 2019 to have serious boiler damage. A 2024 evaluation put the cost of restoring each of the museum's two steam locomotives at about $1 million, which is why your children will see her standing still."
+    ]
+   },
+   {
+    "h": "A line that has been washed out and rebuilt",
+    "p": [
+     "The route was laid by the Puget Sound & Willapa Harbor Railway and opened on November 8, 1915, later becoming part of the Milwaukee Road. The excursion trains have about 10 miles of it, across farmland and over wooden trestles above the Chehalis River and the Newaukum. When trains began in 1989 the track still belonged to Weyerhaeuser; in 1996 the Port of Chehalis helped the railroad buy it with a $420,000 state transportation grant.",
+     "The rivers have not been kind to it. The floods of December 2007 did heavy damage, repaired with a $1.5 million federal grant, and washouts struck again in February 2022. A month later the museum lost its liability insurance after two collisions and stopped running altogether. It reopened in 2023, replaced more than 1,000 ties and retamped the line, reached an operating agreement with the Goose Lake Railway, and began carrying passengers again in April 2024."
+    ]
+   },
+   {
+    "h": "Why every seat is gone",
+    "p": [
+     "The comeback explains the sold out sign. In 2025 the museum reported more than 10,100 tickets sold across its excursions and events, close to its record of 10,250 riders in 2006, and about four of every five riders came from outside Lewis County. A Polar Express with tables for four and a single business car does not have many seats to go around.",
+     "More is coming. The museum owned an 85 foot turntable that it never installed, because the yard is low ground that floods, and it has traded it to the Northwest Railway Museum in Snoqualmie for a 1950s Pullman coach built for the Santa Fe. The coach arrived in August 2026. The depot stands just south of the Veterans Memorial Museum, close to Interstate 5 and State Route 6, and No. 15 is on display there even in a year when you could not get tickets."
+    ]
    }
   ],
   "qa": [
@@ -68,14 +89,23 @@
    [
     "What do children get on the Chehalis Polar Express?",
     "Hot chocolate and a chocolate peppermint cookie, a golden ticket to keep and, from Santa on the ride home, a silver sleigh bell. First-class passengers also get a souvenir mug."
+   ],
+   [
+    "Why is steam engine No. 15 not pulling the Chehalis Polar Express?",
+    "Serious boiler damage was found in early 2019. A 2024 evaluation put restoration at about $1 million for each of the museum's two steam locomotives."
+   ],
+   [
+    "Did the Chehalis-Centralia Railroad close?",
+    "It stopped running in March 2022 after losing its insurance, reopened the museum in 2023 and resumed train rides in April 2024."
    ]
   ],
   "teaser": "Washington's Polar Express rolls out of Chehalis in 1920s coaches with a table for every family, and a private business car for groups. Sold out for 2026; 2027 tickets go on sale September 1.",
   "sources": [
    "https://steamtrainride.com/the-polar-express/",
-   "https://steamtrainride.com/about-our-history/"
+   "https://steamtrainride.com/about-our-history/",
+   "https://en.wikipedia.org/wiki/Chehalis%E2%80%93Centralia_Railroad"
   ],
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "tip": "Note non-dairy, vegan or gluten-free needs in the comment box when you book; the railroad can provide all three."
  },
  "wa-elbe": {
