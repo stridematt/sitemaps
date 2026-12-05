@@ -290,3 +290,59 @@ await t('titles: full form up to 80 characters, then the suffix goes; a name tha
   assert.equal(tr.head.title, 'Christmas Eve at Trinity Church Wall Street, New York, NY (2026): service times');
 });
 
+await t('phone layout: nothing can push the page wider than the screen, and sticky bars respect the site header and the site bottom bar', async () => {
+  assert.match(CHURCH_CSS, /\.cp-hero>\*,[^{]*\{min-width:0\}/, 'the visually hidden one-line heading must not set the width of the hero column');
+  assert.match(CHURCH_CSS, /\.cp-next\{position:sticky;top:var\(--cp-top,0px\)/);
+  assert.match(CHURCH_CSS, /\.cp-bar\{[^}]*bottom:var\(--cp-bot,0px\)/);
+  assert.match(CHURCH_JS, /--cp-top/);
+  assert.match(CHURCH_JS, /--cp-bot/);
+  assert.match(CHURCH_CSS, /@media\(max-width:759px\)\{[^@]*min-height:44px/, 'touch targets are at least 44px on phones');
+});
+
+await t('accessibility: no second <main>, each ad landmark has its own name, the share sheet keeps focus', async () => {
+  const r = await renderChurchPage(env, TRIN);
+  assert.doesNotMatch(r.block, /<main[\s>]/, 'the site already has the page\'s <main>');
+  const labels = [...r.block.matchAll(/<aside class="cp-ad" aria-label="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(new Set(labels).size, labels.length);
+  assert.match(CHURCH_JS, /e\.key==='Tab'/);
+  assert.match(CHURCH_CSS, /\.cp :focus-visible\{outline:3px solid/);
+});
+
+await t('watch comes first: an open module under the hero with the player, live status, a reminder and the subscribe button', async () => {
+  const r = await renderChurchPage(env, TRIN), b = r.block;
+  const w = b.indexOf('<section class="cp-watch"'), j = b.indexOf('class="cp-jump"'), s1 = b.indexOf('id="cp-t"');
+  assert.ok(w > 0 && w < j && j < s1, 'hero, then watch, then the section links and the services');
+  const mod = b.slice(w, b.indexOf('</section>', w));
+  assert.doesNotMatch(b.slice(0, w).slice(-200), /<details/, 'not inside a collapsed section');
+  assert.match(mod, /<h2 id="cp-w" tabindex="-1">Watch Christmas Eve at Trinity Church Wall Street<\/h2>/);
+  assert.match(mod, /id="cp-live" hidden>Live now</);
+  assert.match(mod, /id="cp-wstat" role="status">Livestreamed on Christmas Eve: 3:00 PM/);
+  assert.match(mod, /id="cp-pf"><button type="button" class="cp-play" id="cp-play" data-id="rb84ZE1Jb2A"/);
+  assert.match(mod, /id="cp-remind" href="https:\/\/calendar\.google\.com/);
+  assert.match(mod, /sub_confirmation=1[^>]*>Watch online and subscribe on YouTube/);
+  assert.match(b, /<nav class="cp-bar" aria-label="Quick actions"><button type="button" id="cp-barw" class="w">Watch<\/button>/);
+  const d = JSON.parse(b.match(/id="cp-data">(.*?)<\/script>/)[1]);
+  assert.equal(d.live.ch, 'UCZHjfd7-fmlTSYdvFFfS9qQ');
+  assert.equal(d.live.v, '');
+  assert.ok(d.svc.some((x) => x.s === 1), 'the client knows which services are streamed');
+  assert.match(CHURCH_JS, /embed\/live_stream\?channel=/, 'at service time the channel\'s live broadcast plays in place');
+  assert.match(CHURCH_JS, /IntersectionObserver/, 'the playing video stays in view as a small pinned player');
+});
+
+await t('a broadcast the church has scheduled on YouTube plays as the live video and is marked as a broadcast in the schema', async () => {
+  const run = (q) => env.EVENTS_DB.prepare(q).all().catch(() => {});
+  await run("INSERT INTO ce_videos (video_id, church_id, channel_id, title, description, published_at, duration_sec, kind, christmas_year, rank, note, verified_on, source_url) VALUES ('LIVE2026xxx', '" + TRIN + "', 'UCZHjfd7-fmlTSYdvFFfS9qQ', 'Christmas Eve 2026 live', 'Live from Trinity', '2026-12-24T17:00:00-05:00', 5400, 'livestream', 2026, 0, 'Live', '2026-12-20', 'https://www.youtube.com/watch?v=LIVE2026xxx') RETURNING video_id");
+  try {
+    const r = await renderChurchPage(env, TRIN), d = JSON.parse(r.block.match(/id="cp-data">(.*?)<\/script>/)[1]);
+    assert.equal(d.live.v, 'LIVE2026xxx');
+    assert.equal(d.live.vs, '2026-12-24T17:00:00-05:00');
+    assert.match(r.block, /id="cp-play" data-id="rb84ZE1Jb2A"/, 'before the broadcast the player still offers the replay');
+    assert.doesNotMatch(r.block, /class="cp-vi" data-id="LIVE2026xxx"/, 'the scheduled broadcast is not listed among the replays');
+    const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
+    const v = ld['@graph'].find((n) => n['@type'] === 'VideoObject' && n.embedUrl.endsWith('LIVE2026xxx'));
+    assert.equal(v.publication.isLiveBroadcast, true);
+    assert.equal(v.publication.startDate, '2026-12-24T17:00:00-05:00');
+    assert.equal(v.publication.endDate, '2026-12-24T23:30:00.000Z');
+  } finally { await run("DELETE FROM ce_videos WHERE video_id = 'LIVE2026xxx' RETURNING video_id"); }
+});
+
