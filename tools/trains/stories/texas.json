@@ -91,6 +91,27 @@
      "Tickets can be cancelled up to 30 days before departure for a refund minus $20 a ticket. Inside 30 days they are forfeited. Rescheduling costs $20 a ticket and is not allowed within 14 days of the original date.",
      "One coach is ADA compliant and must be booked by phone with the reservations desk; walkers and wheelchairs, but not motorized chairs or scooters, are allowed only in that car, and passengers in the other cars must be able to walk to their seats. Before or after the ride, Roundhouse 1909 at the Palestine depot sells railroad and East Texas souvenirs."
     ]
+   },
+   {
+    "h": "A prison railroad that became a state park",
+    "p": [
+     "The Texas State Railroad exists because of an iron smelter. The state opened a penitentiary at Rusk in 1883 and had inmates build a railroad to bring in raw materials for the furnace there. The track reached Maydelle in 1906 and Palestine in 1909, 25 miles from end to end. The state tried running freight and passenger trains over it and lost money, gave up regular service in 1921, and leased the line to other railroad companies until 1969.",
+     "In 1972 the legislature handed the railroad to the Texas Parks and Wildlife Department to run as a state park. The legislature named it the official Railroad of Texas in 2003."
+    ]
+   },
+   {
+    "h": "Why a private company runs the state's train",
+    "p": [
+     "By 2006 the park railroad was costing Texas about $1 million a year more than it earned. The 2007 legislature answered by creating the Texas State Railroad Authority, giving it the land, locomotives and cars, and leasing it the right of way for 99 years. The Authority in turn hires an operator. American Heritage Railways, the company behind the Durango & Silverton, took over on September 1, 2007 and left in August 2012. Iowa Pacific followed, then the Western Group in May 2017, and Jaguar Transport Holdings of Joplin, Missouri has run the trains since November 2020.",
+     "The line earns its keep in another way too. Since late 2012 it has carried freight, now under the name Texas & Eastern, handing cars of construction aggregates, industrial products and chemicals to the Union Pacific at Palestine. The Polar Express you ride is still sold under the Texas State Railroad name."
+    ]
+   },
+   {
+    "h": "The engines in the yard",
+    "p": [
+     "The railroad's roster lists five steam locomotives and several diesels. Steam engine No. 30 is a 2-8-2 that Baldwin built in 1917 for the Tremont & Gulf Railroad; it later worked for the Magma Arizona Railroad. No. 28, also a 1917 Baldwin, is a Pershing type built for the U.S. Army and was under a boiler and running gear rebuild as of 2023. On display is Texas & Pacific No. 610, a 2-10-4 from the Lima works in 1927 that pulled the American Freedom Train in 1976.",
+     "The newest arrivals are two FP9 diesels built in 1957 and 1958 for Canadian National, which first ran here in 2018 and 2022. The railroad says a diesel pulls the Polar Express in 2026, so expect one of these or one of the two older Alco diesels on the roster. Children who want steam should come back for a daytime run through the Piney Woods between Palestine and Rusk."
+    ]
    }
   ],
   "qa": [
@@ -113,15 +134,24 @@
    [
     "Is the Texas State Railroad Polar Express wheelchair accessible?",
     "One coach is ADA compliant and must be booked by phone with the reservations desk. Walkers and wheelchairs, but not motorized chairs, ride only in that car."
+   ],
+   [
+    "Who built the Texas State Railroad?",
+    "Prison inmates. The state founded it in 1883 to supply an iron smelter at the Rusk Penitentiary, and the line reached Palestine in 1909."
+   ],
+   [
+    "Who operates the Texas State Railroad now?",
+    "Jaguar Transport Holdings has run it since November 2020 under a lease from the Texas State Railroad Authority, which has owned the equipment since 2007."
    ]
   ],
   "teaser": "East Texas's Polar Express leaves the Palestine depot of the Texas State Railroad, a line prison crews began in 1881, with seats from $20 child coach fares to Presidential couches. Collect boarding passes at least 15 minutes before departure.",
   "sources": [
    "https://texasstaterailroad.net/the-polar-express/",
    "https://texasstaterailroad.net/on-the-rails/",
-   "https://texasstaterailroad.net/at-the-depot/"
+   "https://texasstaterailroad.net/at-the-depot/",
+   "https://en.wikipedia.org/wiki/Texas_State_Railroad"
   ],
-  "checked": "2026-12-02",
+  "checked": "2026-12-04",
   "tip": "Pick up boarding passes at least 15 minutes before departure; later than that, you are moved to another train for $20 a ticket."
  },
  "tx-alvin": {
