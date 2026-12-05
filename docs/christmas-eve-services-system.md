@@ -166,6 +166,34 @@ Then: `python3 tools/ce/videos_sql.py` and load `tools/ce/out/videos.sql`. The p
 only when the visitor presses play, and shows a Google ad when the video starts. The ad slot is created at that
 moment on purpose: an ad element inside a hidden box does not load.
 
+**Watching live on the page.** The watch module sits directly under the hero, always open, and the phone's bottom bar
+starts with a Watch button. What the player does depends on the time:
+
+| When | What the visitor gets |
+|---|---|
+| Any time | The first replay in `data/videos.json` (rank 1), played in place |
+| From 10 minutes before a streamed service until 20 minutes after it ends | A "Live now" badge, and play loads the church's live broadcast: the scheduled broadcast if one is in the data, otherwise whatever the church's YouTube channel is broadcasting (`embed/live_stream?channel=<UC id>`) |
+| Before the next streamed service | "Next livestream: 5:00 PM ... in 3 hr" and a "Remind me to watch live" Google Calendar link that points back to the page |
+
+A service counts as streamed when its `ce_services` row says so (the "Livestream online" tag on its card). The channel
+embed only works if the church streams that service **on YouTube** and allows embedding; if it streams on its own site
+the player says "unavailable" and the status line links to the church's stream instead. So, for each church, in the week
+before Christmas:
+
+1. Look at the church's YouTube channel "Live" tab (Firecrawl `youtube-com` > `videos/channel_live`). If the Christmas
+   Eve broadcast is scheduled, add it to `data/videos.json` with `"kind": "livestream"`, `published_at` = the scheduled
+   start with its offset, `duration_sec` = the expected length, then run `videos_sql.py` and load `out/videos.sql`. The
+   page then plays that exact broadcast, and its schema carries a `BroadcastEvent` (eligible for the LIVE badge in search).
+2. If nothing is scheduled on YouTube, leave it: the channel embed is tried at service time and the fallback link covers
+   the rest. Do not mark a service as streamed unless the church says so.
+
+While a video plays and the visitor scrolls on, the player shrinks to a small pinned frame (with a close button) so
+they can keep watching while reading times or directions.
+
+**Phones.** Check every change at 390 px wide inside the real site frame (see lesson 26). The page takes its sticky
+offsets from the site at run time: `--cp-top` is the height of the site's fixed header, `--cp-bot` the height of the
+site's own bottom bar ("My Christmas plan"), so the church page's bars sit beside them, not under them.
+
 Things the renderer does that you should not undo:
 
 - Only "Pick your service" starts open. Other sections are collapsed with a one-line teaser and ads between them.
@@ -316,6 +344,23 @@ as rules so the next build does not pay for them again.
     `<header>`. Render with print media and look at the result.
 21. **Keep the per-page HTML small.** CSS and JS are shared files named by their content hash, so a church's HTML is
     only its content and schema. A test fails if the block passes 60 KB.
+
+### Phones and accessibility
+
+26. **Look at the page at phone width inside the real site.** Resizing the desktop window may not change the viewport.
+    What works: on the live page, replace the body with an `<iframe src="(same page)" style="width:390px;height:760px">`
+    and inspect `iframe.contentWindow` (media queries then behave as on a phone). First number to read:
+    `document.documentElement.scrollWidth` must equal 390.
+27. **One unbreakable line can widen the whole page.** The visually hidden heading (`white-space:nowrap`) sat in a grid
+    column; a grid or flex child is never narrower than its longest unbreakable line, so the column became 583 px and
+    every church page was 628 px wide on a 390 px phone. Grid and flex children that hold text get `min-width:0`.
+28. **The site frame has its own fixed bars.** A fixed header (44 px on phones) and a fixed bottom bar cover anything
+    the page pins at `top:0` or `bottom:0`. Measure them at run time; do not hard-code their heights.
+29. **Run axe** (`axe.run` on the `.cp` block with WCAG 2.2 AA rules) with every section open. It found a second
+    `<main>` inside the site's own and three ad landmarks with the same name. Touch targets are 44 px on phones.
+30. **Do not promise a live stream the page cannot play.** A channel that streams on its own website gives an
+    "unavailable" player on ours. Trinity's YouTube channel has carried concerts but no regular services since 2023, so
+    its 2026 Christmas Eve stream may be on trinitychurchnyc.org only: check the channel's Live tab before the day.
 
 ### Shipping
 

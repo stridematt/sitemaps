@@ -1,5 +1,5 @@
 {
-  "_about": "YouTube channels and videos the church pages play in place. Every field comes from YouTube (checked on verified_on); `note` is our own line. Add a church here, run tools/ce/videos_sql.py, then execute out/videos.sql on D1.",
+  "_about": "YouTube channels and videos the church pages play in place. Every field comes from YouTube (checked on verified_on); `note` is our own line. A broadcast the church has scheduled for Christmas Eve is added with kind `livestream`, published_at = its scheduled start (with offset) and duration_sec = its expected length: the page then plays it live in place. Add a church here, run tools/ce/videos_sql.py, then execute out/videos.sql on D1.",
   "channels": [
     {"church_id": "trinity-church-wall-street-new-york-ny", "channel_id": "UCZHjfd7-fmlTSYdvFFfS9qQ", "channel_url": "https://www.youtube.com/@trinitychurchnyc", "channel_name": "Trinity Church NYC", "streams_live": 1, "christmas_eve_confirmed": 1, "source_url": "https://www.youtube.com/@trinitychurchnyc", "checked_on": "2026-12-04"}
   ],
