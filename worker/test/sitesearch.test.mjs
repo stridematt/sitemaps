@@ -70,6 +70,13 @@ assert.ok(SS_LOADER.length < 4200, "loader stays small");
   assert.equal(j.place.u, "/ontario-events/london/best-christmas-activities");
   assert.equal(j.kind, "santa");
   assert.equal(j.g[0].u, "/ontario-events/london/best-christmas-activities");
+  // a guide with no coordinates in live.json gets them from its page's place in the database
+  live.cities["/christmas-events/glasgow-uk"] = [33, 9, "Glasgow", "United Kingdom", "", 1, []];
+  const db = { prepare: (sql) => ({ bind: (...b) => ({ first: async () => (b.includes("/christmas-events/glasgow-uk") ? { lat: 55.86, lng: -4.25 } : null), all: async () => ({ results: [] }) }) }) };
+  const gl = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=glasgow"), { EVENTS_DB: db }, ctx, { ...deps, getLive: async () => ({ ...live, generated: "x2" }) });
+  assert.equal(gl.place && gl.place.nm, "Glasgow, UK", "a place without stored coordinates is still the place");
+  const z = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=77002"), env, ctx, deps);
+  assert.equal(z.place && z.place.zip, "77002", "a ZIP code is a place");
   const e = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q="), env, ctx, deps);
   assert.deepEqual(e.g, []);
 }
@@ -84,6 +91,7 @@ const sample = { ok: 1, q: "santa austin", place: { nm: "Austin, TX", u: "/chris
   ev: [{ u: "/christmas-events/santa-at-zilker", nm: "Santa at Zilker", city: "Austin", st: "TX", mi: 2, d: "2026-12-12", e: "2026-12-12", free: 1, one: 1 }],
   tr: [{ u: "/christmas-train-rides/x", nm: "Austin Steam Train Santa", town: "Cedar Park", st: "TX", mi: 18, d: "2026-12-13", low: 35 }], ch: [], ex: [{ u: "/__rtt/book/fh%3Aa%3A1", nm: "Lights cruise", place: "Lady Bird Lake", price: "$25", d: "2026-12-12" }] };
 const calls = [];
+window.matchMedia = (q) => ({ matches: /pointer:\s*fine|min-width/.test(q) });   // a desktop with a mouse
 window.fetch = (u) => { calls.push(String(u)); return Promise.resolve({ ok: true, json: () => Promise.resolve(sample) }); };
 window.gtag = (...a) => calls.push("gtag:" + a[1]);
 // the script tag for the sheet: run SS_JS directly when the loader asks for it
@@ -126,6 +134,19 @@ input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubble
 assert.equal(input.getAttribute("aria-activedescendant"), opts[opts.length - 1].id, "and wraps");
 await wait(120);
 assert.ok(/results? near Austin/.test(d.getElementById("rtt-ss-live").textContent), "the count is announced");
+// date tiles instead of a generic icon, and the event filters
+assert.ok(d.querySelector('[data-t="event"] .rtt-ss__dt'), "events lead with their date");
+// filters show once there are 4 or more events
+sample.ev = [0, 1, 2, 3, 4].map((k) => ({ u: "/e" + k, nm: "Santa visit " + k, city: "Austin", st: "TX", mi: 3, d: "2026-12-1" + (2 + k), e: "", free: k === 2 ? 1 : 0, one: 1, w: k < 2 ? 1 : 0 }));
+input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(220);
+const fbar = d.querySelector(".rtt-ss__f");
+assert.ok(!fbar.hidden && fbar.getAttribute("role") === "group", "filter buttons appear");
+d.querySelector('[data-ss-f="free"]').click(); await wait(10);
+assert.equal(d.querySelectorAll('#rtt-ss-l [data-t="event"]').length, 1, "Free keeps only free events");
+assert.equal(d.querySelector('[data-ss-f="free"]').getAttribute("aria-pressed"), "true");
+d.querySelector('[data-ss-f="wk"]').click(); await wait(10);
+assert.equal(d.querySelectorAll('#rtt-ss-l [data-t="event"]').length, 2, "This weekend uses the weekend flag");
+d.querySelector('[data-ss-f="all"]').click(); await wait(10);
 // Escape clears, then closes and gives focus back
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 assert.equal(input.value, "");
@@ -137,4 +158,12 @@ assert.equal(d.activeElement, btns[0], "focus returns to the button");
 d.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "/", bubbles: true }));
 await wait(10);
 assert.ok(!d.querySelector(".rtt-ss").hidden, "the / shortcut opens search");
+// a popular shortcut runs in the sheet, near the reader, with a precise-location option
+input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
+sample.where = "Austin"; sample.place = null; sample.near = true;
+window.navigator.geolocation = { getCurrentPosition() {} };
+d.querySelector('[data-ss-lbl="Santa near me"]').click(); await wait(80);
+assert.ok(calls.some((c) => /q=santa&near=1/.test(c)), "Santa near me asks for santa near the reader");
+assert.ok(d.querySelector('[data-t="loc"]'), "offers precise location instead of prompting");
+assert.ok(/near Austin/.test(d.getElementById("rtt-ss-l").textContent), "names the approximate place");
 console.log("sitesearch ok");
