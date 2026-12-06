@@ -22,6 +22,7 @@ import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
+import { rescue404 } from "./rescue.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -3888,8 +3889,22 @@ var MD_WK_LAUNCH = "2026-11-30";
    event images, so rtt-images serves it at /img/events/<city-slug>-this-weekend-16x9.jpg (1200x675) and
    /img/events/<city-slug>-this-weekend.jpg (1200x800). */
 var MD_WK_IMG = new Set([...MD_PAGES].filter(mdHasWk));   // every switched-on city has its today-page image set (Nov 30 2026: NYC + waves 1, 2 and 3)
+// Dec 6 2026: only cities whose today-page image was actually made (a row in rtt_event_images, slug
+// "<city>/this-weekend"). 199 cities pointed Google at images that were never made (about 300 404s a day).
+// Until the list has loaded in this copy of the Worker, the old behaviour stands.
+var WK_IMG_HAVE = null, WK_IMG_AT = 0;
+async function loadWkImgs(env) {
+  if (WK_IMG_HAVE && Date.now() - WK_IMG_AT < 18e5) return;
+  if (!env || !env.EVENTS_DB) return;
+  try {
+    const rows = await sharedRows(env, "wkimg", 18e5, async () => (await env.EVENTS_DB.prepare(`SELECT slug FROM rtt_event_images WHERE slug LIKE '%/this-weekend'`).all()).results || [], (v) => v.length > 0);
+    if (rows && rows.length) { WK_IMG_HAVE = new Set(rows.map((r) => r.slug)); WK_IMG_AT = Date.now(); }
+  } catch (e) { console.log("wk imgs", e && e.message); }
+}
+__name(loadWkImgs, "loadWkImgs");
 function mdWkImg(base) {
   if (!MD_WK_IMG.has(base)) return null;
+  if (WK_IMG_HAVE && !WK_IMG_HAVE.has(base.split("/").pop() + "/this-weekend")) return null;
   // same files and D1 record (rtt_event_images, slug "<city>/this-weekend") as the event images, so the page is
   // also in /event-image-sitemap.xml; the file name carries the year so a new season never meets an old cached copy
   const u = SITE_ORIGIN + "/img/events/christmas-events-" + base.split("/").pop() + "-today-this-weekend-2026";
@@ -10311,6 +10326,13 @@ var index_default = {
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
+    // Dec 6 2026: a 404 with a clear replacement (an event's city guide, a train ride's state guide, a cut-off hub
+    // address) becomes a permanent redirect there (src/rescue.js); everything else stays a 404
+    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+      try { const du = new URL(request.url), to = await rescue404(du.pathname, env, ctx, MOVES);
+        if (to) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-rescue": "1" } });
+      } catch (e) { console.log("rescue", e && e.message); }
+    }
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }
@@ -10369,6 +10391,7 @@ var index_default = {
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
       if (request.method !== "GET" && request.method !== "HEAD" || MD_BYPASS.test(du.pathname) || (/\.[a-z0-9]{1,5}$/i.test(du.pathname) && !/\.(md|xml|txt|html?)$/i.test(du.pathname) && du.pathname !== STATUS_PATH)) return fetch(request);
+try { await loadWkImgs(env); } catch (e) { }
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
         // a moved city page sends readers and its rankings to the page that replaced it (Matt, 2026-12-02);
         // a city page with no replacement still answers 410
