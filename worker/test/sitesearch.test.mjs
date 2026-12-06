@@ -234,6 +234,21 @@ assert.ok(!d.querySelector(".s-r").hidden, "the / shortcut opens search");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(d.querySelector(".s-r").innerHTML), "no emoji anywhere");
 assert.ok(d.querySelectorAll('.s-qk [role="option"] svg').length >= 7, "line icons on the shortcuts");
 assert.equal(d.querySelector('.s-qk [role="option"]').getAttribute("data-ss-lbl"), "Christmas trains", "trains lead the shortcuts");
+// gifts: a shortcut straight to the gifts page, and a top result for gift words
+const gq = d.querySelector('.s-qk [data-t="gifts"]');
+assert.ok(gq, "a Christmas gifts for kids shortcut");
+assert.equal(gq.getAttribute("href"), "/best-christmas-gifts-for-kids");
+assert.ok(!gq.hasAttribute("data-ss-q"), "it opens the gifts page, not a search");
+assert.ok(SS_JS.includes("'Santa','hat'"), "Santa has its own icon, so the gift box means gifts");
+input.value = "gift ideas for toddlers"; input.dispatchEvent(new window.Event("input")); await wait(300);
+const firstOpt = d.querySelector('#rtt-ss-l [role="option"]');
+assert.equal(firstOpt.getAttribute("data-t"), "gifts", "the gifts page leads when someone types gift words");
+assert.equal(firstOpt.getAttribute("href"), "/best-christmas-gifts-for-kids");
+input.value = "stocking stuffers"; input.dispatchEvent(new window.Event("input")); await wait(300);
+assert.ok(d.querySelector('#rtt-ss-l [data-t="gifts"]'), "stocking stuffers too");
+input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(300);
+assert.ok(!d.querySelector('#rtt-ss-l [data-t="gifts"]'), "not for other searches");
+input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
 // a popular shortcut runs in the sheet, near the reader, with a precise-location option
 input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
 sample.where = "Austin"; sample.place = null; sample.near = true;
