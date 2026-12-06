@@ -51,6 +51,8 @@ assert.ok(top("zoo lights austin").exact, "other words do not stop the place fro
 const page = (lang) => `<!doctype html><html lang="${lang}"><head></head><body><header><div class="header-display-desktop"></div></header></body></html>`;
 assert.ok(ssInject(page("en-US"), "/christmas-events/austin-tx").includes('id="rtt-ss0"'));
 assert.ok(!ssInject(page("de-DE"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'), "English pages only");
+assert.ok(!ssInject(page("en-US"), "/christmas-events/weihnachten-mit-kindern-deutschland").includes('id="rtt-ss0"'), "German guide, even before its lang tag is set");
+assert.ok(!ssInject(page("en-US"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'));
 assert.ok(!ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rtt-ss0"'), "not on the hub, which has its own finder");
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");

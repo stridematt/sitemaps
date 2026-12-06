@@ -219,6 +219,7 @@ export function ssInject(html, path) {
   if (!html || html.includes('id="rtt-ss0"') || !html.includes("header-display")) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (p === "/christmas-events-for-kids" || /^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt)(\/|$)/.test(p)) return html;
+  if (NOT_EN.test(p) || /^\/(weihnachten|noel|navidad|natale|natal|kerst|jul|ziemassvetki|boze|vanoce|karacsony|joulu)[a-z-]*(\/|$)/.test(p)) return html;   // other-language pages, whatever their lang tag says yet
   const head = html.slice(0, 3000);
   if (/<html[^>]*\blang="(?!en)[a-z]/i.test(head)) return html;   // English pages only
   const b = html.lastIndexOf("</body>");
