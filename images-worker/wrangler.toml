@@ -20,6 +20,7 @@ routes = [
   { pattern = "www.rallytakesthetrain.com/ontario-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/british-columbia-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/alberta-events/*", zone_name = "rallytakesthetrain.com" },
+  { pattern = "www.rallytakesthetrain.com/united-kingdom-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/nebraska-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/minnesota-events/*", zone_name = "rallytakesthetrain.com" },
   { pattern = "www.rallytakesthetrain.com/connecticut-events/*", zone_name = "rallytakesthetrain.com" },
