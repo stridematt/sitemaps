@@ -20,6 +20,7 @@
       "near me" and towns without a guide keep working exactly as on the hub.
    GA4: site_search_open, search (search_term), site_search_select (type, position), site_search_no_results. */
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
+import { XN_Z3 } from "./hubsearch.js";
 
 export const SS_PATH = "/rtt/search.json";
 export const SS_JS_PATH = "/rtt/ss.v1.js";
@@ -34,7 +35,7 @@ const KIND_WORDS = {
   santa: "santa santas claus father grotto grottos elf elves northpole", lights: "lights light lighting illuminations illumination glow lightscape",
   parade: "parade parades", show: "nutcracker panto pantomime ballet carol show shows theatre theater concert concerts musical symphony",
   market: "market markets christkindl christkindlmarket christkindlmarkt bazaar fair", crafts: "craft crafts gingerbread ornament workshop workshops",
-  story: "story storytime storytimes", train: "train trains polar railway railroad steam", eve: "church churches eve service services mass candlelight midnight"
+  story: "story storytime storytimes", train: "train trains polar express railway railroad steam", eve: "church churches eve service services mass candlelight midnight"
 };
 const KIND_OF = {}; for (const [k, ws] of Object.entries(KIND_WORDS)) for (const w of ws.split(" ")) KIND_OF[w] = k;
 
@@ -52,12 +53,12 @@ export function buildGuides(live, moves) {
     const regName = reg ? (US[reg] || CAP[reg]) : "";
     const label = reg ? `${c[2]}, ${reg}` : country && country !== c[2] ? `${c[2]}, ${country === "United Kingdom" ? "UK" : country}` : c[2];
     const lat = typeof c[7] === "number" ? c[7] : null, lng = typeof c[8] === "number" ? c[8] : null;
-    out.push({ u: to.get(p) || p, nm: c[2], label, n: c[0] || 0, f: c[1] || 0, lat, lng, k: "city", fl: to.has(p) ? 1 : 0,
+    out.push({ u: to.get(p) || p, op: p, nm: c[2], label, n: c[0] || 0, f: c[1] || 0, lat, lng, k: "city", fl: to.has(p) ? 1 : 0,
       name: norm(c[2]), extra: norm([reg, regName, country, country === "United Kingdom" ? "uk england scotland wales" : ""].join(" ")) });
   }
   for (const [p, g] of Object.entries((live && live.guides) || {})) {
     if (!g || (g.kind !== "state" && g.kind !== "country") || NOT_EN.test(p)) continue;
-    out.push({ u: p, nm: g.name, label: g.kind === "state" ? `${g.name} guide` : `${g.name} guide`, n: g.e || 0, f: g.f || 0, lat: null, lng: null, k: g.kind, fl: 0, name: norm(g.name), extra: g.kind === "state" ? "state" : "country" });
+    out.push({ u: p, op: p, nm: g.name, label: g.kind === "state" ? `${g.name} guide` : `${g.name} guide`, n: g.e || 0, f: g.f || 0, lat: null, lng: null, k: g.kind, fl: 0, name: norm(g.name), extra: g.kind === "state" ? "state" : "country" });
   }
   return out;
 }
@@ -96,7 +97,21 @@ export function matchGuides(list, toks) {
   return res.sort((a, b) => b.score - a.score || b.e.n - a.e.n).slice(0, 8);
 }
 
-function evRow(x) { return { u: x.u, nm: x.nm, city: x.city || "", st: x.st || "", mi: x.mi == null ? null : Math.round(x.mi), d: x.nx || x.s || "", e: x.end || x.e || "", free: x.free ? 1 : 0, one: x.one ? 1 : 0 }; }
+// Dec 6 2026: most guides carry no coordinates in live.json; the page's place in the events database has them
+const COORDS = new Map();
+async function coordsFor(env, e) {
+  if (e.lat != null) return { lat: e.lat, lng: e.lng };
+  const k = e.op; if (COORDS.has(k)) return COORDS.get(k);
+  let pt = null; const db = env && env.EVENTS_DB;
+  if (db) try {
+    const r = await db.prepare(`SELECT pl.lat AS lat, pl.lng AS lng FROM pages pg JOIN places pl ON pl.place_id = pg.place_id
+      WHERE pg.path IN (?1, ?2) AND pl.lat IS NOT NULL LIMIT 1`).bind(e.op, e.u).first();
+    if (r && r.lat != null) pt = { lat: +r.lat, lng: +r.lng };
+  } catch (err) { console.log("ss coords", err && err.message); }
+  if (COORDS.size > 5000) COORDS.clear();
+  COORDS.set(k, pt); return pt;
+}
+function evRow(x) { return { u: x.u, nm: x.nm, city: x.city || "", st: x.st || "", mi: x.mi == null ? null : Math.round(x.mi), d: x.nx || x.s || "", e: x.end || x.e || "", free: x.free ? 1 : 0, one: x.one ? 1 : 0, w: x.w ? 1 : 0 }; }
 const has = (s, ws) => { const h = norm(s); return ws.every((w) => h.includes(w)); };
 
 async function offersFor(env, toks, place, kind, day) {
@@ -135,17 +150,22 @@ export async function siteSearchJson(request, env, ctx, deps) {
   try { [live, moves] = await Promise.all([deps.getLive(ctx, env), deps.loadMoves(env)]); } catch (e) { }
   const G = live ? guides(live, moves) : [];
   const M = toks.length ? matchGuides(G, toks) : [];
-  const top = M.length && M[0].exact && M[0].e.lat != null ? M[0] : null;
-  const rest = top ? toks.filter((_, i) => !top.used.has(i)) : toks;
+  let top = M.length && M[0].exact ? M[0] : null, topPt = null;
+  if (top) { topPt = await coordsFor(env, top.e); if (!topPt) top = null; }
+  // a U.S. ZIP code: the middle of its area (the hub finder's ZIP3 table)
+  const zip = /^\d{5}$/.test(toks[0] || "") && toks.length <= 2 ? toks[0] : "", zpt = zip && XN_Z3[zip.slice(0, 3)];
+  const rest = top ? toks.filter((_, i) => !top.used.has(i)) : zpt ? toks.slice(1) : toks;
   const kind = rest.map((w) => KIND_OF[norm(w)]).find(Boolean) || "";
   const words = rest.filter((w) => !KIND_OF[norm(w)]).map(norm).filter(Boolean);
 
   // where to look around: the named place, else the reader (near me), else nowhere
   let pt = null, placeOut = null;
-  if (top) { pt = { lat: top.e.lat, lng: top.e.lng }; placeOut = { nm: top.e.label, u: top.e.u, n: top.e.n, f: top.e.f }; }
+  let where = "";
+  if (top) { pt = topPt; placeOut = { nm: top.e.label, u: top.e.u, n: top.e.n, f: top.e.f }; }
+  else if (zpt && zpt[0]) { pt = { lat: zpt[0], lng: zpt[1] }; placeOut = { nm: "ZIP " + zip, u: "", zip }; }
   else if (near) {
-    if (hasLoc) pt = { lat, lng };
-    else if (cf.latitude != null) pt = { lat: +cf.latitude, lng: +cf.longitude };
+    if (hasLoc) { pt = { lat, lng }; where = "you"; }
+    else if (cf.latitude != null) { pt = { lat: +cf.latitude, lng: +cf.longitude }; where = cf.city || ""; }
   }
 
   let ev = [], tr = [], ch = [];
@@ -157,7 +177,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
     if (A && A.ok) {
       let L = (A.ev && A.ev.list) || [];
       if (words.length) L = L.filter((x) => has(x.nm, words));
-      ev = L.slice(0, 6).map(evRow);
+      ev = L.slice(0, 12).map(evRow);
       tr = ((A.tr && A.tr.list) || []).filter((t) => !words.length || has(t.nm + " " + t.town, words)).slice(0, 3).map((t) => ({ u: t.u, nm: t.nm, town: t.town, st: t.st, mi: t.mi, d: t.nx || "", low: t.low == null ? null : Math.round(t.low), free: t.free ? 1 : 0, sold: t.sold ? 1 : 0 }));
       ch = ((A.ce && A.ce.list) || []).slice(0, 3).map((c) => ({ u: c.u, nm: c.nm, town: c.town || c.city, mi: Math.round(c.mi), t: [...new Set((c.s || []).map((s) => s[1]).filter(Boolean))].slice(0, 4) }));
       if (!ch.length) ch = ((A.sv && A.sv.list) || []).slice(0, 2).map((s) => ({ u: s.u, nm: `${s.city} Christmas Eve services`, town: s.st || "", mi: s.mi, n: s.ch || 0 }));
@@ -166,7 +186,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
     if (words.length && ev.length < 3) {
       const fu = new URL(request.url); fu.pathname = "/christmas-events-for-kids/find.json"; fu.search = "";
       fu.searchParams.set("q", words.join(" ")); fu.searchParams.set("lat", pt.lat.toFixed(1)); fu.searchParams.set("lng", pt.lng.toFixed(1));
-      try { const F = await findJson(new Request(fu.toString(), { cf: request.cf }), env, ctx); const seen = new Set(ev.map((x) => x.u)); for (const x of F.ev || []) if (!seen.has(x.u) && (x.mi == null || x.mi <= 60)) ev.push(evRow(x)); ev = ev.slice(0, 6); } catch (e) { }
+      try { const F = await findJson(new Request(fu.toString(), { cf: request.cf }), env, ctx); const seen = new Set(ev.map((x) => x.u)); for (const x of F.ev || []) if (!seen.has(x.u) && (x.mi == null || x.mi <= 60)) ev.push(evRow(x)); ev = ev.slice(0, 12); } catch (e) { }
     }
   } else if (toks.length) {
     try {
@@ -176,7 +196,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
       ch = (F.ch || []).slice(0, 3).map((c) => ({ u: c.u, nm: c.nm, town: c.town, mi: c.mi, t: (c.t || []).slice(0, 4) }));
     } catch (e) { console.log("ss find", e && e.message); }
   }
-  if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 6);
+  if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 12);
   const ex = await offersFor(env, words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w))), pt, kind, day);
 
   // guides: the named place first, then other matches; with only a kind or "near me", the closest guides
@@ -185,7 +205,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
     g = G.filter((e) => e.k === "city" && e.lat != null && e.n > 0).map((e) => ({ e, d: miles(pt, e) })).filter((x) => x.d < 120)
       .sort((a, b) => a.d - b.d).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
-  const out = { ok: 1, q: toks.join(" "), place: placeOut, kind, near: !!(near && pt), g, ev, tr, ch, ex };
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex };
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": "public, max-age=600" } })).catch(() => { }));
   return out;
 }
@@ -261,6 +281,14 @@ var CSS='.rtt-ss{position:fixed;inset:0;z-index:2147483000;display:flex;justify-
 '.rtt-ss__chips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 8px}'+
 '.rtt-ss__chip{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid #d5dbe6;background:#fff;color:#1d2533;font-weight:600;font-size:15px;line-height:1;font-family:inherit;text-decoration:none}'+
 '.rtt-ss__chip[aria-selected=true]{border-color:#1f3762;background:#eef2f8;box-shadow:0 0 0 2px #1f3762}'+
+'.rtt-ss__dt{flex:none;width:44px;height:46px;border-radius:10px;background:#fff;border:1.5px solid #d5dbe6;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;color:#1d2533}'+
+'.rtt-ss__dt b{font-size:11px;font-weight:800;letter-spacing:.06em;color:#b42318;text-transform:uppercase}.rtt-ss__dt i{font-style:normal;font-size:19px;font-weight:800;margin-top:3px}'+
+'.rtt-ss__dt--now{background:#e3f4e8;border-color:#b7e1c3}.rtt-ss__dt--now b{color:#16632f;font-size:12px}'+
+'.rtt-ss__f{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rtt-ss__f::-webkit-scrollbar{display:none}.rtt-ss__f[hidden]{display:none}'+
+'.rtt-ss__fb{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid #d5dbe6;background:#fff;color:#1d2533;font-weight:600;font-size:14px;line-height:1;font-family:inherit;cursor:pointer}'+
+'.rtt-ss__fb[aria-pressed=true]{background:#1f3762;border-color:#1f3762;color:#fff}.rtt-ss__fb:focus-visible{outline:3px solid #1f3762;outline-offset:2px}'+
+'.rtt-ss__om{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'+
+'.rtt-ss__loc .rtt-ss__on{color:#1f3762}'+
 '.rtt-ss__note{margin:0;padding:14px 18px;color:#4a5568;font-weight:400;font-size:15px;line-height:1.45;font-family:inherit}'+
 '.rtt-ss__sk{height:52px;margin:6px 18px;border-radius:10px;background:linear-gradient(90deg,#f1f4f9 25%,#e7ecf3 37%,#f1f4f9 63%);background-size:400% 100%;animation:rttsssk 1.2s ease infinite}'+
 '@keyframes rttsssk{0%{background-position:100% 50%}100%{background-position:0 50%}}'+
@@ -281,7 +309,7 @@ function tm(t){var m=/^(\d\d):(\d\d)/.exec(t||'');if(!m)return'';var h=+m[1],ap=
 function mark(s,q){s=esc(s);var ws=String(q||'').toLowerCase().split(/\s+/).filter(function(x){return x.length>1}).map(function(x){return x.replace(/[.*+?^${'$'}{}()|[\]\\]/g,'\\$&')});if(!ws.length)return s;try{return s.replace(new RegExp('\\b('+ws.join('|')+')','gi'),'<mark>$1</mark>')}catch(e){return s}}
 function track(n,p){try{p=p||{};p.page_path=location.pathname;if(w.gtag)w.gtag('event',n,p);else if(w.dataLayer)w.dataLayer.push(Object.assign({event:n},p))}catch(e){}}
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
-var root,panel,input,list,live,clr,opener,seq=0,ctl=null,cache={},act=-1,opts=[],lastQ='',tmr=0,sentQ='',inerted=[],scrollY0=0,how='';
+var fbar,F='all',LJ=null,LQ='',LN=false,GEO=null,FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches),root,panel,input,list,live,clr,opener,seq=0,ctl=null,cache={},act=-1,opts=[],lastQ='',tmr=0,sentQ='',inerted=[],scrollY0=0,how='';
 var ICONS={g:'\uD83D\uDCCD',ev:'\uD83C\uDF84',tr:'\uD83D\uDE82',ch:'\u26EA',ex:'\uD83C\uDF9F\uFE0F',near:'\uD83D\uDCCD',q:'\uD83D\uDD0D',rec:'\u21BA'};
 function build(){
  var st=d.createElement('style');st.id='rtt-ss-css';st.textContent=CSS;d.head.appendChild(st);
@@ -293,20 +321,23 @@ function build(){
  '<button type="button" class="rtt-ss__btn" data-ss-clr hidden aria-label="Clear search">Clear</button>'+
  '<button type="button" class="rtt-ss__btn" data-ss-x aria-label="Close search"><span class="rtt-ss__esc" aria-hidden="true">Esc</span><span class="rtt-ss__cx">Cancel</span></button></form>'+
  '<p id="rtt-ss-hint" class="rtt-ss__vh">Results appear as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>'+
+ '<div class="rtt-ss__f" role="group" aria-label="Show events" hidden><button type="button" class="rtt-ss__fb" data-ss-f="all" aria-pressed="true">All</button><button type="button" class="rtt-ss__fb" data-ss-f="today" aria-pressed="false">Today</button><button type="button" class="rtt-ss__fb" data-ss-f="wk" aria-pressed="false">This weekend</button><button type="button" class="rtt-ss__fb" data-ss-f="free" aria-pressed="false">Free</button></div>'+
  '<div class="rtt-ss__b"><div id="rtt-ss-l" role="listbox" aria-label="Search suggestions"></div></div>'+
  '<div class="rtt-ss__ft" aria-hidden="true"><span>\u2191 \u2193 to move \u00b7 Enter to open \u00b7 Esc to close</span><span>Events, trains, Christmas Eve services and things to book</span></div>'+
  '<p class="rtt-ss__vh" role="status" aria-live="polite" aria-atomic="true" id="rtt-ss-live"></p></div>';
  d.body.appendChild(root);
- panel=root.querySelector('.rtt-ss__p');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');
+ panel=root.querySelector('.rtt-ss__p');fbar=root.querySelector('.rtt-ss__f');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');
  var cx=root.querySelector('.rtt-ss__cx');if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)cx.className='rtt-ss__vh';
  root.addEventListener('click',function(e){if(e.target.closest('[data-ss-x]')){e.preventDefault();close(true);return}
   var o=e.target.closest('.rtt-ss__o');if(o){pick(o,e);return}
+  var fb=e.target.closest('[data-ss-f]');if(fb&&fbar.contains(fb)){setF(fb.getAttribute('data-ss-f'));if(LJ)render(LQ,LJ,LN,true);track('site_search_filter',{filter:F});return}
   if(e.target.closest('[data-ss-clr]')){input.value='';onInput();input.focus()}});
  root.querySelector('form').addEventListener('submit',function(e){e.preventDefault();if(act>-1&&opts[act]){pick(opts[act]);return}go(input.value)});
  input.addEventListener('input',onInput);
  input.addEventListener('keydown',onKey);
  root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab'){trap(e)}});
 }
+function setF(f){F=f||'all';[].forEach.call(fbar.querySelectorAll('[data-ss-f]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ss-f')===F))})}
 function trap(e){var f=[].filter.call(panel.querySelectorAll('input,button:not([hidden]),a[href]'),function(x){return x.offsetParent!==null&&!x.closest('[role=listbox]')});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}
 function setAct(i,scroll){if(act>-1&&opts[act])opts[act].setAttribute('aria-selected','false');act=i;if(i>-1&&opts[i]){opts[i].setAttribute('aria-selected','true');input.setAttribute('aria-activedescendant',opts[i].id);if(scroll!==false&&opts[i].scrollIntoView)try{opts[i].scrollIntoView({block:'nearest'})}catch(e){}}else input.removeAttribute('aria-activedescendant')}
 function onKey(e){var n=opts.length;if(!n)return;
@@ -315,7 +346,8 @@ function onKey(e){var n=opts.length;if(!n)return;
  else if(e.key==='Home'&&e.ctrlKey){e.preventDefault();setAct(0)}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();setAct(n-1)}}
 function go(q){q=String(q||'').trim();rec(q);track('search',{search_term:q.slice(0,80),source:'site_search'});w.location.href=HUB+(q?'?q='+encodeURIComponent(q):'')}
 function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
- if(o.hasAttribute('data-ss-q')){if(e)e.preventDefault();var nq=o.getAttribute('data-ss-q');if(o.hasAttribute('data-ss-near')){input.value='';run('',true);return}input.value=nq;onInput();input.focus();return}
+ if(o.hasAttribute('data-ss-loc')){if(e)e.preventDefault();locate(o);return}
+ if(o.hasAttribute('data-ss-q')){if(e)e.preventDefault();var nq=o.getAttribute('data-ss-q');if(o.hasAttribute('data-ss-near')){input.value='';setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}input.value=nq;onInput();input.focus();return}
  track('site_search_select',{type:o.getAttribute('data-t')||'',position:+(o.getAttribute('data-i')||0),search_term:q.slice(0,80),link_url:href});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
@@ -324,17 +356,23 @@ function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filt
 function opt(t,i,href,ic,name,meta,extra,attrs){return '<a class="rtt-ss__o" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1"><span class="rtt-ss__oi" aria-hidden="true">'+ic+'</span><span class="rtt-ss__ot"><span class="rtt-ss__on">'+name+(extra||'')+'</span>'+(meta?'<span class="rtt-ss__om">'+esc(meta)+'</span>':'')+'</span><span class="rtt-ss__go" aria-hidden="true">\u203A</span></a>'}
 function group(id,label,inner){return inner?'<div class="rtt-ss__g" role="group" aria-labelledby="rtt-ss-gh-'+id+'"><h3 class="rtt-ss__h" id="rtt-ss-gh-'+id+'" role="presentation">'+label+'</h3>'+inner+'</div>':''}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
-function mi(x){return x!=null&&x>=2?x+' mi':''}
+function mi(x){return x!=null&&x>=2&&x<150?x+' mi':''}
+function dtile(s,e,one){if(!s)return ICONS.ev;var td=today();if(s<=td)return '<span class="rtt-ss__dt rtt-ss__dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="rtt-ss__dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
+// the line under an event when its date tile already shows the day: the weekday, or how long it runs
+function emeta(x){var td=today();if(!x.d)return'';var t=new Date(x.d+'T12:00:00'),te=x.e?new Date(x.e+'T12:00:00'):null;
+ if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+MON[te.getMonth()]+' '+te.getDate():'Today';
+ var a=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][t.getDay()];return x.e&&x.e>x.d&&!x.one?a+' to '+MON[te.getMonth()]+' '+te.getDate():a}
+function isWk(x){if(x.w)return true;var t=new Date(),dw=t.getDay(),sat=new Date(t.getTime()+((6-dw+7)%7)*864e5),sun=new Date(sat.getTime()+864e5);if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}var f=function(z){return z.getFullYear()+'-'+('0'+(z.getMonth()+1)).slice(-2)+'-'+('0'+z.getDate()).slice(-2)},a=f(sat),b=f(sun);return x.d<=b&&(x.e||x.d)>=a}
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='';
- var chips=[['near','Christmas events near me',ICONS.near,HUB+'?q=near%20me','near'],['wk','This weekend near me','\uD83D\uDDD3\uFE0F',HUB+'?q=this%20weekend%20near%20me'],['santa','Santa near me','\uD83C\uDF85',HUB+'?q=santa%20near%20me'],['lights','Christmas lights','\u2728',HUB+'?q=christmas%20lights%20near%20me'],['tr','Christmas train rides',ICONS.tr,'/christmas-train-rides'],['ch','Christmas Eve services',ICONS.ch,'/christmas-eve-services-near-me'],['free','Free events near me','\uD83C\uDD93',HUB+'?q=free%20near%20me']];
- var c='';chips.forEach(function(x){c+=opt('quick',i++,x[3],x[2],esc(x[1]),'',' ',x[4]==='near'?' data-ss-q="near me" data-ss-near':'')});
+ var chips=[['','all','Christmas events near me',ICONS.near,HUB+'?q=near%20me'],['','wk','This weekend near me','\uD83D\uDDD3\uFE0F',HUB+'?q=this%20weekend%20near%20me'],['santa','all','Santa near me','\uD83C\uDF85',HUB+'?q=santa%20near%20me'],['lights','all','Christmas lights near me','\u2728',HUB+'?q=christmas%20lights%20near%20me'],['train','all','Christmas train rides near me',ICONS.tr,'/christmas-train-rides'],['church','all','Christmas Eve services near me',ICONS.ch,'/christmas-eve-services-near-me'],['','free','Free events near me','\uD83C\uDD93',HUB+'?q=free%20near%20me']];
+ var c='';chips.forEach(function(x){c+=opt('quick',i++,x[4],x[3],esc(x[2]),'',' ',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
  h+=group('quick','Popular',c);
  if(r.length){var rr='';r.forEach(function(q){rr+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),ICONS.rec,esc(q),'',' ',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent searches',rr)}
- list.innerHTML=h;list.removeAttribute('aria-busy');index();say('');}
+ list.innerHTML=h;list.removeAttribute('aria-busy');fbar.hidden=true;LJ=null;index();say('');}
 function index(){opts=[].slice.call(list.querySelectorAll('[role=option]'));act=-1;input.removeAttribute('aria-activedescendant')}
 function say(t){live.textContent='';if(t)setTimeout(function(){live.textContent=t},60)}
 function skel(){list.setAttribute('aria-busy','true');list.innerHTML='<div aria-hidden="true"><div class="rtt-ss__sk"></div><div class="rtt-ss__sk"></div><div class="rtt-ss__sk"></div><div class="rtt-ss__sk"></div></div>';opts=[];act=-1}
-function onInput(){var q=input.value.trim();clr.hidden=!input.value;clearTimeout(tmr);if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
+function onInput(){var q=input.value.trim();clr.hidden=!input.value;if(q!==LQ)setF('all');clearTimeout(tmr);if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  if(cache[q]){render(q,cache[q]);return}
  if(!list.querySelector('.rtt-ss__o[data-t]:not([data-t=quick]):not([data-t=recent])'))skel();
  tmr=setTimeout(function(){run(q)},140)}
@@ -342,19 +380,24 @@ function run(q,near){var my=++seq;if(ctl)try{ctl.abort()}catch(e){}ctl=w.AbortCo
  if(near)skel();
  var u=API+'?q='+encodeURIComponent(q)+(near?'&near=1':'');
  var send=function(extra){fetch(u+(extra||''),{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){if(my!==seq)return;if(!near)cache[q]=j;render(near?'':q,j,near)}).catch(function(e){if(my!==seq||(e&&e.name==='AbortError'))return;fail(q)})};
- if(near&&navigator.geolocation){var done=0;var t=setTimeout(function(){if(!done){done=1;send('')}},2500);navigator.geolocation.getCurrentPosition(function(p){if(done)return;done=1;clearTimeout(t);send('&lat='+p.coords.latitude.toFixed(2)+'&lng='+p.coords.longitude.toFixed(2))},function(){if(done)return;done=1;clearTimeout(t);send('')},{maximumAge:6e5,timeout:2400})}
- else send('')}
+ send(near&&GEO?'&lat='+GEO.lat.toFixed(2)+'&lng='+GEO.lng.toFixed(2):'')}
+function locate(o){if(!navigator.geolocation)return;var on=o.querySelector('.rtt-ss__on');if(on)on.textContent='Finding your location\u2026';say('Finding your location');
+ navigator.geolocation.getCurrentPosition(function(p){GEO={lat:p.coords.latitude,lng:p.coords.longitude};track('site_search_locate',{ok:1});run(LQ,true)},function(){if(on)on.textContent='Location is off. Type your city or ZIP instead.';say('Location is not available. Type your city or ZIP code instead.');track('site_search_locate',{ok:0});input.focus()},{maximumAge:6e5,timeout:8000})}
 function fail(q){list.removeAttribute('aria-busy');list.innerHTML='<p class="rtt-ss__note">Quick results are taking a moment. Press Enter to search every guide.</p><div role="presentation">'+opt('all',0,HUB+'?q='+encodeURIComponent(q),ICONS.q,'See all results for \u201c'+esc(q)+'\u201d','')+'</div>';index();if(opts[0]){opts[0].classList.add('rtt-ss__all');setAct(0,false)}say('Press Enter to search every guide.')}
-function render(q,j,near){list.removeAttribute('aria-busy');var i=0,h='',total=0;lastQ=q;
+function render(q,j,near,refilter){list.removeAttribute('aria-busy');var i=0,h='',total=0;lastQ=q;LJ=j;LQ=q;LN=!!near;
  var g='';(j.g||[]).forEach(function(x){g+=opt('guide',i++,x.u,ICONS.g,mark(x.nm,q)+(x.k==='city'?'':''),(x.n?plural(x.n,'event','events')+(x.f?' \u00b7 '+x.f+' free':''):'City guide')+(x.mi!=null?' \u00b7 '+x.mi+' mi':''))});
- var ev='';(j.ev||[]).forEach(function(x){ev+=opt('event',i++,x.u,ICONS.ev,mark(x.nm,q),[dlabel(x.d,x.e,x.one),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="rtt-ss__tag rtt-ss__tag--free">Free</span>':'')});
- var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,ICONS.tr,mark(x.nm,q),[x.d?'Next ride '+dlabel(x.d,'',1):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
+ var EV=(j.ev||[]),td=today();fbar.hidden=EV.length<4;
+ var EVf=EV.filter(function(x){return F==='all'||(F==='free'&&x.free)||(F==='today'&&x.d<=td&&(x.e||x.d)>=td)||(F==='wk'&&isWk(x))});
+ var ev='';EVf.slice(0,5).forEach(function(x){ev+=opt('event',i++,x.u,dtile(x.d,x.e,x.one),mark(x.nm,q),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="rtt-ss__tag rtt-ss__tag--free">Free</span>':'')});
+ var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):ICONS.tr,mark(x.nm,q),[x.d?'Next ride '+['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][new Date(x.d+'T12:00:00').getDay()]:'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,ICONS.ch,mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
  var ex='';(j.ex||[]).forEach(function(x){ex+=opt('book',i++,x.u,ICONS.ex,mark(x.nm,q),[x.place,x.d?'Next '+dlabel(x.d,'',1):'',x.price].filter(Boolean).join(' \u00b7 '),'<span class="rtt-ss__tag rtt-ss__tag--ad">Partner</span>',' rel="sponsored nofollow"')});
- var pl=j.place?j.place.nm:near?'you':'';
+ var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'';
+ var fl={free:'Free ',today:'',wk:''}[F]||'',fw={today:' today',wk:' this weekend'}[F]||'';
+ if(EV.length&&!EVf.length)ev='<p class="rtt-ss__note" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet. Try All.</p>';
  var kindName={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times',train:'Christmas trains',eve:'Christmas Eve'}[j.kind]||'';
  var nr=pl?' near '+esc(pl):'';
- var G={g:group('g',pl&&!near?'City guide':near?'City guides near you':'City guides',g),ev:group('ev',(kindName&&kindName!=='Christmas trains'&&kindName!=='Christmas Eve'?kindName:'Events')+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex','Things to book'+nr,ex)};
+ var G={g:group('g',pl&&!near?'City guide':near?'City guides near you':'City guides',g),ev:group('ev',fl+(kindName&&kindName!=='Christmas trains'&&kindName!=='Christmas Eve'?kindName:'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex','Things to book'+nr,ex)};
  var order=j.kind==='train'?['tr','g','ev','ex','ch']:j.kind==='eve'?['ch','g','ev','tr','ex']:['g','ev','tr','ex','ch'];
  order.forEach(function(k){h+=G[k]});
  total=i;
@@ -363,10 +406,11 @@ function render(q,j,near){list.removeAttribute('aria-busy');var i=0,h='',total=0
  var zip=/^\d{5}$/.test(q)?q:'';
  if(zip&&!total)h=group('zip','ZIP code',opt('zip',i++,HUB+'?q='+zip,ICONS.near,'Christmas events near '+zip,'The city guides closest to ZIP code '+zip))+h;
  if(!total&&!near&&!zip)h='<p class="rtt-ss__note">No quick matches for \u201c'+esc(q)+'\u201d. Search every guide, or try a city, ZIP code or kind of event.</p>'+h;
+ if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',ICONS.near,'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  var allq=near?'near me':q;
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(allq),ICONS.q,near?'See everything near you':'See all results for \u201c'+esc(q)+'\u201d',near?'':'ZIP codes, towns and every city guide','')+'</div>';
- list.innerHTML=h;index();var a=list.querySelector('[data-t=all]');if(a)a.classList.add('rtt-ss__all');
- if(total&&!near)setAct(0,false);
+ list.innerHTML=h;index();var a=list.querySelector('[data-t=all]');if(a)a.classList.add('rtt-ss__all');var lc=list.querySelector('[data-t=loc]');if(lc)lc.classList.add('rtt-ss__loc');
+ if(total&&!near&&FINE)setAct(0,false);if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'. Use the arrow keys to review.':'No quick matches. Press Enter to search every guide.')}
 function lockScroll(on){var b=d.body,de=d.documentElement;if(on){scrollY0=w.scrollY;de.style.overflow='hidden';b.style.overflow='hidden'}else{de.style.overflow='';b.style.overflow=''}}
