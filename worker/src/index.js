@@ -9,6 +9,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
 import { menuInject } from "./menu.js";
+import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS, ssInject } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -9731,14 +9732,14 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return menuInject(planInject(siteDietOnly(html, p), p), p);   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
+  return ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p);   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
 async function trainDiet(request, res) {
   try {
     if (!res || !/text\/html/.test(res.headers.get("content-type") || "")) return res;
-    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = siteDietOnly(h, p);
+    const p = new URL(request.url).pathname.replace(/\/+$/, "") || "/", h = await res.text(), out = ssInject(siteDietOnly(h, p), p);
     const hd = new Headers(res.headers); hd.delete("content-length");
     return new Response(out, { status: res.status, statusText: res.statusText, headers: hd });
   } catch (e) { console.log("train diet", e && e.message); return res; }
@@ -10466,6 +10467,14 @@ var index_default = {
       // Christmas trains (src/trains.js): the pages and files it builds itself (ride pages, state weekend pages, near.json,
       // the train sitemap), before the file bypass below.
       // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
+      // Dec 6 2026: the header search on every page (src/sitesearch.js): one answer per query, and the sheet's script
+      if (du.pathname === SS_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        let j; try { j = await siteSearchJson(request, env, ctx, { getLive, loadMoves, getServices }); } catch (e) { console.log("site search", e && e.message); j = { ok: 0 }; }
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { status: j.ok ? 200 : 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300", "x-robots-tag": "noindex" } });
+      }
+      if (du.pathname === SS_JS_PATH && (request.method === "GET" || request.method === "HEAD")) {
+        return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600, stale-while-revalidate=604800", "x-robots-tag": "noindex" } });
+      }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": du.searchParams.has("lat") ? "public, max-age=600" : "private, max-age=600", "access-control-allow-origin": "*" } });
