@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-06T03:47Z",
+"generated":"2026-12-06T06:47Z",
 "listed":60891,
 "add":[
 [
@@ -177,6 +177,10 @@
 [
 "/christmas-events/mesa-az/this-weekend",
 "2026-12-05"
+],
+[
+"/christmas-events/miami-fl/this-weekend",
+"2026-12-06"
 ],
 [
 "/christmas-events/milwaukee-wi/this-weekend",
@@ -589,6 +593,10 @@
 [
 "/christmas-train-rides/illinois/lunch-with-santa-on-the-train-monticello",
 "2026-12-04"
+],
+[
+"/christmas-train-rides/illinois/polar-express-train-ride-monticello",
+"2026-12-06"
 ],
 [
 "/christmas-train-rides/illinois/santa-express-train-wheaton",
