@@ -1,0 +1,50 @@
+{
+ "city": "Toronto",
+ "path": "/ontario-events/toronto/best-christmas-activities",
+ "cc": "CA",
+ "region": "ON",
+ "tz": "America/Toronto",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 43.9,
+    "ne_lng": -79.1,
+    "sw_lat": 43.55,
+    "sw_lng": -79.65
+   },
+   "listings": 161,
+   "christmas": 6,
+   "note": "161 listings in the box, 6 with Christmas words, 1 family outing with open dates (priced in US dollars by the operator)",
+   "left_out": [
+    {
+     "item": "jojofun:694055,694071,694106,698394,698430",
+     "name": "Santa and mascot appearances",
+     "why": "party rentals, not outings"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "undergrounddonutour",
+   "item": 775119,
+   "operator": "Underground Donut Tour",
+   "lat": 43.65592,
+   "lng": -79.383986,
+   "kinds": "food walk lights",
+   "basis": "person",
+   "low": 50,
+   "image": "WhX4M0TKK87kB1olt4gg",
+   "en": {
+    "name": "Downtown Holiday Donut and Sweet Treats Tour",
+    "place": "Nathan Phillips Square to St. Lawrence Market, Toronto",
+    "price": "US$60 adults, US$50 kids",
+    "blurb": "A walk under the holiday lights from the City Hall tree to St. Lawrence Market, tasting filled donuts and a butter tart on the way.",
+    "duration": "2 hours",
+    "ages": ""
+   }
+  }
+ ]
+}
