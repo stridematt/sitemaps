@@ -15,6 +15,8 @@ export function baLink(co, id, cur = "USD") {
   return `https://fareharbor.com/embeds/book/${co}/items/${id}/?asn=${fhAsn(cur)}&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`;
 }
 
+/* Dec 6 2026: guide names the path cannot spell (hyphenated cities, province qualifiers) */
+export const BA_CITY = { "/ontario-events/kitchener-waterloo/best-christmas-activities": "Kitchener-Waterloo", "/ontario-events/london/best-christmas-activities": "London, Ontario" };
 // guide path -> [city name, items]
 // item: [company, item id, name, operator, where, when, until (last open date), price text, lowest price, blurb, image]
 const FS = "https://cdn.filestackcontent.com/";
@@ -502,7 +504,7 @@ export function baFromRows(path, rows, now = Date.now(), lang = "en") {
     meta[r.item] = [r.duration || "", r.ages || "", r.basis === "group" ? "group" : "person", r.kinds || ""];
     return [r.company, +r.item, r.name, r.operator || "", r.place || "", baWhen(r.next_open, r.last_open, lang), r.last_open || r.next_open, r.price_text || "", r.price_low || 0, r.blurb || "", r.image || ""];
   });
-  const city = (BA_ALIAS[path] && BA_ALIAS[path].city) || (BA[path] && BA[path][0]) || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
+  const city = (BA_ALIAS[path] && BA_ALIAS[path].city) || (BA[path] && BA[path][0]) || BA_CITY[path] || (path.split("/")[2] || "").split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ").replace(/^St /, "St. ");
   return { city, items, meta, cur: String(vis[0].currency || "USD").toUpperCase(), lang };
 }
 export async function baFromDb(env, path, now = Date.now()) {
