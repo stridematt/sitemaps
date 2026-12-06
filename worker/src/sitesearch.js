@@ -134,21 +134,26 @@ async function coordsFor(env, e) {
 function evRow(x) { return { u: x.u, nm: x.nm, city: x.city || "", st: x.st || "", mi: x.mi == null ? null : Math.round(x.mi), d: x.nx || x.s || "", e: x.end || x.e || "", free: x.free ? 1 : 0, one: x.one ? 1 : 0, w: x.w ? 1 : 0 }; }
 const has = (s, ws) => { const h = norm(s); return ws.every((w) => h.includes(w)); };
 
-async function offersFor(env, toks, place, kind, day) {
+const CUR = { USD: "$", CAD: "CA$", AUD: "A$", NZD: "NZ$", GBP: "\u00a3", EUR: "\u20ac" };
+function money(n, cur) { const c = String(cur || "USD").toUpperCase(), v = Math.round(n * 100) / 100, s = Number.isInteger(v) ? String(v) : v.toFixed(2);
+  return CUR[c] ? (c === "EUR" ? s + "\u00a0\u20ac" : CUR[c] + s) : s + " " + c; }
+export async function offersFor(env, toks, place, kind, day) {
   const db = env && env.OFFERS_DB; if (!db) return [];
   try {
-    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.lat AS lat, o.lng AS lng, a.next_open AS nx
+    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.company AS co, o.currency AS cur, o.basis AS bs, a.price_low AS lo, o.lat AS lat, o.lng AS lng, a.next_open AS nx
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id
       WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`;
     const b = [day];
     if (place && place.lat != null) { sql += ` AND o.lat BETWEEN ?2 AND ?3 AND o.lng BETWEEN ?4 AND ?5`; b.push(place.lat - 0.7, place.lat + 0.7, place.lng - 1, place.lng + 1); }
     else { if (!toks.length) return []; toks.slice(0, 4).forEach((t, i) => { sql += ` AND (lower(o.name) LIKE ?${b.length + 1} OR lower(COALESCE(o.place,'')) LIKE ?${b.length + 1} OR lower(o.kinds) LIKE ?${b.length + 1})`; b.push(`%${t}%`); }); }
     if (kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
-    sql += ` ORDER BY a.next_open LIMIT 12`;
+    sql += ` ORDER BY a.next_open LIMIT 40`;
     const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
-    return rows.slice(0, 3);
+    // one per seller: several listings from one company are usually the same outing by age group or seat class
+    const cos = new Set(); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c)) return false; cos.add(c); return true; });
+    return rows.slice(0, 3).map(({ co, ...o }) => o);
   } catch (e) { console.log("ss offers", e && e.message); return []; }
 }
 

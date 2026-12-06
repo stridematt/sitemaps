@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -81,6 +81,26 @@ assert.ok(SS_LOADER.length < 4400, "loader stays small");
   assert.equal(z.place && z.place.zip, "77002", "a ZIP code is a place");
   const e = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q="), env, ctx, deps);
   assert.deepEqual(e.g, []);
+}
+
+// ---- experiences to book: one per seller, and a price from the seller's own price list ----
+{
+  const res = [
+    { id: "fareharbor:pat:1", name: "Santa Pat Visit for 1-5", place: "Austin", price: "", co: "pat", cur: "USD", bs: "person", lo: 25, lat: 30.27, lng: -97.74, nx: "2026-12-07", img: "AbCdEfGhIjKl" },
+    { id: "fareharbor:pat:2", name: "Santa Pat Visit for 6-10", place: "Austin", price: "", co: "pat", cur: "USD", bs: "person", lo: 25, lat: 30.27, lng: -97.74, nx: "2026-12-07" },
+    { id: "fareharbor:boat:9", name: "Lights Cruise", place: "Austin", price: "", co: "boat", cur: "GBP", bs: "group", lo: 120, lat: 30.3, lng: -97.7, nx: "2026-12-08" },
+    { id: "fareharbor:eu:3", name: "Weihnachtsmarkt Walk", place: "Austin", price: "$30 adults", co: "eu", cur: "EUR", bs: "person", lo: 18.5, lat: 30.2, lng: -97.8, nx: "2026-12-09" }];
+  let sqlSeen = "";
+  const db = { prepare: (sql) => ({ bind: () => ({ all: async () => { sqlSeen = sql; return { results: res }; } }) }) };
+  const x = await offersFor({ OFFERS_DB: db }, ["santa"], { lat: 30.27, lng: -97.74 }, "", "2026-12-06");
+  assert.equal(x.length, 3, "three sellers");
+  assert.deepEqual(x.map((o) => o.nm), ["Santa Pat Visit for 1-5", "Lights Cruise", "Weihnachtsmarkt Walk"], "one listing per seller, nearest first");
+  assert.equal(x[0].price, "From $25");
+  assert.equal(x[1].price, "From \u00a3120 per group");
+  assert.equal(x[2].price, "$30 adults", "a written price wins");
+  assert.match(x[0].img, /^https:\/\/cdn\.filestackcontent\.com\/resize=width:160,height:160,fit:crop\/AbCdEfGhIjKl$/);
+  assert.ok(!("co" in x[0]), "the seller key stays on the server");
+  assert.match(sqlSeen, /LIMIT 40/);
 }
 
 // ---- Christmas Live badges ----
