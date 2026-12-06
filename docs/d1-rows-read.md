@@ -49,3 +49,22 @@ Taken before any change on Dec 6 2026 (14:30 UTC):
 - D1 `rally-events` Time Travel bookmark: `00000688-00000844-00005139-9cbce46396bc0b281685000fd38572d2`. These
   changes do not touch the database's data or schema; the bookmark is a restore point only.
 - The KV copies can be ignored or deleted at any time (keys starting `dbc:v1:`); they expire on their own.
+
+## Database changes (Dec 6 2026, ~15:00 UTC)
+
+- **Planner statistics.** `sqlite_stat1` was empty, so SQLite guessed `pages.kind='event'` (index `pg_kind_place`) was
+  selective and walked every event page for lookups through the `events` view. Ran `PRAGMA optimize=0x10002` once
+  (stats for 161 indexes); the `rally-events` Worker now runs `PRAGMA optimize` every 6 hours (rally-events PR #14).
+  Measured on the live database, before → after: slug lookups 31,708 → 21 rows; `url_norm` lookups 62,847 → 2,327;
+  `cc`/`city_slug` lookups 64,522 → 5,594; Christmas Live feeds by hub or organizer ~14,900 → 4–8. No query got worse.
+- **Index `pl_latlng ON places(lat, lng)`.** Events near a train ride (`TR_DAYOUT_SQL`): 66,000 → ~1,100 rows
+  (1,700 for Chicago). Drop with `DROP INDEX pl_latlng` if ever needed.
+- **View `live_thanks_org_report`.** The organizer email-matching report, rewritten to look up each event's own
+  organizer URLs instead of comparing every queued email with every URL: 12.7 million → ~1,200 rows a run, same
+  numbers. Use `SELECT * FROM live_thanks_org_report` instead of the old WITH c AS ... query.
+- **Table `api_cache`** (see rally-social above).
+- D1 Time Travel bookmark taken just before the planner statistics and index:
+  `00000688-00001778-00005139-ae14330f95466a30820a103af384c0f6`.
+
+Left as is: the hub counts query (~156,000 rows, already shared network-wide every 10 minutes via `rtt_counts_cache`)
+and the today/weekend events query (~11,500 rows, ~600 calls a day): about 35 million rows a day together.
