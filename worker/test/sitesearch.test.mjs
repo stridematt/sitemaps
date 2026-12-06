@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -81,6 +81,27 @@ assert.ok(SS_LOADER.length < 4400, "loader stays small");
   assert.equal(z.place && z.place.zip, "77002", "a ZIP code is a place");
   const e = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q="), env, ctx, deps);
   assert.deepEqual(e.g, []);
+}
+
+// ---- Christmas Live badges ----
+{
+  const cities = [{ hub: "boston-ma", city: "Boston", n: 24, lat: 42.36, lng: -71.06 }, { hub: "weihnachten-mit-kindern-aalen", city: "Aalen", n: 3, lat: 48.84, lng: 10.09 }, { hub: "san-antonio-tx", city: "San Antonio", n: 5, lat: 29.42, lng: -98.49 }];
+  const G = { list: cities, by: new Map(cities.map((c) => [c.hub, c])) };
+  const asked = [];
+  const out = { g: [{ u: "/christmas-events/boston-ma", nm: "Boston, MA" }, { u: "/weihnachten-mit-kindern/aalen", nm: "Aalen" }, { u: "/christmas-events/fresno-ca", nm: "Fresno, CA" }],
+    ev: [{ u: "/christmas-events/paca-the-halls-at-alamo-ranch-alpacas-san-antonio-tx" }, { u: "/christmas-events/riverwalk-lights-san-antonio-tx" }, { u: "/christmas-events/tree-lighting-fresno-ca" }] };
+  await addLive(out, null, { getGlobe: async () => G, livePages: async (h) => { asked.push(h); return new Set(["paca-the-halls-at-alamo-ranch-alpacas-san-antonio-tx"]); } });
+  assert.equal(out.g[0].lv, "boston-ma"); assert.equal(out.g[0].lvn, 24);
+  assert.equal(out.g[1].lv, "weihnachten-mit-kindern-aalen", "guides on other paths match too");
+  assert.ok(!out.g[2].lv, "no badge without videos");
+  assert.equal(out.ev[0].lv, "san-antonio-tx", "an event with its own video");
+  assert.ok(!out.ev[1].lv, "not every event in a city with videos");
+  assert.ok(!out.ev[2].lv);
+  assert.deepEqual(asked, ["san-antonio-tx"], "only cities with videos are asked");
+  const none = { g: [{ u: "/christmas-events/boston-ma" }], ev: [] };
+  await addLive(none, null, {}); assert.ok(!none.g[0].lv, "nothing without the globe");
+  const slow = { g: [{ u: "/christmas-events/boston-ma" }], ev: [] };
+  await addLive(slow, null, { getGlobe: () => new Promise(() => {}) }); assert.ok(!slow.g[0].lv, "a slow globe never holds search up");
 }
 
 // ---- the search log and find-it-for-me requests ----
@@ -265,4 +286,19 @@ d.querySelector('[data-ss-lbl="Santa"]').click(); await wait(80);
 assert.ok(calls.some((c) => /q=santa&near=1/.test(c)), "Santa near me asks for santa near the reader");
 assert.ok(d.querySelector('[data-t="loc"]'), "offers precise location instead of prompting");
 assert.ok(/near Austin/.test(d.getElementById("rtt-ss-l").textContent), "names the approximate place");
+// LIVE badges in the sheet: a pill on event rows, a row under the top city card
+Object.assign(sample, { q: "boston", place: { nm: "Boston, MA", u: "/christmas-events/boston-ma" }, kind: "", g: [{ u: "/christmas-events/boston-ma", nm: "Boston, MA", n: 64, f: 12, k: "city", lv: "boston-ma", lvn: 24 }],
+  ev: [{ u: "/christmas-events/tree-lighting-boston-ma", nm: "Boston Common Tree Lighting", city: "Boston", st: "MA", d: "2026-12-06", lv: "boston-ma" }, { u: "/christmas-events/nutcracker-boston-ma", nm: "The Nutcracker", city: "Boston", st: "MA", d: "2026-12-12" }], tr: [], ch: [], ex: [] });
+input.value = "boston live"; input.dispatchEvent(new window.Event("input")); await wait(300);
+const lvs = [...d.querySelectorAll('#rtt-ss-l [data-t="live"]')];
+assert.equal(lvs.length, 2, "the city and the one event with videos");
+assert.ok(lvs[0].classList.contains("s-lvrow") && /Watch live in Boston/.test(lvs[0].textContent) && /24 videos/.test(lvs[0].textContent));
+assert.equal(lvs[0].getAttribute("href"), "/christmas-live-around-the-world?city=boston-ma&utm_source=site&utm_medium=search&utm_campaign=christmas-live");
+assert.equal(lvs[1].getAttribute("role"), "option"); assert.match(lvs[1].getAttribute("aria-label"), /Watch Boston Common Tree Lighting live/);
+assert.ok(lvs[1].closest(".s-lw") && lvs[1].previousElementSibling.getAttribute("data-t") === "event", "the pill sits on its event row, not inside it");
+assert.ok(!d.querySelector('#rtt-ss-l a[role="option"] a'), "no link inside a link");
+const nut = [...d.querySelectorAll('#rtt-ss-l [data-t="event"]')].find((o) => /Nutcracker/.test(o.textContent));
+assert.ok(!nut.closest(".s-lw"), "no badge on an event without videos");
+calls.length = 0; lvs[1].dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
+assert.ok(calls.includes("gtag:live_header_click"), "counted as a Christmas Live click");
 console.log("sitesearch ok");

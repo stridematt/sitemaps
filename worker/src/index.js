@@ -10473,7 +10473,7 @@ var index_default = {
       if (du.pathname === SS_LOG_PATH) { try { return await searchLog(request, env, ctx); } catch (e) { console.log("search log", e && e.message); return new Response(null, { status: 204 }); } }
       if (du.pathname === SS_REQ_PATH) { try { return await searchRequest(request, env, ctx); } catch (e) { console.log("search request", e && e.message); return new Response('{"ok":0}', { status: 500, headers: { "content-type": "application/json" } }); } }
       if (du.pathname === SS_PATH && (request.method === "GET" || request.method === "HEAD")) {
-        let j; try { j = await siteSearchJson(request, env, ctx, { getLive, loadMoves, getServices }); } catch (e) { console.log("site search", e && e.message); j = { ok: 0 }; }
+        let j; try { j = await siteSearchJson(request, env, ctx, { getLive, loadMoves, getServices, getGlobe }); } catch (e) { console.log("site search", e && e.message); j = { ok: 0 }; }
         // a name search is the same for everyone (browser may keep it 5 minutes); near me depends on the reader
         return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { status: j.ok ? 200 : 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": j.ok && !j.near ? "public, max-age=300" : "private, max-age=120", "x-robots-tag": "noindex" } });
       }
