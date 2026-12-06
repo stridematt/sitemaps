@@ -128,6 +128,7 @@ assert.ok(opts.length >= 5, "guide, event, train, booking and see-all");
 assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options have ids and a selected state");
 assert.equal(input.getAttribute("aria-activedescendant"), opts[0].id, "the first result is active");
 assert.ok(d.querySelector('#rtt-ss-l [role="group"][aria-labelledby]'), "grouped with labels");
+assert.equal(d.querySelector('#rtt-ss-l [role="option"]').getAttribute("data-t"), "train", "Christmas trains come first");
 assert.ok(d.querySelector('[data-t="book"][rel~="sponsored"]'), "partner links are marked sponsored");
 assert.ok(d.querySelector('[data-t="event"] .s-tg--free'), "free events are flagged");
 assert.ok(/Santa near Austin, TX/.test(d.getElementById("rtt-ss-l").textContent), "the kind and place shape the headings");
@@ -164,6 +165,7 @@ await wait(10);
 assert.ok(!d.querySelector(".s-r").hidden, "the / shortcut opens search");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(d.querySelector(".s-r").innerHTML), "no emoji anywhere");
 assert.ok(d.querySelectorAll('.s-qk [role="option"] svg').length >= 7, "line icons on the shortcuts");
+assert.equal(d.querySelector('.s-qk [role="option"]').getAttribute("data-ss-lbl"), "Christmas trains", "trains lead the shortcuts");
 // a popular shortcut runs in the sheet, near the reader, with a precise-location option
 input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
 sample.where = "Austin"; sample.place = null; sample.near = true;

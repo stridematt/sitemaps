@@ -197,7 +197,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
       let L = (A.ev && A.ev.list) || [];
       if (words.length) L = L.filter((x) => has(x.nm, words));
       ev = L.slice(0, 12).map(evRow);
-      tr = ((A.tr && A.tr.list) || []).filter((t) => !words.length || has(t.nm + " " + t.town, words)).slice(0, 3).map((t) => ({ u: t.u, nm: t.nm, town: t.town, st: t.st, mi: t.mi, d: t.nx || "", low: t.low == null ? null : Math.round(t.low), free: t.free ? 1 : 0, sold: t.sold ? 1 : 0 }));
+      tr = ((A.tr && A.tr.list) || []).filter((t) => kind !== "train" || !words.length || has(t.nm + " " + t.town, words)).slice(0, 3).map((t) => ({ u: t.u, nm: t.nm, town: t.town, st: t.st, mi: t.mi, d: t.nx || "", low: t.low == null ? null : Math.round(t.low), free: t.free ? 1 : 0, sold: t.sold ? 1 : 0 }));
       ch = ((A.ce && A.ce.list) || []).slice(0, 3).map((c) => ({ u: c.u, nm: c.nm, town: c.town || c.city, mi: Math.round(c.mi), t: [...new Set((c.s || []).map((s) => s[1]).filter(Boolean))].slice(0, 4) }));
       if (!ch.length) ch = ((A.sv && A.sv.list) || []).slice(0, 2).map((s) => ({ u: s.u, nm: `${s.city} Christmas Eve services`, town: s.st || "", mi: s.mi, n: s.ch || 0 }));
     }
@@ -376,7 +376,7 @@ function group(id,label,inner,cls,act){return inner?'<div class="s-g" role="grou
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var QUICK=[['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','gift'],['lights','all','Christmas lights','star'],['train','all','Christmas trains','train'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
+var QUICK=[['train','all','Christmas trains','train'],['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','gift'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
  h+=group('quick','Near you',c,'s-qk');
@@ -415,7 +415,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex','Things to book'+nr,ex)};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Polar Express rides, Santa trains and light trains'));
- (j.kind==='train'?['tr','g','ev','ex','ch']:j.kind==='eve'?['ch','g','ev','tr','ex']:['g','ev','tr','ex','ch']).forEach(function(k){h+=G[k]});
+ (j.kind==='eve'?['ch','tr','g','ev','ex']:['tr','g','ev','ex','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
