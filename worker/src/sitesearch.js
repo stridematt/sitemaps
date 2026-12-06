@@ -303,6 +303,7 @@ const SVG = {
   search: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   pin: '<path d="M12 21s-6.5-5.8-6.5-11a6.5 6.5 0 0 1 13 0c0 5.2-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>',
   cal: '<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/>',
+  hat: '<path d="M4 18.5h16"/><path d="M5.5 18.5C6.5 12 9.5 7 14 7c2.6 0 4.3 1.6 4.8 4.3"/><circle cx="19" cy="13.6" r="1.7"/><path d="M5 21h14"/>',
   gift: '<rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M3 9h18M12 9v11M12 9c-1.6-3.6-6-4.2-6-1.6C6 9 12 9 12 9Zm0 0c1.6-3.6 6-4.2 6-1.6C18 9 12 9 12 9Z"/>',
   star: '<path d="m12 3.5 2.4 5 5.4.7-4 3.8 1 5.4L12 15.8l-4.8 2.6 1-5.4-4-3.8 5.4-.7Z"/>',
   train: '<rect x="6" y="3.5" width="12" height="13" rx="3"/><path d="M6 10.5h12M9.5 20.5l1-3.5M14.5 20.5l-1-3.5"/><circle cx="9.5" cy="13.5" r=".9" fill="currentColor"/><circle cx="14.5" cy="13.5" r=".9" fill="currentColor"/>',
@@ -459,10 +460,12 @@ function group(id,label,inner,cls,act){return inner?'<div class="s-g" role="grou
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var QUICK=[['train','all','Christmas trains','train'],['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','gift'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
+var GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
+var QUICK=[['train','all','Christmas trains','train'],['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
- h+=group('quick','Near you',c,'s-qk');
+ c+=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','','',' data-ss-lbl="Christmas gifts for kids"');
+ h+=group('quick','Popular',c,'s-qk');
  if(r.length){var rr='';r.forEach(function(q){rr+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',rr,'','<button type="button" data-ss-rclr>Clear</button>')}
  list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('');if(ask)ask.innerHTML=''}
 function index(){opts=[].slice.call(list.querySelectorAll('[role=option]'));act=-1;input.removeAttribute('aria-activedescendant')}
@@ -521,10 +524,12 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
  var ex='';(j.ex||[]).forEach(function(x){ex+=opt('book',i++,x.u,box('ticket'),mark(x.nm,q),[x.place,x.d?'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]:'',x.price].filter(Boolean).join(' \u00b7 '),'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"')});
+ var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
  var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex','Things to book'+nr,ex)};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Polar Express rides, Santa trains and light trains'));
+ if(gf)h+=group('gifts','Gift ideas',gf);
  (j.kind==='eve'?['ch','tr','g','ev','ex']:['tr','g','ev','ex','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
