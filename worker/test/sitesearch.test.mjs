@@ -40,6 +40,8 @@ assert.equal(top("new york city").e.label, "New York City, NY");
 assert.equal(top("texas").e.u, "/christmas-events/texas");
 assert.equal(top("germany").e.u, "/christmas-events/christmas-in-germany-with-kids", "the English country guide");
 assert.equal(matchGuides(G, ["zzz"]).length, 0);
+assert.equal(top("manchster").e.label, "Manchester, UK", "one typo");
+assert.equal(top("londn").e.label, "London, UK", "a missing letter");
 assert.equal(top("nyc").e.label, "New York City, NY", "nicknames");
 assert.equal(top("new york").e.label, "New York City, NY", "whole words beat a shorter name inside them");
 assert.equal(top("saint louis") ? 1 : 0, 0);   // no St. Louis in the stub
@@ -96,9 +98,11 @@ window.fetch = (u) => { calls.push(String(u)); return Promise.resolve({ ok: true
 window.gtag = (...a) => calls.push("gtag:" + a[1]);
 // the script tag for the sheet: run SS_JS directly when the loader asks for it
 const origAppend = d.head.appendChild.bind(d.head);
-d.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src && el.src.includes("/rtt/ss.v1.js")) { window.eval(SS_JS); setTimeout(() => el.onload && el.onload(), 0); return el; } return origAppend(el); };
+d.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src && el.src.includes("/rtt/ss.")) { window.eval(SS_JS); setTimeout(() => el.onload && el.onload(), 0); return el; } return origAppend(el); };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 await wait(20);
+window.dispatchEvent(new window.Event("load")); await wait(30);
+assert.equal(window.RTTSS, undefined, "nothing more loads until a reader reaches for search");
 const btns = d.querySelectorAll(".rtt-ss-btn");
 assert.equal(btns.length, 2, "one button in the desktop header, one beside the phone menu");
 assert.equal(btns[0].getAttribute("aria-haspopup"), "dialog");
@@ -125,7 +129,7 @@ assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options h
 assert.equal(input.getAttribute("aria-activedescendant"), opts[0].id, "the first result is active");
 assert.ok(d.querySelector('#rtt-ss-l [role="group"][aria-labelledby]'), "grouped with labels");
 assert.ok(d.querySelector('[data-t="book"][rel~="sponsored"]'), "partner links are marked sponsored");
-assert.ok(d.querySelector('[data-t="event"] .rtt-ss__tag--free'), "free events are flagged");
+assert.ok(d.querySelector('[data-t="event"] .s-tg--free'), "free events are flagged");
 assert.ok(/Santa near Austin, TX/.test(d.getElementById("rtt-ss-l").textContent), "the kind and place shape the headings");
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
 assert.equal(input.getAttribute("aria-activedescendant"), opts[1].id, "arrow down moves");
@@ -135,11 +139,11 @@ assert.equal(input.getAttribute("aria-activedescendant"), opts[opts.length - 1].
 await wait(120);
 assert.ok(/results? near Austin/.test(d.getElementById("rtt-ss-live").textContent), "the count is announced");
 // date tiles instead of a generic icon, and the event filters
-assert.ok(d.querySelector('[data-t="event"] .rtt-ss__dt'), "events lead with their date");
+assert.ok(d.querySelector('[data-t="event"] .s-dt'), "events lead with their date");
 // filters show once there are 4 or more events
 sample.ev = [0, 1, 2, 3, 4].map((k) => ({ u: "/e" + k, nm: "Santa visit " + k, city: "Austin", st: "TX", mi: 3, d: "2026-12-1" + (2 + k), e: "", free: k === 2 ? 1 : 0, one: 1, w: k < 2 ? 1 : 0 }));
 input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(220);
-const fbar = d.querySelector(".rtt-ss__f");
+const fbar = d.querySelector(".s-fl");
 assert.ok(!fbar.hidden && fbar.getAttribute("role") === "group", "filter buttons appear");
 d.querySelector('[data-ss-f="free"]').click(); await wait(10);
 assert.equal(d.querySelectorAll('#rtt-ss-l [data-t="event"]').length, 1, "Free keeps only free events");
@@ -151,18 +155,20 @@ d.querySelector('[data-ss-f="all"]').click(); await wait(10);
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
 assert.equal(input.value, "");
 input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
-assert.ok(d.querySelector(".rtt-ss").hidden, "closed");
+assert.ok(d.querySelector(".s-r").hidden, "closed");
 assert.ok(!d.getElementById("siteWrapper").hasAttribute("inert"), "page usable again");
 assert.equal(d.activeElement, btns[0], "focus returns to the button");
 // the "/" shortcut opens it
 d.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "/", bubbles: true }));
 await wait(10);
-assert.ok(!d.querySelector(".rtt-ss").hidden, "the / shortcut opens search");
+assert.ok(!d.querySelector(".s-r").hidden, "the / shortcut opens search");
+assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(d.querySelector(".s-r").innerHTML), "no emoji anywhere");
+assert.ok(d.querySelectorAll('.s-qk [role="option"] svg').length >= 7, "line icons on the shortcuts");
 // a popular shortcut runs in the sheet, near the reader, with a precise-location option
 input.value = ""; input.dispatchEvent(new window.Event("input")); await wait(10);
 sample.where = "Austin"; sample.place = null; sample.near = true;
 window.navigator.geolocation = { getCurrentPosition() {} };
-d.querySelector('[data-ss-lbl="Santa near me"]').click(); await wait(80);
+d.querySelector('[data-ss-lbl="Santa"]').click(); await wait(80);
 assert.ok(calls.some((c) => /q=santa&near=1/.test(c)), "Santa near me asks for santa near the reader");
 assert.ok(d.querySelector('[data-t="loc"]'), "offers precise location instead of prompting");
 assert.ok(/near Austin/.test(d.getElementById("rtt-ss-l").textContent), "names the approximate place");
