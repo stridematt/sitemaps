@@ -9,7 +9,7 @@ var __name = (target, value) => __defProp(target, "name", { value, configurable:
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
 import { menuInject } from "./menu.js";
-import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS, ssInject } from "./sitesearch.js";
+import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -10470,10 +10470,12 @@ var index_default = {
       // Dec 6 2026: the header search on every page (src/sitesearch.js): one answer per query, and the sheet's script
       if (du.pathname === SS_PATH && (request.method === "GET" || request.method === "HEAD")) {
         let j; try { j = await siteSearchJson(request, env, ctx, { getLive, loadMoves, getServices }); } catch (e) { console.log("site search", e && e.message); j = { ok: 0 }; }
-        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { status: j.ok ? 200 : 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300", "x-robots-tag": "noindex" } });
+        // a name search is the same for everyone (browser may keep it 5 minutes); near me depends on the reader
+        return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { status: j.ok ? 200 : 503, headers: { "content-type": "application/json; charset=utf-8", "cache-control": j.ok && !j.near ? "public, max-age=300" : "private, max-age=120", "x-robots-tag": "noindex" } });
       }
-      if (du.pathname === SS_JS_PATH && (request.method === "GET" || request.method === "HEAD")) {
-        return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": "public, max-age=3600, stale-while-revalidate=604800", "x-robots-tag": "noindex" } });
+      if (du.pathname.startsWith(SS_JS_PREFIX) && du.pathname.endsWith(".js") && (request.method === "GET" || request.method === "HEAD")) {
+        // named by its content: kept a year; an older name (from a page cached before a change) gets today's script, briefly
+        return new Response(request.method === "HEAD" ? null : SS_JS, { headers: { "content-type": "application/javascript; charset=utf-8", "cache-control": du.pathname === SS_JS_PATH ? "public, max-age=31536000, immutable" : "public, max-age=600", "x-robots-tag": "noindex" } });
       }
       if (du.pathname === FIND_PATH && (request.method === "GET" || request.method === "HEAD")) {
         const j = await findJson(request, env, ctx);
