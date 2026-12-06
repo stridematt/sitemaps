@@ -22,6 +22,7 @@ import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
+import { rescue404 } from "./rescue.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -10311,6 +10312,13 @@ var index_default = {
   },
   async fetch(request, env, ctx) {
     const res = await index_default.serve(request, env, ctx);
+    // Dec 6 2026: a 404 with a clear replacement (an event's city guide, a train ride's state guide, a cut-off hub
+    // address) becomes a permanent redirect there (src/rescue.js); everything else stays a 404
+    if (res.status === 404 && (request.method === "GET" || request.method === "HEAD")) {
+      try { const du = new URL(request.url), to = await rescue404(du.pathname, env, ctx, MOVES);
+        if (to) return new Response(null, { status: 301, headers: { location: new URL(to, du.origin).toString() + du.search, "cache-control": "public, max-age=3600", "x-rtt-rescue": "1" } });
+      } catch (e) { console.log("rescue", e && e.message); }
+    }
     let out = res;
     try { out = await keepFlagshipIndexable(res, new URL(request.url).pathname); } catch (e) { out = res; }
     try { out = await weekendNoGoogle(out, new URL(request.url).pathname); } catch (e) { }

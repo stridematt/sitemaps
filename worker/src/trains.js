@@ -4673,3 +4673,37 @@ export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trScrub, trScrubHtml, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
+
+// Dec 6 2026 (Matt: "fix all of these" 404s): where a train address that used to work, or a near-a-city page that has
+// run out of rides, should send a reader instead of a 404. Only called for a page that would otherwise be a 404.
+//   /christmas-train-rides/near/<city>  fewer than TR_METRO_MIN rides left (or no such city): the state's train guide
+//   /christmas-train-rides/<state>/<ride>  no such ride page: the one ride in that state whose address ends the same
+//     way (same town), else the state's train guide; an unknown state goes to the train hub
+async function trRescue(path, ctx, env) {
+  const p = String(path || "").replace(/\/+$/, "");
+  const near = /^\/christmas-train-rides\/near\/([a-z-]+)$/.exec(p);
+  if (near) {
+    const m = TR_METROS.find((x) => x.slug === near[1]); if (!m) return TR_HUB;
+    // a city that still has enough rides is a real page that failed for a moment: no redirect, it comes back
+    const T0 = await getTrains(ctx, env); if (!T0 || trMetroOk(m, T0)) return null;
+    return trGuideUrl(m.st);
+  }
+  const rm = TR_PAGE_RE.exec(p);
+  if (!rm) return null;
+  const T = await getTrains(ctx, env); if (!T) return null;
+  // a ride that exists is a real page that failed for a moment (its guide could not be read): no redirect
+  if (T.byPage.has(p)) return null;
+  const [, st, leaf] = rm;
+  if (!T.byState.has(st)) return TR_HUB;
+  if (leaf === "this-weekend") return trGuideUrl(st);
+  const live = T.byState.get(st).filter((t) => t.page && t.page !== p && !t.dup_of && t.status !== "cancelled");
+  const toks = leaf.split("-");
+  for (const n of [3, 2]) {
+    if (toks.length < n) continue;
+    const tail = "-" + toks.slice(-n).join("-");
+    const hits = live.filter((t) => t.page.endsWith(tail));
+    if (hits.length === 1) return hits[0].page;
+  }
+  return trGuideUrl(st);
+}
+export { trRescue };

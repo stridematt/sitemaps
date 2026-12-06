@@ -81,7 +81,7 @@ jobs:
         run: |
           rc=0
           node test/pageswr.test.mjs || rc=1
-          for f in sitemap services counts heal sqsp go today trains scheduler moves assets sprite alias explorer owncopy kidswx todayweekend pagecache redirects noindex mintext flagship slimcopy ldcap hubflagship ldfuture thin deadline plan planev menu bookahead offers featured; do node test/$f.test.mjs || rc=1; done
+          for f in sitemap services counts heal sqsp go today trains scheduler moves assets sprite alias explorer owncopy kidswx todayweekend pagecache redirects noindex mintext flagship slimcopy ldcap hubflagship ldfuture thin deadline plan planev menu bookahead offers featured rescue; do node test/$f.test.mjs || rc=1; done
           node test/hubguides.test.mjs || rc=1
           node test/hubdata.test.mjs || rc=1
           node test/hubsearch.test.mjs || rc=1
