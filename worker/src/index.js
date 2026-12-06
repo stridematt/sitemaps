@@ -21,6 +21,7 @@ import { cityGuideLayer } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
+import { sharedRows } from "./dbcache.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -962,7 +963,9 @@ async function lookupCards(env, html) {
   const st = [];
   for (let i = 0; i < slugs.length; i += 90) {
     const part = slugs.slice(i, i + 90);
-    st.push(env.EVENTS_DB.prepare(`SELECT slug, status, event_id, is_free, first_date, end_date FROM events WHERE slug IN (${part.map(() => "?").join(",")})`).bind(...part));
+    // Dec 6 2026: ORDER BY slug makes SQLite look each slug up by its key. Without it the planner walked every event page
+    // (about 31,700 rows read per call, checked on the live database); with it, 3 rows per slug. Same rows back.
+    st.push(env.EVENTS_DB.prepare(`SELECT slug, status, event_id, is_free, first_date, end_date FROM events WHERE slug IN (${part.map(() => "?").join(",")}) ORDER BY slug`).bind(...part));
   }
   const res = await env.EVENTS_DB.batch(st);
   for (const r of res) for (const row of r.results || []) map.set(row.slug, row);
@@ -970,12 +973,27 @@ async function lookupCards(env, html) {
   const unknown = slugs.filter((s) => !map.has(s));
   map.renames = new Map();
   if (unknown.length) {
+    // Dec 6 2026: two small lookups instead of one join (the join read about 95,000 rows per call on the live database;
+    // these read about 2 rows per slug). The rows handed on are the same: old, new, and the new page's event row if any.
     const fx = [];
     for (let i = 0; i < unknown.length; i += 90) {
       const part = unknown.slice(i, i + 90);
-      fx.push(env.EVENTS_DB.prepare(`SELECT f.old, f.new, e.slug, e.status, e.event_id, e.is_free, e.first_date, e.end_date FROM rtt_slug_fix f LEFT JOIN events e ON e.slug=f.new WHERE f.old IN (${part.map(() => "?").join(",")})`).bind(...part));
+      fx.push(env.EVENTS_DB.prepare(`SELECT old, new FROM rtt_slug_fix WHERE old IN (${part.map(() => "?").join(",")})`).bind(...part));
     }
-    for (const r of await env.EVENTS_DB.batch(fx)) for (const row of r.results || []) {
+    const fixes = [];
+    for (const r of await env.EVENTS_DB.batch(fx)) for (const row of r.results || []) fixes.push(row);
+    const targets = [...new Set(fixes.map((f) => f.new).filter(Boolean))], ev = new Map();
+    if (targets.length) {
+      const tq = [];
+      for (let i = 0; i < targets.length; i += 90) {
+        const part = targets.slice(i, i + 90);
+        tq.push(env.EVENTS_DB.prepare(`SELECT slug, status, event_id, is_free, first_date, end_date FROM events WHERE slug IN (${part.map(() => "?").join(",")}) ORDER BY slug`).bind(...part));
+      }
+      for (const r of await env.EVENTS_DB.batch(tq)) for (const e of r.results || []) ev.set(e.slug, e);
+    }
+    for (const f of fixes) {
+      const e = f.new ? ev.get(f.new) : null;
+      const row = { old: f.old, new: f.new, slug: e ? e.slug : null, status: e ? e.status : null, event_id: e ? e.event_id : null, is_free: e ? e.is_free : null, first_date: e ? e.first_date : null, end_date: e ? e.end_date : null };
       if (row.new && row.slug) { map.renames.set(row.old, row.new); map.set(row.new, { slug: row.new, status: row.status, event_id: row.event_id, is_free: row.is_free, first_date: row.first_date, end_date: row.end_date }); }
       else map.set(row.old, { slug: row.old, status: "gone", event_id: null });
     }
@@ -1761,11 +1779,16 @@ async function loadMoves(env) {
   if (!env || !env.EVENTS_DB || Date.now() - MOVES.at < MOVES_TTL) return MOVES;
   MOVES.at = Date.now();
   try {
-    const [g, m] = await Promise.all([
-      env.EVENTS_DB.prepare(`SELECT path FROM pages WHERE kind='city' AND status='gone' AND path IS NOT NULL`).all(),
-      env.EVENTS_DB.prepare(`SELECT g.path old, l.path new FROM pages g JOIN pages l ON l.kind='city' AND l.status='live' AND l.role='main'
+    // Dec 6 2026: one shared copy in KV for every copy of the Worker (src/dbcache.js), refreshed every 2.5 minutes. Each
+    // copy asking every 5 minutes was about 83,000 calls and 380 million rows read a day.
+    const [g, m] = await sharedRows(env, "moves", 150000, async () => {
+      const [g, m] = await Promise.all([
+        env.EVENTS_DB.prepare(`SELECT path FROM pages WHERE kind='city' AND status='gone' AND path IS NOT NULL`).all(),
+        env.EVENTS_DB.prepare(`SELECT g.path old, l.path new FROM pages g JOIN pages l ON l.kind='city' AND l.status='live' AND l.role='main'
         AND l.place_id=g.place_id AND l.lang=g.lang AND l.path IS NOT NULL WHERE g.kind='city' AND g.status='gone' AND g.place_id IS NOT NULL AND g.path IS NOT NULL`).all()
-    ]);
+      ]);
+      return [{ results: g.results || [] }, { results: m.results || [] }];
+    });
     const gone = new Set((g.results || []).map((r) => r.path)), to = new Map(), from = new Map();
     for (const r of m.results || []) if (r.old !== r.new && !gone.has(r.new)) { to.set(r.old, r.new); from.set(r.new, r.old); }
     MOVES = { at: MOVES.at, gone, to, from };

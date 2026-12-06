@@ -2,6 +2,7 @@ import { FHDN_RIDES, fhdnLink } from "./fhdn.js";
 import { getGlobe, liveFor } from "./livelink.js";
 import { XN_Z3 } from "./hubsearch.js";
 import { TR_NIGHT_CSS, TR_NIGHT_SCENE, TR_NIGHT_STILL, TR_NIGHT_STAMP, TR_NIGHT_ICONS, TR_NIGHT_JS } from "./trains-night.js";
+import { sharedRows } from "./dbcache.js";
 // Christmas trains (Dec 1 2026): one dataset for every Christmas train page on the site.
 //
 // Source of truth: tools/trains/trains.json (built from the 50 state guides by tools/trains/build_trains.py every 3 hours),
@@ -59,13 +60,21 @@ function trRefresh(ctx) {
 async function trDb(env, ctx) {
   if (!env || !env.EVENTS_DB) return null;
   if (trState.db !== undefined && Date.now() - trState.dbAt < 10 * 60 * 1e3) return trState.db;
+  const SQL = [
+    `SELECT train_id, status, sold_out, few_left, ticket_url, price_low, price_high, event_slug FROM rtt_trains WHERE season=?`,
+    `SELECT train_id, run_date, run_time, sold_out FROM rtt_train_departures WHERE season=? ORDER BY train_id, run_date, run_time`,
+    `SELECT train_id, ord, label, price, note FROM rtt_train_offers WHERE season=? ORDER BY train_id, ord`,
+    `SELECT train_id, source_url, checked_at, fee_note, minutes FROM rtt_train_schedule WHERE season=?`];
   const q = (sql) => env.EVENTS_DB.prepare(sql).bind(TR_YEAR).all().then((r) => r.results || []).catch(() => []);
   try {
-    const [rows, deps, offs, meta] = await Promise.all([
-      q(`SELECT train_id, status, sold_out, few_left, ticket_url, price_low, price_high, event_slug FROM rtt_trains WHERE season=?`),
-      q(`SELECT train_id, run_date, run_time, sold_out FROM rtt_train_departures WHERE season=? ORDER BY train_id, run_date, run_time`),
-      q(`SELECT train_id, ord, label, price, note FROM rtt_train_offers WHERE season=? ORDER BY train_id, ord`),
-      q(`SELECT train_id, source_url, checked_at, fee_note, minutes FROM rtt_train_schedule WHERE season=?`)]);
+    // Dec 6 2026: one shared copy in KV for every copy of the Worker (src/dbcache.js), refreshed every 5 minutes; the
+    // departures alone were read about 60,000 times a day. A query that fails is not shared; the old per-copy path runs.
+    let all;
+    try {
+      all = await sharedRows(env, `trains:${TR_YEAR}`, 5 * 60 * 1e3,
+        () => Promise.all(SQL.map((s) => env.EVENTS_DB.prepare(s).bind(TR_YEAR).all().then((r) => r.results || []))));
+    } catch (e) { all = await Promise.all(SQL.map(q)); }
+    const [rows, deps, offs, meta] = all;
     const m = new Map(); for (const x of rows) m.set(x.train_id, x);
     // every departure from the train database: { train_id: { sched: { date: [times] }, sold: [dates] } }
     m.sched = new Map();
@@ -2214,12 +2223,14 @@ function trGifts(t, nmB) {
 //    while the train runs (the ones on a train day first), and the city guides around it. From the events database,
 //    one query per ride per day, cached.
 // 2. Every other Christmas event page: "Christmas trains near <city>": the rides within 60 miles of the event.
+// Dec 6 2026: the query starts from the places in the box (CROSS JOIN fixes that order). Starting from every live event
+// page read about 66,000 rows a call; this reads about 9,000 for the same rows (checked on the live database).
 var TR_DAYOUT_SQL = `SELECT pg.slug, COALESCE(pg.title, e.canonical_name) AS name, p.name AS city, substr(p.subdivision_iso, 4) AS st,
   p.lat, p.lng, ed.start_date, ed.end_date, ed.is_free
-FROM editions ed
+FROM places p
+CROSS JOIN events_v3 e ON e.place_id = p.place_id
+CROSS JOIN editions ed ON ed.event_id = e.event_id
 JOIN pages pg ON pg.event_id = ed.event_id AND pg.kind = 'event' AND pg.status = 'live' AND pg.lang = 'en-US'
-JOIN events_v3 e ON e.event_id = ed.event_id
-JOIN places p ON p.place_id = e.place_id
 WHERE ed.season = ?1 AND ed.end_date >= ?2 AND ed.start_date <= ?3
   AND p.lat BETWEEN ?4 AND ?5 AND p.lng BETWEEN ?6 AND ?7
 LIMIT 300`;
