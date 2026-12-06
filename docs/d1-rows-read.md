@@ -30,7 +30,7 @@ the counter and the two feeds (about 2.2 billion rows a day), plus the `live_tha
 
 Taken before any change on Dec 6 2026 (14:30 UTC):
 
-- Git: tag `backup/pre-d1-rows-2026-12-06` on `main` (commit `07f5819`).
+- Git: branch `backup/pre-d1-rows-2026-12-06`, a copy of `main` (commit `07f5819`).
 - `rtt-hreflang` live version before this change: `4b378aa1-eb1c-4f5d-a99b-ec60dc0fb163` (deployed Dec 5 22:42 UTC).
   Roll back: Workers & Pages → rtt-hreflang → Deployments → that version → Rollback. Or revert the PR on GitHub.
 - `rally-social` live version: `32faeee2-2a66-44f3-827b-9f7cd5fa6dcf` (deployed Dec 5 19:03 UTC).
