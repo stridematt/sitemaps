@@ -10,6 +10,8 @@ const PAGES = [
   { slug: 'new-hope-pa', path: '/christmas-events/new-hope-pa', kind: 'city', status: 'live', role: 'main', place_id: 'US-PA/new-hope', lang: 'en-US' },
   { slug: 'noel-avec-les-enfants-colmar', path: '/christmas-events/noel-avec-les-enfants-colmar', kind: 'city', status: 'live', role: 'main', place_id: 'FR/colmar', lang: 'fr-FR' },
   { slug: 'christmas-in-colmar-with-kids', path: '/christmas-events/christmas-in-colmar-with-kids', kind: 'city', status: 'live', role: 'main', place_id: 'FR/colmar', lang: 'en-US' },
+  { slug: 'weihnachten-mit-kindern-aachen', path: '/christmas-events/weihnachten-mit-kindern-aachen', kind: 'city', status: 'live', role: 'main', place_id: 'DE/aachen', lang: 'de-DE' },
+  { slug: 'rochester-mi', path: '/christmas-events/rochester-mi', kind: 'city', status: 'live', role: 'main', place_id: 'US-MI/rochester', lang: 'en-US' },
   { slug: 'new-braunfels-tx', path: '/christmas-events/new-braunfels-tx', kind: 'city', status: 'live', role: 'main', place_id: 'US-TX/new-braunfels', lang: 'en-US' },
 ];
 const db = { prepare: (sql) => ({ bind: (...a) => ({ first: async () => {
@@ -27,6 +29,10 @@ await t('a removed event goes to its city guide, after the city moved to its fla
 await t('a city spelled in the address: hiroshima-jp, new-hope-pa-christmas-events', async () => {
   assert.equal(await rescue404('/christmas-events/hiroshima-jp', env, null, moves), '/christmas-events/kodomo-christmas-hiroshima');
   assert.equal(await rescue404('/christmas-events/new-hope-pa-christmas-events', env, null, moves), '/christmas-events/new-hope-pa');
+});
+await t('a country code that is also a state (de), and an event whose address ends with its city', async () => {
+  assert.equal(await rescue404('/christmas-events/aachen-de', env, null, moves), '/christmas-events/weihnachten-mit-kindern-aachen');
+  assert.equal(await rescue404('/christmas-events/ben-sharkey-christmas-show-rochester-mi', env, null, moves), '/christmas-events/rochester-mi');
 });
 await t('a weekend page that does not exist goes to the live page it hangs off', async () => {
   assert.equal(await rescue404('/christmas-events/noel-avec-les-enfants-colmar/this-weekend', env, null, moves), '/christmas-events/noel-avec-les-enfants-colmar');

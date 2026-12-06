@@ -31,11 +31,17 @@ async function eventsTarget(p, db) {
   const row = await db.prepare(`SELECT place_id, lang FROM pages WHERE slug=?1`).bind(slug).first();
   if (row && row.place_id) { const c = await cityFor(db, row.place_id, row.lang); if (c) return c; }
   // the place spelled in the address: <city>-<state or country code>, with or without "-christmas-events"
+  // A two-letter ending can be a state or a country (de: Delaware or Germany, ca: California or Canada), so both are
+  // tried. The city is the end of what comes before it, longest first: an event's address ends with its city
+  // (ben-sharkey-christmas-show-rochester-mi: rochester, Michigan).
   const s = slug.replace(/-christmas-events$/, "");
   const pm = /^([a-z0-9-]+)-([a-z]{2})$/.exec(s);
   if (pm) {
-    const place = (US.has(pm[2]) ? "US-" + pm[2].toUpperCase() : pm[2].toUpperCase()) + "/" + pm[1];
-    const c = await cityFor(db, place); if (c) return c;
+    const cc = pm[2], toks = pm[1].split("-"), regions = (US.has(cc) ? ["US-" + cc.toUpperCase()] : []).concat([cc.toUpperCase()]);
+    for (let k = Math.min(4, toks.length); k >= 1; k--) {
+      const city = toks.slice(-k).join("-");
+      for (const r of regions) { const c = await cityFor(db, r + "/" + city); if (c) return c; }
+    }
   }
   return null;
 }
