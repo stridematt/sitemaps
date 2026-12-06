@@ -8353,6 +8353,14 @@ var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width
 /* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): each flagship guide's
    title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
    and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
+/* Dec 6 2026: Canada flagships: the big events each description names, with first and last dates (citySeo c.hl) */
+var CA_SEO_HL = {
+  "british-columbia-events/vancouver": [["Canyon Lights", "2026-11-20", "2027-01-10"], ["VanDusen Festival of Lights", "2026-11-27", "2027-01-03"], ["the Vancouver Christmas Market", "2026-11-16", "2026-12-24"], ["Festive Village in Burnaby", "2026-11-25", "2027-01-03"], ["the Goh Ballet Nutcracker", "2026-12-17", "2026-12-20"], ["the CPKC Holiday Train", "2026-12-20", "2026-12-20"]],
+  "ontario-events/toronto": [["the Distillery Winter Village", "2026-11-12", "2027-01-03"], ["Cavalcade of Lights", "2026-11-28", "2027-01-07"], ["Casa Loma Holiday Lights", "2026-12-04", "2027-01-02"], ["HarbourFrost", "2026-11-20", "2026-12-20"], ["Holiday Hills at STACKT", "2026-11-13", "2027-01-03"]],
+  "ontario-events/kitchener-waterloo": [["Kidskindl at Christkindl", "2026-12-05", "2026-12-13"], ["Wonders of Winter", "2026-11-28", "2027-01-02"], ["Gift of Lights", "2026-11-20", "2027-01-02"], ["the Daylight Christmas Express", "2026-11-14", "2026-12-20"]],
+  "ontario-events/london": [["Eldon House’s Victorian Christmas", "2026-12-02", "2027-01-01"], ["the Holly Jolly Holiday Market", "2026-12-04", "2026-12-20"], ["the Fanshawe drive-through lights", "2026-11-19", "2027-01-02"], ["Winter Wonders", "2026-12-19", "2026-12-30"]],
+  "alberta-events/edmonton": [["the Edmonton Christmas Market", "2026-11-27", "2026-12-20"], ["Zoominescence", "2026-11-27", "2027-01-03"], ["Classic Christmas at the Muttart", "2026-11-21", "2027-01-03"], ["Candy Cane Lane", "2026-12-11", "2027-01-02"], ["the CPKC Holiday Train", "2026-12-13", "2026-12-13"]],
+};
 /* Dec 6 2026: UK flagships: the big events each description names, with first and last dates (ukCitySeo) */
 var UK_SEO_HL = {
   "london": [["Hyde Park Winter Wonderland", "2026-11-19", "2027-01-03"], ["Christmas at Kew", "2026-11-13", "2027-01-03"], ["skating at Somerset House", "2026-11-11", "2027-01-10"], ["the Covent Garden snowfall", "2026-12-04", "2026-12-31"], ["the Santa Steam Express", "2026-12-12", "2026-12-19"], ["the Palladium panto", "2026-12-05", "2027-01-10"]],
@@ -8386,6 +8394,8 @@ function guideSeo(html) {
   // Dec 6 2026: UK flagships get British dates and their own big events (ukCitySeo)
   const ukm = mdCanon(html).match(/\/united-kingdom-events\/([a-z-]+)\//);
   if (ukm && !isFr && !isDe) { const last = wk[wk.length - 1] || day; return seoSwap(html, ukCitySeo({ ...cnt, hl: (UK_SEO_HL[ukm[1]] || []).filter((h) => h[1] <= last && h[2] >= day).map((h) => h[0]) })); }
+  const cam = mdCanon(html).match(/\/((?:british-columbia|ontario|alberta)-events\/[a-z-]+)\/best-christmas-activities/);
+  if (cam && CA_SEO_HL[cam[1]] && !isFr && !isDe) { const last = wk[wk.length - 1] || day; cnt.hl = CA_SEO_HL[cam[1]].filter((h) => h[1] <= last && h[2] >= day).map((h) => h[0]); }
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
 }

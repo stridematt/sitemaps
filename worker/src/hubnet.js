@@ -204,6 +204,9 @@ export function citySeo(c) {
     title = fit([`Christmas Events & Activities in ${C} This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend: ${pair}`, `${C} Christmas Events & Activities This Weekend`, `${C} Christmas Events This Weekend: ${pair}`, `${C} Christmas Events: ${pair}`]);
     lead = `${N(c.weekend, "events and things to do")} in ${C} this weekend (${pair})${fr}${c.today ? `, plus ${f(c.today)} today` : ""}`;
   }
+  /* Dec 6 2026: a guide with its own big events (c.hl: Canada and the UK) names them in place of the generic line */
+  const hl = c.hl || [], hlist = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  if (hl.length >= 2) { const hs = []; for (let k = Math.min(4, hl.length); k >= 2; k--) hs.push(`${lead.replace(/, plus [\d,]+ today$/, "")}: ${hlist(hl.slice(0, k))}.`); const hit = hs.find((x) => x.length <= 158); if (hit) return { title, desc: hit }; }
   const ds = [". Santa, parades, light shows and markets for kids, with times and prices.", ". Santa, parades and lights for kids, with times and prices.", ". Santa, parades and lights, with times and prices.", ". Santa, parades and lights for kids.", "."].map((x) => lead + x);
   return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
 }
