@@ -207,6 +207,37 @@ export function citySeo(c) {
   const ds = [". Santa, parades, light shows and markets for kids, with times and prices.", ". Santa, parades and lights for kids, with times and prices.", ". Santa, parades and lights, with times and prices.", ". Santa, parades and lights for kids.", "."].map((x) => lead + x);
   return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
 }
+/* Dec 6 2026 (Matt: "optimize these pages for seo titles and descriptions", UK flagships): British dates ("Sunday
+   6 December", "12 and 13 December"), "for kids" up front (the UK guides' Search Console queries are "christmas events
+   for kids manchester", "christmas events belfast", "exeter winter wonderland 2026"), and the description names the
+   city's own big events that are on (c.hl, from UK_SEO_HL in index.js, already filtered to this week) instead of the
+   American "parades, light shows" line. */
+export function ukCitySeo(c) {
+  const t = dd(c.day), wd = t.getUTCDay(), wk = c.wk || [], w0 = wk[0], w1 = wk[wk.length - 1], C = c.city;
+  const dn = (d) => dd(d).getUTCDate(), mL = (d) => MONL[dd(d).getUTCMonth()], mS = (d) => MON[dd(d).getUTCMonth()];
+  const same = w0 && w1 && dd(w0).getUTCMonth() === dd(w1).getUTCMonth();
+  const pairL = !w0 ? "" : w0 === w1 ? `${dn(w0)} ${mL(w0)}` : same ? `${dn(w0)} and ${dn(w1)} ${mL(w1)}` : `${dn(w0)} ${mL(w0)} and ${dn(w1)} ${mL(w1)}`;
+  const pairS = !w0 ? "" : w0 === w1 ? `${dn(w0)} ${mS(w0)}` : same ? `${dn(w0)} and ${dn(w1)} ${mS(w1)}` : `${dn(w0)} ${mS(w0)} and ${dn(w1)} ${mS(w1)}`;
+  const fit = (xs) => xs.find((x) => x.length <= 60) || xs[xs.length - 1];
+  const N = (n) => (n ? `${f(n)} Christmas events for kids` : "Christmas events for kids"), fr = c.free ? `, ${f(c.free)} free` : "";
+  let title, lead;
+  if (wd === 6 && w0 === c.day) {
+    title = fit([`Christmas Events for Kids in ${C} Today and Tomorrow`, `Christmas Events in ${C} This Weekend, ${pairL}`, `Christmas Events in ${C} This Weekend, ${pairS}`, `${C} Christmas Events This Weekend, ${pairS}`, `${C} Christmas Events, ${pairS}`]);
+    lead = `${N(c.weekend)} in ${C} today and tomorrow (${pairL})${fr}`;
+  } else if (wd === 0) {
+    const d = `${dn(c.day)} ${mL(c.day)}`;
+    title = fit([`Christmas Events for Kids in ${C} Today, Sunday ${d}`, `Christmas Events in ${C} Today, Sunday ${d}`, `${C} Christmas Events Today, Sunday ${d}`, `${C} Christmas Events Today, ${dn(c.day)} ${mS(c.day)}`]);
+    lead = `${N(c.today)} in ${C} today (Sunday ${d})${fr}`;
+  } else {
+    title = fit([`Christmas Events for Kids in ${C} This Weekend, ${pairS}`, `Christmas Events in ${C} This Weekend, ${pairL}`, `Christmas Events in ${C} This Weekend, ${pairS}`, `${C} Christmas Events This Weekend, ${pairS}`, `${C} Christmas Events, ${pairS}`]);
+    lead = `${N(c.weekend)} in ${C} this weekend (${pairL})${fr}`;
+  }
+  const hl = c.hl || [], list = (xs) => xs.length < 2 ? xs.join("") : xs.slice(0, -1).join(", ") + " and " + xs[xs.length - 1];
+  const ds = [];
+  for (let k = Math.min(4, hl.length); k >= 2; k--) ds.push(`${lead}: ${list(hl.slice(0, k))}.`);
+  ds.push(`${lead}, with times and prices.`, `${lead}.`);
+  return { title, desc: ds.find((x) => x.length <= 158) || ds[ds.length - 1] };
+}
 /* Dec 4 2026 (Matt: "drive this weekend SEO title and descriptions with dates", French Paris guide): the same weekend
    title and description in French, the way people in France search ("que faire à Paris ce week-end avec les enfants").
    Fri to Thu: "Noël à Paris ce week-end (5 et 6 décembre) : sorties enfants"; Sat: "... aujourd’hui et demain (5 et 6
