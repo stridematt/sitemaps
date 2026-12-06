@@ -136,7 +136,7 @@ const has = (s, ws) => { const h = norm(s); return ws.every((w) => h.includes(w)
 async function offersFor(env, toks, place, kind, day) {
   const db = env && env.OFFERS_DB; if (!db) return [];
   try {
-    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.lat AS lat, o.lng AS lng, a.next_open AS nx
+    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.lat AS lat, o.lng AS lng, a.next_open AS nx
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id
       WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`;
     const b = [day];
@@ -145,7 +145,7 @@ async function offersFor(env, toks, place, kind, day) {
     if (kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
     sql += ` ORDER BY a.next_open LIMIT 12`;
     const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
     return rows.slice(0, 3);
   } catch (e) { console.log("ss offers", e && e.message); return []; }
@@ -365,6 +365,11 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-ar{flex:none;width:18px;height:18px;color:#a3abbb}'+
 '.s-top{margin:4px 12px 2px;padding:14px;border:1px solid var(--ss-line);border-radius:16px;background:linear-gradient(180deg,#fff,#f7f9fc)}'+
 '.s-top .s-ib{width:46px;height:46px;background:var(--ss-acc);color:#fff}.s-top .s-on{font-size:17px}.s-top[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc)}'+
+'.s-gx{margin:6px 0 4px;padding:6px 0 8px;background:linear-gradient(180deg,#fff8eb,rgba(255,248,235,0))}.s-gx .s-h{color:#8a5a00;font-size:13px;letter-spacing:.05em;justify-content:flex-start;gap:7px}.s-gx .s-h>span{display:flex;align-items:flex-start;gap:7px}.s-hs{width:15px;height:15px;margin-top:1px;color:#c98a00;flex:none}'+
+'.s-xp{margin:6px 12px;padding:10px 10px 10px 10px;border:1px solid #f0dcb4;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(138,90,0,.08)}.s-xp[aria-selected=true]{box-shadow:0 0 0 2px #c98a00}.s-xp .s-on{font-size:15.5px;font-weight:700}'+
+'.s-xi{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#f3ead8}.s-xi img{display:block;width:100%;height:100%;object-fit:cover}'+
+'.s-xb{display:flex;align-items:center;gap:8px;margin-top:5px;min-width:0}.s-xpr{min-width:0;font-size:14px;font-weight:800;color:#14213d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-xb .s-tg{flex:none;margin:0}'+
+'.s-go.s-go--b{background:#c2463f;min-height:36px;padding:0 16px}'+
 '.s-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ss-acc);color:#fff;font-size:14px;font-weight:700}'+
 '.s-all{margin:10px 12px 2px;justify-content:center;border-radius:14px;border:1px solid var(--ss-line);min-height:52px}.s-all .s-on{font-size:15px;color:var(--ss-acc)}.s-all .s-ar{color:var(--ss-acc)}'+
 '.s-all[aria-selected=true]{box-shadow:0 0 0 2px var(--ss-acc);background:#edf1f8}'+
@@ -454,9 +459,9 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  if(q)rec(q);
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filter(function(x){return x.toLowerCase()!==q.toLowerCase()});r.unshift(q);store('rtt_ss_recent',r.slice(0,4))}
-function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(extra||'')+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':ic('arrow','s-ar'))+'</a>'}
+function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(cls==='s-xp'?'':(extra||''))+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+(cls==='s-xp'&&extra?'<span class="s-xb">'+extra+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':cls==='s-xp'?'<span class="s-go s-go--b" aria-hidden="true">Book</span>':ic('arrow','s-ar'))+'</a>'}
 function box(n){return '<span class="s-ib">'+ic(n)+'</span>'}
-function group(id,label,inner,cls,act){return inner?'<div class="s-g" role="group" aria-labelledby="rtt-ss-gh-'+id+'">'+(label?'<h3 class="s-h" id="rtt-ss-gh-'+id+'" role="presentation"><span>'+label+'</span>'+(act||'')+'</h3>':'<span class="s-vh" id="rtt-ss-gh-'+id+'">'+id+'</span>')+(cls?'<div class="'+cls+'">'+inner+'</div>':inner)+'</div>':''}
+function group(id,label,inner,cls,act,gc){return inner?'<div class="s-g'+(gc||'')+'" role="group" aria-labelledby="rtt-ss-gh-'+id+'">'+(label?'<h3 class="s-h" id="rtt-ss-gh-'+id+'" role="presentation"><span>'+label+'</span>'+(act||'')+'</h3>':'<span class="s-vh" id="rtt-ss-gh-'+id+'">'+id+'</span>')+(cls?'<div class="'+cls+'">'+inner+'</div>':inner)+'</div>':''}
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
@@ -523,21 +528,21 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
- var ex='';(j.ex||[]).forEach(function(x){ex+=opt('book',i++,x.u,box('ticket'),mark(x.nm,q),[x.place,x.d?'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]:'',x.price].filter(Boolean).join(' \u00b7 '),'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"')});
+ var ex='';(j.ex||[]).forEach(function(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');ex+=opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"','s-xp')});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex','Things to book'+nr,ex)};
+ var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx')};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Polar Express rides, Santa trains and light trains'));
  if(gf)h+=group('gifts','Gift ideas',gf);
- (j.kind==='eve'?['ch','tr','g','ev','ex']:['tr','g','ev','ex','ch']).forEach(function(k){h+=G[k]});
+ (j.kind==='eve'?['ch','ex','tr','g','ev']:['ex','tr','g','ev','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
  clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total})},1400)}
- if(total&&!near&&FINE&&!refilter)setAct(0,false);
+ if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&opts[k0].getAttribute('data-t')==='book')k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
