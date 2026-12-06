@@ -19,6 +19,7 @@
       Enter (or "See all results") opens the full hub finder (/christmas-events-for-kids?q=) so ZIP codes, nicknames,
       "near me" and towns without a guide keep working exactly as on the hub.
    GA4: site_search_open, search (search_term), site_search_select (type, position), site_search_no_results. */
+import { liveFor } from "./livelink.js";
 import { nearAllJson, findJson, nfTokens } from "./nearall.js";
 import { XN_Z3 } from "./hubsearch.js";
 
@@ -151,6 +152,45 @@ async function offersFor(env, toks, place, kind, day) {
   } catch (e) { console.log("ss offers", e && e.message); return []; }
 }
 
+/* Christmas Live badges (Dec 6 2026, Matt: "for cities and events on the search feature I want there to be a live icon
+   if they are on earth and take them to that event or city on the app, so people can see what an event is like before
+   they go"). A city guide gets lv (the globe city, with lvn videos) when Christmas Live has videos there; an event gets
+   lv when one of the videos was filmed at that event (a video's page is the event's slug). Christmas Live opens on a
+   city (?city=<hub>), where the event's videos play. The globe is read once per 10 minutes (livelink.js getGlobe); a
+   city's video list once per 10 minutes, for at most 4 cities per search, and never for longer than 900 ms. */
+const LIVE_BASE = "https://rally-social.billowing-wave-c5de.workers.dev";
+const LPAGES = new Map();
+async function livePages(hub) {
+  const c = LPAGES.get(hub); if (c && Date.now() - c.at < 6e5) return c.set;
+  const set = new Set();
+  try {
+    const r = await fetch(`${LIVE_BASE}/api/live?limit=30&hub=${encodeURIComponent(hub)}`, { cf: { cacheTtl: 600, cacheEverything: true } });
+    if (r.ok) { const j = await r.json(); for (const p of (j && j.posts) || []) if (p && p.page) set.add(String(p.page)); }
+  } catch (e) { }
+  LPAGES.set(hub, { at: Date.now(), set }); if (LPAGES.size > 400) LPAGES.delete(LPAGES.keys().next().value);
+  return set;
+}
+const segs = (u) => String(u || "").replace(/^https?:\/\/[^/]+/, "").split(/[?#]/)[0].replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+const within = (p, ms, dflt) => Promise.race([p, new Promise((r) => setTimeout(() => r(dflt), ms))]);
+export async function addLive(out, ctx, deps) {
+  if (!deps || !deps.getGlobe) return out;
+  const G = await within(Promise.resolve(deps.getGlobe(ctx)).catch(() => null), 900, null);
+  if (!G || !G.by) return out;
+  for (const x of out.g || []) {
+    const s = segs(x.u); if (!s.length) continue;
+    const c = G.by.get(s[s.length - 1]) || G.by.get(s.slice(1).join("-")) || G.by.get(s.join("-"));
+    if (c && c.n > 0) { x.lv = c.hub; x.lvn = c.n; }
+  }
+  const evs = (out.ev || []).slice(0, 8).map((x) => ({ x, slug: segs(x.u).pop() || "" })).filter((o) => /^[a-z0-9-]+$/.test(o.slug));
+  const hubs = [];
+  for (const o of evs) { const L = liveFor(G, { evslug: o.slug }); if (L && !L.near) { o.hub = L.hub; if (!hubs.includes(L.hub)) hubs.push(L.hub); } }
+  const want = hubs.slice(0, 4), get = deps.livePages || livePages;
+  const sets = await within(Promise.all(want.map((h) => Promise.resolve(get(h)).catch(() => new Set()))), 900, []);
+  const by = new Map(want.map((h, i) => [h, sets[i]]));
+  for (const o of evs) { const S = o.hub && by.get(o.hub); if (S && S.has(o.slug)) o.x.lv = o.hub; }
+  return out;
+}
+
 export async function siteSearchJson(request, env, ctx, deps) {
   const u = new URL(request.url), cf = request.cf || {};
   const raw = (u.searchParams.get("q") || "").slice(0, 80);
@@ -225,6 +265,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
       .sort((a, b) => a.d - b.d).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
   const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex };
+  try { await addLive(out, ctx, deps); } catch (e) { console.log("ss live", e && e.message); }
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${near ? 600 : 1800}` } })).catch(() => { }));
   return out;
 }
@@ -369,6 +410,13 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-xp{margin:6px 12px;padding:10px 10px 10px 10px;border:1px solid #f0dcb4;border-radius:16px;background:#fff;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(138,90,0,.08)}.s-xp[aria-selected=true]{box-shadow:0 0 0 2px #c98a00}.s-xp .s-on{font-size:15.5px;font-weight:700}'+
 '.s-xi{flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;background:#f3ead8}.s-xi img{display:block;width:100%;height:100%;object-fit:cover}'+
 '.s-xb{display:flex;align-items:center;gap:8px;margin-top:5px;min-width:0}.s-xpr{min-width:0;font-size:14px;font-weight:800;color:#14213d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-xb .s-tg{flex:none;margin:0}'+
+'.s-lw{position:relative}.s-lw>.s-o:first-child{padding-right:96px}.s-lw>.s-o:first-child .s-ar{display:none}'+
+'.s-o.s-lv{position:absolute;right:14px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;width:auto;min-height:32px;margin:0;padding:0 12px;border-radius:999px;background:#e0241b;color:#fff;font-size:12px;font-weight:800;letter-spacing:.09em;line-height:1;box-shadow:0 4px 12px rgba(224,36,27,.3)}'+
+'.s-o.s-lv:hover{background:#c81e16}.s-o.s-lv[aria-selected=true]{outline:3px solid #14213d;outline-offset:2px;background:#c81e16}'+
+'.s-lvd{flex:none;width:7px;height:7px;border-radius:50%;background:#fff;animation:sslv 1.2s ease-in-out infinite}@keyframes sslv{50%{opacity:.25}}'+
+'.s-o.s-lv.s-lvrow{position:static;transform:none;display:flex;gap:10px;min-height:50px;margin:6px 12px 2px;padding:0 14px;border-radius:14px;letter-spacing:0;font-size:15px;background:radial-gradient(120% 160% at 100% 0%,#2a4793 0%,#13224a 45%,#0b1530 100%);box-shadow:0 6px 16px rgba(11,21,48,.25)}'+
+'.s-lvrow b{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:6px;background:#e0241b;font-size:11px;letter-spacing:.09em}.s-lvt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-lvn{flex:none;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}'+
+'@media (prefers-reduced-motion:reduce){.s-lvd{animation:none}}'+
 '.s-go.s-go--b{background:#c2463f;min-height:36px;padding:0 16px}'+
 '.s-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ss-acc);color:#fff;font-size:14px;font-weight:700}'+
 '.s-all{margin:10px 12px 2px;justify-content:center;border-radius:14px;border:1px solid var(--ss-line);min-height:52px}.s-all .s-on{font-size:15px;color:var(--ss-acc)}.s-all .s-ar{color:var(--ss-acc)}'+
@@ -454,18 +502,19 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
   if(o.hasAttribute('data-ss-near')){qlabel=(o.getAttribute('data-ss-lbl')||nq)+' (near me)';input.value='';clr.hidden=true;setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}
   input.value=nq;onInput();input.focus();return}
  track('site_search_select',{type:o.getAttribute('data-t')||'',position:+(o.getAttribute('data-i')||0),search_term:q.slice(0,80),link_url:href});
- picked=true;var tt=o.getAttribute('data-t');if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
+ picked=true;var tt=o.getAttribute('data-t');if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
 function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filter(function(x){return x.toLowerCase()!==q.toLowerCase()});r.unshift(q);store('rtt_ss_recent',r.slice(0,4))}
 function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(cls==='s-xp'?'':(extra||''))+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+(cls==='s-xp'&&extra?'<span class="s-xb">'+extra+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':cls==='s-xp'?'<span class="s-go s-go--b" aria-hidden="true">Book</span>':ic('arrow','s-ar'))+'</a>'}
+function lvo(i,hub,aria,inner,cls){return '<a class="s-o s-lv'+(cls||'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="live" data-i="'+i+'" data-hub="'+esc(hub)+'" href="'+esc(LIVE+'?city='+encodeURIComponent(hub)+'&utm_source=site&utm_medium=search&utm_campaign=christmas-live')+'" aria-label="'+esc(aria)+'" tabindex="-1">'+inner+'</a>'}
 function box(n){return '<span class="s-ib">'+ic(n)+'</span>'}
 function group(id,label,inner,cls,act,gc){return inner?'<div class="s-g'+(gc||'')+'" role="group" aria-labelledby="rtt-ss-gh-'+id+'">'+(label?'<h3 class="s-h" id="rtt-ss-gh-'+id+'" role="presentation"><span>'+label+'</span>'+(act||'')+'</h3>':'<span class="s-vh" id="rtt-ss-gh-'+id+'">'+id+'</span>')+(cls?'<div class="'+cls+'">'+inner+'</div>':inner)+'</div>':''}
 function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '<span class="s-dt s-dt--now" aria-hidden="true"><b>'+(e&&e>td&&!one?'Now':'Today')+'</b></span>';var t=new Date(s+'T12:00:00');return '<span class="s-dt" aria-hidden="true"><b>'+MON[t.getMonth()]+'</b><i>'+t.getDate()+'</i></span>'}
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
-var GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
+var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
 var QUICK=[['train','all','Christmas trains','train'],['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
@@ -520,10 +569,13 @@ function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)ret
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
 function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
- var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;g+=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+' mi':''),'','',top?'s-top':'')});
+ var g='';(j.g||[]).forEach(function(x,k){var top=k===0&&j.place&&x.u===j.place.u;var row=opt('guide',i++,x.u,box('pin'),mark(x.nm,q),(x.n?plural(x.n,'event','events')+(x.f?', '+x.f+' free':''):'City guide')+(x.mi!=null&&x.mi<150?' \u00b7 '+x.mi+' mi':''),'','',top?'s-top':'');
+ if(x.lv){var cn=String(x.nm).split(',')[0];if(top)row+=lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<b><span class="s-lvd"></span>LIVE</b><span class="s-lvt">Watch live in '+esc(cn)+'</span>'+(x.lvn?'<span class="s-lvn">'+plural(x.lvn,'video','videos')+'</span>':''),' s-lvrow');else row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch Christmas live in '+cn+' on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>'}
+ g+=row});
  var EV=j.ev||[],td=today();fbar.hidden=EV.length<4;
  var EVf=EV.filter(function(x){return F==='all'||(F==='free'&&x.free)||(F==='today'&&x.d<=td&&(x.e||x.d)>=td)||(F==='wk'&&isWk(x))});
- var ev='';EVf.slice(0,5).forEach(function(x){ev+=opt('event',i++,x.u,dtile(x.d,x.e,x.one),mark(x.nm,q),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'')});
+ var ev='';EVf.slice(0,5).forEach(function(x){var row=opt('event',i++,x.u,dtile(x.d,x.e,x.one),mark(x.nm,q),[emeta(x),x.city+(x.st&&x.st.length===2?', '+x.st:''),mi(x.mi)].filter(Boolean).join(' \u00b7 '),x.free?'<span class="s-tg s-tg--free">Free</span>':'');
+ if(x.lv)row='<div class="s-lw" role="presentation">'+row+lvo(i++,x.lv,'Watch '+x.nm+' live on Christmas Live','<span class="s-lvd"></span>LIVE')+'</div>';ev+=row});
  var fw={today:' today',wk:' this weekend'}[F]||'',fl=F==='free'?'Free ':'';
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
