@@ -1,7 +1,7 @@
 {
  "today": "2026-12-05",
- "sitemap_urls": 4621,
- "city_pages": 5107,
+ "sitemap_urls": 4991,
+ "city_pages": 4737,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
   "/christmas-events/port-saint-lucie-fl",
@@ -9,7 +9,7 @@
   "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 71,
- "event_pages_listed": 30819,
+ "event_pages_listed": 29728,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -187,6 +187,11 @@
    64
   ],
   [
+   "/christmas-events/philadelphia-pa",
+   26,
+   38
+  ],
+  [
    "/christmas-events/phoenix-az",
    26,
    36
@@ -292,7 +297,12 @@
    38
   ]
  ],
- "uncounted_city_pages": [],
+ "uncounted_city_pages": [
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e",
+   6
+  ]
+ ],
  "upcoming_not_listed": [
   [
    "/christmas-events/a-christmas-carol-in-english-at-the-kulturhaus-frankfurt-de",
@@ -313,12 +323,6 @@
    "Advent Crafts at Zoo Frankfurt (Adventsbasteln)"
   ],
   [
-   "/christmas-events/boathouse-row-holiday-lights-philadelphia-pa",
-   "2027-01-01",
-   "",
-   "Boathouse Row Holiday Lights"
-  ],
-  [
    "/christmas-events/christmas-market-express-on-historic-trams-and-buses-frankfurt-de",
    "2026-12-13",
    "",
@@ -329,6 +333,12 @@
    "2026-12-13",
    "",
    "Christmas Steam Train on the Harbor Railway (Weihnachten auf der Hafenbahn)"
+  ],
+  [
+   "/christmas-events/christmas-train-at-irvine-park-railroad-orange-ca",
+   "2026-12-23",
+   "/christmas-events/irvine-ca",
+   "Irvine Park Railroad Christmas Train"
   ],
   [
    "/christmas-events/cpkc-holiday-train-at-union-depot-saint-paul-mn",
@@ -359,6 +369,12 @@
    "2026-12-06",
    "",
    "Family Nativity Workshop at the Frankfurt Opera (Familienworkshop Krippenspiel)"
+  ],
+  [
+   "/christmas-events/flying-santa-at-the-hull-lifesaving-museum-ma",
+   "2026-12-06",
+   "",
+   "Flying Santa at the Hull Lifesaving Museum"
   ],
   [
    "/christmas-events/frankfurt-childrens-christmas-market-on-the-mainkai-kinder-weihnachtsmarkt-de",
@@ -415,22 +431,34 @@
    "Holiday at the Arboretum"
   ],
   [
+   "/christmas-events/holiday-lights-and-carnival-rides-in-largo-central-park-fl",
+   "2026-12-27",
+   "/christmas-events/st-petersburg-fl",
+   "Holiday Lights and Carnival Rides in Largo Central Park"
+  ],
+  [
    "/christmas-events/holiday-tree-lighting-and-movie-night-saint-paul-mn",
    "2026-12-05",
    "/christmas-events/minneapolis-mn",
    "Holiday Tree Lighting and Movie Night"
   ],
   [
-   "/christmas-events/holidays-at-peddlers-village-lahaska-pa",
-   "2027-01-16",
-   "",
-   "Holidays at Peddler's Village"
-  ],
-  [
    "/christmas-events/night-trains-santa-nights-saint-paul-mn",
    "2026-12-19",
    "/christmas-events/minneapolis-mn",
    "Night Trains: Santa Nights"
+  ],
+  [
+   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
+   "2026-12-20",
+   "/christmas-events/seattle-wa",
+   "North Pole Limited Santa Train"
+  ],
+  [
+   "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
+   "2026-12-06",
+   "",
+   "Open House with Santa at the Railroad Museum of Long Island in Riverhead"
   ],
   [
    "/christmas-events/public-skating-at-the-eissporthalle-frankfurt-de",
@@ -513,7 +541,7 @@
  ],
  "upcoming_not_listed_by_country": {
   "?": 25,
-  "United States": 11
+  "United States": 14
  },
  "card_without_link": [
   [
@@ -537,7 +565,7 @@
    "SeaWorld’s Christmas Celebration"
   ]
  ],
- "past_not_listed": 30,
+ "past_not_listed": 32,
  "other": [
   [
    "/christmas-events/akron-oh/this-weekend",
@@ -788,6 +816,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
+   "unreachable"
+  ],
+  [
    "/christmas-events/portland-or/this-weekend",
    "unreachable"
   ],
@@ -829,6 +861,10 @@
   ],
   [
    "/christmas-events/san-jose-ca/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj",
    "unreachable"
   ],
   [
@@ -889,6 +925,10 @@
   ],
   [
    "/christmas-events/topeka-ks/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
    "unreachable"
   ],
   [
