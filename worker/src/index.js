@@ -1,5 +1,5 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
-import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
+import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
@@ -8353,6 +8353,17 @@ var HUB_RAIL_FIT = `<style id="rtt-rail-fit">@media (min-width:861px){.rhj{width
 /* Dec 4 2026 (Matt: "update all the flagship guides to be optimized for this weekend's traffic"): each flagship guide's
    title, description and sharing titles name this weekend (Saturday: today and tomorrow; Sunday: today) with the dates
    and the guide's own counts from its agenda (citySeo in hubnet.js). English guides only. */
+/* Dec 6 2026: UK flagships: the big events each description names, with first and last dates (ukCitySeo) */
+var UK_SEO_HL = {
+  "london": [["Hyde Park Winter Wonderland", "2026-11-19", "2027-01-03"], ["Christmas at Kew", "2026-11-13", "2027-01-03"], ["skating at Somerset House", "2026-11-11", "2027-01-10"], ["the Covent Garden snowfall", "2026-12-04", "2026-12-31"], ["the Santa Steam Express", "2026-12-12", "2026-12-19"], ["the Palladium panto", "2026-12-05", "2027-01-10"]],
+  "belfast": [["the City Hall Christmas Market", "2026-11-14", "2026-12-22"], ["Santa’s Post Office", "2026-11-15", "2026-12-20"], ["the Gruffalo’s Child trail at Hillsborough", "2026-11-28", "2027-01-03"], ["Ulster Folk Museum Christmas evenings", "2026-12-11", "2026-12-18"], ["the Victoria Square Express", "2026-11-07", "2026-12-23"], ["Sleeping Beauty at the Grand Opera House", "2026-11-20", "2027-01-06"]],
+  "glasgow": [["Winter Wonderland on Glasgow Green", "2026-11-20", "2027-01-03"], ["Aladdin at the King’s", "2026-11-21", "2027-01-03"], ["free Santa at Buchanan Galleries", "2026-12-05", "2026-12-23"], ["the Science Centre’s Galactic Grotto", "2026-12-05", "2026-12-21"], ["the IRN-BRU Carnival", "2026-12-18", "2027-01-06"]],
+  "manchester": [["the Christmas Markets", "2026-11-06", "2027-01-03"], ["Skate Manchester", "2026-11-06", "2027-01-03"], ["Heaton Park’s Northern Lights", "2026-11-19", "2026-12-31"], ["Santa steam trains from Bury", "2026-11-28", "2026-12-24"], ["Dick Whittington", "2026-12-05", "2027-01-03"]],
+  "nottingham": [["Winter Wonderland on Slab Square", "2026-11-12", "2026-12-31"], ["Santa at the Castle", "2026-11-28", "2027-01-03"], ["Jack and the Beanstalk", "2026-11-28", "2027-01-03"], ["the Wollaton light trail", "2026-11-25", "2027-01-03"], ["Santa steam trains at Ruddington", "2026-12-05", "2026-12-22"]],
+  "sheffield": [["the Christmas Market", "2026-11-12", "2026-12-26"], ["the Tudor Square ice rink", "2026-11-12", "2026-12-31"], ["Stick Man", "2026-12-05", "2027-01-03"], ["Christmas at Chatsworth", "2026-11-07", "2027-01-03"], ["Peak Rail Santa trains", "2026-12-05", "2026-12-24"]],
+  "cardiff": [["Winter Wonderland", "2026-11-12", "2027-01-03"], ["the Mari Lwyd at St Fagans", "2026-12-05", "2026-12-13"], ["Christmas at Bute Park", "2026-11-19", "2026-12-31"], ["Santa at the Castle", "2026-12-05", "2026-12-23"], ["Beauty and the Beast", "2026-12-05", "2027-01-03"]],
+  "exeter": [["Winter Wonderland", "2026-11-20", "2027-01-03"], ["the Cathedral Christmas Market", "2026-11-13", "2026-12-13"], ["Sleeping Beauty at the Northcott", "2026-11-27", "2027-01-03"], ["Santa at Princesshay", "2026-11-29", "2026-12-20"], ["the Polar Express at Buckfastleigh", "2026-11-27", "2026-12-23"]],
+};
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
   if (!isFr && !isDe && !/<html[^>]*\blang="en/i.test(String(html).slice(0, 3000))) return html;
@@ -8372,6 +8383,9 @@ function guideSeo(html) {
   const cnt = { city, day, wk, today: A.P.tomorrow ? 0 : A.ids0.size,   // after the last event of the day, "today" is 0, not tomorrow's list
     weekend: ws.size, free: wk.length === 1 ? A.free0 : [...ws.values()].filter((c) => c.free).length };
   // Dec 4 2026: the French guide gets the same weekend title and description in French (frCitySeo)
+  // Dec 6 2026: UK flagships get British dates and their own big events (ukCitySeo)
+  const ukm = mdCanon(html).match(/\/united-kingdom-events\/([a-z-]+)\//);
+  if (ukm && !isFr && !isDe) { const last = wk[wk.length - 1] || day; return seoSwap(html, ukCitySeo({ ...cnt, hl: (UK_SEO_HL[ukm[1]] || []).filter((h) => h[1] <= last && h[2] >= day).map((h) => h[0]) })); }
   const seo = isDe ? deCitySeo(cnt) : isFr ? frCitySeo({ ...cnt, aV: /^Le /.test(city) ? "au " + city.slice(3) : /^Les /.test(city) ? "aux " + city.slice(4) : "à " + city }) : citySeo(cnt);
   return seoSwap(html, seo);
 }
