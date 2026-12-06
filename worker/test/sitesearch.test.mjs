@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -83,6 +83,46 @@ assert.ok(SS_LOADER.length < 4200, "loader stays small");
   assert.deepEqual(e.g, []);
 }
 
+// ---- the search log and find-it-for-me requests ----
+{
+  const ran = [];
+  const db = { prepare: (sql) => ({ bind: (...b) => ({ sql, b, first: async () => ({ n: /COUNT/.test(sql) ? 0 : 0 }), run: async () => { ran.push({ sql, b }); return {}; } }) }), batch: async (st) => { st.forEach((x) => ran.push({ sql: x.sql, b: x.b })); return []; } };
+  const env = { OFFERS_DB: db }, ctx = { waitUntil: (p) => p };
+  const post = (path, body, origin = "https://www.rallytakesthetrain.com") => new Request("https://www.rallytakesthetrain.com" + path, { method: "POST", headers: { origin }, body: JSON.stringify(body) });
+  let r = await searchLog(post("/rtt/search-log", { q: "Santa  London", ev: "view", results: 7 }), env, ctx);
+  assert.equal(r.status, 204);
+  await new Promise((z) => setTimeout(z, 5));
+  assert.ok(ran.some((x) => /INSERT INTO search_log/.test(x.sql) && x.b[1] === "santa london"), "a finished search is kept, tidied");
+  ran.length = 0;
+  await searchLog(post("/rtt/search-log", { q: "me@example.com", ev: "view" }), env, ctx);
+  await searchLog(post("/rtt/search-log", { q: "santa", ev: "view" }, "https://evil.example"), env, ctx);
+  await searchLog(post("/rtt/search-log", { q: "santa", ev: "drop table" }), env, ctx);
+  await new Promise((z) => setTimeout(z, 5));
+  assert.equal(ran.length, 0, "no emails, no other sites, no unknown events");
+  await searchLog(post("/rtt/search-log", { q: "polar express", ev: "pick", url: "/christmas-train-rides/x", type: "train" }), env, ctx);
+  await new Promise((z) => setTimeout(z, 5));
+  assert.ok(ran.some((x) => /search_picks/.test(x.sql)), "the opened result is kept");
+  // requests
+  const hooks = [];
+  const okReq = { email: "parent@example.com", wants: "Santa train near Fort Worth on Dec 19", q: "santa train fort worth", page: "/christmas-events/austin-tx", nl: 0, hp: "", t: 9000 };
+  globalThis.fetch = async (u, o) => { hooks.push({ u: String(u), body: String(o && o.body) }); return new Response("ok"); };
+  ran.length = 0;
+  r = await searchRequest(post("/rtt/search-request", okReq), env, ctx, "https://hooks.example/x");
+  assert.equal((await r.json()).ok, 1);
+  assert.ok(ran.some((x) => /INSERT INTO search_requests/.test(x.sql) && x.b[0] === "parent@example.com"), "the request is kept");
+  await new Promise((z) => setTimeout(z, 5));
+  assert.ok(hooks.length === 1 && /lead_source=search_request/.test(hooks[0].body) && /newsletter=no/.test(hooks[0].body), "and sent to the lead hook, reply only");
+  r = await searchRequest(post("/rtt/search-request", { ...okReq, email: "nope" }), env, ctx, "");
+  assert.equal(r.status, 400);
+  ran.length = 0; hooks.length = 0;
+  r = await searchRequest(post("/rtt/search-request", { ...okReq, hp: "bot" }), env, ctx, "https://hooks.example/x");
+  assert.equal((await r.json()).ok, 1); assert.equal(ran.length + hooks.length, 0, "a bot is thanked and ignored");
+  r = await searchRequest(post("/rtt/search-request", { ...okReq, t: 200 }), env, ctx, "https://hooks.example/x");
+  assert.equal(ran.length + hooks.length, 0, "too fast to be a person");
+  r = await searchRequest(post("/rtt/search-request", okReq, "https://evil.example"), env, ctx, "");
+  assert.equal(r.status, 403);
+}
+
 // ---- the sheet in a simulated browser ----
 const { JSDOM } = require("jsdom");
 const html = `<!doctype html><html lang="en-US"><head></head><body><div id="siteWrapper"><header id="header"><div class="header-display-desktop"><div class="header-actions header-actions--right"><a href="/login">Login</a></div></div>
@@ -159,6 +199,34 @@ input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles
 assert.ok(d.querySelector(".s-r").hidden, "closed");
 assert.ok(!d.getElementById("siteWrapper").hasAttribute("inert"), "page usable again");
 assert.equal(d.activeElement, btns[0], "focus returns to the button");
+// the finished search is logged with a beacon once the reader stops
+const beacons = [];
+window.navigator.sendBeacon = (u, b) => { beacons.push(String(u)); return true; };
+input.value = "nutcracker austin"; input.dispatchEvent(new window.Event("input")); await wait(1800);
+assert.ok(beacons.includes("/rtt/search-log"), "a view is logged after a pause");
+// no results: the find-it-for-me form opens by itself, labelled, and sends
+const saved0 = { ...sample };
+Object.assign(sample, { g: [], ev: [], tr: [], ch: [], ex: [], place: null, kind: "" });
+input.value = "reindeer petting zoo wichita"; input.dispatchEvent(new window.Event("input")); await wait(300);
+const form = d.querySelector("#rtt-ss-ask form");
+assert.ok(form, "with nothing to show, the request form appears");
+assert.equal(d.getElementById("rtt-ss-aw").value, "reindeer petting zoo wichita", "prefilled with what they typed");
+assert.ok(d.querySelector('label[for="rtt-ss-ae"]') && d.getElementById("rtt-ss-ae").type === "email");
+form.dispatchEvent(new window.Event("submit", { cancelable: true, bubbles: true })); await wait(10);
+assert.equal(d.getElementById("rtt-ss-ae").getAttribute("aria-invalid"), "true", "an empty email is flagged");
+assert.equal(d.activeElement, d.getElementById("rtt-ss-ae"), "and focused");
+d.getElementById("rtt-ss-ae").value = "parent@example.com";
+const posts = []; const f0 = window.fetch;
+window.fetch = (u, o) => { if (String(u) === "/rtt/search-request") { posts.push(JSON.parse(o.body)); return Promise.resolve({ ok: true, json: () => Promise.resolve({ ok: 1 }) }); } return f0(u, o); };
+form.dispatchEvent(new window.Event("submit", { cancelable: true, bubbles: true })); await wait(30);
+assert.equal(posts.length, 1); assert.equal(posts[0].email, "parent@example.com"); assert.equal(posts[0].nl, 0, "no newsletter unless ticked");
+assert.ok(d.querySelector('#rtt-ss-ask .s-ok[role="status"]') && d.activeElement === d.querySelector(".s-ok"), "thanks, announced and focused");
+assert.ok(calls.includes("gtag:generate_lead"));
+window.fetch = f0; Object.assign(sample, saved0);
+// with results, it is one tap away
+input.value = "santa austin tx"; input.dispatchEvent(new window.Event("input")); await wait(250);
+assert.ok(d.querySelector("#rtt-ss-ask [data-ss-ask]") && !d.querySelector("#rtt-ss-ask form"), "a quiet ask button under results");
+input.value = ""; input.dispatchEvent(new window.Event("input"));
 // the "/" shortcut opens it
 d.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "/", bubbles: true }));
 await wait(10);

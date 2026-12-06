@@ -229,6 +229,72 @@ export async function siteSearchJson(request, env, ctx, deps) {
   return out;
 }
 
+/* ---- what people search for, and "We'll find it for you" (Dec 6 2026, Matt: "keep a record of what people are
+   searching so that we can optimize the platform ... if they don't see a result ... have them email us") ----
+   POST /rtt/search-log      a finished search (stopped on, opened, Enter, left): one daily row per search (search_log)
+   POST /rtt/search-request  a request we answer by email: kept in search_requests and sent to the lead hook (Zapier)
+   Both in the rally-offers database (worker/offers/search.sql). Only from our own pages; tiny bodies; nothing personal
+   in the log (a search that looks like an email or phone number is not kept). */
+export const SS_LOG_PATH = "/rtt/search-log";
+export const SS_REQ_PATH = "/rtt/search-request";
+const LEAD_HOOK = "https://hooks.zapier.com/hooks/catch/29219243/49kh13v/";   // the plan's lead hook (src/plan-core.js)
+const ourPage = (request) => { const o = request.headers.get("origin") || request.headers.get("referer") || ""; return /^https:\/\/(www\.)?rallytakesthetrain\.com(\/|$)/.test(o); };
+const cleanQ = (q) => String(q || "").toLowerCase().replace(/\s+/g, " ").trim().slice(0, 80);
+const personal = (q) => /@|\b\d{3}[\s.-]?\d{3}[\s.-]?\d{4}\b|\b\d{6,}\b/.test(q);
+const reply = (status, body) => new Response(body ? JSON.stringify(body) : null, { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+async function bodyJson(request, max) {
+  const t = await request.text(); if (!t || t.length > max) return null;
+  try { const j = JSON.parse(t); return j && typeof j === "object" ? j : null; } catch (e) { return null; }
+}
+export async function searchLog(request, env, ctx) {
+  if (request.method !== "POST" || !ourPage(request)) return reply(204);
+  const j = await bodyJson(request, 1500), db = env && env.OFFERS_DB;
+  if (!j || !db) return reply(204);
+  const q = cleanQ(j.q), ev = String(j.ev || "");
+  if (q.length < 2 || personal(q) || !/^(view|zero|pick|enter|left)$/.test(ev)) return reply(204);
+  const day = new Date().toISOString().slice(0, 10), cc = String((request.cf && request.cf.country) || "").slice(0, 2);
+  const col = { view: "n", zero: "zero", pick: "picks", enter: "enters", left: "left_" }[ev];
+  const st = [db.prepare(`INSERT INTO search_log (day, q, country, ${col}, place, kind, results) VALUES (?1, ?2, ?3, 1, ?4, ?5, ?6)
+    ON CONFLICT(day, q, country) DO UPDATE SET ${col} = ${col} + 1, place = COALESCE(excluded.place, place), kind = COALESCE(excluded.kind, kind), results = COALESCE(excluded.results, results)`)
+    .bind(day, q, cc, j.place ? String(j.place).slice(0, 80) : null, j.kind ? String(j.kind).slice(0, 12) : null, Number.isFinite(+j.results) ? +j.results : null)];
+  if (ev === "zero") st.push(db.prepare(`INSERT INTO search_log (day, q, country, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, q, country) DO UPDATE SET n = n + 1`).bind(day, q, cc));
+  const url = String(j.url || "");
+  if (ev === "pick" && /^\/[^\s]{1,300}$/.test(url)) st.push(db.prepare(`INSERT INTO search_picks (day, q, url, type, n) VALUES (?1, ?2, ?3, ?4, 1) ON CONFLICT(day, q, url) DO UPDATE SET n = n + 1`).bind(day, q, url, String(j.type || "").slice(0, 12)));
+  const run = db.batch(st).catch((e) => console.log("search log", e && e.message));
+  if (ctx) ctx.waitUntil(run); else await run;
+  return reply(204);
+}
+async function sha(s) { const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)); return [...new Uint8Array(b)].slice(0, 8).map((x) => x.toString(16).padStart(2, "0")).join(""); }
+export async function searchRequest(request, env, ctx, hook = LEAD_HOOK) {
+  if (request.method !== "POST") return reply(405, { ok: 0 });
+  if (!ourPage(request)) return reply(403, { ok: 0 });
+  const j = await bodyJson(request, 4000);
+  if (!j) return reply(400, { ok: 0, error: "bad" });
+  if (j.hp) return reply(200, { ok: 1 });                       // the hidden field a person never fills: say thanks, keep nothing
+  const email = String(j.email || "").trim().slice(0, 160), wants = String(j.wants || "").trim().slice(0, 600);
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply(400, { ok: 0, error: "email" });
+  if (wants.length < 3) return reply(400, { ok: 0, error: "wants" });
+  if (!(+j.t >= 1500)) return reply(200, { ok: 1 });            // filled in faster than a person can: thanks, nothing kept
+  const cf = request.cf || {}, db = env && env.OFFERS_DB;
+  const ipHash = await sha((request.headers.get("cf-connecting-ip") || "") + "|rtt-ss");
+  const row = { email, wants, q: cleanQ(j.q), place: String(j.place || "").slice(0, 80), page: String(j.page || "").slice(0, 200), country: String(cf.country || ""), region: String(cf.region || ""), city: String(cf.city || ""), newsletter: j.nl ? 1 : 0 };
+  if (db) {
+    try {
+      const c = await db.prepare(`SELECT COUNT(*) AS n FROM search_requests WHERE ip_hash = ?1 AND at >= datetime('now','-1 day')`).bind(ipHash).first();
+      if (c && c.n >= 5) return reply(429, { ok: 0, error: "many" });
+      await db.prepare(`INSERT INTO search_requests (email, wants, q, place, page, country, region, city, newsletter, ip_hash) VALUES (?1,?2,?3,?4,?5,?6,?7,?8,?9,?10)`)
+        .bind(row.email, row.wants, row.q, row.place, row.page, row.country, row.region, row.city, row.newsletter, ipHash).run();
+    } catch (e) { console.log("search request", e && e.message); }
+  }
+  // the lead hook, so the request reaches the inbox and the CRM the same way the plan's leads do
+  const b = new URLSearchParams({ email, source: "search request", lead_source: "search_request", list: "search-requests", search_wants: wants, search_query: row.q,
+    search_place: row.place, page: row.page, page_url: "https://www.rallytakesthetrain.com" + (row.page.startsWith("/") ? row.page : "/"), city: row.city, region: row.region, country: row.country,
+    newsletter: row.newsletter ? "yes" : "no", consent: row.newsletter ? "checkbox" : "reply_only", submitted_at: new Date().toISOString() });
+  const send = hook ? fetch(hook, { method: "POST", body: b }).catch((e) => console.log("search request hook", e && e.message)) : null;
+  if (send && ctx) ctx.waitUntil(send);
+  return reply(200, { ok: 1 });
+}
+
 /* ---- the page side (v3, Dec 6 2026: Matt: "no emojis ... modern and next level. Not heavy ... optimized for Cloudflare") ----
    Cloudflare: the sheet script lives at a content-named address (/rtt/ss.<hash>.js) cached for a year, and is fetched
    only when a reader reaches for search (hover, focus, touch or the / shortcut), never on idle, so a page view without
@@ -254,7 +320,7 @@ const ICON = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
 function fnv(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); }
 
 export const SS_JS = String.raw`(function(){'use strict';
-var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}';
+var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
 var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
@@ -304,6 +370,18 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-nt{margin:0;padding:14px 18px;color:var(--ss-sub);font-size:15px;line-height:1.5}'+
 '.s-sk{height:56px;margin:4px 18px;border-radius:14px;background:linear-gradient(90deg,var(--ss-soft) 30%,#eaeef5 50%,var(--ss-soft) 70%);background-size:300% 100%;animation:s-sk 1.1s linear infinite}@keyframes s-sk{from{background-position:100% 0}to{background-position:0 0}}'+
 '.s-ft{display:flex;gap:14px;align-items:center;padding:10px 18px;border-top:1px solid var(--ss-line);color:var(--ss-sub);font-size:12.5px}.s-ft .s-k{margin-right:4px}'+
+'.s-ask{padding:6px 12px 4px}.s-ak{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:10px 12px;border:1px dashed #c9cfdb;border-radius:14px;background:#fff;color:var(--ss-ink);font:inherit;font-size:15px;font-weight:600;text-align:left;cursor:pointer}'+
+'.s-ak:hover{background:var(--ss-soft)}.s-ak .s-i{width:20px;height:20px;color:var(--ss-acc);flex:none}.s-ak small{display:block;font-weight:400;font-size:13.5px;color:var(--ss-sub);margin-top:2px}'+
+'.s-af{margin:4px 0 0;padding:16px;border:1px solid var(--ss-line);border-radius:16px;background:linear-gradient(180deg,#fff,#f8fafc)}'+
+'.s-af h3{margin:0 0 4px;font-size:17px;font-weight:700;line-height:1.3;color:var(--ss-ink);font-family:inherit}.s-af p{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--ss-sub)}'+
+'.s-af label{display:block;margin:10px 0 6px;font-size:13.5px;font-weight:600;color:var(--ss-ink)}'+
+'.s-af textarea,.s-af input[type=email]{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:11px 12px;border:1px solid #cfd5e0;border-radius:12px;background:#fff;font:inherit;font-size:16px;line-height:1.35;color:var(--ss-ink);resize:vertical}'+
+'.s-af textarea:focus,.s-af input[type=email]:focus{outline:0;border-color:var(--ss-acc);box-shadow:0 0 0 3px rgba(31,55,98,.15)}.s-af [aria-invalid=true]{border-color:var(--ss-red)}'+
+'.s-af .s-cb{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--ss-sub);margin:12px 0 0;cursor:pointer}.s-af .s-cb input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--ss-acc)}'+
+'.s-af .s-sb{display:inline-flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin-top:14px;border:0;border-radius:12px;background:var(--ss-acc);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}'+
+'.s-af .s-sb:hover{background:#14284a}.s-af .s-sb[disabled]{opacity:.6;cursor:default}.s-af .s-sb:focus-visible,.s-ak:focus-visible{outline:3px solid var(--ss-acc);outline-offset:2px}'+
+'.s-er{margin:6px 0 0!important;color:var(--ss-red)!important;font-size:13.5px!important}.s-fine{margin:10px 0 0!important;font-size:12.5px!important}.s-fine a{color:var(--ss-sub)}'+
+'.s-ok{padding:16px;border-radius:16px;background:#ecf7ef;border:1px solid #cbe9d4;color:#0f4d26;font-size:15px;line-height:1.5}.s-ok:focus{outline:3px solid var(--ss-grn);outline-offset:2px}'+
 '.s-vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}'+
 '@media (max-width:640px){.s-r{align-items:stretch}.s-sc{display:none}.s-p{width:100%;max-height:none;height:100%;height:100dvh;margin:0;border-radius:0;box-shadow:none;animation:s-up .2s cubic-bezier(.2,.8,.2,1)}'+
 '@keyframes s-up{from{opacity:0;transform:translateY(16px)}}'+
@@ -321,7 +399,7 @@ function track(n,p){try{p=p||{};p.page_path=location.pathname;if(w.gtag)w.gtag('
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
 function plural(n,a,b){return n+' '+(n===1?a:b)}
 function mi(x){return x!=null&&x>=2&&x<150?x+' mi':''}
-var root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,
+var ask,logged={},picked=false,shown=0,lastView='',vt=0,qlabel='',root,panel,input,list,live,clr,fbar,opener,seq=0,ctl=null,cache={},act=-1,opts=[],tmr=0,sentQ='',inerted=[],how='',F='all',LJ=null,LQ='',LN=false,GEO=null,comp=false,
 FINE=!!(w.matchMedia&&w.matchMedia('(pointer:fine)').matches);
 function build(){
  var st=d.createElement('style');st.id='rtt-ss-css';st.textContent=CSS;d.head.appendChild(st);
@@ -335,15 +413,16 @@ function build(){
  '<div class="s-prog" aria-hidden="true"><i></i></div>'+
  '<p id="rtt-ss-hint" class="s-vh">Results appear as you type. Use the up and down arrow keys to move through them and Enter to open one.</p>'+
  '<div class="s-fl" role="group" aria-label="Show events" hidden>'+['all:All','today:Today','wk:This weekend','free:Free'].map(function(x){x=x.split(':');return '<button type="button" class="s-ch" data-ss-f="'+x[0]+'" aria-pressed="'+(x[0]==='all')+'">'+x[1]+'</button>'}).join('')+'</div>'+
- '<div class="s-ls"><div id="rtt-ss-l" role="listbox" aria-label="Search suggestions"></div></div>'+
+ '<div class="s-ls"><div id="rtt-ss-l" role="listbox" aria-label="Search suggestions"></div><div class="s-ask" id="rtt-ss-ask"></div></div>'+
  '<div class="s-ft" aria-hidden="true"><span><span class="s-k">\u2191</span><span class="s-k">\u2193</span>move</span><span><span class="s-k">Enter</span>open</span><span><span class="s-k">Esc</span>close</span></div>'+
  '<p class="s-vh" role="status" aria-live="polite" aria-atomic="true" id="rtt-ss-live"></p></div>';
  d.body.appendChild(root);
- panel=root.querySelector('.s-p');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');
+ panel=root.querySelector('.s-p');ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
   if(t.closest('[data-ss-rclr]')){e.preventDefault();store('rtt_ss_recent',null);idle();input.focus();return}
+  if(t.closest('[data-ss-ask]')){e.preventDefault();askForm(LQ||input.value.trim(),true);return}
   var fb=t.closest('[data-ss-f]');if(fb){setF(fb.getAttribute('data-ss-f'));if(LJ)render(LQ,LJ,LN,true);track('site_search_filter',{filter:F});return}
   var o=t.closest('.s-o');if(o){pick(o,e);return}
   if(t.closest('[data-ss-clr]')){input.value='';onInput();input.focus()}});
@@ -351,21 +430,25 @@ function build(){
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
- root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
+ root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
+ ask.addEventListener('submit',sendAsk);
 }
 function setF(f){F=f||'all';[].forEach.call(fbar.querySelectorAll('[data-ss-f]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ss-f')===F))})}
-function trap(e){var f=[].filter.call(panel.querySelectorAll('input,button:not([hidden])'),function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}
+function trap(e){var f=[].filter.call(panel.querySelectorAll('input:not([tabindex="-1"]),textarea,button:not([hidden]),.s-ask a,.s-ok'),function(x){return x.offsetParent!==null});if(!f.length)return;var a=f[0],z=f[f.length-1];if(e.shiftKey&&d.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&d.activeElement===z){e.preventDefault();a.focus()}}
 function setAct(i,scroll){if(act>-1&&opts[act])opts[act].setAttribute('aria-selected','false');act=i;if(i>-1&&opts[i]){opts[i].setAttribute('aria-selected','true');input.setAttribute('aria-activedescendant',opts[i].id);if(scroll!==false&&opts[i].scrollIntoView)try{opts[i].scrollIntoView({block:'nearest'})}catch(e){}}else input.removeAttribute('aria-activedescendant')}
 function onKey(e){var n=opts.length;if(!n)return;
  if(e.key==='ArrowDown'){e.preventDefault();setAct(act<n-1?act+1:0)}else if(e.key==='ArrowUp'){e.preventDefault();setAct(act>0?act-1:n-1)}
  else if(e.key==='Home'&&e.ctrlKey){e.preventDefault();setAct(0)}else if(e.key==='End'&&e.ctrlKey){e.preventDefault();setAct(n-1)}}
-function go(q){q=String(q||'').trim();rec(q);track('search',{search_term:q.slice(0,80),source:'site_search'});w.location.href=HUB+(q?'?q='+encodeURIComponent(q):'')}
+function beacon(u,o){try{var b=JSON.stringify(o);if(navigator.sendBeacon&&navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})))return;fetch(u,{method:'POST',body:b,keepalive:true,credentials:'omit'})}catch(e){}}
+function logS(ev,o){var q=qlabel||LQ||input.value.trim();if(!q||q.length<2)return;o=o||{};o.q=q;o.ev=ev;if(LJ){o.place=LJ.place?LJ.place.nm:LJ.where||'';o.kind=LJ.kind||''}beacon(LOG,o)}
+function go(q){q=String(q||'').trim();logS('enter');picked=true;rec(q);track('search',{search_term:q.slice(0,80),source:'site_search'});w.location.href=HUB+(q?'?q='+encodeURIComponent(q):'')}
 function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  if(o.hasAttribute('data-ss-loc')){if(e)e.preventDefault();locate(o);return}
  if(o.hasAttribute('data-ss-q')){if(e)e.preventDefault();var nq=o.getAttribute('data-ss-q');
-  if(o.hasAttribute('data-ss-near')){input.value='';clr.hidden=true;setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}
+  if(o.hasAttribute('data-ss-near')){qlabel=(o.getAttribute('data-ss-lbl')||nq)+' (near me)';input.value='';clr.hidden=true;setF(o.getAttribute('data-ss-fl')||'all');track('site_search_quick',{quick:o.getAttribute('data-ss-lbl')||nq});run(nq,true);return}
   input.value=nq;onInput();input.focus();return}
  track('site_search_select',{type:o.getAttribute('data-t')||'',position:+(o.getAttribute('data-i')||0),search_term:q.slice(0,80),link_url:href});
+ picked=true;var tt=o.getAttribute('data-t');if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
@@ -381,13 +464,13 @@ function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
  h+=group('quick','Near you',c,'s-qk');
  if(r.length){var rr='';r.forEach(function(q){rr+=opt('recent',i++,HUB+'?q='+encodeURIComponent(q),box('clock'),esc(q),'','',' data-ss-q="'+esc(q)+'"')});h+=group('recent','Recent',rr,'','<button type="button" data-ss-rclr>Clear</button>')}
- list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('')}
+ list.innerHTML=h;busy(0);fbar.hidden=true;LJ=null;index();say('');if(ask)ask.innerHTML=''}
 function index(){opts=[].slice.call(list.querySelectorAll('[role=option]'));act=-1;input.removeAttribute('aria-activedescendant')}
 function say(t){live.textContent='';if(t)setTimeout(function(){live.textContent=t},60)}
 function busy(on){if(!root)return;root.classList.toggle('s-busy',!!on);if(on)list.setAttribute('aria-busy','true');else list.removeAttribute('aria-busy')}
 function skel(){list.innerHTML='<div aria-hidden="true"><div class="s-sk"></div><div class="s-sk"></div><div class="s-sk"></div></div>';opts=[];act=-1}
 function key(q){return q.toLowerCase().replace(/\s+/g,' ').trim()}
-function onInput(){var q=input.value.trim();clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
+function onInput(){var q=input.value.trim();if(q)qlabel='';clr.hidden=!input.value;if(key(q)!==key(LQ))setF('all');clearTimeout(tmr);
  if(comp)return;
  if(q.length<2){if(ctl)try{ctl.abort()}catch(e){};idle();return}
  var k=key(q);if(cache[k]){render(q,cache[k]);return}
@@ -398,7 +481,34 @@ function run(q,near){var my=++seq;if(ctl)try{ctl.abort()}catch(e){}ctl=w.AbortCo
  fetch(u,{credentials:'omit',signal:ctl?ctl.signal:undefined}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){if(my!==seq)return;if(!near)cache[key(q)]=j;render(near?'':q,j,near)}).catch(function(e){if(my!==seq||(e&&e.name==='AbortError'))return;fail(q)})}
 function locate(o){if(!navigator.geolocation)return;var on=o.querySelector('.s-on');if(on)on.textContent='Finding your location';say('Finding your location');busy(1);
  navigator.geolocation.getCurrentPosition(function(p){GEO={lat:p.coords.latitude,lng:p.coords.longitude};track('site_search_locate',{ok:1});run(LQ,true)},function(){busy(0);if(on)on.textContent='Location is off. Type your city or ZIP code instead.';say('Location is not available. Type your city or ZIP code instead.');track('site_search_locate',{ok:0});input.focus()},{maximumAge:6e5,timeout:8000})}
-function fail(q){busy(0);list.innerHTML='<p class="s-nt">Quick results are taking a moment. Press Enter to search every guide.</p><div role="presentation">'+opt('all',0,HUB+'?q='+encodeURIComponent(q),box('search'),'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';index();setAct(0,false);say('Press Enter to search every guide.')}
+function fail(q){busy(0);askArea(q,false);list.innerHTML='<p class="s-nt">Quick results are taking a moment. Press Enter to search every guide.</p><div role="presentation">'+opt('all',0,HUB+'?q='+encodeURIComponent(q),box('search'),'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';index();setAct(0,false);say('Press Enter to search every guide.')}
+function askArea(q,open){if(!ask)return;if(open){askForm(q,false);return}
+ ask.innerHTML='<button type="button" class="s-ak" data-ss-ask>'+ic('locate')+'<span>Can\u2019t find what you\u2019re looking for?<small>Tell us and we\u2019ll find it for you.</small></span></button>'}
+function askForm(q,focus){var em=store('rtt_ss_email')||'';
+ ask.innerHTML='<form class="s-af" novalidate aria-labelledby="rtt-ss-ah"><h3 id="rtt-ss-ah">Can\u2019t find it? We\u2019ll find it for you.</h3>'+
+ '<p>Tell us what you\u2019re looking for. We read every request and email you what we find.</p>'+
+ '<label for="rtt-ss-aw">What are you looking for?</label><textarea id="rtt-ss-aw" rows="2" maxlength="600" placeholder="For example: a Santa train near Fort Worth on Dec 19">'+esc(q||'')+'</textarea>'+
+ '<label for="rtt-ss-ae">Your email</label><input id="rtt-ss-ae" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="160" value="'+esc(em)+'" aria-describedby="rtt-ss-aer">'+
+ '<p class="s-er" id="rtt-ss-aer" hidden></p>'+
+ '<label class="s-cb"><input type="checkbox" id="rtt-ss-anl"><span>Also send me free Christmas picks for my area</span></label>'+
+ '<input type="text" name="hp" class="s-vh" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+ '<button type="submit" class="s-sb">Send request</button>'+
+ '<p class="s-fine">We only use your email to reply, unless you tick the box. <a href="/privacy">Privacy</a></p></form>';
+ ask.__t=Date.now();track('site_search_request_open',{search_term:String(q||'').slice(0,80),auto:focus?0:1});
+ if(focus){var x=ask.querySelector(q?'#rtt-ss-ae':'#rtt-ss-aw');if(x)x.focus();try{ask.scrollIntoView({block:'nearest'})}catch(e){}}}
+function sendAsk(e){e.preventDefault();var f=ask.querySelector('form');if(!f)return;var wt=f.querySelector('#rtt-ss-aw'),em=f.querySelector('#rtt-ss-ae'),er=f.querySelector('#rtt-ss-aer'),bt=f.querySelector('.s-sb');
+ var wv=wt.value.trim(),ev=em.value.trim(),bad=null;wt.removeAttribute('aria-invalid');em.removeAttribute('aria-invalid');er.hidden=true;
+ if(wv.length<3){bad=wt;er.textContent='Tell us what you\u2019re looking for.';}else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(ev)){bad=em;er.textContent='Enter an email address we can reply to.';}
+ if(bad){bad.setAttribute('aria-invalid','true');er.hidden=false;bad.setAttribute('aria-describedby','rtt-ss-aer');bad.focus();return}
+ bt.disabled=true;bt.textContent='Sending';
+ var body={email:ev,wants:wv,q:LQ||qlabel||'',place:LJ&&LJ.place?LJ.place.nm:(LJ&&LJ.where)||'',page:location.pathname,nl:f.querySelector('#rtt-ss-anl').checked?1:0,hp:f.querySelector('[name=hp]').value,t:Date.now()-(ask.__t||Date.now())};
+ fetch(REQ,{method:'POST',body:JSON.stringify(body),headers:{'content-type':'application/json'},credentials:'omit'}).then(function(r){return r.json().catch(function(){return{ok:r.ok?1:0}})}).then(function(j){
+  if(!j||!j.ok){bt.disabled=false;bt.textContent='Send request';er.textContent=j&&j.error==='many'?'You\u2019ve sent a few requests today. We\u2019ll get back to you on those first.':j&&j.error==='email'?'Enter an email address we can reply to.':'That didn\u2019t send. Please try again.';er.hidden=false;return}
+  store('rtt_ss_email',ev);picked=true;
+  ask.innerHTML='<div class="s-ok" role="status" tabindex="-1"><b>Thanks, we\u2019re on it.</b><br>We\u2019ll look for \u201c'+esc(wv.slice(0,120))+'\u201d and email you at '+esc(ev)+'.</div>';
+  var ok=ask.querySelector('.s-ok');if(ok)ok.focus();
+  track('site_search_request',{search_term:String(body.q).slice(0,80),newsletter:body.nl});track('generate_lead',{lead_source:'search_request',value:1,currency:'USD'})
+ }).catch(function(){bt.disabled=false;bt.textContent='Send request';er.textContent='That didn\u2019t send. Please check your connection and try again.';er.hidden=false})}
 var KIND={santa:'Santa',lights:'Christmas lights',parade:'Parades',show:'Shows',market:'Christmas markets',crafts:'Crafts',story:'Story times'};
 function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!near;
  var pl=j.place?j.place.nm:near?(j.where&&j.where!=='you'?j.where:'you'):'',nr=pl?' near '+esc(pl):'';
@@ -420,17 +530,19 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
  list.innerHTML=h;index();
+ if(!refilter)askArea(q,!total&&!near);
+ clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total})},1400)}
  if(total&&!near&&FINE&&!refilter)setAct(0,false);
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
 function setInert(on){if(on){inerted=[];[].forEach.call(d.body.children,function(el){if(el!==root&&!/^(SCRIPT|STYLE|LINK)$/.test(el.tagName)&&!el.hasAttribute('inert')){el.setAttribute('inert','');inerted.push(el)}})}else{inerted.forEach(function(el){el.removeAttribute('inert')});inerted=[]}}
 function lock(on){var v=on?'hidden':'';d.documentElement.style.overflow=v;d.body.style.overflow=v}
-function open(btn,h,tmp){if(!root)build();if(!root.hidden){input.focus();return}opener=btn||d.activeElement;how=h||'';root.hidden=false;
+function open(btn,h,tmp){if(!root)build();if(!root.hidden){input.focus();return}picked=false;opener=btn||d.activeElement;how=h||'';root.hidden=false;
  input.focus({preventScroll:true});if(tmp&&tmp.parentNode)tmp.parentNode.removeChild(tmp);
  setInert(true);lock(true);[].forEach.call(d.querySelectorAll('.rtt-ss-btn'),function(b){b.setAttribute('aria-expanded','true')});
  if(input.value.trim().length>=2)onInput();else idle();track('site_search_open',{placement:how})}
-function close(back){if(!root||root.hidden)return;root.hidden=true;setInert(false);lock(false);busy(0);
+function close(back){if(!root||root.hidden)return;if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
  [].forEach.call(d.querySelectorAll('.rtt-ss-btn'),function(b){b.setAttribute('aria-expanded','false')});
  if(ctl)try{ctl.abort()}catch(e){}if(back&&opener&&opener.focus)try{opener.focus()}catch(e){}}
 w.addEventListener('pageshow',function(e){if(e.persisted&&root&&!root.hidden)close(false)});
