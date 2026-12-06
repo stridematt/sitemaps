@@ -9,7 +9,7 @@
   "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 71,
- "event_pages_listed": 29728,
+ "event_pages_listed": 29724,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -82,11 +82,6 @@
    49
   ],
   [
-   "/christmas-events/detroit-mi",
-   31,
-   39
-  ],
-  [
    "/christmas-events/el-paso-tx",
    8,
    13
@@ -125,11 +120,6 @@
    "/christmas-events/kansas-city-mo",
    37,
    44
-  ],
-  [
-   "/christmas-events/knoxville-tn",
-   24,
-   27
   ],
   [
    "/christmas-events/lancaster-pa",
@@ -371,6 +361,12 @@
    "Family Nativity Workshop at the Frankfurt Opera (Familienworkshop Krippenspiel)"
   ],
   [
+   "/christmas-events/fantasyland-lincoln-park-mi",
+   "2026-12-24",
+   "",
+   "Fantasyland"
+  ],
+  [
    "/christmas-events/flying-santa-at-the-hull-lifesaving-museum-ma",
    "2026-12-06",
    "",
@@ -399,6 +395,12 @@
    "2026-12-18",
    "/christmas-events/minneapolis-mn",
    "Friday Movie Night: The Polar Express!"
+  ],
+  [
+   "/christmas-events/glenlore-trails-aurora-winter-wizards-commerce-township-mi",
+   "2026-12-27",
+   "",
+   "Glenlore Trails Aurora Winter Wizards"
   ],
   [
    "/christmas-events/glow-holiday-festival-saint-paul-mn",
@@ -437,22 +439,28 @@
    "Holiday Lights and Carnival Rides in Largo Central Park"
   ],
   [
+   "/christmas-events/holiday-stroll-lake-orion-mi",
+   "2026-12-23",
+   "/christmas-events/detroit-mi",
+   "Holiday Stroll"
+  ],
+  [
    "/christmas-events/holiday-tree-lighting-and-movie-night-saint-paul-mn",
    "2026-12-05",
    "/christmas-events/minneapolis-mn",
    "Holiday Tree Lighting and Movie Night"
   ],
   [
+   "/christmas-events/holidays-on-ice-on-market-square-knoxville-tn",
+   "2027-01-03",
+   "",
+   "Holidays on Ice on Market Square"
+  ],
+  [
    "/christmas-events/night-trains-santa-nights-saint-paul-mn",
    "2026-12-19",
    "/christmas-events/minneapolis-mn",
    "Night Trains: Santa Nights"
-  ],
-  [
-   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "2026-12-20",
-   "/christmas-events/seattle-wa",
-   "North Pole Limited Santa Train"
   ],
   [
    "/christmas-events/open-house-with-santa-at-the-railroad-museum-of-long-island-in-riverhead-ny",
@@ -540,7 +548,7 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 25,
+  "?": 28,
   "United States": 14
  },
  "card_without_link": [
@@ -748,10 +756,6 @@
    "unreachable"
   ],
   [
-   "/christmas-events/miami-fl/this-weekend",
-   "unreachable"
-  ],
-  [
    "/christmas-events/milwaukee-wi/this-weekend",
    "unreachable"
   ],
@@ -785,6 +789,10 @@
   ],
   [
    "/christmas-events/norfolk-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
    "unreachable"
   ],
   [
