@@ -1,0 +1,50 @@
+{
+ "city": "Glasgow",
+ "path": "/united-kingdom-events/glasgow/best-christmas-activities",
+ "cc": "GB",
+ "region": "SCT",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 55.95,
+    "ne_lng": -4.05,
+    "sw_lat": 55.78,
+    "sw_lng": -4.45
+   },
+   "listings": 199,
+   "christmas": 22,
+   "note": "199 listings, 22 with Christmas words; kept 1 family outing with open dates. Breakfast with Santa on the Glenlee had no bookable dates.",
+   "left_out": [
+    {
+     "item": "thetallship:774069",
+     "name": "Breakfast with Santa",
+     "why": "no bookable dates"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "silentadventures",
+   "item": 501714,
+   "operator": "Silent Adventures",
+   "lat": 55.8602,
+   "lng": -4.248,
+   "kinds": "walk show",
+   "basis": "person",
+   "low": 14.84,
+   "image": "x4PUTjPXS0K3wavDqsw9",
+   "en": {
+    "name": "Festive Silent Disco Adventure",
+    "place": "Glasgow city centre",
+    "price": "£19.61 adults, £14.84 children, family ticket £55.12",
+    "blurb": "A headphone tour of the city centre with Christmas songs to sing and dance along to.",
+    "duration": "1 hour",
+    "ages": ""
+   }
+  }
+ ]
+}

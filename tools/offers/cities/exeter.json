@@ -1,0 +1,24 @@
+{
+ "city": "Exeter",
+ "path": "/united-kingdom-events/exeter/best-christmas-activities",
+ "cc": "GB",
+ "region": "ENG",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 50.8,
+    "ne_lng": -3.4,
+    "sw_lat": 50.65,
+    "sw_lng": -3.6
+   },
+   "listings": 1,
+   "christmas": 0,
+   "note": "1 listings, 0 with Christmas words; no Christmas listings, nothing kept.",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

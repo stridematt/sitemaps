@@ -1,0 +1,24 @@
+{
+ "city": "Sheffield",
+ "path": "/united-kingdom-events/sheffield/best-christmas-activities",
+ "cc": "GB",
+ "region": "ENG",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 53.48,
+    "ne_lng": -1.3,
+    "sw_lat": 53.3,
+    "sw_lng": -1.6
+   },
+   "listings": 10,
+   "christmas": 4,
+   "note": "10 listings, 4 with Christmas words; only an adult chocolate workshop, nothing kept.",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

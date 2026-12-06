@@ -1,0 +1,120 @@
+{
+ "city": "London",
+ "path": "/united-kingdom-events/london/best-christmas-activities",
+ "cc": "GB",
+ "region": "ENG",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 51.7,
+    "ne_lng": 0.3,
+    "sw_lat": 51.28,
+    "sw_lng": -0.52
+   },
+   "listings": 1498,
+   "christmas": 111,
+   "note": "1,498 listings, 111 with Christmas words; kept 5 family outings with open December dates. Left out private and school-group tours, running tours, adult cookery and food tours, and audio guides.",
+   "left_out": []
+  }
+ ],
+ "offers": [
+  {
+   "company": "goldenhinde",
+   "item": 586127,
+   "operator": "The Golden Hinde",
+   "lat": 51.507,
+   "lng": -0.0903,
+   "kinds": "santa craft",
+   "basis": "person",
+   "low": 6.36,
+   "image": "HD6ezpnhQ168ZNLkXadD",
+   "en": {
+    "name": "The Golden Hinde Christmas Grotto",
+    "place": "The Golden Hinde, Bankside",
+    "price": "£15.90 a child with Father Christmas, £6.36 visitors",
+    "blurb": "Festive clues on the Tudor galleon, Christmas crafts in the hold, then Father Christmas in the Great Cabin.",
+    "duration": "",
+    "ages": ""
+   }
+  },
+  {
+   "company": "goldenhinde",
+   "item": 762092,
+   "operator": "The Golden Hinde",
+   "lat": 51.507,
+   "lng": -0.0903,
+   "kinds": "craft",
+   "basis": "person",
+   "low": 6.36,
+   "image": "OLEdREcpTga3KUsoPa0X",
+   "en": {
+    "name": "The Golden Hinde Christmas Workshops",
+    "place": "The Golden Hinde, Bankside",
+    "price": "£6.36 a person, infants free",
+    "blurb": "Make a Tudor rose decoration or an orange and clove pomander aboard the galleon.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  },
+  {
+   "company": "teaonthethames",
+   "item": 759160,
+   "operator": "Tea on the Thames",
+   "lat": 51.5039,
+   "lng": -0.0738,
+   "kinds": "food ride",
+   "basis": "person",
+   "low": 62.75,
+   "image": "F73hLqo0SpSxQCchONfI",
+   "en": {
+    "name": "Festive Afternoon Tea Cruise",
+    "place": "Tower Bridge, River Thames",
+    "price": "£73.39 adults, £62.75 children 5 to 15",
+    "blurb": "A Thames cruise past Tower Bridge and Big Ben with a festive afternoon tea.",
+    "duration": "",
+    "ages": "5 and up"
+   }
+  },
+  {
+   "company": "silenttours",
+   "item": 299376,
+   "operator": "Silent Tours",
+   "lat": 51.518,
+   "lng": -0.1346,
+   "kinds": "lights walk",
+   "basis": "person",
+   "low": 22.58,
+   "image": "x80BLEx0Rnyn6FhIMjUC",
+   "en": {
+    "name": "London Christmas Lights Tour with Christmas Music",
+    "place": "Central London",
+    "price": "£30.97 adults, £22.58 children",
+    "blurb": "A walking tour of the West End lights with headphones playing Christmas songs as you go.",
+    "duration": "1 hour 45 minutes",
+    "ages": ""
+   }
+  },
+  {
+   "company": "londonguidedwalks",
+   "item": 266263,
+   "operator": "London Guided Walks",
+   "lat": 51.5136,
+   "lng": -0.1485,
+   "kinds": "lights walk",
+   "basis": "person",
+   "low": 18.9,
+   "image": "uQmmifUTcGyaRlQM0uDH",
+   "en": {
+    "name": "Christmas Lights Walk",
+    "place": "Mayfair and St James’s",
+    "price": "£24 adults, £18.90 children",
+    "blurb": "A 90-minute guided walk through the Christmas lights of Mayfair and St James’s.",
+    "duration": "90 minutes",
+    "ages": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "city": "Manchester",
+ "path": "/united-kingdom-events/manchester/best-christmas-activities",
+ "cc": "GB",
+ "region": "ENG",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 53.6,
+    "ne_lng": -2.05,
+    "sw_lat": 53.35,
+    "sw_lng": -2.45
+   },
+   "listings": 50,
+   "christmas": 12,
+   "note": "50 listings, 12 with Christmas words; kept 2 family outings with open dates.",
+   "left_out": []
+  }
+ ],
+ "offers": [
+  {
+   "company": "bridgewatercruises",
+   "item": 576313,
+   "operator": "Bridgewater Cruises",
+   "lat": 53.5001,
+   "lng": -2.4121,
+   "kinds": "santa ride craft",
+   "basis": "person",
+   "low": 25.39,
+   "image": "IqmYt31pTBi35wfBIskk",
+   "en": {
+    "name": "Santa Cruise on the Bridgewater Canal",
+    "place": "Bridgewater Canal, Worsley",
+    "price": "£31.75 children, £25.39 adults, infants free",
+    "blurb": "A 90-minute canal cruise where children meet Santa, make a gift and mix reindeer food.",
+    "duration": "90 minutes",
+    "ages": ""
+   }
+  },
+  {
+   "company": "silentadventures",
+   "item": 501724,
+   "operator": "Silent Adventures",
+   "lat": 53.4846,
+   "lng": -2.2435,
+   "kinds": "walk show",
+   "basis": "person",
+   "low": 14.84,
+   "image": "6dAZ3320RaCGmzlzXhMk",
+   "en": {
+    "name": "Festive Silent Disco Adventure",
+    "place": "Manchester city centre",
+    "price": "£19.61 adults, £14.84 children, family ticket £55.12",
+    "blurb": "Carol singing and a silent disco on headphones through the city centre.",
+    "duration": "1 hour",
+    "ages": ""
+   }
+  }
+ ]
+}
