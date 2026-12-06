@@ -7,8 +7,11 @@
    - desktop: row 1 is the logo, a wide search bar in the centre and the Christmas Live button; row 2 is a slim nav with
      the four main sections and a More menu (Train Museums, Free Lesson Plans, Our Story, Blog). Row 2 tucks away while
      scrolling down and comes back when scrolling up;
-   - phone: row 1 is the logo and the menu button, row 2 a full-width search bar. While scrolling down the logo row
-     tucks away, so search and the menu stay in reach;
+   - phone (Dec 6 v2, Matt: "a little bulky before scroll ... we don't see the logo"): at the top, the logo and the menu
+     button over a full-width white search pill; the trains bar is one line ("Find a ride"). While scrolling down it
+     becomes one 62px bar: the logo, a "Search" pill and the menu, with a soft shadow. The logo never disappears. The
+     logo image carries empty space above and below the lettering, so it is cropped with object-fit to keep rows tight.
+     When the header changes size it nudges a scroll event, so the guide's "Next stop" bar re-measures where it ends;
    - the phone menu lists the four main sections first, then the rest under "More" (menu.js still pins Christmas
      Live to the bottom);
    - Login and the cart leave the header and both menus. They join the footer's small links row (Returns, Privacy,
@@ -58,17 +61,28 @@ html.rtt-ss-on.rtt-hn #header .header-display-desktop .header-nav-list{gap:4px 2
 html.rtt-ss-on.rtt-hn #header .header-display-desktop .rtt-ss-btn--d kbd{display:none}
 }
 @media (max-width:799px){
-html.rtt-ss-on.rtt-hn #header .header-display-mobile{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo burger" "search search";align-items:center;column-gap:8px;width:100%}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-nav-wrapper{grid-area:logo;min-width:0;max-height:64px;transition:max-height .22s ease,opacity .18s ease}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo . burger" "search search search";align-items:center;column-gap:10px;row-gap:6px;width:100%;padding:4px 0 10px;box-sizing:border-box}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-nav-wrapper{grid-area:logo;display:flex!important;align-items:center;min-width:0;width:auto!important;margin:0!important;padding:0!important}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title,html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo,html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo a{display:flex!important;align-items:center;margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-title-logo img{width:172px!important;height:46px!important;max-width:none!important;max-height:none!important;object-fit:cover;object-position:50% 50%}
 html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-actions{display:none!important}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-burger{grid-area:burger;justify-self:end}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{grid-area:search;display:flex;justify-content:flex-start;width:100%;height:46px;min-height:46px;margin:4px 0 2px;padding:0 16px;gap:10px;border:1.5px solid rgba(20,33,61,.18);border-radius:999px;background:#f5f6f9;color:#14213d;font-size:16px}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{background:#eef0f5}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m svg{width:20px;height:20px;color:#b8443a}
-html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:block;flex:1;min-width:0;padding:0;overflow:hidden;text-overflow:ellipsis;text-align:left;color:#55607a;font-weight:500}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile{grid-template-areas:"search burger"}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .header-title-nav-wrapper{display:none!important}
-html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m{margin:0}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .header-burger{grid-area:burger;justify-self:end;display:flex!important;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -6px 0 0!important}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m{grid-area:search;display:flex;align-items:center;justify-content:flex-start;width:100%;height:48px;min-height:48px;margin:0;padding:0 18px;gap:11px;border:1px solid #d9dee8;border-radius:999px;background:#fff;color:#14213d;font-size:16px;box-shadow:0 1px 2px rgba(16,24,40,.05),0 6px 16px rgba(16,24,40,.07);-webkit-tap-highlight-color:transparent;transition:box-shadow .15s ease,transform .1s ease}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m:active{transform:scale(.985);box-shadow:0 1px 2px rgba(16,24,40,.06)}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m svg{width:20px;height:20px;flex:none;color:#b8443a}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:block;flex:1;min-width:0;padding:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;color:#5b6478;font-weight:500;letter-spacing:0}
+html.rtt-ss-on.rtt-hn #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:none}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile{grid-template-areas:"logo search burger";padding:9px 0;row-gap:0}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .header-title-logo img{width:110px!important;height:32px!important}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m{height:42px;min-height:42px;padding:0 14px;gap:8px;background:#f4f6fa;border-color:transparent;box-shadow:none}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__t{display:none}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header .header-display-mobile .rtt-ss-btn--m .rtt-ss-btn__s{display:block;color:#5b6478;font-weight:600}
+html.rtt-ss-on.rtt-hn.rtt-hn-min:not(.rtt-hn-open) #header{box-shadow:0 1px 0 rgba(20,33,61,.07),0 8px 20px rgba(20,33,61,.07)}
+html.rtt-hn #header .rh-bar__in{min-height:34px;padding:0 40px 0 14px;font-size:13px;line-height:1.2;gap:6px;white-space:nowrap;overflow:hidden}
+html.rtt-hn #header .rh-bar__in svg{display:none}
+html.rtt-hn #header .rh-bar__in a,html.rtt-hn #header .rh-bar__link{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.rtt-hn #header .rh-bar a.rh-bar__link b{margin-left:4px}
+html.rtt-hn #header .rh-bar__x{width:32px;height:32px;margin-top:-16px;right:6px}
 .header-menu .rtt-hn-h{margin:20px 22px 4px!important;text-align:left;font:800 12px/1 Nunito,system-ui,-apple-system,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#6f665f}
 html.rtt-hn .header-menu .rtt-hn-h~.header-menu-nav-item:not(.rtl-mm) a{font-size:16px!important;font-weight:600!important;min-height:44px!important}
 }
@@ -154,11 +168,13 @@ var c=d.querySelector('[data-hn="cart"]');c&&c.addEventListener("click",function
 var lastY=w.scrollY||0,ticking=0;
 function scroll(){ticking=0;var y=w.scrollY||0,open=d.body&&d.body.classList.contains("header--menu-open");
 R.classList.toggle("rtt-hn-open",!!open);
+var was=R.classList.contains("rtt-hn-min");
 if(y<90||open)R.classList.remove("rtt-hn-min");else if(y>lastY+6)R.classList.add("rtt-hn-min");else if(y<lastY-6)R.classList.remove("rtt-hn-min");
-lastY=y}
+lastY=y;if(was!==R.classList.contains("rtt-hn-min"))setTimeout(function(){try{w.dispatchEvent(new Event("scroll"))}catch(e){}},40)}
 w.addEventListener("scroll",function(){if(!ticking){ticking=1;w.requestAnimationFrame(scroll)}},{passive:true});
 d.addEventListener("focusin",function(e){if(e.target&&e.target.closest&&e.target.closest("#header"))R.classList.remove("rtt-hn-min")});
-function run(){desktop();phone();footer()}
+function slim(){if(!(w.matchMedia&&w.matchMedia("(max-width:799px)").matches))return;[].forEach.call(d.querySelectorAll("#header .rh-bar a.rh-bar__link b"),function(b){if(b.getAttribute("data-hn"))return;b.setAttribute("data-hn","1");b.textContent=b.textContent.replace(/\s+in your state/i,"")})}
+function run(){desktop();phone();footer();slim()}
 run();if(d.readyState==="loading")d.addEventListener("DOMContentLoaded",run);
 w.addEventListener("load",function(){run();setTimeout(run,1500)});
 try{new MutationObserver(function(){if(d.body)R.classList.toggle("rtt-hn-open",d.body.classList.contains("header--menu-open"))}).observe(d.body||R,{attributes:true,attributeFilter:["class"]})}catch(e){}
