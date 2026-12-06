@@ -1,6 +1,6 @@
 {
  "today": "2026-12-06",
- "sitemap_urls": 4987,
+ "sitemap_urls": 5160,
  "city_pages": 4737,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
@@ -47,11 +47,6 @@
    29
   ],
   [
-   "/christmas-events/calgary-ab",
-   15,
-   17
-  ],
-  [
    "/christmas-events/charlotte-nc",
    29,
    36
@@ -90,11 +85,6 @@
    "/christmas-events/detroit-mi",
    28,
    36
-  ],
-  [
-   "/christmas-events/edmonton-ab",
-   19,
-   20
   ],
   [
    "/christmas-events/el-paso-tx",
@@ -195,11 +185,6 @@
    "/christmas-events/orlando-fl",
    48,
    55
-  ],
-  [
-   "/christmas-events/ottawa-on",
-   9,
-   16
   ],
   [
    "/christmas-events/philadelphia-pa",
@@ -312,12 +297,7 @@
    31
   ]
  ],
- "uncounted_city_pages": [
-  [
-   "/christmas-events/noel-avec-les-enfants-paris-20e",
-   6
-  ]
- ],
+ "uncounted_city_pages": [],
  "upcoming_not_listed": [
   [
    "/christmas-events/a-christmas-carol-in-english-at-the-kulturhaus-frankfurt-de",
