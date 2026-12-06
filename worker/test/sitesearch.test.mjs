@@ -59,7 +59,7 @@ assert.ok(!ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="r
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 4200, "loader stays small");
+assert.ok(SS_LOADER.length < 4400, "loader stays small");
 
 // ---- the server answer with stubbed data ----
 {

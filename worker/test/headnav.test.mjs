@@ -91,6 +91,11 @@ assert.ok(!R.classList.contains("rtt-hn-min"), "full header when scrolling back 
 await scrollTo(900); await scrollTo(40);
 assert.ok(!R.classList.contains("rtt-hn-min"), "full header at the top");
 
+// phones: the logo stays in the compact bar, and the search pill has a short label for it
+assert.ok(!/rtt-hn-min[^{]*header-title-nav-wrapper\{display:none/.test(HN_HTML), "the logo never disappears");
+assert.match(HN_HTML, /rtt-hn-min:not\(\.rtt-hn-open\) #header \.header-display-mobile\{grid-template-areas:"logo search burger"/);
+assert.match(HN_HTML, /\.rtt-ss-btn__s\{display:block/);
+
 // a page without the header search keeps Live in the nav
 const dom2 = new JSDOM(html.replace('<script>document.documentElement.classList.add("rtt-ss-on")</script>', ""), { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events-for-kids", pretendToBeVisual: true });
 await new Promise((r) => setTimeout(r, 50));
