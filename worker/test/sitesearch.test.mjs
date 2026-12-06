@@ -1,0 +1,140 @@
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson } from "../src/sitesearch.js";
+const require = createRequire(import.meta.url);
+
+// ---- guides index and matching ----
+const live = {
+  cities: {
+    "/christmas-events/london-uk": [69, 7, "London", "United Kingdom", "", 1, [], 51.5, -0.13],
+    "/christmas-events/london-on": [28, 6, "London", "Canada", "", 1, [], 42.98, -81.25],
+    "/christmas-events/london-ky": [3, 1, "London", "United States", "", 1, [], 37.13, -84.08],
+    "/christmas-events/manchester-uk": [38, 2, "Manchester", "United Kingdom", "", 1, [], 53.48, -2.24],
+    "/christmas-events/austin-tx": [120, 40, "Austin", "United States", "", 1, [], 30.27, -97.74],
+    "/christmas-events/portland-or": [80, 30, "Portland", "United States", "", 1, [], 45.52, -122.68],
+    "/christmas-events/portland-me": [20, 9, "Portland", "United States", "", 1, [], 43.66, -70.26],
+    "/christmas-events/new-york-city-ny": [300, 90, "New York City", "United States", "", 1, [], 40.71, -74.0],
+    "/christmas-events/navidad-con-ninos-lima-pe": [9, 1, "Lima", "Peru", "", 1, [], -12.05, -77.04]
+  },
+  guides: {
+    "/christmas-events/texas": { kind: "state", name: "Texas", e: 900, f: 300 },
+    "/christmas-events/weihnachten-mit-kindern-deutschland": { kind: "country", name: "Germany", e: 1600, f: 300 },
+    "/christmas-events/christmas-in-germany-with-kids": { kind: "country", name: "Germany", e: 400, f: 90 }
+  }
+};
+const moves = { to: new Map([["/christmas-events/london-uk", "/united-kingdom-events/london/best-christmas-activities"], ["/christmas-events/london-on", "/ontario-events/london/best-christmas-activities"]]) };
+const G = buildGuides(live, moves);
+assert.ok(!G.some((g) => /navidad|weihnachten/.test(g.u)), "other-language guides are left out");
+const top = (q) => matchGuides(G, q.split(" "))[0];
+assert.equal(top("london").e.u, "/united-kingdom-events/london/best-christmas-activities", "biggest London first, at its moved address");
+assert.equal(top("london").e.label, "London, UK");
+assert.equal(top("london ontario").e.u, "/ontario-events/london/best-christmas-activities", "province name picks London, Ontario");
+assert.equal(top("london on").e.u, "/ontario-events/london/best-christmas-activities");
+assert.equal(top("london ky").e.u, "/christmas-events/london-ky");
+assert.equal(top("portland maine").e.u, "/christmas-events/portland-me");
+assert.equal(top("portland or").e.u, "/christmas-events/portland-or");
+assert.equal(top("santa austin").e.u, "/christmas-events/austin-tx");
+assert.deepEqual([...top("santa austin").used], [1], "the place words are used, the rest is left for the kind");
+assert.equal(top("manch").e.u, "/christmas-events/manchester-uk", "typeahead on a name start");
+assert.equal(top("new york city").e.label, "New York City, NY");
+assert.equal(top("texas").e.u, "/christmas-events/texas");
+assert.equal(top("germany").e.u, "/christmas-events/christmas-in-germany-with-kids", "the English country guide");
+assert.equal(matchGuides(G, ["zzz"]).length, 0);
+assert.equal(top("nyc").e.label, "New York City, NY", "nicknames");
+assert.equal(top("new york").e.label, "New York City, NY", "whole words beat a shorter name inside them");
+assert.equal(top("saint louis") ? 1 : 0, 0);   // no St. Louis in the stub
+assert.equal(matchGuides(G, ["santa"]).length, 0, "a kind of event alone is not a place");
+assert.equal(top("texas").e.u, "/christmas-events/texas", "a state name opens the state guide");
+assert.ok(top("zoo lights austin").exact, "other words do not stop the place from being the place");
+
+// ---- page injection ----
+const page = (lang) => `<!doctype html><html lang="${lang}"><head></head><body><header><div class="header-display-desktop"></div></header></body></html>`;
+assert.ok(ssInject(page("en-US"), "/christmas-events/austin-tx").includes('id="rtt-ss0"'));
+assert.ok(!ssInject(page("de-DE"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'), "English pages only");
+assert.ok(!ssInject(page("en-US"), "/christmas-events/weihnachten-mit-kindern-deutschland").includes('id="rtt-ss0"'), "German guide, even before its lang tag is set");
+assert.ok(!ssInject(page("en-US"), "/weihnachten-mit-kindern/frankfurt").includes('id="rtt-ss0"'));
+assert.ok(!ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="rtt-ss0"'), "not on the hub, which has its own finder");
+assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
+const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
+assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
+assert.ok(SS_LOADER.length < 4200, "loader stays small");
+
+// ---- the server answer with stubbed data ----
+{
+  globalThis.caches = { default: { match: async () => null, put: async () => {} } };
+  const ctx = { waitUntil() {} };
+  const deps = { getLive: async () => live, loadMoves: async () => moves, getServices: async () => null };
+  const env = {};   // no databases: guides still answer
+  const j = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q=santa%20london%20ontario"), env, ctx, deps);
+  assert.equal(j.ok, 1);
+  assert.equal(j.place.u, "/ontario-events/london/best-christmas-activities");
+  assert.equal(j.kind, "santa");
+  assert.equal(j.g[0].u, "/ontario-events/london/best-christmas-activities");
+  const e = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q="), env, ctx, deps);
+  assert.deepEqual(e.g, []);
+}
+
+// ---- the sheet in a simulated browser ----
+const { JSDOM } = require("jsdom");
+const html = `<!doctype html><html lang="en-US"><head></head><body><div id="siteWrapper"><header id="header"><div class="header-display-desktop"><div class="header-actions header-actions--right"><a href="/login">Login</a></div></div>
+<div class="header-display-mobile"><div class="header-burger"><button>Menu</button></div></div></header><main><a id="before" href="/a">A link</a></main></div>${SS_LOADER}</body></html>`;
+const dom = new JSDOM(html, { runScripts: "dangerously", url: "https://www.rallytakesthetrain.com/christmas-events/austin-tx", pretendToBeVisual: true });
+const { window } = dom, d = window.document;
+const sample = { ok: 1, q: "santa austin", place: { nm: "Austin, TX", u: "/christmas-events/austin-tx", n: 120, f: 40 }, kind: "santa", g: [{ u: "/christmas-events/austin-tx", nm: "Austin, TX", n: 120, f: 40, k: "city" }],
+  ev: [{ u: "/christmas-events/santa-at-zilker", nm: "Santa at Zilker", city: "Austin", st: "TX", mi: 2, d: "2026-12-12", e: "2026-12-12", free: 1, one: 1 }],
+  tr: [{ u: "/christmas-train-rides/x", nm: "Austin Steam Train Santa", town: "Cedar Park", st: "TX", mi: 18, d: "2026-12-13", low: 35 }], ch: [], ex: [{ u: "/__rtt/book/fh%3Aa%3A1", nm: "Lights cruise", place: "Lady Bird Lake", price: "$25", d: "2026-12-12" }] };
+const calls = [];
+window.fetch = (u) => { calls.push(String(u)); return Promise.resolve({ ok: true, json: () => Promise.resolve(sample) }); };
+window.gtag = (...a) => calls.push("gtag:" + a[1]);
+// the script tag for the sheet: run SS_JS directly when the loader asks for it
+const origAppend = d.head.appendChild.bind(d.head);
+d.head.appendChild = (el) => { if (el.tagName === "SCRIPT" && el.src && el.src.includes("/rtt/ss.v1.js")) { window.eval(SS_JS); setTimeout(() => el.onload && el.onload(), 0); return el; } return origAppend(el); };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+await wait(20);
+const btns = d.querySelectorAll(".rtt-ss-btn");
+assert.equal(btns.length, 2, "one button in the desktop header, one beside the phone menu");
+assert.equal(btns[0].getAttribute("aria-haspopup"), "dialog");
+assert.ok(btns[1].getAttribute("aria-label").length > 10, "the icon-only button has a name");
+btns[0].click();
+await wait(30);
+const dlg = d.querySelector('[role="dialog"]');
+assert.ok(dlg && dlg.getAttribute("aria-modal") === "true" && d.getElementById(dlg.getAttribute("aria-labelledby")), "a labelled modal dialog");
+const input = d.getElementById("rtt-ss-q");
+assert.equal(d.activeElement, input, "focus goes to the search box");
+assert.equal(input.getAttribute("role"), "combobox");
+assert.equal(input.getAttribute("aria-controls"), "rtt-ss-l");
+assert.ok(d.querySelector('label[for="rtt-ss-q"]'), "the box has a label");
+assert.ok(d.getElementById("siteWrapper").hasAttribute("inert"), "the page behind is inert");
+assert.ok(d.querySelectorAll('#rtt-ss-l [role="option"]').length >= 6, "popular searches before typing");
+assert.ok(calls.includes("gtag:site_search_open"));
+// type
+input.value = "santa austin"; input.dispatchEvent(new window.Event("input"));
+await wait(220);
+const opts = [...d.querySelectorAll('#rtt-ss-l [role="option"]')];
+assert.ok(calls.some((c) => c.startsWith("/rtt/search.json?q=santa%20austin")), "asks the search endpoint");
+assert.ok(opts.length >= 5, "guide, event, train, booking and see-all");
+assert.ok(opts.every((o) => o.id && o.getAttribute("aria-selected")), "options have ids and a selected state");
+assert.equal(input.getAttribute("aria-activedescendant"), opts[0].id, "the first result is active");
+assert.ok(d.querySelector('#rtt-ss-l [role="group"][aria-labelledby]'), "grouped with labels");
+assert.ok(d.querySelector('[data-t="book"][rel~="sponsored"]'), "partner links are marked sponsored");
+assert.ok(d.querySelector('[data-t="event"] .rtt-ss__tag--free'), "free events are flagged");
+assert.ok(/Santa near Austin, TX/.test(d.getElementById("rtt-ss-l").textContent), "the kind and place shape the headings");
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+assert.equal(input.getAttribute("aria-activedescendant"), opts[1].id, "arrow down moves");
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubbles: true }));
+assert.equal(input.getAttribute("aria-activedescendant"), opts[opts.length - 1].id, "and wraps");
+await wait(120);
+assert.ok(/results? near Austin/.test(d.getElementById("rtt-ss-live").textContent), "the count is announced");
+// Escape clears, then closes and gives focus back
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+assert.equal(input.value, "");
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+assert.ok(d.querySelector(".rtt-ss").hidden, "closed");
+assert.ok(!d.getElementById("siteWrapper").hasAttribute("inert"), "page usable again");
+assert.equal(d.activeElement, btns[0], "focus returns to the button");
+// the "/" shortcut opens it
+d.body.dispatchEvent(new window.KeyboardEvent("keydown", { key: "/", bubbles: true }));
+await wait(10);
+assert.ok(!d.querySelector(".rtt-ss").hidden, "the / shortcut opens search");
+console.log("sitesearch ok");
