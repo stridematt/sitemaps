@@ -1,0 +1,24 @@
+{
+ "city": "Nottingham",
+ "path": "/united-kingdom-events/nottingham/best-christmas-activities",
+ "cc": "GB",
+ "region": "ENG",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 53.05,
+    "ne_lng": -1.0,
+    "sw_lat": 52.88,
+    "sw_lng": -1.3
+   },
+   "listings": 58,
+   "christmas": 3,
+   "note": "58 listings, 3 with Christmas words; only adult craft workshops, nothing kept.",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

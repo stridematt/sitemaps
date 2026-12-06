@@ -1,0 +1,44 @@
+{
+ "city": "Cardiff",
+ "path": "/united-kingdom-events/cardiff/best-christmas-activities",
+ "cc": "GB",
+ "region": "WLS",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 51.57,
+    "ne_lng": -3.05,
+    "sw_lat": 51.42,
+    "sw_lng": -3.3
+   },
+   "listings": 32,
+   "christmas": 1,
+   "note": "32 listings, 1 with Christmas words; kept it.",
+   "left_out": []
+  }
+ ],
+ "offers": [
+  {
+   "company": "silentadventures",
+   "item": 501729,
+   "operator": "Silent Adventures",
+   "lat": 51.481,
+   "lng": -3.1805,
+   "kinds": "walk show",
+   "basis": "person",
+   "low": 14.84,
+   "image": "VUh4AN1OTZOdmQMz3d5n",
+   "en": {
+    "name": "Festive Silent Adventure",
+    "place": "Cardiff city centre",
+    "price": "£19.61 adults, £14.84 children, family ticket £55.12",
+    "blurb": "Carol singing on headphones through the city centre, Saturday 12 December at 3 pm.",
+    "duration": "1 hour",
+    "ages": ""
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "city": "Belfast",
+ "path": "/united-kingdom-events/belfast/best-christmas-activities",
+ "cc": "GB",
+ "region": "NIR",
+ "tz": "Europe/London",
+ "currency": "GBP",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 54.72,
+    "ne_lng": -5.75,
+    "sw_lat": 54.5,
+    "sw_lng": -6.1
+   },
+   "listings": 153,
+   "christmas": 15,
+   "note": "153 listings, 15 with Christmas words; only self-guided and general tours, nothing kept.",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}
