@@ -1,0 +1,24 @@
+{
+ "city": "Edmonton",
+ "path": "/alberta-events/edmonton/best-christmas-activities",
+ "cc": "CA",
+ "region": "AB",
+ "tz": "America/Edmonton",
+ "currency": "CAD",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 53.7,
+    "ne_lng": -113.2,
+    "sw_lat": 53.35,
+    "sw_lng": -113.75
+   },
+   "listings": 39,
+   "christmas": 1,
+   "note": "39 listings in the box, 1 with Christmas words (a holiday brunch bus tour) with no open dates",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}

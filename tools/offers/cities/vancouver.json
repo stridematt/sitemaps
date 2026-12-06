@@ -1,0 +1,45 @@
+{
+ "city": "Vancouver",
+ "path": "/british-columbia-events/vancouver/best-christmas-activities",
+ "cc": "CA",
+ "region": "BC",
+ "tz": "America/Vancouver",
+ "currency": "CAD",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 49.45,
+    "ne_lng": -122.5,
+    "sw_lat": 49.0,
+    "sw_lng": -123.3
+   },
+   "listings": 594,
+   "christmas": 11,
+   "note": "594 listings in the box, 11 named as Christmas outings (paddlewheeler Christmas cruises, holiday lights bus tours, a market food tour), none with open dates Dec 6 to Jan 6",
+   "left_out": [
+    {
+     "item": "vancouverpaddlewheeler:177867,577797,177984",
+     "name": "Christmas dinner and lunch cruises, Fort Langley Christmas in the Village cruise",
+     "why": "no open dates"
+    },
+    {
+     "item": "discovercanadatours:677583,267217,267379,344739",
+     "name": "Holiday lights tours (VanDusen, Capilano)",
+     "why": "no open dates"
+    },
+    {
+     "item": "foodietoursca:413733",
+     "name": "Festive Favourites Market Tour",
+     "why": "no open dates"
+    },
+    {
+     "item": "swallowtail:772751",
+     "name": "The Secret Holiday Dinner",
+     "why": "adult dinner"
+    }
+   ]
+  }
+ ],
+ "offers": []
+}

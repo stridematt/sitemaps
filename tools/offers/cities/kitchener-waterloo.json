@@ -1,0 +1,112 @@
+{
+ "city": "Kitchener-Waterloo",
+ "path": "/ontario-events/kitchener-waterloo/best-christmas-activities",
+ "cc": "CA",
+ "region": "ON",
+ "tz": "America/Toronto",
+ "currency": "CAD",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 43.6,
+    "ne_lng": -80.3,
+    "sw_lat": 43.35,
+    "sw_lng": -80.65
+   },
+   "listings": 108,
+   "christmas": 7,
+   "note": "108 listings in the box, 7 with Christmas words, 4 family outings with open dates",
+   "left_out": [
+    {
+     "item": "waterloocentralrailway:732959",
+     "name": "Santa's Night Cap",
+     "why": "adults only"
+    },
+    {
+     "item": "coolauntcreatives:772629,772813",
+     "name": "Holiday gift tag watercolour classes",
+     "why": "no open dates or adult class"
+    }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "waterloocentralrailway",
+   "item": 732923,
+   "operator": "Waterloo Central Railway",
+   "lat": 43.509843,
+   "lng": -80.551062,
+   "kinds": "train santa",
+   "basis": "person",
+   "low": 33.16,
+   "image": "yk1NW5n1SAuhVD7Wubt1",
+   "en": {
+    "name": "The Daylight Christmas Express",
+    "place": "Farmers Market Station, St. Jacobs",
+    "price": "C$38.51 adults, C$33.16 kids 2 to 11, under 2 on a lap free",
+    "blurb": "A daytime heritage train ride with holiday music, storybook characters and a visit from Santa.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  },
+  {
+   "company": "waterloocentralrailway",
+   "item": 732929,
+   "operator": "Waterloo Central Railway",
+   "lat": 43.509843,
+   "lng": -80.551062,
+   "kinds": "train santa lights",
+   "basis": "person",
+   "low": 43.86,
+   "image": "8heVPOQXQCWfbYre5BkF",
+   "en": {
+    "name": "The Nightlight Christmas Special",
+    "place": "Farmers Market Station, St. Jacobs",
+    "price": "C$54.56 adults, C$43.86 kids, under 2 on a lap free",
+    "blurb": "The evening version of the Christmas train, lit up after dark, with characters and Santa on board.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  },
+  {
+   "company": "coolauntcreatives",
+   "item": 773608,
+   "operator": "Cool Aunt Creatives",
+   "lat": 43.400623,
+   "lng": -80.438256,
+   "kinds": "santa",
+   "basis": "person",
+   "low": 0,
+   "image": "9RDNRSrLS8G8aTsUsDD8",
+   "en": {
+    "name": "A Very Merry Christmas Fest at THEMUSEUM",
+    "place": "THEMUSEUM, Kitchener",
+    "price": "Free, reserve a spot",
+    "blurb": "A holiday market with storybook characters, family photos and a silent auction for local makers, December 19 and 20.",
+    "duration": "",
+    "ages": "All ages"
+   }
+  },
+  {
+   "company": "coolauntcreatives",
+   "item": 776088,
+   "operator": "Cool Aunt Creatives",
+   "lat": 43.431306,
+   "lng": -80.311134,
+   "kinds": "craft",
+   "basis": "group",
+   "low": 29.75,
+   "image": "ce824XV9RmC6jQjULxtj",
+   "en": {
+    "name": "Elves in Training: Sequin Christmas Tree Ornaments",
+    "place": "Cambridge",
+    "price": "C$29.75 for a child and a grown-up, C$11.90 each extra child",
+    "blurb": "A guided, beginner-friendly workshop where kids make a sequin and bead ornament to take home, on December 21.",
+    "duration": "",
+    "ages": "Kids with a grown-up"
+   }
+  }
+ ]
+}

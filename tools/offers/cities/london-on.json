@@ -1,0 +1,24 @@
+{
+ "city": "London, Ontario",
+ "path": "/ontario-events/london/best-christmas-activities",
+ "cc": "CA",
+ "region": "ON",
+ "tz": "America/Toronto",
+ "currency": "CAD",
+ "scans": [
+  {
+   "date": "2026-12-06",
+   "box": {
+    "ne_lat": 43.1,
+    "ne_lng": -81.1,
+    "sw_lat": 42.85,
+    "sw_lng": -81.4
+   },
+   "listings": 7,
+   "christmas": 0,
+   "note": "7 listings in the box, none with Christmas words",
+   "left_out": []
+  }
+ ],
+ "offers": []
+}
