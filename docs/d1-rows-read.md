@@ -20,11 +20,23 @@ the shared copy from KV (`RTT_ASSETS`, keys `dbc:v1:*`) before asking D1. A fail
 binding (tests) or KV failing, the query simply runs as before. Sold-out flags and city moves can now take up to
 about 15 minutes (trains) and 7.5 minutes (moves) to show, against 10 and 5 before.
 
-## Still to do, outside this repo
+## Changes in the `rally-social` Worker (dashboard-edited, Dec 6 2026, 14:44 UTC)
 
-The Christmas Live queries in the `rally-social` Worker (dashboard-edited) are the largest remaining cost: the globe,
-the counter and the two feeds (about 2.2 billion rows a day), plus the `live_thanks` email-matching report (12 runs,
-445 million rows).
+Christmas Live's `/api/globe` (cities, the posts/countries/accounts counter, latest videos) and `/api/live` (feeds by
+city, hub or organizer) re-ran their queries in every copy of the Worker every 1 to 2 minutes: about 2.2 billion rows a
+day. Each answer is now kept once in D1, table `api_cache(k, body, exp)`, for every copy of the Worker: a cached
+answer is 1 row read; working it out again (once per 2 minutes for the globe, once a minute per feed) reads ~20,000
+and writes 1 row. The globe's key ignores the query string (its answer does not depend on it). Each copy still keeps
+its own copy in memory (`MEM`) until the shared one expires. Rows older than a day are deleted now and then. If the
+table were missing, the Worker works exactly as before.
+
+- New `rally-social` version: `7d143f8b-f89d-41fa-92e5-f5b659a38fb7`. Previous: `32faeee2-2a66-44f3-827b-9f7cd5fa6dcf`
+  (Workers & Pages → rally-social → Deployments → Rollback). `api_cache` can be dropped after a rollback.
+
+## Not code
+
+The `live_thanks` email-matching report (organizer domains against their websites, `LIKE '%...%'`) was run 12 times by
+hand on Dec 5-6 and read 445 million rows. Run it once and keep the result rather than re-running it.
 
 ## Backups and how to roll back
 
