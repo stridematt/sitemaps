@@ -146,7 +146,7 @@ async function offersFor(env, toks, place, kind, day) {
     if (kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
     sql += ` ORDER BY a.next_open LIMIT 12`;
     const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
     return rows.slice(0, 3);
   } catch (e) { console.log("ss offers", e && e.message); return []; }
