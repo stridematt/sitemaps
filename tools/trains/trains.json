@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T09:22Z",
+ "generated": "2026-12-06T12:22Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -5296,7 +5296,7 @@
    "museum": null,
    "lat": 33.78697,
    "lng": -117.86127,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-train-rides-california-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/img/events/train-of-lights-at-irvine-park-railroad-orange-ca-christmas-dec-26-30-2026-16x9.jpg",
    "ev_name": "Christmas Train at Irvine Park Railroad",
    "ev_start": "2026-11-27T16:00:00-08:00",
    "ev_end": "2026-12-23",
@@ -11239,16 +11239,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11545,16 +11545,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -15037,16 +15037,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -23376,7 +23376,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
+   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -23385,11 +23385,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Scenic Railroad",
-    "streetAddress": "13 Canal Street",
-    "addressLocality": "Cumberland",
+    "name": "Western Maryland Railway Historical Society Museum",
+    "streetAddress": "41 North Main Street",
+    "addressLocality": "Union Bridge",
     "addressRegion": "MD",
-    "postalCode": "21502",
+    "postalCode": "21791",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -42830,7 +42830,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
+   "museum": "/museums/strasburg-rail-road-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -42839,8 +42839,8 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "National Toy Train Museum",
-    "streetAddress": "300 Paradise Lane",
+    "name": "Strasburg Rail Road",
+    "streetAddress": "301 Gap Road",
     "addressLocality": "Ronks",
     "addressRegion": "PA",
     "postalCode": "17572",
@@ -43903,14 +43903,6 @@
    "lat": 40.33922,
    "lng": -75.92628,
    "image": null,
-   "museum_address": {
-    "name": "Reading & Northern Railroad",
-    "streetAddress": "3501 Pottsville Pike",
-    "addressLocality": "Reading",
-    "addressRegion": "PA",
-    "postalCode": "19605",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-claus-special-in-reading",
    "sched": {
@@ -44323,14 +44315,6 @@
    "lat": 40.62884,
    "lng": -75.85558,
    "image": null,
-   "museum_address": {
-    "name": "Wanamaker",
-    "streetAddress": "Kempton & Southern Railroad",
-    "addressLocality": "Kempton",
-    "addressRegion": "PA",
-    "postalCode": "19529",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-claus-express-kempton",
    "sched": {
@@ -44516,14 +44500,6 @@
    "lat": 40.62884,
    "lng": -75.85558,
    "image": null,
-   "museum_address": {
-    "name": "Wanamaker",
-    "streetAddress": "Kempton & Southern Railroad",
-    "addressLocality": "Kempton",
-    "addressRegion": "PA",
-    "postalCode": "19529",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/a-night-with-mrs-claus-kempton",
    "sched": {
@@ -44690,14 +44666,6 @@
    "lat": 39.75276,
    "lng": -76.59249,
    "image": null,
-   "museum_address": {
-    "name": "Stewartstown Railroad",
-    "streetAddress": "21 West Pennsylvania Ave",
-    "addressLocality": "Stewartstown",
-    "addressRegion": "PA",
-    "postalCode": "17363",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/candy-cane-express-stewartstown",
    "sched": {
@@ -44869,18 +44837,9 @@
    "name": "Christmas City Express at Ma & Pa Railroad Heritage Village",
    "event": null,
    "museum": "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania",
-   "lat": 39.81726,
-   "lng": -76.41368,
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Ma & Pa Railroad Heritage Village",
-    "streetAddress": "1258 Muddy Creek Forks Rd",
-    "addressLocality": "Airville",
-    "addressRegion": "PA",
-    "postalCode": "17302",
-    "addressCountry": "US"
-   },
-   "geo_src": "zip",
    "page": "/christmas-train-rides/pennsylvania/christmas-city-express-muddy-creek-forks",
    "sched": {
     "2026-12-05": [
@@ -45006,12 +44965,6 @@
      "no_refund",
      "No refunds"
     ]
-   ],
-   "near_city": [
-    "/christmas-events/lancaster-pa",
-    "Lancaster",
-    30,
-    17
    ]
   },
   {
@@ -45085,14 +45038,6 @@
    "lat": 39.73533,
    "lng": -76.69671,
    "image": null,
-   "museum_address": {
-    "name": "Northern Central Railway of York",
-    "streetAddress": "117 N Front St",
-    "addressLocality": "New Freedom",
-    "addressRegion": "PA",
-    "postalCode": "17349",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/santa-express-new-freedom",
    "sched": {
@@ -53131,12 +53076,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.15798,
    "lng": -79.06188,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -53409,12 +53354,12 @@
    "museum_verified": false,
    "name": "The Santa Express at Virginia Scenic Railway (Buckingham Branch Railroad)",
    "event": null,
-   "museum": "/museums/buckingham-branch-railroad-dillwyn-virginia",
+   "museum": "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
    "lat": 38.01662,
    "lng": -77.99974,
    "image": null,
    "museum_address": {
-    "name": "Buckingham Branch Railroad",
+    "name": "Buckingham Branch Railroad Excursions (Buckingham Division)",
     "streetAddress": "1063 Main Street",
     "addressLocality": "Dillwyn",
     "addressRegion": "VA",
@@ -66135,12 +66080,12 @@
     7
    ],
    [
-    "pa-muddycreekforks",
-    17
-   ],
-   [
     "pa-elizabethtown-santa-express",
     18
+   ],
+   [
+    "pa-middletown",
+    25
    ]
   ],
   "/christmas-events/lancaster-tx": [
@@ -68495,8 +68440,8 @@
     19
    ],
    [
-    "pa-muddycreekforks",
-    26
+    "pa-elizabethtown-santa-express",
+    27
    ]
   ],
   "/christmas-events/new-hope-pa": [
@@ -75739,16 +75684,16 @@
   ],
   "/christmas-events/havre-de-grace-md": [
    [
-    "pa-muddycreekforks",
-    25
-   ],
-   [
     "pa-stewartstown",
     29
    ],
    [
     "de-yorklyn-holiday-trains",
     30
+   ],
+   [
+    "pa-strasburg",
+    31
    ]
   ],
   "/christmas-events/hawkinsville-ga": [
@@ -78111,6 +78056,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -78347,10 +78296,6 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
-    ],
-    [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -79073,7 +79018,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-scenic-railroad-cumberland",
+     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -80543,7 +80488,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/national-toy-train-museum-strasburg-pennsylvania",
+     "/museums/strasburg-rail-road-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -81121,7 +81066,7 @@
    "museum_guide": "/museums/train-museums-virginia",
    "museums": [
     [
-     "/museums/buckingham-branch-railroad-dillwyn-virginia",
+     "/museums/buckingham-branch-railroad-excursions-dillwyn-virginia",
      "Virginia Scenic Railway"
     ]
    ],
