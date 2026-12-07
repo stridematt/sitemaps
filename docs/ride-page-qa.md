@@ -421,3 +421,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/oregon/holiday-express-
   Express Train 2026: From $25".
 - **Fixed (L8):** lede claimed every date from December 4 still had trains (old check) and "When is it" started at
   November 27; now the dates still to come.
+
+### 36. Garibaldi, Candy Cane Express (Oregon Coast Scenic Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/oregon/candy-cane-express-garibaldi
+- Schema, 11 photos (hero: the steam train in lights at dusk), video, referral links, one h1, no sideways scroll,
+  seat cards (indoor $42 and $32, covered outdoor, caboose; peak prices noted), next train Fri Dec 11: pass. Title
+  "Candy Cane Express Oregon 2026: Garibaldi Train, From $23".
+- **Fixed (L8):** lede and "When is it" listed December 4 to 6 as bookable; now the days still to come.
