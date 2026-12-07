@@ -911,3 +911,13 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trMediaHtml({ ...t, status: "cancelled" }, m, {}).includes("data-md-go>"), false, "no ticket button on a cancelled ride");
   console.log("ok ride photos and video");
 }
+
+// Dec 7 2026: a story's seo block sets the search title and description lead; live dates and price still fill in
+{
+  const { readFileSync } = await import("node:fs");
+  const so = JSON.parse(readFileSync(new URL("../../tools/trains/stories/arkansas.json", import.meta.url), "utf8"))["ar-springdale"].seo;
+  assert.ok(so && so.titles.length && so.lead, "Springdale has its seo block");
+  assert.ok(so.titles.every((x) => x.replace("{year}", "2026").replace("{from}", "From $17.50").length <= 60), "titles fit in 60 characters");
+  assert.ok(![...so.titles, so.lead].some((x) => /[\u2013\u2014!]/.test(x)), "no long dashes or exclamation marks");
+  console.log("ok ride seo copy");
+}
