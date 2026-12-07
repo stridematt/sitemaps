@@ -265,7 +265,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   }
   if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 12);
   const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
-  const ex0 = await offersFor(env, offerToks, pt, kind, day, { keep: 1 });
+  const ex0 = await offersFor(env, kind === "train" && pt ? [] : offerToks, pt, kind === "train" ? "" : kind, day, { keep: 1 });
   // more train experiences to book (Dec 6 2026, Matt: every train on FareHarbor, Christmas or not, in its own section):
   // near the place, or by name for a train search, never a seller already shown above
   const xt = (await offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, skip: ex0.map((o) => o.co).filter(Boolean) })) || [];
@@ -431,6 +431,13 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-lvrow b{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:6px;background:#e0241b;font-size:11px;letter-spacing:.09em}.s-lvt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-lvn{flex:none;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}'+
 '@media (prefers-reduced-motion:reduce){.s-lvd{animation:none}}'+
 '.s-gt{background:linear-gradient(180deg,#eef3fb,rgba(238,243,251,0))}.s-gt .s-h{color:#1f3762}.s-gt .s-hs{color:#1f3762}.s-gt .s-xp{border-color:#d6e0f0;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(31,55,98,.08)}'+
+'.s-hg{padding:10px 12px 2px}.s-o.s-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:92px;padding:14px 14px 14px 16px;border-radius:20px;color:#fff;text-decoration:none;background:radial-gradient(120% 140% at 100% 0%,#2f4f9f 0%,#15275a 42%,#0b1532 100%);box-shadow:0 10px 28px rgba(11,21,50,.32),inset 0 1px 0 rgba(255,255,255,.12);transition:transform .15s ease,box-shadow .15s ease}'+
+'.s-o.s-hero:before,.s-o.s-hero:after{content:"";position:absolute;border-radius:50%;background:#fff;opacity:.5;pointer-events:none}.s-o.s-hero:before{width:3px;height:3px;top:16px;right:84px;box-shadow:38px 22px 0 -0.5px #fff,-60px 40px 0 0 rgba(255,255,255,.7),-120px 10px 0 -0.5px rgba(255,255,255,.6),22px 58px 0 0 rgba(255,255,255,.55)}.s-o.s-hero:after{width:180px;height:180px;right:-70px;bottom:-110px;opacity:.07}'+
+'.s-o.s-hero:hover{transform:translateY(-1px);box-shadow:0 14px 32px rgba(11,21,50,.38),inset 0 1px 0 rgba(255,255,255,.14)}.s-o.s-hero[aria-selected=true]{outline:3px solid #f2c14e;outline-offset:2px}'+
+'.s-hx{position:relative;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(180deg,#ffd76a,#f2b736);color:#14213d;box-shadow:0 6px 14px rgba(242,183,54,.35)}.s-hx svg{width:28px;height:28px}'+
+'.s-hero .s-t{position:relative;min-width:0}.s-hk{display:block;margin-bottom:3px;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#f2c14e}.s-hero .s-on{display:block;font-size:18px;line-height:1.2;font-weight:800;color:#fff;white-space:normal}.s-hero .s-om{display:block;margin-top:3px;font-size:13.5px;color:rgba(255,255,255,.78);white-space:normal}'+
+'.s-hgo{position:relative;flex:none;display:grid;place-items:center;width:38px;height:38px;margin-left:auto;border-radius:50%;background:#f2c14e;color:#14213d}.s-hgo svg{width:18px;height:18px}'+
+'@media (prefers-reduced-motion:reduce){.s-o.s-hero{transition:none}}'+
 '.s-go.s-go--b{background:#c2463f;min-height:36px;padding:0 16px}'+
 '.s-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ss-acc);color:#fff;font-size:14px;font-weight:700}'+
 '.s-all{margin:10px 12px 2px;justify-content:center;border-radius:14px;border:1px solid var(--ss-line);min-height:52px}.s-all .s-on{font-size:15px;color:var(--ss-acc)}.s-all .s-ar{color:var(--ss-acc)}'+
@@ -475,7 +482,7 @@ function build(){
  root.innerHTML='<div class="s-sc" data-ss-x></div><div class="s-p" role="dialog" aria-modal="true" aria-labelledby="rtt-ss-h"><h2 id="rtt-ss-h" class="s-vh">Search Christmas events, trains and services</h2>'+
  '<form class="s-bar" role="search" action="'+HUB+'" method="get">'+ic('search')+
  '<label for="rtt-ss-q" class="s-vh">Search by city, ZIP code, or what you are looking for</label>'+
- '<input id="rtt-ss-q" class="s-in" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="rtt-ss-l" aria-describedby="rtt-ss-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="City, ZIP, Santa, Polar Express">'+
+ '<input id="rtt-ss-q" class="s-in" name="q" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="rtt-ss-l" aria-describedby="rtt-ss-hint" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="80" placeholder="City, ZIP, Santa, lights">'+
  '<button type="button" class="s-b" data-ss-clr hidden aria-label="Clear search">'+ic('x')+'</button>'+
  '<button type="button" class="s-b" data-ss-x aria-label="Close search"><span class="s-k" aria-hidden="true">Esc</span><span class="s-cx">Cancel</span></button></form>'+
  '<div class="s-prog" aria-hidden="true"><i></i></div>'+
@@ -529,8 +536,10 @@ function dtile(s,e,one){if(!s)return box('cal');var td=today();if(s<=td)return '
 function emeta(x){var td=today();if(!x.d)return'';var a=DAY[new Date(x.d+'T12:00:00').getDay()];if(x.d<=td)return x.e&&x.e>td&&!x.one?'Until '+md(x.e):'Today';return x.e&&x.e>x.d&&!x.one?a+', '+md(x.d)+' to '+md(x.e):a+', '+md(x.d)}
 function isWk(x){var t=new Date(),dw=t.getDay(),sat,sun;if(dw===0){sat=new Date(t.getTime()-864e5);sun=t}else if(dw===6){sat=t;sun=new Date(t.getTime()+864e5)}else{sat=new Date(t.getTime()+(6-dw)*864e5);sun=new Date(sat.getTime()+864e5)}if(x.w)return true;return x.d<=ymd(sun)&&(x.e||x.d)>=ymd(sat)}
 var LIVE='/christmas-live-around-the-world',GIFTS='/best-christmas-gifts-for-kids',GIFT_RX=/\b(gifts?|presents?|toys?|stocking ?stuffers?|stuffers?|wish ?list|what to buy|gift ideas?)\b/i;
-var QUICK=[['train','all','Christmas trains','train'],['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
+var QUICK=[['','all','Events near me','pin'],['','wk','This weekend','cal'],['santa','all','Santa','hat'],['lights','all','Christmas lights','star'],['church','all','Christmas Eve','church'],['','free','Free events','tag']];
+var HERO='Christmas trains and experiences';
 function idle(){var r=store('rtt_ss_recent')||[],i=0,h='',c='';
+ h+='<div class="s-g s-hg" role="group" aria-label="Featured"><a class="s-o s-hero" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="quick" data-i="'+(i++)+'" href="'+esc(HUB+'?q=train near me')+'" data-ss-q="train" data-ss-near data-ss-fl="all" data-ss-lbl="'+HERO+'" tabindex="-1"><span class="s-hx" aria-hidden="true">'+ic('train')+'</span><span class="s-t"><span class="s-hk">Book near you</span><span class="s-on">'+HERO+'</span><span class="s-om">Santa trains, lights cruises, sleigh rides and more</span></span><span class="s-hgo" aria-hidden="true">'+ic('arrow')+'</span></a></div>';
  QUICK.forEach(function(x){c+=opt('quick',i++,HUB+'?q='+encodeURIComponent((x[0]||'')+' near me'),box(x[3]),esc(x[2]),'','',' data-ss-q="'+x[0]+'" data-ss-near data-ss-fl="'+x[1]+'" data-ss-lbl="'+esc(x[2])+'"')});
  c+=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','','',' data-ss-lbl="Christmas gifts for kids"');
  h+=group('quick','Popular',c,'s-qk');
@@ -601,7 +610,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  total=i;
  var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
- if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Polar Express rides, Santa trains and light trains'));
+ if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Santa trains, light trains and holiday rail rides'));
  if(gf)h+=group('gifts','Gift ideas',gf);
  (j.kind==='eve'?['ch','ex','tr','xt','g','ev']:['ex','tr','xt','g','ev','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
