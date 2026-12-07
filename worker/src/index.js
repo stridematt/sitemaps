@@ -12,7 +12,7 @@ import { menuInject } from "./menu.js";
 import { hnInject } from "./headnav.js";
 import { xhSettle, bgSettle } from "./xhsettle.js";
 import { nfInject } from "./notfound.js";
-import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH } from "./sitesearch.js";
+import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH, planCount, PLAN_COUNT_PATH, ssPersonal } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
 import { deMdJs, deRail, deWkJs } from "./de-client.js";
@@ -3984,6 +3984,14 @@ var WK_CITY = {
       return "Beyond the five boroughs"; },
     order: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Beyond the five boroughs"],
     unit: "borough",
+    hub: "new-york-ny", lat: 40.7128, lng: -74.006, r: 0.35,
+    // Manhattan neighborhoods by ZIP, for the day plans (events close enough to do in one day)
+    hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Manhattan") return area;
+      for (const [nm, zs] of [["Lower Manhattan", "10004 10005 10006 10007 10038 10280 10281 10282"], ["Downtown", "10002 10003 10009 10012 10013 10014"],
+        ["Chelsea and Flatiron", "10010 10011 10016"], ["Midtown", "10001 10017 10018 10019 10020 10022 10036 10103 10104 10105 10106 10107 10110 10111 10112 10119 10121 10123 10152 10153 10154 10165 10166 10167 10168 10169 10170 10171 10172 10173 10174 10177"],
+        ["the Upper East Side", "10021 10028 10044 10065 10075 10128 10162"], ["the Upper West Side", "10023 10024 10025 10069"], ["Harlem and Upper Manhattan", "10026 10027 10029 10030 10031 10032 10033 10034 10035 10037 10039 10040"]])
+        if (zs.split(" ").includes(z)) return nm;
+      return "Manhattan"; },
     around: `Getting around: the subway is the easy way between boroughs, but planned work often changes weekend service, so check <a href="https://www.mta.info" rel="noopener">the MTA's service changes</a> for your line before you set out. Big shows sell out on weekends, so book the ones with a ticket link before Friday.`
   }
 };
@@ -3993,7 +4001,8 @@ function wkPlus(o) {
   const xs = [...P.D0.timed, ...P.D0.runs, ...W.flatMap((w) => [...w.timed, ...w.runs]), ...A.both];
   const wkDays = P.label === "Tomorrow" || P.label === "Also this weekend" ? [day, ...P.days] : P.days, wEnd = wkDays[wkDays.length - 1];
   const area = new Map(), cards = new Map();
-  for (const x of xs) { const c = x.c; if (cards.has(c.id)) continue; cards.set(c.id, c); const n = find(c, day, x.st) || find(c, wkDays[0], x.st); const ad = (n && n.location && n.location.address) || {}; area.set(c.id, C.areas(ad.postalCode, ad.addressLocality)); }
+  const zip = new Map();
+  for (const x of xs) { const c = x.c; if (cards.has(c.id)) continue; cards.set(c.id, c); const n = find(c, day, x.st) || find(c, wkDays[0], x.st); const ad = (n && n.location && n.location.address) || {}; area.set(c.id, C.areas(ad.postalCode, ad.addressLocality)); zip.set(c.id, ad.postalCode || ""); }
   const byHref = new Map(); for (const c of cards.values()) byHref.set(mdHref(c), wkAreaSlug(area.get(c.id)));
   // the weekend's split by area (weekend events only, so the sentence matches the weekend list)
   const wIds = new Set([...A.wAll.keys()]); if (wkDays[0] === day) for (const id of A.ids0) wIds.add(id);
@@ -4003,7 +4012,7 @@ function wkPlus(o) {
   const dd = wkDays.map((d) => mdLongNoYear(d)).join(" and ");
   let sec = "", top = "";
   if (ord.length > 1 && tot) {
-    const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : a} ${cnt.get(a)}`);
+    const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : /^Beyond/.test(a) ? "outside the five boroughs" : a} ${cnt.get(a)}`);
     top += `<section class="rtt-wk__sec rtt-wk__area" id="by-${C.unit}" aria-labelledby="wk-area"><h2 class="rtt-wk__h2" id="wk-area">This weekend by ${C.unit}</h2>`
       + `<p class="rtt-wk__p">${cnt.get(lead)} of the ${tot} Christmas events on ${dd} are in ${lead}${rest.length ? `; ${join(rest)}` : ""}. Pick a ${C.unit} to see only its events in the lists below.</p>`
       + `<div class="rtt-wk__areas" role="group" aria-label="Show one ${C.unit}"><button type="button" data-wk-area="" aria-pressed="true">All ${C.unit === "borough" ? "boroughs" : ""}</button>`
@@ -4027,18 +4036,71 @@ function wkPlus(o) {
     qa.push([`What Christmas events are on outside ${ord[0]} this weekend?`, out.map((a) => `${a} has ${cnt.get(a)}${nm(a).length ? ` (${join(nm(a))}${cnt.get(a) > nm(a).length ? " and more" : ""})` : ""}`).join("; ") + "."]); } }
   if (ending.length) qa.push([`Which ${C.short} Christmas events end this weekend?`, `${join(ending.slice(0, 4).map((c) => `${mdText(c.name)} (last day ${mdLongNoYear(lastDay(c))})`))}${ending.length > 4 ? ` and ${ending.length - 4} more` : ""}.`]);
   if (dark.length) qa.push([`What can we do in ${C.short} this weekend after dark?`, `${dark.length} Christmas event${dark.length === 1 ? " starts" : "s start"} at 4 PM or later, including ${join(dark.slice(0, 3).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)})`))}.`]);
-  return { top, sec, qa, byHref, wkDays, short: C.short, slugs: ord.map(wkAreaSlug) };
+  const xd = o.xd || {}, slugOf = (c) => (String(mdHref(c)).match(/\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
+  const bySlug = new Map(); for (const c of cards.values()) { const s = slugOf(c); if (s) bySlug.set(s, c); }
+  let mid = "", vids = new Map();
+  // 1. what families are picking: plans and searches in the last 7 days, events on this page only
+  const score = new Map(); for (const [s, n] of xd.plans || []) if (bySlug.has(s)) score.set(s, (score.get(s) || 0) + 2 * n);
+  for (const [s, n] of xd.opens || []) if (bySlug.has(s)) score.set(s, (score.get(s) || 0) + n);
+  const hot = [...score.entries()].filter((e) => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const qs = [...new Map((xd.qs || []).filter((r) => bySlug.has(r.s) && r.n >= 2 && /^[a-z][a-z' ]{2,28}$/.test(r.q) && !ssPersonal(r.q)).map((r) => [r.q, r])).values()].slice(0, 8);
+  if (hot.length >= 3 || qs.length >= 3) {
+    mid += `<section class="rtt-wk__sec" id="picking" aria-labelledby="wk-pick"><h2 class="rtt-wk__h2" id="wk-pick">What ${C.short} families are picking</h2>`
+      + (hot.length >= 3 ? `<p class="rtt-wk__p">The events on this page that families added to their Rally plans or opened from search most in the last 7 days.</p><ol class="rtt-wk__mini rtt-wk__hot">` + hot.map(([s]) => { const c = bySlug.get(s); return `<li data-wk-area="${byHref.get(mdHref(c))}"><a href="${mdHref(c)}">${mdEsc(mdText(c.name))}</a>${area.get(c.id) ? ` <span>${mdEsc(area.get(c.id))}</span>` : ""}</li>`; }).join("") + `</ol>` : "")
+      + (qs.length >= 3 ? `<p class="rtt-wk__p">What ${C.short} families searched for before opening one of these events:</p><div class="rtt-wk__qs">` + qs.map((r) => `<a href="/christmas-events-for-kids?q=${encodeURIComponent(r.q)}" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="${mdEsc(r.q)}" data-rtt-ss-how="wk_trend">${mdEsc(r.q)}</a>`).join("") + `</div>` : "")
+      + `</section>`;
+  }
+  // 2. bookable this weekend, with spots on the weekend days (FareHarbor partners, from the offers database)
+  const offs = (xd.offers || []).filter((x) => x.days.length).slice(0, 6);
+  if (offs.length) {
+    const wdn = (d) => mdLongNoYear(d).split(",")[0];
+    mid += `<section class="rtt-wk__sec" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">Still has spots this weekend</h2><p class="rtt-wk__p">Christmas experiences near ${mdEsc(A.city)} that you can book now, with open spots on ${dd}. We checked availability with the seller in the last day; the seller's page has the final word.</p><ul class="rtt-wk__book" role="list">`
+      + offs.map((x) => `<li><a href="${mdEsc(x.u)}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}">${x.img ? `<img src="${mdEsc(x.img)}" alt="" width="80" height="80" loading="lazy" decoding="async">` : ""}<span class="rtt-wk__bk"><b>${mdEsc(x.nm)}</b><span>${[x.place, x.price].filter(Boolean).map(mdEsc).join(" · ")}</span><em>Spots ${x.days.length === wkDays.length && wkDays.length > 1 ? "both days" : x.days.map(wdn).join(" and ")}</em></span><span class="rtt-wk__bkb">Book</span></a></li>`).join("")
+      + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+  }
+  // 3. see it before you go: venues' own videos on Christmas Live, for events on this page
+  for (const p of xd.live || []) if (p && bySlug.has(p.page) && !vids.has(p.page)) vids.set(p.page, p);
+  if (vids.size) {
+    const lu = `/christmas-live-around-the-world?city=${encodeURIComponent(C.hub)}`;
+    sec += `<section class="rtt-wk__sec" id="see-it" aria-labelledby="wk-see"><h2 class="rtt-wk__h2" id="wk-see">See it before you go</h2><p class="rtt-wk__p">${vids.size} event${vids.size === 1 ? " on this page has" : "s on this page have"} recent videos from the venue's own Instagram on Christmas Live, so you can see what it is like before you go.</p><ul class="rtt-wk__mini" role="list">`
+      + [...vids.values()].slice(0, 8).map((p) => { const c = bySlug.get(p.page); return `<li data-wk-area="${byHref.get(mdHref(c))}"><a href="${mdHref(c)}">${mdEsc(mdText(c.name))}</a> <a class="rtt-wk__vid" href="${lu}" data-rtt-live-cta="wk_see">Watch @${mdEsc(String(p.handle || "").replace(/[^A-Za-z0-9._]/g, ""))}'s video</a></li>`; }).join("") + `</ul></section>`;
+  }
+  // 4. day plans: one neighborhood, one day, a morning, an afternoon and an evening stop, from the events' own times
+  const plans = [];
+  for (const w of W) {
+    const hoodOf = (c) => (C.hood ? C.hood(zip.get(c.id), area.get(c.id)) : area.get(c.id)) || "";
+    const opts = [...w.timed.map((x) => ({ c: x.c, s: mdMins(x.st), e: mdMins(x.en) || mdMins(x.st) + 90, st: x.st })), ...w.runs.concat(A.both).filter((x) => (x.rst || x.st) && (x.ren || x.en)).map((x) => ({ c: x.c, s: mdMins(x.rst || x.st), e: mdMins(x.ren || x.en), run: 1, st: x.rst || x.st, en: x.ren || x.en }))]
+      .filter((x) => x.s != null && slugOf(x.c));
+    const groups = new Map(); for (const x of opts) { const h = hoodOf(x.c); if (!h || /^Beyond/.test(h)) continue; if (!groups.has(h)) groups.set(h, []); groups.get(h).push(x); }
+    const slots = [["Morning", 540, 720], ["Afternoon", 720, 960], ["Evening", 960, 1260]];
+    let best = null;
+    for (const [h, xs2] of groups) {
+      const used = new Set(), pick = [];
+      for (const [lab, a, b] of slots) {
+        const cand = xs2.filter((x) => !used.has(x.c.id) && (x.run ? x.s <= b - 60 && x.e >= a + 60 : x.s >= a && x.s < b)).sort((p, q) => ((p.run || 0) - (q.run || 0)) || p.s - q.s || (plans.some((pl) => pl.stops.some((s) => s.c.id === p.c.id)) - plans.some((pl) => pl.stops.some((s) => s.c.id === q.c.id))))[0];
+        if (cand) { used.add(cand.c.id); pick.push({ ...cand, lab, a, b }); }
+      }
+      if (pick.length >= 3 && (!best || pick.filter((p) => !p.run).length > best.stops.filter((p) => !p.run).length)) best = { h, d: w.d, stops: pick };
+    }
+    if (best) plans.push(best);
+  }
+  if (plans.length) {
+    mid += `<section class="rtt-wk__sec" id="day-plans" aria-labelledby="wk-plans"><h2 class="rtt-wk__h2" id="wk-plans">Ready-made day plans</h2><p class="rtt-wk__p">A morning, an afternoon and an evening stop in one part of town, built from this weekend's events and their own times. Check each event's page before you go.</p>`
+      + plans.map((pl) => `<div class="rtt-wk__plan"><h3 class="rtt-wk__h3">${mdLongNoYear(pl.d).split(",")[0]} in ${mdEsc(pl.h)}</h3><ol class="rtt-wk__mini">` + pl.stops.map((x) => `<li><span class="rtt-wk__slot">${x.lab}</span> <a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a> <span>${x.run ? `open ${mdShortTime(x.st)} to ${mdShortTime(x.en)}` : `at ${mdShortTime(x.st)}`}</span></li>`).join("") + `</ol></div>`).join("") + `</section>`;
+  }
+  if (plans.length) qa.push([`How can we spend a Christmas day in ${C.short} this weekend?`, plans.map((pl) => `${mdLongNoYear(pl.d).split(",")[0]} in ${pl.h}: ${pl.stops.map((x) => `${mdText(x.c.name)} (${x.lab.toLowerCase()})`).join(", ")}`).join(". ") + "."]);
+  return { top, mid, sec, qa, byHref, wkDays, short: C.short, hub: C.hub, slugs: ord.map(wkAreaSlug), vids, slugOf };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
     for (const n of (Array.isArray(j["@graph"]) ? j["@graph"] : [j])) if (n && n["@type"] === "BreadcrumbList" && Array.isArray(n.itemListElement)) return n.itemListElement.map((x) => ({ name: mdText(x.name || ""), item: String((x.item && (x.item["@id"] || x.item)) || "") })).filter((x) => x.name && x.item); }
   return null;
 }
-var WK_AREA_CSS = `.rtt-wk__p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3d4556}.rtt-wk__areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.rtt-wk__areas button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #cfd5e1;background:#fff;color:#14213d;font:700 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}.rtt-wk__areas button span{color:#6b7385;font-weight:600}.rtt-wk__areas button[aria-pressed="true"]{background:#14213d;border-color:#14213d;color:#fff}.rtt-wk__areas button[aria-pressed="true"] span{color:#d7deef}.rtt-wk__areas button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-wk__mini{margin:12px 0 0;padding:0;list-style:none}.rtt-wk__mini li{padding:10px 0;border-top:1px solid #e6e9f0;font-size:16px;line-height:1.45}.rtt-wk__mini a{font-weight:800;color:#14213d}.rtt-wk__mini span{color:#5a6275}.rtt-wk__around{padding:14px 16px;border-radius:12px;background:#f4f6fa}`;
+var WK_AREA_CSS = `.rtt-wk__p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3d4556}.rtt-wk__areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.rtt-wk__areas button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #cfd5e1;background:#fff;color:#14213d;font:700 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}.rtt-wk__areas button span{color:#6b7385;font-weight:600}.rtt-wk__areas button[aria-pressed="true"]{background:#14213d;border-color:#14213d;color:#fff}.rtt-wk__areas button[aria-pressed="true"] span{color:#d7deef}.rtt-wk__areas button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-wk__mini{margin:12px 0 0;padding:0;list-style:none}.rtt-wk__mini li{padding:10px 0;border-top:1px solid #e6e9f0;font-size:16px;line-height:1.45}.rtt-wk__mini a{font-weight:800;color:#14213d}.rtt-wk__mini span{color:#5a6275}.rtt-wk__around{padding:14px 16px;border-radius:12px;background:#f4f6fa}.rtt-wk__hot{counter-reset:h}.rtt-wk__hot li{counter-increment:h}.rtt-wk__hot li:before{content:counter(h) ". ";font-weight:900;color:#b8443a}.rtt-wk__qs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.rtt-wk__qs a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#f4f6fa;border:1px solid #e1e5ec;color:#14213d;font-weight:700;text-decoration:none}.rtt-wk__book{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.rtt-wk__book a{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e1e5ec;border-radius:14px;color:#14213d;text-decoration:none;background:#fff}.rtt-wk__book img{flex:none;width:72px;height:72px;border-radius:10px;object-fit:cover}.rtt-wk__bk{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.rtt-wk__bk b{font-size:16px;line-height:1.3}.rtt-wk__bk span{font-size:14px;color:#5a6275}.rtt-wk__bk em{font-style:normal;font-size:13px;font-weight:800;color:#1d7a46}.rtt-wk__bkb{flex:none;padding:10px 16px;border-radius:999px;background:#d11f17;color:#fff;font-weight:800}.rtt-wk__fine{margin:8px 0 0;font-size:13px;color:#6b7385}.rtt-wk__vid{display:inline-block;margin-left:6px;font-size:14px;font-weight:800;color:#d11f17!important}.rtt-wk__vid:before{content:"";display:inline-block;width:0;height:0;margin-right:5px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}.rtt-wk__plan{margin:14px 0 0;padding:4px 16px 12px;border:1px solid #e1e5ec;border-radius:14px}.rtt-wk__slot{display:inline-block;min-width:84px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}`;
 function wkAreaCss(slugs) { return slugs.map((s) => `.rtt-wk[data-area="${s}"] li[data-wk-area]:not([data-wk-area="${s}"]){display:none}`).join(""); }
 var WK_AREA_JS = `<script id="rtt-wk-area">(function(d){var w=d.querySelector('.rtt-wk');if(!w)return;d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wk-area]');if(!b||b.tagName!=='BUTTON')return;var a=b.getAttribute('data-wk-area');if(a)w.setAttribute('data-area',a);else w.removeAttribute('data-area');[].forEach.call(d.querySelectorAll('.rtt-wk__areas button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})(document);</script>`;
-function mdWeekendPage(html, base, sv, wx) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx)); }
-function mdWeekendPage0(html, base, sv, wx) {
+function mdWeekendPage(html, base, sv, wx, xd) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx, xd)); }
+function mdWeekendPage0(html, base, sv, wx, xd) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
   const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, nbw = wkNewBase(base), url = nbw ? SITE_ORIGIN + nbw + MD_WK : (MOVES.to.has(base) ? SITE_ORIGIN + base : canon) + MD_WK, cityT = mdText(A.city);
@@ -4060,8 +4122,15 @@ function mdWeekendPage0(html, base, sv, wx) {
     + W.map((w) => { const solo = w.runs.filter((x) => !bothIds.has(x.c.id)); return (W.length > 1 ? `<h3 class="rtt-wk__h3" id="d${w.d}">${mdLongNoYear(w.d)}</h3>` : `<span id="d${w.d}"></span>`) + list(w.timed, w.d, false) + (solo.length ? `<h4 class="rtt-ag__wd">${F(`Also open ${W.length > 1 ? "that day" : ""}`, `À voir aussi${W.length > 1 ? " ce jour-là" : ""}`, `Außerdem${W.length > 1 ? " an diesem Tag" : ""} geöffnet`, `Ook open${W.length > 1 ? " die dag" : ""}`, `Aperti anche${W.length > 1 ? " quel giorno" : ""}`, `También abierto${W.length > 1 ? " ese día" : ""}`, `Também aberto${W.length > 1 ? " nesse dia" : ""}`)}</h4>` + list(solo, w.d, false) : "") + (!w.timed.length && !solo.length ? `<p class="rtt-ag__n">${A.both.length ? F("Nothing else that day on our list: see the events open all weekend below.", "Rien de plus ce jour-là sur notre liste : voir plus bas les sorties ouvertes tout le week-end.", "An diesem Tag sonst nichts auf unserer Liste: weiter unten stehen die Ausflüge, die das ganze Wochenende geöffnet sind.", "Verder niets op onze lijst die dag: hieronder staan de uitjes die het hele weekend open zijn.", "Nient’altro quel giorno nella nostra lista: più in basso trovate gli eventi aperti tutto il weekend.", "Nada más ese día en nuestra lista: más abajo tienes los planes abiertos todo el fin de semana.", "Nada mais nesse dia na nossa lista: mais abaixo estão os eventos abertos todo o fim de semana.") : F("Nothing on our list that day yet.", "Rien de prévu ce jour-là sur notre liste pour l’instant.", "Für diesen Tag steht noch nichts auf unserer Liste.", "Voor die dag staat nog niets op onze lijst.", "Per quel giorno non c’è ancora niente nella nostra lista.", "Para ese día todavía no hay nada en nuestra lista.", "Para esse dia ainda não há nada na nossa lista.")}</p>` : ""); }).join("")
     + (A.both.length ? `<h3 class="rtt-wk__h3" id="open">${W.length > 1 ? F("Open all weekend", "Tout le week-end", "Das ganze Wochenende", "Het hele weekend", "Tutto il weekend", "Todo el fin de semana", "Todo o fim de semana") : F("Also open", "À voir aussi", "Außerdem geöffnet", "Ook open", "Aperti anche", "También abierto", "Também aberto")}</h3>` + list(A.both, W[0].d, false) : "") + `</section>`;
   // Dec 7 2026: a moved page's own sections (wkPlus), placed before the quick answers
-  const WP = nbw && !(MD_FR || MD_DE || MD_NL || MD_IT || MD_ES || MD_PT) ? wkPlus({ base, A, P, W, find, day, lastDay }) : null;
-  if (WP) body = WP.top + body.replace(/<li class="([^"]*)"([^>]*)><a href="([^"]+)" data-ag>/g, (m, cl, at, h) => (WP.byHref.has(h) ? `<li class="${cl}"${at} data-wk-area="${WP.byHref.get(h)}"><a href="${h}" data-ag>` : m)) + WP.sec;
+  const WP = nbw && !(MD_FR || MD_DE || MD_NL || MD_IT || MD_ES || MD_PT) ? wkPlus({ base, A, P, W, find, day, lastDay, xd }) : null;
+  if (WP) {
+    body = body.replace(/<li class="([^"]*)"([^>]*)><a href="([^"]+)" data-ag>/g, (m, cl, at, h) => (WP.byHref.has(h) ? `<li class="${cl}"${at} data-wk-area="${WP.byHref.get(h)}"><a href="${h}" data-ag>` : m));
+    const LU = `/christmas-live-around-the-world?city=${encodeURIComponent(WP.hub || "")}`;
+    // a video from the venue on Christmas Live: a small Watch link on the event's row
+    if (WP.vids.size) body = body.replace(/(<li [^>]*><a href="([^"]+)" data-ag>[\s\S]*?)<\/li>/g, (m, inner, h) => { const s = (h.match(/\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1]; return s && WP.vids.has(s) ? `${inner}<a class="rtt-wk__vid" href="${LU}" data-rtt-live-cta="wk_row">Watch a video</a></li>` : m; });
+    const wi = body.indexOf('<section class="rtt-wk__sec" id="weekend"');
+    body = WP.top + (wi > 0 ? body.slice(0, wi) + WP.mid + body.slice(wi) : body + WP.mid) + WP.sec;
+  }
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
   const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + F(" and ", " et ", " und ", " en ", " e ", " y ", " e ") + a[a.length - 1]);
@@ -4377,6 +4446,39 @@ async function mdGeo(html, path, ctx, env) {
   ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify({ ll }), { headers: { "content-type": "application/json", "cache-control": `public, max-age=${ll ? 2592000 : 86400}` } })).catch(() => { }));
   return ll;
 }
+/* Dec 7 2026: the data a moved today page's own sections read (wkPlus), each part capped at 900 ms so a slow source
+   only drops its section: plans and search opens of the last 7 days (rally-offers: plan_counts, search_picks), the
+   partner experiences near the city with open spots on the weekend days (offers, offer_avail), and the venues' videos
+   on Christmas Live for the city. */
+async function wkData(base, env, day) {
+  const C = WK_CITY[base], db = env && env.OFFERS_DB; if (!C) return null;
+  const cap = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 900))]);
+  const wd = mdDate(day).getUTCDay(), sat = wd === 0 ? mdAddDays(day, 6) : wd === 6 ? day : mdAddDays(day, 6 - wd), wkDays = [sat, mdAddDays(sat, 1)];
+  const q = (sql, ...b) => (db ? db.prepare(sql).bind(...b).all().then((r) => r.results || []) : Promise.resolve([]));
+  const [plans, opens, offs, live] = await Promise.all([
+    cap(q(`SELECT slug, SUM(n) n FROM plan_counts WHERE day >= date('now','-7 days') GROUP BY slug ORDER BY n DESC LIMIT 300`)),
+    cap(q(`SELECT q, url, SUM(n) n FROM search_picks WHERE day >= date('now','-7 days') AND url LIKE '/christmas-events/%' GROUP BY q, url ORDER BY n DESC LIMIT 800`)),
+    cap(q(`SELECT o.id, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
+      FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.status = 'live' AND a.open_days > 0 AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'
+      AND o.lat BETWEEN ?1 AND ?2 AND o.lng BETWEEN ?3 AND ?4 LIMIT 120`, C.lat - C.r, C.lat + C.r, C.lng - C.r * 1.4, C.lng + C.r * 1.4)),
+    cap(fetch(`https://rally-social.billowing-wave-c5de.workers.dev/api/live?limit=30&hub=${encodeURIComponent(C.hub)}`, { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => (r.ok ? r.json() : null)))
+  ]);
+  const slug = (u) => (String(u || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
+  const op = new Map(), qs = new Map();
+  for (const r of opens || []) { const s = slug(r.url); if (!s) continue; op.set(s, (op.get(s) || 0) + r.n); const k = String(r.q || "").trim(); if (k) { const o = qs.get(k) || { q: k, s, n: 0 }; o.n += r.n; qs.set(k, o); } }
+  const dayIdx = (b, d) => Math.round((mdDate(d) - mdDate(b)) / 864e5);
+  const seen = new Set(), offers = [];
+  for (const o of (offs || []).map((o) => ({ ...o, mi: Math.hypot((o.lat - C.lat) * 69, (o.lng - C.lng) * 52) })).sort((a, b) => a.mi - b.mi)) {
+    const co = o.co || o.id; if (seen.has(co)) continue;
+    const days = wkDays.filter((d) => { const i = dayIdx(o.base || d, d); return o.mask && i >= 0 && o.mask[i] === "1"; });
+    if (!days.length) continue; seen.add(co);
+    const cur = String(o.cur || "USD").toUpperCase(), price = o.pt || (o.lo > 0 ? `From ${cur === "USD" ? "$" + Math.round(o.lo) : Math.round(o.lo) + " " + cur}${o.bs === "group" ? " per group" : ""}` : "");
+    offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days,
+      img: o.img ? (/^https?:/.test(o.img) ? o.img : "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img) : "" });
+    if (offers.length >= 6) break;
+  }
+  return { plans: [...(plans || [])].map((r) => [r.slug, r.n]), opens: [...op.entries()], qs: [...qs.values()].sort((a, b) => b.n - a.n), offers, live: (live && live.posts) || [] };
+}
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
@@ -4386,7 +4488,8 @@ async function serveWeekend(base, path, request, ctx, env) {
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
   // the city page for now, not a 404; that visit saves the copy (healed) and the next request here is built from it
   if (!h) return new Response(null, { status: 302, headers: { location: SITE_ORIGIN + base, "cache-control": "no-store", "x-rtt-wk": "to-city" } });
-  let page = null; try { page = mdWeekendPage(h.html, base, sv, wx); } catch (e) { console.log("weekend page", e && e.message); }
+  let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday()); } catch (e) { console.log("weekend data", e && e.message); } }
+  let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
@@ -10581,6 +10684,7 @@ var index_default = {
       // the hub search: events, Christmas trains and Christmas Eve services around one place (src/nearall.js)
       // Dec 6 2026: the header search on every page (src/sitesearch.js): one answer per query, and the sheet's script
       // Dec 6 2026: what people search for, and "We'll find it for you" requests (src/sitesearch.js, rally-offers)
+      if (du.pathname === PLAN_COUNT_PATH) { try { return await planCount(request, env); } catch (e) { return new Response(null, { status: 204 }); } }
       if (du.pathname === SS_LOG_PATH) { try { return await searchLog(request, env, ctx); } catch (e) { console.log("search log", e && e.message); return new Response(null, { status: 204 }); } }
       if (du.pathname === SS_REQ_PATH) { try { return await searchRequest(request, env, ctx); } catch (e) { console.log("search request", e && e.message); return new Response('{"ok":0}', { status: 500, headers: { "content-type": "application/json" } }); } }
       if (du.pathname === SS_PATH && (request.method === "GET" || request.method === "HEAD")) {
@@ -10788,4 +10892,4 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
