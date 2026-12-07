@@ -406,3 +406,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-mount-
   donation), dogs and portable toilet answers: pass. Title "Mount Perry Santa Train 2026: From $7" ($7 is the
   regular youth ticket, not the donation price).
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the days still to come.
+
+### Photos in R2 (after #687, December 7)
+- Ran `/christmas-train-rides/photos/warm/<ride>` for all 64 rides, one at a time. Every ride now reports every
+  photo file in R2 with none missing (1,648 files; most rides had 0 to 8 of 20 to 37 in R2 before, Springdale
+  had all 17). Nine rides hit the site's security check during the pass and were rerun.
+- Live check on Thomaston Santa Express: the photo viewer steps through all 8 photos and each one loads; a photo
+  request now answers `x-rtt-trains: photo-r2`.
