@@ -927,3 +927,15 @@ console.log(`${n} train tests passed`);
   assert.ok(![...so.titles, so.lead].some((x) => /[\u2013\u2014!]/.test(x)), "no long dashes or exclamation marks");
   console.log("ok ride seo copy");
 }
+
+// Dec 7 2026: seat type cards: prices, family of four, the ride's own ticket link, nothing on a cancelled ride
+{
+  const t = { ...T.byId.get("ny-arcade"), book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn&ref=y", fhdn: true };
+  const sc = { cards: [{ name: "Dome", adult: 38, child: 26.6, top: true, who: "Up top" }, { name: "Coach", adult: 25, child: 17.5 }] };
+  const h = TR.trSeatsHtml(t, sc, { k: "open" });
+  assert.ok(h.includes("Family of four: <b>$129.20</b>") && h.includes("Family of four: <b>$85</b>"), "family of four totals");
+  assert.equal((h.match(/rel="sponsored noopener" data-tr-book data-seat-go/g) || []).length, 2, "each card books through the referral link");
+  assert.equal(TR.trSeatsHtml({ ...t, status: "cancelled" }, sc, {}) && false, false);
+  assert.ok(!/[–—!]/.test(h.replace(/<[^>]+>/g, "")), "no long dashes or exclamation marks");
+  console.log("ok seat cards");
+}

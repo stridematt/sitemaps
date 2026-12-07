@@ -272,6 +272,68 @@
     "Springdale Christmas Train {year}: Holiday Express"
    ],
    "lead": "Springdale's Christmas train: an hour to Johnson with cocoa, cookies, stories and Santa photos."
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Four kinds of seat, with the prices on the A&M's Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+   "cards": [
+    {
+     "name": "Silver Feather dome",
+     "short": "the dome",
+     "cars": "Car 108, upstairs",
+     "adult": 38,
+     "child": 26.6,
+     "badge": "Best view",
+     "top": true,
+     "photo": "am-railroad-68-dome-car-bridge",
+     "photo_alt": "The A&M's dome car crossing a bridge",
+     "who": "Seats up in the glass-topped dome of the Silver Feather, the only dome car on the train.",
+     "facts": [
+      "Assigned seats",
+      "The railroad notes the glass dome can get warm on sunny days",
+      "Online sales close 48 hours before the train"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "cars": "Cars 105 and 106",
+     "adult": 25,
+     "child": 17.5,
+     "badge": "Lowest price",
+     "photo": "am-railroad-44-coaches",
+     "photo_alt": "The A&M's vintage passenger cars behind locomotive 44",
+     "who": "The 1920s coach cars, with velvet bench seats that flip so you can face the way you like.",
+     "facts": [
+      "The railroad says some coach seating is not assigned on the December Holiday Express"
+     ]
+    },
+    {
+     "name": "Premium",
+     "short": "Premium",
+     "cars": "Cars 107 and 109",
+     "adult": 33,
+     "child": 23.1,
+     "who": "Assigned seats in the premium cars. Car 107, The Explorer, is the one the railroad says to book for a wheelchair or small scooter.",
+     "facts": [
+      "Car 109 has no restroom of its own; passengers are walked to the next car",
+      "Online sales close 48 hours before the train"
+     ]
+    },
+    {
+     "name": "Silver Feather downstairs",
+     "short": "downstairs",
+     "cars": "Car 108, lower level",
+     "adult": 33,
+     "child": 23.1,
+     "who": "The lower level of the Silver Feather dome car, at the same price as Premium.",
+     "facts": [
+      "Assigned seats",
+      "Online sales close 48 hours before the train"
+     ]
+    }
+   ],
+   "lap": "Children under 3 ride on a lap for $2 in any car."
   }
  },
  "ar-vanburen": {
