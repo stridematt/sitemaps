@@ -196,6 +196,31 @@ def denom_of(g):
     return None
 
 
+def fold_cities(cev, city_of):
+    """Each city's churches, churches with times and services, from its own page plus its tradition pages."""
+    cities = {}
+    # The city page itself first: it is the list. A tradition page of the same city (new-york-ny-catholic) can write the same
+    # church with another address ("6th Ave at Carroll St" vs "116 6th Avenue"), so its churches are matched to the city's by
+    # name and town before anything is added; only a church the city page does not list at all is added (Dec 7 2026: NYC
+    # counted 33 churches for 32 listed).
+    for p in sorted(cev, key=lambda p: city_of[p] != p):
+        r, c = cev[p], city_of[p]
+        x = cities.setdefault(c, {'churches': set(), 'timed': set(), 'desc': {}, 'svc': set()})
+        if c == p:
+            x['churches'] |= set(r['churches']); x['timed'] |= set(r['timed']); x['desc'].update(r['desc']); x['svc'] |= set(r['svc'])
+            continue
+        core = lambda n: re.sub(r'(?:\s+(?:the|roman|catholic|episcopal|lutheran|presbyterian|methodist|baptist|church|parish|of))+$', '', n).strip()
+        def same(k):
+            nm, tw = core(k.split('|')[0]), k.split('|')[2]
+            return next((h for h in x['churches'] if core(h.split('|')[0]) == nm and (not tw or not h.split('|')[2] or h.split('|')[2] == tw)), None)
+        m = {k: same(k) or k for k in r['churches']}
+        x['churches'] |= set(m.values())
+        x['timed'] |= {m.get(k, same(k) or k) for k in r['timed']}
+        x['desc'].update({m[k]: v for k, v in r['desc'].items() if k in m and m[k] not in x['desc']})
+        x['svc'] |= {(m.get(k.split('@')[0]) or k.split('@')[0]) + '@' + k.split('@')[1] for k in r['svc']}
+    return cities
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--max', type=int, default=6000)
@@ -278,11 +303,7 @@ def main():
         city_of[p] = max(cand, key=len) if cand else p
     while any(city_of[city_of[p]] != city_of[p] for p in city_of):
         city_of = {p: city_of[c] for p, c in city_of.items()}
-    cities = {}
-    for p, r in cev.items():
-        c = city_of[p]
-        x = cities.setdefault(c, {'churches': set(), 'timed': set(), 'desc': {}, 'svc': set()})
-        x['churches'] |= set(r['churches']); x['timed'] |= set(r['timed']); x['desc'].update(r['desc']); x['svc'] |= set(r['svc'])
+    cities = fold_cities(cev, city_of)
     denoms = [p for p in cev if city_of[p] != p]
     guides = {p: r for p, r in pages.items() if not r['cev'] and r['links']}
     memo = {}

@@ -337,6 +337,16 @@ as rules so the next build does not pay for them again.
     for one church: the row with a page wins. This doubled Plymouth Church's times on the city guide for a day, and a
     simulation with repo data could not see it. After a fix that reads the database differently, check the live page.
 
+16c. **A city's tradition pages count toward the city.** `/christmas-eve-services/new-york-ny-catholic` is folded into New
+    York City by the counter. A church on a tradition page but not on the city page makes the state and hub disagree
+    with the city (33 vs 32 on Dec 7). The counter now matches a tradition page's churches to the city's by name
+    (ignoring a trailing "Roman Catholic Church" and the like), and the city sync adds a card for any verified church that
+    has a page but no card, so the city page lists every church its tradition pages do.
+16d. **One church, one id.** Two ids for one parish meant two pages and two rows. Keep the id with the right street
+    address, `suppress_reason` the other in the overlay, hide its row (a migration), and 301 its page in `RTT_REDIRECTS`.
+    An overlay entry for an id that is no longer in `churches.json` does nothing in the repo but stays alive in D1: remove
+    it from the overlay and hide the row with a migration.
+
 ### Church page behaviour
 
 17. **An ad element inside a hidden box does not load.** Create the ad slot at the moment it becomes visible (the
@@ -379,6 +389,12 @@ as rules so the next build does not pay for them again.
     shift with a `PerformanceObserver` for `layout-shift` and read which element moved.
 34. **Do not repeat the bottom bar in the hero.** On phones the hero drops Directions, Share and the stats grid so the
     player is one swipe from the top.
+
+35. **Run the feature QA with real click events.** `element.dispatchEvent(new MouseEvent('click',{bubbles:true}))` on
+    every control, inside a 390 px frame of the live page. Do not replace `HTMLAnchorElement.prototype.click` to catch
+    downloads in the same frame: it silently disables every link click after it. Calendar files are `data:` links.
+36. **The site header changes height while a page loads** (Squarespace header code, every page): about 0.066 of layout
+    shift everywhere. Not fixed from these pages; it needs the header's announcement strip to have a fixed height.
 
 ### Shipping
 

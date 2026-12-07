@@ -91,13 +91,33 @@ export function syncGuideHtml(html, city, churches, services, tz) {
       const host = String(c.website || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
       const addr = [c.street, c.locality, [c.region, c.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
       const ts2 = hit.svc.map((x) => x.start_time).sort().map(fm).join(" · ");
-      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + (hit.svc.some((x) => x.start_time >= "22:00" || x.start_time < "06:00") ? "late " : "") + trad + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h">' + (c.page_path ? '<a href="' + c.page_path + '">' + esc(c.name) + "</a>" : esc(c.name)) + "</h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts">' + (c.page_path ? '<a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : /^https?:\/\//.test(c.website || "") ? '<a class="c2-btn go" href="' + esc(c.website) + '" target="_blank" rel="noopener">Church website<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : "") + "</div></div></article>";
+      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + (hit.svc.some((x) => x.start_time >= "22:00" || x.start_time < "06:00") ? "late " : "") + (hit.svc.some((x) => /livestream/i.test(x.venue_note || "")) ? "live " : "") + trad + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h">' + (c.page_path ? '<a href="' + c.page_path + '">' + esc(c.name) + "</a>" : esc(c.name)) + "</h3><p class=\"c2q-meta\">" + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + ts2 + '</p><div class="c2q-acts">' + (c.page_path ? '<a class="c2-btn go" href="' + c.page_path + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : /^https?:\/\//.test(c.website || "") ? '<a class="c2-btn go" href="' + esc(c.website) + '" target="_blank" rel="noopener">Church website<span class="c2-sr"> ' + esc(c.name) + "</span></a>" : "") + "</div></div></article>";
     }
     if (!known.has(p)) return card;
     if (!elig.has(p)) return "";
     const ts = elig.get(p).svc.map((x) => x.start_time).sort().map(fm).join(" · ");
     return card.replace(/(<p class="c2q-tm">)[^<]*(<\/p>)/, (m, x, y) => x + ts + y);
   });
+  // a verified church with its own page and no card at all (the hand-built guide never listed it): add its card, ahead of the
+  // directory cards ("last year's times"), so the guide lists every church the database has confirmed times for
+  {
+    const cardsAll = out.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || [];
+    const haveP = new Set(cardsAll.map(hrefPath).filter(Boolean)), haveN = new Set(cardsAll.map((c) => nameKey((/<h3[^>]*>([\s\S]*?)<\/h3>/.exec(c) || [])[1] || "")));
+    const ids = new Set(cardsAll.map((c) => (/ id="(c\d+)"/.exec(c) || [])[1]));
+    let next = 1; const freshId = () => { while (ids.has("c" + next)) next++; ids.add("c" + next); return "c" + next; };
+    const add = [...elig.entries()].filter(([p, e]) => !p.startsWith("name:") && !haveP.has(p) && !haveN.has(nameKey(e.c.name))).map(([p, e]) => {
+      const c = e.c, id = freshId(), fam = e.svc.some((x) => x.family), late = e.svc.some((x) => x.start_time >= "22:00" || x.start_time < "06:00");
+      const trad = c.denomination ? "t-" + String(c.denomination).toLowerCase().replace(/[^a-z]+/g, "-") + " " : "";
+      const host = String(c.website || "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/.*$/, "");
+      const addr = [c.street, c.locality, [c.region, c.postal_code].filter(Boolean).join(" ")].filter(Boolean).join(", ");
+      return '<article class="c2-card" id="' + id + '" data-f="' + (fam ? "family " : "") + (late ? "late " : "") + (e.svc.some((x) => /livestream/i.test(x.venue_note || "")) ? "live " : "") + trad + 'times" aria-labelledby="' + id + 'h"><div class="c2q-c1"><h3 id="' + id + 'h"><a href="' + p + '">' + esc(c.name) + '</a></h3><p class="c2q-meta">' + esc(addr) + '</p><p class="c2q-st ok">✓ 2026 times confirmed' + (host ? " · " + esc(host) : "") + '</p></div><div class="c2q-c2"><p class="c2q-tm">' + e.svc.map((x) => x.start_time).sort().map(fm).join(" · ") + '</p><div class="c2q-acts"><a class="c2-btn go" href="' + p + '">Full details<span class="c2-sr"> ' + esc(c.name) + "</span></a></div></div></article>";
+    });
+    if (add.length) {
+      const firstDir = cardsAll.find((c) => /data-f="[^"]*\bdir\b/.test(c));
+      if (firstDir) out = out.replace(firstDir, () => add.join("") + firstDir);
+      else if (cardsAll.length) { const last = cardsAll[cardsAll.length - 1]; out = out.replace(last, () => last + add.join("")); }
+    }
+  }
   // counts in the copy
   if (oldN && String(oldN) !== String(N)) {
     out = out.replace(new RegExp("See all " + oldN + " service times", "g"), "See all " + N + " service times")
@@ -134,7 +154,7 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   // the other places the page states how many churches it lists (filter status, "show all" button, the traditions answer)
   {
     const L2 = (out.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || []).length;
-    if (L2) out = out.replace(/(Showing all |Show all )\d+( churches)/g, (m, a, b) => a + L2 + b).replace(/([Tt]he )\d+( churches on this page)/g, (m, a, b) => a + L2 + b);
+    if (L2) out = out.replace(/(data-f="all"[^>]*>All )\d+(<)/g, (m, a, b) => a + L2 + b).replace(/(Showing all |Show all )\d+( churches)/g, (m, a, b) => a + L2 + b).replace(/([Tt]he )\d+( churches on this page)/g, (m, a, b) => a + L2 + b);
   }
   // map pins and JSON-LD for churches that are no longer listed
   const goneNames = gone.map((p) => known.get(p).name);
@@ -221,7 +241,7 @@ export async function cityGuideLayer(html, du, env) {
     if (!city) return { html, how: "skip" };
     const [pr, cr, sr] = await db.batch([
       db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id),
-      db.prepare("SELECT church_id, name, page_path, status, street, locality, region, postal_code, website FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
+      db.prepare("SELECT church_id, name, page_path, status, street, locality, region, postal_code, website, denomination FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
       db.prepare("SELECT church_id, start_time, title, family, venue_note, verified_on FROM ce_services WHERE season = ?2 AND service_date = ?3 AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id, SEASON, EVE),
     ]);
     let prof = {}; try { prof = JSON.parse((pr.results[0] || {}).json || "{}"); } catch (e) { }

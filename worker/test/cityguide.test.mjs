@@ -176,3 +176,34 @@ test('an older pageless row with the same name as a church that has a page does 
   const card = /<article class="c2-card" id="c3"[\s\S]*?<\/article>/.exec(b.html)[0];
   assert.match(card, /<h3[^>]*><a href="\/churches\/plymouth-church-brooklyn-ny">/);
 });
+
+test('a verified church with its own page and no card on the guide gets a card, once, ahead of the directory cards', () => {
+  const ch = churches.concat([{ church_id: 'sasfx', name: 'Saint Augustine - Saint Francis Xavier', page_path: '/churches/saint-augustine-saint-francis-xavier-brooklyn-ny', status: 'live', street: '116 6th Avenue', locality: 'Brooklyn', region: 'NY', postal_code: '11217', website: 'https://sasfx.org/christmas-mass-times', denomination: 'catholic' }]);
+  const sv = services.concat([{ church_id: 'sasfx', start_time: '17:00', title: 'Christmas Eve Vigil Mass', family: 0, verified_on: '2026-12-07' }, { church_id: 'sasfx', start_time: '23:00', title: 'Prelude and Midnight Mass', family: 0, verified_on: '2026-12-07' }]);
+  const dir = '<article class="c2-card" id="c20" data-f="dir t-lutheran"><div class="c2q-c1"><h3 id="c20h">Some Lutheran Church</h3><p class="c2q-st">Last year</p></div></article>';
+  const ld = { '@graph': [{ '@type': 'ItemList', itemListElement: [{ '@type': 'ListItem', position: 1, item: { '@type': 'Church', name: 'Plymouth Church' } }] }] };
+  const html = page.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '<script type="application/ld+json">' + JSON.stringify(ld) + '</script>').replace('<details class="c2q-all"', dir + '<details class="c2q-all"');
+  const r = syncGuideHtml(html, { name: 'New York City' }, ch, sv, 'America/New_York');
+  const cards = r.html.match(/<article class="c2-card"[\s\S]*?<\/article>/g);
+  const i = cards.findIndex((c) => /Saint Augustine/.test(c)), j = cards.findIndex((c) => /Some Lutheran/.test(c));
+  assert.ok(i > -1 && i < j, 'added before the directory cards');
+  assert.match(cards[i], /data-f="late t-catholic times"/);
+  assert.match(cards[i], /<h3 id="c\d+h"><a href="\/churches\/saint-augustine-saint-francis-xavier-brooklyn-ny">Saint Augustine - Saint Francis Xavier<\/a><\/h3>/);
+  assert.match(cards[i], /<p class="c2q-tm">5:00 PM · 11:00 PM<\/p>/);
+  assert.match(cards[i], /c2q-st ok/);
+  const ids = cards.map((c) => / id="(c\d+)"/.exec(c)[1]);
+  assert.equal(new Set(ids).size, ids.length, 'card ids stay unique');
+  const nodes = []; const walk = (n) => { if (Array.isArray(n)) n.forEach(walk); else if (n && typeof n === 'object') { nodes.push(n); Object.values(n).forEach(walk); } };
+  [...r.html.matchAll(/ld\+json">([\s\S]*?)<\/script>/g)].forEach((m) => walk(JSON.parse(m[1])));
+  const list = nodes.find((n) => n['@type'] === 'ItemList');
+  assert.ok(list.itemListElement.some((e) => e.item.name === 'Saint Augustine - Saint Francis Xavier'), 'in the schema list');
+  const again = syncGuideHtml(r.html, { name: 'New York City' }, ch, sv, 'America/New_York');
+  assert.equal(again.html, r.html, 'running it again adds nothing');
+});
+
+test('the "All N" filter button is recounted with the cards', () => {
+  const html = page.replace('<details class="c2q-all"', '<div class="c2-chips"><button type="button" data-f="all" aria-pressed="true">All 35</button></div><details class="c2q-all"');
+  const r = syncGuideHtml(html, { name: 'New York City' }, churches, services, 'America/New_York');
+  const n = (r.html.match(/<article class="c2-card"[\s\S]*?<\/article>/g) || []).length;
+  assert.match(r.html, new RegExp('data-f="all" aria-pressed="true">All ' + n + '<'));
+});

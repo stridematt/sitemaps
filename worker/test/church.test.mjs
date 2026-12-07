@@ -348,12 +348,19 @@ await t('a broadcast the church has scheduled on YouTube plays as the live video
 
 await t('phones: the page runs edge to edge, nothing of ours is sticky at the top, and focusing a control cannot zoom the page', async () => {
   const phone = CHURCH_CSS.slice(CHURCH_CSS.indexOf('/* ---------- phones'));
-  assert.match(phone, /@media\(max-width:759px\)\{\s*\.cp\{[^}]*width:100vw;max-width:100vw;margin-left:calc\(50% - 50vw\)/, 'breaks out of the site template\'s side padding');
+  assert.match(phone, /@media\(max-width:759px\)\{[^@]*\.cp\{[^}]*width:100vw;max-width:100vw;margin-left:calc\(50% - 50vw\)/, 'breaks out of the site template\'s side padding');
   assert.match(phone, /\.cp-next,\.cp-jump\{position:static\}/, 'the site header changes height while scrolling, so bars pinned under it would jump');
   assert.match(CHURCH_CSS, /html:has\(\.cp\)\{overflow-x:hidden\}/, 'the page cannot be dragged sideways');
   assert.match(CHURCH_CSS, /\.cp-cal select\{[^}]*font:700 16px/, 'iOS zooms the page for a control under 16px');
   assert.match(phone, /\.cp-pf\.pin\{top:auto;bottom:/, 'the pinned player sits above the bottom bar on phones');
   const r = await renderChurchPage(env, TRIN);
   assert.match(r.block, /id="cp-next" role="status" aria-live="polite">Next service: <b>3:00 PM<\/b>/, 'the bar has its text from the first byte, so nothing shifts when the script starts');
+});
+
+await t('Dec 7 QA: section links clear the site header, the share sheet copy label resets, checkboxes are 24px', async () => {
+  assert.match(CHURCH_CSS, /\.cp \[id\]\{scroll-margin-top:calc\(var\(--cp-top,0px\) \+ var\(--cp-nx,0px\) \+ 84px\)\}/, 'desktop: below the header and both sticky bars');
+  assert.match(CHURCH_CSS, /@media\(max-width:759px\)\{\s*\.cp \[id\]\{scroll-margin-top:calc\(var\(--cp-top,0px\) \+ 14px\)\}/, 'phones: below the site header');
+  assert.match(CHURCH_JS, /t\.textContent='Link copied';setTimeout\(function\(\)\{t\.textContent='Copy link'\}/);
+  assert.match(CHURCH_CSS, /\.cp-ck input\{width:24px;height:24px/);
 });
 
