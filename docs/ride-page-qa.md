@@ -97,6 +97,8 @@ answers fast bursts with a security check and HTTP 429):
 - L30 (page 51): the build's sold-out rule treated "unavailable" as "available", so a ticket line reading "Sold out:
   ... was unavailable" would not mark the ride sold out. Fixed in build_trains.py with a lookbehind. Knoxville's new
   line had the same words.
+- L31 (page 54): a show time and a train time for the same event are one departure. Utica's calendar data had both
+  (4:30 and 5:00, 7:00 and 7:30), doubling the picker. The booking calendar sells the show times only.
 
 ## Pages
 
@@ -589,3 +591,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-nelson
 - **Fixed (L20):** the picker still offered December 19 at 2 pm (December 4 data). On the December 7 calendar every
   remaining day is unavailable, so the page reads sold out online, and the lede says so.
 - **Fixed (L8):** "When is it" listed December 3, 4 and 5; now the trains still to come.
+
+### 54. Utica, The Polar Express (Adirondack Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-train-ride-utica
+- Schema, 8 photos, referral links, one h1, no sideways scroll, three seat cards: pass. Booking item confirmed as
+  "Polar Express | Utica - North Pole Round Trip" (L28). The live card's "child 3 to 12" is fixed by the L26 sweep
+  on this branch (2 to 12).
+- **Fixed (L31):** the picker listed 44 departures, each show twice; now 1:30, 4:30 and 7:00 pm shows only, as
+  sold on the booking calendar.
+- **Fixed (L14):** Santa boards and visits each family (booking page), so the Santa flag is set.
+- **Fixed:** the lede now names the nine days still to come; ticket line from the December 7 calendar.

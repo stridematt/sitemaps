@@ -38652,9 +38652,9 @@
    "price_low": 39,
    "price_high": 72,
    "free": false,
-   "tickets": "On sale: December 4 and 5 are sold out online, and there are seats on all ten days from December 6 to 21 (checked December 4, 2026)",
+   "tickets": "On sale, selling fast: all nine remaining days, December 10 to 21, had tickets on December 7, 2026, but some classes were down to a seat or sold out (Coach at 4:30 pm on December 10 was gone)",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "Best for ages 3 to 9",
    "ages": [
     3,
@@ -38689,85 +38689,55 @@
    "page": "/christmas-train-rides/new-york/polar-express-train-ride-utica",
    "sched": {
     "2026-12-04": [
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-05": [
      "13:30",
-     "14:00",
-     "16:30",
-     "17:00",
-     "19:30"
+     "16:30"
     ],
     "2026-12-06": [
-     "14:00",
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-10": [
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-11": [
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-12": [
      "13:30",
-     "14:00",
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-13": [
      "13:30",
-     "14:00",
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-17": [
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-18": [
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-19": [
      "13:30",
-     "14:00",
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-20": [
      "13:30",
-     "14:00",
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ],
     "2026-12-21": [
      "16:30",
-     "17:00",
-     "19:00",
-     "19:30"
+     "19:00"
     ]
    },
    "sold_dates": [
@@ -38812,13 +38782,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 57,
    "status_note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours.",
+    "lede": "The Adirondack Railroad starts its Polar Express with an opening scene in the lobby of Utica's Union Station at 321 Main Street, then boards for a trip north on the old New York Central Adirondack Division. Shows begin at 4:30 and 7:00 pm, with 1:30 pm shows on select December weekends, and the whole evening runs about two hours. The days still to come are December 10 to 13 and 17 to 21, 2026; on December 7 every one had tickets, though some classes were down to a seat or two.",
     "sections": [
      {
       "h": "The show starts in the station lobby",

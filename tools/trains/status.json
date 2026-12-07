@@ -1699,10 +1699,10 @@
  },
  "ny-utica": {
   "status": "update",
-  "tickets": "On sale: December 4 and 5 are sold out online, and there are seats on all ten days from December 6 to 21 (checked December 4, 2026)",
+  "tickets": "On sale, selling fast: all nine remaining days, December 10 to 21, had tickets on December 7, 2026, but some classes were down to a seat or sold out (Coach at 4:30 pm on December 10 was gone)",
   "note": "Adirondack Railroad's FareHarbor calendar has open seats from December 6; December 4 and 5 are phone only. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Coach Class adult (13+)",
@@ -1742,7 +1742,9 @@
   ],
   "price": "Coach $47 adults, $39 children 2 to 12; First Class $68 and $58; Lounge Class $72 and $62; under 2 free",
   "price_low": 39,
-  "price_high": 72
+  "price_high": 72,
+  "santa": true,
+  "few_left": true
  },
  "ca-santacruz": {
   "status": "update",
