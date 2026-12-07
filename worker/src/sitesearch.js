@@ -391,7 +391,8 @@ export const SS_JS = String.raw`(function(){'use strict';
 var d=document,w=window,HUB='/christmas-events-for-kids',API='${SS_PATH}',LOG='/rtt/search-log',REQ='/rtt/search-request';
 var IC=${JSON.stringify(SVG)};
 function ic(n,c){return '<svg class="'+(c||'s-i')+'" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'}
-var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
+var CSS='.s-bk{position:fixed;inset:0;z-index:2147483601;display:flex;align-items:center;justify-content:center;background:rgba(15,22,35,.6)}.s-bk[hidden]{display:none}.s-bkp{display:flex;flex-direction:column;width:min(980px,94vw);height:min(860px,92vh);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}.s-bkb{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#172235;color:#fbf5ea;font:600 14px/1.2 system-ui,sans-serif}.s-bkx{display:inline-flex;align-items:center;gap:4px;background:#f2c14e;color:#172235;border:0;border-radius:999px;padding:9px 14px 9px 10px;font:700 14px/1 system-ui,sans-serif;cursor:pointer}.s-bkl{flex:1;text-align:center;font-weight:500;font-size:12px;opacity:.85}.s-bknt{color:#fbf5ea!important;font-size:13px;text-decoration:underline}.s-bkf{flex:1;width:100%;border:0;background:#fff}@media (max-width:760px){.s-bk{background:#fff}.s-bkp{width:100%;height:100dvh;border-radius:0;box-shadow:none}.s-bkb{padding-top:max(8px,env(safe-area-inset-top))}}'+
+':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4f6fa;--ss-acc:#1f3762;--ss-red:#b4232a;--ss-grn:#146c34}'+
 '.s-r{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:center;align-items:flex-start;color:var(--ss-ink);font-family:inherit;-webkit-font-smoothing:antialiased}.s-r[hidden]{display:none}'+
 '.s-sc{position:absolute;inset:0;background:rgba(10,16,32,.42);-webkit-backdrop-filter:blur(6px) saturate(120%);backdrop-filter:blur(6px) saturate(120%);animation:s-f .18s ease-out}'+
 '.s-p{position:relative;display:flex;flex-direction:column;width:min(680px,94vw);max-height:min(78vh,720px);margin-top:10vh;background:#fff;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 30px 80px -20px rgba(10,16,32,.45),0 0 0 1px rgba(10,16,32,.06);overflow:hidden;animation:s-in .2s cubic-bezier(.2,.8,.2,1)}'+
@@ -508,6 +509,7 @@ function build(){
  panel=root.querySelector('.s-p');ask=root.querySelector('#rtt-ss-ask');input=root.querySelector('#rtt-ss-q');list=root.querySelector('#rtt-ss-l');live=root.querySelector('#rtt-ss-live');clr=root.querySelector('[data-ss-clr]');fbar=root.querySelector('.s-fl');
  if(w.matchMedia&&w.matchMedia('(min-width:641px)').matches)root.querySelector('.s-cx').className='s-vh';
  root.addEventListener('click',function(e){var t=e.target;
+  if(bk&&!bk.hidden){if(t.closest('.s-bkx')||t===bk){e.preventDefault();bookClose()}else if(t.closest('.s-bknt')){track('site_search_book_new_tab',{});bookClose()}return}
   if(t.closest('[data-ss-x]')){e.preventDefault();close(true);return}
   if(t.closest('[data-ss-rclr]')){e.preventDefault();store('rtt_ss_recent',null);idle();input.focus();return}
   if(t.closest('[data-ss-ask]')){e.preventDefault();askForm(LQ||input.value.trim(),true);return}
@@ -518,7 +520,7 @@ function build(){
  input.addEventListener('input',onInput);
  input.addEventListener('compositionstart',function(){comp=true});input.addEventListener('compositionend',function(){comp=false;onInput()});
  input.addEventListener('keydown',onKey);
- root.addEventListener('keydown',function(e){if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
+ root.addEventListener('keydown',function(e){if(bk&&!bk.hidden){if(e.key==='Escape'){e.preventDefault();bookClose()}return}if(e.key==='Escape'){e.preventDefault();if(ask.contains(e.target)){input.focus();return}if(input.value){input.value='';onInput()}else close(true)}else if(e.key==='Tab')trap(e)});
  ask.addEventListener('submit',sendAsk);
 }
 function setF(f){F=f||'all';[].forEach.call(fbar.querySelectorAll('[data-ss-f]'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-ss-f')===F))})}
@@ -539,7 +541,18 @@ function pick(o,e){var href=o.getAttribute('href'),q=input.value.trim();
  picked=true;var tt=o.getAttribute('data-t');if(tt==='live')track('live_header_click',{placement:'search',city:o.getAttribute('data-hub')||''});if(tt==='all')logS('enter');else logS('pick',{url:href,type:tt});
  if(q&&sentQ!==q){sentQ=q;track('search',{search_term:q.slice(0,80),source:'site_search'})}
  if(q)rec(q);
+ if(tt==='book'&&!(e&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1))){if(e)e.preventDefault();bookOpen(href+(href.indexOf('?')<0?'?':'&')+'from=site_search');return}
  if(!e||!(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)){if(e)e.preventDefault();w.location.href=href}}
+/* Dec 7 2026 (Matt: the booking window pops up on our page): a partner experience picked in search opens its booking
+   page in a sheet over the search, through the counted /__rtt/book link (from=site_search). Back to search, Escape, a tap
+   outside or the back gesture close it; New tab is the fallback. Inside the search panel, so the page's inert never
+   reaches it. */
+var bk=null,bkf=null,bkn=null;
+function bookOpen(href){if(!bk){bk=d.createElement('div');bk.className='s-bk';bk.hidden=true;
+ bk.innerHTML='<div class="s-bkp" role="dialog" aria-modal="true" aria-label="Book this experience"><div class="s-bkb"><button type="button" class="s-bkx" aria-label="Close booking and go back to search"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to search</button><span class="s-bkl">Secure booking by FareHarbor</span><a class="s-bknt" target="_blank" rel="noopener sponsored">New tab</a></div><iframe class="s-bkf" title="Book with FareHarbor" allow="payment *" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+ root.appendChild(bk);bkf=bk.querySelector('iframe');bkn=bk.querySelector('.s-bknt');w.addEventListener('popstate',function(){if(bk&&!bk.hidden)bookClose(false)})}
+ bkf.src=href;bkn.href=href;bk.hidden=false;try{history.pushState({rttSsBk:1},'')}catch(x){}track('site_search_book_sheet',{link_url:href});setTimeout(function(){try{bk.querySelector('.s-bkx').focus()}catch(x){}},50)}
+function bookClose(back){if(!bk||bk.hidden)return;bk.hidden=true;bkf.src='about:blank';if(back!==false&&history.state&&history.state.rttSsBk)history.back();try{input.focus()}catch(x){}}
 function rec(q){if(!q||q.length<2)return;var r=(store('rtt_ss_recent')||[]).filter(function(x){return x.toLowerCase()!==q.toLowerCase()});r.unshift(q);store('rtt_ss_recent',r.slice(0,4))}
 function opt(t,i,href,lead,name,meta,extra,attrs,cls){return '<a class="s-o'+(cls?' '+cls:'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="'+t+'" data-i="'+i+'" href="'+esc(href)+'"'+(attrs||'')+' tabindex="-1">'+lead+'<span class="s-t"><span class="s-on">'+name+(cls==='s-xp'?'':(extra||''))+'</span>'+(meta?'<span class="s-om">'+esc(meta)+'</span>':'')+(cls==='s-xp'&&extra?'<span class="s-xb">'+extra+'</span>':'')+'</span>'+(cls==='s-top'?'<span class="s-go" aria-hidden="true">Open</span>':cls==='s-xp'?'<span class="s-go s-go--b" aria-hidden="true">Book</span>':ic('arrow','s-ar'))+'</a>'}
 function lvo(i,hub,aria,inner,cls){return '<a class="s-o s-lv'+(cls||'')+'" role="option" aria-selected="false" id="rtt-ss-o'+i+'" data-t="live" data-i="'+i+'" data-hub="'+esc(hub)+'" href="'+esc(LIVE+'?city='+encodeURIComponent(hub)+'&utm_source=site&utm_medium=search&utm_campaign=christmas-live')+'" aria-label="'+esc(aria)+'" tabindex="-1">'+inner+'</a>'}
