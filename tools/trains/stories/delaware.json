@@ -1,6 +1,6 @@
 {
  "de-lights": {
-  "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most dates from December 3 to 31, 2026. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
+  "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most nights from December 3 to 31, 2026; the nights still to come start Thursday, December 10. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
   "sections": [
    {
     "h": "Dates",
@@ -79,7 +79,7 @@
   "qa": [
    [
     "When is the Holiday Lights Express in 2026?",
-    "December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31, 2026, at 5:30, 7:00 and 8:30 pm, from Greenbank Station, Wilmington."
+    "Still to come: December 10 to 13, 17 to 20, 23 and 26 to 31, 2026, at 5:30, 7:00 and 8:30 pm (no 5:30 pm train on December 12 or 18), from Greenbank Station, Wilmington."
    ],
    [
     "How much is the Wilmington & Western Holiday Lights Express?",
@@ -131,7 +131,7 @@
    ],
    [
     "Does the 5:30 pm lights train run every night?",
-    "Every scheduled night except Saturday, December 12."
+    "Every night still to come except Saturday, December 12, and Friday, December 18, which have the 7:00 and 8:30 pm trains only."
    ],
    [
     "Can we bring a baby in a car seat?",

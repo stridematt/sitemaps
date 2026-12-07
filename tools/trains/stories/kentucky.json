@@ -282,7 +282,7 @@
   }
  },
  "ky-new-haven-day": {
-  "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. When we checked the calendar on December 2, the last two open seats were on the 11:30 am train on Sunday, December 6.",
+  "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. Every departure still to come, December 12 to 20, showed as sold out when the calendar was checked on December 4.",
   "sections": [
    {
     "h": "A ride you can see",
@@ -383,11 +383,11 @@
   "qa": [
    [
     "Are there seats left on the Santa Claus Express?",
-    "Barely. On December 2 the calendar showed two seats on the 11:30 am train on December 6, 2026, and every other departure full."
+    "No. When the calendar was checked on December 4, every departure still to come, December 12 to 20, was full. Returned seats can reappear on the booking calendar."
    ],
    [
     "What times does the Santa Claus Express run?",
-    "11:30 am and 2:30 pm on December 5, 6, 12 and 19, and 2:30 pm only on Sundays December 13 and 20."
+    "Still to come: 11:30 am and 2:30 pm on Saturdays, December 12 and 19, and 2:30 pm only on Sundays, December 13 and 20."
    ],
    [
     "How much is the Santa Claus Express in New Haven?",
@@ -407,7 +407,7 @@
    ],
    [
     "When should we book the Santa Claus Express for next year?",
-    "October. On November 2 all ten 2026 departures had seats; by December 2 only two seats were left."
+    "October. On November 2 all ten 2026 departures had seats; by early December they were full."
    ],
    [
     "Do babies need a ticket?",
@@ -548,7 +548,7 @@
   }
  },
  "ky-new-haven-evening": {
-  "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night was full when we checked the booking calendar on December 2, for regular and Premium Seating alike.",
+  "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night still to come was full when the calendar was checked on December 4, for regular and Premium Seating alike.",
   "sections": [
    {
     "h": "Santa gets picked up, not waiting on board",
@@ -627,7 +627,7 @@
   "qa": [
    [
     "Is the North Pole Express in New Haven sold out for 2026?",
-    "Yes. All six nights, December 5, 6, 12, 13, 19 and 20, were full when we checked on December 2."
+    "Yes. Every night still to come, December 12, 13, 19 and 20, was full when the calendar was checked on December 4, for regular and Premium Seating alike."
    ],
    [
     "What time does the North Pole Express leave?",
@@ -681,15 +681,8 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-evening-v2-social",
+   "social": "ky-new-haven-evening-v2-social2",
    "photos": [
-    {
-     "file": "ky-new-haven-evening-v2-1",
-     "w": 1600,
-     "h": 841,
-     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
-     "cap": "The conductor checks tickets on a decorated car."
-    },
     {
      "file": "ky-new-haven-evening-v2-2",
      "w": 800,
@@ -697,6 +690,13 @@
      "max": 800,
      "alt": "Santa, Mrs. Claus and a man in a conductor's uniform standing beside a silver passenger car",
      "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
+    },
+    {
+     "file": "ky-new-haven-evening-v2-1",
+     "w": 1600,
+     "h": 841,
+     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
+     "cap": "The conductor checks tickets on a decorated car."
     },
     {
      "file": "ky-new-haven-evening-v2-3",
@@ -825,7 +825,7 @@
   "qa": [
    [
     "Is Santa's Holiday Express in Versailles sold out?",
-    "Almost. When checked, one seat remained on the 11:00 am train on December 12, 2026; every other departure was full or waitlisted."
+    "Yes. On December 7, 2026, the remaining trains on December 12 and 13 showed only a waitlist on the booking calendar."
    ],
    [
     "How much is the Bluegrass Railroad Santa train?",

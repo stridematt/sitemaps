@@ -64,7 +64,7 @@
   "tip": "Set your clock to Eastern time if you drive in from Evansville or western Indiana; the train leaves at the printed time and doors shut five minutes before."
  },
  "in-hesston": {
-  "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
+  "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, and the last two are Saturday and Sunday, December 12 and 13, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
   "sections": [
    {
     "h": "Picking a train",
@@ -100,7 +100,7 @@
   "qa": [
    [
     "When is Santa's Candy Cane Express in 2026?",
-    "December 5, 6, 12 and 13, 2026, noon to 4:00 pm Central Time, at the Hesston Steam Museum, 1201 East 1000 North, La Porte, Indiana."
+    "The last two days are Saturday and Sunday, December 12 and 13, 2026 (December 5 and 6 have run), noon to 4:00 pm Central Time, at the Hesston Steam Museum, 1201 East 1000 North, La Porte, Indiana."
    ],
    [
     "How much is the Hesston Candy Cane Express?",
@@ -298,7 +298,7 @@
   "qa": [
    [
     "Is the Reindeer Express sold out?",
-    "Yes. When checked on December 2, 2026, no remaining December dates had seats."
+    "Yes. On December 7, 2026, every departure from December 11 to 23 showed only a waitlist on the booking calendar."
    ],
    [
     "How much is the Reindeer Express in Noblesville?",

@@ -54,6 +54,34 @@ answers fast bursts with a security check and HTTP 429):
   and 1,547 files. Rule written into the code: a file name is never reused for a different picture.
 - L16 (page 7): late in the day the picker opened on "today" even when all of today's departures had left, so every
   time was greyed out and Add to calendar had nothing to add. Today now drops out after its last departure.
+- L17 (page 17): judge the hero as it is cropped on a phone, not the full photo. Kentucky's evening hero showed a
+  conductor's back; the photo of Santa and Mrs. Claus at the car door now leads, with a new share image under a new
+  name (L12).
+- L18 (page 19): when a lede is rewritten (round 2 updated Versailles to sold out), the questions can still say the
+  opposite ("Almost. One seat remained"). Read the lede and every answer together for agreement.
+- L19 (page 23): after the rename to `-v2` names, the first visit to each page fetches its hero from GitHub before
+  R2 has a copy, so the hero shows a second late on that first visit (seen on several pages). It is one slow load
+  per photo, then R2 and the edge serve it. Not warmed in bulk, because a burst of requests trips the site's
+  rate limit (L4).
+- L20 (page 24): a round 2 lede can be newer than the page's own calendar data. Gulfport's lede (December 7 listing
+  check) said every night was open plus a new December 22; the picker (December 4 check) still marked three nights
+  sold out. When they disagree, update the calendar data (schedules.json and status.json) from the newer check.
+- L21 (page 25): a search title built only from the top query can leave out the place ("Christmas Train
+  Mississippi 2026: From $25"). Every title should name the town or the ride as well as the query words.
+- L22 (page 25): when the story and the calendar data disagree on a date and neither check is clearly newer, read
+  the booking calendar itself in the Claude browser (the listing page, never FareHarbor's API).
+- L23 (page 30): a status entry can say "no online seats on December 19" in its ticket line while carrying no
+  `sold_dates`, so the picker never marks that day. Swept every FareHarbor ride: Parrish, Milford, Romney and
+  Winnsboro (day) had the same gap; their sold dates are now set.
+- L24 (page 30, correcting page 10): every claim about availability must name the check it came from. Page 10's
+  Parrish fix said the December 7 check showed seats every evening; no December 7 availability check exists for
+  Parrish. Corrected to the December 4 check (all evenings but December 19).
+- L25 (Matt, page 33): in the photo viewer, photos after the first did not show. The files exist, but a photo not in
+  R2 yet is fetched from GitHub on its first request, and when many are asked for at once (the viewer and the
+  gallery after the v2 renames) GitHub can refuse, the page gets a 404, and nothing is copied to R2. Fix: every
+  ride's photo files are now copied into R2 ahead of time: `/christmas-train-rides/photos/warm/<ride id>` copies
+  any missing file and reports what is in R2, and each ride page does the same in the background once a day. A
+  missing photo is no longer cached as a 404 for five minutes.
 
 ## Pages
 
@@ -138,3 +166,235 @@ https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-sp
   From $25". Hero: Santa at the door of a W&W car; no photographer marks.
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6 (past) and said every train had seats (old check);
   now the dates still to come, with December 13's two trains, and Christmas Eve's five.
+
+### 9. Wilmington, Holiday Lights Express (Wilmington & Western)
+https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-lights-express-wilmington
+- Schema, 7 photos (hero: coaches covered in lights at night), referral links, one h1, no sideways scroll, next
+  train Thu Dec 10 (43 departures on 15 days), prices match the listing, no Santa chip (correct, Santa is not on
+  this train): pass. Title "Wilmington Holiday Lights Express 2026: From $18".
+- **Fixed (L8):** "When is it" listed December 3 to 6; now the nights still to come.
+- **Fixed:** "Does the 5:30 pm train run every night" said every night except December 12; the schedule also has no
+  5:30 pm train on December 18. Both now named.
+
+### 10. Parrish, North Pole Express (Florida Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/north-pole-express-parrish
+- Checked right after #683 merged: the cached page still pointed at the old photo names, so two gallery photos
+  were missing and the hero showed round 1's picture (an open car) under round 2's alt text. That is the L15 problem
+  on its way out; it clears when the 10 minute page cache turns over. Rechecked below once it had.
+- Schema, referral links, one h1, no sideways scroll, next train Wed Dec 9 (23 departures on 12 days): pass. Title
+  "Parrish North Pole Express 2026: From $36.50".
+- **Fixed (L8):** lede, "When is it" and "Is it sold out" described the Dec 4 check (Excursion Class "down to
+  December 4, 5 and 18") and November dates; now the evenings still to come, December 9 to 22.
+
+### 11. Clewiston, Santa Express (Sugar Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-clewiston
+- Schema, referral links, one h1, no sideways scroll, next train Fri Dec 11 (12 departures on 5 days), dates in the
+  lede and answers are all still to come, prices match the listing (Deluxe Coach $60 and $50, tables $300 and $340,
+  21+ Bay Biscayne seats), seat cards with the railroad's own car photos: pass. Title "Clewiston Santa Express Train
+  2026: From $50" ($50 is the child Deluxe Coach seat, the cheapest single seat).
+- Hero is the Palmdale dining car with garland: the railroad has no outside Christmas photo 800px or wider.
+- Seen while #683's cache turned over: one gallery photo still pointed at a removed old name. Recheck after the
+  10 minute page cache.
+- No changes needed.
+
+### 12. Sebring, Santa Express (Sugar Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-sebring
+- Schema, referral links, one h1, no sideways scroll, next train Fri Dec 18 (9 departures on 3 days), prices and
+  seat cards match the listing: pass. Title "Sebring Christmas Train 2026: Santa Express From $50".
+- **Fixed (L8):** lede, "When is it" and "Is it pulled by steam" named December 6 (past; the steam day); now the
+  days still to come, December 18 to 20, with a diesel.
+- **Fixed:** "Where do you board" sent readers to the railroad's page; it now gives the address the booking page
+  lists (100 Blue Streak Boulevard), the same one the steps use.
+
+### 13. Blue Ridge, Holiday Express (Blue Ridge Scenic Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/georgia/holiday-express-blue-ridge
+- First page checked on the new code: the photos now load under their `-v2` names and the hero (Santa and Mrs.
+  Claus on locomotive 8705) matches its alt text. The L15 fix is live.
+- Schema, 7 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12 (25 departures on 8 days):
+  pass. Title "Blue Ridge Holiday Express Train 2026: From $46.99".
+- **Fixed (L8):** "When is it" still listed December 5 and 6; now the dates still to come, with December 19's
+  extra 4 pm train from the schedule.
+- **Fixed (L14):** the price answer mentioned open air seats, which the booking page does not sell for this ride;
+  now the closed coach prices by age.
+
+### 14. Noblesville, Reindeer Express (Nickel Plate Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-express-noblesville
+- Sold out, and the page says so everywhere: "Sold out" chip, description "next train Fri Dec 11, sold out",
+  picker "0 departures left, sold out for now" with each day marked, seat cards say "Check for returned seats",
+  title without a from price. Schema, 12 photos, video, referral links, one h1, no sideways scroll: pass.
+- Seat cards and price answer agree (Standard $95 for two or $180 for four, tables $142 to $284, caboose $800).
+- **Fixed:** "Is it sold out" cited the December 2 check; now the December 7 check (waitlist only, Dec 11 to 23).
+
+### 15. Hesston, Santa's Candy Cane Express (Hesston Steam Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santas-candy-cane-express-hesston
+- The ticket bar fix from page 1 is live here: "From $5, next train Sat Dec 12, Get tickets" sits above the
+  "Add to plan" bar on the phone.
+- Schema, 6 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12, prices ($9 and $5, no
+  admission), Central Time noted: pass. Title "Hesston Santa's Candy Cane Express 2026: From $5".
+- The hero is the museum's own event header with "Santa's Candy Cane Express" printed across it; it is the only
+  Christmas photo the museum has at a usable size, so it stays. The steps' source correctly says "website".
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; they now say the last two days are December 12
+  and 13.
+
+### 16. New Haven, Santa Claus Express (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santa-claus-express-new-haven
+- Sold out, shown consistently: chip, description, picker (every day marked), seat cards "Check for returned seats".
+  Schema, 6 photos, video, referral links, one h1, no sideways scroll: pass. Title "New Haven Santa Claus Express
+  2026: From $28".
+- **Fixed (L8):** the lede and two answers still said the last two seats were on the December 6 train (past) and
+  listed December 5 and 6 times; now they match the sold-out calendar (checked December 4) and list only the
+  departures still to come. Source: our own calendar check, not FareHarbor's API.
+
+### 17. New Haven, North Pole Express (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/north-pole-express-new-haven
+- Sold out, shown consistently. Schema, 7 photos, video, referral links, one h1, no sideways scroll: pass.
+  Title "New Haven Santa Train 2026: North Pole Express From $28".
+- **Fixed (L17):** the hero, cropped on a phone, showed mostly a conductor's back. The museum's photo of Santa and
+  Mrs. Claus at the car door now leads, and the share image was remade from it (new file name).
+- **Fixed (L8):** lede and "Is it sold out" listed December 5 and 6; now the nights still to come, from the
+  December 4 calendar check.
+
+### 18. New Haven, Brunch with Santa (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/brunch-with-santa-new-haven
+- Schema, 4 photos (hero: Santa and Mrs. Claus with a conductor at the train), referral links, one h1, no sideways
+  scroll, both Sundays (Dec 13 and 20) still to come, prices $73 and $58: pass. Title "New Haven Brunch with Santa
+  Train 2026: From $58".
+- **Fixed (L10):** the "Santa on board" chip; Santa meets families at the brunch at The Legacy at Log Still, not
+  on the train (status.json `santa: false`).
+
+### 19. Versailles, Santa's Holiday Express (Bluegrass Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santas-holiday-express-versailles
+- Sold out, shown consistently on the page. Schema, 10 photos (hero: Santa and Mrs. Claus on the caboose),
+  referral links, one h1, no sideways scroll, seat cards (First Class $25 and $23, Coach $20 and $18): pass.
+  Title "Versailles Christmas Train 2026: Santa Train, From $18".
+- **Fixed (L18):** "Is it sold out" said "Almost, one seat remained" while the lede (updated in round 2 from the
+  December 7 listing check) says sold out; now both say sold out, waitlist only.
+
+### 20. Walkersville, Santa Trains (Walkersville Southern Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/maryland/santa-trains-walkersville
+- Schema, 7 photos (hero: Santa at a round car window), referral links, one h1, no sideways scroll, next train
+  Sat Dec 12 (20 departures on 5 days), seat cards match the listing: pass. Title "Walkersville Santa Train 2026:
+  From $28".
+- **Fixed (L8, L14):** lede and "When is it" listed December 5 and 6 and missed the 2:00 pm train and three of
+  Christmas Eve's trains; price answers quoted a $29 senior fare and a $50 parlor seat that the booking page no
+  longer sells. Now the days and times still to come and the booking page's prices (coach $30 and $28, table
+  $150, cabooses $500 and $600, lounge car $850).
+
+### 21. Walkersville, Christmas Lights Train
+https://www.rallytakesthetrain.com/christmas-train-rides/maryland/christmas-lights-train-walkersville
+- Schema, 6 photos (hero: lit switcher locomotive at night), referral links, one h1, no sideways scroll, next
+  train Fri Dec 11, seat cards: pass. Title "Walkersville Christmas Lights Train 2026: From $28".
+- **Fixed (L10):** "Santa on board" chip on a lights train whose listing does not mention Santa (the story itself
+  says to book the Santa Train for Santa).
+- **Fixed (L8):** lede and "When is it" listed December 4; now the two Fridays still to come.
+
+### 22. Adams, The Tinseliner (Berkshire Scenic Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/massachusetts/tinseliner-adams
+- Schema, 5 photos (hero: Santa in the aisle), referral links, one h1, no sideways scroll, next train Sun Dec 13,
+  seat cards with fees (table $127.20, First Class $37.10 and $21.20, Coach $26.50 and $19.08): pass. Title "The
+  Tinseliner 2026: Adams Christmas Train From $19.08". The story does not mention car 41 (damaged in the museum's
+  October 24 fire), so nothing there is stale.
+- **Fixed (code):** the picker heading read "Pick a Adams day and time"; it now uses "an" before a vowel.
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6 and old times; now the two days still to come with
+  their times from the schedule (Dec 13: 11:30, 1:30, 3:30, 5:00; Dec 19: 11:30, 1:00, 3:00, 5:00).
+
+### 23. Coldwater, Christmas Express (Little River Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-express-coldwater
+- Sold out, shown consistently (chip, description, picker, "Check for returned seats"). Schema, 8 photos (hero:
+  steam locomotive 110 in lights), referral links, one h1, no sideways scroll, Steam chip: pass. Title "Coldwater
+  Christmas Express Train 2026: From $15".
+- **Fixed (L8):** "When does it run" listed December 5 and 6 and the wrong December 13 times; "Is it sold out"
+  cited December 2. Now the last two days (Dec 12 and 13, 1:00 and 4:00 pm) and the December 7 check.
+
+### 24. Gulfport, The Polar Experience (TrainTastic)
+https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/polar-experience-gulfport
+- Schema, 5 photos (hero: the outdoor train in the light tunnel), referral links, one h1, no sideways scroll:
+  pass. Title "Gulfport Polar Experience 2026: From $20".
+- **Fixed (L20):** the picker and description said "few seats left" with December 10, 13 and 20 sold out, from the
+  December 4 check; the December 7 listing check showed every night open and a new Tuesday, December 22. Calendar
+  data updated (schedules.json, status.json): now 5 departures on 5 days, next train Thu Dec 10.
+- **Fixed (L8):** "When is it" listed December 6 and said the Sundays were sold out; now the five nights still to
+  come.
+
+### 25. Gulfport, Holiday Lights at TrainTastic
+https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/holiday-lights-gulfport
+- Schema, 7 photos (hero: the lit open-car train at the station), referral links, one h1, no sideways scroll,
+  prices ($25, 2 and under free): pass.
+- **Fixed (L22):** the picker offered Saturday, December 12, while the story said there is no event that night.
+  The booking calendar (read in the Claude browser on December 7) shows December 11, 18, 19 and 26 only, so
+  December 12 is gone from the calendar data.
+- **Fixed (L8):** lede and "When is it" listed December 4 and 5; now the four nights still to come.
+- **Fixed (L21):** title now names Gulfport: "Christmas Train Mississippi 2026: Gulfport, From $25".
+
+### 26. Lincoln NH, Santa Express (Granite State Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-hampshire/santa-express-lincoln
+- Schema, 5 photos (hero: Santa and Mrs. Claus by the dining car in snow), referral links, one h1, no sideways
+  scroll, next train Fri Dec 11 (12 departures on 8 days), schedule answers match the picker, prices with fees:
+  pass. Title "Lincoln NH Santa Express Train 2026: From $26.96".
+- **Fixed:** the lede's "every December date was bookable" came from the December 2 check and can no longer be
+  confirmed from the listing page, so it is removed; the picker shows what is open.
+
+### 27. Richland and Tuckahoe, Seashore Lines Santa Express (Cape May Seashore Lines)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe
+- Schema, 8 photos (hero: Santa beside a Seashore Lines car), referral links, one h1, no sideways scroll, next
+  train Fri Dec 11 (18 departures on 7 days), prices ($38.95, $34.95, under 2 free): pass. Title "Tuckahoe
+  Christmas Train 2026: Santa Express From $34.95".
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the trains still to come from each station.
+
+### 28. Woodstown, Santa Claus Special (Woodstown Central Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/woodstown-central-railroad-christmas-trains
+- Schema, 5 photos (hero: Santa waving in a decorated car), referral links, one h1, no sideways scroll, next train
+  Fri Dec 11: pass. Title "Woodstown Santa Claus Special Train 2026: From $35".
+- **Fixed (L8, L14, L18):** "When is it" listed December 4 and 6 and said December 12 was open, against the lede's
+  December 7 check (coach full on December 12 and 13); the price answer said "$45 a seat". Now the dates still to
+  come with the December 7 coach availability, and coach by age ($45, $35, $5 toddlers).
+- Left as is: the picker still offers December 12 and 13, because private tables and the caboose may still be
+  open on those days; coach being full is said in the answer.
+
+### 29. Corinth, Candy Cane Express (Saratoga Corinth and Hudson Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/candy-cane-express-corinth
+- Schema, 9 photos (hero: the observation car with Santa in the snow), referral links, one h1, no sideways scroll,
+  seat cards with the railroad's car photos, next train Wed Dec 9: pass. Title "Candy Cane Express Corinth 2026:
+  From $35".
+- **Fixed (L10):** the "Santa on board" chip was missing although Santa rides this train (story and listing);
+  status.json `santa: true`.
+- **Fixed (L8, L14):** "When is it" listed December 4 to 6; the price answer had last year's $40 and $30 coach
+  fares. Now the dates still to come and the booking page's prices, which match the seat cards.
+
+### 30. Arcade, Santa's Wonderland Express (Arcade and Attica Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santas-wonderland-express-arcade
+- Schema, 8 photos (hero: families walking to the lit depot at night), referral links, one h1, no sideways scroll,
+  Steam and Santa chips: pass. Title "Arcade Santa's Wonderland Express 2026: From $33".
+- **Fixed (L20):** the picker offered 32 departures on 8 days while the lede (December 7 listing check) says nearly
+  every train is sold out. The status line already said "no online seats on 9 days" but carried no sold dates, so
+  nothing on the page was marked. Calendar data now marks those days sold and keeps only the 6:00 pm train on
+  December 11 and the evening trains on December 13.
+- **Fixed (L18):** "When is it" said only December 6 had seats; now it matches the lede.
+
+### 31. Milford, Santa Claus Express (Cooperstown and Charlotte Valley Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-claus-express-milford
+- Schema, 5 photos (hero: Santa handing out a gift at a table), referral links, one h1, no sideways scroll, next
+  train Sat Dec 12 (8 departures on 4 days), prices ($32, $27, under 2 free): pass. Title "Milford NY Santa Claus
+  Express 2026: From $27".
+- **Fixed:** the heading said "Santa Claus Express in Milford to Cooperstown"; the ride is a 10-mile round trip
+  from Milford with no stop, so the town is now Milford (status.json `town`; the page address stays the same).
+- **Fixed (L8, L23):** "When is it" listed December 5 and 6; now the days still to come. December 5 and 6 are now
+  marked sold in the data (see L23).
+
+### 32. Gowanda, Santa Express (New York and Lake Erie Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-express-train-ride-gowanda
+- Schema, 8 photos, video, referral links, one h1, no sideways scroll, next train Sat Dec 12, seat cards (table
+  for 4 at $88, the same as two adults and two children): pass. Title "Gowanda Santa Express Train 2026: From $20".
+- **Fixed (L7):** two photos carry photographers' marks: the hero ("RA Durfee", small, bottom right) and the tunnel
+  photo ("Marc Glucksman, River Rail Photo"); both are now credited in the caption and the ImageObject.
+- **Fixed (L8):** "When is it" listed December 5 and 6; now the last two days and their times.
+
+### 33. Lebanon OH, North Pole Express (Lebanon Mason Monroe Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express-lebanon
+- Schema, 9 photos (hero: red coaches by a lit tree and signal tower), referral links, one h1, no sideways scroll,
+  next train Thu Dec 10 (36 departures on 13 days), seat cards: pass. Title "North Pole Express Lebanon Ohio
+  2026: From $40".
+- **Fixed (L8):** "When is it" said every day from December 10 to 23; the schedule has no train on Saturday,
+  December 12, and listed December 3 to 6 (past).
+- **Fixed (L14):** the price answer said Coach "from $40" and Deluxe "$50", the child prices; now adult and child
+  prices for both classes, matching the seat cards.

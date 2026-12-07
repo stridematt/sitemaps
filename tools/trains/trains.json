@@ -13743,7 +13743,7 @@
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most dates from December 3 to 31, 2026. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
+    "lede": "The Wilmington & Western Railroad's Holiday Lights Express is a 60 minute evening round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, in 100-year-old heated coaches covered in thousands of lights, through the Red Clay Valley past trackside homes that neighbors decorate for passengers. Trains leave at 5:30, 7:00 and 8:30 pm on most nights from December 3 to 31, 2026; the nights still to come start Thursday, December 10. Coach is $20 for adults and $18 for children 2 to 12. Santa is not on this train.",
     "sections": [
      {
       "h": "Dates",
@@ -13822,7 +13822,7 @@
     "qa": [
      [
       "When is the Holiday Lights Express in 2026?",
-      "December 3 to 6, 10 to 13, 17 to 20, 23 and 26 to 31, 2026, at 5:30, 7:00 and 8:30 pm, from Greenbank Station, Wilmington."
+      "Still to come: December 10 to 13, 17 to 20, 23 and 26 to 31, 2026, at 5:30, 7:00 and 8:30 pm (no 5:30 pm train on December 12 or 18), from Greenbank Station, Wilmington."
      ],
      [
       "How much is the Wilmington & Western Holiday Lights Express?",
@@ -13874,7 +13874,7 @@
      ],
      [
       "Does the 5:30 pm lights train run every night?",
-      "Every scheduled night except Saturday, December 12."
+      "Every night still to come except Saturday, December 12, and Friday, December 18, which have the 7:00 and 8:30 pm trains only."
      ],
      [
       "Can we bring a baby in a car seat?",
@@ -14343,7 +14343,7 @@
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. When this page was checked, Coach and First Class still showed dates through December 22, but some departures were full, Excursion Class was down to December 4, 5 and 18, and the private cabooses were sold out.",
+    "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; on the December 4 check every evening but December 19 still had seats, and the private cabooses had sold out.",
     "sections": [
      {
       "h": "Times",
@@ -14373,7 +14373,7 @@
     "qa": [
      [
       "When is the North Pole Express in Parrish in 2026?",
-      "Select evenings from November 27 to December 22, 2026, most with trains at 5:15 and 7:15 pm from the Florida Railroad Museum in Parrish."
+      "Still to come: December 9 to 13 and 16 to 22, 2026, most evenings at 5:15 and 7:15 pm (December 9 at 5:15 pm only), from the Florida Railroad Museum in Parrish."
      ],
      [
       "How long is the Parrish North Pole Express?",
@@ -14385,7 +14385,7 @@
      ],
      [
       "Is the Parrish North Pole Express sold out?",
-      "Not entirely. When checked, Coach and First Class still had dates through December 22, Excursion Class only December 4, 5 and 18, and the private cabooses were sold out."
+      "Not entirely. When the calendar was checked on December 4, every evening still to come had seats except December 19, and the private cabooses were sold out."
      ],
      [
       "Is the Parrish train air conditioned?",
@@ -14513,6 +14513,9 @@
     "Ellenton",
     2,
     16
+   ],
+   "sold_dates": [
+    "2026-12-19"
    ]
   },
   {
@@ -15084,7 +15087,7 @@
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring on December 6, 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child. Every date still had seats on December 2.",
+    "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring; the days still to come are December 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child.",
     "sections": [
      {
       "h": "A new train for Sebring",
@@ -15139,7 +15142,7 @@
     "qa": [
      [
       "When is the Santa Express in Sebring in 2026?",
-      "December 6, 18, 19 and 20, 2026, at 10:00 am, 1:00 pm and 4:00 pm. All four dates were bookable when checked."
+      "Still to come: December 18, 19 and 20, 2026, at 10:00 am, 1:00 pm and 4:00 pm (December 6 has run)."
      ],
      [
       "How much is the Sebring Santa Express?",
@@ -15147,7 +15150,7 @@
      ],
      [
       "Is the Sebring Santa Express pulled by a steam engine?",
-      "On December 6, according to the railroad's schedule. The December 18 to 20 trains are listed with a diesel."
+      "Not on the days still to come: the railroad lists the December 18 to 20 trains with a diesel. Its steam day was December 6."
      ],
      [
       "Can we bring food on the Sugar Express?",
@@ -15155,7 +15158,7 @@
      ],
      [
       "Where do you board in Sebring?",
-      "The railroad's Sebring ride page gives boarding details; this is the ride's first season, so check it before you leave home."
+      "At 100 Blue Streak Boulevard in Sebring, the address on the railroad's booking page. Arrive at least 30 minutes early to park and board."
      ],
      [
       "Is the Sebring Santa Express the same as the Clewiston one?",
@@ -15902,11 +15905,11 @@
     "qa": [
      [
       "When is the Blue Ridge Holiday Express in 2026?",
-      "The remaining dates are December 5 and 6, 12 and 13, and 19 to 24, 2026, with departures at 10 am, noon and 2 pm from 241 Depot Street, Blue Ridge."
+      "Still to come: December 12 and 13 and 19 to 24, 2026, with departures at 10 am, noon and 2 pm (plus 4 pm on December 19) from 241 Depot Street, Blue Ridge."
      ],
      [
       "How much is the Blue Ridge Scenic Railway Holiday Express?",
-      "Coach and open air seats run $46.99 to $56.99. A private caboose for up to 10 starts at $500."
+      "On the booking page, a closed coach seat is $56.99 for ages 13 and up and $46.99 for children 2 to 12, and under 2s ride free. A private caboose for up to 10 starts at $500."
      ],
      [
       "How long is the Blue Ridge Holiday Express?",
@@ -19961,7 +19964,7 @@
     "qa": [
      [
       "Is the Reindeer Express sold out?",
-      "Yes. When checked on December 2, 2026, no remaining December dates had seats."
+      "Yes. On December 7, 2026, every departure from December 11 to 23 showed only a waitlist on the booking calendar."
      ],
      [
       "How much is the Reindeer Express in Noblesville?",
@@ -20680,7 +20683,7 @@
    "status_source": "https://fareharbor.com/embeds/book/hesston/items/715919/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
+    "lede": "Santa's Candy Cane Express at the Hesston Steam Museum, 1201 East 1000 North near La Porte, is the low-cost choice: no admission, free parking, train rides at $5 for children and $9 for adults, and Santa waiting in a real railroad caboose. It runs on four days only, December 5, 6, 12 and 13, 2026, and the last two are Saturday and Sunday, December 12 and 13, with trains leaving at frequent intervals from noon to 4:00 pm Central Time.",
     "sections": [
      {
       "h": "Picking a train",
@@ -20716,7 +20719,7 @@
     "qa": [
      [
       "When is Santa's Candy Cane Express in 2026?",
-      "December 5, 6, 12 and 13, 2026, noon to 4:00 pm Central Time, at the Hesston Steam Museum, 1201 East 1000 North, La Porte, Indiana."
+      "The last two days are Saturday and Sunday, December 12 and 13, 2026 (December 5 and 6 have run), noon to 4:00 pm Central Time, at the Hesston Steam Museum, 1201 East 1000 North, La Porte, Indiana."
      ],
      [
       "How much is the Hesston Candy Cane Express?",
@@ -22641,7 +22644,7 @@
    "status_source": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. When we checked the calendar on December 2, the last two open seats were on the 11:30 am train on Sunday, December 6.",
+    "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. Every departure still to come, December 12 to 20, showed as sold out when the calendar was checked on December 4.",
     "sections": [
      {
       "h": "A ride you can see",
@@ -22742,11 +22745,11 @@
     "qa": [
      [
       "Are there seats left on the Santa Claus Express?",
-      "Barely. On December 2 the calendar showed two seats on the 11:30 am train on December 6, 2026, and every other departure full."
+      "No. When the calendar was checked on December 4, every departure still to come, December 12 to 20, was full. Returned seats can reappear on the booking calendar."
      ],
      [
       "What times does the Santa Claus Express run?",
-      "11:30 am and 2:30 pm on December 5, 6, 12 and 19, and 2:30 pm only on Sundays December 13 and 20."
+      "Still to come: 11:30 am and 2:30 pm on Saturdays, December 12 and 19, and 2:30 pm only on Sundays, December 13 and 20."
      ],
      [
       "How much is the Santa Claus Express in New Haven?",
@@ -22766,7 +22769,7 @@
      ],
      [
       "When should we book the Santa Claus Express for next year?",
-      "October. On November 2 all ten 2026 departures had seats; by December 2 only two seats were left."
+      "October. On November 2 all ten 2026 departures had seats; by early December they were full."
      ],
      [
       "Do babies need a ticket?",
@@ -22977,7 +22980,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-v2-2-800.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23040,7 +23043,7 @@
    "status_source": "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night was full when we checked the booking calendar on December 2, for regular and Premium Seating alike.",
+    "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night still to come was full when the calendar was checked on December 4, for regular and Premium Seating alike.",
     "sections": [
      {
       "h": "Santa gets picked up, not waiting on board",
@@ -23119,7 +23122,7 @@
     "qa": [
      [
       "Is the North Pole Express in New Haven sold out for 2026?",
-      "Yes. All six nights, December 5, 6, 12, 13, 19 and 20, were full when we checked on December 2."
+      "Yes. Every night still to come, December 12, 13, 19 and 20, was full when the calendar was checked on December 4, for regular and Premium Seating alike."
      ],
      [
       "What time does the North Pole Express leave?",
@@ -23173,15 +23176,8 @@
     "media": {
      "credit": "Kentucky Railway Museum",
      "credit_url": "https://kyrail.org/",
-     "social": "ky-new-haven-evening-v2-social",
+     "social": "ky-new-haven-evening-v2-social2",
      "photos": [
-      {
-       "file": "ky-new-haven-evening-v2-1",
-       "w": 1600,
-       "h": 841,
-       "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
-       "cap": "The conductor checks tickets on a decorated car."
-      },
       {
        "file": "ky-new-haven-evening-v2-2",
        "w": 800,
@@ -23189,6 +23185,13 @@
        "max": 800,
        "alt": "Santa, Mrs. Claus and a man in a conductor's uniform standing beside a silver passenger car",
        "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
+      },
+      {
+       "file": "ky-new-haven-evening-v2-1",
+       "w": 1600,
+       "h": 841,
+       "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
+       "cap": "The conductor checks tickets on a decorated car."
       },
       {
        "file": "ky-new-haven-evening-v2-3",
@@ -23322,7 +23325,7 @@
    "best_ages": "All ages; child tickets are for ages 2 and up; not wheelchair accessible",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
-   "santa": true,
+   "santa": false,
    "steam": false,
    "evening": false,
    "dinner": true,
@@ -23701,7 +23704,7 @@
     "qa": [
      [
       "Is Santa's Holiday Express in Versailles sold out?",
-      "Almost. When checked, one seat remained on the 11:00 am train on December 12, 2026; every other departure was full or waitlisted."
+      "Yes. On December 7, 2026, the remaining trains on December 12 and 13 showed only a waitlist on the booking calendar."
      ],
      [
       "How much is the Bluegrass Railroad Santa train?",
@@ -27028,7 +27031,7 @@
    "status_source": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. When this page was checked, the booking calendar still showed December 5, 6, 12, 13, 19 and 20 and Christmas Eve, December 24, as bookable. Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12.",
+    "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. The days still to come are December 12, 13, 19 and 20 and Christmas Eve, December 24. Coach is $30 for ages 13 and up and $28 for children 2 to 12, and a table for four is $150.",
     "sections": [
      {
       "h": "Times and prices",
@@ -27072,11 +27075,11 @@
     "qa": [
      [
       "When is the Walkersville Southern Santa Train in 2026?",
-      "December 5, 6, 12, 13, 19 and 20 at 11:00 am, 1:30 and 4:00 pm, and December 24 at 11:00 am, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
+      "Still to come: December 12, 13, 19 and 20 and Christmas Eve, December 24, 2026, with trains at 11:00 am, 1:30, 2:00 and 4:00 pm, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
      ],
      [
       "How much is the Walkersville Santa Train?",
-      "Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12. Parlor car seats are $50. Under 2 rides free on a lap."
+      "On the booking page, coach is $30 for ages 13 and up and $28 for children 2 to 12, and a table for four in a table car is $150. Private cabooses are $500 and $600, and the lounge car is $850. Under 2 rides free on a lap."
      ],
      [
       "How long is the Walkersville Santa Train?",
@@ -27328,7 +27331,7 @@
    "best_ages": "Not posted by the railroad",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818",
-   "santa": true,
+   "santa": false,
    "steam": false,
    "evening": true,
    "dinner": false,
@@ -27400,7 +27403,7 @@
    "status_source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings, December 4, 11 and 18, 2026, at 6:00 pm from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display. All three dates were bookable when this page was checked.",
+    "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings in December 2026 at 6:00 pm; the two still to come are December 11 and 18, from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display.",
     "sections": [
      {
       "h": "Is Santa on it",
@@ -27443,7 +27446,7 @@
     "qa": [
      [
       "When is the Walkersville Christmas Lights Train in 2026?",
-      "Fridays, December 4, 11 and 18, 2026, at 6:00 pm, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
+      "Still to come: Fridays, December 11 and 18, 2026, at 6:00 pm (December 4 has run), from 34 West Pennsylvania Avenue, Walkersville, Maryland."
      ],
      [
       "How long is the Christmas Lights Train?",
@@ -28522,7 +28525,7 @@
    "status_source": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Tinseliner is the Berkshire Scenic Railway Museum's Santa train: about 75 minutes on the Hoosac Valley line from Adams, with holiday decorations and music, letters to Santa, and Santa and, on most dates, Mrs. Claus spending time with everyone on board and giving children a gift. When this page was checked, December 5, 6, 13 and 19, 2026 were bookable. Coach is $26.50 for adults and $19.08 for children 3 to 12, fees included.",
+    "lede": "The Tinseliner is the Berkshire Scenic Railway Museum's Santa train: about 75 minutes on the Hoosac Valley line from Adams, with holiday decorations and music, letters to Santa, and Santa and, on most dates, Mrs. Claus spending time with everyone on board and giving children a gift. The two days still to come are Sunday, December 13, and Saturday, December 19, 2026. Coach is $26.50 for adults and $19.08 for children 3 to 12, fees included.",
     "sections": [
      {
       "h": "Times",
@@ -28558,7 +28561,7 @@
     "qa": [
      [
       "When is the Tinseliner in 2026?",
-      "December 5 and 19 at 1:00, 3:00 and 5:00 pm, and December 6 and 13 at 11:30 am, 1:30 and 3:30 pm, from Adams, Massachusetts."
+      "Still to come: Sunday, December 13, at 11:30 am, 1:30, 3:30 and 5:00 pm, and Saturday, December 19, at 11:30 am, 1:00, 3:00 and 5:00 pm, from Adams, Massachusetts."
      ],
      [
       "How much is the Tinseliner?",
@@ -29659,7 +29662,7 @@
     "qa": [
      [
       "Is the Little River Railroad Christmas Express sold out?",
-      "Yes. All 2026 dates were sold out when checked on December 2."
+      "Yes. On December 7, 2026, the booking page marked the Christmas Express sold out for 2026."
      ],
      [
       "How much is the Little River Railroad?",
@@ -29675,7 +29678,7 @@
      ],
      [
       "When does the Little River Christmas Express run?",
-      "December 5 and 12 at 1:00 and 4:00 pm and December 6 and 13 at 1:00 pm, 2026, all sold out."
+      "The last two days are Saturday and Sunday, December 12 and 13, 2026, at 1:00 and 4:00 pm, and both are sold out."
      ]
     ],
     "teaser": "Coldwater's steam-powered Christmas Express to Quincy with Santa is sold out. Coopersville still had Santa train seats.",
@@ -31775,11 +31778,12 @@
     "2026-12-10",
     "2026-12-13",
     "2026-12-17",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-22"
    ],
    "exact": true,
    "start": "2026-12-06",
-   "end": "2026-12-20",
+   "end": "2026-12-22",
    "dated": true,
    "tz": "-06:00",
    "length": "An evening event, 5:30 to 8:00 pm",
@@ -31789,9 +31793,9 @@
    "price_low": 10,
    "price_high": 30,
    "free": false,
-   "tickets": "Nearly sold out: seats on 1 of the 5 days listed; no online seats on December 6, December 10, December 13 and December 20 (checked December 4, 2026)",
+   "tickets": "On sale: every night still to come, December 10, 13, 17, 20 and 22, could still be booked (checked December 7, 2026)",
    "sold_out": false,
-   "few_left": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
@@ -31824,17 +31828,15 @@
     ],
     "2026-12-20": [
      "17:30"
+    ],
+    "2026-12-22": [
+     "17:30"
     ]
    },
-   "sold_dates": [
-    "2026-12-06",
-    "2026-12-10",
-    "2026-12-13",
-    "2026-12-20"
-   ],
+   "sold_dates": [],
    "sched_src": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 5,
+   "sched_checked": "2026-12-07",
+   "departures": 6,
    "tiers": [
     [
      "Adults (non-participant, 18 and up)",
@@ -31859,7 +31861,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, Thursday, December 10 and 17, Sunday, December 13 and 20, and Tuesday, December 22 could all still be booked.",
     "sections": [
@@ -31904,7 +31906,7 @@
     "qa": [
      [
       "When is the Polar Experience at TrainTastic in 2026?",
-      "December 6, 10, 13, 17 and 20, 5:30 to 8:00 pm. When checked, the Sundays were sold out and December 10 and 17 still had space."
+      "Still to come: December 10, 13, 17, 20 and 22, 2026, 5:30 to 8:00 pm. All five nights could still be booked when the calendar was checked on December 7."
      ],
      [
       "How much is the TrainTastic Polar Experience?",
@@ -32054,7 +32056,6 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-11",
-    "2026-12-12",
     "2026-12-18",
     "2026-12-19",
     "2026-12-26"
@@ -32101,9 +32102,6 @@
     "2026-12-11": [
      "17:30"
     ],
-    "2026-12-12": [
-     "17:30"
-    ],
     "2026-12-18": [
      "17:30"
     ],
@@ -32132,13 +32130,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 7,
+   "sched_checked": "2026-12-07",
+   "departures": 6,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm on Fridays and Saturdays, December 4, 5, 11, 18 and 19, plus Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under. Every date was bookable when this page was checked.",
+    "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm; the nights still to come are Friday, December 11, Friday and Saturday, December 18 and 19, and Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under.",
     "sections": [
      {
       "h": "What is included",
@@ -32182,7 +32180,7 @@
     "qa": [
      [
       "When is Holiday Lights at TrainTastic in 2026?",
-      "December 4, 5, 11, 18, 19 and 26, 5:30 to 8:00 pm, at 615 Pass Road, Gulfport. No event on December 12."
+      "Still to come: December 11, 18, 19 and 26, 2026, 5:30 to 8:00 pm, at 615 Pass Road, Gulfport (the booking calendar, checked December 7). There is no event on December 12."
      ],
      [
       "How much is TrainTastic Holiday Lights?",
@@ -32299,7 +32297,7 @@
     "seo": {
      "why": "Search Console, last 90 days: one query, 'christmas train mississippi', with 108 impressions and 6 clicks at position 4.7, so the titles lead with those words and add Gulfport and the event name.",
      "titles": [
-      "Christmas Train Mississippi {year}: {from}",
+      "Christmas Train Mississippi {year}: Gulfport, {from}",
       "Christmas Train Mississippi {year}: Gulfport Holiday Lights",
       "Gulfport Christmas Train {year}: Holiday Lights at TrainTastic"
      ],
@@ -35330,7 +35328,7 @@
    "status_source": "https://fareharbor.com/embeds/book/gsscenic/items/672306/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Every December date was bookable when this page was checked. Coach is about $27 for children.",
+    "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Coach is about $27 for children.",
     "sections": [
      {
       "h": "Prices",
@@ -37269,7 +37267,7 @@
    "status_source": "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. When this page was checked, coach seats were still on sale from Richland on December 6, 13 and 20 and from Tuckahoe on December 5, 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
+    "lede": "The Seashore Lines Santa Express, in its 31st season, is an 85-minute round trip from either Richland station on Route 40 or Tuckahoe station near Routes 49 and 50, with Santa walking through the train to spend time with each child. The trains still to come leave Richland on December 13 and 20 and Tuckahoe on December 12, 19 and 23, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18.",
     "sections": [
      {
       "h": "Which station",
@@ -37299,7 +37297,7 @@
     "qa": [
      [
       "When is the Seashore Lines Santa Express in 2026?",
-      "Weekends and select weekday evenings between Thanksgiving and Christmas. When checked, coach seats remained from Richland on December 6, 13 and 20 and from Tuckahoe on December 5, 12, 19 and 23."
+      "Still to come: from Richland on December 13 and 20 and from Tuckahoe on December 12, 19 and 23, 2026, plus evening Starlight trains from Tuckahoe on December 11 and Richland on December 18."
      ],
      [
       "How much is the Seashore Lines Santa Express?",
@@ -37642,11 +37640,11 @@
     "qa": [
      [
       "When is the Woodstown Santa Claus Special in 2026?",
-      "Select dates from November 28 to December 23, 2026, at 11:00 am, 12:45, 2:30, 4:15 and 6:00 pm. When checked, coach seats remained on December 4, 6, 11, 13 and 18 to 23. December 5 and 12 were full in coach."
+      "Still to come: December 11, 12, 13 and 18 to 23, 2026, with trains between 11:00 am and 6:00 pm. When the booking page was checked on December 7, coach seats were on sale for December 11 and 18 to 23; December 12 and 13 were full in coach."
      ],
      [
       "How much is the Woodstown Santa Claus Special?",
-      "Coach is $45 a seat. Private tables for four are $165 or $185, and the caboose for 16 is $825."
+      "On the booking page, coach is $45 for adults, $35 for children 4 to 12 and $5 for toddlers. Private tables for four are $165 or $185, and the caboose for 16 is $825."
      ],
      [
       "How long is the Woodstown Central Santa train?",
@@ -39533,7 +39531,7 @@
    "best_ages": "All ages",
    "ages": null,
    "book": "https://corinthtrain.com/train-rides/the-candy-cane-express/",
-   "santa": false,
+   "santa": true,
    "steam": false,
    "evening": false,
    "dinner": false,
@@ -39719,11 +39717,11 @@
     "qa": [
      [
       "When is the Candy Cane Express in Corinth in 2026?",
-      "December 4, 5, 6, 9, 11, 12, 13, 16, 18, 19 and 20, 2026, from the Corinth station at 9 Railroad Place, Corinth, NY."
+      "Still to come: December 9, 11, 12, 13, 16, 18, 19 and 20, 2026, with evening trains at 5:00 and 7:00 pm and weekend trains from 1:00 pm, from the Corinth station at 9 Railroad Place, Corinth, NY."
      ],
      [
       "How much is the Candy Cane Express?",
-      "Standard and deluxe coaches are $40 for adults 13 and up and $30 for children 12 and under. The lounge car is $45 and $35, First Class $50 and $40. Lap children 1 to 3 pay $16 to $18; infants under 1 are free."
+      "On the booking page for the December 9 train: the Deluxe Coach and the Spier Falls lounge car are $45 for adults 13 and up and $35 for children 12 and under, and First Class is $50 and $40 (a private table for four is $200). Lap children 1 to 3 are $18; infants under 1 ride free. Prices can change by date."
      ],
      [
       "Does my toddler need a ticket on the Candy Cane Express?",
@@ -39966,7 +39964,7 @@
    "price_low": 33,
    "price_high": 40,
    "free": false,
-   "tickets": "Nearly sold out: seats on 2 of the 11 days listed; no online seats on 9 days (checked December 4, 2026)",
+   "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 10",
@@ -40023,7 +40021,6 @@
      "18:00"
     ],
     "2026-12-11": [
-     "17:00",
      "18:00"
     ],
     "2026-12-12": [
@@ -40035,10 +40032,6 @@
      "18:00"
     ],
     "2026-12-13": [
-     "10:00",
-     "11:00",
-     "13:30",
-     "14:30",
      "17:00",
      "18:00"
     ],
@@ -40068,7 +40061,7 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 46,
    "tiers": [
     [
@@ -40099,7 +40092,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 train is sold out: when this was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13.",
     "sections": [
@@ -40128,7 +40121,7 @@
     "qa": [
      [
       "When is Santa's Wonderland Express in Arcade in 2026?",
-      "December 4, 5, 6, 10 to 13 and 17 to 20, 2026, from the depot at 278 Main Street, Arcade. When this was checked, only December 6 still had seats."
+      "December 4 to 6, 10 to 13 and 17 to 20, 2026, from the depot at 278 Main Street, Arcade. When the booking calendar was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13."
      ],
      [
       "How much is Santa's Wonderland Express?",
@@ -40268,6 +40261,17 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "sold_dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-12",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ]
   },
   {
@@ -40281,7 +40285,7 @@
    "st": "NY",
    "guide": "/blog/christmas-train-ride-new-york",
    "headline": "Milford to Cooperstown: the Santa Claus Express",
-   "town": "Milford to Cooperstown",
+   "town": "Milford",
    "tag": "Santa train",
    "licensed": false,
    "railroad": "Cooperstown and Charlotte Valley Railroad",
@@ -40427,7 +40431,7 @@
     "qa": [
      [
       "When is the Santa Claus Express in Milford in 2026?",
-      "December 5, 6, 12, 13, 19 and 20, 2026, at 11 am and 3 pm, from the depot at 136 East Main Street, Milford, NY."
+      "Still to come: December 12, 13, 19 and 20, 2026, at 11 am and 3 pm, from the depot at 136 East Main Street, Milford, NY."
      ],
      [
       "How much is the Cooperstown and Charlotte Valley Santa Claus Express?",
@@ -40530,7 +40534,12 @@
      "lead": "A 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna."
     }
    },
-   "notes": []
+   "notes": [],
+   "sold_dates": [
+    "2026-12-05",
+    "2026-12-06"
+   ],
+   "guide_town": "Milford to Cooperstown"
   },
   {
    "about": [
@@ -40962,7 +40971,7 @@
     "qa": [
      [
       "When is the Gowanda Santa Express in 2026?",
-      "December 5, 6, 12 and 13, 2026, from the New York and Lake Erie Railroad depot at 50 Commercial Street, Gowanda, NY."
+      "The last two days are Saturday and Sunday, December 12 and 13, 2026, at 11 am, 1 pm and 3 pm, from the New York and Lake Erie Railroad depot at 50 Commercial Street, Gowanda, NY."
      ],
      [
       "How much is the New York and Lake Erie Santa Express?",
@@ -41002,7 +41011,8 @@
        "h": 686,
        "max": 828,
        "alt": "Blue and yellow locomotive 6764 with a Christmas wreath on its nose, headlights on, among bare winter trees",
-       "cap": "Locomotive 6764 wears a wreath for the Santa Express."
+       "cap": "Locomotive 6764 wears a wreath for the Santa Express.",
+       "by": "RA Durfee"
       },
       {
        "file": "ny-gowanda-v2-2",
@@ -41040,7 +41050,8 @@
        "h": 800,
        "max": 1200,
        "alt": "Blue and yellow locomotive 6758 leaving a stone tunnel among autumn trees",
-       "cap": "Locomotive 6758 at the tunnel in fall."
+       "cap": "Locomotive 6758 at the tunnel in fall.",
+       "by": "Marc Glucksman, River Rail Photo"
       }
      ],
      "video": {
@@ -44905,11 +44916,11 @@
     "qa": [
      [
       "When is the North Pole Express in Lebanon, Ohio in 2026?",
-      "Through December 23, 2026, on December 3 to 6 and every day from December 10 to 23, from 16 East South Street, Lebanon."
+      "Still to come: every day from December 10 to 23, 2026, except Saturday, December 12, from 16 East South Street, Lebanon."
      ],
      [
       "How much is the LM&M North Pole Express?",
-      "Coach Class starts at $40 and Deluxe Class at $50."
+      "On the booking page for a December 10 evening train: Coach Class is $45 for adults and $40 for children 2 to 17, and Deluxe Class is $55 and $50. Seniors 62 and up pay the child price, and children under 2 without a seat are $10."
      ],
      [
       "How long is the Lebanon North Pole Express?",
@@ -55497,6 +55508,9 @@
     "Columbia",
     11,
     25
+   ],
+   "sold_dates": [
+    "2026-12-12"
    ]
   },
   {
@@ -63589,6 +63603,9 @@
     "Bel Air",
     3,
     17
+   ],
+   "sold_dates": [
+    "2026-12-04"
    ]
   },
   {

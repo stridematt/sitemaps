@@ -197,16 +197,11 @@
  "ms-gulfport": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
-  "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: seats on 1 of the 5 days listed; no online seats on December 6, December 10, December 13 and December 20 (checked December 4, 2026)",
-  "few_left": true,
-  "sold_dates": [
-   "2026-12-06",
-   "2026-12-10",
-   "2026-12-13",
-   "2026-12-20"
-  ],
+  "checked": "2026-12-07",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7: the listing calendar showed every remaining night available, plus a new Tuesday, December 22.",
+  "tickets": "On sale: every night still to come, December 10, 13, 17, 20 and 22, could still be booked (checked December 7, 2026)",
+  "few_left": false,
+  "sold_dates": [],
   "tiers": [
    [
     "Adults (non-participant, 18 and up)",
@@ -744,6 +739,9 @@
     0.0,
     "free on a lap"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-19"
   ]
  },
  "fl-sebring-santa-express": {
@@ -807,7 +805,7 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the listing does not mention Santa on this train.",
   "tickets": "On sale: seats on every one of the 2 days listed, December 11 to December 18 (checked December 4, 2026)",
   "price": "Coach: adults (13+) $30, children 2 to 12 $28, under 2 free on a lap; Table Car $150 per table of 4; Private Caboose $500 (up to 15); Caboose XL $600 (up to 20); Lounge Car $850 (up to 20)",
   "price_low": 28,
@@ -843,7 +841,8 @@
     150.0,
     "whole table of 4"
    ]
-  ]
+  ],
+  "santa": false
  },
  "ms-gulfport-holiday-lights": {
   "status": "update",
@@ -929,7 +928,12 @@
     0.0,
     "must sit on an adult's lap"
    ]
-  ]
+  ],
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-06"
+  ],
+  "town": "Milford"
  },
  "ny-gowanda": {
   "status": "update",
@@ -1185,6 +1189,9 @@
     77.0,
     "separate FareHarbor item; price from the railroad's page"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-04"
   ]
  },
  "ca-griffith-park-holiday-lights": {
@@ -1333,7 +1340,7 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train.",
   "tickets": "On sale: seats on every one of the 2 days listed, December 13 to December 20 (checked December 4, 2026)",
   "price": "Adults $73; children 2 and up $58; reservations required",
   "price_low": 58,
@@ -1349,7 +1356,8 @@
     58.0,
     ""
    ]
-  ]
+  ],
+  "santa": false
  },
  "nm-chama": {
   "status": "update",
@@ -1446,7 +1454,8 @@
     850.0,
     "for up to 15"
    ]
-  ]
+  ],
+  "santa": true
  },
  "or-portland": {
   "status": "update",
@@ -2435,9 +2444,9 @@
  "ny-arcade": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: seats on 2 of the 11 days listed; no online seats on 9 days (checked December 4, 2026)",
+  "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
   "few_left": true,
   "tiers": [
    [
@@ -2468,7 +2477,18 @@
   ],
   "price": "Adults 13 to 61 $40; seniors 62 and up $38; military with ID $38; children 2 to 12 $33; under 2 free on a lap",
   "price_low": 33,
-  "price_high": 40
+  "price_high": 40,
+  "sold_dates": [
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-10",
+   "2026-12-12",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ]
  },
  "pa-westchester": {
   "status": "update",
@@ -2564,7 +2584,10 @@
   ],
   "price": "Coach $25 for ages 3 and up, lap children under 3 free; Dining Car $30 for every rider, babies included",
   "price_low": 25,
-  "price_high": 30
+  "price_high": 30,
+  "sold_dates": [
+   "2026-12-12"
+  ]
  },
  "tn-chattanooga-christmas-dinner-train": {
   "status": "soldout",
