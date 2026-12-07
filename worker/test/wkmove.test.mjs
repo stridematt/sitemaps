@@ -94,7 +94,8 @@ await t("by borough: a real split and a filter, every row tagged with its boroug
   assert.match(wk, /<h2 class="rtt-wk__h2" id="wk-area">This weekend by borough<\/h2>/);
   assert.match(wk, /4 of the 7 Christmas events on Saturday, December 12 and Sunday, December 13 are in Manhattan; Brooklyn 1, the Bronx 1 and Staten Island 1\./);
   for (const a of ["manhattan", "brooklyn", "the-bronx", "staten-island"]) assert.ok(wk.includes(`data-wk-area="${a}"`), a);
-  assert.ok(wk.includes(`.rtt-wk[data-area="brooklyn"] li[data-wk-area]:not([data-wk-area="brooklyn"]){display:none}`));
+  assert.ok(wk.includes(`.rtt-post .rtt-wk[data-area="brooklyn"] li[data-wk-area]:not([data-wk-area="brooklyn"]){display:none!important}`), "wins over the rows' display:grid!important");
+  assert.ok(wk.includes('id="rtt-wk-shown" role="status" aria-live="polite"'));
   assert.ok(wk.includes('id="rtt-wk-area"'));
 });
 await t("last chance and after dark come from the events' own dates and times", () => {
