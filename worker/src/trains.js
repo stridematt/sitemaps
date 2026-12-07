@@ -358,7 +358,7 @@ function trFromPrice(t) {
   }
   // a tier counts unless it is a baby's or a fee: "Child (3 and up; 2 and under free)" is a child's seat
   // a price for a pair, a group or a whole table is not a price per seat
-  const seat = (l) => { const main = String(l).replace(/\([^)]*\)/g, ""); return !TR_NOSEAT.test(main) && !/group of|table for|\btable\b|\bguests\b|whole car|private car|\bsection\b|\bpair\b|for (?:two|four|\d)|\(\d+\)/i.test(String(l)) && !(TR_BABY.test(main) && !/child|kid|adult|youth|senior|person|guest/i.test(main)); };
+  const seat = (l) => { const main = String(l).replace(/\([^)]*\)/g, ""); return !TR_NOSEAT.test(main) && !/groups? of|includes? \d|\d people|table for|\btable\b|\bguests\b|whole car|private car|\bsection\b|\bpair\b|for (?:two|four|\d)|\(\d+\)/i.test(String(l)) && !(TR_BABY.test(main) && !/child|kid|adult|youth|senior|person|guest/i.test(main)); };
   const tiers = (t.tiers || []).filter((x) => x[1] > 0 && seat(x[0])).map((x) => x[1]);
   // the lower of the wording and the seat tiers; a tier the wording contradicts (names no such price) is left out
   const tmin = tiers.length ? Math.min(...tiers) : 0, wmin = ok.length ? Math.min(...ok) : 0;
@@ -366,7 +366,7 @@ function trFromPrice(t) {
   // labelled seat tiers beat loose wording: "First Class $37.10, $21.20 and $5.30" hides which price is the lap baby's
   const n = tOk && (t.tiers || []).length >= 3 ? tOk : cands.length ? Math.min(...cands) : 0;
   // seats sold in pairs or groups that cost less than that: no single "from" price is honest, so none
-  const grp = (t.tiers || []).filter((x) => x[1] > 0 && /group of|\bpair\b|\(\d+\)|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])).map((x) => x[1]);
+  const grp = (t.tiers || []).filter((x) => x[1] > 0 && /groups? of|includes? \d|\d people|\bpair\b|\(\d+\)|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])).map((x) => x[1]);
   if (grp.length && Math.min(...grp) <= n) return 0;
   return n >= 1 ? n : 0;
 }

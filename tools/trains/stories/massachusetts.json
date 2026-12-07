@@ -155,7 +155,10 @@
    "https://www.berkshiretrains.org/tickets",
    "https://www.berkshiretrains.org/faqs",
    "https://tickets.edaville.com/wonderland",
-   "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/?full-items=yes&flow=no",
+   "https://www.berkshiretrains.org/",
+   "https://www.berkshiretrains.org/our-history",
+   "https://fareharbor.com/embeds/book/berkshiretrains/?full-items=yes"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/?flow=1613060&full-items=yes",
@@ -169,8 +172,31 @@
      "w": 1000,
      "h": 535,
      "max": 1000,
-     "alt": "Santa walking down the aisle of a red rail car hung with colored Christmas lights and garland",
-     "cap": "Santa makes his way through a decorated car on the Tinseliner."
+     "alt": "Santa in a red suit standing in the aisle of a decorated rail car, with passengers in seats around him",
+     "cap": "Santa visits passengers on the Tinseliner."
+    },
+    {
+     "file": "ma-adams-2",
+     "w": 1000,
+     "h": 458,
+     "max": 1000,
+     "alt": "Silver Budd rail diesel car 6126 on a single track between green trees and fields",
+     "cap": "Budd car 6126 on the Hoosac Valley line."
+    },
+    {
+     "file": "ma-adams-3",
+     "w": 960,
+     "h": 720,
+     "max": 960,
+     "alt": "Close view of silver Budd rail car 6126 with the Berkshire Scenic Railway logo on its front, hills behind",
+     "cap": "Car 6126, which the museum is restoring to carry passengers this holiday season."
+    },
+    {
+     "file": "ma-adams-4",
+     "w": 1600,
+     "h": 1067,
+     "alt": "A red, white and black New Haven locomotive numbered 2058 pulling silver cars past Lenox station",
+     "cap": "A museum train passes the Lenox station."
     }
    ]
   },
@@ -251,7 +277,16 @@
    ]
   },
   "share_pitch": "A 75-minute decorated train ride through the Hoosac Valley from Adams where kids write letters to Santa, then meet him and Mrs. Claus and get a gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: only the ride's own name is searched, 'tinseliner' (16 impressions, 2 clicks) and 'the tinseliner' (11 impressions, 1 click), so the titles lead with The Tinseliner and add Adams.",
+   "titles": [
+    "The Tinseliner {year}: Adams Christmas Train {from}",
+    "The Tinseliner {year}: Adams MA Santa Train",
+    "Adams Christmas Train {year}: The Tinseliner"
+   ],
+   "lead": "A 75-minute Santa train from Adams on the Hoosac Valley line, with Christmas music."
+  }
  },
  "ma-carver": {
   "lede": "Edaville's Winter Wonderland in Carver is a holiday festival built around a train: every ticket includes rides on the Holiday Express through acres of lights, plus ice skating, carriage rides, ponies and a petting zoo, Santa, an artisan market, live shows and new rides. It is open weekends through December 27, 2026, Fridays 4:00 to 9:00 pm, Saturdays 2:00 to 9:00 pm and Sundays 3:00 to 7:30 pm. General admission is $38.15 a person, fees included. Every December weekend date was open when this page was checked.",

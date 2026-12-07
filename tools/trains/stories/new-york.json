@@ -198,7 +198,8 @@
    "https://adirondackrr.com/utica/return-santa-to-the-north-pole/",
    "https://en.wikipedia.org/wiki/Union_Station_(Utica,_New_York)",
    "https://en.wikipedia.org/wiki/Adirondack_Railroad",
-   "https://fareharbor.com/embeds/book/adirondackrr/items/371547/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/adirondackrr/items/371547/?full-items=yes&flow=no",
+   "https://adirondackrr.com/"
   ],
   "checked": "2026-12-04",
   "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking.",
@@ -280,7 +281,73 @@
    ]
   },
   "share_pitch": "The Polar Express from Utica's Union Station: a show in the station lobby, then a train ride with cocoa, cookies and the story, where Santa boards and gives every rider a silver bell, about two hours in all.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Adirondack Railroad",
+   "credit_url": "https://adirondackrr.com/",
+   "social": "ny-utica-social",
+   "photos": [
+    {
+     "file": "ny-utica-1",
+     "w": 1500,
+     "h": 2000,
+     "alt": "Aisle of a passenger car with red seats, blue-covered tables and garland along the luggage racks",
+     "cap": "Red seats and blue-covered tables in a car trimmed with garland."
+    },
+    {
+     "file": "ny-utica-2",
+     "w": 960,
+     "h": 505,
+     "max": 960,
+     "alt": "Silver Adirondack Railroad passenger cars on a station track as snow falls, with parked cars beside it",
+     "cap": "Adirondack Railroad passenger cars in falling snow."
+    },
+    {
+     "file": "ny-utica-3",
+     "w": 2000,
+     "h": 1127,
+     "alt": "The grand waiting room of Utica's Union Station with marble columns, wooden benches and a skylight ceiling",
+     "cap": "Utica's Union Station, where the evening begins with an opening scene in the lobby."
+    },
+    {
+     "file": "ny-utica-4",
+     "w": 1500,
+     "h": 2000,
+     "alt": "Long passenger car with striped seats facing tables covered in blue cloths, garland along the windows",
+     "cap": "Seats facing tables in a car decorated with garland."
+    },
+    {
+     "file": "ny-utica-5",
+     "w": 1500,
+     "h": 2000,
+     "alt": "Green and patterned seats facing each other across a small blue-covered table by a train window",
+     "cap": "Facing seats around a small table by the window."
+    },
+    {
+     "file": "ny-utica-6",
+     "w": 1500,
+     "h": 2000,
+     "alt": "Two pairs of tan seats facing each other across a small blue-covered table beside red curtains",
+     "cap": "Tan seats around a small table, with red curtains at the windows."
+    },
+    {
+     "file": "ny-utica-7",
+     "w": 2000,
+     "h": 1500,
+     "alt": "Lounge car with orange and blue armchairs, round metal side tables and large windows",
+     "cap": "A lounge car with armchairs and side tables."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: polar express utica ny is the top query by far (418 impressions, 4 clicks, position 6.7), followed by utica polar express (124), polar express utica (104) and polar express utica ny tickets (23). The page path is a licensed Polar Express ride, so the name is used.",
+   "titles": [
+    "Polar Express Utica NY {year}: {from}",
+    "Polar Express Utica NY {year}: Adirondack Railroad Tickets",
+    "Utica Christmas Train {year}: The Polar Express Train Ride"
+   ],
+   "lead": "A two-hour Polar Express evening from Utica's Union Station, with Santa on board."
+  }
  },
  "ny-medina": {
   "lede": "Western New York's Polar Express leaves the Medina Railroad Museum at 530 West Avenue, which is housed in the New York Central's 300-foot freight house of 1905, the building where four of the 22 freight doors once shipped Heinz pickles. The round trip takes an hour to an hour and a quarter, out into the countryside to a North Pole where Santa is waiting.",
@@ -440,7 +507,7 @@
   "tip": "Driving with a baby? A parent with an infant can follow the trolley to the North Pole by car; ask for the vehicle ticket at check-in."
  },
  "ny-arcade": {
-  "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 date is already sold out: when this was checked, Sunday December 6 was the only day with seats left.",
+  "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 train is sold out: when this was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13.",
   "sections": [
    {
     "h": "Dates, seats and prices",
@@ -491,7 +558,9 @@
    "https://fareharbor.com/embeds/book/arcadeandatticarailroad/?full-items=yes&flow=514187",
    "https://www.aarailroad.com/faqs-and-policies/",
    "https://www.aarailroad.com/our-history/",
-   "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/2026/12/?full-items=yes&flow=no",
+   "https://www.aarailroad.com/photo-gallery/"
   ],
   "checked": "2026-12-02",
   "media": {
@@ -504,24 +573,55 @@
      "w": 1274,
      "h": 956,
      "max": 1274,
+     "alt": "Families walking beside orange passenger cars toward a depot trimmed in Christmas lights on a snowy night",
+     "cap": "Riders head along the train toward the lit Arcade depot on a snowy night."
+    },
+    {
+     "file": "ny-arcade-2",
+     "w": 1274,
+     "h": 956,
+     "max": 1274,
      "alt": "The orange Arcade and Attica depot in falling snow at night, with a lit Christmas tree, a red sleigh and colored lights",
      "cap": "The Arcade and Attica depot on Main Street, lit for Christmas in the snow."
     },
     {
-     "file": "ny-arcade-2",
-     "w": 1273,
-     "h": 955,
-     "max": 1273,
-     "alt": "The Arcade and Attica depot under a streetlight in heavy snow, beside a lit Christmas tree and a red sleigh",
-     "cap": "Snow falls on the decorated Arcade depot at night."
+     "file": "ny-arcade-3",
+     "w": 1274,
+     "h": 956,
+     "max": 1274,
+     "alt": "Inside a vintage coach: rows of olive green seats under red Christmas garland and lights",
+     "cap": "A vintage coach trimmed with garland for Christmas."
     },
     {
-     "file": "ny-arcade-3",
+     "file": "ny-arcade-4",
+     "w": 1274,
+     "h": 956,
+     "max": 1274,
+     "alt": "The snowy steps and lit vestibules between orange passenger cars 311 and 312 at night",
+     "cap": "The lit doorways between cars 311 and 312 on a winter night."
+    },
+    {
+     "file": "ny-arcade-5",
+     "w": 810,
+     "h": 1080,
+     "max": 810,
+     "alt": "An orange and black Arcade and Attica diesel locomotive on a street crossing in falling snow at night",
+     "cap": "An Arcade and Attica diesel in the snow on a winter night."
+    },
+    {
+     "file": "ny-arcade-6",
      "w": 1255,
      "h": 956,
      "max": 1255,
      "alt": "Snowy tracks at night between buildings trimmed with colored lights, with an orange caboose in the distance",
      "cap": "Snow-covered tracks and a caboose in the Arcade yard at night."
+    },
+    {
+     "file": "ny-arcade-7",
+     "w": 1280,
+     "h": 709,
+     "alt": "A small pink wooden station with a Curriers sign beside the tracks and an open car in summer",
+     "cap": "The Curriers station, photographed in summer."
     }
    ]
   },
@@ -558,7 +658,16 @@
    ]
   },
   "share_pitch": "A heated train ride from Arcade to a North Pole stop at Curriers, where kids visit Santa, see the reindeer, mail their wish lists and explore the Elf House, about two hours and twenty minutes in all.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: one query, 'santa's wonderland express arcade ny' (5 impressions, 1 click, position 7.2), so the titles lead with Arcade and the ride's name.",
+   "titles": [
+    "Arcade Santa's Wonderland Express {year}: {from}",
+    "Arcade NY Santa's Wonderland Express {year}",
+    "Arcade Christmas Train {year}: Santa's Wonderland Express"
+   ],
+   "lead": "A heated train from Arcade to a North Pole at Curriers to visit Santa and the reindeer."
+  }
  },
  "ny-arkville": {
   "lede": "The Delaware and Ulster Railroad in Arkville has not listed a Santa train for 2026. Its Santa's Silver Sleigh ran from the Arkville depot in past Decembers, but when this page was checked the railroad's ticket page offered only its summer and fall scenic rides, and its events page was empty. Treat this as not running this season unless the railroad announces otherwise.",
@@ -682,38 +791,38 @@
     {
      "file": "ny-corinth-2",
      "w": 1600,
-     "h": 1000,
-     "alt": "Small Corinth station building covered in colored lights at night, a locomotive and lit tree behind it",
-     "cap": "The Corinth station lit up for Christmas after dark."
-    },
-    {
-     "file": "ny-corinth-3",
-     "w": 1600,
      "h": 1200,
      "alt": "Green and yellow diesel locomotive pulling a train along snowy tracks through the woods",
      "cap": "The train on a snow-covered line through the Adirondack woods."
     },
     {
+     "file": "ny-corinth-3",
+     "w": 1600,
+     "h": 1000,
+     "alt": "Small Corinth station building covered in colored lights at night, a locomotive and lit tree behind it",
+     "cap": "The Corinth station lit up for Christmas after dark."
+    },
+    {
      "file": "ny-corinth-4",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa and a conductor on a covered open-air car with snow on the benches",
+     "cap": "Santa and a conductor on the open-air car."
+    },
+    {
+     "file": "ny-corinth-5",
      "w": 1600,
      "h": 1200,
      "alt": "Santa standing in the aisle of a coach decorated with garland and candy cane bows",
      "cap": "Santa in the aisle of a decorated coach."
     },
     {
-     "file": "ny-corinth-5",
-     "w": 771,
-     "h": 1024,
-     "max": 771,
-     "alt": "Santa waving beside a table car with garland over the windows",
-     "cap": "Santa waves from a table car with garland over the windows."
-    },
-    {
      "file": "ny-corinth-6",
-     "w": 1600,
-     "h": 1200,
-     "alt": "Santa and a conductor on a covered open-air car with snow on the benches",
-     "cap": "Santa and a conductor on the open-air car."
+     "w": 1179,
+     "h": 1228,
+     "max": 1179,
+     "alt": "Santa waving beside a wooden table with metal chairs in a car hung with garland and candy cane decorations",
+     "cap": "Santa in the First Class car, with its tables and chairs."
     }
    ]
   },
@@ -735,7 +844,9 @@
       "Tables for up to four",
       "Pick your seats when you book",
       "Private table for 4 is $200"
-     ]
+     ],
+     "photo": "ny-corinth-6",
+     "photo_alt": "A First Class table with metal chairs in a car decorated for Christmas"
     },
     {
      "name": "Lounge Car Spier Falls",
@@ -760,7 +871,9 @@
      "facts": [
       "Roomy coach seats",
       "Lap tickets for ages 1 to 3"
-     ]
+     ],
+     "photo": "ny-corinth-5",
+     "photo_alt": "Roomy dark coach seats in the Deluxe Coach decorated with garland and candy cane bows"
     },
     {
      "name": "Private Caboose",
@@ -803,7 +916,16 @@
    ]
   },
   "share_pitch": "An hour-long Christmas train from Corinth into the snowy Southern Adirondacks, with Santa visiting the cars and candy canes, cookies and hot chocolate for the kids.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: candy cane express corinth (127 impressions, position 4.5) and candy cane express saratoga (96 impressions) lead, then corinth christmas train (37 impressions, 2 clicks).",
+   "titles": [
+    "Candy Cane Express Corinth {year}: {from}",
+    "Candy Cane Express {year}, Saratoga Corinth & Hudson Railway",
+    "Corinth Christmas Train {year}: Candy Cane Express"
+   ],
+   "lead": "A 60-minute Santa train from Corinth through the Southern Adirondacks and back."
+  }
  },
  "ny-gowanda": {
   "lede": "The New York and Lake Erie Railroad's Santa Express is a one-hour round trip from the depot at 50 Commercial Street in Gowanda, in Cattaraugus County south of Buffalo. Santa walks from car to car greeting children and handing each one a small gift, with holiday music and decorations on board. Tickets are $24 for adults and $20 for children, and it runs on only four December days.",
@@ -858,7 +980,8 @@
    "https://fareharbor.com/embeds/book/nylerr/items/263027/calendar/?ref=https%3A%2F%2Fnylerailroad.com",
    "https://nylerailroad.com/faq/",
    "https://nylerailroad.com/about-us/",
-   "https://fareharbor.com/embeds/book/nylerr/items/263027/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/nylerr/items/263027/?full-items=yes&flow=no",
+   "https://nylerailroad.com/photos/"
   ],
   "checked": "2026-12-02",
   "media": {
@@ -868,13 +991,60 @@
    "photos": [
     {
      "file": "ny-gowanda-1",
-     "w": 721,
-     "h": 379,
-     "max": 721,
-     "alt": "Santa and Mrs. Claus standing in front of a blue and yellow New York and Lake Erie locomotive",
-     "cap": "Santa and Mrs. Claus beside one of the railroad's blue and yellow locomotives."
+     "w": 828,
+     "h": 686,
+     "max": 828,
+     "alt": "Blue and yellow locomotive 6764 with a Christmas wreath on its nose, headlights on, among bare winter trees",
+     "cap": "Locomotive 6764 wears a wreath for the Santa Express."
+    },
+    {
+     "file": "ny-gowanda-2",
+     "w": 1728,
+     "h": 1296,
+     "alt": "The blue and yellow train at a snowy station platform with a crowd of passengers waiting beside it",
+     "cap": "Passengers gather by the train at the depot on a snowy day."
+    },
+    {
+     "file": "ny-gowanda-3",
+     "w": 960,
+     "h": 640,
+     "max": 960,
+     "alt": "Blue and yellow locomotive 6758 coming out of a stone tunnel with its headlights on",
+     "cap": "The train leaves a stone tunnel on the line."
+    },
+    {
+     "file": "ny-gowanda-4",
+     "w": 960,
+     "h": 640,
+     "max": 960,
+     "alt": "The blue and yellow train rounding a curve through bare late-fall woods",
+     "cap": "The New York and Lake Erie train in the woods."
+    },
+    {
+     "file": "ny-gowanda-5",
+     "w": 1554,
+     "h": 909,
+     "alt": "Two blue and yellow locomotives reflected in still water beside the track under a cloudy sky",
+     "cap": "New York and Lake Erie locomotives reflected in a pond."
+    },
+    {
+     "file": "ny-gowanda-6",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Blue and yellow locomotive 6758 leaving a stone tunnel among autumn trees",
+     "cap": "Locomotive 6758 at the tunnel in fall."
     }
-   ]
+   ],
+   "video": {
+    "yt": "1XHUfj-x3Dg",
+    "title": "New York & Lake Erie Santa Express",
+    "mins": "2 minutes",
+    "posted": "2026-02-06",
+    "duration": "PT2M15S",
+    "desc": "The New York and Lake Erie Railroad's own video of its Santa Express Christmas train.",
+    "poster": "ny-gowanda-video"
+   }
   },
   "seats": {
    "title": "Which tickets to book",
@@ -942,7 +1112,16 @@
    ]
   },
   "share_pitch": "An hour-long round trip from Gowanda on a decorated train where Santa walks car to car and gives every child a small gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'santa express train gowanda ny' is the top query (41 impressions, 2 clicks), then 'gowanda santa train' (34) and 'gowanda christmas train ride' (19).",
+   "titles": [
+    "Gowanda Santa Express Train {year}: {from}",
+    "Gowanda Santa Express Train Ride {year}",
+    "Gowanda Christmas Train Ride {year}: Santa Express"
+   ],
+   "lead": "A one-hour round trip from the Gowanda depot, with Santa greeting every child on board."
+  }
  },
  "ny-milford": {
   "lede": "The Cooperstown and Charlotte Valley Railroad's Santa Claus Express is a two and a half hour daytime ride from the restored 1869 depot at 136 East Main Street in Milford, 10 miles round trip along the upper Susquehanna, with Santa, Mrs. Claus and their helpers entertaining the children in a train lit and decorated inside and out. One detail to plan for: you can bring your own small gift for Santa to hand your child on board.",
@@ -1034,7 +1213,51 @@
    ]
   },
   "share_pitch": "A two and a half hour decorated train ride from Milford with Santa, Mrs. Claus, holiday music and treats, where Santa hands each child a gift you drop off at the depot beforehand.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Cooperstown and Charlotte Valley Railroad",
+   "credit_url": "https://www.cooperstowntrain.com/",
+   "social": "ny-milford-social",
+   "photos": [
+    {
+     "file": "ny-milford-1",
+     "w": 2560,
+     "h": 1920,
+     "alt": "Santa handing a wrapped gift to riders at a table in a coach hung with red and green tinsel",
+     "cap": "Santa hands out a gift in a decorated coach on the Santa Claus Express."
+    },
+    {
+     "file": "ny-milford-2",
+     "w": 1356,
+     "h": 1021,
+     "alt": "Red and yellow striped diesel locomotives beside the yellow Milford depot on a sunny day",
+     "cap": "Cooperstown and Charlotte Valley locomotives at the Milford depot."
+    },
+    {
+     "file": "ny-milford-3",
+     "w": 2560,
+     "h": 1706,
+     "alt": "Black and yellow diesel locomotive pulling passenger cars through autumn woods with steam rising",
+     "cap": "The train on the line through the woods in fall."
+    },
+    {
+     "file": "ny-milford-4",
+     "w": 2027,
+     "h": 1520,
+     "alt": "Railroad track running past a trackside pavilion and fence toward wooded hills in fall color",
+     "cap": "The railroad's track below the hills in fall."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, the ride's name and Christmas train.",
+   "titles": [
+    "Milford NY Santa Claus Express {year}: {from}",
+    "Milford NY Santa Claus Express Train {year}",
+    "Milford NY Christmas Train {year}: Santa Claus Express"
+   ],
+   "lead": "A 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna."
+  }
  },
  "ny-nyc": {
   "lede": "The Holiday Nostalgia Train is a run of 1930s subway cars, with rattan seats, ceiling fans, old roll signs and Miss Subways ads, that the New York Transit Museum and MTA New York City Transit put into regular service on Sundays between Thanksgiving and New Year's. It runs from 10 am to 5 pm between 2 Av-Houston St on the uptown F and 96 St-2 Av on the Q, and the ride costs nothing beyond your normal subway fare.",

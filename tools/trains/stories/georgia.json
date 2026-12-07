@@ -57,7 +57,8 @@
    "https://fareharbor.com/embeds/book/brscenic/items/?flow=1480052&full-items=yes",
    "https://brscenic.com/faqs/",
    "https://brscenic.com/about/",
-   "https://fareharbor.com/embeds/book/brscenic/items/668055/"
+   "https://fareharbor.com/embeds/book/brscenic/items/668055/",
+   "https://brscenic.com/"
   ],
   "checked": "2026-12-02",
   "media": {
@@ -67,19 +68,49 @@
    "photos": [
     {
      "file": "ga-blueridge-1",
-     "w": 650,
-     "h": 342,
-     "max": 650,
-     "alt": "Santa and Mrs. Claus waving from the front of red locomotive 8705, decorated with a wreath, as families watch",
-     "cap": "Santa and Mrs. Claus ride up front on locomotive 8705 as families wave from the platform."
+     "w": 1080,
+     "h": 1080,
+     "max": 1080,
+     "alt": "Santa and Mrs. Claus waving from the front of red locomotive 8705, decorated with a wreath, as a crowd watches",
+     "cap": "Santa and Mrs. Claus wave from the front of locomotive 8705."
     },
     {
      "file": "ga-blueridge-2",
+     "w": 2000,
+     "h": 2500,
+     "alt": "Dark blue locomotive 7529 with a lit wreath and string lights, leading a train through bare winter trees",
+     "cap": "Locomotive 7529 dressed in a wreath and lights for the holidays."
+    },
+    {
+     "file": "ga-blueridge-3",
+     "w": 2000,
+     "h": 2500,
+     "alt": "Blue locomotive 4631 with a wreath at the Blue Ridge depot, next to an inflatable reindeer on the platform",
+     "cap": "A wreath-decorated train waits at the Blue Ridge depot."
+    },
+    {
+     "file": "ga-blueridge-4",
      "w": 1090,
      "h": 1454,
      "max": 1090,
-     "alt": "Inside a closed coach with red padded seats facing each other, garland and colored lights along the walls",
-     "cap": "A closed coach decorated with garland and lights, with seats in facing groups of four."
+     "alt": "Inside a closed coach with red padded seats facing each other, garland and lights along the ceiling",
+     "cap": "A closed coach trimmed with garland and lights."
+    },
+    {
+     "file": "ga-blueridge-5",
+     "w": 1027,
+     "h": 683,
+     "max": 1027,
+     "alt": "Inside a closed coach with pairs of red padded seats facing each other and ceiling fans",
+     "cap": "A closed coach, with seats in facing pairs."
+    },
+    {
+     "file": "ga-blueridge-6",
+     "w": 1080,
+     "h": 1080,
+     "max": 1080,
+     "alt": "Dark blue locomotive 7529 and passenger cars beside a lightly snow-covered platform",
+     "cap": "Locomotive 7529 at the platform after a light snow."
     }
    ]
   },
@@ -111,7 +142,16 @@
    ]
   },
   "share_pitch": "A one-hour Christmas train from the Blue Ridge depot with holiday music, The Night Before Christmas, a chance to see Santa, and a jingle bell and candy cane for each child.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow the Springdale pattern with Blue Ridge Christmas Train and the ride's name, Holiday Express.",
+   "titles": [
+    "Blue Ridge Holiday Express Train {year}: {from}",
+    "Blue Ridge Holiday Express Christmas Train {year}",
+    "Blue Ridge Christmas Train {year}: Holiday Express"
+   ],
+   "lead": "A one-hour Christmas train from the Blue Ridge depot with Santa, carols and a story."
+  }
  },
  "ga-candycane": {
   "lede": "The SAM Shortline's Candy Cane Express is a daytime Christmas excursion with Santa on board, from Georgia Veterans State Park near Cordele to the small town of Plains and back, with a two-hour stop in Plains to explore. It runs on just two days, Friday December 4 and Saturday December 5, 2026, with one train each day at 10 am.",
@@ -427,7 +467,8 @@
   "sources": [
    "https://azaleasprinter.com/train-rides/santa-train-ride-in-nashville-ga/",
    "https://azaleasprinter.com/about-us/",
-   "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/"
+   "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
+   "https://azaleasprinter.com/"
   ],
   "checked": "2026-12-04",
   "seats": {
@@ -506,7 +547,44 @@
    ]
   },
   "share_pitch": "A two-hour Christmas train round trip from Nashville, Georgia, with unlimited hot cocoa and one-on-one time with Santa for each family.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Azalea Sprinter",
+   "credit_url": "https://azaleasprinter.com/",
+   "social": "ga-nashville-santa-train-social",
+   "photos": [
+    {
+     "file": "ga-nashville-santa-train-1",
+     "w": 2000,
+     "h": 1333,
+     "alt": "Blue and silver streamlined locomotive 5000 leading silver passenger cars past a puddle beside the tracks",
+     "cap": "The Azalea Sprinter's blue locomotive 5000 at the head of its passenger cars."
+    },
+    {
+     "file": "ga-nashville-santa-train-2",
+     "w": 2000,
+     "h": 1052,
+     "alt": "Blue diesel locomotive 7005 pulling a blue car and silver passenger cars along a grassy, tree-lined track",
+     "cap": "The Azalea Sprinter train on a tree-lined stretch of track."
+    },
+    {
+     "file": "ga-nashville-santa-train-3",
+     "w": 2000,
+     "h": 891,
+     "alt": "Blue locomotive 7005 and passenger cars seen from track level against a clear blue sky",
+     "cap": "Locomotive 7005 with the Azalea Sprinter's coaches."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: the only query is santa train nashville ga (8 impressions, 1 click, position 3.2), so titles lead with it; the GA keeps it apart from Nashville, Tennessee.",
+   "titles": [
+    "Santa Train Nashville GA {year}: {from}",
+    "Santa Train Nashville GA {year}: Azalea Sprinter",
+    "Nashville GA Christmas Train {year}: Azalea Sprinter"
+   ],
+   "lead": "A two-hour Santa train round trip from Nashville, Georgia, with unlimited hot cocoa."
+  }
  },
  "ga-plains": {
   "lede": "The SAM Shortline's Plains Christmas Lighting train ran on Saturday, November 28, 2026: an evening trip from Georgia Veterans State Park near Cordele to Plains, with Santa on board for the ride out and a two-hour layover for the town's Christmas activities. It is over for this year. The railroad's two December Santa trains, the Candy Cane Express and the Cordele Holiday Train, have their own pages here.",

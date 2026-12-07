@@ -221,7 +221,16 @@
      "alt": "A conductor in a black cap chatting with riders in a coach decorated with lights and tinsel",
      "cap": "A uniformed conductor talks with passengers in a decorated coach."
     }
-   ]
+   ],
+   "video": {
+    "yt": "eA7U1LwheGw",
+    "title": "Santa Express 2018",
+    "mins": "2 minutes",
+    "posted": "2018-11-24",
+    "duration": "PT2M16S",
+    "desc": "A Mid-Continent Railway Museum video from the first day of its 2018 Santa Express, with the vintage train boarding at the North Freedom depot.",
+    "poster": "wi-north-freedom-video"
+   }
   },
   "expect": {
    "title": "What to expect",
@@ -256,7 +265,16 @@
    ]
   },
   "share_pitch": "A 55-minute ride in decorated 100-year-old coaches near North Freedom where Santa stops at every family's seat, plus time in the museum's train sheds after.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, Santa Express and Christmas train.",
+   "titles": [
+    "North Freedom Santa Express Train {year}: {from}",
+    "North Freedom Santa Express Train {year}",
+    "North Freedom Christmas Train {year}: Santa Express"
+   ],
+   "lead": "A 55-minute Santa train in early-1900s coaches at Mid-Continent Railway Museum."
+  }
  },
  "wi-trego": {
   "lede": "The Wisconsin Great Northern Railroad's Santa Pizza Train is a 2-hour ride from N6639 Dilly Lake Road, Trego, with a personal pizza cooked on board, a first drink, a visit with Santa in his private car for photos, and a cookie and hot chocolate on the way back. Adults are $50 and children 2 to 12 are $40. December 12 and 13 were sold out when this page was checked. Online, only the 5:00 pm trains on Saturdays, December 5 and 19, could be booked; the 11:00 am and 2:00 pm trains said call to book.",

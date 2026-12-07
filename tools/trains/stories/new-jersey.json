@@ -285,7 +285,8 @@
    "https://www.seashorelines.org/the-santa-express",
    "https://www.seashorelines.org/faqs-the-santa-express",
    "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
-   "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/?full-items=yes&flow=no",
+   "https://www.seashorelines.org/"
   ],
   "checked": "2026-12-02",
   "book": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
@@ -298,15 +299,52 @@
      "file": "nj-cape-may-county-1",
      "w": 1600,
      "h": 1067,
-     "alt": "Santa in a red velvet suit standing in front of silver Seashore Lines rail cars on a sunny day",
-     "cap": "Santa outside the Seashore Lines' silver cars."
+     "alt": "Santa in a red suit with arms spread beside a silver Seashore Lines passenger car on a sunny day",
+     "cap": "Santa beside one of the Seashore Lines' silver cars."
     },
     {
      "file": "nj-cape-may-county-2",
+     "w": 873,
+     "h": 583,
+     "max": 873,
+     "alt": "A crowd of families lined up along a rope by the track as a silver rail car with a wreath on its front arrives",
+     "cap": "Families wait trackside as the Santa Express pulls in."
+    },
+    {
+     "file": "nj-cape-may-county-3",
+     "w": 900,
+     "h": 506,
+     "max": 900,
+     "alt": "Inside a lounge car with red and teal armchairs, small tables and Christmas garland over the windows",
+     "cap": "Christmas garland in a lounge car on the Santa Express."
+    },
+    {
+     "file": "nj-cape-may-county-4",
+     "w": 2000,
+     "h": 1124,
+     "alt": "A blue and white locomotive by the small yellow Tuckahoe station, with the Tuckahoe water tower behind",
+     "cap": "A Seashore Lines locomotive at Tuckahoe station."
+    },
+    {
+     "file": "nj-cape-may-county-5",
+     "w": 2000,
+     "h": 1124,
+     "alt": "The Richland station sign and ticket office sign with an American flag, a blue locomotive in the background",
+     "cap": "Richland station, the Santa Express's other boarding point."
+    },
+    {
+     "file": "nj-cape-may-county-6",
+     "w": 2000,
+     "h": 1333,
+     "alt": "A blue Seashore Lines locomotive and a silver car crossing a road between snowy pine woods",
+     "cap": "A Seashore Lines train crosses a road in the snow."
+    },
+    {
+     "file": "nj-cape-may-county-7",
      "w": 1344,
      "h": 1080,
-     "alt": "Santa seated with a family inside a coach decorated with garland and string lights",
-     "cap": "Santa visits riders inside one of the decorated coaches."
+     "alt": "Santa seated in a train car decorated with garland and lights, with a family gathered around him",
+     "cap": "A family with Santa on board."
     }
    ]
   },
@@ -343,7 +381,16 @@
    ]
   },
   "share_pitch": "An 85-minute round trip on the Seashore Lines from Tuckahoe where Santa walks through the decorated coaches to visit each child.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'tuckahoe christmas train' leads (26 impressions), then the ride's name 'seashore lines santa express' (23 impressions, 5 clicks, the most clicks) and 'richland santa train'.",
+   "titles": [
+    "Tuckahoe Christmas Train {year}: Santa Express {from}",
+    "Seashore Lines Santa Express {year}: Tuckahoe, Richland",
+    "Richland and Tuckahoe Santa Train {year}: Santa Express"
+   ],
+   "lead": "An 85-minute Santa train from Richland or Tuckahoe, with Santa visiting every child."
+  }
  },
  "nj-flemington": {
   "lede": "The Black River and Western Santa Express from Flemington is almost sold out: when this page was checked, the booking calendar showed seats only on Friday, December 18, 2026, at 11:45 am, 2:00, 4:15 and 6:30 pm, and the two later trains were down to their last few spots. Every other remaining date was full. If December 18 works, book now.",
@@ -465,7 +512,7 @@
   "checked": "2026-12-02"
  },
  "nj-woodstown": {
-  "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. When this page was checked, coach seats at $45 were still on sale for December 4, 6, 11, 13 and 18 to 23, 2026; December 5 and 12 were full in coach.",
+  "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. Coach seats are $45 for adults, $35 for children 4 to 12 and $5 for toddlers. When this page was checked on December 7, 2026, coach was still on sale for December 11 and 18 to 23.",
   "sections": [
    {
     "h": "Times and seats",
@@ -520,7 +567,10 @@
   "sources": [
    "https://woodstowncentral.com/santa-claus-special",
    "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
-   "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/calendar/2026/12/?full-items=yes&flow=no",
+   "https://woodstowncentral.com/",
+   "https://woodstowncentral.com/santa-claus-special/"
   ],
   "checked": "2026-12-02",
   "book": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
@@ -532,16 +582,30 @@
     {
      "file": "nj-woodstown-1",
      "w": 1600,
-     "h": 1200,
-     "alt": "Santa leaning out of the open window of a dark green vintage passenger car, smiling",
-     "cap": "Santa leans out of a Woodstown Central coach window."
+     "h": 800,
+     "alt": "Santa waving to riders in a vintage car hung with garland, red bows and lights",
+     "cap": "Santa makes his way through a decorated car."
     },
     {
      "file": "nj-woodstown-2",
      "w": 1600,
      "h": 1200,
+     "alt": "Santa leaning out of the open window of a dark green vintage passenger car",
+     "cap": "Santa waves from the window of a vintage coach."
+    },
+    {
+     "file": "nj-woodstown-3",
+     "w": 1600,
+     "h": 1200,
      "alt": "Inside a restored vintage coach with rows of red velvet seats and a long center aisle",
-     "cap": "The red seats of a restored Woodstown Central coach."
+     "cap": "Red velvet flip-over seats in a restored coach."
+    },
+    {
+     "file": "nj-woodstown-4",
+     "w": 1800,
+     "h": 720,
+     "alt": "Green Woodstown Central diesel locomotive with a wreath, pulling passenger cars on a track through trees",
+     "cap": "A Woodstown Central diesel brings a train down the line."
     }
    ]
   },
@@ -578,6 +642,15 @@
    ]
   },
   "share_pitch": "An hour-long, 14-mile round trip from South Woodstown Station in a heated vintage coach, where Santa visits every family and gives each child a gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow the Springdale pattern with Woodstown Christmas Train and the ride's name, Santa Claus Special.",
+   "titles": [
+    "Woodstown Santa Claus Special Train {year}: {from}",
+    "Woodstown Santa Claus Special Train {year}",
+    "Woodstown Christmas Train {year}: Santa Claus Special"
+   ],
+   "lead": "A 60-minute, 14-mile Santa train from South Woodstown Station in heated vintage cars."
+  }
  }
 }

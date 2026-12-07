@@ -123,7 +123,10 @@
   "sources": [
    "https://hesston.org/ccx",
    "https://fareharbor.com/embeds/book/hesston/items/715919/?full-items=yes&flow=no",
-   "https://hesston.org/plan"
+   "https://hesston.org/plan",
+   "https://hesston.org/",
+   "https://hesston.org/things-to-do",
+   "https://hesston.org/history"
   ],
   "checked": "2026-12-02",
   "book": "https://fareharbor.com/embeds/book/hesston/items/715919/?full-items=yes&flow=no",
@@ -155,7 +158,59 @@
    ]
   },
   "share_pitch": "Santa in a real caboose at the Hesston Steam Museum, with short steam train rides, hot cocoa at the soda fountain and no admission charge.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "Hesston Steam Museum",
+   "credit_url": "https://hesston.org/",
+   "social": "in-hesston-social",
+   "photos": [
+    {
+     "file": "in-hesston-1",
+     "w": 2100,
+     "h": 2254,
+     "alt": "A small steam engine with a wreath and red pilot puffing smoke on a snowy track, with the event name over it",
+     "cap": "A wreath-trimmed steam engine on the Santa's Candy Cane Express, from the museum's event page."
+    },
+    {
+     "file": "in-hesston-2",
+     "w": 2048,
+     "h": 1365,
+     "alt": "A steam train beside a tan wooden depot with a crowd of visitors waiting on the grass",
+     "cap": "Visitors line up beside the depot as a steam train pulls in."
+    },
+    {
+     "file": "in-hesston-3",
+     "w": 1896,
+     "h": 1148,
+     "alt": "Green steam locomotive No. 2 trailing smoke as it pulls a train around a curve through the woods",
+     "cap": "Locomotive No. 2 on a curve through the woods at Hesston."
+    },
+    {
+     "file": "in-hesston-4",
+     "w": 2048,
+     "h": 1175,
+     "alt": "Volunteers in overalls standing in a row beside steam locomotive No. 2 and a second engine",
+     "cap": "Museum volunteers with locomotive No. 2."
+    },
+    {
+     "file": "in-hesston-5",
+     "w": 1100,
+     "h": 816,
+     "max": 1100,
+     "alt": "A small gray steam engine pulling green open cars past a crowd outside a white building",
+     "cap": "One of the museum's smaller steam trains pulling riders past the crowd."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Hesston, Santa train and the ride's name, Santa's Candy Cane Express.",
+   "titles": [
+    "Hesston Santa's Candy Cane Express {year}: {from}",
+    "Hesston Santa's Candy Cane Express {year}",
+    "Hesston Santa Train {year}: Candy Cane Express"
+   ],
+   "lead": "Short steam train rides and a visit with Santa in a caboose at the Hesston Steam Museum."
+  }
  },
  "in-indianapolis": {
   "lede": "The Snowfall Express is an indoor train ride, not a railroad trip: part of Celebration Crossing at the Indiana State Museum, 650 W. Washington St., downtown Indianapolis. It travels through a snowy forest of woodland animals with music and movement, and it actually snows. Pick it for toddlers or a bitter day; Celebration Crossing is open daily from 10 am to 5 pm through January 3, 2027, except December 25.",
@@ -276,9 +331,8 @@
    "photos": [
     {
      "file": "in-noblesville-1",
-     "w": 749,
-     "h": 394,
-     "max": 749,
+     "w": 2000,
+     "h": 1500,
      "alt": "Nickel Plate Express locomotive with blue holiday lights on the tracks at night between bare trees",
      "cap": "The Nickel Plate Express locomotive lit up for the holiday season."
     },
@@ -312,12 +366,29 @@
     },
     {
      "file": "in-noblesville-6",
+     "w": 940,
+     "h": 598,
+     "max": 940,
+     "alt": "Rows of red striped coach seats under hanging ornaments, garland and colored lights in a train car",
+     "cap": "Coach seats in a car decorated for Christmas, shown by the railroad as its Standard Class seating."
+    },
+    {
+     "file": "in-noblesville-7",
      "w": 1600,
      "h": 1068,
      "alt": "Conductor in a cap chatting with a rider wearing a Santa hat inside a decorated car",
      "cap": "A conductor talks with riders in a crowded holiday car."
     }
-   ]
+   ],
+   "video": {
+    "yt": "3w5WRgdNYlA",
+    "title": "Reindeer Ride- Nov. 25",
+    "mins": "1 minute",
+    "posted": "2018-11-29",
+    "duration": "PT1M16S",
+    "desc": "A 2018 drone video on the Nickel Plate Express's own channel of its Christmas train, then called the Reindeer Ride, leaving Atlanta, Indiana.",
+    "poster": "in-noblesville-video"
+   }
   },
   "seats": {
    "title": "Which tickets to book",
@@ -337,7 +408,9 @@
       "Private 4-seat table with chairs, sold only by the table",
       "Hot chocolate and a holiday cookie",
       "No lap children; every child needs a ticket"
-     ]
+     ],
+     "photo": "in-noblesville-5",
+     "photo_alt": "Tables and chairs in the lounge car under hanging ornaments and lit garland"
     },
     {
      "name": "Diamond Class",
@@ -351,7 +424,9 @@
       "Priority boarding",
       "Hot chocolate in a souvenir mug for each rider",
       "No lap children"
-     ]
+     ],
+     "photo": "in-noblesville-4",
+     "photo_alt": "Booth tables in the Meijer car decorated with ornaments and garland"
     },
     {
      "name": "Standard Class",
@@ -365,7 +440,9 @@
       "Group of 2 is $95; groups of 4 face each other",
       "Odd-numbered groups buy the next size up",
       "Chocolate milk and a holiday cookie"
-     ]
+     ],
+     "photo": "in-noblesville-6",
+     "photo_alt": "Red striped coach seats in a car decorated for Christmas"
     },
     {
      "name": "Private Caboose",
@@ -414,7 +491,16 @@
    ]
   },
   "share_pitch": "A 75-minute holiday train ride from Noblesville with music, a cookie and cocoa or chocolate milk, a letter to Santa, and a visit from Santa on board.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: reindeer express is the top query by far (127 impressions, 4 clicks, position 8), plus noblesville reindeer express, so titles lead with the ride's name and the town.",
+   "titles": [
+    "Reindeer Express Noblesville {year}: {from}",
+    "Reindeer Express {year}: Noblesville Nickel Plate Express",
+    "Noblesville Christmas Train {year}: Reindeer Express"
+   ],
+   "lead": "A 75-minute Santa train from Noblesville toward Arcadia on the Nickel Plate Express."
+  }
  },
  "in-north-judson": {
   "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 5, 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked, but Coach and Economy Coach were still listed for sale.",
@@ -497,7 +583,8 @@
    "https://www.hoosiervalley.org/about-us/what-to-expect",
    "https://www.hoosiervalley.org/about-us",
    "https://www.hoosiervalley.org/about-us",
-   "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/?full-items=yes&flow=no",
+   "https://www.hoosiervalley.org/"
   ],
   "checked": "2026-12-04",
   "media": {
@@ -508,37 +595,36 @@
     {
      "file": "in-north-judson-1",
      "w": 1600,
-     "h": 1205,
-     "alt": "Inside a wood-paneled private railroad car with armchairs, lamps, small Christmas trees and garland",
-     "cap": "The First Class private car, dressed for Christmas with small trees and garland."
+     "h": 964,
+     "alt": "Wood-paneled private rail car with armchairs, lamps, small Christmas trees and garland",
+     "cap": "The museum's private car, dressed for Christmas with small trees and garland."
     },
     {
      "file": "in-north-judson-2",
      "w": 1600,
-     "h": 1205,
-     "alt": "A table with a red cloth inside a wood-paneled rail car, next to a decorated Christmas tree",
-     "cap": "A table and Christmas tree inside the First Class private car."
+     "h": 900,
+     "alt": "The North Judson depot at night with a lit platform, benches and a small red rail speeder on the track",
+     "cap": "The North Judson depot after dark."
     },
     {
      "file": "in-north-judson-3",
-     "w": 1079,
-     "h": 813,
-     "max": 1079,
-     "alt": "A row of gray upholstered armchairs facing large windows in a railroad lounge car",
-     "cap": "Armchairs in the First Class lounge car."
+     "w": 1600,
+     "h": 900,
+     "alt": "Maroon and yellow diesel locomotive pulling passenger cars past trees on a sunny day",
+     "cap": "A Hoosier Valley excursion train on the line out of North Judson."
     },
     {
      "file": "in-north-judson-4",
      "w": 1600,
-     "h": 842,
-     "alt": "The aisle of a vintage coach with green bench seats on both sides",
-     "cap": "Bench seats in one of the museum's coaches."
+     "h": 900,
+     "alt": "Gray and maroon Erie Lackawanna switcher 310 crossing a street at a railroad crossing sign",
+     "cap": "Erie Lackawanna 310 crossing Mulberry Street in North Judson."
     },
     {
      "file": "in-north-judson-5",
      "w": 1600,
-     "h": 1200,
-     "alt": "Rows of reclining coach seats in red, gray and black upholstery",
+     "h": 792,
+     "alt": "Rows of reclining coach seats in red, cream and black upholstery beside large windows",
      "cap": "Reclining seats in the museum's economy coach."
     }
    ]
@@ -573,7 +659,9 @@
      "facts": [
       "Adults are 16 and up",
       "Buy the whole group into the same car to sit together"
-     ]
+     ],
+     "photo": "in-north-judson-5",
+     "photo_alt": "Reclining seats in the Economy Coach"
     }
    ]
   },
@@ -605,7 +693,16 @@
    ]
   },
   "share_pitch": "An hour-long ride from North Judson through the winter countryside where Santa poses for family photos and gives every child a gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: one query, north judson christmas train (13 impressions, 1 click, position 7.8), so the titles lead with North Judson Christmas Train.",
+   "titles": [
+    "North Judson Christmas Train {year}: Santa Trains, {from}",
+    "North Judson Christmas Train {year}: Santa Trains",
+    "North Judson Santa Trains {year}: Hoosier Valley Railroad"
+   ],
+   "lead": "A one-hour Santa train from the North Judson depot through rural northwest Indiana."
+  }
  },
  "in-pleasant-lake": {
   "lede": "The Indiana Christmas Train is a 90-minute round trip from Pleasant Lake, north of Fort Wayne, with Santa visiting every train. It runs on December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and when this page was checked the ticket office showed limited availability on every one of those dates, so if you want it this year, book now.",

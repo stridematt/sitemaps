@@ -105,10 +105,71 @@
    ]
   },
   "share_pitch": "An evening at Gulfport's TrainTastic museum with more than 2 million lights, an outdoor train ride, Santa photos, crafts, hot chocolate and s'mores, at your own pace.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "TrainTastic",
+   "credit_url": "https://traintastic.com/",
+   "social": "ms-gulfport-holiday-lights-social",
+   "photos": [
+    {
+     "file": "ms-gulfport-holiday-lights-1",
+     "w": 2048,
+     "h": 1536,
+     "alt": "A small red open-car train wrapped in colored lights at a covered station with a TrainTastic sign",
+     "cap": "The outdoor train, wrapped in lights, waits at TrainTastic's station."
+    },
+    {
+     "file": "ms-gulfport-holiday-lights-2",
+     "w": 1140,
+     "h": 761,
+     "max": 1140,
+     "alt": "A small steam-style train with riders passing through a tunnel of blue and white lights at night",
+     "cap": "Riders on the holiday train pass through a tunnel of lights."
+    },
+    {
+     "file": "ms-gulfport-holiday-lights-3",
+     "w": 1140,
+     "h": 759,
+     "max": 1140,
+     "alt": "Colored lights on fences, a railroad crossing sign and a covered platform at night",
+     "cap": "The light displays around the outdoor track after dark."
+    },
+    {
+     "file": "ms-gulfport-holiday-lights-4",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Santa waving from a green chair beside a man in a conductor's uniform, with Christmas trees and toys around them",
+     "cap": "Santa and a conductor at the Santa photo set."
+    },
+    {
+     "file": "ms-gulfport-holiday-lights-5",
+     "w": 2656,
+     "h": 1992,
+     "alt": "A model steam locomotive passing small snowy buildings and trees on a model railroad layout",
+     "cap": "A model train runs through a winter scene inside the museum."
+    },
+    {
+     "file": "ms-gulfport-holiday-lights-6",
+     "w": 1536,
+     "h": 2048,
+     "alt": "A railroad crossing sign wrapped in colored lights, with lit candy canes and arches behind it at dusk",
+     "cap": "A lit crossing sign and candy canes along the outdoor track."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: one query, 'christmas train mississippi', with 108 impressions and 6 clicks at position 4.7, so the titles lead with those words and add Gulfport and the event name.",
+   "titles": [
+    "Christmas Train Mississippi {year}: {from}",
+    "Christmas Train Mississippi {year}: Gulfport Holiday Lights",
+    "Gulfport Christmas Train {year}: Holiday Lights at TrainTastic"
+   ],
+   "lead": "An evening of 2 million lights, a holiday train ride and Santa at TrainTastic in Gulfport."
+  }
  },
  "ms-gulfport": {
-  "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, the three Sunday nights, December 6, 13 and 20, were sold out, and only Thursday, December 10 and Thursday, December 17 could still be booked.",
+  "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, Thursday, December 10 and 17, Sunday, December 13 and 20, and Tuesday, December 22 could all still be booked.",
   "sections": [
    {
     "h": "Prices",
@@ -180,7 +241,8 @@
    "https://traintastic.com/holiday-events-gulfport/",
    "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
    "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539",
-   "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/2026/12/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
@@ -212,6 +274,54 @@
    ]
   },
   "share_pitch": "A pajama night at Gulfport's model train museum with train rides, including an outdoor train, sock skating, cocoa and s'mores, and Santa calling each child up for a keepsake bell.",
-  "lightframe": true
+  "lightframe": true,
+  "media": {
+   "credit": "TrainTastic",
+   "credit_url": "https://traintastic.com/",
+   "social": "ms-gulfport-social",
+   "photos": [
+    {
+     "file": "ms-gulfport-1",
+     "w": 1140,
+     "h": 761,
+     "max": 1140,
+     "alt": "A small red and cream ride-on train carrying riders through an arched tunnel of blue and white lights at night",
+     "cap": "TrainTastic's outdoor train runs through a tunnel of lights."
+    },
+    {
+     "file": "ms-gulfport-2",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Santa and a man in a blue conductor uniform waving from a gold chair among Christmas trees and wrapped gifts",
+     "cap": "Santa and a conductor in TrainTastic's Christmas set."
+    },
+    {
+     "file": "ms-gulfport-3",
+     "w": 1226,
+     "h": 1208,
+     "max": 1226,
+     "alt": "Santa, an elf and a child in pajamas posing in front of a snowy painted train backdrop",
+     "cap": "Santa and an elf greet a young guest in pajamas at the Polar Experience."
+    },
+    {
+     "file": "ms-gulfport-4",
+     "w": 1140,
+     "h": 759,
+     "max": 1140,
+     "alt": "TrainTastic's outdoor grounds at night with a railroad crossing sign, fences and buildings outlined in colored lights",
+     "cap": "The museum's outdoor grounds lit up for the holidays."
+    }
+   ]
+  },
+  "seo": {
+   "why": "Search Console, last 90 days: the only query is polar express mississippi (7 impressions, 1 click, position 2.7). This is not a licensed Polar Express ride, so titles use the event's own name, The Polar Experience, with Gulfport and TrainTastic.",
+   "titles": [
+    "Gulfport Polar Experience {year}: {from}",
+    "The Polar Experience {year} at TrainTastic, Gulfport MS",
+    "Gulfport Christmas Train {year}: The Polar Experience"
+   ],
+   "lead": "A pajama night of train rides, Santa and a bell ceremony at Gulfport's TrainTastic."
+  }
  }
 }

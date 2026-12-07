@@ -103,47 +103,70 @@
    "photos": [
     {
      "file": "az-williams-1",
+     "w": 1920,
+     "h": 1080,
+     "alt": "A conductor and a chef with a lantern beside the dark blue train as a girl in pajamas hands over a golden ticket",
+     "cap": "A golden ticket is checked beside the train before boarding."
+    },
+    {
+     "file": "az-williams-2",
+     "w": 2560,
+     "h": 1439,
+     "alt": "Aerial view of lit red buildings, a Christmas tree, Santa's sleigh and reindeer figures at night",
+     "cap": "The railway's North Pole, lit up at night."
+    },
+    {
+     "file": "az-williams-3",
      "w": 1450,
      "h": 875,
      "alt": "Two chefs holding trays of hot chocolate beside a conductor inside a coach hung with garland and lights",
      "cap": "Chefs bring trays of hot chocolate through a decorated coach."
     },
     {
-     "file": "az-williams-2",
+     "file": "az-williams-4",
      "w": 1600,
      "h": 907,
      "alt": "A conductor with a lantern and two chefs greet a child holding out a golden ticket in the steam at night",
      "cap": "The conductor and chefs meet a young rider holding a golden ticket."
     },
     {
-     "file": "az-williams-3",
+     "file": "az-williams-5",
+     "w": 1920,
+     "h": 1080,
+     "alt": "Two smiling chefs and a conductor at the door of the train at night",
+     "cap": "Chefs and the conductor wait at the train door."
+    },
+    {
+     "file": "az-williams-6",
+     "w": 1920,
+     "h": 1080,
+     "alt": "A chef holding a tray of cookies in a coach with garland and lights along the ceiling",
+     "cap": "A chef brings cookies through the coach."
+    },
+    {
+     "file": "az-williams-7",
      "w": 1450,
      "h": 875,
      "alt": "A chef holding open a large picture book for children in a coach with string lights",
      "cap": "A chef shows the pages of the story book to riders."
     },
     {
-     "file": "az-williams-4",
-     "w": 1450,
-     "h": 875,
-     "alt": "A conductor with a gray beard and a lantern calls out beside the train at night",
-     "cap": "The conductor calls all aboard on the platform."
-    },
-    {
-     "file": "az-williams-5",
-     "w": 1450,
-     "h": 875,
-     "alt": "A conductor's hands punching a golden ticket held by a child in pajamas",
-     "cap": "A golden ticket gets punched on board."
-    },
-    {
-     "file": "az-williams-6",
+     "file": "az-williams-8",
      "w": 1600,
      "h": 907,
      "alt": "Santa sitting by a Christmas tree with a girl in pajamas holding a white polar bear toy",
      "cap": "Santa with a young visitor by a Christmas tree."
     }
-   ]
+   ],
+   "video": {
+    "yt": "SwPRjirPcc0",
+    "title": "Polar Express Testimonials",
+    "mins": "Under 1 minute",
+    "posted": "2025-09-25",
+    "duration": "PT0M41S",
+    "desc": "A 41 second video from Grand Canyon Railway & Hotel of families describing their ride on its Polar Express train.",
+    "poster": "az-williams-video"
+   }
   },
   "expect": {
    "title": "What to expect",
@@ -178,7 +201,16 @@
    ]
   },
   "share_pitch": "An evening Polar Express ride from the Williams depot with hot chocolate, a cookie, the story read aloud and Santa at the North Pole, about an hour on the train.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'polar express train ride' leads (33 impressions, 1 click, position 8.5), then 'polar express phoenix' (20 impressions) and 'polar express ticket prices' (6). The ride's own name and page path say Polar Express, so the titles lead with Polar Express Train Ride and Williams; Phoenix is left out because the train runs from Williams.",
+   "titles": [
+    "Williams Polar Express Train Ride {year}: {from}",
+    "Polar Express Train Ride {year}: Williams, Arizona",
+    "Williams Christmas Train {year}: The Polar Express"
+   ],
+   "lead": "An hour-long night train ride from the Williams depot to the North Pole and back."
+  }
  },
  "az-clarkdale": {
   "lede": "Verde Canyon Railroad's The Magical Christmas Journey is a one-hour evening round trip from the depot at 300 N. Broadway, Clarkdale, through a lit tunnel onto Santa's Secret Tracks to a life-size North Pole village, where Santa boards for the ride back and gives every child a memento. It runs on select dates from November 27 to December 24, 2026; adults are $60 and children 2 to 10 are $40, or $70 and $50 on Christmas Eve.",
@@ -468,7 +500,9 @@
   "sources": [
    "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/",
-   "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no",
+   "https://blazinm.com/",
+   "https://blazinm.com/holiday-hoedown-2026-dinner-show-christmas-train-santa/"
   ],
   "checked": "2026-12-04",
   "media": {
@@ -478,34 +512,57 @@
    "photos": [
     {
      "file": "az-cottonwood-holiday-hoedown-1",
+     "w": 1280,
+     "h": 720,
+     "alt": "A steam-style train covered in warm white and red Christmas lights passing under lighted arches at night",
+     "cap": "A train covered in Christmas lights rolls under lighted arches at night."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-2",
+     "w": 2000,
+     "h": 1125,
+     "alt": "Red miniature steam locomotive and tender lettered Dream West Express on a track beside a wooden fence",
+     "cap": "The ranch's red Dream West Express train in daylight."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-3",
      "w": 1600,
      "h": 1067,
      "alt": "Santa in a red suit pointing upward in front of a snowy mountain and cabin backdrop",
      "cap": "Santa in front of a snowy North Pole scene at Blazin' M Ranch."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-2",
-     "w": 682,
-     "h": 1024,
-     "max": 682,
-     "alt": "A rustic wooden hall with a lit Christmas tree, garland, wrapped gifts and mounted antlers",
-     "cap": "A wooden hall at the ranch decorated with a Christmas tree and garland."
-    },
-    {
-     "file": "az-cottonwood-holiday-hoedown-3",
+     "file": "az-cottonwood-holiday-hoedown-4",
      "w": 1600,
      "h": 900,
      "alt": "An actor dressed as an elf in a toy workshop set with signs about mischief and Christmas spirit",
      "cap": "An elf in a toy workshop set."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-4",
+     "file": "az-cottonwood-holiday-hoedown-5",
+     "w": 1221,
+     "h": 643,
+     "max": 1221,
+     "alt": "Two actors dressed as elves, a woman in a red and green hat and a man with curly white hair, in a toy workshop set",
+     "cap": "Two elves from the Holiday Hoedown show in their workshop set."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-6",
      "w": 1600,
      "h": 901,
      "alt": "A performer in a red Santa dress and hat beside a North Pole Beach sign on a snowy backdrop",
      "cap": "A performer in a Santa outfit beside a North Pole Beach sign."
     }
-   ]
+   ],
+   "video": {
+    "yt": "ENIENXUd_hs",
+    "title": "Blazin' M Ranch Holiday Hoedown Promo 2025",
+    "mins": "1 minute",
+    "posted": "2025-11-14",
+    "duration": "PT55S",
+    "desc": "A short promo from Blazin' M Ranch for its Holiday Hoedown, featuring Buddly the Elf from the holiday show.",
+    "poster": "az-cottonwood-holiday-hoedown-video"
+   }
   },
   "seats": {
    "title": "Which tickets to book",
@@ -576,6 +633,15 @@
    ]
   },
   "share_pitch": "A Christmas night at a Cottonwood ranch: a train ride past holiday lights with a stop to feed Highland cows, a visit with Santa, a BBQ dinner and a holiday comedy show.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: the only query is cottonwood christmas train (6 impressions, 2 clicks, position 3.2), so titles lead with it and add the event's name, Holiday Hoedown.",
+   "titles": [
+    "Cottonwood Christmas Train {year}: {from}",
+    "Cottonwood Christmas Train {year}: Blazin' M Holiday Hoedown",
+    "Holiday Hoedown {year}: Blazin' M Ranch Christmas Train"
+   ],
+   "lead": "A Christmas train ride, Santa, BBQ dinner and a holiday show at Blazin' M Ranch."
+  }
  }
 }

@@ -126,19 +126,70 @@
    "photos": [
     {
      "file": "wv-romney-1",
-     "w": 1600,
-     "h": 842,
-     "alt": "Santa and two children beside Potomac Eagle locomotive 722 with a wreath on its nose under a night sky",
-     "cap": "A North Pole Express promotional image with Santa beside locomotive 722."
+     "w": 2560,
+     "h": 1920,
+     "alt": "Santa waving and ringing a bell at a table in a coach trimmed with garland",
+     "cap": "Santa waves from a table in one of the Potomac Eagle's decorated cars."
     },
     {
      "file": "wv-romney-2",
+     "w": 2560,
+     "h": 2198,
+     "alt": "Santa reading a large red storybook at a table by a train window, with garland above",
+     "cap": "Santa reads a Christmas story on board."
+    },
+    {
+     "file": "wv-romney-3",
+     "w": 1766,
+     "h": 2048,
+     "alt": "Santa with arms spread on a wooden platform beside a lit Christmas tree and a silver passenger car",
+     "cap": "Santa on the platform beside the train."
+    },
+    {
+     "file": "wv-romney-4",
+     "w": 2560,
+     "h": 1709,
+     "alt": "A Frosty the Snowman costume character waving in the aisle of a coach with red bench seats and garland",
+     "cap": "Frosty dances through a Standard Coach car."
+    },
+    {
+     "file": "wv-romney-5",
+     "w": 2560,
+     "h": 1709,
+     "alt": "A lounge car with curved red couches, round tables and garland with lights along the windows",
+     "cap": "First Class seating, decorated for Christmas."
+    },
+    {
+     "file": "wv-romney-6",
+     "w": 2560,
+     "h": 1920,
+     "alt": "Santa with a mug at a white table in a dining car with blue booths and garland",
+     "cap": "Santa takes a break with his cocoa in a dining car."
+    },
+    {
+     "file": "wv-romney-7",
+     "w": 2560,
+     "h": 2024,
+     "alt": "Three women in Santa hats smiling in a red-walled coach hung with garland",
+     "cap": "Riders in Santa hats in one of the coaches."
+    },
+    {
+     "file": "wv-romney-8",
      "w": 1600,
      "h": 842,
      "alt": "Santa seen from behind sitting on a red bench seat in an empty coach",
      "cap": "Santa takes a seat in one of the coaches."
     }
-   ]
+   ],
+   "video": {
+    "yt": "Q4hFICI6GVE",
+    "title": "The North Pole Express",
+    "mins": "2 minutes",
+    "posted": "2023-07-13",
+    "duration": "PT2M3S",
+    "desc": "A two minute video from the Potomac Eagle Scenic Railroad about its North Pole Express, with Santa beside locomotive 722 and the train along the river.",
+    "poster": "wv-romney-video"
+   }
   },
   "seats": {
    "title": "Which seats to book",
@@ -159,7 +210,9 @@
       "Table and lounge style seating",
       "Fully climate controlled",
       "Windows do not open"
-     ]
+     ],
+     "photo": "wv-romney-5",
+     "photo_alt": "Couches and tables in a Potomac Eagle First Class car decorated for Christmas"
     },
     {
      "name": "Standard Coach",
@@ -174,7 +227,9 @@
       "Windows open",
       "Not climate controlled; only limited heat, so dress warmly",
       "You pick a class, not a specific car or seat style"
-     ]
+     ],
+     "photo": "wv-romney-4",
+     "photo_alt": "Red bench seats in a Potomac Eagle Standard Coach car"
     }
    ]
   },
@@ -211,6 +266,15 @@
    ]
   },
   "share_pitch": "A 75-minute train ride from Romney to the North Pole with a story, carols, milk and cookies, and Santa boarding to give every child a gift, plus an event barn with a petting zoo at the station.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Romney, Christmas train and the ride's name, North Pole Express.",
+   "titles": [
+    "Romney North Pole Express {year}: {from}",
+    "Romney North Pole Express {year}: Potomac Eagle",
+    "Romney Christmas Train {year}: North Pole Express"
+   ],
+   "lead": "A 75-minute Potomac Eagle train ride from Romney to the North Pole, where Santa boards."
+  }
  }
 }

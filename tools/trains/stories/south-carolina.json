@@ -58,7 +58,7 @@
   "checked": "2026-12-03"
  },
  "sc-winnsboro-day": {
-  "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. It runs Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. December 5 had the most seats when this page was checked; December 12 was nearly sold out.",
+  "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. It runs Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 7, tickets were still on sale for December 12 and 19.",
   "sections": [
    {
     "h": "What is left",
@@ -139,7 +139,10 @@
    "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://www.scrm.org/our-history",
    "https://www.scrm.org/the-museum",
-   "https://fareharbor.com/embeds/book/scrm/items/665567/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/scrm/items/665567/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?full-items=yes&flow=no",
+   "https://www.scrm.org/events",
+   "https://www.scrm.org/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
@@ -152,8 +155,43 @@
      "file": "sc-winnsboro-day-1",
      "w": 1600,
      "h": 841,
-     "alt": "Santa holding a strap of sleigh bells, stepping down from the door of a silver commuter coach",
-     "cap": "Santa steps off one of the museum's coaches on a sunny Santa train day."
+     "alt": "Santa holding a strap of sleigh bells, stepping down from the door of a silver, blue and orange passenger car",
+     "cap": "Santa steps down from one of the museum's double-deck cars."
+    },
+    {
+     "file": "sc-winnsboro-day-2",
+     "w": 1500,
+     "h": 1125,
+     "alt": "Families lining up on a wooden platform to board a silver double-deck passenger car",
+     "cap": "Families line up to board the Santa train."
+    },
+    {
+     "file": "sc-winnsboro-day-3",
+     "w": 1500,
+     "h": 649,
+     "alt": "Black and white photo of a crowd boarding vintage coaches from a wooden platform",
+     "cap": "Riders board the museum's Santa train from the platform."
+    },
+    {
+     "file": "sc-winnsboro-day-4",
+     "w": 2500,
+     "h": 1406,
+     "alt": "Silver double-deck commuter cars with blue and orange stripes parked on the museum grounds",
+     "cap": "The museum's double-deck commuter cars."
+    },
+    {
+     "file": "sc-winnsboro-day-5",
+     "w": 1500,
+     "h": 1000,
+     "alt": "Inside a double-deck commuter car with rows of green seats below an upper level gallery",
+     "cap": "Inside one of the double-deck coaches."
+    },
+    {
+     "file": "sc-winnsboro-day-6",
+     "w": 2292,
+     "h": 1719,
+     "alt": "Dining car with red tablecloths, four-seat tables and large picture windows",
+     "cap": "The 1924 Lake Rion dining car set with red tablecloths."
     }
    ]
   },
@@ -175,7 +213,9 @@
       "Four-person tables; pick seats when you buy",
       "Light snack and a drink",
       "Groups without a paid ticket for every rider are moved to Coach"
-     ]
+     ],
+     "photo": "sc-winnsboro-day-6",
+     "photo_alt": "The museum's 1924 dining car with four-seat tables and red tablecloths"
     },
     {
      "name": "Coach",
@@ -188,7 +228,9 @@
      "facts": [
       "Lap children under 3 ride free",
       "Reversible bench backs for groups of four"
-     ]
+     ],
+     "photo": "sc-winnsboro-day-4",
+     "photo_alt": "The museum's silver double-deck commuter cars used as coaches"
     }
    ]
   },
@@ -220,10 +262,19 @@
    ]
   },
   "share_pitch": "A daytime train ride of about 90 minutes in Winnsboro where Santa walks through the cars and talks with every child at their seat, so there is no line.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: polar express winnsboro (22 impressions), winnsboro christmas train (13), santa train winnsboro sc (7) and north pole express winnsboro sc (5). This is not a licensed Polar Express, so the titles use Winnsboro, Christmas Train and the ride's name, Santa's North Pole Express.",
+   "titles": [
+    "Winnsboro Santa's North Pole Express {year}: {from}",
+    "Winnsboro SC Santa's North Pole Express Train {year}",
+    "Winnsboro Christmas Train {year}: Santa's North Pole Express"
+   ],
+   "lead": "A 90-minute train ride at the Winnsboro railroad museum where Santa visits every child."
+  }
  },
  "sc-winnsboro-twilight": {
-  "lede": "Santa's Twilight Express at the South Carolina Railroad Museum in Winnsboro is almost sold out. When this page was checked, only Friday, December 4 (two seats), Saturday, December 12 (one seat) and Friday, December 18 (one seat) had any tickets, all at 6:00 pm. December 5, 11 and 19 were sold out or waitlisted. Tickets are $32 for every rider, babies included.",
+  "lede": "Santa's Twilight Express at the South Carolina Railroad Museum in Winnsboro is almost sold out. When this page was checked, only Friday, December 18 and Saturday, December 19 had any tickets, one seat each, both at 6:00 pm. December 11 and 12 were waitlisted. Tickets are $32 for every rider, babies included.",
   "sections": [
    {
     "h": "How the evening works",
@@ -306,7 +357,9 @@
    "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://www.scrm.org/the-museum",
    "https://www.scrm.org/lodging",
-   "https://fareharbor.com/embeds/book/scrm/items/665572/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/scrm/items/665572/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?full-items=yes&flow=no",
+   "https://www.scrm.org/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
@@ -318,11 +371,40 @@
    "photos": [
     {
      "file": "sc-winnsboro-twilight-1",
-     "w": 640,
-     "h": 336,
-     "max": 640,
-     "alt": "Front of steam locomotive 44 with a Christmas wreath and red bow against an evening sky",
-     "cap": "Locomotive 44 wears a Christmas wreath at the South Carolina Railroad Museum."
+     "w": 1500,
+     "h": 649,
+     "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
+     "cap": "Families boarding the museum's Santa Train in 2016."
+    },
+    {
+     "file": "sc-winnsboro-twilight-2",
+     "w": 2000,
+     "h": 1500,
+     "alt": "Inside a dining car with red tablecloths, white napkins, small Christmas centerpieces and rows of chairs",
+     "cap": "A dining car set with red tablecloths and small Christmas decorations."
+    },
+    {
+     "file": "sc-winnsboro-twilight-3",
+     "w": 2000,
+     "h": 958,
+     "alt": "Black and white photo of diesel locomotive 1276 pulling two vintage coaches past a wooden platform",
+     "cap": "Locomotive 1276 with the museum's vintage coaches."
+    },
+    {
+     "file": "sc-winnsboro-twilight-4",
+     "w": 1023,
+     "h": 1365,
+     "max": 1023,
+     "alt": "Black and white view down the aisle of a vintage coach with rows of padded seats and ceiling lights",
+     "cap": "Inside one of the museum's vintage coaches."
+    },
+    {
+     "file": "sc-winnsboro-twilight-5",
+     "w": 960,
+     "h": 463,
+     "max": 960,
+     "alt": "A green open-air railcar with yellow railings full of riders, coupled to a red caboose",
+     "cap": "The museum's open-air car on a daytime ride."
     }
    ]
   },
@@ -359,6 +441,15 @@
    ]
   },
   "share_pitch": "An evening train at the South Carolina Railroad Museum in Winnsboro where the kids get cocoa, cookies and stories in an old dining car and a visit with Santa in a coach, about an hour and a half.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so titles use Winnsboro Christmas Train and Santa Train with the ride's own name.",
+   "titles": [
+    "Winnsboro Christmas Train {year}: {from}",
+    "Santa's Twilight Express {year}, SC Railroad Museum",
+    "Winnsboro Santa Train {year}: Santa's Twilight Express"
+   ],
+   "lead": "An evening Santa train of about two hours at the SC Railroad Museum in Winnsboro."
+  }
  }
 }

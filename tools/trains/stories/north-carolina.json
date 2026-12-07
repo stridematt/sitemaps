@@ -371,7 +371,7 @@
   "checked": "2026-12-02"
  },
  "nc-aberdeen": {
-  "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa working his way through to every family. Each ticket comes with a souvenir cup of hot chocolate and a cookie, and every seat is $60.",
+  "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa stopping to visit every family. Each ticket includes a holiday treat with hot cocoa, every child gets a keepsake from Santa, and every seat is $60.",
   "sections": [
    {
     "h": "Merry & Bright or Sugar & Spice",
@@ -425,7 +425,9 @@
    "https://fareharbor.com/embeds/book/acwr/items/569205/",
    "https://sandhillssentinel.com/all-aboard-the-carolina-christmas-train/",
    "https://www.american-rails.com/acwstarxmas.html",
-   "https://www.morningstar.com/news/pr-newswire/20260923cl55554/all-aboard-the-magenta-train-arrives-in-charlotte"
+   "https://www.morningstar.com/news/pr-newswire/20260923cl55554/all-aboard-the-magenta-train-arrives-in-charlotte",
+   "https://fareharbor.com/embeds/book/acwr/items/459939/?full-items=yes&flow=no",
+   "https://www.acwr.com/"
   ],
   "checked": "2026-12-04",
   "media": {
@@ -435,45 +437,60 @@
    "photos": [
     {
      "file": "nc-aberdeen-1",
-     "w": 1600,
-     "h": 1068,
-     "alt": "Gingerbread house and candy cane decorations on a table in the dome car, with red stockings hung under the curved windows",
-     "cap": "A gingerbread house centerpiece in the Summit View dome, with stockings along the glass."
+     "w": 1365,
+     "h": 1365,
+     "alt": "A maroon passenger car outlined in colored lights at night, with Santa and a wreath in its end windows",
+     "cap": "A Carolina Christmas Train car lit for the season, Santa in the window."
     },
     {
      "file": "nc-aberdeen-2",
      "w": 1600,
      "h": 1068,
-     "alt": "Long dome car with booths and tables under curved glass windows, stockings and garland hung along the length",
-     "cap": "Booths for four run the length of the Summit View dome."
+     "alt": "Long dome car with booths and tables under curved glass windows, stockings and garland",
+     "cap": "Inside the Summit View dome car, decorated for Christmas."
     },
     {
      "file": "nc-aberdeen-3",
-     "w": 1600,
-     "h": 1068,
-     "alt": "Dining car with white tablecloths and wood paneling, a frosted Christmas tree with green ornaments in front",
-     "cap": "One of the 1954 Double Diner cars set for the season."
+     "w": 1055,
+     "h": 701,
+     "max": 1055,
+     "alt": "Maroon and yellow ACWR locomotive 271 with the Carolina Route emblem, headlights on, under a cloudy sky",
+     "cap": "ACWR locomotive 271 at the head of a passenger train."
     },
     {
      "file": "nc-aberdeen-4",
      "w": 1600,
      "h": 1068,
-     "alt": "Dining car interior with tables, upholstered chairs, wood walls and silver garland along the windows",
-     "cap": "Tables and garland in a Double Diner car."
+     "alt": "Dining car with white tablecloths and wood paneling, a frosted Christmas tree at the end of the aisle",
+     "cap": "A dining car set up for the Christmas train."
     },
     {
      "file": "nc-aberdeen-5",
-     "w": 1600,
-     "h": 1068,
-     "alt": "Rail car interior with a white Christmas tree and peppermint-striped ribbons on the posts",
-     "cap": "Peppermint stripes and a white tree inside the Summit View."
+     "w": 1748,
+     "h": 925,
+     "alt": "A maroon and yellow passenger train led by locomotive 271 passing pine trees and a green field, seen from above",
+     "cap": "The ACWR passenger train runs past the pines."
     },
     {
      "file": "nc-aberdeen-6",
+     "w": 2048,
+     "h": 1360,
+     "alt": "A maroon Aberdeen Carolina & Western passenger car lit at night under a starry sky",
+     "cap": "An ACWR passenger car at night."
+    },
+    {
+     "file": "nc-aberdeen-7",
      "w": 1600,
      "h": 1068,
-     "alt": "Dining car bar counter with shelves of snow, small trees and ornaments under tinsel",
-     "cap": "A snowy Christmas display on the bar in a Double Diner car."
+     "alt": "Gingerbread house and candy cane decorations on a table in the dome car, with red ribbons",
+     "cap": "Gingerbread and candy canes on a dome car table."
+    },
+    {
+     "file": "nc-aberdeen-8",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Rail car interior with a white Christmas tree and peppermint-striped ribbons",
+     "cap": "A white tree and peppermint ribbons in one of the cars."
     }
    ]
   },
@@ -494,7 +511,9 @@
       "66 seats upstairs",
       "Booth seating at tables",
       "Not wheelchair accessible"
-     ]
+     ],
+     "photo": "nc-aberdeen-2",
+     "photo_alt": "Booths under the curved glass of the Summit View dome"
     },
     {
      "name": "Summit View, lower level",
@@ -544,6 +563,15 @@
    ]
   },
   "share_pitch": "A 50-minute ride in vintage dome and dining cars past holiday lights, with carols, Holly the Elf, cocoa and a treat, and Santa stopping by every family with a keepsake for each child.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'aberdeen christmas train 2026' leads (23 impressions, 1 click, position 3.4), then 'carolina christmas train aberdeen nc' (9 impressions, 1 click).",
+   "titles": [
+    "Aberdeen Christmas Train {year}: Carolina Train {from}",
+    "Aberdeen NC Carolina Christmas Train {year}",
+    "Aberdeen Christmas Train {year}: Carolina Christmas Train"
+   ],
+   "lead": "A 50-minute Christmas train ride with carols, cocoa and Santa visiting every family."
+  }
  }
 }

@@ -321,17 +321,40 @@
      "file": "or-garibaldi-5",
      "w": 1600,
      "h": 842,
-     "alt": "A crew member in a red vest handing a cup of cocoa to a rider in a decorated coach",
-     "cap": "Cocoa is brought to riders at their seats."
+     "alt": "Santa in a green vest standing beside a steam locomotive trimmed with blue lights and a wreath",
+     "cap": "Santa beside the decorated steam locomotive."
     },
     {
      "file": "or-garibaldi-6",
      "w": 1600,
      "h": 842,
+     "alt": "A crew member in a red vest handing a cup of cocoa to a rider in a decorated coach",
+     "cap": "Cocoa is brought to riders at their seats."
+    },
+    {
+     "file": "or-garibaldi-7",
+     "w": 1600,
+     "h": 842,
      "alt": "A singer and a guitarist performing Christmas songs on board the train",
      "cap": "Live musicians play Christmas songs on board."
+    },
+    {
+     "file": "or-garibaldi-8",
+     "w": 1600,
+     "h": 842,
+     "alt": "Blue passenger cars with Christmas lights rounding a curve through mossy coastal forest",
+     "cap": "The decorated cars wind through the forest."
     }
-   ]
+   ],
+   "video": {
+    "yt": "wPQXasTSff0",
+    "title": "Oregon Coast Scenic Railroad Candy Cane",
+    "mins": "16 seconds",
+    "posted": "2024-08-28",
+    "duration": "PT16S",
+    "desc": "A short clip from the Oregon Coast Scenic Railroad of Santa with riders on the Candy Cane Express.",
+    "poster": "or-garibaldi-video"
+   }
   },
   "seats": {
    "title": "Which seats to book",
@@ -352,7 +375,9 @@
       "Choose your car and seats on a seat map, or let the system assign them",
       "The 1910 table car has the gift shop",
       "Only service animals in indoor cars"
-     ]
+     ],
+     "photo": "or-garibaldi-3",
+     "photo_alt": "Inside an enclosed vintage coach decorated with garland and lights"
     },
     {
      "name": "Covered outdoor car",
@@ -414,7 +439,16 @@
    ]
   },
   "share_pitch": "An hour-long round trip from Garibaldi along the Oregon coast on a decorated train with cocoa and cookies at your seat, letters to Santa, carols with a live musician and a visit from Santa.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: candy cane express oregon (143 impressions, position 4.7) and candy cane express (123 impressions, 4 clicks) lead, with garibaldi christmas train (26 impressions, position 3.8) next, so titles lead with Candy Cane Express Oregon and keep Garibaldi Christmas Train.",
+   "titles": [
+    "Candy Cane Express Oregon {year}: Garibaldi Train, {from}",
+    "Candy Cane Express Oregon {year}: Garibaldi Christmas Train",
+    "Garibaldi Christmas Train {year}: Candy Cane Express"
+   ],
+   "lead": "A one-hour steam Christmas train from Garibaldi to Rockaway Beach and back on the coast."
+  }
  },
  "or-lebanon-grouchy-christmas": {
   "lede": "A Very Grouchy Christmas Ride is Santiam Excursion Trains' one-afternoon holiday special in Lebanon: about an hour on the train on Sunday, December 20, 2026, with crafts, popcorn, free hot chocolate and a special guest the railroad promises is not Santa. It replaces that day's Candy Cane Express, with two departures at 2:00 and 4:00 pm.",
@@ -575,7 +609,7 @@
   "book": "https://santiamexcursions.com/all-rides/"
  },
  "or-mcewen": {
-  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The advertised December 11 to 13 trains could no longer be booked when this page was checked, but the booking calendar was selling an added weekend, December 5 and 6, at 11:00 am and 1:30 pm. Book those now.",
+  "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The added December 5 and 6 trains have now run, and on December 7, 2026 the booking calendar showed no availability left for December, including the advertised December 11 to 13 trains.",
   "sections": [
    {
     "h": "Which dates you can still get",
@@ -635,7 +669,10 @@
    "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
    "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
    "https://www.sumptervalleyrailroad.org/",
-   "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=no",
+   "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/2026/12/?full-items=yes&flow=no",
+   "https://www.sumptervalleyrailroad.org/roster",
+   "https://www.sumptervalleyrailroad.org/special-events"
   ],
   "checked": "2026-12-02",
   "book": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
@@ -649,8 +686,44 @@
      "w": 1073,
      "h": 1369,
      "max": 1073,
-     "alt": "Front of steam locomotive 19 wearing a Christmas wreath, with snow on the ground beside it",
-     "cap": "Locomotive 19 dressed with a Christmas wreath in the snow."
+     "alt": "The front of steam locomotive 19 decorated with a Christmas wreath, beside a red water tower in snow",
+     "cap": "Locomotive 19 wears a Christmas wreath at the water tower."
+    },
+    {
+     "file": "or-mcewen-2",
+     "w": 1500,
+     "h": 965,
+     "alt": "Black and white photo of a steam locomotive pulling cars through snow, with a second train smoking in the distance",
+     "cap": "Sumpter Valley steam trains in the snow."
+    },
+    {
+     "file": "or-mcewen-3",
+     "w": 2155,
+     "h": 1271,
+     "alt": "Heisler steam locomotive 3 with a tall stack at the head of vintage passenger cars under a cloudy sky",
+     "cap": "Heisler locomotive 3 with the railroad's vintage coaches."
+    },
+    {
+     "file": "or-mcewen-4",
+     "w": 2098,
+     "h": 994,
+     "alt": "A steam locomotive and red caboose beside a tall red wooden water tower under dark clouds",
+     "cap": "A Sumpter Valley train at the water tower."
+    },
+    {
+     "file": "or-mcewen-5",
+     "w": 800,
+     "h": 485,
+     "max": 800,
+     "alt": "Steam locomotive 19 with its headlight on, pulling passenger cars past bright green trees",
+     "cap": "Locomotive 19 pulls the train past spring trees."
+    },
+    {
+     "file": "or-mcewen-6",
+     "w": 1499,
+     "h": 1199,
+     "alt": "Black and white photo of a steam locomotive with a tall stack coming down the track through pines",
+     "cap": "A steam locomotive comes through the pines."
     }
    ]
   },
@@ -682,7 +755,16 @@
    ]
   },
   "share_pitch": "A two-and-a-half-hour, 12-mile round trip from the McEwen Depot near Baker City in stove-warmed vintage coaches, with Santa, carols and hot cocoa.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'McEwen Christmas Train' and 'Baker City Christmas Train' (the listing places the depot 24 miles from Baker City) with the railroad's name.",
+   "titles": [
+    "McEwen Christmas Train {year}: Sumpter Valley {from}",
+    "Sumpter Valley Railroad Christmas Train {year}",
+    "Baker City Christmas Train {year}: Sumpter Valley"
+   ],
+   "lead": "A 2.5-hour, 12-mile steam train round trip from the McEwen Depot near Baker City."
+  }
  },
  "or-portland": {
   "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. When this page was checked, every remaining date from December 4 to 27 still had trains for sale.",
@@ -758,13 +840,57 @@
     },
     {
      "file": "or-portland-2",
+     "w": 2048,
+     "h": 1536,
+     "alt": "Polson Logging Co. steam locomotive No. 2 strung with colored lights, sending up steam at night",
+     "cap": "Polson No. 2, trimmed in lights, steams up at night."
+    },
+    {
+     "file": "or-portland-3",
+     "w": 1536,
+     "h": 2048,
+     "alt": "Santa walking down a vintage car with teal seats and garland and lights, as riders turn to see him",
+     "cap": "Santa makes his way through a decorated car."
+    },
+    {
+     "file": "or-portland-4",
+     "w": 2016,
+     "h": 1512,
+     "alt": "Santa, elves in green shirts and riders seated together in a car hung with silver tinsel and snowflakes",
+     "cap": "Santa and his elves with riders in a tinsel-trimmed car."
+    },
+    {
+     "file": "or-portland-5",
+     "w": 2048,
+     "h": 1536,
+     "alt": "Santa leaning in beside a family of four adults and a toddler seated in a decorated car",
+     "cap": "Santa stops to greet a family on board."
+    },
+    {
+     "file": "or-portland-6",
+     "w": 1536,
+     "h": 2048,
+     "alt": "Two riders in Santa hats on an open car with benches, the river and hills behind them",
+     "cap": "Riders in Santa hats on an open car beside the river."
+    },
+    {
+     "file": "or-portland-7",
      "w": 1200,
      "h": 1600,
      "max": 1200,
      "alt": "A family in matching red plaid pajamas in front of a lit Christmas tree inside the rail center",
      "cap": "A family in holiday pajamas by the tree inside the Center."
     }
-   ]
+   ],
+   "video": {
+    "yt": "j0aAnfAAnHI",
+    "title": "Ride the Holiday Express",
+    "mins": "4 minutes",
+    "posted": "2019-03-04",
+    "duration": "PT4M32S",
+    "desc": "A four and a half minute video from the Oregon Rail Heritage Foundation about its 2018 Holiday Express, with a lit steam engine and riders on board.",
+    "poster": "or-portland-video"
+   }
   },
   "expect": {
    "title": "What to expect",
@@ -799,6 +925,15 @@
    ]
   },
   "share_pitch": "A 45-minute steam train ride along the Willamette River in Portland, with Santa and his elves walking through the heated cars, plus free entry to the rail center.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'holiday express train' leads (152 impressions, 2 clicks, position 6.6), then 'christmas train portland' (54 impressions, 1 click) and 'the holiday express' (22 impressions), so the titles pair Holiday Express Train with Portland.",
+   "titles": [
+    "Portland Holiday Express Train {year}: {from}",
+    "Holiday Express Train Portland {year}",
+    "Portland Christmas Train {year}: Holiday Express"
+   ],
+   "lead": "A 45-minute steam train ride along the Willamette River in Portland, with Santa aboard."
+  }
  }
 }

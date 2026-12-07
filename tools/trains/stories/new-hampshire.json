@@ -417,7 +417,8 @@
    "https://www.journeytothenorthpole.org/ticketlevels",
    "https://www.conwayscenic.com/excursions/santas-holiday-express/",
    "https://gsscenic.com/frequently-asked-questions/",
-   "https://fareharbor.com/embeds/book/gsscenic/items/672306/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/gsscenic/items/672306/?full-items=yes&flow=no",
+   "https://gsscenic.com/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
@@ -428,17 +429,31 @@
    "photos": [
     {
      "file": "nh-lincoln-day-1",
+     "w": 2560,
+     "h": 1708,
+     "alt": "Santa and Mrs. Claus waving beside the steps of a red dining car in the snow",
+     "cap": "Santa and Mrs. Claus wave beside the train on a snowy day."
+    },
+    {
+     "file": "nh-lincoln-day-2",
      "w": 1600,
      "h": 2400,
      "alt": "Santa leaning in to talk with riders in a train car hung with greenery and red ornaments, Mrs. Claus beside him",
      "cap": "Santa stops at each seat in a decorated Granite State Railway car."
     },
     {
-     "file": "nh-lincoln-day-2",
+     "file": "nh-lincoln-day-3",
      "w": 1600,
      "h": 1220,
      "alt": "Santa and Mrs. Claus waving as they walk down a snowy lane past a red Santa mailbox and candy canes",
      "cap": "Santa and Mrs. Claus wave on a snowy day beside a Santa mailbox."
+    },
+    {
+     "file": "nh-lincoln-day-4",
+     "w": 2854,
+     "h": 2000,
+     "alt": "Aerial view of a red passenger train crossing green fields in a valley ringed by mountains",
+     "cap": "A Granite State Railway train seen from above in the White Mountains."
     }
    ]
   },
@@ -475,7 +490,16 @@
    ]
   },
   "share_pitch": "An hour-long train ride from Lincoln Station along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus in every car.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, Santa Express and Christmas train.",
+   "titles": [
+    "Lincoln NH Santa Express Train {year}: {from}",
+    "Lincoln NH Santa Express Train {year}",
+    "Lincoln NH Christmas Train {year}: Granite State Santa Express"
+   ],
+   "lead": "A one-hour Santa train from Lincoln Station along the Pemigewasset River in New Hampshire."
+  }
  },
  "nh-lincoln-evening": {
   "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",
