@@ -648,3 +648,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-train-nas
   December 13 and 19 are marked sold and the lede and answer give the December 7 check.
 - **Open:** the picker cannot mark a single departure full, so December 12 still offers 11:00 am and 1:30 pm,
   which were waitlist only. Worth a per-departure sold flag in the Worker later.
+
+### 60. Williams, The Polar Express (Grand Canyon Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/arizona/polar-express-train-ride-williams
+- Schema, 10 photos (hero: conductor and chef taking a golden ticket), video, referral links, one h1, no sideways
+  scroll, "Runs today" chip, picker 48 departures on 24 nights: pass. Booking item "Polar Express 2026" matches the
+  picker night for night (no trains December 8, 25, 31 or January 1).
+- **Fixed:** the answers had no "When is it" question, the first thing parents ask. Added, with prices.
