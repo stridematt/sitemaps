@@ -155,7 +155,8 @@ export function livePage(html, path, G, extra) {
   else if (k < 0) { const m = out.search(/<p class="rtt-post__lede"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
   if (k < 0 && !ev) { const m = out.search(/<p class="rtt-ag__sum"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }   // a today-and-this-weekend page
   if (k > 0) out = out.slice(0, k) + card + out.slice(k);
-  const hd = out.indexOf("</head>"); if (hd > 0) out = out.slice(0, hd) + LIVE_CSS + FIND_CSS + out.slice(hd);
+  // only the styles the page uses: the find row's, or the old card's where a page still gets the card
+  const hd = out.indexOf("</head>"); if (hd > 0) out = out.slice(0, hd) + (card.startsWith('<div class="rtt-find"') ? FIND_CSS : LIVE_CSS) + out.slice(hd);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + LIVE_CLICK_JS + out.slice(b);
   return out;
 }
