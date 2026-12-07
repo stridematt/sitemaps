@@ -364,3 +364,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santas-wonderl
   nothing on the page was marked. Calendar data now marks those days sold and keeps only the 6:00 pm train on
   December 11 and the evening trains on December 13.
 - **Fixed (L18):** "When is it" said only December 6 had seats; now it matches the lede.
+
+### 31. Milford, Santa Claus Express (Cooperstown and Charlotte Valley Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-claus-express-milford
+- Schema, 5 photos (hero: Santa handing out a gift at a table), referral links, one h1, no sideways scroll, next
+  train Sat Dec 12 (8 departures on 4 days), prices ($32, $27, under 2 free): pass. Title "Milford NY Santa Claus
+  Express 2026: From $27".
+- **Fixed:** the heading said "Santa Claus Express in Milford to Cooperstown"; the ride is a 10-mile round trip
+  from Milford with no stop, so the town is now Milford (status.json `town`; the page address stays the same).
+- **Fixed (L8, L23):** "When is it" listed December 5 and 6; now the days still to come. December 5 and 6 are now
+  marked sold in the data (see L23).

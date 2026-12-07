@@ -40285,7 +40285,7 @@
    "st": "NY",
    "guide": "/blog/christmas-train-ride-new-york",
    "headline": "Milford to Cooperstown: the Santa Claus Express",
-   "town": "Milford to Cooperstown",
+   "town": "Milford",
    "tag": "Santa train",
    "licensed": false,
    "railroad": "Cooperstown and Charlotte Valley Railroad",
@@ -40431,7 +40431,7 @@
     "qa": [
      [
       "When is the Santa Claus Express in Milford in 2026?",
-      "December 5, 6, 12, 13, 19 and 20, 2026, at 11 am and 3 pm, from the depot at 136 East Main Street, Milford, NY."
+      "Still to come: December 12, 13, 19 and 20, 2026, at 11 am and 3 pm, from the depot at 136 East Main Street, Milford, NY."
      ],
      [
       "How much is the Cooperstown and Charlotte Valley Santa Claus Express?",
@@ -40538,7 +40538,8 @@
    "sold_dates": [
     "2026-12-05",
     "2026-12-06"
-   ]
+   ],
+   "guide_town": "Milford to Cooperstown"
   },
   {
    "about": [
