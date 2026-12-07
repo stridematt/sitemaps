@@ -76,6 +76,12 @@ answers fast bursts with a security check and HTTP 429):
 - L24 (page 30, correcting page 10): every claim about availability must name the check it came from. Page 10's
   Parrish fix said the December 7 check showed seats every evening; no December 7 availability check exists for
   Parrish. Corrected to the December 4 check (all evenings but December 19).
+- L25 (Matt, page 33): in the photo viewer, photos after the first did not show. The files exist, but a photo not in
+  R2 yet is fetched from GitHub on its first request, and when many are asked for at once (the viewer and the
+  gallery after the v2 renames) GitHub can refuse, the page gets a 404, and nothing is copied to R2. Fix: every
+  ride's photo files are now copied into R2 ahead of time: `/christmas-train-rides/photos/warm/<ride id>` copies
+  any missing file and reports what is in R2, and each ride page does the same in the background once a day. A
+  missing photo is no longer cached as a 404 for five minutes.
 
 ## Pages
 

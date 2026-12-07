@@ -2835,12 +2835,40 @@ async function trMediaFile(request, ctx, name, env) {
   if (r2) { try { const o = await r2.get(rk); if (o) body = await o.arrayBuffer(); } catch (e) { } }
   if (!body) {
     const r = await fetch(TR_MEDIA_RAW + name, { cf: { cacheTtl: 2592000, cacheEverything: true } });
-    if (!r.ok) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=300" } });
+    if (!r.ok) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
     body = await r.arrayBuffer(); from = "repo";
     if (r2) ctx.waitUntil(r2.put(rk, body, { httpMetadata: { contentType: type, cacheControl: "public, max-age=2592000, immutable" } }).catch(() => { }));
   }
   const res = new Response(body, { headers: { "content-type": type, "cache-control": "public, max-age=2592000, immutable", "x-rtt-trains": "photo-" + from } });
   ctx.waitUntil(caches.default.put(key, res.clone()).catch(() => { }));
+  return res;
+}
+// Dec 7 2026 (Matt: "no photos show after the first one ... make sure all are in R2"): every file a ride's page can ask
+// for (gallery, viewer, seat cards, share image, video poster), so they can be copied into R2 ahead of the first visit
+function trRideMediaFiles(t) {
+  const m = t && t.story && t.story.media; if (!m) return [];
+  const out = new Set(), add = (f, w) => { out.add(`${f}-${w}.jpg`); out.add(`${f}-${w}.webp`); };
+  for (const x of m.photos || []) { add(x.file, 640); add(x.file, trMediaBig(x)); }
+  for (const c of (t.story.seats && t.story.seats.cards) || []) if (c.photo) add(c.photo, 640);
+  if (m.video && m.video.poster) { add(m.video.poster, 640); add(m.video.poster, 1280); }
+  if (m.social) out.add(`${m.social}-1200.jpg`);
+  return [...out];
+}
+// copies any of a ride's photo files that R2 does not have yet from the repo; returns what it found and did
+async function trWarmRide(env, t) {
+  const r2 = env && env.TR_PHOTOS, res = { ride: t.id, files: 0, inR2: 0, copied: 0, missing: [] };
+  if (!r2) return { ...res, error: "no R2 binding" };
+  const files = trRideMediaFiles(t); res.files = files.length;
+  for (const name of files) {
+    try {
+      if (await r2.head("trains/" + name)) { res.inR2++; continue; }
+      const r = await fetch(TR_MEDIA_RAW + name, { cf: { cacheTtl: 2592000, cacheEverything: true } });
+      if (!r.ok) { res.missing.push(name + " " + r.status); continue; }
+      const type = name.endsWith(".webp") ? "image/webp" : "image/jpeg";
+      await r2.put("trains/" + name, await r.arrayBuffer(), { httpMetadata: { contentType: type, cacheControl: "public, max-age=2592000, immutable" } });
+      res.copied++;
+    } catch (e) { res.missing.push(name + " " + String(e && e.message || e).slice(0, 60)); }
+  }
   return res;
 }
 function trMediaUrl(file, w, ext) { return `${TR_HUB}/photos/${file}-${w}.${ext}`; }
@@ -4976,6 +5004,11 @@ async function trainsRoute(request, ctx, env, deps) {
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
     { const pm = TR_MEDIA_RE.exec(path); if (pm) return await trMediaFile(request, ctx, pm[1], env); }
+    // /christmas-train-rides/photos/warm/<ride id>: puts that ride's photos in R2 now and says what is there
+    { const wm = /^\/christmas-train-rides\/photos\/warm\/([a-z0-9-]+)$/.exec(path);
+      if (wm) { const T0 = await getTrains(ctx, env); const t = T0 && T0.byId.get(wm[1]);
+        if (!t) return new Response(JSON.stringify({ ride: wm[1], error: "no such ride" }), { status: 404, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+        return new Response(JSON.stringify(await trWarmRide(env, t)), { headers: { "content-type": "application/json", "cache-control": "no-store", "x-robots-tag": "noindex" } }); } }
     if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
@@ -4999,6 +5032,13 @@ async function trainsRoute(request, ctx, env, deps) {
     { const sm = /^\/christmas-train-rides\/([a-z-]+)$/.exec(path); if (sm && T.byState.has(sm[1])) return new Response(null, { status: 301, headers: { location: TR_SITE + trGuideUrl(sm[1]), "cache-control": "public, max-age=86400" } }); }
     const [, st, leaf] = TR_PAGE_RE.exec(path);
     const isWk = leaf === "this-weekend", t = isWk ? null : T.byPage.get(path);
+    // a ride page makes sure its photos are in R2, at most once a day per ride, after the page is sent
+    if (t && ctx && env && env.TR_PHOTOS && t.story && t.story.media) ctx.waitUntil((async () => { try {
+      const k = new Request(`https://rtt-trains.internal/warm/${t.id}?n=${trRideMediaFiles(t).length}&d=${new Date().toISOString().slice(0, 10)}`);
+      if (await caches.default.match(k)) return;
+      const r = await trWarmRide(env, t);
+      if (!r.missing.length) await caches.default.put(k, new Response("1", { headers: { "cache-control": "public, max-age=86400" } }));
+    } catch (e) { } })());
     if (!T.byState.has(st) || (!isWk && !t)) return null;
     // the same train listed in a neighbouring state's guide (Reardan WA in Idaho, Duluth MN in North Dakota) has one page, in its home state
     if (t && t.dup_of) { const home = T.byId.get(t.dup_of); if (home && home.page && home.page !== path) return Response.redirect(TR_SITE + home.page, 301); }
