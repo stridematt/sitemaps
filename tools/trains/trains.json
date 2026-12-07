@@ -3275,6 +3275,15 @@
        "cap": "Two red A&M locomotives bring the train over a creek on the old Frisco line."
       }
      ]
+    },
+    "seo": {
+     "why": "Search Console, last 90 days: the ride's own name (holiday express pajama train) gets the highest click rate, and most searches pair Springdale with christmas train or holiday express",
+     "titles": [
+      "Springdale Holiday Express Pajama Train {year}: {from}",
+      "Springdale Holiday Express Pajama Train {year}",
+      "Springdale Christmas Train {year}: Holiday Express"
+     ],
+     "lead": "Springdale's Christmas train: an hour to Johnson with cocoa, cookies, stories and Santa photos."
     }
    },
    "notes": [],

@@ -2603,7 +2603,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const off = t.status === "postponed" || t.status === "cancelled";
   const tail = off ? ` ${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}` : ` ${TR_YEAR}: Dates & Tickets`;
   const titles = !off ? trTitleOpts(nm, t) : [`${nm} ${t.town ? t.town + " " : ""}${TR_YEAR}: ${t.status === "postponed" ? "Postponed" : "Cancelled"}`, `${nm}${tail}`, `${nm}${tail}`, `${trClip(nm.replace(/\s+at\s+.*$/i, ""), 65 - tail.length)}${tail}`];
-  const title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
+  let title = titles.find((x) => x.length <= 65) || titles[titles.length - 1];
   // Dec 3 2026: lead with the town search pattern, then what a searcher needs today (next train, seats, price)
   const dTown = String(t.town || "").split(" to ")[0], dLead = t.licensed && dTown ? `The Polar Express in ${dTown}, ${t.st}` : dTown && nm.toLowerCase().includes(dTown.toLowerCase()) ? `${nm}, ${t.st}` : `${nm} in ${t.town}, ${t.st}`;
   const dNext = trDeps(t).map(([d]) => d).find((d) => d >= day), dCs = trCmpState(t, day);
@@ -2614,8 +2614,20 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
     `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}${dPrice ? `, ${dPrice}` : ""}. Times, tickets and tips for families.`,
     `${dLead}, ${TR_YEAR}: ${trSpan(t) || "dates"}${dNow ? ` (${dNow})` : ""}. Times, tickets and tips for families.`,
     `${nm} in ${t.town}, ${t.st}: ${trSpan(t)}${dPrice ? `, ${dPrice}` : ""}. Dates, tickets and tips for families.`];
-  const desc = descs.find((x) => x.length <= 160) || trClip(descs[descs.length - 1], 158);
+  let desc = descs.find((x) => x.length <= 160) || trClip(descs[descs.length - 1], 158);
   const [own, moved] = trStoryOwn(t, T), sisHtml = trSisterHtml(t, T, day, moved);
+  // Dec 7 2026: a ride's story can set its own search title and description lead, written from its Search Console
+  // queries. The dates, next train, seats and price still come from the live data
+  if (!off && own && own.seo) {
+    const so = own.seo, fp = trFromPrice(t), from = t.free ? "free" : fp ? `from ${trMoney(fp)}` : "";
+    const tt = (so.titles || []).map((x) => x.replace("{year}", TR_YEAR).replace("{from}", from ? from[0].toUpperCase() + from.slice(1) : "").replace(/[:\s]+$/, "")).filter((x) => x.length <= 60 && !/[{}]/.test(x));
+    if (tt.length) title = tt[0];
+    if (so.lead) {
+      const span = trSpan(t), tail = (n) => `${span ? ` ${span}, ${TR_YEAR}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
+      const dd = [so.lead + tail(1), so.lead + tail(0)].find((x) => x.length <= 158);
+      if (dd) desc = dd;
+    }
+  }
   const faq0 = own && own.qa && own.qa.length ? own.qa : trFaq(t, day);
   // Dec 4 2026: the tickets and prices answer leads the page and the questions, in the words people search
   const tix = off ? null : trTixQa(t, day);

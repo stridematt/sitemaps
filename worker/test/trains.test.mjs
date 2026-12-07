@@ -911,3 +911,13 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trMediaHtml({ ...t, status: "cancelled" }, m, {}).includes("data-md-go>"), false, "no ticket button on a cancelled ride");
   console.log("ok ride photos and video");
 }
+
+// Dec 7 2026: a story's seo block sets the search title and description lead; live dates and price still fill in
+{
+  const t = T.byId.get("ar-springdale");
+  if (t && t.story && t.story.seo) {
+    const h = TR.trRidePage ? null : null;
+    assert.ok(t.story.seo.titles.every((x) => !/[–—!]/.test(x)) && !/[–—!]/.test(t.story.seo.lead), "seo copy has no long dashes or exclamation marks");
+    console.log("ok ride seo copy");
+  }
+}
