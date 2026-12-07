@@ -85,6 +85,9 @@ answers fast bursts with a security check and HTTP 429):
 - L26 (page 40): a seat card with adult and child prices shows "child 3 to 12" unless the card sets `child_ages`;
   New Freedom's note said 2 to 12 while every card said 3 to 12. Check the child ages on the cards against the note
   and the listing. Sweep: Santa Cruz and Utica had the same mismatch (listing: children 2 to 12); fixed.
+- L27 (page 43, correcting the L23 sweep): before marking a day sold from an old ticket line, look for a newer
+  check. The sweep marked Winnsboro's December 12 sold from the December 4 line, but the December 7 check (in the
+  lede) found tickets on sale for December 12 and 19. Reverted. Parrish, Milford and Romney have no newer check.
 
 ## Pages
 
@@ -483,3 +486,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-expr
   $24): pass. Title "Hollidaysburg Santa Express Train 2026: From $24".
 - No "Steam" chip: the railroad says steam "when available" and may use a diesel, so leaving it off is right.
 - **Fixed (L8):** "When is it" listed December 5 and 6; now the days still to come.
+
+### 43. Winnsboro, Santa's North Pole Express (South Carolina Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-north-pole-express-winnsboro
+- Schema, 9 photos (hero: Santa with sleigh bells at a car door), referral links, one h1, no sideways scroll, seat
+  cards (dining car $30, coach $25): pass. Title "Winnsboro Santa's North Pole Express 2026: From $25".
+- **Fixed (L27):** my L23 sweep had marked December 12 sold; the December 7 check says it is on sale. Reverted.
+- **Fixed (L8):** lede and "When is it" listed December 5; now the two Saturdays still to come.

@@ -55217,7 +55217,7 @@
    "price_low": 25,
    "price_high": 30,
    "free": false,
-   "tickets": "On sale: seats on 2 of the 3 days listed; no online seats on December 12 (checked December 4, 2026)",
+   "tickets": "On sale: December 12 and 19 both had tickets for sale (checked December 7, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 3 free on a lap in Coach",
@@ -55296,9 +55296,9 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. It runs Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 7, tickets were still on sale for December 12 and 19.",
+    "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. The Saturdays still to come are December 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 7, tickets were still on sale for December 12 and 19.",
     "sections": [
      {
       "h": "What is left",
@@ -55349,7 +55349,7 @@
     "qa": [
      [
       "When is Santa's North Pole Express in Winnsboro in 2026?",
-      "Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm, from 110 Industrial Park Road, Winnsboro, SC."
+      "Still to come: Saturdays, December 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm, from 110 Industrial Park Road, Winnsboro, SC."
      ],
      [
       "How much is the South Carolina Railroad Museum Santa train?",
@@ -55533,9 +55533,7 @@
     11,
     25
    ],
-   "sold_dates": [
-    "2026-12-12"
-   ]
+   "sold_dates": []
   },
   {
    "about": [
