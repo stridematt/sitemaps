@@ -48562,8 +48562,8 @@
    "price_low": 20.74,
    "price_high": 30.57,
    "free": false,
-   "tickets": "On sale: seats on every one of the 2 days listed, December 5 to December 6 (checked December 4, 2026)",
-   "sold_out": false,
+   "tickets": "Sold out: on December 7, 2026 the booking calendar showed no availability left for December, including the December 11 to 13 trains",
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; 2 and under free",
    "ages": null,
@@ -48613,7 +48613,7 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 10,
    "tiers": [
     [
@@ -48631,7 +48631,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Sumpter Valley Railroad's Christmas Train is a 12-mile, two-and-a-half-hour round trip from the McEwen Depot, 12259 Huckleberry Loop, about 24 miles southwest of Baker City on Highway 7, in stove-warmed vintage coaches with Santa, carols and hot cocoa. The added December 5 and 6 trains have now run, and on December 7, 2026 the booking calendar showed no availability left for December, including the advertised December 11 to 13 trains.",
     "sections": [
@@ -48665,11 +48665,11 @@
     "qa": [
      [
       "When is the Sumpter Valley Christmas Train in 2026?",
-      "December 5 and 6, 2026, at 11:00 am and 1:30 pm were the dates still on sale when checked, from the McEwen Depot near Baker City. The December 11 to 13 trains could no longer be booked."
+      "The last trains are December 11 to 13, 2026, from the McEwen Depot near Baker City, and on December 7 the booking calendar showed no seats left on them. The added December 5 and 6 trains have run."
      ],
      [
       "Is the Sumpter Valley Christmas Train sold out?",
-      "The December 11 to 13 trains could no longer be booked online on December 2, 2026. December 5 and 6 still had seats."
+      "Yes. On December 7, 2026, the booking calendar showed no availability left for December."
      ],
      [
       "How much is the Sumpter Valley Christmas Train?",
@@ -48795,6 +48795,11 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "sold_dates": [
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13"
    ]
   },
   {

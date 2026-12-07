@@ -13050,7 +13050,11 @@
 "13:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
@@ -13059,7 +13063,7 @@
 "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 10
 },
 "pa-strasburg": {

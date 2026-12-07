@@ -1064,9 +1064,9 @@
  "or-mcewen": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 2 days listed, December 5 to December 6 (checked December 4, 2026)",
+  "tickets": "Sold out: on December 7, 2026 the booking calendar showed no availability left for December, including the December 11 to 13 trains",
   "price": "$30.57 adults 18 to 64, $27.29 seniors 65 and up and military, $20.74 children 3 to 17; infants free",
   "price_low": 20.74,
   "price_high": 30.57,
@@ -1083,6 +1083,11 @@
     "Adult (18-64)",
     30.57
    ]
+  ],
+  "sold_dates": [
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  "tn-chattanooga-holiday-lights-train": {

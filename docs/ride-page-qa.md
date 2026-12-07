@@ -428,3 +428,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/oregon/candy-cane-expre
   seat cards (indoor $42 and $32, covered outdoor, caboose; peak prices noted), next train Fri Dec 11: pass. Title
   "Candy Cane Express Oregon 2026: Garibaldi Train, From $23".
 - **Fixed (L8):** lede and "When is it" listed December 4 to 6 as bookable; now the days still to come.
+
+### 37. McEwen, Christmas Trains (Sumpter Valley Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/oregon/christmas-trains-mcewen
+- Schema, 7 photos (hero: locomotive 19 with a wreath), referral links, one h1, no sideways scroll: pass.
+- **Fixed (L20):** the lede (December 7 listing check) says no December availability is left, but the picker
+  offered 6 departures with nothing marked sold. December 11 to 13 are now marked sold out in the calendar data, so
+  the page says "sold out" in the chip, description and picker.
+- **Fixed (L18):** two answers said December 5 and 6 still had seats (both past) and cited the December 2 check;
+  now they match the lede.
