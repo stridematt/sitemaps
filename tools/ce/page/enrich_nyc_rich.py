@@ -149,6 +149,7 @@ D['marble-collegiate-church-new-york-ny'] = dict(
 )
 
 D['plymouth-church-brooklyn-ny'] = dict(
+    embed={'src': 'https://boxcast.tv/view-embed/plymouth-church-sunday-worship-ffph6qefxppwo4swvqvk?showTitle=1&showDescription=0&showHighlights=0&showRelated=0&defaultVideo=next&market=smb&showDocuments=0&showIndex=0&showDonations=0', 'live': True, 'kind': 'boxcast', 'title': "Plymouth Church's own player", 'label': 'Live and upcoming services from Plymouth. Plays right here.', 'note': "This is the BoxCast player from Plymouth's Watch Worship page. At 3 PM and 6 PM on Christmas Eve it carries the service live."},
     church_page='https://www.plymouthchurch.org/advent-and-christmas', website_label='plymouthchurch.org',
     svc_links={'15:00': 'https://www.plymouthchurch.org/advent-and-christmas', '18:00': 'https://www.plymouthchurch.org/advent-and-christmas', '22:00': 'https://www.plymouthchurch.org/advent-and-christmas'},
     svc_notes={'15:00': "A family service for all ages, with carols, the Christmas story and a visit to the nativity. Plymouth streams it on its Watch Worship page.",
@@ -287,6 +288,7 @@ D['the-church-of-the-holy-trinity-new-york-ny'] = dict(
 )
 
 D['the-first-baptist-church-in-the-city-of-new-york-ny'] = dict(
+    embed={'src': 'https://cpmfiles1.com/firstnyc.org/26-11-29-harry.mp3', 'kind': 'audio', 'title': 'Bury Important, a sermon by Harry Fujiwara, November 29, 2026', 'status': 'Listen to a recent First Baptist sermon.', 'note': 'First Baptist posts audio of its Sunday sermons, not video, and has not said whether Christmas Eve will stream. More sermons are on its site.'},
     church_page='https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24', website_label='firstnyc.org',
     svc_links={'18:00': 'https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24'},
     svc_notes={'18:00': "The church calendar lists the Christmas Eve service from 6 to 8 PM at 265 West 79th Street, on the northwest corner of 79th and Broadway."},
@@ -317,6 +319,7 @@ D['trinity-church-wall-street-new-york-ny'] = dict(
 )
 
 D['saint-augustine-saint-francis-xavier-brooklyn-ny'] = dict(
+    embed={'src': 'https://boxcast.tv/view-embed/vmvmgsaiwkvy2o6ix49l?showTitle=1&showDescription=0&showHighlights=0&showRelated=0&defaultVideo=next&market=smb&showDocuments=0&showIndex=0&showDonations=0', 'live': True, 'kind': 'boxcast', 'title': 'Mass from Saint Augustine and Saint Francis Xavier', 'label': "The parish's own player. Plays right here.", 'note': 'This is the BoxCast player from sasfx.org, where the parish streams Mass. It carries the Midnight Mass live on Christmas Eve.'},
     church_id='saint-augustine-saint-francis-xavier-brooklyn-ny', tradition='Catholic', church_page='https://sasfx.org/christmas-mass-times', website_label='sasfx.org',
     svc_links={'17:00': 'https://sasfx.org/christmas-mass-times', '23:00': 'https://sasfx.org/christmas-mass-times'},
     svc_notes={'17:00': "The Christmas Eve Vigil Mass at Saint Augustine, Sixth Avenue at Sterling Place.",

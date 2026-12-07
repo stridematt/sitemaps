@@ -210,6 +210,15 @@ await t('a church that streams twice hands every scheduled broadcast to the play
   assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 2);
 });
 
+await t('a church that does not post on YouTube still gets a player: its own BoxCast player, or its sermon audio', async () => {
+  const p = await renderChurchPage(env, 'plymouth-church-brooklyn-ny');
+  assert.match(p.block, /id="cp-play" data-src="https:\/\/boxcast\.tv\/view-embed\//);
+  const D = JSON.parse(p.block.match(/id="cp-data">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
+  assert.match(D.live.e, /^https:\/\/boxcast\.tv\//);
+  const f = await renderChurchPage(env, 'the-first-baptist-church-in-the-city-of-new-york-ny');
+  assert.match(f.block, /class="cp-watch"[\s\S]*<audio controls preload="none" src="https:\/\/cpmfiles1\.com\//);
+});
+
 await t('share opens a sheet (copy, WhatsApp, Facebook, X, email, text) and the page prints open', async () => {
   assert.match(CHURCH_JS, /wa\.me/);
   assert.match(CHURCH_JS, /facebook\.com\/sharer/);

@@ -433,6 +433,13 @@ as rules so the next build does not pay for them again.
     one replay per church, and a VideoObject per video (BroadcastEvent for scheduled broadcasts). When several services
     are on at once the player takes the most recently started one that can play here. Lists show 6 and expand on tap,
     so the phone page stays short. Nothing to fill in per city: add channels and videos and the guide picks them up.
+43. **Every church page plays something, even without YouTube.** A church that streams on BoxCast gets a profile
+    `embed` ({src, live: true, kind: 'boxcast', title, label, note}): the page player loads the church's own BoxCast
+    player, which carries the service live (Plymouth, Saint Augustine and Saint Francis Xavier). A church with audio
+    only gets `kind: 'audio'` and an audio player (First Baptist). A Facebook-only church keeps its newest YouTube
+    video and the page says to use the Facebook link at service time (Holy Trinity). On the guide, every schedule
+    button names the church ("Watch Trinity", "Holy Trinity's stream", from `shortName`) and links to its Rally page,
+    never straight to an outside site.
 
 ### Shipping
 
