@@ -164,3 +164,20 @@ The wide image becomes the page's `og:image`, `twitter:image` and `primaryImageO
   - The city card is `mdAgenda`, the plain-text copy `mdMarkdown`, and the sitemap entry `mdSitemap`.
 - `worker/test/today.test.mjs`: the rules, run in CI and before every deploy.
 - `tools/check-today-page.mjs`: the same rules against the live site.
+
+## Moving a city's today page into the new link architecture (Dec 7 2026, NYC first)
+
+`/christmas-events/new-york-ny/this-weekend` now lives at `/new-york-events/new-york-city/best-christmas-activities/this-weekend`.
+
+* **Which cities:** `WK_MOVED` in `worker/src/index.js`. A city goes in only after its city page has moved (the `pages`
+  table says so, `MOVES`) and it has an entry in `WK_CITY` (its own sections).
+* **What happens:** the old address answers 301 to the new one (anchors such as `#today` carry over in the browser);
+  `rewriteMoves` points every link on the site, in JSON-LD, sitemaps and llms.txt at the new address; canonical,
+  `og:url`, the page's `@id` and the breadcrumb (hub > state > city > This weekend) use the new address. The Google
+  hold on `/christmas-events/*/this-weekend` does not apply at the new address, so the page is indexable.
+* **Its own content (`wkPlus`):** the weekend by area (one sentence with the real split and a filter on the lists),
+  "Last chance this weekend" (runs that started earlier and close by the weekend's last day), "After dark this
+  weekend" (from 4 PM), a getting-around note written for the city, and three more quick answers. All from the city
+  page's own Event data. Title: `<n> Christmas Events in <short> This Weekend (<dates>)`.
+* **Next city:** add `WK_CITY[<old base>]` (short name, how to read an area from ZIP and locality, area order, the
+  area word, a getting-around note), add the old base to `WK_MOVED`, extend `worker/test/wkmove.test.mjs`.

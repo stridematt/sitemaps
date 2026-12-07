@@ -1806,10 +1806,18 @@ async function loadMoves(env) {
   return MOVES;
 }
 __name(loadMoves, "loadMoves");
+/* Dec 7 2026 (Matt): a city's today-and-this-weekend page moves with its city into the new link architecture, so it
+   can rank: /christmas-events/new-york-ny/this-weekend -> /new-york-events/new-york-city/best-christmas-activities/this-weekend.
+   The old address answers 301 (its #today and other anchors carry over in the browser), every link on the site points
+   at the new one, and the new address is not held out of Google (the hold covers /christmas-events/ only). One city at
+   a time: a city is added here once its page has its own sections (wkPlus). */
+var WK_MOVED = new Set(["/christmas-events/new-york-ny"]);
+function wkNewBase(base, mv) { mv = mv || MOVES; return WK_MOVED.has(base) ? mv.to.get(base) || "" : ""; }
 // links to a moved city page, in markup, JSON-LD and sitemaps, relative or absolute
 function rewriteMoves(text, mv) {
   mv = mv || MOVES;
   if (!mv.to.size || !text) return text;
+  text = String(text).replace(/\/christmas-events\/[a-z0-9-]+\/this-weekend(?=["'#?<\s\\),&]|$)/g, (p) => { const nb = wkNewBase(p.slice(0, -13), mv); return nb ? nb + "/this-weekend" : p; });
   return String(text).replace(/\/christmas-events\/[a-z0-9-]+(?=["'#?<\s\\),&]|$)/g, (p) => mv.to.get(p) || p);
 }
 __name(rewriteMoves, "rewriteMoves");
@@ -3959,11 +3967,81 @@ function mdWkSchema(o) {
       mainEntity: qa.map((q) => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) }
   ];
 }
+/* ---- Dec 7 2026 (Matt: "unique and optimized so that they do not get flagged"): a moved today-and-this-weekend page
+   (WK_MOVED, NYC first) gets sections built from its own events, so no two cities read alike and nothing is filler:
+   the weekend by borough (a filter on the lists, and one sentence with the real split), what ends this weekend, what
+   starts after dark, a getting-around note written for the city, and three more answers from the same lists. Every
+   name, date and time comes from the city page's own Event data. ---- */
+var WK_CITY = {
+  "/christmas-events/new-york-ny": {
+    short: "NYC",
+    areas: (pc, loc) => { const z = String(pc || "").slice(0, 3), l = String(loc || "").toLowerCase();
+      if (/^10[012]$/.test(z) || (l === "new york" || l === "manhattan") && !z) return "Manhattan";
+      if (z === "112" || l === "brooklyn") return "Brooklyn";
+      if (z === "104" || l === "bronx" || l === "the bronx") return "The Bronx";
+      if (z === "103" || l === "staten island") return "Staten Island";
+      if (/^11[01346]$/.test(z) || /queens|flushing|jamaica|astoria|long island city|corona|forest hills/.test(l)) return "Queens";
+      return "Beyond the five boroughs"; },
+    order: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Beyond the five boroughs"],
+    unit: "borough",
+    around: `Getting around: the subway is the easy way between boroughs, but planned work often changes weekend service, so check <a href="https://www.mta.info" rel="noopener">the MTA's service changes</a> for your line before you set out. Big shows sell out on weekends, so book the ones with a ticket link before Friday.`
+  }
+};
+function wkAreaSlug(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""); }
+function wkPlus(o) {
+  const { base, A, P, W, find, day, lastDay } = o, C = WK_CITY[base]; if (!C) return null;
+  const xs = [...P.D0.timed, ...P.D0.runs, ...W.flatMap((w) => [...w.timed, ...w.runs]), ...A.both];
+  const wkDays = P.label === "Tomorrow" || P.label === "Also this weekend" ? [day, ...P.days] : P.days, wEnd = wkDays[wkDays.length - 1];
+  const area = new Map(), cards = new Map();
+  for (const x of xs) { const c = x.c; if (cards.has(c.id)) continue; cards.set(c.id, c); const n = find(c, day, x.st) || find(c, wkDays[0], x.st); const ad = (n && n.location && n.location.address) || {}; area.set(c.id, C.areas(ad.postalCode, ad.addressLocality)); }
+  const byHref = new Map(); for (const c of cards.values()) byHref.set(mdHref(c), wkAreaSlug(area.get(c.id)));
+  // the weekend's split by area (weekend events only, so the sentence matches the weekend list)
+  const wIds = new Set([...A.wAll.keys()]); if (wkDays[0] === day) for (const id of A.ids0) wIds.add(id);
+  const cnt = new Map(); for (const id of wIds) { const a = area.get(id); if (a) cnt.set(a, (cnt.get(a) || 0) + 1); }
+  const ord = C.order.filter((a) => cnt.get(a)), tot = [...cnt.values()].reduce((s, n) => s + n, 0);
+  const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
+  const dd = wkDays.map((d) => mdLongNoYear(d)).join(" and ");
+  let sec = "", top = "";
+  if (ord.length > 1 && tot) {
+    const lead = ord[0], rest = ord.slice(1).map((a) => `${a === "The Bronx" ? "the Bronx" : a} ${cnt.get(a)}`);
+    top += `<section class="rtt-wk__sec rtt-wk__area" id="by-${C.unit}" aria-labelledby="wk-area"><h2 class="rtt-wk__h2" id="wk-area">This weekend by ${C.unit}</h2>`
+      + `<p class="rtt-wk__p">${cnt.get(lead)} of the ${tot} Christmas events on ${dd} are in ${lead}${rest.length ? `; ${join(rest)}` : ""}. Pick a ${C.unit} to see only its events in the lists below.</p>`
+      + `<div class="rtt-wk__areas" role="group" aria-label="Show one ${C.unit}"><button type="button" data-wk-area="" aria-pressed="true">All ${C.unit === "borough" ? "boroughs" : ""}</button>`
+      + ord.map((a) => `<button type="button" data-wk-area="${wkAreaSlug(a)}" aria-pressed="false">${mdEsc(a)} <span>${cnt.get(a)}</span></button>`).join("") + `</div></section>`;
+  }
+  // ends this weekend: runs that started earlier and close by the last weekend day
+  const firstDay = (c) => (c.cal.d || []).reduce((m, r) => (/^\d{4}-\d{2}-\d{2}$/.test(r[0] || "") && (!m || r[0] < m) ? r[0] : m), "");
+  const ending = [...cards.values()].filter((c) => { const l = lastDay(c), f = firstDay(c); return l && f && f < l && l >= day && l <= wEnd; }).sort((a, b) => lastDay(a).localeCompare(lastDay(b)) || mdText(a.name).localeCompare(mdText(b.name))).slice(0, 8);
+  if (ending.length) sec += `<section class="rtt-wk__sec" id="last-chance" aria-labelledby="wk-last"><h2 class="rtt-wk__h2" id="wk-last">Last chance this weekend</h2><p class="rtt-wk__p">These runs close by ${mdLongNoYear(wEnd)}, so this weekend is the last chance to go this season.</p><ul class="rtt-wk__mini" role="list">`
+    + ending.map((c) => `<li data-wk-area="${byHref.get(mdHref(c))}"><a href="${mdHref(c)}">${mdEsc(mdText(c.name))}</a> <span>last day ${mdLongNoYear(lastDay(c))}${area.get(c.id) ? ", " + mdEsc(area.get(c.id)) : ""}</span></li>`).join("") + `</ul></section>`;
+  // after dark: timed weekend events from 4 PM
+  const dark = [], seen = new Set();
+  for (const w of W) for (const x of [...w.timed, ...w.runs]) { const st = x.st || x.rst || ""; if ((mdMins(st) || 0) >= 16 * 60 && !seen.has(x.c.id)) { seen.add(x.c.id); dark.push({ c: x.c, d: w.d, st }); } }
+  for (const x of A.both) { const st = x.st || x.rst || ""; if ((mdMins(st) || 0) >= 16 * 60 && !seen.has(x.c.id)) { seen.add(x.c.id); dark.push({ c: x.c, d: W[0].d, st, all: 1 }); } }
+  dark.sort((a, b) => a.d.localeCompare(b.d) || a.st.localeCompare(b.st));
+  if (dark.length) sec += `<section class="rtt-wk__sec" id="after-dark" aria-labelledby="wk-dark"><h2 class="rtt-wk__h2" id="wk-dark">After dark this weekend</h2><p class="rtt-wk__p">Christmas events that start at 4 PM or later, for families who want the lights.</p><ul class="rtt-wk__mini" role="list">`
+    + dark.slice(0, 8).map((x) => `<li data-wk-area="${byHref.get(mdHref(x.c))}"><a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a> <span>${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)}${area.get(x.c.id) ? ", " + mdEsc(area.get(x.c.id)) : ""}</span></li>`).join("") + `</ul></section>`;
+  if (C.around) sec += `<p class="rtt-wk__p rtt-wk__around">${C.around}</p>`;
+  const qa = [];
+  if (ord.length > 1) { const out = ord.filter((a) => a !== ord[0]); if (out.length) { const nm = (a) => [...cards.values()].filter((c) => wIds.has(c.id) && area.get(c.id) === a).map((c) => mdText(c.name)).slice(0, 2);
+    qa.push([`What Christmas events are on outside ${ord[0]} this weekend?`, out.map((a) => `${a} has ${cnt.get(a)}${nm(a).length ? ` (${join(nm(a))}${cnt.get(a) > nm(a).length ? " and more" : ""})` : ""}`).join("; ") + "."]); } }
+  if (ending.length) qa.push([`Which ${C.short} Christmas events end this weekend?`, `${join(ending.slice(0, 4).map((c) => `${mdText(c.name)} (last day ${mdLongNoYear(lastDay(c))})`))}${ending.length > 4 ? ` and ${ending.length - 4} more` : ""}.`]);
+  if (dark.length) qa.push([`What can we do in ${C.short} this weekend after dark?`, `${dark.length} Christmas event${dark.length === 1 ? " starts" : "s start"} at 4 PM or later, including ${join(dark.slice(0, 3).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)})`))}.`]);
+  return { top, sec, qa, byHref, wkDays, short: C.short, slugs: ord.map(wkAreaSlug) };
+}
+function wkCrumbs(html) {
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
+    for (const n of (Array.isArray(j["@graph"]) ? j["@graph"] : [j])) if (n && n["@type"] === "BreadcrumbList" && Array.isArray(n.itemListElement)) return n.itemListElement.map((x) => ({ name: mdText(x.name || ""), item: String((x.item && (x.item["@id"] || x.item)) || "") })).filter((x) => x.name && x.item); }
+  return null;
+}
+var WK_AREA_CSS = `.rtt-wk__p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3d4556}.rtt-wk__areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.rtt-wk__areas button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #cfd5e1;background:#fff;color:#14213d;font:700 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}.rtt-wk__areas button span{color:#6b7385;font-weight:600}.rtt-wk__areas button[aria-pressed="true"]{background:#14213d;border-color:#14213d;color:#fff}.rtt-wk__areas button[aria-pressed="true"] span{color:#d7deef}.rtt-wk__areas button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-wk__mini{margin:12px 0 0;padding:0;list-style:none}.rtt-wk__mini li{padding:10px 0;border-top:1px solid #e6e9f0;font-size:16px;line-height:1.45}.rtt-wk__mini a{font-weight:800;color:#14213d}.rtt-wk__mini span{color:#5a6275}.rtt-wk__around{padding:14px 16px;border-radius:12px;background:#f4f6fa}`;
+function wkAreaCss(slugs) { return slugs.map((s) => `.rtt-wk[data-area="${s}"] li[data-wk-area]:not([data-wk-area="${s}"]){display:none}`).join(""); }
+var WK_AREA_JS = `<script id="rtt-wk-area">(function(d){var w=d.querySelector('.rtt-wk');if(!w)return;d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wk-area]');if(!b||b.tagName!=='BUTTON')return;var a=b.getAttribute('data-wk-area');if(a)w.setAttribute('data-area',a);else w.removeAttribute('data-area');[].forEach.call(d.querySelectorAll('.rtt-wk__areas button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})})(document);</script>`;
 function mdWeekendPage(html, base, sv, wx) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx)); }
 function mdWeekendPage0(html, base, sv, wx) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
   const A = mdAgendaData(html, day, nm); if (!A) return null;
-  const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, url = (MOVES.to.has(base) ? SITE_ORIGIN + base : canon) + MD_WK, cityT = mdText(A.city);
+  const P = A.P, find = mdEvIndex(html), canon = mdCanon(html) || SITE_ORIGIN + base, nbw = wkNewBase(base), url = nbw ? SITE_ORIGIN + nbw + MD_WK : (MOVES.to.has(base) ? SITE_ORIGIN + base : canon) + MD_WK, cityT = mdText(A.city);
   const stamp = `${day}T${String(Math.floor(nm / 60)).padStart(2, "0")}:${String(nm % 60).padStart(2, "0")}${L ? L.off : ""}`;
   const short = (((html.match(/<title>([^<]*?) Christmas Events/) || [])[1]) || cityT).trim();
   const first = A.first, fl = first.toLowerCase(), liveToday = !P.tomorrow;
@@ -3981,6 +4059,9 @@ function mdWeekendPage0(html, base, sv, wx) {
     + (A.wAll.size ? `<p class="rtt-ag__n">${N(A.wAll.size, P.label === "Tomorrow" ? F("tomorrow", "demain", "morgen", "morgen", "domani", "mañana", "amanhã") : P.label === "Also this weekend" ? F("on Sunday", "dimanche", "am Sonntag", "op zondag", "domenica", "el domingo", "no domingo") : P.label === "Next weekend" && MD_FR ? "le week-end prochain" : P.label === "Next weekend" && MD_DE ? "am nächsten Wochenende" : P.label === "Next weekend" && MD_NL ? "volgend weekend" : P.label === "Next weekend" && MD_IT ? "il prossimo weekend" : P.label === "Next weekend" && MD_ES ? "el próximo fin de semana" : P.label === "Next weekend" && MD_PT ? "no próximo fim de semana" : F("this weekend", "ce week-end", "an diesem Wochenende", "dit weekend", "questo weekend", "este fin de semana", "este fim de semana"))}${A.wFree ? `, ${mdFreeN(A.wFree)}` : ""}</p>` : `<p class="rtt-ag__n">${F("Nothing on our list yet.", "Rien sur notre liste pour l’instant.", "Noch nichts auf unserer Liste.", "Nog niets op onze lijst.", "Ancora niente nella nostra lista.", "Todavía nada en nuestra lista.", "Ainda nada na nossa lista.")}</p>`)
     + W.map((w) => { const solo = w.runs.filter((x) => !bothIds.has(x.c.id)); return (W.length > 1 ? `<h3 class="rtt-wk__h3" id="d${w.d}">${mdLongNoYear(w.d)}</h3>` : `<span id="d${w.d}"></span>`) + list(w.timed, w.d, false) + (solo.length ? `<h4 class="rtt-ag__wd">${F(`Also open ${W.length > 1 ? "that day" : ""}`, `À voir aussi${W.length > 1 ? " ce jour-là" : ""}`, `Außerdem${W.length > 1 ? " an diesem Tag" : ""} geöffnet`, `Ook open${W.length > 1 ? " die dag" : ""}`, `Aperti anche${W.length > 1 ? " quel giorno" : ""}`, `También abierto${W.length > 1 ? " ese día" : ""}`, `Também aberto${W.length > 1 ? " nesse dia" : ""}`)}</h4>` + list(solo, w.d, false) : "") + (!w.timed.length && !solo.length ? `<p class="rtt-ag__n">${A.both.length ? F("Nothing else that day on our list: see the events open all weekend below.", "Rien de plus ce jour-là sur notre liste : voir plus bas les sorties ouvertes tout le week-end.", "An diesem Tag sonst nichts auf unserer Liste: weiter unten stehen die Ausflüge, die das ganze Wochenende geöffnet sind.", "Verder niets op onze lijst die dag: hieronder staan de uitjes die het hele weekend open zijn.", "Nient’altro quel giorno nella nostra lista: più in basso trovate gli eventi aperti tutto il weekend.", "Nada más ese día en nuestra lista: más abajo tienes los planes abiertos todo el fin de semana.", "Nada mais nesse dia na nossa lista: mais abaixo estão os eventos abertos todo o fim de semana.") : F("Nothing on our list that day yet.", "Rien de prévu ce jour-là sur notre liste pour l’instant.", "Für diesen Tag steht noch nichts auf unserer Liste.", "Voor die dag staat nog niets op onze lijst.", "Per quel giorno non c’è ancora niente nella nostra lista.", "Para ese día todavía no hay nada en nuestra lista.", "Para esse dia ainda não há nada na nossa lista.")}</p>` : ""); }).join("")
     + (A.both.length ? `<h3 class="rtt-wk__h3" id="open">${W.length > 1 ? F("Open all weekend", "Tout le week-end", "Das ganze Wochenende", "Het hele weekend", "Tutto il weekend", "Todo el fin de semana", "Todo o fim de semana") : F("Also open", "À voir aussi", "Außerdem geöffnet", "Ook open", "Aperti anche", "También abierto", "Também aberto")}</h3>` + list(A.both, W[0].d, false) : "") + `</section>`;
+  // Dec 7 2026: a moved page's own sections (wkPlus), placed before the quick answers
+  const WP = nbw && !(MD_FR || MD_DE || MD_NL || MD_IT || MD_ES || MD_PT) ? wkPlus({ base, A, P, W, find, day, lastDay }) : null;
+  if (WP) body = WP.top + body.replace(/<li class="([^"]*)"([^>]*)><a href="([^"]+)" data-ag>/g, (m, cl, at, h) => (WP.byHref.has(h) ? `<li class="${cl}"${at} data-wk-area="${WP.byHref.get(h)}"><a href="${h}" data-ag>` : m)) + WP.sec;
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
   const join = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + F(" and ", " et ", " und ", " en ", " e ", " y ", " e ") + a[a.length - 1]);
@@ -4020,6 +4101,7 @@ function mdWeekendPage0(html, base, sv, wx) {
     [`What is on in ${cityT} ${P.label === "Next weekend" ? "next weekend" : "this weekend"}?`, A.wAll.size ? `${N(A.wAll.size, "")}on ${P.days.map(mdLongNoYear).join(" and ")}${A.wFree ? `, ${A.wFree} of them free` : ""}, including ${join(names([...W.flatMap((w) => w.timed), ...A.both], 4))}.` : "Nothing on our list yet."],
     [`Are there free Christmas events in ${cityT} this weekend?`, freeW.length ? `Yes: ${join(freeW)}${A.wFree > freeW.length ? ` and ${A.wFree - freeW.length} more` : ""}. Tap Free only above to see just those.` : "Nothing free on our list for the weekend yet."]
   ];
+  if (WP) qa.push(...WP.qa);
   body += `<section class="rtt-wk__sec rtt-wk__qa" aria-labelledby="wk-qa"><h2 class="rtt-wk__h2" id="wk-qa">${F("Quick answers", "En bref", "Kurz und knapp", "Kort antwoord", "In breve", "En resumen", "Em resumo")}</h2>${qa.map((q) => `<h3 class="rtt-wk__q">${mdEsc(q[0])}</h3><p class="rtt-wk__a">${mdEsc(q[1])}</p>`).join("")}</section>`;
   body += `<a class="rtt-ag__all rtt-wk__guide" href="${canon.replace(/^https?:\/\/[^/]+/, "")}"><span>${F(`See all ${upN} Christmas events in ${A.city} this season`, upN === 1 ? `Voir la sortie de Noël encore à venir ${aC}` : `Voir les ${upN} sorties de Noël encore à venir ${aC}`, upN === 1 ? `Den kommenden Weihnachtsausflug ${frA(A.city)} ansehen` : `Alle ${upN} kommenden Weihnachtsausflüge ${frA(A.city)} ansehen`, upN === 1 ? `Het komende kerstuitje ${frA(A.city)} bekijken` : `Alle ${upN} komende kerstuitjes ${frA(A.city)} bekijken`, upN === 1 ? `Vedi il prossimo evento di Natale ${frA(A.city)}` : `Vedi tutti i ${upN} prossimi eventi di Natale ${frA(A.city)}`, upN === 1 ? `Ver el próximo plan de Navidad ${frA(A.city)}` : `Ver los ${upN} próximos planes de Navidad ${frA(A.city)}`, upN === 1 ? `Ver o próximo evento de Natal ${frA(A.city)}` : `Ver os ${upN} próximos eventos de Natal ${frA(A.city)}`)}</span><span class="rtt-ag__all-go" aria-hidden="true">\u2192</span></a>`;
   const more = mdMoreLinks(base, A.city, sv); body += mdMoreHtml(more, A.city);
@@ -4028,19 +4110,23 @@ function mdWeekendPage0(html, base, sv, wx) {
   const wxHtml = mdWxSection(wx, { offMin: L ? L.tz : -300, us: usCity, city: A.city, d0: P.d0, first, days: P.days, label: P.label, stamp,
     ev0: evFor([...P.D0.timed, ...P.D0.runs], fl), evW: W.map((w) => evFor([...w.timed, ...w.runs], wdName(w.d))) });
   const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_FR ? frCap(wdName(w.d)) : wdName(w.d)]) : [[`#weekend`, mdLabel(P.label)]]), ...(A.both.length ? [["#open", W.length > 1 ? F("Open all weekend", "Tout le week-end", "Das ganze Wochenende", "Het hele weekend", "Tutto il weekend", "Todo el fin de semana", "Todo o fim de semana") : F("Also open", "À voir aussi", "Außerdem geöffnet", "Ook open", "Aperti anche", "También abierto", "Também aberto")]] : [])];
-  const tz = L ? L.tz : -300, h1 = F(`Christmas Events in ${A.city} Today and This Weekend`, frTypo(`Noël ${aC} : que faire aujourd’hui et ce week-end`), `Weihnachten ${frA(A.city)}: Was heute und am Wochenende los ist`, `Kerst ${frA(A.city)}: wat te doen vandaag en dit weekend`, `Natale ${frA(A.city)}: cosa fare oggi e nel weekend`, `Navidad ${frA(A.city)}: qué hacer hoy y este fin de semana`, `Natal ${frA(A.city)}: o que fazer hoje e este fim de semana`);
-  const main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
+  const tz = L ? L.tz : -300, h1 = WP ? `Christmas Events in ${A.city} This Weekend and Today` : F(`Christmas Events in ${A.city} Today and This Weekend`, frTypo(`Noël ${aC} : que faire aujourd’hui et ce week-end`), `Weihnachten ${frA(A.city)}: Was heute und am Wochenende los ist`, `Kerst ${frA(A.city)}: wat te doen vandaag en dit weekend`, `Natale ${frA(A.city)}: cosa fare oggi e nel weekend`, `Navidad ${frA(A.city)}: qué hacer hoy y este fin de semana`, `Natal ${frA(A.city)}: o que fazer hoje e este fim de semana`);
+  let main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}${WP ? WK_AREA_CSS + wkAreaCss(WP.slugs) : ""}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
     + `<nav class="rtt-wk__bc" aria-label="${F("Breadcrumb", "Fil d’Ariane", "Brotkrumen-Navigation", "Kruimelpad", "Percorso", "Ruta de navegación", "Navegação estrutural")}">${MD_ES ? `<a href="/christmas-events/navidad-con-ninos-espana">Navidad en España</a>` : MD_PT ? `<a href="/christmas-events/natal-com-criancas-portugal">Natal em Portugal</a>` : MD_IT ? `<a href="/christmas-events/natale-con-i-bambini-italia">Natale in Italia</a>` : MD_NL ? `<a href="${NL_HUB[nlCountry(base)][0]}">${NL_HUB[nlCountry(base)][1]}</a>` : MD_DE ? `<a href="${DE_HUB[deCountry(base)][0]}">${DE_HUB[deCountry(base)][1]}</a>` : MD_FR ? `<a href="${frC().hub}">${frC().name}</a>` : `<a href="/christmas-events-for-kids">Christmas events</a>`}<span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>${F("Today and this weekend", "Aujourd’hui et ce week-end", "Heute und am Wochenende", "Vandaag en dit weekend", "Oggi e questo weekend", "Hoy y este fin de semana", "Hoje e este fim de semana")}</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure ${frC().tz}).`, `Aktualisiert am ${mdLongNoYear(day)} um ${mdClock(nm)} (Ortszeit).`, `Bijgewerkt op ${mdLongNoYear(day)} om ${mdClock(nm)} (lokale tijd).`, `Aggiornato ${mdLongNoYear(day)} alle ${mdClock(nm)} (ora italiana).`, `Actualizado el ${mdLongNoYear(day)} a las ${mdClock(nm)} (hora local).`, `Atualizado ${mdLongNoYear(day).replace(/^(\S+)/, (w) => (/^(?:sábado|domingo)/.test(w) ? "no " : "na ") + w)} às ${mdClock(nm)} (hora local).`)}</time> ${A.sum}</p>`
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="${F("On this page", "Sur cette page", "Auf dieser Seite", "Op deze pagina", "In questa pagina", "En esta página", "Nesta página")}">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">${F("Free only", "Gratuit uniquement", "Nur kostenlose", "Alleen gratis", "Solo gratis", "Solo gratis", "Só grátis")}</button></nav>`
-    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS);
+    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS) + (WP && WP.slugs.length ? WK_AREA_JS : "");
+  // Dec 7 2026: a moved page carries the city page's own trail (hub > state > city) and ends at This weekend
+  const WCR = WP ? wkCrumbs(html) : null;
+  if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: mdText(A.sum), more, img: wkImg });
+  if (WCR && WCR.length > 2) { const bc = g.find((n) => n && n["@type"] === "BreadcrumbList"); if (bc) bc.itemListElement = [...WCR.slice(0, -1), { name: cityT, item: canon }, { name: "This weekend", item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })); }
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
   // owner request (Nov 30 2026): search title and description lead with the broad phrase people type,
   // "Christmas events in <city> today and this weekend", not a kids-only phrase
@@ -4104,6 +4190,19 @@ function mdWeekendPage0(html, base, sv, wx) {
     `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}. Times, prices and weather for kids, families and couples.`,
     `Christmas events in ${cityT} ${d0w} and ${wkw}${counts ? `: ${counts}` : ""}, with times, prices and weather.`];
   desc = descs.find((x) => x.length <= 160) || mdClip(descs[2], 158);
+  if (WP) {
+    // Dec 7 2026: lead with the weekend phrase people search ("christmas events nyc this weekend"), its dates and count
+    const sd = (d) => { const x = mdDate(d); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][x.getUTCMonth()] + " " + x.getUTCDate(); };
+    const wd = WP.wkDays, dd = wd.length > 1 ? (wd[0].slice(5, 7) === wd[1].slice(5, 7) ? `${sd(wd[0])} and ${+wd[1].slice(8)}` : `${sd(wd[0])} and ${sd(wd[1])}`) : sd(wd[0]);
+    const nW = new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])]).size, nF = [...new Set([...A.wAll.keys(), ...(wd[0] === day ? [...A.ids0] : [])])].length && A.wFree;
+    const nxt = P.label === "Next weekend" ? "Next Weekend" : "This Weekend";
+    const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
+    title = tt;
+    const top = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, 3);
+    const dsc = [3, 2, 1].map((k) => `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}, like ${top.slice(0, k).join(", ")}. By borough, with times, prices and weather.`).concat([
+      `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}. By borough, with times, prices and weather.`]);
+    desc = dsc.find((x) => x.length <= 160) || mdClip(dsc[dsc.length - 1], 158);
+  }
   }
   let page = mdShell(html, { title, desc, url, md: base + ".md", body: main.replace(/href="#(ev-[a-z0-9-]+)"/g, (mm, id) => `href="${base}#${id}"`), ld, img: wkImg });
   if (MD_FR && page) page = page.replace(/(<html\b[^>]*\blang=")[^"]*"/, `$1${MD_LOC}"`).replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${MD_LOC.replace("-", "_")}"`);
@@ -10023,6 +10122,8 @@ async function handle(request, ctx, env) {
   if (path === "/christmas-events-for-kids.md") { try { const md = hubMd(await netData(ctx, env)); if (md) return new Response(request.method === "HEAD" ? null : md, { headers: { "content-type": "text/markdown; charset=utf-8", "cache-control": "public, max-age=900", "x-robots-tag": "noindex" } }); } catch (e) { console.log("hub md", e && e.message); } }
   if (path.endsWith(".md") && MD_PAGES.has(path.slice(0, -3))) return serveMd(path.slice(0, -3), request, ctx, env);
   if (path.endsWith(MD_WK) && mdHasWk(path.slice(0, -MD_WK.length))) return serveWeekend(path.slice(0, -MD_WK.length), path, request, ctx, env);
+  // Dec 7 2026: the moved today-and-this-weekend pages, built from the same city page as before
+  if (path.endsWith(MD_WK)) { const ob = MOVES.from.get(path.slice(0, -MD_WK.length)); if (ob && wkNewBase(ob) && mdHasWk(ob)) return serveWeekend(ob, path, request, ctx, env); }
   const index = await getIndex(ctx);
   if (!index) return originFetch(request);
   if (path === SITEMAP_PATH) {
@@ -10511,7 +10612,9 @@ try { await loadWkImgs(env); } catch (e) { }
 { const mv = await loadMoves(env), gp = normPath(du.pathname);
         // a moved city page sends readers and its rankings to the page that replaced it (Matt, 2026-12-02);
         // a city page with no replacement still answers 410
-        if (mv.gone.has(gp)) { const to = mv.to.get(gp); return to ? movedRedirect(to, du, request.method) : movedPage(request.method); } }
+        if (mv.gone.has(gp)) { const to = mv.to.get(gp); return to ? movedRedirect(to, du, request.method) : movedPage(request.method); }
+        // Dec 7 2026: a moved today-and-this-weekend page (NYC first) answers 301 to its new address
+        { const wm = /^(\/christmas-events\/[a-z0-9-]+)\/this-weekend$/.exec(gp), nb = wm ? wkNewBase(wm[1], mv) : ""; if (nb) return movedRedirect(nb + "/this-weekend", du, request.method); } }
       // Dec 2 2026 (Matt: "caching the finished page for everyone, signed-in Squarespace users included"): building the
       // NYC page (Squarespace, heal, explorer, weather, sprite, files) took about 1.3 s per request. Every visitor now
       // gets the finished page from this edge's cache, rebuilt at most every 5 minutes and on every deploy (BUILD).
