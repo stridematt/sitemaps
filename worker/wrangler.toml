@@ -64,6 +64,12 @@ binding = "SCHEDULER_KV"
 id = "3cc6bc64dfd847d78c6203888a132b40"
 
 # Match the live Worker (set in the dashboard): logs and Workers issues on.
+# Ride photos (Dec 7 2026): the bucket rtt-images serves /img/events/ from. Train photos sit under trains/ and are
+# served at /christmas-train-rides/photos/ (worker/src/trains.js trMediaFile)
+[[r2_buckets]]
+binding = "TR_PHOTOS"
+bucket_name = "rally-event-images"
+
 [observability]
 enabled = true
 
