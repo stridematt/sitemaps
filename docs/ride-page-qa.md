@@ -264,3 +264,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/maryland/christmas-ligh
 - **Fixed (L10):** "Santa on board" chip on a lights train whose listing does not mention Santa (the story itself
   says to book the Santa Train for Santa).
 - **Fixed (L8):** lede and "When is it" listed December 4; now the two Fridays still to come.
+
+### 22. Adams, The Tinseliner (Berkshire Scenic Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/massachusetts/tinseliner-adams
+- Schema, 5 photos (hero: Santa in the aisle), referral links, one h1, no sideways scroll, next train Sun Dec 13,
+  seat cards with fees (table $127.20, First Class $37.10 and $21.20, Coach $26.50 and $19.08): pass. Title "The
+  Tinseliner 2026: Adams Christmas Train From $19.08". The story does not mention car 41 (damaged in the museum's
+  October 24 fire), so nothing there is stale.
+- **Fixed (code):** the picker heading read "Pick a Adams day and time"; it now uses "an" before a vowel.
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6 and old times; now the two days still to come with
+  their times from the schedule (Dec 13: 11:30, 1:30, 3:30, 5:00; Dec 19: 11:30, 1:00, 3:00, 5:00).
