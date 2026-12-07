@@ -468,3 +468,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-expr
 - **Fixed (L26):** every seat card said "child 3 to 12"; the listing sells child tickets for 2 to 12.
 - **Fixed (L8, L14):** "When is it" listed December 5 and 6; the price answer said adults "12 and up" (the listing
   says 13). Both now match the listing.
+
+### 41. Scranton, North Pole Limited (The Iron Horse Society, Steamtown)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/north-pole-limited-scranton
+- Schema, 8 photos (hero: the steam locomotive in green lights with families on the platform), referral links, one
+  h1, no sideways scroll, Steam chip, December 13 marked sold out in the picker: pass. Title "Scranton North Pole
+  Limited Santa Train 2026: From $20" ($20 is the child ticket; the $7.50 infant ticket is not a seat price).
+- **Fixed (L8):** "When is it" listed December 6; now the days still to come, noting December 13 is sold out.
