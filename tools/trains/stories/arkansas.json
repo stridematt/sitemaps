@@ -227,9 +227,20 @@
     "fb": "https://www.facebook.com/reel/1793177944490209",
     "title": "On board the Holiday Express",
     "mins": "1 minute",
-    "poster": "am-railroad-68-river-bridge"
+    "poster": "am-railroad-68-river-bridge",
+    "posted": "2023-12-10",
+    "duration": "PT1M3S",
+    "desc": "A one minute reel from the Arkansas & Missouri Railroad of families on board its Holiday Express Christmas train."
    },
    "photos": [
+    {
+     "file": "am-railroad-santa-depot",
+     "w": 720,
+     "h": 378,
+     "max": 720,
+     "alt": "Santa waving from the A&M depot platform beside a decorated Christmas tree, with a passenger car behind him",
+     "cap": "Santa waves from the A&M depot platform, decorated for Christmas."
+    },
     {
      "file": "am-railroad-44-coaches",
      "w": 2000,

@@ -3028,7 +3028,7 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": "/christmas-events/holiday-express-pajama-train-springdale-ar",
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 36.19144,
    "lng": -94.15506,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-express-pajama-train-springdale-ar-christmas-nov-28-to-dec-19-2026-16x9.jpg",
@@ -3250,9 +3250,20 @@
       "fb": "https://www.facebook.com/reel/1793177944490209",
       "title": "On board the Holiday Express",
       "mins": "1 minute",
-      "poster": "am-railroad-68-river-bridge"
+      "poster": "am-railroad-68-river-bridge",
+      "posted": "2023-12-10",
+      "duration": "PT1M3S",
+      "desc": "A one minute reel from the Arkansas & Missouri Railroad of families on board its Holiday Express Christmas train."
      },
      "photos": [
+      {
+       "file": "am-railroad-santa-depot",
+       "w": 720,
+       "h": 378,
+       "max": 720,
+       "alt": "Santa waving from the A&M depot platform beside a decorated Christmas tree, with a passenger car behind him",
+       "cap": "Santa waves from the A&M depot platform, decorated for Christmas."
+      },
       {
        "file": "am-railroad-44-coaches",
        "w": 2000,
@@ -3363,7 +3374,7 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 35.45118,
    "lng": -94.354,
    "image": null,

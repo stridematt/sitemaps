@@ -909,6 +909,12 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trMediaLd(m)[0].creditText, "Test Railroad");
   assert.ok(TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/test-a-1280.webp") && !TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/../x.jpg"));
   assert.equal(TR.trMediaHtml({ ...t, status: "cancelled" }, m, {}).includes("data-md-go>"), false, "no ticket button on a cancelled ride");
+  assert.ok(TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/test-c-720.jpg") && !TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/test-c-2400.jpg"), "photo sizes up to 1280");
+  const small = TR.trMediaHtml(t, { ...m, photos: [{ file: "test-c", w: 720, h: 378, max: 720, alt: "Santa", cap: "Santa" }] }, { k: "open" });
+  assert.ok(small.includes("test-c-720.webp 720w") && !small.includes("test-c-1280"), "a small original is never upscaled");
+  const v = TR.trVideoLd({ ...m, video: { ...m.video, posted: "2023-12-10", duration: "PT1M3S" } }, t, "https://x.test/p");
+  assert.equal(v["@type"], "VideoObject"); assert.equal(v.uploadDate, "2023-12-10");
+  assert.equal(TR.trVideoLd(m, t, "https://x.test/p"), null, "no VideoObject without an upload date");
   console.log("ok ride photos and video");
 }
 
