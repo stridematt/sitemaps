@@ -893,3 +893,21 @@ console.log(`${n} train tests passed`);
   assert.ok(g.includes("Call the railroad with questions.") && g.includes('href="https://x.test/555-123-4567"') && g.includes('href="tel:555-123-4567"'));
   console.log("ok no phone numbers or emails");
 }
+
+// Dec 7 2026: ride photos and video from the railroad: credited, a photo modal with the ticket link, schema credit
+{
+  const m = { credit: "Test Railroad", credit_url: "https://example.org", video: { fb: "https://www.facebook.com/reel/123", title: "On board", mins: "1 minute", poster: "test-a" },
+    photos: [{ file: "test-a", w: 1600, h: 1000, alt: "A red engine", cap: "The engine" }, { file: "test-b", w: 1200, h: 800, alt: "A coach", cap: "A coach" }] };
+  const t = { ...T.byId.get("ny-arcade"), book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn&ref=y", fhdn: true };
+  const h = TR.trMediaHtml(t, m, { k: "open" });
+  assert.match(h, /Photos and video: <a href="https:\/\/example.org"/, "credits the railroad");
+  assert.equal((h.match(/<figcaption>Photo: Test Railroad<\/figcaption>/g) || []).length, 2, "each photo carries its credit");
+  assert.match(h, /class="rtt-md__go" href="https:\/\/fareharbor.com[^"]+" target="_blank" rel="sponsored noopener" data-md-go>Get tickets now/, "modal CTA books through the referral link");
+  assert.match(h, /data-md-video="https:\/\/www.facebook.com\/plugins\/video.php\?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F123/, "video loads only on tap");
+  assert.ok(!/<iframe/.test(h.split("<script")[0]), "no iframe until tapped");
+  assert.ok(!/[–—]/.test(h), "no long dashes");
+  assert.equal(TR.trMediaLd(m)[0].creditText, "Test Railroad");
+  assert.ok(TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/test-a-1280.webp") && !TR.TR_MEDIA_RE.test("/christmas-train-rides/photos/../x.jpg"));
+  assert.equal(TR.trMediaHtml({ ...t, status: "cancelled" }, m, {}).includes("data-md-go>"), false, "no ticket button on a cancelled ride");
+  console.log("ok ride photos and video");
+}
