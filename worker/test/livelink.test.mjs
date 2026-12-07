@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -23,13 +23,20 @@ t("every Christmas Live link opens on the city", () => {
   const o = liveLinks('<a href="/christmas-live-around-the-world">a</a><a href="https://www.rallytakesthetrain.com/christmas-live-around-the-world/">b</a><a href="/christmas-live-around-the-world?x=1">c</a>', { hub: "del-mar-ca" });
   assert.equal((o.match(/\?city=del-mar-ca/g) || []).length, 2); assert.ok(o.includes("?x=1"));
 });
-t("city page: card after the lede, links rewritten; event page: card in the hero; other languages and other pages untouched", () => {
+t("city page: the find row under the title (after the lede when there is no title), links rewritten; event page: the row in the hero; other languages and other pages untouched", () => {
   const city = `<html lang="en-US"><head></head><body><div class="rtt-post"><p class="rtt-post__lede">Lede</p></div><section class="rtt-ag" data-city="Encinitas"></section><a href="/christmas-live-around-the-world">x</a></body></html>`;
   const o = livePage(city, "/christmas-events/encinitas-ca", G);
-  assert.ok(o.indexOf('class="rtt-golive"') > o.indexOf("Lede")); assert.ok(o.includes('?city=encinitas-ca">x')); assert.ok(o.includes('id="rtt-golive-css"')); assert.equal(livePage(o, "/christmas-events/encinitas-ca", G), o);
+  assert.ok(o.indexOf('class="rtt-find"') > o.indexOf("Lede")); assert.ok(o.includes('?city=encinitas-ca">x')); assert.ok(o.includes('id="rtt-find-css"')); assert.equal(livePage(o, "/christmas-events/encinitas-ca", G), o);
+  const titled = city.replace('<div class="rtt-post">', '<h1 class="entry-title entry-title--large p-name">Christmas in Encinitas</h1><div class="rtt-post">');
+  const ot = livePage(titled, "/christmas-events/encinitas-ca", G);
+  assert.match(ot, /<\/h1><div class="rtt-find" role="search" aria-label="Search Christmas in Encinitas">/, "right under the title");
+  assert.match(ot, /<a class="rtt-find__q" href="\/christmas-events-for-kids\?q=Encinitas" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="Encinitas" data-rtt-ss-how="city_top"/, "a real link first, the search sheet with script");
+  assert.match(ot, /<a class="rtt-find__live" href="\/christmas-live-around-the-world\?city=encinitas-ca" data-rtt-live-cta="city_top" data-rtt-live-hub="encinitas-ca" data-rtt-live-city="Encinitas" data-rtt-live-n="\d+"[^>]*aria-label="Watch Christmas live in Encinitas, \d+ videos, on Christmas Live">/);
+  assert.ok(!ot.includes('class="rtt-golive"'), "the row replaces the card");
+  assert.match(findRowHtml({ hub: "new-york-ny", city: "New York", n: 20 }, "New York City", "city_top"), /<b>New York<\/b>/, "the shorter name when the longer only adds to it");
   const ev = `<html lang="en-US"><head></head><body><article class="rvx" id="rvx" data-city="San Diego"><div class="rvx-hero"><p class="rvx-micro">m</p></div></article></body></html>`;
-  const e = livePage(ev, "/christmas-events/lightscape-encinitas-ca", G); assert.match(e, /<p class="rvx-micro">m<\/p><a class="rtt-golive"[^>]*data-rtt-live-cta="event_top"/); assert.match(e, /live in Encinitas/);
-  const e2 = livePage(ev, "/christmas-events/holiday-parade-on-highway-101-ca", G, { name: "San Marcos", lat: 33.14, lng: -117.17 }); assert.match(e2, /live near San Marcos<\/b><small>In Encinitas, \d+ mi away/);
+  const e = livePage(ev, "/christmas-events/lightscape-encinitas-ca", G); assert.match(e, /<p class="rvx-micro">m<\/p><div class="rtt-find"[^]*?data-rtt-live-cta="event_top"/); assert.match(e, /Watch Christmas live in Encinitas/);
+  const e2 = livePage(ev, "/christmas-events/holiday-parade-on-highway-101-ca", G, { name: "San Marcos", lat: 33.14, lng: -117.17 }); assert.match(e2, /Search <\/span><b>San Marcos<\/b>/); assert.match(e2, /data-rtt-live-city="Encinitas" data-rtt-live-n="\d+" data-rtt-live-mi="\d+"/, "the nearest city with videos, and how far");
   assert.equal(livePage(city.replace('lang="en-US"', 'lang="de-DE"'), "/christmas-events/encinitas-ca", G), city.replace('lang="en-US"', 'lang="de-DE"'));
   const state = `<html lang="en-US"><head></head><body><p class="rtt-post__lede">x</p></body></html>`; assert.equal(livePage(state, "/christmas-events/california", G), state);
 });
@@ -44,7 +51,7 @@ t("rows: each event's Watch live opens on its own town; the rest on the page's c
   assert.match(o, /\?city=houston-tx">nav/); assert.match(o, /\?city=pasadena-tx" data-md-live data-mode="live">Watch live/);
   assert.equal((o.match(/\?city=houston-tx" data-md-live data-mode="live">Watch live/g) || []).length, 1);
   assert.match(o, /\?city=houston-tx" data-md-live>Preview/);   // Katy has no videos: the page's city
-  assert.match(o, /<p class="rtt-ag__sum">Sum<\/p><a class="rtt-golive"[^>]*data-rtt-live-cta="today_top"/);
+  assert.match(o, /<p class="rtt-ag__sum">Sum<\/p><div class="rtt-find"[^]*?data-rtt-live-cta="today_top"/);
 });
 t("Christmas Live: the gift guide card takes the top ad slot, once, in the page's HTML", () => {
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;

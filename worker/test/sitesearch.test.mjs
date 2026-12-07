@@ -59,7 +59,7 @@ assert.ok(!ssInject(page("en-US"), "/christmas-events-for-kids").includes('id="r
 assert.ok(!ssInject(page("en-US"), "/checkout").includes('id="rtt-ss0"'));
 const once = ssInject(ssInject(page("en-US"), "/x"), "/x");
 assert.equal((once.match(/id="rtt-ss0"/g) || []).length, 1, "added once");
-assert.ok(SS_LOADER.length < 4400, "loader stays small");
+assert.ok(SS_LOADER.length < 5000, "loader stays small");
 
 // ---- the server answer with stubbed data ----
 {
@@ -342,4 +342,17 @@ const ti = heads.findIndex((h) => /More Train Experiences/.test(h)), ci = heads.
 assert.ok(ci > -1 && ti === ci + 1, "right after the Christmas trains");
 const tcard = d.querySelector('.s-gt [data-t="book"]');
 assert.ok(tcard && /Royal Gorge/.test(tcard.textContent) && tcard.querySelector(".s-tg--ad") && tcard.getAttribute("rel") === "sponsored nofollow");
+// the find row in the page: a tap opens the sheet with the place already typed
+input.value = ""; input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); if (!d.querySelector(".s-r").hidden) { input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); }
+const fr = d.createElement("div"); fr.innerHTML = '<a class="rtt-find__q" href="/christmas-events-for-kids?q=Boston" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="Boston" data-rtt-ss-how="city_top">Search Boston</a>'; d.body.appendChild(fr);
+const fq = fr.firstChild; const ev0 = new window.MouseEvent("click", { bubbles: true, cancelable: true });
+fq.dispatchEvent(ev0); await wait(300);
+assert.ok(ev0.defaultPrevented, "the link stays on the page");
+assert.ok(!d.querySelector(".s-r").hidden, "the search sheet opens");
+assert.match(input.value, /^Boston /, "with the place typed, ready for more");
+assert.equal(fq.getAttribute("aria-expanded"), "true");
+input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50); input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape", bubbles: true })); await wait(50);
+assert.ok(d.querySelector(".s-r").hidden, "Escape clears, then closes");
+assert.equal(fq.getAttribute("aria-expanded"), "false");
+assert.equal(d.activeElement, fq, "focus returns to the field");
 console.log("sitesearch ok");

@@ -1641,6 +1641,9 @@ if (sv) h += '<a class="rpl-lnk rpl-lnk--in" href="' + esc(sv.u) + '"><span><b>'
 return h + '</div>';
 }
 function liveTarget() {   // the visitor's city on Christmas Live: this page's own (the Worker's live card), near.json's, or the last one seen
+var f = document.querySelector('a.rtt-find__live[data-rtt-live-hub]');
+if (f) { var F = { hub: f.getAttribute('data-rtt-live-hub'), city: f.getAttribute('data-rtt-live-city') || '', n: +f.getAttribute('data-rtt-live-n') || 1, mi: +f.getAttribute('data-rtt-live-mi') || 0, near: f.hasAttribute('data-rtt-live-mi'), t: Date.now() };
+  if (F.city) { if (!plan.live || plan.live.hub !== F.hub) { plan.live = F; save(); } return F; } }
 var a = document.querySelector('a.rtt-golive[data-rtt-live-hub]');
 if (a) { var m = (a.querySelector('b') || a).textContent.match(/live (?:in|near) (.+?)\s*$/), sm = (a.querySelector('small') || {}).textContent || '', mm = sm.match(/^In (.+?), (\d+) mi away/), nn = sm.match(/(\d+) videos/);
   var L = { hub: a.getAttribute('data-rtt-live-hub'), city: mm ? mm[1] : m ? m[1] : '', n: nn ? +nn[1] : 1, mi: mm ? +mm[2] : 0, near: !!mm, t: Date.now() };
