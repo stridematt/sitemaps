@@ -990,3 +990,23 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trStatus(last, day).k, "ended", "the last train of the season has left");
   console.log("ok full departures and a finished today");
 }
+
+// Dec 7 2026 (Matt): seat status ages in the Worker; three days after the last check, full days stay bookable
+{
+  const day = "2026-12-02";
+  const base = { ...T.byId.get("ny-utica"), sched: { "2026-12-05": ["17:00", "19:30"], "2026-12-06": ["17:00", "19:30"] }, dates: ["2026-12-05", "2026-12-06"], sold_dates: ["2026-12-05"], sold_times: { "2026-12-06": ["17:00"] }, sold_out: false, few_left: false };
+  const fresh = TR.trAge({ ...base, status_checked: "2026-12-01" });
+  assert.deepEqual(fresh.sold_dates, ["2026-12-05"], "a fresh check is shown as recorded");
+  const old = TR.trAge({ ...base, status_checked: "2026-11-28" });
+  assert.equal(old.stale, "2026-11-28");
+  assert.deepEqual(old.sold_dates, [], "an old full day is bookable again");
+  assert.deepEqual(old.was_full, ["2026-12-05"]);
+  assert.ok(TR.trDeps(old).every(([, , s]) => !s), "no departure is shown as sold on an aged check");
+  const byDay = new Map([["2026-12-05", { ts: ["17:00", "19:30"], full: [], sold: false, was: true, wasT: [] }], ["2026-12-06", { ts: ["17:00", "19:30"], full: [], sold: false, was: false, wasT: ["17:00"] }]]);
+  const h = TR.trPicker(old, byDay, day, [], { k: "" });
+  assert.match(h, /<em>Full Nov 28<\/em>/, "the day says when it was full");
+  assert.match(h, /Seats were last checked .* on November 28/, "the picker says the check is old");
+  const so = TR.trAge({ ...base, sold_out: true, status_checked: "2026-11-28" });
+  assert.equal(TR.trStatus(so, day).l, "Sold out on Nov 28", "a sold-out ride says when it was sold out");
+  console.log("ok seat status ages after three days");
+}

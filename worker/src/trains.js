@@ -154,6 +154,7 @@ function trIndex(d, db) {
     // Dec 4 2026: a ride that FareHarbor sells through its affiliate network (FHDN) books through Rally's referral link;
     // the railroad's own link is kept for matching its old links on the guides
     { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") t = { ...t, book_direct: t.book, book: fhdnLink(fh[0], fh[1]), fhdn: true }; }
+    t = trAge(t);
     list.push(t);
   }
   const byState = new Map(), byPage = new Map(), byId = new Map();
@@ -239,11 +240,26 @@ function trStatus(t, day) {
   const s = trDayState(t, day), over = s === "runs" && trDayOver(t, day);
   if (s === "ended" || (over && t.exact && t.dates && !t.dates.some((d) => d > day))) return { k: "ended", l: "Season over" };
   if (t.sold_out) return { k: "sold", l: "Sold out" };
+  if (t.was_sold_out) return { k: "few", l: `Sold out on ${trDateShort(t.stale)}` };
   if (s === "runs" && !over) return { k: "today", l: "Runs today" };
   const wk = trWeekend(day).filter((d) => !(over && d === day)); if (trRunsOn(t, wk).length) return { k: "wk", l: "This weekend" };
   if (t.few_left) return { k: "few", l: "Few seats left" };
   if (s === "soon") return { k: "soon", l: `Starts ${trDateShort(t.start)}` };
   return { k: "", l: "" };
+}
+// Dec 7 2026 (Matt): seat status ages on its own, in the Worker, with no reads from the booking site. Once the last
+// check is TR_STALE_DAYS old, a full day or departure is no longer shown as certain: it stays bookable, marked "full on
+// Dec 7", since returned seats are common; a sold-out ride reads "Sold out on Dec 7" and asks people to check; the
+// few-left flag is kept only as LimitedAvailability in the schema. Fresh checks are shown exactly as recorded.
+var TR_STALE_DAYS = 3;
+function trCheckedAt(t) { return [t.status_checked, t.sched_checked].filter(Boolean).map((x) => String(x).slice(0, 10)).sort().pop() || ""; }
+function trAgeDays(t, day) { const c = trCheckedAt(t); return c ? Math.round((Date.parse(day) - Date.parse(c)) / 864e5) : 0; }
+function trAge(t, now) {
+  const day = trLocal(t.tz, now).day, chk = trCheckedAt(t);
+  if (!chk || trAgeDays(t, day) < TR_STALE_DAYS) return t;
+  const was = (t.sold_dates || []).filter((d) => d >= day), wasT = t.sold_times || {};
+  if (!was.length && !Object.keys(wasT).length && !t.sold_out && !t.few_left) return { ...t, stale: chk };
+  return { ...t, stale: chk, was_full: was, was_full_times: wasT, was_sold_out: !!t.sold_out, sold_dates: (t.sold_dates || []).filter((d) => d < day), sold_times: {}, sold_out: false };
 }
 // every departure of a ride: [date, time|null, soldOut] from its schedule (per-date times), or its dates x times
 // Dec 7 2026: sold_times ({day: [times]}) marks single departures full on a day that still has others
@@ -310,7 +326,7 @@ var TR_ADDON = /parking|snack|add-on|fast-pass|carousel|souvenir|cab ride|photo|
 function trOffer(t, day, soldDay) {
   // a postponed or cancelled ride sells nothing: no offer, so no "in stock" for a train that is not running
   if (t.status === "postponed" || t.status === "cancelled") return null;
-  const avail = soldDay || t.sold_out ? "https://schema.org/SoldOut" : t.few_left ? "https://schema.org/LimitedAvailability" : trDayState(t, day) === "ended" ? "https://schema.org/SoldOut" : "https://schema.org/InStock";
+  const avail = soldDay || t.sold_out ? "https://schema.org/SoldOut" : t.few_left || t.was_sold_out || (t.was_full || []).length ? "https://schema.org/LimitedAvailability" : trDayState(t, day) === "ended" ? "https://schema.org/SoldOut" : "https://schema.org/InStock";
   const url = t.book || TR_SITE + t.page, base = { priceCurrency: "USD", availability: avail, url, validFrom: `${TR_YEAR}-09-01` };
   const tiers = (t.tiers || []).filter((x) => x[1] != null && !TR_ADDON.test(x[0]));
   if (tiers.length) {
@@ -664,6 +680,7 @@ function trCmpState(t, day) {
   if (t.status === "postponed" || t.status === "cancelled") return [3, t.status === "postponed" ? "Postponed" : "Cancelled", "post"];
   if (s === "ended") return [3, `Over for ${TR_YEAR}`, "ended"];
   if (t.sold_out) return [2, "Sold out", "sold"];
+  if (t.was_sold_out) return [1, `Sold out on ${trDateShort(t.stale)}`, "few"];
   if (t.few_left) return [1, "Few seats left", "few"];
   return [0, t.free ? "Free" : "On sale", "open"];
 }
@@ -1823,9 +1840,9 @@ function tm(hm){var p=hm.split(":"),h=+p[0],m=p[1],pm=h>=12;h=h%12||12;return h+
 function rove(g){if(!g)return;var bs=[].slice.call(g.querySelectorAll("[role=radio]")),on=bs.filter(function(b){return b.getAttribute("aria-checked")==="true"&&!b.disabled})[0]||bs.filter(function(b){return !b.disabled})[0];bs.forEach(function(b){b.tabIndex=b===on?0:-1})}
 function show(){rove(days[0]&&days[0].closest("[role=radiogroup]"));rove(box);var dl=sel.d?lab(sel.d):"",txt=dl+(sel.t?" at "+tm(sel.t):"");sum.innerHTML=sel.d?("Your train: <b>"+txt+"</b><small>"+(sel.t?"Choose this day and time on the railroad's page.":"Now pick a departure.")+"</small>"):"Pick a day to see its departures.";
 bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textContent="Your train: "+txt}R.setAttribute("data-sel-d",sel.d?sel.d.getAttribute("data-d"):"");R.setAttribute("data-sel-t",sel.t||"");R.setAttribute("data-sel-label",sel.t?txt:"");if(sel.shared&&sel.t){sum.innerHTML="Shared with you: <b>"+txt+"</b><small>This is the train you were sent. Get tickets on the railroad&rsquo;s page.</small>"}}
-function times(b){var ts=(b.getAttribute("data-t")||"").split(",").filter(Boolean),past=(b.getAttribute("data-past")||"").split(","),full=(b.getAttribute("data-full")||"").split(",");box.innerHTML="";sel.t=null;
+function times(b){var ts=(b.getAttribute("data-t")||"").split(",").filter(Boolean),past=(b.getAttribute("data-past")||"").split(","),full=(b.getAttribute("data-full")||"").split(","),was=(b.getAttribute("data-was")||"").split(","),wl=R.getAttribute("data-was-l")||"";box.innerHTML="";sel.t=null;
 if(!ts.length){box.innerHTML='<p class="rtt-pk__note">This day has no fixed departures listed. Check the railroad\\'s calendar.</p>';show();return}
-ts.forEach(function(hm){var x=document.createElement("button");x.type="button";x.className="rtt-pk__time";x.setAttribute("role","radio");x.setAttribute("aria-checked","false");x.textContent=tm(hm);x.setAttribute("data-hm",hm);if(past.indexOf(hm)>-1){x.disabled=true;x.title="Already left"}else if(full.indexOf(hm)>-1){x.disabled=true;x.innerHTML=tm(hm)+"<small>Full</small>"}box.appendChild(x)});show()}
+ts.forEach(function(hm){var x=document.createElement("button");x.type="button";x.className="rtt-pk__time";x.setAttribute("role","radio");x.setAttribute("aria-checked","false");x.textContent=tm(hm);x.setAttribute("data-hm",hm);if(past.indexOf(hm)>-1){x.disabled=true;x.title="Already left"}else if(full.indexOf(hm)>-1){x.disabled=true;x.innerHTML=tm(hm)+"<small>Full</small>"}else if(was.indexOf(hm)>-1){x.innerHTML=tm(hm)+"<small>Full "+wl+"</small>"}box.appendChild(x)});show()}
 function day(b,user){days.forEach(function(x){x.setAttribute("aria-checked",x===b?"true":"false")});sel.d=b;times(b);if(user)try{window.gtag&&gtag("event","train_pick_day",{ride:ride,day:b.getAttribute("data-d")})}catch(e){}}
 R.addEventListener("click",function(e){var d=e.target.closest(".rtt-pk__day");if(d&&!d.disabled){day(d,1);return}
 var t=e.target.closest(".rtt-pk__time");if(t&&!t.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===t?"true":"false")});sel.t=t.getAttribute("data-hm");show();try{window.gtag&&gtag("event","train_pick_time",{ride:ride,day:sel.d.getAttribute("data-d"),time:sel.t})}catch(e2){}}});
@@ -1846,14 +1863,15 @@ function trPicker(t, byDay, day, tiers, st) {
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, openN(o))), 0);
   const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
   const pastOf = (d, ts) => d === L.day ? ts.filter((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; }) : [];
-  const dayBtn = ([d, o]) => `<button type="button" class="rtt-pk__day" role="radio" aria-checked="${firstOpen && d === firstOpen[0] ? "true" : "false"}" data-d="${d}" data-label="${trEsc(label(d))}" data-t="${o.ts.join(",")}"${fullOf(o).length ? ` data-full="${fullOf(o).join(",")}"` : ""}${d === L.day ? ` data-past="${pastOf(d, o.ts).join(",")}"` : ""}${o.sold ? " disabled" : ""}><b>${d === L.day ? "Today" : WDN[trWd(d)].slice(0, 3)}</b><span>${trDateShort(d)}</span>${o.sold ? "<em>Sold out</em>" : o.ts.length ? `<em>${openN(o) < o.ts.length ? `${openN(o)} of ${o.ts.length} open` : trPlural(o.ts.length, "time")}</em>` : ""}</button>`;
-  const firstTimes = firstOpen ? firstOpen[1].ts.map((hm) => `<button type="button" class="rtt-pk__time" role="radio" aria-checked="false" data-hm="${hm}"${pastOf(firstOpen[0], firstOpen[1].ts).includes(hm) || fullOf(firstOpen[1]).includes(hm) ? " disabled" : ""}>${trTime(hm)}${fullOf(firstOpen[1]).includes(hm) ? "<small>Full</small>" : ""}</button>`).join("") : "";
+  const dayBtn = ([d, o]) => `<button type="button" class="rtt-pk__day" role="radio" aria-checked="${firstOpen && d === firstOpen[0] ? "true" : "false"}" data-d="${d}" data-label="${trEsc(label(d))}" data-t="${o.ts.join(",")}"${fullOf(o).length ? ` data-full="${fullOf(o).join(",")}"` : ""}${o.wasT && o.wasT.length ? ` data-was="${o.wasT.join(",")}"` : ""}${d === L.day ? ` data-past="${pastOf(d, o.ts).join(",")}"` : ""}${o.sold ? " disabled" : ""}><b>${d === L.day ? "Today" : WDN[trWd(d)].slice(0, 3)}</b><span>${trDateShort(d)}</span>${o.sold ? "<em>Sold out</em>" : o.was ? `<em>Full ${trDateShort(t.stale)}</em>` : o.ts.length ? `<em>${openN(o) < o.ts.length ? `${openN(o)} of ${o.ts.length} open` : trPlural(o.ts.length, "time")}</em>` : ""}</button>`;
+  const firstTimes = firstOpen ? firstOpen[1].ts.map((hm) => `<button type="button" class="rtt-pk__time" role="radio" aria-checked="false" data-hm="${hm}"${pastOf(firstOpen[0], firstOpen[1].ts).includes(hm) || fullOf(firstOpen[1]).includes(hm) ? " disabled" : ""}>${trTime(hm)}${fullOf(firstOpen[1]).includes(hm) ? "<small>Full</small>" : (firstOpen[1].wasT || []).includes(hm) ? `<small>Full ${trDateShort(t.stale)}</small>` : ""}</button>`).join("") : "";
   const rr = trEsc(trClip(t.railroad, 40));
   // Dec 7 2026: say when seats were last read from the booking calendar, since sold-out days and times change daily
   const chk = [t.status_checked, t.sched_checked].filter(Boolean).map((x) => String(x).slice(0, 10)).sort().pop() || "";
-  const chkNote = chk ? `<p class="rtt-pk__chk">Seats checked on ${rr}&rsquo;s booking calendar on ${trEsc(trDateLong(chk).split(", ").slice(1).join(", "))}. Full days and times can open up again, and open ones can sell out, so the railroad&rsquo;s page has the final word.</p>` : "";
+  const chkD = chk ? trEsc(trDateLong(chk).split(", ").slice(1).join(", ")) : "";
+  const chkNote = !chk ? "" : t.stale ? `<p class="rtt-pk__chk">Seats were last checked on ${rr}&rsquo;s booking calendar on ${chkD}. Days and times marked full then can have returned seats now, so they stay open here; the railroad&rsquo;s page shows what is left today.</p>` : `<p class="rtt-pk__chk">Seats checked on ${rr}&rsquo;s booking calendar on ${chkD}. Full days and times can open up again, and open ones can sell out, so the railroad&rsquo;s page has the final word.</p>`;
   const sub = [`${trPlural(nDeps, "departure")} on ${trPlural(entries.filter(([, o]) => !o.sold).length, "day")} left`, from ? `from $${from % 1 ? from.toFixed(2) : from}` : "", st.k === "sold" ? "sold out for now" : ""].filter(Boolean).join(" · ");
-  return `${TR_PK_CSS}<section class="rtt-pk" id="tr-pick" data-pk data-ride="${trEsc(t.id)}" aria-labelledby="tr-dates">
+  return `${TR_PK_CSS}<section class="rtt-pk" id="tr-pick" data-pk data-ride="${trEsc(t.id)}"${t.stale ? ` data-was-l="${trEsc(trDateShort(t.stale))}"` : ""} aria-labelledby="tr-dates">
 <p class="rtt-pk__eb">Pick your Christmas train</p><h2 class="rtt-pk__h" id="tr-dates">${trEsc(trV(t, "pkh", [`Pick ${/^[aeiou]/i.test(t.town || "train") ? "an" : "a"} ${t.town || "train"} day and time`, `When to ride ${trShortName(t)}`, `${t.town ? t.town + " departures" : "Departures"}, day by day`, `Your ${t.town ? t.town + " " : ""}train: day, then time`]))}</h2><p class="rtt-pk__sub">${sub}</p>${chkNote}
 <p class="rtt-pk__lbl"><i>1</i>Pick a day</p><div class="rtt-pk__days" role="radiogroup" aria-label="Day"${firstOpen ? "" : ' tabindex="0"'}>${entries.map(dayBtn).join("")}</div>
 <p class="rtt-pk__lbl"><i>2</i>Pick a departure</p><div class="rtt-pk__times" role="radiogroup" aria-label="Departure time">${firstTimes}</div>
@@ -3016,9 +3034,11 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const left = trDeps(t).filter(([d]) => d >= day);
   // every remaining departure, grouped by day, matching the subEvents in the schema
   const byDay = new Map(); for (const [d, hm, sold] of left) { if (!byDay.has(d)) byDay.set(d, { ts: [], full: [], sold: true }); const o = byDay.get(d); o.sold = o.sold && sold; if (hm) { o.ts.push(hm); if (sold) o.full.push(hm); } }
+  // an aged check (trAge): days and departures that were full stay bookable, marked with the day they were full
+  for (const [d, o] of byDay) { o.was = (t.was_full || []).includes(d); o.wasT = o.was ? [] : ((t.was_full_times || {})[d] || []); }
   // the same times every day: say them once, above the calendar, instead of on every day
   const tsKeys = [...byDay.values()].map((o) => o.ts.join(",")), sameTs = byDay.size > 1 && tsKeys[0] && tsKeys.every((k) => k === tsKeys[0]) ? byDay.values().next().value.ts : null;
-  const cal = runs.length ? `<h2 class="rtt-wk__h2" id="tr-dates">Every ${TR_YEAR} departure <span>${left.filter((x) => x[1]).length ? trPlural(left.length, "departure") + " on " : ""}${trPlural(runs.length, "day")} left</span></h2>${sameTs ? `<p class="rtt-wk__a">Departures every running day: ${sameTs.map(trTime).join(", ")}.</p>` : ""}<div class="rtt-tr__cal">${[...byDay.entries()].slice(0, 60).map(([d, o]) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}${o.sold ? " is-sold" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}${o.sold ? " · sold out" : ""}</i>${o.ts.length && !sameTs ? `<em>${o.ts.map(trTime).join(" · ")}</em>` : ""}</span>`).join("")}</div>${byDay.size > 60 ? `<p class="rtt-tr__note">Plus ${trPlural(byDay.size - 60, "more day")} through ${trDateShort(t.end)}.</p>` : ""}` : "";
+  const cal = runs.length ? `<h2 class="rtt-wk__h2" id="tr-dates">Every ${TR_YEAR} departure <span>${left.filter((x) => x[1]).length ? trPlural(left.length, "departure") + " on " : ""}${trPlural(runs.length, "day")} left</span></h2>${sameTs ? `<p class="rtt-wk__a">Departures every running day: ${sameTs.map(trTime).join(", ")}.</p>` : ""}<div class="rtt-tr__cal">${[...byDay.entries()].slice(0, 60).map(([d, o]) => `<span class="rtt-tr__day${d === day ? " is-today" : ""}${o.sold ? " is-sold" : ""}">${trDateShort(d)}<i>${WDN[trWd(d)].slice(0, 3)}${o.sold ? " · sold out" : o.was ? ` · full ${trDateShort(t.stale)}` : ""}</i>${o.ts.length && !sameTs ? `<em>${o.ts.map(trTime).join(" · ")}</em>` : ""}</span>`).join("")}</div>${byDay.size > 60 ? `<p class="rtt-tr__note">Plus ${trPlural(byDay.size - 60, "more day")} through ${trDateShort(t.end)}.</p>` : ""}` : "";
   const tiers = (t.tiers || []).filter((x) => x[1] != null);
   const pick = runs.length && t.book ? trPicker(t, byDay, day, tiers, st) : "";
   const prices = tiers.length ? `<h2 class="rtt-wk__h2" id="tr-prices">${TR_YEAR} ticket prices</h2><table class="rtt-tr__px"><thead><tr><th scope="col">Ticket</th><th scope="col">Price</th></tr></thead><tbody>${tiers.map(([l, pr, n]) => `<tr><th scope="row">${trEsc(l)}${n ? `<small>${trEsc(n)}</small>` : ""}</th><td>${+pr === 0 ? "Free" : "$" + (+pr % 1 ? (+pr).toFixed(2) : +pr)}</td></tr>`).join("")}</tbody></table>${t.fee_note ? `<p class="rtt-tr__note">${trEsc(t.fee_note)}</p>` : ""}` : "";
@@ -5171,6 +5191,7 @@ export { trPexAdJs, TR_PEX_SLIDE };
 export { trHubSearchJs };
 export { trEventRedirect, trEventLinks, trEventMoves };
 export { trGoodFallback };
+export { trAge, trDeps, TR_STALE_DAYS };
 export { trPicker, trGate, trDiet, TR_DIET, trLede, trStoryHtml, trTeaserCard, trStateNoteHtml, trNextUp, trAddNextUp, trNoOutbound, trTrainLiveJson, trHubFaq, trKidsBelowGlobe, trKindCounts, trKidsNoBook, trKidsAudience, trStateCards, trByStateLayer, trHomeLayer, trNowJson, trainsRoute, trainsLayer, trSitemapIndex, getTrains, trIndex, trScrub, trScrubHtml, trCounts, trDayState, trWeekend, trStatus, trTitleState, trDescState, trGuideLayer, trRidePage, trWeekendPage, trEventLayer, trHubLayer, trKidsLayer, trCityLayer, trSitemap, trEvent, trLocal, trState, TR_SITEMAP_PATH };
 function TR_SITEMAP_PATH() { return TR_SITEMAP; }
 

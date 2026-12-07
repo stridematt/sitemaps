@@ -1,8 +1,18 @@
-# Ride seat re-check (every two days to December 23, 2026)
+# Ride seat status: how it stays honest
 
 Christmas train seats change every day. Days sell out, returned seats reopen days, and a page checked on Monday is
-wrong by Friday. This re-check reads every ride's booking calendar again and updates the full days, the full single
-departures and the "checked on" date that the picker shows (the line under the picker heading).
+wrong by Friday. Two things handle that.
+
+**In Cloudflare, automatically (Matt, December 7, 2026).** The Worker never reads the booking sites. It ages what
+the pages claim instead (`trAge` in `worker/src/trains.js`):
+- Every picker says when seats were last checked on the railroad's booking calendar.
+- For three days after a check (`TR_STALE_DAYS`), full days and full single departures are shown as recorded.
+- After that, they stay bookable and are marked "Full Dec 7" instead of "Sold out", the picker says the check is
+  old and that returned seats are common, a sold-out ride's chip reads "Sold out on Dec 7", and the schema says
+  LimitedAvailability rather than SoldOut.
+
+**A fresh read, when Matt asks for one.** The steps below read every booking calendar again in the built-in browser,
+as a visitor would, and write the results with `tools/trains/apply_recheck.py`. A new check resets the three days.
 
 ## Rules (never break)
 - Read the calendars in the built-in browser (Claude's browser pane), as a visitor would. Never call any
@@ -41,4 +51,3 @@ departures and the "checked on" date that the picker shows (the line under the p
    `validate` check and confirm `mergeable_state` is `clean`.
 8. Tell Matt in a few lines: the PR link, how many rides changed, which days opened or filled, and any REVIEW rides.
 
-After December 23, 2026 the scheduled task has nothing left to do; delete it.
