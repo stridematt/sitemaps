@@ -54,6 +54,9 @@ answers fast bursts with a security check and HTTP 429):
   and 1,547 files. Rule written into the code: a file name is never reused for a different picture.
 - L16 (page 7): late in the day the picker opened on "today" even when all of today's departures had left, so every
   time was greyed out and Add to calendar had nothing to add. Today now drops out after its last departure.
+- L17 (page 17): judge the hero as it is cropped on a phone, not the full photo. Kentucky's evening hero showed a
+  conductor's back; the photo of Santa and Mrs. Claus at the car door now leads, with a new share image under a new
+  name (L12).
 
 ## Pages
 
@@ -216,3 +219,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santa-claus-ex
 - **Fixed (L8):** the lede and two answers still said the last two seats were on the December 6 train (past) and
   listed December 5 and 6 times; now they match the sold-out calendar (checked December 4) and list only the
   departures still to come. Source: our own calendar check, not FareHarbor's API.
+
+### 17. New Haven, North Pole Express (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/north-pole-express-new-haven
+- Sold out, shown consistently. Schema, 7 photos, video, referral links, one h1, no sideways scroll: pass.
+  Title "New Haven Santa Train 2026: North Pole Express From $28".
+- **Fixed (L17):** the hero, cropped on a phone, showed mostly a conductor's back. The museum's photo of Santa and
+  Mrs. Claus at the car door now leads, and the share image was remade from it (new file name).
+- **Fixed (L8):** lede and "Is it sold out" listed December 5 and 6; now the nights still to come, from the
+  December 4 calendar check.

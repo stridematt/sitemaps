@@ -548,7 +548,7 @@
   }
  },
  "ky-new-haven-evening": {
-  "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night was full when we checked the booking calendar on December 2, for regular and Premium Seating alike.",
+  "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night still to come was full when the calendar was checked on December 4, for regular and Premium Seating alike.",
   "sections": [
    {
     "h": "Santa gets picked up, not waiting on board",
@@ -627,7 +627,7 @@
   "qa": [
    [
     "Is the North Pole Express in New Haven sold out for 2026?",
-    "Yes. All six nights, December 5, 6, 12, 13, 19 and 20, were full when we checked on December 2."
+    "Yes. Every night still to come, December 12, 13, 19 and 20, was full when the calendar was checked on December 4, for regular and Premium Seating alike."
    ],
    [
     "What time does the North Pole Express leave?",
@@ -681,15 +681,8 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-evening-v2-social",
+   "social": "ky-new-haven-evening-v2-social2",
    "photos": [
-    {
-     "file": "ky-new-haven-evening-v2-1",
-     "w": 1600,
-     "h": 841,
-     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
-     "cap": "The conductor checks tickets on a decorated car."
-    },
     {
      "file": "ky-new-haven-evening-v2-2",
      "w": 800,
@@ -697,6 +690,13 @@
      "max": 800,
      "alt": "Santa, Mrs. Claus and a man in a conductor's uniform standing beside a silver passenger car",
      "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
+    },
+    {
+     "file": "ky-new-haven-evening-v2-1",
+     "w": 1600,
+     "h": 841,
+     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
+     "cap": "The conductor checks tickets on a decorated car."
     },
     {
      "file": "ky-new-haven-evening-v2-3",
