@@ -1833,10 +1833,10 @@
  },
  "pa-bellefonte": {
   "status": "update",
-  "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 only one seat was left on the 4 pm train on December 13 and one on the noon train on December 20; every other train, and all of December 19, was waitlist only",
   "note": "The Bellefonte Historical Railroad Society's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult (13+)",
@@ -1856,7 +1856,12 @@
   ],
   "price": "Adults 13 and up $25; children 3 to 12 $18; under 3 free on a lap",
   "price_low": 18,
-  "price_high": 25
+  "price_high": 25,
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-19"
+  ],
+  "santa": true
  },
  "ga-nashville-santa-train": {
   "status": "update",

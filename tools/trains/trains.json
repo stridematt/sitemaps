@@ -54389,9 +54389,9 @@
    "price_low": 18,
    "price_high": 25,
    "free": false,
-   "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 only one seat was left on the 4 pm train on December 13 and one on the noon train on December 20; every other train, and all of December 19, was waitlist only",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://bellefontetrain.org/candycane",
@@ -54414,8 +54414,7 @@
      "10:00",
      "12:00",
      "14:00",
-     "16:00",
-     "18:00"
+     "16:00"
     ],
     "2026-12-19": [
      "10:00",
@@ -54428,8 +54427,7 @@
      "10:00",
      "12:00",
      "14:00",
-     "16:00",
-     "18:00"
+     "16:00"
     ]
    },
    "tiers": [
@@ -54450,13 +54448,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 15,
    "status_note": "The Bellefonte Historical Railroad Society's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19.",
+    "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19. It is nearly sold out: on December 7 the booking calendar had one seat left at 4 pm on December 13 and one at noon on December 20, and everything else, including all of December 19, was waitlist only.",
     "sections": [
      {
       "h": "Three days, four or five trains each",
@@ -54611,6 +54609,9 @@
     "Lock Haven",
     2,
     23
+   ],
+   "sold_dates": [
+    "2026-12-19"
    ]
   },
   {

@@ -629,3 +629,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/north-carolina/carolina
 - **Fixed (L22):** the title said "Aberdeen Christmas Train" with no hint that the train boards in Star, 100 Russell
   Drive. People search "aberdeen christmas train", so the title keeps the word and adds "Boards in Star". The URL
   keeps "aberdeen"; changing it would lose the page's search history.
+
+### 58. Bellefonte, Candy Cane Express (Bellefonte Historical Railroad Society)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/candy-cane-express-bellefonte
+- Schema, 6 photos (hero: rail diesel cars in lights at the station), referral links, one h1, no sideways scroll:
+  pass. Booking item confirmed as "Candy Cane Express" (L28).
+- **Fixed (L20):** the picker gave a 6 pm train on all three days; the booking calendar and the "When is it" answer
+  have it on December 19 only. Removed from December 13 and 20.
+- **Fixed (L20):** on December 7 December 19 was waitlist only (now marked sold) and the other two days had one
+  seat each (4 pm on the 13th, noon on the 20th). Ticket line, few-left flag and lede now say so.
