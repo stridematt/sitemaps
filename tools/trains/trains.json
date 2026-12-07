@@ -55576,7 +55576,7 @@
    "price_low": 32,
    "price_high": 32,
    "free": false,
-   "tickets": "Nearly sold out: seats on 1 of the 5 days listed; no online seats on December 5, December 11 and 12 and December 19 (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 only Friday, December 18 and Saturday, December 19 had tickets, one seat each at 6:00 pm; December 11 and 12 were waitlisted",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; every rider needs a ticket",
@@ -55593,7 +55593,7 @@
    "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-2-1280.jpg",
    "museum_address": {
     "name": "South Carolina Railroad Museum",
     "streetAddress": "110 Industrial Park Road",
@@ -55625,14 +55625,13 @@
     ]
    },
    "sold_dates": [
-    "2026-12-05",
+    "2026-12-04",
     "2026-12-11",
-    "2026-12-12",
-    "2026-12-19"
+    "2026-12-12"
    ],
    "fee_note": "Plus a $2 fee per ticket.",
    "sched_src": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 6,
    "tiers": [
     [
@@ -55648,7 +55647,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Santa's Twilight Express at the South Carolina Railroad Museum in Winnsboro is almost sold out. When this page was checked, only Friday, December 18 and Saturday, December 19 had any tickets, one seat each, both at 6:00 pm. December 11 and 12 were waitlisted. Tickets are $32 for every rider, babies included.",
     "sections": [
@@ -55699,7 +55698,7 @@
     "qa": [
      [
       "Is Santa's Twilight Express sold out?",
-      "Nearly. When checked, only December 4 (two seats), December 12 (one seat) and December 18 (one seat) at 6:00 pm had tickets."
+      "Nearly. On December 7, 2026, only Friday, December 18, and Saturday, December 19, had tickets, one seat each at 6:00 pm; December 11 and 12 were waitlisted."
      ],
      [
       "How much is Santa's Twilight Express?",
@@ -55743,21 +55742,21 @@
     "media": {
      "credit": "South Carolina Railroad Museum",
      "credit_url": "https://www.scrm.org/",
-     "social": "sc-winnsboro-twilight-v2-social",
+     "social": "sc-winnsboro-twilight-v2-social2",
      "photos": [
-      {
-       "file": "sc-winnsboro-twilight-v2-1",
-       "w": 1500,
-       "h": 649,
-       "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
-       "cap": "Families boarding the museum's Santa Train in 2016."
-      },
       {
        "file": "sc-winnsboro-twilight-v2-2",
        "w": 2000,
        "h": 1500,
        "alt": "Inside a dining car with red tablecloths, white napkins, small Christmas centerpieces and rows of chairs",
        "cap": "A dining car set with red tablecloths and small Christmas decorations."
+      },
+      {
+       "file": "sc-winnsboro-twilight-v2-1",
+       "w": 1500,
+       "h": 649,
+       "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
+       "cap": "Families boarding the museum's Santa Train in 2016."
       },
       {
        "file": "sc-winnsboro-twilight-v2-3",

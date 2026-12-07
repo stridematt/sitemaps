@@ -493,3 +493,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-n
   cards (dining car $30, coach $25): pass. Title "Winnsboro Santa's North Pole Express 2026: From $25".
 - **Fixed (L27):** my L23 sweep had marked December 12 sold; the December 7 check says it is on sale. Reverted.
 - **Fixed (L8):** lede and "When is it" listed December 5; now the two Saturdays still to come.
+
+### 44. Winnsboro, Santa's Twilight Express (South Carolina Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro
+- Schema, 6 photos, referral links, one h1, no sideways scroll: pass. Title "Winnsboro Christmas Train 2026: From
+  $32".
+- **Fixed (L20):** the picker marked December 19 sold out and left December 11 open, the reverse of the December 7
+  check in the lede (December 18 and 19 had one seat each; December 11 and 12 waitlisted). Calendar data updated.
+- **Fixed (L18):** "Is it sold out" named December 4 (past) and the December 2 seats; now the December 7 check.
+- **Fixed (L17):** the hero was a black and white crowd shot; the decorated dining car (where half the evening is
+  spent) now leads, with a new share image under a new name.

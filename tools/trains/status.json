@@ -143,15 +143,13 @@
  "sc-winnsboro-twilight": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: seats on 1 of the 5 days listed; no online seats on December 5, December 11 and 12 and December 19 (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 only Friday, December 18 and Saturday, December 19 had tickets, one seat each at 6:00 pm; December 11 and 12 were waitlisted",
   "few_left": true,
   "sold_dates": [
-   "2026-12-05",
    "2026-12-11",
-   "2026-12-12",
-   "2026-12-19"
+   "2026-12-12"
   ],
   "tiers": [
    [
