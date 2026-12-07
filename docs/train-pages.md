@@ -1,5 +1,8 @@
 # Christmas train pages
 
+> Dec 7, 2026: the Springdale ride page is the model for booking, design and SEO. See
+> [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md).
+
 > Research and uniqueness standard for every ride page, and the record of the December 2, 2026 work: [train-ride-pages-playbook.md](train-ride-pages-playbook.md).
 
 Every Christmas train ride on the site, from one dataset, in the New York city-page format. Built Dec 1 2026.
