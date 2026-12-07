@@ -84,7 +84,7 @@ answers fast bursts with a security check and HTTP 429):
   missing photo is no longer cached as a 404 for five minutes.
 - L26 (page 40): a seat card with adult and child prices shows "child 3 to 12" unless the card sets `child_ages`;
   New Freedom's note said 2 to 12 while every card said 3 to 12. Check the child ages on the cards against the note
-  and the listing.
+  and the listing. Sweep: Santa Cruz and Utica had the same mismatch (listing: children 2 to 12); fixed.
 
 ## Pages
 

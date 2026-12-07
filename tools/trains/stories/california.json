@@ -1033,7 +1033,8 @@
       "Coach cars instead of open canopy cars",
       "$10 Boardwalk card with every ticket",
       "Cars are not heated, so still bring jackets"
-     ]
+     ],
+     "child_ages": "2 to 12"
     },
     {
      "name": "Standard Class canopy cars",
@@ -1048,7 +1049,8 @@
       "$10 Boardwalk card with every ticket"
      ],
      "photo": "ca-santacruz-v2-2",
-     "photo_alt": "The lit canopy cars of the Santa Cruz Holiday Lights Train"
+     "photo_alt": "The lit canopy cars of the Santa Cruz Holiday Lights Train",
+     "child_ages": "2 to 12"
     }
    ]
   },
