@@ -137,6 +137,12 @@ function trIndex(d, db) {
       if (tiers && tiers.length) t.tiers = tiers;
       if (meta) { if (meta.fee_note) t.fee_note = meta.fee_note; if (meta.source_url) t.sched_src = meta.source_url; if (meta.checked_at) t.sched_checked = meta.checked_at; if (meta.minutes && !t.minutes) t.minutes = meta.minutes; }
     }
+    // Dec 7 2026 (QA, Willits): a calendar that gives times for some days lists the others with none because nothing
+    // runs then; those days are not running days ("Runs today" and "next train" were naming days with no train)
+    if (t.sched && Object.values(t.sched).some((v) => v && v.length) && Object.values(t.sched).some((v) => !v || !v.length)) {
+      const sc = Object.fromEntries(Object.entries(t.sched).filter(([, v]) => v && v.length)), dates = Object.keys(sc).sort();
+      t = { ...t, sched: sc, dates, start: dates[0], end: dates[dates.length - 1], sold_dates: (t.sold_dates || []).filter((d) => sc[d]) };
+    }
     if (t.free && t.price && !/^\s*free\b/i.test(t.price)) t = { ...t, free: false };
     if (t.tickets) { const tk = trTicketsNow(t, trLocal(t.tz).day); if (tk !== t.tickets) t = { ...t, tickets: tk }; }
     // Dec 4 2026: the lowest price a family pays for a seat, not a lap baby's, a fee or an add-on (trFromPrice). It only

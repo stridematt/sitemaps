@@ -428,7 +428,7 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the ride is built around Mr. Skunk, and the listing promises a visit with Mr. Skunk, not Santa.",
   "tickets": "On sale: seats on every one of the 19 days listed, December 4 to December 31 (checked December 4, 2026)",
   "price": "Seats $89.45; VIP $117.95; Noyo Presidential Class (21+) $203.50; infants on a lap free; dogs $16.49",
   "price_low": 89.45,
@@ -459,7 +459,8 @@
     0.0,
     "added after an adult ticket; two infants per person"
    ]
-  ]
+  ],
+  "santa": false
  },
  "ca-ranchocordova": {
   "status": "update",

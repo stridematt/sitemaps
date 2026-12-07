@@ -848,7 +848,7 @@ def apply_update(r, s):
     # Star, not Aberdeen) is corrected here; the page address stays the same (assign_pages runs before this)
     if s.get('town') and s['town'] != r.get('town'):
         r.setdefault('guide_town', r.get('town'))  # assign_pages keeps building the address from the guide's town
-    for k in ('town', 'station', 'headline', 'lat', 'lng', 'geo_src', 'included', 'about'):
+    for k in ('town', 'station', 'headline', 'lat', 'lng', 'geo_src', 'included', 'about', 'santa'):
         if s.get(k) is not None:
             r[k] = s[k]
     if s.get('tickets') and s.get('status') == 'update':
@@ -933,6 +933,8 @@ def apply_schedules(rides):
         if not s:
             continue
         sched = s.get('sched') or {}
+        if sched and any(sched.values()):  # days listed without times are days nothing runs
+            sched = {d: v for d, v in sched.items() if v}
         if sched:
             r['sched'] = sched
             r['dates'] = sorted(sched)

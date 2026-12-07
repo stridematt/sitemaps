@@ -31,6 +31,12 @@ answers fast bursts with a security check and HTTP 429):
   ImageObject creator. Check every hero and gallery photo for a mark.
 - L8 (page 2): story questions written before the season can name dates that have now passed (Van Buren's Breakfast
   with Santa on Dec 6, evening trains on Dec 3 to 6). Read every answer against today's date and the schedule.
+- L9 (page 3): a FareHarbor calendar lists days with no departures (Willits Dec 7 to 10, 14 to 16, 24, 25). Those
+  were treated as running days, so the page said "Runs today" and "next train Mon Dec 7" when the next train was Fri
+  Dec 11. Days without times are now dropped wherever some days have times (worker and build). Check the hero chips
+  and the description's "next train" against the picker on every page.
+- L10 (page 3): the "Santa on board" chip comes from the research flag, not the story. Check it against the story and
+  listing; a status.json entry can now set `santa` to correct it.
 
 ## Pages
 
@@ -58,3 +64,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-expres
   trains run after dark" now lists only what is still to come (Dec 7 at 5:30 pm, Dec 8 at 6:00 pm, from the schedule).
 - Noted: the lede says December 3 to 9 while the schedule data starts December 4; the railroad's dates are
   December 3 to 9 in the story's sources, and the schedule's first day only matters for past dates now.
+
+### 3. Willits, Skunk Train to Mr. Skunk's giant Christmas tree
+https://www.rallytakesthetrain.com/christmas-train-rides/california/skunk-train-to-mr-skunks-giant-christmas-tree-willits
+- Schema, 10 photos, video, referral links, one h1, no sideways scroll: pass. Title "Willits Christmas Train 2026:
+  Mr. Skunk, From $89.45". Photos checked by eye: no marks, all Christmas.
+- **Fixed:** "Runs today" and "next train Mon Dec 7" were wrong (no trains Dec 7 to 10); the description now says
+  "next train Fri Dec 11". Same fix for Noblesville and Monticello, the other rides with empty calendar days.
+- **Fixed:** the "Santa on board" chip; the ride is built around Mr. Skunk and the listing promises a visit with
+  Mr. Skunk, not Santa (status.json `santa: false`).
+- **Fixed:** "When does it run" listed Dec 3 to 6 (past) and Dec 15 to 16 (no trains); it now lists what is still
+  to come from the calendar: Dec 11 to 13, 17 to 23 and 26 to 31.
