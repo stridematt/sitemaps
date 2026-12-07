@@ -2010,10 +2010,10 @@
  },
  "pa-elizabethtown-santa-express": {
   "status": "update",
-  "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+  "tickets": "On sale online only: on December 7, 2026 December 11, 12, 18, 19 and 26 were waitlist only for every train; on other days the 4:00 pm Santa Express or the 5:00 pm Light Train still had seats, and December 21 to 23 had daytime seats",
   "note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult (12+)",
@@ -2033,7 +2033,16 @@
   ],
   "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
   "price_low": 25,
-  "price_high": 25
+  "price_high": 25,
+  "sold_dates": [
+   "2026-12-04",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-26"
+  ],
+  "santa": true
  },
  "pa-williamsport-santa-express": {
   "status": "update",
