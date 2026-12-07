@@ -207,3 +207,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santas-candy-ca
   Christmas photo the museum has at a usable size, so it stays. The steps' source correctly says "website".
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6; they now say the last two days are December 12
   and 13.
+
+### 16. New Haven, Santa Claus Express (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santa-claus-express-new-haven
+- Sold out, shown consistently: chip, description, picker (every day marked), seat cards "Check for returned seats".
+  Schema, 6 photos, video, referral links, one h1, no sideways scroll: pass. Title "New Haven Santa Claus Express
+  2026: From $28".
+- **Fixed (L8):** the lede and two answers still said the last two seats were on the December 6 train (past) and
+  listed December 5 and 6 times; now they match the sold-out calendar (checked December 4) and list only the
+  departures still to come. Source: our own calendar check, not FareHarbor's API.
