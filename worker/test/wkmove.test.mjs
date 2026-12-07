@@ -222,4 +222,20 @@ await t("sharing: a share row under the intro and a share block at the end, ever
   const txt = top.replace(/<[^>]+>/g, " ");
   assert.ok(!/[\u2013\u2014!]/.test(txt));
 });
+await t("no competition: the guide targets the season, the weekend page owns this weekend", () => {
+  const g = M.guideSeo(city);
+  const title = (g.match(/<title>([^<]*)<\/title>/) || [])[1], d = (g.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  assert.match(title, /^NYC Christmas Events 2026: \d+ Things to Do with Kids$/, title);
+  assert.ok(!/weekend|today/i.test(title) && !/weekend|today/i.test(d), d);
+  assert.match(d, /^All \d+ Christmas events in New York City for 2026, \d+ of them free, researched by Matt and Kelsey/);
+  const wt = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
+  assert.match(wt, /This Weekend/);
+});
+await t("uniqueness: the weekend page has its own summary and no copied event descriptions", () => {
+  assert.ok(!wk.includes('class="rtt-wk__ds"'));
+  assert.match(wk, /data-md-sum><time[^>]*>[^<]*<\/time> The weekend at a glance: Saturday, December 12 and Sunday, December 13 have 7 Christmas events, 3 free, spread across 4 parts of the city\. Today, Wednesday, December 9, has \d+/);
+  assert.ok(!wk.includes("for families.</span>"), "the guide card's text is not repeated");
+  const fq = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity[0].acceptedAnswer.text;
+  assert.match(fq, /^The weekend at a glance/);
+});
 console.log(n + " weekend move tests passed");
