@@ -4,7 +4,9 @@ The NYC "this weekend" page is the reference:
 `https://www.rallytakesthetrain.com/new-york-events/new-york-city/best-christmas-activities/this-weekend`
 
 This doc tells an agent how to give another flagship city the same page: new address, 301 from the old one, its own
-sections, revenue blocks, sharing, and SEO that doesn't compete with the city guide. Read it all before you start.
+sections, revenue blocks (FareHarbor booked on the page, family hotel searches), sharing, AI search answers, a light
+page (under 500 KB of HTML), and SEO that doesn't compete with the city guide. Read it all before you start.
+FareHarbor and hotels are the money makers: every change should make booking easier, never harder.
 Related docs: `docs/today-pages.md` (the old today pages), `docs/city-flagship-playbook.md` (the city guides),
 `docs/train-pages.md`.
 
@@ -38,7 +40,16 @@ All in `worker/src/index.js` unless noted. Search for these names:
 | `WK_GOLD_CSS`, `WK_AREA_CSS`, `wkAreaCss`, `WK_AREA_JS` | Styles and the area filter, collapse and click tracking. |
 | `trWeekendNearHtml` (`worker/src/trains.js`) | "Christmas trains near <city> this weekend", with drive times and the metro trains page. |
 | `planCount` (`worker/src/sitesearch.js`) | `/rtt/plan-count`: Create Your Christmas sends one beacon per add (event slug only). |
-| Tests | `worker/test/wkmove.test.mjs` (in CI). |
+| `fhSlots(offers, days)` | FareHarbor time slots, spots left and a family-of-four price for the booking cards (section 8). |
+| `WK_BOOK_CSS`, `WK_BOOK_JS` | The on-page booking sheet for the weekend page's FareHarbor links (section 8). |
+| `bookRedirect` (`worker/src/offers.js`) | `/__rtt/book/<offer>?from=<placement>&a=<slot>`: counts the click, 302 to FareHarbor; `a` opens one slot's booking form. |
+| `wkSlim(n)` | Slims each Event in the two lists (no per-item BlogPosting copy, description up to 300 characters). |
+| `externalize`, `spriteIcons` | Big inline scripts and styles move to cached `/rtt/s/<hash>` files; called from `serveWeekend` for moved cities only. |
+| `serveLiveThumb`, `LIVE_THUMB` | `/rtt/live-thumb/<id>.webp`: Christmas Live thumbnails as 240x320 WebP, made once with the Images binding, kept in R2. |
+| `wkInbound(html, path)`, `wkHubLinks(html)` | Links into the weekend page from the city's event pages, the state guide and the events hub. |
+| `TR_LF` (`worker/src/trains.js`) | Train pages: FareHarbor Lightframe on wider screens, our own booking sheet on phones. |
+| `bookOpen`, `bookClose` (`worker/src/sitesearch.js`) | Site search: a partner experience opens its booking in a sheet over the search. |
+| Tests | `worker/test/wkmove.test.mjs`, `lightframe.test.mjs`, `offers.test.mjs`, `sitesearch.test.mjs` (all in CI). |
 
 ## 3. Before you start a city (checklist)
 
@@ -51,7 +62,10 @@ All in `worker/src/index.js` unless noted. Search for these names:
    `/api/globe`.
 5. **A trains metro page exists** if you want the "Every Christmas train near <city>" link (`TR_METROS` in trains.js).
 6. **Stay22:** Matt adds the Stay22 script per page in Squarespace (footer code injection with a path check). Ask him to
-   add the new weekend path to that check, or the hotel links earn nothing.
+   add the new weekend path to that check, or the hotel links earn nothing. The Stay22 hotel map also needs the "aid"
+   from Matt's Stay22 account (still to come for NYC).
+7. **Event pages and the state guide** link to the guide in a way `wkInbound` can find (the event page's `p.rvx-micro`
+   line and its "more" list; the state guide's `div.blog-item-title`). Check one of each before relying on it.
 
 ## 4. Add the city (code)
 
@@ -67,35 +81,51 @@ All in `worker/src/index.js` unless noted. Search for these names:
    - `stay`: `{ area name: "Booking.com search string" }` for each area that has hotels; `stayCity` for the whole-city button.
    - `intro`: two paragraphs in Matt and Kelsey's voice (section 6). Different from the city guide's intro.
    - `around`: one getting-around note for the city (transit, parking), factual, no visit claims.
-3. Add tests in `worker/test/wkmove.test.mjs` for the new city (copy the NYC fixture: a few events with ZIP codes,
+3. Inbound links: `wkInbound` is keyed on NYC today ("More on this weekend in NYC" on event pages whose guide is the NYC
+   guide, the New York state guide, and the hub's weekend list via `wkHubLinks`). Generalize it to read `WK_MOVED` and
+   `WK_CITY[...].state` and `short` when you add the second city.
+4. Add tests in `worker/test/wkmove.test.mjs` for the new city (copy the NYC fixture: a few events with ZIP codes,
    breadcrumb JSON-LD and a canonical on the new path).
-4. Run every test: `for t in worker/test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
+5. Run every test: `for t in worker/test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
    (`heal` and `sqsp` fail on main too; anything else failing is yours).
 
 ## 5. The page, top to bottom (what each part is for)
 
 1. Breadcrumb from the guide's own trail: hub > state > city > This weekend (page and schema).
 2. H1 `Christmas Events in <City> This Weekend and Today`.
-3. **Intro** in Matt and Kelsey's voice, with the byline "Matt and Kelsey Cecil, the husband and wife behind Rally Takes the Train".
-4. **Compact share row**: "Planning with someone? Send them this weekend's list".
-5. **Summary**: "The weekend at a glance: ..." (its own sentence, never the guide's agenda line).
-6. Search row, weather, Christmas Live banner, nav chips (Book, Watch live, Today, Saturday, Sunday, Open all weekend, Trains, Day plans, Where to stay, Free only).
-7. **The best Christmas experiences to book this weekend**: FareHarbor partner photo cards with open days from the
-   availability mask, one per seller, photos first, nearest first. Revenue (15%).
-8. **Watch Christmas in <City> live**: Christmas Live video cards (same design as the events hub), "This weekend" badge
+3. **Summary first** (facts first for AI search, Dec 7): "The weekend at a glance: <n> Christmas events, <f> free, spread
+   across <k> parts of the city ..." with the updated time. Its own sentence, never the guide's agenda line. AI answers
+   quote the first plain statement under the title, so the facts sit above the intro.
+4. **How we keep this current** (`.rtt-wk__src`): "every event comes from the organizer's own page, where we check the
+   dates, times and prices, and this page rebuilds through the day, so anything that has finished drops off."
+5. **Intro** in Matt and Kelsey's voice, parents first (section 6), with the byline "Matt and Kelsey Cecil, the husband
+   and wife behind Rally Takes the Train".
+6. **Compact share row**: "Planning with someone? Send them this weekend's list".
+7. Search row, weather (on phones the days swipe side by side and the outdoors tip and shop-the-look rows hide: 1,392 px
+   down to 530 px), Christmas Live banner, nav chips (Book, Watch live, Today, Saturday, Sunday, Open all weekend,
+   Trains, Day plans, Where to stay, Free only).
+8. **The best Christmas experiences to book this weekend**: FareHarbor partner photo cards with open days from the
+   availability mask, one per seller, photos first, nearest first. Each card shows "Pick a time" with the real
+   Saturday and Sunday start times (a time opens that slot's booking form), "N left" when FareHarbor reports 10 or
+   fewer, and "About $X for a family of four, before fees". Cards without times keep "Book now". Booking opens in a
+   sheet on the page (section 8). Revenue (15%).
+9. **Watch Christmas in <City> live**: Christmas Live video cards (same design as the events hub), "This weekend" badge
    on videos of events on the page.
-9. **This weekend by <area>**: one real sentence with the split, and buttons that filter every list on the page.
-10. Today and the weekend lists, 8 per day with "Show all N" (everything stays in the HTML).
-11. **Christmas trains you can book this weekend** (FareHarbor trains), then **Christmas trains near <City> this weekend**
+10. **This weekend by <area>**: one real sentence with the split, and buttons that filter every list on the page.
+11. Today and the weekend lists, 8 per day with "Show all N" (everything stays in the HTML).
+12. **Christmas trains you can book this weekend** (FareHarbor trains), then **Christmas trains near <City> this weekend**
     (every running ride within 100 miles, licensed Polar Express first, drive time each).
-12. **Ready-made day plans**: per weekend day, morning, afternoon and evening stops in one neighborhood, from the events'
+13. **Ready-made day plans**: per weekend day, morning, afternoon and evening stops in one neighborhood, from the events'
     own times; "Text this plan", "Email it", "Stay in <area> the night before".
-13. **Make it a weekend: where to stay**: area cards, busiest first, Booking.com searches for Saturday night and Fri to
-    Sun; the Stay22 script turns them into affiliate links.
-14. Last chance this weekend, After dark this weekend, getting-around note (side by side on desktop).
-15. **What <City> families are picking**: plan saves (counted double) and search opens in the last 7 days; the searches
+14. **Make it a weekend: where to stay**: area cards, busiest first, Booking.com searches for Saturday night and Fri to
+    Sun, for 2 adults and 2 children (ages 4 and 7) so the first results are family rooms at family prices; the Stay22
+    script turns them into affiliate links.
+15. Last chance this weekend, **Date night and after dark this weekend**, getting-around note (side by side on desktop).
+    Date night picks are grown-up events from the after dark list plus anything open until 7 PM or later on the
+    weekend days (lights, markets, rinks, shows); kids' events, Santa and church services never count.
+16. **What <City> families are picking**: plan saves (counted double) and search opens in the last 7 days; the searches
     that led there, as chips (plain words, 2+ searches, nothing personal). Hidden until there's enough data.
-16. **Going with family or friends?** share block, then quick answers (FAQPage), then the guide link and more links.
+17. **Going with family or friends?** share block, then quick answers (FAQPage, section 7b), then the guide link and more links.
 
 ## 6. Voice and content rules (Matt's)
 
@@ -104,8 +134,10 @@ All in `worker/src/index.js` unless noted. Search for these names:
 - Never claim a visit ("we went", "we visited"). Never name or age the kids. Opinions are fine ("we'd start here").
 - No dashes (en or em), no exclamation marks, no emoji. Never: magical, unforgettable, nestled, boasts, "in the heart of".
 - Every fact comes from the event data or a source page. "No price listed" is not "free".
-- The weekend intro must read differently from the city guide's intro (the guide: who we are and how we research; the
-  weekend page: Thursday-night planning, weather, one part of town, book before Friday).
+- The weekend intro must read differently from the city guide's intro. NYC's (Dec 7, approved by Matt): parents first,
+  helping other parents find what's worth doing with the kids this weekend, family days out (the day plans), and date
+  night with a sitter (the after dark list); book before Friday. Two paragraphs, no claim that the page "updates" (the
+  how-we-keep-this-current line says that).
 
 ## 7. SEO rules
 
@@ -123,15 +155,85 @@ All in `worker/src/index.js` unless noted. Search for these names:
   `page,query,impressions,clicks,position`, filter on both paths) for queries where both pages show.
 - Never request indexing in Search Console; Google finds the page through the 301 and the sitemap.
 
+## 7b. AI search (ChatGPT, Perplexity, Claude, Google AI answers)
+
+- AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) are allowed by robots.txt; keep it that way.
+- **Facts first**: summary right under the H1, then the how-we-keep-this-current line, then the intro (section 5).
+- **Every quick answer carries the facts**: event name with day and time, area and price or "free", for example
+  "Winter Village at Bryant Park (Saturday until 10 pm, Manhattan, free)". Built by `named(c)` / `fact(c)` in `wkPlus`
+  from the events' own data (`priceOf` reads the Event offers; "free" only from the free flag or a $0 offer).
+- **Questions parents type into ChatGPT**, each answered from that weekend's events, in both the page and the FAQPage:
+  - What are the best Christmas events for kids in <short> this weekend? (what parents saved most, else events made for kids)
+  - Where can we go for a Christmas date night in <short> this weekend?
+  - What's free for kids in <short> this weekend?
+  - Is it worth going to Rockefeller Center with kids this weekend? (NYC; only when a Rockefeller event is on the weekend
+    list; pairs it with events in the same neighborhood). For another city, pick its one landmark parents ask about.
+  - What can we do in <short> this weekend if it rains? (the weekend forecast, then indoor events; squares, parks,
+    piers, rinks and lights never count as indoor)
+  - plus the base ones: today, this weekend, free, outside <main area>, ending this weekend, after dark, day plans.
+- **Schema** stays complete for AI and Google: every list Event keeps name, alternateName, dates, place, offers,
+  organizer, performer, status, every image, audience, typicalAgeRange and sameAs. `wkSlim` removes only the repeated
+  BlogPosting copy on each item and cuts descriptions to about 300 characters (the full text lives on the guide and the
+  event page). JSON-LD always stays inline in the HTML; only scripts and styles move to files.
+- Still to do (Matt agreed in principle): a plain-text copy at `<weekend path>.md` (the page's `rel=alternate` markdown
+  link still points at the old `/christmas-events/new-york-ny.md`), and a short llms.txt (it is 3.5 MB today) with the
+  full list in llms-full.txt.
+
 ## 8. Revenue and tracking
 
 - FareHarbor booking links go through `/__rtt/book/<id>` (rel sponsored). Commission note under each block.
+- **Placement tags**: every booking link says where it was tapped: `?from=wk_card` (card), `from=wk_time` (a time
+  button), `from=site_search` (search). `offer_clicks` in rally-offers stores day, offer and page; compare with
+  FareHarbor's affiliate report to see which placements turn into bookings.
+- **Time slots** (`fhSlots`, called from `wkData` for the cards and FareHarbor trains): FareHarbor's public booking-page
+  calls, cached 10 minutes, 2.5 s timeout each, failures leave the card as it was:
+  - `https://fareharbor.com/api/embed/<company>/availabilities-at-date/v1/?date=<d>&item_pks=<item>&allow_unlisted_items=yes`
+    gives each slot's `id`, `start_at`, `remaining_capacity` (often null) and `status` (only `bookable` is shown).
+  - `.../price-preview/per-item/v2/?date=<d>&item_pks=<item>&include_breakdown=yes&allow_unlisted_items=yes` gives
+    customer types and prices in cents; family = 2 adults + 2 children, or 4 x adult when adult is the only paid type;
+    never for per-group prices or non-USD; "before fees" when `prices_include_booking_fees` is false.
+  - A slot's booking form: `https://fareharbor.com/embeds/book/<company>/items/<item>/availability/<slot id>/book/?<our referral params>`
+    (`bookRedirect` builds it when the link has `a=<slot id>`; anything not a number is ignored).
+- **Booking stays on the page** (Matt, Dec 7: "keep them on page"):
+  - Weekend page: `WK_BOOK_JS` opens any `a[data-wk-book][href^='/__rtt/book/']` (cards and time buttons) in a sheet:
+    full screen on phones, a large centered panel on wider screens. "Back to the weekend", Escape, a tap outside or the
+    back gesture close it; "New tab" is the fallback. GA `wk_book` with `lightframe: "sheet"`.
+  - Site search: `bookOpen` in `sitesearch.js` does the same over the search panel ("Back to search"; the results stay).
+    It lives inside the search panel because search makes the rest of the page `inert`. GA `site_search_book_sheet`.
+  - Train pages (`TR_LF` in trains.js, rides with `"lightframe": true`): wider screens use FareHarbor's own Lightframe
+    (`FH.autoLightframe`), phones our sheet ("Back to the ride"), because FareHarbor's Lightframe replaces the page on a
+    phone. GA `train_ticket_click` with `lightframe: "overlay"` or `"phone_sheet"`.
+  - FareHarbor's booking pages allow framing (no X-Frame-Options or frame-ancestors, checked with an iPhone user agent).
+    FareHarbor's own Lightframe script only recognizes fareharbor.com links, so it can't be used for our counted
+    `/__rtt/book/` links; that's why the weekend page and search use our sheet on every screen size.
+  - Booking.com does not allow framing, so hotel links always open normally.
+  - Matt tested booking on his phone and it works (Dec 7).
 - Stay22: Booking.com search links, converted by the Stay22 script on the page. Check it works: inject a Booking.com
   link in the browser console and confirm its href becomes `www.stay22.com/allez/...` within a few seconds.
-- GA events: `wk_book` (bookings and trains), `wk_hotel` (by area), `wk_area` (filter), `share` (method),
+- GA events: `wk_book` (bookings and trains; `lightframe: "sheet"` when the sheet opens), `wk_book_new_tab`, `wk_hotel` (by area), `wk_area` (filter), `share` (method),
   `live` CTAs `wk_watch`, `wk_watch_all`. Shared links carry `utm_source=<network>&utm_medium=share&utm_campaign=wk_share`
   (`wk_plan` for day plans).
 - D1 table `plan_counts` (rally-offers) must exist: `cd ~/sitemaps && git pull && npx wrangler d1 execute rally-offers --remote --file worker/offers/search.sql`.
+
+## 8b. Speed and page weight
+
+- Google reads the first **2 MB of each HTML file**, uncompressed (images, CSS and JS files count separately). Keep the
+  weekend page's HTML under 1.5 MB; NYC went from 996 KB to 489 KB.
+- For moved cities, `serveWeekend` runs `spriteIcons` and `externalize` (the same as the city guides): inline scripts and
+  styles over 1.5 KB become cached `/rtt/s/<hash>.js|css` files in KV `RTT_ASSETS`. JSON-LD and JSON data stay inline.
+- Booking photos: Filestack `resize=width:480,height:320,fit:crop/output=format:webp,quality:70/<handle>` (29 KB instead of 131 KB).
+- Christmas Live thumbnails: `/rtt/live-thumb/<id>.webp` (`serveLiveThumb`): the first request turns the 720x1280
+  Instagram JPEG (150 to 300 KB) into a 240x320 WebP with the Cloudflare Images binding (`[images] binding = "IMAGES"`
+  in wrangler.toml), stores it in R2 (`TR_PHOTOS`, bucket rally-event-images, `live-thumb/<id>.webp`) and serves it with
+  a year of cache; on any failure it redirects to the original. The cards use `data-wk-src` and load when the section is
+  300 px away (IntersectionObserver in `WK_AREA_JS`). Instagram's CDN URLs are signed, so their size can't be changed
+  in the URL; Cloudflare `/cdn-cgi/image` is not enabled on the zone.
+- The route sits next to the `/rtt/s/` files in the fetch handler, before the rule that hands every address ending in a
+  file extension to Squarespace (it 404'd behind that rule at first).
+- PageSpeed mobile (pagespeed.web.dev in Chrome; the API fetch fails from here): before 53, LCP 5.4 s, 6.7 MB; after the
+  first round LCP 3.5 s, 4.6 MB. What's left is mostly Squarespace's own CSS and JS (about 1.4 MB, render-blocking CSS
+  about 1.8 s), the Facebook pixel (270 KB) and ads, none of it in the Worker. The site-wide announcement bar
+  (`.rh-bar`, Squarespace header code) slides in after load and causes most of the layout shift.
 
 ## 9. Check before and after merging
 
@@ -145,8 +247,14 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 3. The guide's links to the weekend page point at the new address; the guide's title has no "weekend".
 4. Every section shows real data: booking cards (photos all the same size), videos, borough split, trains (tags such
    as "Runs today" use the real today), day plans, where to stay, share buttons.
-5. Phone check at 390 px: cards swipe or stack, buttons are at least 44 px, nothing overflows.
-6. Uniqueness: in the browser console, compare 8-word passages of the two pages' main text. The weekend page should
+5. Phone check at 390 px: cards swipe or stack, buttons are at least 44 px, nothing overflows; the weather block is
+   about 530 px.
+6. Booking: tap a card, a time button and a search result for a partner experience; each opens the sheet on the page,
+   a time opens straight on that slot's form, and "Back to ..." returns to the page. On a phone, go as far as payment.
+7. HTML size: fetch the page in the console and check `new Blob([html]).size` stays well under 1.5 MB, and that a
+   `/rtt/live-thumb/<id>.webp` answers `image/webp` (header `x-rtt-thumb: made` or `r2`).
+8. AI answers: the FAQPage has the kids, date night, free for kids and rain questions, each with day, time, area and price.
+9. Uniqueness: in the browser console, compare 8-word passages of the two pages' main text. The weekend page should
    share well under 30%, mostly event names, times and prices.
 
 ## 10. Lessons (things that bit us on NYC)
@@ -165,10 +273,24 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 - **CI flake**: "served city page matches runHealer" can fail on a minute rollover; rerun the failed job
   (`gh run rerun <id> --failed -R stridematt/sitemaps`).
 - **The Supermetrics trial** may expire; Search Console is also in the GSC UI.
+- **Squarespace gets every address with a file extension** unless the route is placed before that rule in the fetch
+  handler (`/rtt/live-thumb/*.webp` 404'd at first).
+- **Template literals**: client scripts live in backtick strings in index.js. A `\'` inside them becomes a plain `'` and
+  breaks the script; avoid apostrophes in single-quoted client strings, or use curly quotes.
+- **The shell can't fetch rallytakesthetrain.com** (403); check the live site from Chrome with `fetch()` in the console.
+- **Scope**: Matt wants weekend-page changes on the moved page only. Guard new behavior with `WP` (the wkPlus result) or
+  `wkNewBase(base)` so other cities' today pages and the guides don't change.
+- **Content heuristics**: `mdOutdoor` alone calls "Carol Sing in Times Square" indoor (carol); the rain answer also
+  rejects names with square, park, plaza, pier, street, rink or lights.
 
 ## 11. NYC history (for reference)
 
 PRs: #640 (move, 301, borough sections), #643 (families' picks, offers, videos, day plans, plan counter), #645 (filter
 fix), #646 (booking cards, video cards, trains, day plans redesign, collapse), #650 (image sizes), #651 (Matt and
 Kelsey's voice), #654 (Runs today), #656 (where to stay, Stay22), #659 (hotel card redesign, sharing), #661 (guide vs
-weekend SEO, uniqueness).
+weekend SEO, uniqueness), #663 (this playbook), #664 (links in from event pages, the state guide and the hub; weather
+swipes on phones; lighter booking photos; lazy video thumbnails), #667 (externalized scripts and styles, slimmer list
+schema, thumbnails in R2, parents-first intro, kids and date night answers), #673 (thumbnail route ahead of the
+file-extension rule; date night includes evening runs), #675 (AI search: facts first, how we keep it current, facts in
+every answer, free for kids, Rockefeller, rain; train pages booking sheet on phones), #677 (weekend booking sheet),
+#680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet).
