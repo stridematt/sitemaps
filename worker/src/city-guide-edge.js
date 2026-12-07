@@ -6,7 +6,7 @@
 //   - the counts in the copy are recounted from the table.
 // Churches that are not in ce_churches are left exactly as they are. Any surprise returns the page unchanged.
 import { fm, esc } from "./church-page.js";
-import { EVE, tzOffsetMinutes, TZ_LABEL, applyChurchPage, churchAssets, dropPostHeader } from "./church-edge.js";
+import { EVE, tzOffsetMinutes, TZ_LABEL, applyChurchPage, churchAssets, dropPostHeader, bannerCode } from "./church-edge.js";
 import { renderGuide, GUIDE_TRADITIONS } from "./guide-page.js";
 import { guideWatch, injectGuideWatch } from "./guide-watch.js";
 
@@ -269,7 +269,7 @@ export async function renderGuidePage(env, city, variant, prof) {
   return renderGuide({ city, variant, cityProf: prof, churches, services, watch, checked, off, tzLabel, variantPaths, assets });
 }
 
-export async function cityGuideLayer(html, du, env) {
+export async function cityGuideLayer(html, du, env, ctx) {
   const path = du.pathname.replace(/\/+$/, "");
   if (!/^\/christmas-eve-services\/[a-z0-9-]+$/.test(path) || !env || !env.EVENTS_DB) return { html, how: "skip" };
   try {
@@ -288,7 +288,10 @@ export async function cityGuideLayer(html, du, env) {
     const listed = !variant || (gprof.guide_variants || []).includes(variant.key);
     if ((preview || gprof.guide_design === "edge1") && listed) {
       const r = await renderGuidePage(env, city, variant, gprof);
-      const out = r && applyChurchPage(html, r, "");
+      // the night-sky banner that holds the page's one h1 (the same banner as the church pages): without its style and script the
+      // title fell back to Squarespace's plain heading (Dec 7 2026)
+      let xh = ""; try { xh = await bannerCode(du, typeof caches !== "undefined" ? caches.default : null, ctx); } catch (e) { }
+      const out = r && applyChurchPage(html, r, xh);
       if (out) return { html: out, how: "guide-edge" + (variant ? ":" + variant.key : "") + " " + r.count.confirmed + "/" + r.count.churches, preview: preview && gprof.guide_design !== "edge1" };
     }
     if (variant) return { html, how: "skip" };

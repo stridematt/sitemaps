@@ -289,7 +289,7 @@ if (existsSync(live)) await t('real saved Squarespace page: body swapped, page g
   const out = applyChurchPage(html, r);
   assert.ok(out);
   console.log('     live page', html.length, '->', out.length, 'bytes');
-  assert.ok(out.length < html.length - 100000, 'the post body alone gets about 120 KB smaller');
+  assert.ok(out.length < html.length - 50000, 'the post body gets much smaller (the banner style and script are carried over)');
   assert.equal((out.match(/application\/ld\+json/g) || []).length >= 2, true);
 });
 
