@@ -5,8 +5,10 @@ Input: a JSON file written during the re-check, read from each ride's booking ca
    "rides": {"<ride id>": {"open": ["2026-12-12", ...],          # days with at least one bookable departure
                            "full": ["2026-12-13", ...],          # days shown but with nothing bookable
                            "full_times": {"2026-12-12": ["11:00"]},  # single full departures on open days
+                           "few": true,                         # optional: only a seat or two left
                            "skip": "why, if the calendar could not be read"}}}
-Days the calendar does not show at all are left alone and listed for review.
+A ride whose calendar does not show every remaining day of the calendar data is not changed; it is listed for review
+(trains may have been added or dropped, which needs a person to look).
 
 Writes schedules.json (sold, sold_times, checked), status.json (sold_dates, tickets, few_left, checked) and the same
 fields in trains.json, then prints what changed. Usage: python3 tools/trains/apply_recheck.py results.json
@@ -61,6 +63,9 @@ def main(path):
             if sched.get(d) and set(sched[d]) <= set(v):
                 full.add(d); open_.discard(d); ft.pop(d)
         unseen = [d for d in left if d not in open_ and d not in full]
+        if unseen:
+            report.append(f"{rid}: REVIEW, not changed: the re-check did not cover {dlist(unseen)}")
+            continue
         old = set((r or {}).get('sold') or (S.get(rid) or {}).get('sold_dates') or [])
         sold = sorted({d for d in old if d < when} | (full & set(left)) | {d for d in old if d in unseen})
         n_open = len([d for d in left if d in open_])
@@ -76,7 +81,7 @@ def main(path):
             if ft:
                 parts.append('some single departures were full on ' + dlist(ft))
             tk = f"On sale: seats on {n_open} of the {len(rem)} remaining days; " + ' and '.join(parts) + f" (checked {dl(when)}, {when[:4]})"
-        few = 0 < n_open <= max(1, len(rem) // 4)
+        few = 0 < n_open and (bool(x.get('few')) or n_open <= max(1, len(rem) // 4))
         if few:
             tk = 'Nearly sold out: ' + tk.split(': ', 1)[1]
         if r is not None:
