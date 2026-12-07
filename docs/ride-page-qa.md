@@ -338,3 +338,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/woodstown-ce
   come with the December 7 coach availability, and coach by age ($45, $35, $5 toddlers).
 - Left as is: the picker still offers December 12 and 13, because private tables and the caboose may still be
   open on those days; coach being full is said in the answer.
+
+### 29. Corinth, Candy Cane Express (Saratoga Corinth and Hudson Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/candy-cane-express-corinth
+- Schema, 9 photos (hero: the observation car with Santa in the snow), referral links, one h1, no sideways scroll,
+  seat cards with the railroad's car photos, next train Wed Dec 9: pass. Title "Candy Cane Express Corinth 2026:
+  From $35".
+- **Fixed (L10):** the "Santa on board" chip was missing although Santa rides this train (story and listing);
+  status.json `santa: true`.
+- **Fixed (L8, L14):** "When is it" listed December 4 to 6; the price answer had last year's $40 and $30 coach
+  fares. Now the dates still to come and the booking page's prices, which match the seat cards.
