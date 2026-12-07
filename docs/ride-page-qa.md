@@ -138,3 +138,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-sp
   From $25". Hero: Santa at the door of a W&W car; no photographer marks.
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6 (past) and said every train had seats (old check);
   now the dates still to come, with December 13's two trains, and Christmas Eve's five.
+
+### 9. Wilmington, Holiday Lights Express (Wilmington & Western)
+https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-lights-express-wilmington
+- Schema, 7 photos (hero: coaches covered in lights at night), referral links, one h1, no sideways scroll, next
+  train Thu Dec 10 (43 departures on 15 days), prices match the listing, no Santa chip (correct, Santa is not on
+  this train): pass. Title "Wilmington Holiday Lights Express 2026: From $18".
+- **Fixed (L8):** "When is it" listed December 3 to 6; now the nights still to come.
+- **Fixed:** "Does the 5:30 pm train run every night" said every night except December 12; the schedule also has no
+  5:30 pm train on December 18. Both now named.
