@@ -287,4 +287,18 @@ await t("parents first: intro, date night and the kids question", () => {
   assert.match(ans["Where can we go for a Christmas date night in NYC this weekend?"], /Winter Village at Bryant Park \(Saturday until 10\Wpm, Manhattan, free\)/);
   assert.ok(wk.includes("Date night and after dark this weekend"));
 });
+await t("booking stays on the page: the experience cards open FareHarbor in a sheet, counted as before", async () => {
+  const { JSDOM } = await import("jsdom");
+  const js = wk.match(/<script id="rtt-wk-book">([\s\S]*?)<\/script>/);
+  assert.ok(js, "the sheet script is on a page with booking cards");
+  assert.ok(wk.includes("#rtt-wkbk{"), "and its styles");
+  const dom = new JSDOM(`<!doctype html><body><a href="/__rtt/book/fh%3Aco%3A1" data-wk-book="fh:co:1">Book</a></body>`, { runScripts: "outside-only", url: SITE + NEW + "/this-weekend" });
+  const w = dom.window, ev = []; w.gtag = (...a) => ev.push(a); w.eval(js[1]);
+  const c = new w.MouseEvent("click", { bubbles: true, cancelable: true }); w.document.querySelector("a").dispatchEvent(c);
+  assert.ok(c.defaultPrevented);
+  const sh = w.document.getElementById("rtt-wkbk"); assert.ok(sh && !sh.hidden);
+  assert.equal(sh.querySelector("iframe").src, SITE + "/__rtt/book/fh%3Aco%3A1", "through the counted redirect");
+  assert.ok(ev.some((e) => e[1] === "wk_book" && e[2].id === "fh:co:1" && e[2].lightframe === "sheet"));
+  sh.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); assert.ok(sh.hidden, "a tap outside closes it");
+});
 console.log(n + " weekend move tests passed");
