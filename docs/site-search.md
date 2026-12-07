@@ -1,0 +1,126 @@
+# Search on rallytakesthetrain.com: every search box, its data and how to work on it (Dec 7 2026)
+
+Search is how parents find an event, a train or a booking, and it's now a GA4 key event. There are six search surfaces.
+Five run from this repo; the gift search runs from its own Worker.
+
+| Surface | Where people use it | Code | Data |
+|---|---|---|---|
+| **Site search** (header) | magnifier in the header of every English page; "/" opens it | `worker/src/sitesearch.js` | `/rtt/search.json`, logs in rally-offers D1 |
+| **Hub finder** | the search box on `/christmas-events-for-kids` (and `?q=`) | `worker/src/hubsearch.js` (+ `nearall.js`, `explorer/`) | the hub's guide list, `/christmas-events-for-kids/near.json`, `/rtt/geo/us/<st>.json` |
+| **City guide explorer** | "Type of event" filter on flagship guides (`#xf-<type>`) | `worker/src/explorer/explorer.js` (built by `scripts/build_explorer.mjs`) | the page's own cards |
+| **Train finder** | ticket search on the Christmas train pages | `worker/src/trains.js` (`tsIntent`, `TS_KIND`, `TS_ALIAS`) | `getTrains` (D1 `rtt_trains`) |
+| **404 search** | every dead end shows a search row filled from the broken address | `worker/src/notfound.js` (`nfQuery`, `nfInject`) | opens site search |
+| **Gift search** | `/best-christmas-gifts-for-kids` | `gifts/` (the `rally-gift-hub` Worker), see [gift-search.md](gift-search.md) | `gift_` tables |
+
+Squarespace's own header code injection still sends some older search events (`events_nav_search`, `cev_nav_search`,
+`halloween_search`); see [squarespace-code-injection.md](squarespace-code-injection.md). They are not in this repo.
+
+## 1. Site search (the header search)
+
+**What a parent sees.** A search button in the header (desktop next to Login, phone beside the menu button). It opens
+a sheet: type a city, ZIP, event or kind ("santa austin", "polar express", "nutcracker near me"). Results come back
+grouped, partner experiences first:
+
+1. **The best Christmas experiences to book now** (`ex`): FareHarbor partners near the place, with price and next date.
+2. **Christmas trains** (`tr`) near the place, then **More train experiences to book** (`xt`, FareHarbor trains).
+3. **City guides** (`g`): city, state and country guides by name (typeahead: "manch" finds Manchester).
+4. **Events** (`ev`): around the named place, filtered by kind or other words; else by title.
+5. **Christmas Eve services** (`ch`).
+6. "See all results" (Enter): the hub finder, `/christmas-events-for-kids?q=`.
+
+Partner rows are marked "Partner" and `rel="sponsored nofollow"`. Since Dec 7 a partner row opens its FareHarbor
+booking **in a sheet over the search** ("Back to search"; Escape, a tap outside and the back gesture close it; "New tab"
+as a fallback), through the counted link `/__rtt/book/<offer>?from=site_search`.
+
+**How it works.**
+- `GET /rtt/search.json?q=&lat=&lng=&near=1` (`siteSearchJson`): reads the query (`nfTokens`, `KIND_WORDS`, state and
+  country words, "near me"), finds the place (`buildGuides`/`matchGuides` over `tools/truth/live.json`'s cities and
+  guides at their moved addresses), then events (`findJson`, `nearAllJson` in `nearall.js`), trains, churches and
+  offers (`offersFor`: rally-offers D1, live offers with open dates). One answer per query, location and day, cached 10
+  minutes at the edge (`https://rtt-ss.internal/v1/...`).
+- `ssInject(html, path)` adds the button and a tiny loader to every English page (called from the Worker's page
+  pipeline and on 404s). The sheet script `SS_JS` is served at `/rtt/ss.<hash>.js`, cached a year, and loads when the
+  browser is idle or on the first tap.
+- Accessibility: ARIA 1.2 combobox in a modal dialog, arrow keys, Enter, Escape, focus trap (`inert` on the rest of the
+  page), a live region, 48 px rows, 16 px text, safe areas, reduced motion, visible focus rings. Anything added inside
+  the sheet must live inside the search panel (`root`), or `inert` blocks it (the booking sheet does this).
+- English only: guides in other languages (`NOT_EN`) are left out.
+
+**What gets logged (no personal data).**
+- `POST /rtt/search-log` (`searchLog`): one row per day, query and country in **`search_log`** (rally-offers D1): `n`
+  (reached a result list), `zero` (no quick results), `picks`, `enters` (went to the hub finder), `left_` (closed
+  without opening anything), plus `place`, `kind`, `results`. Opened results go to **`search_picks`** (day, query, url,
+  type). Queries that look personal (emails, phone numbers: `personal()`) are never stored.
+- `POST /rtt/search-request` (`searchRequest`): the "We'll find it for you" form. Stored in **`search_requests`**
+  (email, what they want, query, place, page, country, region, city, newsletter, a hashed IP, status `new`), limited
+  per IP per day, and sent to the lead hook (Zapier, the same as the planner's) so it lands in the CRM.
+- Tables: `worker/offers/search.sql` (run once on rally-offers; Matt runs D1 SQL).
+
+**GA4 events.** `site_search_open`, `search` (key event since Dec 7: `search_term`, `source: site_search`, `results`),
+`site_search_select` (type, position, link_url), `site_search_no_results`, `site_search_filter`, `site_search_quick`,
+`site_search_locate`, `site_search_request_open`, `site_search_book_sheet`, `site_search_book_new_tab`,
+`live_header_click` (Christmas Live row). `search` is sent **once per query** when the results have settled (1.4 s,
+the same moment `search_log` counts a view) and on a pick or Enter if it wasn't sent yet (`sentQ`).
+
+## 2. The hub finder (`/christmas-events-for-kids`)
+
+Matt's brief (Dec 3): "improve the user experience of search". `hubsearch.js` patches the hub's finder script
+(`HUB_SEARCH_JS`, applied by the Worker in `healHub`). The query is read first (`xnIntent`):
+- a ZIP code lists the closest guides (ZIP3 centroids, `XN_Z3`, from USPS data);
+- nicknames and metros go to their cities (dfw, kc, nola, tampa bay, orange county, twin cities, okc);
+- a kind of event (Santa, lights, parades, shows, markets, crafts, story times) is taken out of the query and each guide
+  link opens on that filter (`#xf-<type>`, read by the city guide explorer);
+- trains and Christmas Eve services link their own guides;
+- "near me" and filler words list the closest guides by approximate location;
+- a U.S. town with no guide is looked up in `/rtt/geo/us/<st>.json` and the closest guides are listed;
+- an exact match on what was typed wins ("santa rosa"); fuzzy matches must start with the same letter; flagship guides
+  rank first among equal matches.
+
+`nearall.js` serves `/christmas-events-for-kids/near.json?lat=&lng=&kind=`: events within 25 miles (50 when fewer than
+3), trains and Christmas Eve service guides around a place, cached 10 minutes per 0.1 degree. `featured.js` adds the
+Featured partner row (rally-offers) when a family searches a town, ZIP or "near me". The hub lists every flagship guide
+at its moved address (`hubFlagshipData`).
+
+## 3. Train finder (Christmas train pages)
+
+`trains.js`: `tsIntent` reads ZIP codes, "near me", kinds (`TS_KIND`: licensed Polar Express, steam, Santa, sensory and
+more) and nicknames (`TS_ALIAS`), then lists rides by distance. GA4: `train_search` (q, kinds, zip, near) and, since
+Dec 7, the standard `search` (`search_term`, `source: train_finder`).
+
+## 4. 404 search
+
+`notfound.js`: every 404 keeps Rally's tunnel page and gains a search card after the heading, filled with the broken
+address turned into words (`/christmas-events/santa-train-tulsa` becomes "santa train tulsa"), and the sheet opens on
+its own. Before the 404, `rescue.js` sends addresses with a clear replacement (an event's city guide, a ride's state
+guide) to that page with a 301.
+
+## 5. Reading what people search
+
+Run on rally-offers (Cloudflare dashboard: Workers & Pages > D1 > rally-offers > Console, or from a terminal; all
+saved in `tools/search/report.sql`):
+
+```
+cd ~/sitemaps && npx wrangler d1 execute rally-offers --remote --command "SELECT q, SUM(n) searches, SUM(picks) opened, SUM(zero) no_results FROM search_log WHERE day >= date('now','-7 days') GROUP BY q ORDER BY searches DESC LIMIT 50"
+cd ~/sitemaps && npx wrangler d1 execute rally-offers --remote --command "SELECT q, country, SUM(zero) times FROM search_log WHERE day >= date('now','-14 days') AND zero > 0 GROUP BY q, country ORDER BY times DESC LIMIT 50"
+cd ~/sitemaps && npx wrangler d1 execute rally-offers --remote --command "SELECT q, type, url, SUM(n) opens FROM search_picks WHERE day >= date('now','-14 days') GROUP BY q, url ORDER BY opens DESC LIMIT 50"
+cd ~/sitemaps && npx wrangler d1 execute rally-offers --remote --command "SELECT id, at, email, wants, place, city FROM search_requests WHERE status = 'new' ORDER BY at"
+```
+
+Searches with no results are the to-do list for research (events or cities to add) and for search fixes (nicknames,
+misspellings). Searches people leave without opening anything point at weak results. The weekend pages also read
+`search_picks` for "What <City> families are picking" (`wkData`).
+
+In GA4 (property "Rally Takes The Train", hello@ / matthewccecil@gmail.com in Matt's Chrome): the `search` event with
+the **Search term** and **Search source** custom dimensions (created Dec 7).
+
+## 6. Changing search safely
+
+- Site search UI is one string, `SS_JS` (`String.raw` template in `sitesearch.js`): no backticks or `${` inside it,
+  and remember backslashes stay as typed. Its file name is a hash of the content, so a change ships with a new URL.
+- Tests: `worker/test/sitesearch.test.mjs` (jsdom: endpoint, grouping, partner rows, keyboard, filters, live region,
+  the booking sheet, the GA search event), `hubsearch.test.mjs`, `notfound.test.mjs`, `trains.test.mjs`. Run them all
+  before a PR. The jsdom "Not implemented: navigation" line in the site search test is expected.
+- Search reads `tools/truth/live.json` (updated every 3 hours by the counts job) for guides: a new city shows in search
+  after its guide is live and counted.
+- New partner experiences appear in search as soon as they're live in rally-offers with open dates (section 8 of
+  [weekend-page-playbook.md](weekend-page-playbook.md) and `tools/offers/`).

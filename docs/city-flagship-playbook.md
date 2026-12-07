@@ -16,7 +16,67 @@ city doesn't repeat them.
 
 Related playbooks: [city-pages.md](city-pages.md) (what every city gets), [today-pages.md](today-pages.md),
 [train-pages.md](train-pages.md), [train-ride-pages-playbook.md](train-ride-pages-playbook.md),
-[international.md](international.md).
+[international.md](international.md), [weekend-page-playbook.md](weekend-page-playbook.md) (the city's this-weekend
+page, built after the guide), [site-search.md](site-search.md). Start at [AGENTS.md](AGENTS.md) if you are new.
+Every flagship live today: [flagship-inventory.md](flagship-inventory.md) (generated).
+
+**Where the tools are:** the batch pipeline and its research briefs are in `tools/flagship/` (see its README; they
+used to live only in one session's workspace). The Houston generator every city copies is in
+`tools/flagship/reference/houston/`. International page tools: `tools/intl/flagship/` (Paris), `tools/intl/frankfurt/`.
+FareHarbor offers: `tools/offers/` (`scan_city.js`, `cities/<city>.json`, `build_city.mjs`).
+
+## 0a. The short version (what a finished flagship is, and the order to build it)
+
+1. **Address first** (section 0): the guide lives at `/<state>-events/<city>/best-christmas-activities` (U.S.) or
+   `/<country>-events/<city>/best-christmas-activities` plus a local-language guide (international, section 14). The
+   D1 move (`tools/moves/<city>.sql`, Matt runs it) gives the 301 from the old `/christmas-events/<slug>` page.
+2. **Research every event** (section 2), only real ones with a 2026 date from the host.
+3. **Write it in Matt and Kelsey's voice** (section 3; `tools/flagship/batch/VOICE.md`), in the New York anatomy
+   (section 3.5), never from an old city page (Frankfurt's lesson, 14.y).
+4. **Schema that matches the page** (section 4), event pages for every card (section 5), internal links (section 6).
+5. **Switch it on in the Worker**: add the guide path on its own line in `worker/src/flagship-pages.js` (section 7);
+   a guide with no old address also goes in `FLAGSHIP_OWN` (14.y).
+6. **FareHarbor offers** for the city (`tools/offers/`, section 14.x), Matt runs the SQL.
+7. **QA** (section 9), then the city's this-weekend page from [weekend-page-playbook.md](weekend-page-playbook.md).
+8. Rerun `node tools/docs/build_inventory.mjs` and commit `docs/flagship-inventory.md`.
+
+## 0b. Several flagship cities at once (one agent per city)
+
+- **Name the cities first** and check none is already in `worker/src/flagship-pages.js`, `tools/moves/`, or an open PR
+  (`gh api repos/stridematt/sitemaps/pulls --jq '.[].title'`). Open a draft PR early with the city in its title so other
+  agents see it is taken.
+- **Each agent touches its own files**: `tools/moves/<city>.sql`, `tools/offers/cities/<city>.json` and its SQL, its
+  research folder in its own workspace, and **one line** in `worker/src/flagship-pages.js` (after the last city of the
+  same state or country). Different cities land on different lines; if git still reports a conflict there, keep both lines.
+- **Shared code** (`worker/src/index.js`: `FOLDS`, `MD_COUPLES`, the city hooks, `RTT_NOINDEX`, `RTT_REDIRECTS`): add
+  your entry in its own line, near the same state, never by reformatting or reordering a list. Import lines at the top of
+  index.js are a classic conflict (two agents adding an import after the same line): add yours in a different place, and
+  when it conflicts keep both.
+- **Squarespace** (publishing posts, editing the stored post, code injection) is done **one agent at a time** in Matt's
+  admin tab. Publishing a new post is safe in parallel; editing the same post or the code injection box is not
+  ([squarespace-code-injection.md](squarespace-code-injection.md)).
+- **Before asking Matt to merge**: `git fetch origin main && git merge origin/main`, rerun all tests, confirm the PR is
+  `mergeable_state: clean`. Give him each SQL command (moves, offers) as a complete command from a fresh terminal.
+
+## 0c. What Paris and Frankfurt taught us (international flagships, details in section 14)
+
+- **Two guides, one event list**: English at `/<country>-events/<city>/best-christmas-activities`, local language at
+  `/<keyword>/<city>` (`/noel-avec-les-enfants/paris`, `/weihnachten-mit-kindern/frankfurt`). Every current event on
+  both, with the same host link, dates and times, so each counts once and hreflang pairs them through the events database.
+- **No two-letter language folders** in Squarespace (`/fr` fails); read a collection back after saving it.
+- **Local search norms decide sections**: French parents search with the year and the place and plan Wednesday
+  afternoons and school holidays; the French guide has those sections, "en amoureux", and non-breaking spaces before
+  `: ; ? !`. German: "Weihnachten in der Nähe von <Stadt>", St. Nicholas, prices like `41 €`.
+- **A guide with no old `/christmas-events/` address gets nothing from the Worker** until it's in `FLAGSHIP_OWN`
+  (Frankfurt shipped raw on Dec 4 and Matt called it "awful").
+- **Build from the New York anatomy, not an old city page**: Frankfurt inherited Paris's boxes and counts;
+  `tools/intl/frankfurt/fix_nyc.py` cleaned it up. Compare the new page's `h2`s with NYC's before publishing.
+- **FareHarbor in euros**: EUR listings use `asn=fhdn-eur`; one offer row on the English guide, the other language reads
+  it from `offer_text` through `BA_ALIAS`. Frankfurt had no family Christmas listings (nothing kept is a valid result;
+  record the scan anyway in `tools/offers/cities/<city>.json`).
+- **Event pages in the other language** are built by the same builder fed local content (`tools/intl/flagship/`).
+- **Publishing through the API**: `excerpt` is an object `{html, raw}`; create with empty tags and categories, then PUT.
+  Long loops time out the admin tab after 45 seconds: run them as a background promise and poll.
 
 ---
 
@@ -467,7 +527,7 @@ A card without an event page is invisible to the counts, and passes no authority
 |---|---|---|
 | `MD_PAGES` | the standard city upgrades ([city-pages.md](city-pages.md)) | usually already on |
 | move in the database (`pages`, kind `city`) | per-state address, 301 from the old one, all links rewritten | `/api/city-move` only knows the old folders, so run a SQL file like `tools/moves/los-angeles.sql` with wrangler |
-| `EXT_PAGES` | explorer cards, folds, live weather, sprite icons, externalized scripts/styles, shared page cache | add the city path |
+| `EXT_PAGES` (from `worker/src/flagship-pages.js`) | explorer cards, folds, live weather, sprite icons, externalized scripts/styles, shared page cache | add the guide path on its own line in `flagship-pages.js` |
 | `FOLDS` | which sections collapse and their labels | nothing: the labels read the city from the page ("Towns near Los Angeles" comes from the `<h2>Christmas events near Los Angeles</h2>`). A new collapsible section needs a new `FOLDS` entry |
 | `kidsWeather` (+ `data-until`) | weather box: before noon today's high/low; noon to 7 pm "now and tonight"; after 7 pm tomorrow | needs the city's coordinates |
 | heal cache key includes a 10-minute bucket | the page refreshes every 10 minutes | automatic for `EXT_PAGES` |
@@ -720,7 +780,8 @@ So a city build never fights it:
 
 ## 13. The batch pipeline (how 10 cities a night were built, Dec 2 to 4)
 
-All of it lives in the cloud workspace under `/home/claude` (keep it there between sessions).
+The scripts and briefs are in `tools/flagship/` (copy them to `/home/claude/batch` in a new session; see its README).
+Each city's working folder lives in the workspace under `/home/claude/<slug>/` and is rebuilt by `prep_city.py`.
 
 1. **Pick cities**: the US pages with the most events in `tools/truth/live.json` (`pages[path][0]`), minus every city
    already in `EXT_PAGES`.
@@ -740,8 +801,9 @@ All of it lives in the cloud workspace under `/home/claude` (keep it there betwe
    (Saint Paul). Then check the live page for any `#` link with no matching id.
 5. **Publish** (admin tab): new state collection if needed (section 0.1.1), then POST the post into it with the old
    post's layout and the new HTML, PUT its `seoData`, `publishOn` today.
-6. **Repo**: `batch/mk_batchN.py` writes `tools/moves/batchN.sql`, adds the paths to `EXT_PAGES` and the new states'
-   routes to `images-worker/wrangler.toml`. Matt merges, runs the SQL with wrangler and deploys the images Worker.
+6. **Repo**: `batch/mk_batchN.py` writes `tools/moves/batchN.sql` and the new states' routes to
+   `images-worker/wrangler.toml`. Add the guide paths to `worker/src/flagship-pages.js` one per line (mk_batch8.py
+   predates that file and edits index.js: change it before the next batch). Matt merges, runs the SQL with wrangler and deploys the images Worker.
 
 Done so far: batch 8 (Dec 5 2026, PR #578): Shreveport, Memphis, Virginia Beach, Syracuse, Riverside, Omaha, Mesa,
 Minneapolis, Hartford, Buffalo, Stockton, South Bend, Fresno, Cleveland, Topeka, Santa Rosa, Port Saint Lucie,

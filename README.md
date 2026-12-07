@@ -1,5 +1,10 @@
 # Rally Takes the Train sitemaps
 
+**New agent? Read [docs/AGENTS.md](docs/AGENTS.md) first.** It covers how Matt works, the full system map, where every live
+feature's code, docs, tests and data are, and how several agents work at once. Every flagship live today:
+[docs/flagship-inventory.md](docs/flagship-inventory.md). Search: [docs/site-search.md](docs/site-search.md). What lives in
+Squarespace code injection: [docs/squarespace-code-injection.md](docs/squarespace-code-injection.md).
+
 ## Start here (status on Dec 1 2026)
 
 **Agents: read [AGENTS.md](AGENTS.md) first** (standing rules, how several agents work at once, where each handoff is).
