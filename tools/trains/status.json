@@ -2084,10 +2084,10 @@
  "pa-gettysburg-santa-express": {
   "status": "update",
   "few_left": true,
-  "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 the 3 pm train on December 12 and the 4 pm train on December 18 had seats; December 19 and 20 were waitlist only",
   "note": "Gettysburg Scenic Railway's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adults, 13 and up",
@@ -2117,7 +2117,13 @@
   ],
   "price": "Adults 13 and up $54.99; children 2 to 12, seniors 65 and up and military $46.99; under 2 free with a paying adult",
   "price_low": 46.99,
-  "price_high": 54.99
+  "price_high": 54.99,
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "santa": true
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",

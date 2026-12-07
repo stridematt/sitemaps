@@ -66561,7 +66561,7 @@
    "price": "Adults 13 and up $54.99; children 2 to 12, seniors 65 and up and military $46.99; under 2 free with a paying adult",
    "price_low": 46.99,
    "price_high": 54.99,
-   "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 the 3 pm train on December 12 and the 4 pm train on December 18 had seats; December 19 and 20 were waitlist only",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
    "santa": true,
@@ -66603,7 +66603,6 @@
    },
    "sold_dates": [
     "2026-12-05",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20"
    ],
@@ -66635,11 +66634,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 5,
    "status_note": "Gettysburg Scenic Railway's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Gettysburg Scenic Railway's Santa Express leaves the town's 1884 depot at 106 North Washington Street for a one hour round trip in renovated 1950s passenger cars. Santa walks the decorated train to greet every family and pose for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read along the way.",
     "sections": [
@@ -66672,7 +66671,7 @@
     "qa": [
      [
       "When is the Gettysburg Santa Express in 2026?",
-      "December 4, 5, 12, 18, 19 and 20, 2026, mostly at 3:00 pm, from the depot at 106 North Washington Street, Gettysburg."
+      "Still to come: December 12 at 3:00 pm, December 18 at 4:00 pm, and December 19 and 20 at 3:00 pm, 2026, from the depot at 106 North Washington Street, Gettysburg. On December 7 only December 12 and 18 still had seats."
      ],
      [
       "How much is the Gettysburg Santa Express?",
