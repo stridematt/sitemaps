@@ -611,3 +611,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-cruz-h
   as "Holiday Lights Train - Standard Class Canopy Covered Cars" (L28).
 - **Fixed (L20):** December 12 showed two open trains; on the December 7 Standard Class calendar it has none.
 - **Fixed (L8):** "When is it" listed December 5 and 6; now the evenings still to come.
+
+### 56. North Judson, Santa Trains (Hoosier Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santa-trains-north-judson
+- Schema, 7 photos, referral links, one h1, no sideways scroll, Central Time noted, seat cards (Coach, Economy
+  Coach) with First Class marked sold out, picker 10 departures on 2 Saturdays: pass. Booking item confirmed as
+  "Santa Train" (L28); both Saturdays open on December 7.
+- **Fixed (L8):** lede and "When is it" listed December 5; now December 12 and 19.
+- **Kept:** the hero is the decorated private car, which is First Class (sold out). It is the only Christmas photo;
+  the others are summer locomotives, a motor car at night and a plain coach.

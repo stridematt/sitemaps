@@ -20228,7 +20228,7 @@
    "price_low": 20,
    "price_high": 30,
    "free": false,
-   "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
+   "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; up to age 2 free on a lap",
@@ -20326,9 +20326,9 @@
    "departures": 25,
    "status_note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 5, 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked, but Coach and Economy Coach were still listed for sale.",
+    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked on December 7, but both Saturdays still had Coach and Economy Coach seats.",
     "sections": [
      {
       "h": "Prices",
@@ -20374,7 +20374,7 @@
     "qa": [
      [
       "When are the North Judson Santa Trains in 2026?",
-      "Saturdays, December 5, 12 and 19, 2026, at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time, from 507 Mulberry Street, North Judson, Indiana."
+      "Still to come: Saturdays, December 12 and 19, 2026, at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time, from 507 Mulberry Street, North Judson, Indiana."
      ],
      [
       "How much are the Hoosier Valley Santa Train tickets?",
