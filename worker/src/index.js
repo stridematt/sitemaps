@@ -10,6 +10,7 @@ import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
 import { menuInject } from "./menu.js";
 import { hnInject } from "./headnav.js";
+import { xhSettle, bgSettle } from "./xhsettle.js";
 import { nfInject } from "./notfound.js";
 import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
@@ -9742,7 +9743,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return hnInject(ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p), p);   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
+  return bgSettle(xhSettle(hnInject(ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p), p)));   // Dec 7 2026: night-sky banner in its final shape from the first frame (src/xhsettle.js)   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them

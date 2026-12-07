@@ -186,5 +186,15 @@ export function hnInject(html, path) {
   if (/^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt)(\/|$)/.test(p)) return html;
   const b = html.lastIndexOf("</body>");
   if (b < 0) return html;
-  return html.slice(0, b) + HN_HTML + html.slice(b);
+  // Dec 7 2026: the header styles and the rtt-hn class are in place before the header is drawn (the style in <head>, the
+  // class on <html>), so the header never changes shape while the page is on screen. The script stays at the end.
+  const st = HN_HTML.indexOf("</style>") + 8, css = HN_HTML.slice(0, st), js = HN_HTML.slice(st);
+  let out = html.slice(0, b) + js + html.slice(b);
+  out = out.replace(/<html\b([^>]*)>/i, (m, a) => {
+    const c = /\sclass="([^"]*)"/i.exec(a);
+    if (c) return (" " + c[1] + " ").includes(" rtt-hn ") ? m : m.replace(c[0], ' class="' + (c[1] + " rtt-hn").trim() + '"');
+    return "<html" + a.replace(/\s+$/, "") + ' class="rtt-hn">';
+  });
+  const h = out.indexOf("</head>");
+  return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
 }
