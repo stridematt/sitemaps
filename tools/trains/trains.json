@@ -3285,7 +3285,8 @@
        "alt": "Two red A&M locomotives and green and silver passenger cars crossing a steel bridge over a creek under a grey sky",
        "cap": "Two red A&M locomotives bring the train over a creek on the old Frisco line."
       }
-     ]
+     ],
+     "social": "am-railroad-44-coaches"
     },
     "seo": {
      "why": "Search Console, last 90 days: the ride's own name (holiday express pajama train) gets the highest click rate, and most searches pair Springdale with christmas train or holiday express",
@@ -3357,6 +3358,38 @@
       }
      ],
      "lap": "Children under 3 ride on a lap for $2 in any car."
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Holiday Express visit from start to finish, from the railroad's own answers.",
+     "source": "https://www.amrailroad.com/faq",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book ahead; tickets wait at will call",
+       "p": "The railroad highly recommends buying in advance. Tickets are not mailed: they are held at will call at the depot, and your email confirmation does not replace them."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Park and pick up your tickets",
+       "p": "Parking is free in the lot next to the Springdale depot at 306 East Emma Avenue. Collect your tickets at the ticket window, use the restroom, and look around the gift shop and museum while you wait."
+      },
+      {
+       "when": "15 minutes before",
+       "h": "Boarding starts",
+       "p": "Boarding is normally up steps, and the Springdale depot has a wheelchair ramp. Strollers are fine; the crew stores them until you are back. Seats are assigned, except some coach seating on the Holiday Express."
+      },
+      {
+       "when": "About an hour on board",
+       "h": "Cocoa, stories and Santa",
+       "p": "The train runs from Springdale up to Johnson and back in decorated vintage cars, with Christmas music, classic Christmas stories, hot cocoa and a holiday treat. Santa comes through the train to greet families and pose for photos, so have a phone ready."
+      },
+      {
+       "when": "Back at the depot",
+       "h": "You finish where you started",
+       "p": "It is a round trip, so the train brings you back to the Springdale depot, next to the parking lot."
+      }
+     ]
     }
    },
    "notes": [],
