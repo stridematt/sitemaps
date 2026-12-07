@@ -321,3 +321,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-hampshire/santa-exp
   pass. Title "Lincoln NH Santa Express Train 2026: From $26.96".
 - **Fixed:** the lede's "every December date was bookable" came from the December 2 check and can no longer be
   confirmed from the listing page, so it is removed; the picker shows what is open.
+
+### 27. Richland and Tuckahoe, Seashore Lines Santa Express (Cape May Seashore Lines)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe
+- Schema, 8 photos (hero: Santa beside a Seashore Lines car), referral links, one h1, no sideways scroll, next
+  train Fri Dec 11 (18 departures on 7 days), prices ($38.95, $34.95, under 2 free): pass. Title "Tuckahoe
+  Christmas Train 2026: Santa Express From $34.95".
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the trains still to come from each station.
