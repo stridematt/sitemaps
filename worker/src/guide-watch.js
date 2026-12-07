@@ -26,8 +26,8 @@ export const GW_CSS = `.c2w-vh{position:absolute;width:1px;height:1px;margin:-1p
 .c2w-tri{width:64px;height:64px;border-radius:50%;background:#f2c14e;position:relative}.c2w-tri:after{content:"";position:absolute;left:26px;top:20px;border-style:solid;border-width:12px 0 12px 19px;border-color:transparent transparent transparent #2b2622}
 .c2w-note{color:var(--wm);font-size:14.5px;margin:10px 0 0}
 .c2w h3{font:600 22px Fraunces,Georgia,serif;margin:0 0 10px}
-.c2w-sch{list-style:none;margin:0;padding:0}.c2w-sch li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--wl);margin:0}
-.c2w-sch li>b{font-variant-numeric:tabular-nums}.c2w-sch li span a{font-weight:800}.c2w-sch li span i{display:block;font-style:normal;color:var(--wm);font-size:14px}
+.c2w-sch{list-style:none;margin:0;padding:0}.c2w-sch li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--wl);margin:0}.c2w-sch li .c2w-btn{min-width:88px;padding:8px 16px}.c2w-sch li span a{display:inline-block;line-height:1.3}.c2w-sch li span i{line-height:1.4;margin-top:2px}
+.c2w-sch li>b{font-variant-numeric:tabular-nums;white-space:nowrap}.c2w-sch li span a{font-weight:800}.c2w-sch li span i{display:block;font-style:normal;color:var(--wm);font-size:14px}
 .c2w-sch li.on{background:#fff3e0}.c2w-sch li.past{opacity:.55}
 .c2w-btn{font:800 14px Nunito,system-ui,sans-serif;border-radius:999px;padding:8px 14px;border:2px solid var(--wr);background:#fff;color:var(--wr);cursor:pointer;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-align:center;max-width:15em}
 .c2w a.c2w-btn{text-decoration:none!important}.c2w-btn.p,.c2w li.on .c2w-btn{background:var(--wr);color:#fff}.c2w-btn:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
@@ -38,7 +38,7 @@ export const GW_CSS = `.c2w-vh{position:absolute;width:1px;height:1px;margin:-1p
 .c2w-vi:hover,.c2w-vi:focus-visible{border-color:var(--wr)}.c2w-vi img{width:120px;height:68px;object-fit:cover;border-radius:8px;background:#2b2622}
 .c2w-vi b{display:block;font:800 14.5px/1.3 Nunito,system-ui,sans-serif}.c2w-vi span{font-size:13px;color:var(--wm)}
 .c2w-src{color:var(--wm);font-size:14px;margin:18px 0 0}
-@media (max-width:760px){.c2w{margin:16px 0 0;border-radius:0;padding:30px 16px 22px}.c2w-grid{grid-template-columns:1fr}.c2w-player{margin:0 -16px;border-radius:0}.c2w-sch li{grid-template-columns:62px minmax(0,1fr);gap:4px 8px}.c2w-sch li .c2w-btn{grid-column:2;justify-self:start;max-width:100%;padding:6px 14px;font-size:14px}.c2w-vl{grid-template-columns:1fr}}`;
+@media (max-width:760px){.c2w{margin:16px 0 0;border-radius:0;padding:30px 16px 22px}.c2w-grid{grid-template-columns:1fr}.c2w-player{margin:0 -16px;border-radius:0}.c2w-sch li{grid-template-columns:64px minmax(0,1fr) auto;gap:4px 10px}.c2w-sch li .c2w-btn{min-width:76px;padding:6px 12px}.c2w-vl{grid-template-columns:1fr}}`;
 
 const GW_JS = `(function(){var W=document.getElementById('c2w');if(!W)return;var D=JSON.parse(document.getElementById('c2w-data').textContent),pf=document.getElementById('c2w-pf'),st=document.getElementById('c2w-stat'),pl=document.getElementById('c2w-play');
 function at(s){return new Date(D.date+'T'+s.t+':00'+D.off).getTime()}function win(s){var a=at(s);return [a-600000,a+(s.n||5400)*1000+1200000]}
@@ -99,8 +99,8 @@ export function guideWatch({ cityName, city, churches, services, videos, profile
     const r = x.rep, sn = shortName(x.c.name), here = SITE + (x.c.page_path || city.guide_path) + "#cp-w";
     const playable = x.ch || x.v || x.e;
     const watch = playable
-      ? '<a class="c2w-btn c2w-go" data-i="' + i + '"' + (r ? ' data-r="' + esc(r.video_id) + '" data-rt="' + esc(r.title) + '"' : "") + ' href="' + esc(here) + '">Watch ' + esc(sn) + "</a>"
-      : '<a class="c2w-btn" href="' + esc(here) + '">' + esc(sn) + "'s stream</a>";
+      ? '<a class="c2w-btn c2w-go" data-i="' + i + '"' + (r ? ' data-r="' + esc(r.video_id) + '" data-rt="' + esc(r.title) + '"' : "") + ' href="' + esc(here) + '">Watch<span class="c2w-vh"> ' + esc(sn) + "</span></a>"
+      : '<a class="c2w-btn" href="' + esc(here) + '">Stream<span class="c2w-vh"> from ' + esc(sn) + "</span></a>";
     const where = x.ch || x.v ? "" : x.e ? ", on the church's own player" : /facebook\.com/.test(x.alt) ? ", streamed on Facebook" : ", streamed on the church site";
     return "<li" + (i >= 6 ? ' class="c2w-x"' : "") + "><b>" + fm(x.s.start_time) + "</b><span>" + link(x.c, "#cp-w") + "<i>" + esc(x.s.title) + where + "</i></span>" + watch + "</li>";
   }).join("");

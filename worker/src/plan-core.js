@@ -292,7 +292,8 @@ var cards = document.querySelectorAll('article.c2-card, li.cg-card'), used = {};
 if (cards.length) {   // Christmas Eve services: a button on each church's card, for that church's services
 [].forEach.call(cards, function (card) {
 var nm = card.querySelector('h4, h3, h2'), name = nm ? nm.textContent.replace(/\s+/g, ' ').trim() : ''; if (!name) return;
-var mine = list.filter(function (d) { return d.loc === name || d.n.slice(-(name.length + 2)) === ', ' + name; }); if (!mine.length) return;
+var nz = function (x) { return String(x || '').replace(/ - /g, ' & '); }; name = nz(name);
+var mine = list.filter(function (d) { return nz(d.loc) === name || nz(d.n).slice(-(name.length + 2)) === ', ' + name; }); if (!mine.length) return;
 mine.forEach(function (d) { used[d.k] = 1; });
 var b = mine.length === 1 ? addBtn(mine[0], 'rpl-add--svc') : groupBtn(mine, 'rpl-add--svc');
 var at = card.querySelector('.c2k-chips'); if (at) at.insertAdjacentElement('afterend', b); else card.appendChild(b);
