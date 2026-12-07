@@ -33,6 +33,7 @@ t("city page: the find row under the title (after the lede when there is no titl
   assert.match(ot, /<a class="rtt-find__q" href="\/christmas-events-for-kids\?q=Encinitas" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="Encinitas" data-rtt-ss-how="city_top"/, "a real link first, the search sheet with script");
   assert.match(ot, /<a class="rtt-find__live" href="\/christmas-live-around-the-world\?city=encinitas-ca" data-rtt-live-cta="city_top" data-rtt-live-hub="encinitas-ca" data-rtt-live-city="Encinitas" data-rtt-live-n="\d+"[^>]*aria-label="Watch Christmas live in Encinitas, \d+ videos, on Christmas Live">/);
   assert.ok(!ot.includes('class="rtt-golive"'), "the row replaces the card");
+  assert.ok(!ot.includes('id="rtt-golive-css"'), "and the card's styles stay off the page");
   assert.match(findRowHtml({ hub: "new-york-ny", city: "New York", n: 20 }, "New York City", "city_top"), /<b>New York<\/b>/, "the shorter name when the longer only adds to it");
   const ev = `<html lang="en-US"><head></head><body><article class="rvx" id="rvx" data-city="San Diego"><div class="rvx-hero"><p class="rvx-micro">m</p></div></article></body></html>`;
   const e = livePage(ev, "/christmas-events/lightscape-encinitas-ca", G); assert.match(e, /<p class="rvx-micro">m<\/p><div class="rtt-find"[^]*?data-rtt-live-cta="event_top"/); assert.match(e, /Watch Christmas live in Encinitas/);
