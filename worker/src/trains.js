@@ -1738,7 +1738,7 @@ function lab(b){return b.getAttribute("data-label")}
 function tm(hm){var p=hm.split(":"),h=+p[0],m=p[1],pm=h>=12;h=h%12||12;return h+(m!=="00"?":"+m:"")+(pm?" pm":" am")}
 function rove(g){if(!g)return;var bs=[].slice.call(g.querySelectorAll("[role=radio]")),on=bs.filter(function(b){return b.getAttribute("aria-checked")==="true"&&!b.disabled})[0]||bs.filter(function(b){return !b.disabled})[0];bs.forEach(function(b){b.tabIndex=b===on?0:-1})}
 function show(){rove(days[0]&&days[0].closest("[role=radiogroup]"));rove(box);var dl=sel.d?lab(sel.d):"",txt=dl+(sel.t?" at "+tm(sel.t):"");sum.innerHTML=sel.d?("Your train: <b>"+txt+"</b><small>"+(sel.t?"Choose this day and time on the railroad's page.":"Now pick a departure.")+"</small>"):"Pick a day to see its departures.";
-bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textContent=txt}}
+bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textContent="Your train: "+txt}}
 function times(b){var ts=(b.getAttribute("data-t")||"").split(",").filter(Boolean),past=(b.getAttribute("data-past")||"").split(",");box.innerHTML="";sel.t=null;
 if(!ts.length){box.innerHTML='<p class="rtt-pk__note">This day has no fixed departures listed. Check the railroad\\'s calendar.</p>';show();return}
 ts.forEach(function(hm){var x=document.createElement("button");x.type="button";x.className="rtt-pk__time";x.setAttribute("role","radio");x.setAttribute("aria-checked","false");x.textContent=tm(hm);x.setAttribute("data-hm",hm);if(past.indexOf(hm)>-1){x.disabled=true;x.title="Already left"}box.appendChild(x)});show()}
@@ -2509,6 +2509,13 @@ function trTixBox(t, day, tix, o) {
 // Dec 7 2026: a ticket bar on phones once the reader has scrolled past the ticket button. It stays out of the way while
 // any other ticket button is on screen, sits above an ad bar fixed to the bottom, and is a real, labelled link for
 // screen readers (hidden, not just invisible, while it is off). The day and time picker writes the chosen train into it.
+// Dec 7 2026 (Matt: bold new look): the railroad's first photo across the top of the page. Tapping it opens the photo
+// viewer (with its Get tickets button); it is the page's largest image, so it loads first
+function trRideHero(t, m) {
+  const x = m && (m.photos || [])[0]; if (!x) return "";
+  const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
+  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(cr)}</figcaption></figure>`;
+}
 // Dec 7 2026: price, next train and the ticket button right under the title, on the first screen of a phone
 function trHeroGo(t, day, st) {
   if (!t.book) return "";
@@ -2535,20 +2542,29 @@ function trSeatsHtml(t, sc, st) {
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
   const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day);
-  const txt = [fp ? `From ${trMoney(fp)}` : "", next ? `Next: ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : ""].filter(Boolean).join(" · ") || trShortName(t);
-  const sold = st && st.k === "sold";
-  return `<div class="rtt-sb" role="region" aria-label="Tickets" data-sb hidden><span class="rtt-sb__t" data-pk-bar>${trEsc(txt)}</span><a class="rtt-sb__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-sb-go>${sold ? "Returned seats" : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))} (opens in a new tab)</span></a></div>${TR_SB}`;
+  const cs = trCmpState(t, day)[2], sold = st && st.k === "sold";
+  const top = fp ? `From ${trMoney(fp)}` : t.free ? "Free" : trShortName(t);
+  const sub = [next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? "few seats left" : ""].filter(Boolean).join(", ");
+  return `<div class="rtt-sb" role="region" aria-label="Tickets" data-sb hidden><span class="rtt-sb__t"><b>${trEsc(top)}</b>${sub ? `<small data-pk-bar>${trEsc(sub)}</small>` : `<small data-pk-bar></small>`}</span><a class="rtt-sb__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-sb-go>${sold ? "Returned seats" : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))} (opens in a new tab)</span></a></div>${TR_SB}`;
 }
 var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--rtt-sb-off,0px) + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:#2b2622;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);font:700 14px/1.3 "Nunito",sans-serif;transform:translateY(0);transition:transform .2s,opacity .2s}
-.rtt-sb[hidden]{display:none}html.rtt-sb-on body{padding-bottom:84px}.rtt-sb__t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtt-sb[hidden]{display:none}html.rtt-sb-on body{padding-bottom:84px}.rtt-sb__t{min-width:0;display:flex;flex-direction:column;line-height:1.2}.rtt-sb__t b{font:800 16px/1.2 "Nunito",sans-serif}.rtt-sb__t small{font:600 12.5px/1.3 "Nunito",sans-serif;color:#e9dfd4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rtt-sb__t small:empty{display:none}
 .rtt-sb__go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 15px/1 "Nunito",sans-serif;white-space:nowrap}
 .rtt-sb__go:focus-visible{outline:3px solid #f3c969;outline-offset:2px}
 @media (min-width:761px){.rtt-sb{display:none!important}}
+.rtt-rh{position:relative;margin:4px 0 16px!important;padding:0!important}
+.rtt-rh__btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;position:relative;border-radius:22px;overflow:hidden;background:#e9e1d6;aspect-ratio:2/1;box-shadow:0 14px 34px rgba(43,38,34,.18)}
+.rtt-rh__btn:focus-visible{outline:3px solid #b8322a;outline-offset:3px}
+.rtt-rh__img{display:block;width:100%;height:100%;object-fit:cover}
+.rtt-rh__btn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.45));pointer-events:none}
+.rtt-rh__n{position:absolute;right:12px;bottom:12px;z-index:1;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.94);color:#2b2622;font:800 13px/1.2 "Nunito",sans-serif}
+.rtt-rh__cr{position:absolute;left:12px;bottom:12px;z-index:1;margin:0!important;color:#fff;font:600 12px/1.3 "Nunito",sans-serif!important;text-shadow:0 1px 3px rgba(0,0,0,.5);pointer-events:none}
+@media (max-width:760px){.rtt-rh{width:100vw;margin:0 0 14px calc(50% - 50vw)!important}.rtt-rh__btn{border-radius:0;aspect-ratio:4/3;box-shadow:none}}
 .rtt-hgo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:12px 0 14px;padding:12px 12px 12px 16px;border-radius:18px;background:#fff;border:2px solid #f0dcc2;box-shadow:0 6px 18px rgba(59,36,18,.06)}
 .rtt-hgo__k{flex:1 1 200px;margin:0!important;font:600 15px/1.45 "Nunito",sans-serif!important;color:#2b2622}.rtt-hgo__k b{font-weight:800;font-size:17px}
 .rtt-hgo__few{color:#a3171f;font-weight:800}
 a.rtt-hgo__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 17px/1.2 "Nunito",sans-serif;box-shadow:0 6px 16px rgba(200,16,46,.28)}
-@media (max-width:640px){a.rtt-hgo__btn{flex:1 1 100%}}
+@media (max-width:760px){.rtt-hgo{display:none}.rtt-wk .rtt-ride-tags{margin-bottom:14px!important}}
 .rtt-st{margin:22px 0 10px}.rtt-st .rtt-st__h{margin:0 0 4px!important;font:800 22px/1.25 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-st__note{margin:0 0 12px!important;font:500 14px/1.5 "Nunito",sans-serif!important;color:#5f5650}
 .rtt-st__l{list-style:none!important;margin:0 0 10px!important;padding:0!important;display:grid;grid-template-columns:1fr;gap:12px}@media (min-width:600px){.rtt-st__l{grid-template-columns:1fr 1fr}}
@@ -2573,13 +2589,10 @@ a.rtt-rp__tixalt{font:700 15px/1.4 "Nunito",sans-serif;color:#2b2622!important;t
 .rtt-wk a:focus-visible,.rtt-wk button:focus-visible,.rtt-wk summary:focus-visible,.rtt-wk [tabindex]:focus-visible,.rtt-md a:focus-visible,.rtt-md button:focus-visible{outline:3px solid #b8322a!important;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.rtt-wk *,.rtt-md *,.rtt-sb{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>`;
-var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B||!window.IntersectionObserver)return;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
-var tix=document.querySelector("[data-tix-go]"),others=[].slice.call(document.querySelectorAll("[data-tixbox-go],[data-seat-go],[data-pk-go],[data-md-go],.rtt-tr__book")),seen={},past=false;
+var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B)return;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
 function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});B.style.setProperty("--rtt-sb-off",h+"px")}
-var raf=0;addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;upd()})},{passive:true});
-function upd(){past=tix?tix.getBoundingClientRect().bottom<0:true;var vis=Object.keys(seen).some(function(k){return seen[k]&&k!=="tix"}),dlg=document.querySelector("dialog[open]"),on=past&&!vis&&!dlg&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.getAttribute("data-sbk")]=e.isIntersecting});upd()});
-others.forEach(function(a,i){a.setAttribute("data-sbk","o"+i);io.observe(a)});
+function upd(){var on=!document.querySelector("dialog[open]")&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
+if(window.MutationObserver)[].forEach.call(document.querySelectorAll("dialog"),function(d){new MutationObserver(upd).observe(d,{attributes:true,attributeFilter:["open"]})});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go],[data-seat-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-seat-go")?"seat_card":"tix_box",seat:a.getAttribute("data-seat")||""})}catch(x){}});
 document.addEventListener("close",upd,true);addEventListener("resize",upd);setInterval(function(){if(!B.hidden)adOff()},3000);upd()})();</script>`;
 // ---------- ride photos and video (Dec 7 2026) ----------
@@ -2676,11 +2689,12 @@ html.rtt-md-lock{overflow:hidden}
 var TR_MD_JS = `<script id="rtt-md-js">(function(){if(window.__rttMd)return;window.__rttMd=1;
 function q(r,s){return r.querySelector(s)}
 document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest("[data-md-video]");if(!p)return;var f=document.createElement("iframe");f.src=p.getAttribute("data-md-video")+"&autoplay=1";f.title=p.getAttribute("aria-label").replace(/^Play the video: /,"");f.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";f.allowFullscreen=true;f.loading="lazy";p.parentNode.replaceChild(f,p);var S=f.closest("[data-tr-md]");try{window.gtag&&gtag("event","train_video_play",{ride:S&&S.getAttribute("data-ride")})}catch(x){}});
+document.addEventListener("click",function(e){var h=e.target.closest&&e.target.closest("[data-md-hero]");if(!h)return;var S=document.querySelector("[data-tr-md]");if(S&&S.__mdOpen){S.__mdOpen(0)}else if(S){S.scrollIntoView({behavior:"smooth"})}});
 document.querySelectorAll("[data-tr-md]").forEach(function(S){var D=q(S,"dialog"),J;if(!D)return;try{J=JSON.parse(q(S,"[data-md-data]").textContent)}catch(x){return}
 var i=0,img=q(D,"[data-md-img]"),src=q(D,"[data-md-src]"),cap=q(D,"[data-md-cap]"),n=q(D,".rtt-md__n"),base="/christmas-train-rides/photos/",ride=S.getAttribute("data-ride");
 function show(k){i=(k+J.length)%J.length;var f=J[i][0];src.srcset=base+f+"-"+(J[i][3]||1280)+".webp";img.src=base+f+"-"+(J[i][3]||1280)+".jpg";img.alt=J[i][2];cap.textContent=J[i][1];n.textContent=(i+1)+" of "+J.length;D.querySelectorAll(".rtt-md__nav").forEach(function(b){b.hidden=J.length<2})}
 function open(k){show(k);if(D.showModal){D.showModal();document.documentElement.classList.add("rtt-md-lock")}else{window.open(base+J[i][0]+"-"+(J[i][3]||1280)+".jpg","_blank")}try{window.gtag&&gtag("event","train_photo_open",{ride:ride,photo:i+1})}catch(x){}}
-function close(){if(D.open)D.close()}
+S.__mdOpen=open;function close(){if(D.open)D.close()}
 D.addEventListener("close",function(){document.documentElement.classList.remove("rtt-md-lock")});
 S.addEventListener("click",function(e){var b=e.target.closest("[data-md-i]");if(b){open(+b.getAttribute("data-md-i"));return}
 if(e.target.closest("[data-md-x]")){close();return}var st=e.target.closest("[data-md-step]");if(st){show(i+(+st.getAttribute("data-md-step")));return}
@@ -2746,11 +2760,11 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const wkN = (T.byState.get(t.state) || []).filter((x) => trRunsOn(x, trWeekend(day)).length).length;
   const body = `${trPageCss(deps)}${TR_CSS}${TR_GL_CSS}${TR_RP_CSS}${TR_SIS_CSS}${TR_SB_CSS}<div class="rtt-post"><div class="rtt-ag rtt-wk" data-tr-ride="${trEsc(t.id)}">
 <nav class="rtt-wk__bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="${TR_HUB}">Christmas Train Rides</a><span aria-hidden="true">/</span><a href="${trGuideUrl(t.state)}">${trEsc(sn)}</a><span aria-hidden="true">/</span>${bcM ? `<a href="${trMetroUrl(bcM)}">Near ${trEsc(trMetroTitleName(bcM))}</a><span aria-hidden="true">/</span>` : ""}<span aria-current="page">${trEsc(nm)}</span>${wkN ? `<a class="rtt-wk__wk" href="${trWkUrl(t.state)}">${trPlural(wkN, "train")} this weekend in ${trEsc(sn)}</a>` : ""}</nav>
-<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
+${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? ` in ${trEsc(t.town)}, ${t.st}` : ""} (${TR_YEAR})</h1>${off ? `<p class="rtt-tr__off" role="note" style="margin:12px 0 4px;padding:14px 16px;border-radius:14px;background:#f1e4e2;color:#6e241d;font:600 16px/1.5 'Nunito',sans-serif"><b>${t.status === "postponed" ? "Postponed" : "Cancelled"} for ${TR_YEAR}.</b> ${trEsc(t.status_note || "")}${t.status_source ? ` <a href="${trEsc(t.status_source)}" target="_blank" rel="noopener" style="color:#6e241d">See the operator's notice<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : ""}</p>` : ""}
 <div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${trMediaHtml(t, own && own.media, st)}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
+${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${pick}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
 ${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
