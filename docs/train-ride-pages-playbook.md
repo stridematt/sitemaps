@@ -7,6 +7,9 @@ brought to the same depth. Read it before writing or changing any ride page.
 Related docs: [train-pages.md](train-pages.md) (how the pages are built and served), `tools/trains/stories/README.md`
 (story file format).
 
+**Booking, design and SEO on a ride page (Dec 7, 2026):** see [train-ride-conversion-playbook.md](train-ride-conversion-playbook.md),
+the Springdale model: seat cards, What to expect, photos, Share and calendar, the FareHarbor overlay, and what is left to do.
+
 ---
 
 ## 1. Where we are (measured, December 2)
