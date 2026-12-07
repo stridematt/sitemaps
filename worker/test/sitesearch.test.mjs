@@ -232,6 +232,10 @@ input.dispatchEvent(new window.KeyboardEvent("keydown", { key: "ArrowUp", bubble
 assert.equal(input.getAttribute("aria-activedescendant"), opts[opts.length - 1].id, "and wraps");
 await wait(120);
 assert.ok(/results? near Austin/.test(d.getElementById("rtt-ss-live").textContent), "the count is announced");
+// Dec 7 2026: once the results have settled (1.4 s), the search counts in GA as a search (a key event), even if
+// nothing is opened; once per query
+{ const n0 = calls.filter((c) => c === "gtag:search").length; await wait(1500);
+  assert.equal(calls.filter((c) => c === "gtag:search").length, n0 + 1, "one GA search event per settled query"); }
 // date tiles instead of a generic icon, and the event filters
 assert.ok(d.querySelector('[data-t="event"] .s-dt'), "events lead with their date");
 // filters show once there are 4 or more events

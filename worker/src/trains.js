@@ -4053,6 +4053,8 @@ var TR_TS_JS = (z3) => String.raw`
     var v = input.value.trim(); if (!v) { input.focus(); return; }
     closeSug(); var raw = norm(v), I = tsIntent(v); save();
     try { window.gtag && gtag('event', 'train_search', {q: raw.slice(0, 60), kinds: I.kinds.join(','), zip: I.zip ? 1 : 0, near: I.near ? 1 : 0}); } catch (e) {}
+    /* Dec 7 2026: also the standard search event (a key event in GA), so every search on the site is counted the same way */
+    try { if (window.gtag && raw) gtag('event', 'search', {search_term: raw.slice(0, 80), source: 'train_finder'}); } catch (e) {}
     // a town typed in full ("santa fe", "santa claus in") wins over the kinds inside its name
     var rw = raw.split(' '), rst = null, rnm = raw; if (rw.length > 1 && TS_ST[rw[rw.length - 1]] && TS_ST[rw[rw.length - 1]].length === 2) { rst = TS_ST[rw[rw.length - 1]]; rnm = rw.slice(0, -1).join(' '); }
     var tx = G.a[raw] ? null : tsTown(rnm, rst); if (tx && tsIntent(v).kinds.length) { tsFilters([]); pick({type: 'town', t: tx, label: tx.n + ', ' + tx.st}); return; }

@@ -644,7 +644,7 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';
  list.innerHTML=h;index();
  if(!refilter)askArea(q,!total&&!near);
- clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total})},1400)}
+ clearTimeout(vt);var lq=qlabel||q;if(!refilter&&lq&&!logged[lq]){vt=setTimeout(function(){if((qlabel||LQ)!==lq||logged[lq])return;logged[lq]=1;shown++;lastView=lq;logS(total?'view':'zero',{results:total});if(sentQ!==lq){sentQ=lq;track('search',{search_term:lq.slice(0,80),source:'site_search',results:total})}},1400)}
  if(total&&!near&&FINE&&!refilter){var k0=0;while(opts[k0]&&opts[k0].getAttribute('data-t')==='book')k0++;if(opts[k0])setAct(k0,false)}
  if(refilter){say(EVf.length+' events shown');return}
  if(!total&&q)track('site_search_no_results',{search_term:q.slice(0,80)});
