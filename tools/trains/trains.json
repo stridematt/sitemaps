@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T00:22Z",
+ "generated": "2026-12-07T03:23Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -3028,7 +3028,7 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": "/christmas-events/holiday-express-pajama-train-springdale-ar",
-   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.19144,
    "lng": -94.15506,
    "image": "https://www.rallytakesthetrain.com/img/events/holiday-express-pajama-train-springdale-ar-christmas-nov-28-to-dec-19-2026-16x9.jpg",
@@ -3036,14 +3036,6 @@
    "ev_start": "2026-12-12T11:00:00-06:00",
    "ev_end": "2026-12-22",
    "address": {},
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
    "sched": {
@@ -3271,18 +3263,10 @@
    "museum_verified": false,
    "name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/arkansas-and-missouri-railroad-springdale",
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 35.45118,
    "lng": -94.354,
    "image": null,
-   "museum_address": {
-    "name": "Arkansas & Missouri Railroad",
-    "streetAddress": "306 East Emma Ave",
-    "addressLocality": "Springdale",
-    "addressRegion": "AR",
-    "postalCode": "72764",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
    "sched": {
@@ -3734,7 +3718,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
+   "museum": "/museums/california-state-railroad-museum-sacramento",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3743,11 +3727,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "Railtown 1897 State Historic Park",
-    "streetAddress": "10501 Reservoir Rd",
-    "addressLocality": "Jamestown",
+    "name": "California State Railroad Museum",
+    "streetAddress": "125 I Street",
+    "addressLocality": "Sacramento",
     "addressRegion": "CA",
-    "postalCode": "95327",
+    "postalCode": "95814",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -15037,10 +15021,18 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
+   "museum_address": {
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
+    "addressRegion": "GA",
+    "postalCode": "31548",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -21047,7 +21039,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": null,
+   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -23368,7 +23360,7 @@
    "museum_verified": false,
    "name": "THE POLAR EXPRESS Train Ride at Western Maryland Scenic Railroad",
    "event": "/christmas-events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md",
-   "museum": "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+   "museum": "/museums/western-maryland-scenic-railroad-cumberland",
    "lat": 39.65131,
    "lng": -78.75796,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-at-western-maryland-scenic-railroad-cumberland-md-christmas-nov-21-to-dec-24-2026-16x9.jpg",
@@ -23377,11 +23369,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "Western Maryland Railway Historical Society Museum",
-    "streetAddress": "41 North Main Street",
-    "addressLocality": "Union Bridge",
+    "name": "Western Maryland Scenic Railroad",
+    "streetAddress": "13 Canal Street",
+    "addressLocality": "Cumberland",
     "addressRegion": "MD",
-    "postalCode": "21791",
+    "postalCode": "21502",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -28765,7 +28757,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": null,
+   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.92147,
    "lng": -93.92711,
    "image": null,
@@ -28896,10 +28888,18 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": null,
+   "museum": "/museums/belton-grandview-and-kansas-city-railroad-missouri",
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
+   "museum_address": {
+    "name": "Belton",
+    "streetAddress": "Grandview & Kansas City Railroad",
+    "addressLocality": "Belton",
+    "addressRegion": "MO",
+    "postalCode": "64012",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/mini-holiday-express-kansas-city",
    "sched": {
@@ -35809,16 +35809,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "Buffalo Transportation Pierce-Arrow Museum",
-    "streetAddress": "263 Michigan Avenue at 201 Seneca",
-    "addressLocality": "Buffalo",
+    "name": "New York Museum of Transportation",
+    "streetAddress": "6393 East River Road",
+    "addressLocality": "West Henrietta",
     "addressRegion": "NY",
-    "postalCode": "14203",
+    "postalCode": "14586",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -42822,7 +42822,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
+   "museum": "/museums/choo-choo-barn-strasburg-pennsylvania",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -42831,11 +42831,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "National Toy Train Museum",
-    "streetAddress": "300 Paradise Lane",
-    "addressLocality": "Ronks",
+    "name": "Choo Choo Barn",
+    "streetAddress": "226 Gap Road (Route 741 East)",
+    "addressLocality": "Strasburg",
     "addressRegion": "PA",
-    "postalCode": "17572",
+    "postalCode": "17579",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -53621,18 +53621,10 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/richmond-railroad-museum-virginia",
+   "museum": null,
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
-   "museum_address": {
-    "name": "Richmond Railroad Museum",
-    "streetAddress": "102 Hull Street",
-    "addressLocality": "Richmond",
-    "addressRegion": "VA",
-    "postalCode": "23224",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -54643,7 +54635,7 @@
    "museum_verified": true,
    "name": "North Pole Limited at Northwest Railway Museum",
    "event": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
+   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
    "lat": 47.48797,
    "lng": -121.76879,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-santa-train-north-bend-wa-christmas-nov-28-to-dec-20-2026-16x9.jpg",
@@ -54652,11 +54644,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Inland Northwest Rail Museum",
+    "streetAddress": "27300 Sprinkle Rd N",
+    "addressLocality": "Reardan",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "99029",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -54847,16 +54839,16 @@
    "museum_verified": true,
    "name": "Yuletide Express at Northwest Railway Museum",
    "event": null,
-   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
+   "museum": "/museums/inland-northwest-rail-museum-reardan-washington",
    "lat": 47.54324,
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Pacific Northwest Railroad Archive",
-    "streetAddress": "425 SW 153rd St",
-    "addressLocality": "Burien",
+    "name": "Inland Northwest Rail Museum",
+    "streetAddress": "27300 Sprinkle Rd N",
+    "addressLocality": "Reardan",
     "addressRegion": "WA",
-    "postalCode": "98166",
+    "postalCode": "99029",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -56747,19 +56739,10 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/historic-rawlins-union-pacific-depot-wyoming",
-   "lat": 41.78513,
-   "lng": -107.22465,
+   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
+   "lat": null,
+   "lng": null,
    "image": null,
-   "museum_address": {
-    "name": "Historic Rawlins Union Pacific Depot",
-    "streetAddress": "400 W. Front Street",
-    "addressLocality": "Rawlins",
-    "addressRegion": "WY",
-    "postalCode": "82301",
-    "addressCountry": "US"
-   },
-   "geo_src": "town",
    "page": "/christmas-train-rides/wyoming/union-pacifics-big-boy-holiday-tour-greeley",
    "sched": {
     "2026-11-21": []
@@ -60758,12 +60741,6 @@
    [
     "az-scottsdale",
     54
-   ]
-  ],
-  "/christmas-events/casper-wy": [
-   [
-    "wy-cheyenne",
-    86
    ]
   ],
   "/christmas-events/casselberry-fl": [
@@ -66198,11 +66175,11 @@
     87
    ],
    [
-    "wy-cheyenne",
-    90
+    "co-golden",
+    110
    ],
    [
-    "co-golden",
+    "co-georgetown-day",
     110
    ]
   ],
@@ -70882,12 +70859,6 @@
    [
     "nc-spencer",
     63
-   ]
-  ],
-  "/christmas-events/rock-springs-wy": [
-   [
-    "wy-cheyenne",
-    104
    ]
   ],
   "/christmas-events/rockford-il": [
@@ -77812,7 +77783,7 @@
    "museum_guide": "/museums/train-museums-arkansas",
    "museums": [
     [
-     "/museums/arkansas-and-missouri-railroad-springdale",
+     "/museums/missouri-pacific-depot-museum-newport-arkansas",
      "Arkansas & Missouri Railroad"
     ],
     [
@@ -77894,8 +77865,12 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/railtown-1897-state-historic-park-jamestown-california",
+     "/museums/california-state-railroad-museum-sacramento",
      "California State Railroad Museum"
+    ],
+    [
+     "/museums/railtown-1897-state-historic-park-jamestown-california",
+     "Railtown 1897 State Historic Park"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -77928,10 +77903,6 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
-    ],
-    [
-     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
-     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -78364,10 +78335,6 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
-    ],
-    [
-     "/museums/thronateeska-heritage-center-albany-georgia",
-     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -78948,7 +78915,12 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [],
+   "museums": [
+    [
+     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+     "New Orleans City Park"
+    ]
+   ],
    "museum_count": 5
   },
   "maine": {
@@ -79085,7 +79057,7 @@
      "B&O Ellicott City Station Museum"
     ],
     [
-     "/museums/western-maryland-railway-historical-society-museum-union-bridge",
+     "/museums/western-maryland-scenic-railroad-cumberland",
      "Western Maryland Scenic Railroad"
     ],
     [
@@ -79528,6 +79500,14 @@
     [
      "/museums/iron-mountain-railway-jackson-missouri",
      "St. Louis Iron Mountain & Southern Railway"
+    ],
+    [
+     "/museums/missouri-pacific-depot-museum-newport-arkansas",
+     "Arkansas & Missouri Railroad"
+    ],
+    [
+     "/museums/belton-grandview-and-kansas-city-railroad-missouri",
+     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -80036,7 +80016,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
+     "/museums/new-york-museum-of-transportation-west-henrietta",
      "New York Museum of Transportation"
     ],
     [
@@ -80540,7 +80520,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/national-toy-train-museum-strasburg-pennsylvania",
+     "/museums/choo-choo-barn-strasburg-pennsylvania",
      "Strasburg Rail Road"
     ],
     [
@@ -81120,10 +81100,6 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
-    ],
-    [
-     "/museums/richmond-railroad-museum-virginia",
-     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -81208,16 +81184,12 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/pacific-northwest-railroad-archive-burien-washington",
+     "/museums/inland-northwest-rail-museum-reardan-washington",
      "Northwest Railway Museum"
     ],
     [
      "/museums/chelatchie-prairie-railroad-yacolt-washington",
      "Chelatchie Prairie Railroad"
-    ],
-    [
-     "/museums/inland-northwest-rail-museum-reardan-washington",
-     "Inland Northwest Rail Museum"
     ]
    ],
    "museum_count": 16
@@ -81368,6 +81340,11 @@
      15
     ],
     [
+     "/christmas-events/laramie-wy",
+     "Laramie",
+     2
+    ],
+    [
      "/christmas-events/casper-wy",
      "Casper",
      8
@@ -81376,17 +81353,12 @@
      "/christmas-events/rock-springs-wy",
      "Rock Springs",
      3
-    ],
-    [
-     "/christmas-events/laramie-wy",
-     "Laramie",
-     2
     ]
    ],
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/historic-rawlins-union-pacific-depot-wyoming",
+     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
