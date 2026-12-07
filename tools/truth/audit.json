@@ -1,6 +1,6 @@
 {
  "today": "2026-12-06",
- "sitemap_urls": 5543,
+ "sitemap_urls": 5539,
  "city_pages": 4737,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
@@ -9,7 +9,7 @@
   "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 60,
- "event_pages_listed": 29736,
+ "event_pages_listed": 29738,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -290,6 +290,11 @@
    "/christmas-events/wichita-ks",
    26,
    33
+  ],
+  [
+   "/christmas-events/winston-salem-nc",
+   23,
+   31
   ]
  ],
  "uncounted_city_pages": [
@@ -316,12 +321,6 @@
    "2026-12-06",
    "",
    "Advent Crafts at Zoo Frankfurt (Adventsbasteln)"
-  ],
-  [
-   "/christmas-events/candle-tea-winston-salem-nc",
-   "2026-12-12",
-   "",
-   "Candle Tea at the Single Brothers' House"
   ],
   [
    "/christmas-events/christmas-market-express-on-historic-trams-and-buses-frankfurt-de",
@@ -498,12 +497,6 @@
    "The Snow Queen at the Alte Oper (Die Schneekönigin)"
   ],
   [
-   "/christmas-events/wake-forest-lovefeast-winston-salem-nc",
-   "2026-12-06",
-   "",
-   "Wake Forest University Lovefeast"
-  ],
-  [
    "/christmas-events/wild-lights-royal-oak-mi",
    "2027-01-03",
    "/christmas-events/detroit-mi",
@@ -517,7 +510,7 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 26,
+  "?": 24,
   "United States": 10
  },
  "card_without_link": [
@@ -535,11 +528,6 @@
    "/christmas-events/jungle-bells-san-diego-ca",
    "/christmas-events/san-diego-ca",
    "Jungle Bells at the San Diego Zoo"
-  ],
-  [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "/christmas-events/orlando-fl",
-   "SeaWorld’s Christmas Celebration"
   ]
  ],
  "past_not_listed": 47,
