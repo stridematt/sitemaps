@@ -1118,9 +1118,9 @@
  "tn-delano-hiwassee-holiday": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on every one of the 8 days listed, December 5 to December 22 (checked December 4, 2026)",
+  "tickets": "On sale: on December 7, 2026 every remaining day (December 12, 13, 19, 20, 21 and 22) had seats",
   "price": "Mistletoe Class $30 a seat; Holly Class dome, observation or lounge $45 a seat; ages 1 and up; under 1 free on a lap",
   "price_low": 30,
   "price_high": 45,

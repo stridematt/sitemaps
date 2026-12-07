@@ -533,3 +533,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/holiday-light
 - **Fixed (L29):** hero was the same photo as the North Pole Limited's; now the lit car at the East Chattanooga
   platform. Sweep: New Haven evening now leads with the conductor punching a family's ticket (the brunch keeps
   Santa), and Thomaston Santa leads with Santa beside a boy in antlers (the lights train keeps locomotive 2019).
+
+### 48. Delano, Santa's Hiwassee Holiday (Tennessee Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/santas-hiwassee-holiday-delano
+- Schema, 12 photos (hero: Santa talking with riders in a dome car), video, referral links, one h1, no sideways
+  scroll, seat cards (Holly Class dome $45, Mistletoe $30), picker 22 departures on 6 days: pass. Booking item
+  confirmed as "Hiwassee Holiday" (L28). Title "Delano Hiwassee Holiday Train 2026: From $30".
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the six days still to come, all open on the
+  December 7 calendar, with departure times in the answer.
