@@ -147,3 +147,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/delaware/holiday-lights
 - **Fixed (L8):** "When is it" listed December 3 to 6; now the nights still to come.
 - **Fixed:** "Does the 5:30 pm train run every night" said every night except December 12; the schedule also has no
   5:30 pm train on December 18. Both now named.
+
+### 10. Parrish, North Pole Express (Florida Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/north-pole-express-parrish
+- Checked right after #683 merged: the cached page still pointed at the old photo names, so two gallery photos
+  were missing and the hero showed round 1's picture (an open car) under round 2's alt text. That is the L15 problem
+  on its way out; it clears when the 10 minute page cache turns over. Rechecked below once it had.
+- Schema, referral links, one h1, no sideways scroll, next train Wed Dec 9 (23 departures on 12 days): pass. Title
+  "Parrish North Pole Express 2026: From $36.50".
+- **Fixed (L8):** lede, "When is it" and "Is it sold out" described the Dec 4 check (Excursion Class "down to
+  December 4, 5 and 18") and November dates; now the evenings still to come, December 9 to 22.
