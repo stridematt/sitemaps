@@ -4909,3 +4909,22 @@ async function trRescue(path, ctx, env) {
 }
 export { trRescue };
 export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, TR_MEDIA_RE };
+
+/* Dec 7 2026 (Matt: "emphasize Christmas trains they can book and drive them there"): the Christmas trains that run
+   on the given days near a city, nearest first with the licensed Polar Express rides lifted, each with its drive time,
+   for the today pages (index.js wkPlus). Returns "" when none run. */
+function trWeekendNearHtml(pl, T, days, o = {}) {
+  if (!T || !T.uniq || !pl || pl.lat == null) return "";
+  const me = { lat: +pl.lat, lng: +pl.lng }, max = o.max || 100;
+  const near = T.uniq.filter((t) => t.lat != null && !t.sold_out && trRunsOn(t, days).length).map((t) => [t, trMiles(me, t)]).filter(([, d]) => d <= max)
+    .sort((a, b) => (a[1] > 40) - (b[1] > 40) || (b[0].licensed - a[0].licensed) || a[1] - b[1]).slice(0, o.n || 6);
+  if (!near.length) return "";
+  const wd = (d) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(d)];
+  const m = o.metro ? TR_METROS.find((x) => x.slug === o.metro) : null;
+  const rows = near.map(([t, d]) => { const on = trRunsOn(t, days); return trRow(t, days[0], { when: `Runs ${on.length === days.length && on.length > 1 ? "both days" : on.map(wd).join(" and ")} · about ${trDriveLabel(d)} by car`, withState: true }); }).join("");
+  return `${TR_CSS}<section class="rtt-tr" id="trains" aria-labelledby="tr-wk-near"><h2 class="rtt-tr__h2" id="tr-wk-near">Christmas trains near ${trEsc(pl.city)} this weekend</h2>
+<p class="rtt-tr__lede">A Christmas train is the outing most families remember. ${near.length === 1 ? "This ride runs" : `These ${trNum(near.length)} rides run`} this weekend within an easy drive${m ? ` of ${trEsc(m.from)}` : ""}, with times, prices and the booking page on each ride's page.</p>
+<ul class="rtt-tr__list" role="list">${rows}</ul>
+${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
+}
+export { trWeekendNearHtml };
