@@ -15,6 +15,7 @@ assert.equal(hnInject("<html><body>no header</body></html>", "/"), "<html><body>
 const ft = '<html><body><header id="header"><div class="header-display-desktop"></div></header><footer><li><a data-k="tracker" href="/christmas-eve-tracker">Christmas Eve Tracker</a></li></footer></body></html>';
 assert.match(hnInject(ft, "/"), /<a data-k="tracker" href="\/christmas-eve-tracker">Rally\u2019s Christmas Countdown<\/a>/, "the footer link uses the new name");
 assert.ok(!hnInject(ft, "/").includes(">Christmas Eve Tracker<"));
+assert.ok(/<\/script><\/body><\/html>$/.test(hnInject(ft, "/")), "the header code still lands right before </body>");
 assert.ok(!/[\u{1F300}-\u{1FAFF}☀-➿]/u.test(HN_HTML), "no emoji");
 
 // a Squarespace-shaped page
