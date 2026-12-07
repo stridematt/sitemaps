@@ -70,6 +70,11 @@ id = "3cc6bc64dfd847d78c6203888a132b40"
 binding = "TR_PHOTOS"
 bucket_name = "rally-event-images"
 
+# Dec 7 2026: Christmas Live thumbnails made small (240x320 WebP) once, then kept in R2 (serveLiveThumb in src/index.js).
+# Billed as unique transformations (each picture once a month); if the binding is missing the page uses the original picture.
+[images]
+binding = "IMAGES"
+
 [observability]
 enabled = true
 

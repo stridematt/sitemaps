@@ -138,7 +138,7 @@ await t("best experiences to book: photo cards with their open days, marked spon
 await t("watch it live: the city's videos as cards, with a This weekend badge on events on the page", () => {
   const s = wk.slice(wk.indexOf('id="watch"'), wk.indexOf("</section>", wk.indexOf('id="watch"')));
   assert.ok(s.includes("Watch Christmas in New York City live") && s.includes("so you know what to expect before you"));
-  assert.ok(s.includes('data-wk-src="https://rally-social.billowing-wave-c5de.workers.dev/t/v1"') && s.includes("Tree Lighting Elsewhere"));
+  assert.ok(s.includes('data-wk-src="/rtt/live-thumb/v1.webp"') && s.includes("Tree Lighting Elsewhere"));
   assert.ok(s.includes("<b>This weekend</b>") && s.includes("@bronxzoo · Dec 5"));
   assert.ok(!wk.includes('data-rtt-live-cta="wk_row"'), "the rows keep their own Watch live badge; no second link");
 });
@@ -249,5 +249,25 @@ await t("links in: NYC event pages, the New York state guide and the hub's weeke
   assert.ok(st.includes('data-wkx="state"') && st.indexOf('class="rtt-wkx"') > st.indexOf("</h1>"));
   const hub = M.wkHubLinks(`<section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul><p class="rtt-hx__p"><button>go</button></p></section>`);
   assert.ok(hub.includes(`<a href="${NEW}/this-weekend">Christmas events in New York City this weekend</a>`) && hub.indexOf('data-wkx="hub"') < hub.indexOf("<button>"));
+});
+await t("lighter: list Events are slim and Christmas Live thumbnails come from R2", async () => {
+  const e = M.wkSlim({ "@type": "Event", name: "A", description: "Holiday event. " + "Word ".repeat(80), image: ["i1", "i2"], audience: {}, sameAs: ["s"], subjectOf: [{ "@id": "v" }], startDate: "2026-12-12" });
+  assert.ok(e.description.length <= 201 && !e.description.startsWith("Holiday event") && e.image === "i1" && !e.audience && !e.sameAs && !e.subjectOf && e.startDate);
+  const ld = nodes(wk).filter((x) => x["@type"] === "ItemList").flatMap((l) => l.itemListElement).map((x) => x.item).filter(Boolean);
+  assert.ok(ld.length && ld.every((x) => !x.subjectOf && !x.audience && (!x.description || x.description.length <= 201)));
+  const store = new Map(), waits = [];
+  const R2 = { get: async (k) => store.has(k) ? { body: store.get(k) } : null, put: async (k, v) => { store.set(k, v); } };
+  const IM = { input: () => ({ transform: (o) => { assert.deepEqual(o, { width: 240, height: 320, fit: "cover" }); return { output: async () => ({ response: () => new Response(new Uint8Array(500)) }) }; } }) };
+  const realFetch = globalThis.fetch; globalThis.fetch = async () => new Response(new Uint8Array(1000));
+  try {
+    const ctx = { waitUntil: (p) => waits.push(p) }, req = new Request(SITE + "/rtt/live-thumb/18111632819458437.webp");
+    const a = await M.serveLiveThumb("/rtt/live-thumb/18111632819458437.webp", req, ctx, { TR_PHOTOS: R2, IMAGES: IM });
+    assert.equal(a.headers.get("x-rtt-thumb"), "made"); assert.equal(a.headers.get("content-type"), "image/webp"); await Promise.all(waits);
+    const b = await M.serveLiveThumb("/rtt/live-thumb/18111632819458437.webp", req, ctx, { TR_PHOTOS: R2, IMAGES: IM });
+    assert.equal(b.headers.get("x-rtt-thumb"), "r2");
+    const c = await M.serveLiveThumb("/rtt/live-thumb/18111632819458437.webp", req, ctx, { TR_PHOTOS: { get: async () => null, put: async () => { } } });
+    assert.equal(c.status, 302); assert.match(c.headers.get("location"), /rally-social\.billowing-wave-c5de\.workers\.dev\/t\/18111632819458437$/);
+    assert.equal((await M.serveLiveThumb("/rtt/live-thumb/x.webp", req, ctx, {})).status, 404);
+  } finally { globalThis.fetch = realFetch; }
 });
 console.log(n + " weekend move tests passed");

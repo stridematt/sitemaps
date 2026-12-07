@@ -4108,7 +4108,7 @@ function wkPlus(o) {
   if (posts.length >= 2) {
     const md = (s) => { const d = new Date(s); return isFinite(d) ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()] + " " + d.getUTCDate() : ""; };
     live = `<section class="rtt-wk__sec rtt-wk__lvs" id="watch" aria-labelledby="wk-watch"><h2 class="rtt-wk__h2" id="wk-watch">Watch Christmas in ${mdEsc(A.city)} live</h2><p class="rtt-wk__p">Watch first, so you know what to expect before you bundle everyone into coats. These short videos come straight from the places that run them${vids.size ? `, ${vids.size === 1 ? "one of them" : vids.size + " of them"} on this weekend's list` : ""}. Free, on Rally's Christmas Live.</p><div class="rtt-wk__lv">`
-      + posts.map((p) => { const c = bySlug.get(p.page); return `<a href="${LU}" data-rtt-live-cta="wk_watch"><span class="rtt-wk__lvi"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${mdEsc(mdText(p.event))}" data-wk-src="https://rally-social.billowing-wave-c5de.workers.dev/t/${encodeURIComponent(p.id)}" width="180" height="240">${c ? "<b>This weekend</b>" : ""}</span><span>${mdEsc(mdText(p.event))}</span><i>${mdEsc(p.handle ? "@" + String(p.handle).replace(/[^A-Za-z0-9._]/g, "") : "")}${p.posted_at ? " · " + md(p.posted_at) : ""}</i></a>`; }).join("")
+      + posts.map((p) => { const c = bySlug.get(p.page); return `<a href="${LU}" data-rtt-live-cta="wk_watch"><span class="rtt-wk__lvi"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${mdEsc(mdText(p.event))}" data-wk-src="${LIVE_THUMB}${encodeURIComponent(p.id)}.webp" width="180" height="240">${c ? "<b>This weekend</b>" : ""}</span><span>${mdEsc(mdText(p.event))}</span><i>${mdEsc(p.handle ? "@" + String(p.handle).replace(/[^A-Za-z0-9._]/g, "") : "")}${p.posted_at ? " · " + md(p.posted_at) : ""}</i></a>`; }).join("")
       + `</div><a class="rtt-wk__go" href="${LU}" data-rtt-live-cta="wk_watch_all"><span>Watch Christmas in ${mdEsc(A.city)} live</span><span aria-hidden="true">→</span></a></section>`;
   }
   // 4. Christmas trains: partner trains to book, then every Christmas train running this weekend within a drive
@@ -4356,7 +4356,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   const WCR = WP ? wkCrumbs(html) : null;
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
   // structured data: the page, its breadcrumb and the two lists with their dated Events
-  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = find(x.c, d, x.st); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
+  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = wkSlim(find(x.c, d, x.st)); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: GL || mdText(A.sum), more, img: wkImg });
@@ -4651,6 +4651,31 @@ async function wkData(base, env, day, ctx) {
   let trainsHtml = ""; try { if (T) trainsHtml = trWeekendNearHtml({ lat: C.lat, lng: C.lng, city: C.city || "New York City" }, T, wkDays, { metro: C.metro, n: 6 }); } catch (e) { console.log("wk trains", e && e.message); }
   return { plans: [...(plans || [])].map((r) => [r.slug, r.n]), opens: [...op.entries()], qs: [...qs.values()].sort((a, b) => b.n - a.n), offers, trains, trainsHtml, live: (live && live.posts) || [] };
 }
+/* Dec 7 2026 (owner: "store images in R2"): Christmas Live thumbnails are 720x1280 Instagram JPEGs (150 to 300 KB).
+   /rtt/live-thumb/<id>.webp makes a 240x320 WebP once (Cloudflare Images binding), keeps it in R2 (live-thumb/<id>.webp)
+   and serves it with a year of cache. If anything fails, it sends the visitor to the original picture instead. */
+var LIVE_THUMB = "/rtt/live-thumb/";
+async function serveLiveThumb(path, request, ctx, env) {
+  const id = (path.slice(LIVE_THUMB.length).match(/^(\d{5,25})\.webp$/) || [])[1];
+  if (!id) return new Response("Not found", { status: 404 });
+  const src = `https://rally-social.billowing-wave-c5de.workers.dev/t/${id}`, key = `live-thumb/${id}.webp`, r2 = env && env.TR_PHOTOS;
+  const ok = (body, how) => new Response(request.method === "HEAD" ? null : body, { headers: { "content-type": "image/webp", "cache-control": "public, max-age=31536000, immutable", "x-rtt-thumb": how } });
+  try { if (r2) { const o = await r2.get(key); if (o) return ok(o.body, "r2"); } } catch (e) { }
+  try {
+    if (!env || !env.IMAGES) throw new Error("no images binding");
+    const up = await fetch(src, { redirect: "follow" });
+    if (!up.ok || !up.body) throw new Error("source " + up.status);
+    const out = await env.IMAGES.input(up.body).transform({ width: 240, height: 320, fit: "cover" }).output({ format: "image/webp", quality: 70 });
+    const buf = await out.response().arrayBuffer();
+    if (!buf || buf.byteLength < 200) throw new Error("empty");
+    if (r2) ctx.waitUntil(r2.put(key, buf, { httpMetadata: { contentType: "image/webp" } }).catch(() => { }));
+    return ok(buf, "made");
+  } catch (e) {
+    console.log("live thumb", id, e && e.message);
+    return new Response(null, { status: 302, headers: { location: src, "cache-control": "public, max-age=300", "x-rtt-thumb": "fallback" } });
+  }
+}
+__name(serveLiveThumb, "serveLiveThumb");
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
   try { const hit = await caches.default.match(key); if (hit) return new Response(head ? null : hit.body, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": "hit" } }); } catch (e) { }
@@ -4666,6 +4691,12 @@ async function serveWeekend(base, path, request, ctx, env) {
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
   // Dec 4 2026: every Christmas Live link opens on the city, or on each event's own town (livelink.js)
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
+  // Dec 7 2026: the shared scripts, styles and icons in cached files, as on the city guides (the HTML goes from about
+  // 1 MB to well under half of that; Google reads the first 2 MB of HTML)
+  if (env && env.RTT_ASSETS) {
+    try { const sp = await spriteIcons(page); page = sp.html; } catch (e) { console.log("weekend sprite", e && e.message); }
+    try { const x = await externalize(page, env.RTT_ASSETS); page = x.html; } catch (e) { console.log("weekend externalize", e && e.message); }
+  }
   // a page built without its weather (forecast down) is kept 1 minute, not 10, so the next visitor gets it rebuilt
   ctx.waitUntil(caches.default.put(key, new Response(page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": `public, max-age=${wx ? 600 : 60}` } })).catch(() => { }));
   return new Response(head ? null : page, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-cache", "x-rtt-wk": h.status, "x-rtt-wx": wx ? "1" : "0" } });
@@ -4729,6 +4760,17 @@ function mdTodaySitemap(day) {
    main node. Copies keep what describes that date (name, dates, url, venue, offers, description, status, one image)
 ; the full image set, audience, sameAs, subjectOf and organizer details stay on the
    main node once. Nothing leaves the page: every fact is still there, just not repeated per date. */
+/* Dec 7 2026 (owner: page under 1.5 MB): an Event in a weekend list keeps what Google's event results read (name,
+   dates, place, offers, organizer, status, one image) and a description cut to about 200 characters; the full
+   description, every photo, audience, sameAs and videos stay on the city guide and the event's own page. */
+function wkSlim(n) {
+  if (!n || typeof n !== "object") return n;
+  const e = slimCopy(n);
+  const ds = typeof n.description === "string" ? n.description.replace(/^Holiday event\.\s*/, "") : "";
+  if (ds) { let s = ds; if (s.length > 200) { const cut = s.slice(0, 200), dot = cut.lastIndexOf(". "); s = dot > 80 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, "") + "…"; } e.description = s; }
+  return e;
+}
+__name(wkSlim, "wkSlim");
 function slimCopy(n) {
   const e = { ...n };
   const im = Array.isArray(n.image) ? n.image[0] : n.image;
@@ -10399,6 +10441,7 @@ async function handle(request, ctx, env) {
   const path = normPath(new URL(request.url).pathname);
   if (path === STATUS_PATH) return schedulerStatus(env || {});
   if (path === "/ad-free") return serveAdFree(request);
+  if (path.startsWith(LIVE_THUMB)) return serveLiveThumb(path, request, ctx, env);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx, env));
   // Dec 2 2026: a moved city page (NYC) keeps its plain-text copy for AI readers at the new address; the old .md
@@ -11077,4 +11120,4 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
