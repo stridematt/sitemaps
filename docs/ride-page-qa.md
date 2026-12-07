@@ -398,3 +398,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express
   December 12, and listed December 3 to 6 (past).
 - **Fixed (L14):** the price answer said Coach "from $40" and Deluxe "$50", the child prices; now adult and child
   prices for both classes, matching the seat cards.
+
+### 34. Mount Perry, Santa Train (Zanesville and Western Scenic Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-mount-perry
+- Schema, 6 photos (hero: the lit coach, open car and caboose at night), referral links, one h1, no sideways
+  scroll, next train Sat Dec 12 (24 departures on 4 days), seat cards ($10 and $7, $3 off with a toy or food
+  donation), dogs and portable toilet answers: pass. Title "Mount Perry Santa Train 2026: From $7" ($7 is the
+  regular youth ticket, not the donation price).
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the days still to come.
