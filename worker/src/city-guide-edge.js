@@ -6,7 +6,8 @@
 //   - the counts in the copy are recounted from the table.
 // Churches that are not in ce_churches are left exactly as they are. Any surprise returns the page unchanged.
 import { fm, esc } from "./church-page.js";
-import { EVE, tzOffsetMinutes } from "./church-edge.js";
+import { EVE, tzOffsetMinutes, TZ_LABEL } from "./church-edge.js";
+import { guideWatch, injectGuideWatch } from "./guide-watch.js";
 
 const SEASON = 2026;
 const hhmm = (t) => { t = String(t || "").trim(); if (/^noon$/i.test(t)) return "12:00"; if (/^midnight$/i.test(t)) return "00:00"; const m = /^(\d{1,2}):(\d{2})\s*(AM|PM)$/i.exec(t); if (!m) return null; let h = +m[1] % 12; if (/pm/i.test(m[3])) h += 12; return String(h).padStart(2, "0") + ":" + m[2]; };
@@ -248,6 +249,22 @@ export async function cityGuideLayer(html, du, env) {
     if (!prof.guide_sync) return { html, how: "skip" };
     const r = syncGuideHtml(html, city, cr.results || [], sr.results || [], city.tz);
     if (!r) return { html, how: "skip" };
-    return { html: r.html, how: "sync:" + r.was + ">" + r.rows + " -" + r.dropped.length + " +" + r.added };
+    let out = r.html, wl = "";
+    if (prof.guide_watch !== false) {
+      // "Watch Christmas Eve live": the same videos and stream data the church pages use. Kept apart so a failure here
+      // never costs the guide its synced times.
+      try {
+        const [vr, pfr, str] = await db.batch([
+          db.prepare("SELECT church_id, video_id, title, description, published_at, duration_sec, kind, christmas_year, rank FROM ce_videos WHERE status = 'live' AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1) ORDER BY rank, published_at DESC").bind(city.city_id),
+          db.prepare("SELECT profile_id, json FROM ce_profiles WHERE kind = 'church' AND profile_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id),
+          db.prepare("SELECT church_id, platform, channel_id, channel_url, channel_name FROM ce_streams WHERE church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1)").bind(city.city_id),
+        ]);
+        const profiles = {}; for (const x of pfr.results || []) { try { profiles[x.profile_id] = JSON.parse(x.json); } catch (e) { } }
+        const tz = city.tz || "America/New_York";
+        const w = guideWatch({ cityName: prof.crumb_name || city.name, city, churches: cr.results || [], services: sr.results || [], videos: vr.results || [], profiles, streams: str.results || [], date: EVE, off: tzOffsetMinutes(tz, EVE), tzLabel: TZ_LABEL[tz] || tz.split("/").pop().replace(/_/g, " ") });
+        if (w) { out = injectGuideWatch(out, w); wl = " watch:" + w.count.streams + "/" + w.count.videos; }
+      } catch (e) { console.log("guide watch", e && e.message); }
+    }
+    return { html: out, how: "sync:" + r.was + ">" + r.rows + " -" + r.dropped.length + " +" + r.added + wl };
   } catch (e) { console.log("city guide", e && e.message); return { html, how: "error" }; }
 }

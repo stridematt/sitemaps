@@ -1,11 +1,11 @@
 {
   "church_id": "saint-thomas-church-fifth-avenue-new-york-ny",
   "tradition": "Episcopal",
-  "church_page": "https://www.saintthomaschurch.org/advent-and-christmas-at-saint-thomas-church/",
+  "church_page": "https://www.saintthomaschurch.org/events/categories/worship-services/",
   "watch": {
     "url": "https://www.saintthomaschurch.org/livestream/",
-    "label": "Saint Thomas Church's livestream page",
-    "note": "The church posts on-demand webcasts of its Sunday 11 AM and 4 PM services, weekday choral services and sermons, and lists upcoming livestreams there. Its YouTube channel is Saint Thomas Church 5th Avenue."
+    "label": "Saint Thomas livestream page",
+    "note": ""
   },
   "story": {
     "title": "A Gothic church and a choir of boys",
@@ -48,7 +48,8 @@
     ]
   ],
   "ready": [
-    "Pick the service by its music: carols at 4, the Vigil Mass at 6, an organ recital at 10, then the Solemn Eucharist at 10:30"
+    "Pick the service by its music: carols at 4, the Vigil Mass at 6, an organ recital at 10, then the Solemn Eucharist at 10:30",
+    "The church closes from 1 to 3 PM and from 6:30 to 9:30 PM on Christmas Eve, and doors open one hour before each service"
   ],
   "bingo": [
     "A glowing candle",
@@ -60,5 +61,118 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "saintthomaschurch.org",
+  "svc_links": {
+    "16:00": "https://www.saintthomaschurch.org/events/a-festival-of-nine-lessons-and-carols-2026-12-24-4/",
+    "18:00": "https://www.saintthomaschurch.org/events/christmas-eve-vigil-mass-2026-12-24/",
+    "22:00": "https://www.saintthomaschurch.org/events/procession-and-solemn-eucharist-of-the-nativity-2026-12-24/",
+    "22:30": "https://www.saintthomaschurch.org/events/procession-and-solemn-eucharist-of-the-nativity-2026-12-24/"
+  },
+  "svc_notes": {
+    "16:00": "Sung by the Saint Thomas Choir of Men and Boys. Doors open to everyone at 3 PM, an hour before.",
+    "18:00": "A sung Mass right after Lessons and Carols, by the Saint Thomas Consort, with Schubert's Mass in G and a sermon by Fr. Gioia. The church's schedule note says 5:45 PM while its event page says 6 PM, so come straight from the 4 PM service or arrive early.",
+    "22:00": "Christmas music for the organ before Midnight Mass. Doors open at 9:30 PM.",
+    "22:30": "The Procession and Solemn Eucharist of the Nativity, sung by the Saint Thomas Choir of Men and Boys, with a sermon by Fr. Turner."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCD5PxNswHJ1uQFKa5mk_d5A",
+    "channel_url": "https://www.youtube.com/@SaintThomasChurch5thAvenue",
+    "videos_url": "https://www.saintthomaschurch.org/livestream/",
+    "videos_label": "Livestream on the church site",
+    "services": [
+      "16:00",
+      "22:00",
+      "22:30"
+    ],
+    "basis": "Saint Thomas marks its 4 PM Lessons and Carols and its late Solemn Eucharist with its livestream icon in the 2026 service listing.",
+    "regular": "Its YouTube channel carried both services live last Christmas Eve."
+  },
+  "also": [
+    {
+      "when": "Sat, Dec 12 · 4:00 PM",
+      "what": "The Blessing of the Crèche (The Nativity Story)",
+      "where": "High Altar",
+      "note": "An annual family service. Visiting children may come in their own Nativity costumes",
+      "url": "https://www.saintthomaschurch.org/events/the-blessing-of-the-creche-the-nativity-story-2026-12-12/"
+    },
+    {
+      "when": "Sun, Dec 13 · 4:00 PM",
+      "what": "Festal Evensong",
+      "where": "High Altar",
+      "note": "Sung by the Saint Thomas Choir of Men and Boys",
+      "url": "https://www.saintthomaschurch.org/events/festal-evensong-2026-12-13/"
+    },
+    {
+      "when": "Wed, Dec 16 · 12:00 PM",
+      "what": "A Service of Christmas Lessons and Carols",
+      "where": "High Altar",
+      "note": "Sung by the Saint Thomas Consort",
+      "url": "https://www.saintthomaschurch.org/events/a-service-of-christmas-lessons-and-carols-2026-12-16/"
+    },
+    {
+      "when": "Wed, Dec 16 · 5:30 PM",
+      "what": "Choral Evensong with the Choir of Clare College, Cambridge",
+      "where": "High Altar",
+      "note": "",
+      "url": "https://www.saintthomaschurch.org/events/choral-evensong-2026-12-16/"
+    },
+    {
+      "when": "Sun, Dec 20 · 4:00 PM",
+      "what": "A Festival of Nine Lessons and Carols",
+      "where": "High Altar",
+      "note": "The same service as Christmas Eve, four days earlier",
+      "url": "https://www.saintthomaschurch.org/events/a-festival-of-nine-lessons-and-carols-2026-12-20/"
+    },
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Procession and Solemn Eucharist of the Nativity",
+      "where": "High Altar",
+      "note": "Sermon by Fr. Schultz",
+      "url": "https://www.saintthomaschurch.org/events/procession-and-solemn-eucharist-of-the-nativity-2026-12-25/"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "None of the Christmas Eve services at Saint Thomas is billed as a children's service, and the 4 PM and 10:30 PM services draw big crowds, with doors opening an hour before. For younger children, the 4 PM Lessons and Carols is the gentlest choice, and it streams live too.",
+      "The family event to plan around is the Blessing of the Crèche on Saturday, December 12 at 4 PM, an annual family service where visiting children may come in their own Nativity costumes."
+    ],
+    "links": [
+      {
+        "label": "The Blessing of the Crèche",
+        "url": "https://www.saintthomaschurch.org/events/the-blessing-of-the-creche-the-nativity-story-2026-12-12/"
+      }
+    ]
+  },
+  "train_tip": "Take the E or M to Fifth Avenue and 53rd Street, the way Rally would. You come up right at the church doors.",
+  "rally_says": "Rally says get in line early at Saint Thomas. The doors open an hour before and the Choir of Men and Boys is worth every minute of the wait.",
+  "area": "Midtown",
+  "nearby_events": [
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "tag": "Skating",
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+    },
+    {
+      "title": "Christmas Spectacular starring the Radio City Rockettes",
+      "url": "/christmas-events/christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny",
+      "when": "Nov 4 to Jan 4",
+      "where": "Radio City Music Hall",
+      "tag": "Show",
+      "note": "Several shows a day, tickets needed, a few minutes on foot"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "tag": "Free",
+      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+    }
   ]
 }

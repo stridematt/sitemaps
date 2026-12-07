@@ -408,6 +408,31 @@ as rules so the next build does not pay for them again.
     script find it already done. Measure with a `layout-shift` PerformanceObserver on the real page HTML written into a
     390 px frame (host the frame on `/robots.txt`, not on a site page: the site's own scripts on the host page can stop
     the frame from laying out).
+37. **A church that streams twice needs every broadcast in the data** (Dec 7, NYC rich pass). St. Bart's streams at 4
+    and 7 PM and the cathedral at 4 and 10:30 PM. The page used to take only the first `livestream` row, so at 4 PM it
+    would have played the 7 PM broadcast. Now `D.live.l` carries every scheduled broadcast and the player picks the one
+    whose window (start minus 10 min to start plus length plus 20 min) holds the current time, else the channel's live
+    embed. Add each scheduled broadcast as its own `livestream` row, start time with offset, length from last year.
+38. **YouTube's scheduled time is in the viewer's zone.** `video_details` on an upcoming broadcast gives the creation
+    date and length 0; the scheduled start is in the title, the description or the church's own service time. Do not
+    copy the "Scheduled for" time a Pacific browser shows.
+39. **Preview with the videos file named.** `preview.mjs <id>` takes only the first matching SQL file, so it renders
+    without videos. Run `node --no-warnings tools/ce/page/preview.mjs <id> out/<city>.sql out/videos.sql`.
+40. **Read the church's own schedule notes as well as the event pages.** Saint Thomas lists its Vigil Mass at 6 PM on
+    the event page and 5:45 PM in its Christmas Eve note. Keep the event page time and say so in `svc_notes`.
+41. **Every page gets the church's own channel and the best video it has**, in this order: last year's full Christmas
+    Eve service, then a concert or lessons and carols, then a sermon. Churches that stream elsewhere (Plymouth on
+    BoxCast, Holy Trinity and Saint Augustine and Saint Francis Xavier on Facebook) get `stream.channel_url` pointing
+    there and a `watch` entry; the page links out instead of playing in place. The NYC content for this pass is in
+    `tools/ce/page/enrich_nyc_rich.py`, with the phone and neighborhood on each church row through the overlay
+    `church` block (which now accepts `phone`).
+42. **The city guide has its own watch section** (Dec 7, `worker/src/guide-watch.js`, called from `cityGuideLayer` when the
+    city profile has `guide_sync`; set `guide_watch: false` in the city profile to turn it off). It reads the same rows as
+    the church pages (ce_videos, each church profile's `stream.services`, ce_streams) and puts, after the times section:
+    one player, the Dec 24 livestream schedule (YouTube services play in place, Facebook or church-site streams link out),
+    one replay per church, and a VideoObject per video (BroadcastEvent for scheduled broadcasts). When several services
+    are on at once the player takes the most recently started one that can play here. Lists show 6 and expand on tap,
+    so the phone page stays short. Nothing to fill in per city: add channels and videos and the guide picks them up.
 
 ### Shipping
 

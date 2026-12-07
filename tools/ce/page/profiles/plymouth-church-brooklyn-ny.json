@@ -5,7 +5,8 @@
   "area": "Brooklyn Heights",
   "stream": {
     "channel_url": "https://www.plymouthchurch.org/watch-worship",
-    "videos_url": "https://www.plymouthchurch.org/watch-worship",
+    "videos_url": "https://vimeo.com/showcase/6718595",
+    "videos_label": "Past services on Vimeo",
     "services": [
       "15:00",
       "18:00"
@@ -74,5 +75,93 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "plymouthchurch.org",
+  "svc_links": {
+    "15:00": "https://www.plymouthchurch.org/advent-and-christmas",
+    "18:00": "https://www.plymouthchurch.org/advent-and-christmas",
+    "22:00": "https://www.plymouthchurch.org/advent-and-christmas"
+  },
+  "svc_notes": {
+    "15:00": "A family service for all ages, with carols, the Christmas story and a visit to the nativity. Plymouth streams it on its Watch Worship page.",
+    "18:00": "The evening celebration, built on this year's Advent theme of listening for the whisper of God with us. Also streamed on the Watch Worship page.",
+    "22:00": "A quiet service that remembers the silent night beyond the noise of Christmas, with candles, communion and the story of Christ's birth."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://www.plymouthchurch.org/watch-worship",
+    "label": "Plymouth's Watch Worship page",
+    "note": "Plymouth streams on its own site, not on YouTube."
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 13 · 6:00 PM",
+      "what": "A Service of Lessons and Carols",
+      "where": "Sanctuary",
+      "note": "Plymouth's Choir with a chamber orchestra, a 94 year tradition, refreshments after",
+      "url": "https://www.plymouthchurch.org/advent-and-christmas"
+    },
+    {
+      "when": "Through Tue, Dec 15",
+      "what": "Annual Toy Drive for Colony Houses South Brooklyn",
+      "where": "Plymouth Church",
+      "note": "The goal is 200 toys",
+      "url": "https://www.plymouthchurch.org/toy-drive"
+    },
+    {
+      "when": "Sun, Dec 20 · 6:00 PM",
+      "what": "Whispers of Comfort: A Service for Grief at Christmas",
+      "where": "Sanctuary",
+      "note": "A quiet service for anyone carrying loss this season",
+      "url": "https://www.plymouthchurch.org/advent-and-christmas"
+    },
+    {
+      "when": "Dec 21 · 1:00 PM",
+      "what": "Christmas Caroling in the Neighborhood",
+      "where": "Meet in Beecher Garden",
+      "note": "Carolers of all ages, hot chocolate at the Parsonage after. The page calls it Sunday, Dec 21, which is a Monday, so check the day",
+      "url": "https://www.plymouthchurch.org/advent-and-christmas"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 3 PM Children's Service is the one for families. Plymouth says it is meant for all ages, with carols, the Christmas story and a visit to the nativity, and it streams live if you are watching from home.",
+      "Before Christmas Eve, Plymouth invites carolers of all ages to sing through Brooklyn Heights from Beecher Garden, with hot chocolate at the Parsonage after."
+    ],
+    "links": [
+      {
+        "label": "Plymouth Church: Advent and Christmas",
+        "url": "https://www.plymouthchurch.org/advent-and-christmas"
+      }
+    ]
+  },
+  "train_tip": "Take the 2 or 3 to Clark Street, the way Rally would. It is the closest stop, a short walk through the quiet streets of Brooklyn Heights.",
+  "rally_says": "Rally loves a church with history. Before the late service, walk to the Promenade for the skyline, then come back for candles and a silent night.",
+  "nearby_events": [
+    {
+      "title": "Selfies with Santa at Brookfield Place",
+      "url": "/christmas-events/selfies-with-santa-at-brookfield-place-new-york-ny",
+      "when": "Dec 5 to Dec 24",
+      "where": "Brookfield Place, Battery Park City",
+      "tag": "Free",
+      "note": "Complimentary, in Lower Manhattan, about 1.4 miles away"
+    },
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, about 2.5 miles away"
+    },
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "tag": "Lights",
+      "note": "An evening light trail through the garden, tickets needed, about 2.7 miles away"
+    }
   ]
 }

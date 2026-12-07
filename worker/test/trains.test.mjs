@@ -939,3 +939,15 @@ console.log(`${n} train tests passed`);
   assert.ok(!/[–—!]/.test(h.replace(/<[^>]+>/g, "")), "no long dashes or exclamation marks");
   console.log("ok seat cards");
 }
+
+// Dec 7 2026: "What to expect" timeline and its HowTo
+{
+  const x = { title: "What to expect", source: "https://example.org/faq", steps: [{ when: "30 minutes before", h: "Park", p: "Free lot." }, { when: "On board", h: "Cocoa", p: "Santa visits." }] };
+  const h = TR.trExpectHtml(x);
+  assert.equal((h.match(/<li class="rtt-ex__s">/g) || []).length, 2);
+  assert.ok(h.includes("(opens in a new tab)"), "source link says it opens a new tab");
+  const ld = TR.trExpectLd(x, "https://x.test/p", { name: "Test Train", minutes: 60 });
+  assert.equal(ld["@type"], "HowTo"); assert.equal(ld.step.length, 2); assert.equal(ld.totalTime, "PT90M");
+  assert.equal(TR.trExpectHtml(null), "");
+  console.log("ok what to expect");
+}

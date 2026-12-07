@@ -5,7 +5,7 @@
   "watch": {
     "url": "https://www.youtube.com/@SaintPetersNYC",
     "label": "Saint Peter's on YouTube",
-    "note": "Saint Peter's shares its Sunday Masses and Jazz Vespers on Facebook and YouTube. Its Christmas schedule does not say whether Christmas Eve is streamed, so check its page."
+    "note": ""
   },
   "story": {
     "title": "A Lutheran church with a jazz tradition",
@@ -64,5 +64,109 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "saintpeters.org",
+  "svc_links": {
+    "17:00": "https://www.saintpeters.org/parish-life/christmas-2026",
+    "22:30": "https://www.saintpeters.org/parish-life/christmas-2026"
+  },
+  "svc_notes": {
+    "17:00": "Christmas Eve Vespers: a Christmas from Around the World festival of readings and carols with Saint Peter's Choir and jazz singer Tabreeca Woodside.",
+    "22:30": "The English-language Solemn ChristMass, Saint Peter's Midnight Mass."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UC7BEBQrz2YjTBgKs_ieUIxg",
+    "channel_url": "https://www.youtube.com/@SaintPetersNYC",
+    "videos_url": "https://www.youtube.com/@SaintPetersNYC",
+    "services": [],
+    "basis": "Saint Peter's has not said on its Christmas page whether this year's services will stream.",
+    "regular": "Last year its 10:30 PM Solemn ChristMass went out live on its YouTube channel."
+  },
+  "also": [
+    {
+      "when": "Fri, Dec 11 · 7:00 PM",
+      "what": "Misa en Español: Nuestra Señora de Guadalupe",
+      "where": "Saint Peter's Church",
+      "note": "",
+      "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+    },
+    {
+      "when": "Sun, Dec 13 · 12:00 PM",
+      "what": "Hanging of the Greens Party",
+      "where": "Saint Peter's Church",
+      "note": "After the bilingual Mass at 11",
+      "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+    },
+    {
+      "when": "Sun, Dec 20 · 5:00 PM",
+      "what": "Jazz Vespers with Hector Martignon",
+      "where": "Saint Peter's Church",
+      "note": "",
+      "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+    },
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Christmas Day Solemn ChristMass",
+      "where": "Saint Peter's Church",
+      "note": "",
+      "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+    },
+    {
+      "when": "Sun, Dec 27 · 11:00 AM",
+      "what": "Bilingual Carol Mass for Hope",
+      "where": "Saint Peter's Church",
+      "note": "",
+      "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+    },
+    {
+      "when": "Sun, Jan 3 · 12:00 PM",
+      "what": "Three Kings Party",
+      "where": "Saint Peter's Church",
+      "note": "Reserve a free ticket, a large crowd is expected",
+      "url": "https://www.tickettailor.com/events/saintpeterschurch/2531278"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Saint Peter's does not mark a Christmas Eve service as a children's service. The 5 PM Vespers is the early one, a festival of carols and readings from around the world with jazz singer Tabreeca Woodside, which suits families who cannot stay up for the 10:30 PM Mass.",
+      "After Christmas, the Three Kings Party on Sunday, January 3 follows the bilingual Mass. The church asks you to reserve a ticket because it expects a large crowd."
+    ],
+    "links": [
+      {
+        "label": "Saint Peter's: Advent, Christmas and Epiphany",
+        "url": "https://www.saintpeters.org/parish-life/christmas-2026"
+      }
+    ]
+  },
+  "train_tip": "Take the E or M to Lexington Avenue and 53rd Street, the way Rally would. Saint Peter's sits right at that corner.",
+  "rally_says": "Rally's pick at Saint Peter's is the 5 PM Vespers. Carols from around the world and a jazz singer in a church is a very New York way to start Christmas.",
+  "area": "Midtown East",
+  "nearby_events": [
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "tag": "Skating",
+      "note": "Ice skating in Midtown, tickets needed, about 0.4 miles away"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "tag": "Free",
+      "note": "A free five-minute stop in Midtown, about 0.5 miles away"
+    },
+    {
+      "title": "Christmas Spectacular starring the Radio City Rockettes",
+      "url": "/christmas-events/christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny",
+      "when": "Nov 4 to Jan 4",
+      "where": "Radio City Music Hall",
+      "tag": "Show",
+      "note": "Several shows a day, tickets needed, about 0.5 miles away"
+    }
   ]
 }

@@ -196,8 +196,18 @@ await t('videos come from the database: player, ad while watching, subscribe but
 });
 
 await t('a church with no videos in the database gets no video block and no VideoObject', async () => {
-  const r = await renderChurchPage(env, BART);
+  const r = await renderChurchPage(env, 'the-first-baptist-church-in-the-city-of-new-york-ny');
+  assert.ok(r && r.block);
   assert.doesNotMatch(r.block, /cp-vad|"VideoObject"/);
+});
+
+await t('a church that streams twice hands every scheduled broadcast to the player, which picks the one on now', async () => {
+  const r = await renderChurchPage(env, BART);
+  const D = JSON.parse(r.block.match(/id="cp-data">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
+  assert.deepEqual(D.live.l.map((x) => x.v).sort(), ['-VW90V1NFOA', 'Ejp6EWts71w']);
+  assert.match(CHURCH_JS, /function pickLive\(\)/);
+  const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
+  assert.equal(ld['@graph'].filter((n) => n.publication && n.publication['@type'] === 'BroadcastEvent').length, 2);
 });
 
 await t('share opens a sheet (copy, WhatsApp, Facebook, X, email, text) and the page prints open', async () => {
