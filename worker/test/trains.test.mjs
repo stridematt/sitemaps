@@ -517,7 +517,10 @@ const GUIDE = SHELL(`<article><h1 class="entry-title entry-title--large p-name">
   const g = await TR.trGuideLayer(GUIDE.replace("<p>Intro.</p>", `<p class="rtt-post__lede">Intro. <a href="https://example-railroad.test/polar" target="_blank" rel="noopener">Get tickets<span class="rtt-sr">(opens in a new tab)</span></a> and a source: <a href="https://www.american-rails.com/x.html">American-Rails</a>. <a href="https://www.amazon.com/dp/B0BLJG8VKL">Book</a></p>`).replace("</article>", "</article>").replace(/^([\s\S]*<body[^>]*>)/, "$1<main>").replace("</body>", "</main></body>"), "new-york", T, null);
   const main = g.slice(g.indexOf("<main"), g.lastIndexOf("</main>"));
   const out = [...main.matchAll(/href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(out, ["https://www.amazon.com/dp/B0BLJG8VKL"], "only the book's link stays: " + out.join(" "));
+  // Dec 7 2026 (Matt: book from the guide itself): FareHarbor referral links (Rally earns on those) may sit on guide
+  // cards; every other railroad link still goes through the ride's own page
+  const fh = out.filter((u) => /^https:\/\/fareharbor\.com\/embeds\/book\/[^"]*asn=fhdn/.test(u));
+  assert.deepEqual(out.filter((u) => !fh.includes(u)), ["https://www.amazon.com/dp/B0BLJG8VKL"], "only the book's link and FareHarbor referral links stay: " + out.join(" "));
   assert.ok(main.includes(`<a href="${DATA.trains[0].page}">Dates and tickets</a>`) && main.includes("American-Rails") && !main.includes("rtt-pe-ride__book"));
   const rp = TR.trRidePage(GUIDE, DATA.trains[0], T, "2026-12-02", deps, null);
   assert.ok(/href="https:\/\/adirondackrr\.com/.test(rp) || rp.includes('data-tr-book'), "the ride's page keeps its ticket link");
@@ -950,4 +953,17 @@ console.log(`${n} train tests passed`);
   assert.equal(ld["@type"], "HowTo"); assert.equal(ld.step.length, 2); assert.equal(ld.totalTime, "PT90M");
   assert.equal(TR.trExpectHtml(null), "");
   console.log("ok what to expect");
+}
+
+// Dec 7 2026: ticket rows on guide cards and the museum page strip (FareHarbor rides only)
+{
+  const day = "2026-12-07";
+  const t = { ...T.byId.get("ny-arcade"), book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn&ref=y", fhdn: true, status: "" };
+  const row = TR.trBuyRow(t, day, "ra", "guide_card");
+  assert.ok(row === "" || /data-buy-go="guide_card"/.test(row));
+  assert.equal(TR.trBuyRow({ ...t, fhdn: false }, day, "ra", "guide_card"), "", "no ticket row without the referral link");
+  assert.equal(TR.trBuyRow({ ...t, status: "cancelled" }, day, "ra", "guide_card"), "", "no ticket row on a cancelled ride");
+  const mu = '<html><head><title>x</title><meta name="description" content="d"/></head><body><div class="blog-item-content e-content"><p>b</p></div></body></html>';
+  assert.equal(TR.trMuseumLayer(mu, "/museums/no-such-railroad", T, day), null, "a museum with no Christmas train is left alone");
+  console.log("ok guide and museum ticket rows");
 }

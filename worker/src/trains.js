@@ -1340,7 +1340,7 @@ var TR_RA_CSS = `<style id="rtt-ra-css">
 </style>`;
 function trGuideRideAcc(html, T, day) {
   if (!html || html.includes('class="rtt-ra__d"')) return html;
-  let n = 0;
+  let n = 0, fh = 0;
   const out = html.replace(/<section class="rtt-pe-ride"([^>]*)data-tr="([^"]+)"([^>]*)>([\s\S]*?)<\/section>/g, (m, a1, id, a2, inner) => {
     const t0 = T.byId.get(id), t = t0 && t0.dup_of ? T.byId.get(t0.dup_of) || t0 : t0; if (!t) return m;
     let x = inner.replace(/<figure class="rtt-ride-ph"[\s\S]*?<\/figure>/, "");
@@ -1364,9 +1364,69 @@ function trGuideRideAcc(html, T, day) {
     if (alt) x = x.replace(/<a class="rtt-ride-cta__go" href="[^"]*"[^>]*>[\s\S]*?<\/a>/, (go) => `<a class="rtt-ride-cta__go rtt-ra__alt" href="${trEsc(alt.x.page)}" data-tr-go>Seats left: ${trEsc(trShortName(alt.x))}, ${trEsc(alt.x.town || trStateName(alt.x))}<span aria-hidden="true"> →</span></a>` + go.replace('class="rtt-ride-cta__go"', 'class="rtt-ra__sec"').replace(/>See every date, time and prices(<span aria-hidden="true"> →<\/span>)?/, `>${s[2] === "ended" ? "How it works, for next year" : `${trEsc(nm)} dates`}`));
     x = x.includes('<div class="rtt-ride-cta">') ? x.replace('<div class="rtt-ride-cta">', '<div class="rtt-fold__adslot"></div><div class="rtt-ride-cta">') : x + '<div class="rtt-fold__adslot"></div>';
     n++;
-    return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details></section>`;
+    // Dec 7 2026 (Matt: book from the guide itself): a FareHarbor ride gets its ticket button on the card, outside the
+    // drop-down, opening FareHarbor's booking overlay on wider screens
+    const buy = trBuyRow(t, day, "ra", "guide_card"); if (buy) fh++;
+    return `<section class="rtt-pe-ride"${a1}data-tr="${id}"${a2} data-ra="1"><details class="rtt-fold rtt-ra__d" data-fold="ride-card"><summary class="rtt-ra__sum">${h3c}${tags}<p class="rtt-ra__line">${line2}</p><span class="rtt-ra__chev" aria-hidden="true"></span></summary><div class="rtt-fold__body rtt-ra__body">${x}</div></details>${buy}</section>`;
   });
-  return n ? out.replace("</head>", TR_RA_CSS + "</head>") : html;
+  return n ? trBuyAssets(out.replace("</head>", TR_RA_CSS + "</head>")) : html;
+}
+// the ticket row's styles, click count and FareHarbor overlay, once, on any page that has a ticket row
+function trBuyAssets(html) {
+  if (!html || !html.includes("data-buy-go")) return html;
+  let o = html;
+  if (!o.includes('id="rtt-buy-css"')) o = o.replace("</head>", () => TR_BUY_CSS + "</head>");
+  if (!o.includes('id="rtt-buy-js"')) o = o.replace(/<\/body>/, () => TR_BUY_JS + "</body>");
+  if (!o.includes('id="rtt-lf-js"')) o = o.replace(/<\/body>/, () => TR_LF + "</body>");
+  return o;
+}
+// Dec 7 2026: the ticket row on guide cards and the museum page strip (FareHarbor rides only: Rally earns on those)
+function trBuyRow(t, day, k, from) {
+  if (!t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
+  const s = trCmpState(t, day); if (s[2] === "ended") return "";
+  const fp = trFromPrice(t), sold = s[2] === "sold";
+  return `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-buy-go="${from}" data-ride="${trEsc(t.id)}">${sold ? "Check for returned seats" : fp ? `Get tickets, from ${trMoney(fp)}` : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""} (opens in a new tab)</span></a><a class="rtt-buy__more" href="${trEsc(t.page)}">Dates and seats</a><p class="rtt-buy__aff">Sold by ${trEsc(t.railroad || "the railroad")} through FareHarbor. Rally may earn a commission.</p></div>`;
+}
+var TR_BUY_CSS = `<style id="rtt-buy-css">.rtt-buy .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}.rtt-buy a{position:relative}
+.rtt-post .rtt-buy,.rtt-buy{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0!important;padding:0 18px 16px}
+.rtt-buy a.rtt-buy__go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 16px/1.2 "Nunito",sans-serif;box-shadow:0 4px 12px rgba(200,16,46,.25)}
+.rtt-buy a.rtt-buy__more{font:800 14px/1.3 "Nunito",sans-serif;color:#2b2622!important;text-decoration:underline!important;text-underline-offset:3px;padding:10px 0}
+.rtt-buy .rtt-buy__aff{flex:1 1 100%;margin:0!important;font:500 12px/1.4 "Nunito",sans-serif!important;color:#6b625b!important}
+.rtt-buy a:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+@media (max-width:640px){.rtt-buy a.rtt-buy__go{flex:1 1 100%}}</style>`;
+var TR_BUY_JS = `<script id="rtt-buy-js">(function(){if(window.__rttBuy)return;window.__rttBuy=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-buy-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:a.getAttribute("data-ride"),from:a.getAttribute("data-buy-go")})}catch(x){}})})();</script>`;
+// Dec 7 2026 (Matt: Search Console, 5,737 impressions at 0.7% on the A&M page): a railroad's museum page gets a strip of
+// its Christmas trains with prices, next train and ticket buttons at the top of the post, and during the season a
+// title and description that name the Christmas train with its dates and price (from the ride data)
+function trMuseumLayer(html, path, T, day) {
+  const rides = T.uniq.filter((t) => t.museum === path && t.status !== "cancelled" && t.status !== "postponed" && trCmpState(t, day)[2] !== "ended");
+  if (!rides.length || html.includes('class="rtt-mu"')) return null;
+  const card = (t) => { const s = trCmpState(t, day), nx = trUnEnt(trCmpNext(t, day).replace(/<small>[\s\S]*$/, "")), pr = trPrice(t);
+    const line = [nx && !/^Ended/.test(nx) ? (/^(?:Through|Starts) /.test(nx) ? nx : `Next: ${nx}`) : "", pr, `<b class="is-${s[2]}">${trEsc(s[1])}</b>`].filter(Boolean).join(" · ");
+    const buy = trBuyRow(t, day, "mu", "museum_strip") || `<div class="rtt-buy"><a class="rtt-buy__go" href="${trEsc(t.page)}">Dates and tickets</a></div>`;
+    return `<li class="rtt-mu__c"><h3 class="rtt-mu__n"><a href="${trEsc(t.page)}">${trEsc(trShortName(t))}${t.town ? `<span>${trEsc(String(t.town).split(" to ")[0])}</span>` : ""}</a></h3><p class="rtt-mu__l">${line}</p>${buy}</li>`; };
+  const strip = `<style id="rtt-mu-css">.rtt-mu{margin:0 0 26px;padding:18px 16px 6px;border-radius:20px;background:#fbf3e6;border:2px solid #f0dcc2}
+.rtt-mu .rtt-mu__k{margin:0 0 2px!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.1em;text-transform:uppercase;color:#b4441a!important}
+.rtt-mu h2.rtt-mu__h{margin:0 0 10px!important;font:600 clamp(21px,3vw,25px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important}
+.rtt-mu__list{list-style:none!important;margin:0!important;padding:0!important;display:grid;gap:10px}
+.rtt-mu__c{margin:0!important;padding:14px 0 0!important;border-radius:16px;background:#fff;border:1px solid #eadfcf}.rtt-mu__c::before{content:none!important}
+.rtt-mu h3.rtt-mu__n{margin:0 18px 2px!important;font:800 18px/1.3 "Nunito",sans-serif!important}.rtt-mu h3.rtt-mu__n a{color:#2b2622!important;text-decoration:none!important}.rtt-mu h3.rtt-mu__n span{display:block;font:600 13px/1.4 "Nunito",sans-serif;color:#6b5d52}
+.rtt-mu .rtt-mu__l{margin:4px 18px 12px!important;font:700 14px/1.45 "Nunito",sans-serif!important;color:#4a423c!important}.rtt-mu__l b{color:#24553f}.rtt-mu__l b.is-sold,.rtt-mu__l b.is-few{color:#a3171f}</style>
+<section class="rtt-mu" aria-labelledby="rtt-mu-h"><p class="rtt-mu__k">Christmas ${TR_YEAR}</p><h2 class="rtt-mu__h" id="rtt-mu-h">${rides.length > 1 ? `Christmas trains from this railroad` : `This railroad's Christmas train`}</h2><ul class="rtt-mu__list" role="list">${rides.map(card).join("")}</ul></section>`;
+  let out = html.replace(/(<div class="blog-item-content e-content">)/, (m0) => m0 + strip);
+  if (out === html) return null;
+  out = trBuyAssets(out);
+  // the season title: the railroad's name first (what people search), then its Christmas train
+  const rr = String(rides[0].railroad || "").replace(/\s*\(.*?\)/g, "").trim(), fp = Math.min(...rides.map((t) => trFromPrice(t) || Infinity));
+  const tn = rides.length === 1 ? trShortName(rides[0]) : String(trShortName(rides[0])).replace(/\s+(?:Pajama\s+)?Train$/i, "");
+  const titles = [`${rr} ${TR_YEAR}: ${tn} & Train Tickets`, `${rr} ${TR_YEAR}: ${tn} Tickets`, `${rr}: ${tn} ${TR_YEAR}`, `${rr} ${TR_YEAR}: Christmas Train & Tickets`];
+  const title = titles.find((x) => x.length <= 60);
+  const bits = rides.map((t) => `${String(t.town || "").split(" to ")[0]} ${trSpan(t)}`).join("; ");
+  const descs = [`${rr} Christmas trains ${TR_YEAR}: ${tn} from ${bits}${fp < Infinity ? `, from ${trMoney(fp)}` : ""}. Times, seats, fares and tips for families.`,
+    `${rr} Christmas trains ${TR_YEAR}: ${bits}${fp < Infinity ? `, from ${trMoney(fp)}` : ""}. Times, seats and fares.`];
+  const desc = descs.find((x) => x.length <= 158);
+  if (title || desc) out = trSetMeta(out, { title: title || (/<title>([\s\S]*?)<\/title>/.exec(out) || [])[1] || "", desc: desc || (/<meta name="description" content="([^"]*)"/.exec(out) || [])[1] || "" });
+  return out;
 }
 /* ---------- state guide, rebuilt (Dec 4 2026, Matt: "there is still some AI slop, and things we don't need, like the
    ornament products. Make it literally a new experience if you need to; I want it to be the most useful experience of
@@ -2614,7 +2674,7 @@ var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,
 if(!document.querySelector(SEL)||!matchMedia("(min-width:761px)").matches)return;
 function setup(){if(!window.FH||!FH.autoLightframe)return;[].forEach.call(document.querySelectorAll(SEL),function(a){a.classList.add("rtt-fhlf")});
 FH.autoLightframe({className:"rtt-fhlf",callback:function(a){var d=document.querySelector("dialog[open]");if(d)d.close();
-var from=a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link",R=document.querySelector("[data-pk]"),o={ride:ride,from:from,lightframe:"overlay"};
+var from=a.getAttribute("data-buy-go")||(a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link"),R=document.querySelector("[data-pk]"),o={ride:a.getAttribute("data-ride")||ride,from:from,lightframe:"overlay"};
 if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
 try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}}});
 ready=1;if(pending){var p=pending;pending=null;p.click()}}
@@ -4941,8 +5001,8 @@ async function trainsLayer(request, res, ctx, env) {
     const path = new URL(request.url).pathname.replace(/\/+$/, "") || "/";
     const g = TR_GUIDE_RE.exec(path);
     const isHub = path === TR_HUB, isKids = path === "/christmas-events-for-kids", isEv = /^\/christmas-events\/[a-z0-9-]+$/.test(path);
-    const isBy = path === "/blog/christmas-train-rides-by-state", isHome = path === "/" || path === "/home";
-    if (!g && !isHub && !isKids && !isEv && !isBy && !isHome) return res;
+    const isBy = path === "/blog/christmas-train-rides-by-state", isHome = path === "/" || path === "/home", isMu = /^\/museums\/[a-z0-9-]+$/.test(path);
+    if (!g && !isHub && !isKids && !isEv && !isBy && !isHome && !isMu) return res;
     const T = await getTrains(ctx, env); if (!T) return res;
     const evT = isEv ? T.byPage.get(path) : null;
     const html = await res.text();
@@ -4956,7 +5016,8 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (g) { out = trDiet(await trGuideLayer(html, g[1], T, env)); kind = "guide"; }
+      else if (isMu) { out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); kind = out ? "museum" : ""; }
+      else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trDiet(trAddNextUp(trHubLayer(html, T))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
       else if (evT) { out = trEventLayer(html, evT, T); kind = "event"; }
@@ -5047,7 +5108,7 @@ async function trRescue(path, ctx, env) {
   return trGuideUrl(st);
 }
 export { trRescue };
-export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, trExpectHtml, trExpectLd, TR_MEDIA_RE };
+export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, trExpectHtml, trExpectLd, TR_MEDIA_RE, trGuideRideAcc, trMuseumLayer, trBuyRow };
 
 /* Dec 7 2026 (Matt: "emphasize Christmas trains they can book and drive them there"): the Christmas trains that run
    on the given days near a city, nearest first with the licensed Polar Express rides lifted, each with its drive time,
