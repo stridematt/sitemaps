@@ -665,3 +665,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-expr
 - **Open (Worker):** at 6:20 pm Eastern the chip still said "Runs today" after the last 5:00 pm train had left,
   while the picker had already dropped today (L19). The chip checks the day only; it could use the same
   last-departure test as the picker.
+
+### 62. Williamsport, Santa Express (Williamsport/Lycoming Chamber of Commerce)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-williamsport
+- Schema, 3 photos (hero: Santa, Mrs. Claus and friends at a silver and purple car), referral links, one h1, no
+  sideways scroll: pass. Booking item confirmed as "Santa Express Train Excursions" (L28).
+- **Fixed (L20):** "When is it" promised a 5:00 pm train that is not on the booking calendar, and the picker had the
+  3:15 pm train on December 12 instead of December 19. Both now match the December 7 calendar.
+- **Added:** the free goodie bags for ages 3 to 10 (booking page), a parent question the page did not answer.

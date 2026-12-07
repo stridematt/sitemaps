@@ -2046,10 +2046,10 @@
  },
  "pa-williamsport-santa-express": {
   "status": "update",
-  "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+  "tickets": "On sale: every listed train on December 12, 13, 19 and 20 had seats (checked December 7, 2026)",
   "note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "People (3 and up)",
@@ -2064,7 +2064,8 @@
   ],
   "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
   "price_low": 14,
-  "price_high": 14
+  "price_high": 14,
+  "santa": true
  },
  "vt-lyndonville-north-pole-express": {
   "status": "soldout",

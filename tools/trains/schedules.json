@@ -17592,8 +17592,7 @@
 "2026-12-12": [
 "10:00",
 "11:45",
-"13:30",
-"15:15"
+"13:30"
 ],
 "2026-12-13": [
 "10:00",
@@ -17604,7 +17603,8 @@
 "2026-12-19": [
 "10:00",
 "11:45",
-"13:30"
+"13:30",
+"15:15"
 ],
 "2026-12-20": [
 "10:00",
@@ -17633,7 +17633,7 @@
 "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 15
 },
 "vt-lyndonville-north-pole-express": {
