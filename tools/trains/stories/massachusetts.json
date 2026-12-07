@@ -165,10 +165,10 @@
   "media": {
    "credit": "Berkshire Scenic Railway Museum",
    "credit_url": "https://www.berkshiretrains.org/",
-   "social": "ma-adams-social",
+   "social": "ma-adams-v2-social",
    "photos": [
     {
-     "file": "ma-adams-1",
+     "file": "ma-adams-v2-1",
      "w": 1000,
      "h": 535,
      "max": 1000,
@@ -176,7 +176,7 @@
      "cap": "Santa visits passengers on the Tinseliner."
     },
     {
-     "file": "ma-adams-2",
+     "file": "ma-adams-v2-2",
      "w": 1000,
      "h": 458,
      "max": 1000,
@@ -184,7 +184,7 @@
      "cap": "Budd car 6126 on the Hoosac Valley line."
     },
     {
-     "file": "ma-adams-3",
+     "file": "ma-adams-v2-3",
      "w": 960,
      "h": 720,
      "max": 960,
@@ -192,7 +192,7 @@
      "cap": "Car 6126, which the museum is restoring to carry passengers this holiday season."
     },
     {
-     "file": "ma-adams-4",
+     "file": "ma-adams-v2-4",
      "w": 1600,
      "h": 1067,
      "alt": "A red, white and black New Haven locomotive numbered 2058 pulling silver cars past Lenox station",

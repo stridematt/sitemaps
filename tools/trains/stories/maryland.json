@@ -419,24 +419,24 @@
   "media": {
    "credit": "Walkersville Southern Railroad & Museum",
    "credit_url": "https://wsrr.org/",
-   "social": "md-walkersville-christmas-lights-train-social",
+   "social": "md-walkersville-christmas-lights-train-v2-social",
    "photos": [
     {
-     "file": "md-walkersville-christmas-lights-train-1",
+     "file": "md-walkersville-christmas-lights-train-v2-1",
      "w": 1600,
      "h": 1372,
      "alt": "Black switcher locomotive strung with colored Christmas lights, wreaths and red bows at night beside a brick platform",
      "cap": "A Walkersville Southern locomotive dressed in colored lights and wreaths at the station after dark."
     },
     {
-     "file": "md-walkersville-christmas-lights-train-2",
+     "file": "md-walkersville-christmas-lights-train-v2-2",
      "w": 2048,
      "h": 1072,
      "alt": "Yellow Walkersville station with a black Pennsylvania locomotive beside it under a double rainbow",
      "cap": "The Walkersville station and a Pennsylvania locomotive under a double rainbow."
     },
     {
-     "file": "md-walkersville-christmas-lights-train-3",
+     "file": "md-walkersville-christmas-lights-train-v2-3",
      "w": 1000,
      "h": 562,
      "max": 1000,
@@ -444,7 +444,7 @@
      "cap": "Riders gather at the Walkersville station before a train."
     },
     {
-     "file": "md-walkersville-christmas-lights-train-4",
+     "file": "md-walkersville-christmas-lights-train-v2-4",
      "w": 2048,
      "h": 1536,
      "alt": "Inside a passenger car with green flip-back bench seats, ceiling fans and open windows",
@@ -485,7 +485,7 @@
       "No restroom on board; use the station facilities before or after",
       "Adults are 13 and up"
      ],
-     "photo": "md-walkersville-christmas-lights-train-4",
+     "photo": "md-walkersville-christmas-lights-train-v2-4",
      "photo_alt": "Bench seats in the Walkersville Southern passenger car"
     },
     {
@@ -660,38 +660,38 @@
   "media": {
    "credit": "Walkersville Southern Railroad & Museum",
    "credit_url": "https://wsrr.org/",
-   "social": "md-walkersville-social",
+   "social": "md-walkersville-v2-social",
    "photos": [
     {
-     "file": "md-walkersville-1",
+     "file": "md-walkersville-v2-1",
      "w": 2048,
      "h": 1582,
      "alt": "Santa in a red suit and glasses holding a finger to his lips in front of a round window in a red railroad car",
      "cap": "Santa at the end door of one of the Walkersville Southern's passenger cars."
     },
     {
-     "file": "md-walkersville-2",
+     "file": "md-walkersville-v2-2",
      "w": 1365,
      "h": 718,
      "alt": "Santa in a red velvet suit and glasses leaning out from the door of a dark railroad car",
      "cap": "Santa looks out from the end of one of the Walkersville Southern's cars."
     },
     {
-     "file": "md-walkersville-3",
+     "file": "md-walkersville-v2-3",
      "w": 2048,
      "h": 1072,
      "alt": "A yellow wooden depot and a black Pennsylvania diesel locomotive under a double rainbow",
      "cap": "The Walkersville depot and a Pennsylvania Railroad diesel under a double rainbow."
     },
     {
-     "file": "md-walkersville-4",
+     "file": "md-walkersville-v2-4",
      "w": 2048,
      "h": 1536,
      "alt": "Inside a passenger coach: rows of dark green seats, ceiling fans and windows along both sides",
      "cap": "Inside one of the railroad's passenger coaches."
     },
     {
-     "file": "md-walkersville-5",
+     "file": "md-walkersville-v2-5",
      "w": 1839,
      "h": 1189,
      "alt": "A boy in a cap leaning out of the window of a dark red passenger car under a blue sky",
@@ -731,7 +731,7 @@
       "No restroom on board; use the facilities before or after the ride",
       "Heated in cold weather"
      ],
-     "photo": "md-walkersville-4",
+     "photo": "md-walkersville-v2-4",
      "photo_alt": "Seats inside a Walkersville Southern passenger coach"
     },
     {

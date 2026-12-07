@@ -281,17 +281,17 @@
   "media": {
    "credit": "Lebanon Mason Monroe Railroad",
    "credit_url": "https://lebanonrr.com/",
-   "social": "oh-lebanon-social",
+   "social": "oh-lebanon-v2-social",
    "photos": [
     {
-     "file": "oh-lebanon-1",
+     "file": "oh-lebanon-v2-1",
      "w": 2048,
      "h": 1252,
      "alt": "Red vintage coaches at night beside a tree wrapped in lights and a signal tower lit green",
      "cap": "The LM&M's coaches and signal tower lit up for the holidays."
     },
     {
-     "file": "oh-lebanon-2",
+     "file": "oh-lebanon-v2-2",
      "w": 1126,
      "h": 750,
      "max": 1126,
@@ -299,14 +299,14 @@
      "cap": "The coaches wait by the station and signal tower at dusk."
     },
     {
-     "file": "oh-lebanon-3",
+     "file": "oh-lebanon-v2-3",
      "w": 1500,
      "h": 1125,
      "alt": "Santa leaning in to talk with children in red pajamas inside a coach hung with garland",
      "cap": "Santa visits families on board a decorated coach."
     },
     {
-     "file": "oh-lebanon-4",
+     "file": "oh-lebanon-v2-4",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -314,7 +314,7 @@
      "cap": "Santa sits with a family in a decorated car."
     },
     {
-     "file": "oh-lebanon-5",
+     "file": "oh-lebanon-v2-5",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -322,21 +322,21 @@
      "cap": "Elves line up beside the train."
     },
     {
-     "file": "oh-lebanon-6",
+     "file": "oh-lebanon-v2-6",
      "w": 1500,
      "h": 1000,
      "alt": "Blue and yellow diesel locomotive 5704 leading red passenger cars around a curve by trees",
      "cap": "Diesel 5704 brings the train around a curve."
     },
     {
-     "file": "oh-lebanon-7",
+     "file": "oh-lebanon-v2-7",
      "w": 1600,
      "h": 899,
      "alt": "Black and white photo of the snowy Lebanon station with a locomotive at night",
      "cap": "The Lebanon station and a locomotive on a snowy night."
     },
     {
-     "file": "oh-lebanon-8",
+     "file": "oh-lebanon-v2-8",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -499,10 +499,10 @@
   "media": {
    "credit": "Zanesville & Western Scenic Railroad",
    "credit_url": "https://zwsr.org/events/santa-train",
-   "social": "oh-mount-perry-santa-train-social",
+   "social": "oh-mount-perry-santa-train-v2-social",
    "photos": [
     {
-     "file": "oh-mount-perry-santa-train-1",
+     "file": "oh-mount-perry-santa-train-v2-1",
      "w": 896,
      "h": 471,
      "max": 896,
@@ -510,21 +510,21 @@
      "cap": "The Santa Train lit up with Christmas lights after dark."
     },
     {
-     "file": "oh-mount-perry-santa-train-2",
+     "file": "oh-mount-perry-santa-train-v2-2",
      "w": 1500,
      "h": 903,
      "alt": "A green locomotive trimmed with garland and lights arriving at a road crossing at night, with people waiting",
      "cap": "The Santa Train arrives at night, its locomotive trimmed with garland and lights."
     },
     {
-     "file": "oh-mount-perry-santa-train-3",
+     "file": "oh-mount-perry-santa-train-v2-3",
      "w": 1500,
      "h": 948,
      "alt": "A blue vintage passenger car lettered Georgia & Florida standing on a snowy track under bare trees",
      "cap": "One of the railroad's vintage passenger cars in the snow."
     },
     {
-     "file": "oh-mount-perry-santa-train-4",
+     "file": "oh-mount-perry-santa-train-v2-4",
      "w": 1125,
      "h": 1500,
      "max": 1125,
@@ -532,7 +532,7 @@
      "cap": "The rear platform of a vintage car in winter."
     },
     {
-     "file": "oh-mount-perry-santa-train-5",
+     "file": "oh-mount-perry-santa-train-v2-5",
      "w": 1118,
      "h": 520,
      "max": 1118,
@@ -685,17 +685,17 @@
   "media": {
    "credit": "Hocking Valley Scenic Railway",
    "credit_url": "https://www.hvsry.org/",
-   "social": "oh-nelsonville-social",
+   "social": "oh-nelsonville-v2-social",
    "photos": [
     {
-     "file": "oh-nelsonville-1",
+     "file": "oh-nelsonville-v2-1",
      "w": 2560,
      "h": 2202,
      "alt": "Diesel locomotive 701 and coaches outlined in blue, green and white Christmas lights at night, with snow on the ground",
      "cap": "The Santa Train lit up for an evening run."
     },
     {
-     "file": "oh-nelsonville-2",
+     "file": "oh-nelsonville-v2-2",
      "w": 1080,
      "h": 608,
      "max": 1080,
@@ -703,7 +703,7 @@
      "cap": "The Nelsonville Depot dressed for Christmas in the snow."
     },
     {
-     "file": "oh-nelsonville-3",
+     "file": "oh-nelsonville-v2-3",
      "w": 959,
      "h": 504,
      "max": 959,
@@ -711,7 +711,7 @@
      "cap": "Santa walks the snowy platform with a young elf."
     },
     {
-     "file": "oh-nelsonville-4",
+     "file": "oh-nelsonville-v2-4",
      "w": 2048,
      "h": 1574,
      "alt": "Blue and yellow diesel locomotive pulling passenger coaches around a curve past green trees",

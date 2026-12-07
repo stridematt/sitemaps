@@ -93,45 +93,45 @@
   "media": {
    "credit": "Sugar Express",
    "credit_url": "https://sugarexpress.com/",
-   "social": "fl-clewiston-social",
+   "social": "fl-clewiston-v2-social",
    "photos": [
     {
-     "file": "fl-clewiston-1",
+     "file": "fl-clewiston-v2-1",
      "w": 2048,
      "h": 1536,
      "alt": "Families seated at white-clothed tables in a vintage dining car with green garland along the windows",
      "cap": "Riders at the tables of the Palmdale dining car, trimmed with garland."
     },
     {
-     "file": "fl-clewiston-2",
+     "file": "fl-clewiston-v2-2",
      "w": 4032,
      "h": 3024,
      "alt": "Steam locomotive pulling yellow and dark passenger cars around a curve beside a marshy canal at sunset",
      "cap": "The Sugar Express steam train rounds a curve beside the water at sunset."
     },
     {
-     "file": "fl-clewiston-3",
+     "file": "fl-clewiston-v2-3",
      "w": 2100,
      "h": 1519,
      "alt": "Passenger coach with rows of teal upholstered seats and large windows",
      "cap": "Deluxe Coach 829, one of the coach cars on the train."
     },
     {
-     "file": "fl-clewiston-4",
+     "file": "fl-clewiston-v2-4",
      "w": 2100,
      "h": 1575,
      "alt": "Observation lounge with pink and brown armchairs facing wide windows",
      "cap": "The observation section of the Bay Biscayne car."
     },
     {
-     "file": "fl-clewiston-5",
+     "file": "fl-clewiston-v2-5",
      "w": 2100,
      "h": 1575,
      "alt": "Lounge car with black leather chairs, small round tables and a long bench under the windows",
      "cap": "The tavern section of the Bay Biscayne car."
     },
     {
-     "file": "fl-clewiston-6",
+     "file": "fl-clewiston-v2-6",
      "w": 2560,
      "h": 1760,
      "alt": "Open-sided rail car with long benches, yellow frames and ceiling fans",
@@ -157,7 +157,7 @@
       "Individual tickets cannot be added to a table",
       "Drinks for sale on board, card only"
      ],
-     "photo": "fl-clewiston-1",
+     "photo": "fl-clewiston-v2-1",
      "photo_alt": "Tables in the Palmdale dining car"
     },
     {
@@ -173,7 +173,7 @@
       "Climate controlled, with restrooms",
       "Drinks for sale on board, card only"
      ],
-     "photo": "fl-clewiston-3",
+     "photo": "fl-clewiston-v2-3",
      "photo_alt": "Seats in Deluxe Coach 829"
     },
     {
@@ -198,7 +198,7 @@
       "Restrooms are in the next car",
       "All ages"
      ],
-     "photo": "fl-clewiston-6",
+     "photo": "fl-clewiston-v2-6",
      "photo_alt": "Bench seats in the open-air car"
     },
     {
@@ -212,7 +212,7 @@
       "Climate controlled",
       "Eight chairs plus a cushioned bench"
      ],
-     "photo": "fl-clewiston-5",
+     "photo": "fl-clewiston-v2-5",
      "photo_alt": "Chairs and tables in the Bay Biscayne tavern section"
     },
     {
@@ -225,7 +225,7 @@
       "Ages 21 and up",
       "Appetizers and light refreshments included"
      ],
-     "photo": "fl-clewiston-4",
+     "photo": "fl-clewiston-v2-4",
      "photo_alt": "Armchairs in the Bay Biscayne observation section"
     }
    ]
@@ -390,59 +390,59 @@
   "media": {
    "credit": "Florida Railroad Museum",
    "credit_url": "https://www.frrm.org/",
-   "social": "fl-parrish-social",
+   "social": "fl-parrish-v2-social",
    "photos": [
     {
-     "file": "fl-parrish-1",
+     "file": "fl-parrish-v2-1",
      "w": 1731,
      "h": 1154,
      "alt": "Silver passenger cars outlined in green and red lights beside a lit signal bridge at night",
      "cap": "The North Pole Express train lit up at night at the Florida Railroad Museum."
     },
     {
-     "file": "fl-parrish-2",
+     "file": "fl-parrish-v2-2",
      "w": 3240,
      "h": 2160,
      "alt": "Santa and two elves waving on a sleigh beside the North Pole station, with a lit train behind them",
      "cap": "Santa and his elves wave from the North Pole station as the train sits behind them."
     },
     {
-     "file": "fl-parrish-3",
+     "file": "fl-parrish-v2-3",
      "w": 3240,
      "h": 2160,
      "alt": "Trees, a signal bridge and a passenger train covered in colored lights under a full moon",
      "cap": "The North Pole grounds and train covered in lights after dark."
     },
     {
-     "file": "fl-parrish-4",
+     "file": "fl-parrish-v2-4",
      "w": 1731,
      "h": 1154,
      "alt": "A red open-air car trimmed in lights behind a lit gazebo and Santa's sleigh at dusk",
      "cap": "An open-air car parked by the lit gazebo and sleigh at the North Pole."
     },
     {
-     "file": "fl-parrish-5",
+     "file": "fl-parrish-v2-5",
      "w": 2048,
      "h": 1642,
      "alt": "A conductor in a dark uniform and cap punching tickets for riders in an open car hung with garland and lights",
      "cap": "The conductor checks tickets in a garland-trimmed open car."
     },
     {
-     "file": "fl-parrish-6",
+     "file": "fl-parrish-v2-6",
      "w": 1944,
      "h": 1183,
      "alt": "White wooden station with a North Pole sign, a wreath and purple lights along the roof at night",
      "cap": "The North Pole station, lit for Christmas."
     },
     {
-     "file": "fl-parrish-7",
+     "file": "fl-parrish-v2-7",
      "w": 1600,
      "h": 842,
      "alt": "Inside an open-air car with wooden benches, a blue and yellow FGC locomotive ahead, trees blurred by speed",
      "cap": "Riding in one of the museum's open-air cars behind the locomotive."
     },
     {
-     "file": "fl-parrish-8",
+     "file": "fl-parrish-v2-8",
      "w": 1600,
      "h": 842,
      "alt": "Gray and orange Florida Railroad Museum coach 6324 with open windows, parked on the track",
@@ -586,10 +586,10 @@
   "media": {
    "credit": "Sugar Express",
    "credit_url": "https://sugarexpress.com/",
-   "social": "fl-sebring-santa-express-social",
+   "social": "fl-sebring-santa-express-v2-social",
    "photos": [
     {
-     "file": "fl-sebring-santa-express-1",
+     "file": "fl-sebring-santa-express-v2-1",
      "w": 800,
      "h": 600,
      "max": 800,
@@ -597,49 +597,49 @@
      "cap": "Garland and red bows inside one of the Sugar Express coaches."
     },
     {
-     "file": "fl-sebring-santa-express-2",
+     "file": "fl-sebring-santa-express-v2-2",
      "w": 1600,
      "h": 1066,
      "alt": "A yellow and silver Sugar Express locomotive and yellow passenger car crossing a low wooden trestle over water",
      "cap": "The Sugar Express crosses a trestle over the water."
     },
     {
-     "file": "fl-sebring-santa-express-3",
+     "file": "fl-sebring-santa-express-v2-3",
      "w": 1600,
      "h": 904,
      "alt": "Black steam locomotive 148 beside a yellow diesel locomotive on parallel tracks under a blue sky",
      "cap": "Steam locomotive 148 and a diesel side by side."
     },
     {
-     "file": "fl-sebring-santa-express-4",
+     "file": "fl-sebring-santa-express-v2-4",
      "w": 1600,
      "h": 1200,
      "alt": "A silver Sugar Express car with yellow trim and open window bays parked on the track in sunshine",
      "cap": "Open air car Lake Placid, car 2374."
     },
     {
-     "file": "fl-sebring-santa-express-5",
+     "file": "fl-sebring-santa-express-v2-5",
      "w": 1600,
      "h": 1157,
      "alt": "Inside a coach with pairs of blue seats facing each other and large windows",
      "cap": "Deluxe coach 829, with open seating."
     },
     {
-     "file": "fl-sebring-santa-express-6",
+     "file": "fl-sebring-santa-express-v2-6",
      "w": 1600,
      "h": 2133,
      "alt": "A dining car with white tablecloths, yellow chairs and flowers on each table in afternoon sun",
      "cap": "First class table car Palmdale, set for guests."
     },
     {
-     "file": "fl-sebring-santa-express-7",
+     "file": "fl-sebring-santa-express-v2-7",
      "w": 1600,
      "h": 1200,
      "alt": "Inside an observation lounge car with patterned armchairs and sofas along wide windows",
      "cap": "The Bay Biscayne lounge, for guests 21 and over."
     },
     {
-     "file": "fl-sebring-santa-express-8",
+     "file": "fl-sebring-santa-express-v2-8",
      "w": 1600,
      "h": 1134,
      "alt": "A private car compartment with green bench seats, a wooden table and cushions by the window",
@@ -666,7 +666,7 @@
       "Climate-controlled with restrooms",
       "Individual seats cannot be added"
      ],
-     "photo": "fl-sebring-santa-express-6",
+     "photo": "fl-sebring-santa-express-v2-6",
      "photo_alt": "The Palmdale dining car with tables set with white cloths"
     },
     {
@@ -682,7 +682,7 @@
       "Climate-controlled with restrooms",
       "Drinks for sale on board, card only"
      ],
-     "photo": "fl-sebring-santa-express-5",
+     "photo": "fl-sebring-santa-express-v2-5",
      "photo_alt": "Blue seats inside Deluxe Coach 829"
     },
     {
@@ -696,7 +696,7 @@
       "Restrooms in the next car",
       "All ages"
      ],
-     "photo": "fl-sebring-santa-express-4",
+     "photo": "fl-sebring-santa-express-v2-4",
      "photo_alt": "Open air car Lake Placid, car 2374, from outside"
     },
     {
@@ -721,7 +721,7 @@
       "Tavern $95, Observation $105",
       "Sweets, hot chocolate and desserts served"
      ],
-     "photo": "fl-sebring-santa-express-7",
+     "photo": "fl-sebring-santa-express-v2-7",
      "photo_alt": "Armchairs in the Bay Biscayne observation lounge"
     },
     {
@@ -734,7 +734,7 @@
       "Up to 14 guests (the description also says 12)",
       "Lounge, dining room and small kitchen"
      ],
-     "photo": "fl-sebring-santa-express-8",
+     "photo": "fl-sebring-santa-express-v2-8",
      "photo_alt": "A table compartment in the Clewiston Pullman car"
     }
    ]

@@ -149,45 +149,45 @@
   "media": {
    "credit": "South Carolina Railroad Museum",
    "credit_url": "https://www.scrm.org/",
-   "social": "sc-winnsboro-day-social",
+   "social": "sc-winnsboro-day-v2-social",
    "photos": [
     {
-     "file": "sc-winnsboro-day-1",
+     "file": "sc-winnsboro-day-v2-1",
      "w": 1600,
      "h": 841,
      "alt": "Santa holding a strap of sleigh bells, stepping down from the door of a silver, blue and orange passenger car",
      "cap": "Santa steps down from one of the museum's double-deck cars."
     },
     {
-     "file": "sc-winnsboro-day-2",
+     "file": "sc-winnsboro-day-v2-2",
      "w": 1500,
      "h": 1125,
      "alt": "Families lining up on a wooden platform to board a silver double-deck passenger car",
      "cap": "Families line up to board the Santa train."
     },
     {
-     "file": "sc-winnsboro-day-3",
+     "file": "sc-winnsboro-day-v2-3",
      "w": 1500,
      "h": 649,
      "alt": "Black and white photo of a crowd boarding vintage coaches from a wooden platform",
      "cap": "Riders board the museum's Santa train from the platform."
     },
     {
-     "file": "sc-winnsboro-day-4",
+     "file": "sc-winnsboro-day-v2-4",
      "w": 2500,
      "h": 1406,
      "alt": "Silver double-deck commuter cars with blue and orange stripes parked on the museum grounds",
      "cap": "The museum's double-deck commuter cars."
     },
     {
-     "file": "sc-winnsboro-day-5",
+     "file": "sc-winnsboro-day-v2-5",
      "w": 1500,
      "h": 1000,
      "alt": "Inside a double-deck commuter car with rows of green seats below an upper level gallery",
      "cap": "Inside one of the double-deck coaches."
     },
     {
-     "file": "sc-winnsboro-day-6",
+     "file": "sc-winnsboro-day-v2-6",
      "w": 2292,
      "h": 1719,
      "alt": "Dining car with red tablecloths, four-seat tables and large picture windows",
@@ -214,7 +214,7 @@
       "Light snack and a drink",
       "Groups without a paid ticket for every rider are moved to Coach"
      ],
-     "photo": "sc-winnsboro-day-6",
+     "photo": "sc-winnsboro-day-v2-6",
      "photo_alt": "The museum's 1924 dining car with four-seat tables and red tablecloths"
     },
     {
@@ -229,7 +229,7 @@
       "Lap children under 3 ride free",
       "Reversible bench backs for groups of four"
      ],
-     "photo": "sc-winnsboro-day-4",
+     "photo": "sc-winnsboro-day-v2-4",
      "photo_alt": "The museum's silver double-deck commuter cars used as coaches"
     }
    ]
@@ -367,31 +367,31 @@
   "media": {
    "credit": "South Carolina Railroad Museum",
    "credit_url": "https://www.scrm.org/",
-   "social": "sc-winnsboro-twilight-social",
+   "social": "sc-winnsboro-twilight-v2-social",
    "photos": [
     {
-     "file": "sc-winnsboro-twilight-1",
+     "file": "sc-winnsboro-twilight-v2-1",
      "w": 1500,
      "h": 649,
      "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
      "cap": "Families boarding the museum's Santa Train in 2016."
     },
     {
-     "file": "sc-winnsboro-twilight-2",
+     "file": "sc-winnsboro-twilight-v2-2",
      "w": 2000,
      "h": 1500,
      "alt": "Inside a dining car with red tablecloths, white napkins, small Christmas centerpieces and rows of chairs",
      "cap": "A dining car set with red tablecloths and small Christmas decorations."
     },
     {
-     "file": "sc-winnsboro-twilight-3",
+     "file": "sc-winnsboro-twilight-v2-3",
      "w": 2000,
      "h": 958,
      "alt": "Black and white photo of diesel locomotive 1276 pulling two vintage coaches past a wooden platform",
      "cap": "Locomotive 1276 with the museum's vintage coaches."
     },
     {
-     "file": "sc-winnsboro-twilight-4",
+     "file": "sc-winnsboro-twilight-v2-4",
      "w": 1023,
      "h": 1365,
      "max": 1023,
@@ -399,7 +399,7 @@
      "cap": "Inside one of the museum's vintage coaches."
     },
     {
-     "file": "sc-winnsboro-twilight-5",
+     "file": "sc-winnsboro-twilight-v2-5",
      "w": 960,
      "h": 463,
      "max": 960,

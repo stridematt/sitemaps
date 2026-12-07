@@ -1824,7 +1824,11 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-pk-g
 var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=first;times(first)}
 try{var Q=new URLSearchParams(location.search),qd=(Q.get("d")||"").replace(/[^0-9-]/g,""),qt=(Q.get("t")||"").replace(/[^0-9:]/g,""),db=qd&&R.querySelector('.rtt-pk__day[data-d="'+qd+'"]');if(db&&!db.disabled){day(db,0);var tb=qt&&box.querySelector('[data-hm="'+qt+'"]');if(tb&&!tb.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===tb?"true":"false")});sel.t=qt;sel.shared=1;show()}}}catch(e){}})();</script>`;
 function trPicker(t, byDay, day, tiers, st) {
-  const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
+  const L = trLocal(t.tz);
+  // Dec 7 2026 (QA, Elizabethtown): today drops out once its last departure has left, so the picker never opens on a
+  // day with nothing left to book (its times were all greyed out and Add to calendar had no departure to add)
+  const gone = (d, ts) => d === L.day && ts.length && ts.every((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; });
+  const entries = [...byDay.entries()].filter(([d, o]) => !gone(d, o.ts || [])).slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
   const lows = tiers.filter((x) => !/\blap\b|toddler|infant|\bdogs?\b|\bpets?\b|parking|add-?on/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
   const fpk = trFromPrice(t), from = fpk > 0 ? fpk : t.price_low == null ? null : lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
@@ -2818,6 +2822,9 @@ document.addEventListener("close",upd,true);addEventListener("resize",upd);setIn
 var TR_MEDIA_RAW = "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/trains/media/";
 var TR_MEDIA_RE = /^\/christmas-train-rides\/photos\/([a-z0-9-]+-(?:640|[7-9]\d\d|1[0-2]\d\d)\.(?:jpg|webp))$/;
 function trMediaBig(x) { return x && x.max ? x.max : 1280; }
+// A photo file name is never reused for a different picture: R2 keeps the first copy it was given and the edge and
+// browsers keep it for 30 days (immutable). A changed photo gets a new name (Dec 7 2026: round 2 reused round 1's
+// <ride>-<n> names, so pages showed round 1's pictures under round 2's alt text; every name moved to <ride>-v2-<n>).
 // Dec 7 2026 (Matt): the photos live in R2 (rally-event-images, under trains/), the bucket that holds the site's
 // event images. A photo not in R2 yet is read once from this repo and copied in, so adding a photo is still one PR.
 async function trMediaFile(request, ctx, name, env) {

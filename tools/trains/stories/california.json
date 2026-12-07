@@ -463,31 +463,31 @@
   "media": {
    "credit": "Griffith Park & Southern Railroad",
    "credit_url": "https://www.griffithparktrainrides.com/",
-   "social": "ca-griffith-park-holiday-lights-social",
+   "social": "ca-griffith-park-holiday-lights-v2-social",
    "photos": [
     {
-     "file": "ca-griffith-park-holiday-lights-1",
+     "file": "ca-griffith-park-holiday-lights-v2-1",
      "w": 1500,
      "h": 1125,
      "alt": "A miniature train with blue-roofed open cars curving along a track through green ivy and tall trees",
      "cap": "The Griffith Park and Southern train on its one-mile loop."
     },
     {
-     "file": "ca-griffith-park-holiday-lights-2",
+     "file": "ca-griffith-park-holiday-lights-v2-2",
      "w": 1500,
      "h": 1125,
      "alt": "Close view of a red miniature locomotive cab lettered Courage 1991 in gold script",
      "cap": "The locomotive Courage, one of the railroad's trains."
     },
     {
-     "file": "ca-griffith-park-holiday-lights-3",
+     "file": "ca-griffith-park-holiday-lights-v2-3",
      "w": 1500,
      "h": 1125,
      "alt": "A red miniature tender lettered Travel Town Railroad in gold, coupled to a red locomotive cab",
      "cap": "Courage and its Travel Town Railroad tender."
     },
     {
-     "file": "ca-griffith-park-holiday-lights-4",
+     "file": "ca-griffith-park-holiday-lights-v2-4",
      "w": 1000,
      "h": 530,
      "max": 1000,
@@ -495,7 +495,7 @@
      "cap": "The Melody Ranch Special diesel locomotive."
     },
     {
-     "file": "ca-griffith-park-holiday-lights-5",
+     "file": "ca-griffith-park-holiday-lights-v2-5",
      "w": 1500,
      "h": 1125,
      "alt": "Old West style wooden building fronts, including a blacksmith shop, along a narrow track under trees",
@@ -861,10 +861,10 @@
   "media": {
    "credit": "Sacramento Valley Live Steamers Railroad Museum",
    "credit_url": "https://www.svlsrm.org/",
-   "social": "ca-ranchocordova-social",
+   "social": "ca-ranchocordova-v2-social",
    "photos": [
     {
-     "file": "ca-ranchocordova-1",
+     "file": "ca-ranchocordova-v2-1",
      "w": 1600,
      "h": 842,
      "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
@@ -975,31 +975,31 @@
   "media": {
    "credit": "Roaring Camp Railroads",
    "credit_url": "https://roaringcamp.com/",
-   "social": "ca-santacruz-social",
+   "social": "ca-santacruz-v2-social",
    "photos": [
     {
-     "file": "ca-santacruz-1",
+     "file": "ca-santacruz-v2-1",
      "w": 2048,
      "h": 1365,
      "alt": "Locomotive 2641 with wreaths and outlined in lights at night beside a brightly lit Boardwalk building",
      "cap": "The Holiday Lights Train's locomotive, wreathed and lit, at the Santa Cruz Beach Boardwalk."
     },
     {
-     "file": "ca-santacruz-2",
+     "file": "ca-santacruz-v2-2",
      "w": 1600,
      "h": 1067,
      "alt": "Canopy-covered open train cars outlined in colored lights and stars, parked by palm trees at dusk",
      "cap": "The Holiday Lights Train's canopy cars lit up at the Santa Cruz Beach Boardwalk."
     },
     {
-     "file": "ca-santacruz-3",
+     "file": "ca-santacruz-v2-3",
      "w": 2560,
      "h": 2048,
      "alt": "Riders leaning on the rail of a light-trimmed open car as it rolls past shops and parked cars at night",
      "cap": "Riders look out from an open car as the train rolls through town."
     },
     {
-     "file": "ca-santacruz-4",
+     "file": "ca-santacruz-v2-4",
      "w": 1920,
      "h": 1240,
      "alt": "Maroon and white Big Trees and Pacific locomotive 2600 at the Boardwalk on a sunny day",
@@ -1047,7 +1047,7 @@
       "Clear plastic sides go up on rainy evenings",
       "$10 Boardwalk card with every ticket"
      ],
-     "photo": "ca-santacruz-2",
+     "photo": "ca-santacruz-v2-2",
      "photo_alt": "The lit canopy cars of the Santa Cruz Holiday Lights Train"
     }
    ]
@@ -1303,59 +1303,59 @@
   "media": {
    "credit": "Skunk Train",
    "credit_url": "https://www.skunktrain.com/",
-   "social": "ca-willits-social",
+   "social": "ca-willits-v2-social",
    "photos": [
     {
-     "file": "ca-willits-1",
+     "file": "ca-willits-v2-1",
      "w": 1600,
      "h": 900,
      "alt": "Red Skunk Train coaches strung with Christmas lights, stopped in a redwood forest",
      "cap": "The Skunk Train's Christmas coaches stopped among the redwoods."
     },
     {
-     "file": "ca-willits-2",
+     "file": "ca-willits-v2-2",
      "w": 2560,
      "h": 1706,
      "alt": "Mr. Skunk in a red Santa coat waving to children in Santa hats on an open train car beside a giant redwood",
      "cap": "Mr. Skunk greets riders on the open car next to a giant redwood."
     },
     {
-     "file": "ca-willits-3",
+     "file": "ca-willits-v2-3",
      "w": 2560,
      "h": 1707,
      "alt": "Children in Santa hats on an open car looking back along the red Skunk Train coaches in the forest",
      "cap": "Riders in Santa hats look back along the train in the redwoods."
     },
     {
-     "file": "ca-willits-4",
+     "file": "ca-willits-v2-4",
      "w": 2560,
      "h": 4550,
      "alt": "Two elves with a basket of treats walking down the aisle of a coach hung with garland",
      "cap": "Elves bring treats down the aisle of a decorated coach."
     },
     {
-     "file": "ca-willits-5",
+     "file": "ca-willits-v2-5",
      "w": 1440,
      "h": 2560,
      "alt": "Looking up a tall redwood trunk wrapped in strings of white and colored Christmas lights",
      "cap": "The lit-up redwood, seen from below."
     },
     {
-     "file": "ca-willits-6",
+     "file": "ca-willits-v2-6",
      "w": 1600,
      "h": 900,
      "alt": "Mr. Skunk in a red Santa suit waving beside a redwood wrapped in string lights",
      "cap": "Mr. Skunk waves next to a lit-up redwood at night."
     },
     {
-     "file": "ca-willits-7",
+     "file": "ca-willits-v2-7",
      "w": 1600,
      "h": 900,
      "alt": "An elf carrying a basket of treats down the aisle of a Skunk Train coach",
      "cap": "An elf hands out treats inside one of the coaches."
     },
     {
-     "file": "ca-willits-8",
+     "file": "ca-willits-v2-8",
      "w": 1600,
      "h": 900,
      "alt": "Conductor playing guitar in an open-air car with a patio heater",

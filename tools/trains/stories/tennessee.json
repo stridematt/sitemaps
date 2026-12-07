@@ -60,59 +60,59 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-chattanooga-christmas-dinner-train-social",
+   "social": "tn-chattanooga-christmas-dinner-train-v2-social",
    "photos": [
     {
-     "file": "tn-chattanooga-christmas-dinner-train-1",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-1",
      "w": 1600,
      "h": 842,
      "alt": "Dining car with white tablecloths, table lamps and Christmas garland along the windows",
      "cap": "Tables set for dinner in one of the museum's decorated dining cars."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-2",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-2",
      "w": 2000,
      "h": 1500,
      "alt": "Dining car tables with red roses and black lamps under garland with red bows and colored lights outside",
      "cap": "Tables set for the Christmas Dinner Train under garland and red bows."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-3",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-3",
      "w": 1600,
      "h": 900,
      "alt": "Green-painted rail car with booth tables and a lit wreath hanging in the window",
      "cap": "Booth tables and a lit wreath in a restored green rail car."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-4",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-4",
      "w": 1600,
      "h": 842,
      "alt": "Side of a vintage passenger car outlined in colored Christmas lights at night",
      "cap": "A vintage car outlined in colored lights after dark."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-5",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-5",
      "w": 1600,
      "h": 842,
      "alt": "Long view down a dining car with lamps on every table and garland overhead",
      "cap": "Looking down the dining car before guests arrive."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-6",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-6",
      "w": 1600,
      "h": 842,
      "alt": "Table lamp by a train window with colored lights glowing outside",
      "cap": "A table by the window with Christmas lights outside."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-7",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-7",
      "w": 1600,
      "h": 842,
      "alt": "Dining car tables with red roses under garland and red bows",
      "cap": "Roses and garland in another dining car."
     },
     {
-     "file": "tn-chattanooga-christmas-dinner-train-8",
+     "file": "tn-chattanooga-christmas-dinner-train-v2-8",
      "w": 1600,
      "h": 842,
      "alt": "Stainless steel dining car with rows of set tables, lamps and garland with red bows along the ceiling",
@@ -147,7 +147,7 @@
       "Your party never shares a table",
       "Four-course dinner with coffee, tea, lemonade and iced tea"
      ],
-     "photo": "tn-chattanooga-christmas-dinner-train-1",
+     "photo": "tn-chattanooga-christmas-dinner-train-v2-1",
      "photo_alt": "Set tables in a decorated dining car"
     },
     {
@@ -286,52 +286,52 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-chattanooga-holiday-lights-train-social",
+   "social": "tn-chattanooga-holiday-lights-train-v2-social",
    "photos": [
     {
-     "file": "tn-chattanooga-holiday-lights-train-1",
+     "file": "tn-chattanooga-holiday-lights-train-v2-1",
      "w": 1600,
      "h": 1200,
      "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
      "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-2",
+     "file": "tn-chattanooga-holiday-lights-train-v2-2",
      "w": 1600,
      "h": 842,
      "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform sign at night",
      "cap": "A coach trimmed in colored lights at the East Chattanooga platform."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-3",
+     "file": "tn-chattanooga-holiday-lights-train-v2-3",
      "w": 1600,
      "h": 842,
      "alt": "Locomotive 606 strung with colored lights at dusk next to a lighted toy soldier figure",
      "cap": "Locomotive 606 dressed in lights at dusk."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-4",
+     "file": "tn-chattanooga-holiday-lights-train-v2-4",
      "w": 1600,
      "h": 842,
      "alt": "A silver passenger car lined with colored lights beside a lit toy soldier sign reading North Pole 3800 Miles",
      "cap": "A light-trimmed car beside the North Pole sign."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-5",
+     "file": "tn-chattanooga-holiday-lights-train-v2-5",
      "w": 1600,
      "h": 842,
      "alt": "Riders walking along the lit East Chattanooga platform beside a coach trimmed in lights",
      "cap": "Riders on the lit platform before boarding."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-6",
+     "file": "tn-chattanooga-holiday-lights-train-v2-6",
      "w": 1600,
      "h": 842,
      "alt": "A long covered train platform lined with white lights and a light-up tree at night",
      "cap": "The covered platform outlined in white lights."
     },
     {
-     "file": "tn-chattanooga-holiday-lights-train-7",
+     "file": "tn-chattanooga-holiday-lights-train-v2-7",
      "w": 1200,
      "h": 631,
      "max": 1200,
@@ -459,17 +459,17 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-chattanooga-social",
+   "social": "tn-chattanooga-v2-social",
    "photos": [
     {
-     "file": "tn-chattanooga-1",
+     "file": "tn-chattanooga-v2-1",
      "w": 2560,
      "h": 1920,
      "alt": "A locomotive with a lit wreath and a train trimmed in colored lights beside the North Pole platform at night",
      "cap": "A train trimmed in lights at the museum's North Pole platform after dark."
     },
     {
-     "file": "tn-chattanooga-2",
+     "file": "tn-chattanooga-v2-2",
      "w": 1052,
      "h": 553,
      "max": 1052,
@@ -477,21 +477,21 @@
      "cap": "The North Pole stop lit up at night."
     },
     {
-     "file": "tn-chattanooga-3",
+     "file": "tn-chattanooga-v2-3",
      "w": 2560,
      "h": 2560,
      "alt": "Passenger cars outlined in colored lights alongside a covered platform hung with white lights at night",
      "cap": "Lit passenger cars wait beside the platform."
     },
     {
-     "file": "tn-chattanooga-4",
+     "file": "tn-chattanooga-v2-4",
      "w": 2560,
      "h": 1920,
      "alt": "Inside a railcar decorated with Christmas trees, giant ornaments, presents and garland beside rows of seats",
      "cap": "Santa's Private Car, decorated with trees, presents and garland."
     },
     {
-     "file": "tn-chattanooga-5",
+     "file": "tn-chattanooga-v2-5",
      "w": 960,
      "h": 640,
      "max": 960,
@@ -499,7 +499,7 @@
      "cap": "A coach trimmed with garland and lights."
     },
     {
-     "file": "tn-chattanooga-6",
+     "file": "tn-chattanooga-v2-6",
      "w": 1000,
      "h": 667,
      "max": 1000,
@@ -507,14 +507,14 @@
      "cap": "Santa's Warehouse, one of the lit displays along the way."
     },
     {
-     "file": "tn-chattanooga-7",
+     "file": "tn-chattanooga-v2-7",
      "w": 1600,
      "h": 841,
      "alt": "Santa waving under an arch of red, white and blue lights with a lit stop in the background at night",
      "cap": "Santa waves from under a lighted arch near the train."
     },
     {
-     "file": "tn-chattanooga-8",
+     "file": "tn-chattanooga-v2-8",
      "w": 1076,
      "h": 566,
      "max": 1076,
@@ -576,7 +576,7 @@
       "Evening: $230, $240 or $280 by party size",
       "Souvenir cocoa cup and a storybook for the family"
      ],
-     "photo": "tn-chattanooga-4",
+     "photo": "tn-chattanooga-v2-4",
      "photo_alt": "Christmas trees and decorations inside Santa's Private Car"
     }
    ]
@@ -687,10 +687,10 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-delano-hiwassee-holiday-social",
+   "social": "tn-delano-hiwassee-holiday-v2-social",
    "photos": [
     {
-     "file": "tn-delano-hiwassee-holiday-1",
+     "file": "tn-delano-hiwassee-holiday-v2-1",
      "w": 1093,
      "h": 575,
      "max": 1093,
@@ -698,28 +698,28 @@
      "cap": "Santa stops to talk with riders in the dome car."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-2",
+     "file": "tn-delano-hiwassee-holiday-v2-2",
      "w": 1452,
      "h": 764,
      "alt": "Santa and Mrs. Claus with riders by a window overlooking a river",
      "cap": "Santa and Mrs. Claus sit with riders by a river-view window."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-3",
+     "file": "tn-delano-hiwassee-holiday-v2-3",
      "w": 1452,
      "h": 1936,
      "alt": "Santa seated beside a rider in a coach trimmed with garland as Mrs. Claus and an elf stand in the aisle",
      "cap": "Santa, Mrs. Claus and an elf visit riders in a decorated coach."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-4",
+     "file": "tn-delano-hiwassee-holiday-v2-4",
      "w": 1452,
      "h": 764,
      "alt": "An elf carrying a tray of chocolate milk down the aisle of a decorated coach",
      "cap": "An elf brings chocolate milk down the aisle."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-5",
+     "file": "tn-delano-hiwassee-holiday-v2-5",
      "w": 1093,
      "h": 1457,
      "max": 1093,
@@ -727,21 +727,21 @@
      "cap": "An elf plays ukulele for riders while the conductor looks on."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-6",
+     "file": "tn-delano-hiwassee-holiday-v2-6",
      "w": 1452,
      "h": 764,
      "alt": "Santa looking out an open train door at a sunny field and wooded hills",
      "cap": "Santa looks out at the fields along the route."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-7",
+     "file": "tn-delano-hiwassee-holiday-v2-7",
      "w": 1600,
      "h": 841,
      "alt": "A conductor in a top hat standing with Santa inside a passenger car",
      "cap": "A conductor and Santa inside a passenger car."
     },
     {
-     "file": "tn-delano-hiwassee-holiday-8",
+     "file": "tn-delano-hiwassee-holiday-v2-8",
      "w": 1452,
      "h": 764,
      "alt": "Santa bending to greet a small child seen from behind in a green coach seat",
@@ -776,7 +776,7 @@
       "A keepsake ornament with premium seats",
       "Not recommended for anyone with limited mobility"
      ],
-     "photo": "tn-delano-hiwassee-holiday-1",
+     "photo": "tn-delano-hiwassee-holiday-v2-1",
      "photo_alt": "Santa visiting riders under the curved glass roof of the dome car"
     },
     {
@@ -802,7 +802,7 @@
       "Assigned seats; one booking sits together",
       "Cookie, chocolate milk, letter kit and bell"
      ],
-     "photo": "tn-delano-hiwassee-holiday-4",
+     "photo": "tn-delano-hiwassee-holiday-v2-4",
      "photo_alt": "Rows of coach seats in a decorated coach as an elf brings chocolate milk"
     }
    ]
@@ -919,38 +919,38 @@
   "media": {
    "credit": "Three Rivers Rambler",
    "credit_url": "https://www.threeriversrambler.com/",
-   "social": "tn-knoxville-social",
+   "social": "tn-knoxville-v2-social",
    "photos": [
     {
-     "file": "tn-knoxville-1",
+     "file": "tn-knoxville-v2-1",
      "w": 1600,
      "h": 2000,
      "alt": "Santa waving from the front of black steam locomotive No. 154 under a blue sky",
      "cap": "Santa waves from the front of steam engine No. 154."
     },
     {
-     "file": "tn-knoxville-2",
+     "file": "tn-knoxville-v2-2",
      "w": 1600,
      "h": 2000,
      "alt": "Santa standing in the open cab doorway of a steam locomotive beside its gauges and pipes",
      "cap": "Santa in the cab of the Rambler's steam locomotive."
     },
     {
-     "file": "tn-knoxville-3",
+     "file": "tn-knoxville-v2-3",
      "w": 2000,
      "h": 1339,
      "alt": "A steam locomotive pouring white smoke as it pulls passenger cars through snow-dusted woods",
      "cap": "The Rambler's steam train in light snow."
     },
     {
-     "file": "tn-knoxville-4",
+     "file": "tn-knoxville-v2-4",
      "w": 1600,
      "h": 2000,
      "alt": "Santa standing on gravel beside the large driving wheels of a steam locomotive, waving",
      "cap": "Santa beside the wheels of the Rambler's steam engine."
     },
     {
-     "file": "tn-knoxville-5",
+     "file": "tn-knoxville-v2-5",
      "w": 1150,
      "h": 742,
      "max": 1150,
@@ -958,14 +958,14 @@
      "cap": "Steam locomotive 154 with the Rambler's passenger cars."
     },
     {
-     "file": "tn-knoxville-6",
+     "file": "tn-knoxville-v2-6",
      "w": 1429,
      "h": 2000,
      "alt": "A Three Rivers Rambler conductor in a black uniform and red vest beside a Christmas tree and stockings",
      "cap": "A Rambler conductor in the depot gift shop, decorated for Christmas."
     },
     {
-     "file": "tn-knoxville-7",
+     "file": "tn-knoxville-v2-7",
      "w": 2000,
      "h": 1500,
      "alt": "Brick Three Rivers Rambler depot building with glass double doors and a black iron fence",

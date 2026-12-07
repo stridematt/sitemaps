@@ -470,10 +470,10 @@
   "media": {
    "credit": "Arkansas & Missouri Railroad",
    "credit_url": "https://www.amrailroad.com/",
-   "social": "ar-vanburen-social",
+   "social": "ar-vanburen-v2-social",
    "photos": [
     {
-     "file": "ar-vanburen-1",
+     "file": "ar-vanburen-v2-1",
      "w": 959,
      "h": 657,
      "max": 959,
@@ -482,7 +482,7 @@
      "by": "Alex Holtby Photography"
     },
     {
-     "file": "ar-vanburen-2",
+     "file": "ar-vanburen-v2-2",
      "w": 800,
      "h": 574,
      "max": 800,
@@ -490,7 +490,7 @@
      "cap": "The A&M train crosses a river bridge, with the silver dome car behind the locomotive."
     },
     {
-     "file": "ar-vanburen-3",
+     "file": "ar-vanburen-v2-3",
      "w": 800,
      "h": 357,
      "max": 800,
@@ -499,7 +499,7 @@
      "by": "Alex Holtby Photography"
     },
     {
-     "file": "ar-vanburen-4",
+     "file": "ar-vanburen-v2-4",
      "w": 800,
      "h": 535,
      "max": 800,
@@ -507,7 +507,7 @@
      "cap": "An A&M locomotive brings the train out of a tunnel in the Ozarks."
     },
     {
-     "file": "ar-vanburen-5",
+     "file": "ar-vanburen-v2-5",
      "w": 800,
      "h": 565,
      "max": 800,
@@ -535,7 +535,7 @@
       "The railroad notes the glass dome can get warm on sunny days",
       "Water, coffee and hot tea are free in this car"
      ],
-     "photo": "ar-vanburen-2",
+     "photo": "ar-vanburen-v2-2",
      "photo_alt": "The A&M's silver dome car crossing a river bridge behind a red locomotive"
     },
     {

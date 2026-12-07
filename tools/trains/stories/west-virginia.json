@@ -122,59 +122,59 @@
   "media": {
    "credit": "Potomac Eagle Scenic Railroad",
    "credit_url": "https://potomaceagle.com/",
-   "social": "wv-romney-social",
+   "social": "wv-romney-v2-social",
    "photos": [
     {
-     "file": "wv-romney-1",
+     "file": "wv-romney-v2-1",
      "w": 2560,
      "h": 1920,
      "alt": "Santa waving and ringing a bell at a table in a coach trimmed with garland",
      "cap": "Santa waves from a table in one of the Potomac Eagle's decorated cars."
     },
     {
-     "file": "wv-romney-2",
+     "file": "wv-romney-v2-2",
      "w": 2560,
      "h": 2198,
      "alt": "Santa reading a large red storybook at a table by a train window, with garland above",
      "cap": "Santa reads a Christmas story on board."
     },
     {
-     "file": "wv-romney-3",
+     "file": "wv-romney-v2-3",
      "w": 1766,
      "h": 2048,
      "alt": "Santa with arms spread on a wooden platform beside a lit Christmas tree and a silver passenger car",
      "cap": "Santa on the platform beside the train."
     },
     {
-     "file": "wv-romney-4",
+     "file": "wv-romney-v2-4",
      "w": 2560,
      "h": 1709,
      "alt": "A Frosty the Snowman costume character waving in the aisle of a coach with red bench seats and garland",
      "cap": "Frosty dances through a Standard Coach car."
     },
     {
-     "file": "wv-romney-5",
+     "file": "wv-romney-v2-5",
      "w": 2560,
      "h": 1709,
      "alt": "A lounge car with curved red couches, round tables and garland with lights along the windows",
      "cap": "First Class seating, decorated for Christmas."
     },
     {
-     "file": "wv-romney-6",
+     "file": "wv-romney-v2-6",
      "w": 2560,
      "h": 1920,
      "alt": "Santa with a mug at a white table in a dining car with blue booths and garland",
      "cap": "Santa takes a break with his cocoa in a dining car."
     },
     {
-     "file": "wv-romney-7",
+     "file": "wv-romney-v2-7",
      "w": 2560,
      "h": 2024,
      "alt": "Three women in Santa hats smiling in a red-walled coach hung with garland",
      "cap": "Riders in Santa hats in one of the coaches."
     },
     {
-     "file": "wv-romney-8",
+     "file": "wv-romney-v2-8",
      "w": 1600,
      "h": 842,
      "alt": "Santa seen from behind sitting on a red bench seat in an empty coach",
@@ -211,7 +211,7 @@
       "Fully climate controlled",
       "Windows do not open"
      ],
-     "photo": "wv-romney-5",
+     "photo": "wv-romney-v2-5",
      "photo_alt": "Couches and tables in a Potomac Eagle First Class car decorated for Christmas"
     },
     {
@@ -228,7 +228,7 @@
       "Not climate controlled; only limited heat, so dress warmly",
       "You pick a class, not a specific car or seat style"
      ],
-     "photo": "wv-romney-4",
+     "photo": "wv-romney-v2-4",
      "photo_alt": "Red bench seats in a Potomac Eagle Standard Coach car"
     }
    ]

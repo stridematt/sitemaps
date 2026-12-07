@@ -245,10 +245,10 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-brunch-with-santa-social",
+   "social": "ky-new-haven-brunch-with-santa-v2-social",
    "photos": [
     {
-     "file": "ky-new-haven-brunch-with-santa-1",
+     "file": "ky-new-haven-brunch-with-santa-v2-1",
      "w": 800,
      "h": 1000,
      "max": 800,
@@ -256,14 +256,14 @@
      "cap": "A museum conductor with Santa and Mrs. Claus beside a silver passenger car."
     },
     {
-     "file": "ky-new-haven-brunch-with-santa-2",
+     "file": "ky-new-haven-brunch-with-santa-v2-2",
      "w": 2044,
      "h": 1062,
      "alt": "Yellow and blue Santa Fe diesel locomotive pulling blue passenger cars past a fence and field on a sunny day",
      "cap": "A Santa Fe diesel leads the museum's passenger cars through the countryside."
     },
     {
-     "file": "ky-new-haven-brunch-with-santa-3",
+     "file": "ky-new-haven-brunch-with-santa-v2-3",
      "w": 1923,
      "h": 1197,
      "alt": "Aerial view of black and gold Monon locomotive 32 and passenger cars beside the brick New Sherwood Hotel in New Haven",
@@ -431,10 +431,10 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-day-social",
+   "social": "ky-new-haven-day-v2-social",
    "photos": [
     {
-     "file": "ky-new-haven-day-1",
+     "file": "ky-new-haven-day-v2-1",
      "w": 894,
      "h": 470,
      "max": 894,
@@ -442,7 +442,7 @@
      "cap": "Santa waves from the door of a Kentucky Railway Museum coach."
     },
     {
-     "file": "ky-new-haven-day-2",
+     "file": "ky-new-haven-day-v2-2",
      "w": 1000,
      "h": 1000,
      "max": 1000,
@@ -450,14 +450,14 @@
      "cap": "Santa and Mrs. Claus at the museum, decorated for Christmas."
     },
     {
-     "file": "ky-new-haven-day-3",
+     "file": "ky-new-haven-day-v2-3",
      "w": 2044,
      "h": 1062,
      "alt": "Yellow and blue Santa Fe locomotive pulling passenger cars past a fence under a blue sky",
      "cap": "A Kentucky Railway Museum train on the line out of New Haven."
     },
     {
-     "file": "ky-new-haven-day-4",
+     "file": "ky-new-haven-day-v2-4",
      "w": 898,
      "h": 673,
      "max": 898,
@@ -681,17 +681,17 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-evening-social",
+   "social": "ky-new-haven-evening-v2-social",
    "photos": [
     {
-     "file": "ky-new-haven-evening-1",
+     "file": "ky-new-haven-evening-v2-1",
      "w": 1600,
      "h": 841,
      "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
      "cap": "The conductor checks tickets on a decorated car."
     },
     {
-     "file": "ky-new-haven-evening-2",
+     "file": "ky-new-haven-evening-v2-2",
      "w": 800,
      "h": 1000,
      "max": 800,
@@ -699,21 +699,21 @@
      "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
     },
     {
-     "file": "ky-new-haven-evening-3",
+     "file": "ky-new-haven-evening-v2-3",
      "w": 2044,
      "h": 1062,
      "alt": "A yellow and blue Santa Fe locomotive pulling blue passenger cars past a wire fence under a summer sky",
      "cap": "A Kentucky Railway Museum train on the line out of New Haven."
     },
     {
-     "file": "ky-new-haven-evening-4",
+     "file": "ky-new-haven-evening-v2-4",
      "w": 1923,
      "h": 1197,
      "alt": "A Monon locomotive at the head of a train beside the brick New Sherwood Hotel, seen from above",
      "cap": "A museum train passes the New Sherwood Hotel."
     },
     {
-     "file": "ky-new-haven-evening-5",
+     "file": "ky-new-haven-evening-v2-5",
      "w": 2000,
      "h": 1040,
      "alt": "A dark blue passenger car and a yellow locomotive parked on tracks between green trees",
@@ -866,24 +866,24 @@
   "media": {
    "credit": "Bluegrass Railroad Museum",
    "credit_url": "https://www.bluegrassrailroad.com/",
-   "social": "ky-versailles-social",
+   "social": "ky-versailles-v2-social",
    "photos": [
     {
-     "file": "ky-versailles-1",
+     "file": "ky-versailles-v2-1",
      "w": 1284,
      "h": 675,
      "alt": "Santa saluting and Mrs. Claus standing on the back platform of a red caboose with a Santa Train sign",
      "cap": "Santa and Mrs. Claus arrive on the back of a red caboose."
     },
     {
-     "file": "ky-versailles-2",
+     "file": "ky-versailles-v2-2",
      "w": 1284,
      "h": 675,
      "alt": "Santa walking down the aisle of a vintage coach hung with garland and colored lights, past seated families",
      "cap": "Santa makes his way down the aisle of a decorated Bluegrass Railroad coach."
     },
     {
-     "file": "ky-versailles-3",
+     "file": "ky-versailles-v2-3",
      "w": 1000,
      "h": 750,
      "max": 1000,
@@ -891,28 +891,28 @@
      "cap": "The train passes the old Tyrone sign on a snowy day."
     },
     {
-     "file": "ky-versailles-4",
+     "file": "ky-versailles-v2-4",
      "w": 2000,
      "h": 1335,
      "alt": "Orange diesel locomotive pulling blue and silver passenger cars past a fence and a path under bare trees",
      "cap": "The museum's train on the line near Versailles."
     },
     {
-     "file": "ky-versailles-5",
+     "file": "ky-versailles-v2-5",
      "w": 1333,
      "h": 2000,
      "alt": "Rows of blue padded reclining seats with white headrest covers inside a long passenger car",
      "cap": "Padded reclining seats in one of the museum's passenger cars."
     },
     {
-     "file": "ky-versailles-6",
+     "file": "ky-versailles-v2-6",
      "w": 2000,
      "h": 1333,
      "alt": "Orange Illinois Central Gulf locomotive 7738 crossing a wooden trestle under a blue sky",
      "cap": "Locomotive 7738 crosses a wooden trestle in summer."
     },
     {
-     "file": "ky-versailles-7",
+     "file": "ky-versailles-v2-7",
      "w": 2000,
      "h": 1333,
      "alt": "Side of a dark blue passenger car lettered Bluegrass Railroad, number 3478, under green trees",
@@ -939,7 +939,7 @@
       "Winding hallway: wheelchairs generally cannot pass",
       "Service animals ride in Coach only"
      ],
-     "photo": "ky-versailles-5",
+     "photo": "ky-versailles-v2-5",
      "photo_alt": "Individual blue reclining seats with headrest covers"
     },
     {
@@ -955,7 +955,7 @@
       "Bring layers or a blanket; the railroad suggests bundling up in Coach",
       "Service animals allowed"
      ],
-     "photo": "ky-versailles-2",
+     "photo": "ky-versailles-v2-2",
      "photo_alt": "Vinyl bench seats in a vintage coach decorated for Christmas, with Santa in the aisle"
     }
    ]

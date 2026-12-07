@@ -330,7 +330,7 @@
   "book": "https://essexsteamtrain.com/christmas-2025/"
  },
  "ct-thomaston-lights": {
-  "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm on December 3 to 6, 10 to 13 and 17 to 23, 2026.",
+  "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm; the nights still to come are December 10 to 13 and 17 to 23, 2026.",
   "sections": [
    {
     "h": "How the evening unfolds",
@@ -410,7 +410,7 @@
   "qa": [
    [
     "When is the Northern Lights Limited in 2026?",
-    "December 3 to 6, 10 to 13 and 17 to 23, at 5:00 and 7:15 pm, from Thomaston Station, 242 East Main Street."
+    "Still to come: December 10 to 13 and 17 to 23, 2026, at 5:00 and 7:15 pm (some nights have one train), from Thomaston Station, 242 East Main Street."
    ],
    [
     "Where does the Northern Lights Limited pick up Santa?",
@@ -418,7 +418,7 @@
    ],
    [
     "How much is a coach seat on the Northern Lights Limited?",
-    "$70 buys two coach seats on one bench, roughly $35 each; babies on a lap pay nothing."
+    "$74.20 with fees buys two coach seats on one bench, about $37 each; babies on a lap ride free."
    ],
    [
     "Which car has the glass ceiling?",
@@ -446,11 +446,11 @@
    ],
    [
     "Does the Northern Lights Limited run on weeknights?",
-    "Yes. Thursdays, December 3, 10 and 17, and Monday to Wednesday, December 21 to 23, as well as Fridays to Sundays."
+    "Yes. Thursdays, December 10 and 17, and Monday to Wednesday, December 21 to 23, as well as Fridays to Sundays."
    ],
    [
     "Is there an early bird price?",
-    "Yes. Tickets bought by July 31 cost less in every class except coach, which is $70 a pair either way."
+    "There was, for tickets bought by July 31. Prices now, with fees, start at $74.20 for a pair of coach seats."
    ],
    [
     "Is the Northern Lights Limited good for toddlers?",
@@ -458,7 +458,7 @@
    ],
    [
     "How many people fit in the Lower Lounge?",
-    "Sixteen. It is sold only as a whole, for $1,600, with snacks and soft drinks included."
+    "Sixteen. It is sold only as a whole, for $1,696 with fees, with snacks and soft drinks included."
    ],
    [
     "What do adults get in the lounges?",
@@ -485,45 +485,45 @@
   "media": {
    "credit": "Railroad Museum of New England",
    "credit_url": "https://www.rmne.org/",
-   "social": "ct-thomaston-lights-social",
+   "social": "ct-thomaston-lights-v2-social",
    "photos": [
     {
-     "file": "ct-thomaston-lights-1",
+     "file": "ct-thomaston-lights-v2-1",
      "w": 2500,
      "h": 1875,
      "alt": "New Haven locomotive 2019 with a lit wreath on its nose, pulling a light-strung train through snow at dusk",
      "cap": "Locomotive 2019, wreath lit, brings the Northern Lights Limited through the snow."
     },
     {
-     "file": "ct-thomaston-lights-2",
+     "file": "ct-thomaston-lights-v2-2",
      "w": 1600,
      "h": 1200,
      "alt": "Silver Naugatuck Railroad car 1001 covered in colored Christmas lights beside the lit brick Thomaston Station at night",
      "cap": "The Northern Lights Limited, strung with lights, waits at Thomaston Station on a snowy night."
     },
     {
-     "file": "ct-thomaston-lights-3",
+     "file": "ct-thomaston-lights-v2-3",
      "w": 2500,
      "h": 1875,
      "alt": "A train lined with blue and red lights along the Thomaston Station platform at night, with a lit tree and lamp posts",
      "cap": "The lit train along the Thomaston Station platform after dark."
     },
     {
-     "file": "ct-thomaston-lights-4",
+     "file": "ct-thomaston-lights-v2-4",
      "w": 2500,
      "h": 1875,
      "alt": "Inside a vintage coach with rows of red bench seats under strings of colored lights and garland",
      "cap": "Colored lights and garland inside one of the restored coaches."
     },
     {
-     "file": "ct-thomaston-lights-5",
+     "file": "ct-thomaston-lights-v2-5",
      "w": 2500,
      "h": 1875,
      "alt": "Inside a lounge car with black leather armchairs, blue lights along the ceiling and garland over the windows",
      "cap": "Armchairs under blue lights in one of the train's lounge cars."
     },
     {
-     "file": "ct-thomaston-lights-6",
+     "file": "ct-thomaston-lights-v2-6",
      "w": 1024,
      "h": 683,
      "max": 1024,
@@ -531,7 +531,7 @@
      "cap": "Santa greets passengers on board."
     },
     {
-     "file": "ct-thomaston-lights-7",
+     "file": "ct-thomaston-lights-v2-7",
      "w": 2500,
      "h": 3333,
      "alt": "Santa and Mrs. Claus standing in falling snow beside the lit train at night, Santa holding a red and white umbrella",
@@ -591,7 +591,7 @@
       "No seat saving: board together to sit together",
       "No restroom in coach; restrooms are just south of the station"
      ],
-     "photo": "ct-thomaston-lights-4",
+     "photo": "ct-thomaston-lights-v2-4",
      "photo_alt": "Red bench seats inside a restored coach decorated with Christmas lights"
     },
     {
@@ -824,24 +824,24 @@
   "media": {
    "credit": "Railroad Museum of New England",
    "credit_url": "https://www.rmne.org/",
-   "social": "ct-thomaston-santa-social",
+   "social": "ct-thomaston-santa-v2-social",
    "photos": [
     {
-     "file": "ct-thomaston-santa-1",
+     "file": "ct-thomaston-santa-v2-1",
      "w": 1500,
      "h": 1125,
      "alt": "Locomotive 2019 with a lit wreath on its nose leading a train trimmed in Christmas lights through snow",
      "cap": "The museum's locomotive 2019, decorated for the Christmas season, in the snow."
     },
     {
-     "file": "ct-thomaston-santa-2",
+     "file": "ct-thomaston-santa-v2-2",
      "w": 1500,
      "h": 2000,
      "alt": "Santa and Mrs. Claus under a red and white umbrella in falling snow beside a lit train at night",
      "cap": "Santa and Mrs. Claus beside the decorated train on a snowy night."
     },
     {
-     "file": "ct-thomaston-santa-3",
+     "file": "ct-thomaston-santa-v2-3",
      "w": 1024,
      "h": 683,
      "max": 1024,
@@ -849,7 +849,7 @@
      "cap": "Santa greets passengers inside a decorated car."
     },
     {
-     "file": "ct-thomaston-santa-4",
+     "file": "ct-thomaston-santa-v2-4",
      "w": 1206,
      "h": 789,
      "max": 1206,
@@ -857,28 +857,28 @@
      "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
     },
     {
-     "file": "ct-thomaston-santa-5",
+     "file": "ct-thomaston-santa-v2-5",
      "w": 1500,
      "h": 2000,
      "alt": "Lounge car with leather club chairs, patterned carpet, garland and blue Christmas lights along the ceiling",
      "cap": "The Naugatuck Lounge dressed for Christmas."
     },
     {
-     "file": "ct-thomaston-santa-6",
+     "file": "ct-thomaston-santa-v2-6",
      "w": 1500,
      "h": 1125,
      "alt": "Upper level of a dome car with blue seats at tables under curved glass windows",
      "cap": "The Sky Lounge, under the curved glass of the dome."
     },
     {
-     "file": "ct-thomaston-santa-7",
+     "file": "ct-thomaston-santa-v2-7",
      "w": 1500,
      "h": 1125,
      "alt": "Lounge car with rows of black armchairs facing the windows under strings of colored lights",
      "cap": "Santa's Lounge with its Christmas lights on."
     },
     {
-     "file": "ct-thomaston-santa-8",
+     "file": "ct-thomaston-santa-v2-8",
      "w": 1500,
      "h": 1125,
      "alt": "Coach car with paired seats lit by colored Christmas lights along the ceiling",
@@ -904,7 +904,7 @@
       "Restrooms on board, heat and air conditioning",
       "A cookie and a visit from Santa"
      ],
-     "photo": "ct-thomaston-santa-8",
+     "photo": "ct-thomaston-santa-v2-8",
      "photo_alt": "Paired seats in Premium Coach"
     },
     {
@@ -942,7 +942,7 @@
       "Heated car",
       "A cookie and a visit from Santa"
      ],
-     "photo": "ct-thomaston-santa-5",
+     "photo": "ct-thomaston-santa-v2-5",
      "photo_alt": "Inside the Naugatuck Lounge, decorated for Christmas"
     },
     {
@@ -955,7 +955,7 @@
       "Restrooms on board, heat and air conditioning",
       "Observation area"
      ],
-     "photo": "ct-thomaston-santa-7",
+     "photo": "ct-thomaston-santa-v2-7",
      "photo_alt": "Armchairs facing the windows in Santa's Lounge"
     },
     {
@@ -969,7 +969,7 @@
       "Restrooms on board, heat and air conditioning",
       "Balloon animals and time with Santa and Mrs. Claus"
      ],
-     "photo": "ct-thomaston-santa-6",
+     "photo": "ct-thomaston-santa-v2-6",
      "photo_alt": "Seats under the glass dome of the Sky Lounge"
     },
     {

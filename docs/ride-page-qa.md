@@ -47,6 +47,13 @@ answers fast bursts with a security check and HTTP 429):
   cheapest seats are pairs or pods, no per-seat from price is shown anywhere; the picker now uses trFromPrice.
 - L14 (page 6): story answers quoted last year's prices without fees ($70 pair) while the listing now shows $74.20
   with fees. Compare every price in the questions with the seat cards.
+- L15 (page 7, the big one): round 2 saved its new photos under round 1's file names (`<ride>-1` and so on). R2 and
+  the edge had already stored round 1's pictures under those names and never refetch, so live pages showed round 1's
+  pictures with round 2's alt text and captions (Northern Lights: the hero showed the station, the alt said the
+  locomotive in snow). Every ride photo, share image and seat photo moved to new names (`<ride>-v2-<n>`), 434 names
+  and 1,547 files. Rule written into the code: a file name is never reused for a different picture.
+- L16 (page 7): late in the day the picker opened on "today" even when all of today's departures had left, so every
+  time was greyed out and Add to calendar had nothing to add. Today now drops out after its last departure.
 
 ## Pages
 
@@ -111,3 +118,15 @@ https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/santa-expre
 - **Fixed:** lede and three answers listed December 4 to 6 (past); now only dates still to come.
 - **Fixed:** price answers used pre-fee prices ($70 pair, $80 lounge, $140 pods, $1,600 car); now the booking page's
   prices with fees ($74.20, $84.80, $111.30, $148.40, $1,696).
+
+### 7. Thomaston, Northern Lights Limited
+https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/northern-lights-limited-thomaston
+- Schema, 10 photos, video, referral links, one h1, no sideways scroll, next train Thu Dec 10: pass. Title
+  "Thomaston Christmas Train 2026: Northern Lights".
+- **Fixed (every ride, L15):** the hero showed a different picture from its alt text, because R2 was serving round
+  1's file under a reused name. All ride photos renamed so R2 and the edge fetch the right pictures.
+- **Fixed (every ride, L16):** the picker no longer opens on a day whose departures have all left (found by the
+  local check on Elizabethtown at 6 pm Eastern).
+- **Fixed:** lede and four answers named December 3 to 6 (past) and pre-fee prices ($70 pair, $1,600 car, an early
+  bird price that ended July 31); now dates still to come and the booking page's prices with fees.
+- All 64 pages re-rendered and re-checked locally after the renames: 64 of 64 pass.
