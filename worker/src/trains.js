@@ -1751,7 +1751,7 @@ var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=f
 function trPicker(t, byDay, day, tiers, st) {
   const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
-  const lows = tiers.map((x) => +x[1]).filter((x) => x > 0);
+  const lows = tiers.filter((x) => !/\blap\b|toddler|infant/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
   const from = lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, o.ts.length)), 0);
   const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
@@ -2516,6 +2516,22 @@ function trHeroGo(t, day, st) {
   const bits = [fp ? `<b>From ${trMoney(fp)}</b>` : t.free ? "<b>Free</b>" : "", next ? `Next train ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(next)]}, ${trDateShort(next)}` : "", cs === "few" ? `<span class="rtt-hgo__few">Few seats left</span>` : cs === "sold" ? `<span class="rtt-hgo__few">Sold out</span>` : ""].filter(Boolean);
   return `<div class="rtt-hgo">${bits.length ? `<p class="rtt-hgo__k">${bits.join('<span aria-hidden="true"> · </span><span class="rtt-tr-sr">. </span>')}</p>` : ""}<a class="rtt-hgo__btn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-tix-go>${sold ? "Check for returned seats" : "Get tickets"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${trEsc(trClip(t.railroad || "the railroad", 40))} (opens in a new tab)</span></a></div>`;
 }
+// Dec 7 2026 (Matt: compare the seat types): a card per seat type from the ride's story ("seats"), with the railroad's
+// prices, a family-of-four total, who each suits and a photo where the railroad has one. Each card books through the
+// ride's own ticket link, where the seat type is chosen.
+function trSeatsHtml(t, sc, st) {
+  if (!sc || !(sc.cards || []).length || !t.book) return "";
+  const m = (n) => n == null ? "" : trMoney(+n), sold = st && st.k === "sold";
+  const card = (c) => {
+    const fam = c.adult != null && c.child != null ? 2 * c.adult + 2 * c.child : null;
+    const ph = c.photo ? `<picture><source type="image/webp" srcset="${trMediaUrl(c.photo, 640, "webp")}"><img class="rtt-st__img" src="${trMediaUrl(c.photo, 640, "jpg")}" width="640" height="360" alt="${trEsc(c.photo_alt || "")}" loading="lazy" decoding="async"></picture>` : "";
+    return `<li class="rtt-st__c${c.top ? " is-top" : ""}">${ph}<div class="rtt-st__b">${c.badge ? `<p class="rtt-st__badge">${trEsc(c.badge)}</p>` : ""}<h3 class="rtt-st__n">${trEsc(c.name)}</h3>${c.cars ? `<p class="rtt-st__cars">${trEsc(c.cars)}</p>` : ""}
+<p class="rtt-st__px"><b>${m(c.adult)}</b> adult<span aria-hidden="true"> · </span><span class="rtt-tr-sr">, </span><b>${m(c.child)}</b> child 3 to 12</p>${fam != null ? `<p class="rtt-st__fam">Family of four: <b>${m(fam)}</b></p>` : ""}
+<p class="rtt-st__who">${trEsc(c.who || "")}</p>${(c.facts || []).length ? `<ul class="rtt-st__f">${c.facts.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}
+<a class="rtt-st__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-seat-go data-seat="${trEsc(c.name)}">${sold ? "Check for returned seats" : `Book ${trEsc(c.short || c.name)}`}<span aria-hidden="true" class="rtt-st__ar">→</span><span class="rtt-tr-sr"> (opens in a new tab)</span></a></div></li>`;
+  };
+  return `<section class="rtt-st" aria-labelledby="tr-seats"><h2 class="rtt-st__h" id="tr-seats">${trEsc(sc.title || "Which seats to book")}</h2>${sc.note ? `<p class="rtt-st__note">${trEsc(sc.note)}</p>` : ""}<ul class="rtt-st__l" role="list">${sc.cards.map(card).join("")}</ul>${sc.lap ? `<p class="rtt-st__note">${trEsc(sc.lap)}</p>` : ""}</section>`;
+}
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
   const fp = trFromPrice(t), next = trDeps(t).map(([d]) => d).find((d) => d >= day);
@@ -2533,6 +2549,23 @@ var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:1
 .rtt-hgo__few{color:#a3171f;font-weight:800}
 a.rtt-hgo__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 17px/1.2 "Nunito",sans-serif;box-shadow:0 6px 16px rgba(200,16,46,.28)}
 @media (max-width:640px){a.rtt-hgo__btn{flex:1 1 100%}}
+.rtt-st{margin:22px 0 10px}.rtt-st .rtt-st__h{margin:0 0 4px!important;font:800 22px/1.25 "Nunito",sans-serif!important;color:#2b2622}
+.rtt-st__note{margin:0 0 12px!important;font:500 14px/1.5 "Nunito",sans-serif!important;color:#5f5650}
+.rtt-st__l{list-style:none!important;margin:0 0 10px!important;padding:0!important;display:grid;grid-template-columns:1fr;gap:12px}@media (min-width:600px){.rtt-st__l{grid-template-columns:1fr 1fr}}
+.rtt-st__c{margin:0!important;padding:0!important;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:2px solid #f0dcc2}
+.rtt-st__c::before{content:none!important}.rtt-st__c.is-top{border-color:#2f5d46;box-shadow:0 8px 22px rgba(47,93,70,.16)}
+.rtt-st__img{display:block;width:100%;height:150px;object-fit:cover}
+.rtt-st__ph{height:64px;display:flex;align-items:center;padding:0 16px;background:#f4ede2;color:#6b5d52;font:800 13px/1.2 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.rtt-st__b{display:flex;flex-direction:column;gap:4px;padding:12px 16px 16px;flex:1}.rtt-st__b>:nth-last-child(2){margin-bottom:12px!important}
+.rtt-st__badge{align-self:flex-start;margin:0 0 2px!important;padding:3px 10px;border-radius:99px;background:#eaf4ee;color:#24503b;font:800 12px/1.3 "Nunito",sans-serif!important}
+.rtt-st .rtt-st__n{margin:0!important;font:800 18px/1.25 "Nunito",sans-serif!important;color:#2b2622}
+.rtt-st__cars{margin:0!important;font:600 13px/1.4 "Nunito",sans-serif!important;color:#6b5d52}
+.rtt-st__px{margin:4px 0 0!important;font:600 15px/1.4 "Nunito",sans-serif!important;color:#2b2622}.rtt-st__px b{font-weight:800;font-size:17px}
+.rtt-st__fam{margin:0!important;font:600 14px/1.4 "Nunito",sans-serif!important;color:#5f5650}.rtt-st__fam b{color:#2b2622}
+.rtt-st__who{margin:6px 0 0!important;font:500 15px/1.5 "Nunito",sans-serif!important;color:#2b2622}
+.rtt-st__f{margin:2px 0 0!important;padding:0 0 0 18px!important;font:500 14px/1.5 "Nunito",sans-serif;color:#5f5650}.rtt-st__f li{margin:2px 0!important}
+.rtt-st__ar{margin-left:8px}a.rtt-st__go{margin-top:auto;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:6px 16px;border-radius:999px;background:#2b2622;color:#fff!important;text-decoration:none!important;font:800 15px/1.2 "Nunito",sans-serif}
+.rtt-st__c.is-top a.rtt-st__go{background:#c8102e}
 .rtt-rp__tixgo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:12px}
 a.rtt-rp__tixbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:#2b2622;color:#fff!important;text-decoration:none!important;font:800 16px/1.2 "Nunito",sans-serif}
 a.rtt-rp__tixalt{font:700 15px/1.4 "Nunito",sans-serif;color:#2b2622!important;text-decoration:underline!important;text-underline-offset:3px;padding:10px 0}
@@ -2541,13 +2574,13 @@ a.rtt-rp__tixalt{font:700 15px/1.4 "Nunito",sans-serif;color:#2b2622!important;t
 @media (prefers-reduced-motion:reduce){.rtt-wk *,.rtt-md *,.rtt-sb{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>`;
 var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B||!window.IntersectionObserver)return;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
-var tix=document.querySelector("[data-tix-go]"),others=[].slice.call(document.querySelectorAll("[data-tixbox-go],[data-pk-go],[data-md-go],.rtt-tr__book")),seen={},past=false;
+var tix=document.querySelector("[data-tix-go]"),others=[].slice.call(document.querySelectorAll("[data-tixbox-go],[data-seat-go],[data-pk-go],[data-md-go],.rtt-tr__book")),seen={},past=false;
 function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});B.style.setProperty("--rtt-sb-off",h+"px")}
 var raf=0;addEventListener("scroll",function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;upd()})},{passive:true});
 function upd(){past=tix?tix.getBoundingClientRect().bottom<0:true;var vis=Object.keys(seen).some(function(k){return seen[k]&&k!=="tix"}),dlg=document.querySelector("dialog[open]"),on=past&&!vis&&!dlg&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.getAttribute("data-sbk")]=e.isIntersecting});upd()});
 others.forEach(function(a,i){a.setAttribute("data-sbk","o"+i);io.observe(a)});
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":"tix_box"})}catch(x){}});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go],[data-seat-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-seat-go")?"seat_card":"tix_box",seat:a.getAttribute("data-seat")||""})}catch(x){}});
 document.addEventListener("close",upd,true);addEventListener("resize",upd);setInterval(function(){if(!B.hidden)adOff()},3000);upd()})();</script>`;
 // ---------- ride photos and video (Dec 7 2026) ----------
 // Matt: photos and video from the railroad on its ride page, credited to the railroad, a modal that opens on a photo
@@ -2717,7 +2750,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
 <div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${trMediaHtml(t, own && own.media, st)}${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
+${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${trMediaHtml(t, own && own.media, st)}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
 ${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
@@ -4875,4 +4908,4 @@ async function trRescue(path, ctx, env) {
   return trGuideUrl(st);
 }
 export { trRescue };
-export { trMediaHtml, trMediaLd, trVideoLd, TR_MEDIA_RE };
+export { trMediaHtml, trMediaLd, trVideoLd, trSeatsHtml, TR_MEDIA_RE };
