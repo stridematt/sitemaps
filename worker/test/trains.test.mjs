@@ -967,3 +967,26 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trMuseumLayer(mu, "/museums/no-such-railroad", T, day), null, "a museum with no Christmas train is left alone");
   console.log("ok guide and museum ticket rows");
 }
+
+// Dec 7 2026: single full departures, the seats-checked line, and a finished today
+{
+  const day = "2026-12-02";
+  const t = { ...T.byId.get("ny-utica"), sched: { "2026-12-05": ["17:00", "19:30"], "2026-12-06": ["17:00", "19:30"] }, sold_times: { "2026-12-05": ["17:00"] }, sold_dates: [], status_checked: "2026-12-01" };
+  const byDay = new Map([["2026-12-05", { ts: ["17:00", "19:30"], full: ["17:00"], sold: false }], ["2026-12-06", { ts: ["17:00", "19:30"], full: [], sold: false }]]);
+  const h = TR.trPicker(t, byDay, day, [], { k: "" });
+  assert.match(h, /data-full="17:00"/, "a full departure is marked on its day");
+  assert.match(h, /1 of 2 open/, "the day says how many departures are still open");
+  assert.match(h, /data-hm="17:00" disabled>5 pm<small>Full<\/small>/, "the full time is disabled and labelled");
+  assert.match(h, /3 departures on 2 days left/, "full departures are not counted as left");
+  assert.match(h, /Seats checked on .*booking calendar on December 1/, "the picker says when seats were checked");
+  // a day whose every departure is full is sold
+  const b2 = new Map([["2026-12-05", { ts: ["17:00"], full: ["17:00"], sold: true }], ["2026-12-06", { ts: ["17:00"], full: [], sold: false }]]);
+  assert.match(TR.trPicker(t, b2, day, [], { k: "" }), /<em>Sold out<\/em>/);
+  // Runs today stops once the last train of the day has left (the test clock is 1:00 pm Eastern on December 2)
+  const r = (times) => ({ ...T.byId.get("ny-utica"), dates: ["2026-12-02", "2026-12-09"], start: "2026-12-02", end: "2026-12-09", sched: { "2026-12-02": times, "2026-12-09": times }, times, sold_out: false });
+  assert.equal(TR.trStatus(r(["17:00"]), day).k, "today", "a train still to leave today");
+  assert.notEqual(TR.trStatus(r(["10:00", "11:00"]), day).k, "today", "every train today has left");
+  const last = { ...r(["10:00"]), dates: ["2026-12-02"], end: "2026-12-02", sched: { "2026-12-02": ["10:00"] } };
+  assert.equal(TR.trStatus(last, day).k, "ended", "the last train of the season has left");
+  console.log("ok full departures and a finished today");
+}

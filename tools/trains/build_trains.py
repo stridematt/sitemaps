@@ -947,6 +947,14 @@ def apply_schedules(rides):
             r['sold_dates'] = s['sold']
             if sched and set(s['sold']) >= set(sched):
                 r['sold_out'] = True
+        # Dec 7 2026: single departures that are full while the day still has others ({day: [times]}). A day whose
+        # every listed time is full is a sold day.
+        st = {d: sorted(set(v)) for d, v in (s.get('sold_times') or {}).items() if v and d in (sched or {d: 1})}
+        if st:
+            r['sold_times'] = st
+            full = [d for d, v in st.items() if sched.get(d) and set(sched[d]) <= set(v)]
+            if full:
+                r['sold_dates'] = sorted(set(r.get('sold_dates') or []) | set(full))
         if s.get('tiers'):
             r['tiers'] = s['tiers']
         for k, v in (('fee_note', s.get('fee')), ('sched_src', s.get('source')), ('sched_checked', s.get('checked'))):

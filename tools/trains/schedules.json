@@ -5083,7 +5083,13 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-07",
-"departures": 12
+"departures": 12,
+"sold_times": {
+"2026-12-12": [
+"11:00",
+"13:30"
+]
+}
 },
 "ga-savannah": {
 "sched": {
@@ -14464,7 +14470,19 @@
 "status": "posted",
 "from": "research",
 "checked": "2026-12-07",
-"departures": 15
+"departures": 15,
+"sold_times": {
+"2026-12-13": [
+"10:00",
+"12:00",
+"14:00"
+],
+"2026-12-20": [
+"10:00",
+"14:00",
+"16:00"
+]
+}
 },
 "pa-titusville": {
 "sched": {
