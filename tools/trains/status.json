@@ -1796,10 +1796,10 @@
  },
  "in-north-judson": {
   "status": "update",
-  "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
+  "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
   "note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Economy Coach adult (16+)",
