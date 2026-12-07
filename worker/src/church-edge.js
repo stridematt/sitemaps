@@ -11,7 +11,7 @@ import { renderChurch, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-pa
 export const EDGE_DESIGN = "edge1";
 export const EVE = "2026-12-24";
 const SEASON = 2026;
-const TZ_LABEL = {
+export const TZ_LABEL = {
   "America/New_York": "Eastern", "America/Chicago": "Central", "America/Denver": "Mountain", "America/Phoenix": "Mountain",
   "America/Los_Angeles": "Pacific", "America/Anchorage": "Alaska", "Pacific/Honolulu": "Hawaii",
   "America/Detroit": "Eastern", "America/Indiana/Indianapolis": "Eastern", "America/Boise": "Mountain",
