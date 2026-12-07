@@ -1,0 +1,127 @@
+{
+ "format": "city-overlay",
+ "city_id": "bronx-ny",
+ "verified_on": "2026-12-07",
+ "note": "Hand-verified Christmas Eve times for Bronx churches, each read on the church's own site.",
+ "churches": {
+  "immaculate-conception-catholic-church-melrose-bronx-ny": {
+   "sources": [
+    {
+     "url": "https://iccmelrose.com/",
+     "note": "Read Dec 7, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "19:00",
+     "end": null,
+     "name": "Christmas Eve Mass with Children's Christmas Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": "Bilingual, English and Spanish, with a children's Christmas pageant"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Immaculate Conception Church (Melrose)",
+    "short_name": "Immaculate Conception, Melrose",
+    "street": "389 East 150th Street",
+    "postal_code": "10455",
+    "lat": 40.8172298,
+    "lng": -73.917933,
+    "phone": "(718) 292-6970",
+    "website": "https://iccmelrose.com/",
+    "denomination": "catholic",
+    "area": "Melrose"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "holy-rosary-church-bronx-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://holyrosarybronx.org/",
+     "note": "Read Dec 7, 2026: 'Masses for Christmas Eve' and 'Christmas Prelude of Carols' on the parish home page"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Solemn Mass",
+     "tags": [
+      "carols",
+      "communion"
+     ],
+     "note": "Christmas Prelude of Carols from 9:30 PM, with Holst's Christmas Day. No Mass at midnight"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:15",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:45",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:30",
+     "end": null,
+     "name": "Christmas Day Solemn Mass with choir",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Holy Rosary Church",
+    "short_name": "Holy Rosary",
+    "street": "1510 Adee Avenue",
+    "locality": "Bronx",
+    "region": "NY",
+    "postal_code": "10469",
+    "lat": 40.869377,
+    "lng": -73.8421837,
+    "phone": "(718) 379-4432",
+    "website": "https://holyrosarybronx.org/",
+    "denomination": "catholic",
+    "area": "Eastchester"
+   },
+   "verified_on": "2026-12-07"
+  }
+ }
+}

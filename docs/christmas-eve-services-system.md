@@ -488,6 +488,19 @@ as rules so the next build does not pay for them again.
       (`tidyGuidePost`). Audit locally: `tools/ce/page/compose.mjs` and `compose_guide.mjs` apply the renderer to the raw
       Squarespace page (from the .squarespace.com host), then axe-core at 390 px with the site CSS loaded.
 
+48. **NYC beyond Manhattan, midnight Mass, and "starting soon"** (Dec 7). New churches with no page of their own come
+    straight from an overlay: `"new": true` plus a `"church"` block (name, address, geo, phone, website, denomination,
+    area), and an overlay service can carry `"lang"` (es, ko, fr, it). The Bronx is a guide-only city like Brooklyn
+    (`flagship.json` `guide_only`, its 66 churches from its own guide, `data/overlays/bronx-ny.json`,
+    `city_profiles/bronx-ny.json`). The NYC guide takes in the other boroughs' churches that have confirmed times
+    (`also_cities` in its city profile). A Mass that starts at 12:00 AM is stored as Dec 25 00:00; the guides list it at
+    the end of Christmas Eve as "Midnight" while the schema keeps the real start. Each guide opens with "Christmas Eve at
+    a glance" (one tap to each part of the day); from 6 AM on Dec 24 to 1:30 AM on Dec 25 the script turns it into
+    "Starting soon", the next three hours (test any time with `?rtt-now=2026-12-24T15:10`). The New York state page
+    (`/christmas-eve-services/new-york`) is built from `city_profiles/state-ny.json` plus the NYC rows (`renderState`).
+    Queens and Staten Island have no Squarespace post yet: their churches are on the NYC guide until a blank post exists
+    at `/christmas-eve-services/queens-ny`.
+
 ### Shipping
 
 22. **Never commit `worker/deploy/rtt-hreflang.min.js`.** CI rebuilds it. Committing it is what caused the merge

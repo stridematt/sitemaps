@@ -7,7 +7,7 @@
 // Churches that are not in ce_churches are left exactly as they are. Any surprise returns the page unchanged.
 import { fm, esc } from "./church-page.js";
 import { EVE, tzOffsetMinutes, TZ_LABEL, applyChurchPage, churchAssets, dropPostHeader, bannerCode } from "./church-edge.js";
-import { renderGuide, GUIDE_TRADITIONS } from "./guide-page.js";
+import { renderGuide, renderState, GUIDE_TRADITIONS } from "./guide-page.js";
 import { guideWatch, injectGuideWatch } from "./guide-watch.js";
 
 const SEASON = 2026;
@@ -240,13 +240,15 @@ export function syncGuideHtml(html, city, churches, services, tz) {
 export async function renderGuidePage(env, city, variant, prof) {
   const db = env.EVENTS_DB;
   // a guide-only city (Brooklyn) also lists the main city's churches in that place, which keep their own pages
-  const inc = prof.include || {}, IN = "(city_id = ?1 OR (city_id = ?2 AND locality = ?3))";
+  // and a city guide can take in other cities' churches that have confirmed times (NYC: the Brooklyn and Bronx guides' own lists)
+  const inc = prof.include || {}, also = JSON.stringify(prof.also_cities || []);
+  const IN = "(city_id = ?1 OR (city_id = ?2 AND locality = ?3) OR (city_id IN (SELECT value FROM json_each(?4)) AND church_id IN (SELECT church_id FROM ce_services WHERE season = 2026 AND service_date IN ('2026-12-24', '2026-12-25') AND verified = 1 AND status = 'live')))";
   const [cr, sr, pfr, vr, str] = await db.batch([
-    db.prepare("SELECT church_id, name, short_name, page_path, status, street, locality, region, postal_code, website, denomination, area, lat, lng FROM ce_churches WHERE " + IN).bind(city.city_id, inc.city || "", inc.locality || ""),
-    db.prepare("SELECT church_id, service_date, start_time, end_time, title, family, candlelight, language, venue_note, kind, verified_on FROM ce_services WHERE season = 2026 AND service_date IN ('2026-12-24', '2026-12-25') AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + " AND status = 'live')").bind(city.city_id, inc.city || "", inc.locality || ""),
-    db.prepare("SELECT profile_id, json FROM ce_profiles WHERE kind = 'church' AND profile_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || ""),
+    db.prepare("SELECT church_id, name, short_name, page_path, status, street, locality, region, postal_code, website, denomination, area, lat, lng FROM ce_churches WHERE " + IN).bind(city.city_id, inc.city || "", inc.locality || "", also),
+    db.prepare("SELECT church_id, service_date, start_time, end_time, title, family, candlelight, language, venue_note, kind, verified_on FROM ce_services WHERE season = 2026 AND service_date IN ('2026-12-24', '2026-12-25') AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + " AND status = 'live')").bind(city.city_id, inc.city || "", inc.locality || "", also),
+    db.prepare("SELECT profile_id, json FROM ce_profiles WHERE kind = 'church' AND profile_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || "", also),
     db.prepare("SELECT church_id, video_id, title, description, published_at, duration_sec, kind, christmas_year, rank FROM ce_videos WHERE status = 'live' AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1) ORDER BY rank, published_at DESC").bind(city.city_id),
-    db.prepare("SELECT church_id, platform, channel_id, channel_url, channel_name FROM ce_streams WHERE church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || ""),
+    db.prepare("SELECT church_id, platform, channel_id, channel_url, channel_name FROM ce_streams WHERE church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || "", also),
   ]);
   const profiles = {}; for (const x of pfr.results || []) { try { profiles[x.profile_id] = JSON.parse(x.json); } catch (e) { } }
   // one church once: the same name listed in both cities keeps the row with a page (or with times)
@@ -269,6 +271,18 @@ export async function renderGuidePage(env, city, variant, prof) {
   return renderGuide({ city, variant, cityProf: prof, churches, services, watch, checked, off, tzLabel, variantPaths, assets });
 }
 
+export async function renderStatePage(env, sp) {
+  const db = env.EVENTS_DB, ids = JSON.stringify(sp.nyc || ["new-york-ny"]);
+  const [cr, sr] = await db.batch([
+    db.prepare("SELECT church_id, city_id, name, short_name, page_path, locality FROM ce_churches WHERE status = 'live' AND city_id IN (SELECT value FROM json_each(?1))").bind(ids),
+    db.prepare("SELECT church_id, service_date, start_time, title, verified_on FROM ce_services WHERE season = 2026 AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND (service_date = '2026-12-24' OR (service_date = '2026-12-25' AND start_time < '01:00')) AND church_id IN (SELECT church_id FROM ce_churches WHERE status = 'live' AND city_id IN (SELECT value FROM json_each(?1)))").bind(ids),
+  ]);
+  const services = sr.results || [];
+  const checked = services.map((s) => s.verified_on).filter(Boolean).sort().pop() || EVE.slice(0, 10);
+  const assets = await churchAssets(env.RTT_ASSETS);
+  return renderState({ prof: sp, churches: cr.results || [], services, checked, assets });
+}
+
 export async function cityGuideLayer(html, du, env, ctx) {
   const path = du.pathname.replace(/\/+$/, "");
   if (!/^\/christmas-eve-services\/[a-z0-9-]+$/.test(path) || !env || !env.EVENTS_DB) return { html, how: "skip" };
@@ -280,6 +294,17 @@ export async function cityGuideLayer(html, du, env, ctx) {
     if (!city) {
       const m = /^(.*)-([a-z]+)$/.exec(path);
       if (m && GUIDE_TRADITIONS[m[2]]) { city = await db.prepare("SELECT * FROM ce_cities WHERE guide_path = ?1").bind(m[1]).first(); if (city) variant = { key: m[2], label: GUIDE_TRADITIONS[m[2]], path }; }
+    }
+    // the New York state page: built from the same rows (NYC, Brooklyn, Bronx) plus its list of city guides
+    if (!city && path === "/christmas-eve-services/new-york") {
+      let sp = {}; try { sp = JSON.parse(((await db.prepare("SELECT json FROM ce_profiles WHERE profile_id = 'city:state-ny'").first()) || {}).json || "{}"); } catch (e) { }
+      if (sp.cities && (preview || sp.guide_design === "edge1")) {
+        const r = await renderStatePage(env, sp);
+        let xh = ""; try { xh = await bannerCode(du, typeof caches !== "undefined" ? caches.default : null, ctx); } catch (e) { }
+        const out = r && applyChurchPage(html, r, xh);
+        if (out) return { html: out, how: "guide-edge:state " + r.count.churches, preview: preview && sp.guide_design !== "edge1" };
+      }
+      return { html, how: "skip" };
     }
     if (!city) return { html, how: "skip" };
     let gprof = {}; try { gprof = JSON.parse(((await db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id).first()) || {}).json || "{}"); } catch (e) { }

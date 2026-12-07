@@ -117,8 +117,8 @@ def overlay_sql(L, slug, ov, verified_on, tz):
         if key in seen: continue
         seen.add(key)
         k, cd, fam, cm = kind_flags(s['name'], s.get('tags'))
-        L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, end_time, tz, title, kind, language, candlelight, family, communion, venue_note, verified, verified_on, source_id, status) VALUES (%s,%d,%s,%s,%s,%s,%s,%s,'en',%d,%d,%d,%s,1,%s,(SELECT source_id FROM ce_sources WHERE church_id=%s AND url=%s AND checked_on=%s),'live');"
-                 % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
+        L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, end_time, tz, title, kind, language, candlelight, family, communion, venue_note, verified, verified_on, source_id, status) VALUES (%s,%d,%s,%s,%s,%s,%s,%s,%s,%d,%d,%d,%s,1,%s,(SELECT source_id FROM ce_sources WHERE church_id=%s AND url=%s AND checked_on=%s),'live');"
+                 % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), q(s.get('lang') or 'en'), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
     cf = ov.get('church') or {}
     cols = [c for c in ('name', 'short_name', 'status', 'street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
@@ -256,6 +256,18 @@ def build(only=None):
                 L.append("INSERT INTO ce_services (church_id, season, service_date, start_time, tz, title, kind, language, candlelight, family, communion, verified, status) VALUES (%s,%d,%s,%s,%s,%s,%s,'en',%d,%d,%d,0,'live');"
                          % (q(cslug), SEASON, q(d), q(t), q(cinfo['tz']), q(title), q(k), cd, fam, cm))
                 nserv += 1
+        # Churches that are in no guide and have no page: an overlay entry with "new": true and its own "church" facts
+        # (name, address, geo, phone, website), read on the church's own site or its map listing
+        for cslug, gov in sorted(((city_ov.get(cid) or {}).get('churches') or {}).items()):
+            cf = gov.get('church') or {}
+            if not gov.get('new') or cslug in used or cslug in rows or not cf.get('name'): continue
+            used.add(cslug); ngo += 1
+            L.append("INSERT INTO ce_churches (church_id, city_id, name, short_name, page_path, denomination, street, locality, region, postal_code, country, area, lat, lng, phone, website, indexable, status) VALUES (%s,%s,%s,%s,NULL,%s,%s,%s,%s,%s,'US',%s,%s,%s,%s,%s,0,'live') "
+                     "ON CONFLICT(church_id) DO UPDATE SET name=excluded.name, short_name=excluded.short_name, denomination=excluded.denomination, street=excluded.street, locality=excluded.locality, region=excluded.region, postal_code=excluded.postal_code, area=excluded.area, lat=excluded.lat, lng=excluded.lng, phone=excluded.phone, website=excluded.website, updated_at=datetime('now');"
+                     % (q(cslug), q(cid), q(cf['name']), q(cf.get('short_name')), q(cf.get('denomination')), q(cf.get('street')), q(cf.get('locality')), q(cf.get('region') or cinfo['region']), q(cf.get('postal_code')),
+                        q(cf.get('area')), q(cf.get('lat')), q(cf.get('lng')), q(cf.get('phone')), q(cf.get('website'))))
+            L.append("DELETE FROM ce_services WHERE church_id=%s AND season=%d;" % (q(cslug), SEASON))
+            g_n = overlay_sql(L, cslug, gov, city_ov[cid]['verified_on'], cinfo['tz']); nserv += g_n; nver += g_n
         nguide = ngo
         # Chico only: the facts file's churches that have no page of their own (Neighborhood Church, Evangelical Free)
         if cid == 'chico-ca':
