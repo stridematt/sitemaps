@@ -165,8 +165,8 @@ export function applyChurchPage(html, r, xh) {
   // The night-sky banner (and the live-stream strip) is drawn by a style and a script that sit inside the old Squarespace item body, which is replaced here:
   // carry them over, with a hidden .cev2 .ch marker that the script looks for before it adds body.xh-cev
   const oldBody = html.slice(startAt, closeAt);
-  const xhCss = /<style id="rtt-xh-css">[\s\S]*?<\/style>/.exec(oldBody), xhJs = /<script id="rtt-xh-js-cev">[\s\S]*?<\/script>/.exec(oldBody);
-  const code = xhCss && xhJs ? xhCss[0] + xhJs[0] : (xh || "");
+  const xhCss = /<style id="rtt-xh-css"[^>]*>[\s\S]*?<\/style>/.exec(oldBody), xhJs = /<script id="rtt-xh-js-cev"[^>]*>[\s\S]*?<\/script>/.exec(oldBody);
+  const code = xhCss && xhJs ? xhCss[0].replace(/^<style[^>]*>/, '<style id="rtt-xh-css">') + xhJs[0].replace(/^<script[^>]*>/, '<script id="rtt-xh-js-cev">') : (xh || "");
   // the script starts only when its page marker exists (.cev2.c2q on city guides, .cev2 .ch on the old church items): it is pointed at this page's own .cp card instead
   const banner = code.replace(/'\.cev2(?:\.c2q| \.ch)'/g, "'.cp'");
   // The site-wide footer schema carries VideoObject nodes for the book's own videos. Those videos are not on a church page, so on
