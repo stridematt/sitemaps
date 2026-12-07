@@ -382,3 +382,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-express-
 - **Fixed (L7):** two photos carry photographers' marks: the hero ("RA Durfee", small, bottom right) and the tunnel
   photo ("Marc Glucksman, River Rail Photo"); both are now credited in the caption and the ImageObject.
 - **Fixed (L8):** "When is it" listed December 5 and 6; now the last two days and their times.
+
+### 33. Lebanon OH, North Pole Express (Lebanon Mason Monroe Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/ohio/north-pole-express-lebanon
+- Schema, 9 photos (hero: red coaches by a lit tree and signal tower), referral links, one h1, no sideways scroll,
+  next train Thu Dec 10 (36 departures on 13 days), seat cards: pass. Title "North Pole Express Lebanon Ohio
+  2026: From $40".
+- **Fixed (L8):** "When is it" said every day from December 10 to 23; the schedule has no train on Saturday,
+  December 12, and listed December 3 to 6 (past).
+- **Fixed (L14):** the price answer said Coach "from $40" and Deluxe "$50", the child prices; now adult and child
+  prices for both classes, matching the seat cards.
