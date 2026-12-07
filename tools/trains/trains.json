@@ -31775,11 +31775,12 @@
     "2026-12-10",
     "2026-12-13",
     "2026-12-17",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-22"
    ],
    "exact": true,
    "start": "2026-12-06",
-   "end": "2026-12-20",
+   "end": "2026-12-22",
    "dated": true,
    "tz": "-06:00",
    "length": "An evening event, 5:30 to 8:00 pm",
@@ -31789,9 +31790,9 @@
    "price_low": 10,
    "price_high": 30,
    "free": false,
-   "tickets": "Nearly sold out: seats on 1 of the 5 days listed; no online seats on December 6, December 10, December 13 and December 20 (checked December 4, 2026)",
+   "tickets": "On sale: every night still to come, December 10, 13, 17, 20 and 22, could still be booked (checked December 7, 2026)",
    "sold_out": false,
-   "few_left": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
@@ -31824,17 +31825,15 @@
     ],
     "2026-12-20": [
      "17:30"
+    ],
+    "2026-12-22": [
+     "17:30"
     ]
    },
-   "sold_dates": [
-    "2026-12-06",
-    "2026-12-10",
-    "2026-12-13",
-    "2026-12-20"
-   ],
+   "sold_dates": [],
    "sched_src": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 5,
+   "sched_checked": "2026-12-07",
+   "departures": 6,
    "tiers": [
     [
      "Adults (non-participant, 18 and up)",
@@ -31859,7 +31858,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, Thursday, December 10 and 17, Sunday, December 13 and 20, and Tuesday, December 22 could all still be booked.",
     "sections": [
@@ -31904,7 +31903,7 @@
     "qa": [
      [
       "When is the Polar Experience at TrainTastic in 2026?",
-      "December 6, 10, 13, 17 and 20, 5:30 to 8:00 pm. When checked, the Sundays were sold out and December 10 and 17 still had space."
+      "Still to come: December 10, 13, 17, 20 and 22, 2026, 5:30 to 8:00 pm. All five nights could still be booked when the calendar was checked on December 7."
      ],
      [
       "How much is the TrainTastic Polar Experience?",

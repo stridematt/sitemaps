@@ -63,6 +63,9 @@ answers fast bursts with a security check and HTTP 429):
   R2 has a copy, so the hero shows a second late on that first visit (seen on several pages). It is one slow load
   per photo, then R2 and the edge serve it. Not warmed in bulk, because a burst of requests trips the site's
   rate limit (L4).
+- L20 (page 24): a round 2 lede can be newer than the page's own calendar data. Gulfport's lede (December 7 listing
+  check) said every night was open plus a new December 22; the picker (December 4 check) still marked three nights
+  sold out. When they disagree, update the calendar data (schedules.json and status.json) from the newer check.
 
 ## Pages
 
@@ -286,3 +289,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-expr
   Christmas Express Train 2026: From $15".
 - **Fixed (L8):** "When does it run" listed December 5 and 6 and the wrong December 13 times; "Is it sold out"
   cited December 2. Now the last two days (Dec 12 and 13, 1:00 and 4:00 pm) and the December 7 check.
+
+### 24. Gulfport, The Polar Experience (TrainTastic)
+https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/polar-experience-gulfport
+- Schema, 5 photos (hero: the outdoor train in the light tunnel), referral links, one h1, no sideways scroll:
+  pass. Title "Gulfport Polar Experience 2026: From $20".
+- **Fixed (L20):** the picker and description said "few seats left" with December 10, 13 and 20 sold out, from the
+  December 4 check; the December 7 listing check showed every night open and a new Tuesday, December 22. Calendar
+  data updated (schedules.json, status.json): now 5 departures on 5 days, next train Thu Dec 10.
+- **Fixed (L8):** "When is it" listed December 6 and said the Sundays were sold out; now the five nights still to
+  come.
