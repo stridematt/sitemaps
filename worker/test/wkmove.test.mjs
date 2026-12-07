@@ -199,4 +199,14 @@ await t("Matt and Kelsey's own intro under the heading, in their voice and rules
   assert.ok(!/[\u2013\u2014!]/.test(txt) && !/magical|unforgettable|nestled|in the heart of/i.test(txt));
   assert.ok(!/\bwe (went|visited|took)\b/i.test(txt), "no visits claimed");
 });
+await t("where to stay: Booking.com searches for the busiest neighborhoods, Saturday night and Friday to Sunday, for the Stay22 script", () => {
+  const s = wk.slice(wk.indexOf('id="stay"'), wk.indexOf("</section>", wk.indexOf('id="stay"')));
+  assert.ok(s.includes("Make it a weekend: where to stay"));
+  assert.ok(s.includes('href="https://www.booking.com/searchresults.html?ss=Midtown%20Manhattan%2C%20New%20York&amp;checkin=2026-12-12&amp;checkout=2026-12-13&amp;group_adults=2&amp;no_rooms=1" rel="sponsored nofollow noopener"'), s.slice(0, 600));
+  assert.ok(s.includes("checkin=2026-12-11&amp;checkout=2026-12-13") && s.includes("Or Friday to Sunday"));
+  assert.ok(s.indexOf("<strong>Midtown</strong>") < s.indexOf("<strong>Brooklyn</strong>"), "busiest first");
+  assert.ok(s.includes("We earn a commission"));
+  assert.ok(/Saturday <span>in Midtown<\/span><\/h3>[\s\S]*?<a class="rtt-wk__dps2" href="https:\/\/www\.booking\.com\/searchresults\.html\?ss=Midtown[^"]*checkin=2026-12-11&amp;checkout=2026-12-12[^"]*"[^>]*>Stay in Midtown the night before<\/a>/.test(wk));
+  assert.match(wk, /<a href="#stay">Where to stay<\/a>/);
+});
 console.log(n + " weekend move tests passed");
