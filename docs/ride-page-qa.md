@@ -548,3 +548,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/christmas-lan
   sold out in the picker, Sold out chip: pass. Booking calendar read on December 7: still all unavailable.
 - **Fixed (L8, L18):** lede listed December 5 and 6 and the sold-out answer was dated December 2; both now give the
   December 7 check and the days still to come. The Delano alternative now names its open days.
+
+### 50. Romney, North Pole Express (Potomac Eagle Scenic Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/west-virginia/north-pole-express-romney
+- Schema, 12 photos (hero: Santa ringing a bell in a garlanded coach), video, referral links, one h1, no sideways
+  scroll, seat cards (First Class $87/$77 with family of four $328, Standard $77/$67), picker 51 departures on 17
+  days: pass. Booking item confirmed as "North Pole Express, Standard Coach" (L28).
+- **Fixed (L8):** lede and "When is it" started at December 4; now the days still to come, all open on the
+  December 7 calendar, and the answer says no trains run December 24 to 26.
