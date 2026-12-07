@@ -11,12 +11,20 @@
     "title": "An Art Deco church on Fifth Avenue",
     "paras": [
       "Heavenly Rest was formally established as an Episcopal parish on May 18, 1868. Its first church stood at 551 Fifth Avenue.",
-      "The parish later moved up Fifth Avenue to 1085 Fifth Avenue, where it worships today in a landmark Art Deco building known for its stained glass. The Christmas Eve service is a single evening Holy Eucharist, so the whole parish gathers at once."
+      "The parish later moved up Fifth Avenue to 1085 Fifth Avenue, where it worships today in a landmark Art Deco building known for its stained glass. The Christmas Eve service is a single evening Holy Eucharist, so the whole parish gathers at once.",
+      "Heavenly Rest was born after the Civil War: its first services were held at the Rutgers Female Institute on 42nd Street and Fifth Avenue. As Midtown filled with offices, the parish moved north, and the new church opened on Easter Day, March 31, 1929, a few months before the Depression. Mayor Fiorello LaGuardia worshiped there.",
+      "On August 7, 1993, a fire in the chancel destroyed the organ console and choir stalls. The stained glass survived, and the church took a year to restore."
     ],
     "source": {
       "label": "Church of the Heavenly Rest: Our Episcopal Church's History",
       "url": "https://www.heavenlyrest.org/our-history-long-view"
-    }
+    },
+    "sources": [
+      {
+        "label": "Heavenly Rest: Our History",
+        "url": "https://www.heavenlyrest.org/our-history-long-view"
+      }
+    ]
   },
   "know": [
     {
@@ -41,6 +49,10 @@
     [
       "Is there only one Christmas Eve service at Church of the Heavenly Rest?",
       "Yes. The church lists a single Christmas Eve Holy Eucharist, at 8:30 PM, with a choral prelude before it."
+    ],
+    [
+      "When was the Church of the Heavenly Rest built?",
+      "The church at 1085 Fifth Avenue opened on Easter Day, March 31, 1929."
     ]
   ],
   "ready": [
@@ -115,7 +127,7 @@
       }
     ]
   },
-  "train_tip": "Take the 6 train to 86th Street or 96th Street, the way Rally would, then cross to Fifth Avenue at 90th Street, right by Central Park.",
+  "train_tip": "Take the 6 train to 86th Street or 96th Street, then cross to Fifth Avenue at 90th Street, right by Central Park.",
   "rally_says": "Rally says the walk up Fifth Avenue along the park is half the fun. Bundle up, because the wind off the reservoir is no joke in December.",
   "area": "Carnegie Hill, Upper East Side",
   "nearby_events": [
@@ -125,7 +137,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.4 miles away"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.4 miles away",
+      "miles": 0.4
     },
     {
       "title": "Gingerbread NYC at the Museum of the City of New York",
@@ -133,7 +146,8 @@
       "when": "Dec 5 to Dec 19",
       "where": "Museum Mile",
       "tag": "Families",
-      "note": "Ages 3 and up, about 0.7 miles away"
+      "note": "Ages 3 and up, about 0.7 miles away",
+      "miles": 0.7
     },
     {
       "title": "The Origami Holiday Tree",
@@ -141,7 +155,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 0.8 miles away"
+      "note": "A holiday tree decorated with folded paper, about 0.8 miles away",
+      "miles": 0.8
     }
   ]
 }

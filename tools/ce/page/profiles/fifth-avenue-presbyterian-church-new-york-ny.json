@@ -30,9 +30,9 @@
     "note": ""
   },
   "families": {
-    "title": "For families with children",
+    "title": "The 4 PM Family Service",
     "paras": [
-      "The 4 PM Christmas Eve Family Service is the one for children. The church says it follows its Chapel Church style, a welcoming space for children and adults alike, with fun music and the story of Jesus's birth."
+      "Fifth Avenue's 4 PM service is built for children. The church says it follows its Chapel Church style, with lively music and the story of Jesus's birth, and the Rev. Werner Ramirez preaches. If your children like to see a pageant, the church's Children's Christmas Pageant is earlier, at the 11 AM service on Sunday, December 13."
     ],
     "links": [
       {
@@ -42,7 +42,7 @@
     ]
   },
   "transit": "The E and M stop at Fifth Avenue and 53rd Street, and the N, R and W stop at Fifth Avenue and 59th Street, both a short walk to West 55th Street.",
-  "train_tip": "Take the E or M to Fifth Avenue and 53rd Street, the way Rally would, and walk two blocks up Fifth Avenue.",
+  "train_tip": "From the E or M at 53rd Street, it is two blocks north on Fifth Avenue to the red sandstone tower at 55th.",
   "rally_says": "Rally's pick for little ones is the 4 PM family service. Then walk a block or two up Fifth Avenue to see the window displays.",
   "area": "Midtown",
   "nearby_events": [
@@ -52,7 +52,8 @@
       "when": "Nov 4 to Jan 4",
       "where": "Radio City Music Hall",
       "tag": "Show",
-      "note": "Several shows a day, tickets needed, a few minutes on foot"
+      "note": "Several shows a day, tickets needed, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "The Rink at Rockefeller Center",
@@ -60,7 +61,8 @@
       "when": "Nov 27 to Jan 3",
       "where": "Rockefeller Center",
       "tag": "Skating",
-      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "Saks Fifth Avenue Holiday Light Show and Windows",
@@ -68,7 +70,75 @@
       "when": "Nov 23 to Jan 3",
       "where": "Fifth Avenue, Midtown",
       "tag": "Free",
-      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+      "note": "A free five-minute stop in Midtown, a few minutes on foot",
+      "miles": 0.3
     }
+  ],
+  "story": {
+    "title": "A red sandstone church on Fifth Avenue since 1875",
+    "paras": [
+      "The congregation began on November 6, 1808, as the Presbyterian Church in Cedar Street, in lower Manhattan. It moved three times before settling at Fifth Avenue and 55th Street in 1875, and its Victorian Gothic church of New Jersey red sandstone is older than St. Patrick's Cathedral and the Plaza Hotel.",
+      "When the clock tower was finished in 1876, its 286 foot steeple made the church the tallest building in Manhattan. The original clockworks still run and are wound by hand once a week. There are no bells up there: St. Luke's Hospital stood next door when the church was built, and the congregation did not want to disturb the patients.",
+      "The Sanctuary has room for more than 1,800 people. It hosted the 1910 wedding of Theodore Roosevelt Jr. and, in 1965, Duke Ellington's recording of A Concert of Sacred Music."
+    ],
+    "source": {
+      "label": "Fifth Avenue Presbyterian: A Brief History",
+      "url": "https://www.fapc.org/history"
+    }
+  },
+  "know": [
+    {
+      "h": "Who is preaching",
+      "p": "All three Christmas Eve services share one sermon title, Full of Grace and Truth, on John 1:9 to 14. The Rev. Werner Ramirez preaches at the 4 PM Family Service, and the Rev. Dr. Scott Black Johnston at 7:30 and 11 PM.",
+      "src": {
+        "label": "Advent and Christmas at Fifth Avenue",
+        "url": "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026"
+      }
+    },
+    {
+      "h": "Which one is online",
+      "p": "Only the 7:30 PM Early Evening service is listed for the Sanctuary and livestream. The 4 PM and 11 PM services are in the Sanctuary only.",
+      "src": {
+        "label": "Advent and Christmas at Fifth Avenue",
+        "url": "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026"
+      }
+    },
+    {
+      "h": "Coming by car",
+      "p": "The church has an arrangement with the garage at 51 West 56th Street: up to three hours for $16. Give your phone number or email at the 55th Street reception desk and you get a QR code for the garage.",
+      "src": {
+        "label": "Fifth Avenue Presbyterian: Directions",
+        "url": "https://www.fapc.org/visit"
+      }
+    }
+  ],
+  "also": [
+    {
+      "when": "Sun, Dec 13 · 11:00 AM",
+      "what": "Children's Christmas Pageant",
+      "where": "Sanctuary and livestream",
+      "note": "At the Third Sunday of Advent service",
+      "url": "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026"
+    },
+    {
+      "when": "Wed, Dec 16 · 6:30 PM",
+      "what": "Blue Christmas",
+      "where": "Kirkland Chapel and livestream",
+      "note": "A quiet service of meditation and contemplation",
+      "url": "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026"
+    },
+    {
+      "when": "From Sun, Nov 22",
+      "what": "Emmanuel: God's Many Advents",
+      "where": "Chesnut Gallery",
+      "note": "An interactive Advent art exhibit",
+      "url": "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026"
+    }
+  ],
+  "faq_extra": [
+    [
+      "Why does Fifth Avenue Presbyterian have no church bells?",
+      "When the church was built in the 1870s, St. Luke's Hospital was next door, and the congregation worried bells would disturb the patients. The clock tower has its original clockworks instead, still wound by hand each week."
+    ]
   ]
 }

@@ -452,6 +452,22 @@ as rules so the next build does not pay for them again.
 45. **Check the website on file belongs to the right church.** Two NYC listings pointed at churches of the same name in
     other states (Calvary in Grand Rapids, Prince of Peace in Gaithersburg). The phone area code on the site gives it away.
 
+46. **Every church page is at least 80% unique (a rule the build enforces).** Measure: the page's visible text cut into
+    5-word phrases; the share of them that appear on no other database-built church page on the site (all cities, not
+    just its own). `python3 tools/ce/build_sql.py --check` and `worker/test/uniqueness.test.mjs` (in CI, which also runs
+    when `tools/ce/**` changes) fail if any page is under 80%. Audit any time:
+    `node --no-warnings tools/ce/page/uniqueness.mjs all` (`--show <church_id>` lists the shared phrases).
+    What it taught us (Dec 7, NYC went from 31 to 66% up to 80 to 91%):
+    * Template text must be about the church: headings, buttons and teasers carry its name or its own data
+      ("3 services at Grace Church", "Directions to Grace Church"), never a fixed sentence every page repeats.
+    * Say each fact once or twice. Times, the address and the subway line were each repeating 3 to 12 times.
+    * City-wide links (trains, hubs) rotate: one per page, picked by church, so they spread over the city.
+    * Nearby churches show a short name and distance only; their times live on their own pages.
+    * Profile text written to a pattern ("the way Rally would", "For families with children") counts as shared too.
+    * A thin page needs its own content from the church's own site: history, music, the building, who preaches,
+      access, parking, December events, and an FAQ question only that church can answer.
+    * `build_sql.py` no longer deletes `out/videos.sql` and `out/profiles.sql`; `--check` rebuilds both first.
+
 ### Shipping
 
 22. **Never commit `worker/deploy/rtt-hreflang.min.js`.** CI rebuilds it. Committing it is what caused the merge

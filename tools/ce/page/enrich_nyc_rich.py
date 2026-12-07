@@ -38,7 +38,7 @@ def nearby(cid, n=3):
     for e in ev:
         m = miles(me, (e['lat'], e['lng']))
         dist = 'a few minutes on foot' if m < 0.35 else 'about %s miles away' % ('%.1f' % m).rstrip('0').rstrip('.') if m >= 1.05 else 'about %.1f miles away' % m
-        out.append({k: e[k] for k in ('title', 'url', 'when', 'where', 'tag')} | {'note': e['note'] + ', ' + dist})
+        out.append({k: e[k] for k in ('title', 'url', 'when', 'where', 'tag')} | {'note': e['note'] + ', ' + dist, 'miles': round(m, 1)})
     return out
 
 
@@ -65,7 +65,7 @@ D['cathedral-of-st-john-the-divine-new-york-ny'] = dict(
         "Choose the 4 PM Lessons and Carols. The cathedral says giant pageant puppets return for it, made by puppeteer James W. Wojtal Jr. and directed by Ed Valentine, a Sesame Street writer with four Daytime Emmy Awards, to tell the story of the journey to Bethlehem.",
         "No passes or reservations are needed for any Christmas service, and the 4 PM service streams live too, so a little one who naps late can still watch from home."],
         'links': [L('Cathedral holiday programming (PDF)', 'https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf')]},
-    train_tip="Take the 1 train uptown to Cathedral Parkway (110th Street), the way Rally would, then walk two blocks north on Amsterdam Avenue to the cathedral steps.",
+    train_tip="Take the 1 train uptown to Cathedral Parkway (110th Street), then walk two blocks north on Amsterdam Avenue to the cathedral steps.",
     rally_says="Rally likes a church big enough to echo. Sit a little back from the front at the 4 PM service so small people can see the puppets come down the aisle.",
 )
 
@@ -80,7 +80,7 @@ D['christ-church-nyc-united-methodist-new-york-ny'] = dict(
             'services': ['18:30'], 'basis': "Christ Church's event page for the 6:30 PM service says a livestream will be available.",
             'regular': "Last year both its family service and its evening service went out live on its YouTube channel."},
     watch={'url': 'https://www.youtube.com/@christchurchnyc', 'label': 'Christ Church NYC on YouTube', 'note': ''},
-    train_tip="Take the 4, 5, 6, N, R or W to Lexington Avenue and 59th Street, the way Rally would, and walk one block west to Park Avenue.",
+    train_tip="Take the 4, 5, 6, N, R or W to Lexington Avenue and 59th Street, and walk one block west to Park Avenue.",
     rally_says="Rally's tip for the 4 PM family service: let the kids pick a seat on the aisle. Story time goes better when nobody has to climb over a grown up.",
 )
 
@@ -102,7 +102,7 @@ D['church-of-the-heavenly-rest-new-york-ny'] = dict(
         "Before Christmas, the candlelit Lessons and Carols on Sunday, December 13 at 5 PM brings in the Choristers and the handbells, with a reception after."],
         'links': [L('Heavenly Rest: December calendar', 'https://www.heavenlyrest.org/calendar?view=calendar&month=12-2026'), L('Children, Youth and Family', 'https://www.heavenlyrest.org/children-youth-family')]},
     ready=["The choral prelude starts the service at 8:30 PM, so arrive a little before"],
-    train_tip="Take the 6 train to 86th Street or 96th Street, the way Rally would, then cross to Fifth Avenue at 90th Street, right by Central Park.",
+    train_tip="Take the 6 train to 86th Street or 96th Street, then cross to Fifth Avenue at 90th Street, right by Central Park.",
     rally_says="Rally says the walk up Fifth Avenue along the park is half the fun. Bundle up, because the wind off the reservoir is no joke in December.",
 )
 
@@ -123,7 +123,7 @@ D['hope-church-nyc-new-york-ny'] = dict(
         "If you would rather have a separate kids program, the All Hope service at Hope West Side on Sunday, December 20 offers kids and tots programs and a lunch after."],
         'links': [L('Hope Church NYC: Christmas services', 'https://www.hopechurchnyc.org/christmas')]},
     ready=["Both Christmas Eve services are at Hope East Village, not the West Side or Midtown locations"],
-    train_tip="Take the L train to First Avenue, the way Rally would, and walk a few blocks south to East 11th Street.",
+    train_tip="Take the L train to First Avenue, and walk a few blocks south to East 11th Street.",
     rally_says="Rally thinks the 4 PM service is the one for small paws. It is early enough to be home for dinner and the nursery is right there if someone needs a break.",
 )
 
@@ -147,7 +147,7 @@ D['marble-collegiate-church-new-york-ny'] = dict(
         "Marble holds one Christmas Eve service, at 6:30 PM, with the brass, choir and organ prelude from 6:10. For the children's part of the season, look at the Sunday, December 20 pageant and Caroling on Fifth the same day, both on Marble's Advent page."],
         'links': [L('Marble Church: Advent and Christmas', 'https://www.marblechurch.org/advent')]},
     ready=["The prelude for brass, choir and organ starts at 6:10 PM, twenty minutes before the service"],
-    train_tip="Take the N, R or W to 28th Street and Broadway, or the 6 to 28th Street, the way Rally would, then walk to Fifth Avenue at 29th Street.",
+    train_tip="Take the N, R or W to 28th Street and Broadway, or the 6 to 28th Street, then walk to Fifth Avenue at 29th Street.",
     rally_says="Rally's advice for Marble: come for the brass at 6:10. It is the part little ears remember on the train home.",
 )
 
@@ -172,7 +172,7 @@ D['plymouth-church-brooklyn-ny'] = dict(
         "The 3 PM Children's Service is the one for families. Plymouth says it is meant for all ages, with carols, the Christmas story and a visit to the nativity, and it streams live if you are watching from home.",
         "Before Christmas Eve, Plymouth invites carolers of all ages to sing through Brooklyn Heights from Beecher Garden, with hot chocolate at the Parsonage after."],
         'links': [L('Plymouth Church: Advent and Christmas', 'https://www.plymouthchurch.org/advent-and-christmas')]},
-    train_tip="Take the 2 or 3 to Clark Street, the way Rally would. It is the closest stop, a short walk through the quiet streets of Brooklyn Heights.",
+    train_tip="Take the 2 or 3 to Clark Street. It is the closest stop, a short walk through the quiet streets of Brooklyn Heights.",
     rally_says="Rally loves a church with history. Before the late service, walk to the Promenade for the skyline, then come back for candles and a silent night.",
 )
 
@@ -196,7 +196,7 @@ D['saint-peters-church-new-york-ny'] = dict(
         "Saint Peter's does not mark a Christmas Eve service as a children's service. The 5 PM Vespers is the early one, a festival of carols and readings from around the world with jazz singer Tabreeca Woodside, which suits families who cannot stay up for the 10:30 PM Mass.",
         "After Christmas, the Three Kings Party on Sunday, January 3 follows the bilingual Mass. The church asks you to reserve a ticket because it expects a large crowd."],
         'links': [L("Saint Peter's: Advent, Christmas and Epiphany", 'https://www.saintpeters.org/parish-life/christmas-2026')]},
-    train_tip="Take the E or M to Lexington Avenue and 53rd Street, the way Rally would. Saint Peter's sits right at that corner.",
+    train_tip="Take the E or M to Lexington Avenue and 53rd Street. Saint Peter's sits right at that corner.",
     rally_says="Rally's pick at Saint Peter's is the 5 PM Vespers. Carols from around the world and a jazz singer in a church is a very New York way to start Christmas.",
 )
 
@@ -227,7 +227,7 @@ D['saint-thomas-church-fifth-avenue-new-york-ny'] = dict(
         "The family event to plan around is the Blessing of the Crèche on Saturday, December 12 at 4 PM, an annual family service where visiting children may come in their own Nativity costumes."],
         'links': [L('The Blessing of the Crèche', 'https://www.saintthomaschurch.org/events/the-blessing-of-the-creche-the-nativity-story-2026-12-12/')]},
     ready=["The church closes from 1 to 3 PM and from 6:30 to 9:30 PM on Christmas Eve, and doors open one hour before each service"],
-    train_tip="Take the E or M to Fifth Avenue and 53rd Street, the way Rally would. You come up right at the church doors.",
+    train_tip="Take the E or M to Fifth Avenue and 53rd Street. You come up right at the church doors.",
     rally_says="Rally says get in line early at Saint Thomas. The doors open an hour before and the Choir of Men and Boys is worth every minute of the wait.",
 )
 
@@ -251,7 +251,7 @@ D['st-bartholomews-church-new-york-ny'] = dict(
           A('Sun, Dec 20 · 5:00 PM', 'Candlelight Carols', 'St. Bart\'s', 'https://stbarts.org/worship/advent-and-christmastide/', 'A candlelit procession and carols, livestreamed'),
           A('Fri, Dec 25 · 11:00 AM', 'Christmas Day Choral Eucharist', 'St. Bart\'s', 'https://stbarts.org/worship/advent-and-christmastide/', 'The only Christmas Day service, livestreamed'),
           A('Thu, Dec 31 · 11:00 PM', 'A Concert to Usher in the New Year', 'St. Bart\'s', 'https://stbarts.org/worship/advent-and-christmastide/', 'Organ recital and a champagne reception at midnight, $20 suggested donation')],
-    train_tip="Take the 6 to 51st Street or the E or M to Lexington Avenue and 53rd Street, the way Rally would, and walk one block west to Park Avenue.",
+    train_tip="Take the 6 to 51st Street or the E or M to Lexington Avenue and 53rd Street, and walk one block west to Park Avenue.",
     rally_says="Rally's favorite St. Bart's moment is the 4 PM pageant. Any child can be in it, so bring a little shepherd and let them join the story.",
 )
 
@@ -270,7 +270,7 @@ D['the-brick-presbyterian-church-new-york-ny'] = dict(
     families={'title': 'For families with children', 'paras': [
         "The 4 PM Children's Christmas Pageant is Brick's family service. Last year's 4 PM service ran about an hour, with the Rev. Dr. Thomas E. Evans telling the Christmas story, so it fits before an early dinner."],
         'links': [L('Brick Church: Christmas Eve and Day services', 'https://www.brickchurch.org/events-1/christmas-eve-day-services-4')]},
-    train_tip="Take the 6 train to 86th Street or 96th Street, the way Rally would, and walk over to Park Avenue at 92nd Street.",
+    train_tip="Take the 6 train to 86th Street or 96th Street, and walk over to Park Avenue at 92nd Street.",
     rally_says="Rally likes the late service at Brick. Prelude music at 9:30, candles at 10, and Park Avenue lit up for the walk home.",
 )
 
@@ -286,7 +286,7 @@ D['the-church-of-the-holy-trinity-new-york-ny'] = dict(
     families={'title': 'For families with children', 'paras': [
         "The 5 PM Family Service is the one for children: carols and a simple celebration of Holy Communion, early in the evening. It is also online on Holy Trinity's Facebook page if someone at home wants to follow along."],
         'links': [L('Holy Trinity: Christmas schedule', 'https://www.holytrinity-nyc.org/christmas-schedule-2026')]},
-    train_tip="Take the 4, 5 or 6 to 86th Street and Lexington Avenue, or the Q to 86th Street and Second Avenue, the way Rally would, then walk to East 88th Street.",
+    train_tip="Take the 4, 5 or 6 to 86th Street and Lexington Avenue, or the Q to 86th Street and Second Avenue, then walk to East 88th Street.",
     rally_says="Rally says peek at the garden when you arrive. Holy Trinity's buildings wrap around it, and it is a calm spot before a busy night.",
 )
 
@@ -297,7 +297,7 @@ D['the-first-baptist-church-in-the-city-of-new-york-ny'] = dict(
     svc_notes={'18:00': "The church calendar lists the Christmas Eve service from 6 to 8 PM at 265 West 79th Street, on the northwest corner of 79th and Broadway."},
     langs={},
     watch={'url': 'https://www.firstnyc.org/sermons', 'label': 'First Baptist sermons', 'note': 'First Baptist posts sermons on its site. It has not said whether Christmas Eve will stream.'},
-    train_tip="Take the 1 train to 79th Street, the way Rally would. You come up at the church's own corner of Broadway.",
+    train_tip="Take the 1 train to 79th Street. You come up at the church's own corner of Broadway.",
     rally_says="Rally's tip for First Baptist: the service runs until about 8, so plan dinner after, and the Upper West Side has plenty of places to warm up.",
 )
 
@@ -312,7 +312,7 @@ D['the-riverside-church-new-york-ny'] = dict(
             'regular': "Last year both its family service and its evening Lessons and Carols went out live on its YouTube channel."},
     watch={'url': 'https://www.trcnyc.org/watch/', 'label': 'Riverside watch page', 'note': ''},
     also=[A('Weekdays through Sun, Dec 13', 'Holiday Gift Drive', 'The Riverside Church', 'https://www.trcnyc.org/event/holiday-gift-drive/2026-12-08/')],
-    train_tip="Take the 1 train to 116th Street, the way Rally would, walk north on Broadway to 120th Street and turn west to Claremont Avenue.",
+    train_tip="Take the 1 train to 116th Street, walk north on Broadway to 120th Street and turn west to Claremont Avenue.",
     rally_says="Rally says look up when you get to Riverside. The tower is hard to miss, and it makes a fine landmark to point out to a small person.",
 )
 
@@ -341,7 +341,7 @@ D['saint-augustine-saint-francis-xavier-brooklyn-ny'] = dict(
         'links': [L('Saint Augustine and Saint Francis Xavier: Christmas Mass times', 'https://sasfx.org/christmas-mass-times')]},
     ready=["The Vigil Mass and Midnight Mass are at two different churches on Sixth Avenue, Saint Augustine and Saint Francis Xavier"],
     transit="The R stops at Union Street on Fourth Avenue, two avenues from Saint Francis Xavier at Carroll Street. For Saint Augustine at Sterling Place, the B and Q stop at 7th Avenue on Flatbush Avenue.",
-    train_tip="Take the R to Union Street, the way Rally would, and walk up the hill to Sixth Avenue. Park Slope is lovely at night with the brownstones lit for Christmas.",
+    train_tip="Take the R to Union Street, and walk up the hill to Sixth Avenue. Park Slope is lovely at night with the brownstones lit for Christmas.",
     rally_says="Rally says the Midnight Mass is worth staying up for. An hour of Christmas music first, then Mass at midnight, and Christmas morning starts on the walk home.",
 )
 
@@ -358,7 +358,7 @@ D['fifth-avenue-presbyterian-church-new-york-ny'] = dict(
     families={'title': 'For families with children', 'paras': ["The 4 PM Christmas Eve Family Service is the one for children. The church says it follows its Chapel Church style, a welcoming space for children and adults alike, with fun music and the story of Jesus's birth."],
               'links': [L('Fifth Avenue Presbyterian: Christmas Eve Family Service', 'https://www.fapc.org/sermon/christmas-eve-family-service-2026')]},
     transit="The E and M stop at Fifth Avenue and 53rd Street, and the N, R and W stop at Fifth Avenue and 59th Street, both a short walk to West 55th Street.",
-    train_tip="Take the E or M to Fifth Avenue and 53rd Street, the way Rally would, and walk two blocks up Fifth Avenue.",
+    train_tip="Take the E or M to Fifth Avenue and 53rd Street, and walk two blocks up Fifth Avenue.",
     rally_says="Rally's pick for little ones is the 4 PM family service. Then walk a block or two up Fifth Avenue to see the window displays.",
 )
 
@@ -380,7 +380,7 @@ D['grace-church-new-york-ny'] = dict(
               "On Sundays Grace runs a staffed nursery for ages 0 to 4 and a Children's Chapel for ages 5 and up."],
               'links': [L('Grace Church leaflet with the Christmas schedule (PDF)', 'https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf')]},
     transit="The 6 stops at Astor Place and the R and W at 8th Street and Broadway, both a short walk to Broadway at 10th Street. The 4, 5, 6, L, N, Q, R and W stop at Union Square.",
-    train_tip="Take the R or W to 8th Street, the way Rally would, and walk two blocks up Broadway to the church.",
+    train_tip="Take the R or W to 8th Street, and walk two blocks up Broadway to the church.",
     rally_says="Rally says come at 3:30 for the pageant. The friendly beasts are the best part, and the doors open half an hour early.",
 )
 
@@ -400,7 +400,7 @@ D['church-of-st-ignatius-loyola-new-york-ny'] = dict(
               'links': [L('St. Ignatius Loyola: Christmas events', 'https://ignatius.nyc/events/category/christmas/')]},
     ready=["The Parish House closes at 11:30 PM on Christmas Eve"],
     transit="The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a short walk to Park Avenue at 84th Street.",
-    train_tip="Take the 4, 5 or 6 to 86th Street, the way Rally would, and walk two blocks south and one block west to Park Avenue.",
+    train_tip="Take the 4, 5 or 6 to 86th Street, and walk two blocks south and one block west to Park Avenue.",
     rally_says="Rally says the 4 PM Family Mass is the one for small paws. If you stay up late, the Midnight Mass is livestreamed for anyone at home.",
 )
 
@@ -417,7 +417,7 @@ D['west-end-collegiate-church-new-york-ny'] = dict(
     families={'title': 'For families with children', 'paras': ["West End's Christmas Pageant is part of Sunday worship on December 20. On Christmas Eve the church holds one service, at 5 PM, early enough for young children."],
               'links': [L('West End Church: December calendar', 'https://www.westendchurch.org/calendar?view=calendar&month=12-2026')]},
     transit="The 1 train stops at 79th Street and Broadway, a short walk to West 77th Street and West End Avenue.",
-    train_tip="Take the 1 train to 79th Street, the way Rally would, and walk two blocks down to West End Avenue at 77th Street.",
+    train_tip="Take the 1 train to 79th Street, and walk two blocks down to West End Avenue at 77th Street.",
     rally_says="Rally likes a 5 PM Christmas Eve. Church, then home for dinner, and still time to leave cookies out.",
 )
 
@@ -432,7 +432,7 @@ D['danish-seamens-church-brooklyn-ny'] = dict(
     families={'title': 'For families with children', 'paras': ["The service is at 2 PM and lasts about an hour, a gentle fit for children. It is in Danish, with carols many Danish families know."],
               'links': [L("Danish Seamen's Church: Julegudstjeneste", 'https://www.dskny.org/b/julegudstjeneste-5244819')]},
     transit="The 2 and 3 stop at Clark Street, a few minutes' walk from Willow Street in Brooklyn Heights.",
-    train_tip="Take the 2 or 3 to Clark Street, the way Rally would, and walk over to Willow Street.",
+    train_tip="Take the 2 or 3 to Clark Street, and walk over to Willow Street.",
     rally_says="Rally loves a Christmas in Danish. Glædelig jul, and stay for a walk along the Brooklyn Heights Promenade after.",
 )
 
@@ -442,9 +442,215 @@ D['metropolitan-baptist-church-brooklyn-ny'] = dict(
     svc_notes={'18:00': "A candlelight service from 6 to 6:45 PM."},
     langs={},
     transit="The D train stops at 18th Avenue on the West End line, a short walk from 84th Street.",
-    train_tip="Take the D train to 18th Avenue, the way Rally would, and walk over to 84th Street.",
+    train_tip="Take the D train to 18th Avenue, and walk over to 84th Street.",
     rally_says="Rally says a 45 minute candlelight service is just right for small paws.",
 )
+
+S = L
+
+# ---------- Dec 7: content that only this church's page has (uniqueness rule, 80%+). Facts from each church's own site. ----------
+U = {}
+U['fifth-avenue-presbyterian-church-new-york-ny'] = dict(
+    story={'title': "A red sandstone church on Fifth Avenue since 1875", 'paras': [
+        "The congregation began on November 6, 1808, as the Presbyterian Church in Cedar Street, in lower Manhattan. It moved three times before settling at Fifth Avenue and 55th Street in 1875, and its Victorian Gothic church of New Jersey red sandstone is older than St. Patrick's Cathedral and the Plaza Hotel.",
+        "When the clock tower was finished in 1876, its 286 foot steeple made the church the tallest building in Manhattan. The original clockworks still run and are wound by hand once a week. There are no bells up there: St. Luke's Hospital stood next door when the church was built, and the congregation did not want to disturb the patients.",
+        "The Sanctuary has room for more than 1,800 people. It hosted the 1910 wedding of Theodore Roosevelt Jr. and, in 1965, Duke Ellington's recording of A Concert of Sacred Music."],
+        'source': S("Fifth Avenue Presbyterian: A Brief History", "https://www.fapc.org/history")},
+    know=[{'h': "Who is preaching", 'p': "All three Christmas Eve services share one sermon title, Full of Grace and Truth, on John 1:9 to 14. The Rev. Werner Ramirez preaches at the 4 PM Family Service, and the Rev. Dr. Scott Black Johnston at 7:30 and 11 PM.", 'src': S("Advent and Christmas at Fifth Avenue", "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026")},
+          {'h': "Which one is online", 'p': "Only the 7:30 PM Early Evening service is listed for the Sanctuary and livestream. The 4 PM and 11 PM services are in the Sanctuary only.", 'src': S("Advent and Christmas at Fifth Avenue", "https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026")},
+          {'h': "Coming by car", 'p': "The church has an arrangement with the garage at 51 West 56th Street: up to three hours for $16. Give your phone number or email at the 55th Street reception desk and you get a QR code for the garage.", 'src': S("Fifth Avenue Presbyterian: Directions", "https://www.fapc.org/visit")}],
+    also=[A('Sun, Dec 13 · 11:00 AM', "Children's Christmas Pageant", 'Sanctuary and livestream', 'https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026', 'At the Third Sunday of Advent service'),
+          A('Wed, Dec 16 · 6:30 PM', 'Blue Christmas', 'Kirkland Chapel and livestream', 'https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026', 'A quiet service of meditation and contemplation'),
+          A('From Sun, Nov 22', 'Emmanuel: God\'s Many Advents', 'Chesnut Gallery', 'https://www.fapc.org/news/post/copy-advent-and-christmas-at-fifth-avenue-2026', 'An interactive Advent art exhibit')],
+    faq_extra=[["Why does Fifth Avenue Presbyterian have no church bells?", "When the church was built in the 1870s, St. Luke's Hospital was next door, and the congregation worried bells would disturb the patients. The clock tower has its original clockworks instead, still wound by hand each week."]],
+    families={'title': "The 4 PM Family Service", 'paras': ["Fifth Avenue's 4 PM service is built for children. The church says it follows its Chapel Church style, with lively music and the story of Jesus's birth, and the Rev. Werner Ramirez preaches. If your children like to see a pageant, the church's Children's Christmas Pageant is earlier, at the 11 AM service on Sunday, December 13."],
+              'links': [L('Fifth Avenue Presbyterian: Christmas Eve Family Service', 'https://www.fapc.org/sermon/christmas-eve-family-service-2026')]},
+    train_tip="From the E or M at 53rd Street, it is two blocks north on Fifth Avenue to the red sandstone tower at 55th.",
+)
+U['west-end-collegiate-church-new-york-ny'] = dict(
+    story={'title': "A Dutch church on West End Avenue", 'paras': [
+        "West End is part of the Collegiate Church of New York, which traces its start to Dutch settlers worshiping in a loft above a gristmill in New Amsterdam in 1628. The millstones from that mill are in the church's vestibule. Its sister churches are Middle Church in the East Village and Marble Church in NoMad.",
+        "The church went up in 1891 and 1892 on West End Avenue at 77th Street, a site it shares with Collegiate School. Architect Robert W. Gibson modeled it on the 1606 Vleeshal, the old meat hall in Haarlem, in long brown Roman brick trimmed with buff terra cotta.",
+        "Look up at the round window in the south gable: it carries the coats of arms of the Dutch provinces of the Union of Utrecht beside the symbols of the United States and of New York. Three of the church's windows are from the Tiffany studios."],
+        'source': S("West End Church: Our History", "https://www.westendchurch.org/our-history")},
+    know=[{'h': "One service, at 5", 'p': "West End holds a single Christmas Eve service, at 5 PM, listed on its worship page.", 'src': S("West End Church: Worship", "https://www.westendchurch.org/worship")},
+          {'h': "Music on Sundays", 'p': "A volunteer sanctuary choir with professional soloists sings every Sunday, and hymns old and new are part of each service, the church says.", 'src': S("West End Church: Music and Arts", "https://www.westendchurch.org/music-and-arts")},
+          {'h': "Pastor", 'p': "The Rev. William Critzman has led West End since 2018 and is the 58th Senior Minister of the Collegiate Church.", 'src': S("West End Church: Who We Are", "https://www.westendchurch.org/who-we-are")}],
+    faq_extra=[["What denomination is West End Collegiate Church?", "In November 2024 its members voted to affiliate with the United Church of Christ. It remains part of the Collegiate Church of New York, which keeps its Reformed Church in America ties and Dutch heritage."]],
+    families={'title': "West End's pageant and a 5 PM Christmas Eve", 'paras': ["West End's Christmas Pageant is part of Sunday worship on December 20, with backdrops the church says its own artists help paint. On Christmas Eve the one service is at 5 PM, early enough for young children to be home for dinner."],
+              'links': [L('West End Church: Worship', 'https://www.westendchurch.org/worship')]},
+    train_tip="Ride the 1 to 79th Street, then walk two blocks south and one block west to West End Avenue at 77th.",
+)
+U['church-of-st-ignatius-loyola-new-york-ny'] = dict(
+    story={'title': "A Jesuit church on Park Avenue", 'paras': [
+        "St. Ignatius was founded in 1851 by Irish immigrants who had fled the famine and settled in Yorkville. The Jesuits took over the parish in 1866, and the present limestone church, a classical take on 17th century Italian churches, was dedicated on December 11, 1898 and finished in 1900, with marble, mosaics and pink granite columns inside.",
+        "Its N.P. Mander organ, dedicated in 1993, weighs 30 tons and has about 5,000 pipes, the largest tracker organ in New York, the parish says. The church is a New York City Landmark and has been on the National Register of Historic Places since 1980."],
+        'source': S("St. Ignatius Loyola: Our History", "https://ignatius.nyc/our-parish/our-history/")},
+    know=[{'h': "Midnight Mass, online", 'p': "After the 4, 6 and 8 PM Masses, Midnight Mass is livestreamed. The 10 AM Mass on Christmas Day is livestreamed too.", 'src': S("St. Ignatius: Christmas Observance", "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/")},
+          {'h': "Parish House hours", 'p': "The Parish House at 980 Park Avenue closes at 11:30 PM on Christmas Eve and at 1 PM on Christmas Day.", 'src': S("St. Ignatius: Christmas Observance", "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/")},
+          {'h': "Follow the Star", 'p': "The parish's Christmas concerts, on December 13 and 20 at 3 PM, bring Margaret Bonds' Ballad of the Brown King, O Holy Night and the Hallelujah Chorus, with carols to sing. The parish says they sell out quickly.", 'src': S("St. Ignatius: Follow the Star", "https://ignatius.nyc/music/concerts/follow-star/")}],
+    faq_extra=[["Is there a Midnight Mass at St. Ignatius Loyola?", "Yes. Midnight Mass follows the 8 PM Vigil Mass and is livestreamed."]],
+    families={'title': "Children at St. Ignatius", 'paras': ["St. Ignatius sets aside its 4 PM Mass on Christmas Eve as the Family Mass. Two weeks before, on Sunday, December 13, the parish holds Bambinelli Sunday at 11 AM, when children bring the baby Jesus from their home nativity to be blessed, and the Wallace Hall Christmas Pageant at noon."],
+              'links': [L('St. Ignatius: Christmas events', 'https://ignatius.nyc/events/category/christmas/')]},
+    train_tip="The 4, 5 and 6 stop at 86th Street and Lexington; from there it is a short walk to Park Avenue at 84th.",
+)
+U['danish-seamens-church-brooklyn-ny'] = dict(
+    story={'title': "New York's Danish church", 'paras': [
+        "The Danish Seamen's Church began with a service on July 10, 1878, held by Rasmus Andersen for Danish sailors and emigrants. Two people came. One was Jacob A. Riis, who became a lifelong friend of the church. Andersen served as its pastor for 46 years.",
+        "The church moved to 102 Willow Street in Brooklyn Heights in 1958. Today it is the Danish national church in the United States, open to anyone with ties to Denmark, under the Bishop of Copenhagen.",
+        "Above the altar is a glass mosaic by the Danish artist Maja Lisa Engelhardt, unveiled in 2011. It shows the risen Jesus on the shore, not yet recognized by his disciples."],
+        'source': S("Danish Seamen's Church: History", "https://www.dskny.org/om-kirken/historie")},
+    know=[{'h': "In Danish, one hour", 'p': "Julegudstjeneste is on Thursday, December 24, from 2 to 3 PM.", 'src': S("Danish Seamen's Church: Julegudstjeneste", "https://www.dskny.org/b/julegudstjeneste-5244819")},
+          {'h': "Parking and ferries", 'p': "Parking is hard in Brooklyn Heights on weekends, the church says, and points to Central Parking between Cadman Plaza and Henry Street and Smart Park at 89 Cadman Plaza West. By ferry, get off at Dumbo and walk about 500 yards.", 'src': S("Danish Seamen's Church: Christmas Fair", "https://www.dskny.org/christmas-fair")}],
+    faq_extra=[["Is the Danish Seamen's Church Christmas service in English?", "It is a Danish service, Julegudstjeneste, at 2 PM on Christmas Eve."]],
+    families={'title': "A Danish Christmas afternoon", 'paras': ["At 2 PM and about an hour long, the Danish service leaves the evening free for a Danish juleaften at home. Families who came to the church's Christmas Fair in November will know the hall: the fair sold Danish candy, Christmas calendars, pork roast and cherry sauce for risalamande."],
+              'links': [L("Danish Seamen's Church: Christmas Fair", 'https://www.dskny.org/christmas-fair')]},
+    train_tip="Get off the 2 or 3 at Clark Street and walk three short blocks to Willow Street.",
+)
+U['metropolitan-baptist-church-brooklyn-ny'] = dict(
+    story={'title': "On the site of New Utrecht", 'paras': [
+        "The Dutch community of New Utrecht was founded in 1652 on the very property where Metropolitan Baptist meets. The cemetery next door had its first burial in 1654, and a Dutch Reformed church stood here from 1657.",
+        "The present building went up in 1897 for a German Lutheran congregation, St. John's Lutheran, according to the cornerstone on the bell tower. Metropolitan bought it in 1974, and the congregation became a Reformed Baptist church in the early 1980s."],
+        'source': S("Metropolitan Baptist Church: Who We Are", "https://www.mbcbrooklyn.org/about")},
+    know=[{'h': "Forty five minutes by candlelight", 'p': "The Christmas Eve Candlelight Service runs from 6 to 6:45 PM.", 'src': S("Metropolitan Baptist Church: Events", "https://www.mbcbrooklyn.org/events")},
+          {'h': "Come as you are", 'p': "No one dresses up, the church says, and visitors are not asked to speak, read, pray aloud or give.", 'src': S("Metropolitan Baptist Church: Plan your visit", "https://www.mbcbrooklyn.org/plan")}],
+    faq_extra=[["How long is the Christmas Eve service at Metropolitan Baptist?", "45 minutes, from 6 to 6:45 PM."]],
+    families={'title': "Children at Metropolitan Baptist", 'paras': ["On Sundays, Metropolitan Baptist keeps children with their parents for the singing, then children 6 to 12 go to children's church, with a preschool class and a nursery for the youngest. The Christmas Eve service is 45 minutes long."],
+              'links': [L('Metropolitan Baptist Church: Plan your visit', 'https://www.mbcbrooklyn.org/plan')]},
+    train_tip="The D stops at 18th Avenue, and the church is a short walk away at 84th Street.",
+)
+U['grace-church-new-york-ny'] = dict(
+    story={'title': "Renwick's Gothic church at the bend in Broadway", 'paras': [
+        "Grace Church held its first service on December 21, 1808, at Broadway and Rector Street. As the city moved north, the parish bought part of Henry Brevoort Jr.'s apple orchard at Broadway and 10th Street, and the church there was consecrated on March 7, 1846.",
+        "Its architect, James Renwick Jr., was a young civil engineer who had never built anything so grand; he drew the Gothic design mostly from books. The first steeple was wood, replaced in marble in 1883, and most of the 46 stained glass windows came after Catharine Lorillard Wolfe gave the great Te Deum window."],
+        'source': S("Grace Church: History", "https://gracechurchnyc.org/about/history/")},
+    know=[{'h': "Step-free entry", 'p': "Grace offers accessible entry whenever it is open. Come to the 802 Broadway entrance, where ushers take you to the accessible north entrance, and accessible restrooms are on site.", 'src': S("Grace Church: Visit", "https://gracechurchnyc.org/visit/")},
+          {'h': "An audio tour", 'p': "A free phone tour of the windows, the Bicentennial Organ and famous parishioners plays at (917) 791-5000. Walk clockwise around the church as it plays.", 'src': S("Grace Church: Architecture", "https://gracechurchnyc.org/about/architecture/")}],
+    faq_extra=[["When does Grace Church open for the Christmas Pageant?", "Doors open at 3:30 PM for the 4 PM pageant."]],
+    train_tip="From Union Square (4, 5, 6, L, N, Q, R, W), walk south on Broadway; Grace is on the left between 10th and 11th.",
+)
+for _cid, _u in U.items():
+    D[_cid].update(_u)
+
+
+# Churches that already have a story and notes: add to them (kept in order, never duplicated).
+U2 = {}
+U2['the-brick-presbyterian-church-new-york-ny'] = dict(
+    story_add=["Brick has a particular claim on Christmas. Henry van Dyke, its pastor from 1883, wrote the words of Joyful, Joyful We Adore Thee and the Christmas tale The Story of the Other Wise Man, and the church credits him with starting to keep Christmas Day as a church holiday.",
+               "During the Revolutionary War the British took over the first building, on Beekman Street, as a hospital and later a prison. The congregation moved to Fifth Avenue and 37th Street in 1858 and to Park Avenue in 1940."],
+    story_src=S("Brick Church: History and Archives", "https://www.brickchurch.org/history-archives"),
+    know_add=[{'h': "Two organs and a Steinway", 'p': "The Sanctuary organ is a 2005 Casavant Frères, the Chapel organ a 1996 Guilbault-Thérien, and a restored 1898 Steinway C grand stands in the Sanctuary. The Chancel Choir sings at the Christmas services, led by Minister of Music Raymond Nagem.", 'src': S("Brick Church: Ministry of Music", "https://www.brickchurch.org/ministry-of-music")},
+              {'h': "The angel tree", 'p': "Brick's Be an Angel toy drive asks you to take an angel ornament from the tree, buy a gift for the child it represents and bring it to the Garden Room by December 11, or give online.", 'src': S("Brick Church: Be an Angel This Christmas", "https://www.brickchurch.org/post/be-an-angel-this-christmas-toy-drive")}],
+    faq_add=[["Who wrote Joyful, Joyful We Adore Thee?", "Henry van Dyke, pastor of the Brick Church from 1883. He also wrote The Story of the Other Wise Man."]],
+)
+U2['the-first-baptist-church-in-the-city-of-new-york-ny'] = dict(
+    know_add=[{'h': "Caroling first", 'p': "Three days before Christmas Eve, on Monday, December 21, the church goes Christmas caroling from 5:30 to 7 PM.", 'src': S("First Baptist: Events", "https://www.firstnyc.org/events")},
+              {'h': "The pastor", 'p': "Harry Fujiwara has been pastor of First Baptist since September 2019, after six years as an associate pastor at North Shore Baptist Church in Bayside, Queens.", 'src': S("First Baptist: Our Pastors", "https://www.firstnyc.org/our-pastors")}],
+    also=[A('Mon, Dec 21 · 5:30 PM', 'Christmas Caroling', 'First Baptist Church', 'https://www.firstnyc.org/events', 'Until 7 PM')],
+)
+U2['saint-peters-church-new-york-ny'] = dict(
+    story_add=["The church you walk into dates from 1977, designed by Hugh Stubbins and Easley Hamner with Lella and Massimo Vignelli, and a city landmark since 2016. It stands free inside a block that runs from Lexington to Third Avenue between 53rd and 54th Streets. The floor and baptismal font are Caledonia granite, the furnishings red oak and steel, and everything moves, so the room can turn into a concert hall or a theater."],
+    story_src=S("Saint Peter's Church: The Space", "https://www.saintpeters.org/the-space"),
+)
+U2['christ-church-nyc-united-methodist-new-york-ny'] = dict(
+    story_add=["The church you see was dedicated in 1933, when the Madison Avenue Methodist Episcopal Church joined the 61st Street Church, which began in 1863 as a Sunday school in a hall above a Third Avenue saloon. Its pastor, Dr. Ralph W. Sockman, wanted a church for people of all communions, and the Byzantine sanctuary was built in marble and mosaic.",
+               "In the apse mosaics are the words of the church's mission: to love God above all things and our neighbors as ourselves."],
+    story_src=S("Christ Church NYC: Our History", "https://www.christchurchnyc.online/our-history"),
+    know_add=[{'h': "A tour after church", 'p': "Christ Church gives tours of the sanctuary on the second Sunday of each month, after the 11 AM service, starting in the pews in front of the pulpit.", 'src': S("Christ Church NYC: Our History", "https://www.christchurchnyc.online/our-history")}],
+)
+U2['the-church-of-the-holy-trinity-new-york-ny'] = dict(
+    story_add=["Serena Rhinelander bought extra land toward 87th Street so the church could be set back behind a lawn and trees. In 1899 the New York Evening Post called the garden a park for the surrounding tenements.",
+               "The open bell tower rises 150 feet from the center of the block, crowned with terra-cotta finials, fleurs de lis and 15 gargoyles. A cloister links the rectory, the church and St. Christopher's House, so you can walk the whole complex without going outside."],
+    story_src=S("Holy Trinity: Architecture", "https://www.holytrinity-nyc.org/architecture"),
+)
+U2['church-of-the-heavenly-rest-new-york-ny'] = dict(
+    story_add=["Heavenly Rest was born after the Civil War: its first services were held at the Rutgers Female Institute on 42nd Street and Fifth Avenue. As Midtown filled with offices, the parish moved north, and the new church opened on Easter Day, March 31, 1929, a few months before the Depression. Mayor Fiorello LaGuardia worshiped there.",
+               "On August 7, 1993, a fire in the chancel destroyed the organ console and choir stalls. The stained glass survived, and the church took a year to restore."],
+    story_src=S("Heavenly Rest: Our History", "https://www.heavenlyrest.org/our-history-long-view"),
+)
+U2['st-bartholomews-church-new-york-ny'] = dict(
+    story_add=["Before Park Avenue, St. Bart's stood at Madison Avenue and 44th Street in a church by James Renwick, with a triple portal by Stanford White. Bertram Goodhue designed the present church, and the parish moved in in 1918, bringing the White portal along.",
+               "Music has long been part of St. Bart's. In 1905 it brought Leopold Stokowski from Europe to direct its choir, before he became one of the world's great conductors."],
+    story_src=S("St. Bart's: History and Architecture", "https://stbarts.org/connect/history-and-architecture/"),
+)
+U2['west-end-collegiate-church-new-york-ny'] = dict(
+    know_add=[{'h': "Inside the church", 'p': "The large octagonal pulpit has a carved oak base with the arms of the Reformed Church, and the carved oak pulpit chairs are in the Old Dutch style, as the 1893 yearbook describes them.", 'src': S("West End Church: Our History", "https://www.westendchurch.org/our-history")}],
+)
+for _cid, _u in U2.items():
+    _f = os.path.join(P, _cid + '.json'); _p = json.load(open(_f)) if os.path.exists(_f) else {}
+    _d = D[_cid]
+    if 'story_add' in _u:
+        _st = dict(_d.get('story') or _p.get('story') or {}); _paras = list(_st.get('paras') or [])
+        _paras += [x for x in _u['story_add'] if x not in _paras]; _st['paras'] = _paras
+        _st.setdefault('sources', []); 
+        if _u['story_src'] not in _st['sources'] and _u['story_src'] != _st.get('source'): _st['sources'] = _st['sources'] + [_u['story_src']]
+        _d['story'] = _st
+    if 'know_add' in _u:
+        _k = list(_d.get('know') or _p.get('know') or []); _hs = [k['h'] for k in _k]
+        _d['know'] = _k + [k for k in _u['know_add'] if k['h'] not in _hs]
+    if 'faq_add' in _u:
+        _q = list(_d.get('faq_extra') or _p.get('faq_extra') or []); _d['faq_extra'] = _q + [q for q in _u['faq_add'] if q not in _q]
+    if 'also' in _u:
+        _a = list(_d.get('also') or _p.get('also') or []); _d['also'] = _a + [a for a in _u['also'] if a not in _a]
+
+
+# Dec 7, second pass: a little more for the pages closest to the line, so each clears 80% with room.
+U3 = {}
+U3['the-brick-presbyterian-church-new-york-ny'] = dict(
+    story_add=["Gardiner Spring, called in 1810 straight out of seminary, gave Brick its first full choir and the church bell it still has, and led the move to Fifth Avenue."],
+    story_src=S("Brick Church: History and Archives", "https://www.brickchurch.org/history-archives"),
+    know_add=[{'h': "Children in the choir", 'p': "Brick's Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons, sing on Sundays and lead songs at the Park Avenue Tree Lighting.", 'src': S("Brick Church: Ministry of Music", "https://www.brickchurch.org/ministry-of-music")}],
+    faq_add=[["Does Brick Church have a children's choir?", "Yes. The Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons and sing on Sundays and at the Park Avenue Tree Lighting."]],
+)
+U3['saint-peters-church-new-york-ny'] = dict(
+    story_add=["Inside is Louise Nevelson's Chapel of the Good Shepherd, finished in 1977: a whole room of white sculpture, now being restored, that the chapel's keepers call a harbor for the spirit.",
+               "Jazz came with Pastor John Garcia Gensel, who started Jazz Vespers in 1965 for musicians who played until 4 AM and could not make a 9 AM service. It has met at Saint Peter's every week since May 15, 1966."],
+    story_src=S("Saint Peter's: Jazz at 60", "https://www.saintpeters.org/jazz60"),
+    know_add=[{'h': "Step-free entrance", 'p': "Use the Lexington Avenue entrance, which is wheelchair accessible. An elevator serves the three main floors, and accessible restrooms are on Lower Level 1.", 'src': S("Saint Peter's: Visit", "https://www.saintpeters.org/visitchurch")}],
+)
+U3['the-first-baptist-church-in-the-city-of-new-york-ny'] = dict(
+    families={'title': "Children at First Baptist", 'paras': ["On Sundays First Baptist runs a nursery for ages 0 to 2 and children's church for ages 3 to 6, with screened and trained helpers. The Christmas Eve service is listed from 6 to 8 PM, so younger children may want a nap first."],
+              'links': [L('First Baptist: What to Expect', 'https://www.firstnyc.org/what-to-expect')]},
+    faq_add=[["Does First Baptist go Christmas caroling?", "Yes, on Monday, December 21, from 5:30 to 7 PM."]],
+)
+U3['christ-church-nyc-united-methodist-new-york-ny'] = dict(
+    faq_add=[["Can you tour Christ Church NYC?", "Yes. Tours of the sanctuary start after the 11 AM service on the second Sunday of each month, and the office can arrange group tours at other times."]],
+)
+U3['church-of-st-ignatius-loyola-new-york-ny'] = dict(
+    faq_add=[["How big is the organ at St. Ignatius Loyola?", "The N.P. Mander organ, dedicated in 1993, has about 5,000 pipes and weighs 30 tons. The parish calls it the largest tracker organ in New York."]],
+)
+U3['the-riverside-church-new-york-ny'] = dict(
+    know_add=[{'h': "Walk the labyrinth", 'p': "On the floor of the chancel is a labyrinth adapted from the medieval maze at Chartres, the cathedral Riverside is modeled on.", 'src': S("Riverside Church: History", "https://www.trcnyc.org/history")}],
+    faq_add=[["How tall is Riverside Church?", "Its 20 floor tower rises 392 feet, the tallest church in the United States, the church says. The first service was held on October 5, 1930."]],
+)
+U3['west-end-collegiate-church-new-york-ny'] = dict(
+    faq_add=[["Where are the millstones at West End Collegiate Church?", "In the vestibule. They come from the New Amsterdam gristmill whose loft held the Collegiate Church's first services in 1628."]],
+)
+U3['the-church-of-the-holy-trinity-new-york-ny'] = dict(
+    faq_add=[["Does Holy Trinity have a garden?", "Yes. The church sits back from East 88th Street behind a garden, which the New York Evening Post in 1899 called a park for the surrounding tenements."]],
+)
+U3['st-bartholomews-church-new-york-ny'] = dict(
+    faq_add=[["Who designed St. Bart's on Park Avenue?", "Bertram Goodhue. The parish moved in in 1918, keeping the Stanford White portal from its old church on Madison Avenue."]],
+)
+U3['church-of-the-heavenly-rest-new-york-ny'] = dict(
+    faq_add=[["When was the Church of the Heavenly Rest built?", "The church at 1085 Fifth Avenue opened on Easter Day, March 31, 1929."]],
+)
+for _cid, _u in U3.items():
+    _f = os.path.join(P, _cid + '.json'); _p = json.load(open(_f)) if os.path.exists(_f) else {}
+    _d = D[_cid]
+    if 'families' in _u: _d['families'] = _u['families']
+    if 'story_add' in _u:
+        _st = dict(_d.get('story') or _p.get('story') or {}); _paras = list(_st.get('paras') or [])
+        _paras += [x for x in _u['story_add'] if x not in _paras]; _st['paras'] = _paras
+        _srcs = list(_st.get('sources') or [])
+        if _u['story_src'] not in _srcs and _u['story_src'] != _st.get('source'): _srcs.append(_u['story_src'])
+        _st['sources'] = _srcs; _d['story'] = _st
+    if 'know_add' in _u:
+        _k = list(_d.get('know') or _p.get('know') or []); _hs = [k['h'] for k in _k]
+        _d['know'] = _k + [k for k in _u['know_add'] if k['h'] not in _hs]
+    if 'faq_add' in _u:
+        _q = list(_d.get('faq_extra') or _p.get('faq_extra') or []); _d['faq_extra'] = _q + [q for q in _u['faq_add'] if q not in _q]
+
 
 BAD = re.compile(r'[–—!]| - |magical', re.I)
 for cid, keys in D.items():

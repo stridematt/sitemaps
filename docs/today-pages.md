@@ -167,6 +167,8 @@ The wide image becomes the page's `og:image`, `twitter:image` and `primaryImageO
 
 ## Moving a city's today page into the new link architecture (Dec 7 2026, NYC first)
 
+**Full step-by-step: [docs/weekend-page-playbook.md](weekend-page-playbook.md).**
+
 `/christmas-events/new-york-ny/this-weekend` now lives at `/new-york-events/new-york-city/best-christmas-activities/this-weekend`.
 
 * **Which cities:** `WK_MOVED` in `worker/src/index.js`. A city goes in only after its city page has moved (the `pages`

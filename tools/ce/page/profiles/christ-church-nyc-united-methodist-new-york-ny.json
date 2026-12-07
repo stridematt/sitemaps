@@ -11,12 +11,15 @@
     "title": "A Methodist church on the corner of Park and 60th",
     "paras": [
       "Christ Church stands on the northwest corner of Park Avenue and 60th Street. It is a Methodist congregation, part of the movement John Wesley began at Oxford in 1729, and it describes itself as a Reconciling Congregation that is open and affirming of LGBTQIA+ people.",
-      "On a normal Sunday the church worships at 11 AM with a professional choir and holds communion once a month. It streams worship and keeps the video up afterward for anyone who wants to watch again."
+      "On a normal Sunday the church worships at 11 AM with a professional choir and holds communion once a month. It streams worship and keeps the video up afterward for anyone who wants to watch again.",
+      "The church you see was dedicated in 1933, when the Madison Avenue Methodist Episcopal Church joined the 61st Street Church, which began in 1863 as a Sunday school in a hall above a Third Avenue saloon. Its pastor, Dr. Ralph W. Sockman, wanted a church for people of all communions, and the Byzantine sanctuary was built in marble and mosaic.",
+      "In the apse mosaics are the words of the church's mission: to love God above all things and our neighbors as ourselves."
     ],
     "source": {
       "label": "Christ Church NYC: Our History",
       "url": "https://www.christchurchnyc.online/our-history"
-    }
+    },
+    "sources": []
   },
   "know": [
     {
@@ -33,6 +36,14 @@
       "src": {
         "label": "Christ Church NYC: Events",
         "url": "https://www.christchurchnyc.online/events"
+      }
+    },
+    {
+      "h": "A tour after church",
+      "p": "Christ Church gives tours of the sanctuary on the second Sunday of each month, after the 11 AM service, starting in the pews in front of the pulpit.",
+      "src": {
+        "label": "Christ Church NYC: Our History",
+        "url": "https://www.christchurchnyc.online/our-history"
       }
     }
   ],
@@ -88,6 +99,10 @@
     [
       "Does Christ Church livestream its services?",
       "Christ Church livestreams its Sunday worship and keeps the video up afterward. Its pages do not say whether the Christmas Eve services will be streamed, so check with the church."
+    ],
+    [
+      "Can you tour Christ Church NYC?",
+      "Yes. Tours of the sanctuary start after the 11 AM service on the second Sunday of each month, and the office can arrange group tours at other times."
     ]
   ],
   "ready": [
@@ -124,7 +139,7 @@
     "basis": "Christ Church's event page for the 6:30 PM service says a livestream will be available.",
     "regular": "Last year both its family service and its evening service went out live on its YouTube channel."
   },
-  "train_tip": "Take the 4, 5, 6, N, R or W to Lexington Avenue and 59th Street, the way Rally would, and walk one block west to Park Avenue.",
+  "train_tip": "Take the 4, 5, 6, N, R or W to Lexington Avenue and 59th Street, and walk one block west to Park Avenue.",
   "rally_says": "Rally's tip for the 4 PM family service: let the kids pick a seat on the aisle. Story time goes better when nobody has to climb over a grown up.",
   "area": "Upper East Side",
   "nearby_events": [
@@ -134,7 +149,8 @@
       "when": "Nov 27 to Jan 3",
       "where": "Rockefeller Center",
       "tag": "Skating",
-      "note": "Ice skating in Midtown, tickets needed, about 0.6 miles away"
+      "note": "Ice skating in Midtown, tickets needed, about 0.6 miles away",
+      "miles": 0.6
     },
     {
       "title": "Christmas Spectacular starring the Radio City Rockettes",
@@ -142,7 +158,8 @@
       "when": "Nov 4 to Jan 4",
       "where": "Radio City Music Hall",
       "tag": "Show",
-      "note": "Several shows a day, tickets needed, about 0.6 miles away"
+      "note": "Several shows a day, tickets needed, about 0.6 miles away",
+      "miles": 0.6
     },
     {
       "title": "Saks Fifth Avenue Holiday Light Show and Windows",
@@ -150,7 +167,8 @@
       "when": "Nov 23 to Jan 3",
       "where": "Fifth Avenue, Midtown",
       "tag": "Free",
-      "note": "A free five-minute stop in Midtown, about 0.7 miles away"
+      "note": "A free five-minute stop in Midtown, about 0.7 miles away",
+      "miles": 0.7
     }
   ]
 }

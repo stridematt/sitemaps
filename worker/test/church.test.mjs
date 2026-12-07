@@ -54,7 +54,7 @@ await t('a church with no profile of its own still gets a complete page (scales 
   const r = await renderChurchPage(env, BART);
   assert.ok(r && r.svc === 4);
   assert.ok(!/Wall Street|trinitychurchnyc|Youth Chorus|Messiah/.test(r.block), 'nothing hard-coded from another church');
-  assert.ok(r.block.includes('Make a night of it'), 'city trains and events shared');
+  assert.ok(/<h2 id="cp-e">Near St\. Bart&#39;s this Christmas<\/h2>|<h2 id="cp-e">Near [^<]+ this Christmas<\/h2>/.test(r.block), 'nearby events and a city train, under a heading named for the church');
   assert.ok(r.block.includes('/christmas-train-rides/near/new-york-city'));
 });
 
@@ -149,16 +149,17 @@ await t('removed: bingo, the book-selling train section and the bottom picture; 
   assert.equal(secs.filter((m) => m[1]).length, 1, 'only "Pick your service" starts open');
   assert.equal((r.block.match(/class="cp-tease"/g) || []).length, secs.length - 1, 'every collapsed section has a teaser');
   assert.ok((r.block.match(/class="cp-ad"/g) || []).length >= 3, 'ads sit between the collapsed sections');
-  assert.equal((r.block.match(/id="cp-print"/g) || []).length, 1, 'one print button');
+  assert.doesNotMatch(r.block, /id="cp-print"|id="cp-exp"/, 'no Print / Expand all row (repeated on every page; browsers print)');
 });
 
 await t('checklist is built only from this church\'s data', async () => {
   const t1 = await renderChurchPage(env, TRIN), b1 = await renderChurchPage(env, BART);
   const items = (x) => [...x.block.matchAll(/<input type="checkbox"><span>(.*?)<\/span>/g)].map((m) => m[1]);
   assert.ok(!items(t1).some((x) => /warm coat|quiet book|Bring a friend|weather/.test(x)), 'no filler');
-  assert.ok(items(t1).some((x) => /Families are welcome at the 3:00 PM and 5:00 PM/.test(x)));
-  assert.ok(items(t1).some((x) => /Candlelight is at 11:00 PM/.test(x)));
-  assert.ok(items(t1).some((x) => /Save the livestream link/.test(x)));
+  assert.ok(items(t1).some((x) => /at 11:00 PM is by candlelight/.test(x)), 'candlelight line names the service');
+  assert.ok(items(t1).some((x) => /trinitywallstreet\.org|trinitychurchnyc|On Dec 23, look at/.test(x)), 'the church\'s own site, by name');
+  assert.ok(items(t1).some((x) => /^If you stay home: /.test(x)));
+  assert.ok(!items(t1).some((x) => /^Pick your service and add it/.test(x)), 'no line every page repeats');
   assert.ok(!items(b1).some((x) => /Wall Street|trinitychurchnyc/.test(x)), 'nothing from another church');
 });
 
@@ -167,8 +168,8 @@ await t('getting there: Google, transit and Apple directions, copy address, trai
   const g = r.block.slice(r.block.indexOf('id="cp-p"'));
   assert.match(g, /travelmode=transit/);
   assert.match(g, /maps\.apple\.com\/\?daddr=/);
-  assert.match(g, /data-copy="Trinity Church Wall Street, 89 Broadway/);
-  assert.match(g, /Christmas trains to ride/);
+  assert.match(g, />Directions to Trinity Church Wall Street</);
+  assert.match(r.block, /class="cp-pill t">Train</, 'one city train, in the nearby section');
 });
 
 await t('videos come from the database: player, ad while watching, subscribe button, VideoObject schema', async () => {
@@ -180,7 +181,7 @@ await t('videos come from the database: player, ad while watching, subscribe but
   assert.match(r.block, /id="cp-play" data-id="rb84ZE1Jb2A"/);
   assert.match(r.block, /class="cp-vad" id="cp-vad" hidden>/, 'ad slot waits for play');
   assert.doesNotMatch(r.block, /id="cp-vad"[^>]*>[^<]*<ins/, 'no ad element until the video plays (a hidden slot would break ads)');
-  assert.match(r.block, /youtube\.com\/@trinitychurchnyc\?sub_confirmation=1[^>]*>Watch online and subscribe on YouTube/);
+  assert.match(r.block, /youtube\.com\/@trinitychurchnyc\?sub_confirmation=1[^>]*>Subscribe to [^<]+</);
   assert.equal((r.block.match(/class="cp-vi"/g) || []).length, 3);
   assert.match(CHURCH_JS, /youtube-nocookie\.com\/embed\//);
   const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1].replace(/\\u003c/g, '<'));
@@ -335,10 +336,10 @@ await t('watch comes first: an open module under the hero with the player, live 
   assert.doesNotMatch(b.slice(0, w).slice(-200), /<details/, 'not inside a collapsed section');
   assert.match(mod, /<h2 id="cp-w" tabindex="-1">Watch Christmas Eve at Trinity Church Wall Street<\/h2>/);
   assert.match(mod, /id="cp-live" hidden>Live now</);
-  assert.match(mod, /id="cp-wstat" role="status">Livestreamed on Christmas Eve: 3:00 PM/);
+  assert.match(mod, /id="cp-wstat" role="status">Trinity Church Wall Street streams 3:00 PM/);
   assert.match(mod, /id="cp-pf"><button type="button" class="cp-play" id="cp-play" data-id="rb84ZE1Jb2A"/);
   assert.match(mod, /id="cp-remind" href="https:\/\/calendar\.google\.com/);
-  assert.match(mod, /sub_confirmation=1[^>]*>Watch online and subscribe on YouTube/);
+  assert.match(mod, /sub_confirmation=1[^>]*>Subscribe to [^<]+</);
   assert.match(b, /<nav class="cp-bar" aria-label="Quick actions"><button type="button" id="cp-barw" class="w">Watch<\/button>/);
   const d = JSON.parse(b.match(/id="cp-data">(.*?)<\/script>/)[1]);
   assert.equal(d.live.ch, 'UCZHjfd7-fmlTSYdvFFfS9qQ');

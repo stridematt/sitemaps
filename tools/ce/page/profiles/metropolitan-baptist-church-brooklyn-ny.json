@@ -9,7 +9,7 @@
   },
   "langs": {},
   "transit": "The D train stops at 18th Avenue on the West End line, a short walk from 84th Street.",
-  "train_tip": "Take the D train to 18th Avenue, the way Rally would, and walk over to 84th Street.",
+  "train_tip": "The D stops at 18th Avenue, and the church is a short walk away at 84th Street.",
   "rally_says": "Rally says a 45 minute candlelight service is just right for small paws.",
   "area": "Bensonhurst, Brooklyn",
   "nearby_events": [
@@ -19,7 +19,8 @@
       "when": "Nov 27 to Jan 6",
       "where": "Dyker Heights, Brooklyn",
       "tag": "Lights",
-      "note": "A tour of the neighborhood's decorated houses, about 0.7 miles away"
+      "note": "A tour of the neighborhood's decorated houses, about 0.7 miles away",
+      "miles": 0.7
     },
     {
       "title": "Lightscape at Brooklyn Botanic Garden",
@@ -27,7 +28,8 @@
       "when": "Nov 20 to Jan 3",
       "where": "Brooklyn Botanic Garden",
       "tag": "Lights",
-      "note": "An evening light trail through the garden, tickets needed, about 4.6 miles away"
+      "note": "An evening light trail through the garden, tickets needed, about 4.6 miles away",
+      "miles": 4.6
     },
     {
       "title": "Selfies with Santa at Brookfield Place",
@@ -35,7 +37,55 @@
       "when": "Dec 5 to Dec 24",
       "where": "Brookfield Place, Battery Park City",
       "tag": "Free",
-      "note": "Complimentary, in Lower Manhattan, about 7.1 miles away"
+      "note": "Complimentary, in Lower Manhattan, about 7.1 miles away",
+      "miles": 7.1
     }
-  ]
+  ],
+  "story": {
+    "title": "On the site of New Utrecht",
+    "paras": [
+      "The Dutch community of New Utrecht was founded in 1652 on the very property where Metropolitan Baptist meets. The cemetery next door had its first burial in 1654, and a Dutch Reformed church stood here from 1657.",
+      "The present building went up in 1897 for a German Lutheran congregation, St. John's Lutheran, according to the cornerstone on the bell tower. Metropolitan bought it in 1974, and the congregation became a Reformed Baptist church in the early 1980s."
+    ],
+    "source": {
+      "label": "Metropolitan Baptist Church: Who We Are",
+      "url": "https://www.mbcbrooklyn.org/about"
+    }
+  },
+  "know": [
+    {
+      "h": "Forty five minutes by candlelight",
+      "p": "The Christmas Eve Candlelight Service runs from 6 to 6:45 PM.",
+      "src": {
+        "label": "Metropolitan Baptist Church: Events",
+        "url": "https://www.mbcbrooklyn.org/events"
+      }
+    },
+    {
+      "h": "Come as you are",
+      "p": "No one dresses up, the church says, and visitors are not asked to speak, read, pray aloud or give.",
+      "src": {
+        "label": "Metropolitan Baptist Church: Plan your visit",
+        "url": "https://www.mbcbrooklyn.org/plan"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "How long is the Christmas Eve service at Metropolitan Baptist?",
+      "45 minutes, from 6 to 6:45 PM."
+    ]
+  ],
+  "families": {
+    "title": "Children at Metropolitan Baptist",
+    "paras": [
+      "On Sundays, Metropolitan Baptist keeps children with their parents for the singing, then children 6 to 12 go to children's church, with a preschool class and a nursery for the youngest. The Christmas Eve service is 45 minutes long."
+    ],
+    "links": [
+      {
+        "label": "Metropolitan Baptist Church: Plan your visit",
+        "url": "https://www.mbcbrooklyn.org/plan"
+      }
+    ]
+  }
 }

@@ -18,12 +18,15 @@
     "title": "A Byzantine church on Park Avenue",
     "paras": [
       "St. Bartholomew's was founded in January 1835. The interior was decorated in the Byzantine style, with large mosaics in the narthex and over the high altar. The church describes itself today as an inclusive Episcopal community in the heart of Midtown.",
-      "Its Christmas Eve schedule runs the whole day, from a quiet noon Eucharist, through a children's pageant at 4 PM, to the Festival Eucharists at 7 PM and 11 PM."
+      "Its Christmas Eve schedule runs the whole day, from a quiet noon Eucharist, through a children's pageant at 4 PM, to the Festival Eucharists at 7 PM and 11 PM.",
+      "Before Park Avenue, St. Bart's stood at Madison Avenue and 44th Street in a church by James Renwick, with a triple portal by Stanford White. Bertram Goodhue designed the present church, and the parish moved in in 1918, bringing the White portal along.",
+      "Music has long been part of St. Bart's. In 1905 it brought Leopold Stokowski from Europe to direct its choir, before he became one of the world's great conductors."
     ],
     "source": {
       "label": "St. Bart's: History and Architecture",
       "url": "https://stbarts.org/connect/history-and-architecture/"
-    }
+    },
+    "sources": []
   },
   "know": [
     {
@@ -52,6 +55,10 @@
     [
       "Does St. Bart's have a children's Christmas Eve service?",
       "Yes. The 4:00 PM service is the Christmas Pageant and Eucharist."
+    ],
+    [
+      "Who designed St. Bart's on Park Avenue?",
+      "Bertram Goodhue. The parish moved in in 1918, keeping the Stanford White portal from its old church on Madison Avenue."
     ]
   ],
   "ready": [
@@ -131,7 +138,7 @@
       "url": "https://stbarts.org/worship/advent-and-christmastide/"
     }
   ],
-  "train_tip": "Take the 6 to 51st Street or the E or M to Lexington Avenue and 53rd Street, the way Rally would, and walk one block west to Park Avenue.",
+  "train_tip": "Take the 6 to 51st Street or the E or M to Lexington Avenue and 53rd Street, and walk one block west to Park Avenue.",
   "rally_says": "Rally's favorite St. Bart's moment is the 4 PM pageant. Any child can be in it, so bring a little shepherd and let them join the story.",
   "area": "Midtown East",
   "nearby_events": [
@@ -141,7 +148,8 @@
       "when": "Nov 27 to Jan 3",
       "where": "Rockefeller Center",
       "tag": "Skating",
-      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "Saks Fifth Avenue Holiday Light Show and Windows",
@@ -149,7 +157,8 @@
       "when": "Nov 23 to Jan 3",
       "where": "Fifth Avenue, Midtown",
       "tag": "Free",
-      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+      "note": "A free five-minute stop in Midtown, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "Grand Central Holiday Fair",
@@ -157,7 +166,8 @@
       "when": "Nov 9 to Dec 24",
       "where": "Vanderbilt Hall, Grand Central",
       "tag": "Market",
-      "note": "A holiday fair inside the terminal, through Dec 24, about 0.4 miles away"
+      "note": "A holiday fair inside the terminal, through Dec 24, about 0.4 miles away",
+      "miles": 0.4
     }
   ]
 }
