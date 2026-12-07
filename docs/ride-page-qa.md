@@ -130,3 +130,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/northern-li
 - **Fixed:** lede and four answers named December 3 to 6 (past) and pre-fee prices ($70 pair, $1,600 car, an early
   bird price that ended July 31); now dates still to come and the booking page's prices with fees.
 - All 64 pages re-rendered and re-checked locally after the renames: 64 of 64 pass.
+
+### 8. Wilmington, Santa Claus Special (Wilmington & Western)
+https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-special-wilmington
+- Schema, 7 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12 (16 departures on 5 days),
+  prices match the listing ($29, $28, $25, under 2 free): pass. Title "Wilmington Railroad Santa Claus Special 2026:
+  From $25". Hero: Santa at the door of a W&W car; no photographer marks.
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6 (past) and said every train had seats (old check);
+  now the dates still to come, with December 13's two trains, and Christmas Eve's five.
