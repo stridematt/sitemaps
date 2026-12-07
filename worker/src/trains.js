@@ -2504,6 +2504,93 @@ function trTixBox(t, day, tix) {
   if (!tix) return "";
   return `<section class="rtt-rp__tix" aria-labelledby="tr-tix" style="margin:14px 0 6px;padding:14px 18px;border-radius:16px;background:#fbf3e6;border:1px solid rgba(43,38,34,.08)"><h2 id="tr-tix" style="margin:0 0 6px!important;font:800 19px/1.3 'Nunito',sans-serif;color:#2b2622">${trEsc(trTixName(t))} tickets and prices</h2><p class="rtt-rp__tixa" style="margin:0!important;font:500 16px/1.55 'Nunito',sans-serif;color:#2b2622">${trEsc(tix[1])}</p></section>`;
 }
+// ---------- ride photos and video (Dec 7 2026) ----------
+// Matt: photos and video from the railroad on its ride page, credited to the railroad, a modal that opens on a photo
+// with a "Get tickets now" button, built for phones first. A story's "media" (tools/trains/stories/<state>.json) lists
+// photos kept in tools/trains/media (<file>-640 and -1280, .webp and .jpg) and one Facebook video. The photo files are
+// served from this repo at /christmas-train-rides/photos/<file> and kept at the edge for 30 days. The video loads only
+// when tapped, so the page stays fast.
+var TR_MEDIA_RAW = "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/trains/media/";
+var TR_MEDIA_RE = /^\/christmas-train-rides\/photos\/([a-z0-9-]+-(?:640|1280)\.(?:jpg|webp))$/;
+async function trMediaFile(request, ctx, name) {
+  const key = new Request(TR_SITE + TR_HUB + "/photos/" + name);
+  try { const hit = await caches.default.match(key); if (hit) return hit; } catch (e) { }
+  const r = await fetch(TR_MEDIA_RAW + name, { cf: { cacheTtl: 2592000, cacheEverything: true } });
+  if (!r.ok) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=300" } });
+  const res = new Response(r.body, { headers: { "content-type": name.endsWith(".webp") ? "image/webp" : "image/jpeg", "cache-control": "public, max-age=2592000, immutable", "x-rtt-trains": "photo" } });
+  ctx.waitUntil(caches.default.put(key, res.clone()).catch(() => { }));
+  return res;
+}
+function trMediaUrl(file, w, ext) { return `${TR_HUB}/photos/${file}-${w}.${ext}`; }
+function trFbEmbed(url) { return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=267&t=0`; }
+// the ImageObjects for the page's structured data, credited to the railroad
+function trMediaLd(m) {
+  if (!m || !m.photos || !m.photos.length) return [];
+  return m.photos.map((x) => ({ "@type": "ImageObject", url: TR_SITE + trMediaUrl(x.file, 1280, "jpg"), contentUrl: TR_SITE + trMediaUrl(x.file, 1280, "jpg"), width: 1280, height: Math.round(1280 * x.h / x.w), caption: x.cap || x.alt,
+    creditText: m.credit, creator: { "@type": "Organization", name: m.credit, ...(m.credit_url ? { url: m.credit_url } : {}) } }));
+}
+function trMediaHtml(t, m, st) {
+  if (!m || (!(m.photos || []).length && !m.video)) return "";
+  const ph = m.photos || [], cr = m.credit || t.railroad, crA = m.credit_url ? `<a href="${trEsc(m.credit_url)}" target="_blank" rel="noopener">${trEsc(cr)}</a>` : trEsc(cr);
+  const off = t.status === "postponed" || t.status === "cancelled", book = !off && t.book;
+  const pic = (x, w, sizes, cls, lazy) => `<picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, 1280, "webp")} 1280w" sizes="${sizes}"><img class="${cls}" src="${trMediaUrl(x.file, w, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, 1280, "jpg")} 1280w" sizes="${sizes}" width="${w}" height="${Math.round(w * x.h / x.w)}" alt="${trEsc(x.alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"></picture>`;
+  const v = m.video && m.video.fb ? `<div class="rtt-md__it rtt-md__vid" role="listitem"><button type="button" class="rtt-md__play" data-md-video="${trEsc(trFbEmbed(m.video.fb))}" aria-label="Play the video: ${trEsc(m.video.title || "the train")}, from ${trEsc(cr)} on Facebook">${m.video.poster ? pic({ file: m.video.poster, w: 16, h: 9, alt: "" }, 640, "(max-width:640px) 40vw, 160px", "rtt-md__poster", true) : ""}<span class="rtt-md__pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rtt-md__vt">${trEsc(m.video.title || "Video")}${m.video.mins ? ` <b>${trEsc(m.video.mins)}</b>` : ""}</span></button></div>` : "";
+  const items = ph.map((x, i) => `<figure class="rtt-md__it rtt-md__ph" role="listitem" style="--ar:${x.w}/${x.h}"><button type="button" data-md-i="${i}" aria-label="Open photo ${i + 1} of ${ph.length}: ${trEsc(x.alt)}">${pic(x, 640, "(max-width:640px) 70vw, 340px", "rtt-md__img", i > 0)}</button><figcaption>Photo: ${trEsc(cr)}</figcaption></figure>`).join("");
+  const cta = book ? `<a class="rtt-md__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-md-go>${st && st.k === "sold" ? "Check for returned seats" : "Get tickets now"}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>${t.fhdn ? `<p class="rtt-md__aff">Sold by ${trEsc(t.railroad)} through FareHarbor. Rally may earn a commission at no cost to you.</p>` : ""}` : "";
+  const dlg = ph.length ? `<dialog class="rtt-md__dlg" aria-label="Photos of ${trEsc(trShortName(t))}"><div class="rtt-md__bar"><span class="rtt-md__n" aria-live="polite"></span><button type="button" class="rtt-md__x" data-md-x aria-label="Close photos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="rtt-md__stage"><button type="button" class="rtt-md__nav rtt-md__prev" data-md-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><picture><source type="image/webp" data-md-src><img class="rtt-md__big" alt="" data-md-img></picture><button type="button" class="rtt-md__nav rtt-md__next" data-md-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="rtt-md__foot"><p class="rtt-md__cap" data-md-cap></p><p class="rtt-md__crd">Photo: ${crA}</p>${cta}</div></dialog>` : "";
+  const data = ph.map((x) => [x.file, x.cap || x.alt, x.alt]);
+  return `${TR_MD_CSS}<section class="rtt-md" aria-labelledby="tr-md" data-tr-md data-ride="${trEsc(t.id)}"><h2 class="rtt-md__h" id="tr-md">See the train</h2><div class="rtt-md__row" role="list">${v}${items}</div><p class="rtt-md__cr">${m.video && ph.length ? "Photos and video" : ph.length ? "Photos" : "Video"}: ${crA}</p>${dlg}<script type="application/json" data-md-data>${JSON.stringify(data).replace(/</g, "\\u003c")}</script></section>${TR_MD_JS}`;
+}
+var TR_MD_CSS = `<style id="rtt-md-css">
+.rtt-md{margin:18px 0 8px}.rtt-md__h{margin:0 0 10px!important;font:800 21px/1.25 'Nunito',sans-serif!important;color:#2b2622}
+.rtt-md__row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.rtt-md__it{flex:0 0 auto;margin:0!important;scroll-snap-align:start;height:220px;position:relative}
+.rtt-md__ph{aspect-ratio:var(--ar)}.rtt-md__vid{aspect-ratio:9/16}
+.rtt-md__it>button,.rtt-md__play{all:unset;box-sizing:border-box;display:block;width:100%;height:100%;cursor:pointer;border-radius:14px;overflow:hidden;position:relative;background:#e9e1d6}
+.rtt-md__it>button:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+.rtt-md__it img{display:block;width:100%;height:100%;object-fit:cover}
+.rtt-md__ph figcaption{position:absolute;left:8px;bottom:8px;margin:0;padding:3px 8px;border-radius:99px;background:rgba(20,16,14,.62);color:#fff;font:600 11px/1.3 'Nunito',sans-serif;pointer-events:none}
+.rtt-md__play::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6))}
+.rtt-md__pb{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);z-index:1;width:56px;height:56px;border-radius:50%;background:#b8322a;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.rtt-md__vt{position:absolute;left:10px;right:10px;bottom:10px;z-index:1;color:#fff;font:800 14px/1.3 'Nunito',sans-serif}.rtt-md__vt b{display:block;font-weight:600;font-size:12px;opacity:.9}
+.rtt-md__vid iframe{display:block;width:100%;height:100%;border:0;border-radius:14px;background:#000}
+.rtt-md__cr{margin:4px 0 0!important;font:500 13px/1.5 'Nunito',sans-serif!important;color:#6b625b}.rtt-md__cr a{color:inherit;text-decoration:underline}
+@media(min-width:768px){.rtt-md__it{height:260px}}
+.rtt-md__dlg{position:fixed;inset:0;top:0;left:0;box-sizing:border-box;width:100%;max-width:100%;height:100%;max-height:100%;margin:0;padding:0;border:0;background:#141010;color:#fff;overscroll-behavior:contain}
+.rtt-md__dlg[open]{display:flex;flex-direction:column}.rtt-md__dlg::backdrop{background:rgba(10,8,7,.9)}
+.rtt-md__bar{display:flex!important;align-items:center;justify-content:space-between;box-sizing:border-box;width:100%;margin:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding:max(14px,env(safe-area-inset-top)) 12px 6px 16px!important;min-height:64px}
+.rtt-md__n{color:#fff!important;opacity:1!important}
+.rtt-md__n{font:700 14px/1 'Nunito',sans-serif}
+.rtt-md__x,.rtt-md__nav{all:unset;box-sizing:border-box;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;background:rgba(255,255,255,.12)}
+.rtt-md__x:focus-visible,.rtt-md__nav:focus-visible{outline:3px solid #f3c969}
+.rtt-md__stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 8px;touch-action:pan-y}
+.rtt-md__stage picture{flex:1 1 auto;min-width:0;height:100%;display:flex;align-items:center;justify-content:center}
+.rtt-md__big{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:8px}
+.rtt-md__nav{flex:0 0 44px}@media(max-width:640px){.rtt-md__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;background:rgba(0,0,0,.45)}.rtt-md__prev{left:6px}.rtt-md__next{right:6px}.rtt-md__stage{position:relative;padding:0}}
+.rtt-md__foot{padding:12px 16px max(14px,env(safe-area-inset-bottom));max-width:720px;width:100%;margin:0 auto;box-sizing:border-box}
+.rtt-md__cap{margin:0 0 4px!important;font:600 16px/1.45 'Nunito',sans-serif!important;color:#fff}
+.rtt-md__crd{margin:0 0 12px!important;font:500 13px/1.4 'Nunito',sans-serif!important;color:#d8cfc6}.rtt-md__crd a{color:inherit}
+.rtt-md__go{display:block;text-align:center;padding:15px 18px;border-radius:999px;background:#b8322a;color:#fff!important;text-decoration:none!important;font:800 18px/1.2 'Nunito',sans-serif;box-shadow:0 6px 18px rgba(184,50,42,.4)}
+.rtt-md__go:active{transform:translateY(1px)}
+.rtt-md__aff{margin:8px 0 0!important;text-align:center;font:500 12px/1.4 'Nunito',sans-serif!important;color:#b8aea4}
+html.rtt-md-lock{overflow:hidden}
+</style>`;
+var TR_MD_JS = `<script id="rtt-md-js">(function(){if(window.__rttMd)return;window.__rttMd=1;
+function q(r,s){return r.querySelector(s)}
+document.addEventListener("click",function(e){var p=e.target.closest&&e.target.closest("[data-md-video]");if(!p)return;var f=document.createElement("iframe");f.src=p.getAttribute("data-md-video")+"&autoplay=1";f.title=p.getAttribute("aria-label").replace(/^Play the video: /,"");f.allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share";f.allowFullscreen=true;f.loading="lazy";p.parentNode.replaceChild(f,p);var S=f.closest("[data-tr-md]");try{window.gtag&&gtag("event","train_video_play",{ride:S&&S.getAttribute("data-ride")})}catch(x){}});
+document.querySelectorAll("[data-tr-md]").forEach(function(S){var D=q(S,"dialog"),J;if(!D)return;try{J=JSON.parse(q(S,"[data-md-data]").textContent)}catch(x){return}
+var i=0,img=q(D,"[data-md-img]"),src=q(D,"[data-md-src]"),cap=q(D,"[data-md-cap]"),n=q(D,".rtt-md__n"),base="/christmas-train-rides/photos/",ride=S.getAttribute("data-ride");
+function show(k){i=(k+J.length)%J.length;var f=J[i][0];src.srcset=base+f+"-1280.webp";img.src=base+f+"-1280.jpg";img.alt=J[i][2];cap.textContent=J[i][1];n.textContent=(i+1)+" of "+J.length;D.querySelectorAll(".rtt-md__nav").forEach(function(b){b.hidden=J.length<2})}
+function open(k){show(k);if(D.showModal){D.showModal();document.documentElement.classList.add("rtt-md-lock")}else{window.open(base+J[i][0]+"-1280.jpg","_blank")}try{window.gtag&&gtag("event","train_photo_open",{ride:ride,photo:i+1})}catch(x){}}
+function close(){if(D.open)D.close()}
+D.addEventListener("close",function(){document.documentElement.classList.remove("rtt-md-lock")});
+S.addEventListener("click",function(e){var b=e.target.closest("[data-md-i]");if(b){open(+b.getAttribute("data-md-i"));return}
+if(e.target.closest("[data-md-x]")){close();return}var st=e.target.closest("[data-md-step]");if(st){show(i+(+st.getAttribute("data-md-step")));return}
+var g=e.target.closest("[data-md-go]");if(g){try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"photo_modal",photo:i+1})}catch(x){}return}
+if(e.target===D)close()});
+D.addEventListener("keydown",function(e){if(e.key==="ArrowRight")show(i+1);else if(e.key==="ArrowLeft")show(i-1)});
+var sx=null,sy=0;D.addEventListener("touchstart",function(e){if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+D.addEventListener("touchend",function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))show(i+(dx<0?1:-1))},{passive:true})})})();</script>`;
 function trRidePage(guideHtml, t, T, day, deps, img, out) {
   const url = TR_SITE + t.page, sn = trStateName(t), nm = trShortName(t), st = trStatus(t, day), nmB = trBodyName(t);
   // more rides: the rest of the state first, nearest first (Matt: an Alabama page lists Alabama trains); a state with
@@ -2553,7 +2640,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
 <div class="rtt-ride-tags">${trTags(t, day)}</div>
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${off ? "" : trTixBox(t, day, tix)}${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
+${off ? "" : trTixBox(t, day, tix)}${trMediaHtml(t, own && own.media, st)}${pick}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
 ${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
@@ -2570,7 +2657,7 @@ ${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}`;
   const g = [ev, trPlace(t), trRailroad(t), trTrip(t, url),
     { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", isPartOf: { "@id": TR_SITE + "/#website" }, mainEntity: { "@id": url + "#event" }, about: { "@id": url + "#event" },
       breadcrumb: { "@id": url + "#trains-breadcrumb" }, lastReviewed: (trState.data && trState.data.generated || "").slice(0, 10) || undefined, reviewedBy: { "@id": TR_ORG }, publisher: { "@id": TR_ORG },
-      ...(img ? { primaryImageOfPage: img.objs[2] } : {}), relatedLink: [TR_SITE + trGuideUrl(t.state), TR_SITE + trWkUrl(t.state), TR_SITE + TR_HUB, ...near.map(([x]) => TR_SITE + x.page)],
+      ...(img ? { primaryImageOfPage: img.objs[2] } : {}), ...(trMediaLd(own && own.media).length ? { image: trMediaLd(own && own.media) } : {}), relatedLink: [TR_SITE + trGuideUrl(t.state), TR_SITE + trWkUrl(t.state), TR_SITE + TR_HUB, ...near.map(([x]) => TR_SITE + x.page)],
       speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", ".rtt-ag__sum", ".rtt-rp__tix", ".rtt-wk__qa"] } },
     trBreadcrumb(url, [["Home", "/"], ["Christmas Train Rides", TR_HUB], [sn, trGuideUrl(t.state)], ...(bcM ? [[`Near ${trMetroTitleName(bcM)}`, trMetroUrl(bcM)]] : []), [nm, t.page]]),
     { "@type": "FAQPage", "@id": url + "#qa", mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }];
@@ -4533,6 +4620,7 @@ async function trainsRoute(request, ctx, env, deps) {
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
+    { const pm = TR_MEDIA_RE.exec(path); if (pm) return await trMediaFile(request, ctx, pm[1]); }
     if (path !== TR_HUB + "/near.json" && path !== TR_SITEMAP && !TR_PAGE_RE.test(path) && !/^\/christmas-train-rides\/[a-z-]+$/.test(path)) return null;
     const T = await getTrains(ctx, env); if (!T) return null;
     const head = request.method === "HEAD";
@@ -4707,3 +4795,4 @@ async function trRescue(path, ctx, env) {
   return trGuideUrl(st);
 }
 export { trRescue };
+export { trMediaHtml, trMediaLd, TR_MEDIA_RE };

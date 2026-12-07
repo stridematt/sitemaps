@@ -3102,7 +3102,7 @@
       "h": "A freight railroad's Christmas train",
       "p": [
        "The Arkansas & Missouri is a working freight short line on the old Frisco route through the Ozarks, and for a few weeks each December it puts passengers in its vintage cars instead. The Springdale trains leave from the brick depot at 306 East Emma Avenue, in the middle of downtown, and run north to Johnson and back in about an hour.",
-       "On board there is Christmas music and a reading of classic stories, cocoa and cookies, lights strung through the cars, and Santa working his way down the train to greet children and pose for photos."
+       "On board, the vintage cars are hung with lights and Christmas decorations, Christmas music plays, and the crew reads classic Christmas stories while everyone has hot cocoa and a holiday treat. Santa works his way down the train to greet every family and pose for photos, so have a phone ready when he reaches your seats."
       ]
      },
      {
@@ -3120,9 +3120,30 @@
       ]
      },
      {
-      "h": "Collecting your tickets",
+      "h": "Arriving, parking and tickets",
       "p": [
-       "Plan to be at the Emma Avenue depot half an hour before your train. You need to pick up paper tickets at the will call window, because the email you get when you book is only a confirmation, and boarding opens 15 minutes before departure. The railroad's 48-hour cancellation rule applies: cancel by phone two days ahead for a refund or credit."
+       "Parking is free in the lot right next to the Emma Avenue depot. The railroad asks families to arrive at least 30 minutes before departure, which leaves time to park, collect tickets and use the depot restroom, and the gift shop is open while you wait. Boarding starts 15 minutes before the train leaves.",
+       "Tickets are not mailed or emailed. They wait at the will call window, and the confirmation email is not a ticket, so the person who booked should pick them up. You can collect them before the day of your ride, but the railroad counts who has arrived by ticket pickup, so call the ticket office if you are running late."
+      ]
+     },
+     {
+      "h": "Seats, cars and comfort",
+      "p": [
+       "Seats are assigned in the Silver Feather and premium cars. On the Holiday Express some coach seating is not assigned, so a family that wants to sit together in coach should arrive early. The coaches are cars 105 and 106, the premium cars are 107 and 109, and the Silver Feather is car 108, with its glass dome upstairs.",
+       "The passenger cars are climate controlled, so pajamas and a coat are plenty. Extra drinks and snacks are sold on board beyond the cocoa and treats that come with the ride. Pets cannot ride; service animals are welcome, and the railroad asks you to tell it ahead of time."
+      ]
+     },
+     {
+      "h": "Wheelchairs and accessibility",
+      "p": [
+       "The cars are historic, so boarding is normally by steps. The Springdale depot has a wheelchair ramp, and the railroad asks anyone who needs a wheelchair or a small electric scooter to book premium car 107, The Explorer, and to note the need for ADA help when booking. The restrooms on the train are small and not wheelchair accessible; the depot has accessible restrooms."
+      ]
+     },
+     {
+      "h": "Cancellations and changes",
+      "p": [
+       "You get a full refund or a credit if you cancel at least 48 hours before your train, by phone with the railroad's ticket office. You also get a full refund or credit if the railroad cancels for track maintenance, extreme weather or anything else it cannot control. A no-show is charged the full price.",
+       "To change the date instead, call the ticket office: the first exchange is free and a second one costs $1 per reservation. If you miss your train, call the same day and the railroad will try to move you to another one with open seats. Groups of 15 or more get a group rate by phone."
       ]
      },
      {
@@ -3174,17 +3195,87 @@
      [
       "Which Springdale trains are easiest to book?",
       "Weekday mornings had the most seats when we checked, especially December 14 and 18. December 12 was the hardest date."
+     ],
+     [
+      "Are seats assigned on the A&M Holiday Express?",
+      "In the Silver Feather and premium cars, yes. Some coach seating on the Holiday Express is not assigned, so arrive early to sit together."
+     ],
+     [
+      "Where do you park for the Springdale Holiday Express?",
+      "In the free parking lot next to the depot at 306 East Emma Avenue."
+     ],
+     [
+      "Do I need printed tickets for the Holiday Express?",
+      "No printing. Tickets wait at the depot's will call window; the confirmation email does not work as a ticket, so collect them before boarding."
+     ],
+     [
+      "Is the Springdale Holiday Express wheelchair accessible?",
+      "Partly. The Springdale depot has a wheelchair ramp, and the railroad asks wheelchair and scooter users to book premium car 107, The Explorer, and note ADA help when booking. Train restrooms are not wheelchair accessible; the depot's are."
+     ],
+     [
+      "What is the A&M Holiday Express cancellation policy?",
+      "A full refund or credit if you cancel by phone at least 48 hours before the train, or if the railroad cancels for weather, track work or other reasons. No-shows pay the full price."
+     ],
+     [
+      "Can we change our Holiday Express date?",
+      "Yes, by phone. The first exchange is free and a second costs $1 per reservation."
+     ],
+     [
+      "Is the train heated?",
+      "Yes. The passenger cars are climate controlled."
+     ],
+     [
+      "Can dogs ride the A&M train?",
+      "No. Only service animals, and the railroad asks you to tell it ahead of time."
+     ],
+     [
+      "Is there a group rate?",
+      "Yes, for 15 or more people in one party, booked by phone with the railroad."
      ]
     ],
     "teaser": "An hour-long pajama train from Springdale with cocoa, cookies and Santa, coach $17.50 for kids. Seats are going fast.",
     "sources": [
      "https://www.amrailroad.com/excursions/holiday-specialty-rides",
      "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
-     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398"
+     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
+     "https://www.amrailroad.com/faq"
     ],
-    "checked": "2026-12-03",
+    "checked": "2026-12-07",
     "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
-    "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Springdale runs two to four trains on most days, and a morning seat is often open when the evening one is not."
+    "tip": "If the train you want shows a waitlist, look at the same day's other departures before switching dates. Springdale runs two to four trains on most days, and a morning seat is often open when the evening one is not.",
+    "media": {
+     "credit": "Arkansas & Missouri Railroad",
+     "credit_url": "https://www.amrailroad.com",
+     "video": {
+      "fb": "https://www.facebook.com/reel/1793177944490209",
+      "title": "On board the Holiday Express",
+      "mins": "1 minute",
+      "poster": "am-railroad-68-river-bridge"
+     },
+     "photos": [
+      {
+       "file": "am-railroad-44-coaches",
+       "w": 2000,
+       "h": 1289,
+       "alt": "Arkansas & Missouri Railroad locomotive 44, red with a yellow A&M emblem, leading silver and dark passenger cars through bare winter trees",
+       "cap": "Locomotive 44 leads the A&M's vintage passenger cars on a winter run."
+      },
+      {
+       "file": "am-railroad-68-dome-car-bridge",
+       "w": 1600,
+       "h": 1148,
+       "alt": "A red A&M locomotive pulling a silver dome car and dark green coaches across a stone-pier bridge over a clear river in autumn",
+       "cap": "The dome car and 1920s coaches crossing a river bridge in the Ozarks."
+      },
+      {
+       "file": "am-railroad-68-river-bridge",
+       "w": 2048,
+       "h": 1363,
+       "alt": "Two red A&M locomotives and green and silver passenger cars crossing a steel bridge over a creek under a grey sky",
+       "cap": "Two red A&M locomotives bring the train over a creek on the old Frisco line."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
