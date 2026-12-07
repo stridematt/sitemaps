@@ -12,22 +12,22 @@ const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); return
 const AD = { c: "ca-pub-9969492367151468", s: "8923300643", k: "-hh+z+68-1u-8p" };
 const adUnit = (first, n) => '<aside class="cp-ad" aria-label="Advertisement ' + n + '"><small>Advertisement</small>' + (first ? '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + AD.c + '" crossorigin="anonymous"></' + 'script>' : "") + '<ins class="adsbygoogle" style="display:block" data-ad-format="fluid" data-ad-layout-key="' + AD.k + '" data-ad-client="' + AD.c + '" data-ad-slot="' + AD.s + '"></ins><script>(adsbygoogle = window.adsbygoogle || []).push({});</' + "script></aside>";
 
-export const GUIDE_CSS = `.cg .cg-day{list-style:none;margin:0;padding:0}.cg .cg-day li{display:grid;grid-template-columns:86px 1fr;gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
-.cg .cg-day li[hidden]{display:none}.cg .cg-t{font:700 17px/1.2 Fraunces,Georgia,serif;color:var(--red)}.cg .cg-t time{display:block}
+export const GUIDE_CSS = `.cg .cp-hero{grid-template-columns:1fr}.cg .cp-answer{max-width:62ch}.cg .cg-slots,.cg .cg-day{list-style:none;margin:0;padding:0}.cg .cg-slot{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 18px;padding:16px 0;border-bottom:1px solid var(--line);margin:0}.cg .cg-slot[hidden]{display:none}.cg .cg-day li{margin:0;padding:0 0 14px}.cg .cg-day li+li{padding-top:14px;border-top:1px dashed var(--line)}.cg .cg-day li:last-child{padding-bottom:0}.cg .cg-n{display:block;font:700 13px/1.3 Nunito,system-ui,sans-serif;color:var(--mut);margin-top:4px;white-space:normal}
+.cg .cg-day li[hidden]{display:none}.cg .cg-t{font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--red);white-space:nowrap;padding-top:1px}.cg .cg-t time{display:block}
 .cg .cg-w b{display:block;font-size:17px}.cg .cg-w b a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.cg .cg-w>span{display:block;color:var(--mut);font-size:15px;margin-top:2px}
 .cg .cg-w .cp-tags{margin-top:6px}.cg .cg-part{font:800 13px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:22px 0 4px}
 .cg .cg-none{display:none;color:var(--mut);padding:14px 0}.cg .cg-none.on{display:block}
 .cg .cg-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
 .cg .cg-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px}.cg .cg-card h3{font-size:19px;margin:0 0 4px}.cg .cg-card h3 a{color:var(--ink)}
-.cg .cg-card p{margin:4px 0 0;font-size:15px;color:var(--mut)}.cg .cg-card .cg-ct{color:var(--ink);font-weight:700}
+.cg .cg-card p{margin:4px 0 0;font-size:15px;color:var(--mut)}.cg .cg-card .cg-ct{color:var(--ink);font-weight:700}.cg .cg-pend .cg-ct{margin:0}.cg .cg-pend h3{font-size:17px}.cg .cg-pend p{font-size:14.5px}
 .cg .cg-bor{font-size:22px;margin:26px 0 10px}.cg .cg-tr{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
 .cg .cg-tr a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;text-decoration:none}
 .cg .cg-tr span{color:var(--mut);font-weight:400;margin-left:6px}
-@media (max-width:480px){.cg .cg-day li{grid-template-columns:72px 1fr}}
+@media (max-width:600px){.cg .cg-slot{grid-template-columns:1fr;gap:10px 0;padding:14px 0}.cg .cg-t{display:flex;align-items:baseline;gap:10px;font-size:20px}.cg .cg-n{margin:0}.cg.cp .cp-cta>a:first-child{display:flex}}
 .cg .cp-fine a{text-decoration:underline;text-underline-offset:2px}`;
 
-export const GUIDE_JS = `(function(){var root=document.querySelector('.cg');if(!root)return;var chips=[].slice.call(root.querySelectorAll('.cg-chips .cp-chip')),rows=[].slice.call(root.querySelectorAll('.cg-day li')),none=root.querySelector('.cg-none'),parts=[].slice.call(root.querySelectorAll('.cg-part'));
-function apply(f){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.dataset.f+' ').indexOf(' '+f+' ')>-1;r.hidden=!ok;if(ok)n++});parts.forEach(function(p){var ul=p.nextElementSibling;p.hidden=!ul.querySelector('li:not([hidden])')});if(none)none.classList.toggle('on',!n);chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.filter===f?'true':'false')});var st=root.querySelector('#cg-count');if(st)st.textContent=n+(n===1?' service':' services')+' shown'}
+export const GUIDE_JS = `(function(){var root=document.querySelector('.cg');if(!root)return;var chips=[].slice.call(root.querySelectorAll('.cg-chips .cp-chip')),rows=[].slice.call(root.querySelectorAll('.cg-day>li')),none=root.querySelector('.cg-none'),parts=[].slice.call(root.querySelectorAll('.cg-part'));
+function apply(f){var n=0;rows.forEach(function(r){var ok=f==='all'||(' '+r.dataset.f+' ').indexOf(' '+f+' ')>-1;r.hidden=!ok;if(ok)n++});[].forEach.call(root.querySelectorAll('.cg-slot'),function(sl){sl.hidden=!sl.querySelector('.cg-day>li:not([hidden])')});parts.forEach(function(p){var ul=p.nextElementSibling;p.hidden=!ul.querySelector('.cg-slot:not([hidden])')});if(none)none.classList.toggle('on',!n);chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.filter===f?'true':'false')});var st=root.querySelector('#cg-count');if(st)st.textContent=n+(n===1?' service':' services')+' shown'}
 chips.forEach(function(c){c.addEventListener('click',function(){apply(c.dataset.filter)})});})();`;
 
 // input: { city, variant, cityProf, churches, services, watch, checked, assets }
@@ -82,10 +82,16 @@ export function renderGuide(input) {
   const h1 = variant ? (isMassPage ? variant.label + " Christmas Eve Mass Times in " + cityName + " (2026)" : variant.label + " Christmas Eve Services in " + cityName + " (2026)") : "Christmas Eve Services in " + cityName + " (2026)";
 
   // ---------- schedule ----------
-  const tagHtml = (s) => { const c = byId.get(s.church_id) || {}; return [s.family ? '<span class="cp-tag t-fam">Families</span>' : "", s.candlelight ? '<span class="cp-tag t-can">Candlelight</span>' : "", streamed(s) ? '<span class="cp-tag t-live">Streamed</span>' : "", s.language && s.language !== "en" ? '<span class="cp-tag t-lang">' + esc({ es: "Spanish", da: "Danish", de: "German", el: "Greek", ko: "Korean", zh: "Chinese", fr: "French", it: "Italian", pl: "Polish" }[s.language] || s.language) + "</span>" : "", '<span class="cp-tag">' + esc(BOROUGH(c.locality)) + "</span>"].join(""); };
-  const row = (s) => { const c = byId.get(s.church_id); return '<li data-f="' + flags(s).join(" ") + '"><div class="cg-t"><time datetime="' + s.service_date + "T" + s.start_time + ":00" + off + '">' + fm(s.start_time) + "</time></div><div class=\"cg-w\"><b>" + link(c, nmOf(c)) + "</b><span>" + esc(s.title || "Christmas Eve " + noun1) + (s.venue_note ? " · " + esc(clip(s.venue_note, 90)) : "") + '</span><div class="cp-tags">' + tagHtml(s) + "</div></div></li>"; };
+  // the borough most services are in (Manhattan for NYC) goes untagged: only the others say where they are
+  const bCount = {}; for (const s of eve) { const b = BOROUGH((byId.get(s.church_id) || {}).locality); bCount[b] = (bCount[b] || 0) + 1; }
+  const mainB = Object.keys(bCount).sort((x, y) => bCount[y] - bCount[x])[0];
+  const tagHtml = (s) => { const c = byId.get(s.church_id) || {}; return [s.family ? '<span class="cp-tag t-fam">Families</span>' : "", s.candlelight ? '<span class="cp-tag t-can">Candlelight</span>' : "", streamed(s) ? '<span class="cp-tag t-live">Streamed</span>' : "", s.language && s.language !== "en" ? '<span class="cp-tag t-lang">' + esc({ es: "Spanish", da: "Danish", de: "German", el: "Greek", ko: "Korean", zh: "Chinese", fr: "French", it: "Italian", pl: "Polish" }[s.language] || s.language) + "</span>" : "", (BOROUGH(c.locality) !== mainB ? '<span class="cp-tag">' + esc(BOROUGH(c.locality)) + "</span>" : "")].join(""); };
+  const tm = (s) => '<time datetime="' + s.service_date + "T" + s.start_time + ":00" + off + '">' + fm(s.start_time) + "</time>";
+  const row = (s) => { const c = byId.get(s.church_id); return '<li data-f="' + flags(s).join(" ") + '"><div class="cg-w"><b>' + link(c, nmOf(c)) + "</b><span>" + esc(s.title || "Christmas Eve " + noun1) + (s.venue_note ? " · " + esc(clip(s.venue_note, 90)) : "") + '</span><div class="cp-tags">' + tagHtml(s) + "</div></div></li>"; };
+  // services at the same time share one time heading (4:00 PM has nine churches in NYC): shorter on a phone, easier to scan
+  const slots = (arr) => { const by = []; for (const s of arr) { const g = by.find((x) => x[0] === s.start_time); if (g) g[1].push(s); else by.push([s.start_time, [s]]); } return '<ol class="cg-slots">' + by.map(([, a]) => '<li class="cg-slot"><div class="cg-t">' + tm(a[0]) + (a.length > 1 ? '<span class="cg-n">' + a.length + " " + (isMassPage ? "Masses" : "churches") + "</span>" : "") + '</div><ul class="cg-day">' + a.map(row).join("") + "</ul></li>").join("") + "</ol>"; };
   const parts = [["Morning and midday", 0, 13 * 60], ["Afternoon", 13 * 60, 17 * 60], ["Evening", 17 * 60, 22 * 60], ["Late night", 22 * 60, 24 * 60]];
-  const schedule = parts.map(([lab, a, b]) => { const r = eve.filter((s) => mins(s.start_time) >= a && mins(s.start_time) < b); return r.length ? '<h3 class="cg-part">' + lab + "</h3><ul class=\"cg-day\">" + r.map(row).join("") + "</ul>" : ""; }).join("");
+  const schedule = parts.map(([lab, a, b]) => { const r = eve.filter((s) => mins(s.start_time) >= a && mins(s.start_time) < b); return r.length ? '<h3 class="cg-part">' + lab + "</h3>" + slots(r) : ""; }).join("");
   const has = (f) => eve.some((s) => flags(s).includes(f));
   const boroughs = [...new Set(eve.map((s) => BOROUGH((byId.get(s.church_id) || {}).locality)))];
   const chipDefs = [["all", "All " + S], has("family") ? ["family", "Families"] : null, has("candle") ? ["candle", "Candlelight"] : null, has("late") ? ["late", "10 PM or later"] : null, !isMassPage && has("mass") ? ["mass", "Mass"] : null, has("live") ? ["live", "Streamed"] : null, has("lang") ? ["lang", "Not in English"] : null, ...(boroughs.length > 1 ? boroughs.map((b) => ["b-" + b.toLowerCase().replace(/\s+/g, "-"), b]) : [])].filter(Boolean);
@@ -93,7 +99,7 @@ export function renderGuide(input) {
 
   // ---------- churches by borough ----------
   const timesOf = (c) => eve.filter((s) => s.church_id === c.church_id).map((s) => fm(s.start_time));
-  const card = (c) => { const t = timesOf(c), p = c.prof || {}; return '<li class="cg-card"><h3>' + link(c) + "</h3><p>" + esc(tradOf(c)) + (p.area || c.area ? " · " + esc(p.area || c.area) : "") + '</p><p class="cg-ct">' + (t.length ? esc(t.join(" · ")) : "2026 times not posted yet") + "</p>" + (c.street ? "<p>" + esc(c.street) + "</p>" : "") + (!c.page_path && c.website ? '<p><a href="' + esc(c.website) + '" target="_blank" rel="noopener nofollow">Church website</a></p>' : "") + "</li>"; };
+  const card = (c) => { const t = timesOf(c), p = c.prof || {}; return '<li class="cg-card' + (t.length ? "" : " cg-pend") + '"><h3>' + link(c, dn(c.name)) + "</h3><p>" + esc(tradOf(c)) + (p.area || c.area ? " · " + esc(p.area || c.area) : "") + '</p><p class="cg-ct">' + (t.length ? esc(t.join(" · ")) : '<span class="cp-vh">2026 times not posted yet</span>') + "</p>" + (c.street ? "<p>" + esc(c.street) + "</p>" : "") + (!c.page_path && c.website ? '<p><a href="' + esc(c.website) + '" target="_blank" rel="noopener nofollow">Church website</a></p>' : "") + "</li>"; };
   const bOrder = ["Manhattan", "Brooklyn", "Queens", "Bronx", "Staten Island"];
   const byB = (arr) => bOrder.map((b) => [b, arr.filter((c) => BOROUGH(c.locality) === b).sort((x, y) => (x.short_name || x.name).localeCompare(y.short_name || y.name))]).filter((x) => x[1].length);
   const dir = byB(confirmed).map(([b, a]) => '<h3 class="cg-bor">' + esc(b) + " <span class=\"cp-tease\">(" + a.length + ")</span></h3><ul class=\"cg-cards\">" + a.map(card).join("") + "</ul>").join("");
@@ -156,7 +162,7 @@ export function renderGuide(input) {
     sec("cg-t", "Every Christmas Eve " + noun1 + " in " + place + ", by time", chips + schedule + '<p class="cg-none">No ' + noun + " match that filter.</p>", "Thursday, December 24, 2026, in " + esc(tz) + " time. Tap a filter to narrow the list.", "", true) +
     adUnit(true, 1) +
     (input.watch ? input.watch.html : "") +
-    (day.length ? sec("cg-d", "Christmas Day " + noun + " in " + place, '<ul class="cg-day">' + day.map(row).join("") + "</ul>", "", "Friday, December 25: " + day.length + " listed") : "") +
+    (day.length ? sec("cg-d", "Christmas Day " + noun + " in " + place, slots(day), "", "Friday, December 25: " + day.length + " listed") : "") +
     sec("cg-c", (variant ? variant.label + " churches" : "Churches") + " in " + place + " by neighborhood", dir, "Tap a church for its page: every service, how to get there, and what to expect.", confirmed.length + " with confirmed times") +
     adUnit(false, 2) +
     (pend ? sec("cg-n", "Not posted yet", pend, "These churches usually hold Christmas Eve services but have not published 2026 times. Their own sites are the place to check.", notYet.length + " churches") : "") +
