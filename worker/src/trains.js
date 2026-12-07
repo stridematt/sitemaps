@@ -333,7 +333,7 @@ function trSchedules(t) {
 // the lowest price a family actually pays for a seat: price_low can be a lap baby, a fee, a member or a park-entry
 // price, so the seat tiers come first, then the first price the railroad lists; last year's prices are never used
 // words that mark a price as not a seat: a lap baby, a fee, parking, a member or resident rate, an add-on or a discount
-var TR_NOSEAT = /lap|infant|babe|toddler|member|military|resident|fee|parking|park entry|carousel|carload|per car|drive|cab ride|private|add-?on|on top of|\bmore\b|\boff\b(?!-?peak)|save|discount|extra/i;
+var TR_NOSEAT = /\bdogs?\b|\bpets?\b|lap|infant|babe|toddler|member|military|resident|fee|parking|park entry|carousel|carload|per car|drive|cab ride|private|add-?on|on top of|\bmore\b|\boff\b(?!-?peak)|save|discount|extra/i;
 // a baby's age band ("2 and under", "under 3", "ages 0 to 2"), but not "children under 12"
 var TR_BABY = /\b[0-3] and under\b|\bunder [1-3]\b|\bunder 24 months|\bages? 0\b|\bages? [0-2] (?:to|-) ?[0-2]\b/i;
 function trFromPrice(t) {
@@ -358,14 +358,15 @@ function trFromPrice(t) {
   }
   // a tier counts unless it is a baby's or a fee: "Child (3 and up; 2 and under free)" is a child's seat
   // a price for a pair, a group or a whole table is not a price per seat
-  const seat = (l) => { const main = String(l).replace(/\([^)]*\)/g, ""); return !TR_NOSEAT.test(main) && !/group of|table for|\bsection\b|\bpair\b|for (?:two|four|\d)|\(\d+\)/i.test(String(l)) && !(TR_BABY.test(main) && !/child|kid|adult|youth|senior|person|guest/i.test(main)); };
+  const seat = (l) => { const main = String(l).replace(/\([^)]*\)/g, ""); return !TR_NOSEAT.test(main) && !/group of|table for|\btable\b|\bguests\b|whole car|private car|\bsection\b|\bpair\b|for (?:two|four|\d)|\(\d+\)/i.test(String(l)) && !(TR_BABY.test(main) && !/child|kid|adult|youth|senior|person|guest/i.test(main)); };
   const tiers = (t.tiers || []).filter((x) => x[1] > 0 && seat(x[0])).map((x) => x[1]);
   // the lower of the wording and the seat tiers; a tier the wording contradicts (names no such price) is left out
   const tmin = tiers.length ? Math.min(...tiers) : 0, wmin = ok.length ? Math.min(...ok) : 0;
   const tOk = tmin && (!wmin || all.includes(tmin)) ? tmin : 0, cands = [tOk, wmin].filter((x) => x > 0);
-  const n = cands.length ? Math.min(...cands) : 0;
+  // labelled seat tiers beat loose wording: "First Class $37.10, $21.20 and $5.30" hides which price is the lap baby's
+  const n = tOk && (t.tiers || []).length >= 3 ? tOk : cands.length ? Math.min(...cands) : 0;
   // seats sold in pairs or groups that cost less than that: no single "from" price is honest, so none
-  const grp = (t.tiers || []).filter((x) => x[1] > 0 && /group of|\bpair\b|\(\d+\)|for (?:two|\d)/i.test(x[0])).map((x) => x[1]);
+  const grp = (t.tiers || []).filter((x) => x[1] > 0 && /group of|\bpair\b|\(\d+\)|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])).map((x) => x[1]);
   if (grp.length && Math.min(...grp) <= n) return 0;
   return n >= 1 ? n : 0;
 }
@@ -2808,6 +2809,10 @@ async function trMediaFile(request, ctx, name, env) {
 }
 function trMediaUrl(file, w, ext) { return `${TR_HUB}/photos/${file}-${w}.${ext}`; }
 function trFbEmbed(url) { return `https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&width=267&t=0`; }
+// a railroad's own YouTube video plays from the no-cookie host; the id is the 11 characters YouTube gives each video
+function trYtId(v) { return v && /^[\w-]{11}$/.test(v.yt || "") ? v.yt : ""; }
+function trVidEmbed(v) { const y = trYtId(v); return y ? `https://www.youtube-nocookie.com/embed/${y}?rel=0&playsinline=1` : v && v.fb ? trFbEmbed(v.fb) : ""; }
+function trVidUrl(v) { const y = trYtId(v); return y ? `https://www.youtube.com/watch?v=${y}` : v && v.fb || ""; }
 // the ImageObjects for the page's structured data, credited to the railroad
 function trMediaLd(m, t) {
   if (!m || !m.photos || !m.photos.length) return [];
@@ -2818,18 +2823,18 @@ function trMediaLd(m, t) {
 }
 // the railroad's video, for the page's structured data (Google needs the upload date, so a video without one is left out)
 function trVideoLd(m, t, url) {
-  const v = m && m.video; if (!v || !v.fb || !v.posted) return null;
+  const v = m && m.video; if (!v || !trVidEmbed(v) || !v.posted) return null;
   const org = { "@id": trRailroadId(t) }, poster = (m.photos || []).find((x) => x.file === v.poster);
   return { "@type": "VideoObject", "@id": url + "#video", name: v.title || trShortName(t), description: v.desc || v.title, uploadDate: v.posted, ...(v.duration ? { duration: v.duration } : {}),
     thumbnailUrl: v.poster ? [TR_SITE + trMediaUrl(v.poster, poster ? trMediaBig(poster) : 1280, "jpg"), TR_SITE + trMediaUrl(v.poster, 640, "jpg")] : undefined,
-    embedUrl: trFbEmbed(v.fb), url: v.fb, inLanguage: "en-US", isFamilyFriendly: true, creator: org, publisher: org, about: { "@id": url + "#event" }, contentLocation: { "@id": url + "#station" } };
+    embedUrl: trVidEmbed(v), url: trVidUrl(v), inLanguage: "en-US", isFamilyFriendly: true, creator: org, publisher: org, about: { "@id": url + "#event" }, contentLocation: { "@id": url + "#station" } };
 }
 function trMediaHtml(t, m, st) {
   if (!m || (!(m.photos || []).length && !m.video)) return "";
   const ph = m.photos || [], cr = m.credit || t.railroad, crA = m.credit_url ? `<a href="${trEsc(m.credit_url)}" target="_blank" rel="noopener">${trEsc(cr)}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>` : trEsc(cr);
   const off = t.status === "postponed" || t.status === "cancelled", book = !off && t.book;
   const pic = (x, w, sizes, cls, lazy) => `<picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, trMediaBig(x), "webp")} ${trMediaBig(x)}w" sizes="${sizes}"><img class="${cls}" src="${trMediaUrl(x.file, w, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, trMediaBig(x), "jpg")} ${trMediaBig(x)}w" sizes="${sizes}" width="${w}" height="${Math.round(w * x.h / x.w)}" alt="${trEsc(x.alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"></picture>`;
-  const v = m.video && m.video.fb ? `<div class="rtt-md__it rtt-md__vid" role="listitem"><button type="button" class="rtt-md__play" data-md-video="${trEsc(trFbEmbed(m.video.fb))}" aria-label="Play the video: ${trEsc(m.video.title || "the train")}, from ${trEsc(cr)} on Facebook">${m.video.poster ? pic({ file: m.video.poster, w: 16, h: 9, alt: "" }, 640, "(max-width:640px) 130px, 160px", "rtt-md__poster", true) : ""}<span class="rtt-md__pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rtt-md__vt">${trEsc(m.video.title || "Video")}${m.video.mins ? ` <b>${trEsc(m.video.mins)}</b>` : ""}</span></button></div>` : "";
+  const v = m.video && trVidEmbed(m.video) ? `<div class="rtt-md__it rtt-md__vid" role="listitem"><button type="button" class="rtt-md__play" data-md-video="${trEsc(trVidEmbed(m.video))}" aria-label="Play the video: ${trEsc(m.video.title || "the train")}, from ${trEsc(cr)} on ${trYtId(m.video) ? "YouTube" : "Facebook"}">${m.video.poster ? pic({ file: m.video.poster, w: 16, h: 9, alt: "" }, 640, "(max-width:640px) 130px, 160px", "rtt-md__poster", true) : ""}<span class="rtt-md__pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rtt-md__vt">${trEsc(m.video.title || "Video")}${m.video.mins ? ` <b>${trEsc(m.video.mins)}</b>` : ""}</span></button></div>` : "";
   const items = ph.map((x, i) => `<figure class="rtt-md__it rtt-md__ph" role="listitem" style="--ar:${x.w}/${x.h}"><button type="button" data-md-i="${i}" aria-label="Open photo ${i + 1} of ${ph.length}: ${trEsc(x.alt)}">${pic(x, 640, "(max-width:640px) 200px, 340px", "rtt-md__img", i > 0)}</button><figcaption>Photo: ${trEsc(cr)}</figcaption></figure>`).join("");
   const cta = book ? `<a class="rtt-md__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-md-go>${st && st.k === "sold" ? "Check for returned seats" : "Get tickets now"}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>${t.fhdn ? `<p class="rtt-md__aff">Sold by ${trEsc(t.railroad)} through FareHarbor. Rally may earn a commission at no cost to you.</p>` : ""}` : "";
   const dlg = ph.length ? `<dialog class="rtt-md__dlg" aria-label="Photos of ${trEsc(trShortName(t))}"><div class="rtt-md__bar"><span class="rtt-md__n" aria-live="polite"></span><button type="button" class="rtt-md__x" data-md-x aria-label="Close photos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="rtt-md__stage"><button type="button" class="rtt-md__nav rtt-md__prev" data-md-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button><picture><source type="image/webp" data-md-src><img class="rtt-md__big" alt="" data-md-img></picture><button type="button" class="rtt-md__nav rtt-md__next" data-md-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="rtt-md__foot"><p class="rtt-md__cap" data-md-cap></p><p class="rtt-md__crd">Photo: ${crA}</p>${cta}</div></dialog>` : "";
