@@ -1,6 +1,6 @@
 {
  "today": "2026-12-06",
- "sitemap_urls": 5160,
+ "sitemap_urls": 5543,
  "city_pages": 4737,
  "city_pages_unread": [
   "/christmas-events/port-orange-fl",
@@ -9,7 +9,7 @@
   "/christmas-events/saint-paul-mn"
  ],
  "upcoming_unknown_city_unread": 60,
- "event_pages_listed": 29738,
+ "event_pages_listed": 29736,
  "count_mismatch": [
   [
    "/christmas-events/akron-oh",
@@ -290,14 +290,14 @@
    "/christmas-events/wichita-ks",
    26,
    33
-  ],
-  [
-   "/christmas-events/winston-salem-nc",
-   23,
-   31
   ]
  ],
- "uncounted_city_pages": [],
+ "uncounted_city_pages": [
+  [
+   "/christmas-events/noel-avec-les-enfants-paris-20e",
+   6
+  ]
+ ],
  "upcoming_not_listed": [
   [
    "/christmas-events/a-christmas-carol-in-english-at-the-kulturhaus-frankfurt-de",
@@ -316,6 +316,12 @@
    "2026-12-06",
    "",
    "Advent Crafts at Zoo Frankfurt (Adventsbasteln)"
+  ],
+  [
+   "/christmas-events/candle-tea-winston-salem-nc",
+   "2026-12-12",
+   "",
+   "Candle Tea at the Single Brothers' House"
   ],
   [
    "/christmas-events/christmas-market-express-on-historic-trams-and-buses-frankfurt-de",
@@ -450,12 +456,6 @@
    "Sachsenhausen Christmas Market at the Goethe Tower (Sachsenhäuser Weihnachtsmarkt am Goetheturm)"
   ],
   [
-   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
-   "2027-01-04",
-   "/christmas-events/winter-garden-fl",
-   "SeaWorld Orlando Christmas Celebration"
-  ],
-  [
    "/christmas-events/skyline-winterzauber-ice-stock-lanes-on-the-skyline-plaza-roof-frankfurt-de",
    "2026-12-23",
    "",
@@ -498,6 +498,12 @@
    "The Snow Queen at the Alte Oper (Die Schneekönigin)"
   ],
   [
+   "/christmas-events/wake-forest-lovefeast-winston-salem-nc",
+   "2026-12-06",
+   "",
+   "Wake Forest University Lovefeast"
+  ],
+  [
    "/christmas-events/wild-lights-royal-oak-mi",
    "2027-01-03",
    "/christmas-events/detroit-mi",
@@ -511,8 +517,8 @@
   ]
  ],
  "upcoming_not_listed_by_country": {
-  "?": 24,
-  "United States": 11
+  "?": 26,
+  "United States": 10
  },
  "card_without_link": [
   [
@@ -529,6 +535,11 @@
    "/christmas-events/jungle-bells-san-diego-ca",
    "/christmas-events/san-diego-ca",
    "Jungle Bells at the San Diego Zoo"
+  ],
+  [
+   "/christmas-events/seaworld-orlando-christmas-celebration-fl",
+   "/christmas-events/orlando-fl",
+   "SeaWorld’s Christmas Celebration"
   ]
  ],
  "past_not_listed": 47,
@@ -566,6 +577,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/belfast-uk/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/birmingham-al/this-weekend",
    "unreachable"
   ],
@@ -575,6 +590,10 @@
   ],
   [
    "/christmas-events/buffalo-ny/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/cardiff-uk/this-weekend",
    "unreachable"
   ],
   [
@@ -626,7 +645,15 @@
    "unreachable"
   ],
   [
+   "/christmas-events/edmonton-ab/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/el-paso-tx/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/exeter-uk/this-weekend",
    "unreachable"
   ],
   [
@@ -643,6 +670,10 @@
   ],
   [
    "/christmas-events/gainesville-fl/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/glasgow-uk/this-weekend",
    "unreachable"
   ],
   [
@@ -678,6 +709,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/kitchener-waterloo-on/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/knoxville-tn/this-weekend",
    "unreachable"
   ],
@@ -698,11 +733,23 @@
    "unreachable"
   ],
   [
+   "/christmas-events/london-on/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/london-uk/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/los-angeles-ca/this-weekend",
    "unreachable"
   ],
   [
    "/christmas-events/louisville-ky/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/manchester-uk/this-weekend",
    "unreachable"
   ],
   [
@@ -751,6 +798,10 @@
   ],
   [
    "/christmas-events/norfolk-va/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/nottingham-uk/this-weekend",
    "unreachable"
   ],
   [
@@ -854,6 +905,10 @@
    "unreachable"
   ],
   [
+   "/christmas-events/sheffield-uk/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/shreveport-la/this-weekend",
    "unreachable"
   ],
@@ -894,11 +949,19 @@
    "unreachable"
   ],
   [
+   "/christmas-events/toronto-on/this-weekend",
+   "unreachable"
+  ],
+  [
    "/christmas-events/train-of-lights-at-irvine-park-railroad-orange-ca",
    "unreachable"
   ],
   [
    "/christmas-events/tucson-az/this-weekend",
+   "unreachable"
+  ],
+  [
+   "/christmas-events/vancouver-bc/this-weekend",
    "unreachable"
   ],
   [
