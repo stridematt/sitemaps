@@ -157,3 +157,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/florida/north-pole-expr
   "Parrish North Pole Express 2026: From $36.50".
 - **Fixed (L8):** lede, "When is it" and "Is it sold out" described the Dec 4 check (Excursion Class "down to
   December 4, 5 and 18") and November dates; now the evenings still to come, December 9 to 22.
+
+### 11. Clewiston, Santa Express (Sugar Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-clewiston
+- Schema, referral links, one h1, no sideways scroll, next train Fri Dec 11 (12 departures on 5 days), dates in the
+  lede and answers are all still to come, prices match the listing (Deluxe Coach $60 and $50, tables $300 and $340,
+  21+ Bay Biscayne seats), seat cards with the railroad's own car photos: pass. Title "Clewiston Santa Express Train
+  2026: From $50" ($50 is the child Deluxe Coach seat, the cheapest single seat).
+- Hero is the Palmdale dining car with garland: the railroad has no outside Christmas photo 800px or wider.
+- Seen while #683's cache turned over: one gallery photo still pointed at a removed old name. Recheck after the
+  10 minute page cache.
+- No changes needed.
