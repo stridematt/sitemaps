@@ -1,0 +1,10 @@
+{
+  "name": "rtt-ce-audit",
+  "private": true,
+  "type": "module",
+  "description": "Local audit tools for the Christmas Eve pages: compose pages as the Worker serves them, then axe, overflow and screenshots. See tools/ce/audit/README.md.",
+  "dependencies": {
+    "axe-core": "^4.10.0",
+    "playwright": "^1.49.0"
+  }
+}

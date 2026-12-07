@@ -2,6 +2,13 @@
 
 ## Start here (status on Dec 1 2026)
 
+**Agents: read [AGENTS.md](AGENTS.md) first** (standing rules, how several agents work at once, where each handoff is).
+
+- **Christmas Eve services, NYC and the next cities (Dec 7 2026):** [docs/agents/christmas-eve-handoff.md](docs/agents/christmas-eve-handoff.md)
+  (state, file map, recipes, checks, open work), [docs/agents/christmas-eve-log.md](docs/agents/christmas-eve-log.md)
+  (what Matt asked for and why), [docs/christmas-eve-services-system.md](docs/christmas-eve-services-system.md) (the
+  full reference, lessons 1 to 48), and the audit tools in [tools/ce/audit/](tools/ce/audit/README.md).
+
 This repo holds the sitemaps, the `rtt-hreflang` Cloudflare Worker that formats every Christmas events page on
 www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang pairs correct. To pick the work up:
 

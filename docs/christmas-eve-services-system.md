@@ -7,8 +7,12 @@ Written December 4, 2026 after a full audit of one flow, top to bottom:
   /christmas-eve-services/united-states              country guide
     /christmas-eve-services/new-york                 state guide
       /christmas-eve-services/new-york-ny            city guide
-        /churches/<church>-new-york-ny               church page (14 in New York City)
+        /churches/<church>-new-york-ny               church page (14 in New York City on Dec 4; 23 on Dec 7)
 ```
+
+**State on December 7 and the quickest way in:** [docs/agents/christmas-eve-handoff.md](agents/christmas-eve-handoff.md)
+(what is live, the file map, recipes, open work). Since December 7 the state page, the NYC, Brooklyn and Bronx guides and
+the church pages are all built by the Worker from the database (lessons 46 to 48).
 
 Read this before touching any of those pages. It is written so that someone (or a smaller model) who has never seen
 the repo can add a city, add a church, add videos, and check the result, without guessing. New York City is the

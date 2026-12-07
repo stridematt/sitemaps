@@ -13,9 +13,10 @@ same rows and a city can be rebuilt from data instead of hand-edited HTML.
 | `extract.py` | Reads every `/churches/*` page (via Squarespace's own host) into `data/churches.json`. |
 | `extract_guides.py` | Reads each flagship city guide into `data/guides.json` (the churches and times that have no page of their own). |
 | `flagship.json` | The flagship cities (the Worker's `EXT_PAGES`) with their time zone, plus the Chico pilot. |
-| `data/overlays/` | Hand-verified facts: Chico (`chico-ca.json`), Mountain Life Wolcott, and the YouTube channels (`watch.json`). |
+| `data/overlays/` | Hand-verified facts: Chico (`chico-ca.json`), Mountain Life Wolcott, the YouTube channels (`watch.json`), and city overlays (`new-york-ny.json`, `bronx-ny.json`, format `city-overlay`). A city overlay entry can add a church with no page (`"new": true` plus `"church"` facts) and a service language (`"lang"`); a 12:00 AM Mass is date `2026-12-25`, time `00:00`. Recipes: `docs/agents/christmas-eve-handoff.md`. |
 | `data/videos.json` + `videos_sql.py` | YouTube channels and videos per church (every field read from YouTube) -> `out/videos.sql` (`ce_streams`, `ce_videos`). |
 | `migrations/` | One-off SQL for a live database that predates a schema change. Run once, in date order. |
+| `audit/` (Dec 7) | Local audit: `compose_nyc.sh` composes every NYC page as the Worker serves it; `axe.mjs`, `overflow.mjs`, `shot.mjs`. See `audit/README.md`. |
 | `audit/flow_audit.js` | Paste into the browser console on the live site: checks one hub > country > state > city > church flow. |
 | `build_sql.py` | Turns the above into idempotent SQL, one file per city in `out/`. `--check` loads everything into SQLite and checks it. |
 

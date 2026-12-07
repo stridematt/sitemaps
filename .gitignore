@@ -5,3 +5,5 @@ worker/test/fixtures/
 
 # Christmas train images (rendered by tools/trains/images.py; they go to R2 from the r2-upload-trains branch)
 tools/trains/img/
+tools/ce/audit/node_modules/
+tools/ce/page/out/
