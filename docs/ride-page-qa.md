@@ -188,3 +188,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/georgia/holiday-express
   extra 4 pm train from the schedule.
 - **Fixed (L14):** the price answer mentioned open air seats, which the booking page does not sell for this ride;
   now the closed coach prices by age.
+
+### 14. Noblesville, Reindeer Express (Nickel Plate Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-express-noblesville
+- Sold out, and the page says so everywhere: "Sold out" chip, description "next train Fri Dec 11, sold out",
+  picker "0 departures left, sold out for now" with each day marked, seat cards say "Check for returned seats",
+  title without a from price. Schema, 12 photos, video, referral links, one h1, no sideways scroll: pass.
+- Seat cards and price answer agree (Standard $95 for two or $180 for four, tables $142 to $284, caboose $800).
+- **Fixed:** "Is it sold out" cited the December 2 check; now the December 7 check (waitlist only, Dec 11 to 23).
