@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-06T21:23Z",
+ "generated": "2026-12-07T00:22Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -3734,7 +3734,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -3743,11 +3743,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -10245,16 +10245,16 @@
    "museum_verified": false,
    "name": "Santa Express at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -10571,16 +10571,16 @@
    "museum_verified": false,
    "name": "Northern Lights Limited at Railroad Museum of New England (Naugatuck Railroad)",
    "event": null,
-   "museum": "/museums/new-england-civil-war-museum-rockville-connecticut",
+   "museum": "/museums/railroad-museum-of-new-england-thomaston-connecticut",
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
    "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
+    "name": "Railroad Museum of New England",
+    "streetAddress": "242 East Main Street",
+    "addressLocality": "Thomaston",
     "addressRegion": "CT",
-    "postalCode": "06066",
+    "postalCode": "06787",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11239,16 +11239,16 @@
    "museum_verified": true,
    "name": "Winterfest and the Tunnel of Lights at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11545,16 +11545,16 @@
    "museum_verified": true,
    "name": "Storytime Trolley with Santa and Elf at Connecticut Trolley Museum",
    "event": null,
-   "museum": "/museums/shore-line-trolley-museum-east-haven-connecticut",
+   "museum": "/museums/connecticut-trolley-museum-east-windsor",
    "lat": 41.90401,
    "lng": -72.56447,
    "image": null,
    "museum_address": {
-    "name": "Shore Line Trolley Museum",
-    "streetAddress": "17 River Street",
-    "addressLocality": "East Haven",
+    "name": "Connecticut Trolley Museum",
+    "streetAddress": "58 North Road",
+    "addressLocality": "East Windsor",
     "addressRegion": "CT",
-    "postalCode": "06512",
+    "postalCode": "06088",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -15037,18 +15037,10 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-coastal-railway-kingsland",
+   "museum": "/museums/thronateeska-heritage-center-albany-georgia",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
-   "museum_address": {
-    "name": "Georgia Coastal Railway",
-    "streetAddress": "440 S. Lee St",
-    "addressLocality": "Kingsland",
-    "addressRegion": "GA",
-    "postalCode": "31548",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/savannah-santa-train",
    "sched": {
@@ -21055,7 +21047,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -26239,13 +26231,13 @@
    "museum_verified": true,
    "name": "Christmas City Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -26474,13 +26466,13 @@
    "museum_verified": true,
    "name": "Christmas Tree Train at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -26622,13 +26614,13 @@
    "museum_verified": true,
    "name": "Julebyen Express at North Shore Scenic Railroad (Lake Superior Railroad Museum)",
    "event": null,
-   "museum": "/museums/north-shore-scenic-railroad-duluth-minnesota",
+   "museum": "/museums/lake-superior-railroad-museum-duluth-minnesota",
    "lat": 46.77446,
    "lng": -92.13414,
    "image": null,
    "museum_address": {
-    "name": "North Shore Scenic Railroad",
-    "streetAddress": "506 W Michigan St.",
+    "name": "Lake Superior Railroad Museum",
+    "streetAddress": "506 W. Michigan St",
     "addressLocality": "Duluth",
     "addressRegion": "MN",
     "postalCode": "55802",
@@ -35817,16 +35809,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
+   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "New York Museum of Transportation",
-    "streetAddress": "6393 East River Road",
-    "addressLocality": "West Henrietta",
+    "name": "Buffalo Transportation Pierce-Arrow Museum",
+    "streetAddress": "263 Michigan Avenue at 201 Seneca",
+    "addressLocality": "Buffalo",
     "addressRegion": "NY",
-    "postalCode": "14586",
+    "postalCode": "14203",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -48458,16 +48450,16 @@
    "museum_verified": true,
    "name": "Santa's North Pole Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-railroad-museum-winnsboro",
+   "museum": "/museums/anderson-county-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "South Carolina Railroad Museum",
-    "streetAddress": "110 Industrial Park Road",
-    "addressLocality": "Winnsboro",
+    "name": "Anderson County Museum",
+    "streetAddress": "202 East Greenville Street",
+    "addressLocality": "Anderson",
     "addressRegion": "SC",
-    "postalCode": "29180",
+    "postalCode": "29621",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -48664,16 +48656,16 @@
    "museum_verified": true,
    "name": "Santa's Twilight Express at South Carolina Railroad Museum",
    "event": null,
-   "museum": "/museums/south-carolina-railroad-museum-winnsboro",
+   "museum": "/museums/anderson-county-museum-south-carolina",
    "lat": 34.3686,
    "lng": -81.09138,
    "image": null,
    "museum_address": {
-    "name": "South Carolina Railroad Museum",
-    "streetAddress": "110 Industrial Park Road",
-    "addressLocality": "Winnsboro",
+    "name": "Anderson County Museum",
+    "streetAddress": "202 East Greenville Street",
+    "addressLocality": "Anderson",
     "addressRegion": "SC",
-    "postalCode": "29180",
+    "postalCode": "29621",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -49334,7 +49326,7 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-chattanooga-tn-christmas-nov-13-to-dec-23-2026-16x9.jpg",
@@ -49343,7 +49335,7 @@
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -49664,12 +49656,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -49901,12 +49893,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -50122,12 +50114,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -53629,10 +53621,18 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": null,
+   "museum": "/museums/richmond-railroad-museum-virginia",
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
+   "museum_address": {
+    "name": "Richmond Railroad Museum",
+    "streetAddress": "102 Hull Street",
+    "addressLocality": "Richmond",
+    "addressRegion": "VA",
+    "postalCode": "23224",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/virginia/vre-santa-trains-northern-virginia",
    "sched": {
@@ -77894,12 +77894,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -77932,6 +77928,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -78114,7 +78114,7 @@
      "Essex Steam Train & Riverboat"
     ],
     [
-     "/museums/new-england-civil-war-museum-rockville-connecticut",
+     "/museums/railroad-museum-of-new-england-thomaston-connecticut",
      "Railroad Museum of New England"
     ],
     [
@@ -78124,6 +78124,10 @@
     [
      "/museums/danbury-railway-museum-connecticut",
      "Danbury Railway Museum"
+    ],
+    [
+     "/museums/connecticut-trolley-museum-east-windsor",
+     "Connecticut Trolley Museum"
     ]
    ],
    "museum_count": 6
@@ -78360,6 +78364,10 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
+    ],
+    [
+     "/museums/thronateeska-heritage-center-albany-georgia",
+     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -78940,12 +78948,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -79352,7 +79355,7 @@
    "museum_guide": "/museums/train-museums-minnesota",
    "museums": [
     [
-     "/museums/north-shore-scenic-railroad-duluth-minnesota",
+     "/museums/lake-superior-railroad-museum-duluth-minnesota",
      "North Shore Scenic Railroad"
     ],
     [
@@ -80033,7 +80036,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/new-york-museum-of-transportation-west-henrietta",
+     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
      "New York Museum of Transportation"
     ],
     [
@@ -80694,7 +80697,7 @@
    "museum_guide": "/museums/train-museums-south-carolina",
    "museums": [
     [
-     "/museums/south-carolina-railroad-museum-winnsboro",
+     "/museums/anderson-county-museum-south-carolina",
      "South Carolina Railroad Museum"
     ]
    ],
@@ -80820,7 +80823,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -81117,6 +81120,10 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
+    ],
+    [
+     "/museums/richmond-railroad-museum-virginia",
+     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
