@@ -56861,9 +56861,9 @@
    "price_low": 280,
    "price_high": 2600,
    "free": false,
-   "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
-   "sold_out": true,
-   "few_left": false,
+   "tickets": "Nearly sold out: on December 7, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full",
+   "sold_out": false,
+   "few_left": true,
    "best_ages": "Ages 10 and up",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
@@ -56893,13 +56893,7 @@
     "2026-11-06": [
      "18:45"
     ],
-    "2026-12-10": [
-     "18:45"
-    ],
     "2026-12-11": [
-     "18:45"
-    ],
-    "2026-12-12": [
      "18:45"
     ],
     "2026-12-13": [
@@ -56932,9 +56926,6 @@
    },
    "sold_dates": [
     "2026-11-06",
-    "2026-12-10",
-    "2026-12-11",
-    "2026-12-12",
     "2026-12-13",
     "2026-12-18",
     "2026-12-19",
@@ -56974,13 +56965,13 @@
    ],
    "fee_note": "Ages 10 and up.",
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 13,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. In December the booking calendar showed tables only on December 5, 6, 7, 12, 13 and 14 when this page was checked.",
+    "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 7, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
     "sections": [
      {
       "h": "Prices and seating",
@@ -57010,7 +57001,7 @@
     "qa": [
      [
       "When is the Chattanooga Christmas Dinner Train?",
-      "Select evenings from November 6, 2026 to January 3, 2027, from Grand Junction Depot, 4119 Cromwell Road. In December, tables were open on the 5th, 6th, 7th, 12th, 13th and 14th when checked."
+      "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 7, only Friday, December 11 still had tables."
      ],
      [
       "How much is the Chattanooga Christmas Dinner Train?",
@@ -57032,7 +57023,6 @@
     "teaser": "A four-course holiday dinner on vintage railcars in Chattanooga for ages 10 and up, from $280 a table. Only six December dates had tables.",
     "sources": [
      "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
-     "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
      "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-02",

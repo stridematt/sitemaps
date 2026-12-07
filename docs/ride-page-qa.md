@@ -88,6 +88,9 @@ answers fast bursts with a security check and HTTP 429):
 - L27 (page 43, correcting the L23 sweep): before marking a day sold from an old ticket line, look for a newer
   check. The sweep marked Winnsboro's December 12 sold from the December 4 line, but the December 7 check (in the
   lede) found tickets on sale for December 12 and 19. Reverted. Parrish, Milford and Romney have no newer check.
+- L28 (page 46): FareHarbor item numbers in a source list can point at a different product. The dinner train's
+  "December 5, 6, 7, 12, 13, 14" came from item 275421, which is the Valentine's Dinner Train (February 5 to 14).
+  Confirm the item's own title on the booking page before taking dates from it.
 
 ## Pages
 
@@ -511,3 +514,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/north-pole-li
 - **Fixed (L20, L22):** the lede (older check) said December 18 had seats; the calendar data (December 4) said
   December 19 was full. Read the booking calendar in the browser on December 7: open 11, 19, 21, 22, 23; full 10,
   12, 13, 18, 20. Calendar data, lede and both date answers now match it.
+
+### 46. Chattanooga, Christmas Dinner Train (Tennessee Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/christmas-dinner-train-chattanooga
+- Schema, 11 photos, video, referral links, one h1, no sideways scroll, seat cards priced per table: pass.
+- **Fixed (L28):** the lede and "When is it" gave dates read from the Valentine's Dinner Train item. Read the
+  Christmas Dinner Train calendar on December 7: tables only on December 11; 13, 18 to 22, 27, 30 and January 3
+  full; no trains on December 10 or 12 (removed from the calendar data). The wrong source link is gone.
+- **Fixed:** the page said sold out for now; December 11 is open again.

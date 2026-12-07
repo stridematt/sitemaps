@@ -2599,9 +2599,9 @@
  "tn-chattanooga-christmas-dinner-train": {
   "status": "soldout",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 the booking calendar had tables only on Friday, December 11; every other remaining evening was full",
   "tiers": [
    [
     "Dining Car table, 1 to 2 guests",
@@ -2631,7 +2631,20 @@
   ],
   "price": "Dining Car tables $280 for 1 or 2, $375 for 3, $450 for 4; Pullman table for 2 $360; B&O private car for up to 8 $2,600",
   "price_low": 280,
-  "price_high": 2600
+  "price_high": 2600,
+  "sold_dates": [
+   "2026-11-06",
+   "2026-12-13",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20",
+   "2026-12-21",
+   "2026-12-22",
+   "2026-12-27",
+   "2026-12-30",
+   "2027-01-03"
+  ],
+  "few_left": true
  },
  "tn-knoxville": {
   "status": "soldout",
