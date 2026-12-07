@@ -138,7 +138,7 @@ await t("best experiences to book: photo cards with their open days, marked spon
 await t("watch it live: the city's videos as cards, with a This weekend badge on events on the page", () => {
   const s = wk.slice(wk.indexOf('id="watch"'), wk.indexOf("</section>", wk.indexOf('id="watch"')));
   assert.ok(s.includes("Watch Christmas in New York City live") && s.includes("so you know what to expect before you"));
-  assert.ok(s.includes('src="https://rally-social.billowing-wave-c5de.workers.dev/t/v1"') && s.includes("Tree Lighting Elsewhere"));
+  assert.ok(s.includes('data-wk-src="https://rally-social.billowing-wave-c5de.workers.dev/t/v1"') && s.includes("Tree Lighting Elsewhere"));
   assert.ok(s.includes("<b>This weekend</b>") && s.includes("@bronxzoo · Dec 5"));
   assert.ok(!wk.includes('data-rtt-live-cta="wk_row"'), "the rows keep their own Watch live badge; no second link");
 });
@@ -170,7 +170,7 @@ await t("wkData: open weekend days from the availability mask, one listing per s
   const rf = globalThis.fetch; globalThis.fetch = async () => new Response(JSON.stringify({ posts: [{ page: "p", handle: "h" }] }), { headers: { "content-type": "application/json" } });
   const d = await M.wkData(OLD, env2, "2026-12-09"); globalThis.fetch = rf;
   assert.deepEqual(d.offers.map((o) => [o.id, o.days]), [["a1", ["2026-12-12"]], ["b1", ["2026-12-13"]]], "with a photo first, then nearest; one per seller");
-  assert.equal(d.offers[0].u, "/__rtt/book/a1"); assert.equal(d.offers[0].price, "From $59"); assert.match(d.offers[0].img, /filestackcontent\.com\/resize=width:600,height:400,fit:crop\/h1$/);
+  assert.equal(d.offers[0].u, "/__rtt/book/a1"); assert.equal(d.offers[0].price, "From $59"); assert.match(d.offers[0].img, /filestackcontent\.com\/resize=width:480,height:320,fit:crop\/output=format:webp,quality:70\/h1$/);
   assert.deepEqual(d.trains, []);
   assert.deepEqual(d.opens, [["nutcracker-new-york-ny", 3]]); assert.equal(d.qs[0].q, "nutcracker"); assert.equal(d.live[0].page, "p");
 });
@@ -237,5 +237,17 @@ await t("uniqueness: the weekend page has its own summary and no copied event de
   assert.ok(!wk.includes("for families.</span>"), "the guide card's text is not repeated");
   const fq = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity[0].acceptedAnswer.text;
   assert.match(fq, /^The weekend at a glance/);
+});
+await t("links in: NYC event pages, the New York state guide and the hub's weekend section point at the weekend page", () => {
+  const ev = `<html><head></head><body><main><div class="rvx-hero"><p class="rvx-micro">Updated today</p></div><ul><li><a href="${NEW}">Christmas events in New York City<span>Every event we found for kids in New York City</span></a></li></ul></main></body></html>`;
+  const o = M.wkInbound(ev, "/christmas-events/grand-central-holiday-fair-new-york-ny");
+  assert.ok(o.indexOf('class="rtt-wkx"') > o.indexOf("rvx-micro") && o.includes(`href="${NEW}/this-weekend" data-wkx="event"`) && o.includes("More on this weekend in NYC"));
+  assert.ok(o.includes(`<li><a href="${NEW}/this-weekend">Christmas events in New York City this weekend<span>`));
+  assert.equal(M.wkInbound(o, "/christmas-events/grand-central-holiday-fair-new-york-ny"), o, "once");
+  assert.ok(!M.wkInbound(ev.replaceAll(NEW, "/christmas-events/chicago-il"), "/christmas-events/navy-pier-chicago-il").includes("rtt-wkx"), "only NYC events");
+  const st = M.wkInbound(`<html><head></head><body><div class="blog-item-title"><h1>Christmas Events for Kids in New York (2026)</h1></div></body></html>`, "/christmas-events/new-york");
+  assert.ok(st.includes('data-wkx="state"') && st.indexOf('class="rtt-wkx"') > st.indexOf("</h1>"));
+  const hub = M.wkHubLinks(`<section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul><p class="rtt-hx__p"><button>go</button></p></section>`);
+  assert.ok(hub.includes(`<a href="${NEW}/this-weekend">Christmas events in New York City this weekend</a>`) && hub.indexOf('data-wkx="hub"') < hub.indexOf("<button>"));
 });
 console.log(n + " weekend move tests passed");
