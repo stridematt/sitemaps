@@ -951,3 +951,16 @@ console.log(`${n} train tests passed`);
   assert.equal(TR.trExpectHtml(null), "");
   console.log("ok what to expect");
 }
+
+// Dec 7 2026: ticket rows on guide cards and the museum page strip (FareHarbor rides only)
+{
+  const day = "2026-12-07";
+  const t = { ...T.byId.get("ny-arcade"), book: "https://fareharbor.com/embeds/book/x/items/1/?asn=fhdn&ref=y", fhdn: true, status: "" };
+  const row = TR.trBuyRow(t, day, "ra", "guide_card");
+  assert.ok(row === "" || /data-buy-go="guide_card"/.test(row));
+  assert.equal(TR.trBuyRow({ ...t, fhdn: false }, day, "ra", "guide_card"), "", "no ticket row without the referral link");
+  assert.equal(TR.trBuyRow({ ...t, status: "cancelled" }, day, "ra", "guide_card"), "", "no ticket row on a cancelled ride");
+  const mu = '<html><head><title>x</title><meta name="description" content="d"/></head><body><div class="blog-item-content e-content"><p>b</p></div></body></html>';
+  assert.equal(TR.trMuseumLayer(mu, "/museums/no-such-railroad", T, day), null, "a museum with no Christmas train is left alone");
+  console.log("ok guide and museum ticket rows");
+}
