@@ -1291,9 +1291,9 @@
  "tn-chattanooga": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on 6 of the 13 days listed; no online seats on December 6, December 10, December 12 and 13 and December 18 to 20 (checked December 4, 2026)",
+  "tickets": "On sale: on December 7, 2026 the booking calendar had seats on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full",
   "price": "Traditional $38 a person by day, $45 in the evening (ages 1 and up); Elves & Bells private table $100 to $175 per party (day only); Santa's Private Car $190 to $240 by day, $230 to $280 in the evening per party; babies under 1 free on a lap",
   "price_low": 38,
   "price_high": 280,
@@ -1335,7 +1335,6 @@
    "2026-12-12",
    "2026-12-13",
    "2026-12-18",
-   "2026-12-19",
    "2026-12-20"
   ]
  },

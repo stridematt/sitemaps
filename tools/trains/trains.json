@@ -56347,7 +56347,7 @@
    "price_low": 38,
    "price_high": 280,
    "free": false,
-   "tickets": "On sale: seats on 6 of the 13 days listed; no online seats on December 6, December 10, December 12 and 13 and December 18 to 20 (checked December 4, 2026)",
+   "tickets": "On sale: on December 7, 2026 the booking calendar had seats on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 1 free on a lap",
@@ -56534,7 +56534,6 @@
     "2026-12-12",
     "2026-12-13",
     "2026-12-18",
-    "2026-12-19",
     "2026-12-20"
    ],
    "tiers": [
@@ -56570,13 +56569,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 111,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When this page was checked, the booking calendar still had seats on December 3, 4, 5, 11, 18, 21, 22 and 23; the weekend dates of December 6, 12, 13, 19 and 20 were full. Book one of those weekdays now, or join the waitlist for a full departure.",
+    "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 7, seats were left on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full. Book one of the open days now, or join the waitlist for a full departure.",
     "sections": [
      {
       "h": "What happens on board",
@@ -56606,7 +56605,7 @@
     "qa": [
      [
       "When is the North Pole Limited in 2026?",
-      "Select dates from November 13 to December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When checked, seats remained on December 3, 4, 5, 11, 18, 21, 22 and 23."
+      "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 7, seats remained on December 11, 19, 21, 22 and 23."
      ],
      [
       "How much is the North Pole Limited?",
@@ -56614,7 +56613,7 @@
      ],
      [
       "Is the North Pole Limited sold out?",
-      "Most dates are. The December 6, 12, 13, 19 and 20 departures were full when checked, and the museum runs a waitlist."
+      "Most dates are. On December 7, the December 10, 12, 13, 18 and 20 departures were full, and the museum runs a waitlist."
      ],
      [
       "How long is the North Pole Limited?",

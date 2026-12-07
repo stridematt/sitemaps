@@ -503,3 +503,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-t
 - **Fixed (L18):** "Is it sold out" named December 4 (past) and the December 2 seats; now the December 7 check.
 - **Fixed (L17):** the hero was a black and white crowd shot; the decorated dining car (where half the evening is
   spent) now leads, with a new share image under a new name.
+
+### 45. Chattanooga, North Pole Limited (Tennessee Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/north-pole-limited-chattanooga
+- Schema, 11 photos, video, referral links, one h1, no sideways scroll, seat cards (private tables priced per party,
+  Traditional $38): pass. Title "Chattanooga North Pole Limited 2026: From $38".
+- **Fixed (L20, L22):** the lede (older check) said December 18 had seats; the calendar data (December 4) said
+  December 19 was full. Read the booking calendar in the browser on December 7: open 11, 19, 21, 22, 23; full 10,
+  12, 13, 18, 20. Calendar data, lede and both date answers now match it.
