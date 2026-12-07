@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T18:25Z",
+ "generated": "2026-12-07T21:24Z",
  "season": 2026,
  "total": {
   "trains": 267,
@@ -68,7 +68,7 @@
    "free": 0,
    "first": "2026-12-04",
    "last": "2026-12-22",
-   "low": 2.0,
+   "low": 15.0,
    "title": "Arkansas Christmas Train Rides 2026: Springdale, Van Buren & More"
   },
   "california": {
@@ -328,7 +328,7 @@
    "free": 0,
    "first": "2026-12-04",
    "last": "2026-12-26",
-   "low": 20.0,
+   "low": 10,
    "title": "Mississippi Christmas Train Rides 2026: Gulfport & More"
   },
   "missouri": {
@@ -406,7 +406,7 @@
    "free": 0,
    "first": "2026-11-21",
    "last": "2026-12-30",
-   "low": 29.0,
+   "low": 5,
    "title": "New Jersey Christmas Trains & Polar Express 2026: Whippany"
   },
   "new-mexico": {
@@ -653,7 +653,7 @@
    "free": 0,
    "first": "2026-11-14",
    "last": "2026-12-20",
-   "low": 18.0,
+   "low": 18,
    "title": "Wisconsin Christmas Trains & Polar Express 2026: Green Bay"
   },
   "wyoming": {
@@ -1719,10 +1719,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/foley-al",
-    "Foley",
-    0,
-    11
+    "/christmas-events/daphne-al",
+    "Daphne",
+    4,
+    9
    ]
   },
   {
@@ -3115,11 +3115,19 @@
    "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 36.19144,
    "lng": -94.15506,
-   "image": "https://www.rallytakesthetrain.com/img/events/holiday-express-pajama-train-springdale-ar-christmas-nov-28-to-dec-19-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/am-railroad-68-river-bridge-1280.jpg",
    "ev_name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "ev_start": "2026-12-12T11:00:00-06:00",
    "ev_end": "2026-12-22",
    "address": {},
+   "museum_address": {
+    "name": "Arkansas & Missouri Railroad",
+    "streetAddress": "306 East Emma Ave",
+    "addressLocality": "Springdale",
+    "addressRegion": "AR",
+    "postalCode": "72764",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
    "sched": {
@@ -3170,6 +3178,53 @@
    "sched_src": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 27,
+   "tiers": [
+    [
+     "Coach, adult (13 and up)",
+     25,
+     null
+    ],
+    [
+     "Coach, child (3 to 12)",
+     17.5,
+     null
+    ],
+    [
+     "Premium, adult (13 and up)",
+     33,
+     null
+    ],
+    [
+     "Premium, child (3 to 12)",
+     23.1,
+     null
+    ],
+    [
+     "Silver Feather downstairs, adult (13 and up)",
+     33,
+     null
+    ],
+    [
+     "Silver Feather downstairs, child (3 to 12)",
+     23.1,
+     null
+    ],
+    [
+     "Silver Feather dome, adult (13 and up)",
+     38,
+     null
+    ],
+    [
+     "Silver Feather dome, child (3 to 12)",
+     26.6,
+     null
+    ],
+    [
+     "Toddler on a lap (under 3)",
+     2,
+     null
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Seat prices read from the Holiday Express listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/",
    "status_checked": "2026-12-04",
@@ -3484,53 +3539,6 @@
     "Springdale",
     10,
     0
-   ],
-   "tiers": [
-    [
-     "Coach, adult (13 and up)",
-     25,
-     null
-    ],
-    [
-     "Coach, child (3 to 12)",
-     17.5,
-     null
-    ],
-    [
-     "Premium, adult (13 and up)",
-     33,
-     null
-    ],
-    [
-     "Premium, child (3 to 12)",
-     23.1,
-     null
-    ],
-    [
-     "Silver Feather downstairs, adult (13 and up)",
-     33,
-     null
-    ],
-    [
-     "Silver Feather downstairs, child (3 to 12)",
-     23.1,
-     null
-    ],
-    [
-     "Silver Feather dome, adult (13 and up)",
-     38,
-     null
-    ],
-    [
-     "Silver Feather dome, child (3 to 12)",
-     26.6,
-     null
-    ],
-    [
-     "Toddler on a lap (under 3)",
-     2,
-     null
-    ]
    ]
   },
   {
@@ -3606,6 +3614,14 @@
    "lat": 35.45118,
    "lng": -94.354,
    "image": null,
+   "museum_address": {
+    "name": "Arkansas & Missouri Railroad",
+    "streetAddress": "306 East Emma Ave",
+    "addressLocality": "Springdale",
+    "addressRegion": "AR",
+    "postalCode": "72764",
+    "addressCountry": "US"
+   },
    "geo_src": "town",
    "page": "/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren",
    "sched": {
@@ -4165,7 +4181,7 @@
    "museum_verified": true,
    "name": "THE POLAR EXPRESS™ Train Ride at California State Railroad Museum",
    "event": "/christmas-events/the-polar-express-train-ride-sacramento-ca",
-   "museum": "/museums/california-state-railroad-museum-sacramento",
+   "museum": "/museums/railtown-1897-state-historic-park-jamestown-california",
    "lat": 38.56769,
    "lng": -121.46816,
    "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-sacramento-ca-christmas-nov-13-to-dec-21-2026-16x9.jpg",
@@ -4174,11 +4190,11 @@
    "ev_end": "2026-12-21",
    "address": {},
    "museum_address": {
-    "name": "California State Railroad Museum",
-    "streetAddress": "125 I Street",
-    "addressLocality": "Sacramento",
+    "name": "Railtown 1897 State Historic Park",
+    "streetAddress": "10501 Reservoir Rd",
+    "addressLocality": "Jamestown",
     "addressRegion": "CA",
-    "postalCode": "95814",
+    "postalCode": "95327",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -11092,14 +11108,6 @@
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
-   "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
-    "addressRegion": "CT",
-    "postalCode": "06066",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/santa-express-thomaston",
    "sched": {
@@ -11594,14 +11602,6 @@
    "lat": 41.67685,
    "lng": -73.08301,
    "image": null,
-   "museum_address": {
-    "name": "New England Civil War Museum",
-    "streetAddress": "14 Park Place",
-    "addressLocality": "Vernon (Rockville)",
-    "addressRegion": "CT",
-    "postalCode": "06066",
-    "addressCountry": "US"
-   },
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/northern-lights-limited-thomaston",
    "sched": {
@@ -15318,6 +15318,23 @@
    "sched_src": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 32,
+   "tiers": [
+    [
+     "Adult, Closed Coach (13+)",
+     56.99,
+     ""
+    ],
+    [
+     "Child, Closed Coach (2 to 12)",
+     46.99,
+     "book with an adult"
+    ],
+    [
+     "Infant, Closed Coach (under 2)",
+     0.0,
+     "book with an adult"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "status_checked": "2026-12-04",
@@ -15439,23 +15456,6 @@
     [
      "no_refund",
      "No refunds"
-    ]
-   ],
-   "tiers": [
-    [
-     "Adult, Closed Coach (13+)",
-     56.99,
-     ""
-    ],
-    [
-     "Child, Closed Coach (2 to 12)",
-     46.99,
-     "book with an adult"
-    ],
-    [
-     "Infant, Closed Coach (under 2)",
-     0.0,
-     "book with an adult"
     ]
    ]
   },
@@ -16869,16 +16869,16 @@
    "museum_verified": false,
    "name": "Savannah Santa Train at Coastal Heritage Society (Georgia State Railroad Museum)",
    "event": null,
-   "museum": "/museums/georgia-state-railroad-museum-savannah",
+   "museum": "/museums/georgia-coastal-railway-kingsland",
    "lat": 32.01804,
    "lng": -81.19649,
    "image": null,
    "museum_address": {
-    "name": "Georgia State Railroad Museum",
-    "streetAddress": "655 Louisville Road",
-    "addressLocality": "Savannah",
+    "name": "Georgia Coastal Railway",
+    "streetAddress": "440 S. Lee St",
+    "addressLocality": "Kingsland",
     "addressRegion": "GA",
-    "postalCode": "31401",
+    "postalCode": "31548",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -17141,6 +17141,12 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/ewa-beach-hi",
+    "Ewa Beach",
+    3,
+    0
    ]
   },
   {
@@ -23471,7 +23477,7 @@
    "museum_verified": false,
    "name": "Celebration in the Oaks at New Orleans City Park",
    "event": null,
-   "museum": "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
+   "museum": null,
    "lat": 30.05342,
    "lng": -89.9345,
    "image": null,
@@ -27605,6 +27611,43 @@
    "sched_src": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 20,
+   "tiers": [
+    [
+     "Table for Four",
+     127.2,
+     "prices include fees; up to 4 passengers, no room for a lap infant"
+    ],
+    [
+     "Adult First Class (13+)",
+     37.1,
+     "prices include fees"
+    ],
+    [
+     "Child First Class (3 to 12)",
+     21.2,
+     "prices include fees"
+    ],
+    [
+     "Infant First Class (under 3, on a lap)",
+     5.3,
+     "prices include fees"
+    ],
+    [
+     "Adult Coach (13+)",
+     26.5,
+     "prices include fees"
+    ],
+    [
+     "Child Coach (3 to 12)",
+     19.08,
+     "prices include fees"
+    ],
+    [
+     "Infant Coach (under 3, on a lap)",
+     4.24,
+     "prices include fees"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/",
    "status_checked": "2026-12-04",
@@ -27783,43 +27826,6 @@
     "Pittsfield",
     2,
     14
-   ],
-   "tiers": [
-    [
-     "Table for Four",
-     127.2,
-     "prices include fees; up to 4 passengers, no room for a lap infant"
-    ],
-    [
-     "Adult First Class (13+)",
-     37.1,
-     "prices include fees"
-    ],
-    [
-     "Child First Class (3 to 12)",
-     21.2,
-     "prices include fees"
-    ],
-    [
-     "Infant First Class (under 3, on a lap)",
-     5.3,
-     "prices include fees"
-    ],
-    [
-     "Adult Coach (13+)",
-     26.5,
-     "prices include fees"
-    ],
-    [
-     "Child Coach (3 to 12)",
-     19.08,
-     "prices include fees"
-    ],
-    [
-     "Infant Coach (under 3, on a lap)",
-     4.24,
-     "prices include fees"
-    ]
    ]
   },
   {
@@ -28680,6 +28686,33 @@
    "sched_src": "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 8,
+   "tiers": [
+    [
+     "Adult (12+)",
+     22.0,
+     "fees apply"
+    ],
+    [
+     "Child (3 to 11)",
+     15.0,
+     "fees apply"
+    ],
+    [
+     "Child (2 and under)",
+     0.0,
+     "no ticket needed"
+    ],
+    [
+     "Private Caboose 1976",
+     325.0,
+     "whole caboose"
+    ],
+    [
+     "Private Caboose 2630 or 2623",
+     225.0,
+     "whole caboose"
+    ]
+   ],
    "sold_dates": [
     "2026-12-05",
     "2026-12-06",
@@ -28870,33 +28903,6 @@
     [
      "no_refund",
      "No refunds"
-    ]
-   ],
-   "tiers": [
-    [
-     "Adult (12+)",
-     22.0,
-     "fees apply"
-    ],
-    [
-     "Child (3 to 11)",
-     15.0,
-     "fees apply"
-    ],
-    [
-     "Child (2 and under)",
-     0.0,
-     "no ticket needed"
-    ],
-    [
-     "Private Caboose 1976",
-     325.0,
-     "whole caboose"
-    ],
-    [
-     "Private Caboose 2630 or 2623",
-     225.0,
-     "whole caboose"
     ]
    ]
   },
@@ -30898,6 +30904,28 @@
    "sched_src": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 5,
+   "tiers": [
+    [
+     "Adults (non-participant, 18 and up)",
+     20.0,
+     ""
+    ],
+    [
+     "Children (participant, 2 to 17)",
+     30.0,
+     "covers the keepsake bell, crafts and a spot in the bell ceremony"
+    ],
+    [
+     "Infants (participant, 1 and under)",
+     10.0,
+     "covers the keepsake, crafts and bell ceremony"
+    ],
+    [
+     "Infants (non-participant, 1 and under)",
+     0.0,
+     "no keepsake, crafts or ceremony"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/calendar/",
    "status_checked": "2026-12-04",
@@ -31019,28 +31047,6 @@
     "Gulfport",
     3,
     0
-   ],
-   "tiers": [
-    [
-     "Adults (non-participant, 18 and up)",
-     20.0,
-     ""
-    ],
-    [
-     "Children (participant, 2 to 17)",
-     30.0,
-     "covers the keepsake bell, crafts and a spot in the bell ceremony"
-    ],
-    [
-     "Infants (participant, 1 and under)",
-     10.0,
-     "covers the keepsake, crafts and bell ceremony"
-    ],
-    [
-     "Infants (non-participant, 1 and under)",
-     0.0,
-     "no keepsake, crafts or ceremony"
-    ]
    ]
   },
   {
@@ -31801,7 +31807,7 @@
    "museum_verified": false,
    "name": "Monett Holiday Express at Arkansas & Missouri Railroad",
    "event": null,
-   "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
+   "museum": null,
    "lat": 36.92147,
    "lng": -93.92711,
    "image": null,
@@ -31932,7 +31938,7 @@
    "museum_verified": false,
    "name": "Mini Holiday Express at Holiday Reflections at Union Station Kansas City",
    "event": null,
-   "museum": "/museums/historic-salt-lake-city-union-pacific-depot-utah",
+   "museum": null,
    "lat": 39.12515,
    "lng": -94.55031,
    "image": null,
@@ -38846,6 +38852,33 @@
    "sched_src": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 46,
+   "tiers": [
+    [
+     "Adults (13 to 61)",
+     40.0,
+     ""
+    ],
+    [
+     "Children (2 to 12)",
+     33.0,
+     ""
+    ],
+    [
+     "Infants (under 2)",
+     0.0,
+     "free on a lap; add an adult first"
+    ],
+    [
+     "Seniors (62+)",
+     38.0,
+     ""
+    ],
+    [
+     "Military",
+     38.0,
+     "bring valid ID"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
    "status_checked": "2026-12-04",
@@ -38974,33 +39007,6 @@
     [
      "restroom_no",
      "No restroom on the train"
-    ]
-   ],
-   "tiers": [
-    [
-     "Adults (13 to 61)",
-     40.0,
-     ""
-    ],
-    [
-     "Children (2 to 12)",
-     33.0,
-     ""
-    ],
-    [
-     "Infants (under 2)",
-     0.0,
-     "free on a lap; add an adult first"
-    ],
-    [
-     "Seniors (62+)",
-     38.0,
-     ""
-    ],
-    [
-     "Military",
-     38.0,
-     "bring valid ID"
     ]
    ]
   },
@@ -39426,16 +39432,16 @@
    "museum_verified": true,
    "name": "Holly Trolley Rides at New York Museum of Transportation",
    "event": null,
-   "museum": "/museums/new-york-museum-of-transportation-west-henrietta",
+   "museum": "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
    "lat": 42.97133,
    "lng": -77.67314,
    "image": null,
    "museum_address": {
-    "name": "New York Museum of Transportation",
-    "streetAddress": "6393 East River Road",
-    "addressLocality": "West Henrietta",
+    "name": "Buffalo Transportation Pierce-Arrow Museum",
+    "streetAddress": "263 Michigan Avenue at 201 Seneca",
+    "addressLocality": "Buffalo",
     "addressRegion": "NY",
-    "postalCode": "14586",
+    "postalCode": "14203",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -47191,7 +47197,7 @@
    "museum_verified": false,
    "name": "Christmas Trains at Strasburg Rail Road at Strasburg Rail Road",
    "event": "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
-   "museum": "/museums/national-toy-train-museum-strasburg-pennsylvania",
+   "museum": "/museums/railroad-museum-of-pennsylvania-strasburg",
    "lat": 39.98452,
    "lng": -76.18618,
    "image": "https://www.rallytakesthetrain.com/img/events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa-nov-21-to-dec-23-2026-16x9.jpg",
@@ -47200,11 +47206,11 @@
    "ev_end": "2026-12-24",
    "address": {},
    "museum_address": {
-    "name": "National Toy Train Museum",
-    "streetAddress": "300 Paradise Lane",
-    "addressLocality": "Ronks",
+    "name": "Railroad Museum of Pennsylvania",
+    "streetAddress": "300 Gap Road (PA Route 741)",
+    "addressLocality": "Strasburg",
     "addressRegion": "PA",
-    "postalCode": "17572",
+    "postalCode": "17579",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -49650,6 +49656,18 @@
    "sched_src": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 69,
+   "tiers": [
+    [
+     "Adult (13+)",
+     44.99,
+     "includes a $3 preservation fee"
+    ],
+    [
+     "Child (2 to 12)",
+     29.99,
+     "includes a $3 preservation fee"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/calendar/",
    "status_checked": "2026-12-04",
@@ -49864,18 +49882,6 @@
     "York",
     3,
     16
-   ],
-   "tiers": [
-    [
-     "Adult (13+)",
-     44.99,
-     "includes a $3 preservation fee"
-    ],
-    [
-     "Child (2 to 12)",
-     29.99,
-     "includes a $3 preservation fee"
-    ]
    ]
   },
   {
@@ -51058,6 +51064,28 @@
    "sched_src": "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 20,
+   "tiers": [
+    [
+     "Adults (12 and over)",
+     30.0,
+     ""
+    ],
+    [
+     "Children (11 and younger)",
+     20.0,
+     ""
+    ],
+    [
+     "Infants (2 and under)",
+     7.5,
+     "everyone needs a ticket, babies included; includes a gift from Mrs. Claus"
+    ],
+    [
+     "Public Service ticket",
+     22.5,
+     "25% off one ticket per order for first responders, teachers, active military, nurses and medical professionals; bring valid ID"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/calendar/",
    "status_checked": "2026-12-04",
@@ -51217,28 +51245,6 @@
     "Scranton",
     1,
     0
-   ],
-   "tiers": [
-    [
-     "Adults (12 and over)",
-     30.0,
-     ""
-    ],
-    [
-     "Children (11 and younger)",
-     20.0,
-     ""
-    ],
-    [
-     "Infants (2 and under)",
-     7.5,
-     "everyone needs a ticket, babies included; includes a gift from Mrs. Claus"
-    ],
-    [
-     "Public Service ticket",
-     22.5,
-     "25% off one ticket per order for first responders, teachers, active military, nurses and medical professionals; bring valid ID"
-    ]
    ]
   },
   {
@@ -53297,10 +53303,10 @@
     ]
    ],
    "near_city": [
-    "/christmas-events/attleboro-ma",
-    "Attleboro",
+    "/christmas-events/milford-ma",
+    "Milford",
     2,
-    12
+    10
    ]
   },
   {
@@ -53400,6 +53406,28 @@
    "sched_src": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 15,
+   "tiers": [
+    [
+     "Coach (ages 3 and up)",
+     25.0,
+     ""
+    ],
+    [
+     "Coach lap child (0 to 2)",
+     0.0,
+     "at least one Coach seat per lap child"
+    ],
+    [
+     "Dining Car (ages 3 and up)",
+     30.0,
+     "light snack and a drink on board"
+    ],
+    [
+     "Dining Car infant (0 to 2)",
+     30.0,
+     "every Dining Car rider pays full price"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/",
    "status_checked": "2026-12-04",
@@ -53587,28 +53615,6 @@
     "Columbia",
     11,
     25
-   ],
-   "tiers": [
-    [
-     "Coach (ages 3 and up)",
-     25.0,
-     ""
-    ],
-    [
-     "Coach lap child (0 to 2)",
-     0.0,
-     "at least one Coach seat per lap child"
-    ],
-    [
-     "Dining Car (ages 3 and up)",
-     30.0,
-     "light snack and a drink on board"
-    ],
-    [
-     "Dining Car infant (0 to 2)",
-     30.0,
-     "every Dining Car rider pays full price"
-    ]
    ]
   },
   {
@@ -53710,6 +53716,18 @@
    "sched_src": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 6,
+   "tiers": [
+    [
+     "Twilight, First Seating",
+     32.0,
+     "starts in the dining car, then visits Santa; every rider needs a ticket, lap babies included"
+    ],
+    [
+     "Twilight, Second Seating",
+     32.0,
+     "starts with Santa and carols in a coach, then the dining car; every rider needs a ticket, lap babies included"
+    ]
+   ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
    "status_checked": "2026-12-04",
@@ -53863,18 +53881,6 @@
     "Columbia",
     11,
     25
-   ],
-   "tiers": [
-    [
-     "Twilight, First Seating",
-     32.0,
-     "starts in the dining car, then visits Santa; every rider needs a ticket, lap babies included"
-    ],
-    [
-     "Twilight, Second Seating",
-     32.0,
-     "starts with Santa and carols in a coach, then the dining car; every rider needs a ticket, lap babies included"
-    ]
    ]
   },
   {
@@ -54398,16 +54404,16 @@
    "museum_verified": false,
    "name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "event": "/christmas-events/north-pole-limited-chattanooga-tn",
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-chattanooga-tn-christmas-nov-13-to-dec-23-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-6-1280.jpg",
    "ev_name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "ev_start": "2026-11-20T18:30:00-06:00",
    "ev_end": "2026-12-23",
    "address": {},
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -54877,12 +54883,12 @@
    "museum_verified": false,
    "name": "Christmas Dinner Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -55242,12 +55248,12 @@
    "museum_verified": false,
    "name": "Holiday Lights Train at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -55553,12 +55559,12 @@
    "museum_verified": false,
    "name": "Santa's Hiwassee Holiday at Tennessee Valley Railroad Museum",
    "event": null,
-   "museum": "/museums/tennessee-valley-railroad-museum-chattanooga",
+   "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
    "image": null,
    "museum_address": {
-    "name": "Tennessee Valley Railroad Museum",
+    "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
     "addressLocality": "Chattanooga",
     "addressRegion": "TN",
@@ -55907,7 +55913,7 @@
    "museum": "/museums/three-rivers-rambler-knoxville-tennessee",
    "lat": 35.97068,
    "lng": -83.94927,
-   "image": "https://www.rallytakesthetrain.com/img/events/christmas-lantern-express-knoxville-tn-nov-27-to-dec-23-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-knoxville-2-1280.jpg",
    "ev_name": "Christmas Lantern Express at Three Rivers Rambler",
    "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
@@ -59266,7 +59272,7 @@
    "museum_verified": false,
    "name": "VRE Santa Trains at Virginia Railway Express",
    "event": null,
-   "museum": "/museums/huntington-railroad-museum-west-virginia",
+   "museum": null,
    "lat": 38.74681,
    "lng": -77.48263,
    "image": null,
@@ -60280,7 +60286,7 @@
    "museum_verified": true,
    "name": "North Pole Limited at Northwest Railway Museum",
    "event": "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
-   "museum": "/museums/northwest-railway-museum-snoqualmie-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.48797,
    "lng": -121.76879,
    "image": "https://www.rallytakesthetrain.com/img/events/north-pole-limited-santa-train-north-bend-wa-christmas-nov-28-to-dec-20-2026-16x9.jpg",
@@ -60289,11 +60295,11 @@
    "ev_end": "2026-12-20",
    "address": {},
    "museum_address": {
-    "name": "Northwest Railway Museum",
-    "streetAddress": "38625 SE King Street",
-    "addressLocality": "Snoqualmie",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "98065",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -60484,16 +60490,16 @@
    "museum_verified": true,
    "name": "Yuletide Express at Northwest Railway Museum",
    "event": null,
-   "museum": "/museums/northwest-railway-museum-snoqualmie-washington",
+   "museum": "/museums/pacific-northwest-railroad-archive-burien-washington",
    "lat": 47.54324,
    "lng": -121.86865,
    "image": null,
    "museum_address": {
-    "name": "Northwest Railway Museum",
-    "streetAddress": "38625 SE King Street",
-    "addressLocality": "Snoqualmie",
+    "name": "Pacific Northwest Railroad Archive",
+    "streetAddress": "425 SW 153rd St",
+    "addressLocality": "Burien",
     "addressRegion": "WA",
-    "postalCode": "98065",
+    "postalCode": "98166",
     "addressCountry": "US"
    },
    "geo_src": "town",
@@ -62109,6 +62115,12 @@
      "santa_seat",
      "Santa visits each family"
     ]
+   ],
+   "near_city": [
+    "/christmas-events/baraboo-wi",
+    "Baraboo",
+    7,
+    6
    ]
   },
   {
@@ -62565,7 +62577,7 @@
    "museum_verified": false,
    "name": "Union Pacific's Big Boy Holiday Tour (adults only)",
    "event": null,
-   "museum": "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+   "museum": "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
    "lat": null,
    "lng": null,
    "image": null,
@@ -88202,15 +88214,867 @@
     "fl-williston",
     81
    ]
+  ],
+  "/christmas-events/acton-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    55
+   ],
+   [
+    "ma-buzzards-bay",
+    66
+   ]
+  ],
+  "/christmas-events/aiea-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/albertville-al": [
+   [
+    "al-huntsville-northstar",
+    40
+   ],
+   [
+    "al-huntsville-santa",
+    40
+   ],
+   [
+    "tn-chattanooga",
+    78
+   ]
+  ],
+  "/christmas-events/arlington-ma": [
+   [
+    "ri-woonsocket",
+    34
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/baraboo-wi": [
+   [
+    "wi-north-freedom",
+    6
+   ],
+   [
+    "wi-east-troy",
+    83
+   ],
+   [
+    "il-union",
+    105
+   ]
+  ],
+  "/christmas-events/belmont-ma": [
+   [
+    "ri-woonsocket",
+    32
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/beverly-ma": [
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/billerica-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    54
+   ],
+   [
+    "ma-buzzards-bay",
+    65
+   ]
+  ],
+  "/christmas-events/burlington-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/chelmsford-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    59
+   ],
+   [
+    "vt-bellows-falls",
+    67
+   ]
+  ],
+  "/christmas-events/chelsea-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    39
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/concord-ma": [
+   [
+    "ri-woonsocket",
+    33
+   ],
+   [
+    "ma-carver",
+    51
+   ],
+   [
+    "ma-buzzards-bay",
+    62
+   ]
+  ],
+  "/christmas-events/danvers-ma": [
+   [
+    "ri-woonsocket",
+    49
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/daphne-al": [
+   [
+    "al-silverhill-arctic",
+    9
+   ],
+   [
+    "fl-milton-santa-express",
+    49
+   ],
+   [
+    "ms-gulfport",
+    73
+   ]
+  ],
+  "/christmas-events/deforest-wi": [
+   [
+    "wi-north-freedom",
+    30
+   ],
+   [
+    "wi-east-troy",
+    57
+   ],
+   [
+    "il-union",
+    80
+   ]
+  ],
+  "/christmas-events/dracut-ma": [
+   [
+    "ri-woonsocket",
+    48
+   ],
+   [
+    "ma-carver",
+    62
+   ],
+   [
+    "me-kennebunkport-prelude",
+    64
+   ]
+  ],
+  "/christmas-events/duxbury-ma": [
+   [
+    "ma-carver",
+    12
+   ],
+   [
+    "ma-buzzards-bay",
+    20
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/easton-ma": [
+   [
+    "ri-woonsocket",
+    20
+   ],
+   [
+    "ma-carver",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    32
+   ]
+  ],
+  "/christmas-events/edgerton-wi": [
+   [
+    "wi-east-troy",
+    34
+   ],
+   [
+    "il-union",
+    50
+   ],
+   [
+    "wi-north-freedom",
+    58
+   ]
+  ],
+  "/christmas-events/everett-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/ewa-beach-hi": [
+   [
+    "hi-ewa",
+    0
+   ]
+  ],
+  "/christmas-events/foxborough-ma": [
+   [
+    "ri-woonsocket",
+    14
+   ],
+   [
+    "ma-carver",
+    29
+   ],
+   [
+    "ma-buzzards-bay",
+    39
+   ]
+  ],
+  "/christmas-events/haleiwa-hi": [
+   [
+    "hi-ewa",
+    21
+   ]
+  ],
+  "/christmas-events/hopkinton-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/kaneohe-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/kapolei-hi": [
+   [
+    "hi-ewa",
+    4
+   ]
+  ],
+  "/christmas-events/lynn-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/lynnfield-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    48
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
+  ],
+  "/christmas-events/malden-ma": [
+   [
+    "ri-woonsocket",
+    37
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    52
+   ]
+  ],
+  "/christmas-events/mansfield-ma": [
+   [
+    "ri-woonsocket",
+    15
+   ],
+   [
+    "ma-carver",
+    26
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/marshfield-ma": [
+   [
+    "ma-carver",
+    16
+   ],
+   [
+    "ma-buzzards-bay",
+    24
+   ],
+   [
+    "ri-woonsocket",
+    42
+   ]
+  ],
+  "/christmas-events/medford-ma": [
+   [
+    "ri-woonsocket",
+    35
+   ],
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/methuen-ma": [
+   [
+    "ri-woonsocket",
+    54
+   ],
+   [
+    "me-kennebunkport-prelude",
+    56
+   ],
+   [
+    "me-kennebunkport-santa",
+    56
+   ]
+  ],
+  "/christmas-events/milford-ma": [
+   [
+    "ri-woonsocket",
+    10
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    54
+   ]
+  ],
+  "/christmas-events/milton-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/milton-wi": [
+   [
+    "wi-east-troy",
+    28
+   ],
+   [
+    "il-union",
+    43
+   ],
+   [
+    "il-southelgin",
+    63
+   ]
+  ],
+  "/christmas-events/mount-horeb-wi": [
+   [
+    "wi-north-freedom",
+    32
+   ],
+   [
+    "wi-east-troy",
+    69
+   ],
+   [
+    "il-union",
+    81
+   ]
+  ],
+  "/christmas-events/needham-ma": [
+   [
+    "ri-woonsocket",
+    23
+   ],
+   [
+    "ma-carver",
+    38
+   ],
+   [
+    "ma-buzzards-bay",
+    49
+   ]
+  ],
+  "/christmas-events/new-glarus-wi": [
+   [
+    "wi-north-freedom",
+    46
+   ],
+   [
+    "wi-east-troy",
+    63
+   ],
+   [
+    "il-union",
+    68
+   ]
+  ],
+  "/christmas-events/north-andover-ma": [
+   [
+    "ri-woonsocket",
+    51
+   ],
+   [
+    "me-kennebunkport-prelude",
+    57
+   ],
+   [
+    "me-kennebunkport-santa",
+    57
+   ]
+  ],
+  "/christmas-events/palmer-ak": [
+   [
+    "ak-anchorage",
+    30
+   ]
+  ],
+  "/christmas-events/peabody-ma": [
+   [
+    "ri-woonsocket",
+    46
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    57
+   ]
+  ],
+  "/christmas-events/pearl-city-hi": [
+   [
+    "hi-ewa",
+    7
+   ]
+  ],
+  "/christmas-events/reading-ma": [
+   [
+    "ri-woonsocket",
+    42
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    59
+   ]
+  ],
+  "/christmas-events/revere-ma": [
+   [
+    "ri-woonsocket",
+    39
+   ],
+   [
+    "ma-carver",
+    40
+   ],
+   [
+    "ma-buzzards-bay",
+    50
+   ]
+  ],
+  "/christmas-events/rockport-ma": [
+   [
+    "me-kennebunkport-prelude",
+    51
+   ],
+   [
+    "me-kennebunkport-santa",
+    51
+   ],
+   [
+    "ma-carver",
+    53
+   ]
+  ],
+  "/christmas-events/saugus-ma": [
+   [
+    "ri-woonsocket",
+    41
+   ],
+   [
+    "ma-carver",
+    43
+   ],
+   [
+    "ma-buzzards-bay",
+    53
+   ]
+  ],
+  "/christmas-events/scituate-ma": [
+   [
+    "ma-carver",
+    21
+   ],
+   [
+    "ma-buzzards-bay",
+    30
+   ],
+   [
+    "ri-woonsocket",
+    41
+   ]
+  ],
+  "/christmas-events/spring-green-wi": [
+   [
+    "wi-north-freedom",
+    22
+   ],
+   [
+    "wi-east-troy",
+    89
+   ],
+   [
+    "il-union",
+    101
+   ]
+  ],
+  "/christmas-events/stoughton-ma": [
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-carver",
+    25
+   ],
+   [
+    "ma-buzzards-bay",
+    36
+   ]
+  ],
+  "/christmas-events/stoughton-wi": [
+   [
+    "wi-east-troy",
+    43
+   ],
+   [
+    "wi-north-freedom",
+    49
+   ],
+   [
+    "il-union",
+    59
+   ]
+  ],
+  "/christmas-events/sudbury-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    49
+   ],
+   [
+    "ma-buzzards-bay",
+    60
+   ]
+  ],
+  "/christmas-events/sun-prairie-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    51
+   ],
+   [
+    "il-union",
+    75
+   ]
+  ],
+  "/christmas-events/swampscott-ma": [
+   [
+    "ma-carver",
+    42
+   ],
+   [
+    "ri-woonsocket",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/taunton-ma": [
+   [
+    "ma-carver",
+    18
+   ],
+   [
+    "ri-woonsocket",
+    22
+   ],
+   [
+    "ma-buzzards-bay",
+    27
+   ]
+  ],
+  "/christmas-events/tewksbury-ma": [
+   [
+    "ri-woonsocket",
+    44
+   ],
+   [
+    "ma-carver",
+    57
+   ],
+   [
+    "me-kennebunkport-prelude",
+    65
+   ]
+  ],
+  "/christmas-events/verona-wi": [
+   [
+    "wi-north-freedom",
+    36
+   ],
+   [
+    "wi-east-troy",
+    60
+   ],
+   [
+    "il-union",
+    73
+   ]
+  ],
+  "/christmas-events/waianae-hi": [
+   [
+    "hi-ewa",
+    15
+   ]
+  ],
+  "/christmas-events/waipahu-hi": [
+   [
+    "hi-ewa",
+    5
+   ]
+  ],
+  "/christmas-events/walpole-ma": [
+   [
+    "ri-woonsocket",
+    16
+   ],
+   [
+    "ma-carver",
+    31
+   ],
+   [
+    "ma-buzzards-bay",
+    41
+   ]
+  ],
+  "/christmas-events/watertown-ma": [
+   [
+    "ri-woonsocket",
+    30
+   ],
+   [
+    "ma-carver",
+    41
+   ],
+   [
+    "ma-buzzards-bay",
+    51
+   ]
+  ],
+  "/christmas-events/westford-ma": [
+   [
+    "ri-woonsocket",
+    40
+   ],
+   [
+    "ma-carver",
+    61
+   ],
+   [
+    "vt-bellows-falls",
+    64
+   ]
+  ],
+  "/christmas-events/weston-ma": [
+   [
+    "ri-woonsocket",
+    27
+   ],
+   [
+    "ma-carver",
+    44
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/wilmington-ma": [
+   [
+    "ri-woonsocket",
+    43
+   ],
+   [
+    "ma-carver",
+    52
+   ],
+   [
+    "ma-buzzards-bay",
+    63
+   ]
+  ],
+  "/christmas-events/winchester-ma": [
+   [
+    "ri-woonsocket",
+    36
+   ],
+   [
+    "ma-carver",
+    45
+   ],
+   [
+    "ma-buzzards-bay",
+    55
+   ]
+  ],
+  "/christmas-events/woburn-ma": [
+   [
+    "ri-woonsocket",
+    38
+   ],
+   [
+    "ma-carver",
+    47
+   ],
+   [
+    "ma-buzzards-bay",
+    58
+   ]
   ]
  },
  "state_links": {
   "alabama": {
    "events": [
     "/christmas-events/alabama",
-    87,
-    35,
-    15
+    94,
+    37,
+    17
    ],
    "cities": [
     [
@@ -88227,6 +89091,11 @@
      "/christmas-events/decatur-al",
      "Decatur",
      5
+    ],
+    [
+     "/christmas-events/daphne-al",
+     "Daphne",
+     4
     ],
     [
      "/christmas-events/alabaster-al",
@@ -88264,14 +89133,9 @@
      3
     ],
     [
-     "/christmas-events/gadsden-al",
-     "Gadsden",
-     2
-    ],
-    [
-     "/christmas-events/millbrook-al",
-     "Millbrook",
-     2
+     "/christmas-events/albertville-al",
+     "Albertville",
+     3
     ]
    ],
    "museum_guide": "/museums/train-museums-alabama",
@@ -88294,9 +89158,9 @@
   "alaska": {
    "events": [
     "/christmas-events/alaska",
-    47,
-    22,
-    9
+    52,
+    23,
+    10
    ],
    "cities": [
     [
@@ -88308,6 +89172,11 @@
      "/christmas-events/wasilla-ak",
      "Wasilla",
      10
+    ],
+    [
+     "/christmas-events/palmer-ak",
+     "Palmer",
+     5
     ],
     [
      "/christmas-events/kenai-ak",
@@ -88507,7 +89376,7 @@
    "museum_guide": "/museums/train-museums-arkansas",
    "museums": [
     [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
+     "/museums/arkansas-and-missouri-railroad-springdale",
      "Arkansas & Missouri Railroad"
     ],
     [
@@ -88589,12 +89458,8 @@
    "museum_guide": "/museums/train-museums-california",
    "museums": [
     [
-     "/museums/california-state-railroad-museum-sacramento",
-     "California State Railroad Museum"
-    ],
-    [
      "/museums/railtown-1897-state-historic-park-jamestown-california",
-     "Railtown 1897 State Historic Park"
+     "California State Railroad Museum"
     ],
     [
      "/museums/southern-california-railway-museum-perris",
@@ -88627,6 +89492,10 @@
     [
      "/museums/river-fox-train-west-sacramento-california",
      "River Fox Train"
+    ],
+    [
+     "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
+     "Sacramento Valley Live Steamers Railroad Museum"
     ]
    ],
    "museum_count": 48
@@ -88807,10 +89676,6 @@
     [
      "/museums/essex-steam-train-and-riverboat-connecticut",
      "Essex Steam Train & Riverboat"
-    ],
-    [
-     "/museums/new-england-civil-war-museum-rockville-connecticut",
-     "Railroad Museum of New England"
     ],
     [
      "/museums/shore-line-trolley-museum-east-haven-connecticut",
@@ -89065,10 +89930,6 @@
     [
      "/museums/sam-shortline-excursion-train-cordele-georgia",
      "SAM Shortline Excursion Train"
-    ],
-    [
-     "/museums/georgia-state-railroad-museum-savannah",
-     "Coastal Heritage Society"
     ]
    ],
    "museum_count": 9
@@ -89076,15 +89937,70 @@
   "hawaii": {
    "events": [
     "/christmas-events/hawaii",
-    15,
-    5,
-    1
+    36,
+    18,
+    12
    ],
    "cities": [
+    [
+     "/christmas-events/aiea-hi",
+     "Aiea",
+     4
+    ],
+    [
+     "/christmas-events/ewa-beach-hi",
+     "Ewa Beach",
+     3
+    ],
+    [
+     "/christmas-events/haleiwa-hi",
+     "Haleiwa",
+     3
+    ],
+    [
+     "/christmas-events/kapolei-hi",
+     "Kapolei",
+     2
+    ],
+    [
+     "/christmas-events/waianae-hi",
+     "Waianae",
+     2
+    ],
+    [
+     "/christmas-events/kaneohe-hi",
+     "Kaneohe",
+     1
+    ],
+    [
+     "/christmas-events/waipahu-hi",
+     "Waipahu",
+     1
+    ],
     [
      "/christmas-events/honolulu-hi",
      "Honolulu",
      15
+    ],
+    [
+     "/christmas-events/kauai-hi",
+     "Kauai",
+     2
+    ],
+    [
+     "/christmas-events/hawaii-kai-hi",
+     "Hawaii Kai",
+     1
+    ],
+    [
+     "/christmas-events/hilo-hi",
+     "Hilo",
+     1
+    ],
+    [
+     "/christmas-events/kailua-hi",
+     "Kailua",
+     1
     ]
    ],
    "museum_guide": "/museums/train-museums-hawaii",
@@ -89649,12 +90565,7 @@
     ]
    ],
    "museum_guide": "/museums/train-museums-louisiana",
-   "museums": [
-    [
-     "/museums/buffalo-rochester-and-pittsburgh-railway-depot-orchard-park-new-york",
-     "New Orleans City Park"
-    ]
-   ],
+   "museums": [],
    "museum_count": 5
   },
   "maine": {
@@ -89808,9 +90719,9 @@
   "massachusetts": {
    "events": [
     "/christmas-events/massachusetts",
-    145,
-    46,
-    35
+    213,
+    69,
+    71
    ],
    "cities": [
     [
@@ -89829,9 +90740,39 @@
      3
     ],
     [
+     "/christmas-events/marshfield-ma",
+     "Marshfield",
+     3
+    ],
+    [
      "/christmas-events/pittsfield-ma",
      "Pittsfield",
      2
+    ],
+    [
+     "/christmas-events/duxbury-ma",
+     "Duxbury",
+     2
+    ],
+    [
+     "/christmas-events/scituate-ma",
+     "Scituate",
+     2
+    ],
+    [
+     "/christmas-events/easton-ma",
+     "Easton",
+     1
+    ],
+    [
+     "/christmas-events/stoughton-ma",
+     "Stoughton",
+     1
+    ],
+    [
+     "/christmas-events/taunton-ma",
+     "Taunton",
+     1
     ],
     [
      "/christmas-events/boston-ma",
@@ -89842,36 +90783,6 @@
      "/christmas-events/worcester-ma",
      "Worcester",
      14
-    ],
-    [
-     "/christmas-events/springfield-ma",
-     "Springfield",
-     8
-    ],
-    [
-     "/christmas-events/lowell-ma",
-     "Lowell",
-     7
-    ],
-    [
-     "/christmas-events/seekonk-ma",
-     "Seekonk",
-     6
-    ],
-    [
-     "/christmas-events/andover-ma",
-     "Andover",
-     5
-    ],
-    [
-     "/christmas-events/natick-ma",
-     "Natick",
-     5
-    ],
-    [
-     "/christmas-events/newburyport-ma",
-     "Newburyport",
-     5
     ]
    ],
    "museum_guide": "/museums/train-museums-massachusetts",
@@ -90234,14 +91145,6 @@
     [
      "/museums/iron-mountain-railway-jackson-missouri",
      "St. Louis Iron Mountain & Southern Railway"
-    ],
-    [
-     "/museums/missouri-pacific-depot-museum-newport-arkansas",
-     "Arkansas & Missouri Railroad"
-    ],
-    [
-     "/museums/historic-salt-lake-city-union-pacific-depot-utah",
-     "Union Station Kansas City"
     ]
    ],
    "museum_count": 9
@@ -90755,7 +91658,7 @@
      "Rochester and Genesee Valley Railroad Museum"
     ],
     [
-     "/museums/new-york-museum-of-transportation-west-henrietta",
+     "/museums/buffalo-transportation-pierce-arrow-museum-new-york",
      "New York Museum of Transportation"
     ],
     [
@@ -91259,7 +92162,7 @@
    "museum_guide": "/museums/train-museums-pennsylvania",
    "museums": [
     [
-     "/museums/national-toy-train-museum-strasburg-pennsylvania",
+     "/museums/railroad-museum-of-pennsylvania-strasburg",
      "Strasburg Rail Road"
     ],
     [
@@ -91542,7 +92445,7 @@
    "museum_guide": "/museums/train-museums-tennessee",
    "museums": [
     [
-     "/museums/tennessee-valley-railroad-museum-chattanooga",
+     "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
      "Tennessee Valley Railroad Museum"
     ],
     [
@@ -91839,10 +92742,6 @@
     [
      "/museums/buckingham-branch-railroad-dillwyn-virginia",
      "Virginia Scenic Railway"
-    ],
-    [
-     "/museums/huntington-railroad-museum-west-virginia",
-     "Virginia Railway Express"
     ]
    ],
    "museum_count": 21
@@ -91927,7 +92826,7 @@
      "Mt. Rainier Scenic Railroad"
     ],
     [
-     "/museums/northwest-railway-museum-snoqualmie-washington",
+     "/museums/pacific-northwest-railroad-archive-burien-washington",
      "Northwest Railway Museum"
     ],
     [
@@ -91986,15 +92885,20 @@
   "wisconsin": {
    "events": [
     "/christmas-events/wisconsin",
-    140,
-    43,
-    32
+    159,
+    52,
+    40
    ],
    "cities": [
     [
      "/christmas-events/green-bay-wi",
      "Green Bay",
      14
+    ],
+    [
+     "/christmas-events/baraboo-wi",
+     "Baraboo",
+     7
     ],
     [
      "/christmas-events/whitewater-wi",
@@ -92044,11 +92948,6 @@
     [
      "/christmas-events/hartland-wi",
      "Hartland",
-     1
-    ],
-    [
-     "/christmas-events/howard-wi",
-     "Howard",
      1
     ]
    ],
@@ -92105,7 +93004,7 @@
    "museum_guide": "/museums/train-museums-wyoming",
    "museums": [
     [
-     "/museums/union-pacific-steam-shop-cheyenne-wyoming",
+     "/museums/union-pacific-big-boy-no-4004-cheyenne-wyoming",
      "Union Pacific Railroad"
     ]
    ],
@@ -92116,10 +93015,12 @@
   "aberdeen-sd",
   "abilene-tx",
   "abington-pa",
+  "acton-ma",
   "adamstown-pa",
   "addison-il",
   "addison-tx",
   "ahmedabad-in",
+  "aiea-hi",
   "aiken-sc",
   "akron-oh",
   "alabaster-al",
@@ -92127,6 +93028,7 @@
   "albany-ca",
   "albany-ny",
   "albany-or",
+  "albertville-al",
   "albuquerque-nm",
   "alexandria-la",
   "alexandria-va",
@@ -92170,6 +93072,7 @@
   "archdale-nc",
   "ardmore-ok",
   "arlington-heights-il",
+  "arlington-ma",
   "arlington-tn",
   "arlington-tx",
   "arlington-va",
@@ -92208,6 +93111,7 @@
   "ballwin-mo",
   "baltimore-md",
   "bangor-me",
+  "baraboo-wi",
   "bardstown-ky",
   "barnegat-nj",
   "barnstable-ma",
@@ -92241,6 +93145,7 @@
   "bellevue-wa",
   "bellingham-wa",
   "belmont-ca",
+  "belmont-ma",
   "belmont-nc",
   "beloit-wi",
   "bend-or",
@@ -92259,8 +93164,10 @@
   "bethlehem-pa",
   "bettendorf-ia",
   "beverly-hills-ca",
+  "beverly-ma",
   "big-bear-lake-ca",
   "big-lake-mn",
+  "billerica-ma",
   "billings-mt",
   "binghamton-ny",
   "birmingham-al",
@@ -92298,6 +93205,7 @@
   "boynton-beach-fl",
   "bozeman-mt",
   "bradenton-fl",
+  "braintree-ma",
   "brandon-fl",
   "branson-mo",
   "brea-ca",
@@ -92342,6 +93250,7 @@
   "burien-wa",
   "burleson-tx",
   "burlingame-ca",
+  "burlington-ma",
   "burlington-nc",
   "burlington-vt",
   "burnsville-mn",
@@ -92417,6 +93326,8 @@
   "chaska-mn",
   "chattanooga-tn",
   "cheektowaga-ny",
+  "chelmsford-ma",
+  "chelsea-ma",
   "chennai-in",
   "cherry-hill-nj",
   "chesapeake-va",
@@ -92467,6 +93378,7 @@
   "commerce-ga",
   "commerce-township-mi",
   "concord-ca",
+  "concord-ma",
   "concord-nc",
   "concord-nh",
   "conroe-tx",
@@ -92520,10 +93432,12 @@
   "danbury-ct",
   "dania-beach-fl",
   "dansville-ny",
+  "danvers-ma",
   "danville-ca",
   "danville-in",
   "danville-ky",
   "danville-va",
+  "daphne-al",
   "darien-ct",
   "darien-il",
   "davenport-fl",
@@ -92545,6 +93459,7 @@
   "deerfield-beach-fl",
   "deerfield-il",
   "deerwood-mn",
+  "deforest-wi",
   "dekalb-il",
   "del-mar-ca",
   "delafield-wi",
@@ -92572,6 +93487,7 @@
   "downers-grove-il",
   "downingtown-pa",
   "doylestown-pa",
+  "dracut-ma",
   "draper-ut",
   "dublin-ca",
   "dublin-ga",
@@ -92583,6 +93499,7 @@
   "dunedin-fl",
   "dunwoody-ga",
   "durham-nc",
+  "duxbury-ma",
   "eagan-mn",
   "eagle-river-ak",
   "easley-sc",
@@ -92590,12 +93507,14 @@
   "east-palo-alto-ca",
   "east-peoria-il",
   "east-troy-wi",
+  "easton-ma",
   "easton-pa",
   "eastpointe-mi",
   "eatonton-ga",
   "eau-claire-wi",
   "eden-nc",
   "eden-prairie-mn",
+  "edgerton-wi",
   "edgewater-fl",
   "edgewood-nm",
   "edina-mn",
@@ -92641,9 +93560,11 @@
   "eustis-fl",
   "evanston-il",
   "evansville-in",
+  "everett-ma",
   "everett-wa",
   "evergreen-co",
   "evergreen-park-il",
+  "ewa-beach-hi",
   "excelsior-springs-mo",
   "exeter-ca",
   "fair-oaks-ca",
@@ -92701,12 +93622,14 @@
   "fountain-hills-az",
   "fountain-valley-ca",
   "fowler-ca",
+  "foxborough-ma",
   "framingham-ma",
   "frankford-de",
   "frankfort-il",
   "frankfort-ky",
   "franklin-ga",
   "franklin-in",
+  "franklin-ma",
   "franklin-tn",
   "franklin-va",
   "frederick-co",
@@ -92811,6 +93734,7 @@
   "gurnee-il",
   "hagerstown-md",
   "haines-city-fl",
+  "haleiwa-hi",
   "hallandale-beach-fl",
   "haltom-city-tx",
   "hamilton-oh",
@@ -92843,6 +93767,7 @@
   "haverhill-ma",
   "havertown-pa",
   "havre-de-grace-md",
+  "hawaii-kai-hi",
   "hawkinsville-ga",
   "hawthorne-nj",
   "hays-ks",
@@ -92875,6 +93800,7 @@
   "hilliard-oh",
   "hillsboro-or",
   "hillsborough-nc",
+  "hilo-hi",
   "hilton-head-island-sc",
   "hingham-ma",
   "hinsdale-il",
@@ -92894,6 +93820,7 @@
   "hooksett-nh",
   "hope-mills-nc",
   "hopkinsville-ky",
+  "hopkinton-ma",
   "horn-lake-ms",
   "hot-springs-ar",
   "houma-la",
@@ -92952,14 +93879,18 @@
   "juneau-ak",
   "jupiter-fl",
   "jurupa-valley-ca",
+  "kailua-hi",
   "kalamazoo-mi",
   "kalispell-mt",
+  "kaneohe-hi",
   "kankakee-il",
   "kannapolis-nc",
   "kanpur-in",
   "kansas-city-ks",
   "kansas-city-mo",
+  "kapolei-hi",
   "katy-tx",
+  "kauai-hi",
   "kearney-ne",
   "keizer-or",
   "keller-tx",
@@ -93134,6 +94065,8 @@
   "lufkin-tx",
   "lynchburg-va",
   "lyndhurst-nj",
+  "lynn-ma",
+  "lynnfield-ma",
   "lynnwood-wa",
   "macomb-township-mi",
   "macon-ga",
@@ -93144,6 +94077,7 @@
   "magnolia-tx",
   "mahwah-nj",
   "maitland-fl",
+  "malden-ma",
   "malvern-pa",
   "manassas-va",
   "manchester-nh",
@@ -93154,6 +94088,7 @@
   "manitowoc-wi",
   "manlius-ny",
   "manor-tx",
+  "mansfield-ma",
   "mansfield-oh",
   "mansfield-tx",
   "manteca-ca",
@@ -93166,6 +94101,7 @@
   "marietta-oh",
   "marion-ar",
   "marshall-tx",
+  "marshfield-ma",
   "martinez-ca",
   "martinsburg-wv",
   "martinsville-in",
@@ -93188,6 +94124,7 @@
   "meadville-pa",
   "mebane-nc",
   "mechanicsburg-pa",
+  "medford-ma",
   "medford-or",
   "media-pa",
   "medina-oh",
@@ -93209,6 +94146,7 @@
   "mesquite-nv",
   "mesquite-tx",
   "metairie-la",
+  "methuen-ma",
   "miami-beach-fl",
   "miami-fl",
   "miami-gardens-fl",
@@ -93228,7 +94166,9 @@
   "midlothian-tx",
   "midwest-city-ok",
   "milan-oh",
+  "milford-ma",
   "milford-mi",
+  "mililani-hi",
   "mill-creek-wa",
   "mill-valley-ca",
   "millbrae-ca",
@@ -93238,6 +94178,8 @@
   "milliken-co",
   "milpitas-ca",
   "milton-ga",
+  "milton-ma",
+  "milton-wi",
   "milwaukee-wi",
   "milwaukie-or",
   "minden-la",
@@ -93285,6 +94227,7 @@
   "mount-airy-nc",
   "mount-dora-fl",
   "mount-holly-nc",
+  "mount-horeb-wi",
   "mount-juliet-tn",
   "mount-laurel-nj",
   "mount-lebanon-pa",
@@ -93453,6 +94396,7 @@
   "navidad-con-ninos-yerba-buena-ar",
   "navidad-con-ninos-zarate-ar",
   "nebraska-city-ne",
+  "needham-ma",
   "neenah-wi",
   "neosho-mo",
   "new-albany-in",
@@ -93465,6 +94409,7 @@
   "new-castle-pa",
   "new-cumberland-pa",
   "new-delhi-in",
+  "new-glarus-wi",
   "new-hartford-ny",
   "new-haven-ct",
   "new-haven-in",
@@ -93507,6 +94452,7 @@
   "normal-il",
   "norman-ok",
   "norristown-pa",
+  "north-andover-ma",
   "north-bend-wa",
   "north-charleston-sc",
   "north-east-md",
@@ -93606,6 +94552,7 @@
   "palm-harbor-fl",
   "palm-springs-ca",
   "palmdale-ca",
+  "palmer-ak",
   "palmetto-bay-fl",
   "panama-city-fl",
   "papillion-ne",
@@ -93623,6 +94570,8 @@
   "pasco-wa",
   "paso-robles-ca",
   "pathanamthitta-in",
+  "peabody-ma",
+  "pearl-city-hi",
   "pearland-tx",
   "pekin-il",
   "pembroke-pines-fl",
@@ -93721,6 +94670,7 @@
   "rancho-santa-margarita-ca",
   "randolph-nj",
   "rapid-city-sd",
+  "reading-ma",
   "reading-pa",
   "red-bank-nj",
   "redding-ca",
@@ -93734,6 +94684,7 @@
   "reno-nv",
   "renton-wa",
   "reston-va",
+  "revere-ma",
   "reynoldsburg-oh",
   "rialto-ca",
   "richardson-tx",
@@ -93758,6 +94709,7 @@
   "rockford-il",
   "rockledge-fl",
   "rocklin-ca",
+  "rockport-ma",
   "rockport-tx",
   "rockville-centre-ny",
   "rockville-md",
@@ -93846,12 +94798,14 @@
   "sarasota-fl",
   "saratoga-ca",
   "saratoga-springs-ny",
+  "saugus-ma",
   "sausalito-ca",
   "savage-mn",
   "savannah-ga",
   "schaumburg-il",
   "schenectady-ny",
   "schertz-tx",
+  "scituate-ma",
   "scottsdale-az",
   "scranton-pa",
   "seaford-de",
@@ -93930,6 +94884,7 @@
   "spokane-valley-wa",
   "spokane-wa",
   "spotsylvania-courthouse-va",
+  "spring-green-wi",
   "spring-hill-fl",
   "spring-hill-tn",
   "spring-tx",
@@ -93960,19 +94915,24 @@
   "stockton-ca",
   "stoneham-ma",
   "stony-point-ny",
+  "stoughton-ma",
+  "stoughton-wi",
   "stow-oh",
   "streamwood-il",
   "strongsville-oh",
   "stuart-fl",
+  "sudbury-ma",
   "suffolk-va",
   "sugar-land-tx",
   "suisun-city-ca",
   "summerfield-nc",
   "summerville-sc",
   "sumter-sc",
+  "sun-prairie-wi",
   "sunrise-fl",
   "surprise-az",
   "sutter-creek-ca",
+  "swampscott-ma",
   "swedesboro-nj",
   "syracuse-ny",
   "syracuse-ut",
@@ -93983,6 +94943,7 @@
   "tappan-ny",
   "tarpon-springs-fl",
   "tarrytown-ny",
+  "taunton-ma",
   "tavares-fl",
   "taylor-mi",
   "taylors-falls-mn",
@@ -93992,6 +94953,7 @@
   "temple-tx",
   "terre-haute-in",
   "terrell-tx",
+  "tewksbury-ma",
   "texas-city-tx",
   "the-colony-tx",
   "the-villages-fl",
@@ -94042,6 +95004,7 @@
   "vandalia-oh",
   "venice-fl",
   "vernon-hills-il",
+  "verona-wi",
   "vestal-ny",
   "vestavia-hills-al",
   "victoria-tx",
@@ -94058,9 +95021,12 @@
   "vista-ca",
   "voorhees-nj",
   "waco-tx",
+  "waianae-hi",
+  "waipahu-hi",
   "wake-forest-nc",
   "wallington-nj",
   "walnut-creek-ca",
+  "walpole-ma",
   "waltham-ma",
   "wantage-nj",
   "wantagh-ny",
@@ -94074,6 +95040,7 @@
   "wasilla-ak",
   "waterford-ct",
   "waterloo-ia",
+  "watertown-ma",
   "watertown-wi",
   "watsonville-ca",
   "waukee-ia",
@@ -94105,6 +95072,7 @@
   "westerly-ri",
   "westfield-in",
   "westfield-nj",
+  "westford-ma",
   "westlake-oh",
   "westland-mi",
   "westminster-ca",
@@ -94113,6 +95081,7 @@
   "westminster-sc",
   "westmont-il",
   "weston-fl",
+  "weston-ma",
   "westwood-ma",
   "weymouth-ma",
   "wheat-ridge-co",
@@ -94132,8 +95101,10 @@
   "willoughby-oh",
   "wilmette-il",
   "wilmington-de",
+  "wilmington-ma",
   "wilmington-nc",
   "wilsonville-or",
+  "winchester-ma",
   "windsor-ca",
   "windsor-co",
   "windsor-ct",
@@ -94143,6 +95114,7 @@
   "winter-haven-fl",
   "winter-park-fl",
   "winter-springs-fl",
+  "woburn-ma",
   "woodbridge-nj",
   "woodbridge-va",
   "woodburn-or",
