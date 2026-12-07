@@ -680,3 +680,19 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-expr
   Booking item confirmed as "Santa Express" (L28).
 - **Fixed (L20):** December 18 showed sold out; on the December 7 calendar it is open. December 19 and 20 are full.
 - **Fixed (L8):** "When is it" listed December 4 and 5; now the four trains still to come with their times.
+
+### 64. Cottonwood, Holiday Hoedown Christmas Train (Blazin' M Ranch)
+https://www.rallytakesthetrain.com/christmas-train-rides/arizona/holiday-hoedown-christmas-train-cottonwood
+- Schema, 8 photos (hero: the train under lit arches), video, referral links, one h1, no sideways scroll, seat cards
+  (VIP, General Admission with kids 2 to 12), picker 15 nights: pass. Booking item confirmed as "Holiday Hoedown
+  2026" (L28); its calendar matches the picker night for night.
+- **Fixed (L25):** the price answer said kids 3 to 12, against the booking page and the seat card (2 to 12).
+- **Fixed (L8):** "When is it" said 22 nights from November 27; now the 15 nights still to come.
+
+## Round 3 done (pages 34 to 64)
+Every ride page has now had a live check. Open items for Matt:
+- The picker cannot mark one departure full on a day that still has others (page 59). A per-departure sold flag
+  in the Worker would fix it.
+- The "Runs today" chip stays on after the day's last train has left (page 61). It could use the picker's test.
+- Griffith Park has no lights photo large enough for the hero (page 52).
+- The email popup and cookie banner notes from earlier pages still stand.
