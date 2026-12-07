@@ -541,3 +541,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/santas-hiwass
   confirmed as "Hiwassee Holiday" (L28). Title "Delano Hiwassee Holiday Train 2026: From $30".
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the six days still to come, all open on the
   December 7 calendar, with departure times in the answer.
+
+### 49. Knoxville, Christmas Lantern Express (Three Rivers Rambler)
+https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/christmas-lantern-express-knoxville
+- Schema, 8 photos (hero: Santa on steam locomotive 154), referral links, one h1, no sideways scroll, every day
+  sold out in the picker, Sold out chip: pass. Booking calendar read on December 7: still all unavailable.
+- **Fixed (L8, L18):** lede listed December 5 and 6 and the sold-out answer was dated December 2; both now give the
+  December 7 check and the days still to come. The Delano alternative now names its open days.

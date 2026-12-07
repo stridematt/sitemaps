@@ -57974,7 +57974,7 @@
    "price_low": 20.0,
    "price_high": 60.0,
    "free": false,
-   "tickets": "Sold out: every remaining train is waitlist only (checked December 4, 2026)",
+   "tickets": "Sold out: every remaining departure, December 12 to 23, was unavailable on the booking calendar (checked December 7, 2026)",
    "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; under 2 free",
@@ -58073,9 +58073,9 @@
    "departures": 28,
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When this page was checked, every remaining departure in the Three Rivers Rambler's booking calendar, December 5, 6, 12, 13 and 18 to 23, was no longer available. The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which still had seats on every date.",
+    "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When the Three Rivers Rambler's booking calendar was checked on December 7, every remaining departure, December 12, 13 and 18 to 23, was unavailable. The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which had seats on every remaining date on December 7.",
     "sections": [
      {
       "h": "What the ride is",
@@ -58106,7 +58106,7 @@
     "qa": [
      [
       "Is the Christmas Lantern Express sold out?",
-      "Yes. On December 2, 2026, every remaining December departure was unavailable in the booking calendar."
+      "Yes. On December 7, 2026, every remaining departure, December 12 to 23, was unavailable in the booking calendar."
      ],
      [
       "How long is the Christmas Lantern Express?",
@@ -58122,7 +58122,7 @@
      ],
      [
       "Is there another Santa train near Knoxville?",
-      "Santa's Hiwassee Holiday from Delano had seats on every December date when checked."
+      "Santa's Hiwassee Holiday from Delano, about 75 miles south, had seats on all six remaining days (December 12, 13 and 19 to 22) on December 7."
      ],
      [
       "Do I need a printed ticket for the Christmas Lantern Express?",
