@@ -66,6 +66,10 @@ answers fast bursts with a security check and HTTP 429):
 - L20 (page 24): a round 2 lede can be newer than the page's own calendar data. Gulfport's lede (December 7 listing
   check) said every night was open plus a new December 22; the picker (December 4 check) still marked three nights
   sold out. When they disagree, update the calendar data (schedules.json and status.json) from the newer check.
+- L21 (page 25): a search title built only from the top query can leave out the place ("Christmas Train
+  Mississippi 2026: From $25"). Every title should name the town or the ride as well as the query words.
+- L22 (page 25): when the story and the calendar data disagree on a date and neither check is clearly newer, read
+  the booking calendar itself in the Claude browser (the listing page, never FareHarbor's API).
 
 ## Pages
 
@@ -299,3 +303,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/polar-exper
   data updated (schedules.json, status.json): now 5 departures on 5 days, next train Thu Dec 10.
 - **Fixed (L8):** "When is it" listed December 6 and said the Sundays were sold out; now the five nights still to
   come.
+
+### 25. Gulfport, Holiday Lights at TrainTastic
+https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/holiday-lights-gulfport
+- Schema, 7 photos (hero: the lit open-car train at the station), referral links, one h1, no sideways scroll,
+  prices ($25, 2 and under free): pass.
+- **Fixed (L22):** the picker offered Saturday, December 12, while the story said there is no event that night.
+  The booking calendar (read in the Claude browser on December 7) shows December 11, 18, 19 and 26 only, so
+  December 12 is gone from the calendar data.
+- **Fixed (L8):** lede and "When is it" listed December 4 and 5; now the four nights still to come.
+- **Fixed (L21):** title now names Gulfport: "Christmas Train Mississippi 2026: Gulfport, From $25".

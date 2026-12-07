@@ -32053,7 +32053,6 @@
     "2026-12-04",
     "2026-12-05",
     "2026-12-11",
-    "2026-12-12",
     "2026-12-18",
     "2026-12-19",
     "2026-12-26"
@@ -32100,9 +32099,6 @@
     "2026-12-11": [
      "17:30"
     ],
-    "2026-12-12": [
-     "17:30"
-    ],
     "2026-12-18": [
      "17:30"
     ],
@@ -32131,13 +32127,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
-   "sched_checked": "2026-12-04",
-   "departures": 7,
+   "sched_checked": "2026-12-07",
+   "departures": 6,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm on Fridays and Saturdays, December 4, 5, 11, 18 and 19, plus Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under. Every date was bookable when this page was checked.",
+    "lede": "Holiday Lights at TrainTastic, 615 Pass Road, Gulfport, turns the model railroad museum into an evening of more than 2 million lights with an outdoor holiday train ride, Santa photos, sock skating, crafts, hot chocolate and s'mores. It runs 5:30 to 8:00 pm; the nights still to come are Friday, December 11, Friday and Saturday, December 18 and 19, and Saturday, December 26, after Santa has gone back to the North Pole. Tickets are $25 a person and free for 2 and under.",
     "sections": [
      {
       "h": "What is included",
@@ -32181,7 +32177,7 @@
     "qa": [
      [
       "When is Holiday Lights at TrainTastic in 2026?",
-      "December 4, 5, 11, 18, 19 and 26, 5:30 to 8:00 pm, at 615 Pass Road, Gulfport. No event on December 12."
+      "Still to come: December 11, 18, 19 and 26, 2026, 5:30 to 8:00 pm, at 615 Pass Road, Gulfport (the booking calendar, checked December 7). There is no event on December 12."
      ],
      [
       "How much is TrainTastic Holiday Lights?",
@@ -32298,7 +32294,7 @@
     "seo": {
      "why": "Search Console, last 90 days: one query, 'christmas train mississippi', with 108 impressions and 6 clicks at position 4.7, so the titles lead with those words and add Gulfport and the event name.",
      "titles": [
-      "Christmas Train Mississippi {year}: {from}",
+      "Christmas Train Mississippi {year}: Gulfport, {from}",
       "Christmas Train Mississippi {year}: Gulfport Holiday Lights",
       "Gulfport Christmas Train {year}: Holiday Lights at TrainTastic"
      ],
