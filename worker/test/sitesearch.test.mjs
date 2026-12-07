@@ -286,7 +286,13 @@ await wait(10);
 assert.ok(!d.querySelector(".s-r").hidden, "the / shortcut opens search");
 assert.ok(!/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]/u.test(d.querySelector(".s-r").innerHTML), "no emoji anywhere");
 assert.ok(d.querySelectorAll('.s-qk [role="option"] svg').length >= 7, "line icons on the shortcuts");
-assert.equal(d.querySelector('.s-qk [role="option"]').getAttribute("data-ss-lbl"), "Christmas trains", "trains lead the shortcuts");
+const hero = d.querySelector('#rtt-ss-l [role="option"]');
+assert.ok(hero.classList.contains("s-hero"), "the featured card leads the sheet");
+assert.equal(hero.getAttribute("data-ss-lbl"), "Christmas trains and experiences");
+assert.equal(hero.getAttribute("data-ss-q"), "train"); assert.ok(hero.hasAttribute("data-ss-near"), "it searches near the reader");
+assert.match(hero.textContent, /Book near you/);
+assert.ok(!/polar express/i.test(d.querySelector(".s-r").innerHTML), "no Polar Express in the suggestions");
+assert.ok(!d.querySelector('.s-qk [data-ss-lbl="Christmas trains"]'), "no second trains shortcut");
 // gifts: a shortcut straight to the gifts page, and a top result for gift words
 const gq = d.querySelector('.s-qk [data-t="gifts"]');
 assert.ok(gq, "a Christmas gifts for kids shortcut");
