@@ -348,3 +348,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-york/candy-cane-exp
   status.json `santa: true`.
 - **Fixed (L8, L14):** "When is it" listed December 4 to 6; the price answer had last year's $40 and $30 coach
   fares. Now the dates still to come and the booking page's prices, which match the seat cards.
+
+### 30. Arcade, Santa's Wonderland Express (Arcade and Attica Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santas-wonderland-express-arcade
+- Schema, 8 photos (hero: families walking to the lit depot at night), referral links, one h1, no sideways scroll,
+  Steam and Santa chips: pass. Title "Arcade Santa's Wonderland Express 2026: From $33".
+- **Fixed (L20):** the picker offered 32 departures on 8 days while the lede (December 7 listing check) says nearly
+  every train is sold out. The status line already said "no online seats on 9 days" but carried no sold dates, so
+  nothing on the page was marked. Calendar data now marks those days sold and keeps only the 6:00 pm train on
+  December 11 and the evening trains on December 13.
+- **Fixed (L18):** "When is it" said only December 6 had seats; now it matches the lede.

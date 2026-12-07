@@ -2433,9 +2433,9 @@
  "ny-arcade": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "Nearly sold out: seats on 2 of the 11 days listed; no online seats on 9 days (checked December 4, 2026)",
+  "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
   "few_left": true,
   "tiers": [
    [
@@ -2466,7 +2466,18 @@
   ],
   "price": "Adults 13 to 61 $40; seniors 62 and up $38; military with ID $38; children 2 to 12 $33; under 2 free on a lap",
   "price_low": 33,
-  "price_high": 40
+  "price_high": 40,
+  "sold_dates": [
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-10",
+   "2026-12-12",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ]
  },
  "pa-westchester": {
   "status": "update",

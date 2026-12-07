@@ -39961,7 +39961,7 @@
    "price_low": 33,
    "price_high": 40,
    "free": false,
-   "tickets": "Nearly sold out: seats on 2 of the 11 days listed; no online seats on 9 days (checked December 4, 2026)",
+   "tickets": "Nearly sold out: the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13 (checked December 7, 2026)",
    "sold_out": false,
    "few_left": true,
    "best_ages": "Best for ages 3 to 10",
@@ -40018,7 +40018,6 @@
      "18:00"
     ],
     "2026-12-11": [
-     "17:00",
      "18:00"
     ],
     "2026-12-12": [
@@ -40030,10 +40029,6 @@
      "18:00"
     ],
     "2026-12-13": [
-     "10:00",
-     "11:00",
-     "13:30",
-     "14:30",
      "17:00",
      "18:00"
     ],
@@ -40063,7 +40058,7 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 46,
    "tiers": [
     [
@@ -40094,7 +40089,7 @@
    ],
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Arcade and Attica Railroad's Santa's Wonderland Express is a two hour and 20 minute trip from the depot at 278 Main Street in Arcade to a North Pole at Curriers, where children visit Santa, see the reindeer, mail their wish lists and explore the Elf House. Nearly every 2026 train is sold out: when this was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13.",
     "sections": [
@@ -40123,7 +40118,7 @@
     "qa": [
      [
       "When is Santa's Wonderland Express in Arcade in 2026?",
-      "December 4, 5, 6, 10 to 13 and 17 to 20, 2026, from the depot at 278 Main Street, Arcade. When this was checked, only December 6 still had seats."
+      "December 4 to 6, 10 to 13 and 17 to 20, 2026, from the depot at 278 Main Street, Arcade. When the booking calendar was checked on December 7, the only seats left were on the 6:00 pm train on Friday, December 11, and an evening train on Sunday, December 13."
      ],
      [
       "How much is Santa's Wonderland Express?",
@@ -40263,6 +40258,17 @@
      "restroom_no",
      "No restroom on the train"
     ]
+   ],
+   "sold_dates": [
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-10",
+    "2026-12-12",
+    "2026-12-17",
+    "2026-12-18",
+    "2026-12-19",
+    "2026-12-20"
    ]
   },
   {
