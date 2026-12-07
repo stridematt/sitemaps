@@ -1,0 +1,58 @@
+{
+ "city": "Chicago",
+ "path": "/illinois-events/chicago/best-christmas-activities",
+ "cc": "US",
+ "region": "IL",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 42.2, "ne_lng": -87.5, "sw_lat": 41.6, "sw_lng": -88.1 },
+   "listings": 601,
+   "christmas": 39,
+   "note": "601 Marketplace listings in the box, 39 with holiday or winter words. Already live: Christmas Tree Crawl, Downtown Holiday Lights and Sights Tour, Rydables Holiday Lights Tour, Christmas Cookie Decorating, the Kitchen Table and Block 59 classes. Added here: 4 with open December dates.",
+   "left_out": [
+    { "item": "bettieschicago:483278", "name": "Holiday Pies", "why": "adult baking class, one date" },
+    { "item": "bigmarshpark:775472", "name": "Friends of Big Marsh Holiday Happy Hour", "why": "adults-only happy hour, one date" },
+    { "item": "fittoursnyc:505924", "name": "Chicago Holiday Tour", "why": "no open dates in the next 30 days" },
+    { "item": "divaroyale:346958", "name": "Diva Royale", "why": "not a Christmas outing" },
+    { "item": "various", "name": "architecture, river, kayak, pizza and charter listings", "why": "matched winter or lights words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "fireboattours", "item": 504026, "operator": "Chicago Fireboat Tours",
+   "lat": 41.88751, "lng": -87.61355, "kinds": "water santa ride", "basis": "person", "low": 29.19,
+   "image": "Ze9wM3BYR4OkIyF7jFpD",
+   "en": { "name": "Chicago River Sleigh Rides", "place": "Chicago Riverwalk, Chicago", "price": "$29.19 a person, infants free",
+     "blurb": "A cruise along the Chicago River with Santa on board and the skyline lit up for the holidays.",
+     "duration": "75 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "fireboattours", "item": 591221, "operator": "Chicago Fireboat Tours",
+   "lat": 41.88751, "lng": -87.61355, "kinds": "water santa show", "basis": "person", "low": 29.19,
+   "image": "hEEu7JXySuWq8k944XKd",
+   "en": { "name": "Winter Fireworks Cruise", "place": "Chicago Riverwalk, Chicago", "price": "$46.70 adults, $29.19 kids, infants free",
+     "blurb": "An evening river cruise with a visit from Santa and fireworks over the lake. Dress warm for the deck.",
+     "duration": "", "ages": "All ages" }
+  },
+  {
+   "company": "willowhillswintermagic", "item": 337079, "operator": "Willow Hills",
+   "lat": 42.10874, "lng": -87.81415, "kinds": "lights ride", "basis": "group", "low": 40,
+   "image": "0nOWwcMVRfOKQRMwlBPj",
+   "en": { "name": "Drive-Through Holiday Lights at Willow Hills", "place": "Willow Hills, Northbrook", "price": "$40 a car",
+     "blurb": "Drive 2.5 miles under more than a million lights, with a 30-foot tree, Grinch displays and a laser show. The kids stay warm in the car.",
+     "duration": "", "ages": "All ages" }
+  },
+  {
+   "company": "bettieschicago", "item": 664459, "operator": "Bettie's",
+   "lat": 41.8981, "lng": -87.6429, "kinds": "food craft", "basis": "person", "low": 165,
+   "image": "f7LcOPjgRFaB55ExOUws",
+   "en": { "name": "Yule Log Cake Class", "place": "Bettie's, River North, Chicago", "price": "$165 a person",
+     "blurb": "A three-hour class with Chef Kristin: bake, roll and decorate a chocolate yule log to take home. A good one for a date or a grown-up baker.",
+     "duration": "3 hours", "ages": "Adults" }
+  }
+ ]
+}
