@@ -620,3 +620,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santa-trains-no
 - **Fixed (L8):** lede and "When is it" listed December 5; now December 12 and 19.
 - **Kept:** the hero is the decorated private car, which is First Class (sold out). It is the only Christmas photo;
   the others are summer locomotives, a motor car at night and a plain coach.
+
+### 57. Star, Carolina Christmas Train (Aberdeen Carolina & Western Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen
+- Schema, 10 photos (hero: a lit car with Santa in the end window), referral links, one h1 naming Star, no sideways
+  scroll, three seat cards at $60, picker 26 departures on 8 days: pass. Both booking items (afternoon and evening
+  "Sugar & Spice", morning "Merry & Bright") confirmed and open on all their days on December 7.
+- **Fixed (L22):** the title said "Aberdeen Christmas Train" with no hint that the train boards in Star, 100 Russell
+  Drive. People search "aberdeen christmas train", so the title keeps the word and adds "Boards in Star". The URL
+  keeps "aberdeen"; changing it would lose the page's search history.
