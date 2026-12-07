@@ -569,3 +569,15 @@ https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/santa-express
 - **Fixed (L14):** no "Santa on board" chip; the Santa flag is now set.
 - **Fixed (L30):** the sold-out rule in the build.
 - **Fixed (L8):** the lede named December 5 and 6 and the Holiday Flyer's December 5; now the December 7 check.
+
+### 52. Los Angeles, Holiday Lights Train Ride (Griffith Park and Southern Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/california/holiday-lights-train-ride-los-angeles
+- Schema, referral links, one h1, no sideways scroll, "Runs today" chip, picker 86 departures on 25 nights with
+  December 24, 25 and 31 left out: pass. Booking item confirmed as "Holiday Light Festival - GENERAL" (L28); every
+  open night on the December 7 calendar matches the picker.
+- **Fixed (L21, L25):** the title said from $17.17 and the lede said $10. Both are true (the railroad's "starting
+  at $10" is before fees; the booking page showed $17.17 with fees for December 7), so the lede and price answer
+  now say both.
+- **Fixed:** dropped a photo of a tender lettered Travel Town Railroad, a different ride.
+- **Open:** every photo is a daytime shot. The only lights photos (booking listing) are 298 pixels wide and the
+  railroad's page has only a poster, so there is nothing big enough for the hero.

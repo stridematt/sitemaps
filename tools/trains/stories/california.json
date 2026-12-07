@@ -343,7 +343,7 @@
   "checked": "2026-12-02"
  },
  "ca-griffith-park-holiday-lights": {
-  "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and starts at $10. Santa is not part of it.",
+  "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and the railroad says general entry starts at $10 before online fees; on the booking page, Monday, December 7 was $17.17 a person with fees. Santa is not part of it.",
   "sections": [
    {
     "h": "Nights, hours and tickets",
@@ -394,7 +394,7 @@
    ],
    [
     "How much is the Griffith Park Holiday Lights Train?",
-    "General entry starts at $10 per person, plus online fees. Babies 18 months and younger ride free."
+    "The railroad says general entry starts at $10 a person before online fees; the booking page showed $17.17 with fees for Monday, December 7, 2026. Babies 18 months and younger ride free."
    ],
    [
     "How long is the Griffith Park Holiday Lights Train Ride?",
@@ -478,13 +478,6 @@
      "h": 1125,
      "alt": "Close view of a red miniature locomotive cab lettered Courage 1991 in gold script",
      "cap": "The locomotive Courage, one of the railroad's trains."
-    },
-    {
-     "file": "ca-griffith-park-holiday-lights-v2-3",
-     "w": 1500,
-     "h": 1125,
-     "alt": "A red miniature tender lettered Travel Town Railroad in gold, coupled to a red locomotive cab",
-     "cap": "Courage and its Travel Town Railroad tender."
     },
     {
      "file": "ca-griffith-park-holiday-lights-v2-4",
