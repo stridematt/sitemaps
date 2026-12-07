@@ -50,11 +50,11 @@ const SQSP = '<html><head><title>old</title><meta name="description" content="ol
 }
 {
   const html = SQSP.replace('<p>old guide</p>', '<p>old</p>');
-  const prev = await cityGuideLayer(html, new URL('https://www.rallytakesthetrain.com/christmas-eve-services/new-york-ny?rtt-edge=1'), env);
-  assert.ok(/^guide-edge/.test(prev.how) && prev.preview === true, 'preview is served noindex: ' + prev.how);
-  const off = await cityGuideLayer(html, new URL('https://www.rallytakesthetrain.com/christmas-eve-services/new-york-ny-catholic'), env);
-  assert.ok(!/^guide-edge/.test(off.how), 'not switched on: the page is left to the old design');
-  ok('the new guide design is a preview (noindex) until the city is switched on');
+  const on = await cityGuideLayer(html, new URL('https://www.rallytakesthetrain.com/christmas-eve-services/new-york-ny-catholic'), env);
+  assert.ok(/^guide-edge:catholic/.test(on.how) && !on.preview, 'switched on (guide_design edge1, listed tradition): served as the page, indexable: ' + on.how);
+  const off = await cityGuideLayer(html, new URL('https://www.rallytakesthetrain.com/christmas-eve-services/new-york-ny-baptist'), env);
+  assert.ok(!/^guide-edge/.test(off.how), 'a tradition page that is not listed keeps the old design');
+  ok('NYC and Brooklyn are switched on; unlisted tradition pages are left alone');
 }
 {
   assert.ok(NYC_GUIDE.test('/christmas-eve-services/new-york') && NYC_GUIDE.test('/christmas-eve-services/new-york-catholic') && NYC_GUIDE.test('/christmas-eve-services/brooklyn-ny-baptist') && !NYC_GUIDE.test('/christmas-eve-services/chicago-il'));
