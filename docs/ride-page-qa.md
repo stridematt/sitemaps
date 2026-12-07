@@ -177,3 +177,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-s
   days still to come, December 18 to 20, with a diesel.
 - **Fixed:** "Where do you board" sent readers to the railroad's page; it now gives the address the booking page
   lists (100 Blue Streak Boulevard), the same one the steps use.
+
+### 13. Blue Ridge, Holiday Express (Blue Ridge Scenic Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/georgia/holiday-express-blue-ridge
+- First page checked on the new code: the photos now load under their `-v2` names and the hero (Santa and Mrs.
+  Claus on locomotive 8705) matches its alt text. The L15 fix is live.
+- Schema, 7 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12 (25 departures on 8 days):
+  pass. Title "Blue Ridge Holiday Express Train 2026: From $46.99".
+- **Fixed (L8):** "When is it" still listed December 5 and 6; now the dates still to come, with December 19's
+  extra 4 pm train from the schedule.
+- **Fixed (L14):** the price answer mentioned open air seats, which the booking page does not sell for this ride;
+  now the closed coach prices by age.
