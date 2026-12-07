@@ -168,3 +168,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-c
 - Seen while #683's cache turned over: one gallery photo still pointed at a removed old name. Recheck after the
   10 minute page cache.
 - No changes needed.
+
+### 12. Sebring, Santa Express (Sugar Express)
+https://www.rallytakesthetrain.com/christmas-train-rides/florida/santa-express-sebring
+- Schema, referral links, one h1, no sideways scroll, next train Fri Dec 18 (9 departures on 3 days), prices and
+  seat cards match the listing: pass. Title "Sebring Christmas Train 2026: Santa Express From $50".
+- **Fixed (L8):** lede, "When is it" and "Is it pulled by steam" named December 6 (past; the steam day); now the
+  days still to come, December 18 to 20, with a diesel.
+- **Fixed:** "Where do you board" sent readers to the railroad's page; it now gives the address the booking page
+  lists (100 Blue Streak Boulevard), the same one the steps use.
