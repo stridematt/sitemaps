@@ -26,6 +26,11 @@ answers fast bursts with a security check and HTTP 429):
   Local renders do not include that bar, so only the live check caught it.
 - L6 (page 1): the site's email pop-up (#rxp, Squarespace code injection) opens over ride pages on phones after 60%
   scroll; hide it only inside the check (CSS on the test tab), never by clicking it, and judge the page under it.
+- L7 (page 2): photos the railroad shares can carry a photographer's mark (Van Buren: Alex Holtby Photography).
+  Name the photographer: a photo can now carry `by`, shown as "Photo: <by> for <railroad>" and used as the
+  ImageObject creator. Check every hero and gallery photo for a mark.
+- L8 (page 2): story questions written before the season can name dates that have now passed (Van Buren's Breakfast
+  with Santa on Dec 6, evening trains on Dec 3 to 6). Read every answer against today's date and the schedule.
 
 ## Pages
 
@@ -42,3 +47,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-expres
 - **Needs Matt:** the email pop-up opens over ride pages on phones after 60% scroll (and the cookie banner covers both
   bars until answered). On a page whose job is to sell a train ticket, consider adding ride pages to the pop-up's
   `skip` list in Squarespace Code Injection.
+
+### 2. Van Buren, Holiday Express Pajama Train
+https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren
+- Schema, photos (7 load), referral links, one h1, no sideways scroll: pass. Title "Van Buren Christmas Train 2026:
+  Holiday Express From $21.50". Steps' source now says "booking page" with the referral (#681 is live).
+- **Fixed:** two photos carry the mark "Alex Holtby Photography"; they now credit him ("Photo: Alex Holtby
+  Photography for Arkansas & Missouri Railroad") in the caption and in the ImageObject creator.
+- **Fixed:** two answers named past dates: Breakfast with Santa (Dec 6) now says it is over for 2026, and "Which
+  trains run after dark" now lists only what is still to come (Dec 7 at 5:30 pm, Dec 8 at 6:00 pm, from the schedule).
+- Noted: the lede says December 3 to 9 while the schedule data starts December 4; the railroad's dates are
+  December 3 to 9 in the story's sources, and the schedule's first day only matters for past dates now.
