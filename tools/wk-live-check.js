@@ -21,9 +21,8 @@ async function wkCheck(oldBase, guide) {
   P(desc.length > 0 && desc.length <= 160, "description 160 characters at most (" + desc.length + ")");
   const kb = Math.round(new Blob([t]).size / 1024);
   P(kb < 1536, "HTML " + kb + " KB (under 1.5 MB; Google reads 2 MB)");
-  const h1 = d.querySelector(".rtt-wk__h1"), sum = d.querySelector("[data-md-sum]"), src = d.querySelector(".rtt-wk__src"), intro = d.querySelector(".rtt-wk__intro");
-  const pos = (e) => e ? t.indexOf(e.outerHTML.slice(0, 60)) : -1;
-  P(h1 && sum && src && intro && pos(h1) < pos(sum) && pos(sum) < pos(src) && pos(src) < pos(intro), "facts first: H1, summary, how we keep this current, then the intro");
+  const intro = d.querySelector(".rtt-wk__intro"), at = ['class="rtt-wk__h1"', "data-md-sum", 'class="rtt-wk__src"', 'class="rtt-wk__intro"'].map((m) => t.indexOf(m));
+  P(at.every((x, i) => x > 0 && (!i || x > at[i - 1])), "facts first: H1, summary, how we keep this current, then the intro");
   P(intro && /Matt and Kelsey/.test(intro.textContent) && !/[–—!]/.test(intro.textContent), "intro in Matt and Kelsey's voice, no dashes or exclamation marks");
   // 3. schema and AI answers
   let g = []; try { g = JSON.parse((d.getElementById("rtt-wk-ld") || {}).textContent || "{}")["@graph"] || []; } catch (e) { }
@@ -46,7 +45,7 @@ async function wkCheck(oldBase, guide) {
   P(!hotels.length || hotels.every((a) => /group_children=2/.test(a.href)), "hotel searches for a family of four (" + hotels.length + ")", !hotels.length);
   // 6. images
   const th = d.querySelector("img[data-wk-src]");
-  if (th) { const tr = await fetch(th.getAttribute("data-wk-src")); P(tr.ok && /webp/.test(tr.headers.get("content-type") || ""), "Christmas Live thumbnail is a small WebP (" + (tr.headers.get("x-rtt-thumb") || "?") + ")"); }
+  if (th) { const tr = await fetch(th.getAttribute("data-wk-src"), { cache: "no-store" }); P(tr.ok && /webp/.test(tr.headers.get("content-type") || ""), "Christmas Live thumbnail is a small WebP (" + (tr.headers.get("x-rtt-thumb") || "?") + ")"); }
   else P(false, "Christmas Live thumbnails", true);
   P([...d.querySelectorAll("#book img")].every((i) => /output=format:webp,quality:70/.test(i.src)), "booking photos are 480x320 WebP");
   // 7. the guide next to it targets the season and links here
