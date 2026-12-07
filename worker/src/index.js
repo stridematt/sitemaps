@@ -28,6 +28,7 @@ import { hubFeatured } from "./featured.js";
 import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
+import { WK_CITIES } from "./wk-cities/index.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -1812,7 +1813,7 @@ __name(loadMoves, "loadMoves");
    The old address answers 301 (its #today and other anchors carry over in the browser), every link on the site points
    at the new one, and the new address is not held out of Google (the hold covers /christmas-events/ only). One city at
    a time: a city is added here once its page has its own sections (wkPlus). */
-var WK_MOVED = new Set(["/christmas-events/new-york-ny", "/christmas-events/chicago-il"]);
+var WK_MOVED = new Set(WK_CITIES.map((c) => c.base));   // from ./wk-cities (one file per city)
 // Dec 7 2026 (Matt: the guide and the weekend page must not compete): a city guide whose weekend page has moved next to
 // it (WK_MOVED) stops targeting "today" and "this weekend" and targets the season; the weekend page owns those searches
 function wkGuideMoved(html) { const p = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""); const ob = MOVES.from.get(p); return !!(ob && WK_MOVED.has(ob)); }
@@ -4008,71 +4009,9 @@ function mdWkSchema(o) {
    the weekend by borough (a filter on the lists, and one sentence with the real split), what ends this weekend, what
    starts after dark, a getting-around note written for the city, and three more answers from the same lists. Every
    name, date and time comes from the city page's own Event data. ---- */
-var WK_CITY = {
-  "/christmas-events/new-york-ny": {
-    short: "NYC",
-    areas: (pc, loc) => { const z = String(pc || "").slice(0, 3), l = String(loc || "").toLowerCase();
-      if (/^10[012]$/.test(z) || (l === "new york" || l === "manhattan") && !z) return "Manhattan";
-      if (z === "112" || l === "brooklyn") return "Brooklyn";
-      if (z === "104" || l === "bronx" || l === "the bronx") return "The Bronx";
-      if (z === "103" || l === "staten island") return "Staten Island";
-      if (/^11[01346]$/.test(z) || /queens|flushing|jamaica|astoria|long island city|corona|forest hills/.test(l)) return "Queens";
-      return "Beyond the five boroughs"; },
-    order: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Beyond the five boroughs"],
-    unit: "borough",
-    hub: "new-york-ny", lat: 40.7128, lng: -74.006, r: 0.35, city: "New York City", metro: "new-york-city", state: "/christmas-events/new-york",
-    // Manhattan neighborhoods by ZIP, for the day plans (events close enough to do in one day)
-    hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Manhattan") return area;
-      for (const [nm, zs] of [["Lower Manhattan", "10004 10005 10006 10007 10038 10280 10281 10282"], ["Downtown", "10002 10003 10009 10012 10013 10014"],
-        ["Chelsea and Flatiron", "10010 10011 10016"], ["Midtown", "10001 10017 10018 10019 10020 10022 10036 10103 10104 10105 10106 10107 10110 10111 10112 10119 10121 10123 10152 10153 10154 10165 10166 10167 10168 10169 10170 10171 10172 10173 10174 10177"],
-        ["the Upper East Side", "10021 10028 10044 10065 10075 10128 10162"], ["the Upper West Side", "10023 10024 10025 10069"], ["Harlem and Upper Manhattan", "10026 10027 10029 10030 10031 10032 10033 10034 10035 10037 10039 10040"]])
-        if (zs.split(" ").includes(z)) return nm;
-      return "Manhattan"; },
-    // Dec 7 2026 (Matt: "match Matt and Kelsey's tone", and different from the NYC city page): the weekend page's own
-    // first-person intro. Their rules: no visits claimed, no kids named or aged, no dashes or exclamation marks.
-    // Dec 7 2026, second pass (Matt: "parents who want to help parents find the best Christmas events in NYC for their
-    // kids, family outings and date night")
-    intro: [`We're Matt and Kelsey Cecil, and we're parents first. Every December we end up asking what every parent asks: what's actually worth doing with the kids this weekend, and what's worth the trip into the city? We built this page to answer that for New York City. It lists every Christmas event we track for Saturday and Sunday, with times, prices and the weather.`,
-      `Start with what the kids will love: Santa visits, holiday train shows, tree lightings and shows made for little ones. Going out as a whole family? Our day plans below keep everyone in one neighborhood from morning to evening, so nobody spends the afternoon on the subway. And if you have a sitter lined up, look at date night and after dark. Christmas lights, a skate and a show is our idea of a perfect night out together, and the best tickets go first, so book by Friday.`],
-    // Dec 7 2026 (Stay22 on the NYC weekend page): hotel searches by neighborhood, for "make it a weekend". The Stay22
-    // script on the page turns these Booking.com links into Stay22 affiliate links when the page loads.
-    stay: { "Midtown": "Midtown Manhattan, New York", "Lower Manhattan": "Financial District, New York", "Downtown": "Greenwich Village, New York",
-      "Chelsea and Flatiron": "Chelsea, New York", "the Upper East Side": "Upper East Side, New York", "the Upper West Side": "Upper West Side, New York",
-      "Harlem and Upper Manhattan": "Harlem, New York", "Brooklyn": "Brooklyn, New York", "Queens": "Long Island City, New York", "Manhattan": "Manhattan, New York" },
-    stayCity: "New York City, New York",
-    // the landmark parents ask an AI about ("Is it worth going to <name> with kids this weekend?"): re finds its events
-    // on the weekend list, main picks the one to lead with (here the tree)
-    landmark: { name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i },
-    around: `Getting around: the subway is the easy way between boroughs, but planned work often changes weekend service, so check <a href="https://www.mta.info" rel="noopener">the MTA's service changes</a> for your line before you set out. Big shows sell out on weekends, so book the ones with a ticket link before Friday.`
-  },
-  // Dec 7 2026 (Matt: "do chicago now"), the second city, built from docs/weekend-page-playbook.md section 0
-  "/christmas-events/chicago-il": {
-    short: "Chicago",
-    // the city's four sides by ZIP (Chicago ZIPs are 606xx and 60707, 60827), downtown first; the suburbs last
-    areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
-      if (!/^606\d\d$/.test(z)) return l === "chicago" && !z ? "Downtown" : "Suburbs";
-      const n = +z.slice(3);
-      if ([1, 2, 3, 4, 5, 6, 7, 10, 11, 54, 61].includes(n)) return "Downtown";
-      if ([13, 14, 18, 25, 26, 30, 31, 34, 40, 41, 45, 46, 56, 57, 59, 60].includes(n)) return "North Side";
-      if ([8, 12, 22, 23, 24, 35, 39, 42, 44, 47, 51].includes(n)) return "West Side";
-      return "South Side"; },
-    order: ["Downtown", "North Side", "West Side", "South Side", "Suburbs"],
-    unit: "area",
-    hub: "chicago-il", lat: 41.8781, lng: -87.6298, r: 0.35, city: "Chicago", metro: "chicago", state: "/christmas-events/illinois",
-    // downtown split for day plans and hotels: the Loop and the lakefront, and the Magnificent Mile side of the river
-    hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Downtown") return area;
-      if (["60610", "60611", "60654"].includes(z)) return "River North and the Magnificent Mile";
-      if (["60601", "60602", "60603", "60604", "60605", "60606", "60607", "60661"].includes(z)) return "the Loop";
-      return "Downtown"; },
-    intro: [`We're Matt and Kelsey Cecil, two parents who spend December working out which Christmas outings are worth bundling the kids up for. Chicago makes that harder than most cities, because so much of the season happens outside in the cold, and the good stuff is spread from downtown out to the suburbs. This page lists every Christmas event we track in and around Chicago for Saturday and Sunday, with times, prices and the weather, so you can decide over breakfast.`,
-      `With kids, we pair one outdoor stop with one warm one: the Christkindlmarket or ZooLights, then a show, a museum or Santa indoors. Heading out as a whole family, grandparents and all? Our day plans below keep each day in one part of town. And if you have a sitter for the evening, look at date night and after dark, where the light displays and holiday shows are, and book anything with a ticket before Friday.`],
-    stay: { "the Loop": "The Loop, Chicago", "River North and the Magnificent Mile": "Magnificent Mile, Chicago", "Downtown": "Downtown Chicago, Chicago",
-      "North Side": "Lincoln Park, Chicago", "West Side": "West Loop, Chicago", "South Side": "Hyde Park, Chicago", "Suburbs": "Schaumburg, Illinois" },
-    stayCity: "Chicago, Illinois",
-    landmark: { name: "the Christkindlmarket", re: /christkindl/i, main: /christkindlmarket chicago|daley/i, tip: "Weekend evenings are the busiest time there, so with kids we would go when it opens and leave before dark" },
-    around: `Getting around: the L and Metra are the easy way into downtown on a December weekend, and garages near the Christkindlmarket and the Magnificent Mile fill up, so book parking ahead if you drive. Check <a href="https://www.transitchicago.com/alerts/" rel="noopener">the CTA's service alerts</a> before you set out, and dress for the wind off the lake.`
-  }
-};
+// Dec 7 2026: one settings file per city in ./wk-cities (so several cities can be built at once without touching shared
+// lines). WK_CITY is keyed by the old city base, as before.
+var WK_CITY = Object.fromEntries(WK_CITIES.map((c) => [c.base, c]));
 function wkAreaSlug(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""); }
 function wkPlus(o) {
   const { base, A, P, W, find, day, lastDay } = o, C = WK_CITY[base]; if (!C) return null;
@@ -4261,7 +4200,7 @@ function wkPlus(o) {
     if (inC.length >= 2) { const wet = wxd.filter((x) => (x.dayMm || 0) >= 1), fc = wxd.length ? (wet.length ? `The forecast has rain on ${join(wet.map((x) => mdLongNoYear(x.day).split(",")[0]))} (${wet.map((x) => x.sym.label.toLowerCase()).join(", ")}).` : `The forecast is dry for now (${wxd.map((x) => `${mdLongNoYear(x.day).split(",")[0]} ${x.sym.label.toLowerCase()}`).join(", ")}), and this answer updates with it.`) : "";
       qa.push([`What can we do in ${C.short} this weekend if it rains?`, `${fc ? fc + " " : ""}Indoor Christmas events this weekend: ${join(inC.map((c) => named(c)))}.`]); }
   }
-  return { top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
+  return { top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, stay22: C.stay22, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4273,6 +4212,25 @@ function wkCrumbs(html) {
    full screen on a phone, a large centered panel on a wider screen. The link is still /__rtt/book/<offer>, so the click
    is counted and the 302 lands on FareHarbor with our referral tags; FareHarbor's booking pages allow framing. The sheet
    closes with "Back to the weekend", Escape, a tap outside it, or the back gesture, and has a "New tab" link. */
+/* Dec 7 2026: Stay22 on the moved weekend pages, from each city's settings (wk-cities/<city>.js stay22), so a new city
+   needs no Squarespace edit. Before this it lived in Squarespace's HEADER code injection with a path list; if that block
+   is still there it loads first and this one steps aside (window.Stay22 is already set). The Stay22 script turns the
+   Booking.com links in "Where to stay" into affiliate links; the map goes under the hotel cards for Saturday night. */
+function wkStay22(S) {
+  if (!S || !S.lat || !S.lng) return "";
+  const K = JSON.stringify({ lat: String(S.lat), lng: String(S.lng), v: String(S.v || ""), c: String(S.c || "") }).replace(/</g, "\\u003c");
+  return `<script id="rtt-wk-stay22">(function(w,d){if(w.Stay22&&w.Stay22.params)return;var K=${K};
+(function(s,t,a,y,e,f){s.Stay22=s.Stay22||{};s.Stay22.params={lmaID:'6b170dcaf342616f8850c21d'};e=t.createElement(a);f=t.getElementsByTagName(a)[0];e.async=1;e.src=y;f.parentNode.insertBefore(e,f)})(w,d,'script','https://lma.stay22.com/letmeallez.js');
+function map(){try{var sec=d.querySelector('.rtt-wk__stay');if(!sec||sec.querySelector('.rtt-s22'))return;
+var t=new Date();t.setHours(12,0,0,0);var day=t.getDay(),ci=new Date(t);if(day!==0){ci.setDate(t.getDate()+((6-day+7)%7))}var co=new Date(ci);co.setDate(ci.getDate()+1);
+var f=function(x){return x.getFullYear()+'-'+('0'+(x.getMonth()+1)).slice(-2)+'-'+('0'+x.getDate()).slice(-2)};
+var q=new URLSearchParams({aid:'rallytakesthetrain',lat:K.lat,lng:K.lng,venue:'Christmas in '+K.v,checkin:f(ci),checkout:f(co),adults:'2',campaign:K.c});
+var box=d.createElement('div');box.className='rtt-s22';box.style.cssText='margin:20px 0 16px';var fr=d.createElement('iframe');fr.src='https://www.stay22.com/embed/gm?'+q.toString();
+fr.title='Map of hotels near Christmas events in '+K.v;fr.loading='lazy';fr.setAttribute('frameborder','0');fr.style.cssText='width:100%;height:440px;border:0;border-radius:12px';box.appendChild(fr);
+var ul=sec.querySelector('.rtt-wk__sts');if(ul&&ul.nextSibling)sec.insertBefore(box,ul.nextSibling);else sec.appendChild(box)}catch(e){}}
+if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',map);else map()})(window,document);</script>`;
+}
+__name(wkStay22, "wkStay22");
 var WK_BOOK_CSS = `#rtt-wkbk{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(15,22,35,.6)}#rtt-wkbk[hidden]{display:none}
 .rtt-wkbk__p{display:flex;flex-direction:column;width:min(980px,94vw);height:min(860px,92vh);background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.35)}
 .rtt-wkbk__bar{flex:none;display:flex;align-items:center;gap:8px;padding:8px 10px;background:#172235;color:#fbf5ea;font:600 14px/1.2 system-ui,sans-serif}
@@ -4468,7 +4426,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     + (WP ? wkShareHtml({ url, title: SHT, text: WSH, img: SHI, compact: true, label: "Planning with someone? Send them this weekend's list" }) : "")
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="${F("On this page", "Sur cette page", "Auf dieser Seite", "Op deze pagina", "In questa pagina", "En esta página", "Nesta página")}">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">${F("Free only", "Gratuit uniquement", "Nur kostenlose", "Alleen gratis", "Solo gratis", "Solo gratis", "Só grátis")}</button></nav>`
-    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS) + (WP ? WK_AREA_JS + WK_SHARE_JS + (WP.has.book ? WK_BOOK_JS : "") : "");
+    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS) + (WP ? WK_AREA_JS + WK_SHARE_JS + (WP.has.book ? WK_BOOK_JS : "") + wkStay22(WP.stay22) : "");
   // Dec 7 2026: a moved page carries the city page's own trail (hub > state > city) and ends at This weekend
   const WCR = WP ? wkCrumbs(html) : null;
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
@@ -11277,4 +11235,4 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, wkStay22, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };

@@ -2,6 +2,7 @@
 // by copying NYC and this test says what is missing or off. See docs/weekend-page-playbook.md. Run: node test/wkcity.test.mjs
 import assert from "node:assert/strict";
 import { wkCities } from "../src/index.js";
+import { existsSync } from "node:fs";
 
 const { moved, cities } = wkCities();
 const BANNED = /\b(?:magical|magic|unforgettable|nestled|boasts)\b|in the heart of/i;
@@ -19,6 +20,11 @@ for (const ob of moved) {
   const C = cities[ob], w = `WK_CITY["${ob}"]`;
   assert.ok(/^\/christmas-events\/[a-z0-9-]+$/.test(ob), ob + ": WK_MOVED holds the old /christmas-events/<city> base");
   assert.ok(C, w + " exists for every WK_MOVED city");
+  const slug = ob.split("/").pop();
+  assert.ok(typeof C.guide === "string" && /^\/[a-z0-9-]+-events\/[a-z0-9-]+\/best-christmas-activities$/.test(C.guide), w + ".guide: the moved guide path (/<state>-events/<city>/best-christmas-activities)");
+  assert.ok(C.stay22 && /^-?\d+\.\d+$/.test(C.stay22.lat) && /^-?\d+\.\d+$/.test(C.stay22.lng) && C.stay22.v && /^[a-z0-9-]+-this-weekend-map$/.test(C.stay22.c), w + ".stay22: { lat, lng (strings), v (area name), c (<city>-this-weekend-map) }");
+  assert.ok(existsSync(new URL(`./wk-city-${slug}.test.mjs`, import.meta.url)), `test/wk-city-${slug}.test.mjs exists (copy wk-city-chicago-il.test.mjs)`);
+  assert.ok(existsSync(new URL(`../../docs/weekend-cities/${slug}.md`, import.meta.url)), `docs/weekend-cities/${slug}.md exists (how this city was built)`);
   assert.ok(typeof C.short === "string" && C.short.length >= 2 && C.short.length <= 14, w + ".short: the name people search, 14 characters at most");
   assert.ok(typeof C.city === "string" && C.city.length >= 3, w + ".city: the full city name");
   for (const k of ["hub", "metro"]) assert.ok(typeof C[k] === "string" && /^[a-z0-9-]+$/.test(C[k]), w + "." + k + ": a slug");

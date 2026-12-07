@@ -12,10 +12,12 @@ Related docs: `docs/today-pages.md` (the old today pages), `docs/city-flagship-p
 
 ## 0. Replicate it for the next city (the exact order)
 
-Everything on the NYC page is driven by two settings: the old city base in `WK_MOVED` and its `WK_CITY` entry. The
-code reads only those for city-specific things (names, areas, hotels, intro, landmark question, inbound links, the guide's
-season SEO, the 301, the sitemap entry, the page weight work, booking on the page). So a new city is a settings change,
-two tests and a live check. Do it in this order, one city per PR:
+Each city is one settings file, `worker/src/wk-cities/<city>.js` (for example `chicago-il.js`, named after the old base
+`/christmas-events/chicago-il`). The code reads only that file for city-specific things (names, areas, hotels, Stay22,
+intro, landmark question, inbound links, the guide's season SEO, the 301, the sitemap entry, the page weight work,
+booking on the page). So a new city is three new files (settings, test, record), two lines in a registry, a FareHarbor
+check and a live check. Do it in this order, one city per PR. Several agents can build different cities at the same
+time: see section 0b.
 
 1. **Prerequisites** (section 3), all checked from Chrome on the live site (the shell can't fetch it), as for Chicago in
    section 12: the old city address redirects to the moved guide, the old weekend page answers 200, the state guide's
@@ -32,16 +34,21 @@ two tests and a live check. Do it in this order, one city per PR:
 3. **Ask Matt** for two things: approval of the two intro paragraphs (draft them in his voice, section 6; he can also
    approve them in the PR) and the landmark parents ask about (NYC: Rockefeller Center; Chicago: the Christkindlmarket;
    skip it if the city has none). Stay22 (section 3, item 6) can be done by you in his Squarespace admin tab once he asks.
-4. **Settings** (section 4): add the old base to `WK_MOVED`; copy NYC's `WK_CITY` entry and change every field. Areas and
-   hoods come from ZIP prefixes or localities; check them against the city guide's events (every event should land in a
-   named area, few in the fallback).
+4. **Settings** (section 4): copy `worker/src/wk-cities/chicago-il.js` to `<city>.js` and change every field; add one
+   import line and one list line to `worker/src/wk-cities/index.js`, each in alphabetical order. Areas and hoods come
+   from ZIP prefixes or localities; check them against the city guide's events (read its JSON-LD in the console and
+   count by postal code, as in `docs/weekend-cities/chicago-il.md`).
 5. **Tests**:
    - `node worker/test/wkcity.test.mjs` checks every `WK_CITY` entry: required fields and types, `areas()` always returns
      a name from `order`, `hood()` returns a name, hotel search strings, two intro paragraphs of 200 to 700 characters
      opening with Matt and Kelsey, and the voice rules (no dashes, exclamation marks, emoji, banned words, visit claims
      or kids' ages). It names the field that's wrong.
-   - Add the city to `worker/test/wkmove.test.mjs` (copy the NYC fixture: a few events with ZIP codes, breadcrumb
-     JSON-LD and a canonical on the new path) and run it.
+   - Copy `worker/test/wk-city-chicago-il.test.mjs` to `wk-city-<city>.test.mjs`: change `BASE` and the events (a few
+     real-looking ones in the city's own areas and ZIPs, one for the landmark if it has one). `commonChecks` (in
+     `test/lib/wkfixture.mjs`) checks the address, title, area word, the city's own intro, an area button for every
+     weekend event, Stay22 from the settings, the landmark question, and that nothing from any other city appears.
+     CI runs every `test/wk-city-*.test.mjs` by name, so no workflow edit.
+   - `wkcity.test.mjs` also fails until the test file and the record (`docs/weekend-cities/<city>.md`) exist.
    - Then every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
      (`heal` and `sqsp` fail on main too).
 6. **PR**: confirm it merges cleanly (`git fetch origin main && git merge-tree --write-tree origin/main HEAD`, then the
@@ -57,9 +64,28 @@ two tests and a live check. Do it in this order, one city per PR:
 8. **Phone test** (Matt or you): tap a time on a booking card and a partner result in search, go as far as payment.
 9. **Search Console** a week later through Supermetrics: the guide and the weekend page should not share queries
    (section 7). Never request indexing. Right after launch, check the old addresses too (section 12 shows how).
-10. **Stay22**: add the city to the `CITY` table in Squarespace's HEADER code injection (section 3, item 6) and check
-   the hotel links turn into stay22.com links and the map shows.
-11. **Write it down**: add the city, its settings and its PRs to section 12.
+10. **Stay22** is in the settings file (`stay22: { lat, lng, v, c }`); after the deploy, check the "Where to stay" links
+   turn into stay22.com links and the map shows (the live check's hotel line covers the links).
+11. **Write it down** in `docs/weekend-cities/<city>.md` (copy chicago-il.md's headings): prerequisites, areas and the
+   ZIP counts, settings and why, tests, the live check, Search Console, FareHarbor, what's still open, PRs.
+
+## 0b. Several cities at once (one agent per city)
+
+The layout is built so agents on different cities never edit the same lines:
+- **Own files only**: `worker/src/wk-cities/<city>.js`, `worker/test/wk-city-<city>.test.mjs`,
+  `docs/weekend-cities/<city>.md`, `tools/offers/cities/<city>.json` and its `.sql`. The only shared file is
+  `worker/src/wk-cities/index.js`, one import line and one list line per city in alphabetical order: different cities
+  land on different lines and merge cleanly; if git reports a conflict there, keep both lines.
+- **Don't edit** `worker/src/index.js`, `wkmove.test.mjs`, `.github/workflows/worker.yml` or this playbook for a city.
+  If the code needs a change for every city (like `landmark.tip` for Chicago), that's a separate PR by one agent first.
+- **Before asking Matt to merge**: `git fetch origin main && git merge origin/main`, rerun the tests, and confirm the PR is
+  `clean`. When another city merges first, this is a two-line registry merge at most.
+- **Browser**: each agent works in its own Chrome tabs. The FareHarbor scan and the live check only read, so they can run
+  at the same time. Nothing in a city build edits Squarespace any more (Stay22 moved into the Worker); if anything ever
+  must, one agent does it and the others wait.
+- **Matt** runs each city's offers SQL on D1 and approves each intro (in the PR is fine). Give him one command per city.
+- **Name the cities up front** so no two agents pick the same one, and check `worker/src/wk-cities/` for one already
+  there.
 
 ## 1. What the page is
 
@@ -77,12 +103,15 @@ All in `worker/src/index.js` unless noted. Search for these names:
 
 | Name | What it does |
 |---|---|
-| `WK_MOVED` | The set of old city bases whose weekend page has moved. Adding a city here turns everything on. |
+| `worker/src/wk-cities/<city>.js`, `index.js` | One settings file per city and the registry (`WK_CITIES`). Adding a city there turns everything on. |
+| `WK_MOVED`, `WK_CITY` | Built from `WK_CITIES`: the old bases, and the settings keyed by old base. |
+| `wkStay22(S)` | The Stay22 script and hotel map for a moved page, from the city's `stay22` setting. |
+| `test/lib/wkfixture.mjs` | Builds a city guide fixture for any city and runs the checks every city must pass (`commonChecks`). |
 | `wkNewBase(base)` | Old base to new guide path (from `MOVES`, the `pages` table in D1). |
 | `rewriteMoves` | Points every link to `/christmas-events/<city>/this-weekend` at the new address, in HTML, JSON-LD, sitemaps and llms.txt. |
 | 301 block (search `a moved today-and-this-weekend page`) | Old weekend address answers 301 to the new one. |
 | `handle()` (search `the moved today-and-this-weekend pages`) | Serves the new address with `serveWeekend(oldBase, path)`. |
-| `WK_CITY[oldBase]` | The city's own settings and copy (section 4). |
+| `WK_CITY[oldBase]` | The city's own settings and copy (section 4), from its file in `wk-cities`. |
 | `wkData(base, env, day, ctx)` | Async data for the sections: plan counts, search opens, FareHarbor offers and trains, Christmas Live posts, Christmas trains near the city. Each source capped at 900 ms; a slow source only drops its section. |
 | `wkPlus(o)` | Builds the city's own sections and extra quick answers. |
 | `mdWeekendPage0` | The page itself: title, description, H1, intro, share rows, summary, lists, schema. Look for `WP` (the wkPlus result). |
@@ -114,21 +143,22 @@ All in `worker/src/index.js` unless noted. Search for these names:
 4. **Christmas Live has a hub** for the city (`/api/live?hub=<hub>` on rally-social returns posts). Find the hub id on
    `/api/globe`.
 5. **A trains metro page exists** if you want the "Every Christmas train near <city>" link (`TR_METROS` in trains.js).
-6. **Stay22:** the script lives in Squarespace, Website > Pages > Website Tools > Code Injection, **HEADER** box, in the
-   block that starts `<!-- Stay22: loads only on the moved this-weekend pages listed in CITY below`. Add the city to its
-   `CITY` table: the new weekend path, the map center (`lat`, `lng` of the busiest area), the area name for the map title
-   (`v`) and a map campaign (`c`, for example `chicago-this-weekend-map`). Without it the hotel links earn nothing.
-   The editor is CodeMirror: in the admin tab, `document.querySelectorAll('.CodeMirror')[0].CodeMirror` holds the HEADER
-   (about 320 KB); replace only that block's text (`replaceRange`), check the script parses (`new Function(js)`), then
-   Save. The pages pick it up within about 10 minutes (the Worker's page cache). Check: the "Where to stay" links turn
-   into `www.stay22.com` links and the Stay22 map shows under the hotel cards. Chicago added Dec 7.
+6. **Stay22:** comes from the city's settings file (`stay22: { lat, lng, v, c }`: the map center of the busiest area,
+   the area name for the map title, a campaign like `chicago-this-weekend-map`) and is loaded by the Worker (`wkStay22`).
+   Until Dec 7 it lived in Squarespace's HEADER code injection with a path list; that block steps aside when present
+   (the Worker's script skips if `window.Stay22` is set) and can be deleted. To edit Squarespace code injection safely:
+   the editor is CodeMirror (`document.querySelectorAll('.CodeMirror')[0].CodeMirror` is the HEADER, about 320 KB);
+   replace only the block's text with `replaceRange`, check it parses (`new Function(js)`), then Save; pages pick it up
+   within about 10 minutes.
 7. **Event pages and the state guide** link to the guide in a way `wkInbound` can find (the event page's `p.rvx-micro`
    line and its "more" list; the state guide's `div.blog-item-title`). Check one of each before relying on it.
 
 ## 4. Add the city (code)
 
-1. Add the old base to `WK_MOVED`.
-2. Add `WK_CITY[oldBase]`, copying NYC. Fields:
+1. Create `worker/src/wk-cities/<city>.js` (copy `chicago-il.js`) and add it to `wk-cities/index.js` (one import line,
+   one list line, alphabetical).
+2. Fields (all checked by `wkcity.test.mjs`):
+   - `base` (the old `/christmas-events/<city>` path), `guide` (the moved guide path), `stay22` (section 3, item 6).
    - `short`: the name people search ("NYC", "LA", "Chicago"). Used in titles and answers.
    - `city`, `hub` (Christmas Live hub id), `lat`, `lng`, `r` (offer search radius in degrees, NYC 0.35), `metro` (TR_METROS slug).
    - `areas(postalCode, locality)`: returns the area name for an event. NYC uses boroughs from ZIP prefixes. For other
@@ -147,8 +177,7 @@ All in `worker/src/index.js` unless noted. Search for these names:
 3. Inbound links need nothing extra: `wkInbound` loops over `WK_MOVED`, so every event page that links to the city's guide
    gets "More on this weekend in <short>", the guide at `WK_CITY[...].state` gets the same callout, and `wkHubLinks`
    adds the city to the hub's "City by city" line.
-4. Add tests in `worker/test/wkmove.test.mjs` for the new city (copy the NYC fixture: a few events with ZIP codes,
-   breadcrumb JSON-LD and a canonical on the new path).
+4. Add `worker/test/wk-city-<city>.test.mjs` (copy `wk-city-chicago-il.test.mjs`).
 5. Run every test: `for t in worker/test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
    (`heal` and `sqsp` fail on main too; anything else failing is yours).
 
@@ -361,89 +390,7 @@ every answer, free for kids, Rockefeller, rain; train pages booking sheet on pho
 #680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet),
 #684 and this update (the playbook, `wkcity.test.mjs`, `tools/wk-live-check.js`, landmark and area word from `WK_CITY`).
 
-## 12. Chicago, the second city: how it was built (Dec 7 2026)
+## 12. City records
 
-Built from section 0 in one afternoon, after the code was made city-neutral (#686). Use it as the worked example.
-
-**1. Prerequisites, checked live from Chrome** (`fetch()` in the console on rallytakesthetrain.com):
-- `/christmas-events/chicago-il` redirects to `/illinois-events/chicago/best-christmas-activities` (guide moved, D1 `pages`).
-- `/christmas-events/chicago-il/this-weekend` answered 200 (the old weekend page existed).
-- State guide `/christmas-events/illinois` answered 200.
-- Christmas Live hub: `chicago-il` from `https://rally-social.billowing-wave-c5de.workers.dev/api/globe`; `/api/live?hub=chicago-il` had 25 posts.
-- Trains metro: `{ slug: "chicago", ... }` in `TR_METROS` (worker/src/trains.js).
-
-**2. Areas from the guide's own data.** The guide's JSON-LD Events were read in the console and counted by postal code:
-83 entries with a Chicago ZIP (606xx), 8 suburban (Glencoe, Glenview, St. Charles, Wheaton, Lisle), 23 without a ZIP.
-From that:
-- `areas()`: Downtown (60601 to 60607, 60610, 60611, 60654, 60661), North Side, West Side, South Side by ZIP, anything
-  outside 606xx is Suburbs, and no ZIP with locality "Chicago" counts as Downtown.
-- Area names have no article ("North Side", not "The North Side") because they're used in sentences ("are in North
-  Side" reads better than "are in The North Side") and on buttons.
-- `hood()`: Downtown splits into "the Loop" and "River North and the Magnificent Mile" for day plans and hotels.
-- First live split (Dec 12 and 13): Downtown 26, North Side 12, Suburbs 6, West Side 5, South Side 2.
-
-**3. The rest of `WK_CITY`:**
-- `short` and `city` "Chicago", `unit` "area", `lat`/`lng` 41.8781, -87.6298, `r` 0.35, `state` "/christmas-events/illinois".
-- Intro: two paragraphs in Matt and Kelsey's voice about Chicago's cold, outdoor season and spread from downtown to the
-  suburbs; one outdoor stop and one warm one; family days with grandparents; date night with a sitter.
-- `stay`: the Loop, Magnificent Mile, Downtown, Lincoln Park (North Side), West Loop, Hyde Park (South Side), Schaumburg (Suburbs).
-- `landmark`: `{ name: "the Christkindlmarket", re: /christkindl/i, main: /christkindlmarket chicago|daley/i, tip: "...go
-  when it opens and leave before dark" }`. `landmark.tip` was added for this (the default "go in the morning" doesn't fit
-  a market that opens at 11).
-- `around`: the L and Metra, downtown garages near the Christkindlmarket and the Magnificent Mile, the CTA's service
-  alerts page (https://www.transitchicago.com/alerts/, checked), dressing for the wind off the lake.
-
-**4. Tests:**
-- `wkcity.test.mjs` passed for both cities.
-- `wkmove.test.mjs` got a Chicago test: its own fixture (six events across Downtown, North Side, West Side and the
-  suburbs), and it checks the address, the title, "By area" in the description, Chicago's own intro, the area buttons,
-  the Christkindlmarket question, and that nothing from New York appears (no Rockefeller, borough, NYC or Manhattan).
-- Two NYC tests used Chicago as the example of a city that hadn't moved; they now use Boston. Do the same when the next
-  city is one of those examples.
-- Test mocks: the D1 mock in `wkmove.test.mjs` returns the Chicago move too.
-
-**5. Merge and live check:**
-- PR #688; Matt merged; `await wkCheck("/christmas-events/chicago-il", "/illinois-events/chicago/best-christmas-activities")`
-  passed 34 of 34.
-- Live page: title "51 Christmas Events in Chicago This Weekend (Dec 12 and 13)", 12 quick answers including the
-  Christkindlmarket one, 7 Christmas Live videos, day plans, hotels, 555 KB of HTML.
-
-**6. Stay22** (Matt asked; done in his admin tab):
-- The Stay22 block in Squarespace's HEADER code injection was NYC-only. It became a `CITY` table keyed by path; Chicago's
-  entry: lat 41.8827, lng -87.6233, `v` "the Loop, Chicago", `c` "chicago-this-weekend-map".
-- Edited with the CodeMirror API (replace only that block, parse-check, Save). About 5 minutes later (Worker page cache)
-  the Chicago hotel links were stay22.com links and the map showed; NYC was unchanged. Docs: #692.
-
-**7. Search Console check** (Supermetrics, Dec 7, last 28 days):
-- Pages checked: both guide addresses, both weekend addresses, the Illinois guide and `/christmas-train-rides/near/chicago`.
-- Query: `ds GW`, account `sc-domain:rallytakesthetrain.com`, report `STANDARD`, fields `page,query,impressions,clicks,position`,
-  filter `page =@ chicago/best-christmas-activities OR page =@ christmas-events/chicago-il OR page =@ christmas-train-rides/near/chicago OR page =@ christmas-events/illinois`.
-  A plain `page =@ chicago` filter returns over 1,000 event-page rows; filter to these pages.
-- Result: no cannibalization. The old weekend address only had "christmas events today" (position 1.5); the guide had
-  the season queries; the only shared queries were two venue names (7 impressions).
-- The new weekend address had no data yet on launch day. The guide ranked weakly for head terms (about 64 for "christmas
-  events in chicago") after its own move: that's the bigger opportunity. Recheck in two weeks.
-
-**8. FareHarbor inventory** (Matt: "there has to be more FareHarbor opportunities in Chicago"):
-- The weekend page showed only 2 partners. `/__rtt/offers?lat=41.8781&lng=-87.6298&r=60` returned 9 offers in all.
-- Marketplace scan (partner.fareharbor.com, hello@), box ne 42.20,-87.50 to sw 41.60,-88.10, words christmas, xmas,
-  santa, festive, holiday, winter, lights, cocoa, sleigh, nutcracker, gingerbread, elf, grinch, ornament, wreath, carol,
-  ugly sweater, north pole, snow: 601 listings, 39 hits.
-- Most hits were already live or not Christmas outings (architecture, river, kayak, charter, pizza tours matching
-  "winter" or "lights").
-- Four were missing and added: Chicago River Sleigh Rides ($29.19 a person; Dec 12 to 20), Drive-Through Holiday Lights at
-  Willow Hills, Northbrook ($40 a car; 28 nights to Jan 3), Winter Fireworks Cruise ($46.70 adults, $29.19 kids; Dec 19),
-  Yule Log Cake Class at Bettie's ($165; adults). Dates and prices came from the fareharbor.com bookability and
-  price-preview calls.
-- The sleigh rides had come in with the Dec 6 worldwide sweep as an automatic row but never showed near Chicago;
-  `build_city.mjs` makes them reviewed.
-- `tools/offers/cities/chicago.json` records the scan, what was left out and why. SQL `tools/offers/chicago-2026-12-07.sql`
-  (PR #695); Matt runs it on D1, and the availability job fills the open dates within about 30 minutes.
-- The copy check in `build_city.mjs` rejects "magi" anywhere, so "Willow Hills Winter Magic" is listed as "Drive-Through
-  Holiday Lights at Willow Hills".
-
-**9. Still open for Chicago:** Matt's approval of the intro wording (he merged it), a phone booking test (same code as
-NYC), and the two-week Search Console recheck.
-
-PRs: #686 (city-neutral code, settings test, live check), #688 (Chicago), #690 (search as a GA key event), #692 (Stay22
-docs), #695 (Chicago FareHarbor offers), and this record.
+One file per city in `docs/weekend-cities/`: [new-york-ny.md](weekend-cities/new-york-ny.md),
+[chicago-il.md](weekend-cities/chicago-il.md). Chicago's is the worked example of section 0.
