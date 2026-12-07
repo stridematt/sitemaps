@@ -65991,7 +65991,7 @@
    "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
    "price_low": 14,
    "price_high": 14,
-   "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+   "tickets": "On sale: every listed train on December 12, 13, 19 and 20 had seats (checked December 7, 2026)",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
    "santa": true,
@@ -66018,8 +66018,7 @@
     "2026-12-12": [
      "10:00",
      "11:45",
-     "13:30",
-     "15:15"
+     "13:30"
     ],
     "2026-12-13": [
      "10:00",
@@ -66030,7 +66029,8 @@
     "2026-12-19": [
      "10:00",
      "11:45",
-     "13:30"
+     "13:30",
+     "15:15"
     ],
     "2026-12-20": [
      "10:00",
@@ -66052,11 +66052,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 15,
    "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train from the Williamsport Lumber Yards on Rose Street, about an hour out and back, with Santa and his friends visiting every family, holiday music and the story of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
     "sections": [
@@ -66089,7 +66089,7 @@
     "qa": [
      [
       "When is the Williamsport Santa Express in 2026?",
-      "December 12, 13, 19 and 20, 2026, with departures listed at 10:00 am, 11:45 am, 1:30 pm, 3:15 pm and 5:00 pm, from the Williamsport Lumber Yards, 2 Rose Street, Williamsport."
+      "December 12, 13, 19 and 20, 2026, from the Williamsport Lumber Yards, 2 Rose Street, Williamsport. The booking calendar lists trains at 10:00 am, 11:45 am and 1:30 pm each day, plus 3:15 pm on December 13, 19 and 20."
      ],
      [
       "How much is the Williamsport Santa Express?",
@@ -66102,6 +66102,10 @@
      [
       "Does the Williamsport Santa Express run in bad weather?",
       "Yes. It runs in snow, rain or shine."
+     ],
+     [
+      "Do kids get anything on the Williamsport Santa Express?",
+      "Yes. The Chamber says children 3 to 10 get a free goodie bag, and Santa and his friends visit every family on board."
      ]
     ],
     "teaser": "An hour-long Santa train from the Williamsport Lumber Yards, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with goodie bags for children 3 to 10.",
