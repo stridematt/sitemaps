@@ -673,3 +673,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-expr
 - **Fixed (L20):** "When is it" promised a 5:00 pm train that is not on the booking calendar, and the picker had the
   3:15 pm train on December 12 instead of December 19. Both now match the December 7 calendar.
 - **Added:** the free goodie bags for ages 3 to 10 (booking page), a parent question the page did not answer.
+
+### 63. Gettysburg, Santa Express (Gettysburg Scenic Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-gettysburg
+- Schema, 7 photos (hero: Santa greeting a child at night), referral links, one h1, no sideways scroll: pass.
+  Booking item confirmed as "Santa Express" (L28).
+- **Fixed (L20):** December 18 showed sold out; on the December 7 calendar it is open. December 19 and 20 are full.
+- **Fixed (L8):** "When is it" listed December 4 and 5; now the four trains still to come with their times.
