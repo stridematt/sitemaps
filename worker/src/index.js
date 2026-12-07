@@ -10,6 +10,7 @@ import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
 import { planInject, planAsset, planEvJson, PLAN_EV_PATH } from "./plan.js";
 import { menuInject } from "./menu.js";
 import { hnInject } from "./headnav.js";
+import { nfInject } from "./notfound.js";
 import { siteSearchJson, SS_PATH, SS_JS_PATH, SS_JS_PREFIX, SS_JS, ssInject, searchLog, searchRequest, SS_LOG_PATH, SS_REQ_PATH } from "./sitesearch.js";
 import { EX_JS, EX_CSS } from "./explorer/explorer-assets.js";
 import { frMdJs, frRail, frWkJs, swapAll } from "./fr-client.js";
@@ -10532,6 +10533,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
             const eh = await res.text();
             let eo = eh;
             try { eo = mdCyberOff(mdTopBar(eh)); } catch (e) { eo = eh; }
+            // Dec 7 2026: dead ends lead to search: the broken address as a search, the header search and layout (src/notfound.js)
+            if (res.status === 404) { try { const np = new URL(req.url).pathname; eo = hnInject(ssInject(nfInject(eo, np), np), np); } catch (e) { console.log("404 search", e && e.message); } }
             const er = new Response(eo, res);
             er.headers.delete("content-length");
             return er;
