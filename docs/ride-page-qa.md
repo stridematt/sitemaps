@@ -413,3 +413,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-mount-
   had all 17). Nine rides hit the site's security check during the pass and were rerun.
 - Live check on Thomaston Santa Express: the photo viewer steps through all 8 photos and each one loads; a photo
   request now answers `x-rtt-trains: photo-r2`.
+
+### 35. Portland, Holiday Express (Oregon Rail Heritage Foundation)
+https://www.rallytakesthetrain.com/christmas-train-rides/oregon/holiday-express-portland
+- Schema, 9 photos (hero: steam locomotive in lights at the Heritage Center), video, referral links, one h1, no
+  sideways scroll, Steam chip, next train Fri Dec 11 (57 departures on 11 days): pass. Title "Portland Holiday
+  Express Train 2026: From $25".
+- **Fixed (L8):** lede claimed every date from December 4 still had trains (old check) and "When is it" started at
+  November 27; now the dates still to come.
