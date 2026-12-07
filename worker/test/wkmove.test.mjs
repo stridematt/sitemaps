@@ -48,7 +48,8 @@ const XD = {
   plans: [["holiday-lights-bronx-zoo-ny", 4], ["nutcracker-new-york-ny", 1], ["not-on-this-page-ny", 9]],
   opens: [["santa-breakfast-brooklyn-ny", 3], ["nutcracker-new-york-ny", 2]],
   qs: [{ q: "bronx zoo lights", s: "holiday-lights-bronx-zoo-ny", n: 5 }, { q: "nutcracker", s: "nutcracker-new-york-ny", n: 3 }, { q: "santa breakfast", s: "santa-breakfast-brooklyn-ny", n: 2 }, { q: "call 2125551234", s: "nutcracker-new-york-ny", n: 9 }, { q: "x", s: "nutcracker-new-york-ny", n: 9 }],
-  offers: [{ id: "fh-1", u: "/__rtt/book/fh-1", nm: "Holiday Lights Bus Tour", place: "Midtown", price: "From $59", days: ["2026-12-12"], img: "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/abc" }],
+  offers: [{ id: "fh-1", u: "/__rtt/book/fh-1", nm: "Holiday Lights Bus Tour", place: "Midtown", price: "From $59", days: ["2026-12-12"], img: "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/abc", slots: [{ d: "2026-12-12", st: "17:30", id: "111", left: 4 }, { d: "2026-12-12", st: "20:00", id: "222", left: null }], fam: { usd: 210, fees: true } },
+    { id: "fh-2", u: "/__rtt/book/fh-2", nm: "Carriage Ride", place: "Central Park", price: "From $90 per group", days: ["2026-12-13"] }],
   trains: [{ id: "tr-1", u: "/__rtt/book/tr-1", nm: "Santa Express Train", place: "Hudson Valley", price: "From $35", days: ["2026-12-12", "2026-12-13"], img: "" }],
   trainsHtml: '<section class="rtt-tr" id="trains"><h2>Christmas trains near New York City this weekend</h2></section>',
   live: [{ id: "v1", page: "holiday-lights-bronx-zoo-ny", handle: "bronxzoo", event: "Holiday Lights at the Bronx Zoo", posted_at: "2026-12-05T20:00:00Z" }, { id: "v2", page: "somewhere-else-ny", handle: "x", event: "Tree Lighting Elsewhere", posted_at: "2026-12-06T20:00:00Z" }]
@@ -130,7 +131,7 @@ await t("what families are picking: plans and search opens of events on this pag
 await t("best experiences to book: photo cards with their open days, marked sponsored, above the lists", () => {
   const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
   assert.ok(s.includes("The best Christmas experiences to book this weekend"));
-  assert.ok(s.includes('href="/__rtt/book/fh-1" rel="sponsored nofollow"') && s.includes("Spots Saturday") && s.includes("From $59") && s.includes("Book now"));
+  assert.ok(s.includes('href="/__rtt/book/fh-1?from=wk_card" rel="sponsored nofollow"') && s.includes("Spots Saturday") && s.includes("From $59") && s.includes("Book now"));
   assert.ok(s.includes("We earn a commission"));
   assert.ok(wk.indexOf('id="book"') < wk.indexOf('id="today"'));
   assert.match(wk, /<nav class="rtt-wk__nav"[^>]*><a href="#book">Book<\/a><a href="#watch">Watch live<\/a><a href="#today">/);
@@ -204,7 +205,7 @@ await t("Matt and Kelsey's own intro under the heading, in their voice and rules
 await t("where to stay: Booking.com searches for the busiest neighborhoods, Saturday night and Friday to Sunday, for the Stay22 script", () => {
   const s = wk.slice(wk.indexOf('id="stay"'), wk.indexOf("</section>", wk.indexOf('id="stay"')));
   assert.ok(s.includes("Make it a weekend: where to stay"));
-  assert.ok(s.includes('href="https://www.booking.com/searchresults.html?ss=Midtown%20Manhattan%2C%20New%20York&amp;checkin=2026-12-12&amp;checkout=2026-12-13&amp;group_adults=2&amp;no_rooms=1" rel="sponsored nofollow noopener"'), s.slice(0, 600));
+  assert.ok(s.includes('href="https://www.booking.com/searchresults.html?ss=Midtown%20Manhattan%2C%20New%20York&amp;checkin=2026-12-12&amp;checkout=2026-12-13&amp;group_adults=2&amp;group_children=2&amp;age=4&amp;age=7&amp;no_rooms=1" rel="sponsored nofollow noopener"'), s.slice(0, 600));
   assert.ok(s.includes("checkin=2026-12-11&amp;checkout=2026-12-13") && s.includes(">Fri to Sun</a>") && s.includes("Near Santa Photos at Herald Square and ") && s.includes("Sat, Dec 12 to Sun, Dec 13 · 1 night"));
   assert.ok(s.indexOf("<strong>Midtown</strong>") < s.indexOf("<strong>Brooklyn</strong>"), "busiest first");
   assert.ok(s.includes(">See hotels in Midtown</a>"));
@@ -300,5 +301,30 @@ await t("booking stays on the page: the experience cards open FareHarbor in a sh
   assert.equal(sh.querySelector("iframe").src, SITE + "/__rtt/book/fh%3Aco%3A1", "through the counted redirect");
   assert.ok(ev.some((e) => e[1] === "wk_book" && e[2].id === "fh:co:1" && e[2].lightframe === "sheet"));
   sh.dispatchEvent(new w.MouseEvent("click", { bubbles: true })); assert.ok(sh.hidden, "a tap outside closes it");
+});
+await t("booking cards: real times, spots left, a family-of-four price, and every link tagged by placement", () => {
+  const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
+  assert.ok(s.includes('<li class="rtt-wk__xh">') && s.includes("Pick a time"));
+  assert.match(s, /<a href="\/__rtt\/book\/fh-1\?from=wk_time&amp;a=111"[^>]*data-wk-slot="111"[^>]*>5:30\Wpm<small>4 left<\/small><\/a>/);
+  assert.match(s, /<a href="\/__rtt\/book\/fh-1\?from=wk_time&amp;a=222"[^>]*>8\Wpm<\/a>/);
+  assert.ok(s.includes("About $210 for a family of four, before fees"));
+  assert.ok(s.includes('href="/__rtt/book/fh-1?from=wk_card"') && s.includes('href="/__rtt/book/fh-2?from=wk_card"'));
+  const two = s.slice(s.indexOf("fh-2?from=wk_card"));
+  assert.ok(two.includes('class="rtt-wk__xc"') && !two.slice(0, two.indexOf("</li>")).includes("Pick a time"), "no times: the card keeps its button");
+});
+await t("FareHarbor times and family price come from FareHarbor's own booking calls", async () => {
+  const real = globalThis.fetch, seen = [];
+  globalThis.fetch = async (u) => { seen.push(String(u));
+    if (/availabilities-at-date/.test(u)) return Response.json({ availabilities: [{ id: 1982753014, item_id: 128260, start_at: "2026-12-12T17:30:00", remaining_capacity: 3, status: "bookable" }, { id: 9, item_id: 128260, start_at: "2026-12-12T20:00:00", remaining_capacity: null, status: "sold-out" }] });
+    if (/price-preview/.test(u)) return Response.json({ items: [{ price: { breakdown: { customer_types: [{ singular: "Adult", price: 2100 }, { singular: "Child (3-12)", price: 1500 }, { singular: "New York Pass", price: 0 }] } } }], details: { currency: "USD", prices_include_booking_fees: false } });
+    return new Response("", { status: 404 }); };
+  try {
+    const o = [{ id: "fareharbor:brooklynunpluggedtours:128260", days: ["2026-12-12"] }, { id: "fareharbor:x:1", days: ["2026-12-12"], bs: "group" }, { id: "other", days: ["2026-12-12"] }];
+    await M.fhSlots(o, ["2026-12-12", "2026-12-13"]);
+    assert.deepEqual(o[0].slots, [{ d: "2026-12-12", st: "17:30", id: "1982753014", left: 3 }], "sold-out slots are left out");
+    assert.deepEqual(o[0].fam, { usd: 72, fees: true }, "2 adults and 2 children");
+    assert.ok(!o[1].fam && !o[2].slots, "group prices and other sellers stay as they were");
+    assert.ok(!seen.some((u) => /date=2026-12-13/.test(u)), "only days the offer is open");
+  } finally { globalThis.fetch = real; }
 });
 console.log(n + " weekend move tests passed");

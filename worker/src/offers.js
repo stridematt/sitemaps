@@ -75,7 +75,8 @@ export function openDays(base, mask, from, to) {
 export function fhAsn(cur) { const c = String(cur || "USD").toLowerCase(); return c === "usd" ? "fhdn" : "fhdn-" + c; }
 export const PROVIDERS = {
   fareharbor: {
-    link: (o) => `https://fareharbor.com/embeds/book/${o.company}/items/${o.item}/?asn=${fhAsn(o.currency)}&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`,
+    // a = one time slot (an availability id): the link opens straight on that slot's booking form
+    link: (o, a) => `https://fareharbor.com/embeds/book/${o.company}/items/${o.item}/${a ? `availability/${a}/book/` : ""}?asn=${fhAsn(o.currency)}&asn-ref=${FHDN_AFF}&ref=${FHDN_AFF}&bookable-only=yes&full-items=yes&marketplace=yes&flow=no`,
     // Interim source until FareHarbor approves External API access (requested Dec 4 2026): the public booking
     // widget's own calendar and price calls. Swap these two for the External API when the keys arrive.
     async dates(o, from, to, f) {
@@ -234,7 +235,8 @@ export async function bookRedirect(request, env, ctx, now = Date.now()) {
   const day = new Date(now).toISOString().slice(0, 10);
   const w = db.prepare("INSERT INTO offer_clicks (day, offer_id, page, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, offer_id, page) DO UPDATE SET n = n + 1").bind(day, id, page).run().catch(() => {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(w); else await w;
-  return new Response(null, { status: 302, headers: { ...H, location: P.link(o) } });
+  const slot = (u.searchParams.get("a") || "").match(/^\d{1,15}$/) ? u.searchParams.get("a") : "";
+  return new Response(null, { status: 302, headers: { ...H, location: P.link(o, slot) } });
 }
 
 export async function offersHealth(env, now = Date.now()) {
