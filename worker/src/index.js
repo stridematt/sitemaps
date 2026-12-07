@@ -10228,8 +10228,8 @@ var RTT_NOINDEX = new Set([
   "/churches/st-augustine-of-canterbury-anglican-church-chico-ca",
   // Dec 4 2026: Prince of Peace Lutheran (New York): the old Squarespace page lists only a Christmas Day service (title "Christmas Day 2026: 1 service") and no verified Christmas Eve time. Noindex until it is researched.
   "/churches/prince-of-peace-lutheran-church-new-york-ny",
-  // Dec 3 2026: the "Calvary Church" New York page was built from Calvary Church in Grand Rapids' website, so its times are for the wrong city.
-  "/churches/calvary-church-new-york-ny",
+  // Dec 3 2026: the "Calvary Church" New York page was built from Calvary Church in Grand Rapids' website. Dec 7: fixed (now the Parish of
+  // Calvary-St. George's, Rutherford Place, times from its own site), so it was taken off this list and is indexed with the other NYC church pages.
   // Dec 3 2026: new Philadelphia event pages, noindexed until Matt reviews them
   "/christmas-events/boathouse-row-holiday-lights-philadelphia-pa",
   "/christmas-events/holidays-at-peddlers-village-lahaska-pa",
