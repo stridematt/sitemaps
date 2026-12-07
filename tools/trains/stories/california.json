@@ -421,9 +421,44 @@
   "sources": [
    "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
    "https://www.griffithparktrainrides.com/",
-   "https://northpolerailway.com/"
+   "https://northpolerailway.com/",
+   "https://fareharbor.com/embeds/book/griffithparktrainrides/items/501055/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Lights evening from start to finish, from the railroad's own answers.",
+   "source": "https://www.griffithparktrainrides.com/holiday-lights-train-ride/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Buy tickets online ahead",
+     "p": "Tickets are sold online only, and the railroad says it sells out most nights, especially December weekends and close to Christmas. Tickets are non-refundable, but you may be able to move to another night from the link in your confirmation email if there is space."
+    },
+    {
+     "when": "Getting there",
+     "h": "Free parking next to the trains",
+     "p": "Park free in the lot beside the station at 4400 Crystal Springs Drive, or in the overflow lot a few hundred yards away. The paths are lit, but the railroad suggests a flashlight if you are worried about the dark."
+    },
+    {
+     "when": "In line",
+     "h": "Plan for a wait",
+     "p": "Trains leave about every 20 minutes from 5 pm, and the boarding line can take 20 to 90 minutes on busy Friday to Sunday nights, with 5 to 7 pm the busiest. If your whole party is in line with tickets before the last train, you are guaranteed a ride."
+    },
+    {
+     "when": "About 10 minutes",
+     "h": "A mile of lights",
+     "p": "The small antique train loops the railroad's one-mile track past scenes made of thousands of lights. Riders step up about 8 inches into the cars, wheelchairs and walkers cannot go aboard, and Santa is not part of this ride."
+    },
+    {
+     "when": "Afterward",
+     "h": "Photo spots, gifts and cocoa",
+     "p": "The winter photo areas are included with your ticket, and a holiday gift kiosk opens on weekends and some weekdays. The family-run Griffith Park Cafe next door sells meals, treats and hot drinks."
+    }
+   ]
+  },
+  "share_pitch": "A 10-minute evening ride on the little Griffith Park train around a mile of track lit with thousands of holiday lights, with free photo spots after.",
+  "lightframe": true
  },
  "ca-irvine": {
   "lede": "Irvine Park Railroad's Christmas Train is sold out for 2026. It runs from the station in Irvine Regional Park to the North Pole, where children meet Santa and get a photo, then back through the Tunnel of Lights to Santa's Village. If you missed it, two things are still open: Santa's Village, free to enter without a ticket, and the railroad's Train of Lights from December 26 to 30, with tickets on sale December 7.",
@@ -870,9 +905,92 @@
   "sources": [
    "https://roaringcamp.com/holiday-lights/",
    "https://roaringcamp.com/historical-facts/",
-   "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/"
+   "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
+   "https://fareharbor.com/embeds/book/roaringcamp/items/188951/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Roaring Camp Railroads",
+   "credit_url": "https://roaringcamp.com/",
+   "social": "ca-santacruz-social",
+   "photos": [
+    {
+     "file": "ca-santacruz-1",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Canopy-covered open train cars outlined in colored lights and stars, parked by palm trees at dusk",
+     "cap": "The Holiday Lights Train's canopy cars lit up at the Santa Cruz Beach Boardwalk."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two classes of car, with prices on Roaring Camp's FareHarbor booking page and Holiday Lights page (checked December 7, 2026). Standard prices include fees.",
+   "lap": "Children under 2 ride free; everyone 2 and up needs a ticket.",
+   "cards": [
+    {
+     "name": "First Class coach cars",
+     "short": "First Class",
+     "adult": 74.15,
+     "child": 48.71,
+     "badge": "Out of the open air",
+     "top": true,
+     "who": "Seats inside the coach cars rather than the open canopy cars, the better pick on a cold or damp December night since no cars are heated.",
+     "facts": [
+      "Coach cars instead of open canopy cars",
+      "$10 Boardwalk card with every ticket",
+      "Cars are not heated, so still bring jackets"
+     ]
+    },
+    {
+     "name": "Standard Class canopy cars",
+     "short": "Standard",
+     "adult": 58.25,
+     "child": 38.11,
+     "badge": "Lowest price",
+     "who": "Open cars with a canopy roof and bench seats, strung with lights, for families who do not mind the evening air.",
+     "facts": [
+      "Bench seating, no assigned seats",
+      "Clear plastic sides go up on rainy evenings",
+      "$10 Boardwalk card with every ticket"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Lights Train evening from start to finish, from Roaring Camp's booking page and FAQ.",
+   "source": "https://roaringcamp.com/holiday-lights/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Bring jackets for everyone",
+     "p": "Trains run rain or shine and the cars are not heated. Tickets are not refundable unless you add Trip Protection when booking, and dogs are not allowed."
+    },
+    {
+     "when": "Arriving",
+     "h": "Park across from the Boardwalk",
+     "p": "A surface parking lot sits directly across the street from the Santa Cruz Beach Boardwalk. Leave enough time to park and collect tickets."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Pick up tickets at the Party Room",
+     "p": "The Party Room is left of the Boardwalk's main entrance, just past the Bumper Cars, facing the street. Look for the Holiday Lights Train sign and have your confirmation number ready."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Lights, carols, cider and Santa",
+     "p": "The light-covered train leaves from in front of the Merry Go Round and rolls through Santa Cruz streets to the edge of the forest at Highway 9. Steve Bennett plays holiday songs to sing along with, hot cider is served, and Santa and his elves visit."
+    },
+    {
+     "when": "Back at the Boardwalk",
+     "h": "Use your Boardwalk card",
+     "p": "The train returns to the Boardwalk, where each ticket's $10 MyBoardwalk Card works for rides, arcades and games, and some food stands stay open in the evening."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long evening ride from the Santa Cruz Beach Boardwalk in vintage cars covered in lights, through town to the edge of the forest and back, with carols, hot cider, Santa and a $10 Boardwalk card for each rider.",
+  "lightframe": true
  },
  "ca-travel-town-north-pole-railway": {
   "lede": "North Pole Railway is a ticketed Christmas evening at Travel Town in Griffith Park, 5200 Zoo Drive, Los Angeles, built around a short simulated train trip to the North Pole. You sit in a real train car that stays put while window effects, lighting, sound and live characters make the journey, then explore the lit-up Historic Train Pavilion, food and craft booths, Santa's workshop and s'mores pits. Know what is included before you go, because most extras cost more.",

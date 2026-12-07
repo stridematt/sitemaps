@@ -138,10 +138,89 @@
    "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://www.scrm.org/our-history",
-   "https://www.scrm.org/the-museum"
+   "https://www.scrm.org/the-museum",
+   "https://fareharbor.com/embeds/book/scrm/items/665567/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
+  "media": {
+   "credit": "South Carolina Railroad Museum",
+   "credit_url": "https://www.scrm.org/",
+   "social": "sc-winnsboro-day-social",
+   "photos": [
+    {
+     "file": "sc-winnsboro-day-1",
+     "w": 1600,
+     "h": 841,
+     "alt": "Santa holding a strap of sleigh bells, stepping down from the door of a silver commuter coach",
+     "cap": "Santa steps off one of the museum's coaches on a sunny Santa train day."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two kinds of seat, with prices from the museum's FareHarbor booking page (checked December 7, 2026).",
+   "lap": "In Coach, children under 3 ride free on a lap, with at least one Coach seat bought per lap child. In the Dining Car every rider, babies included, needs a $30 ticket.",
+   "cards": [
+    {
+     "name": "Dining Car",
+     "short": "the diner",
+     "cars": "1924 Pullman diner",
+     "each": 30,
+     "each_label": "per rider, babies included",
+     "badge": "Snack included",
+     "top": true,
+     "who": "Four-person tables in a 1924 Pullman dining car built for the Southern Railway, with a light snack and a drink served on board.",
+     "facts": [
+      "Four-person tables; pick seats when you buy",
+      "Light snack and a drink",
+      "Groups without a paid ticket for every rider are moved to Coach"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "cars": "Former Chicago and North Western commuter cars",
+     "each": 25,
+     "each_label": "per rider 3 and up",
+     "badge": "Lowest price",
+     "who": "Two-person benches whose backs flip so a family of four can face each other, and the class to pick with a lap baby.",
+     "facts": [
+      "Lap children under 3 ride free",
+      "Reversible bench backs for groups of four"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's North Pole Express ride from start to finish, from the museum's own page.",
+   "source": "https://www.scrm.org/santas-north-pole-express",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Leave the stroller in the car",
+     "p": "Strollers are not allowed on board, so leave them in your vehicle. The historic cars are not fully wheelchair accessible, so call the museum before booking if you need help."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Get boarding passes",
+     "p": "Check in at the ticket office at 110 Industrial Park Road in Winnsboro at least 20 minutes before your train for boarding passes. The train has no restrooms, so use the museum's first."
+    },
+    {
+     "when": "10 minutes before",
+     "h": "Gates close",
+     "p": "Boarding gates shut 10 minutes before departure. On special event days the museum gallery and gift shop open at 9:30 am."
+    },
+    {
+     "when": "About 90 minutes",
+     "h": "Santa comes to your seat",
+     "p": "Santa walks the length of the train and talks with every child, so there is no line, and the ride lasts until he has seen them all. Pajamas are welcome, and children can bring letters for Santa."
+    }
+   ]
+  },
+  "share_pitch": "A daytime train ride of about 90 minutes in Winnsboro where Santa walks through the cars and talks with every child at their seat, so there is no line.",
+  "lightframe": true
  },
  "sc-winnsboro-twilight": {
   "lede": "Santa's Twilight Express at the South Carolina Railroad Museum in Winnsboro is almost sold out. When this page was checked, only Friday, December 4 (two seats), Saturday, December 12 (one seat) and Friday, December 18 (one seat) had any tickets, all at 6:00 pm. December 5, 11 and 19 were sold out or waitlisted. Tickets are $32 for every rider, babies included.",
@@ -226,10 +305,60 @@
    "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://fareharbor.com/embeds/book/scrm/items/665567/calendar/2026/12/?flow=1472050&full-items=yes",
    "https://www.scrm.org/the-museum",
-   "https://www.scrm.org/lodging"
+   "https://www.scrm.org/lodging",
+   "https://fareharbor.com/embeds/book/scrm/items/665572/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/2026/12/?flow=1472050&full-items=yes",
-  "tip": "Count the baby when you book: every rider on the Twilight Express pays $32, lap babies included, and an infant carrier has to sit on a seat rather than on the table."
+  "tip": "Count the baby when you book: every rider on the Twilight Express pays $32, lap babies included, and an infant carrier has to sit on a seat rather than on the table.",
+  "media": {
+   "credit": "South Carolina Railroad Museum",
+   "credit_url": "https://www.scrm.org/",
+   "social": "sc-winnsboro-twilight-social",
+   "photos": [
+    {
+     "file": "sc-winnsboro-twilight-1",
+     "w": 640,
+     "h": 336,
+     "max": 640,
+     "alt": "Front of steam locomotive 44 with a Christmas wreath and red bow against an evening sky",
+     "cap": "Locomotive 44 wears a Christmas wreath at the South Carolina Railroad Museum."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "An evening Santa train from the South Carolina Railroad Museum in Winnsboro, from the museum's booking page and event page.",
+   "source": "https://www.scrm.org/santas-twilight-express",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pajamas, a letter and no stroller",
+     "p": "Children are welcome to come in pajamas and bring a letter for Santa. Strollers are not allowed at this event, so leave them in the car."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Get boarding passes at the ticket office",
+     "p": "Check in at the ticket office at 110 Industrial Park Road in Winnsboro at least 20 minutes before the train. There are no restrooms on the train, so use the ones at the museum first."
+    },
+    {
+     "when": "10 minutes before",
+     "h": "Gates close",
+     "p": "Boarding gates shut 10 minutes before departure. Infant carriers have to go on a seat, not on a dining table."
+    },
+    {
+     "when": "About 90 minutes",
+     "h": "Dining car and Santa, then swap",
+     "p": "Half the riders start in the historic dining car with hot chocolate, chocolate chip cookies and stories, while the other half sing carols and meet Santa in a coach. The train stops halfway and the groups trade places, and the ride runs until Santa has talked with every child."
+    },
+    {
+     "when": "Back at the museum",
+     "h": "Return to Winnsboro",
+     "p": "The train brings everyone back to the museum where you checked in. The trip takes about an hour and a half to two hours."
+    }
+   ]
+  },
+  "share_pitch": "An evening train at the South Carolina Railroad Museum in Winnsboro where the kids get cocoa, cookies and stories in an old dining car and a visit with Santa in a coach, about an hour and a half.",
+  "lightframe": true
  }
 }

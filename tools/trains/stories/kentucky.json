@@ -206,10 +206,40 @@
   "sources": [
    "https://kyrail.org/train-rides/10/",
    "https://kyrail.org/faq",
-   "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/"
+   "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
+   "https://fareharbor.com/embeds/book/kyrail/items/439788/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/"
+  "book": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Brunch with Santa morning from start to finish, from the museum's ride page and FAQ.",
+   "source": "https://kyrail.org/train-rides/10/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Reserve ahead",
+     "p": "Reservations are required, and the booking page says no cancellations after October 31. This event is not wheelchair accessible; the museum points wheelchair users to its other Santa trains."
+    },
+    {
+     "when": "9:45 am",
+     "h": "Train from New Haven",
+     "p": "The train leaves the depot at 136 South Main Street in New Haven for a 30-minute ride to Gethsemane. The coaches have no restrooms, so use the depot's before you board."
+    },
+    {
+     "when": "10:30 to 11:45 am",
+     "h": "Brunch, crafts and Santa",
+     "p": "A shuttle takes you from Gethsemane to The Legacy at Log Still for a buffet, children's activities and a meet and greet with Santa. The menu lists fruit, breakfast breads, eggs, bacon, sausage, hash brown casserole, biscuits and gravy, waffles and sweets, with hot chocolate, milk and orange juice."
+    },
+    {
+     "when": "Noon",
+     "h": "Train back to New Haven",
+     "p": "The return train leaves at noon and gets back to New Haven at 12:30 pm."
+    }
+   ]
+  },
+  "share_pitch": "A Sunday morning train from New Haven to a brunch buffet with crafts and Santa at Log Still, then the train back, from 9:45 am to 12:30 pm.",
+  "lightframe": true
  },
  "ky-new-haven-day": {
   "lede": "In daylight, the Kentucky Railway Museum runs its Santa Claus Express out of New Haven, about an hour south of Louisville: 90 minutes through the Rolling Fork River valley with Santa already aboard. It runs at 11:30 am and 2:30 pm on December Saturdays and some Sundays. When we checked the calendar on December 2, the last two open seats were on the 11:30 am train on Sunday, December 6.",
@@ -352,10 +382,88 @@
   "sources": [
    "https://kyrail.org/train-rides/8/",
    "https://kyrail.org/faq",
-   "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/"
+   "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
+   "https://fareharbor.com/embeds/book/kyrail/items/129258/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/"
+  "book": "https://fareharbor.com/embeds/book/kyrail/items/129258/calendar/",
+  "media": {
+   "credit": "Kentucky Railway Museum",
+   "credit_url": "https://kyrail.org/",
+   "social": "ky-new-haven-day-social",
+   "photos": [
+    {
+     "file": "ky-new-haven-day-1",
+     "w": 894,
+     "h": 470,
+     "max": 894,
+     "alt": "Santa in glasses waving from the doorway of a silver passenger car",
+     "cap": "Santa waves from the door of a Kentucky Railway Museum coach."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Regular and Premium Seating, with prices from the museum's booking page and ride page (checked December 7, 2026). Adults and children 2 and up pay the same.",
+   "lap": "Children under 2 ride free.",
+   "cards": [
+    {
+     "name": "Premium Seating",
+     "short": "Premium",
+     "each": 33,
+     "each_label": "per rider 2 and up",
+     "badge": "More room",
+     "top": true,
+     "who": "For families who want a little more space: roomier seats and fewer people in the car, for $5 more each.",
+     "facts": [
+      "Roomier seats",
+      "Fewer passengers per car",
+      "Booked as its own ticket"
+     ]
+    },
+    {
+     "name": "Regular seats",
+     "short": "Regular",
+     "each": 28,
+     "each_label": "per rider 2 and up",
+     "badge": "Lowest price",
+     "who": "The standard ticket, with the same 90-minute trip, Santa visit, cookie and hot chocolate.",
+     "facts": [
+      "Coach 1616 is boarded up steps",
+      "Coach 1105 has one wheelchair space, booked as its own ticket"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Claus Express visit from start to finish, from the museum's ride page and FAQ.",
+   "source": "https://kyrail.org/train-rides/8/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Choose your coach",
+     "p": "Coach 1616 is boarded by steps, and Coach 1105 has one spot where a wheelchair locks in place, sold as its own ticket. Wheelchairs can be no wider than 26.5 inches."
+    },
+    {
+     "when": "An hour before",
+     "h": "Cookies and cocoa in Claus's Kitchen",
+     "p": "The museum suggests arriving an hour early at the depot at 136 South Main Street in New Haven. Everyone gets a cookie and hot chocolate, and there are a few small activities for children."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Restrooms and snacks first",
+     "p": "The train has no restrooms, so use the depot's before you board. Nothing but bottled water can be taken onto the train."
+    },
+    {
+     "when": "On board",
+     "h": "Santa visits your seats",
+     "p": "The heated train runs through the Rolling Fork River valley on the old L&N Lebanon Branch, with holiday music. Santa comes through to visit the children, so have a camera ready, and pajamas are welcome."
+    }
+   ]
+  },
+  "share_pitch": "A daytime train ride from New Haven through the Rolling Fork valley where Santa visits kids in their seats, with a cookie and hot chocolate at the depot first, about 90 minutes in all.",
+  "lightframe": true
  },
  "ky-new-haven-evening": {
   "lede": "The North Pole Express is the Kentucky Railway Museum's after-dark Santa train, one 5:30 pm departure on each of six December nights from the New Haven depot. Santa is not on the train when you leave: he climbs aboard at the North Pole and rides back with you. For 2026 every night was full when we checked the booking calendar on December 2, for regular and Premium Seating alike.",
@@ -481,9 +589,58 @@
   "sources": [
    "https://kyrail.org/train-rides/9/",
    "https://kyrail.org/faq",
-   "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/"
+   "https://fareharbor.com/embeds/book/kyrail/items/129262/calendar/",
+   "https://fareharbor.com/embeds/book/kyrail/items/129262/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "media": {
+   "credit": "Kentucky Railway Museum",
+   "credit_url": "https://kyrail.org/",
+   "social": "ky-new-haven-evening-social",
+   "photos": [
+    {
+     "file": "ky-new-haven-evening-1",
+     "w": 1600,
+     "h": 841,
+     "alt": "A conductor handing a ticket to a mother and a little girl in Christmas pajamas at a table in a decorated railcar",
+     "cap": "A conductor checks tickets with families in a railcar strung with Christmas lights."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Express evening in New Haven, from the booking page and the museum's own pages.",
+   "source": "https://kyrail.org/train-rides/9/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pajamas, coats and a camera",
+     "p": "The museum encourages children to come in pajamas, and it is on Eastern Time. Bring a camera for the Santa photo, and note that only service animals can ride."
+    },
+    {
+     "when": "An hour before",
+     "h": "Cookies and cocoa in the caboose",
+     "p": "The museum suggests arriving an hour early at the depot, 136 South Main Street. Everyone gets a cookie and hot chocolate at Claus's Kitchen caboose, with small activities for the children, since only bottled water can go on the train."
+    },
+    {
+     "when": "Boarding",
+     "h": "Use the depot restrooms first",
+     "p": "The coaches have no restrooms, but they are heated. Coach 1616 has steps, and coach 1105 has one wheelchair space that needs its own ticket when you book."
+    },
+    {
+     "when": "On the train",
+     "h": "Pick up Santa at the North Pole",
+     "p": "The train heads out to the North Pole with holiday music playing. Santa boards there and rides back to New Haven with the families."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "Visit and photo with Santa",
+     "p": "When the train returns, families can go into the depot to visit with Santa and take their child's photo with him."
+    }
+   ]
+  },
+  "share_pitch": "A train from New Haven out to the North Pole to pick up Santa, who rides back with the kids, with pajamas encouraged and cookies and cocoa in a caboose first.",
+  "lightframe": true
  },
  "ky-versailles": {
   "lede": "The Bluegrass Railroad Museum's Santa's Holiday Express in Versailles is effectively sold out for 2026. When this page was checked, the only seat left in the booking calendar was one on the 11:00 am train on Saturday, December 12; the 2:00 pm train that day had a waitlist, and December 5, 6 and 13 were full.",
@@ -567,9 +724,109 @@
   "sources": [
    "https://www.bluegrassrailroad.com/santas-holiday-express",
    "https://www.bluegrassrailroad.com/plan-your-visit",
-   "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/?full-items=yes"
+   "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/?full-items=yes",
+   "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/?full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/bluegrassrailroadmuseum/items/749781/calendar/?full-items=yes",
+  "media": {
+   "credit": "Bluegrass Railroad Museum",
+   "credit_url": "https://www.bluegrassrailroad.com/",
+   "social": "ky-versailles-social",
+   "photos": [
+    {
+     "file": "ky-versailles-1",
+     "w": 1284,
+     "h": 675,
+     "alt": "Santa saluting and Mrs. Claus standing on the back platform of a red caboose with a Santa Train sign",
+     "cap": "Santa and Mrs. Claus arrive on the back of a red caboose."
+    },
+    {
+     "file": "ky-versailles-2",
+     "w": 1284,
+     "h": 675,
+     "alt": "Santa walking down the aisle of a vintage coach hung with garland and colored lights, past seated families",
+     "cap": "Santa makes his way down the aisle of a decorated Bluegrass Railroad coach."
+    },
+    {
+     "file": "ky-versailles-3",
+     "w": 1000,
+     "h": 750,
+     "max": 1000,
+     "alt": "An orange diesel locomotive pulling passenger cars through snowy woods beside an old Tyrone sign",
+     "cap": "The train passes the old Tyrone sign on a snowy day."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two classes of car on Santa's Holiday Express, described on the museum's FareHarbor booking page (checked December 7, 2026). Seating is open within your class, first come, first served.",
+   "cards": [
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "adult": 25,
+     "child": 23,
+     "child_ages": "2 to 11",
+     "badge": "Warmest seats",
+     "top": true,
+     "who": "Former long-distance cars with individual padded reclining seats, a cozier pick for a December ride.",
+     "facts": [
+      "Plush reclining seats",
+      "Heated cars",
+      "Winding hallway: wheelchairs generally cannot pass",
+      "Service animals ride in Coach only"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 20,
+     "child": 18,
+     "child_ages": "2 to 11",
+     "badge": "Lowest price",
+     "who": "Antique commuter coaches with vinyl bench seats, warmed by propane heaters in winter.",
+     "facts": [
+      "Vinyl bench seats",
+      "Bring layers or a blanket; the railroad suggests bundling up in Coach",
+      "Service animals allowed"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Holiday Express trip from start to finish, from the museum's booking page and visitor guide.",
+   "source": "https://www.bluegrassrailroad.com/plan-your-visit",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Dress warmly and plan for no refunds",
+     "p": "Bring jackets, layers or a blanket, especially in Coach. Tickets are not refunded for any reason, though you can reschedule with 24 hours' notice."
+    },
+    {
+     "when": "30 to 45 minutes before",
+     "h": "Park free and collect tickets",
+     "p": "Parking is free in Woodford County Park at 175 Beasley Road. Boarding starts 30 minutes before departure, and the museum suggests 45 minutes early for special events, which leaves time to see the museum and use its restrooms."
+    },
+    {
+     "when": "Boarding",
+     "h": "Find seats in your car",
+     "p": "Seating is open, first come, first served, within your class. Strollers can be stored in the car vestibule, and there are no restrooms on the train."
+    },
+    {
+     "when": "About 90 minutes on board",
+     "h": "Santa and friends come through",
+     "p": "The train runs west past farms and two Thoroughbred horse farms, then down through limestone cuts to the Kentucky River palisades without stopping to get off. Santa, Frosty, the Grinch and elves walk through so each child can hand over a list and get a photo, and conductors lead carols."
+    },
+    {
+     "when": "Back at the station",
+     "h": "Hot chocolate and a candy cane",
+     "p": "The train returns to the Versailles station, where riders get a cup of hot chocolate and a candy cane for the trip home."
+    }
+   ]
+  },
+  "share_pitch": "A 90-minute train ride from Versailles past horse farms to the Kentucky River palisades, with Santa, Frosty and the Grinch visiting every child, carols, and hot chocolate and candy canes back at the station.",
+  "lightframe": true
  }
 }

@@ -273,9 +273,120 @@
   "sources": [
    "https://lebanonrr.com/holiday-special-events/north-pole-express/",
    "https://lebanonrr.com/history/",
-   "https://lebanonrr.com/parking/"
+   "https://lebanonrr.com/parking/",
+   "https://fareharbor.com/embeds/book/lebanonrr/items/321002/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Lebanon Mason Monroe Railroad",
+   "credit_url": "https://lebanonrr.com/",
+   "social": "oh-lebanon-social",
+   "photos": [
+    {
+     "file": "oh-lebanon-1",
+     "w": 1126,
+     "h": 750,
+     "max": 1126,
+     "alt": "Vintage red coaches beside a wreath-hung signal tower and the Lebanon station at dusk",
+     "cap": "The coaches wait by the station in Lebanon as the sun goes down."
+    },
+    {
+     "file": "oh-lebanon-2",
+     "w": 1600,
+     "h": 899,
+     "alt": "Black and white photo of the snowy Lebanon station with a locomotive and a snow-covered evergreen",
+     "cap": "Lebanon Station and a locomotive after a snowfall."
+    },
+    {
+     "file": "oh-lebanon-3",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Santa sitting with a family in a coach decorated with garland and bows",
+     "cap": "Santa joins a family at their seats during the ride."
+    },
+    {
+     "file": "oh-lebanon-4",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Five elves in costume with decorated carts beside a maroon passenger car",
+     "cap": "Elves and their treat carts lined up beside the train."
+    },
+    {
+     "file": "oh-lebanon-5",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Santa holding a lit phone while a rider leans in beside him in a decorated coach",
+     "cap": "Santa spends a moment with riders on board."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two classes, with prices from the railroad's FareHarbor booking page for a December 10 evening train (checked December 7, 2026). Child prices are for ages 2 to 17, and seniors 62 and up pay the child price.",
+   "lap": "Children under 2 who do not need a seat are $10.",
+   "cards": [
+    {
+     "name": "Deluxe Class",
+     "short": "Deluxe",
+     "adult": 55,
+     "child": 50,
+     "child_ages": "2 to 17",
+     "badge": "More room",
+     "top": true,
+     "who": "Individual seats with extra legroom in a climate-controlled car, for $10 more per person than Coach.",
+     "facts": [
+      "Individual seats, not benches",
+      "Extra legroom",
+      "Climate controlled"
+     ]
+    },
+    {
+     "name": "Coach Class",
+     "short": "Coach",
+     "adult": 45,
+     "child": 40,
+     "child_ages": "2 to 17",
+     "badge": "Lowest price",
+     "who": "Bench seats in heated cars styled after 1930s commuter coaches, with the same Santa visit and treats.",
+     "facts": [
+      "Bench-style seating",
+      "All cars are heated"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Express trip from start to finish, from the railroad's booking and parking pages.",
+   "source": "https://fareharbor.com/embeds/book/lebanonrr/items/321002/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Pick your exact seats",
+     "p": "Every seat is reserved by the seat you choose, so select a block together if your group wants to sit side by side. Seats cannot be changed on the day, all sales are final, and a missed train is not refunded."
+    },
+    {
+     "when": "Getting there",
+     "h": "Park a block or two away",
+     "p": "The station is at 16 East South Street in downtown Lebanon, with limited street parking on South Street. Two public lots sit at Main and Mechanic, behind City Hall, and at Main and Sycamore, and two accessible spaces are next to the ticket office."
+    },
+    {
+     "when": "At the station",
+     "h": "Grab a hot chocolate",
+     "p": "Hot chocolate is sold at the station, and you can carry it onto the train."
+    },
+    {
+     "when": "75 minutes on board",
+     "h": "Santa and his elves",
+     "p": "The train rolls through Warren County in cars trimmed with lights and decorations while Santa and his elves visit with riders. Every child gets a souvenir bell and a holiday cookie."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute ride from downtown Lebanon in a train decorated with lights, where Santa and his elves visit and every child gets a bell and a cookie.",
+  "lightframe": true
  },
  "oh-mount-perry-santa-train": {
   "lede": "The Zanesville and Western Scenic Railroad's Santa Train is a 40-minute out-and-back ride from 5700 State Route 204 in Mount Perry, with Santa on board and treats and gifts for the children. It is inexpensive, with all proceeds going to charity, and cheaper still if you bring a new toy or a food donation. It runs December 5 and 6, 12 and 13, and 19 and 20, 2026, from 1 to 6 pm.",
@@ -349,9 +460,84 @@
   "sources": [
    "https://zwsr.org/events/santa-train",
    "https://fareharbor.com/embeds/book/zwsr/?full-items=yes",
-   "https://zwsr.org/"
+   "https://zwsr.org/",
+   "https://fareharbor.com/embeds/book/zwsr/items/539852/?full-items=yes&flow=no",
+   "https://zwsr.org/#pricing"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "media": {
+   "credit": "Zanesville & Western Scenic Railroad",
+   "credit_url": "https://zwsr.org/events/santa-train",
+   "social": "oh-mount-perry-santa-train-social",
+   "photos": [
+    {
+     "file": "oh-mount-perry-santa-train-1",
+     "w": 896,
+     "h": 471,
+     "max": 896,
+     "alt": "A passenger coach, open car and caboose outlined in colored Christmas lights at night",
+     "cap": "The Santa Train lit up with Christmas lights after dark."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Ticket types and prices on the Zanesville and Western's FareHarbor booking page (checked December 7, 2026). Bring a new unwrapped toy or a food pantry donation and the railroad takes $3 off each ticket at check-in.",
+   "lap": "Children 2 and under ride free.",
+   "cards": [
+    {
+     "name": "Indoor seats",
+     "short": "indoor",
+     "adult": 10,
+     "child": 7,
+     "child_ages": "3 to 13",
+     "badge": "Warmest",
+     "top": true,
+     "who": "Padded seats inside a vintage coach, the easier pick for small children on a cold December afternoon.",
+     "facts": [
+      "Same price as outdoor",
+      "Adults are 14 and up"
+     ]
+    },
+    {
+     "name": "Outdoor seats",
+     "short": "outdoor",
+     "adult": 10,
+     "child": 7,
+     "child_ages": "3 to 13",
+     "who": "Bench seats in the open-air car, for families who want the fresh air and open views and are dressed for the cold.",
+     "facts": [
+      "Same price as indoor",
+      "The railroad asks riders to dress warmly",
+      "Runs rain or shine"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip at Mount Perry, from the booking page and the railroad's own pages.",
+   "source": "https://fareharbor.com/embeds/book/zwsr/items/539852/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Bring a toy or food donation",
+     "p": "A new, unwrapped children's toy in its package or a food pantry donation cuts each ticket by $3, and online buyers get the discount at check-in. You can also buy tickets when you arrive, and all proceeds go to charity."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Arrive at the station",
+     "p": "The railroad asks you to arrive 15 minutes before your train. There are portable toilets at the station, and handicap access is limited."
+    },
+    {
+     "when": "About 40 minutes on board",
+     "h": "Ride with Santa",
+     "p": "Trains leave on the hour from 1 to 6 pm, with indoor and open-air seating. Santa is on board with treats and gifts for the children, and the train runs rain or shine, so dress warmly."
+    }
+   ]
+  },
+  "share_pitch": "A 40-minute Santa Train ride near Mount Perry with treats and a gift from Santa, indoor or open-air seats, and a discount if you bring a toy or food donation.",
+  "lightframe": true
  },
  "oh-nelsonville": {
   "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list.",
@@ -421,9 +607,54 @@
   "sources": [
    "https://www.hvsry.org/train-rides/santa/",
    "https://www.hvsry.org/about/",
-   "https://www.hvsry.org/about/"
+   "https://www.hvsry.org/about/",
+   "https://fareharbor.com/embeds/book/hvsry/items/100563/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Hocking Valley Scenic Railway",
+   "credit_url": "https://www.hvsry.org/",
+   "social": "oh-nelsonville-social",
+   "photos": [
+    {
+     "file": "oh-nelsonville-1",
+     "w": 959,
+     "h": 504,
+     "max": 959,
+     "alt": "Santa waving as he walks along a snowy station platform beside a child dressed as an elf",
+     "cap": "Santa and a young elf on a snowy platform beside the train in Nelsonville."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip from the Nelsonville Depot, from the booking page and the railway's own Santa Train page.",
+   "source": "https://www.hvsry.org/train-rides/santa/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book early, bring the wish list",
+     "p": "The railway says these trains tend to sell out. Have your child bring a Christmas wish list for Santa, and pack snacks if you like, since food and soft drinks are allowed on board."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Pick up paper tickets in the depot",
+     "p": "Arrive at the Nelsonville Depot, 33 West Canal Street, at least 30 minutes early and go inside for your paper tickets; the email confirmation will not get you on the train. Wheelchair riders should come 45 minutes to an hour early."
+    },
+    {
+     "when": "Departure",
+     "h": "The train leaves on time",
+     "p": "Trains leave promptly at 11 am and 2 pm on Saturdays and Sundays, with 6 pm trains on some Thursdays, Fridays and Saturdays. The coaches are heated and decorated, with Christmas music over the speakers."
+    },
+    {
+     "when": "About 2 hours round trip",
+     "h": "Santa visits every child",
+     "p": "The train runs through the Hocking River Valley to East Logan and back while Santa walks through and visits each child. After his visit, every child gets a candy cane."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour round trip from Nelsonville through the Hocking River Valley where Santa visits every child on board and hands out candy canes.",
+  "lightframe": true
  },
  "oh-orrville": {
   "lede": "Riding with Santa at the Orrville Railroad Heritage Society is a 40-minute ride in vintage coach 208 with Santa collecting the children's wish lists on the way to a decorated winter stop, then hot cocoa and cookies and a goodie bag for every child. It runs from the society's rail yard at 2174 South Crown Hill Road in Orrville, not from the downtown depot, on Saturdays and Friday evenings through December 19, 2026.",

@@ -126,7 +126,36 @@
    "https://hesston.org/plan"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/hesston/items/715919/?full-items=yes&flow=no"
+  "book": "https://fareharbor.com/embeds/book/hesston/items/715919/?full-items=yes&flow=no",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Candy Cane Express afternoon at the Hesston Steam Museum, from the booking page and the museum's own pages.",
+   "source": "https://hesston.org/ccx",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Set your clock to Central Time",
+     "p": "All times at the museum are Central, the same as Chicago, and trains leave at frequent intervals from noon to 4 pm. If you bring a new toy worth at least $9, the museum gives you a train ride ticket for the 2026 season."
+    },
+    {
+     "when": "When you arrive",
+     "h": "Free parking, no admission",
+     "p": "The museum is at 1201 East 1000 North, a few minutes off I-94 and the Indiana Toll Road. Parking is always free, and there is no admission charge for this event, so you only pay for train rides."
+    },
+    {
+     "when": "At the museum",
+     "h": "See Santa in a caboose",
+     "p": "Santa waits in a real railroad caboose on the grounds. Doc's Soda Fountain sells hot cocoa, ice cream and lunch, and the Depot Store is the gift shop."
+    },
+    {
+     "when": "On the train",
+     "h": "Ride in open or enclosed coaches",
+     "p": "Ride tickets are sold separately for the narrow gauge, the vintage amusement steam train and the small train, with open and enclosed coaches. Children under 1 and expectant mothers may not ride the little trains, and if heavy snow stops the small trains those tickets are refunded."
+    }
+   ]
+  },
+  "share_pitch": "Santa in a real caboose at the Hesston Steam Museum, with short steam train rides, hot cocoa at the soda fountain and no admission charge.",
+  "lightframe": true
  },
  "in-indianapolis": {
   "lede": "The Snowfall Express is an indoor train ride, not a railroad trip: part of Celebration Crossing at the Indiana State Museum, 650 W. Washington St., downtown Indianapolis. It travels through a snowy forest of woodland animals with music and movement, and it actually snows. Pick it for toddlers or a bitter day; Celebration Crossing is open daily from 10 am to 5 pm through January 3, 2027, except December 25.",
@@ -236,9 +265,156 @@
   "teaser": "Noblesville's 75-minute Santa train was sold out for every remaining December date. Pleasant Lake and North Judson still run Santa trains.",
   "sources": [
    "https://nickelplateexpress.com/train-rides/reindeer-express/",
-   "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/?ref=https%3A%2F%2Fnickelplateexpress.com"
+   "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/calendar/?ref=https%3A%2F%2Fnickelplateexpress.com",
+   "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Nickel Plate Heritage Railroad",
+   "credit_url": "https://nickelplateexpress.com/",
+   "social": "in-noblesville-social",
+   "photos": [
+    {
+     "file": "in-noblesville-1",
+     "w": 749,
+     "h": 394,
+     "max": 749,
+     "alt": "Nickel Plate Express locomotive with blue holiday lights on the tracks at night between bare trees",
+     "cap": "The Nickel Plate Express locomotive lit up for the holiday season."
+    },
+    {
+     "file": "in-noblesville-2",
+     "w": 1600,
+     "h": 1600,
+     "alt": "Silver passenger cars trimmed with colored lights beside snowy tracks at night",
+     "cap": "Passenger cars outlined in Christmas lights on a snowy evening."
+    },
+    {
+     "file": "in-noblesville-3",
+     "w": 1600,
+     "h": 1101,
+     "alt": "Santa leaning over a seat to greet riders in a car hung with garland and ornaments",
+     "cap": "Santa stops at each seat during the ride."
+    },
+    {
+     "file": "in-noblesville-4",
+     "w": 1600,
+     "h": 1600,
+     "alt": "Empty booth tables in a train car decorated with ornaments, garland and stockings",
+     "cap": "Booth-style tables in a decorated car, ready for riders."
+    },
+    {
+     "file": "in-noblesville-5",
+     "w": 1600,
+     "h": 1600,
+     "alt": "Black tables and chairs in a lounge car under hanging ornaments and lit garland",
+     "cap": "Table seating in a lounge car decked out for Christmas."
+    },
+    {
+     "file": "in-noblesville-6",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Conductor in a cap chatting with a rider wearing a Santa hat inside a decorated car",
+     "cap": "A conductor talks with riders in a crowded holiday car."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Seats are sold by the group or table, not per person, and are assigned when you buy. Prices from the Nickel Plate Express Reindeer Express page (checked December 7, 2026); the railroad says peak and off-peak dates are priced differently.",
+   "lap": "Children 2 and under ride free on a lap in Standard seating only. In Platinum and Diamond they need their own ticket and must sit on their own.",
+   "cards": [
+    {
+     "name": "Platinum Class",
+     "short": "Platinum",
+     "cars": "Reporter Lounge",
+     "each": 210,
+     "each_label": "per table of 4",
+     "badge": "Best for families of four",
+     "top": true,
+     "who": "A family of four gets its own table in a lounge car with hot chocolate, for a little more than four Standard seats.",
+     "facts": [
+      "Private 4-seat table with chairs, sold only by the table",
+      "Hot chocolate and a holiday cookie",
+      "No lap children; every child needs a ticket"
+     ]
+    },
+    {
+     "name": "Diamond Class",
+     "short": "Diamond",
+     "cars": "Meijer car",
+     "each": 284,
+     "each_label": "per table of 4",
+     "who": "The railroad's top seating: a private booth-style table, first on the train, with a mug to take home.",
+     "facts": [
+      "Also sold as a table for 2 at $142",
+      "Priority boarding",
+      "Hot chocolate in a souvenir mug for each rider",
+      "No lap children"
+     ]
+    },
+    {
+     "name": "Standard Class",
+     "short": "Standard",
+     "cars": "Reserved coach",
+     "each": 180,
+     "each_label": "per group of 4",
+     "badge": "Lowest price",
+     "who": "Reserved coach seats in sets of two or four, and the only class where a baby can ride free on a lap.",
+     "facts": [
+      "Group of 2 is $95; groups of 4 face each other",
+      "Odd-numbered groups buy the next size up",
+      "Chocolate milk and a holiday cookie"
+     ]
+    },
+    {
+     "name": "Private Caboose",
+     "short": "the caboose",
+     "each": 800,
+     "each_label": "per caboose, up to 20",
+     "who": "For a big family or group party who want a car to themselves, with Santa stopping by before the train leaves.",
+     "facts": [
+      "Up to 20 people",
+      "Hot chocolate and a holiday treat tower",
+      "Small heater, blankets provided, no restroom"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Reindeer Express trip from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/nickelplateexpress/items/389428/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead, seats are assigned",
+     "p": "Seats are sold in groups of two or four and assigned when you buy, and walk-up tickets are not recommended. There are no refunds or exchanges, so consider the trip protection offered at checkout."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park in Forest Park and check in",
+     "p": "Parking is free inside Forest Park, and check-in is inside the depot at 825 Forest Park Drive. The railroad warns that Apple Maps may send you behind the depot, and the train cannot wait for late arrivals."
+    },
+    {
+     "when": "Boarding",
+     "h": "All seats are upstairs",
+     "p": "Every seat is up a set of stairs and the historic cars cannot take wheelchairs, so call the railroad first if stairs are hard. Restrooms are on the main cars but not in the caboose."
+    },
+    {
+     "when": "75 minutes on board",
+     "h": "Music, treats, a letter and Santa",
+     "p": "The train heads out through northern Hamilton County toward Arcadia with holiday music, a cookie, and chocolate milk or hot chocolate depending on your class. Children write a letter to Santa for the North Pole post office, and Santa visits during the ride."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so the train brings you back to Noblesville. Evening trains are dark outside, so there is little countryside to see after sunset."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute holiday train ride from Noblesville with music, a cookie and cocoa or chocolate milk, a letter to Santa, and a visit from Santa on board.",
+  "lightframe": true
  },
  "in-north-judson": {
   "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 5, 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked, but Coach and Economy Coach were still listed for sale.",
@@ -320,9 +496,116 @@
    "https://www.hoosiervalley.org/about-us/policies",
    "https://www.hoosiervalley.org/about-us/what-to-expect",
    "https://www.hoosiervalley.org/about-us",
-   "https://www.hoosiervalley.org/about-us"
+   "https://www.hoosiervalley.org/about-us",
+   "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Hoosier Valley Railroad Museum",
+   "credit_url": "https://www.hoosiervalley.org/",
+   "social": "in-north-judson-social",
+   "photos": [
+    {
+     "file": "in-north-judson-1",
+     "w": 1600,
+     "h": 1205,
+     "alt": "Inside a wood-paneled private railroad car with armchairs, lamps, small Christmas trees and garland",
+     "cap": "The First Class private car, dressed for Christmas with small trees and garland."
+    },
+    {
+     "file": "in-north-judson-2",
+     "w": 1600,
+     "h": 1205,
+     "alt": "A table with a red cloth inside a wood-paneled rail car, next to a decorated Christmas tree",
+     "cap": "A table and Christmas tree inside the First Class private car."
+    },
+    {
+     "file": "in-north-judson-3",
+     "w": 1079,
+     "h": 813,
+     "max": 1079,
+     "alt": "A row of gray upholstered armchairs facing large windows in a railroad lounge car",
+     "cap": "Armchairs in the First Class lounge car."
+    },
+    {
+     "file": "in-north-judson-4",
+     "w": 1600,
+     "h": 842,
+     "alt": "The aisle of a vintage coach with green bench seats on both sides",
+     "cap": "Bench seats in one of the museum's coaches."
+    },
+    {
+     "file": "in-north-judson-5",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Rows of reclining coach seats in red, gray and black upholstery",
+     "cap": "Reclining seats in the museum's economy coach."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat types and prices on the museum's FareHarbor booking page and Santa Train page (checked December 7, 2026). Online tickets carry a booking fee. All First Class options were sold out.",
+   "lap": "Children 2 and under ride free on a parent's lap.",
+   "cards": [
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 30,
+     "child": 25,
+     "child_ages": "3 to 15",
+     "top": true,
+     "who": "The standard coach seats, called Standard Coach on the booking page, for the one-hour Santa ride.",
+     "facts": [
+      "Adults are 16 and up",
+      "Buy the whole group into the same car to sit together",
+      "No working restroom on the train"
+     ]
+    },
+    {
+     "name": "Economy Coach",
+     "short": "Economy",
+     "adult": 25,
+     "child": 20,
+     "child_ages": "3 to 15",
+     "badge": "Lowest price",
+     "who": "A cheaper coach seat on the same ride, with the same Santa visit and gift for each child.",
+     "facts": [
+      "Adults are 16 and up",
+      "Buy the whole group into the same car to sit together"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip from the North Judson depot, from the booking page and the museum's own pages.",
+   "source": "https://www.hoosiervalley.org/about-us/what-to-expect",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Check the time zone",
+     "p": "North Judson runs on Central Time, the same as Chicago, and every train time is Central. Coming from Indianapolis, Fort Wayne, South Bend or Lafayette, you are on Eastern Time, an hour ahead."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Arrive at the depot",
+     "p": "Get to the depot at 507 Mulberry Street at least 30 minutes early, because late boarding is not allowed. Trains run rain or shine."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Use the depot restrooms",
+     "p": "There are no working restrooms on the train, so use the ones in the depot; on busy days the museum adds portable toilets. Light refreshments are free at the depot, and you may bring your own food and drinks, but no alcohol."
+    },
+    {
+     "when": "About an hour",
+     "h": "Santa on a slow country ride",
+     "p": "The train makes a slow trip through the rural winter countryside while Santa visits each family for photos. Every child on board gets a gift from him, and the train brings you back to North Judson."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long ride from North Judson through the winter countryside where Santa poses for family photos and gives every child a gift.",
+  "lightframe": true
  },
  "in-pleasant-lake": {
   "lede": "The Indiana Christmas Train is a 90-minute round trip from Pleasant Lake, north of Fort Wayne, with Santa visiting every train. It runs on December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and when this page was checked the ticket office showed limited availability on every one of those dates, so if you want it this year, book now.",

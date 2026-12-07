@@ -114,9 +114,103 @@
   "sources": [
    "https://potomaceagle.com/excursions/north-pole-express/",
    "https://fareharbor.com/embeds/book/potomaceagle/items/calendar/?full-items=yes&flow=724933",
-   "https://mountainrailwv.com/train-rides/christmas-at-cass/"
+   "https://mountainrailwv.com/train-rides/christmas-at-cass/",
+   "https://fareharbor.com/embeds/book/potomaceagle/items/368992/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/potomaceagle/items/calendar/?full-items=yes&flow=724933"
+  "book": "https://fareharbor.com/embeds/book/potomaceagle/items/calendar/?full-items=yes&flow=724933",
+  "media": {
+   "credit": "Potomac Eagle Scenic Railroad",
+   "credit_url": "https://potomaceagle.com/",
+   "social": "wv-romney-social",
+   "photos": [
+    {
+     "file": "wv-romney-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Santa and two children beside Potomac Eagle locomotive 722 with a wreath on its nose under a night sky",
+     "cap": "A North Pole Express promotional image with Santa beside locomotive 722."
+    },
+    {
+     "file": "wv-romney-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "Santa seen from behind sitting on a red bench seat in an empty coach",
+     "cap": "Santa takes a seat in one of the coaches."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two classes of service, with prices from the railroad's North Pole Express page and the Standard Coach booking page (checked December 7, 2026). Children's prices are for ages 2 to 16.",
+   "lap": "Children under 2 ride free on a lap.",
+   "cards": [
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "cars": "1940s and 1950s dining cars",
+     "adult": 87,
+     "child": 77,
+     "child_ages": "2 to 16",
+     "badge": "Warmest seats",
+     "top": true,
+     "who": "Restored dining cars with tables and lounge seating and full climate control, a good fit with small children on a cold evening.",
+     "facts": [
+      "Table and lounge style seating",
+      "Fully climate controlled",
+      "Windows do not open"
+     ]
+    },
+    {
+     "name": "Standard Coach",
+     "short": "Coach",
+     "cars": "1920s coaches",
+     "adult": 77,
+     "child": 67,
+     "child_ages": "2 to 16",
+     "badge": "Lowest price",
+     "who": "Cushioned bench seats in vintage coaches, with windows you can open to see Santa board at the North Pole.",
+     "facts": [
+      "Windows open",
+      "Not climate controlled; only limited heat, so dress warmly",
+      "You pick a class, not a specific car or seat style"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Express visit from start to finish, from the railroad's own itinerary.",
+   "source": "https://potomaceagle.com/excursions/north-pole-express/",
+   "steps": [
+    {
+     "when": "About 2 hours before",
+     "h": "Arrive early and check in",
+     "p": "The railroad suggests getting to the station at 149 Eagle Drive in Romney about two hours ahead. Check in at the ticket window when you arrive."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Event barn and station fun",
+     "p": "The event barn has letters to Santa, coloring, photo spots and a live animal petting zoo, and it closes at 7 pm. Hot cocoa, snacks and s'mores pits cost extra and are cash only."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Boarding starts",
+     "p": "Book your whole party on one reservation, since the railroad cannot seat separate bookings together. You pick a class, not a particular car or seat."
+    },
+    {
+     "when": "75 minutes on board",
+     "h": "Stories, carols and Santa",
+     "p": "The train heads north to the North Pole with no layover, while riders hear a story, sing carols and get milk and Mrs. Claus' cookies. Santa boards at the North Pole and every child gets a gift."
+    },
+    {
+     "when": "Afterward",
+     "h": "Gift shop and the barn",
+     "p": "Back at the station you can stop in the gift shop or go back to the event barn if it is still open."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute train ride from Romney to the North Pole with a story, carols, milk and cookies, and Santa boarding to give every child a gift, plus an event barn with a petting zoo at the station.",
+  "lightframe": true
  }
 }

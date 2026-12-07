@@ -284,10 +284,66 @@
   "sources": [
    "https://www.seashorelines.org/the-santa-express",
    "https://www.seashorelines.org/faqs-the-santa-express",
-   "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes"
+   "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
+   "https://fareharbor.com/embeds/book/capemayseashorelines/items/171112/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/capemayseashorelines/items/?full-items=yes",
+  "media": {
+   "credit": "Cape May Seashore Lines",
+   "credit_url": "https://www.seashorelines.org/",
+   "social": "nj-cape-may-county-social",
+   "photos": [
+    {
+     "file": "nj-cape-may-county-1",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Santa in a red velvet suit standing in front of silver Seashore Lines rail cars on a sunny day",
+     "cap": "Santa outside the Seashore Lines' silver cars."
+    },
+    {
+     "file": "nj-cape-may-county-2",
+     "w": 1344,
+     "h": 1080,
+     "alt": "Santa seated with a family inside a coach decorated with garland and string lights",
+     "cap": "Santa visits riders inside one of the decorated coaches."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip on the Seashore Lines from Tuckahoe, from the booking page and the railroad's Santa Express FAQ.",
+   "source": "https://www.seashorelines.org/faqs-the-santa-express",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Check your station and save the confirmation",
+     "p": "The railroad runs Santa trains from both Richland and Tuckahoe, so check the station and departure time before you pay. Screenshot or print the confirmation page, since you need it or an ID to pick up tickets."
+    },
+    {
+     "when": "30 to 40 minutes before",
+     "h": "Pick up tickets at will call",
+     "p": "Every ticket is will call, so one person from each group checks in with the ticket agent in the station. The train will not wait for late parties, and a missed train is not refunded."
+    },
+    {
+     "when": "Boarding",
+     "h": "Hand over the stroller",
+     "p": "Strollers can come along, but the conductor stows them when you board. Coach seats are two on each side of the aisle and can be flipped to face each other for a group."
+    },
+    {
+     "when": "About 85 minutes",
+     "h": "Santa comes down the aisle",
+     "p": "The train runs about 35 minutes out, stops for a few minutes and rides about 35 minutes back. Santa and his helpers walk through the cars and spend time with each child, and the cars are heated with restrooms on board."
+    },
+    {
+     "when": "Back at Tuckahoe",
+     "h": "Return to the station",
+     "p": "The trip ends back at Tuckahoe station where you boarded. Coach riders may bring modest snacks and non-alcoholic drinks for the ride."
+    }
+   ]
+  },
+  "share_pitch": "An 85-minute round trip on the Seashore Lines from Tuckahoe where Santa walks through the decorated coaches to visit each child.",
+  "lightframe": true
  },
  "nj-flemington": {
   "lede": "The Black River and Western Santa Express from Flemington is almost sold out: when this page was checked, the booking calendar showed seats only on Friday, December 18, 2026, at 11:45 am, 2:00, 4:15 and 6:30 pm, and the two later trains were down to their last few spots. Every other remaining date was full. If December 18 works, book now.",
@@ -463,9 +519,65 @@
   "teaser": "A 60-minute Santa train through Salem County from South Woodstown, $45 coach seats, with fire pits and Santa's Mailbox at the station.",
   "sources": [
    "https://woodstowncentral.com/santa-claus-special",
-   "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306"
+   "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
+   "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306"
+  "book": "https://fareharbor.com/embeds/book/woodstowncentral/?full-items=yes&flow=1267306",
+  "media": {
+   "credit": "Woodstown Central Railroad",
+   "credit_url": "https://woodstowncentral.com/",
+   "social": "nj-woodstown-social",
+   "photos": [
+    {
+     "file": "nj-woodstown-1",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa leaning out of the open window of a dark green vintage passenger car, smiling",
+     "cap": "Santa leans out of a Woodstown Central coach window."
+    },
+    {
+     "file": "nj-woodstown-2",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Inside a restored vintage coach with rows of red velvet seats and a long center aisle",
+     "cap": "The red seats of a restored Woodstown Central coach."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Claus Special trip from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/woodstowncentral/items/581312/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "30 minutes before",
+     "h": "Park free and check in",
+     "p": "Parking at South Woodstown Station, 650 Alloway-Woodstown Road, is free. Check in at the ticket window on the track side of the station building."
+    },
+    {
+     "when": "While you wait",
+     "h": "Fire pits, photos and Santa's Mailbox",
+     "p": "The station grounds are decorated, with fire pits, a gift shop and a mailbox where children can post letters to Santa. Dress warmly for this part, since it is outdoors."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Find seats in the heated vintage coach; the flip-over seats let a family face each other, though exact seats are not guaranteed. Compact folding strollers can come on board if they can be stored, and there are restrooms on the train."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Santa visits every family",
+     "p": "The train makes a 14-mile round trip through South Jersey woods and farmland while Santa walks through the cars. He visits each family for photos and gives every child a gift."
+    },
+    {
+     "when": "Back at the station",
+     "h": "More photos before you head home",
+     "p": "The train returns to South Woodstown Station, and you are welcome to stay for more photos around the decorated grounds."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long, 14-mile round trip from South Woodstown Station in a heated vintage coach, where Santa visits every family and gives each child a gift.",
+  "lightframe": true
  }
 }

@@ -97,9 +97,72 @@
    "https://wcrailroad.com/santas-express/",
    "https://wcrailroad.com/history/",
    "https://wcrailroad.com/equipment/",
-   "https://wcrailroad.com/faq/"
+   "https://wcrailroad.com/faq/",
+   "https://fareharbor.com/embeds/book/wcrailroad/items/665235/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "West Chester Railroad",
+   "credit_url": "https://wcrailroad.com/",
+   "social": "pa-westchester-social",
+   "photos": [
+    {
+     "file": "pa-westchester-1",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Gray and red West Chester Railroad locomotive 7706 with a Christmas wreath at the brick Glen Mills station platform",
+     "cap": "Locomotive 7706 wears a wreath at Glen Mills station as riders stretch their legs on the platform."
+    },
+    {
+     "file": "pa-westchester-2",
+     "w": 1600,
+     "h": 1205,
+     "alt": "Empty vintage coach with rows of brown seats, garland and paper snowflakes along the ceiling",
+     "cap": "One of the 1930s coaches decorated with garland and snowflakes for the Christmas trains."
+    },
+    {
+     "file": "pa-westchester-3",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Conductor in uniform standing in a decorated coach aisle as families in winter coats find seats",
+     "cap": "A conductor seats families in a decorated coach before the train leaves."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Express trip from the West Chester platform and back, from the railroad's booking page and FAQ.",
+   "source": "https://wcrailroad.com/santas-express/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Bring your confirmation",
+     "p": "The confirmation email is not your ticket. Show it at the ticket window, printed or on your phone, and you get your tickets there; if it is lost, staff can find your name on the passenger list."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Park and collect tickets early",
+     "p": "The railroad asks you to be there at least 20 minutes ahead, because the lot at Market Street only holds one trainload of cars and later riders may wait for a space. Tickets not picked up 5 minutes before departure can be sold to people on the walk-up list."
+    },
+    {
+     "when": "Boarding",
+     "h": "Board together, leave the stroller",
+     "p": "Santa greets riders on the platform at Market Street Station, 230 East Market Street. The crew seats coach riders from the front of the train back and will not save seats, so a group must board together to sit together, and the railroad asks you not to bring strollers."
+    },
+    {
+     "when": "75 minutes on board",
+     "h": "Santa visits every seat",
+     "p": "The heated, decorated train runs 30 minutes down the Chester Creek Valley to Glen Mills, stops 15 minutes, and runs 30 minutes back. Santa stays on board the whole time, greeting each family for photos and handing out goodies, with live holiday entertainment and a snack bar selling hot chocolate."
+    },
+    {
+     "when": "At Glen Mills and back",
+     "h": "Restrooms are at the stations",
+     "p": "There are no restrooms on the train; portable ones are at West Chester and at the Glen Mills stop, where you can also look inside the old station. The train brings you back to Market Street, where you started."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute heated holiday train from West Chester to Glen Mills and back, with Santa on board the whole way stopping at every seat and live holiday music.",
+  "lightframe": true
  },
  "pa-colebrookdale": {
   "lede": "The Colebrookdale Railroad runs restored Edwardian-era coaches out of Boyertown into what it calls the Secret Valley, a wooded stretch of Berks County where Pennsylvania's iron industry was born. On Santa's Polar Bear Express, a one-hour round trip, Santa visits every car with a gift for each child and takes their Christmas letters.",
@@ -794,9 +857,58 @@
    "https://bellefontetrain.org/candycane",
    "https://bellefontetrain.org/policies-and-faqs",
    "https://bellefontetrain.org/history",
-   "https://bellefontetrain.org/about"
+   "https://bellefontetrain.org/about",
+   "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Bellefonte Historical Railroad Society",
+   "credit_url": "https://bellefontetrain.org/",
+   "social": "pa-bellefonte-social",
+   "photos": [
+    {
+     "file": "pa-bellefonte-1",
+     "w": 1600,
+     "h": 900,
+     "alt": "Silver rail diesel cars trimmed with Christmas lights at the Bellefonte station at night, with a Candy Cane Express badge",
+     "cap": "The society's rail cars lit up for Christmas beside the Bellefonte station."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Candy Cane Express trip from the Bellefonte station, from the booking page and the society's FAQ.",
+   "source": "https://bellefontetrain.org/policies-and-faqs",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Plan your parking",
+     "p": "There is no railroad lot, so use Bellefonte Borough meters or public lots. Meters run 8 am to 8 pm Monday to Saturday, and parking may be free on Sundays and holidays."
+    },
+    {
+     "when": "20 to 30 minutes before",
+     "h": "Arrive at the station",
+     "p": "Come to the station at 320 West High Street 20 to 30 minutes ahead so the train can board and leave on time. Small snacks and non-alcoholic drinks are welcome on board."
+    },
+    {
+     "when": "Boarding",
+     "h": "Steep steps up",
+     "p": "Boarding is up steep stairs that get slippery in wet or snowy weather, and volunteers will help anyone who wants a hand. The cars cannot take wheelchairs."
+    },
+    {
+     "when": "About an hour",
+     "h": "Santa parades through the cars",
+     "p": "Santa and his friends come through the passenger cars to say hello, and cookies and candy canes are handed out. There is a restroom on the train; ask your car host where it is."
+    },
+    {
+     "when": "Back in Bellefonte",
+     "h": "A round trip",
+     "p": "The ticket is a round trip, so the train brings you back to the Bellefonte station where you started."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long round trip from the Bellefonte station where Santa and his friends parade through the cars and everyone gets cookies and candy canes.",
+  "lightframe": true
  },
  "pa-ebt": {
   "lede": "Christmas in Coal Country is the East Broad Top Railroad's hour-long Santa train from the decorated Orbisonia Station, 421 Meadow Street in Rockhill Furnace. You ride a three-foot narrow gauge line in historic cars warmed by coal stoves, Santa visits every family and gives each child a gift, and every passenger gets hot chocolate and a cookie. Six trains a day run Friday through Sunday until December 20.",
@@ -914,7 +1026,121 @@
    "https://everettrailroad.com/history/",
    "https://everettrailroad.com/alco-2-6-0-11/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Everett Railroad",
+   "credit_url": "https://everettrailroad.com/",
+   "social": "pa-hollidaysburg-social",
+   "photos": [
+    {
+     "file": "pa-hollidaysburg-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Black steam locomotive with a wreath and red bow on the front pulling green passenger cars, steam billowing",
+     "cap": "The Everett Railroad's steam engine, dressed with a wreath, leads the Santa Express."
+    },
+    {
+     "file": "pa-hollidaysburg-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "Steam engine with headlight on at a lit-up station at night, with a sleigh silhouette added in the sky",
+     "cap": "The train under steam at the Hollidaysburg station after dark."
+    },
+    {
+     "file": "pa-hollidaysburg-3",
+     "w": 945,
+     "h": 497,
+     "max": 945,
+     "alt": "Car with teal booth seats and tables, wrapped gifts and garland lining the luggage racks",
+     "cap": "Booth seating with gift-wrapped luggage racks for the Santa Express."
+    },
+    {
+     "file": "pa-hollidaysburg-4",
+     "w": 945,
+     "h": 497,
+     "max": 945,
+     "alt": "Parlour car with upholstered armchairs and small tables, garland along the windows",
+     "cap": "Parlour chairs and tables in one of the First Class cars."
+    },
+    {
+     "file": "pa-hollidaysburg-5",
+     "w": 945,
+     "h": 497,
+     "max": 945,
+     "alt": "Wood-paneled car with tables and red chairs, ornament garland along the ceiling",
+     "cap": "A table car with wood paneling and holiday garland."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Coach and First Class prices from the Everett Railroad's Santa Express page (checked December 7, 2026). The exact car and seat layout depend on the ticket you choose at checkout.",
+   "lap": "Children under 2 ride free on an adult's lap and do not get their own seat.",
+   "cards": [
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "each": 49,
+     "each_label": "per person, age 2 and up",
+     "badge": "Best for families",
+     "top": true,
+     "who": "Upgraded seats at a table, booth, parlour chair or alcove, depending on the ticket, with extra onboard service on top of everything Coach gets.",
+     "facts": [
+      "Options include a booth for up to 4 and table rooms",
+      "Enhanced onboard service",
+      "Limited seats that often sell out"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 32,
+     "child": 24,
+     "child_ages": "youth",
+     "badge": "Lowest price",
+     "who": "Historic coach seats with the same Santa visit, cocoa, cookies and children's gift.",
+     "facts": [
+      "Seniors $28",
+      "Groups of 16 or more in Coach get reserved seats",
+      "Heat and restrooms vary by car"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/everettrailroad/items/329746/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Check your car and dress warm",
+     "p": "Heat, restrooms and stroller storage differ from car to car, so read your ticket's description, and bring layers for the platform. The 1920s cars have steps and doorways about 24 inches wide, so call the railroad first if anyone needs help boarding."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park and pick up paper tickets",
+     "p": "Arrive 30 minutes early at the Hollidaysburg depot, 244 Pullman Drive, to park, check in and use the station restrooms. Your QR code only checks you in; collect your printed boarding tickets at the ticket window."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Conductors show each family to its car and seats. Late arrivals and no-shows cannot be taken or transferred."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Steam, cocoa and Santa",
+     "p": "The train runs out through the winter countryside, usually behind a steam engine, with hot cocoa and cookies. Santa comes through the train for wishes and your own photos, and each child gets a small gift."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "You finish where you started",
+     "p": "The train returns to the Hollidaysburg station after about an hour. A professional family portrait, without Santa, is sold separately."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long steam train ride from Hollidaysburg with hot cocoa and cookies, Santa walking the train for photos, and a small gift for each child.",
+  "lightframe": true
  },
  "pa-honesdale": {
   "lede": "The Stourbridge Line's Santa Christmas Tree Express is a two-hour round trip with a stop in the middle: a heated vintage train from Honesdale to a private Christmas venue, about an hour there to see Santa and friends with free hot chocolate, then the ride back. You can also buy a real Christmas tree at the venue and watch the crew load it onto the train for you.",
@@ -1364,9 +1590,44 @@
    "https://fareharbor.com/embeds/book/maandparailroad/items/670044/?full-items=yes&flow=1480621",
    "https://maandparailroad.com/mapabriefhistory.php",
    "https://maandparailroad.com/societyhistory.php",
-   "https://maandparailroad.com/visit.php"
+   "https://maandparailroad.com/visit.php",
+   "https://fareharbor.com/embeds/book/maandparailroad/items/670044/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "expect": {
+   "title": "What to expect",
+   "intro": "The two-hour Christmas City Express program at Muddy Creek Forks, step by step, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/maandparailroad/items/670044/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead and bundle up",
+     "p": "Tickets are non-refundable unless the railroad cannot run the event, and it runs rain or shine unless ice makes the rails unsafe. The buildings are cool and the train ride can be chilly, so dress everyone warmly."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Tickets and crafts in the general store",
+     "p": "Your tickets wait at the ticket window inside the decorated general store at 1258 Muddy Creek Forks Road, which opens 20 minutes before story time. Children make holiday crafts, there are carols, a hunt for the pickle ornament and working Lionel trains, some over a hundred years old."
+    },
+    {
+     "when": "Story time",
+     "h": "The story in the mill",
+     "p": "Groups walk over to the mill to hear a reading of the Christmas City Express, about a girl who travels to Muddy Creek Forks a century ago to spend Christmas with her grandparents. A special visitor drops in, and each family gets a keepsake ornament."
+    },
+    {
+     "when": "On the train",
+     "h": "A ride on the motorcar train",
+     "p": "Everyone lines up on the station platform to board the motorcar train for a daytime or after-dark ride. Lap blankets are handed out to keep you warm."
+    },
+    {
+     "when": "Back at the station",
+     "h": "Santa, cocoa and cookies",
+     "p": "When the train returns, Santa is there for photos, with hot chocolate and cookies. Copies of the book are for sale if you want to read it again at home."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour Christmas evening at an old railroad village near Airville: crafts in the general store, a story in the mill, a short motorcar train ride, then Santa with cocoa and cookies.",
+  "lightframe": true
  },
  "pa-newfreedom": {
   "lede": "The Northern Central Railway's Santa Express boards at the Historic New Freedom Train Station, 117 North Front Street, for a one-hour, 10-mile round trip to Glen Rock and back with Santa walking the train. It runs on the same line that carried Abraham Lincoln to the Gettysburg Address, in replica 1860s and 1880s coaches heated by coal stoves, and ends with free hot chocolate and a cookie at the engine house.",
@@ -1429,7 +1690,144 @@
    "https://northerncentralrailway.com/policies/",
    "https://northerncentralrailway.com/ncr-rail-line-history/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Northern Central Railway of York",
+   "credit_url": "https://northerncentralrailway.com/",
+   "social": "pa-newfreedom-social",
+   "photos": [
+    {
+     "file": "pa-newfreedom-1",
+     "w": 1200,
+     "h": 1200,
+     "max": 1200,
+     "alt": "Replica 1860s steam locomotive No. 17 with a red pilot and flags, smoke rising, on snowy track by a yellow station",
+     "cap": "No. 17, the railway's replica 1860s steam engine, in the snow by the station."
+    },
+    {
+     "file": "pa-newfreedom-2",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Smiling conductor in a cap posing with Santa inside a decorated wood-paneled coach",
+     "cap": "Santa and a conductor on board one of the coaches."
+    },
+    {
+     "file": "pa-newfreedom-3",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Mrs. Claus offering a tray of cookies to a boy in a room decorated with garland and a Christmas tree",
+     "cap": "Mrs. Claus hands out cookies after the ride."
+    },
+    {
+     "file": "pa-newfreedom-4",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Vintage coach interior with rows of plush red seats and green iron ends, wood walls and windows",
+     "cap": "The New Freedom car, with plush red walkover seats."
+    },
+    {
+     "file": "pa-newfreedom-5",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Coach interior with pale green upholstered seats, dark red walls and patterned window valances",
+     "cap": "The Abraham Lincoln car, with green seats."
+    },
+    {
+     "file": "pa-newfreedom-6",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Coach interior with tan walkover seats, red-brown walls and a door at the end",
+     "cap": "The D. Reed Anderson car, the one with restrooms and wheelchair access."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which car to book",
+   "note": "You pick a coach when you book, and every car is the same price, on the railroad's FareHarbor booking page (checked December 7, 2026). Adults 13 and up, children 2 to 12.",
+   "lap": "The railroad asks that children under 2 sit on a lap; buy them a ticket if they need their own seat.",
+   "cards": [
+    {
+     "name": "D. Reed Anderson car",
+     "short": "the Anderson car",
+     "adult": 44.99,
+     "child": 29.99,
+     "badge": "Restrooms on board",
+     "top": true,
+     "who": "A replica 1880s combine with restored 1920s walkover seats, and the car with the train's two restrooms and the station wheelchair lift.",
+     "facts": [
+      "Seats up to 32",
+      "Two restrooms (not wheelchair accessible)",
+      "Book this car for a wheelchair or walker; chairs up to 23 inches wide",
+      "Coal stove heat"
+     ]
+    },
+    {
+     "name": "New Freedom car",
+     "short": "the New Freedom car",
+     "adult": 44.99,
+     "child": 29.99,
+     "who": "The biggest coach, styled on an 1860s passenger car with plush red seats you can flip to face forward.",
+     "facts": [
+      "Seats up to 56",
+      "Coal stove heat",
+      "Restrooms are a walk to the Anderson car"
+     ]
+    },
+    {
+     "name": "Abraham Lincoln car",
+     "short": "the Lincoln car",
+     "adult": 44.99,
+     "child": 29.99,
+     "who": "An 1870s-style coach with Victorian decoration and green reversible seats.",
+     "facts": [
+      "Coal stove heat",
+      "Restrooms are a walk to the Anderson car"
+     ]
+    },
+    {
+     "name": "South Branch car",
+     "short": "the South Branch",
+     "adult": 44.99,
+     "child": 29.99,
+     "who": "An 1860s-style open-air coach with outward-facing cushioned seats down the middle and wicker chairs, closed up and stove-heated in winter.",
+     "facts": [
+      "Seats up to 36",
+      "Windows closed in cold weather",
+      "Coal stove heat"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from check-in to cocoa, from the railroad's booking page and FAQ.",
+   "source": "https://fareharbor.com/embeds/book/northerncentralrailway/items/407206/",
+   "steps": [
+    {
+     "when": "30 minutes before",
+     "h": "Park and check in at the gift shop",
+     "p": "Arrive 30 minutes before boarding and check in at the gift shop for your boarding passes. Park in the small lots near the station or on Front Avenue and North Front Street; accessible spaces are right behind the station."
+    },
+    {
+     "when": "Boarding",
+     "h": "Leave the stroller at the station",
+     "p": "The train boards at the Historic New Freedom Station, 117 North Front Street. Strollers are not allowed on board but can be left at the station, and you may bring snacks and lidded drinks."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Ride to Glen Rock with Santa",
+     "p": "The decorated train runs to Glen Rock and back, about 10 miles in all, in replica 1800s coaches heated by coal stoves. Each child gets a visit from Santa and a gift for those on the nice list."
+    },
+    {
+     "when": "After the ride",
+     "h": "Cocoa and cookies at the engine house",
+     "p": "The train lets you off at the NCR Engine House, 2 West Main Street, where hot chocolate and a cookie are included. The model train room is open and a fiddler plays."
+    }
+   ]
+  },
+  "share_pitch": "An hour on a decorated replica 1800s train from New Freedom to Glen Rock and back with Santa visiting every child, then free hot chocolate and a cookie at the engine house.",
+  "lightframe": true
  },
  "pa-rockhill-santas-trolley": {
   "lede": "Santa's Trolley at the Rockhill Trolley Museum is a short, simple Santa outing: every ticket is $5, no reservation is needed, and it runs on two Saturdays, December 5 and December 12, 2026, from 10 am to 2 pm. You ride a heated antique trolley out to the Blacklog Narrows platform, where Santa climbs aboard and visits every child.",
@@ -1547,9 +1945,93 @@
   "sources": [
    "https://www.theironhorsesociety.org/santa",
    "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/?full-items=yes&flow=1608953",
-   "https://www.theironhorsesociety.org/about"
+   "https://www.theironhorsesociety.org/about",
+   "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "The Iron Horse Society",
+   "credit_url": "https://www.theironhorsesociety.org/",
+   "social": "pa-steamtown-social",
+   "photos": [
+    {
+     "file": "pa-steamtown-1",
+     "w": 1366,
+     "h": 1707,
+     "alt": "Santa and Mrs. Claus standing in front of a black steam locomotive with a wreath on its front",
+     "cap": "Santa and Mrs. Claus beside the steam locomotive at Steamtown."
+    },
+    {
+     "file": "pa-steamtown-2",
+     "w": 1600,
+     "h": 1067,
+     "alt": "A woman playing an accordion in the aisle of a coach strung with colored lights, full of families",
+     "cap": "An accordion player walks the aisle of a decorated coach."
+    },
+    {
+     "file": "pa-steamtown-3",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Santa posing with grandparents and a toddler in a coach with painted windows and colored lights",
+     "cap": "Santa stops for a photo with a family in their seats."
+    },
+    {
+     "file": "pa-steamtown-4",
+     "w": 1600,
+     "h": 1067,
+     "alt": "A man singing and playing an acoustic guitar in the doorway of a wood-paneled coach",
+     "cap": "A guitarist sings carols at the end of a coach."
+    },
+    {
+     "file": "pa-steamtown-5",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Santa leaning in to talk with a small boy on a man's lap as Mrs. Claus looks on in a lit-up coach",
+     "cap": "Santa chats with a young rider while Mrs. Claus waits with gifts."
+    },
+    {
+     "file": "pa-steamtown-6",
+     "w": 1600,
+     "h": 1067,
+     "alt": "A group of adults and children gathered around Santa between seats in a vintage coach",
+     "cap": "A group gathers with Santa in one of the coaches."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Limited visit at Steamtown from start to finish, from the Iron Horse Society's booking page.",
+   "source": "https://fareharbor.com/embeds/book/ironhorsesociety/items/725236/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "15 minutes before entry",
+     "h": "Park free at Steamtown",
+     "p": "Park in the free Steamtown lot at 350 Cliff Street, not at the mall, because the bridge from the mall will be closed. The time on your ticket is your entry time, and the train leaves about 30 minutes later."
+    },
+    {
+     "when": "Entry time",
+     "h": "Check in and explore the museum",
+     "p": "Check in at the recreated DL&W station inside the History Museum with your tickets on your phone or printed. Children can write to Santa, pick up a Naughty or Nice pin, see the gingerbread village and pose at the photo backdrops."
+    },
+    {
+     "when": "About 30 minutes later",
+     "h": "All aboard",
+     "p": "Leave strollers before you board; they wait for you when you get off. Boarding is about five steps up, and car 303 has a power lift that anyone can ask to use. Seats hold two and flip to face each other, first come, first served."
+    },
+    {
+     "when": "One hour on board",
+     "h": "Steam, carols and Santa",
+     "p": "Baldwin No. 26, a steam engine nearly 100 years old, pulls the train through Scranton's rail yard and Nay Aug Park while musicians play carols. Santa stops at every family's seat and Mrs. Claus gives each child a small gift."
+    },
+    {
+     "when": "Back at the station",
+     "h": "Cocoa and a snack",
+     "p": "Warm up with hot cocoa and a snack in the museum before heading home. Plan on about two hours in all, with about a mile of walking, some of it outside."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour Santa visit at Steamtown in Scranton with an hour-long ride behind a nearly 100-year-old steam engine, carols in the aisles, a gift from Mrs. Claus and cocoa after.",
+  "lightframe": true
  },
  "pa-stewartstown": {
   "lede": "The Stewartstown Railroad's Candy Cane Express is a quiet Santa ride in decorated 1920s coaches out of the station at 21 West Pennsylvania Avenue in Stewartstown, in southern York County. Every family gets time with Santa, photos with your own camera are free, and every child gets a treat. Choose a daytime train or the evening train with a live reading of 'Twas the Night Before Christmas.",
@@ -1990,9 +2472,93 @@
   "sources": [
    "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "https://fareharbor.com/embeds/book/stonegablesestate/items/681778/",
-   "https://www.stonegablesestate.com/"
+   "https://www.stonegablesestate.com/",
+   "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Stone Gables Estate",
+   "credit_url": "https://www.stonegablesestate.com/",
+   "social": "pa-elizabethtown-santa-express-social",
+   "photos": [
+    {
+     "file": "pa-elizabethtown-santa-express-1",
+     "w": 1600,
+     "h": 1066,
+     "alt": "Santa waving from the platform of a yellow coach trimmed with garland and red bows",
+     "cap": "Santa on the end platform of one of the estate's decorated coaches."
+    },
+    {
+     "file": "pa-elizabethtown-santa-express-2",
+     "w": 1280,
+     "h": 854,
+     "alt": "Replica steam locomotive with red wheels pulling yellow coaches through bare winter woods",
+     "cap": "The replica steam locomotive and coaches on the estate's line through the woods."
+    },
+    {
+     "file": "pa-elizabethtown-santa-express-3",
+     "w": 1280,
+     "h": 854,
+     "alt": "Steam locomotive with a wreath and flags stopped beside a small station labeled Belmont",
+     "cap": "The locomotive steams beside the Belmont station on the estate."
+    },
+    {
+     "file": "pa-elizabethtown-santa-express-4",
+     "w": 1280,
+     "h": 854,
+     "alt": "Steam locomotive with flags coming out of a red building with steam around it, between trees",
+     "cap": "The locomotive leaves a red engine building in a cloud of steam."
+    },
+    {
+     "file": "pa-elizabethtown-santa-express-5",
+     "w": 1280,
+     "h": 854,
+     "alt": "Riders in winter coats boarding a yellow coach decorated with garland and red bows",
+     "cap": "Families board the decorated coaches."
+    },
+    {
+     "file": "pa-elizabethtown-santa-express-6",
+     "w": 1280,
+     "h": 854,
+     "alt": "Model train running through a Christmas display with lights, candy canes and ornaments",
+     "cap": "A model train in one of the estate's lit Christmas displays."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express visit at Stone Gables Estate, from the estate's booking page.",
+   "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Buy online and dress for walking",
+     "p": "All tickets must be bought online before your train. Wear weather-ready clothes, since there is some walking, and know that strollers can come onto the estate but not onto the train, which is not wheelchair accessible."
+    },
+    {
+     "when": "At least 20 minutes before",
+     "h": "Park and check in at the platform",
+     "p": "Enter at Brittany's Hope, 1160 North Market Street, Elizabethtown, follow the signs to park, and walk to the platform. Check in with the Guest Services attendant under the booking name; late arrivals cannot be seated or refunded, and portable restrooms are near the platform."
+    },
+    {
+     "when": "On board",
+     "h": "A narrated ride with carols",
+     "p": "A replica of an 1868 steam locomotive pulls replica 1800s coaches across the estate and over a 400-foot wooden trestle, with Christmas songs playing. No food, drinks or animals other than service animals are allowed on the train."
+    },
+    {
+     "when": "Partway round",
+     "h": "Santa's Toy Shop and St. Nick",
+     "p": "The train stops at the engine house so you can see the decorated, animated Santa's workshop. St. Nick visits and gives each child a gift, and photos are welcome."
+    },
+    {
+     "when": "About 45 minutes in all",
+     "h": "Christmas Village on some days",
+     "p": "Allow about 45 minutes for the train. On the days the Christmas Village at Ironstone Ranch is open, your ticket gets you in; plan another hour or two, and note the village closes at 3:30 pm."
+    }
+   ]
+  },
+  "share_pitch": "A 45-minute narrated ride on a replica 1860s steam train across Stone Gables Estate in Elizabethtown, with carols, a stop at Santa's Toy Shop and a gift from St. Nick for every child.",
+  "lightframe": true
  },
  "pa-williamsport-santa-express": {
   "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train from the Williamsport Lumber Yards on Rose Street, about an hour out and back, with Santa and his friends visiting every family, holiday music and the story of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
@@ -2044,9 +2610,65 @@
   "teaser": "An hour-long Santa train from the Williamsport Lumber Yards, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with goodie bags for children 3 to 10.",
   "sources": [
    "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
-   "https://www.nshr.com/calendar/ride-121926"
+   "https://www.nshr.com/calendar/ride-121926",
+   "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Williamsport/Lycoming Chamber of Commerce",
+   "credit_url": "https://www.williamsport.org/",
+   "social": "pa-williamsport-santa-express-social",
+   "photos": [
+    {
+     "file": "pa-williamsport-santa-express-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Santa, Mrs. Claus, a snowman, a reindeer and a green furry character beside a decorated passenger car at night",
+     "cap": "Santa and his friends line up beside the decorated Santa Express train."
+    },
+    {
+     "file": "pa-williamsport-santa-express-2",
+     "w": 1425,
+     "h": 750,
+     "alt": "Purple and silver passenger car and red coaches parked on snowy ground, with a green Santa chair and photo signs",
+     "cap": "The Santa Express cars wait at the Williamsport Lumber Yards on a snowy day."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from start to finish, from the Chamber's booking page.",
+   "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pick your train carefully",
+     "p": "Tickets cannot be cancelled or refunded, and the train runs in snow, rain or shine. Children 2 and under ride free but each one needs a lap ticket."
+    },
+    {
+     "when": "15 to 20 minutes before",
+     "h": "Park at the Lumber Yards and check in",
+     "p": "Park in the main Williamsport Lumber Yards lot at 2 Rose Street and walk to ticket check-in. Keep your whole group together and have the QR code from your confirmation open on your phone, under the name on the booking."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Passengers start boarding about 15 minutes before the departure time, and boarding continues until the train leaves."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Santa, his friends and a story",
+     "p": "Santa and his friends come through to meet families while holiday music plays and The Polar Express story is read. Children 3 to 10 get a free goodie bag."
+    },
+    {
+     "when": "Back at the Lumber Yards",
+     "h": "You finish where you started",
+     "p": "The ride is about an hour out and back, so you return to the Lumber Yards lot."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long holiday train from the Williamsport Lumber Yards where Santa and his friends visit every family, with holiday music, The Polar Express story and goodie bags for kids 3 to 10.",
+  "lightframe": true
  },
  "pa-sunbury-holiday-express": {
   "lede": "Sunbury's Holiday Express is an hour in restored vintage train cars hung with lights, leaving from behind Zimmerman Motors at 1435 Market Street. Conductors in World War II dress help everyone to their seats, Christmas music plays, and Santa and his friends board at the halfway point to visit every child on the way back.",
@@ -2154,8 +2776,58 @@
   "sources": [
    "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
    "https://www.gettysburgrailway.com/",
-   "https://www.aaa.com/tripcanvas/thing-to-do/gettysburg-railway-historic-train-rides-5607695P1"
+   "https://www.aaa.com/tripcanvas/thing-to-do/gettysburg-railway-historic-train-rides-5607695P1",
+   "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Gettysburg Scenic Railway",
+   "credit_url": "https://www.gettysburgrailway.com/",
+   "social": "pa-gettysburg-santa-express-social",
+   "photos": [
+    {
+     "file": "pa-gettysburg-santa-express-1",
+     "w": 940,
+     "h": 788,
+     "max": 940,
+     "alt": "Santa greeting a small child held by a parent beside a blue passenger car at night",
+     "cap": "Santa greets a family on the platform beside the train after dark."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from Gettysburg's depot, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Have the QR code ready",
+     "p": "Your ticket is a QR code on your phone or a printout, and it shows your coach number. Bring an ID too, and dress for the weather, since the boarding platform has no roof."
+    },
+    {
+     "when": "Parking",
+     "h": "Park at the depot or on Constitution Avenue",
+     "p": "The depot at 106 North Washington Street has a small lot, including handicap spaces. More parking is in a gravel lot at 260 Constitution Avenue, about a third of a mile away."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Wait under the pavilion",
+     "p": "Go straight to the waiting area under the pavilion, where boarding starts 30 minutes before departure. The train leaves on time, there are about five steps up into the cars, and folding strollers ride in the vestibules."
+    },
+    {
+     "when": "About an hour",
+     "h": "Santa walks the train",
+     "p": "Holiday music plays while Santa comes through the decorated cars to greet families and pose for photos. Each child gets a gift bag, treats and a wish list, and Santa, Mrs. Claus or an elf reads The Night Before Christmas."
+    },
+    {
+     "when": "On board",
+     "h": "Snacks and restrooms",
+     "p": "A commissary car sells light snacks and drinks, cash or card. There are restrooms on the train, and the ride ends back at the Gettysburg depot."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long ride from the Gettysburg depot where Santa walks through the decorated cars, every child gets a gift bag and wish list, and someone reads The Night Before Christmas.",
+  "lightframe": true
  }
 }

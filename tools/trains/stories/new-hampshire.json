@@ -416,10 +416,66 @@
    "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
    "https://www.journeytothenorthpole.org/ticketlevels",
    "https://www.conwayscenic.com/excursions/santas-holiday-express/",
-   "https://gsscenic.com/frequently-asked-questions/"
+   "https://gsscenic.com/frequently-asked-questions/",
+   "https://fareharbor.com/embeds/book/gsscenic/items/672306/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/gsscenic/items/?flow=1489290&full-items=yes",
+  "media": {
+   "credit": "Granite State Railway",
+   "credit_url": "https://gsscenic.com/",
+   "social": "nh-lincoln-day-social",
+   "photos": [
+    {
+     "file": "nh-lincoln-day-1",
+     "w": 1600,
+     "h": 2400,
+     "alt": "Santa leaning in to talk with riders in a train car hung with greenery and red ornaments, Mrs. Claus beside him",
+     "cap": "Santa stops at each seat in a decorated Granite State Railway car."
+    },
+    {
+     "file": "nh-lincoln-day-2",
+     "w": 1600,
+     "h": 1220,
+     "alt": "Santa and Mrs. Claus waving as they walk down a snowy lane past a red Santa mailbox and candy canes",
+     "cap": "Santa and Mrs. Claus wave on a snowy day beside a Santa mailbox."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from Lincoln Station, from the railway's booking page and FAQ.",
+   "source": "https://gsscenic.com/frequently-asked-questions/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead and leave the stroller in the car",
+     "p": "The railway requires advance reservations, and trains run in rain or snow. Strollers cannot be used on board, so plan to carry little ones onto the train."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park free and check in",
+     "p": "Free parking is in front of Lincoln Station at 64 Railroad Street. The railway asks train riders to arrive at least 30 minutes early for check-in and boarding, and suggests using the station restrooms first."
+    },
+    {
+     "when": "Boarding",
+     "h": "Ask ahead if you need help",
+     "p": "Lincoln Station has a wheelchair lift for chairs up to 24 inches wide; motorized scooters cannot ride. If anyone needs help boarding, call the railway before your trip."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Santa and Mrs. Claus come through",
+     "p": "The train follows the Pemigewasset River with Christmas music and cookies while Santa and Mrs. Claus visit each car. Coach riders get a candy cane and a sleigh bell and can write a letter to Santa."
+    },
+    {
+     "when": "Back at the station",
+     "h": "You finish where you started",
+     "p": "The trip is a round trip, so you return to Lincoln Station and your car."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long train ride from Lincoln Station along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus in every car.",
+  "lightframe": true
  },
  "nh-lincoln-evening": {
   "lede": "In Lincoln, Journey to the North Pole boards at Lincoln Station on the Granite State Railway and runs as an evening outing of about two and a half hours, with a stop at Santa's Workshop before the ride back. It is put on by the Believe in Books Literacy Foundation, so ticket money goes to a children's literacy charity. Lincoln shows run on November 27 and 28 and December 4 to 6, 11 to 13, 18 to 20, 22 and 23, at 4:30 pm (boarding from 4:15 pm) and 7:10 pm.",

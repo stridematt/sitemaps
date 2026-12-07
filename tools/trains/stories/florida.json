@@ -509,10 +509,137 @@
   "sources": [
    "https://sugarexpress.com/santa-express-sebring/",
    "https://sugarexpress.com/faq/",
-   "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694143/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
+  "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+  "media": {
+   "credit": "Sugar Express",
+   "credit_url": "https://sugarexpress.com/",
+   "social": "fl-sebring-santa-express-social",
+   "photos": [
+    {
+     "file": "fl-sebring-santa-express-1",
+     "w": 640,
+     "h": 503,
+     "max": 640,
+     "alt": "Lounge car with armchairs and small tables under garland and strings of white lights",
+     "cap": "A lounge car on the Sugar Express trimmed with garland and white lights."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Seat types and prices on Sugar Express's FareHarbor booking page (checked December 7, 2026, for the 10:00 am train on Friday, December 18).",
+   "lap": "The booking page lists no ticket for children under 4; check with the railroad before you book for a baby or toddler.",
+   "cards": [
+    {
+     "name": "First Class Palmdale Family Package",
+     "short": "Palmdale table",
+     "each": 340,
+     "each_label": "per table of 4",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A family of four gets its own table in the vintage dining car, with treats served.",
+     "facts": [
+      "One table for up to four, all ages",
+      "Sweets, hot chocolate and desserts served",
+      "Climate-controlled with restrooms",
+      "Individual seats cannot be added"
+     ]
+    },
+    {
+     "name": "Deluxe Coach",
+     "short": "Deluxe Coach",
+     "adult": 60,
+     "child": 50,
+     "child_ages": "4 to 14",
+     "badge": "Lowest price",
+     "who": "The standard ticket: open seating in a heated and air-conditioned coach with restrooms.",
+     "facts": [
+      "Open, unassigned seating",
+      "Climate-controlled with restrooms",
+      "Drinks for sale on board, card only"
+     ]
+    },
+    {
+     "name": "Open Air Car",
+     "short": "Open Air",
+     "each": 60,
+     "each_label": "per person",
+     "who": "Bench seats with partly open sides and views all around, for railfans who want to hear the train.",
+     "facts": [
+      "Not climate-controlled",
+      "Restrooms in the next car",
+      "All ages"
+     ]
+    },
+    {
+     "name": "First Class Fort Mitchell",
+     "short": "Fort Mitchell",
+     "each": 75,
+     "each_label": "per seat",
+     "who": "Seats in a first class dining car, sold one at a time or as a $300 table for four.",
+     "facts": [
+      "$300 for a table of four",
+      "All ages welcome"
+     ]
+    },
+    {
+     "name": "Bay Biscayne Tavern and Observation",
+     "short": "Bay Biscayne",
+     "each": 95,
+     "each_label": "per adult",
+     "who": "Adults-only first class seats for riders 21 and up, so not for families with children.",
+     "facts": [
+      "21 and up only",
+      "Tavern $95, Observation $105",
+      "Sweets, hot chocolate and desserts served"
+     ]
+    },
+    {
+     "name": "Private Clewiston Car",
+     "short": "Private car",
+     "each": 1800,
+     "each_label": "per car",
+     "who": "A private 1930s Pullman car for one group, with first class treats.",
+     "facts": [
+      "Up to 14 guests (the description also says 12)",
+      "Lounge, dining room and small kitchen"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from Sebring, from Sugar Express's booking page.",
+   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Closed-toe shoes and a packed snack",
+     "p": "Everyone must wear sturdy closed-toe shoes, so no sandals, flip-flops or heels. You may bring your own food and drinks, and drinks sold on board are card only."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Arrive at 100 Blue Streak Boulevard",
+     "p": "Get to the Sebring boarding site at least 30 minutes early to park and board. The train will not wait, and unclaimed reserved seats are resold 10 minutes before departure."
+    },
+    {
+     "when": "About 2 hours",
+     "h": "Lights, carols and Santa midway",
+     "p": "The decorated train makes a two-hour round trip through the sugarcane country with carols and cookies. Partway through, Santa climbs aboard to greet each child with cookies and a keepsake gift, and riders can visit the open-air car afterward."
+    },
+    {
+     "when": "Back in Sebring",
+     "h": "Return to the start",
+     "p": "The train makes no stop and comes back to where you boarded. The cars have steep steps and narrow doors, so contact the railroad ahead if anyone needs help."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour round trip from Sebring on decorated vintage cars, with carols and cookies, and Santa climbing aboard partway to give each child a keepsake gift.",
+  "lightframe": true
  },
  "fl-williston": {
   "lede": "The Christmas Train at Kirby Family Farm, 19650 NE 30th Street, Williston, is a whole evening on a nonprofit farm between Ocala and Gainesville: a 20-minute ride through thousands of lights behind one of the farm's 100-year-old narrow-gauge locomotives, plus Santa, a gift for younger children, a carousel and more. It runs on 14 nights through December 26, 2026, and the farm says many nights sell out, so buy ahead.",

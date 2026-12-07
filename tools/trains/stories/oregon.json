@@ -279,10 +279,142 @@
    "https://oregoncoastscenic.org/about/",
    "https://oregoncoastscenic.org/kepner-memorial-collection/",
    "https://oregoncoastscenic.org/groups-charters/",
-   "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org"
+   "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org",
+   "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org"
+  "book": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/calendar/?ref=https%3A%2F%2Foregoncoastscenic.org",
+  "media": {
+   "credit": "Oregon Coast Scenic Railroad",
+   "credit_url": "https://oregoncoastscenic.org/",
+   "social": "or-garibaldi-social",
+   "photos": [
+    {
+     "file": "or-garibaldi-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Steam locomotive and passenger cars covered in blue and colored Christmas lights at dusk, with a wreath on the engine",
+     "cap": "The Candy Cane Express steam locomotive lit up for Christmas at dusk."
+    },
+    {
+     "file": "or-garibaldi-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "Steam locomotive outlined in blue lights at night, with steam rising and lit cars behind it",
+     "cap": "The locomotive and train glow in blue lights after dark."
+    },
+    {
+     "file": "or-garibaldi-3",
+     "w": 1600,
+     "h": 842,
+     "alt": "Santa waving from the aisle of a vintage coach decorated with garland and lights",
+     "cap": "Santa walks through a decorated coach to visit riders."
+    },
+    {
+     "file": "or-garibaldi-4",
+     "w": 1600,
+     "h": 842,
+     "alt": "Train strung with Christmas lights running beside trees and a rocky shoreline",
+     "cap": "The lit train runs along the Oregon coast."
+    },
+    {
+     "file": "or-garibaldi-5",
+     "w": 1600,
+     "h": 842,
+     "alt": "A crew member in a red vest handing a cup of cocoa to a rider in a decorated coach",
+     "cap": "Cocoa is brought to riders at their seats."
+    },
+    {
+     "file": "or-garibaldi-6",
+     "w": 1600,
+     "h": 842,
+     "alt": "A singer and a guitarist performing Christmas songs on board the train",
+     "cap": "Live musicians play Christmas songs on board."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat types and regular prices on the Oregon Coast Scenic Railroad's FareHarbor booking page (checked December 7, 2026). Some dates are peak days with higher prices, shown on each card.",
+   "lap": "Children 2 and under ride free on a lap in any car.",
+   "cards": [
+    {
+     "name": "Indoor cars",
+     "short": "indoor",
+     "cars": "1920s coach, 1950s Art Deco table cars, 1910 table car",
+     "adult": 42,
+     "child": 32,
+     "badge": "Warmest",
+     "top": true,
+     "who": "Fully enclosed cars with windows, a good fit for small children on a December day on the coast. Some have tables, which helps with cocoa and Santa letters.",
+     "facts": [
+      "Peak days: $48 adults, $38 children",
+      "Choose your car and seats on a seat map, or let the system assign them",
+      "The 1910 table car has the gift shop",
+      "Only service animals in indoor cars"
+     ]
+    },
+    {
+     "name": "Covered outdoor car",
+     "short": "outdoor",
+     "adult": 33,
+     "child": 23,
+     "badge": "Lowest price",
+     "who": "A roofed car with open sides and no windows, for families who want fresh air and the views, or who are bringing the dog.",
+     "facts": [
+      "Peak days: $37 adults, $27 children",
+      "The only car where dogs can ride",
+      "Dress for the weather, since there are no windows"
+     ]
+    },
+    {
+     "name": "Caboose rental",
+     "short": "the caboose",
+     "each": 500,
+     "each_label": "for up to 10 people",
+     "who": "The whole caboose for your own group, comfortable for 8 and up to 10, so it suits two families riding together.",
+     "facts": [
+      "$600 on peak days",
+      "No restroom, since the caboose is cut off from the rest of the train",
+      "Not wheelchair accessible"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Candy Cane Express trip from Garibaldi, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199564/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Pick your car and seats",
+     "p": "You choose a car when you book and can pick seat numbers on a seat map. If you need the wheelchair lift, say so in the booking comments; wheelchairs can be no wider than 28 inches."
+    },
+    {
+     "when": "At the depot",
+     "h": "Check in at the yellow depot shed",
+     "p": "The train leaves from 306 American Avenue in Garibaldi. Show your QR code or give your name to the depot agent, who sends you to a numbered gate for your car. Riders who cannot climb steps should arrive at least 30 minutes early for the lift."
+    },
+    {
+     "when": "Boarding",
+     "h": "Sit in your assigned seats",
+     "p": "A crew member shows you to your seats as you board, and the railroad asks everyone to stay in the car and seat they were given. The on-board restrooms are not wheelchair accessible."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Cocoa, cookies, carols and Santa",
+     "p": "Hot cocoa and locally baked cookies come to your seat, children write letters to Santa, and a live musician leads Christmas songs. Santa visits and hands out candy canes."
+    },
+    {
+     "when": "Back in Garibaldi",
+     "h": "No stop at Rockaway Beach",
+     "p": "The train turns around at Rockaway Beach without a layover and brings you back to Garibaldi, where you started."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long round trip from Garibaldi along the Oregon coast on a decorated train with cocoa and cookies at your seat, letters to Santa, carols with a live musician and a visit from Santa.",
+  "lightframe": true
  },
  "or-lebanon-grouchy-christmas": {
   "lede": "A Very Grouchy Christmas Ride is Santiam Excursion Trains' one-afternoon holiday special in Lebanon: about an hour on the train on Sunday, December 20, 2026, with crafts, popcorn, free hot chocolate and a special guest the railroad promises is not Santa. It replaces that day's Candy Cane Express, with two departures at 2:00 and 4:00 pm.",
@@ -502,10 +634,55 @@
   "sources": [
    "https://www.sumptervalleyrailroad.org/special-events/christmastrains",
    "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
-   "https://www.sumptervalleyrailroad.org/"
+   "https://www.sumptervalleyrailroad.org/",
+   "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697"
+  "book": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=1012697",
+  "media": {
+   "credit": "Sumpter Valley Railroad",
+   "credit_url": "https://www.sumptervalleyrailroad.org/",
+   "social": "or-mcewen-social",
+   "photos": [
+    {
+     "file": "or-mcewen-1",
+     "w": 1073,
+     "h": 1369,
+     "max": 1073,
+     "alt": "Front of steam locomotive 19 wearing a Christmas wreath, with snow on the ground beside it",
+     "cap": "Locomotive 19 dressed with a Christmas wreath in the snow."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Christmas trip on the Sumpter Valley Railroad from McEwen, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Drive out past Baker City",
+     "p": "The McEwen Depot, 12259 Huckleberry Loop, is about 24 miles from Baker City off Highway 7, not in town. Times are Pacific, and the railroad asks everyone to dress for winter weather."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Use the restroom at the depot",
+     "p": "There are no bathrooms on the train. Well-behaved pets may ride on a lap or with a restraint."
+    },
+    {
+     "when": "About 2.5 hours",
+     "h": "Stove-warmed coaches, Santa and cocoa",
+     "p": "The train makes a 12-mile round trip in vintage coaches heated by stoves. Santa rides along with carols and hot cocoa."
+    },
+    {
+     "when": "Back at McEwen",
+     "h": "Return to the depot",
+     "p": "The train comes back to the McEwen Depot where you boarded. All sales are final."
+    }
+   ]
+  },
+  "share_pitch": "A two-and-a-half-hour, 12-mile round trip from the McEwen Depot near Baker City in stove-warmed vintage coaches, with Santa, carols and hot cocoa.",
+  "lightframe": true
  },
  "or-portland": {
   "lede": "The Holiday Express is Portland's Santa train, run since 2005 by the Oregon Rail Heritage Foundation: a historic steam locomotive pulls heated, decorated vintage cars along the Willamette River from the Oregon Rail Heritage Center, 2250 SE Water Ave., while Santa and his elves walk through every car. When this page was checked, every remaining date from December 4 to 27 still had trains for sale.",
@@ -562,9 +739,66 @@
   "sources": [
    "https://orhf.org/holiday-express/",
    "https://orhf.org/faqs/",
-   "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265"
+   "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265",
+   "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265"
+  "book": "https://fareharbor.com/embeds/book/orhf/items/334096/?full-items=yes&flow=1595265",
+  "media": {
+   "credit": "Oregon Rail Heritage Foundation",
+   "credit_url": "https://orhf.org/",
+   "social": "or-portland-social",
+   "photos": [
+    {
+     "file": "or-portland-1",
+     "w": 1600,
+     "h": 1046,
+     "alt": "Steam locomotive number 2 covered in colored lights, steaming outside the Oregon Rail Heritage Center at night",
+     "cap": "Polson No. 2 lit up for the Holiday Express outside the Oregon Rail Heritage Center."
+    },
+    {
+     "file": "or-portland-2",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "A family in matching red plaid pajamas in front of a lit Christmas tree inside the rail center",
+     "cap": "A family in holiday pajamas by the tree inside the Center."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Express trip from start to finish, from the foundation's own answers.",
+   "source": "https://orhf.org/faqs/",
+   "steps": [
+    {
+     "when": "Getting there",
+     "h": "Leave time for freight trains",
+     "p": "Freight train crossings in the Central Eastside can hold you up for a while, so allow extra time. Parking is free in the Center's lot under the Highway 99 viaduct at 2250 SE Water Avenue."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Check in at Will Call",
+     "p": "You must be checked in 20 minutes before departure to board, and the Will Call desk hands you a souvenir ticket and tells you where to board. Use the Center's restrooms, since the train has none, and buy cocoa, coffee or cookies to carry on."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Climb aboard",
+     "p": "Boarding means seven steps up and a walk of about 85 feet to a seat. Strollers, wheelchairs and other mobility devices stay in the Center while you ride."
+    },
+    {
+     "when": "About 45 minutes",
+     "h": "Steam, the river and Santa",
+     "p": "The logging steam locomotive Polson No. 2 pulls heated vintage cars on a round trip beside the Willamette River, with the train lit up for the holidays. Santa and his elves walk through every car, and photos are welcome."
+    },
+    {
+     "when": "Afterward",
+     "h": "Explore the Center",
+     "p": "Your train ticket includes admission to the Oregon Rail Heritage Center, so stay to see the big locomotives and the gift shop."
+    }
+   ]
+  },
+  "share_pitch": "A 45-minute steam train ride along the Willamette River in Portland, with Santa and his elves walking through the heated cars, plus free entry to the rail center.",
+  "lightframe": true
  }
 }

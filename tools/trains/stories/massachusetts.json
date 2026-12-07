@@ -154,10 +154,104 @@
    "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/?flow=1613060&full-items=yes",
    "https://www.berkshiretrains.org/tickets",
    "https://www.berkshiretrains.org/faqs",
-   "https://tickets.edaville.com/wonderland"
+   "https://tickets.edaville.com/wonderland",
+   "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/?flow=1613060&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/berkshiretrains/items/668665/calendar/?flow=1613060&full-items=yes",
+  "media": {
+   "credit": "Berkshire Scenic Railway Museum",
+   "credit_url": "https://www.berkshiretrains.org/",
+   "social": "ma-adams-social",
+   "photos": [
+    {
+     "file": "ma-adams-1",
+     "w": 1000,
+     "h": 535,
+     "max": 1000,
+     "alt": "Santa walking down the aisle of a red rail car hung with colored Christmas lights and garland",
+     "cap": "Santa makes his way through a decorated car on the Tinseliner."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the museum's FareHarbor booking page (checked December 7, 2026). Prices include fees.",
+   "lap": "Children under 3 ride on a lap for $4.24 in Coach or $5.30 in First Class. There is no room for a lap infant at a table for four.",
+   "cards": [
+    {
+     "name": "Table for Four",
+     "short": "Table",
+     "each": 127.2,
+     "each_label": "per table, up to 4",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A table for a family of four, handy for writing letters to Santa on the way.",
+     "facts": [
+      "Up to 4 passengers",
+      "No room for a lap infant",
+      "All sales final"
+     ]
+    },
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "adult": 37.1,
+     "child": 21.2,
+     "who": "A step up from Coach on the same 75-minute Santa ride; the booking page does not spell out what First Class adds.",
+     "facts": [
+      "Lap infants under 3 are $5.30",
+      "All sales final"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 26.5,
+     "child": 19.08,
+     "badge": "Lowest price",
+     "who": "The standard seat, with the same decorations, music, letters to Santa and gift for each child.",
+     "facts": [
+      "Lap infants under 3 are $4.24",
+      "All sales final"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Tinseliner trip from Adams, from the booking page and the museum's FAQ.",
+   "source": "https://www.berkshiretrains.org/faqs",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Buy online; sales are final",
+     "p": "Buy tickets online, since the museum says these trips sell out and walk-up sales are not guaranteed. Tickets are non-refundable unless the museum cancels."
+    },
+    {
+     "when": "45 minutes before",
+     "h": "Park at the visitor center",
+     "p": "Park at the Adams Visitor Center, 55 Depot Street, and walk the rail trail across Hoosac Street to the platform at 4 Hoosac Street; avoid the mill lot next door. The train has no restrooms, so use the ones at the visitor center first."
+    },
+    {
+     "when": "Check-in",
+     "h": "Pick up tickets in the green railcar",
+     "p": "All tickets are will call, and check-in is in the green railcar on the station platform. Trains leave on time and generally will not wait for late arrivals."
+    },
+    {
+     "when": "Boarding",
+     "h": "Level boarding from a ramp",
+     "p": "The Adams platform has a ramp for level boarding, and the crew will help where they can. The historic cars cannot take standard-width wheelchairs for riders who must stay seated in the chair."
+    },
+    {
+     "when": "About 75 minutes",
+     "h": "Santa rides along",
+     "p": "The diesel train runs the Hoosac Valley line between Adams and North Adams and back, with decorations and holiday music. Children write letters to Santa, and Santa, joined by Mrs. Claus on most dates, visits everyone and gives each child a gift."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute decorated train ride through the Hoosac Valley from Adams where kids write letters to Santa, then meet him and Mrs. Claus and get a gift.",
+  "lightframe": true
  },
  "ma-carver": {
   "lede": "Edaville's Winter Wonderland in Carver is a holiday festival built around a train: every ticket includes rides on the Holiday Express through acres of lights, plus ice skating, carriage rides, ponies and a petting zoo, Santa, an artisan market, live shows and new rides. It is open weekends through December 27, 2026, Fridays 4:00 to 9:00 pm, Saturdays 2:00 to 9:00 pm and Sundays 3:00 to 7:30 pm. General admission is $38.15 a person, fees included. Every December weekend date was open when this page was checked.",

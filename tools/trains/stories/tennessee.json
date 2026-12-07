@@ -52,10 +52,138 @@
   "teaser": "A four-course holiday dinner on vintage railcars in Chattanooga for ages 10 and up, from $280 a table. Only six December dates had tables.",
   "sources": [
    "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
-   "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes"
+   "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
+   "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes"
+  "book": "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
+  "media": {
+   "credit": "Tennessee Valley Railroad Museum",
+   "credit_url": "https://www.tvrail.com/",
+   "social": "tn-chattanooga-christmas-dinner-train-social",
+   "photos": [
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Dining car with white tablecloths, table lamps and Christmas garland along the windows",
+     "cap": "Tables set for dinner in one of the museum's decorated dining cars."
+    },
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-2",
+     "w": 1600,
+     "h": 900,
+     "alt": "Green-painted rail car with booth tables and a lit wreath hanging in the window",
+     "cap": "Booth tables and a lit wreath in a restored green rail car."
+    },
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-3",
+     "w": 1600,
+     "h": 842,
+     "alt": "Side of a vintage passenger car outlined in colored Christmas lights at night",
+     "cap": "A vintage car outlined in colored lights after dark."
+    },
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-4",
+     "w": 1600,
+     "h": 842,
+     "alt": "Long view down a dining car with lamps on every table and garland overhead",
+     "cap": "Looking down the dining car before guests arrive."
+    },
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-5",
+     "w": 1600,
+     "h": 842,
+     "alt": "Table lamp by a train window with colored lights glowing outside",
+     "cap": "A table by the window with Christmas lights outside."
+    },
+    {
+     "file": "tn-chattanooga-christmas-dinner-train-6",
+     "w": 1600,
+     "h": 842,
+     "alt": "Dining car tables with red roses under garland and red bows",
+     "cap": "Roses and garland in another dining car."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Seating options and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Prices are per table or per car, not per person. Gratuity is extra.",
+   "lap": "Recommended for ages 10 and up, though younger guests are allowed. Guests under 16 must be with an adult.",
+   "cards": [
+    {
+     "name": "Dining Car",
+     "short": "Dining Car",
+     "each": 280,
+     "each_label": "per table for 1 or 2",
+     "badge": "Lowest price",
+     "top": true,
+     "who": "The only option with tables for up to four, so it is the one that fits a family with older children.",
+     "facts": [
+      "$375 for a table of 3, $450 for a table of 4",
+      "Your party never shares a table",
+      "Four-course dinner with coffee, tea, lemonade and iced tea"
+     ]
+    },
+    {
+     "name": "Pullman Car Clover Colony",
+     "short": "Pullman",
+     "each": 360,
+     "each_label": "per table for 1 or 2",
+     "who": "A quieter table for two in a separate restored Pullman car, better suited to a couple than a family.",
+     "facts": [
+      "Tables seat two only",
+      "Same four-course dinner",
+      "Separate car from the Dining Car"
+     ]
+    },
+    {
+     "name": "B&O Private Car No. 98",
+     "short": "B&O Private Car",
+     "each": 2600,
+     "each_label": "per car, up to 8",
+     "who": "The whole car for a group of up to eight, offered when available.",
+     "facts": [
+      "Up to 8 guests",
+      "Not recommended for children under 12"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A holiday dinner on the Tennessee Valley Railroad Museum's vintage cars in Chattanooga, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Go to Chattanooga, not Delano",
+     "p": "The dinner train leaves from Grand Junction Depot, 4119 Cromwell Road in Chattanooga; Delano is a different departure for other rides. Call the museum at least 72 hours ahead for allergies or a vegetarian or gluten-free meal."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park free and check in at the tent",
+     "p": "Park in the free lower lot, where golf carts can carry your party up after check-in. Give your reservation name at the Christmas Dinner Train check-in tent in front of the depot; no printed ticket is needed and you get a keepsake boarding pass."
+    },
+    {
+     "when": "Boarding",
+     "h": "Wait to be called to your car",
+     "p": "Stay in the check-in area until staff send you to your assigned car. The cars have steps and are not wheelchair accessible, and the train will not wait for late arrivals."
+    },
+    {
+     "when": "About 2.5 hours",
+     "h": "Four courses through East Chattanooga",
+     "p": "Dinner is bread, soup, a choice of entree and a choice of dessert, with coffee, tea, lemonade and iced tea included. The train rolls slowly through town rather than past scenery, and there is no Santa on board."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "Return to Grand Junction",
+     "p": "The train comes back to Grand Junction Depot about two and a half hours after it left. Gratuity is not included in the table price."
+    }
+   ]
+  },
+  "share_pitch": "A two-and-a-half-hour holiday dinner train from Chattanooga's Grand Junction Depot, with four courses served at your own table in decorated vintage dining cars, best for kids 10 and up.",
+  "lightframe": true
  },
  "tn-chattanooga-holiday-lights-train": {
   "lede": "The Holiday Christmas Lights Train is the Tennessee Valley Railroad Museum's after-Christmas ride: about an hour in enclosed, heated vintage coaches from 4119 Cromwell Road, Chattanooga, through the Missionary Ridge Tunnel and over four historic bridges, with a working turntable demonstration. There is no Santa. It runs December 26, 2026 to January 10, 2027, and every date was bookable when this page was checked.",
@@ -116,10 +244,95 @@
   "teaser": "An hour-long after-Christmas ride through the Missionary Ridge Tunnel with depot lights and a turntable demo, $17 for kids. No Santa.",
   "sources": [
    "https://www.tvrail.com/train-rides/holiday-christmas-light-train/",
-   "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com"
+   "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+   "https://fareharbor.com/embeds/book/tvrail/items/331580/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com"
+  "book": "https://fareharbor.com/embeds/book/tvrail/items/331580/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+  "media": {
+   "credit": "Tennessee Valley Railroad Museum",
+   "credit_url": "https://www.tvrail.com/",
+   "social": "tn-chattanooga-holiday-lights-train-social",
+   "photos": [
+    {
+     "file": "tn-chattanooga-holiday-lights-train-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform shelter at night",
+     "cap": "A light-trimmed coach at the East Chattanooga platform."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "A silver passenger car lined with colored lights next to a lit sign shaped like a toy soldier reading North Pole 3800 miles",
+     "cap": "Coaches trimmed in lights beside a North Pole sign along the line."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-3",
+     "w": 1600,
+     "h": 842,
+     "alt": "Locomotive 606 strung with colored lights at dusk next to a lighted toy soldier figure",
+     "cap": "Locomotive 606 dressed in holiday lights at dusk."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-4",
+     "w": 1600,
+     "h": 842,
+     "alt": "A long covered train platform lined with white lights and a light-up tree at night, with empty tracks",
+     "cap": "The platform shelter strung with white lights at night."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-5",
+     "w": 1600,
+     "h": 842,
+     "alt": "Riders walking along the lit East Chattanooga platform beside a coach trimmed in colored lights",
+     "cap": "Riders stretch their legs on the lit East Chattanooga platform."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-6",
+     "w": 1200,
+     "h": 631,
+     "max": 1200,
+     "alt": "A group of people watching the turntable area outlined with white lights at night",
+     "cap": "Riders watch the turntable, lit up for the season."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Lights Train evening from start to finish, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/tvrail/items/331580/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Eat first and dress in layers",
+     "p": "Outside food and drinks are not allowed on board unless someone has special dietary needs. Hot cocoa, coffee and baked treats are sold at the Depot Deli, and you will be outside at the stops, so wear warm layers."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Check in at Grand Junction Depot",
+     "p": "Check in at the main entrance of Grand Junction Depot, 4119 Cromwell Road, with your confirmation and a photo ID. Use the depot restrooms, since there are none on the train, and note that trains cannot wait for late arrivals."
+    },
+    {
+     "when": "Boarding",
+     "h": "Pick your own seats",
+     "p": "Seats are first come, first served, so arrive early if your group wants to sit together. Boarding is up steps, strollers may need to be folded, and the coaches cannot take wheelchairs."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Lights, a tunnel and a turntable",
+     "p": "The six-mile round trip in heated vintage coaches has holiday music and storytelling, passes through Missionary Ridge Tunnel and crosses historic bridges. At East Chattanooga you watch the turntable work before reboarding."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "Return to Grand Junction",
+     "p": "The train brings you back to Grand Junction Depot. Lights are at the depots and along parts of the route, and there is no Santa on this after-Christmas ride."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long evening ride in heated vintage coaches from Chattanooga's Grand Junction Depot, with holiday lights at the depots, music and stories, a trip through Missionary Ridge Tunnel and a turntable demonstration.",
+  "lightframe": true
  },
  "tn-chattanooga": {
   "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When this page was checked, the booking calendar still had seats on December 3, 4, 5, 11, 18, 21, 22 and 23; the weekend dates of December 6, 12, 13, 19 and 20 were full. Book one of those weekdays now, or join the waitlist for a full departure.",
@@ -179,10 +392,143 @@
   "sources": [
    "https://www.tvrail.com/train-rides/north-pole-limited/",
    "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
-   "https://www.tvrail.com/train-rides/hiwassee-holiday-train/"
+   "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
+   "https://fareharbor.com/embeds/book/tvrail/items/257268/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com"
+  "book": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+  "media": {
+   "credit": "Tennessee Valley Railroad Museum",
+   "credit_url": "https://www.tvrail.com/",
+   "social": "tn-chattanooga-social",
+   "photos": [
+    {
+     "file": "tn-chattanooga-1",
+     "w": 1052,
+     "h": 553,
+     "max": 1052,
+     "alt": "A train platform at night lined with white lights under a North Pole sign, with inflatable snowmen and a train on the left",
+     "cap": "The North Pole stop lit up at night."
+    },
+    {
+     "file": "tn-chattanooga-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "Inside a vintage coach decorated with garland, a small tree, a fireplace and giant ornaments beside rows of seats",
+     "cap": "A North Pole Limited railcar decorated for Christmas."
+    },
+    {
+     "file": "tn-chattanooga-3",
+     "w": 1600,
+     "h": 841,
+     "alt": "Santa waving under an arch of red, white and blue lights with a lit stop in the background at night",
+     "cap": "Santa waves from under a lighted arch near the train."
+    },
+    {
+     "file": "tn-chattanooga-4",
+     "w": 1076,
+     "h": 566,
+     "max": 1076,
+     "alt": "Santa leaning over a seat to talk with a young boy by the train window",
+     "cap": "Santa stops at each seat to visit families on board."
+    },
+    {
+     "file": "tn-chattanooga-5",
+     "w": 1600,
+     "h": 842,
+     "alt": "Wrapped chocolate chip cookies with North Pole Limited stickers",
+     "cap": "Each ticketed guest gets a chocolate chip cookie with hot chocolate."
+    },
+    {
+     "file": "tn-chattanooga-6",
+     "w": 1600,
+     "h": 842,
+     "alt": "Two conductors with lanterns, helpers in reindeer antlers and a reindeer mascot outside the depot",
+     "cap": "Conductors and holiday helpers greet riders at the depot."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the Tennessee Valley Railroad Museum's North Pole Limited page (checked December 7, 2026). Private table prices are for the whole party of up to four, not per person.",
+   "lap": "Babies under 1 ride free on a lap, without a seat, cocoa, cookie or bell.",
+   "cards": [
+    {
+     "name": "Elves & Bells",
+     "short": "Elves & Bells",
+     "each": 175,
+     "each_label": "for a party of 4 (day only)",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A family of four gets its own table in a vintage dining car for a little more than four Traditional day seats, with a longer visit from Santa.",
+     "facts": [
+      "Day trains only",
+      "$100 for 1 to 2 guests, $145 for 3",
+      "Private table in a dining car",
+      "Cocoa, cookie, boarding pass, ornament and bell"
+     ]
+    },
+    {
+     "name": "Traditional",
+     "short": "Traditional",
+     "each": 38,
+     "each_label": "per person, day trains",
+     "badge": "Lowest price",
+     "who": "Assigned seats in a decorated, heated vintage coach with the full program: cocoa, a cookie, a story, carols and Santa at your seat.",
+     "facts": [
+      "$45 per person on evening trains",
+      "Priced for everyone age 1 and up",
+      "One ornament per family and a bell per ticketed child"
+     ]
+    },
+    {
+     "name": "Santa's Private Car",
+     "short": "Private Car",
+     "each": 240,
+     "each_label": "for a party of 4, day trains",
+     "who": "A reserved set of four facing seats in Santa's decorated car, with extra time with Santa and a few more keepsakes.",
+     "facts": [
+      "$190 for 1 to 2 guests, $205 for 3 by day",
+      "Evening: $230, $240 or $280 by party size",
+      "Souvenir cocoa cup and a storybook for the family"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Limited trip from start to finish, from the museum's ride page and booking page.",
+   "source": "https://www.tvrail.com/train-rides/north-pole-limited/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Check the details that matter",
+     "p": "Historic railcars have limited accessibility and are boarded by steps, so contact the museum before booking if anyone needs help. Cocoa and cookies are served, so ask about ingredients ahead of time if someone has a food allergy."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Check in at the Ticket Tent",
+     "p": "Check in at the Ticket Tent at Grand Junction Depot, 4119 Cromwell Road, at least 30 minutes early to allow for parking. Trains leave on time and cannot wait for late arrivals."
+    },
+    {
+     "when": "Boarding",
+     "h": "Find your assigned seats",
+     "p": "The museum assigns seats and keeps everyone on one booking together. Strollers may need to be folded to board."
+    },
+    {
+     "when": "About 75 minutes on board",
+     "h": "Cocoa, a story and Santa",
+     "p": "Hosts bring hot chocolate and a cookie, then there is a story, carols and music. At the North Pole you stay seated while Santa comes aboard to greet each family and pose for photos, so have a phone or camera ready."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "Ride back to Grand Junction",
+     "p": "More music plays on the trip back to Grand Junction Depot. The lights are mostly near the depot and the North Pole, not all along the route."
+    }
+   ]
+  },
+  "share_pitch": "A 75-minute ride from Chattanooga's Grand Junction Depot in a decorated, heated vintage coach, with cocoa, a cookie, a story and carols, and Santa coming to your seat at the North Pole.",
+  "lightframe": true
  },
  "tn-delano-hiwassee-holiday": {
   "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. It runs December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and every date still had seats when this page was checked.",
@@ -238,10 +584,140 @@
   "sources": [
    "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
    "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
-   "https://www.tvrail.com/train-rides/north-pole-limited/"
+   "https://www.tvrail.com/train-rides/north-pole-limited/",
+   "https://fareharbor.com/embeds/book/tvrail/items/262994/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com"
+  "book": "https://fareharbor.com/embeds/book/tvrail/items/262994/calendar/?ref=https%3A%2F%2Fwww.tvrail.com",
+  "media": {
+   "credit": "Tennessee Valley Railroad Museum",
+   "credit_url": "https://www.tvrail.com/",
+   "social": "tn-delano-hiwassee-holiday-social",
+   "photos": [
+    {
+     "file": "tn-delano-hiwassee-holiday-1",
+     "w": 1093,
+     "h": 575,
+     "max": 1093,
+     "alt": "Santa leaning in to talk with riders in a dome car hung with garland",
+     "cap": "Santa visits riders in a dome car on the Hiwassee Holiday."
+    },
+    {
+     "file": "tn-delano-hiwassee-holiday-2",
+     "w": 1452,
+     "h": 764,
+     "alt": "Santa looking out an open train door at a sunny field and wooded hills",
+     "cap": "Santa watches the countryside go by from the train door."
+    },
+    {
+     "file": "tn-delano-hiwassee-holiday-3",
+     "w": 1452,
+     "h": 764,
+     "alt": "An elf carrying a tray of chocolate milk down the aisle of a decorated coach",
+     "cap": "An elf brings chocolate milk down the coach aisle."
+    },
+    {
+     "file": "tn-delano-hiwassee-holiday-4",
+     "w": 1600,
+     "h": 841,
+     "alt": "A conductor in a top hat standing with Santa inside a passenger car",
+     "cap": "The conductor and Santa inside one of the coaches."
+    },
+    {
+     "file": "tn-delano-hiwassee-holiday-5",
+     "w": 1452,
+     "h": 764,
+     "alt": "Santa and Mrs. Claus with riders by a window overlooking a river",
+     "cap": "Santa and Mrs. Claus pose with riders beside a river view."
+    },
+    {
+     "file": "tn-delano-hiwassee-holiday-6",
+     "w": 1452,
+     "h": 764,
+     "alt": "Santa bending to greet a small child seen from behind in a green coach seat",
+     "cap": "Santa stops at a seat to say hello."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Seat classes and prices on the Tennessee Valley Railroad Museum's FareHarbor booking page (checked December 7, 2026). Every rider age 1 and up pays the same price for a class.",
+   "lap": "Babies under 1 ride free on a lap, but get no seat, cookie, milk or bell.",
+   "cards": [
+    {
+     "name": "Holly Class, Dome",
+     "short": "Holly Dome",
+     "each": 45,
+     "each_label": "per seat, age 1 and up",
+     "badge": "Best view",
+     "top": true,
+     "who": "Families who want a premium seat in a dome car for the trip through the gorge, if everyone can manage the steps up.",
+     "facts": [
+      "Premium dome seating",
+      "A keepsake ornament with premium seats",
+      "Not recommended for anyone with limited mobility"
+     ]
+    },
+    {
+     "name": "Holly Class, Observation or Lounge",
+     "short": "Holly Obs/Lounge",
+     "each": 45,
+     "each_label": "per seat, age 1 and up",
+     "who": "The other premium seats, in an observation or lounge car, at the same price as the dome.",
+     "facts": [
+      "Observation or lounge seating",
+      "Same cookie, milk, bell and Santa visit",
+      "Holly cars have extra access limits"
+     ]
+    },
+    {
+     "name": "Mistletoe Class",
+     "short": "Mistletoe",
+     "each": 30,
+     "each_label": "per seat, age 1 and up",
+     "badge": "Lowest price",
+     "who": "The standard heated coach seat, with the same Santa visit, treats and keepsakes.",
+     "facts": [
+      "Assigned seats; one booking sits together",
+      "Cookie, chocolate milk, letter kit and bell"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "Santa's Hiwassee Holiday from Delano, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/tvrail/items/262994/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Drive to Delano, leave the stroller",
+     "p": "This train leaves from 9406 Highway 411 in Delano, not from the Chattanooga depot. Strollers are not allowed on board, so leave them in the car, and plan your own ride home since rideshares there are scarce."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Check in and wait outside",
+     "p": "Arrive at least 30 minutes early with your confirmation. Boarding can mean waiting outdoors, so dress the children warmly; the coaches themselves are heated."
+    },
+    {
+     "when": "Boarding",
+     "h": "Find your assigned seats",
+     "p": "Seats are assigned and everyone on one booking sits together. Restrooms are on the train, usually no more than one car away."
+    },
+    {
+     "when": "About an hour",
+     "h": "Letters, cookies and Santa",
+     "p": "The train heads into the Hiwassee River Gorge while children fill in a letter to Santa over a chocolate chip cookie and chocolate milk. Santa comes through the coaches for a visit and photos."
+    },
+    {
+     "when": "Back in Delano",
+     "h": "Home with a bell",
+     "p": "The train returns to the Delano boarding spot. Each ticketed rider keeps a holiday bell and a keepsake boarding pass."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long Santa train from Delano into the Hiwassee River Gorge, where kids write a letter to Santa over a cookie and chocolate milk before he visits the coach.",
+  "lightframe": true
  },
  "tn-knoxville": {
   "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When this page was checked, every remaining departure in the Three Rivers Rambler's booking calendar, December 5, 6, 12, 13 and 18 to 23, was no longer available The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which still had seats on every date.",
@@ -302,10 +778,66 @@
   "sources": [
    "https://www.threeriversrambler.com/christmastix",
    "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/?full-items=no&flow=no",
-   "https://www.tvrail.com/train-rides/hiwassee-holiday-train/"
+   "https://www.tvrail.com/train-rides/hiwassee-holiday-train/",
+   "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/?full-items=no&flow=no"
+  "book": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/?full-items=no&flow=no",
+  "media": {
+   "credit": "Three Rivers Rambler",
+   "credit_url": "https://www.threeriversrambler.com/",
+   "social": "tn-knoxville-social",
+   "photos": [
+    {
+     "file": "tn-knoxville-1",
+     "w": 1600,
+     "h": 2000,
+     "alt": "Santa waving from the front of black steam locomotive No. 154 under a blue sky",
+     "cap": "Santa waves from the front of steam engine No. 154."
+    },
+    {
+     "file": "tn-knoxville-2",
+     "w": 1600,
+     "h": 2000,
+     "alt": "Santa standing on gravel beside the large driving wheels of a steam locomotive, waving",
+     "cap": "Santa beside the wheels of the Rambler's steam engine."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Christmas Lantern Express trip from the Three Rivers Rambler depot, from the booking page and the railroad's Christmas page.",
+   "source": "https://fareharbor.com/embeds/book/threeriversrambler/items/335543/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "No printed ticket needed",
+     "p": "Tickets are non-refundable; if you are ill and cancel at least 48 hours ahead you get a voucher good for a year. You do not need to print anything, because the crew checks you in on an electronic roster."
+    },
+    {
+     "when": "When you arrive",
+     "h": "Park free by the depot",
+     "p": "Free parking is next to the depot at 2560 University Commons Way. The railroad warns that some GPS units do not find this address, so check directions before you leave."
+    },
+    {
+     "when": "20 minutes before",
+     "h": "Check in and board",
+     "p": "Check in on the roster at the depot, and boarding starts 20 minutes before departure. Dress in layers so you can spend time in the covered open-air car."
+    },
+    {
+     "when": "About two hours",
+     "h": "Cocoa, a story and a visitor in red",
+     "p": "On the ride through Knoxville everyone gets hot chocolate and gingerbread men, and local celebrities read The Christmas Lantern by Karen C. Bishop aloud. Santa comes through the train, heaters run on colder days, and concessions are sold on board."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "A round trip",
+     "p": "The train runs rain, shine or snow and brings you back to the depot where you parked."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour Christmas train ride from Knoxville's Three Rivers Rambler depot with hot chocolate, gingerbread men, a celebrity reading a Christmas story and a visit from Santa.",
+  "lightframe": true
  },
  "tn-nashville": {
   "lede": "The Tennessee Central Railway Museum's Santa Express in Nashville is sold out for 2026: the museum's own schedule marks the December 5, 12 and 19 trains Sold Out, and the November 28 train has run. The ride is 90 minutes with no stop along the way. If you still want a Santa train in Tennessee this year, the Tennessee Valley Railroad Museum's Santa's Hiwassee Holiday from Delano still had seats on every date.",

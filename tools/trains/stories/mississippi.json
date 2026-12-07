@@ -72,10 +72,40 @@
    "https://traintastic.com/events/holiday-lights/",
    "https://traintastic.com/holiday-events-gulfport/",
    "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539",
-   "https://traintastic.com/"
+   "https://traintastic.com/",
+   "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539"
+  "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Lights evening at TrainTastic, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/",
+   "steps": [
+    {
+     "when": "5:30 pm",
+     "h": "Doors open and check-in starts",
+     "p": "Check-in begins at 5:30 pm at the museum, 615 Pass Road in Gulfport, after the staff set up following regular hours. Children under 18 must stay with a parent or guardian the whole evening."
+    },
+    {
+     "when": "Through the evening",
+     "h": "Go at your own pace",
+     "p": "Activities run all night, so there is no set order. Your ticket covers after-hours museum admission, an outdoor holiday train ride, pedal cars, holiday crafts, hot chocolate and s'mores."
+    },
+    {
+     "when": "During your visit",
+     "h": "Photos with Santa",
+     "p": "Professional photography with Santa is included. Printed photos and keepsakes are sold in the gift shop, and a VIP photo pass can be added when you buy tickets."
+    },
+    {
+     "when": "By 7:30 pm",
+     "h": "Last call for tickets and s'mores",
+     "p": "Ticket sales stop at 7:30 pm each night and the s'mores station closes then too, so arrive earlier if s'mores are a must."
+    }
+   ]
+  },
+  "share_pitch": "An evening at Gulfport's TrainTastic museum with more than 2 million lights, an outdoor train ride, Santa photos, crafts, hot chocolate and s'mores, at your own pace.",
+  "lightframe": true
  },
  "ms-gulfport": {
   "lede": "The Polar Experience at TrainTastic, the model railroad museum at 615 Pass Road, Gulfport, is a pajama night with train rides, including the outdoor train, a visit with Santa and a 6:00 pm bell ceremony in which Santa calls each child by name for a keepsake bell. It runs 5:30 to 8:00 pm. When this page was checked, the three Sunday nights, December 6, 13 and 20, were sold out, and only Thursday, December 10 and Thursday, December 17 could still be booked.",
@@ -149,9 +179,39 @@
    "https://traintastic.com/2026/11/10/what-is-the-polar-experience-at-traintastic-and-why-do-families-love-it/",
    "https://traintastic.com/holiday-events-gulfport/",
    "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
-   "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539"
+   "https://fareharbor.com/embeds/book/traintasticmuseum/items/674851/?full-items=yes&flow=1326539",
+   "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539"
+  "book": "https://fareharbor.com/embeds/book/traintasticmuseum/items/676033/?full-items=yes&flow=1326539",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Polar Experience night at TrainTastic, from the museum's booking page and its own guide to the evening.",
+   "source": "https://traintastic.com/2026/11/10/what-is-the-polar-experience-at-traintastic-and-why-do-families-love-it/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pajamas and sliding socks",
+     "p": "Pajamas are the dress code. Bring socks for sock skating, shoes that slip off easily, and a warm layer for the outdoor train."
+    },
+    {
+     "when": "5:30 pm",
+     "h": "Arrive early",
+     "p": "The night runs 5:30 to 8:00 pm at 615 Pass Road, Gulfport. The museum suggests arriving early so little ones can settle in before the 6:00 pm ceremony."
+    },
+    {
+     "when": "6:00 pm",
+     "h": "Santa's bell ceremony",
+     "p": "Santa calls each taking-part child by name to receive a keepsake bell. Infants with a free ticket can come along but do not get a bell or join the ceremony."
+    },
+    {
+     "when": "Rest of the evening",
+     "h": "Trains, crafts and cocoa",
+     "p": "Families go at their own pace: train rides including the outdoor train, sock skating, a holiday craft, hot cocoa and s'mores, and a visit with Santa. You leave with a free 6 by 8 family photo plus the digital photos."
+    }
+   ]
+  },
+  "share_pitch": "A pajama night at Gulfport's model train museum with train rides, including an outdoor train, sock skating, cocoa and s'mores, and Santa calling each child up for a keepsake bell.",
+  "lightframe": true
  }
 }
