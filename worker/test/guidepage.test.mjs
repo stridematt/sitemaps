@@ -5,11 +5,11 @@ import { readFileSync, existsSync } from 'node:fs';
 const ce = (f) => new URL('../../tools/ce/' + f, import.meta.url);
 let DatabaseSync = null; try { ({ DatabaseSync } = await import('node:sqlite')); } catch (e) { }
 if (!DatabaseSync || !existsSync(ce('out/new-york-ny.sql')) || !existsSync(ce('out/brooklyn-ny.sql')) || !existsSync(ce('out/profiles.sql'))) { console.log('skip guide page tests (node:sqlite or tools/ce/out not here)'); process.exit(0); }
-const { renderGuidePage, cityGuideLayer, tidyGuidePost, NYC_GUIDE } = await import('../src/city-guide-edge.js');
+const { renderGuidePage, renderStatePage, cityGuideLayer, tidyGuidePost, NYC_GUIDE } = await import('../src/city-guide-edge.js');
 const { applyChurchPage, renderChurchPage } = await import('../src/church-edge.js');
 const { GUIDE_TRADITIONS } = await import('../src/guide-page.js');
 const db = new DatabaseSync(':memory:');
-for (const f of ['schema.sql', 'out/new-york-ny.sql', 'out/brooklyn-ny.sql']) db.exec(readFileSync(ce(f), 'utf8'));
+for (const f of ['schema.sql', 'out/new-york-ny.sql', 'out/brooklyn-ny.sql', 'out/bronx-ny.sql']) if (existsSync(ce(f))) db.exec(readFileSync(ce(f), 'utf8'));
 db.exec('PRAGMA foreign_keys = OFF'); for (const f of ['out/videos.sql', 'out/profiles.sql']) db.exec(readFileSync(ce(f), 'utf8'));
 const stmt = (sql, args = []) => ({ bind: (...a) => stmt(sql, a), first: async () => db.prepare(sql).get(...args) || null, all: async () => ({ results: db.prepare(sql).all(...args) }), _run: () => ({ results: db.prepare(sql).all(...args) }) });
 const env = { EVENTS_DB: { prepare: (s) => stmt(s), batch: async (l) => l.map((s) => s._run()) } };
@@ -25,7 +25,7 @@ const SQSP = '<html><head><title>old</title><meta name="description" content="ol
   assert.ok(r.head.description.length <= 155, r.head.description);
   assert.equal(r.h1, 'Christmas Eve Services in New York City (2026)');
   const g = graph(r), ev = g.filter((x) => x['@type'] === 'Event');
-  assert.equal(ev.length, db.prepare("SELECT count(*) n FROM ce_services s JOIN ce_churches c USING(church_id) WHERE c.city_id='new-york-ny' AND c.status='live' AND s.verified=1 AND s.season=2026 AND s.service_date IN ('2026-12-24','2026-12-25')").get().n);
+  assert.equal(ev.length, db.prepare("SELECT count(*) n FROM ce_services s JOIN ce_churches c USING(church_id) WHERE c.city_id IN ('new-york-ny','brooklyn-ny','bronx-ny') AND c.status='live' AND s.verified=1 AND s.season=2026 AND s.service_date IN ('2026-12-24','2026-12-25')").get().n);
   assert.ok(ev.every((e) => /-05:00$/.test(e.startDate) && e.location && e.location.address && e.image && e.organizer && e['@id'].startsWith('https://www.rallytakesthetrain.com/christmas-eve-services/new-york-ny#svc-')), 'same Event ids as the church pages');
   for (const t of ['CollectionPage', 'BreadcrumbList', 'ItemList', 'FAQPage']) assert.ok(g.some((x) => x['@type'] === t), t);
   assert.ok(!/saint-augustine-saint-francis-xavier-roman-catholic|Expatriate Church/.test(r.block), 'hidden duplicates are not listed');
@@ -34,6 +34,31 @@ const SQSP = '<html><head><title>old</title><meta name="description" content="ol
   const out = applyChurchPage(SQSP, r, '');
   assert.ok(out && !out.includes('itemPagination') && !out.includes('Written by') && !out.includes('"Article"') && (out.match(/<h1\b/g) || []).length === 1, 'no Squarespace post header, footer or Article schema; one h1');
   ok('NYC guide: query-led head, every confirmed service as an Event, no duplicates, no Squarespace chrome');
+}
+{
+  // midnight Masses (Dec 25, 12:00 AM) close Christmas Eve night; the Bronx list's confirmed churches join the NYC guide; the at-a-glance box
+  const r = await renderGuidePage(env, city('new-york-ny'), null, prof('new-york-ny'));
+  const g = graph(r), ev = g.filter((x) => x['@type'] === 'Event');
+  const stp = ev.find((e) => /St. Patrick's Cathedral$/.test(e.name) && /Midnight/.test(e.name));
+  assert.ok(stp && stp.startDate === '2026-12-25T00:00:00-05:00' && /^Christmas Eve /.test(stp.name), 'midnight Mass keeps its real start in the schema');
+  assert.match(r.block, /<time datetime="2026-12-25T00:00:00-05:00">Midnight<\/time>/);
+  assert.ok(r.block.indexOf('>Midnight</time>') > r.block.indexOf('id="cg-p3"') && r.block.indexOf('>Midnight</time>') < r.block.indexOf('id="cg-d"'), 'listed at the end of Christmas Eve, not under Christmas Day');
+  if (existsSync(ce('out/bronx-ny.sql'))) assert.match(r.block, /Holy Rosary/, 'confirmed Bronx churches are on the NYC guide');
+  assert.match(r.block, /id="cg-next"[^>]*data-from="2026-12-24T06:00:00-05:00"/); assert.match(r.block, /href="#cg-p1"/);
+  assert.match(r.block, /to midnight Eastern/);
+  ok('NYC guide: midnight Masses on Christmas Eve night, other boroughs, at a glance');
+}
+if (existsSync(ce('out/bronx-ny.sql'))) {
+  const sp = prof('state-ny'), r = await renderStatePage(env, sp), g = graph(r);
+  assert.ok(r.head.title.length <= 60 && r.head.description.length <= 155, r.head.title + ' | ' + r.head.description);
+  const list = g.find((x) => x['@type'] === 'ItemList');
+  assert.equal(list.itemListElement.length, sp.cities.length);
+  for (const t of ['CollectionPage', 'BreadcrumbList', 'FAQPage']) assert.ok(g.some((x) => x['@type'] === t), t);
+  assert.match(r.block, /id="st-m"/); assert.match(r.block, /href="\/christmas-eve-services\/bronx-ny"/);
+  assert.ok(!/[–—!]|magical/i.test(r.block.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, '')), 'voice');
+  const out = applyChurchPage(SQSP, r, '');
+  assert.ok(out && (out.match(/<h1\b/g) || []).length === 1, 'one h1');
+  ok('New York state page: boroughs, midnight Mass, every city guide');
 }
 {
   const r = await renderGuidePage(env, city('new-york-ny'), { key: 'catholic', label: GUIDE_TRADITIONS.catholic, path: '/christmas-eve-services/new-york-ny-catholic' }, prof('new-york-ny'));

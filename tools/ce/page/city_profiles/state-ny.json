@@ -1,0 +1,161 @@
+{
+ "format": "city-profile",
+ "city_id": "state-ny",
+ "crumb_name": "New York",
+ "state": "New York",
+ "guide_path": "/christmas-eve-services/new-york",
+ "nyc": [
+  "new-york-ny",
+  "brooklyn-ny",
+  "bronx-ny"
+ ],
+ "cities": [
+  {
+   "name": "Albany",
+   "path": "/christmas-eve-services/albany-ny",
+   "listed": 8
+  },
+  {
+   "name": "Binghamton",
+   "path": "/christmas-eve-services/binghamton-ny",
+   "listed": 14
+  },
+  {
+   "name": "Bohemia",
+   "path": "/christmas-eve-services/bohemia-ny",
+   "listed": 3
+  },
+  {
+   "name": "Brewerton",
+   "path": "/christmas-eve-services/brewerton-ny",
+   "listed": 4
+  },
+  {
+   "name": "Bronx",
+   "path": "/christmas-eve-services/bronx-ny",
+   "listed": 66
+  },
+  {
+   "name": "Brooklyn",
+   "path": "/christmas-eve-services/brooklyn-ny",
+   "listed": 90
+  },
+  {
+   "name": "Buffalo",
+   "path": "/christmas-eve-services/buffalo-ny",
+   "listed": 25
+  },
+  {
+   "name": "Croton Falls",
+   "path": "/christmas-eve-services/croton-falls-ny",
+   "listed": 6
+  },
+  {
+   "name": "Dansville",
+   "path": "/christmas-eve-services/dansville-ny",
+   "listed": 3
+  },
+  {
+   "name": "Endicott",
+   "path": "/christmas-eve-services/endicott-ny",
+   "listed": 9
+  },
+  {
+   "name": "Hewlett",
+   "path": "/christmas-eve-services/hewlett-ny",
+   "listed": 7
+  },
+  {
+   "name": "Jamestown",
+   "path": "/christmas-eve-services/jamestown-ny",
+   "listed": 9
+  },
+  {
+   "name": "Manlius",
+   "path": "/christmas-eve-services/manlius-ny",
+   "listed": 5
+  },
+  {
+   "name": "Mineola",
+   "path": "/christmas-eve-services/mineola-ny",
+   "listed": 9
+  },
+  {
+   "name": "Morrisville",
+   "path": "/christmas-eve-services/morrisville-ny",
+   "listed": 3
+  },
+  {
+   "name": "New Hartford",
+   "path": "/christmas-eve-services/new-hartford-ny",
+   "listed": 7
+  },
+  {
+   "name": "New York City",
+   "path": "/christmas-eve-services/new-york-ny",
+   "listed": 34
+  },
+  {
+   "name": "Orangeburg",
+   "path": "/christmas-eve-services/orangeburg-ny",
+   "listed": 5
+  },
+  {
+   "name": "Pleasantville",
+   "path": "/christmas-eve-services/pleasantville-ny",
+   "listed": 5
+  },
+  {
+   "name": "Rochester",
+   "path": "/christmas-eve-services/rochester-ny",
+   "listed": 17
+  },
+  {
+   "name": "Saratoga Springs",
+   "path": "/christmas-eve-services/saratoga-springs-ny",
+   "listed": 11
+  },
+  {
+   "name": "Southold",
+   "path": "/christmas-eve-services/southold-ny",
+   "listed": 12
+  },
+  {
+   "name": "Stony Point",
+   "path": "/christmas-eve-services/stony-point-ny",
+   "listed": 3
+  },
+  {
+   "name": "Syracuse",
+   "path": "/christmas-eve-services/syracuse-ny",
+   "listed": 7
+  },
+  {
+   "name": "Tappan",
+   "path": "/christmas-eve-services/tappan-ny",
+   "listed": 5
+  },
+  {
+   "name": "Utica",
+   "path": "/christmas-eve-services/utica-ny",
+   "listed": 13
+  },
+  {
+   "name": "Wantagh",
+   "path": "/christmas-eve-services/wantagh-ny",
+   "listed": 3
+  },
+  {
+   "name": "West Islip",
+   "path": "/christmas-eve-services/west-islip-ny",
+   "listed": 5
+  },
+  {
+   "name": "Yonkers",
+   "path": "/christmas-eve-services/yonkers-ny",
+   "listed": 19
+  }
+ ],
+ "cities_note": "Churches listed on each city's own guide, as of November 16, 2026",
+ "guide_design": "edge1"
+}

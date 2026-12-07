@@ -205,5 +205,9 @@
     "catholic",
     "episcopal"
   ],
-  "guide_design": "edge1"
+  "guide_design": "edge1",
+  "also_cities": [
+    "brooklyn-ny",
+    "bronx-ny"
+  ]
 }

@@ -911,6 +911,666 @@
     "indexable": 0
    },
    "verified_on": "2026-12-07"
+  },
+  "st-patricks-cathedral-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://saintpatrickscathedral.org/2026-christmas-schedule",
+     "note": "Read Dec 7, 2026: the cathedral's 2026 Christmas and New Year's Mass schedule (posted as an image on this page)"
+    },
+    {
+     "url": "https://saintpatrickscathedral.org/christmas-midnight-mass-lottery",
+     "note": "Midnight Mass tickets"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:30",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": "Livestreamed. No ticket required"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "Archbishop Ronald Hicks, celebrant. Tickets required, and the cathedral says no tickets remain. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "07:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:15",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "13:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "17:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": "No ticket required"
+    }
+   ],
+   "church": {
+    "name": "St. Patrick's Cathedral",
+    "short_name": "St. Patrick's Cathedral",
+    "street": "Fifth Avenue at 50th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10022",
+    "lat": 40.7586117,
+    "lng": -73.9761953,
+    "phone": "(212) 753-2261",
+    "website": "https://saintpatrickscathedral.org/",
+    "denomination": "catholic",
+    "area": "Midtown"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "church-of-st-francis-of-assisi-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://stfrancisnyc.org/",
+     "note": "Read Dec 7, 2026: 'Christmas at St. Francis of Assisi' on the parish home page lists the Christmas Eve and Christmas Day Masses"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "17:30",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:30",
+     "end": null,
+     "name": "Christmas Eve Mass in Korean",
+     "tags": [],
+     "note": null,
+     "lang": "ko"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:15",
+     "end": null,
+     "name": "Christmas Day Mass in Korean",
+     "tags": [],
+     "note": null,
+     "lang": "ko"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Church of St. Francis of Assisi",
+    "short_name": "St. Francis of Assisi",
+    "street": "135 West 31st Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10001",
+    "lat": 40.7488781,
+    "lng": -73.9905785,
+    "phone": "(212) 736-8500",
+    "website": "https://stfrancisnyc.org/",
+    "denomination": "catholic",
+    "area": "Midtown"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "church-of-st-francis-xavier-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://sfxavier.org/2026/11/holiday-schedule/",
+     "note": "Read Dec 7, 2026: the parish Holiday Schedule post (Nov 24, 2026)"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family",
+      "carols"
+     ],
+     "note": "Carols from 3:15 PM. Livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Christmas Eve Night Mass",
+     "tags": [
+      "carols",
+      "communion"
+     ],
+     "note": "Carols from 10:00 PM. Livestreamed"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "11:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "The Church of St. Francis Xavier",
+    "short_name": "St. Francis Xavier",
+    "street": "46 West 16th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10011",
+    "lat": 40.7382085,
+    "lng": -73.9951897,
+    "phone": "(212) 627-2100",
+    "website": "https://sfxavier.org/",
+    "denomination": "catholic",
+    "area": "Chelsea"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "church-of-st-vincent-ferrer-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
+     "note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Sung Mass",
+     "tags": [],
+     "note": "Rosary and Vespers at 5:15 PM"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "21:30",
+     "end": null,
+     "name": "Christmas Eve Solemn Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "Prelude music from 9:10 PM; George Malcolm's Missa ad Praesepe and motets by Poulenc"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Solemn Mass in Latin",
+     "tags": [
+      "communion"
+     ],
+     "note": "Dominican Rite Mass in Latin, with Haydn's Theresienmesse and chamber orchestra"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Low Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:30",
+     "end": null,
+     "name": "Christmas Day Sung Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Solemn Mass",
+     "tags": [],
+     "note": "Wood's Mass in F"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Day Low Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Church of St. Vincent Ferrer",
+    "short_name": "St. Vincent Ferrer",
+    "street": "869 Lexington Avenue",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10065",
+    "lat": 40.7663606,
+    "lng": -73.9648519,
+    "phone": "(212) 744-2080",
+    "website": "https://www.svsc.info/",
+    "denomination": "catholic",
+    "area": "Lenox Hill, Upper East Side"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "church-of-st-catherine-of-siena-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://www.svsc.info/s/Christmas-Schedule-Booklet-2026-fcsj.pdf",
+     "note": "Read Dec 7, 2026: the parish's 2026 Advent and Christmas Schedule booklet (St. Catherine's is the parish's second church)"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Sung Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Sung Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Day Low Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Church of St. Catherine of Siena",
+    "short_name": "St. Catherine of Siena",
+    "street": "411 East 68th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10065",
+    "lat": 40.765384,
+    "lng": -73.9571372,
+    "phone": "(212) 744-2080",
+    "website": "https://www.svsc.info/",
+    "denomination": "catholic",
+    "area": "Lenox Hill, Upper East Side"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "st-peters-church-barclay-street-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://spcolr.org/events",
+     "note": "Read Dec 7, 2026: the parish events list (Christmas Eve, Thursday, December 24, 2026) and its Nativity of Our Lord Mass times"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:00",
+     "end": null,
+     "name": "Mass in the Night (Midnight Mass)",
+     "tags": [
+      "communion"
+     ],
+     "note": "No Christmas Eve Masses at Our Lady of Victory"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "St. Peter's Church (Barclay Street)",
+    "short_name": "St. Peter's, Barclay Street",
+    "street": "22 Barclay Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10007",
+    "lat": 40.7124833,
+    "lng": -74.0095306,
+    "phone": "(212) 233-8355",
+    "website": "https://spcolr.org/",
+    "denomination": "catholic",
+    "area": "Financial District"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "holy-name-of-jesus-church-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://www.holynamenyc.org/",
+     "note": "Read Dec 7, 2026: the parish Mass Times panel lists Christmas Eve and the Nativity of Our Lord"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Vigil Mass of Christmas",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "In English, Spanish and French. Caroling in church from 11:00 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "13:30",
+     "end": null,
+     "name": "Christmas Day Mass in French",
+     "tags": [],
+     "note": null,
+     "lang": "fr"
+    }
+   ],
+   "church": {
+    "name": "Holy Name of Jesus Church",
+    "short_name": "Holy Name of Jesus",
+    "street": "207 West 96th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10025",
+    "lat": 40.7944773,
+    "lng": -73.9706343,
+    "phone": "(212) 749-0276",
+    "website": "https://www.holynamenyc.org/",
+    "denomination": "catholic",
+    "area": "Upper West Side"
+   },
+   "verified_on": "2026-12-07"
+  },
+  "immaculate-conception-church-astoria-new-york-ny": {
+   "new": true,
+   "sources": [
+    {
+     "url": "https://www.immacastoria.net/",
+     "note": "Read Dec 7, 2026: the parish's Christmas and New Year's Mass Schedule 2026 (an image on the home page)"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "00:00",
+     "end": null,
+     "name": "Midnight Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "Music begins at 11:30 PM"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "07:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "08:00",
+     "end": null,
+     "name": "Christmas Day Mass in Italian",
+     "tags": [],
+     "note": null,
+     "lang": "it"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "09:00",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "10:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-25",
+     "time": "12:00",
+     "end": null,
+     "name": "Christmas Day Mass in Spanish",
+     "tags": [],
+     "note": null,
+     "lang": "es"
+    },
+    {
+     "date": "2026-12-25",
+     "time": "13:30",
+     "end": null,
+     "name": "Christmas Day Mass",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "name": "Immaculate Conception Church (Astoria)",
+    "short_name": "Immaculate Conception, Astoria",
+    "street": "21-47 29th Street",
+    "locality": "Astoria",
+    "region": "NY",
+    "postal_code": "11105",
+    "lat": 40.7768182,
+    "lng": -73.9114066,
+    "phone": "(718) 728-1613",
+    "website": "https://www.immacastoria.net/",
+    "denomination": "catholic",
+    "area": "Ditmars, Astoria, Queens"
+   },
+   "verified_on": "2026-12-07"
   }
  }
 }

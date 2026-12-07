@@ -1,0 +1,59 @@
+{
+ "format": "city-profile",
+ "city_id": "bronx-ny",
+ "crumb_name": "the Bronx",
+ "include": {
+  "city": "new-york-ny",
+  "locality": "Bronx"
+ },
+ "guide_variants": [],
+ "events": [
+  {
+   "title": "Holiday Train Show at the New York Botanical Garden",
+   "url": "/christmas-events/holiday-train-show-bronx-ny",
+   "when": "Nov 14 to Jan 10",
+   "where": "New York Botanical Garden",
+   "note": "Model trains run past New York landmarks built from bark, leaves and seeds",
+   "tag": "Trains",
+   "lat": 40.8623,
+   "lng": -73.8803
+  },
+  {
+   "title": "Holiday Lights at the Bronx Zoo",
+   "url": "/christmas-events/holiday-lights-at-the-bronx-zoo-ny",
+   "when": "Nov 21 to Jan 3",
+   "where": "Bronx Zoo",
+   "note": "An evening walk through lit animal lanterns, tickets needed",
+   "tag": "Lights",
+   "lat": 40.8506,
+   "lng": -73.8769
+  }
+ ],
+ "trains": [
+  {
+   "title": "The Holiday Nostalgia Train on the subway",
+   "url": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
+   "note": "1930s subway cars in regular service on Sundays, 10 AM to 5 PM, for just a normal fare"
+  },
+  {
+   "title": "All Christmas trains near New York City",
+   "url": "/christmas-train-rides/near/new-york-city",
+   "note": "Compare the rides by drive time"
+  }
+ ],
+ "hubs": [
+  {
+   "label": "Best Christmas activities in New York City",
+   "url": "/new-york-events/new-york-city/best-christmas-activities"
+  },
+  {
+   "label": "Christmas events in New York City this weekend",
+   "url": "/christmas-events/new-york-ny/this-weekend"
+  },
+  {
+   "label": "Christmas train rides in New York this weekend",
+   "url": "/christmas-train-rides/new-york/this-weekend"
+  }
+ ],
+ "guide_design": "edge1"
+}
