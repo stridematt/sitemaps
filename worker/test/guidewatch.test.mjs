@@ -24,7 +24,13 @@ await t('NYC guide gets a watch section after the times, with every streamed ser
   const D = JSON.parse(h.match(/id="c2w-data">(.*?)<\/script>/)[1]);
   const bart = D.svc.filter((s) => s.c === "St. Bartholomew's Church").map((s) => s.t + ' ' + s.v);
   assert.deepEqual(bart, ['16:00 Ejp6EWts71w', '19:00 -VW90V1NFOA']);
-  assert.ok(D.svc.some((s) => /facebook\.com/.test(s.u) && !s.ch));
+  assert.ok(D.svc.filter((s) => s.c === 'Plymouth Church').every((s) => /^https:\/\/boxcast\.tv\/view-embed\//.test(s.e)));
+  const sec = h.slice(h.indexOf('id="c2w"'), h.indexOf('c2q-day'));
+  // every schedule button names the church and stays on Rally
+  const btns = [...sec.matchAll(/<a class="c2w-btn[^"]*"[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  assert.ok(btns.length >= 15);
+  for (const [, href, label] of btns) { assert.match(href, /^https:\/\/www\.rallytakesthetrain\.com\/churches\//); assert.doesNotMatch(label, /^(Church site|On Facebook|Watch here)$/); }
+  assert.ok(btns.some(([, , l]) => l === "Holy Trinity's stream") && btns.some(([, , l]) => l === 'Watch Trinity'));
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(\{"@context"[^<]*?c2w[^<]*?|\{"@context":"https:\/\/schema.org","@graph":\[\{"@type":"VideoObject"[\s\S]*?)<\/script>/)[1]);
   const vs = ld['@graph'];
   assert.ok(vs.length >= 10 && vs.every((v) => v['@type'] === 'VideoObject' && v.thumbnailUrl && v.uploadDate && v.embedUrl));

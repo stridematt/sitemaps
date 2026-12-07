@@ -163,5 +163,13 @@
       "tag": "Lights",
       "note": "An evening light trail through the garden, tickets needed, about 2.7 miles away"
     }
-  ]
+  ],
+  "embed": {
+    "src": "https://boxcast.tv/view-embed/plymouth-church-sunday-worship-ffph6qefxppwo4swvqvk?showTitle=1&showDescription=0&showHighlights=0&showRelated=0&defaultVideo=next&market=smb&showDocuments=0&showIndex=0&showDonations=0",
+    "live": true,
+    "kind": "boxcast",
+    "title": "Plymouth Church's own player",
+    "label": "Live and upcoming services from Plymouth. Plays right here.",
+    "note": "This is the BoxCast player from Plymouth's Watch Worship page. At 3 PM and 6 PM on Christmas Eve it carries the service live."
+  }
 }

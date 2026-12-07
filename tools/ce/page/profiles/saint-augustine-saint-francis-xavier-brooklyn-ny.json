@@ -105,5 +105,13 @@
       "tag": "Free",
       "note": "Gifts made by real people, open through Dec 24, about 4 miles away"
     }
-  ]
+  ],
+  "embed": {
+    "src": "https://boxcast.tv/view-embed/vmvmgsaiwkvy2o6ix49l?showTitle=1&showDescription=0&showHighlights=0&showRelated=0&defaultVideo=next&market=smb&showDocuments=0&showIndex=0&showDonations=0",
+    "live": true,
+    "kind": "boxcast",
+    "title": "Mass from Saint Augustine and Saint Francis Xavier",
+    "label": "The parish's own player. Plays right here.",
+    "note": "This is the BoxCast player from sasfx.org, where the parish streams Mass. It carries the Midnight Mass live on Christmas Eve."
+  }
 }

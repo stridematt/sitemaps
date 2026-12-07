@@ -101,5 +101,12 @@
       "tag": "Show",
       "note": "New York City Ballet, recommended for ages 5 and up, about 0.8 miles away"
     }
-  ]
+  ],
+  "embed": {
+    "src": "https://cpmfiles1.com/firstnyc.org/26-11-29-harry.mp3",
+    "kind": "audio",
+    "title": "Bury Important, a sermon by Harry Fujiwara, November 29, 2026",
+    "status": "Listen to a recent First Baptist sermon.",
+    "note": "First Baptist posts audio of its Sunday sermons, not video, and has not said whether Christmas Eve will stream. More sermons are on its site."
+  }
 }
