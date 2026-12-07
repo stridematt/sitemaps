@@ -256,3 +256,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/maryland/santa-trains-w
   Christmas Eve's trains; price answers quoted a $29 senior fare and a $50 parlor seat that the booking page no
   longer sells. Now the days and times still to come and the booking page's prices (coach $30 and $28, table
   $150, cabooses $500 and $600, lounge car $850).
+
+### 21. Walkersville, Christmas Lights Train
+https://www.rallytakesthetrain.com/christmas-train-rides/maryland/christmas-lights-train-walkersville
+- Schema, 6 photos (hero: lit switcher locomotive at night), referral links, one h1, no sideways scroll, next
+  train Fri Dec 11, seat cards: pass. Title "Walkersville Christmas Lights Train 2026: From $28".
+- **Fixed (L10):** "Santa on board" chip on a lights train whose listing does not mention Santa (the story itself
+  says to book the Santa Train for Santa).
+- **Fixed (L8):** lede and "When is it" listed December 4; now the two Fridays still to come.

@@ -27328,7 +27328,7 @@
    "best_ages": "Not posted by the railroad",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818",
-   "santa": true,
+   "santa": false,
    "steam": false,
    "evening": true,
    "dinner": false,
@@ -27400,7 +27400,7 @@
    "status_source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings, December 4, 11 and 18, 2026, at 6:00 pm from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display. All three dates were bookable when this page was checked.",
+    "lede": "The Walkersville Southern Railroad's Christmas Lights Train runs on three Friday evenings in December 2026 at 6:00 pm; the two still to come are December 11 and 18, from 34 West Pennsylvania Avenue, Walkersville. It is a 1 hour 10 minute ride on a decorated train past homes lit for the holidays, and riders vote for their favorite display.",
     "sections": [
      {
       "h": "Is Santa on it",
@@ -27443,7 +27443,7 @@
     "qa": [
      [
       "When is the Walkersville Christmas Lights Train in 2026?",
-      "Fridays, December 4, 11 and 18, 2026, at 6:00 pm, from 34 West Pennsylvania Avenue, Walkersville, Maryland."
+      "Still to come: Fridays, December 11 and 18, 2026, at 6:00 pm (December 4 has run), from 34 West Pennsylvania Avenue, Walkersville, Maryland."
      ],
      [
       "How long is the Christmas Lights Train?",

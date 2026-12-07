@@ -807,7 +807,7 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: the listing does not mention Santa on this train.",
   "tickets": "On sale: seats on every one of the 2 days listed, December 11 to December 18 (checked December 4, 2026)",
   "price": "Coach: adults (13+) $30, children 2 to 12 $28, under 2 free on a lap; Table Car $150 per table of 4; Private Caboose $500 (up to 15); Caboose XL $600 (up to 20); Lounge Car $850 (up to 20)",
   "price_low": 28,
@@ -843,7 +843,8 @@
     150.0,
     "whole table of 4"
    ]
-  ]
+  ],
+  "santa": false
  },
  "ms-gulfport-holiday-lights": {
   "status": "update",
