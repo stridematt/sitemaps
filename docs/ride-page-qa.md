@@ -313,3 +313,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/mississippi/holiday-lig
   December 12 is gone from the calendar data.
 - **Fixed (L8):** lede and "When is it" listed December 4 and 5; now the four nights still to come.
 - **Fixed (L21):** title now names Gulfport: "Christmas Train Mississippi 2026: Gulfport, From $25".
+
+### 26. Lincoln NH, Santa Express (Granite State Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-hampshire/santa-express-lincoln
+- Schema, 5 photos (hero: Santa and Mrs. Claus by the dining car in snow), referral links, one h1, no sideways
+  scroll, next train Fri Dec 11 (12 departures on 8 days), schedule answers match the picker, prices with fees:
+  pass. Title "Lincoln NH Santa Express Train 2026: From $26.96".
+- **Fixed:** the lede's "every December date was bookable" came from the December 2 check and can no longer be
+  confirmed from the listing page, so it is removed; the picker shows what is open.
