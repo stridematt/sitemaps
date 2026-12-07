@@ -49324,13 +49324,13 @@
    "price_low": 15.0,
    "price_high": 55.0,
    "free": false,
-   "tickets": "Online booking is closed for every remaining date; FareHarbor says to call the railroad (checked December 4, 2026)",
-   "sold_out": false,
+   "tickets": "Sold out: on December 7, 2026 the railroad's website marked every Santa's Express train sold out; a day-of waiting list is kept at the ticket window",
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; expect lots of families",
    "ages": null,
    "book": "https://wcrailroad.com/santas-express/",
-   "santa": false,
+   "santa": true,
    "steam": false,
    "evening": true,
    "dinner": false,
@@ -49391,13 +49391,13 @@
     ]
    },
    "sched_src": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 24,
    "status_note": "Read from the ride's FareHarbor calendar.",
    "status_source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat.",
+    "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat. On December 7, 2026 the railroad's website showed every Santa's Express train sold out, with a day-of waiting list at the ticket window.",
     "sections": [
      {
       "h": "A fallen flag flying again",
@@ -49421,6 +49421,10 @@
      }
     ],
     "qa": [
+     [
+      "Is Santa's Express at West Chester sold out?",
+      "Yes. On December 7, 2026 the railroad's website marked every remaining train sold out. The railroad keeps a day-of waiting list in person at the ticket window."
+     ],
      [
       "How long is Santa's Express at West Chester?",
       "About 75 minutes, from Market Street Station in West Chester to Glen Mills and back, with Santa on board the whole way."
@@ -49567,6 +49571,12 @@
     "West Chester",
     15,
     0
+   ],
+   "sold_dates": [
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-19",
+    "2026-12-20"
    ]
   },
   {

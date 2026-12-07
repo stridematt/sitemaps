@@ -437,3 +437,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/oregon/christmas-trains
   the page says "sold out" in the chip, description and picker.
 - **Fixed (L18):** two answers said December 5 and 6 still had seats (both past) and cited the December 2 check;
   now they match the lede.
+
+### 38. West Chester, Santa's Express (West Chester Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santas-express-west-chester
+- Schema, 8 photos (hero: Santa on locomotive 7706), referral links, one h1, no sideways scroll: pass. Title
+  "Santa's Express West Chester PA 2026: From $20".
+- **Fixed (L20):** the railroad's own site (read December 7 in round 1) marks every Santa's Express train sold
+  out, but the page offered 16 departures; all four days are now marked sold, with a new answer about the
+  day-of waiting list at the ticket window.
+- **Fixed (L10):** the "Santa on board" chip was missing though Santa rides the whole trip.

@@ -51,7 +51,7 @@
   "checked": "2026-12-02"
  },
  "pa-westchester": {
-  "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat.",
+  "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat. On December 7, 2026 the railroad's website showed every Santa's Express train sold out, with a day-of waiting list at the ticket window.",
   "sections": [
    {
     "h": "A fallen flag flying again",
@@ -75,6 +75,10 @@
    }
   ],
   "qa": [
+   [
+    "Is Santa's Express at West Chester sold out?",
+    "Yes. On December 7, 2026 the railroad's website marked every remaining train sold out. The railroad keeps a day-of waiting list in person at the ticket window."
+   ],
    [
     "How long is Santa's Express at West Chester?",
     "About 75 minutes, from Market Street Station in West Chester to Glen Mills and back, with Santa on board the whole way."

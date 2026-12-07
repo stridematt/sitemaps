@@ -13307,7 +13307,12 @@
 "17:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [],
 "fee": null,
 "minutes": 75,
@@ -13316,7 +13321,7 @@
 "source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 24
 },
 "pa-colebrookdale": {

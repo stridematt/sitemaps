@@ -2498,9 +2498,16 @@
  "pa-westchester": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "Online booking is closed for every remaining date; FareHarbor says to call the railroad (checked December 4, 2026)"
+  "tickets": "Sold out: on December 7, 2026 the railroad's website marked every Santa's Express train sold out; a day-of waiting list is kept at the ticket window",
+  "sold_dates": [
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "santa": true
  },
  "pa-newfreedom": {
   "status": "update",
