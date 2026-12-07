@@ -477,9 +477,121 @@
   "sources": [
    "https://www.rmne.org/excursions/northern-lights-limited",
    "https://www.rmne.org/classes",
-   "https://www.rmne.org/about-the-railroad"
+   "https://www.rmne.org/about-the-railroad",
+   "https://fareharbor.com/embeds/book/rmne/items/652299/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "media": {
+   "credit": "Railroad Museum of New England",
+   "credit_url": "https://www.rmne.org/",
+   "social": "ct-thomaston-lights-social",
+   "photos": [
+    {
+     "file": "ct-thomaston-lights-1",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Silver Naugatuck Railroad car 1001 covered in colored Christmas lights beside the lit brick Thomaston Station at night",
+     "cap": "The Northern Lights Limited, strung with lights, waits at Thomaston Station on a snowy night."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat types and prices on the museum's FareHarbor booking page (checked December 7, 2026). Prices include fees. Coach and coach pods are sold per ticket, and one ticket covers two or four people.",
+   "lap": "Children under 2 ride free on an adult's lap. Car seats and strollers are not allowed on board.",
+   "cards": [
+    {
+     "name": "High Level Coach",
+     "short": "High Level Coach",
+     "each": 148.4,
+     "each_label": "for 2 people ($296.80 for 4)",
+     "badge": "Best for families",
+     "top": true,
+     "who": "Families who want their own assigned group of reclining seats, with a restroom in the car.",
+     "facts": [
+      "Sold as groups of 2 or 4",
+      "Assigned seats printed on your ticket",
+      "Restroom, heat and air conditioning"
+     ]
+    },
+    {
+     "name": "Premium Coach",
+     "short": "Premium Coach",
+     "each": 148.4,
+     "each_label": "for 2 people ($296.80 for 4)",
+     "who": "The same price as High Level, in a smaller car of reclining pairs with fold-down trays.",
+     "facts": [
+      "Sold as groups of 2 or 4",
+      "Assigned seats",
+      "Restroom, heat and air conditioning"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "each": 74.2,
+     "each_label": "for a bench of 2",
+     "badge": "Lowest price",
+     "who": "The restored heated passenger cars, where Santa, Mrs. Claus and the elves visit every child.",
+     "facts": [
+      "One ticket is one bench for two people",
+      "No seat saving: board together to sit together",
+      "No restroom in coach; restrooms are just south of the station"
+     ]
+    },
+    {
+     "name": "Sky Lounge",
+     "short": "Sky Lounge",
+     "each": 111.3,
+     "each_label": "per swivel seat ($445.20 for 4)",
+     "who": "A lounge car under a curved glass ceiling, with bar service, hot chocolate and balloon animals.",
+     "facts": [
+      "Swivel seats sold singly, or groups of 4",
+      "Longer visit with Santa and Mrs. Claus"
+     ]
+    },
+    {
+     "name": "Santa's Lounge or Naugatuck Lounge",
+     "short": "the lounges",
+     "each": 84.8,
+     "each_label": "per seat",
+     "who": "Lounge cars with bar service, ornaments and bells for the adults, and extra time with Santa and Mrs. Claus.",
+     "facts": [
+      "Sold by the seat",
+      "You can book every seat to have the whole car (27 in Santa's Lounge, 58 in Naugatuck Lounge)"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Northern Lights Limited evening from start to finish, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead; tickets wait at will call",
+     "p": "These trains sell out, and tickets are non-refundable unless you add trip protection. Tickets are not mailed: they are printed with your name and car and held at the will call window in Thomaston Station."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Pick up tickets at Thomaston Station",
+     "p": "Be at the station at 242 East Main Street at least 30 minutes early, because trains leave on time and missed trains are not refunded. Coach cars have no restroom, so use the restrooms just south of the station first."
+    },
+    {
+     "when": "Boarding",
+     "h": "Board as one group",
+     "p": "There is no seat saving, so your whole party boards together and a car host seats you. Strollers and car seats stay off the train, and the museum says this ride is not wheelchair accessible."
+    },
+    {
+     "when": "About 90 minutes on board",
+     "h": "Santa's Workshop, carols and gifts",
+     "p": "The lit train runs straight to Santa's Workshop to collect Santa and Mrs. Claus, who then visit everyone while the crew leads carols. There is a Letters to Santa station, and every child gets a gift from Santa's toy bag and a bell."
+    }
+   ]
+  },
+  "share_pitch": "A 90-minute night train from Thomaston, lit up inside and out, that picks up Santa and Mrs. Claus at his workshop so they can visit every child on board.",
+  "lightframe": true
  },
  "ct-thomaston-santa": {
   "lede": "The Railroad Museum of New England's Santa Express is its afternoon Christmas train from Thomaston Station: Santa, Mrs. Claus, elves and reindeer visit passengers as the train runs through the winter woods of the Naugatuck Valley, and every child gets a gift from Santa's toy bag, a bell and a cookie. It leaves at noon and 2:15 pm on Fridays, Saturdays and Sundays, December 4 to 6, 11 to 13 and 18 to 20, plus Wednesday December 23, 2026.",
@@ -639,8 +751,145 @@
   "sources": [
    "https://www.rmne.org/excursions/santa-express",
    "https://www.rmne.org/classes",
-   "https://www.rmne.org/about-the-railroad"
+   "https://www.rmne.org/about-the-railroad",
+   "https://fareharbor.com/embeds/book/rmne/items/652339/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "media": {
+   "credit": "Railroad Museum of New England",
+   "credit_url": "https://www.rmne.org/",
+   "social": "ct-thomaston-santa-social",
+   "photos": [
+    {
+     "file": "ct-thomaston-santa-1",
+     "w": 1206,
+     "h": 789,
+     "max": 1206,
+     "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
+     "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Ticket types and prices on the museum's FareHarbor booking page (checked December 7, 2026), with car details from the museum's classes page. Prices include fees. Coach and the coach pods are sold per group, not per person.",
+   "lap": "Children under 2 ride free on an adult's lap. Car seats and strollers are not allowed.",
+   "cards": [
+    {
+     "name": "Premium Coach",
+     "short": "Premium Coach",
+     "each": 148.4,
+     "each_label": "for two seats ($296.80 for four)",
+     "badge": "Best for families",
+     "top": true,
+     "who": "Families who want reclining seats and a restroom in their own car, sold as a pod of two or four.",
+     "facts": [
+      "Assigned seats in pairs with fold-down trays",
+      "Restrooms on board, heat and air conditioning",
+      "A cookie and a visit from Santa"
+     ]
+    },
+    {
+     "name": "High Level Coach",
+     "short": "High Level",
+     "each": 148.4,
+     "each_label": "for two seats ($296.80 for four)",
+     "who": "The same pod prices as Premium Coach, with reclining seats in the museum's Hi Level car.",
+     "facts": [
+      "Assigned seats, sold in pods of two and four",
+      "Restroom access, heat and air conditioning",
+      "Balloon animals on select departures"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "each": 74.2,
+     "each_label": "per bench for two",
+     "badge": "Lowest price",
+     "who": "The lowest-cost way to ride, on benches for two in the museum's restored New England passenger cars.",
+     "facts": [
+      "No restrooms in coach; use the ones just south of the station first",
+      "Heated cars",
+      "No seat saving: board together to sit together"
+     ]
+    },
+    {
+     "name": "Naugatuck Lounge",
+     "short": "Naugatuck Lounge",
+     "each": 84.8,
+     "each_label": "per seat",
+     "who": "Assigned lounge seats sold one at a time, a good fit for a small group.",
+     "facts": [
+      "Heated car",
+      "A cookie and a visit from Santa"
+     ]
+    },
+    {
+     "name": "Santa's Lounge",
+     "short": "Santa's Lounge",
+     "each": 84.8,
+     "each_label": "per seat",
+     "who": "Assigned lounge seats in a car with an observation area.",
+     "facts": [
+      "Restrooms on board, heat and air conditioning",
+      "Observation area"
+     ]
+    },
+    {
+     "name": "Sky Lounge",
+     "short": "Sky Lounge",
+     "each": 111.3,
+     "each_label": "per swivel seat ($445.20 for a group of four)",
+     "who": "Seats under a curved glass ceiling, the museum's top lounge, with hot chocolate and a cookie.",
+     "facts": [
+      "Assigned seats",
+      "Restrooms on board, heat and air conditioning",
+      "Balloon animals and time with Santa and Mrs. Claus"
+     ]
+    },
+    {
+     "name": "Lower Lounge",
+     "short": "Lower Lounge",
+     "each": 1696,
+     "each_label": "for the whole car",
+     "who": "A private car for a party of up to 16, bought as a whole.",
+     "facts": [
+      "Snacks and soft drinks included",
+      "A TV with a game console and a private Bluetooth speaker",
+      "Restrooms are upstairs"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from Thomaston Station, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book early; tickets wait at will call",
+     "p": "These trains sell out, so the museum asks families to buy online ahead of time. Tickets are not mailed: they are printed with your name and car and held at the will call counter inside Thomaston Station."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Arrive and pick up your tickets",
+     "p": "Get to Thomaston Station, 242 East Main Street, at least 30 minutes early. Trains leave on time and there are no refunds for a missed train."
+    },
+    {
+     "when": "Boarding",
+     "h": "Board together, no stroller",
+     "p": "There is no seat saving, so your whole party boards together and a car host seats you as a group. Strollers and car seats stay off the train, and coach has no restrooms, so use the ones just south of the station first."
+    },
+    {
+     "when": "About 90 minutes on board",
+     "h": "Santa, Mrs. Claus and carols",
+     "p": "The train is lit and decorated inside and out. Santa and Mrs. Claus visit, elves lead Christmas carols, and each child gets a gift from Santa's toy bag and a bell."
+    }
+   ]
+  },
+  "share_pitch": "A 90-minute afternoon Christmas train from Thomaston Station where Santa and Mrs. Claus visit your seats and every child gets a gift and a bell.",
+  "lightframe": true
  }
 }

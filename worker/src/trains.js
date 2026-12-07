@@ -289,7 +289,7 @@ function trRailroad(t) {
   if (t.railroad_url) o.sameAs = [...(o.sameAs || []), t.railroad_url];
   return o;
 }
-var TR_ADDON = /parking|snack|add-on|fast-pass|carousel|souvenir|cab ride|photo/i;
+var TR_ADDON = /parking|snack|add-on|fast-pass|carousel|souvenir|cab ride|photo|\bdogs?\b|\bpets?\b/i;
 function trOffer(t, day, soldDay) {
   // a postponed or cancelled ride sells nothing: no offer, so no "in stock" for a train that is not running
   if (t.status === "postponed" || t.status === "cancelled") return null;
@@ -1816,7 +1816,7 @@ try{var Q=new URLSearchParams(location.search),qd=(Q.get("d")||"").replace(/[^0-
 function trPicker(t, byDay, day, tiers, st) {
   const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
-  const lows = tiers.filter((x) => !/\blap\b|toddler|infant/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
+  const lows = tiers.filter((x) => !/\blap\b|toddler|infant|\bdogs?\b|\bpets?\b|parking|add-?on/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
   const from = lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, o.ts.length)), 0);
   const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
@@ -2693,10 +2693,12 @@ function trSeatsHtml(t, sc, st) {
   if (!sc || !(sc.cards || []).length || !t.book) return "";
   const m = (n) => n == null ? "" : trMoney(+n), sold = st && st.k === "sold";
   const card = (c) => {
-    const fam = c.adult != null && c.child != null ? 2 * c.adult + 2 * c.child : null;
+    // a family of four only where the price is per person; pods, tables and whole cars are priced as sold, and 21+ cars skip it
+    const per = !c.each_label || /^per (?:person|seat|rider|passenger)$/i.test(c.each_label);
+    const fam = c.family != null ? +c.family : c.adult != null && c.child != null ? 2 * c.adult + 2 * c.child : c.each != null && per && !/21\s*\+|21 and (?:up|over)|adults? only/i.test(c.name + " " + (c.who || "")) ? 4 * c.each : null;
     const ph = c.photo ? `<picture><source type="image/webp" srcset="${trMediaUrl(c.photo, 640, "webp")}"><img class="rtt-st__img" src="${trMediaUrl(c.photo, 640, "jpg")}" width="640" height="360" alt="${trEsc(c.photo_alt || "")}" loading="lazy" decoding="async"></picture>` : "";
     return `<li class="rtt-st__c${c.top ? " is-top" : ""}">${ph}<div class="rtt-st__b">${c.badge ? `<p class="rtt-st__badge">${trEsc(c.badge)}</p>` : ""}<h3 class="rtt-st__n">${trEsc(c.name)}</h3>${c.cars ? `<p class="rtt-st__cars">${trEsc(c.cars)}</p>` : ""}
-<p class="rtt-st__px"><b>${m(c.adult)}</b> adult<span aria-hidden="true"> · </span><span class="rtt-tr-sr">, </span><b>${m(c.child)}</b> child 3 to 12</p>${fam != null ? `<p class="rtt-st__fam">Family of four: <b>${m(fam)}</b></p>` : ""}
+<p class="rtt-st__px">${c.each != null ? `<b>${m(c.each)}</b> ${trEsc(c.each_label || "per person")}` : `<b>${m(c.adult)}</b> adult<span aria-hidden="true"> · </span><span class="rtt-tr-sr">, </span><b>${m(c.child)}</b> child ${trEsc(c.child_ages || "3 to 12")}`}</p>${fam != null ? `<p class="rtt-st__fam">Family of four: <b>${m(fam)}</b></p>` : ""}
 <p class="rtt-st__who">${trEsc(c.who || "")}</p>${(c.facts || []).length ? `<ul class="rtt-st__f">${c.facts.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}
 <a class="rtt-st__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-seat-go data-seat="${trEsc(c.name)}">${sold ? "Check for returned seats" : `Book ${trEsc(c.short || c.name)}`}<span aria-hidden="true" class="rtt-st__ar">→</span><span class="rtt-tr-sr"> (opens in a new tab)</span></a></div></li>`;
   };

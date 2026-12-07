@@ -56,9 +56,62 @@
    "https://brscenic.com/holiday-special-rides/",
    "https://fareharbor.com/embeds/book/brscenic/items/?flow=1480052&full-items=yes",
    "https://brscenic.com/faqs/",
-   "https://brscenic.com/about/"
+   "https://brscenic.com/about/",
+   "https://fareharbor.com/embeds/book/brscenic/items/668055/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Blue Ridge Scenic Railway",
+   "credit_url": "https://brscenic.com/",
+   "social": "ga-blueridge-social",
+   "photos": [
+    {
+     "file": "ga-blueridge-1",
+     "w": 650,
+     "h": 342,
+     "max": 650,
+     "alt": "Santa and Mrs. Claus waving from the front of red locomotive 8705, decorated with a wreath, as families watch",
+     "cap": "Santa and Mrs. Claus ride up front on locomotive 8705 as families wave from the platform."
+    },
+    {
+     "file": "ga-blueridge-2",
+     "w": 1090,
+     "h": 1454,
+     "max": 1090,
+     "alt": "Inside a closed coach with red padded seats facing each other, garland and colored lights along the walls",
+     "cap": "A closed coach decorated with garland and lights, with seats in facing groups of four."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Express morning or afternoon from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Check your time and pack a snack",
+     "p": "Your exact departure time is in your confirmation email. You may bring snacks, drinks other than alcohol and a small hard-sided cooler about the size of a six-pack."
+    },
+    {
+     "when": "An hour before",
+     "h": "Park and pick up your tickets",
+     "p": "The railroad strongly suggests arriving at least an hour early to park in downtown Blue Ridge and collect your tickets. The prepaid ticket window is on the back of the depot at 241 Depot Street, facing the train, and the train does not wait for late passengers."
+    },
+    {
+     "when": "Boarding",
+     "h": "Board together to sit together",
+     "p": "Your ticket assigns you a car, but seats inside it are first come, first served. If your whole party is there early and boards at the right time, you should be able to sit together."
+    },
+    {
+     "when": "One hour on board",
+     "h": "Music, a story, Santa and a jingle bell",
+     "p": "The closed coaches seat you in groups of four facing each other, with padded seats and restrooms. You hear holiday music and The Night Before Christmas, children get a jingle bell, a candy cane and a chance to see Santa, and the concession car in the middle of the train sells hot chocolate and snacks."
+    }
+   ]
+  },
+  "share_pitch": "A one-hour Christmas train from the Blue Ridge depot with holiday music, The Night Before Christmas, a chance to see Santa, and a jingle bell and candy cane for each child.",
+  "lightframe": true
  },
  "ga-candycane": {
   "lede": "The SAM Shortline's Candy Cane Express is a daytime Christmas excursion with Santa on board, from Georgia Veterans State Park near Cordele to the small town of Plains and back, with a two-hour stop in Plains to explore. It runs on just two days, Friday December 4 and Saturday December 5, 2026, with one train each day at 10 am.",

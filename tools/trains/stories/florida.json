@@ -83,11 +83,150 @@
   "sources": [
    "https://sugarexpress.com/santa-express-clewiston/",
    "https://sugarexpress.com/faq/",
-   "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
-  "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench."
+  "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench.",
+  "media": {
+   "credit": "Sugar Express",
+   "credit_url": "https://sugarexpress.com/",
+   "social": "fl-clewiston-social",
+   "photos": [
+    {
+     "file": "fl-clewiston-1",
+     "w": 640,
+     "h": 503,
+     "max": 640,
+     "alt": "Lounge car with armchairs and sofas under garland and strings of white lights",
+     "cap": "A Sugar Express lounge car trimmed with garland and white lights."
+    },
+    {
+     "file": "fl-clewiston-2",
+     "w": 589,
+     "h": 641,
+     "max": 589,
+     "alt": "Santa leaning over a table to greet two boys in a decorated train car",
+     "cap": "Santa stops at a table to greet riders on the Santa Express."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on Sugar Express's FareHarbor booking page (checked December 7, 2026). Tables seat four and are priced per table.",
+   "lap": null,
+   "cards": [
+    {
+     "name": "First Class Palmdale family table",
+     "short": "the Palmdale table",
+     "each": 340,
+     "each_label": "per table of four",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A family of four at its own table in the vintage dining car Palmdale, with sweets, hot chocolate and desserts served.",
+     "facts": [
+      "Seats four, all ages welcome",
+      "Individual tickets cannot be added to a table",
+      "Drinks for sale on board, card only"
+     ]
+    },
+    {
+     "name": "Deluxe Coach",
+     "short": "Deluxe Coach",
+     "adult": 60,
+     "child": 50,
+     "child_ages": "4 to 14",
+     "badge": "Lowest price",
+     "who": "One seat in a climate-controlled coach with restrooms, in your choice of coach 829, 664, 843 or 1002.",
+     "facts": [
+      "Open, unassigned seating",
+      "Climate controlled, with restrooms",
+      "Drinks for sale on board, card only"
+     ]
+    },
+    {
+     "name": "First Class Fort Mitchell",
+     "short": "Fort Mitchell",
+     "each": 75,
+     "each_label": "per person",
+     "who": "First Class seats in the Fort Mitchell dining car, sold one seat at a time or as a table for four for $300.",
+     "facts": [
+      "Tables seat four",
+      "All ages welcome"
+     ]
+    },
+    {
+     "name": "Open Air Car",
+     "short": "the Open Air Car",
+     "each": 60,
+     "each_label": "per person",
+     "who": "Bench seats with semi-enclosed sides and views all around, for riders who want to hear and feel the train.",
+     "facts": [
+      "Not climate controlled",
+      "Restrooms are in the next car",
+      "All ages"
+     ]
+    },
+    {
+     "name": "Bay Biscayne Tavern (21+)",
+     "short": "the Tavern",
+     "each": 95,
+     "each_label": "per person",
+     "who": "Adults only: a First Class seat in the Tavern section of the vintage Bay Biscayne car, with sweets, hot chocolate and desserts.",
+     "facts": [
+      "Ages 21 and up",
+      "Climate controlled",
+      "Eight chairs plus a cushioned bench"
+     ]
+    },
+    {
+     "name": "Bay Biscayne Observation (21+)",
+     "short": "Observation",
+     "each": 105,
+     "each_label": "per person",
+     "who": "Adults only: a First Class seat in the observation section of the Bay Biscayne car.",
+     "facts": [
+      "Ages 21 and up",
+      "Appetizers and light refreshments included"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Wear closed-toe shoes",
+     "p": "Everyone must wear sturdy, closed-toe shoes; flip-flops, sandals and high heels are not allowed. You may bring your own food and drinks, and drinks are also sold on board by card only."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park and board in Clewiston",
+     "p": "Be at 165 Basilan Crescent in Clewiston at least 30 minutes before departure to park and board. The train is not held for late arrivals, and unclaimed seats are released 10 minutes before it leaves."
+    },
+    {
+     "when": "On the way out",
+     "h": "Carols through the cane fields",
+     "p": "The decorated historic cars roll out through the sugarcane fields with Christmas music playing. It is a round trip with no stop along the way."
+    },
+    {
+     "when": "Midway",
+     "h": "Santa comes aboard",
+     "p": "Santa climbs on partway through and greets every child with cookies and a gift to take home. Afterward you can walk back to the open-air car Miami Locks to watch the fields go by."
+    },
+    {
+     "when": "About 2 hours later",
+     "h": "Back in Clewiston",
+     "p": "The train returns to where it started, about two hours after leaving."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour round trip on a decorated historic train through the cane fields from Clewiston, where Santa comes aboard with cookies and a gift for every child.",
+  "lightframe": true
  },
  "fl-milton-santa-express": {
   "lede": "The West Florida Railroad Museum's Santa Express in Milton is a free, one-day event: Saturday, December 19, 2026, from 10:00 am to 3:00 pm at the museum, 5003 Henry Street. There are pictures with Santa from 11:00 am to 2:00 pm, train rides, free cookies and hot cocoa, kids' crafts and model train displays. Admission is free, so you can simply turn up.",
@@ -197,10 +336,95 @@
   "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had dates.",
   "sources": [
    "https://www.frrm.org/north-pole-express/",
-   "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229"
+   "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
+   "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
-  "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229"
+  "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
+  "media": {
+   "credit": "Florida Railroad Museum",
+   "credit_url": "https://www.frrm.org/",
+   "social": "fl-parrish-social",
+   "photos": [
+    {
+     "file": "fl-parrish-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Inside an open-air car with wooden benches, a blue and yellow FGC locomotive ahead, trees blurred by speed",
+     "cap": "Riding in one of the museum's open-air cars behind the locomotive."
+    },
+    {
+     "file": "fl-parrish-2",
+     "w": 1600,
+     "h": 842,
+     "alt": "Gray and orange Florida Railroad Museum coach 6324 with open windows, parked on the track",
+     "cap": "Coach 6324, one of the Coach Class cars on the North Pole Express."
+    },
+    {
+     "file": "fl-parrish-3",
+     "w": 1600,
+     "h": 842,
+     "alt": "Red open-air car FRRM 91982 with a white roof and rows of seats, beside a boarding platform",
+     "cap": "Open-air coach 91982 at the Florida Railroad Museum."
+    },
+    {
+     "file": "fl-parrish-4",
+     "w": 1216,
+     "h": 640,
+     "max": 1216,
+     "alt": "White open-air flat car 86902 with a roof and railings, parked under a blue sky",
+     "cap": "Open-air flat car 86902, the car with the wheelchair spaces."
+    },
+    {
+     "file": "fl-parrish-5",
+     "w": 1600,
+     "h": 842,
+     "alt": "Rows of brown padded seats inside a coach with wide open windows looking onto trees",
+     "cap": "Padded seats beside open windows inside one of the coaches."
+    },
+    {
+     "file": "fl-parrish-6",
+     "w": 1600,
+     "h": 842,
+     "alt": "Rows of dark blue seats under a wooden roof in an open-air car, with trees outside",
+     "cap": "Seats in one of the open-air coach cars."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Express evening from start to finish, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Leave the stroller in the car",
+     "p": "Everyone age 1 and up needs a ticket, and babies under 1 ride on a lap. Strollers, car seats, large coolers and big bags are not allowed on the train."
+    },
+    {
+     "when": "45 to 60 minutes before",
+     "h": "Park and pick up tickets",
+     "p": "The museum is at 12210 83rd Street East in Parrish. One person from your group collects the tickets at the Ticket Pick-Up Tent near the station."
+    },
+    {
+     "when": "20 to 30 minutes before",
+     "h": "Boarding starts",
+     "p": "Boarding usually opens 20 to 30 minutes before departure, and Coach seats in your car are first come, first served. The train leaves on time and cannot wait for late arrivals."
+    },
+    {
+     "when": "At the North Pole",
+     "h": "Santa, cookies and campfires",
+     "p": "After a 45-minute ride, families get a private visit with Santa, a gift for every child, unlimited cookies and hot chocolate, stories, reindeer food, the Toy Tent, a model train display and campfires."
+    },
+    {
+     "when": "About 3 hours 45 minutes in all",
+     "h": "The train brings you back",
+     "p": "The whole evening, with the train ride both ways, takes about 3 hours 45 minutes, ending back at the Parrish station."
+    }
+   ]
+  },
+  "share_pitch": "A 45-minute train ride from Parrish to the museum's North Pole for a private Santa visit, a gift for each child, cookies, cocoa and campfires, then the train back, about 3 hours 45 minutes in all.",
+  "lightframe": true
  },
  "fl-sebring-santa-express": {
   "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring on December 6, 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child. Every date still had seats on December 2.",

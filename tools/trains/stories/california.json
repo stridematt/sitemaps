@@ -766,9 +766,53 @@
    "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=651770",
    "https://www.svlsrm.org/schedule.php",
    "https://www.svlsrm.org/history.php",
-   "https://www.svlsrm.org/directions.php"
+   "https://www.svlsrm.org/directions.php",
+   "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Sacramento Valley Live Steamers Railroad Museum",
+   "credit_url": "https://www.svlsrm.org/",
+   "social": "ca-ranchocordova-social",
+   "photos": [
+    {
+     "file": "ca-ranchocordova-1",
+     "w": 1600,
+     "h": 842,
+     "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
+     "cap": "A scale steam locomotive pulls riders, with Santa aboard, along the Sacramento Valley Live Steamers track."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train visit from start to finish, from the club's booking page.",
+   "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Buy tickets online ahead of time",
+     "p": "Tickets are sold only in advance online, and none are sold at the park on the day. Children can bring letters to Santa; add a return address so Santa can write back."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Check in at Cordova Station",
+     "p": "The track is at 2197 Chase Drive in Rancho Cordova. Trains leave on time, so check in at Cordova Station at least 15 minutes before your departure."
+    },
+    {
+     "when": "On board",
+     "h": "Ride through Hagan Park to Santa's Oasis",
+     "p": "The small train carries families through Hagan Park to Santa's Oasis, where Santa is waiting. The club takes your Santa photo on your own phone, so have one phone ready."
+    },
+    {
+     "when": "After Santa",
+     "h": "Back to Cordova Station",
+     "p": "Once every family on the train has seen Santa, the train returns to Cordova Station, where you started."
+    }
+   ]
+  },
+  "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station.",
+  "lightframe": true
  },
  "ca-santacruz": {
   "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
@@ -1030,9 +1074,140 @@
    "https://www.skunktrain.com/magical-christmas-train/",
    "https://fareharbor.com/embeds/book/skunktrain/items/133455/?full-items=yes&flow=147371",
    "https://www.skunktrain.com/frequently-asked-questions/",
-   "https://www.skunktrain.com/about/"
+   "https://www.skunktrain.com/about/",
+   "https://fareharbor.com/embeds/book/skunktrain/items/133455/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Skunk Train",
+   "credit_url": "https://www.skunktrain.com/",
+   "social": "ca-willits-social",
+   "photos": [
+    {
+     "file": "ca-willits-1",
+     "w": 1600,
+     "h": 900,
+     "alt": "Red Skunk Train coaches strung with Christmas lights, stopped in a redwood forest",
+     "cap": "The Skunk Train's Christmas coaches stopped among the redwoods."
+    },
+    {
+     "file": "ca-willits-2",
+     "w": 1600,
+     "h": 900,
+     "alt": "Mr. Skunk in a red Santa suit waving beside a redwood wrapped in string lights",
+     "cap": "Mr. Skunk waves next to a lit-up redwood at night."
+    },
+    {
+     "file": "ca-willits-3",
+     "w": 1600,
+     "h": 900,
+     "alt": "An elf carrying a basket of treats down the aisle of a Skunk Train coach",
+     "cap": "An elf hands out treats inside one of the coaches."
+    },
+    {
+     "file": "ca-willits-4",
+     "w": 1600,
+     "h": 900,
+     "alt": "Conductor playing guitar in an open-air car with a patio heater",
+     "cap": "A conductor plays guitar in an open-air car."
+    },
+    {
+     "file": "ca-willits-5",
+     "w": 1600,
+     "h": 900,
+     "alt": "A family posing with Mr. Skunk at night under string lights",
+     "cap": "A family meets Mr. Skunk on the platform after dark."
+    },
+    {
+     "file": "ca-willits-6",
+     "w": 1600,
+     "h": 900,
+     "alt": "Aerial view of redwood forest with one tall tree wrapped in lights",
+     "cap": "From above, the lit-up redwood stands out in the forest."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the Skunk Train's FareHarbor booking page (checked December 7, 2026). Prices include fees.",
+   "lap": "Infants ride free on a lap, up to two per adult. Dogs need their own $16.49 ticket.",
+   "cards": [
+    {
+     "name": "VIP",
+     "short": "VIP",
+     "each": 117.95,
+     "each_label": "per person",
+     "badge": "Best for families",
+     "top": true,
+     "who": "For families who want to get on first and pick their seats together, since the Christmas train has no assigned seating.",
+     "facts": [
+      "Board ahead of regular seats",
+      "Go to the front of the line at the concession",
+      "A keepsake gift for each ticket"
+     ]
+    },
+    {
+     "name": "Seats",
+     "short": "Seats",
+     "each": 89.45,
+     "each_label": "per person",
+     "badge": "Lowest price",
+     "who": "The standard ticket: the same two-hour ride, cocoa, cookies and stop at the giant tree.",
+     "facts": [
+      "No assigned seating; board with your group to sit together",
+      "Dogs can ride with their own ticket"
+     ]
+    },
+    {
+     "name": "Noyo Presidential Class",
+     "short": "Noyo",
+     "each": 203.5,
+     "each_label": "per adult",
+     "who": "An adults-only car for riders 21 and up, so not for families with children.",
+     "facts": [
+      "21 and up only, no dogs",
+      "Reserved seats and first-class service",
+      "Two cocktails and light bites included",
+      "Priority boarding and getting off",
+      "The only climate-controlled car, the railroad says"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Christmas trip on the Skunk Train from Willits, from the railroad's booking page and FAQ.",
+   "source": "https://www.skunktrain.com/frequently-asked-questions/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book and bring photo ID",
+     "p": "Tickets are booked online and are non-refundable, though you can call the railroad at least 72 hours ahead to reschedule or take a voucher. Bring a photo ID that matches the name on the booking for check-in."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park and check in at the Willits Depot",
+     "p": "Parking at the depot, 299 East Commercial Street, is free. Check in inside the depot, where the railroad suggests using the restrooms before you board."
+    },
+    {
+     "when": "Boarding",
+     "h": "Sit where you like",
+     "p": "There is no assigned seating on the Christmas train, so board together if you want to sit with another family. VIP ticket holders board first."
+    },
+    {
+     "when": "About two hours",
+     "h": "Cocoa, carols and the giant tree",
+     "p": "The train heads into the redwoods with Christmas music, hot cocoa and cookies, and stops at Mr. Skunk's giant Christmas tree for a visit with Mr. Skunk. Most cars are not heated, so dress the children warmly."
+    },
+    {
+     "when": "Back in Willits",
+     "h": "Return to the depot",
+     "p": "The train brings you back to the Willits Depot, where you parked."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour Skunk Train ride into the Willits redwoods with cocoa, cookies, carols and a stop to see Mr. Skunk at a giant lit-up Christmas tree.",
+  "lightframe": true
  },
  "ca-wsac": {
   "lede": "River Fox Train's Magical Christmas Train is a one-hour ride from 18095 County Road 117 in West Sacramento, off I-5 at exit 531, through the Yolo countryside to Santa's Village at Elkhorn Station. Elves lead songs and help children write letters to Santa, everyone gets hot chocolate and a cookie, there is a snowball fight on board, and Santa walks through every car. It runs every day until Christmas Eve.",
