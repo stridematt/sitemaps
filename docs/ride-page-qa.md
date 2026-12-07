@@ -446,3 +446,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santas-exp
   out, but the page offered 16 departures; all four days are now marked sold, with a new answer about the
   day-of waiting list at the ticket window.
 - **Fixed (L10):** the "Santa on board" chip was missing though Santa rides the whole trip.
+
+### 39. Muddy Creek Forks, Christmas City Express (Ma and Pa Railroad Heritage Village)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/christmas-city-express-muddy-creek-forks
+- Schema, the one photo, referral links, one h1, no sideways scroll, next train Sat Dec 12, prices ($20 and $15):
+  pass. Title "Muddy Creek Forks Christmas Train 2026: From $15".
+- The only usable photo is the railroad's daytime shot of locomotive 82 (its Christmas photos are 300px,
+  illustrations or collages); kept as the hero.
+- **Fixed (L8):** "When is it" listed December 5 and 6; now the days still to come.
+- Noted for later: the picker shows six times on each day, a mix of the Saturday evening programs and the daytime
+  sessions; the booking calendar is the source for exact times.
