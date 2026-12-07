@@ -14429,8 +14429,7 @@
 "10:00",
 "12:00",
 "14:00",
-"16:00",
-"18:00"
+"16:00"
 ],
 "2026-12-19": [
 "10:00",
@@ -14443,11 +14442,12 @@
 "10:00",
 "12:00",
 "14:00",
-"16:00",
-"18:00"
+"16:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-19"
+],
 "tiers": [
 [
 "Child",
@@ -14467,7 +14467,7 @@
 "source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 15
 },
 "pa-titusville": {
