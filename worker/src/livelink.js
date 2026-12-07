@@ -103,6 +103,41 @@ export function findRowHtml(L, place, cta) {
   const live = L ? `<a class="rtt-find__live" href="${liveUrl(L)}" data-rtt-live-cta="${esc(cta)}" data-rtt-live-hub="${esc(L.hub)}" data-rtt-live-city="${esc(L.city)}" data-rtt-live-n="${L.n || 0}"${L.near && L.mi ? ` data-rtt-live-mi="${L.mi}"` : ""} aria-label="Watch Christmas live in ${esc(L.city)}${L.n ? `, ${L.n === 1 ? "1 video" : `${L.n} videos`}` : ""}, on Christmas Live"><span class="rtt-find__d" aria-hidden="true"></span>Live${L.n ? `<span class="rtt-find__n" aria-hidden="true">${L.n}</span>` : ""}</a>` : "";
   return `<div class="rtt-find" role="search" aria-label="Search Christmas in ${esc(city)}">${field}${live}</div>`;
 }
+/* The home page's find band (Dec 7 2026, Matt chose "above the book"): a navy band right under the header with
+   "Find Christmas near you", the find row (no place: the sheet opens on its featured card and shortcuts) with the
+   general Christmas Live button, and five popular links. It sits inside the page's first section, at the start of its
+   content, so Squarespace's room for the fixed header stays above it and nothing hides under the header. */
+const HOME_CSS = `<style id="rtt-fb-css">
+.rtt-fb{position:relative;box-sizing:border-box;width:100vw;margin:0 calc(50% - 50vw) 28px;padding:30px 20px 32px;background:radial-gradient(120% 160% at 85% 0%,#2a4793 0%,#13224a 45%,#0b1530 100%);color:#fff;text-align:center;overflow:hidden;font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif}
+.rtt-fb:before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 30%,rgba(255,255,255,.7),transparent),radial-gradient(1.2px 1.2px at 28% 70%,rgba(255,255,255,.55),transparent),radial-gradient(1.6px 1.6px at 46% 18%,rgba(255,255,255,.6),transparent),radial-gradient(1.2px 1.2px at 64% 62%,rgba(255,255,255,.5),transparent),radial-gradient(1.5px 1.5px at 82% 26%,rgba(255,255,255,.65),transparent),radial-gradient(1.2px 1.2px at 92% 74%,rgba(255,255,255,.5),transparent);pointer-events:none}
+.rtt-fb__in{position:relative;max-width:820px;margin:0 auto}
+.rtt-fb__k{margin:0 0 6px;font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f2c14e}
+.rtt-fb__h{margin:0;font-family:Fraunces,Georgia,serif;font-weight:600;font-size:34px;line-height:1.15;color:#fff;letter-spacing:-.01em}
+.rtt-fb__h em{font-style:italic;color:#f2c14e}
+.rtt-fb__p{margin:8px 0 0;font-size:16px;line-height:1.45;color:#d7deef}
+.rtt-fb .rtt-find{margin:20px auto 0;text-align:left}
+.rtt-fb__chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.rtt-fb__chips li{margin:0;padding:0}
+.rtt-fb__chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff!important;font-size:14.5px;font-weight:700;white-space:nowrap;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
+.rtt-fb__chips a:hover{background:rgba(255,255,255,.15)}.rtt-fb__chips a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
+@media (max-width:640px){.rtt-fb{padding:22px 16px 22px;margin-bottom:20px}.rtt-fb__h{font-size:26px}.rtt-fb__p{font-size:14.5px}.rtt-fb .rtt-find{margin-top:16px}.rtt-fb__chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:12px -16px 0;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rtt-fb__chips::-webkit-scrollbar{display:none}.rtt-fb__chips li{flex:none}}
+@media (forced-colors:active){.rtt-fb__chips a{border-color:ButtonText}}
+@media print{.rtt-fb{display:none}}
+</style>`;
+const HOME_BAND = `<section class="rtt-fb" aria-labelledby="rtt-fb-h"><div class="rtt-fb__in"><p class="rtt-fb__k">Christmas 2026</p><h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you</em></h2><p class="rtt-fb__p">20,000+ events, Christmas trains and experiences to book, in 4,700 cities.</p>`
+  + `<div class="rtt-find" role="search" aria-label="Search Christmas events, trains and things to book"><a class="rtt-find__q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="home_top" aria-label="Search Christmas events, trains and things to book by city, ZIP or kind">${SEARCH_ICON}<span class="rtt-find__t" aria-hidden="true"><span class="rtt-find__w">Search </span><b>a city or ZIP</b><span class="rtt-find__s">, or Santa, lights, trains</span></span><kbd class="rtt-find__k" aria-hidden="true">/</kbd></a>`
+  + `<a class="rtt-find__live" href="/christmas-live-around-the-world?utm_source=site&amp;utm_medium=home_find&amp;utm_campaign=christmas-live" data-rtt-live-cta="home_top" aria-label="Watch Christmas live around the world on Christmas Live"><span class="rtt-find__d" aria-hidden="true"></span>Live</a></div>`
+  + `<ul class="rtt-fb__chips" aria-label="Popular searches"><li><a href="/christmas-train-rides">Christmas trains</a></li><li><a href="/christmas-events-for-kids?q=santa">Santa near me</a></li><li><a href="/christmas-events-for-kids?q=lights">Christmas lights</a></li><li><a href="/christmas-eve-services-near-me">Christmas Eve services</a></li><li><a href="/best-christmas-gifts-for-kids">Gifts for kids</a></li></ul></div></section>`;
+export function homeFind(html) {
+  const out = String(html || "");
+  if (!out || out.includes('class="rtt-fb"')) return out;
+  const r = out.indexOf('id="page-regions"'); if (r < 0) return out;
+  const m = /<div\s+class="content"\s*>/.exec(out.slice(r)); if (!m) return out;
+  const k = r + m.index + m[0].length;
+  let o = out.slice(0, k) + HOME_BAND + out.slice(k);
+  const hd = o.indexOf("</head>"); if (hd > 0) o = o.slice(0, hd) + FIND_CSS + HOME_CSS + o.slice(hd);
+  return o;
+}
 // every link to Christmas Live on the page opens on a city: an event row's own "Watch live" / preview link opens on that
 // event's town (its slug ends with the town, "...-pasadena-tx") when the globe has it, everything else on the page's city
 // (Dec 4 2026, Matt: "all live links in today sections and city pages ... link to their place on the globe")
