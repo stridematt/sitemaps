@@ -75,3 +75,10 @@ https://www.rallytakesthetrain.com/christmas-train-rides/california/skunk-train-
   Mr. Skunk, not Santa (status.json `santa: false`).
 - **Fixed:** "When does it run" listed Dec 3 to 6 (past) and Dec 15 to 16 (no trains); it now lists what is still
   to come from the calendar: Dec 11 to 13, 17 to 23 and 26 to 31.
+
+### 4. Rancho Cordova, Santa Train (Sacramento Valley Live Steamers)
+https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-train-rancho-cordova
+- Schema, photo, referral links, one h1, no sideways scroll, chips ("This weekend", "Santa on board"), next train
+  (Sat Dec 12) and picker (21 departures on 2 days): pass. Title "Rancho Cordova Santa Train 2026: From $12.72".
+- One photo only: the club's site has nothing 800px or wider (noted in round 2). No photographer mark.
+- **Fixed (L8):** "When is it" still listed December 5 and 6; it now says the last two days are December 12 and 13.
