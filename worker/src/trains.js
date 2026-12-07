@@ -195,7 +195,7 @@ function trWd(day) { return new Date(day + "T12:00:00Z").getUTCDay(); }
 function trDateLong(day) { const t = new Date(day + "T12:00:00Z"); return `${WDN[t.getUTCDay()]}, ${MON[t.getUTCMonth()]} ${t.getUTCDate()}`; }
 function trDateShort(day) { const t = new Date(day + "T12:00:00Z"); return `${MO3[t.getUTCMonth()]} ${t.getUTCDate()}`; }
 function trTime(hm) { if (!hm) return ""; let [h, m] = hm.split(":").map(Number); const pm = h >= 12; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2, "0")} ${pm ? "pm" : "am"}` : (h === 12 && pm ? "noon" : `${h} ${pm ? "pm" : "am"}`); }
-function trSpan(t) { if (!t.start && !t.end) return ""; if (t.start === t.end) return trDateShort(t.start); return `${t.start ? trDateShort(t.start) : "Late Nov"} to ${t.end ? trDateShort(t.end) : "Dec"}`; }
+function trSpan(t) { if (!t.start && !t.end) return ""; if (t.start === t.end) return trDateShort(t.start); const ny = t.start && t.end && t.end.slice(0, 4) > t.start.slice(0, 4) ? `, ${t.end.slice(0, 4)}` : ""; return `${t.start ? trDateShort(t.start) : "Late Nov"} to ${t.end ? trDateShort(t.end) : "Dec"}${ny}`; }
 function trMoney(n) { return n == null ? "" : n === 0 ? "Free" : "$" + (Number.isInteger(n) ? n : n.toFixed(2)); }
 function trPrice(t) { if (t.free) return "Free"; if (t.price_low == null) return ""; return t.price_high && t.price_high !== t.price_low ? `${trMoney(t.price_low)} to ${trMoney(t.price_high)}` : `From ${trMoney(t.price_low)}`; }
 function trMiles(a, b) { if (a.lat == null || b.lat == null) return Infinity; const R = 3958.8, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lng - a.lng) * r; const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
@@ -2950,7 +2950,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
     const tt = (so.titles || []).map((x) => x.replace("{year}", TR_YEAR).replace("{from}", from ? from[0].toUpperCase() + from.slice(1) : "").replace(/[:\s]+$/, "")).filter((x) => x.length <= 60 && !/[{}]/.test(x));
     if (tt.length) title = tt[0];
     if (so.lead) {
-      const span = trSpan(t), tail = (n) => `${span ? ` ${span}, ${TR_YEAR}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
+      const span = trSpan(t), tail = (n) => `${span ? ` ${span}${/\d{4}$/.test(span) ? "" : `, ${TR_YEAR}`}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
       const dd = [so.lead + tail(1), so.lead + tail(0)].find((x) => x.length <= 158);
       if (dd) desc = dd;
     }

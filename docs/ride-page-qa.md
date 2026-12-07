@@ -37,6 +37,11 @@ answers fast bursts with a security check and HTTP 429):
   and the description's "next train" against the picker on every page.
 - L10 (page 3): the "Santa on board" chip comes from the research flag, not the story. Check it against the story and
   listing; a status.json entry can now set `santa` to correct it.
+- L11 (page 5): a season that runs into January read "Dec 4 to Jan 11, 2026" in the search description. The span
+  now names the end year when it differs ("Dec 4 to Jan 11, 2027"). Check every description's year.
+- L12 (page 5): photos the railroad captioned in the image itself (a text box burned into the photo) need cropping,
+  and a recropped photo needs a NEW file name: photos are copied into R2 and cached at the edge for 30 days, so a
+  file replaced under the same name would keep serving the old picture.
 
 ## Pages
 
@@ -82,3 +87,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-train-
   (Sat Dec 12) and picker (21 departures on 2 days): pass. Title "Rancho Cordova Santa Train 2026: From $12.72".
 - One photo only: the club's site has nothing 800px or wider (noted in round 2). No photographer mark.
 - **Fixed (L8):** "When is it" still listed December 5 and 6; it now says the last two days are December 12 and 13.
+
+### 5. Leadville, Holiday Express
+https://www.rallytakesthetrain.com/christmas-train-rides/colorado/holiday-express-leadville
+- Schema, 11 photos, video, referral links, one h1, no sideways scroll, chips and next train (Mon Dec 7, two
+  departures): pass. Title "Leadville Holiday Express Train 2026: From $71.60".
+- **Fixed (code, every ride):** description said "Dec 4 to Jan 11, 2026"; now "Dec 4 to Jan 11, 2027".
+- **Fixed:** the Lounge Car photo (also the Lounge Car seat card photo) had the railroad's caption printed in a red
+  box across the bottom; cropped off and saved as a new file (co-leadville-7b) so R2 serves the new crop.

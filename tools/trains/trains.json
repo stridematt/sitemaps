@@ -10102,11 +10102,11 @@
        "cap": "Red and green lights and garland fill the 1007 Coach."
       },
       {
-       "file": "co-leadville-7",
+       "file": "co-leadville-7b",
        "w": 1600,
-       "h": 1067,
-       "alt": "Inside the Lounge Car: black booths with tables, garland and large windows, with a text label",
-       "cap": "The Lounge Car's booths and tables, labeled by the railroad."
+       "h": 870,
+       "alt": "Inside the Lounge Car: black booths with tables, garland and large windows",
+       "cap": "The Lounge Car's booths and tables."
       }
      ],
      "video": {
@@ -10138,7 +10138,7 @@
         "Strollers and car seats are not recommended in the lounge car",
         "Seat assignments are finalized on the day of the ride"
        ],
-       "photo": "co-leadville-7",
+       "photo": "co-leadville-7b",
        "photo_alt": "Booths with tables in the Leadville Railroad's Lounge Car"
       },
       {
