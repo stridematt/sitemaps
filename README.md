@@ -32,6 +32,9 @@ www.rallytakesthetrain.com, and the jobs that keep counts, sitemaps and hreflang
 - **Create Your Christmas, the planner (Dec 3 2026):** [docs/create-your-christmas.md](docs/create-your-christmas.md):
   what visitors see, how it loads on every page from the Worker (`worker/src/plan.js`, `worker/src/plan-core.js`),
   Plan it for me, accessibility, the GA4 events, and how to change and test it.
+- **The phone menu and its Christmas Live card (Dec 4 2026):** [docs/phone-menu.md](docs/phone-menu.md): how
+  `worker/src/menu.js` is built, step by step, so another agent can change or rebuild it: the Squarespace menu DOM, the
+  pinned card, the `/api/globe` data, tracking, how it lives with `headnav.js`, tests and the live phone-size check.
 - **Browser notifications for Christmas Live (Dec 4 2026):** [docs/browser-notifications.md](docs/browser-notifications.md):
   the `rally-push` and `rally-social` Workers (dashboard-edited, not in this repo), the `/rtl-sw.js` service worker,
   the stay-on-screen fix, and what macOS and Safari control.

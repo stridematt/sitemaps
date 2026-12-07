@@ -98,7 +98,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Christmas Eve services, church pages | `index.js` (services healers), `church-edge.js`, `church-page.js`, `city-guide-edge.js`, `guide-page.js`, `guide-watch.js`, `tools/ce/`, `tools/services/` | [christmas-eve-services-system.md](christmas-eve-services-system.md), [church-pages-playbook.md](church-pages-playbook.md) | `services`, `church`, `guidepage` |
 | Create Your Christmas (planner) | `plan.js`, `plan-core.js` | [create-your-christmas.md](create-your-christmas.md) | `plan`, `planev` |
 | Christmas Live links (videos per city and event) | `livelink.js`; videos from `rally-social` | [browser-notifications.md](browser-notifications.md) | `livelink` |
-| Header, navigation, phone menu, banner | `headnav.js`, `menu.js`, `xhsettle.js` | | `headnav`, `menu` |
+| Header, navigation, phone menu, banner | `headnav.js`, `menu.js`, `xhsettle.js` | [phone-menu.md](phone-menu.md) (the phone menu and its Christmas Live card) | `headnav`, `menu` |
 | International (languages, hreflang) | `index.js` (`MD_PAGES_*`), `*-client.js`, `tools/auto_pair.py`, `tools/clusters.json`, `tools/intl/` | [international.md](international.md) | `intl` tests in CI |
 | Counts (home, hub, guides) | `index.js` (healers), `tools/truth/`, `sqsp.js` | the `rally-country-builder` skill, `claude/counts-sync.md` | `counts`, `sqsp` |
 | Sitemaps, llms.txt, IndexNow | `index.js` (`serveSitemap`, `LLMS`), `tools/sitemap/`, `tools/llms/`, `tools/indexnow/` | README.md | `sitemap` |
