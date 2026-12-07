@@ -4074,7 +4074,15 @@ function wkPlus(o) {
   for (const x of A.both) { const st = x.st || x.rst || ""; if ((mdMins(st) || 0) >= 16 * 60 && !seen.has(x.c.id)) { seen.add(x.c.id); dark.push({ c: x.c, d: W[0].d, st, all: 1 }); } }
   dark.sort((a, b) => a.d.localeCompare(b.d) || a.st.localeCompare(b.st));
   // Dec 7 2026: date night, from the same list: grown-up friendly (no kids' shows, Santa or church services)
-  const dateN = dark.filter((x) => !MD_KIDDY.test(mdText(x.c.name)) && !/\b(?:church|chapel|parish|mass|service|worship)\b/i.test(mdText(x.c.name)));
+  // and anything open into the evening this weekend (lights, markets, rinks, shows that run until 7 PM or later)
+  const grown = (c) => !MD_KIDDY.test(mdText(c.name)) && !/\b(?:church|chapel|parish|mass|service|worship|storytime|story time)\b/i.test(mdText(c.name));
+  const dateN = dark.filter((x) => grown(x.c)), dSeen = new Set(dateN.map((x) => x.c.id));
+  for (const x of [...W.flatMap((w) => [...w.timed, ...w.runs].map((y) => ({ ...y, _d: w.d }))), ...A.both.map((y) => ({ ...y, _d: W[0].d, all: 1 }))]) {
+    if (dSeen.has(x.c.id) || !grown(x.c)) continue;
+    const ends = ((x.c.cal && x.c.cal.d) || []).filter((r) => /^\d{4}-\d{2}-\d{2}$/.test(r[0] || "") && r[0] <= wEnd && (r[3] || r[0]) >= wkDays[0]).map((r) => r[2] || "").filter((e) => /^\d{2}:\d{2}$/.test(e)).sort();
+    const late = ends[ends.length - 1] || ""; if (late < "19:00") continue;
+    dSeen.add(x.c.id); dateN.push({ c: x.c, d: x._d, st: "", until: late, all: x.all });
+  }
   if (dark.length) sec += `<section class="rtt-wk__sec" id="after-dark" aria-labelledby="wk-dark"><h2 class="rtt-wk__h2" id="wk-dark">Date night and after dark this weekend</h2><p class="rtt-wk__p">Our favorite part of a December day is when it gets dark and the lights come on. These start at 4 PM or later.${dateN.length >= 2 ? ` With a sitter booked, our date night picks this weekend are ${join(dateN.slice(0, 3).map((x) => `<a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a>`))}.` : ""}</p><ul class="rtt-wk__mini" role="list">`
     + dark.slice(0, 8).map((x) => `<li data-wk-area="${byHref.get(mdHref(x.c))}"><a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a> <span>${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)}${area.get(x.c.id) ? ", " + mdEsc(area.get(x.c.id)) : ""}</span></li>`).join("") + `</ul></section>`;
   if (C.around) sec += `<p class="rtt-wk__p rtt-wk__around">${C.around}</p>`;
@@ -4082,7 +4090,7 @@ function wkPlus(o) {
   if (ord.length > 1) { const out = ord.filter((a) => a !== ord[0]); if (out.length) { const nm = (a) => [...cards.values()].filter((c) => wIds.has(c.id) && area.get(c.id) === a).map((c) => mdText(c.name)).slice(0, 2);
     qa.push([`What Christmas events are on outside ${ord[0]} this weekend?`, out.map((a) => `${a} has ${cnt.get(a)}${nm(a).length ? ` (${join(nm(a))}${cnt.get(a) > nm(a).length ? " and more" : ""})` : ""}`).join("; ") + "."]); } }
   if (ending.length) qa.push([`Which ${C.short} Christmas events end this weekend?`, `${join(ending.slice(0, 4).map((c) => `${mdText(c.name)} (last day ${mdLongNoYear(lastDay(c))})`))}${ending.length > 4 ? ` and ${ending.length - 4} more` : ""}.`]);
-  if (dateN.length >= 2) qa.push([`Where can we go for a Christmas date night in ${C.short} this weekend?`, `For a date night this weekend: ${join(dateN.slice(0, 4).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)}${area.get(x.c.id) ? ", " + area.get(x.c.id) : ""})`))}. Book tickets by Friday; evening times sell out first.`]);
+  if (dateN.length >= 2) qa.push([`Where can we go for a Christmas date night in ${C.short} this weekend?`, `For a date night this weekend: ${join(dateN.slice(0, 4).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} ${x.until ? `until ${mdShortTime(x.until)}` : `from ${mdShortTime(x.st)}`}${area.get(x.c.id) ? ", " + area.get(x.c.id) : ""})`))}. Book tickets by Friday; evening times sell out first.`]);
   if (dark.length) qa.push([`What can we do in ${C.short} this weekend after dark?`, `${dark.length} Christmas event${dark.length === 1 ? " starts" : "s start"} at 4 PM or later, including ${join(dark.slice(0, 3).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)})`))}.`]);
   const xd = o.xd || {}, slugOf = (c) => (String(mdHref(c)).match(/\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   const bySlug = new Map(); for (const c of cards.values()) { const s = slugOf(c); if (s) bySlug.set(s, c); }
@@ -10954,6 +10962,9 @@ var index_default = {
       // the hub search's U.S. place list (geoShard, src/hubsearch.js)
       if (du.pathname.startsWith("/rtt/geo/") && (request.method === "GET" || request.method === "HEAD")) return await geoShard(du.pathname, request.method, ctx);
       if (du.pathname.startsWith(ASSET_PREFIX) && (request.method === "GET" || request.method === "HEAD")) return await edgeAsset(du, request.method, env, ctx);
+      // Dec 7 2026: Christmas Live thumbnails, small WebP kept in R2 (serveLiveThumb). Here, before the rule that hands
+      // every address ending in a file extension to Squarespace.
+      if (du.pathname.startsWith(LIVE_THUMB) && (request.method === "GET" || request.method === "HEAD")) return await serveLiveThumb(du.pathname, request, ctx, env);
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
