@@ -27,10 +27,10 @@ await t('NYC guide gets a watch section after the times, with every streamed ser
   assert.ok(D.svc.filter((s) => s.c === 'Plymouth Church').every((s) => /^https:\/\/boxcast\.tv\/view-embed\//.test(s.e)));
   const sec = h.slice(h.indexOf('id="c2w"'), h.indexOf('c2q-day'));
   // every schedule button names the church and stays on Rally
-  const btns = [...sec.matchAll(/<a class="c2w-btn[^"]*"[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
+  const btns = [...sec.matchAll(/<a class="c2w-btn[^"]*"[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)].map(([a, href, l]) => [a, href, l.replace(/<[^>]+>/g, '')]);
   assert.ok(btns.length >= 15);
   for (const [, href, label] of btns) { assert.match(href, /^https:\/\/www\.rallytakesthetrain\.com\/churches\//); assert.doesNotMatch(label, /^(Church site|On Facebook|Watch here)$/); }
-  assert.ok(btns.some(([, , l]) => l === "Holy Trinity's stream") && btns.some(([, , l]) => l === 'Watch Trinity'));
+  assert.ok(btns.some(([, , l]) => l === "Stream from Holy Trinity") && btns.some(([, , l]) => l === 'Watch Trinity'));
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json">(\{"@context"[^<]*?c2w[^<]*?|\{"@context":"https:\/\/schema.org","@graph":\[\{"@type":"VideoObject"[\s\S]*?)<\/script>/)[1]);
   const vs = ld['@graph'];
   assert.ok(vs.length >= 10 && vs.every((v) => v['@type'] === 'VideoObject' && v.thumbnailUrl && v.uploadDate && v.embedUrl));
