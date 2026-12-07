@@ -6,6 +6,9 @@ interest, and get gift ideas that link to Amazon with the Associates tag `rallyt
 
 Kelsey's hand-picked gifts always come first. Everything else is labelled "More ideas".
 
+New to this? Start with the handoff: [docs/agents/gifts-handoff.md](agents/gifts-handoff.md) (what ships how, the file
+map, recipes, tests and open work).
+
 ## What visitors see
 
 - **Shipping strip** (hub and age guide pages, shown from 45 days out until Christmas): a live "N days until

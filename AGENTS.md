@@ -15,7 +15,8 @@ Christmas.
 | Christmas Eve services (church pages, city guides, NYC) | [docs/agents/christmas-eve-handoff.md](docs/agents/christmas-eve-handoff.md), then [docs/christmas-eve-services-system.md](docs/christmas-eve-services-system.md) |
 | Several agents at once | [docs/agents/parallel-work.md](docs/agents/parallel-work.md) and [docs/agents/claims/](docs/agents/claims/) |
 | What Matt asked for, in order, and why things are the way they are | [docs/agents/christmas-eve-log.md](docs/agents/christmas-eve-log.md) |
-| International pages, trains, planner, gifts | [README.md](README.md) "Start here" |
+| Gift guides, gift search, the gift list, gifts in the planner and on Christmas Live | [docs/agents/gifts-handoff.md](docs/agents/gifts-handoff.md), then [docs/gift-search.md](docs/gift-search.md) |
+| International pages, trains, planner | [README.md](README.md) "Start here" |
 
 ## Standing rules (from Matt; they apply to every task)
 
