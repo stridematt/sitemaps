@@ -581,3 +581,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/california/holiday-ligh
 - **Fixed:** dropped a photo of a tender lettered Travel Town Railroad, a different ride.
 - **Open:** every photo is a daytime shot. The only lights photos (booking listing) are 298 pixels wide and the
   railroad's page has only a poster, so there is nothing big enough for the hero.
+
+### 53. Nelsonville, Santa Train (Hocking Valley Scenic Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/ohio/santa-train-nelsonville
+- Schema, 6 photos (hero: locomotive 701 in lights in the snow), video, referral links, one h1, no sideways scroll:
+  pass. Booking item confirmed as "Santa Train" (L28).
+- **Fixed (L20):** the picker still offered December 19 at 2 pm (December 4 data). On the December 7 calendar every
+  remaining day is unavailable, so the page reads sold out online, and the lede says so.
+- **Fixed (L8):** "When is it" listed December 3, 4 and 5; now the trains still to come.

@@ -45149,9 +45149,9 @@
    "price_low": 21,
    "price_high": 26,
    "free": false,
-   "tickets": "Almost sold out online: FareHarbor had seats only on the 6 pm train on December 4 and the 2 pm train on December 19; every other Santa Train is call to book (checked December 4, 2026)",
-   "sold_out": false,
-   "few_left": true,
+   "tickets": "Sold out online: every remaining Santa Train, December 10 to 20, was unavailable on the booking calendar (checked December 7, 2026)",
+   "sold_out": true,
+   "few_left": false,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://www.hvsry.org/train-rides/santa/",
@@ -45234,6 +45234,10 @@
     ]
    },
    "sold_dates": [
+    "2026-11-28",
+    "2026-11-29",
+    "2026-12-03",
+    "2026-12-04",
     "2026-12-05",
     "2026-12-06",
     "2026-12-10",
@@ -45242,6 +45246,7 @@
     "2026-12-13",
     "2026-12-17",
     "2026-12-18",
+    "2026-12-19",
     "2026-12-20"
    ],
    "tiers": [
@@ -45272,13 +45277,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 26,
    "status_note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list.",
+    "lede": "The Hocking Valley Scenic Railway's Santa Train is the railroad's longest-running event, more than 40 years old: a two-hour round trip from the Nelsonville Depot, 33 West Canal Street, to East Logan and back through the Hocking River Valley. Santa comes aboard and visits every child, Christmas music plays through the heated, decorated coaches, and each child gets a candy cane after Santa's visit. Bring a wish list. When the booking calendar was checked on December 7, every remaining train, December 10 to 20, was unavailable online.",
     "sections": [
      {
       "h": "Daytime or evening",
@@ -45318,7 +45323,7 @@
     "qa": [
      [
       "When is the Hocking Valley Santa Train in 2026?",
-      "Through December 20, 2026: Saturdays and Sundays at 11 am and 2 pm, plus 6 pm on December 3, 4, 5, 10, 11, 12, 17, 18 and 19, from the Nelsonville Depot, 33 West Canal Street."
+      "Thursdays to Sundays through December 20, 2026, from the Nelsonville Depot, 33 West Canal Street: 6 pm on December 10, 11, 12, 17, 18 and 19, and 11 am and 2 pm on December 12, 13, 19 and 20. On December 7 every remaining train was unavailable online."
      ],
      [
       "How much is the Nelsonville Santa Train?",

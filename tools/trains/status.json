@@ -1644,11 +1644,11 @@
  },
  "oh-nelsonville": {
   "status": "update",
-  "few_left": true,
-  "tickets": "Almost sold out online: FareHarbor had seats only on the 6 pm train on December 4 and the 2 pm train on December 19; every other Santa Train is call to book (checked December 4, 2026)",
+  "few_left": null,
+  "tickets": "Sold out online: every remaining Santa Train, December 10 to 20, was unavailable on the booking calendar (checked December 7, 2026)",
   "note": "Hocking Valley's FareHarbor calendar lists every other Santa Train as call to book. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adults (13+)",
@@ -1678,7 +1678,24 @@
   ],
   "price": "Adults $26; seniors 60+ and military $22; children 3 to 12 $21; wheelchair ticket $22; under 3 free on a lap",
   "price_low": 21,
-  "price_high": 26
+  "price_high": 26,
+  "sold_dates": [
+   "2026-11-28",
+   "2026-11-29",
+   "2026-12-03",
+   "2026-12-04",
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-10",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-13",
+   "2026-12-17",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "santa": true
  },
  "ny-utica": {
   "status": "update",
