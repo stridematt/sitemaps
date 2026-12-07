@@ -778,6 +778,9 @@ def apply_stories(rides, states=None):
             r['notes'] = ride_notes(st)
             if st.get('book'):  # the operator moved its booking page; the story's link was checked on the same day
                 r['book'] = st['book']
+            ph = (st.get('media') or {}).get('photos') or []
+            if ph:  # the ride's own hero photo, at the size that exists, is its image everywhere (Event schema, cards)
+                r['image'] = 'https://www.rallytakesthetrain.com/christmas-train-rides/photos/%s-%d.jpg' % (ph[0]['file'], ph[0].get('max') or 1280)
         else:
             r.pop('story', None)
             r.pop('notes', None)
