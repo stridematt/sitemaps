@@ -147,10 +147,67 @@
    "https://wwrr.com/passenger-cars/",
    "https://wwrr.com/route/",
    "https://wwrr.com/greenbank-station/",
-   "https://wwrr.com/diesel-locomotives/"
+   "https://wwrr.com/diesel-locomotives/",
+   "https://fareharbor.com/embeds/book/wwrr/items/707402/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes",
+  "media": {
+   "credit": "Wilmington & Western Railroad",
+   "credit_url": "https://wwrr.com/",
+   "social": "de-lights-social",
+   "photos": [
+    {
+     "file": "de-lights-1",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Wilmington & Western coaches 410 and 581 covered in colored lights at night beside a brick platform",
+     "cap": "The Holiday Lights Express coaches lit up at the station platform."
+    },
+    {
+     "file": "de-lights-2",
+     "w": 912,
+     "h": 912,
+     "max": 912,
+     "alt": "Inside a coach with green seats, garland and colored lights along the windows",
+     "cap": "Inside one of the decorated coaches before boarding."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "An evening on the Holiday Lights Express, from the railroad's booking page and FAQ.",
+   "source": "https://wwrr.com/faqs/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Pick seats together",
+     "p": "Coach seats are assigned. For a family of four, the railroad suggests two seats side by side in one row and the two seats right behind them."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Collect your tickets at Greenbank Station",
+     "p": "Tickets are not mailed or emailed. Give your last name at the ticket counter at 2201 Newport Gap Pike, and pick them up at least 15 minutes before the train, or the seats may go to walk-up riders."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Use the restrooms at the station first, because the listing says there is no bathroom on the train during the Holiday Lights Express. Greenbank has a wheelchair lift for boarding, though train doorways are only 24 inches wide."
+    },
+    {
+     "when": "60 minutes",
+     "h": "Lights through the Red Clay Valley",
+     "p": "You ride in heated, 100-year-old coaches wrapped in holiday lights, pulled by one of the railroad's early diesels, past neighbors' homes decorated for the train. Santa is not on this train; he rides only the Santa Claus Special."
+    },
+    {
+     "when": "Back at Greenbank",
+     "h": "Finish where you started",
+     "p": "It is a round trip, so you return to Greenbank Station after about an hour."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long evening ride from Greenbank Station in heated old coaches covered in Christmas lights, past houses neighbors decorate for the train.",
+  "lightframe": true
  },
  "de-santa": {
   "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
@@ -292,10 +349,60 @@
    "https://wwrr.com/history/",
    "https://wwrr.com/steam-locomotives/",
    "https://wwrr.com/directions/",
-   "https://wwrr.com/greenbank-station/"
+   "https://wwrr.com/greenbank-station/",
+   "https://fareharbor.com/embeds/book/wwrr/items/707399/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes"
+  "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes",
+  "media": {
+   "credit": "Wilmington & Western Railroad",
+   "credit_url": "https://wwrr.com/",
+   "social": "de-santa-social",
+   "photos": [
+    {
+     "file": "de-santa-1",
+     "w": 800,
+     "h": 533,
+     "max": 800,
+     "alt": "Santa in a red vest stepping out of the door of a blue Wilmington & Western rail car",
+     "cap": "Santa steps out of a blue Wilmington & Western car, ready to greet riders."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Claus Special trip from start to finish, from the railroad's booking page and FAQ.",
+   "source": "https://wwrr.com/faqs/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Pick seats together",
+     "p": "Seats are assigned when you book. For a family of four, the railroad suggests two seats side by side in one row and the two seats right behind them."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Collect your tickets at Greenbank",
+     "p": "The railroad asks you to arrive at least 30 minutes early at Greenbank Station, 2201 Newport Gap Pike. Give your last name at the ticket counter; tickets must be picked up at least 15 minutes before the train, and unclaimed seats can go to walk-ups 5 minutes before."
+    },
+    {
+     "when": "Before boarding",
+     "h": "Use the station restroom",
+     "p": "There is no restroom on the train during the Santa Claus Special because of the crowds, so use the one at Greenbank Station. Boarding starts 15 minutes before departure, and the station has a wheelchair lift for the train."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Santa comes to you",
+     "p": "The round trip takes 60 to 65 minutes behind a historic diesel or an antique steam engine. Santa rides along, greets everyone, gives each child a treat and poses for photos, so bring a camera."
+    },
+    {
+     "when": "Back at Greenbank",
+     "h": "You finish where you started",
+     "p": "The train returns to Greenbank Station. Trains run rain or shine."
+    }
+   ]
+  },
+  "share_pitch": "A one-hour round trip from Greenbank Station on a historic train where Santa walks through the cars, greets every child with a treat and poses for photos.",
+  "lightframe": true
  },
  "de-yorklyn-holiday-trains": {
   "lede": "Holiday Trains at Auburn Heights is a two-day fundraiser at the Marshall Steam Museum, 3000 Creek Road, Hockessin, in Yorklyn: model train layouts decorated for the season, rides on the 1/8-scale Auburn Valley Railroad around the lit estate, a free photo with Santa in one of the museum's antique cars, and the decorated 1897 Marshall Mansion. It runs Saturday, December 5, 2026, from 3:00 to 6:00 pm and Sunday, December 6, from 1:00 to 4:00 pm.",

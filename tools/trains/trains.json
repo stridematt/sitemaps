@@ -3500,7 +3500,7 @@
    "length": "About 1 hour round trip, Van Buren to Rudy",
    "minutes": 60,
    "included": "Hot cocoa and cookies, Christmas music and stories, and a visit from Santa",
-   "price": "Coach $30 adults (13 and up) and $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50, dome $48 and $36; toddlers under 3 on a lap $2",
+   "price": "Coach $30 adults, $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50; Silver Feather dome $48 and $36; toddlers under 3 on a lap $2",
    "price_low": 21.5,
    "price_high": 48,
    "free": false,
@@ -3566,31 +3566,42 @@
    "departures": 23,
    "tiers": [
     [
-     "Coach, child (3-12)",
-     21.5
+     "Coach Seating - Adults (13 to 99)",
+     30.0,
+     ""
     ],
     [
-     "Coach, adult (13+)",
-     30
+     "Coach Seating - Children (3 to 12)",
+     21.5,
+     ""
     ],
     [
-     "Silver Feather downstairs, child",
-     27.5
+     "Silver Feather Downstairs Seating - Adults (13 to 99)",
+     38.0,
+     ""
     ],
     [
-     "Silver Feather downstairs, adult",
-     38
+     "Silver Feather Downstairs Seating - Children (3 to 12)",
+     27.5,
+     ""
     ],
     [
-     "Silver Feather dome, child",
-     36
+     "Silver Feather Dome Seating - Adults (13 to 99)",
+     48.0,
+     ""
     ],
     [
-     "Silver Feather dome, adult",
-     48
+     "Silver Feather Dome Seating - Children (3 to 12)",
+     36.0,
+     ""
+    ],
+    [
+     "Toddlers in lap (under 3)",
+     2.0,
+     ""
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -3682,11 +3693,108 @@
     "sources": [
      "https://www.amrailroad.com/excursions/holiday-specialty-rides",
      "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
-     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403"
+     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
+     "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
-    "tip": "Pick up your paper tickets at the will call window as soon as you arrive. The emailed confirmation will not get you on the train, and the window is busiest in the last 15 minutes before boarding."
+    "tip": "Pick up your paper tickets at the will call window as soon as you arrive. The emailed confirmation will not get you on the train, and the window is busiest in the last 15 minutes before boarding.",
+    "media": {
+     "credit": "Arkansas & Missouri Railroad",
+     "credit_url": "https://www.amrailroad.com/",
+     "social": "ar-vanburen-social",
+     "photos": [
+      {
+       "file": "ar-vanburen-1",
+       "w": 959,
+       "h": 657,
+       "max": 959,
+       "alt": "Santa waving on the A&M depot platform at night, with red locomotive 44 behind him",
+       "cap": "Santa waves from the depot platform at night, with A&M locomotive 44 behind him."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Three kinds of seat, with the prices on the A&M's Van Buren Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+     "lap": "Children under 3 ride on a lap for $2.",
+     "cards": [
+      {
+       "name": "Silver Feather dome",
+       "short": "the dome",
+       "cars": "Car 108, upstairs",
+       "adult": 48,
+       "child": 36,
+       "badge": "Best view",
+       "top": true,
+       "who": "Seats up under the glass top of the Silver Feather, the train's dome car, for the widest view of the lights.",
+       "facts": [
+        "Silver Feather sales close 48 hours before the train",
+        "The railroad notes the glass dome can get warm on sunny days",
+        "Water, coffee and hot tea are free in this car"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "cars": "Cars 105 and 106",
+       "adult": 30,
+       "child": 21.5,
+       "badge": "Lowest price",
+       "who": "The 1920s coach cars, where the velvet benches flip so a family can sit facing each other.",
+       "facts": [
+        "Some coach seating is not assigned on the December Holiday Express",
+        "Extra drinks and snacks are sold on board"
+       ]
+      },
+      {
+       "name": "Silver Feather downstairs",
+       "short": "downstairs",
+       "cars": "Car 108, lower level",
+       "adult": 38,
+       "child": 27.5,
+       "who": "The lower level of the Silver Feather dome car, for a nicer car than coach at a lower price than the dome.",
+       "facts": [
+        "Silver Feather sales close 48 hours before the train",
+        "Water, coffee and hot tea are free in this car"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Van Buren Holiday Express trip from start to finish, from the railroad's own answers.",
+     "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book ahead; tickets wait at will call",
+       "p": "The railroad strongly recommends buying ahead. Tickets are not mailed, so you collect them at the depot, and the confirmation email does not count as a ticket."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Park and pick up your tickets",
+       "p": "Free parking is near the Van Buren depot at Freedom Park, in a large lot on Webster Street between 7th and 8th Streets, and on downtown streets unless signed. Get your tickets at the window and use the restroom before boarding."
+      },
+      {
+       "when": "15 minutes before",
+       "h": "Boarding starts",
+       "p": "Boarding is normally up steps; the Van Buren depot has a wheelchair lift if you tell the railroad ahead. Strollers are allowed and are stored until the train is back."
+      },
+      {
+       "when": "About an hour on board",
+       "h": "Cocoa, stories and Santa",
+       "p": "The decorated vintage train runs from Van Buren to Rudy and back with Christmas music, hot cocoa, a holiday treat and classic Christmas stories. Santa walks through the cars to greet families and pose for photos."
+      },
+      {
+       "when": "Back at the depot",
+       "h": "You finish where you started",
+       "p": "It is a round trip, so the train brings you back to the Van Buren depot."
+      }
+     ]
+    },
+    "share_pitch": "An hour-long round trip from the Van Buren depot to Rudy on a decorated vintage train, with cocoa, cookies, Christmas stories and a visit from Santa.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -5942,7 +6050,7 @@
    "length": "About 2 hours, 16 miles round trip",
    "minutes": 120,
    "included": "Cocoa, cookies, games and music on the way to Mr. Skunk’s workshop, plus Santa",
-   "price": "$89.45 a seat; VIP seats $117.95 with early boarding; Noyo Presidential Class (21 and up) $203.50; dogs $16.49; lap infants free",
+   "price": "Seats $89.45; VIP $117.95; Noyo Presidential Class (21+) $203.50; infants on a lap free; dogs $16.49",
    "price_low": 89.45,
    "price_high": 203.5,
    "free": false,
@@ -6082,22 +6190,35 @@
    ],
    "tiers": [
     [
-     "Seat",
-     89.45
+     "Seats",
+     89.45,
+     "prices include fees; no assigned seating"
     ],
     [
-     "VIP seat",
-     117.95
+     "VIP",
+     117.95,
+     "advanced boarding, priority concessions and a commemorative gift"
     ],
     [
      "Noyo Presidential Class (21+)",
-     203.5
+     203.5,
+     "adults 21 and up only, no dogs; reserved seats, two cocktails, light bites, priority boarding"
+    ],
+    [
+     "Dogs",
+     16.49,
+     "added after a human ticket; two dogs per person"
+    ],
+    [
+     "Infants on lap",
+     0.0,
+     "added after an adult ticket; two infants per person"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 71,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -6158,9 +6279,140 @@
      "https://www.skunktrain.com/magical-christmas-train/",
      "https://fareharbor.com/embeds/book/skunktrain/items/133455/?full-items=yes&flow=147371",
      "https://www.skunktrain.com/frequently-asked-questions/",
-     "https://www.skunktrain.com/about/"
+     "https://www.skunktrain.com/about/",
+     "https://fareharbor.com/embeds/book/skunktrain/items/133455/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "media": {
+     "credit": "Skunk Train",
+     "credit_url": "https://www.skunktrain.com/",
+     "social": "ca-willits-social",
+     "photos": [
+      {
+       "file": "ca-willits-1",
+       "w": 1600,
+       "h": 900,
+       "alt": "Red Skunk Train coaches strung with Christmas lights, stopped in a redwood forest",
+       "cap": "The Skunk Train's Christmas coaches stopped among the redwoods."
+      },
+      {
+       "file": "ca-willits-2",
+       "w": 1600,
+       "h": 900,
+       "alt": "Mr. Skunk in a red Santa suit waving beside a redwood wrapped in string lights",
+       "cap": "Mr. Skunk waves next to a lit-up redwood at night."
+      },
+      {
+       "file": "ca-willits-3",
+       "w": 1600,
+       "h": 900,
+       "alt": "An elf carrying a basket of treats down the aisle of a Skunk Train coach",
+       "cap": "An elf hands out treats inside one of the coaches."
+      },
+      {
+       "file": "ca-willits-4",
+       "w": 1600,
+       "h": 900,
+       "alt": "Conductor playing guitar in an open-air car with a patio heater",
+       "cap": "A conductor plays guitar in an open-air car."
+      },
+      {
+       "file": "ca-willits-5",
+       "w": 1600,
+       "h": 900,
+       "alt": "A family posing with Mr. Skunk at night under string lights",
+       "cap": "A family meets Mr. Skunk on the platform after dark."
+      },
+      {
+       "file": "ca-willits-6",
+       "w": 1600,
+       "h": 900,
+       "alt": "Aerial view of redwood forest with one tall tree wrapped in lights",
+       "cap": "From above, the lit-up redwood stands out in the forest."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which tickets to book",
+     "note": "Ticket types and prices on the Skunk Train's FareHarbor booking page (checked December 7, 2026). Prices include fees.",
+     "lap": "Infants ride free on a lap, up to two per adult. Dogs need their own $16.49 ticket.",
+     "cards": [
+      {
+       "name": "VIP",
+       "short": "VIP",
+       "each": 117.95,
+       "each_label": "per person",
+       "badge": "Best for families",
+       "top": true,
+       "who": "For families who want to get on first and pick their seats together, since the Christmas train has no assigned seating.",
+       "facts": [
+        "Board ahead of regular seats",
+        "Go to the front of the line at the concession",
+        "A keepsake gift for each ticket"
+       ]
+      },
+      {
+       "name": "Seats",
+       "short": "Seats",
+       "each": 89.45,
+       "each_label": "per person",
+       "badge": "Lowest price",
+       "who": "The standard ticket: the same two-hour ride, cocoa, cookies and stop at the giant tree.",
+       "facts": [
+        "No assigned seating; board with your group to sit together",
+        "Dogs can ride with their own ticket"
+       ]
+      },
+      {
+       "name": "Noyo Presidential Class",
+       "short": "Noyo",
+       "each": 203.5,
+       "each_label": "per adult",
+       "who": "An adults-only car for riders 21 and up, so not for families with children.",
+       "facts": [
+        "21 and up only, no dogs",
+        "Reserved seats and first-class service",
+        "Two cocktails and light bites included",
+        "Priority boarding and getting off",
+        "The only climate-controlled car, the railroad says"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Christmas trip on the Skunk Train from Willits, from the railroad's booking page and FAQ.",
+     "source": "https://www.skunktrain.com/frequently-asked-questions/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book and bring photo ID",
+       "p": "Tickets are booked online and are non-refundable, though you can call the railroad at least 72 hours ahead to reschedule or take a voucher. Bring a photo ID that matches the name on the booking for check-in."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Park and check in at the Willits Depot",
+       "p": "Parking at the depot, 299 East Commercial Street, is free. Check in inside the depot, where the railroad suggests using the restrooms before you board."
+      },
+      {
+       "when": "Boarding",
+       "h": "Sit where you like",
+       "p": "There is no assigned seating on the Christmas train, so board together if you want to sit with another family. VIP ticket holders board first."
+      },
+      {
+       "when": "About two hours",
+       "h": "Cocoa, carols and the giant tree",
+       "p": "The train heads into the redwoods with Christmas music, hot cocoa and cookies, and stops at Mr. Skunk's giant Christmas tree for a visit with Mr. Skunk. Most cars are not heated, so dress the children warmly."
+      },
+      {
+       "when": "Back in Willits",
+       "h": "Return to the depot",
+       "p": "The train brings you back to the Willits Depot, where you parked."
+      }
+     ]
+    },
+    "share_pitch": "A two-hour Skunk Train ride into the Willits redwoods with cocoa, cookies, carols and a stop to see Mr. Skunk at a giant lit-up Christmas tree.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -6844,7 +7096,7 @@
    "length": "A short ride on the club’s ride-on scale railroad",
    "minutes": 240,
    "included": "Santa Train rides on the club’s scale trains",
-   "price": "$12.72 for adults (11 and up) and children 3 to 10; 2 and under free",
+   "price": "Adults 11 and up $12.72; children 3 to 10 $12.72; children 2 and under free",
    "price_low": 12.72,
    "price_high": 12.72,
    "free": false,
@@ -6924,11 +7176,22 @@
    "departures": 33,
    "tiers": [
     [
-     "Adult (11+) or child (3-10)",
-     12.72
+     "Adult (11 and up)",
+     12.72,
+     "prices include fees"
+    ],
+    [
+     "Child (3 to 10)",
+     12.72,
+     "prices include fees"
+    ],
+    [
+     "Child (2 and under)",
+     0.0,
+     "free"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -6985,9 +7248,53 @@
      "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=651770",
      "https://www.svlsrm.org/schedule.php",
      "https://www.svlsrm.org/history.php",
-     "https://www.svlsrm.org/directions.php"
+     "https://www.svlsrm.org/directions.php",
+     "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "media": {
+     "credit": "Sacramento Valley Live Steamers Railroad Museum",
+     "credit_url": "https://www.svlsrm.org/",
+     "social": "ca-ranchocordova-social",
+     "photos": [
+      {
+       "file": "ca-ranchocordova-1",
+       "w": 1600,
+       "h": 842,
+       "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
+       "cap": "A scale steam locomotive pulls riders, with Santa aboard, along the Sacramento Valley Live Steamers track."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Train visit from start to finish, from the club's booking page.",
+     "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/?full-items=yes&flow=no",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Buy tickets online ahead of time",
+       "p": "Tickets are sold only in advance online, and none are sold at the park on the day. Children can bring letters to Santa; add a return address so Santa can write back."
+      },
+      {
+       "when": "15 minutes before",
+       "h": "Check in at Cordova Station",
+       "p": "The track is at 2197 Chase Drive in Rancho Cordova. Trains leave on time, so check in at Cordova Station at least 15 minutes before your departure."
+      },
+      {
+       "when": "On board",
+       "h": "Ride through Hagan Park to Santa's Oasis",
+       "p": "The small train carries families through Hagan Park to Santa's Oasis, where Santa is waiting. The club takes your Santa photo on your own phone, so have one phone ready."
+      },
+      {
+       "when": "After Santa",
+       "h": "Back to Cordova Station",
+       "p": "Once every family on the train has seen Santa, the train returns to Cordova Station, where you started."
+      }
+     ]
+    },
+    "share_pitch": "A ride on a small-scale train through Hagan Park in Rancho Cordova to visit Santa, with the photo taken on your own phone, then back to the station.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -9151,7 +9458,7 @@
    "length": "About 2 hours round trip",
    "minutes": 120,
    "included": "Heated lounge and coach cars, a snow globe photo in the open-air car, half-narrated scenery, and a chance to meet Santa, Mrs. Claus or an elf",
-   "price": "Holiday Coach (enclosed cars 1002 and 1004) $71.60, heated Coach 1007 $87.50, Lounge Car booth seats $98.10, all per person",
+   "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
    "price_low": 71.6,
    "price_high": 98.1,
    "free": false,
@@ -9341,22 +9648,30 @@
    },
    "tiers": [
     [
-     "Holiday Coach (enclosed)",
-     71.6
+     "Lounge Car Seats (booth seating, ages 4 and over)",
+     98.1,
+     "prices include fees; heated car, per person"
     ],
     [
-     "Heated Coach 1007",
-     87.5
+     "1007 Coach",
+     87.5,
+     "prices include fees; heated car, per person, ages 4 and over"
     ],
     [
-     "Lounge Car booth seat",
-     98.1
+     "Children in lap (ages 3 and under)",
+     0.0,
+     "no seat of their own"
+    ],
+    [
+     "Holiday Coach (cars 1002 and 1004)",
+     71.6,
+     "prices include fees; enclosed, heated, open seating"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 88,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -9415,10 +9730,132 @@
      "https://leadvillerailroad.com/train-rides/holidayexpress/",
      "https://leadvillerailroad.com/frequently-asked-questions/",
      "https://leadvillerailroad.com/winter-seating/",
-     "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369"
+     "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
+     "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-02",
-    "book": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369"
+    "book": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
+    "media": {
+     "credit": "Leadville Railroad",
+     "credit_url": "https://leadvillerailroad.com/",
+     "social": "co-leadville-social",
+     "photos": [
+      {
+       "file": "co-leadville-1",
+       "w": 1600,
+       "h": 1067,
+       "alt": "The Leadville Railroad train lit with blue and green lights on a snowy hillside at night",
+       "cap": "The Holiday Express after dark, outlined in lights against the snow."
+      },
+      {
+       "file": "co-leadville-2",
+       "w": 1600,
+       "h": 1067,
+       "alt": "Garland-trimmed open-air car at the back of the train in a snowy pine forest",
+       "cap": "The open-air car, trimmed with garland, as the train runs through snowy forest."
+      },
+      {
+       "file": "co-leadville-3",
+       "w": 1600,
+       "h": 960,
+       "alt": "Locomotive 1918 with a wreath pulling lit cars along a snowy mountainside, with Holiday Express title text",
+       "cap": "Locomotive 1918 leads the Holiday Express along a snowy mountainside above Leadville."
+      },
+      {
+       "file": "co-leadville-4",
+       "w": 1600,
+       "h": 1067,
+       "alt": "Inside the Lounge Car: black booths with tables, garland and large windows, with a text label",
+       "cap": "The Lounge Car's booths and tables, labeled by the railroad."
+      },
+      {
+       "file": "co-leadville-5",
+       "w": 1600,
+       "h": 1067,
+       "alt": "Inside the 1007 Coach: rows of seats under red and green Christmas lights, with a text label",
+       "cap": "The 1007 Coach, lit for Christmas, labeled by the railroad."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which tickets to book",
+     "note": "Ticket types and prices on the Leadville Railroad's FareHarbor booking page (checked December 7, 2026). Prices include fees and are per person; everyone 4 and older needs a ticket.",
+     "lap": "Children 3 and under ride free on an adult's lap, with no seat of their own.",
+     "cards": [
+      {
+       "name": "Lounge Car booths",
+       "short": "the Lounge Car",
+       "each": 98.1,
+       "each_label": "per person",
+       "badge": "Table service",
+       "top": true,
+       "who": "Families who want a booth with a table, big windows on both sides, and a car attendant who brings the food and drinks you order.",
+       "facts": [
+        "Heated car",
+        "Four-seat booths on one side, raised two-seat booths on the other",
+        "Strollers and car seats are not recommended in the lounge car",
+        "Seat assignments are finalized on the day of the ride"
+       ]
+      },
+      {
+       "name": "1007 Coach",
+       "short": "the 1007 Coach",
+       "each": 87.5,
+       "each_label": "per person",
+       "who": "A heated coach with bench seats, some facing the windows and some raised and facing each other. It is the closest car to the open-air observation car.",
+       "facts": [
+        "Heated car",
+        "No tables or table service; buy food in the concession or grill car"
+       ]
+      },
+      {
+       "name": "Holiday Coach",
+       "short": "Holiday Coach",
+       "each": 71.6,
+       "each_label": "per person",
+       "badge": "Lowest price",
+       "who": "The lowest-priced seats, in enclosed heated cars 1002 and 1004 with open seating.",
+       "facts": [
+        "Heated, enclosed cars",
+        "Open seating"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Holiday Express trip from start to finish, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/?full-items=yes&flow=no",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book ahead and plan the drive",
+       "p": "The railroad says the Holiday Express tends to sell out and recommends reserving early. Winter roads in the Rockies can be slow, so the railroad suggests sorting out how you will get to the train before you book."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Park and check in at the depot",
+       "p": "Parking is free at the red brick depot at 326 E. 7th St. in Leadville. Pick up your paper tickets and seat assignments at the counter inside, with your QR code ready; the railroad may resell seats not checked in 15 minutes before departure."
+      },
+      {
+       "when": "About 2 hours on board",
+       "h": "A narrated ride through the mountains",
+       "p": "The train climbs through the San Isabel National Forest and along the Upper Arkansas River Valley, with the conductor telling stories of Leadville, mining and railroading for the first half. Hot cocoa, pizza, hot dogs and snacks are sold on board, and you may bring your own food but not alcohol."
+      },
+      {
+       "when": "On the train",
+       "h": "Santa or one of his helpers",
+       "p": "Santa tries to make every ride, and when he cannot, Mrs. Claus or one of his elves comes instead. Dress in warm layers: it can be below freezing outside the heated cars."
+      },
+      {
+       "when": "Back at the depot",
+       "h": "Finish in town",
+       "p": "It is a round trip, so the train brings you back to the Leadville depot where you parked."
+      }
+     ]
+    },
+    "share_pitch": "A two-hour round trip on a decorated train through the snowy Colorado Rockies from Leadville, with heated cars, cocoa for sale and a visit from Santa or his helpers.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -10466,9 +10903,9 @@
    "length": "About 90 minutes",
    "minutes": 90,
    "included": "Santa, Mrs. Claus, elves and reindeer visiting the cars, carols, and a gift, a bell and a cookie for every child",
-   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
-   "price_low": 37.1,
-   "price_high": 111.3,
+   "price": "Coach bench for two $74.20; Naugatuck Lounge or Santa's Lounge seat $84.80; Sky Lounge swivel seat $111.30; Premium or High Level Coach pair $148.40, four $296.80; Sky Lounge four $445.20; Lower Lounge (whole car) $1,696; under 2 on a lap free",
+   "price_low": 74.2,
+   "price_high": 1696,
    "free": false,
    "tickets": "On sale: seats on every one of the 9 days listed, December 5 to December 23 (checked December 4, 2026)",
    "sold_out": false,
@@ -10542,26 +10979,65 @@
    },
    "tiers": [
     [
-     "Coach seats (2)",
-     74.2
+     "Naugatuck Lounge Seats",
+     84.8,
+     "per seat; prices include fees"
     ],
     [
-     "Naugatuck or Santa's Lounge seat",
-     84.8
+     "Premium Coach Seats - Groups of 2",
+     148.4,
+     "one ticket seats two people"
     ],
     [
-     "Sky Lounge swivel seat",
-     111.3
+     "Premium Coach Seats - Groups of 4",
+     296.8,
+     "one ticket seats four people"
     ],
     [
-     "Premium or High Level coach (2)",
-     148.4
+     "High Level Coach Seat - Groups of 2",
+     148.4,
+     "one ticket seats two people"
+    ],
+    [
+     "High Level Coach Seat - Groups of 4",
+     296.8,
+     "one ticket seats four people"
+    ],
+    [
+     "Lower Lounge Reservation",
+     1696.0,
+     "the whole car, up to 16 people"
+    ],
+    [
+     "Sky Lounge Swivel Seats",
+     111.3,
+     "single seat"
+    ],
+    [
+     "Sky Lounge Seats - Groups of 4",
+     445.2,
+     "one ticket seats four people"
+    ],
+    [
+     "Coach Seats - Includes 2 People",
+     74.2,
+     "one bench seat for two people"
+    ],
+    [
+     "Santa's Lounge Seat",
+     84.8,
+     "per seat"
+    ],
+    [
+     "Lap Riders",
+     0.0,
+     "under 2 on an adult's lap"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 20,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -10722,9 +11198,146 @@
     "sources": [
      "https://www.rmne.org/excursions/santa-express",
      "https://www.rmne.org/classes",
-     "https://www.rmne.org/about-the-railroad"
+     "https://www.rmne.org/about-the-railroad",
+     "https://fareharbor.com/embeds/book/rmne/items/652339/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "media": {
+     "credit": "Railroad Museum of New England",
+     "credit_url": "https://www.rmne.org/",
+     "social": "ct-thomaston-santa-social",
+     "photos": [
+      {
+       "file": "ct-thomaston-santa-1",
+       "w": 1206,
+       "h": 789,
+       "max": 1206,
+       "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
+       "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Ticket types and prices on the museum's FareHarbor booking page (checked December 7, 2026), with car details from the museum's classes page. Prices include fees. Coach and the coach pods are sold per group, not per person.",
+     "lap": "Children under 2 ride free on an adult's lap. Car seats and strollers are not allowed.",
+     "cards": [
+      {
+       "name": "Premium Coach",
+       "short": "Premium Coach",
+       "each": 148.4,
+       "each_label": "for two seats ($296.80 for four)",
+       "badge": "Best for families",
+       "top": true,
+       "who": "Families who want reclining seats and a restroom in their own car, sold as a pod of two or four.",
+       "facts": [
+        "Assigned seats in pairs with fold-down trays",
+        "Restrooms on board, heat and air conditioning",
+        "A cookie and a visit from Santa"
+       ]
+      },
+      {
+       "name": "High Level Coach",
+       "short": "High Level",
+       "each": 148.4,
+       "each_label": "for two seats ($296.80 for four)",
+       "who": "The same pod prices as Premium Coach, with reclining seats in the museum's Hi Level car.",
+       "facts": [
+        "Assigned seats, sold in pods of two and four",
+        "Restroom access, heat and air conditioning",
+        "Balloon animals on select departures"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "each": 74.2,
+       "each_label": "per bench for two",
+       "badge": "Lowest price",
+       "who": "The lowest-cost way to ride, on benches for two in the museum's restored New England passenger cars.",
+       "facts": [
+        "No restrooms in coach; use the ones just south of the station first",
+        "Heated cars",
+        "No seat saving: board together to sit together"
+       ]
+      },
+      {
+       "name": "Naugatuck Lounge",
+       "short": "Naugatuck Lounge",
+       "each": 84.8,
+       "each_label": "per seat",
+       "who": "Assigned lounge seats sold one at a time, a good fit for a small group.",
+       "facts": [
+        "Heated car",
+        "A cookie and a visit from Santa"
+       ]
+      },
+      {
+       "name": "Santa's Lounge",
+       "short": "Santa's Lounge",
+       "each": 84.8,
+       "each_label": "per seat",
+       "who": "Assigned lounge seats in a car with an observation area.",
+       "facts": [
+        "Restrooms on board, heat and air conditioning",
+        "Observation area"
+       ]
+      },
+      {
+       "name": "Sky Lounge",
+       "short": "Sky Lounge",
+       "each": 111.3,
+       "each_label": "per swivel seat ($445.20 for a group of four)",
+       "who": "Seats under a curved glass ceiling, the museum's top lounge, with hot chocolate and a cookie.",
+       "facts": [
+        "Assigned seats",
+        "Restrooms on board, heat and air conditioning",
+        "Balloon animals and time with Santa and Mrs. Claus"
+       ]
+      },
+      {
+       "name": "Lower Lounge",
+       "short": "Lower Lounge",
+       "each": 1696,
+       "each_label": "for the whole car",
+       "who": "A private car for a party of up to 16, bought as a whole.",
+       "facts": [
+        "Snacks and soft drinks included",
+        "A TV with a game console and a private Bluetooth speaker",
+        "Restrooms are upstairs"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Express trip from Thomaston Station, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/rmne/items/652339/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book early; tickets wait at will call",
+       "p": "These trains sell out, so the museum asks families to buy online ahead of time. Tickets are not mailed: they are printed with your name and car and held at the will call counter inside Thomaston Station."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Arrive and pick up your tickets",
+       "p": "Get to Thomaston Station, 242 East Main Street, at least 30 minutes early. Trains leave on time and there are no refunds for a missed train."
+      },
+      {
+       "when": "Boarding",
+       "h": "Board together, no stroller",
+       "p": "There is no seat saving, so your whole party boards together and a car host seats you as a group. Strollers and car seats stay off the train, and coach has no restrooms, so use the ones just south of the station first."
+      },
+      {
+       "when": "About 90 minutes on board",
+       "h": "Santa, Mrs. Claus and carols",
+       "p": "The train is lit and decorated inside and out. Santa and Mrs. Claus visit, elves lead Christmas carols, and each child gets a gift from Santa's toy bag and a bell."
+      }
+     ]
+    },
+    "share_pitch": "A 90-minute afternoon Christmas train from Thomaston Station where Santa and Mrs. Claus visit your seats and every child gets a gift and a bell.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -10792,9 +11405,9 @@
    "length": "An evening round trip with a stop at Santa's Workshop",
    "minutes": null,
    "included": "A lit train, a stop at Santa's Workshop to pick up Santa and Mrs. Claus, visits in every car, elves and reindeer, carols, and a gift, bell and cookie for each child",
-   "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
-   "price_low": 37.1,
-   "price_high": 111.3,
+   "price": "Coach bench for 2 $74.20; Santa's Lounge or Naugatuck Lounge seat $84.80; Sky Lounge seat $111.30 (group of 4 $445.20); Premium or High Level Coach $148.40 for 2, $296.80 for 4; Lower Lounge whole car $1,696; under 2 on a lap free",
+   "price_low": 74.2,
+   "price_high": 1696,
    "free": false,
    "tickets": "On sale: seats on every one of the 13 days listed, December 4 to December 23 (checked December 4, 2026)",
    "sold_out": false,
@@ -10876,26 +11489,65 @@
    },
    "tiers": [
     [
-     "Coach seats (2)",
-     74.2
+     "Naugatuck Lounge seat",
+     84.8,
+     "per seat; prices include fees"
     ],
     [
-     "Naugatuck or Santa's Lounge seat",
-     84.8
+     "Premium Coach, group of 2",
+     148.4,
+     "one ticket seats two"
+    ],
+    [
+     "Premium Coach, group of 4",
+     296.8,
+     "one ticket seats four"
+    ],
+    [
+     "High Level Coach, group of 2",
+     148.4,
+     "one ticket seats two"
+    ],
+    [
+     "High Level Coach, group of 4",
+     296.8,
+     "one ticket seats four"
+    ],
+    [
+     "Lower Lounge, whole car",
+     1696.0,
+     "private car"
     ],
     [
      "Sky Lounge swivel seat",
-     111.3
+     111.3,
+     "per seat, weekday or weekend"
     ],
     [
-     "Premium or High Level coach (2)",
-     148.4
+     "Sky Lounge, group of 4",
+     445.2,
+     "one ticket seats four"
+    ],
+    [
+     "Coach seats, bench for 2",
+     74.2,
+     "one ticket seats two"
+    ],
+    [
+     "Santa's Lounge seat",
+     84.8,
+     "per seat"
+    ],
+    [
+     "Lap rider (under 2)",
+     0.0,
+     "on an adult's lap"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 22,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -11046,9 +11698,121 @@
     "sources": [
      "https://www.rmne.org/excursions/northern-lights-limited",
      "https://www.rmne.org/classes",
-     "https://www.rmne.org/about-the-railroad"
+     "https://www.rmne.org/about-the-railroad",
+     "https://fareharbor.com/embeds/book/rmne/items/652299/"
     ],
-    "checked": "2026-12-03"
+    "checked": "2026-12-03",
+    "media": {
+     "credit": "Railroad Museum of New England",
+     "credit_url": "https://www.rmne.org/",
+     "social": "ct-thomaston-lights-social",
+     "photos": [
+      {
+       "file": "ct-thomaston-lights-1",
+       "w": 1600,
+       "h": 1200,
+       "alt": "Silver Naugatuck Railroad car 1001 covered in colored Christmas lights beside the lit brick Thomaston Station at night",
+       "cap": "The Northern Lights Limited, strung with lights, waits at Thomaston Station on a snowy night."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Seat types and prices on the museum's FareHarbor booking page (checked December 7, 2026). Prices include fees. Coach and coach pods are sold per ticket, and one ticket covers two or four people.",
+     "lap": "Children under 2 ride free on an adult's lap. Car seats and strollers are not allowed on board.",
+     "cards": [
+      {
+       "name": "High Level Coach",
+       "short": "High Level Coach",
+       "each": 148.4,
+       "each_label": "for 2 people ($296.80 for 4)",
+       "badge": "Best for families",
+       "top": true,
+       "who": "Families who want their own assigned group of reclining seats, with a restroom in the car.",
+       "facts": [
+        "Sold as groups of 2 or 4",
+        "Assigned seats printed on your ticket",
+        "Restroom, heat and air conditioning"
+       ]
+      },
+      {
+       "name": "Premium Coach",
+       "short": "Premium Coach",
+       "each": 148.4,
+       "each_label": "for 2 people ($296.80 for 4)",
+       "who": "The same price as High Level, in a smaller car of reclining pairs with fold-down trays.",
+       "facts": [
+        "Sold as groups of 2 or 4",
+        "Assigned seats",
+        "Restroom, heat and air conditioning"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "each": 74.2,
+       "each_label": "for a bench of 2",
+       "badge": "Lowest price",
+       "who": "The restored heated passenger cars, where Santa, Mrs. Claus and the elves visit every child.",
+       "facts": [
+        "One ticket is one bench for two people",
+        "No seat saving: board together to sit together",
+        "No restroom in coach; restrooms are just south of the station"
+       ]
+      },
+      {
+       "name": "Sky Lounge",
+       "short": "Sky Lounge",
+       "each": 111.3,
+       "each_label": "per swivel seat ($445.20 for 4)",
+       "who": "A lounge car under a curved glass ceiling, with bar service, hot chocolate and balloon animals.",
+       "facts": [
+        "Swivel seats sold singly, or groups of 4",
+        "Longer visit with Santa and Mrs. Claus"
+       ]
+      },
+      {
+       "name": "Santa's Lounge or Naugatuck Lounge",
+       "short": "the lounges",
+       "each": 84.8,
+       "each_label": "per seat",
+       "who": "Lounge cars with bar service, ornaments and bells for the adults, and extra time with Santa and Mrs. Claus.",
+       "facts": [
+        "Sold by the seat",
+        "You can book every seat to have the whole car (27 in Santa's Lounge, 58 in Naugatuck Lounge)"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Northern Lights Limited evening from start to finish, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/rmne/items/652299/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Book ahead; tickets wait at will call",
+       "p": "These trains sell out, and tickets are non-refundable unless you add trip protection. Tickets are not mailed: they are printed with your name and car and held at the will call window in Thomaston Station."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Pick up tickets at Thomaston Station",
+       "p": "Be at the station at 242 East Main Street at least 30 minutes early, because trains leave on time and missed trains are not refunded. Coach cars have no restroom, so use the restrooms just south of the station first."
+      },
+      {
+       "when": "Boarding",
+       "h": "Board as one group",
+       "p": "There is no seat saving, so your whole party boards together and a car host seats you. Strollers and car seats stay off the train, and the museum says this ride is not wheelchair accessible."
+      },
+      {
+       "when": "About 90 minutes on board",
+       "h": "Santa's Workshop, carols and gifts",
+       "p": "The lit train runs straight to Santa's Workshop to collect Santa and Mrs. Claus, who then visit everyone while the crew leads carols. There is a Letters to Santa station, and every child gets a gift from Santa's toy bag and a bell."
+      }
+     ]
+    },
+    "share_pitch": "A 90-minute night train from Thomaston, lit up inside and out, that picks up Santa and Mrs. Claus at his workshop so they can visit every child on board.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -11949,7 +12713,7 @@
    "length": "About 60 to 65 minutes round trip",
    "minutes": 60,
    "included": "Santa riding the train, greeting everyone, posing for photos and giving every child a treat",
-   "price": "$29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; under 2 free",
+   "price": "Coach $29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; toddlers under 2 free",
    "price_low": 25,
    "price_high": 29,
    "free": false,
@@ -12024,19 +12788,27 @@
    "departures": 22,
    "tiers": [
     [
-     "Child (2-12)",
-     25
+     "Adults (13 to 59)",
+     29.0,
+     ""
     ],
     [
-     "Senior (60+)",
-     28
+     "Seniors (60 and up)",
+     28.0,
+     ""
     ],
     [
-     "Adult (13-59)",
-     29
+     "Children (2 to 12)",
+     25.0,
+     ""
+    ],
+    [
+     "Toddlers (under 2)",
+     0.0,
+     ""
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -12179,10 +12951,60 @@
      "https://wwrr.com/history/",
      "https://wwrr.com/steam-locomotives/",
      "https://wwrr.com/directions/",
-     "https://wwrr.com/greenbank-station/"
+     "https://wwrr.com/greenbank-station/",
+     "https://fareharbor.com/embeds/book/wwrr/items/707399/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes"
+    "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes",
+    "media": {
+     "credit": "Wilmington & Western Railroad",
+     "credit_url": "https://wwrr.com/",
+     "social": "de-santa-social",
+     "photos": [
+      {
+       "file": "de-santa-1",
+       "w": 800,
+       "h": 533,
+       "max": 800,
+       "alt": "Santa in a red vest stepping out of the door of a blue Wilmington & Western rail car",
+       "cap": "Santa steps out of a blue Wilmington & Western car, ready to greet riders."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Claus Special trip from start to finish, from the railroad's booking page and FAQ.",
+     "source": "https://wwrr.com/faqs/",
+     "steps": [
+      {
+       "when": "When you book",
+       "h": "Pick seats together",
+       "p": "Seats are assigned when you book. For a family of four, the railroad suggests two seats side by side in one row and the two seats right behind them."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Collect your tickets at Greenbank",
+       "p": "The railroad asks you to arrive at least 30 minutes early at Greenbank Station, 2201 Newport Gap Pike. Give your last name at the ticket counter; tickets must be picked up at least 15 minutes before the train, and unclaimed seats can go to walk-ups 5 minutes before."
+      },
+      {
+       "when": "Before boarding",
+       "h": "Use the station restroom",
+       "p": "There is no restroom on the train during the Santa Claus Special because of the crowds, so use the one at Greenbank Station. Boarding starts 15 minutes before departure, and the station has a wheelchair lift for the train."
+      },
+      {
+       "when": "About an hour on board",
+       "h": "Santa comes to you",
+       "p": "The round trip takes 60 to 65 minutes behind a historic diesel or an antique steam engine. Santa rides along, greets everyone, gives each child a treat and poses for photos, so bring a camera."
+      },
+      {
+       "when": "Back at Greenbank",
+       "h": "You finish where you started",
+       "p": "The train returns to Greenbank Station. Trains run rain or shine."
+      }
+     ]
+    },
+    "share_pitch": "A one-hour round trip from Greenbank Station on a historic train where Santa walks through the cars, greets every child with a treat and poses for photos.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -12244,7 +13066,7 @@
    "length": "About 60 minutes",
    "minutes": 60,
    "included": "Heated, 100-year-old coaches covered in thousands of lights, and decorated homes and yards along the line; no Santa on this train",
-   "price": "$20 adults 13 to 59, $19 seniors 60 and up, $18 children 2 to 12; under 2 free",
+   "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
    "price_low": 18,
    "price_high": 20,
    "free": false,
@@ -12376,19 +13198,27 @@
    "departures": 55,
    "tiers": [
     [
-     "Child (2-12)",
-     18
+     "Adults (13 to 59)",
+     20.0,
+     "coach seating"
     ],
     [
-     "Senior (60+)",
-     19
+     "Seniors (60+)",
+     19.0,
+     "coach seating"
     ],
     [
-     "Adult (13-59)",
-     20
+     "Children (2 to 12)",
+     18.0,
+     "coach seating"
+    ],
+    [
+     "Toddlers on a lap",
+     0.0,
+     "free; book a free toddler seat for a baby car seat"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -12539,10 +13369,67 @@
      "https://wwrr.com/passenger-cars/",
      "https://wwrr.com/route/",
      "https://wwrr.com/greenbank-station/",
-     "https://wwrr.com/diesel-locomotives/"
+     "https://wwrr.com/diesel-locomotives/",
+     "https://fareharbor.com/embeds/book/wwrr/items/707402/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-03",
-    "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes"
+    "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes",
+    "media": {
+     "credit": "Wilmington & Western Railroad",
+     "credit_url": "https://wwrr.com/",
+     "social": "de-lights-social",
+     "photos": [
+      {
+       "file": "de-lights-1",
+       "w": 1600,
+       "h": 1067,
+       "alt": "Wilmington & Western coaches 410 and 581 covered in colored lights at night beside a brick platform",
+       "cap": "The Holiday Lights Express coaches lit up at the station platform."
+      },
+      {
+       "file": "de-lights-2",
+       "w": 912,
+       "h": 912,
+       "max": 912,
+       "alt": "Inside a coach with green seats, garland and colored lights along the windows",
+       "cap": "Inside one of the decorated coaches before boarding."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "An evening on the Holiday Lights Express, from the railroad's booking page and FAQ.",
+     "source": "https://wwrr.com/faqs/",
+     "steps": [
+      {
+       "when": "When you book",
+       "h": "Pick seats together",
+       "p": "Coach seats are assigned. For a family of four, the railroad suggests two seats side by side in one row and the two seats right behind them."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Collect your tickets at Greenbank Station",
+       "p": "Tickets are not mailed or emailed. Give your last name at the ticket counter at 2201 Newport Gap Pike, and pick them up at least 15 minutes before the train, or the seats may go to walk-up riders."
+      },
+      {
+       "when": "15 minutes before",
+       "h": "Boarding starts",
+       "p": "Use the restrooms at the station first, because the listing says there is no bathroom on the train during the Holiday Lights Express. Greenbank has a wheelchair lift for boarding, though train doorways are only 24 inches wide."
+      },
+      {
+       "when": "60 minutes",
+       "h": "Lights through the Red Clay Valley",
+       "p": "You ride in heated, 100-year-old coaches wrapped in holiday lights, pulled by one of the railroad's early diesels, past neighbors' homes decorated for the train. Santa is not on this train; he rides only the Santa Claus Special."
+      },
+      {
+       "when": "Back at Greenbank",
+       "h": "Finish where you started",
+       "p": "It is a round trip, so you return to Greenbank Station after about an hour."
+      }
+     ]
+    },
+    "share_pitch": "An hour-long evening ride from Greenbank Station in heated old coaches covered in Christmas lights, past houses neighbors decorate for the train.",
+    "lightframe": true
    },
    "notes": [
     [
@@ -12775,9 +13662,9 @@
    "length": "About 3 hours 45 minutes in all: 45 minutes each way plus about 2 and a half hours at the North Pole",
    "minutes": 225,
    "included": "Unlimited cookies and hot chocolate, campfires, holiday entertainment, a visit with Santa and a gift for every child",
-   "price": "Open-window or open-air coach $37 to $57 adults and $30.50 to $48 children, depending on the date; lap babies under 1 free",
-   "price_low": 30.5,
-   "price_high": 57,
+   "price": "Coach adults 12 and up $43; children 1 to 11 $36.50; babies under 1 free on a lap",
+   "price_low": 36.5,
+   "price_high": 43,
    "free": false,
    "tickets": "On sale: seats on 14 of the 15 days listed; no online seats on December 19 (checked December 4, 2026)",
    "sold_out": false,
@@ -12876,17 +13763,22 @@
    "departures": 29,
    "tiers": [
     [
-     "Coach, child",
-     30.5,
-     "up to $48 by date"
+     "Coach adult (12 and up)",
+     43.0,
+     "open-air or open-window coach cars"
     ],
     [
-     "Coach, adult",
-     37,
-     "up to $57 by date"
+     "Coach child (1 to 11)",
+     36.5,
+     "open-air or open-window coach cars"
+    ],
+    [
+     "Lap child (under 1)",
+     0.0,
+     "free on a lap"
     ]
    ],
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -12942,10 +13834,95 @@
     "teaser": "A 45-minute train to a campfire North Pole with Santa, cookies and cocoa, about 3 hours 45 minutes in all. Coach and First Class still had dates.",
     "sources": [
      "https://www.frrm.org/north-pole-express/",
-     "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229"
+     "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
+     "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-02",
-    "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229"
+    "book": "https://fareharbor.com/embeds/book/frrm/?ref=https%3A%2F%2Fwww.frrm.org&flow=795229",
+    "media": {
+     "credit": "Florida Railroad Museum",
+     "credit_url": "https://www.frrm.org/",
+     "social": "fl-parrish-social",
+     "photos": [
+      {
+       "file": "fl-parrish-1",
+       "w": 1600,
+       "h": 842,
+       "alt": "Inside an open-air car with wooden benches, a blue and yellow FGC locomotive ahead, trees blurred by speed",
+       "cap": "Riding in one of the museum's open-air cars behind the locomotive."
+      },
+      {
+       "file": "fl-parrish-2",
+       "w": 1600,
+       "h": 842,
+       "alt": "Gray and orange Florida Railroad Museum coach 6324 with open windows, parked on the track",
+       "cap": "Coach 6324, one of the Coach Class cars on the North Pole Express."
+      },
+      {
+       "file": "fl-parrish-3",
+       "w": 1600,
+       "h": 842,
+       "alt": "Red open-air car FRRM 91982 with a white roof and rows of seats, beside a boarding platform",
+       "cap": "Open-air coach 91982 at the Florida Railroad Museum."
+      },
+      {
+       "file": "fl-parrish-4",
+       "w": 1216,
+       "h": 640,
+       "max": 1216,
+       "alt": "White open-air flat car 86902 with a roof and railings, parked under a blue sky",
+       "cap": "Open-air flat car 86902, the car with the wheelchair spaces."
+      },
+      {
+       "file": "fl-parrish-5",
+       "w": 1600,
+       "h": 842,
+       "alt": "Rows of brown padded seats inside a coach with wide open windows looking onto trees",
+       "cap": "Padded seats beside open windows inside one of the coaches."
+      },
+      {
+       "file": "fl-parrish-6",
+       "w": 1600,
+       "h": 842,
+       "alt": "Rows of dark blue seats under a wooden roof in an open-air car, with trees outside",
+       "cap": "Seats in one of the open-air coach cars."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A North Pole Express evening from start to finish, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/frrm/items/400247/?full-items=yes&flow=no",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Leave the stroller in the car",
+       "p": "Everyone age 1 and up needs a ticket, and babies under 1 ride on a lap. Strollers, car seats, large coolers and big bags are not allowed on the train."
+      },
+      {
+       "when": "45 to 60 minutes before",
+       "h": "Park and pick up tickets",
+       "p": "The museum is at 12210 83rd Street East in Parrish. One person from your group collects the tickets at the Ticket Pick-Up Tent near the station."
+      },
+      {
+       "when": "20 to 30 minutes before",
+       "h": "Boarding starts",
+       "p": "Boarding usually opens 20 to 30 minutes before departure, and Coach seats in your car are first come, first served. The train leaves on time and cannot wait for late arrivals."
+      },
+      {
+       "when": "At the North Pole",
+       "h": "Santa, cookies and campfires",
+       "p": "After a 45-minute ride, families get a private visit with Santa, a gift for every child, unlimited cookies and hot chocolate, stories, reindeer food, the Toy Tent, a model train display and campfires."
+      },
+      {
+       "when": "About 3 hours 45 minutes in all",
+       "h": "The train brings you back",
+       "p": "The whole evening, with the train ride both ways, takes about 3 hours 45 minutes, ending back at the Parrish station."
+      }
+     ]
+    },
+    "share_pitch": "A 45-minute train ride from Parrish to the museum's North Pole for a private Santa visit, a gift for each child, cookies, cocoa and campfires, then the train back, about 3 hours 45 minutes in all.",
+    "lightframe": true
    },
    "notes": [],
    "near_city": [
@@ -12993,9 +13970,9 @@
    "length": "About 2 hours round trip",
    "minutes": 120,
    "included": "Holiday decorations and carols, cookies, and a visit from Santa midway with a commemorative gift for every child",
-   "price": "Deluxe coach $50 child (4 to 14) and $60 adult; open-air car $60; family First Class table for four $340; adults-only First Class $95 to $105",
-   "price_low": 50.0,
-   "price_high": 105.0,
+   "price": "Deluxe Coach $60 adults, $50 children 4 to 14; Open Air Car $60; Fort Mitchell First Class $75 a seat or $300 a table for four; Palmdale family table for four $340; Bay Biscayne Tavern (21+) $95; Bay Biscayne Observation (21+) $105; private car for up to 14 $1,800",
+   "price_low": 50,
+   "price_high": 105,
    "free": false,
    "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)",
    "sold_out": false,
@@ -13051,45 +14028,55 @@
    },
    "tiers": [
     [
-     "Child, Deluxe Coach (4-14)",
-     50.0,
-     ""
-    ],
-    [
-     "Adult, Deluxe Coach (15+)",
+     "Open Air Car (car 2374), all ages",
      60.0,
-     ""
+     "not climate controlled; restrooms in the next car"
     ],
     [
-     "Open Air Car",
-     60.0,
-     ""
-    ],
-    [
-     "First Class Tavern seat",
+     "First Class Tavern Seat, Bay Biscayne car (21+)",
      95.0,
-     ""
+     "per person"
     ],
     [
-     "First Class Observation seat",
+     "First Class Observation Seat, Bay Biscayne car (21+)",
      105.0,
-     ""
-    ],
-    [
-     "First Class Palmdale family package (seats four)",
-     340.0,
-     ""
+     "per person; appetizers and light refreshments included"
     ],
     [
      "Private Clewiston Car (up to 14)",
      1800.0,
+     "whole car"
+    ],
+    [
+     "Child, Deluxe Coach (ages 4 to 14)",
+     50.0,
      ""
+    ],
+    [
+     "Adult, Deluxe Coach (ages 15+)",
+     60.0,
+     ""
+    ],
+    [
+     "First Class Palmdale Family Package (table for four)",
+     340.0,
+     "per table"
+    ],
+    [
+     "First Class Fort Mitchell (table for four)",
+     300.0,
+     "per table"
+    ],
+    [
+     "First Class Fort Mitchell, individual seat",
+     75.0,
+     "per person"
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 12,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -13176,11 +14163,150 @@
     "sources": [
      "https://sugarexpress.com/santa-express-clewiston/",
      "https://sugarexpress.com/faq/",
-     "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com"
+     "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
+     "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no"
     ],
     "checked": "2026-12-03",
     "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
-    "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench."
+    "tip": "Book Deluxe Coach for the seat and the restrooms, then take the children back to the open-air car after Santa has been through. You get the breeze and the view of the cane without two hours on a bench.",
+    "media": {
+     "credit": "Sugar Express",
+     "credit_url": "https://sugarexpress.com/",
+     "social": "fl-clewiston-social",
+     "photos": [
+      {
+       "file": "fl-clewiston-1",
+       "w": 640,
+       "h": 503,
+       "max": 640,
+       "alt": "Lounge car with armchairs and sofas under garland and strings of white lights",
+       "cap": "A Sugar Express lounge car trimmed with garland and white lights."
+      },
+      {
+       "file": "fl-clewiston-2",
+       "w": 589,
+       "h": 641,
+       "max": 589,
+       "alt": "Santa leaning over a table to greet two boys in a decorated train car",
+       "cap": "Santa stops at a table to greet riders on the Santa Express."
+      }
+     ]
+    },
+    "seats": {
+     "title": "Which tickets to book",
+     "note": "Ticket types and prices on Sugar Express's FareHarbor booking page (checked December 7, 2026). Tables seat four and are priced per table.",
+     "lap": null,
+     "cards": [
+      {
+       "name": "First Class Palmdale family table",
+       "short": "the Palmdale table",
+       "each": 340,
+       "each_label": "per table of four",
+       "badge": "Best for families",
+       "top": true,
+       "who": "A family of four at its own table in the vintage dining car Palmdale, with sweets, hot chocolate and desserts served.",
+       "facts": [
+        "Seats four, all ages welcome",
+        "Individual tickets cannot be added to a table",
+        "Drinks for sale on board, card only"
+       ]
+      },
+      {
+       "name": "Deluxe Coach",
+       "short": "Deluxe Coach",
+       "adult": 60,
+       "child": 50,
+       "child_ages": "4 to 14",
+       "badge": "Lowest price",
+       "who": "One seat in a climate-controlled coach with restrooms, in your choice of coach 829, 664, 843 or 1002.",
+       "facts": [
+        "Open, unassigned seating",
+        "Climate controlled, with restrooms",
+        "Drinks for sale on board, card only"
+       ]
+      },
+      {
+       "name": "First Class Fort Mitchell",
+       "short": "Fort Mitchell",
+       "each": 75,
+       "each_label": "per person",
+       "who": "First Class seats in the Fort Mitchell dining car, sold one seat at a time or as a table for four for $300.",
+       "facts": [
+        "Tables seat four",
+        "All ages welcome"
+       ]
+      },
+      {
+       "name": "Open Air Car",
+       "short": "the Open Air Car",
+       "each": 60,
+       "each_label": "per person",
+       "who": "Bench seats with semi-enclosed sides and views all around, for riders who want to hear and feel the train.",
+       "facts": [
+        "Not climate controlled",
+        "Restrooms are in the next car",
+        "All ages"
+       ]
+      },
+      {
+       "name": "Bay Biscayne Tavern (21+)",
+       "short": "the Tavern",
+       "each": 95,
+       "each_label": "per person",
+       "who": "Adults only: a First Class seat in the Tavern section of the vintage Bay Biscayne car, with sweets, hot chocolate and desserts.",
+       "facts": [
+        "Ages 21 and up",
+        "Climate controlled",
+        "Eight chairs plus a cushioned bench"
+       ]
+      },
+      {
+       "name": "Bay Biscayne Observation (21+)",
+       "short": "Observation",
+       "each": 105,
+       "each_label": "per person",
+       "who": "Adults only: a First Class seat in the observation section of the Bay Biscayne car.",
+       "facts": [
+        "Ages 21 and up",
+        "Appetizers and light refreshments included"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Express trip from start to finish, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Wear closed-toe shoes",
+       "p": "Everyone must wear sturdy, closed-toe shoes; flip-flops, sandals and high heels are not allowed. You may bring your own food and drinks, and drinks are also sold on board by card only."
+      },
+      {
+       "when": "30 minutes before",
+       "h": "Park and board in Clewiston",
+       "p": "Be at 165 Basilan Crescent in Clewiston at least 30 minutes before departure to park and board. The train is not held for late arrivals, and unclaimed seats are released 10 minutes before it leaves."
+      },
+      {
+       "when": "On the way out",
+       "h": "Carols through the cane fields",
+       "p": "The decorated historic cars roll out through the sugarcane fields with Christmas music playing. It is a round trip with no stop along the way."
+      },
+      {
+       "when": "Midway",
+       "h": "Santa comes aboard",
+       "p": "Santa climbs on partway through and greets every child with cookies and a gift to take home. Afterward you can walk back to the open-air car Miami Locks to watch the fields go by."
+      },
+      {
+       "when": "About 2 hours later",
+       "h": "Back in Clewiston",
+       "p": "The train returns to where it started, about two hours after leaving."
+      }
+     ]
+    },
+    "share_pitch": "A two-hour round trip on a decorated historic train through the cane fields from Clewiston, where Santa comes aboard with cookies and a gift for every child.",
+    "lightframe": true
    },
    "notes": []
   },
@@ -13807,7 +14933,7 @@
    "length": "About 1 hour, no layover",
    "minutes": 60,
    "included": "Holiday music, a reading of The Night Before Christmas, a jingle bell and candy cane for each child and a chance to see Santa",
-   "price": "Child (2 to 12) $46.99, adult $56.99; infants free",
+   "price": "Closed Coach: adults (13+) $56.99; children 2 to 12 $46.99; infants under 2 free",
    "price_low": 46.99,
    "price_high": 56.99,
    "free": false,
@@ -13888,7 +15014,7 @@
    "sched_src": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "sched_checked": "2026-12-04",
    "departures": 32,
-   "status_note": "Read from the ride's FareHarbor calendar.",
+   "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
    "status_checked": "2026-12-04",
    "story": {
@@ -13948,14 +15074,84 @@
      "https://brscenic.com/holiday-special-rides/",
      "https://fareharbor.com/embeds/book/brscenic/items/?flow=1480052&full-items=yes",
      "https://brscenic.com/faqs/",
-     "https://brscenic.com/about/"
+     "https://brscenic.com/about/",
+     "https://fareharbor.com/embeds/book/brscenic/items/668055/"
     ],
-    "checked": "2026-12-02"
+    "checked": "2026-12-02",
+    "media": {
+     "credit": "Blue Ridge Scenic Railway",
+     "credit_url": "https://brscenic.com/",
+     "social": "ga-blueridge-social",
+     "photos": [
+      {
+       "file": "ga-blueridge-1",
+       "w": 650,
+       "h": 342,
+       "max": 650,
+       "alt": "Santa and Mrs. Claus waving from the front of red locomotive 8705, decorated with a wreath, as families watch",
+       "cap": "Santa and Mrs. Claus ride up front on locomotive 8705 as families wave from the platform."
+      },
+      {
+       "file": "ga-blueridge-2",
+       "w": 1090,
+       "h": 1454,
+       "max": 1090,
+       "alt": "Inside a closed coach with red padded seats facing each other, garland and colored lights along the walls",
+       "cap": "A closed coach decorated with garland and lights, with seats in facing groups of four."
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Holiday Express morning or afternoon from start to finish, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Check your time and pack a snack",
+       "p": "Your exact departure time is in your confirmation email. You may bring snacks, drinks other than alcohol and a small hard-sided cooler about the size of a six-pack."
+      },
+      {
+       "when": "An hour before",
+       "h": "Park and pick up your tickets",
+       "p": "The railroad strongly suggests arriving at least an hour early to park in downtown Blue Ridge and collect your tickets. The prepaid ticket window is on the back of the depot at 241 Depot Street, facing the train, and the train does not wait for late passengers."
+      },
+      {
+       "when": "Boarding",
+       "h": "Board together to sit together",
+       "p": "Your ticket assigns you a car, but seats inside it are first come, first served. If your whole party is there early and boards at the right time, you should be able to sit together."
+      },
+      {
+       "when": "One hour on board",
+       "h": "Music, a story, Santa and a jingle bell",
+       "p": "The closed coaches seat you in groups of four facing each other, with padded seats and restrooms. You hear holiday music and The Night Before Christmas, children get a jingle bell, a candy cane and a chance to see Santa, and the concession car in the middle of the train sells hot chocolate and snacks."
+      }
+     ]
+    },
+    "share_pitch": "A one-hour Christmas train from the Blue Ridge depot with holiday music, The Night Before Christmas, a chance to see Santa, and a jingle bell and candy cane for each child.",
+    "lightframe": true
    },
    "notes": [
     [
      "no_refund",
      "No refunds"
+    ]
+   ],
+   "tiers": [
+    [
+     "Adult, Closed Coach (13+)",
+     56.99,
+     ""
+    ],
+    [
+     "Child, Closed Coach (2 to 12)",
+     46.99,
+     "book with an adult"
+    ],
+    [
+     "Infant, Closed Coach (under 2)",
+     0.0,
+     "book with an adult"
     ]
    ]
   },

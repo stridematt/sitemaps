@@ -460,10 +460,107 @@
   "sources": [
    "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
-   "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403"
+   "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
+   "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
-  "tip": "Pick up your paper tickets at the will call window as soon as you arrive. The emailed confirmation will not get you on the train, and the window is busiest in the last 15 minutes before boarding."
+  "tip": "Pick up your paper tickets at the will call window as soon as you arrive. The emailed confirmation will not get you on the train, and the window is busiest in the last 15 minutes before boarding.",
+  "media": {
+   "credit": "Arkansas & Missouri Railroad",
+   "credit_url": "https://www.amrailroad.com/",
+   "social": "ar-vanburen-social",
+   "photos": [
+    {
+     "file": "ar-vanburen-1",
+     "w": 959,
+     "h": 657,
+     "max": 959,
+     "alt": "Santa waving on the A&M depot platform at night, with red locomotive 44 behind him",
+     "cap": "Santa waves from the depot platform at night, with A&M locomotive 44 behind him."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Three kinds of seat, with the prices on the A&M's Van Buren Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+   "lap": "Children under 3 ride on a lap for $2.",
+   "cards": [
+    {
+     "name": "Silver Feather dome",
+     "short": "the dome",
+     "cars": "Car 108, upstairs",
+     "adult": 48,
+     "child": 36,
+     "badge": "Best view",
+     "top": true,
+     "who": "Seats up under the glass top of the Silver Feather, the train's dome car, for the widest view of the lights.",
+     "facts": [
+      "Silver Feather sales close 48 hours before the train",
+      "The railroad notes the glass dome can get warm on sunny days",
+      "Water, coffee and hot tea are free in this car"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "cars": "Cars 105 and 106",
+     "adult": 30,
+     "child": 21.5,
+     "badge": "Lowest price",
+     "who": "The 1920s coach cars, where the velvet benches flip so a family can sit facing each other.",
+     "facts": [
+      "Some coach seating is not assigned on the December Holiday Express",
+      "Extra drinks and snacks are sold on board"
+     ]
+    },
+    {
+     "name": "Silver Feather downstairs",
+     "short": "downstairs",
+     "cars": "Car 108, lower level",
+     "adult": 38,
+     "child": 27.5,
+     "who": "The lower level of the Silver Feather dome car, for a nicer car than coach at a lower price than the dome.",
+     "facts": [
+      "Silver Feather sales close 48 hours before the train",
+      "Water, coffee and hot tea are free in this car"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Van Buren Holiday Express trip from start to finish, from the railroad's own answers.",
+   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead; tickets wait at will call",
+     "p": "The railroad strongly recommends buying ahead. Tickets are not mailed, so you collect them at the depot, and the confirmation email does not count as a ticket."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park and pick up your tickets",
+     "p": "Free parking is near the Van Buren depot at Freedom Park, in a large lot on Webster Street between 7th and 8th Streets, and on downtown streets unless signed. Get your tickets at the window and use the restroom before boarding."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Boarding is normally up steps; the Van Buren depot has a wheelchair lift if you tell the railroad ahead. Strollers are allowed and are stored until the train is back."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Cocoa, stories and Santa",
+     "p": "The decorated vintage train runs from Van Buren to Rudy and back with Christmas music, hot cocoa, a holiday treat and classic Christmas stories. Santa walks through the cars to greet families and pose for photos."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so the train brings you back to the Van Buren depot."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long round trip from the Van Buren depot to Rudy on a decorated vintage train, with cocoa, cookies, Christmas stories and a visit from Santa.",
+  "lightframe": true
  }
 }

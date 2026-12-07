@@ -321,35 +321,46 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 6 days listed, December 4 to December 9 (checked December 4, 2026)",
-  "price": "Coach $30 adults (13 and up) and $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50, dome $48 and $36; toddlers under 3 on a lap $2",
+  "price": "Coach $30 adults, $21.50 children 3 to 12; Silver Feather downstairs $38 and $27.50; Silver Feather dome $48 and $36; toddlers under 3 on a lap $2",
   "price_low": 21.5,
   "price_high": 48,
   "tiers": [
    [
-    "Coach, child (3-12)",
-    21.5
+    "Coach Seating - Adults (13 to 99)",
+    30.0,
+    ""
    ],
    [
-    "Coach, adult (13+)",
-    30
+    "Coach Seating - Children (3 to 12)",
+    21.5,
+    ""
    ],
    [
-    "Silver Feather downstairs, child",
-    27.5
+    "Silver Feather Downstairs Seating - Adults (13 to 99)",
+    38.0,
+    ""
    ],
    [
-    "Silver Feather downstairs, adult",
-    38
+    "Silver Feather Downstairs Seating - Children (3 to 12)",
+    27.5,
+    ""
    ],
    [
-    "Silver Feather dome, child",
-    36
+    "Silver Feather Dome Seating - Adults (13 to 99)",
+    48.0,
+    ""
    ],
    [
-    "Silver Feather dome, adult",
-    48
+    "Silver Feather Dome Seating - Children (3 to 12)",
+    36.0,
+    ""
+   ],
+   [
+    "Toddlers in lap (under 3)",
+    2.0,
+    ""
    ]
   ]
  },
@@ -357,23 +368,36 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/skunktrain/items/133455/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 19 days listed, December 4 to December 31 (checked December 4, 2026)",
-  "price": "$89.45 a seat; VIP seats $117.95 with early boarding; Noyo Presidential Class (21 and up) $203.50; dogs $16.49; lap infants free",
+  "price": "Seats $89.45; VIP $117.95; Noyo Presidential Class (21+) $203.50; infants on a lap free; dogs $16.49",
   "price_low": 89.45,
   "price_high": 203.5,
   "tiers": [
    [
-    "Seat",
-    89.45
+    "Seats",
+    89.45,
+    "prices include fees; no assigned seating"
    ],
    [
-    "VIP seat",
-    117.95
+    "VIP",
+    117.95,
+    "advanced boarding, priority concessions and a commemorative gift"
    ],
    [
     "Noyo Presidential Class (21+)",
-    203.5
+    203.5,
+    "adults 21 and up only, no dogs; reserved seats, two cocktails, light bites, priority boarding"
+   ],
+   [
+    "Dogs",
+    16.49,
+    "added after a human ticket; two dogs per person"
+   ],
+   [
+    "Infants on lap",
+    0.0,
+    "added after an adult ticket; two infants per person"
    ]
   ]
  },
@@ -381,15 +405,26 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/svlsrm/items/679535/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 4 days listed, December 5 to December 13 (checked December 4, 2026)",
-  "price": "$12.72 for adults (11 and up) and children 3 to 10; 2 and under free",
+  "price": "Adults 11 and up $12.72; children 3 to 10 $12.72; children 2 and under free",
   "price_low": 12.72,
   "price_high": 12.72,
   "tiers": [
    [
-    "Adult (11+) or child (3-10)",
-    12.72
+    "Adult (11 and up)",
+    12.72,
+    "prices include fees"
+   ],
+   [
+    "Child (3 to 10)",
+    12.72,
+    "prices include fees"
+   ],
+   [
+    "Child (2 and under)",
+    0.0,
+    "free"
    ]
   ]
  },
@@ -397,23 +432,31 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 31 days listed, December 4 to January 5 (checked December 4, 2026)",
-  "price": "Holiday Coach (enclosed cars 1002 and 1004) $71.60, heated Coach 1007 $87.50, Lounge Car booth seats $98.10, all per person",
+  "price": "Lounge Car booths $98.10; 1007 Coach $87.50; Holiday Coach $71.60; children 3 and under free on a lap. Prices include fees.",
   "price_low": 71.6,
   "price_high": 98.1,
   "tiers": [
    [
-    "Holiday Coach (enclosed)",
-    71.6
+    "Lounge Car Seats (booth seating, ages 4 and over)",
+    98.1,
+    "prices include fees; heated car, per person"
    ],
    [
-    "Heated Coach 1007",
-    87.5
+    "1007 Coach",
+    87.5,
+    "prices include fees; heated car, per person, ages 4 and over"
    ],
    [
-    "Lounge Car booth seat",
-    98.1
+    "Children in lap (ages 3 and under)",
+    0.0,
+    "no seat of their own"
+   ],
+   [
+    "Holiday Coach (cars 1002 and 1004)",
+    71.6,
+    "prices include fees; enclosed, heated, open seating"
    ]
   ]
  },
@@ -421,27 +464,66 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 9 days listed, December 5 to December 23 (checked December 4, 2026)",
-  "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
-  "price_low": 37.1,
-  "price_high": 111.3,
+  "price": "Coach bench for two $74.20; Naugatuck Lounge or Santa's Lounge seat $84.80; Sky Lounge swivel seat $111.30; Premium or High Level Coach pair $148.40, four $296.80; Sky Lounge four $445.20; Lower Lounge (whole car) $1,696; under 2 on a lap free",
+  "price_low": 74.2,
+  "price_high": 1696,
   "tiers": [
    [
-    "Coach seats (2)",
-    74.2
+    "Naugatuck Lounge Seats",
+    84.8,
+    "per seat; prices include fees"
    ],
    [
-    "Naugatuck or Santa's Lounge seat",
-    84.8
+    "Premium Coach Seats - Groups of 2",
+    148.4,
+    "one ticket seats two people"
    ],
    [
-    "Sky Lounge swivel seat",
-    111.3
+    "Premium Coach Seats - Groups of 4",
+    296.8,
+    "one ticket seats four people"
    ],
    [
-    "Premium or High Level coach (2)",
-    148.4
+    "High Level Coach Seat - Groups of 2",
+    148.4,
+    "one ticket seats two people"
+   ],
+   [
+    "High Level Coach Seat - Groups of 4",
+    296.8,
+    "one ticket seats four people"
+   ],
+   [
+    "Lower Lounge Reservation",
+    1696.0,
+    "the whole car, up to 16 people"
+   ],
+   [
+    "Sky Lounge Swivel Seats",
+    111.3,
+    "single seat"
+   ],
+   [
+    "Sky Lounge Seats - Groups of 4",
+    445.2,
+    "one ticket seats four people"
+   ],
+   [
+    "Coach Seats - Includes 2 People",
+    74.2,
+    "one bench seat for two people"
+   ],
+   [
+    "Santa's Lounge Seat",
+    84.8,
+    "per seat"
+   ],
+   [
+    "Lap Riders",
+    0.0,
+    "under 2 on an adult's lap"
    ]
   ]
  },
@@ -449,27 +531,66 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 13 days listed, December 4 to December 23 (checked December 4, 2026)",
-  "price": "Coach seats sold in pairs, $74.20 for two; Premium and High Level coach $148.40 a pair or $296.80 for four; Naugatuck and Santa's Lounge seats $84.80; Sky Lounge swivel seats $111.30; private Lower Lounge $1,696",
-  "price_low": 37.1,
-  "price_high": 111.3,
+  "price": "Coach bench for 2 $74.20; Santa's Lounge or Naugatuck Lounge seat $84.80; Sky Lounge seat $111.30 (group of 4 $445.20); Premium or High Level Coach $148.40 for 2, $296.80 for 4; Lower Lounge whole car $1,696; under 2 on a lap free",
+  "price_low": 74.2,
+  "price_high": 1696,
   "tiers": [
    [
-    "Coach seats (2)",
-    74.2
+    "Naugatuck Lounge seat",
+    84.8,
+    "per seat; prices include fees"
    ],
    [
-    "Naugatuck or Santa's Lounge seat",
-    84.8
+    "Premium Coach, group of 2",
+    148.4,
+    "one ticket seats two"
+   ],
+   [
+    "Premium Coach, group of 4",
+    296.8,
+    "one ticket seats four"
+   ],
+   [
+    "High Level Coach, group of 2",
+    148.4,
+    "one ticket seats two"
+   ],
+   [
+    "High Level Coach, group of 4",
+    296.8,
+    "one ticket seats four"
+   ],
+   [
+    "Lower Lounge, whole car",
+    1696.0,
+    "private car"
    ],
    [
     "Sky Lounge swivel seat",
-    111.3
+    111.3,
+    "per seat, weekday or weekend"
    ],
    [
-    "Premium or High Level coach (2)",
-    148.4
+    "Sky Lounge, group of 4",
+    445.2,
+    "one ticket seats four"
+   ],
+   [
+    "Coach seats, bench for 2",
+    74.2,
+    "one ticket seats two"
+   ],
+   [
+    "Santa's Lounge seat",
+    84.8,
+    "per seat"
+   ],
+   [
+    "Lap rider (under 2)",
+    0.0,
+    "on an adult's lap"
    ]
   ]
  },
@@ -477,23 +598,31 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 7 days listed, December 5 to December 24 (checked December 4, 2026)",
-  "price": "$29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; under 2 free",
+  "price": "Coach $29 adults 13 to 59, $28 seniors 60 and up, $25 children 2 to 12; toddlers under 2 free",
   "price_low": 25,
   "price_high": 29,
   "tiers": [
    [
-    "Child (2-12)",
-    25
+    "Adults (13 to 59)",
+    29.0,
+    ""
    ],
    [
-    "Senior (60+)",
-    28
+    "Seniors (60 and up)",
+    28.0,
+    ""
    ],
    [
-    "Adult (13-59)",
-    29
+    "Children (2 to 12)",
+    25.0,
+    ""
+   ],
+   [
+    "Toddlers (under 2)",
+    0.0,
+    ""
    ]
   ]
  },
@@ -501,23 +630,31 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on every one of the 18 days listed, December 4 to December 31 (checked December 4, 2026)",
-  "price": "$20 adults 13 to 59, $19 seniors 60 and up, $18 children 2 to 12; under 2 free",
+  "price": "Adults $20; seniors $19; children 2 to 12 $18; toddlers on a lap free",
   "price_low": 18,
   "price_high": 20,
   "tiers": [
    [
-    "Child (2-12)",
-    18
+    "Adults (13 to 59)",
+    20.0,
+    "coach seating"
    ],
    [
-    "Senior (60+)",
-    19
+    "Seniors (60+)",
+    19.0,
+    "coach seating"
    ],
    [
-    "Adult (13-59)",
-    20
+    "Children (2 to 12)",
+    18.0,
+    "coach seating"
+   ],
+   [
+    "Toddlers on a lap",
+    0.0,
+    "free; book a free toddler seat for a baby car seat"
    ]
   ]
  },
@@ -525,21 +662,26 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "tickets": "On sale: seats on 14 of the 15 days listed; no online seats on December 19 (checked December 4, 2026)",
-  "price": "Open-window or open-air coach $37 to $57 adults and $30.50 to $48 children, depending on the date; lap babies under 1 free",
-  "price_low": 30.5,
-  "price_high": 57,
+  "price": "Coach adults 12 and up $43; children 1 to 11 $36.50; babies under 1 free on a lap",
+  "price_low": 36.5,
+  "price_high": 43,
   "tiers": [
    [
-    "Coach, child",
-    30.5,
-    "up to $48 by date"
+    "Coach adult (12 and up)",
+    43.0,
+    "open-air or open-window coach cars"
    ],
    [
-    "Coach, adult",
-    37,
-    "up to $57 by date"
+    "Coach child (1 to 11)",
+    36.5,
+    "open-air or open-window coach cars"
+   ],
+   [
+    "Lap child (under 1)",
+    0.0,
+    "free on a lap"
    ]
   ]
  },
@@ -1211,15 +1353,85 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)"
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: seats on every one of the 5 days listed, December 11 to December 23 (checked December 4, 2026)",
+  "tiers": [
+   [
+    "Open Air Car (car 2374), all ages",
+    60.0,
+    "not climate controlled; restrooms in the next car"
+   ],
+   [
+    "First Class Tavern Seat, Bay Biscayne car (21+)",
+    95.0,
+    "per person"
+   ],
+   [
+    "First Class Observation Seat, Bay Biscayne car (21+)",
+    105.0,
+    "per person; appetizers and light refreshments included"
+   ],
+   [
+    "Private Clewiston Car (up to 14)",
+    1800.0,
+    "whole car"
+   ],
+   [
+    "Child, Deluxe Coach (ages 4 to 14)",
+    50.0,
+    ""
+   ],
+   [
+    "Adult, Deluxe Coach (ages 15+)",
+    60.0,
+    ""
+   ],
+   [
+    "First Class Palmdale Family Package (table for four)",
+    340.0,
+    "per table"
+   ],
+   [
+    "First Class Fort Mitchell (table for four)",
+    300.0,
+    "per table"
+   ],
+   [
+    "First Class Fort Mitchell, individual seat",
+    75.0,
+    "per person"
+   ]
+  ],
+  "price": "Deluxe Coach $60 adults, $50 children 4 to 14; Open Air Car $60; Fort Mitchell First Class $75 a seat or $300 a table for four; Palmdale family table for four $340; Bay Biscayne Tavern (21+) $95; Bay Biscayne Observation (21+) $105; private car for up to 14 $1,800",
+  "price_low": 50,
+  "price_high": 105
  },
  "ga-blueridge": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/brscenic/items/668055/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar.",
-  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 24 (checked December 4, 2026)"
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "tickets": "On sale: seats on every one of the 10 days listed, December 5 to December 24 (checked December 4, 2026)",
+  "tiers": [
+   [
+    "Adult, Closed Coach (13+)",
+    56.99,
+    ""
+   ],
+   [
+    "Child, Closed Coach (2 to 12)",
+    46.99,
+    "book with an adult"
+   ],
+   [
+    "Infant, Closed Coach (under 2)",
+    0.0,
+    "book with an adult"
+   ]
+  ],
+  "price": "Closed Coach: adults (13+) $56.99; children 2 to 12 $46.99; infants under 2 free",
+  "price_low": 46.99,
+  "price_high": 56.99
  },
  "in-noblesville": {
   "status": "soldout",
