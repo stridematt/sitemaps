@@ -498,8 +498,8 @@ https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-n
 https://www.rallytakesthetrain.com/christmas-train-rides/south-carolina/santas-twilight-express-winnsboro
 - Schema, 6 photos, referral links, one h1, no sideways scroll: pass. Title "Winnsboro Christmas Train 2026: From
   $32".
-- **Fixed (L20):** the picker marked December 19 sold out and left December 11 open, the reverse of the December 7
-  check in the lede (December 18 and 19 had one seat each; December 11 and 12 waitlisted). Calendar data updated.
+- **Fixed (L20):** the picker marked December 19 sold out (December 4 check), but the December 7 check in the lede
+  found one seat each on December 18 and 19 (December 11 and 12 waitlisted). December 19 is open again.
 - **Fixed (L18):** "Is it sold out" named December 4 (past) and the December 2 seats; now the December 7 check.
 - **Fixed (L17):** the hero was a black and white crowd shot; the decorated dining car (where half the evening is
   spent) now leads, with a new share image under a new name.
