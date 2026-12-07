@@ -88,6 +88,7 @@ def city_of(slug, cities):
     """Longest '<city>-<st>' guide slug that the church slug ends with."""
     best = None
     for cid in cities:
+        if cities[cid].get('guide_only'): continue   # a guide-only city (Brooklyn) lists churches; their pages stay with the main city
         if slug.endswith('-' + cid) and (best is None or len(cid) > len(best)): best = cid
     if best is None and slug.endswith('-brooklyn-ny') and 'new-york-ny' in cities: best = 'new-york-ny'  # Brooklyn churches share the NYC guide
     return best
@@ -120,7 +121,7 @@ def overlay_sql(L, slug, ov, verified_on, tz):
                  % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
     cf = ov.get('church') or {}
-    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
+    cols = [c for c in ('name', 'short_name', 'status', 'street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
     if cols:
         L.append("UPDATE ce_churches SET %s WHERE church_id=%s;" % (', '.join('%s=%s' % (c, q(cf[c])) for c in cols), q(slug)))
     if ov.get('suppress_reason'):
@@ -134,6 +135,7 @@ def build(only=None):
     fl = json.load(open(os.path.join(HERE, 'flagship.json')))
     cities = {c[0]: dict(name=c[1], region=c[2], tz=c[3], flagship_path=c[4], flagship=1) for c in fl['cities']}
     p = fl['pilot']; cities[p[0]] = dict(name=p[1], region=p[2], tz=p[3], flagship_path=None, flagship=0)
+    for c in fl.get('guide_only', []): cities[c[0]] = dict(name=c[1], region=c[2], tz=c[3], flagship_path=None, flagship=0, guide_only=True)
     data = json.load(open(os.path.join(HERE, 'data', 'churches.json')))
     rows = {r['slug']: r for r in data['churches'] if r['slug']}
     chico = json.load(open(os.path.join(HERE, 'data', 'overlays', 'chico-ca.json')))

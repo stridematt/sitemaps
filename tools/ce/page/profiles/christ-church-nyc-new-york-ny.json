@@ -1,0 +1,48 @@
+{
+  "church_id": "christ-church-nyc-new-york-ny",
+  "tradition": "Anglican",
+  "church_page": "https://christchurchnyc.com/",
+  "website_label": "christchurchnyc.com",
+  "pending_checked": "2026-12-07",
+  "story": {
+    "title": "Sunday mornings on East 87th Street",
+    "paras": [
+      "Christ Church NYC meets every Sunday at 10 AM at 111 East 87th Street, with children's programs during the service. Its services open with singing and confession, then a prayer for the children before Sunday School, Bible readings, prayer and teaching, with Holy Communion every other week."
+    ],
+    "source": {
+      "label": "Christ Church NYC: Rhythm of Worship",
+      "url": "https://christchurchnyc.com/rhythm-of-worship/"
+    }
+  },
+  "transit": "The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a block away.",
+  "area": "Upper East Side",
+  "nearby_events": [
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.4 miles away",
+      "miles": 0.4
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 0.8 miles away",
+      "miles": 0.8
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 0.9 miles away",
+      "miles": 0.9
+    }
+  ]
+}

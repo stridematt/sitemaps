@@ -52,7 +52,7 @@ def one(cid):
 
 def main():
     fl = json.load(open(os.path.join(HERE, 'flagship.json')))
-    ids = [c[0] for c in fl['cities']] + [fl['pilot'][0]]
+    ids = [c[0] for c in fl['cities']] + [fl['pilot'][0]] + [c[0] for c in fl.get('guide_only', [])]
     out = {}
     with cf.ThreadPoolExecutor(6) as ex:
         for cid, v in ex.map(one, ids):

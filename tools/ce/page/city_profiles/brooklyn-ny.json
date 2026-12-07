@@ -1,0 +1,61 @@
+{
+  "format": "city-profile",
+  "city_id": "brooklyn-ny",
+  "crumb_name": "Brooklyn",
+  "include": {
+    "city": "new-york-ny",
+    "locality": "Brooklyn"
+  },
+  "guide_variants": [
+    "catholic",
+    "baptist"
+  ],
+  "events": [
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "note": "An evening light trail through the garden, tickets needed",
+      "tag": "Lights",
+      "lat": 40.6694,
+      "lng": -73.9625
+    },
+    {
+      "title": "Dyker Heights Christmas Lights Tour",
+      "url": "/christmas-events/dyker-heights-christmas-lights-tour-brooklyn-ny",
+      "when": "Nov 27 to Jan 6",
+      "where": "Dyker Heights, Brooklyn",
+      "note": "A tour of the neighborhood's decorated houses",
+      "tag": "Lights",
+      "lat": 40.6195,
+      "lng": -74.0108
+    }
+  ],
+  "trains": [
+    {
+      "title": "The Holiday Nostalgia Train on the subway",
+      "url": "/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
+      "note": "1930s subway cars in regular service on Sundays, 10 AM to 5 PM, for just a normal fare"
+    },
+    {
+      "title": "All Christmas trains near New York City",
+      "url": "/christmas-train-rides/near/new-york-city",
+      "note": "Compare the rides by drive time"
+    }
+  ],
+  "hubs": [
+    {
+      "label": "Best Christmas activities in New York City",
+      "url": "/new-york-events/new-york-city/best-christmas-activities"
+    },
+    {
+      "label": "Christmas events in New York City this weekend",
+      "url": "/christmas-events/new-york-ny/this-weekend"
+    },
+    {
+      "label": "Christmas train rides in New York this weekend",
+      "url": "/christmas-train-rides/new-york/this-weekend"
+    }
+  ]
+}

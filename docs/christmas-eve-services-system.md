@@ -468,6 +468,26 @@ as rules so the next build does not pay for them again.
       access, parking, December events, and an FAQ question only that church can answer.
     * `build_sql.py` no longer deletes `out/videos.sql` and `out/profiles.sql`; `--check` rebuilds both first.
 
+47. **Search heads come from Search Console, and every NYC page is built from the database** (Dec 7, via Supermetrics GSC).
+    People search "<church> christmas eve services", "christmas eve mass times", "christmas eve service nyc", "midnight mass".
+    * Church title: the church name first, then "Christmas Eve Service Times 2026, NYC" (Mass Times for Catholic and
+      Orthodox), 60 characters at most, never cut. Description: times, then what kind of evening, then source; 155 at most.
+      H1: "Christmas Eve Services at <church>, NYC (2026)". A name that already says New York does not get NYC twice.
+    * Schema: one image (the church's own video still, else Rally's title art) on the page, the church and every Event, and
+      og:image / twitter:image (the pages had none). Church telephone when known; performer on each Event. No offers and no
+      invented end times: those stay empty when the church does not publish them.
+    * City guides (`src/guide-page.js`, `renderGuidePage`): every confirmed service by time with filters, live streams,
+      Christmas Day, churches by neighborhood, not posted yet, traditions, FAQ; CollectionPage + ItemList + an Event per
+      service with the same @id as the church pages. Tradition pages (`<city>-catholic`) are the same city filtered.
+      A city profile turns it on: `"guide_design": "edge1"`, tradition pages listed in `"guide_variants"`. Until then
+      `?rtt-edge=1` previews it, served noindex. Brooklyn is a guide-only city (`flagship.json` "guide_only"): its 90
+      listing churches are its own, and `"include"` adds the NYC churches in Brooklyn; one church shows once.
+    * A church with no confirmed times gets an honest page ("times not posted yet", nearest confirmed churches), always
+      noindex. Merged duplicates: overlay `"church": {"status": "hidden"}` plus an RTT_REDIRECTS entry.
+    * Every NYC-connected guide in the old design loses the post byline, the Previous / Next footer and the Article schema
+      (`tidyGuidePost`). Audit locally: `tools/ce/page/compose.mjs` and `compose_guide.mjs` apply the renderer to the raw
+      Squarespace page (from the .squarespace.com host), then axe-core at 390 px with the site CSS loaded.
+
 ### Shipping
 
 22. **Never commit `worker/deploy/rtt-hreflang.min.js`.** CI rebuilds it. Committing it is what caused the merge

@@ -109,7 +109,20 @@
   "prince-of-peace-lutheran-church-new-york-ny": {
    "sources": [],
    "services": [],
-   "suppress_reason": "Website on file (poplutheran.org) belongs to Prince of Peace Lutheran Church in Gaithersburg, MD (phone 301-869-3666). Times removed until the Cambria Heights church is identified."
+   "suppress_reason": "Website on file (poplutheran.org) belongs to Prince of Peace Lutheran Church in Gaithersburg, MD. The Cambria Heights church (225-17 115th Avenue) has no website found and no 2026 times posted as of Dec 7, 2026; address and location corrected.",
+   "church": {
+    "street": "225-17 115th Avenue",
+    "locality": "Cambria Heights",
+    "region": "NY",
+    "postal_code": "11411",
+    "lat": 40.6989471,
+    "lng": -73.7324029,
+    "website": null,
+    "denomination": "lutheran",
+    "area": "Cambria Heights, Queens",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
   },
   "the-brick-presbyterian-church-new-york-ny": {
    "sources": [
@@ -420,9 +433,55 @@
    }
   },
   "calvary-church-new-york-ny": {
-   "sources": [],
-   "services": [],
-   "suppress_reason": "Website on file (calvarygr.org) belongs to Calvary Church in Grand Rapids, MI. Times removed; needs the right New York church identified."
+   "sources": [
+    {
+     "url": "https://www.calvarystgeorges.org/events",
+     "note": "Read Dec 7, 2026: the parish events calendar lists each Christmas Eve event with its time and place"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": "17:00",
+     "name": "Christmas Eve Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": "A family-friendly Christmas Eve service and pageant, followed by caroling, at St. George's Church, 7 Rutherford Place"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": "21:00",
+     "name": "Christmas Eve Service",
+     "tags": [],
+     "note": "At St. George's, Rutherford Place"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "22:30",
+     "end": "23:30",
+     "name": "Christmas Eve Late Service",
+     "tags": [],
+     "note": "At St. George's, Rutherford Place"
+    }
+   ],
+   "church": {
+    "name": "The Parish of Calvary-St. George's",
+    "short_name": "Calvary-St. George's",
+    "street": "7 Rutherford Place",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10003",
+    "lat": 40.73427,
+    "lng": -73.98443,
+    "website": "https://www.calvarystgeorges.org/",
+    "denomination": "episcopal",
+    "area": "Stuyvesant Square",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
   },
   "saint-peters-church-new-york-ny": {
    "sources": [
@@ -628,7 +687,10 @@
    ]
   },
   "saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": {
-   "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026)."
+   "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026).",
+   "church": {
+    "status": "hidden"
+   }
   },
   "grace-church-new-york-ny": {
    "sources": [
@@ -773,7 +835,10 @@
   "danish-seamens-and-expatriate-church-new-york-dskny-new-york-ny": {
    "sources": [],
    "services": [],
-   "suppress_reason": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026."
+   "suppress_reason": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026.",
+   "church": {
+    "status": "hidden"
+   }
   },
   "metropolitan-baptist-church-brooklyn-ny": {
    "sources": [
@@ -798,6 +863,59 @@
     "area": "Bensonhurst, Brooklyn",
     "lat": 40.6107051,
     "lng": -74.0055241
+   },
+   "verified_on": "2026-12-07"
+  },
+  "st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.stnicholascathedral.org/schedule.html",
+     "note": "Read Dec 7, 2026: the cathedral's service schedule for December 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "11:00",
+     "end": null,
+     "name": "Royal Hours",
+     "tags": [],
+     "note": "The Royal Hours of the Nativity, with the reception of new converts"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:45",
+     "end": null,
+     "name": "Festal Orthros and Nativity Divine Liturgy",
+     "tags": [
+      "communion"
+     ],
+     "note": "Festal Orthros, followed by the Divine Liturgy of the Nativity"
+    }
+   ],
+   "church": {
+    "denomination": "orthodox",
+    "area": "Boerum Hill, Brooklyn",
+    "phone": "(718) 855-6225",
+    "website": "https://www.stnicholascathedral.org",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
+  },
+  "christ-church-nyc-new-york-ny": {
+   "sources": [],
+   "services": [],
+   "suppress_reason": "Christ Church NYC (christchurchnyc.com, 111 East 87th Street) had posted no 2026 Christmas Eve times on Dec 7, 2026. The 5 PM listing on the old page was never confirmed, so it is removed.",
+   "church": {
+    "street": "111 East 87th Street",
+    "locality": "New York",
+    "region": "NY",
+    "postal_code": "10128",
+    "lat": 40.7807274,
+    "lng": -73.9561611,
+    "denomination": "anglican",
+    "area": "Upper East Side",
+    "indexable": 0
    },
    "verified_on": "2026-12-07"
   }

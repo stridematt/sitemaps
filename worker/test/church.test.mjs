@@ -90,7 +90,7 @@ await t('applyChurchPage swaps only the post body and the head fields; unexpecte
   const r = await renderChurchPage(env, TRIN);
   const out = applyChurchPage(SQSP('<p>old hand-built block</p>'), r);
   assert.ok(out && !out.includes('old hand-built block') && out.includes('id="cp-data"'));
-  assert.ok(out.includes('<title>Christmas Eve at Trinity Church Wall Street, New York, NY (2026): service times</title>'), 'city is in the title');
+  assert.ok(out.includes('<title>Trinity Church Wall Street Christmas Eve Services 2026, NYC</title>'), 'church name first, then the search words and the city');
   assert.ok(out.includes('link rel="canonical" href="https://www.rallytakesthetrain.com/churches/' + TRIN));
   assert.ok(out.includes('<section class="blog-item-comments">'), 'rest of the page intact');
   assert.equal(applyChurchPage('<html><body>no blog markup</body></html>', r), null);
@@ -234,17 +234,20 @@ await t('share opens a sheet (copy, WhatsApp, Facebook, X, email, text) and the 
 
 await t('search head: times lead the description, tradition words only come from the data, long names keep the city', async () => {
   const r = await renderChurchPage(env, TRIN);
-  assert.match(r.head.description, /^Christmas Eve 2026 at Trinity Church Wall Street in New York, NY: 3:00 PM, 5:00 PM/);
-  assert.match(r.head.description, /Candlelight, family services and Spanish\. Confirmed on the church's own page/);
+  assert.match(r.head.description, /^Trinity Church Wall Street on Christmas Eve 2026: 3:00 PM, 5:00 PM/);
+  assert.match(r.head.description, /Candlelight, a family service and a Spanish service\./);
+  assert.ok(r.head.description.length <= 155, 'fits the snippet: ' + r.head.description.length);
   assert.ok(!/midnight mass|lessons and carols|love feast/i.test(r.head.description), 'no tradition the church does not list');
-  assert.ok(r.head.title.length <= 80 && r.head.title.includes('New York, NY'));
+  assert.ok(r.head.title.length <= 60 && r.head.title.includes('NYC'));
   const answer = r.block.match(/class="cp-answer">(.*?)<\/p>/)[1];
   assert.ok(answer.includes('3:00 PM, 5:00 PM, 7:00 PM, 9:00 PM and 11:00 PM'), 'first screen lists every time');
   const ld = JSON.parse(r.block.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
   const wp = ld['@graph'].find((n) => n['@type'] === 'WebPage');
   assert.equal(wp.name, r.head.title); assert.equal(wp.description, r.head.description);
   const bart = await renderChurchPage(env, 'st-bartholomews-church-new-york-ny');
-  assert.ok(bart && !/Midnight Mass|lessons and carols|love feast/i.test(bart.head.description + bart.head.title) && bart.head.description.includes('New York, NY'));
+  assert.ok(bart && !/Midnight Mass|lessons and carols|love feast/i.test(bart.head.description + bart.head.title) && bart.head.description.length <= 155);
+  const ign = await renderChurchPage(env, 'church-of-st-ignatius-loyola-new-york-ny');
+  assert.match(ign.head.title, /Christmas Eve Mass/, 'a Catholic church says Mass'); assert.match(ign.h1, /^Christmas Eve Mass at /);
 });
 
 await t('Squarespace title, date line and its Article schema are removed; the page has one h1 of its own', async () => {
@@ -256,7 +259,7 @@ await t('Squarespace title, date line and its Article schema are removed; the pa
   assert.ok(!out.includes('Old title') && !out.includes('Nov 20') && !out.includes('Kelsey') && !out.includes('"Article"'));
   assert.ok(out.includes('{"@type":"WebSite"}'), 'other schema kept');
   assert.equal((out.match(/<h1\b/g) || []).length, 1, 'exactly one h1');
-  assert.ok(/<h1 class="entry-title[^>]*>Christmas Eve at Trinity Church Wall Street, New York, NY \(2026\)<\/h1>/.test(out) && out.includes('Thu, Dec 24, 2026 ·') && out.includes('class="cp-h1 cp-vh"'), 'the banner carries the title');
+  assert.ok(/<h1 class="entry-title[^>]*>Christmas Eve Services at Trinity Church Wall Street, NYC \(2026\)<\/h1>/.test(out) && out.includes('Thu, Dec 24, 2026 ·') && out.includes('<p class="cp-h1 cp-vh" aria-hidden="true">'), 'the banner carries the title; the print title is not a second heading');
   assert.ok(out.includes('data-content-width="full"'));
   const pg = '<section id="itemPagination" class="item-pagination"><a href="/churches/x"><h2 class="item-pagination-title">Christmas Eve at X, New York City (2026)</h2></a></section><footer>keep</footer>';
   const po = dropPostHeader(pg); assert.ok(!po.includes('item-pagination') && po.includes('<footer>keep</footer>'), 'prev/next footer removed');
@@ -303,11 +306,12 @@ await t('site-wide book videos are not in a church page\'s schema; the page\'s o
   assert.match(out, /#video-rb84ZE1Jb2A/, 'the church\'s own video is still there');
 });
 
-await t('titles: full form up to 80 characters, then the suffix goes; a name that says its city does not repeat it', async () => {
+await t('titles: church name first, 60 characters at most, never cut; a name that says its city does not repeat it', async () => {
   const fb = await renderChurchPage(env, 'the-first-baptist-church-in-the-city-of-new-york-ny');
-  assert.equal(fb.head.title, 'Christmas Eve at The First Baptist Church in the City of New York, NY (2026)');
+  assert.equal(fb.head.title, 'First Baptist Christmas Eve Service Times 2026, NYC');
+  assert.equal(fb.h1, 'Christmas Eve Services at The First Baptist Church in the City of New York (2026)', 'a name that says New York does not get NYC too');
   const tr = await renderChurchPage(env, TRIN);
-  assert.equal(tr.head.title, 'Christmas Eve at Trinity Church Wall Street, New York, NY (2026): service times');
+  assert.equal(tr.head.title, 'Trinity Church Wall Street Christmas Eve Services 2026, NYC');
 });
 
 await t('phone layout: nothing can push the page wider than the screen, and sticky bars respect the site header and the site bottom bar', async () => {

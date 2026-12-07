@@ -392,5 +392,13 @@
   "Chico",
   "CA",
   "America/Los_Angeles"
+ ],
+ "guide_only": [
+  [
+   "brooklyn-ny",
+   "Brooklyn",
+   "NY",
+   "America/New_York"
+  ]
  ]
 }

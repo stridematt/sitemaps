@@ -21,7 +21,7 @@ import { itMdJs, itRail, itWkJs } from "./it-client.js";
 import { esMdJs, esRail, esWkJs } from "./es-client.js";
 import { ptMdJs, ptRail, ptWkJs } from "./pt-client.js";
 import { bannerNote as _bn, churchLayer } from "./church-edge.js";
-import { cityGuideLayer } from "./city-guide-edge.js";
+import { cityGuideLayer, tidyGuidePost, NYC_GUIDE } from "./city-guide-edge.js";
 import { bookAhead, baAvail, BA_AVAIL_PATH, baFromDb } from "./bookahead.js";
 import { offersApi, bookRedirect, offersTick, OFFERS_PATH, BOOK_PATH } from "./offers.js";
 import { hubFeatured } from "./featured.js";
@@ -9967,6 +9967,8 @@ var RTT_REDIRECTS = {
   "/christmas-events/santa-express-at-black-river-and-western-railroad-flemington-nj": "/christmas-train-rides/new-jersey/santa-express-flemington",
   // two event pages for Pine Creek's Santa Claus Express; keep the Wall Township one
   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
+  // NYC church pages (Dec 7 2026): a second page for the same Park Slope parish; keep the database-built one
+  "/churches/saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": "/churches/saint-augustine-saint-francis-xavier-brooklyn-ny",
 };
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old
@@ -10938,7 +10940,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { if (/^\/churches\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const cl = await churchLayer(out, new URL(req.url), env, ctx, env && env.CF_VERSION_METADATA && env.CF_VERSION_METADATA.id); out = cl.html; churchHow = cl.how; churchPrev = !!cl.preview; var churchErr = cl.err || null; } } catch (e) { console.log("church layer", e && e.message); }
           // Dec 4 2026: city guides kept in step with the database for cities that opt in (src/city-guide-edge.js)
           let guideHow = null;
-          try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env); out = gl.html; guideHow = gl.how; } } catch (e) { console.log("guide layer", e && e.message); }
+          try { if (/^\/christmas-eve-services\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname)) { const gl = await cityGuideLayer(out, new URL(req.url), env); out = gl.html; guideHow = gl.how; if (gl.preview) churchPrev = true; }
+            if (NYC_GUIDE.test(new URL(req.url).pathname) && !/^guide-edge/.test(guideHow || "")) { try { out = tidyGuidePost(out); } catch (e) { console.log("guide tidy", e && e.message); } } } catch (e) { console.log("guide layer", e && e.message); }
           try { out = wkInbound(out, new URL(req.url).pathname); } catch (e) { console.log("wk inbound", e && e.message); }
           try { out = rewriteMoves(out); } catch (e) {}
           // Dec 3 2026 (Matt: "the unlock filters feature needs to be gone from the site 100%"): the filter and map email

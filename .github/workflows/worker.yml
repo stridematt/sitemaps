@@ -91,6 +91,9 @@ jobs:
           node test/hubads.test.mjs || rc=1
           node test/livelink.test.mjs || rc=1
           node --no-warnings test/uniqueness.test.mjs || rc=1
+          node --no-warnings test/guidepage.test.mjs || rc=1
+          node --no-warnings test/church.test.mjs || rc=1
+          node --no-warnings test/guidewatch.test.mjs || rc=1
           exit $rc
 
       - name: Full tests (Miniflare, the bundle as deployed)
