@@ -42,6 +42,11 @@ answers fast bursts with a security check and HTTP 429):
 - L12 (page 5): photos the railroad captioned in the image itself (a text box burned into the photo) need cropping,
   and a recropped photo needs a NEW file name: photos are copied into R2 and cached at the edge for 30 days, so a
   file replaced under the same name would keep serving the old picture.
+- L13 (page 6): the picker, the hero price strip and the sticky bar each had their own "from" price and did not use
+  the honest from price (trFromPrice), so Thomaston showed "from $74.20" for two coach seats sold together. When the
+  cheapest seats are pairs or pods, no per-seat from price is shown anywhere; the picker now uses trFromPrice.
+- L14 (page 6): story answers quoted last year's prices without fees ($70 pair) while the listing now shows $74.20
+  with fees. Compare every price in the questions with the seat cards.
 
 ## Pages
 
@@ -95,3 +100,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/colorado/holiday-expres
 - **Fixed (code, every ride):** description said "Dec 4 to Jan 11, 2026"; now "Dec 4 to Jan 11, 2027".
 - **Fixed:** the Lounge Car photo (also the Lounge Car seat card photo) had the railroad's caption printed in a red
   box across the bottom; cropped off and saved as a new file (co-leadville-7b) so R2 serves the new crop.
+
+### 6. Thomaston, Santa Express (Railroad Museum of New England)
+https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/santa-express-thomaston
+- Schema, 13 photos, referral links, one h1, no sideways scroll, next train Fri Dec 11: pass. Title "Thomaston
+  Santa Express Train 2026" (no from price, correct since the cheapest seats are pairs). No photographer marks; the
+  one photo with a child shows Santa as the main subject.
+- **Fixed (code):** picker, hero strip and sticky bar said "from $74.20", which buys two coach seats. They now show
+  no per-seat price when the cheapest seats are sold in pairs or pods.
+- **Fixed:** lede and three answers listed December 4 to 6 (past); now only dates still to come.
+- **Fixed:** price answers used pre-fee prices ($70 pair, $80 lounge, $140 pods, $1,600 car); now the booking page's
+  prices with fees ($74.20, $84.80, $111.30, $148.40, $1,696).

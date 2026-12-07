@@ -147,7 +147,10 @@ function trIndex(d, db) {
     if (t.tickets) { const tk = trTicketsNow(t, trLocal(t.tz).day); if (tk !== t.tickets) t = { ...t, tickets: tk }; }
     // Dec 4 2026: the lowest price a family pays for a seat, not a lap baby's, a fee or an add-on (trFromPrice). It only
     // ever raises price_low, so cards, the Under $30 filter, sorting and the Offer all show a real seat price
-    { const fp = trFromPrice(t); if (fp > 0 && t.price_low != null && fp > t.price_low) t = { ...t, price_low: fp, price_high: t.price_high != null && t.price_high < fp ? fp : t.price_high }; }
+    { const fp = trFromPrice(t); if (fp > 0 && t.price_low != null && fp > t.price_low) t = { ...t, price_low: fp, price_high: t.price_high != null && t.price_high < fp ? fp : t.price_high }; 
+      // Dec 7 2026 (QA, Thomaston): when the cheapest seats are sold as pairs or pods there is no honest per-seat "from"
+      // price, so none is shown ("From $74.20" was two coach seats)
+      else if (fp === 0 && !t.free && (t.tiers || []).some((x) => x[1] > 0 && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])) && t.price_low != null && (t.tiers || []).some((x) => x[1] === t.price_low && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0]))) t = { ...t, price_low: null }; }
     // Dec 4 2026: a ride that FareHarbor sells through its affiliate network (FHDN) books through Rally's referral link;
     // the railroad's own link is kept for matching its old links on the guides
     { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") t = { ...t, book_direct: t.book, book: fhdnLink(fh[0], fh[1]), fhdn: true }; }
@@ -1824,7 +1827,7 @@ function trPicker(t, byDay, day, tiers, st) {
   const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
   const lows = tiers.filter((x) => !/\blap\b|toddler|infant|\bdogs?\b|\bpets?\b|parking|add-?on/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
-  const from = lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
+  const fpk = trFromPrice(t), from = fpk > 0 ? fpk : t.price_low == null ? null : lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, o.ts.length)), 0);
   const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
   const pastOf = (d, ts) => d === L.day ? ts.filter((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; }) : [];
