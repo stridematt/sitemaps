@@ -4986,7 +4986,7 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
   if (!near.length) return "";
   const wd = (d) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][trWd(d)];
   const m = o.metro ? TR_METROS.find((x) => x.slug === o.metro) : null;
-  const rows = near.map(([t, d]) => { const on = trRunsOn(t, days); return trRow(t, days[0], { when: `Runs ${on.length === days.length && on.length > 1 ? "both days" : on.map(wd).join(" and ")} · about ${trDriveLabel(d)} by car`, withState: true }); }).join("");
+  const rows = near.map(([t, d]) => { const on = trRunsOn(t, days); return trRow(t, trLocal(t.tz).day, { when: `Runs ${on.length === days.length && on.length > 1 ? "both days" : on.map(wd).join(" and ")} · about ${trDriveLabel(d)} by car`, withState: true }); }).join("");
   return `${TR_CSS}<section class="rtt-tr" id="trains" aria-labelledby="tr-wk-near"><h2 class="rtt-tr__h2" id="tr-wk-near">Christmas trains near ${trEsc(pl.city)} this weekend</h2>
 <p class="rtt-tr__lede">A Christmas train is the outing most families remember. ${near.length === 1 ? "This ride runs" : `These ${trNum(near.length)} rides run`} this weekend within an easy drive${m ? ` of ${trEsc(m.from)}` : ""}, with times, prices and the booking page on each ride's page.</p>
 <ul class="rtt-tr__list" role="list">${rows}</ul>
