@@ -1,0 +1,118 @@
+{
+  "church_id": "calvary-church-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://www.calvarystgeorges.org/events",
+  "website_label": "calvarystgeorges.org",
+  "svc_links": {
+    "16:00": "https://www.calvarystgeorges.org/events-1/christmas-eve-pageant",
+    "20:00": "https://www.calvarystgeorges.org/events-1/christmas-eve-service-1",
+    "22:30": "https://www.calvarystgeorges.org/events-1/christmas-eve-service-2"
+  },
+  "svc_notes": {
+    "16:00": "A family Christmas Eve service with a pageant, followed by caroling. The parish lists it at St. George's Church, 7 Rutherford Place.",
+    "20:00": "The first of two evening services. The parish says to choose between 8 PM and 10:30 PM, both at St. George's on Rutherford Place.",
+    "22:30": "The late service, an hour long, at St. George's on Rutherford Place."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://www.calvarystgeorges.org/online-worship",
+    "label": "Calvary-St. George's online worship",
+    "note": "The parish streams its Sunday 11 AM service on its website, Vimeo, YouTube and Facebook. It has not said whether Christmas Eve will stream."
+  },
+  "also": [
+    {
+      "when": "Thu, Dec 24 · 5:00 PM",
+      "what": "Caroling in Stuyvesant Square Park",
+      "where": "Stuyvesant Square",
+      "note": "Hosted by the Stuyvesant Park Neighborhood Association, between the pageant and the evening services",
+      "url": "https://www.calvarystgeorges.org/events"
+    },
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Christmas Day Service",
+      "where": "St. George's Church",
+      "note": "Until 12:30 PM",
+      "url": "https://www.calvarystgeorges.org/events-1/christmas-day-service"
+    }
+  ],
+  "story": {
+    "title": "One parish, two churches",
+    "paras": [
+      "Calvary-St. George's is an Episcopal parish of two churches in Gramercy and around Stuyvesant Square: Calvary at Park Avenue South and 21st Street, and St. George's on Rutherford Place. Its worship follows The Book of Common Prayer.",
+      "On an ordinary Sunday the 9 AM service at St. George's Chapel uses the Rite I liturgy, in the language of Elizabethan England, with piano and a soloist. The 11 AM service in St. George's Church is Rite II, with a larger choir, Sunday School for all ages and coffee afterwards. On Christmas Eve, every service is at St. George's."
+    ],
+    "source": {
+      "label": "Calvary-St. George's: About",
+      "url": "https://www.calvarystgeorges.org/about"
+    }
+  },
+  "know": [
+    {
+      "h": "Go to Rutherford Place",
+      "p": "All three Christmas Eve services are at St. George's on Rutherford Place, by Stuyvesant Square, not at Calvary on Park Avenue South.",
+      "src": {
+        "label": "Calvary-St. George's: Events",
+        "url": "https://www.calvarystgeorges.org/events"
+      }
+    },
+    {
+      "h": "Carols in the park",
+      "p": "Between the 4 PM pageant and the evening services, the Stuyvesant Park Neighborhood Association hosts caroling in the park at 5 PM.",
+      "src": {
+        "label": "Calvary-St. George's: Events",
+        "url": "https://www.calvarystgeorges.org/events"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "Where are the Christmas Eve services at Calvary-St. George's?",
+      "At St. George's on Rutherford Place, on Stuyvesant Square. The parish's other church, Calvary, is at Park Avenue South and 21st Street."
+    ]
+  ],
+  "families": {
+    "title": "The 4 PM pageant",
+    "paras": [
+      "The 4 PM Christmas Eve Pageant is the family service, an hour long, with caroling afterwards. On Sundays the parish runs Sunday School for all ages during the 11 AM service."
+    ],
+    "links": [
+      {
+        "label": "Calvary-St. George's: Christmas Eve Pageant",
+        "url": "https://www.calvarystgeorges.org/events-1/christmas-eve-pageant"
+      }
+    ]
+  },
+  "transit": "St. George's is on Rutherford Place at East 16th Street. The L stops at Third Avenue and 14th Street, and the 4, 5, 6, L, N, Q, R and W at Union Square.",
+  "train_tip": "From the L at Third Avenue, walk two blocks north to Stuyvesant Square.",
+  "rally_says": "Rally says sing in the park at 5, between the pageant and the evening service.",
+  "area": "Stuyvesant Square",
+  "nearby_events": [
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, a few minutes on foot",
+      "miles": 0.3
+    },
+    {
+      "title": "Herald Holiday Fair with Christmas Carousel",
+      "url": "/christmas-events/herald-holiday-fair-with-christmas-carousel-at-greeley-square-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "Greeley Square, Herald Square",
+      "tag": "Market",
+      "note": "A holiday fair with a Christmas carousel, about 1.0 miles away",
+      "miles": 1.0
+    },
+    {
+      "title": "Grand Central Holiday Fair",
+      "url": "/christmas-events/grand-central-holiday-fair-new-york-ny",
+      "when": "Nov 9 to Dec 24",
+      "where": "Vanderbilt Hall, Grand Central",
+      "tag": "Market",
+      "note": "A holiday fair inside the terminal, through Dec 24, about 1.3 miles away",
+      "miles": 1.3
+    }
+  ]
+}

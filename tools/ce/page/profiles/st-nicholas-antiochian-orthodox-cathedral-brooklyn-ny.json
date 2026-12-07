@@ -1,0 +1,88 @@
+{
+  "church_id": "st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny",
+  "tradition": "Orthodox",
+  "church_page": "https://www.stnicholascathedral.org/schedule.html",
+  "website_label": "stnicholascathedral.org",
+  "svc_links": {
+    "11:00": "https://www.stnicholascathedral.org/schedule.html",
+    "18:45": "https://www.stnicholascathedral.org/schedule.html"
+  },
+  "svc_notes": {
+    "11:00": "The Royal Hours of the Nativity, with the reception of new converts into the Church.",
+    "18:45": "Festal Orthros, the morning prayer of the feast, followed by the Divine Liturgy of the Nativity, so the cathedral greets Christmas on the evening of December 24."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://www.stnicholascathedral.org/livestream.html",
+    "label": "St. Nicholas Cathedral livestream",
+    "note": "The cathedral posts its latest livestream on its site, most recently the Orthros and Divine Liturgy for St. Nicholas Day. It has not said whether the Nativity services will stream."
+  },
+  "story": {
+    "title": "St. Raphael's cathedral in Brooklyn",
+    "paras": [
+      "In the 1890s Arabic-speaking Orthodox Christians in New York asked for a priest who spoke their language. Archimandrite Raphael Hawaweeny came to serve them, and in 1902 the parish bought a building on Pacific Street in Brooklyn, consecrated by the Russian Bishop Tikhon and named for St. Nicholas, Bishop of Myra.",
+      "In 1904 Raphael became the first Orthodox bishop consecrated in North America. He was glorified as St. Raphael of Brooklyn in 2000, and in 2023 the Patriarchate of Antioch added him to its calendar of saints."
+    ],
+    "source": {
+      "label": "St. Nicholas Cathedral: History",
+      "url": "https://www.stnicholascathedral.org/history.html"
+    }
+  },
+  "know": [
+    {
+      "h": "A fast before the feast",
+      "p": "December 24 is still a fast day on the cathedral's calendar; Christmas Day, the Nativity of the Lord, is fast free.",
+      "src": {
+        "label": "St. Nicholas Cathedral: Schedule",
+        "url": "https://www.stnicholascathedral.org/schedule.html"
+      }
+    },
+    {
+      "h": "Two languages",
+      "p": "The cathedral writes its name in English and Arabic, and its first community was Arabic-speaking.",
+      "src": {
+        "label": "St. Nicholas Cathedral: History",
+        "url": "https://www.stnicholascathedral.org/history.html"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "When is the Nativity Divine Liturgy at St. Nicholas Cathedral?",
+      "On Christmas Eve, Thursday, December 24, after Festal Orthros, which begins at 6:45 PM."
+    ]
+  ],
+  "transit": "The cathedral is at 355 State Street in Boerum Hill. The A, C and G stop at Hoyt-Schermerhorn and the 2, 3, 4, 5 at Nevins Street, each a short walk away.",
+  "train_tip": "From Hoyt-Schermerhorn on the A, C or G, walk a few blocks to State Street.",
+  "rally_says": "Rally says the evening Liturgy is the one to see, with candles and the Nativity hymns.",
+  "area": "Boerum Hill, Brooklyn",
+  "nearby_events": [
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "tag": "Lights",
+      "note": "An evening light trail through the garden, tickets needed, about 1.7 miles away",
+      "miles": 1.7
+    },
+    {
+      "title": "Selfies with Santa at Brookfield Place",
+      "url": "/christmas-events/selfies-with-santa-at-brookfield-place-new-york-ny",
+      "when": "Dec 5 to Dec 24",
+      "where": "Brookfield Place, Battery Park City",
+      "tag": "Free",
+      "note": "Complimentary, in Lower Manhattan, about 2.3 miles away",
+      "miles": 2.3
+    },
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, about 3.3 miles away",
+      "miles": 3.3
+    }
+  ]
+}

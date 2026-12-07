@@ -10,6 +10,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(here, 'profiles')
 city = json.load(open(os.path.join(here, 'city_profiles', 'new-york-ny.json')))
 L = lambda label, url: {'label': label, 'url': url}
+S = L
 A = lambda when, what, where, url=None, note='': dict(when=when, what=what, where=where, note=note, **({'url': url} if url else {}))
 
 # church coordinates (same as ce_churches) for the nearby events
@@ -24,6 +25,7 @@ GEO = {
     'fifth-avenue-presbyterian-church-new-york-ny': (40.76182, -73.97513), 'grace-church-new-york-ny': (40.7322, -73.99127),
     'church-of-st-ignatius-loyola-new-york-ny': (40.77842, -73.95857), 'west-end-collegiate-church-new-york-ny': (40.78264, -73.98106),
     'danish-seamens-church-brooklyn-ny': (40.6979892, -73.9957724), 'metropolitan-baptist-church-brooklyn-ny': (40.6107051, -74.0055241),
+    'calvary-church-new-york-ny': (40.73427, -73.98443), 'christ-church-nyc-new-york-ny': (40.7807274, -73.9561611), 'prince-of-peace-lutheran-church-new-york-ny': (40.6989471, -73.7324029), 'st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny': (40.68776, -73.98475),
 }
 
 
@@ -446,7 +448,48 @@ D['metropolitan-baptist-church-brooklyn-ny'] = dict(
     rally_says="Rally says a 45 minute candlelight service is just right for small paws.",
 )
 
-S = L
+D['calvary-church-new-york-ny'] = dict(
+    church_id='calvary-church-new-york-ny', tradition='Episcopal', church_page='https://www.calvarystgeorges.org/events', website_label='calvarystgeorges.org',
+    svc_links={'16:00': 'https://www.calvarystgeorges.org/events-1/christmas-eve-pageant', '20:00': 'https://www.calvarystgeorges.org/events-1/christmas-eve-service-1', '22:30': 'https://www.calvarystgeorges.org/events-1/christmas-eve-service-2'},
+    svc_notes={'16:00': "A family Christmas Eve service with a pageant, followed by caroling. The parish lists it at St. George's Church, 7 Rutherford Place.",
+               '20:00': "The first of two evening services. The parish says to choose between 8 PM and 10:30 PM, both at St. George's on Rutherford Place.",
+               '22:30': "The late service, an hour long, at St. George's on Rutherford Place."},
+    langs={},
+    watch={'url': 'https://www.calvarystgeorges.org/online-worship', 'label': "Calvary-St. George's online worship", 'note': "The parish streams its Sunday 11 AM service on its website, Vimeo, YouTube and Facebook. It has not said whether Christmas Eve will stream."},
+    also=[A('Thu, Dec 24 · 5:00 PM', 'Caroling in Stuyvesant Square Park', 'Stuyvesant Square', 'https://www.calvarystgeorges.org/events', 'Hosted by the Stuyvesant Park Neighborhood Association, between the pageant and the evening services'),
+          A('Fri, Dec 25 · 11:00 AM', 'Christmas Day Service', "St. George's Church", 'https://www.calvarystgeorges.org/events-1/christmas-day-service', 'Until 12:30 PM')],
+    story={'title': "One parish, two churches", 'paras': [
+        "Calvary-St. George's is an Episcopal parish of two churches in Gramercy and around Stuyvesant Square: Calvary at Park Avenue South and 21st Street, and St. George's on Rutherford Place. Its worship follows The Book of Common Prayer.",
+        "On an ordinary Sunday the 9 AM service at St. George's Chapel uses the Rite I liturgy, in the language of Elizabethan England, with piano and a soloist. The 11 AM service in St. George's Church is Rite II, with a larger choir, Sunday School for all ages and coffee afterwards. On Christmas Eve, every service is at St. George's."],
+        'source': S("Calvary-St. George's: About", "https://www.calvarystgeorges.org/about")},
+    know=[{'h': "Go to Rutherford Place", 'p': "All three Christmas Eve services are at St. George's on Rutherford Place, by Stuyvesant Square, not at Calvary on Park Avenue South.", 'src': S("Calvary-St. George's: Events", "https://www.calvarystgeorges.org/events")},
+          {'h': "Carols in the park", 'p': "Between the 4 PM pageant and the evening services, the Stuyvesant Park Neighborhood Association hosts caroling in the park at 5 PM.", 'src': S("Calvary-St. George's: Events", "https://www.calvarystgeorges.org/events")}],
+    faq_extra=[["Where are the Christmas Eve services at Calvary-St. George's?", "At St. George's on Rutherford Place, on Stuyvesant Square. The parish's other church, Calvary, is at Park Avenue South and 21st Street."]],
+    families={'title': "The 4 PM pageant", 'paras': ["The 4 PM Christmas Eve Pageant is the family service, an hour long, with caroling afterwards. On Sundays the parish runs Sunday School for all ages during the 11 AM service."],
+              'links': [L("Calvary-St. George's: Christmas Eve Pageant", 'https://www.calvarystgeorges.org/events-1/christmas-eve-pageant')]},
+    transit="St. George's is on Rutherford Place at East 16th Street. The L stops at Third Avenue and 14th Street, and the 4, 5, 6, L, N, Q, R and W at Union Square.",
+    train_tip="From the L at Third Avenue, walk two blocks north to Stuyvesant Square.",
+    rally_says="Rally says sing in the park at 5, between the pageant and the evening service.",
+)
+D['st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny'] = dict(
+    church_id='st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny', tradition='Orthodox', church_page='https://www.stnicholascathedral.org/schedule.html', website_label='stnicholascathedral.org',
+    svc_links={'11:00': 'https://www.stnicholascathedral.org/schedule.html', '18:45': 'https://www.stnicholascathedral.org/schedule.html'},
+    svc_notes={'11:00': "The Royal Hours of the Nativity, with the reception of new converts into the Church.",
+               '18:45': "Festal Orthros, the morning prayer of the feast, followed by the Divine Liturgy of the Nativity, so the cathedral greets Christmas on the evening of December 24."},
+    langs={},
+    watch={'url': 'https://www.stnicholascathedral.org/livestream.html', 'label': "St. Nicholas Cathedral livestream", 'note': "The cathedral posts its latest livestream on its site, most recently the Orthros and Divine Liturgy for St. Nicholas Day. It has not said whether the Nativity services will stream."},
+    story={'title': "St. Raphael's cathedral in Brooklyn", 'paras': [
+        "In the 1890s Arabic-speaking Orthodox Christians in New York asked for a priest who spoke their language. Archimandrite Raphael Hawaweeny came to serve them, and in 1902 the parish bought a building on Pacific Street in Brooklyn, consecrated by the Russian Bishop Tikhon and named for St. Nicholas, Bishop of Myra.",
+        "In 1904 Raphael became the first Orthodox bishop consecrated in North America. He was glorified as St. Raphael of Brooklyn in 2000, and in 2023 the Patriarchate of Antioch added him to its calendar of saints."],
+        'source': S("St. Nicholas Cathedral: History", "https://www.stnicholascathedral.org/history.html")},
+    know=[{'h': "A fast before the feast", 'p': "December 24 is still a fast day on the cathedral's calendar; Christmas Day, the Nativity of the Lord, is fast free.", 'src': S("St. Nicholas Cathedral: Schedule", "https://www.stnicholascathedral.org/schedule.html")},
+          {'h': "Two languages", 'p': "The cathedral writes its name in English and Arabic, and its first community was Arabic-speaking.", 'src': S("St. Nicholas Cathedral: History", "https://www.stnicholascathedral.org/history.html")}],
+    faq_extra=[["When is the Nativity Divine Liturgy at St. Nicholas Cathedral?", "On Christmas Eve, Thursday, December 24, after Festal Orthros, which begins at 6:45 PM."]],
+    transit="The cathedral is at 355 State Street in Boerum Hill. The A, C and G stop at Hoyt-Schermerhorn and the 2, 3, 4, 5 at Nevins Street, each a short walk away.",
+    train_tip="From Hoyt-Schermerhorn on the A, C or G, walk a few blocks to State Street.",
+    rally_says="Rally says the evening Liturgy is the one to see, with candles and the Nativity hymns.",
+)
+
 
 # ---------- Dec 7: content that only this church's page has (uniqueness rule, 80%+). Facts from each church's own site. ----------
 U = {}
@@ -529,6 +572,13 @@ U['grace-church-new-york-ny'] = dict(
     faq_extra=[["When does Grace Church open for the Christmas Pageant?", "Doors open at 3:30 PM for the 4 PM pageant."]],
     train_tip="From Union Square (4, 5, 6, L, N, Q, R, W), walk south on Broadway; Grace is on the left between 10th and 11th.",
 )
+D['christ-church-nyc-new-york-ny'] = dict(church_id='christ-church-nyc-new-york-ny', tradition='Anglican', church_page='https://christchurchnyc.com/', website_label='christchurchnyc.com', pending_checked='2026-12-07',
+    story={'title': "Sunday mornings on East 87th Street", 'paras': ["Christ Church NYC meets every Sunday at 10 AM at 111 East 87th Street, with children's programs during the service. Its services open with singing and confession, then a prayer for the children before Sunday School, Bible readings, prayer and teaching, with Holy Communion every other week."],
+        'source': S("Christ Church NYC: Rhythm of Worship", "https://christchurchnyc.com/rhythm-of-worship/")},
+    transit="The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a block away.")
+D['prince-of-peace-lutheran-church-new-york-ny'] = dict(church_id='prince-of-peace-lutheran-church-new-york-ny', tradition='Lutheran', pending_checked='2026-12-07', church_page='', website_label='',
+    transit="Cambria Heights is in southeast Queens, near the Nassau County line; buses run along Linden Boulevard and Francis Lewis Boulevard.")
+
 for _cid, _u in U.items():
     D[_cid].update(_u)
 
@@ -665,7 +715,7 @@ for cid, keys in D.items():
             'plymouth-church-brooklyn-ny': 'Brooklyn Heights', 'saint-peters-church-new-york-ny': 'Midtown East', 'saint-thomas-church-fifth-avenue-new-york-ny': 'Midtown',
             'st-bartholomews-church-new-york-ny': 'Midtown East', 'the-brick-presbyterian-church-new-york-ny': 'Carnegie Hill, Upper East Side',
             'the-church-of-the-holy-trinity-new-york-ny': 'Yorkville, Upper East Side', 'the-first-baptist-church-in-the-city-of-new-york-ny': 'Upper West Side',
-            'the-riverside-church-new-york-ny': 'Morningside Heights', 'saint-augustine-saint-francis-xavier-brooklyn-ny': 'Park Slope, Brooklyn', 'fifth-avenue-presbyterian-church-new-york-ny': 'Midtown', 'grace-church-new-york-ny': 'Greenwich Village', 'church-of-st-ignatius-loyola-new-york-ny': 'Upper East Side', 'west-end-collegiate-church-new-york-ny': 'Upper West Side', 'danish-seamens-church-brooklyn-ny': 'Brooklyn Heights', 'metropolitan-baptist-church-brooklyn-ny': 'Bensonhurst, Brooklyn'}[cid]
+            'the-riverside-church-new-york-ny': 'Morningside Heights', 'saint-augustine-saint-francis-xavier-brooklyn-ny': 'Park Slope, Brooklyn', 'fifth-avenue-presbyterian-church-new-york-ny': 'Midtown', 'grace-church-new-york-ny': 'Greenwich Village', 'church-of-st-ignatius-loyola-new-york-ny': 'Upper East Side', 'west-end-collegiate-church-new-york-ny': 'Upper West Side', 'danish-seamens-church-brooklyn-ny': 'Brooklyn Heights', 'metropolitan-baptist-church-brooklyn-ny': 'Bensonhurst, Brooklyn', 'calvary-church-new-york-ny': 'Stuyvesant Square', 'christ-church-nyc-new-york-ny': 'Upper East Side', 'prince-of-peace-lutheran-church-new-york-ny': 'Cambria Heights, Queens', 'st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny': 'Boerum Hill, Brooklyn'}[cid]
         keys['nearby_events'] = nearby(cid)
     if 'ready' in keys and cid != 'hope-church-nyc-new-york-ny':  # add to what is there, do not drop the church's own lines
         keys['ready'] = list(dict.fromkeys((p.get('ready') or []) + keys['ready']))

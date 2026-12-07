@@ -9967,6 +9967,8 @@ var RTT_REDIRECTS = {
   "/christmas-events/santa-express-at-black-river-and-western-railroad-flemington-nj": "/christmas-train-rides/new-jersey/santa-express-flemington",
   // two event pages for Pine Creek's Santa Claus Express; keep the Wall Township one
   "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj": "/christmas-events/santa-claus-express-at-pine-creek-railroad-wall-township-nj",
+  // NYC church pages (Dec 7 2026): a second page for the same Park Slope parish; keep the database-built one
+  "/churches/saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": "/churches/saint-augustine-saint-francis-xavier-brooklyn-ny",
 };
 // Links to a redirected page point straight at the page that replaced it (no 301 hop for readers or
 // crawlers). Only href values and absolute site URLs change; card markers like data-rtt-evp keep the old

@@ -1,0 +1,38 @@
+{
+  "church_id": "prince-of-peace-lutheran-church-new-york-ny",
+  "tradition": "Lutheran",
+  "pending_checked": "2026-12-07",
+  "church_page": "",
+  "website_label": "",
+  "transit": "Cambria Heights is in southeast Queens, near the Nassau County line; buses run along Linden Boulevard and Francis Lewis Boulevard.",
+  "area": "Cambria Heights, Queens",
+  "nearby_events": [
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "tag": "Lights",
+      "note": "An evening light trail through the garden, tickets needed, about 12.2 miles away",
+      "miles": 12.2
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 13.2 miles away",
+      "miles": 13.2
+    },
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 13.3 miles away",
+      "miles": 13.3
+    }
+  ]
+}

@@ -6,7 +6,7 @@
 // Safety: a church is rendered here only when ce_churches.design = 'edge1' (or the URL carries ?rtt-edge=1 for a
 // preview, which is served noindex). Anything that goes wrong, or a page without the expected markup, returns the
 // original Squarespace page untouched.
-import { renderChurch, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-page.js";
+import { renderChurch, renderPending, CHURCH_CSS, CHURCH_JS, fm, hav, miles } from "./church-page.js";
 
 export const EDGE_DESIGN = "edge1";
 export const EVE = "2026-12-24";
@@ -78,7 +78,7 @@ const hostLabel = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""
 const parseJson = (t) => { try { return t ? JSON.parse(t) : {}; } catch (e) { return {}; } };
 
 // D1 rows -> the renderer's input. Returns null when this church has nothing to show (no verified Dec 24 service).
-export async function loadChurchInput(db, churchId) {
+export async function loadChurchInput(db, churchId, opt = {}) {
   const ch = await db.prepare(
     "SELECT c.*, ci.name AS city_name, ci.guide_path AS guide_path, ci.tz AS city_tz, ci.region AS city_region, ci.country AS city_country FROM ce_churches c JOIN ce_cities ci ON ci.city_id = c.city_id WHERE c.church_id = ?1 AND c.status = 'live'").bind(churchId).first();
   if (!ch || !ch.page_path || ch.lat == null) return null;
@@ -90,7 +90,8 @@ export async function loadChurchInput(db, churchId) {
     db.prepare("SELECT url, checked_on FROM ce_sources WHERE church_id = ?1 AND kind IN ('church_site','church_calendar') ORDER BY checked_on DESC LIMIT 1").bind(churchId),
   ]);
   const rows = svcR.results || [];
-  if (!rows.length) return null;
+  // a church that has not posted this year's times yet: only when asked for (opt.pending), so the page can say so honestly
+  if (!rows.length && !opt.pending) return null;
   const profiles = {}; for (const r of profR.results || []) profiles[r.profile_id] = parseJson(r.json);
   const cityP = profiles["city:" + ch.city_id] || {}, churchP = profiles[churchId] || {};
   const tz = ch.city_tz || "America/New_York", off = tzOffsetMinutes(tz, EVE);
@@ -134,7 +135,7 @@ export async function loadChurchInput(db, churchId) {
   })).sort((a, b) => a.km - b.km).slice(0, 3);
   return {
     churchId, prof, checked, near,
-    ch: { name: ch.name, short_name: ch.short_name, street: ch.street, locality: ch.locality, region: ch.region, postal: ch.postal_code, lat: ch.lat, lng: ch.lng, slug: churchId },
+    ch: { name: ch.name, short_name: ch.short_name, phone: ch.phone || undefined, street: ch.street, locality: ch.locality, region: ch.region, postal: ch.postal_code, lat: ch.lat, lng: ch.lng, slug: churchId },
     ov: { services },
     design: ch.design,
   };
@@ -142,9 +143,11 @@ export async function loadChurchInput(db, churchId) {
 
 // The rendered content for one church: { block, head, svc } or null. Cached at the edge for 5 minutes.
 export async function renderChurchPage(env, churchId, opt = {}) {
-  const input = await loadChurchInput(env.EVENTS_DB, churchId);
+  const input = await loadChurchInput(env.EVENTS_DB, churchId, { pending: true });
   if (!input) return null;
   const assets = await churchAssets(env.RTT_ASSETS);
+  // no confirmed times this year: the same design, saying so, and never indexed (see churchLayer)
+  if (!input.ov.services.length) { const p = renderPending(Object.assign(input, { assets })); return { block: p.block, head: p.head, svc: 0, h1: p.h1, design: input.design, inline: !assets, pending: true }; }
   const r = renderChurch(Object.assign(input, { assets }));
   return { block: r.block, head: r.head, svc: r.svc, h1: r.h1, design: input.design, inline: !assets };
 }
@@ -192,6 +195,11 @@ export function applyChurchPage(html, r, xh) {
   setMeta(/(<meta\s+name="twitter:title"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.title) + b);
   setMeta(/(<meta\s+name="twitter:description"\s+content=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.description) + b);
   setMeta(/(<link\s+rel="canonical"\s+href=")[^"]*(")/i, (m, a, b) => a + attrEsc(r.head.canonical) + b);
+  // a share image: replace the page's own, or add one (church pages had none, so the large card had no picture)
+  if (r.head.image) {
+    out = out.replace(/<meta\s+(property="og:image(?::[a-z]+)?"|name="twitter:image(?::[a-z]+)?"|itemprop="image")\s+content="[^"]*"\s*\/?>/gi, "");
+    out = out.replace(/<\/title>/, () => '</title><meta property="og:image" content="' + attrEsc(r.head.image) + '"><meta name="twitter:image" content="' + attrEsc(r.head.image) + '">');
+  }
   return out;
 }
 
@@ -274,9 +282,10 @@ export async function churchLayer(html, du, env, ctx, version) {
       if (!r) return { html, how: "skip" };
       if (!preview && cache && ctx) ctx.waitUntil(Promise.all([cache.put(key, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=" + CACHE_TTL } })), cache.put(lastKey, new Response(JSON.stringify(r), { headers: { "cache-control": "public, max-age=86400" } }))]).catch(() => { }));
     }
+    if (r.pending) hidden = true;   // no confirmed times yet: served, never indexed
     const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx));
     if (!out) return { html, how: "skip" };
-    return { html: out, how: preview ? "edge-preview" : hidden ? "edge-review" : "edge", preview: preview || hidden };
+    return { html: out, how: preview ? "edge-preview" : r.pending ? "edge-pending" : hidden ? "edge-review" : "edge", preview: preview || hidden };
   } catch (e) {
     console.log("church layer", id, e && e.message);
     const err = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 120);

@@ -120,7 +120,7 @@ def overlay_sql(L, slug, ov, verified_on, tz):
                  % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
     cf = ov.get('church') or {}
-    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
+    cols = [c for c in ('name', 'short_name', 'street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
     if cols:
         L.append("UPDATE ce_churches SET %s WHERE church_id=%s;" % (', '.join('%s=%s' % (c, q(cf[c])) for c in cols), q(slug)))
     if ov.get('suppress_reason'):
