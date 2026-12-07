@@ -10,6 +10,47 @@ FareHarbor and hotels are the money makers: every change should make booking eas
 Related docs: `docs/today-pages.md` (the old today pages), `docs/city-flagship-playbook.md` (the city guides),
 `docs/train-pages.md`.
 
+## 0. Replicate it for the next city (the exact order)
+
+Everything on the NYC page is driven by two settings: the old city base in `WK_MOVED` and its `WK_CITY` entry. The
+code reads only those for city-specific things (names, areas, hotels, intro, landmark question, inbound links, the guide's
+season SEO, the 301, the sitemap entry, the page weight work, booking on the page). So a new city is a settings change,
+two tests and a live check. Do it in this order, one city per PR:
+
+1. **Prerequisites** (section 3): the guide has moved (D1 `pages`), the old weekend page exists, FareHarbor offers are
+   loaded near the city, Christmas Live has a hub, a trains metro page exists (optional), and the old weekend path is in
+   `tools/sitemap/fix.json` (it is for every city with a today page; `rewriteMoves` then lists the new address in
+   `/sitemap-new-pages.xml`).
+2. **Ask Matt** for three things before writing code: approval of the two intro paragraphs (draft them in his voice,
+   section 6), the landmark parents ask about (NYC: Rockefeller Center; skip it if the city has none), and that he adds
+   the new weekend path to the Stay22 footer script's path check in Squarespace.
+3. **Settings** (section 4): add the old base to `WK_MOVED`; copy NYC's `WK_CITY` entry and change every field. Areas and
+   hoods come from ZIP prefixes or localities; check them against the city guide's events (every event should land in a
+   named area, few in the fallback).
+4. **Tests**:
+   - `node worker/test/wkcity.test.mjs` checks every `WK_CITY` entry: required fields and types, `areas()` always returns
+     a name from `order`, `hood()` returns a name, hotel search strings, two intro paragraphs of 200 to 700 characters
+     opening with Matt and Kelsey, and the voice rules (no dashes, exclamation marks, emoji, banned words, visit claims
+     or kids' ages). It names the field that's wrong.
+   - Add the city to `worker/test/wkmove.test.mjs` (copy the NYC fixture: a few events with ZIP codes, breadcrumb
+     JSON-LD and a canonical on the new path) and run it.
+   - Then every test: `cd ~/sitemaps/worker && for t in test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
+     (`heal` and `sqsp` fail on main too).
+5. **PR**: confirm it merges cleanly (`git fetch origin main && git merge-tree --write-tree origin/main HEAD`, then the
+   PR's `mergeable_state` is `clean`; rerun the "served city page matches runHealer" flake if it fails). Matt merges.
+6. **Live check** after the deploy (a few minutes): open any rallytakesthetrain.com page in Chrome, paste
+   `tools/wk-live-check.js` into the console (or fetch it from raw.githubusercontent.com and `eval` it), then run
+   `await wkCheck("<old base>", "<guide's new path>")`. It checks 34 things: the 301, canonical, indexable, title and
+   description lengths, HTML under 1.5 MB, facts first, the intro's voice, the four schema types, slim list Events, the
+   AI answers (kids, free for kids, rain, date night) with facts in brackets, every section, booking links tagged by
+   placement, the booking sheet, time buttons, family hotel searches, a small WebP thumbnail, WebP booking photos, and
+   the guide's season title and link. PASS everything; a WARN only means a section has no data right now. NYC passed
+   34 of 34 on Dec 7.
+7. **Phone test** (Matt or you): tap a time on a booking card and a partner result in search, go as far as payment.
+8. **Search Console** a week later through Supermetrics: the guide and the weekend page should not share queries
+   (section 7). Never request indexing.
+9. **Write it down**: add the city and its PR to section 11.
+
 ## 1. What the page is
 
 - **One page per flagship city** for "christmas events <city> this weekend / today" searches. The city guide next to it
@@ -49,7 +90,9 @@ All in `worker/src/index.js` unless noted. Search for these names:
 | `wkInbound(html, path)`, `wkHubLinks(html)` | Links into the weekend page from the city's event pages, the state guide and the events hub. |
 | `TR_LF` (`worker/src/trains.js`) | Train pages: FareHarbor Lightframe on wider screens, our own booking sheet on phones. |
 | `bookOpen`, `bookClose` (`worker/src/sitesearch.js`) | Site search: a partner experience opens its booking in a sheet over the search. |
-| Tests | `worker/test/wkmove.test.mjs`, `lightframe.test.mjs`, `offers.test.mjs`, `sitesearch.test.mjs` (all in CI). |
+| `wkCities()` | Returns `WK_MOVED` and `WK_CITY` for `worker/test/wkcity.test.mjs`. |
+| `tools/wk-live-check.js` | Browser-console live check of a moved city's weekend page and guide (section 0, step 6). |
+| Tests | `worker/test/wkcity.test.mjs` (settings), `wkmove.test.mjs`, `lightframe.test.mjs`, `offers.test.mjs`, `sitesearch.test.mjs` (all in CI). |
 
 ## 3. Before you start a city (checklist)
 
@@ -81,9 +124,12 @@ All in `worker/src/index.js` unless noted. Search for these names:
    - `stay`: `{ area name: "Booking.com search string" }` for each area that has hotels; `stayCity` for the whole-city button.
    - `intro`: two paragraphs in Matt and Kelsey's voice (section 6). Different from the city guide's intro.
    - `around`: one getting-around note for the city (transit, parking), factual, no visit claims.
-3. Inbound links: `wkInbound` is keyed on NYC today ("More on this weekend in NYC" on event pages whose guide is the NYC
-   guide, the New York state guide, and the hub's weekend list via `wkHubLinks`). Generalize it to read `WK_MOVED` and
-   `WK_CITY[...].state` and `short` when you add the second city.
+   - `landmark` (optional): `{ name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i }`. Turns on "Is it worth
+     going to <name> with kids this weekend?" when one of its events is on the weekend list; `main` picks the event to
+     lead with. Leave it out if the city has no single landmark parents ask about.
+3. Inbound links need nothing extra: `wkInbound` loops over `WK_MOVED`, so every event page that links to the city's guide
+   gets "More on this weekend in <short>", the guide at `WK_CITY[...].state` gets the same callout, and `wkHubLinks`
+   adds the city to the hub's "City by city" line.
 4. Add tests in `worker/test/wkmove.test.mjs` for the new city (copy the NYC fixture: a few events with ZIP codes,
    breadcrumb JSON-LD and a canonical on the new path).
 5. Run every test: `for t in worker/test/*.test.mjs; do node $t >/dev/null 2>&1 || echo FAIL $t; done`
@@ -166,8 +212,8 @@ All in `worker/src/index.js` unless noted. Search for these names:
   - What are the best Christmas events for kids in <short> this weekend? (what parents saved most, else events made for kids)
   - Where can we go for a Christmas date night in <short> this weekend?
   - What's free for kids in <short> this weekend?
-  - Is it worth going to Rockefeller Center with kids this weekend? (NYC; only when a Rockefeller event is on the weekend
-    list; pairs it with events in the same neighborhood). For another city, pick its one landmark parents ask about.
+  - Is it worth going to <landmark> with kids this weekend? (`WK_CITY.landmark`; NYC is Rockefeller Center; only when
+    one of its events is on the weekend list; pairs it with events in the same neighborhood).
   - What can we do in <short> this weekend if it rains? (the weekend forecast, then indoor events; squares, parks,
     piers, rinks and lights never count as indoor)
   - plus the base ones: today, this weekend, free, outside <main area>, ending this weekend, after dark, day plans.
@@ -280,6 +326,8 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 - **The shell can't fetch rallytakesthetrain.com** (403); check the live site from Chrome with `fetch()` in the console.
 - **Scope**: Matt wants weekend-page changes on the moved page only. Guard new behavior with `WP` (the wkPlus result) or
   `wkNewBase(base)` so other cities' today pages and the guides don't change.
+- **Browser cache**: a thumbnail that 404'd before its route existed stays 404 in that browser until the cache clears;
+  check with `fetch(url, { cache: "no-store" })` before calling it broken.
 - **Content heuristics**: `mdOutdoor` alone calls "Carol Sing in Times Square" indoor (carol); the rain answer also
   rejects names with square, park, plaza, pier, street, rink or lights.
 
@@ -293,4 +341,5 @@ swipes on phones; lighter booking photos; lazy video thumbnails), #667 (external
 schema, thumbnails in R2, parents-first intro, kids and date night answers), #673 (thumbnail route ahead of the
 file-extension rule; date night includes evening runs), #675 (AI search: facts first, how we keep it current, facts in
 every answer, free for kids, Rockefeller, rain; train pages booking sheet on phones), #677 (weekend booking sheet),
-#680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet).
+#680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet),
+#684 and this update (the playbook, `wkcity.test.mjs`, `tools/wk-live-check.js`, landmark and area word from `WK_CITY`).
