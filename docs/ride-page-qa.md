@@ -57,6 +57,8 @@ answers fast bursts with a security check and HTTP 429):
 - L17 (page 17): judge the hero as it is cropped on a phone, not the full photo. Kentucky's evening hero showed a
   conductor's back; the photo of Santa and Mrs. Claus at the car door now leads, with a new share image under a new
   name (L12).
+- L18 (page 19): when a lede is rewritten (round 2 updated Versailles to sold out), the questions can still say the
+  opposite ("Almost. One seat remained"). Read the lede and every answer together for agreement.
 
 ## Pages
 
@@ -236,3 +238,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/brunch-with-sa
   Train 2026: From $58".
 - **Fixed (L10):** the "Santa on board" chip; Santa meets families at the brunch at The Legacy at Log Still, not
   on the train (status.json `santa: false`).
+
+### 19. Versailles, Santa's Holiday Express (Bluegrass Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santas-holiday-express-versailles
+- Sold out, shown consistently on the page. Schema, 10 photos (hero: Santa and Mrs. Claus on the caboose),
+  referral links, one h1, no sideways scroll, seat cards (First Class $25 and $23, Coach $20 and $18): pass.
+  Title "Versailles Christmas Train 2026: Santa Train, From $18".
+- **Fixed (L18):** "Is it sold out" said "Almost, one seat remained" while the lede (updated in round 2 from the
+  December 7 listing check) says sold out; now both say sold out, waitlist only.
