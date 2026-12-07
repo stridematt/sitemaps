@@ -655,3 +655,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/arizona/polar-express-t
   scroll, "Runs today" chip, picker 48 departures on 24 nights: pass. Booking item "Polar Express 2026" matches the
   picker night for night (no trains December 8, 25, 31 or January 1).
 - **Fixed:** the answers had no "When is it" question, the first thing parents ask. Added, with prices.
+
+### 61. Elizabethtown, Santa Express (Stone Gables Estate)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-elizabethtown
+- Schema, 8 photos (hero: Santa waving from a yellow coach), referral links, one h1, no sideways scroll, answers
+  for daytime ($25) and 5:00 pm Light Train ($35): pass. Both booking items confirmed by title (L28).
+- **Fixed (L20):** read both calendars on December 7. A day is full only when both trains are: December 11, 12, 18,
+  19 and 26 (the picker had only 11 and 12). Ticket line updated.
+- **Open (Worker):** at 6:20 pm Eastern the chip still said "Runs today" after the last 5:00 pm train had left,
+  while the picker had already dropped today (L19). The chip checks the day only; it could use the same
+  last-departure test as the picker.

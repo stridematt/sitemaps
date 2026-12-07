@@ -65589,7 +65589,7 @@
    "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
    "price_low": 25,
    "price_high": 25,
-   "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+   "tickets": "On sale online only: on December 7, 2026 December 11, 12, 18, 19 and 26 were waitlist only for every train; on other days the 4:00 pm Santa Express or the 5:00 pm Light Train still had seats, and December 21 to 23 had daytime seats",
    "best_ages": "All ages; 2 and under ride free on a lap",
    "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "santa": true,
@@ -65765,11 +65765,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 80,
    "status_note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Stone Gables Estate's Santa Express is a 45 minute narrated ride on the Harrisburg, Lincoln & Lancaster Railroad, the estate's own line through its 285 acres in Elizabethtown. A replica of an 1868 steam locomotive pulls replica coaches over a new 400 foot wooden trestle while Christmas songs play, and St. Nick comes aboard with a gift for every child.",
     "sections": [
