@@ -3,9 +3,9 @@
   "tradition": "United Methodist",
   "church_page": "https://www.christchurchnyc.online/events",
   "watch": {
-    "url": "https://www.youtube.com/channel/UCaIEsxqUTD1GKGRdPiao9VQ",
+    "url": "https://www.youtube.com/@christchurchnyc",
     "label": "Christ Church NYC on YouTube",
-    "note": "The church livestreams its 11 AM Sunday service from 524 Park Avenue. Its Christmas Eve listings do not say whether those services are streamed, so check the church."
+    "note": ""
   },
   "story": {
     "title": "A Methodist church on the corner of Park and 60th",
@@ -103,5 +103,54 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "christchurchnyc.online",
+  "svc_links": {
+    "16:00": "https://www.christchurchnyc.online/events/christ-church-christmas-pageant-6l5zn-lmgle",
+    "18:30": "https://www.christchurchnyc.online/events/christmas-eve-service"
+  },
+  "svc_notes": {
+    "16:00": "A service geared to families, with traditional carols and a short story time.",
+    "18:30": "Music and scripture on the way to the manger, with a short message from the Rev. Dr. Eric Park. The church says a livestream will be available."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCaIEsxqUTD1GKGRdPiao9VQ",
+    "channel_url": "https://www.youtube.com/@christchurchnyc",
+    "videos_url": "https://www.youtube.com/@christchurchnyc",
+    "services": [
+      "18:30"
+    ],
+    "basis": "Christ Church's event page for the 6:30 PM service says a livestream will be available.",
+    "regular": "Last year both its family service and its evening service went out live on its YouTube channel."
+  },
+  "train_tip": "Take the 4, 5, 6, N, R or W to Lexington Avenue and 59th Street, the way Rally would, and walk one block west to Park Avenue.",
+  "rally_says": "Rally's tip for the 4 PM family service: let the kids pick a seat on the aisle. Story time goes better when nobody has to climb over a grown up.",
+  "area": "Upper East Side",
+  "nearby_events": [
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "tag": "Skating",
+      "note": "Ice skating in Midtown, tickets needed, about 0.6 miles away"
+    },
+    {
+      "title": "Christmas Spectacular starring the Radio City Rockettes",
+      "url": "/christmas-events/christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny",
+      "when": "Nov 4 to Jan 4",
+      "where": "Radio City Music Hall",
+      "tag": "Show",
+      "note": "Several shows a day, tickets needed, about 0.6 miles away"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "tag": "Free",
+      "note": "A free five-minute stop in Midtown, about 0.7 miles away"
+    }
   ]
 }

@@ -2,9 +2,9 @@
   "church_id": "hope-church-nyc-new-york-ny",
   "church_page": "https://www.hopechurchnyc.org/christmas",
   "watch": {
-    "url": "https://www.youtube.com/@HopeEastVillage/streams",
-    "label": "Hope East Village online services",
-    "note": "These Christmas Eve services are at Hope East Village, 418 E. 11th Street. Hope also holds Christmas services at its West Side location on Sunday, December 20 at 11 AM and at Midtown on Sunday, December 27."
+    "url": "https://www.youtube.com/@HopeEastVillage",
+    "label": "Hope East Village on YouTube",
+    "note": ""
   },
   "story": {
     "title": "One church, three Manhattan neighborhoods",
@@ -38,12 +38,13 @@
   "families": {
     "title": "For families with children",
     "paras": [
-      "Hope's family ministry runs a nursery, a tots program and a kids program through fifth grade. On a normal East Village Sunday the kids program is at 10:00 AM only, with none during the 11:45 service. That is the Sunday schedule, not Christmas Eve, so ask the church what it offers for children at the 4:00 and 5:30 PM services."
+      "Both Christmas Eve services, at 4:00 and 5:30 PM, are at Hope East Village. Hope says a nursery is offered and that kids and tots are invited to join the service, so this is a night to keep the family together.",
+      "If you would rather have a separate kids program, the All Hope service at Hope West Side on Sunday, December 20 offers kids and tots programs and a lunch after."
     ],
     "links": [
       {
-        "label": "Hope Church NYC: Family Ministries",
-        "url": "https://www.hopechurchnyc.org/families-ministries"
+        "label": "Hope Church NYC: Christmas services",
+        "url": "https://www.hopechurchnyc.org/christmas"
       }
     ]
   },
@@ -59,7 +60,7 @@
     ]
   ],
   "ready": [
-    "Check the church's Christmas page for which Hope location holds your service"
+    "Both Christmas Eve services are at Hope East Village, not the West Side or Midtown locations"
   ],
   "bingo": [
     "A glowing candle",
@@ -71,5 +72,68 @@
     "A wreath or garland",
     "A little one yawns",
     "A friendly neighbor says hello"
+  ],
+  "website_label": "hopechurchnyc.org",
+  "svc_links": {
+    "16:00": "https://www.hopechurchnyc.org/christmas",
+    "17:30": "https://www.hopechurchnyc.org/christmas"
+  },
+  "svc_notes": {
+    "16:00": "At Hope East Village. A nursery is offered, and kids and tots are invited to join the service.",
+    "17:30": "The same Christmas Eve service at Hope East Village, with a nursery and kids and tots welcome in the service."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCzsVimQB0mZmxMl1zL_wV2g",
+    "channel_url": "https://www.youtube.com/@HopeEastVillage",
+    "videos_url": "https://www.youtube.com/@HopeEastVillage",
+    "services": [],
+    "basis": "Hope's Christmas page does not say whether its Christmas Eve services will stream.",
+    "regular": "Last year's Christmas Eve candlelight service from Hope East Village is on the Hope East Village YouTube channel."
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 20 · 11:00 AM",
+      "what": "All Hope Christmas Service",
+      "where": "Hope West Side",
+      "note": "Kids and tots offered, with a community lunch after",
+      "url": "https://www.hopechurchnyc.org/christmas"
+    },
+    {
+      "when": "Sun, Dec 27 · 9:30 and 11:30 AM",
+      "what": "All Hope Services",
+      "where": "Hope Midtown",
+      "note": "Nursery offered, and kids programming for families who want it",
+      "url": "https://www.hopechurchnyc.org/christmas"
+    }
+  ],
+  "train_tip": "Take the L train to First Avenue, the way Rally would, and walk a few blocks south to East 11th Street.",
+  "rally_says": "Rally thinks the 4 PM service is the one for small paws. It is early enough to be home for dinner and the nursery is right there if someone needs a break.",
+  "area": "East Village",
+  "nearby_events": [
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, about 0.6 miles away"
+    },
+    {
+      "title": "Herald Holiday Fair with Christmas Carousel",
+      "url": "/christmas-events/herald-holiday-fair-with-christmas-carousel-at-greeley-square-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "Greeley Square, Herald Square",
+      "tag": "Market",
+      "note": "A holiday fair with a Christmas carousel, about 1.4 miles away"
+    },
+    {
+      "title": "Grand Central Holiday Fair",
+      "url": "/christmas-events/grand-central-holiday-fair-new-york-ny",
+      "when": "Nov 9 to Dec 24",
+      "where": "Vanderbilt Hall, Grand Central",
+      "tag": "Market",
+      "note": "A holiday fair inside the terminal, through Dec 24, about 1.7 miles away"
+    }
   ]
 }

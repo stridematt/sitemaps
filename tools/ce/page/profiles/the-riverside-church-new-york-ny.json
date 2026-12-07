@@ -2,13 +2,15 @@
   "church_id": "the-riverside-church-new-york-ny",
   "church_page": "https://www.trcnyc.org/adventandchristmas/",
   "stream": {
-    "channel_url": "https://youtube.com/TheRiversideChurch",
+    "channel_id": "UC6Mm5LIzoxS3PrfgQwoHncA",
+    "channel_url": "https://www.youtube.com/@trcnyc",
     "videos_url": "https://www.trcnyc.org/watch/",
+    "videos_label": "Watch on the Riverside site",
     "services": [
       "16:00"
     ],
-    "basis": "Riverside lists its Christmas Eve Service for Children and Families as in the nave and online.",
-    "regular": ""
+    "basis": "Riverside lists its Christmas Eve Service for Children and Families as in the Nave and online.",
+    "regular": "Last year both its family service and its evening Lessons and Carols went out live on its YouTube channel."
   },
   "story": {
     "title": "A carillon of 74 bells above Morningside Heights",
@@ -83,5 +85,56 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "trcnyc.org",
+  "svc_links": {
+    "16:00": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/"
+  },
+  "svc_notes": {
+    "16:00": "A service for children and families, in the Nave and online, from 4 to about 5:30 PM. Riverside says more details are coming."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://www.trcnyc.org/watch/",
+    "label": "Riverside watch page",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Weekdays through Sun, Dec 13",
+      "what": "Holiday Gift Drive",
+      "where": "The Riverside Church",
+      "note": "",
+      "url": "https://www.trcnyc.org/event/holiday-gift-drive/2026-12-08/"
+    }
+  ],
+  "train_tip": "Take the 1 train to 116th Street, the way Rally would, walk north on Broadway to 120th Street and turn west to Claremont Avenue.",
+  "rally_says": "Rally says look up when you get to Riverside. The tower is hard to miss, and it makes a fine landmark to point out to a small person.",
+  "area": "Morningside Heights",
+  "nearby_events": [
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 1.5 miles away"
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 2.2 miles away"
+    },
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 2.2 miles away"
+    }
   ]
 }

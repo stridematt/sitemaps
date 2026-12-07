@@ -4,8 +4,8 @@
   "church_page": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist",
   "watch": {
     "url": "https://www.heavenlyrest.org/sunday-service-livestream",
-    "label": "Heavenly Rest's livestream page",
-    "note": "Heavenly Rest livestreams its Sunday 11 AM Eucharist and its Christmas Day service. Its Christmas Eve listing does not say whether the 8:30 PM Eucharist is streamed."
+    "label": "Heavenly Rest Sunday service livestream",
+    "note": ""
   },
   "story": {
     "title": "An Art Deco church on Fifth Avenue",
@@ -44,7 +44,8 @@
     ]
   ],
   "ready": [
-    "Aim to be in your seat for the choral prelude before the 8:30 PM Eucharist"
+    "Aim to be in your seat for the choral prelude before the 8:30 PM Eucharist",
+    "The choral prelude starts the service at 8:30 PM, so arrive a little before"
   ],
   "bingo": [
     "A glowing candle",
@@ -56,5 +57,91 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "heavenlyrest.org",
+  "svc_links": {
+    "20:30": "https://www.heavenlyrest.org/calendar/christmas-eve-holy-eucharist"
+  },
+  "svc_notes": {
+    "20:30": "Holy Eucharist with a choral prelude, starting at 8:30 PM and running until about 9:45. The church says all are welcome."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCQzcFdTPvcwQo9GFtROK5AA",
+    "channel_url": "https://www.youtube.com/@churchoftheheavenlyrest",
+    "videos_url": "https://www.heavenlyrest.org/sunday-service-livestream",
+    "videos_label": "Sunday service livestream",
+    "services": [],
+    "basis": "Heavenly Rest has not said on its Christmas Eve page whether this year's service will stream.",
+    "regular": "Last year it streamed its Christmas Eve Eucharist and two children's pageants on YouTube, and it streams Sunday worship every week."
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 13 · 5:00 PM",
+      "what": "Traditional Nine Lessons and Carols",
+      "where": "Church of the Heavenly Rest",
+      "note": "Candlelit, with the Choir, Choristers, organ and handbells, and a reception after",
+      "url": "https://www.heavenlyrest.org/calendar?view=calendar&month=12-2026"
+    },
+    {
+      "when": "Through Sun, Dec 13",
+      "what": "Toy Drive",
+      "where": "Welcome Table, the Nave",
+      "note": "150 stars on the tree, each a gift for a child served by a partner group",
+      "url": "https://www.heavenlyrest.org/calendar?view=calendar&month=12-2026"
+    },
+    {
+      "when": "Fri, Dec 25",
+      "what": "Christmas Day Rite II Holy Eucharist",
+      "where": "Church of the Heavenly Rest",
+      "note": "",
+      "url": "https://www.heavenlyrest.org/calendar/rite-ii-holy-eucharist-5-ra7p5-4xhpl-66xam-xrpfw-e6nr5-69ekg-7ynpa-36p7p-2kydd"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Heavenly Rest has not listed a children's pageant for Christmas Eve 2026 yet. Last year it held two, at 3:30 and 5 PM, and its 5 PM pageant was the 56th annual one, so check the church calendar closer to the day.",
+      "Before Christmas, the candlelit Lessons and Carols on Sunday, December 13 at 5 PM brings in the Choristers and the handbells, with a reception after."
+    ],
+    "links": [
+      {
+        "label": "Heavenly Rest: December calendar",
+        "url": "https://www.heavenlyrest.org/calendar?view=calendar&month=12-2026"
+      },
+      {
+        "label": "Children, Youth and Family",
+        "url": "https://www.heavenlyrest.org/children-youth-family"
+      }
+    ]
+  },
+  "train_tip": "Take the 6 train to 86th Street or 96th Street, the way Rally would, then cross to Fifth Avenue at 90th Street, right by Central Park.",
+  "rally_says": "Rally says the walk up Fifth Avenue along the park is half the fun. Bundle up, because the wind off the reservoir is no joke in December.",
+  "area": "Carnegie Hill, Upper East Side",
+  "nearby_events": [
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.4 miles away"
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 0.7 miles away"
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 0.8 miles away"
+    }
   ]
 }

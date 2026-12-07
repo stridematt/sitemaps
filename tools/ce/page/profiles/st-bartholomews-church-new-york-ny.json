@@ -4,14 +4,15 @@
   "church_page": "https://stbarts.org/worship/advent-and-christmastide/",
   "stream": {
     "channel_id": "UCEhlkeXKAekLq29RXOYzpEw",
-    "channel_url": "https://www.youtube.com/@stbartsnyc",
+    "channel_url": "https://www.youtube.com/@STBARTSNYC",
     "videos_url": "https://stbarts.org/worship/livestream/",
+    "videos_label": "Livestream on the St. Bart's site",
     "services": [
       "16:00",
       "19:00"
     ],
-    "basis": "St. Bart's lists a livestream for the 4:00 PM Christmas Pageant and Eucharist and the 7:00 PM Festival Eucharist.",
-    "regular": "St. Bart's also livestreams its Sunday 11 AM worship on YouTube and Facebook Live."
+    "basis": "St. Bart's lists a livestream for the 4:00 PM Christmas Pageant and Eucharist and the 7:00 PM Festival Eucharist, and both are scheduled on its YouTube channel.",
+    "regular": "It also streams on Facebook and on its own livestream page."
   },
   "story": {
     "title": "A Byzantine church on Park Avenue",
@@ -66,5 +67,97 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "stbarts.org",
+  "svc_links": {
+    "12:05": "https://stbarts.org/worship/advent-and-christmastide/",
+    "16:00": "https://stbarts.org/christmas-pageant-2026/",
+    "19:00": "https://stbarts.org/worship/advent-and-christmastide/",
+    "23:00": "https://stbarts.org/worship/advent-and-christmastide/"
+  },
+  "svc_notes": {
+    "12:05": "An intimate midday service with congregational carols.",
+    "16:00": "Children tell the Christmas story, with St. Bartholomew's Choristers singing. No rehearsal is needed, and any child may take part, member or not.",
+    "19:00": "All three choirs lead one of St. Bart's biggest services of the year. The choral prelude starts at 6:30 PM.",
+    "23:00": "The same service as at 7 PM, with St. Bartholomew's Choir and St. Bart's Singers. St. Bart's says seats are easier to find at this one. Choral prelude from 10:30 PM."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://stbarts.org/worship/livestream/",
+    "label": "St. Bart's livestream page",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Tue, Dec 8 · 7:30 PM",
+      "what": "A Joyous Christmas Concert",
+      "where": "St. Bart's",
+      "note": "St. Bartholomew's Choir with the pipe organ. Tickets",
+      "url": "https://onthestage.tickets/show/mid-manhattan-performing-arts-foundation-mmpaf/6aa580018566f6adb3014598/tickets#/productions-view"
+    },
+    {
+      "when": "Thu, Dec 17 · 12:00 PM",
+      "what": "Community Carols",
+      "where": "St. Bart's",
+      "note": "Lessons and carols for people who work nearby, under an hour",
+      "url": "https://stbarts.org/worship/advent-and-christmastide/"
+    },
+    {
+      "when": "Thu, Dec 17 · 7:00 PM",
+      "what": "Imagine Worship: Word Made Fresh",
+      "where": "The Chapel",
+      "note": "Carols, gospel music and Eucharist, with food after",
+      "url": "https://stbarts.org/worship/advent-and-christmastide/"
+    },
+    {
+      "when": "Sun, Dec 20 · 5:00 PM",
+      "what": "Candlelight Carols",
+      "where": "St. Bart's",
+      "note": "A candlelit procession and carols, livestreamed",
+      "url": "https://stbarts.org/worship/advent-and-christmastide/"
+    },
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Christmas Day Choral Eucharist",
+      "where": "St. Bart's",
+      "note": "The only Christmas Day service, livestreamed",
+      "url": "https://stbarts.org/worship/advent-and-christmastide/"
+    },
+    {
+      "when": "Thu, Dec 31 · 11:00 PM",
+      "what": "A Concert to Usher in the New Year",
+      "where": "St. Bart's",
+      "note": "Organ recital and a champagne reception at midnight, $20 suggested donation",
+      "url": "https://stbarts.org/worship/advent-and-christmastide/"
+    }
+  ],
+  "train_tip": "Take the 6 to 51st Street or the E or M to Lexington Avenue and 53rd Street, the way Rally would, and walk one block west to Park Avenue.",
+  "rally_says": "Rally's favorite St. Bart's moment is the 4 PM pageant. Any child can be in it, so bring a little shepherd and let them join the story.",
+  "area": "Midtown East",
+  "nearby_events": [
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "tag": "Skating",
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "tag": "Free",
+      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+    },
+    {
+      "title": "Grand Central Holiday Fair",
+      "url": "/christmas-events/grand-central-holiday-fair-new-york-ny",
+      "when": "Nov 9 to Dec 24",
+      "where": "Vanderbilt Hall, Grand Central",
+      "tag": "Market",
+      "note": "A holiday fair inside the terminal, through Dec 24, about 0.4 miles away"
+    }
   ]
 }

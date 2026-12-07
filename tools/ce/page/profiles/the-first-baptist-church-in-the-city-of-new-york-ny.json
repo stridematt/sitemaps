@@ -59,5 +59,47 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "firstnyc.org",
+  "svc_links": {
+    "18:00": "https://www.firstnyc.org/events/event/203/christmas-eve-service-6-pm/2026-12-24"
+  },
+  "svc_notes": {
+    "18:00": "The church calendar lists the Christmas Eve service from 6 to 8 PM at 265 West 79th Street, on the northwest corner of 79th and Broadway."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://www.firstnyc.org/sermons",
+    "label": "First Baptist sermons",
+    "note": "First Baptist posts sermons on its site. It has not said whether Christmas Eve will stream."
+  },
+  "train_tip": "Take the 1 train to 79th Street, the way Rally would. You come up at the church's own corner of Broadway.",
+  "rally_says": "Rally's tip for First Baptist: the service runs until about 8, so plan dinner after, and the Upper West Side has plenty of places to warm up.",
+  "area": "Upper West Side",
+  "nearby_events": [
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 0.4 miles away"
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "tag": "Trains",
+      "note": "Antique toy trains for little train fans, about 0.5 miles away"
+    },
+    {
+      "title": "George Balanchine's The Nutcracker",
+      "url": "/christmas-events/george-balanchines-the-nutcracker-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "David H. Koch Theater, Lincoln Center",
+      "tag": "Show",
+      "note": "New York City Ballet, recommended for ages 5 and up, about 0.8 miles away"
+    }
   ]
 }
