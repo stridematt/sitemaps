@@ -91,10 +91,94 @@
    "https://www.thetrain.com/the-train/train-depots/",
    "https://www.thetrain.com/events/ultimate-polar-express/",
    "https://www.thetrain.com/the-train/history/",
-   "https://en.wikipedia.org/wiki/Grand_Canyon_Railway_4960"
+   "https://en.wikipedia.org/wiki/Grand_Canyon_Railway_4960",
+   "https://fareharbor.com/embeds/book/thetrain/items/728844/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-04",
-  "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout."
+  "tip": "Book an even number of seats. The coaches seat two to a bench, so a family of three ends up sharing a bench with someone else, and grandparents booking separately should use the seat-near box at checkout.",
+  "media": {
+   "credit": "Grand Canyon Railway",
+   "credit_url": "https://www.thetrain.com/",
+   "social": "az-williams-social",
+   "photos": [
+    {
+     "file": "az-williams-1",
+     "w": 1450,
+     "h": 875,
+     "alt": "Two chefs holding trays of hot chocolate beside a conductor inside a coach hung with garland and lights",
+     "cap": "Chefs bring trays of hot chocolate through a decorated coach."
+    },
+    {
+     "file": "az-williams-2",
+     "w": 1600,
+     "h": 907,
+     "alt": "A conductor with a lantern and two chefs greet a child holding out a golden ticket in the steam at night",
+     "cap": "The conductor and chefs meet a young rider holding a golden ticket."
+    },
+    {
+     "file": "az-williams-3",
+     "w": 1450,
+     "h": 875,
+     "alt": "A chef holding open a large picture book for children in a coach with string lights",
+     "cap": "A chef shows the pages of the story book to riders."
+    },
+    {
+     "file": "az-williams-4",
+     "w": 1450,
+     "h": 875,
+     "alt": "A conductor with a gray beard and a lantern calls out beside the train at night",
+     "cap": "The conductor calls all aboard on the platform."
+    },
+    {
+     "file": "az-williams-5",
+     "w": 1450,
+     "h": 875,
+     "alt": "A conductor's hands punching a golden ticket held by a child in pajamas",
+     "cap": "A golden ticket gets punched on board."
+    },
+    {
+     "file": "az-williams-6",
+     "w": 1600,
+     "h": 907,
+     "alt": "Santa sitting by a Christmas tree with a girl in pajamas holding a white polar bear toy",
+     "cap": "Santa with a young visitor by a Christmas tree."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A train-only Polar Express evening in Williams, from the booking page and Grand Canyon Railway's Polar Express FAQ.",
+   "source": "https://www.thetrain.com/plan/polar-faqs/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book seats in pairs",
+     "p": "Seats are benches for two, so the railway strongly suggests booking an even number. At checkout you can ask to sit near another reservation, though it is not guaranteed."
+    },
+    {
+     "when": "90 minutes before",
+     "h": "Pick up tickets at will call",
+     "p": "Will call tickets are handed out from noon at the ticket counter inside the Williams Depot, next to the Fred Harvey Restaurant, and the person who paid needs photo ID. The depot is right behind the Grand Canyon Railway Hotel."
+    },
+    {
+     "when": "While you wait",
+     "h": "Santa and Mrs. Claus at the depot",
+     "p": "Santa takes pictures in the Polar Room from 3:30 to 9:30 pm, and Mrs. Claus reads stories from 4:30 pm. Park strollers under the covered areas by the depot, because there is little room for them on the train."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "All aboard",
+     "p": "Boarding starts 15 minutes before the 5:30 or 7:30 pm departure, and both run after dark. Coats and bags go on the racks above the seats, and families can bring their own copy of the book to read along."
+    },
+    {
+     "when": "A little over an hour",
+     "h": "Cocoa, the story and the North Pole",
+     "p": "The train heads into the dark woods to the North Pole while the story is read, with hot chocolate and a chocolate chip cookie. Santa is waiting at the North Pole, and the train brings everyone back to the Williams Depot."
+    }
+   ]
+  },
+  "share_pitch": "An evening Polar Express ride from the Williams depot with hot chocolate, a cookie, the story read aloud and Santa at the North Pole, about an hour on the train.",
+  "lightframe": true
  },
  "az-clarkdale": {
   "lede": "Verde Canyon Railroad's The Magical Christmas Journey is a one-hour evening round trip from the depot at 300 N. Broadway, Clarkdale, through a lit tunnel onto Santa's Secret Tracks to a life-size North Pole village, where Santa boards for the ride back and gives every child a memento. It runs on select dates from November 27 to December 24, 2026; adults are $60 and children 2 to 10 are $40, or $70 and $50 on Christmas Eve.",
@@ -383,8 +467,115 @@
   "teaser": "A ranch Christmas night in Cottonwood: a Christmas Train ride past the lights, Santa, Highland cows, a BBQ dinner and a holiday comedy show, all on one ticket. From $49 for children.",
   "sources": [
    "https://fareharbor.com/embeds/book/blazinm/items/767828/",
-   "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
+   "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/",
+   "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Blazin' M Ranch",
+   "credit_url": "https://blazinm.com/",
+   "social": "az-cottonwood-holiday-hoedown-social",
+   "photos": [
+    {
+     "file": "az-cottonwood-holiday-hoedown-1",
+     "w": 1600,
+     "h": 1067,
+     "alt": "Santa in a red suit pointing upward in front of a snowy mountain and cabin backdrop",
+     "cap": "Santa in front of a snowy North Pole scene at Blazin' M Ranch."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-2",
+     "w": 682,
+     "h": 1024,
+     "max": 682,
+     "alt": "A rustic wooden hall with a lit Christmas tree, garland, wrapped gifts and mounted antlers",
+     "cap": "A wooden hall at the ranch decorated with a Christmas tree and garland."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-3",
+     "w": 1600,
+     "h": 900,
+     "alt": "An actor dressed as an elf in a toy workshop set with signs about mischief and Christmas spirit",
+     "cap": "An elf in a toy workshop set."
+    },
+    {
+     "file": "az-cottonwood-holiday-hoedown-4",
+     "w": 1600,
+     "h": 901,
+     "alt": "A performer in a red Santa dress and hat beside a North Pole Beach sign on a snowy backdrop",
+     "cap": "A performer in a Santa outfit beside a North Pole Beach sign."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on Blazin' M Ranch's FareHarbor booking page (checked December 7, 2026). Prices include all taxes and fees.",
+   "lap": "Children under 2 are free on a lap but do not get their own seat or a full plate of food.",
+   "cards": [
+    {
+     "name": "VIP",
+     "short": "VIP",
+     "each": 125,
+     "each_label": "per person",
+     "badge": "Shortest lines",
+     "top": true,
+     "who": "For families who want to skip the line to see Santa and get front seats for the show; the Family 4-Pack covers two adults and two kids for $420.",
+     "facts": [
+      "Skip the line to see Santa",
+      "First trip through the dinner line",
+      "Front-of-house seats for the show",
+      "A drink ticket",
+      "Family 4-Pack: 2 adults 21+ and 2 kids 3 to 20 for $420"
+     ]
+    },
+    {
+     "name": "General Admission",
+     "short": "General",
+     "adult": 99,
+     "child": 49,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Everything at the Hoedown: the Christmas Train, Santa, the Western town activities, BBQ dinner and the holiday show.",
+     "facts": [
+      "Seniors, military, veterans, teachers and first responders $89",
+      "Visiting Santa is free; official photos cost extra"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Holiday Hoedown night in order, from the ranch's booking page.",
+   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/?full-items=yes&flow=no",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Dress for the cold",
+     "p": "The Christmas Train ride is outdoors and the ranch gets chilly in December, so bring warm layers. Tickets cannot be refunded unless you add trip protection."
+    },
+    {
+     "when": "When doors open",
+     "h": "Arrive early for the train and Santa",
+     "p": "The ranch at 1875 Mabery Ranch Road asks families to come when doors open, so there is time for the Christmas Train and Santa before the show."
+    },
+    {
+     "when": "First",
+     "h": "Ride the Christmas Train",
+     "p": "The train loops around the ranch past lights and holiday displays and stops so you can hand-feed the Highland cows and visit the petting zoo animals."
+    },
+    {
+     "when": "Next",
+     "h": "Visit Santa",
+     "p": "Seeing Santa is free. Elves take the official photos first, which cost extra, and then you can take your own on your phone."
+    },
+    {
+     "when": "Dinner and show",
+     "h": "BBQ dinner, then the holiday comedy",
+     "p": "The night finishes with a Western BBQ dinner and a holiday musical comedy show with sing-along Christmas songs. The whole evening runs about three and a half hours."
+    }
+   ]
+  },
+  "share_pitch": "A Christmas night at a Cottonwood ranch: a train ride past holiday lights with a stop to feed Highland cows, a visit with Santa, a BBQ dinner and a holiday comedy show.",
+  "lightframe": true
  }
 }

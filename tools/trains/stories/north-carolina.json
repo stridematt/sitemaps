@@ -427,6 +427,123 @@
    "https://www.american-rails.com/acwstarxmas.html",
    "https://www.morningstar.com/news/pr-newswire/20260923cl55554/all-aboard-the-magenta-train-arrives-in-charlotte"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "media": {
+   "credit": "Aberdeen Carolina & Western Railway",
+   "credit_url": "https://www.acwr.com/",
+   "social": "nc-aberdeen-social",
+   "photos": [
+    {
+     "file": "nc-aberdeen-1",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Gingerbread house and candy cane decorations on a table in the dome car, with red stockings hung under the curved windows",
+     "cap": "A gingerbread house centerpiece in the Summit View dome, with stockings along the glass."
+    },
+    {
+     "file": "nc-aberdeen-2",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Long dome car with booths and tables under curved glass windows, stockings and garland hung along the length",
+     "cap": "Booths for four run the length of the Summit View dome."
+    },
+    {
+     "file": "nc-aberdeen-3",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Dining car with white tablecloths and wood paneling, a frosted Christmas tree with green ornaments in front",
+     "cap": "One of the 1954 Double Diner cars set for the season."
+    },
+    {
+     "file": "nc-aberdeen-4",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Dining car interior with tables, upholstered chairs, wood walls and silver garland along the windows",
+     "cap": "Tables and garland in a Double Diner car."
+    },
+    {
+     "file": "nc-aberdeen-5",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Rail car interior with a white Christmas tree and peppermint-striped ribbons on the posts",
+     "cap": "Peppermint stripes and a white tree inside the Summit View."
+    },
+    {
+     "file": "nc-aberdeen-6",
+     "w": 1600,
+     "h": 1068,
+     "alt": "Dining car bar counter with shelves of snow, small trees and ornaments under tinsel",
+     "cap": "A snowy Christmas display on the bar in a Double Diner car."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which car to book",
+   "note": "Three places to sit, all at the same price, on the railroad's FareHarbor booking page (checked December 7, 2026). Reservations cannot be changed after booking, so pick the car carefully.",
+   "lap": "Children under 2 ride free on a lap and do not need a ticket.",
+   "cards": [
+    {
+     "name": "Summit View, upper dome",
+     "short": "the dome",
+     "each": 60,
+     "each_label": "per person",
+     "badge": "Best view",
+     "top": true,
+     "who": "Seats upstairs under the glass of a 1954 Santa Fe dome car, with views all around.",
+     "facts": [
+      "66 seats upstairs",
+      "Booth seating at tables",
+      "Not wheelchair accessible"
+     ]
+    },
+    {
+     "name": "Summit View, lower level",
+     "short": "the lower level",
+     "each": 60,
+     "each_label": "per person",
+     "who": "The smaller downstairs section of the same dome car, at window level.",
+     "facts": [
+      "20 seats downstairs",
+      "Same price as the dome"
+     ]
+    },
+    {
+     "name": "Double Diner Cars",
+     "short": "the diners",
+     "each": 60,
+     "each_label": "per person",
+     "who": "Tables in a pair of 1954 Budd dining cars that once ran on the Pennsylvania Railroad's Congressional between Washington and New York.",
+     "facts": [
+      "Cars 300 and 301, 84 seats together",
+      "Tables with chairs",
+      "Not wheelchair accessible"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Sugar and Spice ride from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/acwr/items/459939/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book online and check your choice",
+     "p": "Tickets are sold online only, and the railroad cannot change a reservation once it is made, so check the date, time and car before paying. Children must ride with an adult, and none of the cars is wheelchair accessible."
+    },
+    {
+     "when": "Boarding",
+     "h": "Mention any allergies",
+     "p": "The railroad cannot promise the treats come from a nut free kitchen. Tell your car attendant about any allergy when you board."
+    },
+    {
+     "when": "About 50 minutes on board",
+     "h": "Holly the Elf, carols and Santa",
+     "p": "The decorated vintage cars roll past holiday lights while Holly the Elf hunts for the missing ingredients to Santa's Christmas recipe and riders sing carols. Everyone gets a holiday treat with hot cocoa, and Santa stops at each family with a keepsake for every child."
+    }
+   ]
+  },
+  "share_pitch": "A 50-minute ride in vintage dome and dining cars past holiday lights, with carols, Holly the Elf, cocoa and a treat, and Santa stopping by every family with a keepsake for each child.",
+  "lightframe": true
  }
 }

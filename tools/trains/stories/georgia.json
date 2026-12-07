@@ -429,7 +429,84 @@
    "https://azaleasprinter.com/about-us/",
    "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/"
   ],
-  "checked": "2026-12-04"
+  "checked": "2026-12-04",
+  "seats": {
+   "title": "Which car to book",
+   "note": "Ticket types and prices on the railroad's FareHarbor booking page (checked December 7, 2026). Coach and Club Car cost the same; seniors 65 and up and active or retired military and first responders with ID pay $47.",
+   "lap": "Children under 2 ride free.",
+   "cards": [
+    {
+     "name": "Club Car",
+     "short": "the Club Car",
+     "adult": 49,
+     "child": 37,
+     "child_ages": "2 to 18",
+     "badge": "Best for families",
+     "top": true,
+     "who": "The railroad's most popular seats: a table with movable chairs and good views, with room to spread out snacks.",
+     "facts": [
+      "Table seating",
+      "Power outlets",
+      "Same price as Coach"
+     ]
+    },
+    {
+     "name": "Coach Car",
+     "short": "Coach",
+     "adult": 49,
+     "child": 37,
+     "child_ages": "2 to 18",
+     "who": "Reclining seats where a family can sit together in a group of four or six, in the car with the accessible restroom.",
+     "facts": [
+      "Reclining seats",
+      "ADA restroom",
+      "Groups of 4 or 6 together"
+     ]
+    },
+    {
+     "name": "PV Caboose",
+     "short": "the caboose",
+     "each": 455,
+     "each_label": "for up to 8 people",
+     "who": "A private car for a family or party of up to eight, with its own bathroom.",
+     "facts": [
+      "Movable captain's chairs",
+      "Satellite TV and WiFi",
+      "Kitchenette",
+      "Private bathroom"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip from Nashville, Georgia, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Pick your car and departure",
+     "p": "Prices are the same in Coach and the Club Car, so choose by seating: tables in the Club Car, reclining seats and the accessible restroom in Coach. A full refund is possible within 24 hours of buying; after that, cancellation fees rise as the trip gets closer, and no-shows lose the ticket."
+    },
+    {
+     "when": "Boarding",
+     "h": "Board at the Farmers Market",
+     "p": "The train leaves from Nashville's Farmers Market at 503 East Marion Avenue, not the railroad's office at 700 East Marion Avenue. Military and first responder tickets need a valid ID."
+    },
+    {
+     "when": "Two hours on board",
+     "h": "Cocoa and time with Santa",
+     "p": "The Christmas-themed round trip lasts about two hours. Everyone gets unlimited hot cocoa, and Santa spends one-on-one time with each family."
+    },
+    {
+     "when": "Back in Nashville",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so the train brings you back to the Farmers Market in Nashville."
+    }
+   ]
+  },
+  "share_pitch": "A two-hour Christmas train round trip from Nashville, Georgia, with unlimited hot cocoa and one-on-one time with Santa for each family.",
+  "lightframe": true
  },
  "ga-plains": {
   "lede": "The SAM Shortline's Plains Christmas Lighting train ran on Saturday, November 28, 2026: an evening trip from Georgia Veterans State Park near Cordele to Plains, with Santa on board for the ride out and a two-hour layover for the town's Christmas activities. It is over for this year. The railroad's two December Santa trains, the Candy Cane Express and the Cordele Holiday Train, have their own pages here.",

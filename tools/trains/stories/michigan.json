@@ -115,7 +115,125 @@
    "https://littleriverrailroad.com/index.php/schedule-and-fares/",
    "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/?full-items=yes&flow=1145017"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Little River Railroad",
+   "credit_url": "https://littleriverrailroad.com/",
+   "social": "mi-coldwater-social",
+   "photos": [
+    {
+     "file": "mi-coldwater-1",
+     "w": 1600,
+     "h": 1840,
+     "alt": "Steam locomotive 110 covered in colored Christmas lights with a lit wreath on the front, at night",
+     "cap": "Locomotive 110 lit up for the Christmas Express after dark."
+    },
+    {
+     "file": "mi-coldwater-2",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Little River Railroad steam engine and red cabooses outlined in colored lights at dusk beside a snowy field",
+     "cap": "The whole train, engine to cabooses, strung with lights at dusk."
+    },
+    {
+     "file": "mi-coldwater-3",
+     "w": 1600,
+     "h": 841,
+     "alt": "Black steam locomotive with toy soldier figures on the front, pulling red cabooses through snow with steam rising",
+     "cap": "The steam engine and red cabooses on a snowy day in Coldwater."
+    },
+    {
+     "file": "mi-coldwater-4",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Santa in a coach with striped seats and stockings on the wall, greeting families during the ride",
+     "cap": "Santa makes his way through a coach during the trip."
+    },
+    {
+     "file": "mi-coldwater-5",
+     "w": 1200,
+     "h": 1600,
+     "max": 1200,
+     "alt": "Santa seated in a green car decorated with lights and candy canes as families take photos",
+     "cap": "Families take photos with Santa in a decorated car."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the railroad's FareHarbor booking page (checked December 7, 2026), which marks the Christmas Express sold out for 2026. Fees are added at checkout.",
+   "lap": "Children 2 and under ride free and do not need a ticket.",
+   "cards": [
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 22,
+     "child": 15,
+     "child_ages": "3 to 11",
+     "badge": "Lowest price",
+     "top": true,
+     "who": "Regular seats in the heated coaches, with Santa coming through to visit everyone.",
+     "facts": [
+      "Restrooms on the train",
+      "Coach 5205 is the accessible coach",
+      "Adults are 12 and up"
+     ]
+    },
+    {
+     "name": "Private Caboose 1976",
+     "short": "caboose 1976",
+     "each": 325,
+     "each_label": "per caboose",
+     "who": "A caboose to yourselves for a family group or party.",
+     "facts": [
+      "Booked as a whole caboose",
+      "Capacity not stated on the listing"
+     ]
+    },
+    {
+     "name": "Private Caboose 2630 or 2623",
+     "short": "a caboose",
+     "each": 225,
+     "each_label": "per caboose",
+     "who": "One of two smaller private cabooses for your own group.",
+     "facts": [
+      "Booked as a whole caboose",
+      "Capacity not stated on the listing"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Christmas Express trip from Coldwater, from the railroad's booking page and its schedule and fares page.",
+   "source": "https://littleriverrailroad.com/index.php/schedule-and-fares/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Buy ahead",
+     "p": "The railroad strongly recommends buying tickets in advance; the Christmas Express is sold out for 2026. Tickets are non-refundable, though a same-price exchange in the same season may be possible if there is room."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Be at the station on time",
+     "p": "Arrive at least half an hour before departure at 29 West Park Avenue in Coldwater; the train will not wait for latecomers. The ticket office opens two hours before the train and takes cash, checks, Visa and Mastercard."
+    },
+    {
+     "when": "About 90 minutes on board",
+     "h": "Steam to Quincy with Santa",
+     "p": "A steam locomotive pulls the heated train on a round trip to Quincy, and Santa rides along and visits everyone during the trip. There are restrooms on board."
+    },
+    {
+     "when": "Back in Coldwater",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so the train brings you back to the Coldwater station."
+    }
+   ]
+  },
+  "share_pitch": "A 90-minute steam train round trip from Coldwater to Quincy in heated coaches, with Santa on board visiting everyone.",
+  "lightframe": true
  },
  "mi-coopersville": {
   "lede": "The Coopersville and Marne Railway's Santa Train near Grand Rapids is a 90-minute ride in heated, 100-year-old coaches where elves bring each child to Santa one at a time and every child gets a gift. When this page was checked, the booking calendar still had seats on December 12, 19 and 20, 2026; December 5, 6 and 13 were full. Book now if you want one.",

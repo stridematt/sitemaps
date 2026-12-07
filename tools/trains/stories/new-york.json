@@ -197,10 +197,90 @@
    "https://adirondackrr.com/history/",
    "https://adirondackrr.com/utica/return-santa-to-the-north-pole/",
    "https://en.wikipedia.org/wiki/Union_Station_(Utica,_New_York)",
-   "https://en.wikipedia.org/wiki/Adirondack_Railroad"
+   "https://en.wikipedia.org/wiki/Adirondack_Railroad",
+   "https://fareharbor.com/embeds/book/adirondackrr/items/371547/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-04",
-  "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking."
+  "tip": "Book every family in one reservation; the railroad seats parties in fours and no longer takes requests to sit with another booking.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Three classes, with prices from the railroad's Polar Express page and booking page (checked December 7, 2026). Every class seats people in groups of four, and seats are assigned.",
+   "lap": "Children under 2 ride free.",
+   "cards": [
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "adult": 68,
+     "child": 58,
+     "badge": "Keepsake mugs",
+     "top": true,
+     "who": "A table for four, with a ceramic Polar Express mug to take home for every rider 2 and up.",
+     "facts": [
+      "Table seating, four to a table",
+      "Souvenir ceramic mug for each ticket holder 2 and up",
+      "One souvenir bag per reservation"
+     ]
+    },
+    {
+     "name": "Lounge Class",
+     "short": "Lounge",
+     "adult": 72,
+     "child": 62,
+     "badge": "New for 2026",
+     "who": "A new class this December; the railroad's page lists its price but does not yet say what it adds.",
+     "facts": [
+      "New for December 2026",
+      "Same show, cocoa, cookies, Santa and silver bell"
+     ]
+    },
+    {
+     "name": "Coach Class",
+     "short": "Coach",
+     "adult": 47,
+     "child": 39,
+     "badge": "Lowest price",
+     "who": "Assigned coach seats in sections of four, with the same story, cocoa, cookies, carols, Santa and silver bell.",
+     "facts": [
+      "Sections seat four; smaller parties may share with another party",
+      "Assigned seats"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Polar Express evening from start to finish, from the railroad's own page.",
+   "source": "https://adirondackrr.com/utica/polar-express/",
+   "steps": [
+    {
+     "when": "An hour before",
+     "h": "Park and collect your tickets",
+     "p": "Arrive about an hour early to park, pick up tickets at the window in Union Station, 321 Main Street, and visit the gift shop. The reservation holder must show ID, tickets are released no earlier than an hour before departure, and the confirmation email is not a ticket."
+    },
+    {
+     "when": "Show time",
+     "h": "The opening scene in the lobby",
+     "p": "The time on your ticket is when the opening scene starts inside the Union Station lobby, at 1:30, 4:30 or 7:00. Keep the ticket envelope out, since you show it to get onto the platform."
+    },
+    {
+     "when": "Boarding",
+     "h": "Assigned seats",
+     "p": "The train leaves half an hour after the show starts, and a car attendant seats you by the assignment on your envelope. Seats cannot be changed on board, and the train's restrooms are for emergencies, so use the station's first."
+    },
+    {
+     "when": "1 to 1.5 hours on board",
+     "h": "Cocoa, the story and Santa",
+     "p": "On the way to the North Pole riders get hot chocolate and sugar cookies while the story is read and carols are sung. Santa boards, visits each family and hands every rider a silver bell."
+    },
+    {
+     "when": "Back in Utica",
+     "h": "About two hours in all",
+     "p": "The train returns to Union Station, and the whole evening, from the opening scene to getting off, takes about two hours."
+    }
+   ]
+  },
+  "share_pitch": "The Polar Express from Utica's Union Station: a show in the station lobby, then a train ride with cocoa, cookies and the story, where Santa boards and gives every rider a silver bell, about two hours in all.",
+  "lightframe": true
  },
  "ny-medina": {
   "lede": "Western New York's Polar Express leaves the Medina Railroad Museum at 530 West Avenue, which is housed in the New York Central's 300-foot freight house of 1905, the building where four of the 22 freight doors once shipped Heinz pickles. The round trip takes an hour to an hour and a quarter, out into the countryside to a North Pole where Santa is waiting.",
@@ -410,9 +490,75 @@
   "sources": [
    "https://fareharbor.com/embeds/book/arcadeandatticarailroad/?full-items=yes&flow=514187",
    "https://www.aarailroad.com/faqs-and-policies/",
-   "https://www.aarailroad.com/our-history/"
+   "https://www.aarailroad.com/our-history/",
+   "https://fareharbor.com/embeds/book/arcadeandatticarailroad/items/283227/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Arcade and Attica Railroad",
+   "credit_url": "https://www.aarailroad.com/",
+   "social": "ny-arcade-social",
+   "photos": [
+    {
+     "file": "ny-arcade-1",
+     "w": 1274,
+     "h": 956,
+     "max": 1274,
+     "alt": "The orange Arcade and Attica depot in falling snow at night, with a lit Christmas tree, a red sleigh and colored lights",
+     "cap": "The Arcade and Attica depot on Main Street, lit for Christmas in the snow."
+    },
+    {
+     "file": "ny-arcade-2",
+     "w": 1273,
+     "h": 955,
+     "max": 1273,
+     "alt": "The Arcade and Attica depot under a streetlight in heavy snow, beside a lit Christmas tree and a red sleigh",
+     "cap": "Snow falls on the decorated Arcade depot at night."
+    },
+    {
+     "file": "ny-arcade-3",
+     "w": 1255,
+     "h": 956,
+     "max": 1255,
+     "alt": "Snowy tracks at night between buildings trimmed with colored lights, with an orange caboose in the distance",
+     "cap": "Snow-covered tracks and a caboose in the Arcade yard at night."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Wonderland Express trip from start to finish, from the railroad's booking page and FAQ.",
+   "source": "https://www.aarailroad.com/faqs-and-policies/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book together and pack light",
+     "p": "Seats are assigned, so buy your whole group's tickets in one order; they cannot be changed afterward. Strollers, backpacks and coolers are not allowed on the coaches, and no outside food or drink is allowed, so leave them in the car."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Park free and pick up tickets",
+     "p": "Set your GPS to 278 Main Street, Arcade, not the railroad's name. Parking is free in the municipal lot across the street, and you pick up tickets at Arcade Station."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Be at the boarding area",
+     "p": "The train leaves on time and will not wait. There are no restrooms on the train, so use the ones at Arcade Station, which also has changing stations."
+    },
+    {
+     "when": "About 40 minutes each way",
+     "h": "Ride to the North Pole at Curriers",
+     "p": "The heated coaches have seats that flip to face either way. At Curriers, children visit Santa, see the reindeer, mail their wish lists and explore the Elf House, much of it outdoors, and hot chocolate and cookies are sold there."
+    },
+    {
+     "when": "About 2 hours 20 minutes in all",
+     "h": "Back to Arcade",
+     "p": "The train brings you back to Arcade Station. Pajamas are welcome, but dress the children for the weather, since trains run in any conditions."
+    }
+   ]
+  },
+  "share_pitch": "A heated train ride from Arcade to a North Pole stop at Curriers, where kids visit Santa, see the reindeer, mail their wish lists and explore the Elf House, about two hours and twenty minutes in all.",
+  "lightframe": true
  },
  "ny-arkville": {
   "lede": "The Delaware and Ulster Railroad in Arkville has not listed a Santa train for 2026. Its Santa's Silver Sleigh ran from the Arkville depot in past Decembers, but when this page was checked the railroad's ticket page offered only its summer and fall scenic rides, and its events page was empty. Treat this as not running this season unless the railroad announces otherwise.",
@@ -517,9 +663,147 @@
    "https://corinthtrain.com/train-rides/the-candy-cane-express/",
    "https://fareharbor.com/embeds/book/corinthtrain/items/406203/calendar/?ref=https%3A%2F%2Fcorinthtrain.com",
    "https://corinthtrain.com/faqs/",
-   "https://corinthtrain.com/about-us/"
+   "https://corinthtrain.com/about-us/",
+   "https://fareharbor.com/embeds/book/corinthtrain/items/406203/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "Saratoga, Corinth and Hudson Railway",
+   "credit_url": "https://corinthtrain.com/",
+   "social": "ny-corinth-social",
+   "photos": [
+    {
+     "file": "ny-corinth-1",
+     "w": 1600,
+     "h": 1066,
+     "alt": "Green observation car with garland and lights on its back platform, Santa waving, in the snow",
+     "cap": "Santa waves from the decorated back platform on a snowy day."
+    },
+    {
+     "file": "ny-corinth-2",
+     "w": 1600,
+     "h": 1000,
+     "alt": "Small Corinth station building covered in colored lights at night, a locomotive and lit tree behind it",
+     "cap": "The Corinth station lit up for Christmas after dark."
+    },
+    {
+     "file": "ny-corinth-3",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Green and yellow diesel locomotive pulling a train along snowy tracks through the woods",
+     "cap": "The train on a snow-covered line through the Adirondack woods."
+    },
+    {
+     "file": "ny-corinth-4",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa standing in the aisle of a coach decorated with garland and candy cane bows",
+     "cap": "Santa in the aisle of a decorated coach."
+    },
+    {
+     "file": "ny-corinth-5",
+     "w": 771,
+     "h": 1024,
+     "max": 771,
+     "alt": "Santa waving beside a table car with garland over the windows",
+     "cap": "Santa waves from a table car with garland over the windows."
+    },
+    {
+     "file": "ny-corinth-6",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa and a conductor on a covered open-air car with snow on the benches",
+     "cap": "Santa and a conductor on the open-air car."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Car types and prices on the railroad's FareHarbor booking page (checked December 7, 2026, for the 5:00 pm train on Wednesday, December 9). Cars on offer can change by date.",
+   "lap": "Every child over 1 needs a ticket on this train. Children 1 to 3 can buy an $18 lap ticket in the Lounge Car or Deluxe Coach, and babies under 1 ride free on a lap.",
+   "cards": [
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "adult": 50,
+     "child": 40,
+     "child_ages": "12 and under",
+     "badge": "Best for families",
+     "top": true,
+     "who": "Families who want their own table: you choose your seats, and four can book the whole table for $200.",
+     "facts": [
+      "Tables for up to four",
+      "Pick your seats when you book",
+      "Private table for 4 is $200"
+     ]
+    },
+    {
+     "name": "Lounge Car Spier Falls",
+     "short": "Lounge Car",
+     "adult": 45,
+     "child": 35,
+     "child_ages": "12 and under",
+     "who": "Bucket chairs in a lounge car, with an $18 lap ticket for toddlers 1 to 3.",
+     "facts": [
+      "Bucket chair seating",
+      "Lap tickets for ages 1 to 3"
+     ]
+    },
+    {
+     "name": "Deluxe Coach Macoy Hicks",
+     "short": "Deluxe Coach",
+     "adult": 45,
+     "child": 35,
+     "child_ages": "12 and under",
+     "badge": "Lowest price",
+     "who": "Roomy coach seats at the same price as the lounge car, also with toddler lap tickets.",
+     "facts": [
+      "Roomy coach seats",
+      "Lap tickets for ages 1 to 3"
+     ]
+    },
+    {
+     "name": "Private Caboose",
+     "short": "Caboose",
+     "each": 890,
+     "each_label": "per car, up to 15",
+     "who": "A whole caboose for a group or extended family of up to 15.",
+     "facts": [
+      "Up to 15 people",
+      "The car is yours alone"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Candy Cane Express trip from Corinth, from the railroad's booking page and FAQ.",
+   "source": "https://corinthtrain.com/faqs/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Ticket every child over 1",
+     "p": "On this train any child older than 1 needs a ticket, car seats need a paid seat, and strollers are not allowed on board. Bring no outside food or coolers, since this is a specialty run."
+    },
+    {
+     "when": "45 to 60 minutes before",
+     "h": "Check in at the Corinth station",
+     "p": "Gates open an hour before departure at 9 Railroad Place, and the railroad asks you to arrive 45 minutes to an hour early. Winter trains have no restroom, so use the porta-potty at the station first."
+    },
+    {
+     "when": "About 60 minutes",
+     "h": "Santa, cocoa and candy canes",
+     "p": "The decorated train runs south from Corinth into the Southern Adirondacks and back. Children get candy canes, cookies and hot chocolate, and Santa comes by for a visit."
+    },
+    {
+     "when": "Back in Corinth",
+     "h": "Return to the station",
+     "p": "The train turns around and brings you back to the Corinth station. Trains run in snow and all weather, and tickets are not refunded for weather or a missed train."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long Christmas train from Corinth into the snowy Southern Adirondacks, with Santa visiting the cars and candy canes, cookies and hot chocolate for the kids.",
+  "lightframe": true
  },
  "ny-gowanda": {
   "lede": "The New York and Lake Erie Railroad's Santa Express is a one-hour round trip from the depot at 50 Commercial Street in Gowanda, in Cattaraugus County south of Buffalo. Santa walks from car to car greeting children and handing each one a small gift, with holiday music and decorations on board. Tickets are $24 for adults and $20 for children, and it runs on only four December days.",
@@ -573,9 +857,92 @@
    "https://nylerailroad.com/train-rides/santa-express/",
    "https://fareharbor.com/embeds/book/nylerr/items/263027/calendar/?ref=https%3A%2F%2Fnylerailroad.com",
    "https://nylerailroad.com/faq/",
-   "https://nylerailroad.com/about-us/"
+   "https://nylerailroad.com/about-us/",
+   "https://fareharbor.com/embeds/book/nylerr/items/263027/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "media": {
+   "credit": "New York and Lake Erie Railroad",
+   "credit_url": "https://nylerailroad.com/",
+   "social": "ny-gowanda-social",
+   "photos": [
+    {
+     "file": "ny-gowanda-1",
+     "w": 721,
+     "h": 379,
+     "max": 721,
+     "alt": "Santa and Mrs. Claus standing in front of a blue and yellow New York and Lake Erie locomotive",
+     "cap": "Santa and Mrs. Claus beside one of the railroad's blue and yellow locomotives."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the New York and Lake Erie Railroad's FareHarbor booking page (checked December 7, 2026).",
+   "lap": "Children 2 and under ride free.",
+   "cards": [
+    {
+     "name": "Table for 4",
+     "short": "a table",
+     "each": 88,
+     "each_label": "per table",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A family of four gets a table to themselves for the same price as two adult and two child seats.",
+     "facts": [
+      "One price for the whole table, up to 4 people",
+      "Only 4 seats per table",
+      "Costs more than separate seats for a group of 3 or fewer"
+     ]
+    },
+    {
+     "name": "Regular seats",
+     "short": "seats",
+     "adult": 24,
+     "child": 20,
+     "badge": "Lowest price",
+     "who": "Priced per person, the better buy for couples, small groups or a parent with one child.",
+     "facts": [
+      "Seniors 62 and up are $22",
+      "The railroad asks groups to book together so they can sit together"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip from check-in to the ride back, from the booking page and the railroad's FAQ.",
+   "source": "https://fareharbor.com/embeds/book/nylerr/items/263027/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Bring your confirmation and warm clothes",
+     "p": "Bring your booking confirmation, printed or on your phone. The railroad asks everyone to dress warmly, and children under 13 must ride with an adult."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Check in at the Gowanda depot",
+     "p": "Check in at the ticket window of the depot at 50 Commercial Street. The railroad's FAQ suggests arriving 30 to 45 minutes early, and the depot has restrooms."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Boarding starts",
+     "p": "Boarding opens about 15 minutes before departure, and you find your seats in the decorated cars. The Gowanda station is not wheelchair accessible yet."
+    },
+    {
+     "when": "About an hour on board",
+     "h": "Santa comes through the cars",
+     "p": "The round trip runs about an hour with holiday music on board. Santa and his helpers walk car to car and give each child a small gift, and there is a restroom in the Daniel Webster car."
+    },
+    {
+     "when": "Back at the depot",
+     "h": "You finish in Gowanda",
+     "p": "It is a round trip, so the train brings you back to the Gowanda depot where you started."
+    }
+   ]
+  },
+  "share_pitch": "An hour-long round trip from Gowanda on a decorated train where Santa walks car to car and gives every child a small gift.",
+  "lightframe": true
  },
  "ny-milford": {
   "lede": "The Cooperstown and Charlotte Valley Railroad's Santa Claus Express is a two and a half hour daytime ride from the restored 1869 depot at 136 East Main Street in Milford, 10 miles round trip along the upper Susquehanna, with Santa, Mrs. Claus and their helpers entertaining the children in a train lit and decorated inside and out. One detail to plan for: you can bring your own small gift for Santa to hand your child on board.",
@@ -635,9 +1002,39 @@
    "https://www.cooperstowntrain.com/faqs/",
    "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/?full-items=yes&flow=1463343",
    "https://www.cooperstowntrain.com/history-of-the-cooperstown-and-charlotte-valley/",
-   "https://www.cooperstowntrain.com/"
+   "https://www.cooperstowntrain.com/",
+   "https://fareharbor.com/embeds/book/cooperstownandcharlottevalleyrailroad/items/662648/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Claus Express trip from Milford, from the railroad's booking page and FAQ.",
+   "source": "https://www.cooperstowntrain.com/faqs/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Wrap a gift for Santa to hand out",
+     "p": "Bring a small gift with your child's first and last name clearly attached, and on the day of your ride drop it off at the Reindeer Shack behind the depot. Santa gives it to your child on the train as a surprise."
+    },
+    {
+     "when": "45 to 60 minutes before",
+     "h": "Pick up your printed tickets",
+     "p": "Tickets are not mailed. Show your confirmation email or a screenshot at the ticket counter in the Milford depot, where check-in opens an hour before departure, and use the depot restroom before you board."
+    },
+    {
+     "when": "30 minutes before",
+     "h": "Boarding starts",
+     "p": "Boarding begins half an hour before the train leaves, and the train does not wait for latecomers. Santa trains have assigned cars, so buy your whole group's tickets together to sit in the same car."
+    },
+    {
+     "when": "About 2.5 hours on board",
+     "h": "Santa, Mrs. Claus and holiday music",
+     "p": "The train is lit and decorated inside and out, and Santa, Mrs. Claus and their helpers entertain the children with music, goodies and refreshments. The dining car sells hot dogs, popcorn, chips, candy, soda and water, there are restrooms on board, and the cars are heated when needed, but dress warmly."
+    }
+   ]
+  },
+  "share_pitch": "A two and a half hour decorated train ride from Milford with Santa, Mrs. Claus, holiday music and treats, where Santa hands each child a gift you drop off at the depot beforehand.",
+  "lightframe": true
  },
  "ny-nyc": {
   "lede": "The Holiday Nostalgia Train is a run of 1930s subway cars, with rattan seats, ceiling fans, old roll signs and Miss Subways ads, that the New York Transit Museum and MTA New York City Transit put into regular service on Sundays between Thanksgiving and New Year's. It runs from 10 am to 5 pm between 2 Av-Houston St on the uptown F and 96 St-2 Av on the Q, and the ride costs nothing beyond your normal subway fare.",

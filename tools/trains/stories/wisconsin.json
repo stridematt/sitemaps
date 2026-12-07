@@ -184,9 +184,79 @@
    "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/?branding=yes",
    "https://fareharbor.com/embeds/book/midcontinent/items/423590/?full-items=yes&flow=1146953",
    "https://www.easttroyrr.org/daytime-christmas-trains1.html",
-   "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com"
+   "https://fareharbor.com/embeds/book/spoonertrainride/items/37723/calendar/?ref=https%3A%2F%2Fspoonertrainride.com",
+   "https://fareharbor.com/embeds/book/midcontinent/items/286509/?full-items=yes&flow=no"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "media": {
+   "credit": "Mid-Continent Railway Museum",
+   "credit_url": "https://www.midcontinent.org/",
+   "social": "wi-north-freedom-social",
+   "photos": [
+    {
+     "file": "wi-north-freedom-1",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa and Mrs. Claus posing with a family inside a vintage coach strung with colored Christmas lights",
+     "cap": "Santa and Mrs. Claus stop for photos inside one of Mid-Continent's decorated coaches."
+    },
+    {
+     "file": "wi-north-freedom-2",
+     "w": 1600,
+     "h": 900,
+     "alt": "Black diesel locomotive 1256 pulling dark green vintage coaches through snowy woods",
+     "cap": "Locomotive 1256 and the museum's century-old coaches on a snowy day."
+    },
+    {
+     "file": "wi-north-freedom-3",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Santa leaning over a coach seat to talk with children as Mrs. Claus and an elf look on",
+     "cap": "Santa visits each family at their seat during the ride."
+    },
+    {
+     "file": "wi-north-freedom-4",
+     "w": 1600,
+     "h": 1200,
+     "alt": "A conductor in a black cap chatting with riders in a coach decorated with lights and tinsel",
+     "cap": "A uniformed conductor talks with passengers in a decorated coach."
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express visit at Mid-Continent from arrival to the museum sheds, from the booking page and the museum's ride page.",
+   "source": "https://www.midcontinent.org/train-ride-information/santa-express/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Dress in layers and leave the stroller",
+     "p": "Trains run in any weather, so allow extra driving time in snow. The coaches are heated but boarding and most display buildings are not, and strollers stay in your car or at the depot."
+    },
+    {
+     "when": "At least 20 to 30 minutes before",
+     "h": "Check in at the 1894 depot",
+     "p": "Check in with the ticket agent inside the wooden depot at E8948 Museum Road. The museum's page says arrive at least 20 minutes early and the booking page suggests 30, and there are no restrooms on the train, so use the heated restrooms first."
+    },
+    {
+     "when": "Boarding",
+     "h": "Pick any open seat",
+     "p": "Seats are not assigned, but the museum limits tickets on each train so everyone gets a seat. A uniformed conductor welcomes you aboard and collects tickets."
+    },
+    {
+     "when": "55 minutes on board",
+     "h": "Santa visits every family",
+     "p": "A diesel pulls the decorated early-1900s coaches on a seven-mile round trip through the Baraboo Hills. Santa stops at each family's seat and elves hand children a small gift. There is no cocoa or snack, and only water and baby bottles are allowed on board."
+    },
+    {
+     "when": "After the ride",
+     "h": "Explore the museum sheds",
+     "p": "Your ticket includes the display buildings with nearly 40 restored cars and locomotives, with a self-guided tour pamphlet from the ticket window. The grounds stay open an hour after your train returns, and a food truck may be on site near the depot."
+    }
+   ]
+  },
+  "share_pitch": "A 55-minute ride in decorated 100-year-old coaches near North Freedom where Santa stops at every family's seat, plus time in the museum's train sheds after.",
+  "lightframe": true
  },
  "wi-trego": {
   "lede": "The Wisconsin Great Northern Railroad's Santa Pizza Train is a 2-hour ride from N6639 Dilly Lake Road, Trego, with a personal pizza cooked on board, a first drink, a visit with Santa in his private car for photos, and a cookie and hot chocolate on the way back. Adults are $50 and children 2 to 12 are $40. December 12 and 13 were sold out when this page was checked. Online, only the 5:00 pm trains on Saturdays, December 5 and 19, could be booked; the 11:00 am and 2:00 pm trains said call to book.",

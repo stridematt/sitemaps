@@ -410,10 +410,126 @@
    "https://wsrr.org/train-fares/",
    "https://wsrr.org/plan-your-visit/",
    "https://wsrr.org/category/ppr-heritage/",
-   "https://wsrr.org/category/historic-sites/"
+   "https://wsrr.org/category/historic-sites/",
+   "https://wsrr.org/tickets/train-fares/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818"
+  "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818",
+  "media": {
+   "credit": "Walkersville Southern Railroad & Museum",
+   "credit_url": "https://wsrr.org/",
+   "social": "md-walkersville-christmas-lights-train-social",
+   "photos": [
+    {
+     "file": "md-walkersville-christmas-lights-train-1",
+     "w": 1600,
+     "h": 1372,
+     "alt": "Black switcher locomotive strung with colored Christmas lights, wreaths and red bows at night beside a brick platform",
+     "cap": "A Walkersville Southern locomotive dressed in colored lights and wreaths at the station after dark."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the railroad's FareHarbor booking page (checked December 7, 2026). Online orders add a handling fee.",
+   "lap": "Children under 2 ride free on a lap; otherwise they need a ticket.",
+   "cards": [
+    {
+     "name": "Table Car",
+     "short": "a table",
+     "each": 150,
+     "each_label": "per table of 4",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A family of four gets its own table for the lights vote, in the only cars with a restroom on board.",
+     "facts": [
+      "You book the whole table of 4",
+      "On-board restroom",
+      "Two table cars on the train",
+      "Not built for wheelchairs; call the railroad first"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 30,
+     "child": 28,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Bench seats in the heated coaches, first come, first served.",
+     "facts": [
+      "No assigned seats",
+      "No restroom on board; use the station facilities before or after",
+      "Adults are 13 and up"
+     ]
+    },
+    {
+     "name": "Private Caboose",
+     "short": "the caboose",
+     "each": 500,
+     "each_label": "per caboose, up to 15 riders",
+     "who": "A caboose to yourselves for a group of up to 15, with turns in the cupola seats up top.",
+     "facts": [
+      "No restroom access from the caboose",
+      "Not wheelchair accessible",
+      "Cancel a week ahead for a credit"
+     ]
+    },
+    {
+     "name": "Private Caboose XL",
+     "short": "the XL caboose",
+     "each": 600,
+     "each_label": "per caboose, up to 20 riders",
+     "who": "The larger private caboose, for a group of up to 20.",
+     "facts": [
+      "Cupola seats",
+      "No restroom access from the caboose",
+      "Not wheelchair accessible"
+     ]
+    },
+    {
+     "name": "Private Lounge Car",
+     "short": "the lounge car",
+     "each": 850,
+     "each_label": "per car, up to 20 riders",
+     "who": "The lounge of a heavyweight Pullman car for a group of up to 20, the railroad's most comfortable option.",
+     "facts": [
+      "On-board restroom",
+      "Not built for wheelchairs; ask the railroad",
+      "Cancel a week ahead for a credit"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Friday evening on the Christmas Lights Train, from the railroad's booking page and its own visit and ticket pages.",
+   "source": "https://wsrr.org/tickets/train-fares/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Your email is your receipt",
+     "p": "Online tickets can usually be bought up to an hour before the train, and the confirmation email is your receipt, so check your spam folder if it does not show up. The train runs rain, snow or shine."
+    },
+    {
+     "when": "When you arrive",
+     "h": "Park free and check in",
+     "p": "Park free in the grassy lot beside the station at 34 West Pennsylvania Avenue, or in the gravel lots across the street and behind the brick museum when the grass is full. Check in at the ticket office, where your tickets wait under your name."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Seating starts",
+     "p": "Boarding begins 15 minutes before the 6:00 pm departure. Coach seats are not assigned, so arrive in time if your family wants to sit together; table car riders have their own table."
+    },
+    {
+     "when": "About 70 minutes on board",
+     "h": "Lights, and a vote",
+     "p": "The decorated, heated train rolls past homes lit up for the holidays, and riders vote for their favorite display to pick this season's winner. Only the table cars and lounge car have a restroom, so coach riders should use the station facilities first."
+    }
+   ]
+  },
+  "share_pitch": "A 70-minute evening ride on a decorated train past homes lit up for Christmas, where riders vote for the best lights display.",
+  "lightframe": true
  },
  "md-walkersville": {
   "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. When this page was checked, the booking calendar still showed December 5, 6, 12, 13, 19 and 20 and Christmas Eve, December 24, as bookable. Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12.",
@@ -500,9 +616,119 @@
    "https://wsrr.org/train-fares/",
    "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
    "https://wsrr.org/plan-your-visit/",
-   "https://wsrr.org/category/historic-sites/"
+   "https://wsrr.org/category/historic-sites/",
+   "https://fareharbor.com/embeds/book/wsrr/items/667804/?full-items=yes&flow=no",
+   "https://wsrr.org/tickets/train-fares/"
   ],
   "checked": "2026-12-03",
-  "book": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818"
+  "book": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
+  "media": {
+   "credit": "Walkersville Southern Railroad & Museum",
+   "credit_url": "https://wsrr.org/",
+   "social": "md-walkersville-social",
+   "photos": [
+    {
+     "file": "md-walkersville-1",
+     "w": 1365,
+     "h": 718,
+     "alt": "Santa in a red velvet suit and glasses leaning out from the door of a dark railroad car",
+     "cap": "Santa looks out from the end of one of the Walkersville Southern's cars."
+    }
+   ]
+  },
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types and prices on the railroad's FareHarbor booking page (checked December 7, 2026). Coach and table seats are unassigned, first come, first served.",
+   "lap": "Children under 2 ride free on a lap; otherwise they need a ticket.",
+   "cards": [
+    {
+     "name": "Table Car",
+     "short": "Table Car",
+     "each": 150,
+     "each_label": "per table of 4",
+     "badge": "Best for families",
+     "top": true,
+     "who": "A table for a family of four, booked as a whole table, in one of the two table cars, which have a restroom on board.",
+     "facts": [
+      "Seats 4 at one table",
+      "Restroom on board",
+      "The railroad says the table cars are not wheelchair accessible; call the railroad to talk about your needs"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 30,
+     "child": 28,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "who": "Bench seats in a heated coach, first come, first served, with the same Santa visit and gift.",
+     "facts": [
+      "Unassigned bench seating",
+      "No restroom on board; use the facilities before or after the ride",
+      "Heated in cold weather"
+     ]
+    },
+    {
+     "name": "Private Caboose",
+     "short": "Caboose",
+     "each": 500,
+     "each_label": "per caboose, up to 15 riders",
+     "who": "A whole caboose for a bigger group, with cupola seats to take turns in; Santa stops in for a meet and greet.",
+     "facts": [
+      "Up to 15 riders; the XL caboose takes up to 20 for $600",
+      "No restroom on board",
+      "Not wheelchair accessible",
+      "Cancel a week ahead for a credit"
+     ]
+    },
+    {
+     "name": "Private Lounge Car",
+     "short": "Lounge Car",
+     "each": 850,
+     "each_label": "per car, up to 20 riders",
+     "who": "The lounge area of a heavyweight Pullman car for a group of up to 20, with its own restroom.",
+     "facts": [
+      "Up to 20 riders",
+      "Restroom on board",
+      "Cancel a week ahead for a credit"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip at Walkersville from start to finish, from the booking page and the railroad's own pages.",
+   "source": "https://wsrr.org/tickets/train-fares/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Book ahead, no paper tickets",
+     "p": "Online tickets can usually be bought up to an hour before a train, and your confirmation email is your receipt. Tickets are non-refundable, but coach and table tickets cancelled at least 24 hours ahead earn a credit, less the handling fee."
+    },
+    {
+     "when": "When you arrive",
+     "h": "Park free and check in",
+     "p": "Park free in the grassy lot next to the station at 34 West Pennsylvania Avenue, or in the gravel lots across the street and behind the museum. Check in at the ticket office, where your tickets wait under your name."
+    },
+    {
+     "when": "While you wait",
+     "h": "Restrooms, museum and yard",
+     "p": "There are portable toilets near the museum across the street, and the coaches have no restroom. The museum has a caboose playhouse for children, and kids can stand on the small No. 1 locomotive or the caboose ends for photos."
+    },
+    {
+     "when": "15 minutes before",
+     "h": "Find a seat",
+     "p": "Seating begins 15 minutes before departure. Coach seats are first come, first served, so board together if you want to sit as a group."
+    },
+    {
+     "when": "1 hour 10 minutes",
+     "h": "Santa visits each family",
+     "p": "The heated train runs rain, snow or shine at no more than 10 miles per hour, and Santa comes by each family for photos and a gift. You finish back at the Walkersville station."
+    }
+   ]
+  },
+  "share_pitch": "A slow 70-minute ride on a vintage train from Walkersville where Santa stops at each family for a photo and a gift.",
+  "lightframe": true
  }
 }
