@@ -186,5 +186,8 @@ export function hnInject(html, path) {
   if (/^\/(config|cart|checkout|commerce|account|s|api|static|__rtt|rtt)(\/|$)/.test(p)) return html;
   const b = html.lastIndexOf("</body>");
   if (b < 0) return html;
+  // Dec 6 2026, Matt: the Christmas Eve tracker is "Rally's Christmas Countdown" in the menus (its Squarespace
+  // navigation title); the footer's code block still says "Christmas Eve Tracker", so its link label is swapped here
+  html = html.replace(/(<a data-k="tracker" href="\/christmas-eve-tracker">)Christmas Eve Tracker(<\/a>)/g, "$1Rally\u2019s Christmas Countdown$2");
   return html.slice(0, b) + HN_HTML + html.slice(b);
 }
