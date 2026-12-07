@@ -1,0 +1,43 @@
+// Every city with a moved this-weekend page (WK_MOVED) has complete, valid settings (WK_CITY), so a new city can be added
+// by copying NYC and this test says what is missing or off. See docs/weekend-page-playbook.md. Run: node test/wkcity.test.mjs
+import assert from "node:assert/strict";
+import { wkCities } from "../src/index.js";
+
+const { moved, cities } = wkCities();
+const BANNED = /\b(?:magical|magic|unforgettable|nestled|boasts)\b|in the heart of/i;
+const voice = (s, where) => {
+  assert.equal(typeof s, "string", where + " is text");
+  assert.ok(!/[–—]/.test(s) && !/\s-\s/.test(s), where + ": no dashes");
+  assert.ok(!s.includes("!"), where + ": no exclamation marks");
+  assert.ok(!/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(s), where + ": no emoji");
+  assert.ok(!BANNED.test(s), where + ": no banned words (magical, unforgettable, nestled, boasts, in the heart of)");
+  assert.ok(!/\bwe (?:went|visited|took (?:the|our) kids)\b/i.test(s), where + ": no visits claimed");
+  assert.ok(!/\b\d{1,2}[- ]year[- ]old\b|\bour (?:son|daughter)\b/i.test(s), where + ": never name or age the kids");
+};
+assert.ok(moved.length >= 1, "at least NYC");
+for (const ob of moved) {
+  const C = cities[ob], w = `WK_CITY["${ob}"]`;
+  assert.ok(/^\/christmas-events\/[a-z0-9-]+$/.test(ob), ob + ": WK_MOVED holds the old /christmas-events/<city> base");
+  assert.ok(C, w + " exists for every WK_MOVED city");
+  assert.ok(typeof C.short === "string" && C.short.length >= 2 && C.short.length <= 14, w + ".short: the name people search, 14 characters at most");
+  assert.ok(typeof C.city === "string" && C.city.length >= 3, w + ".city: the full city name");
+  for (const k of ["hub", "metro"]) assert.ok(typeof C[k] === "string" && /^[a-z0-9-]+$/.test(C[k]), w + "." + k + ": a slug");
+  assert.ok(typeof C.lat === "number" && Math.abs(C.lat) <= 90 && typeof C.lng === "number" && Math.abs(C.lng) <= 180, w + ".lat/.lng");
+  assert.ok(typeof C.r === "number" && C.r > 0.05 && C.r <= 1, w + ".r: offer radius in degrees (NYC 0.35)");
+  assert.ok(typeof C.state === "string" && C.state.startsWith("/"), w + ".state: the state guide path");
+  assert.ok(Array.isArray(C.order) && C.order.length >= 2 && C.order.every((x) => typeof x === "string" && x), w + ".order: the areas, in order");
+  assert.ok(typeof C.unit === "string" && /^[a-z]+$/.test(C.unit), w + ".unit: borough, neighborhood or area");
+  assert.equal(typeof C.areas, "function", w + ".areas(postalCode, locality)");
+  for (const [pc, loc] of [["", ""], ["99999", "Nowhere"], [null, null]]) assert.ok(C.order.includes(C.areas(pc, loc)), w + ".areas always returns a name from .order (the fallback too)");
+  assert.equal(typeof C.hood, "function", w + ".hood(zip, area)");
+  for (const a of C.order) assert.equal(typeof C.hood("", a), "string", w + ".hood returns a name");
+  assert.ok(C.stay && typeof C.stay === "object" && Object.keys(C.stay).length >= 2 && Object.values(C.stay).every((v) => typeof v === "string" && v.includes(",")), w + ".stay: { area: 'Booking.com search, City' }");
+  assert.ok(typeof C.stayCity === "string" && C.stayCity.includes(","), w + ".stayCity");
+  assert.ok(Array.isArray(C.intro) && C.intro.length === 2, w + ".intro: two paragraphs");
+  C.intro.forEach((p, i) => { voice(p, w + ".intro[" + i + "]"); assert.ok(/Matt and Kelsey/.test(C.intro[0]), w + ".intro opens as Matt and Kelsey"); assert.ok(p.length >= 200 && p.length <= 700, w + ".intro[" + i + "]: 200 to 700 characters"); });
+  assert.ok(!/updates? (?:itself )?through the day/i.test(C.intro.join(" ")), w + ".intro: the how-we-keep-this-current line says that, not the intro");
+  if (C.around) voice(C.around.replace(/<[^>]+>/g, " "), w + ".around");
+  if (C.landmark) assert.ok(typeof C.landmark.name === "string" && C.landmark.re instanceof RegExp, w + ".landmark: { name, re, main? }");
+  console.log("ok   " + ob + " (" + C.short + ")");
+}
+console.log(moved.length + " weekend cities checked");

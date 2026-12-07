@@ -1845,6 +1845,8 @@ function wkHubLinks(html) {
   const add = `<p class="rtt-hx__p" data-wkx="hub">City by city: ${ls.map(([nb, C]) => `<a href="${nb}/this-weekend">Christmas events in ${C.city} this weekend</a>`).join(", ")}.</p>`;
   return html.replace(/(<section class="rtt-hx__sec xn-wk" id="this-weekend"[\s\S]*?<\/ul>)/, `$1${add}`);
 }
+// every city with a moved weekend page and its settings (for test/wkcity.test.mjs, which checks each new city)
+function wkCities() { return { moved: [...WK_MOVED], cities: WK_CITY }; }
 function wkNewBase(base, mv) { mv = mv || MOVES; return WK_MOVED.has(base) ? mv.to.get(base) || "" : ""; }
 // links to a moved city page, in markup, JSON-LD and sitemaps, relative or absolute
 function rewriteMoves(text, mv) {
@@ -4037,6 +4039,9 @@ var WK_CITY = {
       "Chelsea and Flatiron": "Chelsea, New York", "the Upper East Side": "Upper East Side, New York", "the Upper West Side": "Upper West Side, New York",
       "Harlem and Upper Manhattan": "Harlem, New York", "Brooklyn": "Brooklyn, New York", "Queens": "Long Island City, New York", "Manhattan": "Manhattan, New York" },
     stayCity: "New York City, New York",
+    // the landmark parents ask an AI about ("Is it worth going to <name> with kids this weekend?"): re finds its events
+    // on the weekend list, main picks the one to lead with (here the tree)
+    landmark: { name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i },
     around: `Getting around: the subway is the easy way between boroughs, but planned work often changes weekend service, so check <a href="https://www.mta.info" rel="noopener">the MTA's service changes</a> for your line before you set out. Big shows sell out on weekends, so book the ones with a ticket link before Friday.`
   }
 };
@@ -4217,18 +4222,18 @@ function wkPlus(o) {
     // 1. free for kids
     const fk = wkC.filter((c) => priceOf(c) === "free" && !/\b(?:church|chapel|parish|mass|worship|service)\b/i.test(mdText(c.name))).sort((a, b) => (MD_KIDDY.test(mdText(b.name)) - MD_KIDDY.test(mdText(a.name))) || when1.get(a.id).d.localeCompare(when1.get(b.id).d));
     if (fk.length >= 2) qa.push([`What's free for kids in ${C.short} this weekend?`, `${fk.length} Christmas event${fk.length === 1 ? " is" : "s are"} free this weekend, including ${join(fk.slice(0, 4).map((c) => named(c)))}.${fk.length > 4 ? " Tap Free only at the top of the list to see the rest." : ""}`]);
-    // 2. Rockefeller Center with kids
-    const rk = wkC.filter((c) => /rockefeller/i.test(mdText(c.name)));
-    if (rk.length) { const tree = rk.find((c) => /tree/i.test(mdText(c.name))) || rk[0], hood = (c) => C.hood ? C.hood(zip.get(c.id), area.get(c.id)) : area.get(c.id);
-      const near = wkC.filter((c) => !rk.includes(c) && hood(c) === hood(tree) && hood(c) !== "Manhattan").slice(0, 3);
-      qa.push([`Is it worth going to Rockefeller Center with kids this weekend?`, `Yes, if you plan around the crowds. ${named(tree)}${rk.length > 1 ? `, and ${join(rk.filter((c) => c !== tree).slice(0, 2).map((c) => named(c)))}` : ""}. Weekend evenings are the busiest time there, so with kids we would go in the morning${near.length ? ` and pair it with something close by in ${hood(tree)}: ${join(near.map((c) => named(c)))}` : ""}.`]); }
+    // 2. the city's landmark parents ask about (WK_CITY landmark: NYC is Rockefeller Center)
+    const LM = C.landmark, rk = LM ? wkC.filter((c) => LM.re.test(mdText(c.name))) : [];
+    if (rk.length) { const tree = rk.find((c) => (LM.main || /tree/i).test(mdText(c.name))) || rk[0], hood = (c) => C.hood ? C.hood(zip.get(c.id), area.get(c.id)) : area.get(c.id);
+      const near = wkC.filter((c) => !rk.includes(c) && hood(c) === hood(tree) && hood(c) !== area.get(tree.id)).slice(0, 3);
+      qa.push([`Is it worth going to ${LM.name} with kids this weekend?`, `Yes, if you plan around the crowds. ${named(tree)}${rk.length > 1 ? `, and ${join(rk.filter((c) => c !== tree).slice(0, 2).map((c) => named(c)))}` : ""}. Weekend evenings are the busiest time there, so with kids we would go in the morning${near.length ? ` and pair it with something close by in ${hood(tree)}: ${join(near.map((c) => named(c)))}` : ""}.`]); }
     // 3. if it rains: the forecast for the weekend days, then indoor events
     const wxd = o.wx ? wkDays.filter((d) => d >= day).map((d) => mdWxDay(o.wx, o.off, d)).filter(Boolean) : [];
     const inC = wkC.filter((c) => !mdOutdoor(c) && !/\b(?:square|park|plaza|pier|street|outdoor|rink|lights?)\b/i.test(mdText(c.name)) && !/\b(?:church|chapel|parish|mass|worship|service)\b/i.test(mdText(c.name))).slice(0, 5);
     if (inC.length >= 2) { const wet = wxd.filter((x) => (x.dayMm || 0) >= 1), fc = wxd.length ? (wet.length ? `The forecast has rain on ${join(wet.map((x) => mdLongNoYear(x.day).split(",")[0]))} (${wet.map((x) => x.sym.label.toLowerCase()).join(", ")}).` : `The forecast is dry for now (${wxd.map((x) => `${mdLongNoYear(x.day).split(",")[0]} ${x.sym.label.toLowerCase()}`).join(", ")}), and this answer updates with it.`) : "";
       qa.push([`What can we do in ${C.short} this weekend if it rains?`, `${fc ? fc + " " : ""}Indoor Christmas events this weekend: ${join(inC.map((c) => named(c)))}.`]); }
   }
-  return { top, before, after, qa, byHref, wkDays, short: C.short, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
+  return { top, before, after, qa, byHref, wkDays, short: C.short, unit: C.unit, hub: C.hub, intro: C.intro, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp, stay: !!stay } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4517,8 +4522,8 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
     title = tt;
     const top = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, 3);
-    const dsc = [3, 2, 1].map((k) => `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}, like ${top.slice(0, k).join(", ")}. By borough, with times, prices and weather.`).concat([
-      `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}. By borough, with times, prices and weather.`]);
+    const dsc = [3, 2, 1].map((k) => `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}, like ${top.slice(0, k).join(", ")}. By ${WP.unit || "area"}, with times, prices and weather.`).concat([
+      `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}. By ${WP.unit || "area"}, with times, prices and weather.`]);
     desc = dsc.find((x) => x.length <= 160) || mdClip(dsc[dsc.length - 1], 158);
   }
   }
@@ -11244,4 +11249,4 @@ export {
 // anything else (a string or an array).
 export { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, noFilterGate, hubMapTop, hubMapLand };
 export { isEveSection, dropEveFromSitemap, eveNoGoogle, planPast, siteDiet, SITE_DIET, hubAuditLd, hubAuditIntro, evgReason, eventNoGoogle, RTT_REDIRECTS_DUP2, dropHeldFromSitemap, evgIsEventPage, soonPage, googleNoindex, weekendNoGoogle, noDeadline, deadlineFix, HUB_FX_JS_LIST, hubFlagshipData, hubFlagshipJs, mdLd, slimCopy, minText, noindexPage, RTT_NOINDEX, flagshipIndexable, keepFlagshipIndexable, EXT_PAGES, movedRedirect, redirectLinks, sharedPageRequest, foldPage, mdOwnCopy, mdTodayDesc, mdTodayHead, mdAfterOwnBox, kidsWeatherHtml, kidsWeather, explorerPage, aliasPathChecks, aliasPage, spriteIcons, externalize, serveAsset, EXT_SEEN, rewriteMoves, loadMoves, movedPage, moveXml, thinNoindex, mdTrainDeps, noVignette, pageCountsOf, mdLangOf, deCountry, dateLabel, refToday, healHub, freshen, rewriteCounts, claimedCounts, healCity, healGuide, healHome, healLlms, healList,
-  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
+  isServicesPath, mdPlaceId, servicesHealerFor, sepFor, slugPath, healServicesHub, healServicesGuide, runServicesHealer, addMultiDates, mdSection, goLayer, mdAgenda, guideSeo, mdLocalNow, mdMarkdown, mdSitemap, mdTodaySitemap, mdTidyCards, mdAutoHook, mdHookName, mdStateLinks, mdSetServices, mdHasWk, mdShareData, mdShareCounts, mdDropSoonHead, mdPerf, mdPerfFix, mdAdNoteFix, mdTopBar, mdCyberOff, mdSmallHook, mdFaqLocal, mdWithLang, mdIsFr, mdSumTextFr, frA, frDe, frTime, mdWearFr, mdWkHreflang, mdFrScripts, mdPubDate, mdFrTrust, mdWeekdays, mdFrSoon, mdFrStale, frName, mdWhenFr, mdLong, mdShort, mdDay, mdCtaWhen, mdCtaShort, mdSumText, mdWeekendPage, wkData, wkInbound, wkHubLinks, wkSlim, serveLiveThumb, fhSlots, wkCities, mdWkSchema, mdMoreLinks, mdWxDay, mdWear, mdOutdoor, mdWxText, mdWearText, mdShopKeys, mdCollapseLinks, mdConfirmBox, mdAfterTopPicks, mdFoundBox, mdDropElement, mdEmailButtons, mdRobots, mdWkImg, MD_WK_IMG, mdIntro, mdAudience, mdCity, mdCouplesFaq, mdAddCouplesFaq, mdAddRail, mdSignupCopy, mdSignupText, mdAdFree, mdConfirmedCount, mdConfirmedMarks, mdCardLinks, mdLiveBackJs, mdCardCta, mdDateLinks, mdFreshDates, mdEvFromJs, mdEvBackJs, mdGeoHead };
