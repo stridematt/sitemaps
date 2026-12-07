@@ -37,7 +37,7 @@ for (const ob of moved) {
   C.intro.forEach((p, i) => { voice(p, w + ".intro[" + i + "]"); assert.ok(/Matt and Kelsey/.test(C.intro[0]), w + ".intro opens as Matt and Kelsey"); assert.ok(p.length >= 200 && p.length <= 700, w + ".intro[" + i + "]: 200 to 700 characters"); });
   assert.ok(!/updates? (?:itself )?through the day/i.test(C.intro.join(" ")), w + ".intro: the how-we-keep-this-current line says that, not the intro");
   if (C.around) voice(C.around.replace(/<[^>]+>/g, " "), w + ".around");
-  if (C.landmark) assert.ok(typeof C.landmark.name === "string" && C.landmark.re instanceof RegExp, w + ".landmark: { name, re, main? }");
+  if (C.landmark) { assert.ok(typeof C.landmark.name === "string" && C.landmark.re instanceof RegExp, w + ".landmark: { name, re, main?, tip? }"); if (C.landmark.tip) voice(C.landmark.tip, w + ".landmark.tip"); }
   console.log("ok   " + ob + " (" + C.short + ")");
 }
 console.log(moved.length + " weekend cities checked");

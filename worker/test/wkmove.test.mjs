@@ -6,7 +6,7 @@ import W, { rewriteMoves, loadMoves } from "../src/index.js";
 
 const SITE = "https://www.rallytakesthetrain.com";
 const OLD = "/christmas-events/new-york-ny", NEW = "/new-york-events/new-york-city/best-christmas-activities";
-const env = { EVENTS_DB: { prepare: (sql) => ({ bind() { return this; }, all: async () => ({ results: /SELECT path FROM/.test(sql) ? [{ path: OLD }] : /old, l.path new/.test(sql) ? [{ old: OLD, new: NEW }] : [] }) }) } };
+const env = { EVENTS_DB: { prepare: (sql) => ({ bind() { return this; }, all: async () => ({ results: /SELECT path FROM/.test(sql) ? [{ path: OLD }, { path: "/christmas-events/chicago-il" }] : /old, l.path new/.test(sql) ? [{ old: OLD, new: NEW }, { old: "/christmas-events/chicago-il", new: "/illinois-events/chicago/best-christmas-activities" }] : [] }) }) } };
 await loadMoves(env);
 
 // Wednesday, December 9, 2026, 1:00 pm in New York
@@ -61,9 +61,9 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok  ", 
 const nodes = (h) => [...h.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1])).flatMap((j) => j["@graph"] || [j]);
 
 await t("links to the NYC weekend page point at the new address, anchors kept; other cities' weekend pages stay", () => {
-  const o = rewriteMoves(`<a href="${OLD}/this-weekend#today">a</a><a href="${SITE}${OLD}/this-weekend">b</a><a href="${OLD}/this-weekend#d2026-12-12">c</a><a href="/christmas-events/chicago-il/this-weekend">d</a><a href="${OLD}#ev-a">e</a>`);
+  const o = rewriteMoves(`<a href="${OLD}/this-weekend#today">a</a><a href="${SITE}${OLD}/this-weekend">b</a><a href="${OLD}/this-weekend#d2026-12-12">c</a><a href="/christmas-events/boston-ma/this-weekend">d</a><a href="${OLD}#ev-a">e</a>`);
   assert.ok(o.includes(`href="${NEW}/this-weekend#today"`) && o.includes(`href="${SITE}${NEW}/this-weekend"`) && o.includes(`${NEW}/this-weekend#d2026-12-12`));
-  assert.ok(o.includes('href="/christmas-events/chicago-il/this-weekend"'));
+  assert.ok(o.includes('href="/christmas-events/boston-ma/this-weekend"'));
   assert.ok(o.includes(`href="${NEW}#ev-a"`));
   assert.ok(!o.includes(OLD));
 });
@@ -247,7 +247,7 @@ await t("links in: NYC event pages, the New York state guide and the hub's weeke
   assert.ok(o.indexOf('class="rtt-wkx"') > o.indexOf("rvx-micro") && o.includes(`href="${NEW}/this-weekend" data-wkx="event"`) && o.includes("More on this weekend in NYC"));
   assert.ok(o.includes(`<li><a href="${NEW}/this-weekend">Christmas events in New York City this weekend<span>`));
   assert.equal(M.wkInbound(o, "/christmas-events/grand-central-holiday-fair-new-york-ny"), o, "once");
-  assert.ok(!M.wkInbound(ev.replaceAll(NEW, "/christmas-events/chicago-il"), "/christmas-events/navy-pier-chicago-il").includes("rtt-wkx"), "only NYC events");
+  assert.ok(!M.wkInbound(ev.replaceAll(NEW, "/christmas-events/boston-ma"), "/christmas-events/faneuil-hall-boston-ma").includes("rtt-wkx"), "only cities with a moved weekend page");
   const st = M.wkInbound(`<html><head></head><body><div class="blog-item-title"><h1>Christmas Events for Kids in New York (2026)</h1></div></body></html>`, "/christmas-events/new-york");
   assert.ok(st.includes('data-wkx="state"') && st.indexOf('class="rtt-wkx"') > st.indexOf("</h1>"));
   const hub = M.wkHubLinks(`<section class="rtt-hx__sec xn-wk" id="this-weekend"><ul class="xn-wk__l" role="list"><li>x</li></ul><p class="rtt-hx__p"><button>go</button></p></section>`);
@@ -326,5 +326,35 @@ await t("FareHarbor times and family price come from FareHarbor's own booking ca
     assert.ok(!o[1].fam && !o[2].slots, "group prices and other sellers stay as they were");
     assert.ok(!seen.some((u) => /date=2026-12-13/.test(u)), "only days the offer is open");
   } finally { globalThis.fetch = real; }
+});
+await t("Chicago, the second city: its own areas, intro, landmark question, hotels and season SEO from its settings", () => {
+  const CO = "/christmas-events/chicago-il", CN = "/illinois-events/chicago/best-christmas-activities", CC = SITE + CN;
+  const EV = [
+    ["c-a", "christkindlmarket-chicago-il", "Christkindlmarket Chicago", [["2026-11-20", "11:00", "21:00", "2026-12-24"]], true, "Friday, November 20 to Thursday, December 24, 2026", "2026-11-20T11:00:00-06:00", "2026-12-24T21:00:00-06:00", "60602", "Chicago"],
+    ["c-b", "zoolights-chicago-il", "ZooLights at Lincoln Park Zoo", [["2026-11-27", "16:30", "21:00", "2027-01-03"]], true, "Friday, November 27, 2026 to Sunday, January 3, 2027", "2026-11-27T16:30:00-06:00", "2027-01-03T21:00:00-06:00", "60614", "Chicago"],
+    ["c-c", "nutcracker-chicago-il", "The Nutcracker at the Auditorium", [["2026-12-12", "14:00", "16:00"], ["2026-12-13", "14:00", "16:00"]], false, "Saturday, December 12 and Sunday, December 13, 2026", "2026-12-12T14:00:00-06:00", "2026-12-12T16:00:00-06:00", "60605", "Chicago"],
+    ["c-d", "santa-at-900-chicago-il", "Santa at 900", [["2026-12-12", "10:00", "13:00"]], true, "Saturday, December 12, 2026, 10:00 am to 1:00 pm", "2026-12-12T10:00:00-06:00", "2026-12-12T13:00:00-06:00", "60611", "Chicago"],
+    ["c-e", "holiday-homecoming-st-charles-il", "St. Charles Holiday Homecoming", [["2026-12-12", "17:00", "19:00"]], true, "Saturday, December 12, 2026, 5:00 to 7:00 pm", "2026-12-12T17:00:00-06:00", "2026-12-12T19:00:00-06:00", "60174", "St. Charles"],
+    ["c-f", "pilsen-posadas-chicago-il", "Posadas in Pilsen", [["2026-12-13", "18:00", "20:00"]], true, "Sunday, December 13, 2026, 6:00 to 8:00 pm", "2026-12-13T18:00:00-06:00", "2026-12-13T20:00:00-06:00", "60608", "Chicago"]];
+  const g2 = { "@context": "https://schema.org", "@graph": [
+    { "@type": "BlogPosting", "@id": CC + "#post", headline: "Christmas Events for Kids in Chicago (2026)", url: CC },
+    { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" }, { "@type": "ListItem", position: 2, name: "Christmas Events for Kids", item: SITE + "/christmas-events-for-kids" }, { "@type": "ListItem", position: 3, name: "Illinois", item: SITE + "/christmas-events/illinois" }, { "@type": "ListItem", position: 4, name: "Chicago", item: CC }] },
+    ...EV.map(([id, slug, name, , free, , sd, ed, zip, loc]) => ({ "@type": "Event", "@id": CC + "#event-" + slug, name, description: name + ": a holiday outing.", startDate: sd, endDate: ed,
+      eventStatus: "https://schema.org/EventScheduled", eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+      location: { "@type": "Place", name: "Venue", address: { "@type": "PostalAddress", streetAddress: "1 Main St", addressLocality: loc, postalCode: zip, addressRegion: "IL", addressCountry: "US" } },
+      url: SITE + "/christmas-events/" + slug, ...(free ? { isAccessibleForFree: true } : {}) }))] };
+  const html = M.addMultiDates(`<!doctype html><html lang="en-US"><head><title>Chicago Christmas Events for Kids 2026</title><meta name="description" content="x"/><link rel="canonical" href="${CC}"/><meta property="og:url" content="${CC}"/></head><body><header id="header">h</header><main id="page"><article><h1>Christmas Events for Kids in Chicago (2026)</h1><div class="rtt-xf" id="find"></div>${EV.map(card).join("\n")}<script type="application/ld+json">${JSON.stringify(g2)}</script></article></main></body></html>`, "2026-12-09");
+  const p = M.mdWeekendPage(html, CO, null, null, { plans: [], opens: [], qs: [], offers: [], trains: [], trainsHtml: "", live: [] });
+  assert.ok(p, "the Chicago page builds");
+  assert.ok(p.includes(`<link rel="canonical" href="${CC}/this-weekend"`) || p.includes(`href="${CC}/this-weekend"`), "its new address");
+  assert.match(p, /<title>\d+ Christmas Events in Chicago This Weekend \(Dec 12 and 13\)/);
+  assert.match(p, /By area, with times, prices and weather/);
+  assert.ok(p.includes("two parents who spend December") && !p.includes("parents first"), "Chicago's own intro, not NYC's");
+  for (const a of ["Downtown", "North Side", "West Side", "Suburbs"]) assert.ok(p.includes(`data-wk-area="${a.toLowerCase().replace(/ /g, "-")}"`), "area button " + a);
+  const qs = nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name);
+  assert.ok(qs.includes("Is it worth going to the Christkindlmarket with kids this weekend?"), "the landmark question");
+  assert.ok(!qs.some((q) => /Rockefeller/.test(q)) && !/Rockefeller|borough|NYC/.test(nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.acceptedAnswer.text).join(" ")), "nothing from New York");
+  assert.ok(p.includes("transitchicago.com/alerts"), "Chicago's getting-around note");
+  assert.ok(!p.includes("Beyond the five boroughs") && !p.includes("Manhattan"), "no NYC areas");
 });
 console.log(n + " weekend move tests passed");

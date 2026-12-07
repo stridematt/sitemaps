@@ -1811,7 +1811,7 @@ __name(loadMoves, "loadMoves");
    The old address answers 301 (its #today and other anchors carry over in the browser), every link on the site points
    at the new one, and the new address is not held out of Google (the hold covers /christmas-events/ only). One city at
    a time: a city is added here once its page has its own sections (wkPlus). */
-var WK_MOVED = new Set(["/christmas-events/new-york-ny"]);
+var WK_MOVED = new Set(["/christmas-events/new-york-ny", "/christmas-events/chicago-il"]);
 // Dec 7 2026 (Matt: the guide and the weekend page must not compete): a city guide whose weekend page has moved next to
 // it (WK_MOVED) stops targeting "today" and "this weekend" and targets the season; the weekend page owns those searches
 function wkGuideMoved(html) { const p = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""); const ob = MOVES.from.get(p); return !!(ob && WK_MOVED.has(ob)); }
@@ -4043,6 +4043,33 @@ var WK_CITY = {
     // on the weekend list, main picks the one to lead with (here the tree)
     landmark: { name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i },
     around: `Getting around: the subway is the easy way between boroughs, but planned work often changes weekend service, so check <a href="https://www.mta.info" rel="noopener">the MTA's service changes</a> for your line before you set out. Big shows sell out on weekends, so book the ones with a ticket link before Friday.`
+  },
+  // Dec 7 2026 (Matt: "do chicago now"), the second city, built from docs/weekend-page-playbook.md section 0
+  "/christmas-events/chicago-il": {
+    short: "Chicago",
+    // the city's four sides by ZIP (Chicago ZIPs are 606xx and 60707, 60827), downtown first; the suburbs last
+    areas: (pc, loc) => { const z = String(pc || "").slice(0, 5), l = String(loc || "").toLowerCase();
+      if (!/^606\d\d$/.test(z)) return l === "chicago" && !z ? "Downtown" : "Suburbs";
+      const n = +z.slice(3);
+      if ([1, 2, 3, 4, 5, 6, 7, 10, 11, 54, 61].includes(n)) return "Downtown";
+      if ([13, 14, 18, 25, 26, 30, 31, 34, 40, 41, 45, 46, 56, 57, 59, 60].includes(n)) return "North Side";
+      if ([8, 12, 22, 23, 24, 35, 39, 42, 44, 47, 51].includes(n)) return "West Side";
+      return "South Side"; },
+    order: ["Downtown", "North Side", "West Side", "South Side", "Suburbs"],
+    unit: "area",
+    hub: "chicago-il", lat: 41.8781, lng: -87.6298, r: 0.35, city: "Chicago", metro: "chicago", state: "/christmas-events/illinois",
+    // downtown split for day plans and hotels: the Loop and the lakefront, and the Magnificent Mile side of the river
+    hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Downtown") return area;
+      if (["60610", "60611", "60654"].includes(z)) return "River North and the Magnificent Mile";
+      if (["60601", "60602", "60603", "60604", "60605", "60606", "60607", "60661"].includes(z)) return "the Loop";
+      return "Downtown"; },
+    intro: [`We're Matt and Kelsey Cecil, two parents who spend December working out which Christmas outings are worth bundling the kids up for. Chicago makes that harder than most cities, because so much of the season happens outside in the cold, and the good stuff is spread from downtown out to the suburbs. This page lists every Christmas event we track in and around Chicago for Saturday and Sunday, with times, prices and the weather, so you can decide over breakfast.`,
+      `With kids, we pair one outdoor stop with one warm one: the Christkindlmarket or ZooLights, then a show, a museum or Santa indoors. Heading out as a whole family, grandparents and all? Our day plans below keep each day in one part of town. And if you have a sitter for the evening, look at date night and after dark, where the light displays and holiday shows are, and book anything with a ticket before Friday.`],
+    stay: { "the Loop": "The Loop, Chicago", "River North and the Magnificent Mile": "Magnificent Mile, Chicago", "Downtown": "Downtown Chicago, Chicago",
+      "North Side": "Lincoln Park, Chicago", "West Side": "West Loop, Chicago", "South Side": "Hyde Park, Chicago", "Suburbs": "Schaumburg, Illinois" },
+    stayCity: "Chicago, Illinois",
+    landmark: { name: "the Christkindlmarket", re: /christkindl/i, main: /christkindlmarket chicago|daley/i, tip: "Weekend evenings are the busiest time there, so with kids we would go when it opens and leave before dark" },
+    around: `Getting around: the L and Metra are the easy way into downtown on a December weekend, and garages near the Christkindlmarket and the Magnificent Mile fill up, so book parking ahead if you drive. Check <a href="https://www.transitchicago.com/alerts/" rel="noopener">the CTA's service alerts</a> before you set out, and dress for the wind off the lake.`
   }
 };
 function wkAreaSlug(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""); }
@@ -4226,7 +4253,7 @@ function wkPlus(o) {
     const LM = C.landmark, rk = LM ? wkC.filter((c) => LM.re.test(mdText(c.name))) : [];
     if (rk.length) { const tree = rk.find((c) => (LM.main || /tree/i).test(mdText(c.name))) || rk[0], hood = (c) => C.hood ? C.hood(zip.get(c.id), area.get(c.id)) : area.get(c.id);
       const near = wkC.filter((c) => !rk.includes(c) && hood(c) === hood(tree) && hood(c) !== area.get(tree.id)).slice(0, 3);
-      qa.push([`Is it worth going to ${LM.name} with kids this weekend?`, `Yes, if you plan around the crowds. ${named(tree)}${rk.length > 1 ? `, and ${join(rk.filter((c) => c !== tree).slice(0, 2).map((c) => named(c)))}` : ""}. Weekend evenings are the busiest time there, so with kids we would go in the morning${near.length ? ` and pair it with something close by in ${hood(tree)}: ${join(near.map((c) => named(c)))}` : ""}.`]); }
+      qa.push([`Is it worth going to ${LM.name} with kids this weekend?`, `Yes, if you plan around the crowds. ${named(tree)}${rk.length > 1 ? `, and ${join(rk.filter((c) => c !== tree).slice(0, 2).map((c) => named(c)))}` : ""}. ${LM.tip || "Weekend evenings are the busiest time there, so with kids we would go in the morning"}${near.length ? ` and pair it with something close by in ${hood(tree)}: ${join(near.map((c) => named(c)))}` : ""}.`]); }
     // 3. if it rains: the forecast for the weekend days, then indoor events
     const wxd = o.wx ? wkDays.filter((d) => d >= day).map((d) => mdWxDay(o.wx, o.off, d)).filter(Boolean) : [];
     const inC = wkC.filter((c) => !mdOutdoor(c) && !/\b(?:square|park|plaza|pier|street|outdoor|rink|lights?)\b/i.test(mdText(c.name)) && !/\b(?:church|chapel|parish|mass|worship|service)\b/i.test(mdText(c.name))).slice(0, 5);

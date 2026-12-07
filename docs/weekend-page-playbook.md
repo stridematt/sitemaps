@@ -124,7 +124,9 @@ All in `worker/src/index.js` unless noted. Search for these names:
    - `stay`: `{ area name: "Booking.com search string" }` for each area that has hotels; `stayCity` for the whole-city button.
    - `intro`: two paragraphs in Matt and Kelsey's voice (section 6). Different from the city guide's intro.
    - `around`: one getting-around note for the city (transit, parking), factual, no visit claims.
-   - `landmark` (optional): `{ name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i }`. Turns on "Is it worth
+   - `landmark` (optional): `{ name: "Rockefeller Center", re: /rockefeller/i, main: /tree/i, tip: "..." }` (`tip`
+     optional: the crowd advice sentence, default "Weekend evenings are the busiest time there, so with kids we would go
+     in the morning"). Turns on "Is it worth
      going to <name> with kids this weekend?" when one of its events is on the weekend list; `main` picks the event to
      lead with. Leave it out if the city has no single landmark parents ask about.
 3. Inbound links need nothing extra: `wkInbound` loops over `WK_MOVED`, so every event page that links to the city's guide
@@ -343,3 +345,9 @@ file-extension rule; date night includes evening runs), #675 (AI search: facts f
 every answer, free for kids, Rockefeller, rain; train pages booking sheet on phones), #677 (weekend booking sheet),
 #680 (time slots, spots left, family price, placement tags, family hotel searches), #682 (site search booking sheet),
 #684 and this update (the playbook, `wkcity.test.mjs`, `tools/wk-live-check.js`, landmark and area word from `WK_CITY`).
+
+**Chicago** (Dec 7 2026, the second city, built from section 0): areas Downtown, North Side, West Side, South Side and
+Suburbs by ZIP (606xx; everything else is Suburbs), Downtown split into the Loop and River North and the Magnificent Mile
+for day plans and hotels, landmark the Christkindlmarket (with its own tip: go when it opens and leave before dark),
+CTA alerts in the getting-around note, hub `chicago-il`, metro `chicago`, state guide `/christmas-events/illinois`.
+`landmark.tip` was added for it (the default tip says "go in the morning", which doesn't fit a market that opens at 11).
