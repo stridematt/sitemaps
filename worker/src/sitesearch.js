@@ -300,6 +300,19 @@ async function bodyJson(request, max) {
   const t = await request.text(); if (!t || t.length > max) return null;
   try { const j = JSON.parse(t); return j && typeof j === "object" ? j : null; } catch (e) { return null; }
 }
+/* Dec 7 2026: how many plans each event was added to (Create Your Christmas keeps plans on the device, so the count is
+   the only thing that reaches us: an event slug and a day, nothing about the person). Read by the today pages
+   ("What NYC families are picking"). Table plan_counts in worker/offers/search.sql. */
+export const PLAN_COUNT_PATH = "/rtt/plan-count";
+export async function planCount(request, env) {
+  if (request.method !== "POST" || !ourPage(request)) return reply(204);
+  const j = await bodyJson(request, 300), db = env && env.OFFERS_DB, k = j && String(j.k || "");
+  if (!db || !/^[a-z0-9][a-z0-9-]{2,150}$/.test(k)) return reply(204);
+  const day = new Date().toISOString().slice(0, 10);
+  try { await db.prepare(`INSERT INTO plan_counts (day, slug, n) VALUES (?1, ?2, 1) ON CONFLICT(day, slug) DO UPDATE SET n = n + 1`).bind(day, k).run(); } catch (e) { }
+  return reply(204);
+}
+export { personal as ssPersonal };
 export async function searchLog(request, env, ctx) {
   if (request.method !== "POST" || !ourPage(request)) return reply(204);
   const j = await bodyJson(request, 1500), db = env && env.OFFERS_DB;

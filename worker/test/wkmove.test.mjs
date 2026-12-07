@@ -21,6 +21,8 @@ const CARDS = [
   ["ev-b", "santa-breakfast-brooklyn-ny", "Breakfast with Santa in Brooklyn", [["2026-12-12", "10:00", "11:30"], ["2026-12-13", "10:00", "11:30"]], false, "Saturday, December 12 and Sunday, December 13, 2026", "2026-12-12T10:00:00-05:00", "2026-12-12T11:30:00-05:00", "11201", "Brooklyn"],
   ["ev-c", "holiday-lights-bronx-zoo-ny", "Holiday Lights at the Bronx Zoo", [["2026-11-21", "16:30", "21:00", "2026-12-13"]], false, "Saturday, November 21 to Sunday, December 13, 2026, 4:30 to 9:00 pm", "2026-11-21T16:30:00-05:00", "2026-12-13T21:00:00-05:00", "10460", "Bronx"],
   ["ev-d", "nutcracker-new-york-ny", "Nutcracker at Lincoln Center", [["2026-12-13", "15:00", "17:00"]], false, "Sunday, December 13, 2026, 3:00 to 5:00 pm", "2026-12-13T15:00:00-05:00", "2026-12-13T17:00:00-05:00", "10023", "New York"],
+  ["ev-f", "santa-photos-herald-square-new-york-ny", "Santa Photos at Herald Square", [["2026-12-12", "10:30", "12:00"]], true, "Saturday, December 12, 2026, 10:30 am to 12:00 pm", "2026-12-12T10:30:00-05:00", "2026-12-12T12:00:00-05:00", "10001", "New York"],
+  ["ev-g", "carol-sing-times-square-new-york-ny", "Carol Sing in Times Square", [["2026-12-12", "17:00", "18:00"]], false, "Saturday, December 12, 2026, 5:00 to 6:00 pm", "2026-12-12T17:00:00-05:00", "2026-12-12T18:00:00-05:00", "10036", "New York"],
   ["ev-e", "tree-lighting-staten-island-ny", "Staten Island Tree Lighting", [["2026-12-12", "17:00", "19:00"]], true, "Saturday, December 12, 2026, 5:00 to 7:00 pm", "2026-12-12T17:00:00-05:00", "2026-12-12T19:00:00-05:00", "10301", "Staten Island"]
 ];
 const card = ([id, slug, name, d, free, when]) =>
@@ -42,7 +44,14 @@ const ORIGIN = `<!doctype html><html lang="en-US"><head><title>New York City Chr
 <main id="page" class="container" role="main"><article><h1>Christmas Events for Kids in New York City (2026)</h1><p>Rally found 5 Christmas events.</p>
 <div class="rtt-xf" id="find"></div>${CARDS.map(card).join("\n")}<script type="application/ld+json">${JSON.stringify(graph)}</script></article></main><footer>Site footer</footer></body></html>`;
 const city = M.addMultiDates(ORIGIN, "2026-12-09");
-const wk = M.mdWeekendPage(city, OLD, null);
+const XD = {
+  plans: [["holiday-lights-bronx-zoo-ny", 4], ["nutcracker-new-york-ny", 1], ["not-on-this-page-ny", 9]],
+  opens: [["santa-breakfast-brooklyn-ny", 3], ["nutcracker-new-york-ny", 2]],
+  qs: [{ q: "bronx zoo lights", s: "holiday-lights-bronx-zoo-ny", n: 5 }, { q: "nutcracker", s: "nutcracker-new-york-ny", n: 3 }, { q: "santa breakfast", s: "santa-breakfast-brooklyn-ny", n: 2 }, { q: "call 2125551234", s: "nutcracker-new-york-ny", n: 9 }, { q: "x", s: "nutcracker-new-york-ny", n: 9 }],
+  offers: [{ id: "fh-1", u: "/__rtt/book/fh-1", nm: "Holiday Lights Bus Tour", place: "Midtown", price: "From $59", days: ["2026-12-12"], img: "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/abc" }],
+  live: [{ page: "holiday-lights-bronx-zoo-ny", handle: "bronxzoo" }, { page: "somewhere-else-ny", handle: "x" }]
+};
+const wk = M.mdWeekendPage(city, OLD, null, null, XD);
 assert.ok(wk, "the page builds");
 
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log("ok  ", name); };
@@ -68,10 +77,10 @@ await t("canonical, og:url and the page's @id are the new address; no noindex", 
 });
 await t("search title and description lead with this weekend, its dates and count", () => {
   const title = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
-  assert.equal(title, "5 Christmas Events in NYC This Weekend (Dec 12 and 13)");
+  assert.equal(title, "7 Christmas Events in NYC This Weekend (Dec 12 and 13)");
   assert.ok(title.length <= 60);
   const d = (wk.match(/<meta name="description" content="([^"]*)"/) || [])[1];
-  assert.match(d, /^5 Christmas events in NYC this weekend, Dec 12 and 13, 2 free, like Breakfast with Santa in Brooklyn/);
+  assert.match(d, /^7 Christmas events in NYC this weekend, Dec 12 and 13, 3 free, like /);
   assert.ok(d.length <= 160);
   assert.match(wk, /<h1 class="rtt-wk__h1">Christmas Events in New York City This Weekend and Today<\/h1>/);
 });
@@ -83,7 +92,7 @@ await t("breadcrumb: hub > state > city > This weekend, on the page and in the s
 });
 await t("by borough: a real split and a filter, every row tagged with its borough", () => {
   assert.match(wk, /<h2 class="rtt-wk__h2" id="wk-area">This weekend by borough<\/h2>/);
-  assert.match(wk, /2 of the 5 Christmas events on Saturday, December 12 and Sunday, December 13 are in Manhattan; Brooklyn 1, the Bronx 1 and Staten Island 1\./);
+  assert.match(wk, /4 of the 7 Christmas events on Saturday, December 12 and Sunday, December 13 are in Manhattan; Brooklyn 1, the Bronx 1 and Staten Island 1\./);
   for (const a of ["manhattan", "brooklyn", "the-bronx", "staten-island"]) assert.ok(wk.includes(`data-wk-area="${a}"`), a);
   assert.ok(wk.includes(`.rtt-wk[data-area="brooklyn"] li[data-wk-area]:not([data-wk-area="brooklyn"]){display:none}`));
   assert.ok(wk.includes('id="rtt-wk-area"'));
@@ -106,5 +115,50 @@ await t("no dashes or exclamation marks in the new copy", () => {
   const s = [sec("by-borough"), sec("last-chance"), sec("after-dark"), (wk.match(/<p class="rtt-wk__p rtt-wk__around">[\s\S]*?<\/p>/) || [""])[0]].join(" ").replace(/<[^>]+>/g, " ");
   assert.ok(s.length > 200);
   assert.ok(!/[–—!]/.test(s), s.match(/.{20}[–—!].{20}/));
+});
+await t("what families are picking: plans and search opens of events on this page, with safe searches only", () => {
+  const s = wk.slice(wk.indexOf('id="picking"'), wk.indexOf("</section>", wk.indexOf('id="picking"')));
+  assert.ok(s.includes("What NYC families are picking"));
+  assert.ok(s.indexOf("Holiday Lights at the Bronx Zoo") < s.indexOf("Nutcracker at Lincoln Center"), "plans count double");
+  assert.ok(!s.includes("not-on-this-page"));
+  assert.ok(s.includes('data-rtt-ss-q="bronx zoo lights"') && s.includes('data-rtt-ss-q="nutcracker"') && s.includes('data-rtt-ss-q="santa breakfast"'));
+  assert.ok(!s.includes("2125551234") && !s.includes('data-rtt-ss-q="x"'));
+});
+await t("still has spots: partner listings with their open weekend days, marked sponsored, between today and the weekend", () => {
+  const s = wk.slice(wk.indexOf('id="book"'), wk.indexOf("</section>", wk.indexOf('id="book"')));
+  assert.ok(s.includes('href="/__rtt/book/fh-1" rel="sponsored nofollow"') && s.includes("Spots Saturday") && s.includes("From $59"));
+  assert.ok(s.includes("We earn a commission"));
+  assert.ok(wk.indexOf('id="book"') < wk.indexOf('id="weekend"') && wk.indexOf('id="book"') > wk.indexOf('id="today"'));
+});
+await t("see it before you go: a Watch link on the row and a section, only for events on this page", () => {
+  const s = wk.slice(wk.indexOf('id="see-it"'), wk.indexOf("</section>", wk.indexOf('id="see-it"')));
+  assert.ok(s.includes("Watch @bronxzoo's video") && !s.includes("somewhere-else"));
+  assert.ok(/<li [^>]*><a href="[^"]*holiday-lights-bronx-zoo-ny" data-ag>[\s\S]*?<a class="rtt-wk__vid" href="\/christmas-live-around-the-world\?city=new-york-ny" data-rtt-live-cta="wk_row">Watch a video<\/a><\/li>/.test(wk));
+});
+await t("day plans: three stops in one neighborhood, from the events' own times", () => {
+  const s = wk.slice(wk.indexOf('id="day-plans"'), wk.indexOf("</section>", wk.indexOf('id="day-plans"')));
+  assert.ok(s.includes("Saturday in Midtown"), s.replace(/<[^>]+>/g, " ").slice(0, 400));
+  assert.ok(/Morning<\/span> <a [^>]*>Santa Photos at Herald Square<\/a> <span>at 10:30/.test(s));
+  assert.ok(/Afternoon<\/span> <a [^>]*>Winter Village at Bryant Park<\/a> <span>open 10/.test(s));
+  assert.ok(/Evening<\/span> <a [^>]*>Carol Sing in Times Square<\/a> <span>at 5/.test(s));
+  const qa = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name);
+  assert.ok(qa.includes("How can we spend a Christmas day in NYC this weekend?"));
+});
+await t("no data, no section", () => {
+  const w0 = M.mdWeekendPage(city, OLD, null, null, null);
+  for (const id of ["picking", "book", "see-it"]) assert.ok(!w0.includes(`id="${id}"`), id);
+});
+await t("wkData: open weekend days from the availability mask, one listing per seller, nearest first", async () => {
+  const offers = [
+    { id: "a1", name: "Lights Tour", place: "Midtown", pt: null, img: "h1", co: "tours", cur: "USD", bs: "person", lat: 40.75, lng: -73.99, lo: 59, base: "2026-12-09", mask: "0001000" },
+    { id: "a2", name: "Lights Tour (kids)", place: "Midtown", pt: null, img: "h2", co: "tours", cur: "USD", bs: "person", lat: 40.751, lng: -73.99, lo: 39, base: "2026-12-09", mask: "0001100" },
+    { id: "b1", name: "Harbor Cruise", place: "Pier 83", pt: "From $45", img: null, co: "cruise", cur: "USD", bs: "group", lat: 40.76, lng: -74.0, lo: 45, base: "2026-12-09", mask: "0000100" },
+    { id: "c1", name: "Closed Weekend", place: "", pt: null, img: null, co: "c", cur: "USD", bs: "person", lat: 40.7, lng: -74.0, lo: 10, base: "2026-12-09", mask: "1110011" }];
+  const env2 = { OFFERS_DB: { prepare: (sql) => ({ bind() { return this; }, all: async () => ({ results: /FROM offers/.test(sql) ? offers : /plan_counts/.test(sql) ? [{ slug: "x", n: 2 }] : [{ q: "nutcracker", url: "/christmas-events/nutcracker-new-york-ny", n: 3 }] }) }) } };
+  const rf = globalThis.fetch; globalThis.fetch = async () => new Response(JSON.stringify({ posts: [{ page: "p", handle: "h" }] }), { headers: { "content-type": "application/json" } });
+  const d = await M.wkData(OLD, env2, "2026-12-09"); globalThis.fetch = rf;
+  assert.deepEqual(d.offers.map((o) => [o.id, o.days]), [["a1", ["2026-12-12"]], ["b1", ["2026-12-13"]]]);
+  assert.equal(d.offers[0].u, "/__rtt/book/a1"); assert.equal(d.offers[0].price, "From $59"); assert.match(d.offers[0].img, /filestackcontent\.com\/resize=width:160,height:160,fit:crop\/h1$/);
+  assert.deepEqual(d.opens, [["nutcracker-new-york-ny", 3]]); assert.equal(d.qs[0].q, "nutcracker"); assert.equal(d.live[0].page, "p");
 });
 console.log(n + " weekend move tests passed");

@@ -28,3 +28,8 @@ CREATE TABLE IF NOT EXISTS search_requests (
   answered_at TEXT, note TEXT, ip_hash TEXT
 );
 CREATE INDEX IF NOT EXISTS search_requests_new ON search_requests (status, at);
+-- Dec 7 2026: how many plans each event was added to, per day (Create Your Christmas). Read by the today pages.
+CREATE TABLE IF NOT EXISTS plan_counts (
+  day TEXT NOT NULL, slug TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, slug)
+);

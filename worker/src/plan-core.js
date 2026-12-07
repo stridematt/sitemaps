@@ -438,6 +438,7 @@ function add(data, src) {
 if (!plan.touched) { plan.touched = 1; track('plan_start', { plan_size: count() }); }
 plan.items[data.k] = { k: data.k, n: data.n, l: data.l, m: data.m, d: data.d, c: data.c, f: data.f, ty: data.ty, p: data.p || null, t: Date.now() };
 save(); refresh(); track('plan_add', { event_slug: data.k, plan_size: count(), source: src || 'button', kind: kindOf(data), page_type: PAGE_TYPE });
+try { if (navigator.sendBeacon && /^[a-z0-9-]+$/.test(data.k)) navigator.sendBeacon('/rtt/plan-count', JSON.stringify({ k: data.k })); } catch (e) { }
 var c = count(), left = GOAL - c;
 function see() { openSheet('plan', 'notice'); }
 if (c >= GOAL && !plan.done) { plan.done = 1; save(); celebrate(); track('plan_goal', { plan_size: c }); if (isSaved()) toast(tr('t_ready'), tr('go_see'), see); else toast(tr('t_ready'), tr('save_my_plan'), function () { openSave('notice'); }); }
