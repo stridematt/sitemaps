@@ -104,9 +104,14 @@ All in `worker/src/index.js` unless noted. Search for these names:
 4. **Christmas Live has a hub** for the city (`/api/live?hub=<hub>` on rally-social returns posts). Find the hub id on
    `/api/globe`.
 5. **A trains metro page exists** if you want the "Every Christmas train near <city>" link (`TR_METROS` in trains.js).
-6. **Stay22:** Matt adds the Stay22 script per page in Squarespace (footer code injection with a path check). Ask him to
-   add the new weekend path to that check, or the hotel links earn nothing. The Stay22 hotel map also needs the "aid"
-   from Matt's Stay22 account (still to come for NYC).
+6. **Stay22:** the script lives in Squarespace, Website > Pages > Website Tools > Code Injection, **HEADER** box, in the
+   block that starts `<!-- Stay22: loads only on the moved this-weekend pages listed in CITY below`. Add the city to its
+   `CITY` table: the new weekend path, the map center (`lat`, `lng` of the busiest area), the area name for the map title
+   (`v`) and a map campaign (`c`, for example `chicago-this-weekend-map`). Without it the hotel links earn nothing.
+   The editor is CodeMirror: in the admin tab, `document.querySelectorAll('.CodeMirror')[0].CodeMirror` holds the HEADER
+   (about 320 KB); replace only that block's text (`replaceRange`), check the script parses (`new Function(js)`), then
+   Save. The pages pick it up within about 10 minutes (the Worker's page cache). Check: the "Where to stay" links turn
+   into `www.stay22.com` links and the Stay22 map shows under the hotel cards. Chicago added Dec 7.
 7. **Event pages and the state guide** link to the guide in a way `wkInbound` can find (the event page's `p.rvx-micro`
    line and its "more" list; the state guide's `div.blog-item-title`). Check one of each before relying on it.
 
