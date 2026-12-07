@@ -164,7 +164,7 @@ export function tileRow(r) {
 export async function rebuildTiles(env, cells) {
   const db = env.OFFERS_DB, kv = env.RTT_ASSETS; if (!db || !kv || !cells.length) return 0;
   for (const c of cells) {
-    const rows = (await db.prepare(`SELECT ${COLS} FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider WHERE o.cell4 = ?1 AND o.status = 'live'`).bind(c).all()).results || [];
+    const rows = (await db.prepare(`SELECT ${COLS} FROM offers o JOIN offer_avail a ON a.offer_id = o.id JOIN providers p ON p.id = o.provider WHERE o.cell4 = ?1 AND o.status = 'live' AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`).bind(c).all()).results || [];
     await kv.put("ofr:c4:" + c, JSON.stringify(rows.map(tileRow)), { expirationTtl: TILE_TTL });
   }
   return cells.length;

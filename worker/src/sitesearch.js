@@ -134,21 +134,29 @@ async function coordsFor(env, e) {
 function evRow(x) { return { u: x.u, nm: x.nm, city: x.city || "", st: x.st || "", mi: x.mi == null ? null : Math.round(x.mi), d: x.nx || x.s || "", e: x.end || x.e || "", free: x.free ? 1 : 0, one: x.one ? 1 : 0, w: x.w ? 1 : 0 }; }
 const has = (s, ws) => { const h = norm(s); return ws.every((w) => h.includes(w)); };
 
-async function offersFor(env, toks, place, kind, day) {
+const CUR = { USD: "$", CAD: "CA$", AUD: "A$", NZD: "NZ$", GBP: "\u00a3", EUR: "\u20ac" };
+function money(n, cur) { const c = String(cur || "USD").toUpperCase(), v = Math.round(n * 100) / 100, s = Number.isInteger(v) ? String(v) : v.toFixed(2);
+  return CUR[c] ? (c === "EUR" ? s + "\u00a0\u20ac" : CUR[c] + s) : s + " " + c; }
+export async function offersFor(env, toks, place, kind, day, opt) {
+  opt = opt || {};
   const db = env && env.OFFERS_DB; if (!db) return [];
   try {
-    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.lat AS lat, o.lng AS lng, a.next_open AS nx
+    let sql = `SELECT o.id AS id, o.name AS name, o.place AS place, o.price_text AS price, o.image AS img, o.duration AS dur, o.company AS co, o.currency AS cur, o.basis AS bs, a.price_low AS lo, o.lat AS lat, o.lng AS lng, a.next_open AS nx
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id
-      WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`;
+      WHERE o.status = 'live' AND a.open_days > 0 AND a.next_open >= ?1`
+      + (opt.trains ? ` AND (' ' || o.kinds || ' ') LIKE '% train %'` : ` AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`);
     const b = [day];
-    if (place && place.lat != null) { sql += ` AND o.lat BETWEEN ?2 AND ?3 AND o.lng BETWEEN ?4 AND ?5`; b.push(place.lat - 0.7, place.lat + 0.7, place.lng - 1, place.lng + 1); }
+    if (place && place.lat != null) { const r0 = opt.trains ? 1.2 : 0.7; sql += ` AND o.lat BETWEEN ?2 AND ?3 AND o.lng BETWEEN ?4 AND ?5`; b.push(place.lat - r0, place.lat + r0, place.lng - r0 * 1.4, place.lng + r0 * 1.4); }
     else { if (!toks.length) return []; toks.slice(0, 4).forEach((t, i) => { sql += ` AND (lower(o.name) LIKE ?${b.length + 1} OR lower(COALESCE(o.place,'')) LIKE ?${b.length + 1} OR lower(o.kinds) LIKE ?${b.length + 1})`; b.push(`%${t}%`); }); }
-    if (kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
-    sql += ` ORDER BY a.next_open LIMIT 12`;
+    if (!opt.trains && kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
+    sql += ` ORDER BY a.next_open LIMIT 40`;
     const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || "", d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
-    return rows.slice(0, 3);
+    // one per seller: several listings from one company are usually the same outing by age group or seat class
+    const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
+    rows = rows.slice(0, 3); if (opt.keep) return rows;
+    return rows.map(({ co, ...o }) => o);
   } catch (e) { console.log("ss offers", e && e.message); return []; }
 }
 
@@ -199,7 +207,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
   const near = u.searchParams.get("near") === "1" || /\b(near me|nearby|around me|close to me|closest)\b/i.test(raw) || (toks.length > 0 && toks.every((w) => KIND_OF[norm(w)]));
   let lat = parseFloat(u.searchParams.get("lat")), lng = parseFloat(u.searchParams.get("lng"));
   const hasLoc = isFinite(lat) && isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
-  if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [] };
+  if (!toks.length && !near) return { ok: 1, q: "", g: [], ev: [], tr: [], ch: [], ex: [], xt: [] };
   const day = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
   const locKey = hasLoc ? `${lat.toFixed(1)},${lng.toFixed(1)}` : near ? `ip:${cf.latitude != null ? (+cf.latitude).toFixed(1) + "," + (+cf.longitude).toFixed(1) : "x"}` : "x";
   const key = `https://rtt-ss.internal/v1/${day}/${near ? "n" : ""}${locKey}/${encodeURIComponent(toks.join(" "))}`;
@@ -256,7 +264,12 @@ export async function siteSearchJson(request, env, ctx, deps) {
     } catch (e) { console.log("ss find", e && e.message); }
   }
   if (kind === "train") ev = ev.filter((x) => /train|express|railway|railroad/i.test(x.nm)).concat(ev.filter((x) => !/train|express|railway|railroad/i.test(x.nm))).slice(0, 12);
-  const ex = await offersFor(env, words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w))), pt, kind, day);
+  const offerToks = words.length ? words : toks.filter((w) => !top || !top.used.has(toks.indexOf(w)));
+  const ex0 = await offersFor(env, offerToks, pt, kind, day, { keep: 1 });
+  // more train experiences to book (Dec 6 2026, Matt: every train on FareHarbor, Christmas or not, in its own section):
+  // near the place, or by name for a train search, never a seller already shown above
+  const xt = (await offersFor(env, pt ? [] : (kind === "train" ? ["train"] : offerToks), pt, "", day, { trains: 1, skip: ex0.map((o) => o.co).filter(Boolean) })) || [];
+  const ex = ex0.map(({ co, ...o }) => o);
 
   // guides: the named place first, then other matches; with only a kind or "near me", the closest guides
   let g = M.filter((m) => m.e.k === "city" || m.exact).slice(0, 4).map((m) => ({ u: m.e.u, nm: m.e.label, n: m.e.n, f: m.e.f, k: m.e.k }));
@@ -264,7 +277,7 @@ export async function siteSearchJson(request, env, ctx, deps) {
     g = G.filter((e) => e.k === "city" && e.lat != null && e.n > 0).map((e) => ({ e, d: miles(pt, e) })).filter((x) => x.d < 120)
       .sort((a, b) => a.d - b.d).slice(0, 3).map((x) => ({ u: x.e.u, nm: x.e.label, n: x.e.n, f: x.e.f, k: "city", mi: Math.round(x.d) }));
   }
-  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex };
+  const out = { ok: 1, q: toks.join(" "), day, place: placeOut, where, kind, near: !!(near && pt && !placeOut), g, ev, tr, ch, ex, xt };
   try { await addLive(out, ctx, deps); } catch (e) { console.log("ss live", e && e.message); }
   if (ctx) ctx.waitUntil(caches.default.put(key, new Response(JSON.stringify(out), { headers: { "cache-control": `public, max-age=${near ? 600 : 1800}` } })).catch(() => { }));
   return out;
@@ -417,6 +430,7 @@ var CSS=':root{--ss-ink:#14213d;--ss-sub:#55607a;--ss-line:#e7eaf0;--ss-soft:#f4
 '.s-o.s-lv.s-lvrow{position:static;transform:none;display:flex;gap:10px;min-height:50px;margin:6px 12px 2px;padding:0 14px;border-radius:14px;letter-spacing:0;font-size:15px;background:radial-gradient(120% 160% at 100% 0%,#2a4793 0%,#13224a 45%,#0b1530 100%);box-shadow:0 6px 16px rgba(11,21,48,.25)}'+
 '.s-lvrow b{display:inline-flex;align-items:center;gap:5px;padding:4px 7px;border-radius:6px;background:#e0241b;font-size:11px;letter-spacing:.09em}.s-lvt{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.s-lvn{flex:none;font-size:13px;font-weight:600;color:rgba(255,255,255,.75)}'+
 '@media (prefers-reduced-motion:reduce){.s-lvd{animation:none}}'+
+'.s-gt{background:linear-gradient(180deg,#eef3fb,rgba(238,243,251,0))}.s-gt .s-h{color:#1f3762}.s-gt .s-hs{color:#1f3762}.s-gt .s-xp{border-color:#d6e0f0;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 16px rgba(31,55,98,.08)}'+
 '.s-go.s-go--b{background:#c2463f;min-height:36px;padding:0 16px}'+
 '.s-go{flex:none;display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:999px;background:var(--ss-acc);color:#fff;font-size:14px;font-weight:700}'+
 '.s-all{margin:10px 12px 2px;justify-content:center;border-radius:14px;border:1px solid var(--ss-line);min-height:52px}.s-all .s-on{font-size:15px;color:var(--ss-acc)}.s-all .s-ar{color:var(--ss-acc)}'+
@@ -580,14 +594,16 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  if(EV.length&&!EVf.length)ev='<p class="s-nt" role="presentation">Nothing '+(F==='free'?'free ':'')+'listed'+fw+' yet.</p>';
  var tr='';(j.tr||[]).forEach(function(x){tr+=opt('train',i++,x.u,x.d?dtile(x.d,'',1):box('train'),mark(x.nm,q),[x.d?'Next ride '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d):'',[x.town,x.st].filter(Boolean).join(', '),mi(x.mi),x.free?'Free':x.low!=null&&/^[A-Z]{2}$/.test(x.st||'')?'from $'+x.low:'',x.sold?'Sold out':''].filter(Boolean).join(' \u00b7 '))});
  var ch='';(j.ch||[]).forEach(function(x){ch+=opt('service',i++,x.u,box('church'),mark(x.nm,q),[x.town,mi(x.mi),(x.t&&x.t.length?x.t.map(tm).filter(Boolean).join(', '):x.n?plural(x.n,'church','churches'):'')].filter(Boolean).join(' \u00b7 '))});
- var ex='';(j.ex||[]).forEach(function(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');ex+=opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"','s-xp')});
+ function xcard(x){var th=x.img?'<span class="s-xi" aria-hidden="true"><img src="'+esc(x.img)+'" alt="" loading="lazy" decoding="async" width="64" height="64"></span>':box('ticket');return opt('book',i++,x.u,th,mark(x.nm,q),[x.place,x.d?(x.d<=td?'Open today':'Next '+DAY[new Date(x.d+'T12:00:00').getDay()]+', '+md(x.d)):'',x.dur].filter(Boolean).join(' \u00b7 '),(x.price?'<span class="s-xpr">'+esc(x.price)+'</span>':'')+'<span class="s-tg s-tg--ad">Partner</span>',' rel="sponsored nofollow"','s-xp')}
+ var ex='';(j.ex||[]).forEach(function(x){ex+=xcard(x)});
+ var xt='';(j.xt||[]).forEach(function(x){xt+=xcard(x)});
  var gf='';if(!near&&GIFT_RX.test(q))gf=opt('gifts',i++,GIFTS,box('gift'),'Christmas gifts for kids','Gift ideas by age, picked by Rally','','','s-top');
  total=i;
- var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx')};
+ var G={g:group('g',j.place&&!near?'':near?'City guides near you':'City guides',g),ev:group('ev',fl+(KIND[j.kind]||'Events')+fw+nr,ev),tr:group('tr','Christmas trains'+nr,tr),ch:group('ch','Christmas Eve services'+nr,ch),ex:group('ex',ic('star','s-hs')+'The Best Christmas Experiences to Book Now'+nr,ex,'','',' s-gx'),xt:group('xt',ic('train','s-hs')+'More Train Experiences to Book'+nr,xt,'','',' s-gx s-gt')};
  if(j.kind==='eve'&&!ch)G.ch=group('ch','Christmas Eve services',opt('service',i++,'/christmas-eve-services-near-me',box('church'),'Find Christmas Eve services near you','Candlelight, children\u2019s and midnight services with times'));
  if(j.kind==='train'&&!tr)G.tr=group('tr','Christmas trains',opt('train',i++,'/christmas-train-rides',box('train'),'Find Christmas train rides near you','Polar Express rides, Santa trains and light trains'));
  if(gf)h+=group('gifts','Gift ideas',gf);
- (j.kind==='eve'?['ch','ex','tr','g','ev']:['ex','tr','g','ev','ch']).forEach(function(k){h+=G[k]});
+ (j.kind==='eve'?['ch','ex','tr','xt','g','ev']:['ex','tr','xt','g','ev','ch']).forEach(function(k){h+=G[k]});
  if(!total&&!near)h='<p class="s-nt">No quick matches for \u201c'+esc(q)+'\u201d. Try a city, a ZIP code or a kind of event, or search every guide.</p>'+h;
  if(near&&!GEO&&navigator.geolocation)h+=group('loc','Not where you are?',opt('loc',i++,'#',box('locate'),'Use my precise location',j.where?'Results are near '+j.where+', from your approximate location':'Results are from your approximate location','',' data-ss-loc'));
  h+='<div role="presentation">'+opt('all',i++,HUB+'?q='+encodeURIComponent(near?'near me':q),box('search'),near?'See everything near you':'Search every guide for \u201c'+esc(q)+'\u201d','','','','s-all')+'</div>';

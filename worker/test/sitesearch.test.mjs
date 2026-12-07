@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive } from "../src/sitesearch.js";
+import { buildGuides, matchGuides, ssInject, SS_JS, SS_LOADER, siteSearchJson, searchLog, searchRequest, addLive, offersFor } from "../src/sitesearch.js";
 const require = createRequire(import.meta.url);
 
 // ---- guides index and matching ----
@@ -81,6 +81,30 @@ assert.ok(SS_LOADER.length < 4400, "loader stays small");
   assert.equal(z.place && z.place.zip, "77002", "a ZIP code is a place");
   const e = await siteSearchJson(new Request("https://www.rallytakesthetrain.com/rtt/search.json?q="), env, ctx, deps);
   assert.deepEqual(e.g, []);
+}
+
+// ---- experiences to book: one per seller, and a price from the seller's own price list ----
+{
+  const res = [
+    { id: "fareharbor:pat:1", name: "Santa Pat Visit for 1-5", place: "Austin", price: "", co: "pat", cur: "USD", bs: "person", lo: 25, lat: 30.27, lng: -97.74, nx: "2026-12-07", img: "AbCdEfGhIjKl" },
+    { id: "fareharbor:pat:2", name: "Santa Pat Visit for 6-10", place: "Austin", price: "", co: "pat", cur: "USD", bs: "person", lo: 25, lat: 30.27, lng: -97.74, nx: "2026-12-07" },
+    { id: "fareharbor:boat:9", name: "Lights Cruise", place: "Austin", price: "", co: "boat", cur: "GBP", bs: "group", lo: 120, lat: 30.3, lng: -97.7, nx: "2026-12-08" },
+    { id: "fareharbor:eu:3", name: "Weihnachtsmarkt Walk", place: "Austin", price: "$30 adults", co: "eu", cur: "EUR", bs: "person", lo: 18.5, lat: 30.2, lng: -97.8, nx: "2026-12-09" }];
+  let sqlSeen = "";
+  const db = { prepare: (sql) => ({ bind: () => ({ all: async () => { sqlSeen = sql; return { results: res }; } }) }) };
+  const x = await offersFor({ OFFERS_DB: db }, ["santa"], { lat: 30.27, lng: -97.74 }, "", "2026-12-06");
+  assert.equal(x.length, 3, "three sellers");
+  assert.deepEqual(x.map((o) => o.nm), ["Santa Pat Visit for 1-5", "Lights Cruise", "Weihnachtsmarkt Walk"], "one listing per seller, nearest first");
+  assert.equal(x[0].price, "From $25");
+  assert.equal(x[1].price, "From \u00a3120 per group");
+  assert.equal(x[2].price, "$30 adults", "a written price wins");
+  assert.match(x[0].img, /^https:\/\/cdn\.filestackcontent\.com\/resize=width:160,height:160,fit:crop\/AbCdEfGhIjKl$/);
+  assert.ok(!("co" in x[0]), "the seller key stays on the server");
+  assert.match(sqlSeen, /LIMIT 40/);
+  assert.match(sqlSeen, /NOT LIKE '% nonxmas %'/, "the Christmas group skips offers that aren't Christmas");
+  const tr = await offersFor({ OFFERS_DB: db }, [], { lat: 30.27, lng: -97.74 }, "", "2026-12-06", { trains: 1, skip: ["pat"] });
+  assert.match(sqlSeen, /LIKE '% train %'/, "the trains group reads train offers, Christmas or not");
+  assert.ok(!tr.some((o) => /Santa Pat/.test(o.nm)), "never a seller already shown above");
 }
 
 // ---- Christmas Live badges ----
@@ -301,4 +325,15 @@ const nut = [...d.querySelectorAll('#rtt-ss-l [data-t="event"]')].find((o) => /N
 assert.ok(!nut.closest(".s-lw"), "no badge on an event without videos");
 calls.length = 0; lvs[1].dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 assert.ok(calls.includes("gtag:live_header_click"), "counted as a Christmas Live click");
+// more train experiences: their own group, after the Christmas trains
+Object.assign(sample, { q: "denver", place: null, kind: "", g: [], ev: [], ch: [], ex: [{ u: "/__rtt/book/a", nm: "Santa Lights Cruise", place: "Denver", price: "From $30", d: "2026-12-10" }],
+  tr: [{ u: "/christmas-train-rides/y", nm: "Polar Express Georgetown", town: "Georgetown", st: "CO", d: "2026-12-12" }],
+  xt: [{ u: "/__rtt/book/t1", nm: "Royal Gorge Route Railroad", place: "Canon City", price: "From $59", d: "2026-12-08" }] });
+input.value = "denver trains"; input.dispatchEvent(new window.Event("input")); await wait(300);
+const heads = [...d.querySelectorAll("#rtt-ss-l .s-h")].map((h) => h.textContent);
+assert.ok(heads.some((h) => /More Train Experiences to Book/.test(h)), "the trains group is there");
+const ti = heads.findIndex((h) => /More Train Experiences/.test(h)), ci = heads.findIndex((h) => /^Christmas trains/.test(h));
+assert.ok(ci > -1 && ti === ci + 1, "right after the Christmas trains");
+const tcard = d.querySelector('.s-gt [data-t="book"]');
+assert.ok(tcard && /Royal Gorge/.test(tcard.textContent) && tcard.querySelector(".s-tg--ad") && tcard.getAttribute("rel") === "sponsored nofollow");
 console.log("sitesearch ok");
