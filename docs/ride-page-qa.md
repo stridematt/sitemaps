@@ -21,4 +21,24 @@ answers fast bursts with a security check and HTTP 429):
 - L3 (Dec 7): a story photo's schema image must use a size that exists (`max` or 1280).
 - L4 (Dec 7): never load pages in a burst; the site's Cloudflare rate limit shows "Just a moment" and 429s.
 
+- L5 (page 1): check live, with the site's own overlays on: the "Add to plan" bar (.rpl-bar, z-index 2147482000) sat
+  exactly on top of the ride's sticky "Get tickets" bar on phones, so the ticket bar was invisible on every ride page.
+  Local renders do not include that bar, so only the live check caught it.
+- L6 (page 1): the site's email pop-up (#rxp, Squarespace code injection) opens over ride pages on phones after 60%
+  scroll; hide it only inside the check (CSS on the test tab), never by clicking it, and judge the page under it.
+
 ## Pages
+
+### 1. Springdale, Holiday Express Pajama Train (reference page)
+https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale
+- Schema: 3 JSON-LD blocks parse; 11 Event nodes (season plus departures) with image, offers and location; VideoObject
+  complete; no placeholders. Pass.
+- Photos: hero (Santa at the depot) and all 8 photo files load. Pass.
+- Booking: every FareHarbor link has the referral. Title "Springdale Holiday Express Pajama Train 2026: From $17.50".
+- Layout: no sideways scroll at 390; one h1. Picker, seat carousel and steps look right.
+- **Fixed:** on phones the site's "Add to plan" bar covered the ride's "Get tickets" bar completely. The ticket bar
+  now measures the plan bar and sits just above it (`adOff` in worker/src/trains.js), and the page's bottom padding
+  grows to match so nothing is hidden. Applies to every ride page.
+- **Needs Matt:** the email pop-up opens over ride pages on phones after 60% scroll (and the cookie banner covers both
+  bars until answered). On a page whose job is to sell a train ticket, consider adding ride pages to the pop-up's
+  `skip` list in Squarespace Code Injection.
