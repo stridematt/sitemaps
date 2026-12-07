@@ -40971,7 +40971,7 @@
     "qa": [
      [
       "When is the Gowanda Santa Express in 2026?",
-      "December 5, 6, 12 and 13, 2026, from the New York and Lake Erie Railroad depot at 50 Commercial Street, Gowanda, NY."
+      "The last two days are Saturday and Sunday, December 12 and 13, 2026, at 11 am, 1 pm and 3 pm, from the New York and Lake Erie Railroad depot at 50 Commercial Street, Gowanda, NY."
      ],
      [
       "How much is the New York and Lake Erie Santa Express?",
@@ -41011,7 +41011,8 @@
        "h": 686,
        "max": 828,
        "alt": "Blue and yellow locomotive 6764 with a Christmas wreath on its nose, headlights on, among bare winter trees",
-       "cap": "Locomotive 6764 wears a wreath for the Santa Express."
+       "cap": "Locomotive 6764 wears a wreath for the Santa Express.",
+       "by": "RA Durfee"
       },
       {
        "file": "ny-gowanda-v2-2",
@@ -41049,7 +41050,8 @@
        "h": 800,
        "max": 1200,
        "alt": "Blue and yellow locomotive 6758 leaving a stone tunnel among autumn trees",
-       "cap": "Locomotive 6758 at the tunnel in fall."
+       "cap": "Locomotive 6758 at the tunnel in fall.",
+       "by": "Marc Glucksman, River Rail Photo"
       }
      ],
      "video": {

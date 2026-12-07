@@ -374,3 +374,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-claus-ex
   from Milford with no stop, so the town is now Milford (status.json `town`; the page address stays the same).
 - **Fixed (L8, L23):** "When is it" listed December 5 and 6; now the days still to come. December 5 and 6 are now
   marked sold in the data (see L23).
+
+### 32. Gowanda, Santa Express (New York and Lake Erie Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-york/santa-express-train-ride-gowanda
+- Schema, 8 photos, video, referral links, one h1, no sideways scroll, next train Sat Dec 12, seat cards (table
+  for 4 at $88, the same as two adults and two children): pass. Title "Gowanda Santa Express Train 2026: From $20".
+- **Fixed (L7):** two photos carry photographers' marks: the hero ("RA Durfee", small, bottom right) and the tunnel
+  photo ("Marc Glucksman, River Rail Photo"); both are now credited in the caption and the ImageObject.
+- **Fixed (L8):** "When is it" listed December 5 and 6; now the last two days and their times.
