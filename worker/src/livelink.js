@@ -93,7 +93,7 @@ export const FIND_CSS = `<style id="rtt-find-css">
 @media (forced-colors:active){.rtt-find{border:2px solid CanvasText}.rtt-find__live{border:2px solid ButtonText}}
 @media print{.rtt-find{display:none}}
 </style>`;
-const SEARCH_ICON = '<svg class="rtt-find__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>';
+export const SEARCH_ICON = '<svg class="rtt-find__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>';
 export function findRowHtml(L, place, cta) {
   let city = String(place || (L && L.city) || "").split(",")[0].trim();
   if (L && L.city && city.length > L.city.length && city.startsWith(L.city)) city = L.city;   // "New York City" reads as "New York"
