@@ -273,4 +273,11 @@ await t("lighter: list Events are slim and Christmas Live thumbnails come from R
     assert.equal((await M.serveLiveThumb("/rtt/live-thumb/x.webp", req, ctx, {})).status, 404);
   } finally { globalThis.fetch = realFetch; }
 });
+await t("parents first: intro, date night and the kids question", () => {
+  assert.match(wk, /we're parents first/);
+  for (const bad of ["magical", "unforgettable", "nestled", "boasts", "in the heart of", " — ", " – ", "!"]) assert.ok(!(wk.match(/<div class="rtt-wk__intro">[\s\S]*?<\/div>/) || [""])[0].includes(bad), bad);
+  const qs = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name);
+  assert.ok(qs.some((q) => /best Christmas events for kids/.test(q)) && qs.some((q) => /date night/.test(q)));
+  assert.ok(wk.includes("Date night and after dark this weekend"));
+});
 console.log(n + " weekend move tests passed");

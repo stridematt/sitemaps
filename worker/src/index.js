@@ -4027,8 +4027,10 @@ var WK_CITY = {
       return "Manhattan"; },
     // Dec 7 2026 (Matt: "match Matt and Kelsey's tone", and different from the NYC city page): the weekend page's own
     // first-person intro. Their rules: no visits claimed, no kids named or aged, no dashes or exclamation marks.
-    intro: [`We're Matt and Kelsey Cecil, and this is the page we'd want open on a Thursday night, working out what to do with the kids on Saturday. It rebuilds itself through the day from every New York City Christmas event we track, so anything that has finished drops off and the times stay current.`,
-      `Our advice for a Christmas weekend in the city: look at the weather first, pick one part of town, and book anything with a ticket before Friday, because the popular shows and tours fill up. If you only have one day, start with our ready-made plans below. They keep you in one neighborhood from morning to evening, so nobody spends the afternoon on the subway.`],
+    // Dec 7 2026, second pass (Matt: "parents who want to help parents find the best Christmas events in NYC for their
+    // kids, family outings and date night")
+    intro: [`We're Matt and Kelsey Cecil, and we're parents first. Every December we end up asking what every parent asks: what's actually worth doing with the kids this weekend, and what's worth the trip into the city? We built this page to answer that for New York City. It lists every Christmas event we track for Saturday and Sunday, with times, prices and the weather, and it updates through the day so everything you see is still on.`,
+      `Start with what the kids will love: Santa visits, holiday train shows, tree lightings and shows made for little ones. Going out as a whole family? Our day plans below keep everyone in one neighborhood from morning to evening, so nobody spends the afternoon on the subway. And if you have a sitter lined up, look at date night and after dark. Christmas lights, a skate and a show is our idea of a perfect night out together, and the best tickets go first, so book by Friday.`],
     // Dec 7 2026 (Stay22 on the NYC weekend page): hotel searches by neighborhood, for "make it a weekend". The Stay22
     // script on the page turns these Booking.com links into Stay22 affiliate links when the page loads.
     stay: { "Midtown": "Midtown Manhattan, New York", "Lower Manhattan": "Financial District, New York", "Downtown": "Greenwich Village, New York",
@@ -4071,13 +4073,16 @@ function wkPlus(o) {
   for (const w of W) for (const x of [...w.timed, ...w.runs]) { const st = x.st || x.rst || ""; if ((mdMins(st) || 0) >= 16 * 60 && !seen.has(x.c.id)) { seen.add(x.c.id); dark.push({ c: x.c, d: w.d, st }); } }
   for (const x of A.both) { const st = x.st || x.rst || ""; if ((mdMins(st) || 0) >= 16 * 60 && !seen.has(x.c.id)) { seen.add(x.c.id); dark.push({ c: x.c, d: W[0].d, st, all: 1 }); } }
   dark.sort((a, b) => a.d.localeCompare(b.d) || a.st.localeCompare(b.st));
-  if (dark.length) sec += `<section class="rtt-wk__sec" id="after-dark" aria-labelledby="wk-dark"><h2 class="rtt-wk__h2" id="wk-dark">After dark this weekend</h2><p class="rtt-wk__p">Our favorite part of a December day is when it gets dark and the lights come on. These start at 4 PM or later.</p><ul class="rtt-wk__mini" role="list">`
+  // Dec 7 2026: date night, from the same list: grown-up friendly (no kids' shows, Santa or church services)
+  const dateN = dark.filter((x) => !MD_KIDDY.test(mdText(x.c.name)) && !/\b(?:church|chapel|parish|mass|service|worship)\b/i.test(mdText(x.c.name)));
+  if (dark.length) sec += `<section class="rtt-wk__sec" id="after-dark" aria-labelledby="wk-dark"><h2 class="rtt-wk__h2" id="wk-dark">Date night and after dark this weekend</h2><p class="rtt-wk__p">Our favorite part of a December day is when it gets dark and the lights come on. These start at 4 PM or later.${dateN.length >= 2 ? ` With a sitter booked, our date night picks this weekend are ${join(dateN.slice(0, 3).map((x) => `<a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a>`))}.` : ""}</p><ul class="rtt-wk__mini" role="list">`
     + dark.slice(0, 8).map((x) => `<li data-wk-area="${byHref.get(mdHref(x.c))}"><a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a> <span>${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)}${area.get(x.c.id) ? ", " + mdEsc(area.get(x.c.id)) : ""}</span></li>`).join("") + `</ul></section>`;
   if (C.around) sec += `<p class="rtt-wk__p rtt-wk__around">${C.around}</p>`;
   const qa = [];
   if (ord.length > 1) { const out = ord.filter((a) => a !== ord[0]); if (out.length) { const nm = (a) => [...cards.values()].filter((c) => wIds.has(c.id) && area.get(c.id) === a).map((c) => mdText(c.name)).slice(0, 2);
     qa.push([`What Christmas events are on outside ${ord[0]} this weekend?`, out.map((a) => `${a} has ${cnt.get(a)}${nm(a).length ? ` (${join(nm(a))}${cnt.get(a) > nm(a).length ? " and more" : ""})` : ""}`).join("; ") + "."]); } }
   if (ending.length) qa.push([`Which ${C.short} Christmas events end this weekend?`, `${join(ending.slice(0, 4).map((c) => `${mdText(c.name)} (last day ${mdLongNoYear(lastDay(c))})`))}${ending.length > 4 ? ` and ${ending.length - 4} more` : ""}.`]);
+  if (dateN.length >= 2) qa.push([`Where can we go for a Christmas date night in ${C.short} this weekend?`, `For a date night this weekend: ${join(dateN.slice(0, 4).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)}${area.get(x.c.id) ? ", " + area.get(x.c.id) : ""})`))}. Book tickets by Friday; evening times sell out first.`]);
   if (dark.length) qa.push([`What can we do in ${C.short} this weekend after dark?`, `${dark.length} Christmas event${dark.length === 1 ? " starts" : "s start"} at 4 PM or later, including ${join(dark.slice(0, 3).map((x) => `${mdText(x.c.name)} (${x.all && W.length > 1 ? "both days" : mdLongNoYear(x.d).split(",")[0]} from ${mdShortTime(x.st)})`))}.`]);
   const xd = o.xd || {}, slugOf = (c) => (String(mdHref(c)).match(/\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   const bySlug = new Map(); for (const c of cards.values()) { const s = slugOf(c); if (s) bySlug.set(s, c); }
@@ -4087,6 +4092,12 @@ function wkPlus(o) {
   for (const [s, n] of xd.opens || []) if (bySlug.has(s)) score.set(s, (score.get(s) || 0) + n);
   const hot = [...score.entries()].filter((e) => e[1] >= 3).sort((a, b) => b[1] - a[1]).slice(0, 5);
   const qs = [...new Map((xd.qs || []).filter((r) => bySlug.has(r.s) && r.n >= 2 && /^[a-z][a-z' ]{2,28}$/.test(r.q) && !ssPersonal(r.q)).map((r) => [r.q, r])).values()].slice(0, 8);
+  // Dec 7 2026 (AI search): the question parents ask first, answered from this weekend's own events: what other
+  // parents are saving, else the events made for kids
+  { const wk = [...cards.values()].filter((c) => wIds.has(c.id));
+    const kidsC = hot.length >= 3 ? hot.map(([s]) => bySlug.get(s)).filter((c) => c && wIds.has(c.id)) : [];
+    const pick = (kidsC.length >= 3 ? kidsC : wk.filter((c) => MD_KIDDY.test(mdText(c.name)) || /\b(?:train|nutcracker|grinch|elf|puppet|reindeer|gingerbread|polar express)\b/i.test(mdText(c.name)))).slice(0, 5);
+    if (pick.length >= 2) qa.unshift([`What are the best Christmas events for kids in ${C.short} this weekend?`, `${kidsC.length >= 3 ? `The ones ${C.short} parents saved most this week: ` : "Made for kids this weekend: "}${join(pick.map((c) => `${mdText(c.name)}${area.get(c.id) ? ` (${area.get(c.id)})` : ""}`))}. Each name on this page opens with times, prices and how to book.`]); }
   if (hot.length >= 3 || qs.length >= 3) {
     mid += `<section class="rtt-wk__sec" id="picking" aria-labelledby="wk-pick"><h2 class="rtt-wk__h2" id="wk-pick">What ${C.short} families are picking</h2>`
       + (hot.length >= 3 ? `<p class="rtt-wk__p">What other parents saved to their Rally plans or opened from search most this week, from the events on this page.</p><ol class="rtt-wk__mini rtt-wk__hot">` + hot.map(([s]) => { const c = bySlug.get(s); return `<li data-wk-area="${byHref.get(mdHref(c))}"><a href="${mdHref(c)}">${mdEsc(mdText(c.name))}</a>${area.get(c.id) ? ` <span>${mdEsc(area.get(c.id))}</span>` : ""}</li>`; }).join("") + `</ol>` : "")
