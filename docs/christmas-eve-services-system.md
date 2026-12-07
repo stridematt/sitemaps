@@ -393,8 +393,21 @@ as rules so the next build does not pay for them again.
 35. **Run the feature QA with real click events.** `element.dispatchEvent(new MouseEvent('click',{bubbles:true}))` on
     every control, inside a 390 px frame of the live page. Do not replace `HTMLAnchorElement.prototype.click` to catch
     downloads in the same frame: it silently disables every link click after it. Calendar files are `data:` links.
-36. **The site header changes height while a page loads** (Squarespace header code, every page): about 0.066 of layout
-    shift everywhere. Not fixed from these pages; it needs the header's announcement strip to have a fixed height.
+36. **Nothing may change shape after the first frame.** Fixed Dec 7 (country 0.23 to 0, state 0.18 to 0, hub 0.10 to 0, city
+    0.14 to 0 layout shift on a phone). What moved, and the rule each fix follows:
+    - the header: its styles and classes were added by scripts at the end of the page, so a phone drew the plain header,
+      then grew it by the search row (52px to 120px). Now `hnInject` and `ssInject` put the styles in `<head>`, the classes
+      (`rtt-hn`, `rtt-ss-on`) on `<html>`, and the search buttons in the header HTML (`ssButtons`). Their scripts still run
+      and find nothing left to add;
+    - the first section's background: Squarespace pulls it up behind the header after load. `bgSettle` writes that
+      position from the start, using the `--header-height` variable Squarespace sets before the first paint;
+    - the night-sky banner: `xhSettle` (src/xhsettle.js) does what its script did, on the server: moves the eyebrow line in,
+      sets `xh-eb`/`xh-on`, adds `xh-cev` to `<body>` where the rules need it, moves the banner stylesheet into `<head>`, and
+      wraps the year in `<em>` (the gold face is narrower and re-wrapped the title).
+    The general rule: if a script changes a class, a style or the DOM above the fold, do the same on the server and let the
+    script find it already done. Measure with a `layout-shift` PerformanceObserver on the real page HTML written into a
+    390 px frame (host the frame on `/robots.txt`, not on a site page: the site's own scripts on the host page can stop
+    the frame from laying out).
 
 ### Shipping
 

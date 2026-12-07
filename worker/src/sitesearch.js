@@ -674,5 +674,43 @@ export function ssInject(html, path) {
   if (/<html[^>]*\blang="(?!en)[a-z]/i.test(html.slice(0, 3000))) return html;   // English pages only
   const b = html.lastIndexOf("</body>");
   if (b < 0) return html;
-  return html.slice(0, b) + SS_LOADER + html.slice(b);
+  // Dec 7 2026: no layout shift. The search buttons used to be added by the loader script at the end of the page, so a phone
+  // drew the plain header first and then grew it by a whole row (52px to 120px) while the page was on screen, and Squarespace
+  // pushed the page down. Now the buttons are in the header HTML, their styles are in <head>, and <html> carries rtt-ss-on
+  // from the first byte. The loader still runs: it finds the buttons and leaves them (place() only adds missing ones); their
+  // clicks go through its delegated [data-rtt-ss-open] handler.
+  const st = SS_LOADER.indexOf("</style>") + 8, css = SS_LOADER.slice(0, st), rest = SS_LOADER.slice(st);
+  let out = html.slice(0, b) + rest + html.slice(b);
+  out = ssButtons(out);
+  out = htmlClass(out, "rtt-ss-on");
+  const h = out.indexOf("</head>");
+  return h > -1 ? out.slice(0, h) + css + out.slice(h) : css + out;
+}
+// a class on the <html> tag, added once
+export function htmlClass(html, cls) {
+  return html.replace(/<html\b([^>]*)>/i, (m, a) => {
+    const c = /\sclass="([^"]*)"/i.exec(a);
+    if (c) return (" " + c[1] + " ").includes(" " + cls + " ") ? m : m.replace(c[0], ' class="' + (c[1] + " " + cls).trim() + '"');
+    return "<html" + a.replace(/\s+$/, "") + ' class="' + cls + '">';
+  });
+}
+const ssBtn = (m) => '<button type="button" class="rtt-ss-btn ' + (m ? "rtt-ss-btn--m" : "rtt-ss-btn--d") + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Search Christmas events, trains and Christmas Eve services" data-rtt-ss-open data-rtt-ss-how="' + (m ? "header_mobile" : "header_desktop") + '">' + ICON + (m ? '<span class="rtt-ss-btn__t">Search trains, events, cities</span><span class="rtt-ss-btn__s">Search</span>' : '<span class="rtt-ss-btn__t" data-short="Search">Search Christmas trains, events and cities</span><kbd class="rtt-ss-btn__k" aria-hidden="true">/</kbd>') + "</button>";
+// the same two buttons the loader's place() makes, in the same places: first thing in the desktop header's right-hand
+// actions, and just before the phone header's menu button. Only inside the <header>, once each.
+export function ssButtons(html) {
+  const hs = html.search(/<header\b[^>]*\bid="header"/), he = hs > -1 ? html.indexOf("</header>", hs) : -1;
+  if (hs < 0 || he < 0) return html;
+  let hd = html.slice(hs, he);
+  if (hd.includes("rtt-ss-btn")) return html;   // the header already has them (the loader script elsewhere names them too)
+  const di = hd.indexOf('class="header-display-desktop"'), mi = hd.indexOf('class="header-display-mobile"');
+  if (mi > -1) {
+    const bm = /<div class="header-burger[\s"]/.exec(hd.slice(mi));
+    if (bm) { const at = mi + bm.index; hd = hd.slice(0, at) + ssBtn(1) + hd.slice(at); }
+  }
+  if (di > -1) {
+    const end = hd.indexOf('class="header-display-mobile"') > di ? hd.indexOf('class="header-display-mobile"') : hd.length;
+    const am = /<div class="header-actions header-actions--right"[^>]*>/.exec(hd.slice(di, end));
+    if (am) { const at = di + am.index + am[0].length; hd = hd.slice(0, at) + ssBtn(0) + hd.slice(at); }
+  }
+  return html.slice(0, hs) + hd + html.slice(he);
 }
