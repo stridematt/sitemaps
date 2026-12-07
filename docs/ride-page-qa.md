@@ -246,3 +246,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/santas-holiday
   Title "Versailles Christmas Train 2026: Santa Train, From $18".
 - **Fixed (L18):** "Is it sold out" said "Almost, one seat remained" while the lede (updated in round 2 from the
   December 7 listing check) says sold out; now both say sold out, waitlist only.
+
+### 20. Walkersville, Santa Trains (Walkersville Southern Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/maryland/santa-trains-walkersville
+- Schema, 7 photos (hero: Santa at a round car window), referral links, one h1, no sideways scroll, next train
+  Sat Dec 12 (20 departures on 5 days), seat cards match the listing: pass. Title "Walkersville Santa Train 2026:
+  From $28".
+- **Fixed (L8, L14):** lede and "When is it" listed December 5 and 6 and missed the 2:00 pm train and three of
+  Christmas Eve's trains; price answers quoted a $29 senior fare and a $50 parlor seat that the booking page no
+  longer sells. Now the days and times still to come and the booking page's prices (coach $30 and $28, table
+  $150, cabooses $500 and $600, lounge car $850).
