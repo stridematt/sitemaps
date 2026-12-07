@@ -37,6 +37,22 @@
         "label": "First Baptist Church: What to Expect",
         "url": "https://www.firstnyc.org/what-to-expect"
       }
+    },
+    {
+      "h": "Caroling first",
+      "p": "Three days before Christmas Eve, on Monday, December 21, the church goes Christmas caroling from 5:30 to 7 PM.",
+      "src": {
+        "label": "First Baptist: Events",
+        "url": "https://www.firstnyc.org/events"
+      }
+    },
+    {
+      "h": "The pastor",
+      "p": "Harry Fujiwara has been pastor of First Baptist since September 2019, after six years as an associate pastor at North Shore Baptist Church in Bayside, Queens.",
+      "src": {
+        "label": "First Baptist: Our Pastors",
+        "url": "https://www.firstnyc.org/our-pastors"
+      }
     }
   ],
   "transit": "The 1 train stops at 79th Street and Broadway, at the church's own corner.",
@@ -44,6 +60,10 @@
     [
       "Does First Baptist have programs for children?",
       "On Sundays it runs a nursery for ages 0 to 2 and children's church for ages 3 to 6 during worship. Its pages do not say whether these run at the Christmas Eve service, so ask the church."
+    ],
+    [
+      "Does First Baptist go Christmas caroling?",
+      "Yes, on Monday, December 21, from 5:30 to 7 PM."
     ]
   ],
   "ready": [
@@ -73,7 +93,7 @@
     "label": "First Baptist sermons",
     "note": "First Baptist posts sermons on its site. It has not said whether Christmas Eve will stream."
   },
-  "train_tip": "Take the 1 train to 79th Street, the way Rally would. You come up at the church's own corner of Broadway.",
+  "train_tip": "Take the 1 train to 79th Street. You come up at the church's own corner of Broadway.",
   "rally_says": "Rally's tip for First Baptist: the service runs until about 8, so plan dinner after, and the Upper West Side has plenty of places to warm up.",
   "area": "Upper West Side",
   "nearby_events": [
@@ -83,7 +103,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 0.4 miles away"
+      "note": "A holiday tree decorated with folded paper, about 0.4 miles away",
+      "miles": 0.4
     },
     {
       "title": "Holiday Express: Toys and Trains at The New York Historical",
@@ -91,7 +112,8 @@
       "when": "Through Dec 22",
       "where": "Upper West Side",
       "tag": "Trains",
-      "note": "Antique toy trains for little train fans, about 0.5 miles away"
+      "note": "Antique toy trains for little train fans, about 0.5 miles away",
+      "miles": 0.5
     },
     {
       "title": "George Balanchine's The Nutcracker",
@@ -99,7 +121,8 @@
       "when": "Nov 27 to Jan 2",
       "where": "David H. Koch Theater, Lincoln Center",
       "tag": "Show",
-      "note": "New York City Ballet, recommended for ages 5 and up, about 0.8 miles away"
+      "note": "New York City Ballet, recommended for ages 5 and up, about 0.8 miles away",
+      "miles": 0.8
     }
   ],
   "embed": {
@@ -108,5 +131,26 @@
     "title": "Bury Important, a sermon by Harry Fujiwara, November 29, 2026",
     "status": "Listen to a recent First Baptist sermon.",
     "note": "First Baptist posts audio of its Sunday sermons, not video, and has not said whether Christmas Eve will stream. More sermons are on its site."
+  },
+  "also": [
+    {
+      "when": "Mon, Dec 21 · 5:30 PM",
+      "what": "Christmas Caroling",
+      "where": "First Baptist Church",
+      "note": "Until 7 PM",
+      "url": "https://www.firstnyc.org/events"
+    }
+  ],
+  "families": {
+    "title": "Children at First Baptist",
+    "paras": [
+      "On Sundays First Baptist runs a nursery for ages 0 to 2 and children's church for ages 3 to 6, with screened and trained helpers. The Christmas Eve service is listed from 6 to 8 PM, so younger children may want a nap first."
+    ],
+    "links": [
+      {
+        "label": "First Baptist: What to Expect",
+        "url": "https://www.firstnyc.org/what-to-expect"
+      }
+    ]
   }
 }

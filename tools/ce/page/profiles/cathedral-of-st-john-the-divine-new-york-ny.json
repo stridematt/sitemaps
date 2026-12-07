@@ -136,7 +136,7 @@
       }
     ]
   },
-  "train_tip": "Take the 1 train uptown to Cathedral Parkway (110th Street), the way Rally would, then walk two blocks north on Amsterdam Avenue to the cathedral steps.",
+  "train_tip": "Take the 1 train uptown to Cathedral Parkway (110th Street), then walk two blocks north on Amsterdam Avenue to the cathedral steps.",
   "rally_says": "Rally likes a church big enough to echo. Sit a little back from the front at the 4 PM service so small people can see the puppets come down the aisle.",
   "area": "Morningside Heights",
   "nearby_events": [
@@ -146,7 +146,8 @@
       "when": "Dec 5 to Dec 19",
       "where": "Museum Mile",
       "tag": "Families",
-      "note": "Ages 3 and up, about 1.0 miles away"
+      "note": "Ages 3 and up, about 1.0 miles away",
+      "miles": 1.0
     },
     {
       "title": "The Origami Holiday Tree",
@@ -154,7 +155,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 1.6 miles away"
+      "note": "A holiday tree decorated with folded paper, about 1.6 miles away",
+      "miles": 1.6
     },
     {
       "title": "Christmas Tree and Neapolitan Baroque Creche",
@@ -162,7 +164,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 1.6 miles away"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 1.6 miles away",
+      "miles": 1.6
     }
   ]
 }

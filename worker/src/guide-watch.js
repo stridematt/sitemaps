@@ -2,7 +2,7 @@
 // pages: ce_videos (replays and scheduled broadcasts), each church's profile stream (which services stream, and where) and
 // ce_streams. One player plays any church's broadcast in place at service time, or last year's service until then.
 // Styled like the church page watch module (green player, red pill buttons, video list with thumbnails).
-import { fm, esc } from "./church-page.js";
+import { fm, esc, shortName } from "./church-page.js";
 
 const iso8601 = (n) => { n = Math.round(n || 0); const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60), x = n % 60; return "PT" + (h ? h + "H" : "") + (m ? m + "M" : "") + (x || (!h && !m) ? x + "S" : ""); };
 const dur = (n) => { const h = Math.floor(n / 3600), m = Math.floor((n % 3600) / 60); return h ? h + " hr " + m + " min" : m + " min"; };
@@ -11,13 +11,7 @@ const mins = (t) => +t.slice(0, 2) * 60 + +t.slice(3, 5);
 const isYt = (u) => /youtube\.com|youtu\.be/.test(u || "");
 const SITE = "https://www.rallytakesthetrain.com";
 // the name people say: "Trinity", "St. John the Divine", "Riverside" (used on the buttons)
-export const shortName = (n) => {
-  const full = String(n || "").replace(/\s*\([^)]*\)/g, "").trim();
-  if (/ - /.test(full)) return full.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).join("");  // a parish of two churches: Saint Augustine - Saint Francis Xavier -> SASFX
-  if (/^St\. Bartholomew's/.test(full)) return "St. Bart's";
-  const s = full.replace(/^The /, "").replace(/^(Church|Cathedral) of (the )?/, "").replace(/ - .*$/, "").replace(/\s+(Roman Catholic |United Methodist |Presbyterian |Collegiate |Episcopal )?Church\b.*$/, "").replace(/ NYC$/, "").trim();
-  return s.length >= 4 && !/^(Christ|First|Saint|St\.)$/.test(s) ? s : full;
-};
+export { shortName };
 
 export const GW_CSS = `.c2w{--wr:#b8443a;--wg:#1e6b3a;--wl:#e8dccb;--wm:#6f655d;background:#fbf5ea;border-radius:28px;margin:24px 12px 0;padding:40px 24px 30px;scroll-margin-top:90px}
 .c2w>*{min-width:0}.c2w h2{margin:0 0 8px}.c2w .c2w-stat{margin:0 0 14px;font-size:17px}.c2w .c2w-stat small{display:block;color:var(--wm);font-size:14.5px;margin-top:2px}

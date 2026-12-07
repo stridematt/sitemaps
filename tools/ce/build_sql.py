@@ -2,7 +2,8 @@
 
   python3 tools/ce/build_sql.py                 # every flagship city + the Chico pilot + Wolcott -> tools/ce/out/<city>.sql
   python3 tools/ce/build_sql.py --city chico-ca # one city
-  python3 tools/ce/build_sql.py --check         # also load everything into a throwaway SQLite database and run the checks
+  python3 tools/ce/build_sql.py --check         # also load everything into a throwaway SQLite database and run the checks,
+                                                # including the uniqueness rule: every church page 80%+ unique (exits 1 if not)
 
 Each file is idempotent (upserts, and a church's season rows are replaced as a whole), so it can be re-run any time:
   npx wrangler d1 execute rally-events --remote --file tools/ce/out/chico-ca.sql
@@ -293,7 +294,7 @@ def main():
     out = build(a.city)
     od = os.path.join(HERE, 'out'); os.makedirs(od, exist_ok=True)
     for f in os.listdir(od):
-        if f.endswith('.sql') and not a.city: os.remove(os.path.join(od, f))
+        if f.endswith('.sql') and f not in ('videos.sql', 'profiles.sql') and not a.city: os.remove(os.path.join(od, f))  # those two come from their own scripts
     tot = [0, 0, 0, 0]
     for cid, (sql, nc, ns, nv) in sorted(out.items()):
         open(os.path.join(od, cid + '.sql'), 'w').write(sql)
@@ -307,6 +308,11 @@ def main():
         print('indexable violations:', db.execute('select count(*) from ce_indexable_violations').fetchone(), 'research queue:', db.execute('select count(*) from ce_research_queue').fetchone(), db.execute('select research_status,count(*) from ce_churches group by 1').fetchall())
         print('fk problems:', db.execute('pragma foreign_key_check').fetchall()[:3])
         for r in db.execute("select name,churches,churches_with_verified,verified_services,candlelight_services from ce_city_counts where flagship=0 or city_id='chicago-il'"): print(r)
+        # Rule: every database-built church page is at least 80% unique (5-word phrases, compared site wide).
+        for script in ('videos_sql.py', 'profiles_sql.py'): subprocess.run([sys.executable, os.path.join(HERE, script)], check=True, stdout=subprocess.DEVNULL)
+        u = subprocess.run(['node', '--no-warnings', os.path.join(HERE, 'page', 'uniqueness.mjs'), a.city or 'all'], capture_output=True, text=True)
+        print(u.stdout.strip().split('\n')[0]); print('\n'.join(l for l in u.stdout.split('\n') if l.startswith('FAIL')) or 'every page 80%+ unique')
+        if u.returncode: sys.exit('uniqueness rule failed: ' + (u.stderr.strip().split('\n')[-1] if u.stderr.strip() else 'see tools/ce/page/uniqueness.mjs'))
 
 
 main()

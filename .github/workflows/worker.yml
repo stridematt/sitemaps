@@ -10,9 +10,11 @@ on:
       - 'worker/**'
       - '!worker/deploy/**'
       - '.github/workflows/worker.yml'
+      - 'tools/ce/**'
   pull_request:
     paths:
       - 'worker/**'
+      - 'tools/ce/**'
   workflow_dispatch:
 
 permissions:
@@ -88,6 +90,7 @@ jobs:
           node test/hubnet.test.mjs || rc=1
           node test/hubads.test.mjs || rc=1
           node test/livelink.test.mjs || rc=1
+          node --no-warnings test/uniqueness.test.mjs || rc=1
           exit $rc
 
       - name: Full tests (Miniflare, the bundle as deployed)

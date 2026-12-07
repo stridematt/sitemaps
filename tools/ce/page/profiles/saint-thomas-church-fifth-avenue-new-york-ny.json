@@ -146,7 +146,7 @@
       }
     ]
   },
-  "train_tip": "Take the E or M to Fifth Avenue and 53rd Street, the way Rally would. You come up right at the church doors.",
+  "train_tip": "Take the E or M to Fifth Avenue and 53rd Street. You come up right at the church doors.",
   "rally_says": "Rally says get in line early at Saint Thomas. The doors open an hour before and the Choir of Men and Boys is worth every minute of the wait.",
   "area": "Midtown",
   "nearby_events": [
@@ -156,7 +156,8 @@
       "when": "Nov 27 to Jan 3",
       "where": "Rockefeller Center",
       "tag": "Skating",
-      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot",
+      "miles": 0.2
     },
     {
       "title": "Christmas Spectacular starring the Radio City Rockettes",
@@ -164,7 +165,8 @@
       "when": "Nov 4 to Jan 4",
       "where": "Radio City Music Hall",
       "tag": "Show",
-      "note": "Several shows a day, tickets needed, a few minutes on foot"
+      "note": "Several shows a day, tickets needed, a few minutes on foot",
+      "miles": 0.2
     },
     {
       "title": "Saks Fifth Avenue Holiday Light Show and Windows",
@@ -172,7 +174,8 @@
       "when": "Nov 23 to Jan 3",
       "where": "Fifth Avenue, Midtown",
       "tag": "Free",
-      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+      "note": "A free five-minute stop in Midtown, a few minutes on foot",
+      "miles": 0.3
     }
   ]
 }

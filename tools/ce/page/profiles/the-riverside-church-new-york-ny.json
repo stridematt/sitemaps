@@ -47,6 +47,14 @@
         "label": "Riverside Church: Christmas Eve for Children and Families",
         "url": "https://www.trcnyc.org/event/christmasevechildrenandfamilies/"
       }
+    },
+    {
+      "h": "Walk the labyrinth",
+      "p": "On the floor of the chancel is a labyrinth adapted from the medieval maze at Chartres, the cathedral Riverside is modeled on.",
+      "src": {
+        "label": "Riverside Church: History",
+        "url": "https://www.trcnyc.org/history"
+      }
     }
   ],
   "families": {
@@ -70,6 +78,10 @@
     [
       "Where can I park for Christmas Eve at Riverside?",
       "The Claremont Avenue Garage, operated by iPark, is reached from 120th Street between Riverside Drive and Claremont Avenue. There is a fee, with reduced rates for most worship services,."
+    ],
+    [
+      "How tall is Riverside Church?",
+      "Its 20 floor tower rises 392 feet, the tallest church in the United States, the church says. The first service was held on October 5, 1930."
     ]
   ],
   "ready": [
@@ -108,7 +120,7 @@
       "url": "https://www.trcnyc.org/event/holiday-gift-drive/2026-12-08/"
     }
   ],
-  "train_tip": "Take the 1 train to 116th Street, the way Rally would, walk north on Broadway to 120th Street and turn west to Claremont Avenue.",
+  "train_tip": "Take the 1 train to 116th Street, walk north on Broadway to 120th Street and turn west to Claremont Avenue.",
   "rally_says": "Rally says look up when you get to Riverside. The tower is hard to miss, and it makes a fine landmark to point out to a small person.",
   "area": "Morningside Heights",
   "nearby_events": [
@@ -118,7 +130,8 @@
       "when": "Dec 5 to Dec 19",
       "where": "Museum Mile",
       "tag": "Families",
-      "note": "Ages 3 and up, about 1.5 miles away"
+      "note": "Ages 3 and up, about 1.5 miles away",
+      "miles": 1.5
     },
     {
       "title": "The Origami Holiday Tree",
@@ -126,7 +139,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 2.2 miles away"
+      "note": "A holiday tree decorated with folded paper, about 2.2 miles away",
+      "miles": 2.2
     },
     {
       "title": "Christmas Tree and Neapolitan Baroque Creche",
@@ -134,7 +148,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 2.2 miles away"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 2.2 miles away",
+      "miles": 2.2
     }
   ]
 }

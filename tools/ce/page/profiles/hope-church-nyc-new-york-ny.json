@@ -107,7 +107,7 @@
       "url": "https://www.hopechurchnyc.org/christmas"
     }
   ],
-  "train_tip": "Take the L train to First Avenue, the way Rally would, and walk a few blocks south to East 11th Street.",
+  "train_tip": "Take the L train to First Avenue, and walk a few blocks south to East 11th Street.",
   "rally_says": "Rally thinks the 4 PM service is the one for small paws. It is early enough to be home for dinner and the nursery is right there if someone needs a break.",
   "area": "East Village",
   "nearby_events": [
@@ -117,7 +117,8 @@
       "when": "Nov 12 to Dec 24",
       "where": "Union Square",
       "tag": "Free",
-      "note": "Gifts made by real people, open through Dec 24, about 0.6 miles away"
+      "note": "Gifts made by real people, open through Dec 24, about 0.6 miles away",
+      "miles": 0.6
     },
     {
       "title": "Herald Holiday Fair with Christmas Carousel",
@@ -125,7 +126,8 @@
       "when": "Nov 27 to Jan 2",
       "where": "Greeley Square, Herald Square",
       "tag": "Market",
-      "note": "A holiday fair with a Christmas carousel, about 1.4 miles away"
+      "note": "A holiday fair with a Christmas carousel, about 1.4 miles away",
+      "miles": 1.4
     },
     {
       "title": "Grand Central Holiday Fair",
@@ -133,7 +135,8 @@
       "when": "Nov 9 to Dec 24",
       "where": "Vanderbilt Hall, Grand Central",
       "tag": "Market",
-      "note": "A holiday fair inside the terminal, through Dec 24, about 1.7 miles away"
+      "note": "A holiday fair inside the terminal, through Dec 24, about 1.7 miles away",
+      "miles": 1.7
     }
   ]
 }
