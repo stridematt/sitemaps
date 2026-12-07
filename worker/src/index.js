@@ -9981,9 +9981,12 @@ var RTT_REDIRECTS = {
    Bing index, /sitemap-bing.xml) lists them. robots.txt is untouched: Google has to crawl a page to see the noindex.
    To release the section, set EVE_HOLD to false and deploy. */
 var EVE_HOLD = true;
+/* Dec 7 2026 (Matt reviewed NYC): the New York City church pages with confirmed 2026 times are released to Google. A church
+   without confirmed times is still served noindex by churchLayer, whatever this list says. */
+var EVE_RELEASED = new Set(["/churches/calvary-church-new-york-ny", "/churches/cathedral-of-st-john-the-divine-new-york-ny", "/churches/christ-church-nyc-united-methodist-new-york-ny", "/churches/church-of-st-ignatius-loyola-new-york-ny", "/churches/church-of-the-heavenly-rest-new-york-ny", "/churches/danish-seamens-church-brooklyn-ny", "/churches/fifth-avenue-presbyterian-church-new-york-ny", "/churches/grace-church-new-york-ny", "/churches/hope-church-nyc-new-york-ny", "/churches/marble-collegiate-church-new-york-ny", "/churches/metropolitan-baptist-church-brooklyn-ny", "/churches/plymouth-church-brooklyn-ny", "/churches/saint-augustine-saint-francis-xavier-brooklyn-ny", "/churches/saint-peters-church-new-york-ny", "/churches/saint-thomas-church-fifth-avenue-new-york-ny", "/churches/st-bartholomews-church-new-york-ny", "/churches/st-nicholas-antiochian-orthodox-cathedral-brooklyn-ny", "/churches/the-brick-presbyterian-church-new-york-ny", "/churches/the-church-of-the-holy-trinity-new-york-ny", "/churches/the-first-baptist-church-in-the-city-of-new-york-ny", "/churches/the-riverside-church-new-york-ny", "/churches/trinity-church-wall-street-new-york-ny", "/churches/west-end-collegiate-church-new-york-ny"]);
 function isEveSection(path) {
   const p = normPath(path);
-  return /^\/churches\/[a-z0-9-]+$/.test(p);
+  return /^\/churches\/[a-z0-9-]+$/.test(p) && !EVE_RELEASED.has(p);
 }
 __name(isEveSection, "isEveSection");
 function dropEveFromSitemap(xml, held) {

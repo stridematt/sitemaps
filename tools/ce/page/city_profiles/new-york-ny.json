@@ -204,5 +204,6 @@
   "guide_variants": [
     "catholic",
     "episcopal"
-  ]
+  ],
+  "guide_design": "edge1"
 }
