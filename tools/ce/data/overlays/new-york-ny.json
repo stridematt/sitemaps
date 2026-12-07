@@ -687,7 +687,10 @@
    ]
   },
   "saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": {
-   "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026)."
+   "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026).",
+   "church": {
+    "status": "hidden"
+   }
   },
   "grace-church-new-york-ny": {
    "sources": [
@@ -832,7 +835,10 @@
   "danish-seamens-and-expatriate-church-new-york-dskny-new-york-ny": {
    "sources": [],
    "services": [],
-   "suppress_reason": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026."
+   "suppress_reason": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026.",
+   "church": {
+    "status": "hidden"
+   }
   },
   "metropolitan-baptist-church-brooklyn-ny": {
    "sources": [

@@ -13,7 +13,8 @@ const SITE = "https://www.rallytakesthetrain.com";
 // the name people say: "Trinity", "St. John the Divine", "Riverside" (used on the buttons)
 export { shortName };
 
-export const GW_CSS = `.c2w{--wr:#b8443a;--wg:#1e6b3a;--wl:#e8dccb;--wm:#6f655d;background:#fbf5ea;border-radius:28px;margin:24px 12px 0;padding:40px 24px 30px;scroll-margin-top:90px}
+export const GW_CSS = `.c2w-vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.c2w{--wr:#b8443a;--wg:#1e6b3a;--wl:#e8dccb;--wm:#6f655d;background:#fbf5ea;border-radius:28px;margin:24px 12px 0;padding:40px 24px 30px;scroll-margin-top:90px}
 .c2w>*{min-width:0}.c2w h2{margin:0 0 8px}.c2w .c2w-stat{margin:0 0 14px;font-size:17px}.c2w .c2w-stat small{display:block;color:var(--wm);font-size:14.5px;margin-top:2px}
 .c2w .c2w-live{display:inline-block;background:var(--wr);color:#fff;border-radius:999px;padding:2px 10px;font-weight:800;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin-right:6px;vertical-align:2px}
 .c2w-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
@@ -93,7 +94,7 @@ export function guideWatch({ cityName, city, churches, services, videos, profile
     ? churchesLive + " churches in " + cityName + " stream Christmas Eve this year, " + svc.length + " services in all. Press play at service time to watch live right here, or watch last year's service now."
     : "Watch last year's Christmas Eve services from churches in " + cityName + ", right here.";
   const statDefault = svc.length ? "Next livestream: " + esc(svc[0].c.name) + " at " + fm(svc[0].s.start_time) + " " + esc(tzLabel) + " on Dec 24." : "Watch a past service below.";
-  const player = feat ? '<div class="c2w-player" id="c2w-player"><div id="c2w-pf"><button type="button" class="c2w-play" id="c2w-play" data-id="' + esc(feat.video_id) + '" data-t="' + esc(feat.title) + '" style="background-image:linear-gradient(rgba(20,72,42,.55),rgba(20,72,42,.82)),url(' + thumb(feat.video_id) + ')" aria-label="Play: ' + esc(feat.title) + '"><span class="c2w-tri" aria-hidden="true"></span><b>' + esc(nameOf(feat.church_id)) + ": " + esc(feat.christmas_year && feat.kind === "christmas_eve_service" ? feat.christmas_year + " Christmas Eve service" : "Christmas at the church") + "</b><i>" + esc(dur(feat.duration_sec)) + ". Plays right here.</i></button></div></div>" : "";
+  const player = feat ? '<div class="c2w-player" id="c2w-player"><div id="c2w-pf"><button type="button" class="c2w-play" id="c2w-play" data-id="' + esc(feat.video_id) + '" data-t="' + esc(feat.title) + '" style="background-image:linear-gradient(rgba(20,72,42,.55),rgba(20,72,42,.82)),url(' + thumb(feat.video_id) + ')"><span class="c2w-tri" aria-hidden="true"></span><span class="c2w-vh">Play: </span><b>' + esc(nameOf(feat.church_id)) + ": " + esc(feat.christmas_year && feat.kind === "christmas_eve_service" ? feat.christmas_year + " Christmas Eve service" : "Christmas at the church") + "</b><i>" + esc(dur(feat.duration_sec)) + ". Plays right here.</i></button></div></div>" : "";
   const rows = svc.map((x, i) => {
     const r = x.rep, sn = shortName(x.c.name), here = SITE + (x.c.page_path || city.guide_path) + "#cp-w";
     const playable = x.ch || x.v || x.e;

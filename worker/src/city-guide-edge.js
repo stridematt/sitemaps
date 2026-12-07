@@ -6,7 +6,8 @@
 //   - the counts in the copy are recounted from the table.
 // Churches that are not in ce_churches are left exactly as they are. Any surprise returns the page unchanged.
 import { fm, esc } from "./church-page.js";
-import { EVE, tzOffsetMinutes, TZ_LABEL } from "./church-edge.js";
+import { EVE, tzOffsetMinutes, TZ_LABEL, applyChurchPage, churchAssets, dropPostHeader } from "./church-edge.js";
+import { renderGuide, GUIDE_TRADITIONS } from "./guide-page.js";
 import { guideWatch, injectGuideWatch } from "./guide-watch.js";
 
 const SEASON = 2026;
@@ -233,13 +234,64 @@ export function syncGuideHtml(html, city, churches, services, tz) {
   return { html: out, rows: N, was: oldN ? +oldN : null, dropped: gone, added: kept.filter((k) => k.add).length };
 }
 
+// The guide page built from the database (Dec 7 2026). Data for one city: every church, every confirmed Dec 24 / Dec 25
+// service, the church profiles (tradition, area, streams), and the live-stream module. A tradition page is the same city
+// filtered to that tradition.
+export async function renderGuidePage(env, city, variant, prof) {
+  const db = env.EVENTS_DB;
+  // a guide-only city (Brooklyn) also lists the main city's churches in that place, which keep their own pages
+  const inc = prof.include || {}, IN = "(city_id = ?1 OR (city_id = ?2 AND locality = ?3))";
+  const [cr, sr, pfr, vr, str] = await db.batch([
+    db.prepare("SELECT church_id, name, short_name, page_path, status, street, locality, region, postal_code, website, denomination, area, lat, lng FROM ce_churches WHERE " + IN).bind(city.city_id, inc.city || "", inc.locality || ""),
+    db.prepare("SELECT church_id, service_date, start_time, end_time, title, family, candlelight, language, venue_note, kind, verified_on FROM ce_services WHERE season = 2026 AND service_date IN ('2026-12-24', '2026-12-25') AND status = 'live' AND verified = 1 AND start_time IS NOT NULL AND church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + " AND status = 'live')").bind(city.city_id, inc.city || "", inc.locality || ""),
+    db.prepare("SELECT profile_id, json FROM ce_profiles WHERE kind = 'church' AND profile_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || ""),
+    db.prepare("SELECT church_id, video_id, title, description, published_at, duration_sec, kind, christmas_year, rank FROM ce_videos WHERE status = 'live' AND church_id IN (SELECT church_id FROM ce_churches WHERE city_id = ?1) ORDER BY rank, published_at DESC").bind(city.city_id),
+    db.prepare("SELECT church_id, platform, channel_id, channel_url, channel_name FROM ce_streams WHERE church_id IN (SELECT church_id FROM ce_churches WHERE " + IN + ")").bind(city.city_id, inc.city || "", inc.locality || ""),
+  ]);
+  const profiles = {}; for (const x of pfr.results || []) { try { profiles[x.profile_id] = JSON.parse(x.json); } catch (e) { } }
+  // one church once: the same name listed in both cities keeps the row with a page (or with times)
+  const key = (n) => String(n || "").toLowerCase().replace(/&/g, "and").replace(/[\u2018\u2019'`.]/g, "").replace(/\b(the|church|of|roman catholic|rc)\b/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+  const timed = new Set((sr.results || []).map((x) => x.church_id)), pick = new Map();
+  for (const c of cr.results || []) { const k = key(c.name), o = pick.get(k); if (!o || (!o.page_path && c.page_path) || (!timed.has(o.church_id) && timed.has(c.church_id))) pick.set(k, c); }
+  const churches = [...pick.values()].map((c) => Object.assign({}, c, { prof: profiles[c.church_id] || null }));
+  const services = sr.results || [];
+  const tz = city.tz || "America/New_York", offMin = tzOffsetMinutes(tz, EVE), off = offStr(offMin), tzLabel = (TZ_LABEL[tz] || "").replace(" Time", "") || "local";
+  const checked = services.map((s) => s.verified_on).filter(Boolean).sort().pop() || EVE.slice(0, 10);
+  // the live-stream module, for the churches on this page
+  let watch = null;
+  try {
+    const keep = new Set(churches.filter((c) => !variant || new RegExp(variant.label, "i").test((c.prof && c.prof.tradition) || c.denomination || "")).map((c) => c.church_id));
+    const w = guideWatch({ cityName: prof.crumb_name || city.name, city, churches: churches.filter((c) => keep.has(c.church_id)), services: services.filter((s) => keep.has(s.church_id) && s.service_date === EVE.slice(0, 10)), videos: (vr.results || []).filter((v) => keep.has(v.church_id)), profiles, streams: (str.results || []).filter((x) => keep.has(x.church_id)), date: EVE, off: offMin, tzLabel: TZ_LABEL[tz] || "" });
+    if (w) watch = { html: '<style>' + w.css + '</style>' + w.html + '<script type="application/ld+json">' + JSON.stringify(w.ld).replace(/</g, "\\u003c") + "</script>" };
+  } catch (e) { console.log("guide watch", e && e.message); }
+  const variantPaths = {}; for (const k of prof.guide_variants || []) variantPaths[k] = city.guide_path + "-" + k;
+  const assets = await churchAssets(env.RTT_ASSETS);
+  return renderGuide({ city, variant, cityProf: prof, churches, services, watch, checked, off, tzLabel, variantPaths, assets });
+}
+
 export async function cityGuideLayer(html, du, env) {
   const path = du.pathname.replace(/\/+$/, "");
   if (!/^\/christmas-eve-services\/[a-z0-9-]+$/.test(path) || !env || !env.EVENTS_DB) return { html, how: "skip" };
   try {
     const db = env.EVENTS_DB;
-    const city = await db.prepare("SELECT * FROM ce_cities WHERE guide_path = ?1").bind(path).first();
+    const preview = du.searchParams.get("rtt-edge") === "1";
+    let city = await db.prepare("SELECT * FROM ce_cities WHERE guide_path = ?1").bind(path).first(), variant = null;
+    // a tradition page: /christmas-eve-services/<city>-catholic is the city's guide, Catholic churches only
+    if (!city) {
+      const m = /^(.*)-([a-z]+)$/.exec(path);
+      if (m && GUIDE_TRADITIONS[m[2]]) { city = await db.prepare("SELECT * FROM ce_cities WHERE guide_path = ?1").bind(m[1]).first(); if (city) variant = { key: m[2], label: GUIDE_TRADITIONS[m[2]], path }; }
+    }
     if (!city) return { html, how: "skip" };
+    let gprof = {}; try { gprof = JSON.parse(((await db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id).first()) || {}).json || "{}"); } catch (e) { }
+    // the database-built guide: for a city switched to it (guide_design "edge1"; a tradition page only when listed in
+    // guide_variants), or any guide with ?rtt-edge=1 to preview. A preview is served noindex.
+    const listed = !variant || (gprof.guide_variants || []).includes(variant.key);
+    if ((preview || gprof.guide_design === "edge1") && listed) {
+      const r = await renderGuidePage(env, city, variant, gprof);
+      const out = r && applyChurchPage(html, r, "");
+      if (out) return { html: out, how: "guide-edge" + (variant ? ":" + variant.key : "") + " " + r.count.confirmed + "/" + r.count.churches, preview: preview && gprof.guide_design !== "edge1" };
+    }
+    if (variant) return { html, how: "skip" };
     const [pr, cr, sr] = await db.batch([
       db.prepare("SELECT json FROM ce_profiles WHERE profile_id = ?1").bind("city:" + city.city_id),
       db.prepare("SELECT church_id, name, page_path, status, street, locality, region, postal_code, website, denomination FROM ce_churches WHERE city_id = ?1").bind(city.city_id),
@@ -267,4 +319,14 @@ export async function cityGuideLayer(html, du, env) {
     }
     return { html: out, how: "sync:" + r.was + ">" + r.rows + " -" + r.dropped.length + " +" + r.added + wl };
   } catch (e) { console.log("city guide", e && e.message); return { html, how: "error" }; }
+}
+
+// Every guide page connected to New York City (the city, its boroughs, the state and their tradition pages), whatever its
+// design: the blog post's date and author line, its Previous / Next footer and its Article schema go; the page keeps its
+// own title as the one h1 in the banner. (Dec 7 2026: "no Squarespace h1 or footers to next blog")
+export const NYC_GUIDE = /^\/christmas-eve-services\/(new-york|new-york-ny|brooklyn-ny|bronx-ny|queens-ny|staten-island-ny)(-[a-z]+)?\/?$/;
+export function tidyGuidePost(html) {
+  const m = /<div class="blog-item-top-wrapper">[\s\S]*?<h1 class="entry-title[^>]*>([\s\S]*?)<\/h1>/.exec(html);
+  const h1 = m ? plain(m[1]).replace(/\s+/g, " ").trim() : null;
+  return h1 ? dropPostHeader(html, h1) : html;
 }

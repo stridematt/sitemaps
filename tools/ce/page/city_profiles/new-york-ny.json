@@ -200,5 +200,9 @@
     }
   ],
   "crumb_name": "New York City",
-  "guide_sync": true
+  "guide_sync": true,
+  "guide_variants": [
+    "catholic",
+    "episcopal"
+  ]
 }
