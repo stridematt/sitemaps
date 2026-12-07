@@ -1869,10 +1869,10 @@
   "price": "Coach or Club Car: adults (19 to 64) $49; seniors (65+) and military or first responders $47; children 2 to 18 $37; under 2 free. Private PV Caboose for up to 8: $455",
   "price_low": 37,
   "price_high": 455,
-  "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 only the 8:30 am train on December 12 had seats; every other train was waitlist only",
   "note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult, Coach Car (19 to 64)",
@@ -1919,7 +1919,12 @@
     455.0,
     "whole caboose"
    ]
-  ]
+  ],
+  "sold_dates": [
+   "2026-12-13",
+   "2026-12-19"
+  ],
+  "santa": true
  },
  "az-williams": {
   "status": "update",

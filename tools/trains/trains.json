@@ -17158,7 +17158,7 @@
    "price_low": 37,
    "price_high": 455,
    "free": false,
-   "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 only the 8:30 am train on December 12 had seats; every other train was waitlist only",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 2 ride free",
@@ -17182,20 +17182,16 @@
     "2026-12-12": [
      "08:30",
      "11:00",
-     "13:30",
-     "16:00"
+     "13:30"
     ],
     "2026-12-13": [
-     "08:30",
-     "11:00",
      "13:30",
      "16:00"
     ],
     "2026-12-19": [
      "08:30",
      "11:00",
-     "13:30",
-     "16:00"
+     "13:30"
     ]
    },
    "sold_dates": [
@@ -17250,13 +17246,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 12,
    "status_note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose.",
+    "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose. On December 7 only the 8:30 am train on Saturday, December 12 still had seats.",
     "sections": [
      {
       "h": "Dates and times",
@@ -17288,7 +17284,7 @@
     "qa": [
      [
       "When is the Azalea Sprinter Santa Train in 2026?",
-      "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. Most trains were waitlist only by December 4."
+      "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. On December 7, only the 8:30 am train on December 12 still had seats; the rest were waitlist only."
      ],
      [
       "How much is the Nashville, Georgia Santa Train?",

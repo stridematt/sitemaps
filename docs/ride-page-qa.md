@@ -638,3 +638,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/candy-cane
   have it on December 19 only. Removed from December 13 and 20.
 - **Fixed (L20):** on December 7 December 19 was waitlist only (now marked sold) and the other two days had one
   seat each (4 pm on the 13th, noon on the 20th). Ticket line, few-left flag and lede now say so.
+
+### 59. Nashville, Georgia, Santa Train (Azalea Sprinter)
+https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-train-nashville
+- Schema, 4 photos, referral links, one h1, no sideways scroll, three seat cards (Club Car, Coach, private caboose):
+  pass. Booking item confirmed as "Santa Train" (L28).
+- **Fixed (L20):** the calendar data gave four trains a day; the booking calendar and the "When is it" answer have
+  three on December 12 and 19 and two on December 13. On December 7 only 8:30 am on December 12 had seats, so
+  December 13 and 19 are marked sold and the lede and answer give the December 7 check.
+- **Open:** the picker cannot mark a single departure full, so December 12 still offers 11:00 am and 1:30 pm,
+  which were waitlist only. Worth a per-departure sold flag in the Worker later.
