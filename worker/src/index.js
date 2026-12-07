@@ -3,7 +3,7 @@ import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, n
 import { hubAdsLean } from "./hubads.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -3984,7 +3984,7 @@ var WK_CITY = {
       return "Beyond the five boroughs"; },
     order: ["Manhattan", "Brooklyn", "Queens", "The Bronx", "Staten Island", "Beyond the five boroughs"],
     unit: "borough",
-    hub: "new-york-ny", lat: 40.7128, lng: -74.006, r: 0.35,
+    hub: "new-york-ny", lat: 40.7128, lng: -74.006, r: 0.35, city: "New York City", metro: "new-york-city",
     // Manhattan neighborhoods by ZIP, for the day plans (events close enough to do in one day)
     hood: (pc, area) => { const z = String(pc || "").slice(0, 5); if (area !== "Manhattan") return area;
       for (const [nm, zs] of [["Lower Manhattan", "10004 10005 10006 10007 10038 10280 10281 10282"], ["Downtown", "10002 10003 10009 10012 10013 10014"],
@@ -4050,23 +4050,32 @@ function wkPlus(o) {
       + (qs.length >= 3 ? `<p class="rtt-wk__p">What ${C.short} families searched for before opening one of these events:</p><div class="rtt-wk__qs">` + qs.map((r) => `<a href="/christmas-events-for-kids?q=${encodeURIComponent(r.q)}" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="${mdEsc(r.q)}" data-rtt-ss-how="wk_trend">${mdEsc(r.q)}</a>`).join("") + `</div>` : "")
       + `</section>`;
   }
-  // 2. bookable this weekend, with spots on the weekend days (FareHarbor partners, from the offers database)
+  // 2. the best Christmas experiences to book this weekend (FareHarbor partners with open spots on the weekend days)
+  const wdn = (d) => mdLongNoYear(d).split(",")[0], spots = (x) => (x.days.length === wkDays.length && wkDays.length > 1 ? "Spots both days" : "Spots " + x.days.map(wdn).join(" and "));
+  const card = (x, cta) => `<li><a href="${mdEsc(x.u)}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}">${x.img ? `<span class="rtt-wk__xi"><img src="${mdEsc(x.img)}" alt="" width="300" height="200" loading="lazy" decoding="async"><b>Partner</b></span>` : `<span class="rtt-wk__xi rtt-wk__xi--none"><b>Partner</b></span>`}<span class="rtt-wk__xb"><strong>${mdEsc(x.nm)}</strong><span>${mdEsc(x.place || "")}</span><span class="rtt-wk__xf"><em>${spots(x)}</em>${x.price ? `<i>${mdEsc(x.price)}</i>` : ""}</span><span class="rtt-wk__xc">${cta}</span></span></a></li>`;
   const offs = (xd.offers || []).filter((x) => x.days.length).slice(0, 6);
-  if (offs.length) {
-    const wdn = (d) => mdLongNoYear(d).split(",")[0];
-    mid += `<section class="rtt-wk__sec" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">Still has spots this weekend</h2><p class="rtt-wk__p">Christmas experiences near ${mdEsc(A.city)} that you can book now, with open spots on ${dd}. We checked availability with the seller in the last day; the seller's page has the final word.</p><ul class="rtt-wk__book" role="list">`
-      + offs.map((x) => `<li><a href="${mdEsc(x.u)}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}">${x.img ? `<img src="${mdEsc(x.img)}" alt="" width="80" height="80" loading="lazy" decoding="async">` : ""}<span class="rtt-wk__bk"><b>${mdEsc(x.nm)}</b><span>${[x.place, x.price].filter(Boolean).map(mdEsc).join(" · ")}</span><em>Spots ${x.days.length === wkDays.length && wkDays.length > 1 ? "both days" : x.days.map(wdn).join(" and ")}</em></span><span class="rtt-wk__bkb">Book</span></a></li>`).join("")
-      + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
-  }
-  // 3. see it before you go: venues' own videos on Christmas Live, for events on this page
+  let book = "";
+  if (offs.length) book = `<section class="rtt-wk__sec rtt-wk__xp" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">The best Christmas experiences to book this weekend</h2><p class="rtt-wk__p">Christmas experiences in and around ${mdEsc(A.city)} with open spots on ${dd}. We check each one with the seller every day; the seller's page has the final word.</p><ul class="rtt-wk__xs" role="list">`
+    + offs.map((x) => card(x, "Book now")).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+  // 3. watch it live: the city's videos on Christmas Live, as on the events hub, so families know what to expect
+  const posts = (xd.live || []).filter((p) => p && p.id && p.event).slice(0, 6);
   for (const p of xd.live || []) if (p && bySlug.has(p.page) && !vids.has(p.page)) vids.set(p.page, p);
-  if (vids.size) {
-    const lu = `/christmas-live-around-the-world?city=${encodeURIComponent(C.hub)}`;
-    sec += `<section class="rtt-wk__sec" id="see-it" aria-labelledby="wk-see"><h2 class="rtt-wk__h2" id="wk-see">See it before you go</h2><p class="rtt-wk__p">${vids.size} event${vids.size === 1 ? " on this page has" : "s on this page have"} recent videos from the venue's own Instagram on Christmas Live, so you can see what it is like before you go.</p><ul class="rtt-wk__mini" role="list">`
-      + [...vids.values()].slice(0, 8).map((p) => { const c = bySlug.get(p.page); return `<li data-wk-area="${byHref.get(mdHref(c))}"><a href="${mdHref(c)}">${mdEsc(mdText(c.name))}</a> <a class="rtt-wk__vid" href="${lu}" data-rtt-live-cta="wk_see">Watch @${mdEsc(String(p.handle || "").replace(/[^A-Za-z0-9._]/g, ""))}'s video</a></li>`; }).join("") + `</ul></section>`;
+  const LU = `/christmas-live-around-the-world?city=${encodeURIComponent(C.hub)}`;
+  let live = "";
+  if (posts.length >= 2) {
+    const md = (s) => { const d = new Date(s); return isFinite(d) ? ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][d.getUTCMonth()] + " " + d.getUTCDate() : ""; };
+    live = `<section class="rtt-wk__sec rtt-wk__lvs" id="watch" aria-labelledby="wk-watch"><h2 class="rtt-wk__h2" id="wk-watch">Watch Christmas in ${mdEsc(A.city)} live</h2><p class="rtt-wk__p">See what it is like before you go: short videos filmed this season by the places that run them${vids.size ? `, ${vids.size === 1 ? "one of them" : vids.size + " of them"} on this weekend's list` : ""}. Free, on Rally's Christmas Live.</p><div class="rtt-wk__lv">`
+      + posts.map((p) => { const c = bySlug.get(p.page); return `<a href="${LU}" data-rtt-live-cta="wk_watch"><span class="rtt-wk__lvi"><img loading="lazy" referrerpolicy="no-referrer" alt="${mdEsc(mdText(p.event))}" src="https://rally-social.billowing-wave-c5de.workers.dev/t/${encodeURIComponent(p.id)}" width="180" height="240">${c ? "<b>This weekend</b>" : ""}</span><span>${mdEsc(mdText(p.event))}</span><i>${mdEsc(p.handle ? "@" + String(p.handle).replace(/[^A-Za-z0-9._]/g, "") : "")}${p.posted_at ? " · " + md(p.posted_at) : ""}</i></a>`; }).join("")
+      + `</div><a class="rtt-wk__go" href="${LU}" data-rtt-live-cta="wk_watch_all"><span>Watch Christmas in ${mdEsc(A.city)} live</span><span aria-hidden="true">→</span></a></section>`;
   }
-  // 4. day plans: one neighborhood, one day, a morning, an afternoon and an evening stop, from the events' own times
-  const plans = [];
+  // 4. Christmas trains: partner trains to book, then every Christmas train running this weekend within a drive
+  const trs = (xd.trains || []).filter((x) => x.days.length).slice(0, 3);
+  let trains = "";
+  if (trs.length) trains += `<section class="rtt-wk__sec rtt-wk__xp" id="book-trains" aria-labelledby="wk-btr"><h2 class="rtt-wk__h2" id="wk-btr">Christmas trains you can book this weekend</h2><p class="rtt-wk__p">Christmas train rides near ${mdEsc(A.city)} with open seats on ${dd}.</p><ul class="rtt-wk__xs" role="list">` + trs.map((x) => card(x, "Book seats")).join("") + `</ul><p class="rtt-wk__fine">Partner listings. We earn a commission when you book, at no extra cost to you.</p></section>`;
+  if (xd.trainsHtml) trains += xd.trainsHtml;
+  // 5. day plans: one neighborhood, one day, a morning, an afternoon and an evening stop; a stop used on one day is
+  // only reused the next day when nothing else fits
+  const plans = [], usedAny = new Set();
   for (const w of W) {
     const hoodOf = (c) => (C.hood ? C.hood(zip.get(c.id), area.get(c.id)) : area.get(c.id)) || "";
     const opts = [...w.timed.map((x) => ({ c: x.c, s: mdMins(x.st), e: mdMins(x.en) || mdMins(x.st) + 90, st: x.st })), ...w.runs.concat(A.both).filter((x) => (x.rst || x.st) && (x.ren || x.en)).map((x) => ({ c: x.c, s: mdMins(x.rst || x.st), e: mdMins(x.ren || x.en), run: 1, st: x.rst || x.st, en: x.ren || x.en }))]
@@ -4077,19 +4086,24 @@ function wkPlus(o) {
     for (const [h, xs2] of groups) {
       const used = new Set(), pick = [];
       for (const [lab, a, b] of slots) {
-        const cand = xs2.filter((x) => !used.has(x.c.id) && (x.run ? x.s <= b - 60 && x.e >= a + 60 : x.s >= a && x.s < b)).sort((p, q) => ((p.run || 0) - (q.run || 0)) || p.s - q.s || (plans.some((pl) => pl.stops.some((s) => s.c.id === p.c.id)) - plans.some((pl) => pl.stops.some((s) => s.c.id === q.c.id))))[0];
-        if (cand) { used.add(cand.c.id); pick.push({ ...cand, lab, a, b }); }
+        const cand = xs2.filter((x) => !used.has(x.c.id) && (x.run ? x.s <= b - 60 && x.e >= a + 60 : x.s >= a && x.s < b))
+          .sort((p, q) => (usedAny.has(p.c.id) - usedAny.has(q.c.id)) || ((p.run || 0) - (q.run || 0)) || p.s - q.s)[0];
+        if (cand) { used.add(cand.c.id); pick.push({ ...cand, lab }); }
       }
-      if (pick.length >= 3 && (!best || pick.filter((p) => !p.run).length > best.stops.filter((p) => !p.run).length)) best = { h, d: w.d, stops: pick };
+      const fresh = pick.filter((p) => !usedAny.has(p.c.id)).length, timed = pick.filter((p) => !p.run).length;
+      if (pick.length >= 3 && (!best || fresh > best.fresh || (fresh === best.fresh && timed > best.timed))) best = { h, d: w.d, stops: pick, fresh, timed };
     }
-    if (best) plans.push(best);
+    if (best && best.fresh >= 2) { plans.push(best); best.stops.forEach((x) => usedAny.add(x.c.id)); }
   }
+  let dayp = "";
   if (plans.length) {
-    mid += `<section class="rtt-wk__sec" id="day-plans" aria-labelledby="wk-plans"><h2 class="rtt-wk__h2" id="wk-plans">Ready-made day plans</h2><p class="rtt-wk__p">A morning, an afternoon and an evening stop in one part of town, built from this weekend's events and their own times. Check each event's page before you go.</p>`
-      + plans.map((pl) => `<div class="rtt-wk__plan"><h3 class="rtt-wk__h3">${mdLongNoYear(pl.d).split(",")[0]} in ${mdEsc(pl.h)}</h3><ol class="rtt-wk__mini">` + pl.stops.map((x) => `<li><span class="rtt-wk__slot">${x.lab}</span> <a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a> <span>${x.run ? `open ${mdShortTime(x.st)} to ${mdShortTime(x.en)}` : `at ${mdShortTime(x.st)}`}</span></li>`).join("") + `</ol></div>`).join("") + `</section>`;
+    dayp = `<section class="rtt-wk__sec" id="day-plans" aria-labelledby="wk-plans"><h2 class="rtt-wk__h2" id="wk-plans">Ready-made day plans</h2><p class="rtt-wk__p">Three stops close together, morning to evening, built from this weekend's events and their own times. Check each event's page before you go.</p><div class="rtt-wk__dps">`
+      + plans.map((pl) => `<div class="rtt-wk__dp"><h3 class="rtt-wk__dph">${mdLongNoYear(pl.d).split(",")[0]} <span>in ${mdEsc(pl.h)}</span></h3><ol class="rtt-wk__dpl">` + pl.stops.map((x) => `<li><span class="rtt-wk__slot">${x.lab}</span><a href="${mdHref(x.c)}">${mdEsc(mdText(x.c.name))}</a><span class="rtt-wk__dpt">${x.run ? `Open ${mdShortTime(x.st)} to ${mdShortTime(x.en)}` : `Starts ${mdShortTime(x.st)}`}</span></li>`).join("") + `</ol></div>`).join("") + `</div></section>`;
+    qa.push([`How can we spend a Christmas day in ${C.short} this weekend?`, plans.map((pl) => `${mdLongNoYear(pl.d).split(",")[0]} in ${pl.h}: ${pl.stops.map((x) => `${mdText(x.c.name)} (${x.lab.toLowerCase()})`).join(", ")}`).join(". ") + "."]);
   }
-  if (plans.length) qa.push([`How can we spend a Christmas day in ${C.short} this weekend?`, plans.map((pl) => `${mdLongNoYear(pl.d).split(",")[0]} in ${pl.h}: ${pl.stops.map((x) => `${mdText(x.c.name)} (${x.lab.toLowerCase()})`).join(", ")}`).join(". ") + "."]);
-  return { top, mid, sec, qa, byHref, wkDays, short: C.short, hub: C.hub, slugs: ord.map(wkAreaSlug), vids, slugOf };
+  // order on the page: book and watch before the lists; trains and plans after the weekend; the smaller notes last
+  const before = book + live, after = trains + dayp + (sec ? `<div class="rtt-wk__duo">${sec}</div>` : "") + mid;
+  return { top, before, after, qa, byHref, wkDays, short: C.short, hub: C.hub, slugs: ord.map(wkAreaSlug), vids, slugOf, has: { book: !!book, live: !!live, trains: !!trains, plans: !!dayp } };
 }
 function wkCrumbs(html) {
   for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) { let j; try { j = JSON.parse(m[1]); } catch (e) { continue; }
@@ -4097,9 +4111,17 @@ function wkCrumbs(html) {
   return null;
 }
 var WK_AREA_CSS = `.rtt-wk__p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#3d4556}.rtt-wk__areas{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}.rtt-wk__areas button{min-height:44px;padding:0 15px;border-radius:999px;border:1px solid #cfd5e1;background:#fff;color:#14213d;font:700 15px/1 Nunito,system-ui,sans-serif;cursor:pointer}.rtt-wk__areas button span{color:#6b7385;font-weight:600}.rtt-wk__areas button[aria-pressed="true"]{background:#14213d;border-color:#14213d;color:#fff}.rtt-wk__areas button[aria-pressed="true"] span{color:#d7deef}.rtt-wk__areas button:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-wk__mini{margin:12px 0 0;padding:0;list-style:none}.rtt-wk__mini li{padding:10px 0;border-top:1px solid #e6e9f0;font-size:16px;line-height:1.45}.rtt-wk__mini a{font-weight:800;color:#14213d}.rtt-wk__mini span{color:#5a6275}.rtt-wk__around{padding:14px 16px;border-radius:12px;background:#f4f6fa}.rtt-wk__hot{counter-reset:h}.rtt-wk__hot li{counter-increment:h}.rtt-wk__hot li:before{content:counter(h) ". ";font-weight:900;color:#b8443a}.rtt-wk__qs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}.rtt-wk__qs a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:#f4f6fa;border:1px solid #e1e5ec;color:#14213d;font-weight:700;text-decoration:none}.rtt-wk__book{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px}.rtt-wk__book a{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e1e5ec;border-radius:14px;color:#14213d;text-decoration:none;background:#fff}.rtt-wk__book img{flex:none;width:72px;height:72px;border-radius:10px;object-fit:cover}.rtt-wk__bk{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}.rtt-wk__bk b{font-size:16px;line-height:1.3}.rtt-wk__bk span{font-size:14px;color:#5a6275}.rtt-wk__bk em{font-style:normal;font-size:13px;font-weight:800;color:#1d7a46}.rtt-wk__bkb{flex:none;padding:10px 16px;border-radius:999px;background:#d11f17;color:#fff;font-weight:800}.rtt-wk__fine{margin:8px 0 0;font-size:13px;color:#6b7385}.rtt-wk__vid{display:inline-block;margin-left:6px;font-size:14px;font-weight:800;color:#d11f17!important}.rtt-wk__vid:before{content:"";display:inline-block;width:0;height:0;margin-right:5px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent currentColor}.rtt-wk__plan{margin:14px 0 0;padding:4px 16px 12px;border:1px solid #e1e5ec;border-radius:14px}.rtt-wk__slot{display:inline-block;min-width:84px;font-size:13px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;color:#b8443a}`;
+var WK_GOLD_CSS = `.rtt-wk__xs{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.rtt-wk__xs li{margin:0;padding:0;border:0}.rtt-wk__xs a{display:flex;flex-direction:column;height:100%;border-radius:16px;overflow:hidden;background:#fff;border:1px solid rgba(43,38,34,.1);color:#2b2622!important;text-decoration:none!important;box-shadow:0 6px 18px rgba(20,33,61,.06);transition:transform .15s,box-shadow .15s}.rtt-wk__xs a:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(20,33,61,.12)}.rtt-wk__xs a:focus-visible{outline:3px solid #f2c14e;outline-offset:3px}.rtt-wk__xi{position:relative;display:block;aspect-ratio:3/2;background:#efe9df}.rtt-wk__xi img{display:block;width:100%;height:100%;object-fit:cover}.rtt-wk__xi--none{background:radial-gradient(120% 140% at 85% 0%,#2a4793 0%,#13224a 55%,#0b1530 100%)}.rtt-wk__xi b{position:absolute;top:10px;left:10px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.92);color:#2b2622;font:800 11px/1.4 Nunito,sans-serif;letter-spacing:.04em;text-transform:uppercase}.rtt-wk__xb{flex:1;display:flex;flex-direction:column;gap:4px;padding:12px 14px 14px}.rtt-wk__xb strong{font:700 17px/1.3 Fraunces,Georgia,serif}.rtt-wk__xb>span{font-size:14px;color:#6b625b}.rtt-wk__xf{display:flex!important;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:2px}.rtt-wk__xf em{font-style:normal;font-size:13px;font-weight:800;color:#1d7a46}.rtt-wk__xf i{font-style:normal;font-size:14px;font-weight:800;color:#2b2622}.rtt-wk__xc{margin-top:auto!important;align-self:flex-start;display:inline-flex!important;align-items:center;min-height:40px;padding:0 18px;border-radius:999px;background:#d11f17;color:#fff!important;font:800 15px/1 Nunito,sans-serif!important}.rtt-wk__xb .rtt-wk__xc{margin-top:10px!important}
+.rtt-wk__lv{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:14px 0 0}.rtt-wk__lv a{display:flex;flex-direction:column;gap:6px;color:#2b2622!important;text-decoration:none!important;font-weight:700;font-size:14px;line-height:1.3}.rtt-wk__lvi{position:relative;display:block}.rtt-wk__lvi img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:#e9e4dc}.rtt-wk__lvi b{position:absolute;top:8px;left:8px;padding:3px 8px;border-radius:999px;background:#d11f17;color:#fff;font-size:11px;font-weight:800;letter-spacing:.03em}.rtt-wk__lv i{font-style:normal;font-weight:700;font-size:12px;color:#6b625b}
+.rtt-wk__go{display:flex;justify-content:space-between;align-items:center;margin:16px 0 0;padding:14px 18px;border-radius:14px;background:#14213d;color:#fff!important;text-decoration:none!important;font-weight:800}
+.rtt-wk__dps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 0}.rtt-wk__dp{padding:16px 18px;border-radius:16px;background:#fff;border:1px solid rgba(43,38,34,.1)}.rtt-wk__dph{margin:0 0 6px;font:700 20px/1.25 Fraunces,Georgia,serif;color:#2b2622}.rtt-wk__dph span{color:#b8443a;font-style:italic}.rtt-wk__dpl{margin:0 0 0 6px;padding:0;list-style:none;border-left:2px solid #ead9c6}.rtt-wk__dpl li{position:relative;display:flex;flex-direction:column;gap:2px;margin:0;padding:10px 0 10px 18px;border:0}.rtt-wk__dpl li:before{content:"";position:absolute;left:-8px;top:15px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#fff;border:3px solid #b8443a}.rtt-wk__dpl a{font-weight:800;color:#14213d!important;line-height:1.3}.rtt-wk__dpt{font-size:14px;color:#6b625b}.rtt-wk__slot{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#b8443a}
+.rtt-wk__duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}.rtt-wk__duo>.rtt-wk__around{grid-column:1/-1}
+.rtt-wk__all{display:block;width:100%;margin:10px 0 0;min-height:46px;border-radius:12px;border:1px solid #cfd5e1;background:#fff;color:#14213d;font:800 15px/1 Nunito,sans-serif;cursor:pointer}.rtt-wk__all:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}.rtt-post .rtt-wk:not([data-area]) ul[data-wk-cap]:not([data-open])>li:nth-child(n+9){display:none!important}.rtt-wk[data-area] .rtt-wk__all{display:none}
+@media (max-width:760px){.rtt-wk__xs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}.rtt-wk__xs li{scroll-snap-align:start}.rtt-wk__lv{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.rtt-wk__lv a{scroll-snap-align:start}.rtt-wk__dps,.rtt-wk__duo{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rtt-wk__xs a{transition:none}}`;
 // Dec 7 2026 fix: the today page's list rows are display:grid!important (.rtt-post .rtt-wk .rtt-wk__list li), so the
 // filter needs !important and a more specific selector to win
-function wkAreaCss(slugs) { return slugs.map((s) => `.rtt-post .rtt-wk[data-area="${s}"] li[data-wk-area]:not([data-wk-area="${s}"]){display:none!important}`).join("")
+function wkAreaCss(slugs) { return WK_GOLD_CSS + slugs.map((s) => `.rtt-post .rtt-wk[data-area="${s}"] li[data-wk-area]:not([data-wk-area="${s}"]){display:none!important}`).join("")
   + `.rtt-post .rtt-wk ul[data-empty]:before,.rtt-post .rtt-wk ol[data-empty]:before{content:attr(data-empty);display:block;padding:10px 0;color:#6b7385;font-size:15px}.rtt-wk__shown{margin:10px 0 0;font-size:15px;font-weight:700;color:#14213d}.rtt-wk__shown:empty{display:none}`; }
 var WK_AREA_JS = `<script id="rtt-wk-area">(function(d){var w=d.querySelector('.rtt-wk');if(!w)return;
 function lab(b){return b.firstChild?String(b.firstChild.nodeValue||b.textContent).trim():''}
@@ -4108,7 +4130,9 @@ if(a)w.setAttribute('data-area',a);else w.removeAttribute('data-area');
 [].forEach.call(d.querySelectorAll('.rtt-wk__areas button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
 var ids={};[].forEach.call(w.querySelectorAll('ul,ol'),function(l){var li=l.querySelectorAll(':scope>li[data-wk-area]');if(!li.length){l.removeAttribute('data-empty');return}var n=0;[].forEach.call(li,function(x){if(!a||x.getAttribute('data-wk-area')===a){n++;var h=x.querySelector('a');if(h&&l.classList.contains('rtt-wk__list'))ids[h.getAttribute('href')]=1}});if(a&&!n)l.setAttribute('data-empty','None in '+nm.replace(/^The /,'the ')+' here.');else l.removeAttribute('data-empty')});
 var s=d.getElementById('rtt-wk-shown');if(s){var k=Object.keys(ids).length;s.textContent=a?('Showing '+k+' event'+(k===1?'':'s')+' in '+nm.replace(/^The /,'the ')+'. '):'';}
-try{window.gtag&&window.gtag('event','wk_area',{area:a||'all'})}catch(x){}})})(document);</script>`;
+try{window.gtag&&window.gtag('event','wk_area',{area:a||'all'})}catch(x){}});
+d.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-wk-all]');if(!b)return;var l=b.previousElementSibling;if(!l)return;var o=l.hasAttribute('data-open');if(o){l.removeAttribute('data-open');b.textContent='Show all '+b.getAttribute('data-n');b.setAttribute('aria-expanded','false');l.scrollIntoView({block:'nearest'})}else{l.setAttribute('data-open','');b.textContent='Show fewer';b.setAttribute('aria-expanded','true')}});
+d.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-wk-book],[data-wk-trains]');if(!a)return;try{window.gtag&&window.gtag('event','wk_book',{id:a.getAttribute('data-wk-book')||'trains'})}catch(x){}})})(document);</script>`;
 function mdWeekendPage(html, base, sv, wx, xd) { return mdWithLang(mdLangOf(html, base), () => mdWeekendPage0(html, base, sv, wx, xd)); }
 function mdWeekendPage0(html, base, sv, wx, xd) {
   const L = mdLocalNow(html), day = L ? L.day : refToday(), nm = L ? L.mins : 12 * 60;
@@ -4136,10 +4160,9 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   if (WP) {
     body = body.replace(/<li class="([^"]*)"([^>]*)><a href="([^"]+)" data-ag>/g, (m, cl, at, h) => (WP.byHref.has(h) ? `<li class="${cl}"${at} data-wk-area="${WP.byHref.get(h)}"><a href="${h}" data-ag>` : m));
     const LU = `/christmas-live-around-the-world?city=${encodeURIComponent(WP.hub || "")}`;
-    // a video from the venue on Christmas Live: a small Watch link on the event's row
-    if (WP.vids.size) body = body.replace(/(<li [^>]*><a href="([^"]+)" data-ag>[\s\S]*?)<\/li>/g, (m, inner, h) => { const s = (h.match(/\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1]; return s && WP.vids.has(s) ? `${inner}<a class="rtt-wk__vid" href="${LU}" data-rtt-live-cta="wk_row">Watch a video</a></li>` : m; });
-    const wi = body.indexOf('<section class="rtt-wk__sec" id="weekend"');
-    body = WP.top + (wi > 0 ? body.slice(0, wi) + WP.mid + body.slice(wi) : body + WP.mid) + WP.sec;
+    // long day lists show their first 8, with a button for the rest (all of it stays in the page)
+    body = body.replace(/<ul class="rtt-ag__list rtt-wk__list" role="list">([\s\S]*?)<\/ul>/g, (m, inner) => { const k = (inner.match(/<li /g) || []).length; return k > 8 ? `<ul class="rtt-ag__list rtt-wk__list" role="list" data-wk-cap>${inner}</ul><button type="button" class="rtt-wk__all" data-wk-all aria-expanded="false" data-n="${k}">Show all ${k}</button>` : m; });
+    body = WP.before + WP.top + body + WP.after;
   }
   // quick answers, written from the same lists
   const names = (xs, k) => [...new Map(xs.map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, k);
@@ -4188,15 +4211,16 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   const usCity = !!MD_US[(base.split("/").pop().match(/-([a-z]{2})$/) || [])[1]];
   const wxHtml = mdWxSection(wx, { offMin: L ? L.tz : -300, us: usCity, city: A.city, d0: P.d0, first, days: P.days, label: P.label, stamp,
     ev0: evFor([...P.D0.timed, ...P.D0.runs], fl), evW: W.map((w) => evFor([...w.timed, ...w.runs], wdName(w.d))) });
-  const chips = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_FR ? frCap(wdName(w.d)) : wdName(w.d)]) : [[`#weekend`, mdLabel(P.label)]]), ...(A.both.length ? [["#open", W.length > 1 ? F("Open all weekend", "Tout le week-end", "Das ganze Wochenende", "Het hele weekend", "Tutto il weekend", "Todo el fin de semana", "Todo o fim de semana") : F("Also open", "À voir aussi", "Außerdem geöffnet", "Ook open", "Aperti anche", "También abierto", "Também aberto")]] : [])];
+  const chips0 = [[`#today`, first], ...(W.length > 1 ? W.map((w) => [`#d${w.d}`, MD_FR ? frCap(wdName(w.d)) : wdName(w.d)]) : [[`#weekend`, mdLabel(P.label)]]), ...(A.both.length ? [["#open", W.length > 1 ? F("Open all weekend", "Tout le week-end", "Das ganze Wochenende", "Het hele weekend", "Tutto il weekend", "Todo el fin de semana", "Todo o fim de semana") : F("Also open", "À voir aussi", "Außerdem geöffnet", "Ook open", "Aperti anche", "También abierto", "Também aberto")]] : [])];
+  const chips = WP ? [...(WP.has.book ? [["#book", "Book"]] : []), ...(WP.has.live ? [["#watch", "Watch live"]] : []), ...chips0, ...(WP.has.trains ? [["#trains", "Trains"]] : []), ...(WP.has.plans ? [["#day-plans", "Day plans"]] : [])] : chips0;
   const tz = L ? L.tz : -300, h1 = WP ? `Christmas Events in ${A.city} This Weekend and Today` : F(`Christmas Events in ${A.city} Today and This Weekend`, frTypo(`Noël ${aC} : que faire aujourd’hui et ce week-end`), `Weihnachten ${frA(A.city)}: Was heute und am Wochenende los ist`, `Kerst ${frA(A.city)}: wat te doen vandaag en dit weekend`, `Natale ${frA(A.city)}: cosa fare oggi e nel weekend`, `Navidad ${frA(A.city)}: qué hacer hoy y este fin de semana`, `Natal ${frA(A.city)}: o que fazer hoje e este fim de semana`);
-  let main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}${WP ? WK_AREA_CSS + wkAreaCss(WP.slugs) : ""}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
+  let main = `<style id="rtt-wk-css">${MD_WK_CSS}${MD_WX_CSS}${WP ? WK_AREA_CSS + wkAreaCss(WP.slugs || []) : ""}</style><div class="rtt-post"><div class="rtt-ag rtt-wk" data-wk-page data-day="${day}" data-tz="${tz}" data-city="${mdEsc(mdText(A.city))}">`
     + `<nav class="rtt-wk__bc" aria-label="${F("Breadcrumb", "Fil d’Ariane", "Brotkrumen-Navigation", "Kruimelpad", "Percorso", "Ruta de navegación", "Navegação estrutural")}">${MD_ES ? `<a href="/christmas-events/navidad-con-ninos-espana">Navidad en España</a>` : MD_PT ? `<a href="/christmas-events/natal-com-criancas-portugal">Natal em Portugal</a>` : MD_IT ? `<a href="/christmas-events/natale-con-i-bambini-italia">Natale in Italia</a>` : MD_NL ? `<a href="${NL_HUB[nlCountry(base)][0]}">${NL_HUB[nlCountry(base)][1]}</a>` : MD_DE ? `<a href="${DE_HUB[deCountry(base)][0]}">${DE_HUB[deCountry(base)][1]}</a>` : MD_FR ? `<a href="${frC().hub}">${frC().name}</a>` : `<a href="/christmas-events-for-kids">Christmas events</a>`}<span aria-hidden="true">/</span><a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>${F("Today and this weekend", "Aujourd’hui et ce week-end", "Heute und am Wochenende", "Vandaag en dit weekend", "Oggi e questo weekend", "Hoy y este fin de semana", "Hoje e este fim de semana")}</span></nav>`
     + `<h1 class="rtt-wk__h1">${h1}</h1>`
     + `<p class="rtt-ag__sum" data-md-sum><time datetime="${stamp}">${F(`Updated ${mdClock(nm)}, ${mdLongNoYear(day)}, ${A.city} time.`, `Mis à jour le ${mdLongNoYear(day)} à ${mdClock(nm)} (heure ${frC().tz}).`, `Aktualisiert am ${mdLongNoYear(day)} um ${mdClock(nm)} (Ortszeit).`, `Bijgewerkt op ${mdLongNoYear(day)} om ${mdClock(nm)} (lokale tijd).`, `Aggiornato ${mdLongNoYear(day)} alle ${mdClock(nm)} (ora italiana).`, `Actualizado el ${mdLongNoYear(day)} a las ${mdClock(nm)} (hora local).`, `Atualizado ${mdLongNoYear(day).replace(/^(\S+)/, (w) => (/^(?:sábado|domingo)/.test(w) ? "no " : "na ") + w)} às ${mdClock(nm)} (hora local).`)}</time> ${A.sum}</p>`
     + wxHtml + mdLiveCta()
     + `<nav class="rtt-wk__nav" aria-label="${F("On this page", "Sur cette page", "Auf dieser Seite", "Op deze pagina", "In questa pagina", "En esta página", "Nesta página")}">${chips.map((c) => `<a href="${c[0]}">${c[1]}</a>`).join("")}<button type="button" class="rtt-wk__free" data-wk-free aria-pressed="false">${F("Free only", "Gratuit uniquement", "Nur kostenlose", "Alleen gratis", "Solo gratis", "Solo gratis", "Só grátis")}</button></nav>`
-    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS) + (WP && WP.slugs.length ? WK_AREA_JS : "");
+    + body + `</div></div>${mdEvFromJs("today", mdText(A.city))}<script type="application/json" id="rtt-wk-plan" data-city="${base.split("/").pop()}">${JSON.stringify(planData).replace(/</g, "\\u003c")}</script>` + (MD_FR ? MD_WK_JS_FR : MD_DE ? MD_WK_JS_DE : MD_NL ? MD_WK_JS_NL : MD_IT ? MD_WK_JS_IT : MD_ES ? MD_WK_JS_ES : MD_PT ? MD_WK_JS_PT : MD_WK_JS) + (WP ? WK_AREA_JS : "");
   // Dec 7 2026: a moved page carries the city page's own trail (hub > state > city) and ends at This weekend
   const WCR = WP ? wkCrumbs(html) : null;
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
@@ -4460,34 +4484,41 @@ async function mdGeo(html, path, ctx, env) {
    only drops its section: plans and search opens of the last 7 days (rally-offers: plan_counts, search_picks), the
    partner experiences near the city with open spots on the weekend days (offers, offer_avail), and the venues' videos
    on Christmas Live for the city. */
-async function wkData(base, env, day) {
+async function wkData(base, env, day, ctx) {
   const C = WK_CITY[base], db = env && env.OFFERS_DB; if (!C) return null;
   const cap = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 900))]);
   const wd = mdDate(day).getUTCDay(), sat = wd === 0 ? mdAddDays(day, 6) : wd === 6 ? day : mdAddDays(day, 6 - wd), wkDays = [sat, mdAddDays(sat, 1)];
   const q = (sql, ...b) => (db ? db.prepare(sql).bind(...b).all().then((r) => r.results || []) : Promise.resolve([]));
-  const [plans, opens, offs, live] = await Promise.all([
+  const OFF_SQL = `SELECT o.id, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
+      FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.status = 'live' AND a.open_days > 0 AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`;
+  const [plans, opens, offs, live, troffs, T] = await Promise.all([
     cap(q(`SELECT slug, SUM(n) n FROM plan_counts WHERE day >= date('now','-7 days') GROUP BY slug ORDER BY n DESC LIMIT 300`)),
     cap(q(`SELECT q, url, SUM(n) n FROM search_picks WHERE day >= date('now','-7 days') AND url LIKE '/christmas-events/%' GROUP BY q, url ORDER BY n DESC LIMIT 800`)),
     cap(q(`SELECT o.id, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.status = 'live' AND a.open_days > 0 AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'
       AND o.lat BETWEEN ?1 AND ?2 AND o.lng BETWEEN ?3 AND ?4 LIMIT 120`, C.lat - C.r, C.lat + C.r, C.lng - C.r * 1.4, C.lng + C.r * 1.4)),
-    cap(fetch(`https://rally-social.billowing-wave-c5de.workers.dev/api/live?limit=30&hub=${encodeURIComponent(C.hub)}`, { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => (r.ok ? r.json() : null)))
+    cap(fetch(`https://rally-social.billowing-wave-c5de.workers.dev/api/live?limit=30&hub=${encodeURIComponent(C.hub)}`, { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => (r.ok ? r.json() : null))),
+    cap(q(OFF_SQL + ` AND (' ' || o.kinds || ' ') LIKE '% train %' AND o.lat BETWEEN ?1 AND ?2 AND o.lng BETWEEN ?3 AND ?4 LIMIT 60`, C.lat - 1.3, C.lat + 1.3, C.lng - 1.8, C.lng + 1.8)),
+    ctx ? cap(Promise.resolve(getTrains(ctx, env))) : Promise.resolve(null)
   ]);
   const slug = (u) => (String(u || "").match(/^\/christmas-events\/([a-z0-9-]+)\/?$/) || [])[1] || "";
   const op = new Map(), qs = new Map();
   for (const r of opens || []) { const s = slug(r.url); if (!s) continue; op.set(s, (op.get(s) || 0) + r.n); const k = String(r.q || "").trim(); if (k) { const o = qs.get(k) || { q: k, s, n: 0 }; o.n += r.n; qs.set(k, o); } }
   const dayIdx = (b, d) => Math.round((mdDate(d) - mdDate(b)) / 864e5);
-  const seen = new Set(), offers = [];
-  for (const o of (offs || []).map((o) => ({ ...o, mi: Math.hypot((o.lat - C.lat) * 69, (o.lng - C.lng) * 52) })).sort((a, b) => a.mi - b.mi)) {
+  const pickOffers = (rows, n, skip) => { const seen = new Set(skip || []), offers = [];
+  for (const o of (rows || []).map((o) => ({ ...o, mi: Math.hypot((o.lat - C.lat) * 69, (o.lng - C.lng) * 52) })).sort((a, b) => (!!b.img - !!a.img) || a.mi - b.mi)) {
     const co = o.co || o.id; if (seen.has(co)) continue;
     const days = wkDays.filter((d) => { const i = dayIdx(o.base || d, d); return o.mask && i >= 0 && o.mask[i] === "1"; });
     if (!days.length) continue; seen.add(co);
     const cur = String(o.cur || "USD").toUpperCase(), price = o.pt || (o.lo > 0 ? `From ${cur === "USD" ? "$" + Math.round(o.lo) : Math.round(o.lo) + " " + cur}${o.bs === "group" ? " per group" : ""}` : "");
     offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days,
-      img: o.img ? (/^https?:/.test(o.img) ? o.img : "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img) : "" });
-    if (offers.length >= 6) break;
+      img: o.img ? (/^https?:/.test(o.img) ? o.img : "https://cdn.filestackcontent.com/resize=width:600,height:400,fit:crop/" + o.img) : "", co });
+    if (offers.length >= n) break;
   }
-  return { plans: [...(plans || [])].map((r) => [r.slug, r.n]), opens: [...op.entries()], qs: [...qs.values()].sort((a, b) => b.n - a.n), offers, live: (live && live.posts) || [] };
+  return offers; };
+  const trains = pickOffers(troffs, 3), offers = pickOffers((offs || []).filter((o) => !trains.some((x) => x.id === o.id)), 6, trains.map((x) => x.co));
+  let trainsHtml = ""; try { if (T) trainsHtml = trWeekendNearHtml({ lat: C.lat, lng: C.lng, city: C.city || "New York City" }, T, wkDays, { metro: C.metro, n: 6 }); } catch (e) { console.log("wk trains", e && e.message); }
+  return { plans: [...(plans || [])].map((r) => [r.slug, r.n]), opens: [...op.entries()], qs: [...qs.values()].sort((a, b) => b.n - a.n), offers, trains, trainsHtml, live: (live && live.posts) || [] };
 }
 async function serveWeekend(base, path, request, ctx, env) {
   const key = `https://rtt-heal.internal${path}?t=${Math.floor(Date.now() / 6e5)}&b=${BUILD}`, head = request.method === "HEAD";
@@ -4498,7 +4529,7 @@ async function serveWeekend(base, path, request, ctx, env) {
   // Dec 4 2026: no city page to build from (Squarespace refusing the Worker and no saved copy yet): send the visitor to
   // the city page for now, not a 404; that visit saves the copy (healed) and the next request here is built from it
   if (!h) return new Response(null, { status: 302, headers: { location: SITE_ORIGIN + base, "cache-control": "no-store", "x-rtt-wk": "to-city" } });
-  let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday()); } catch (e) { console.log("weekend data", e && e.message); } }
+  let xd = null; if (wkNewBase(base)) { try { const L = mdLocalNow(h.html); xd = await wkData(base, env, L ? L.day : refToday(), ctx); } catch (e) { console.log("weekend data", e && e.message); } }
   let page = null; try { page = mdWeekendPage(h.html, base, sv, wx, xd); } catch (e) { console.log("weekend page", e && e.message); }
   if (!page) return new Response("Not found", { status: 404 });
   try { const ix = await getIndex(ctx), en = ix && ix.byPath.get(base), hl = en ? mdWkHreflang(en.links, base) : ""; if (hl) page = page.replace("</head>", hl + "</head>"); } catch (e) { }
