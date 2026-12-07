@@ -2559,8 +2559,8 @@ var TR_SHARE = `<style id="rtt-share-css">.rtt-rh__share{position:absolute;top:1
 .rtt-shm a,.rtt-shm button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;color:#2b2622!important;font:700 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
 .rtt-shm a:hover,.rtt-shm button:hover{background:#f6f1e8}.rtt-shm a:focus-visible,.rtt-shm button:focus-visible{outline:3px solid #b8322a;outline-offset:-2px}
 .rtt-shm i{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 "Nunito",sans-serif;font-style:normal;color:#fff;background:#2b2622}
-.rtt-toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9500;max-width:min(92vw,420px);padding:12px 18px;border-radius:14px;background:#2f5d46;color:#fff;font:700 14px/1.4 "Nunito",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
-.rtt-toast.is-on{opacity:1}@media (min-width:761px){.rtt-toast{bottom:24px}}
+.rtt-toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9500;max-width:420px;visibility:hidden;padding:12px 18px;border-radius:14px;background:#2f5d46;color:#fff;font:700 14px/1.4 "Nunito",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.rtt-toast.is-on{opacity:1;visibility:visible}@media (min-width:761px){.rtt-toast{bottom:24px}}
 @media (prefers-reduced-motion:reduce){.rtt-toast{transition:none}}</style>
 <script id="rtt-share-js">(function(){var M=document.querySelector("[data-rmeta]");if(!M||window.__rttShare)return;window.__rttShare=1;
 function g(k){return M.getAttribute("data-"+k)||""}var ride=g("ride"),T=document.querySelector("[data-toast]"),tt;
