@@ -58,7 +58,7 @@ t("home page: the find band at the start of the first section's content, once, w
       class="content"
     ><div data-fluid-engine="true">Book</div></div></div></section></section></article></main></body></html>`;
   const o = homeFind(home, { events: 30207, cities: 3526, countries: 111 });
-  assert.match(o, /30,000\+ Christmas events in 3,500\+ cities and 111 countries, plus Christmas trains and experiences to book\./);
+  assert.match(o, /30,000\+ Christmas events in 3,500\+ cities and 111 countries<span class="rtt-fb__x">, plus Christmas trains and experiences to book<\/span>\./);
   assert.equal(homeLine(null), "Christmas events, Christmas trains and experiences to book, around the world.", "no numbers when the counts are missing");
   assert.ok(o.indexOf('class="rtt-fb"') > o.indexOf('class="content"') && o.indexOf('class="rtt-fb"') < o.indexOf("Book"), "above the book, inside the section");
   assert.match(o, /<section class="rtt-fb" aria-labelledby="rtt-fb-h">/); assert.match(o, /<h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you<\/em><\/h2>/);

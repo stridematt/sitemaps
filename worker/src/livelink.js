@@ -121,6 +121,10 @@ const HOME_CSS = `<style id="rtt-fb-css">
 .rtt-fb__chips a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff!important;font-size:14.5px;font-weight:700;white-space:nowrap;text-decoration:none!important;-webkit-tap-highlight-color:transparent}
 .rtt-fb__chips a:hover{background:rgba(255,255,255,.15)}.rtt-fb__chips a:focus-visible{outline:3px solid #f2c14e;outline-offset:2px}
 @media (max-width:640px){.rtt-fb{padding:22px 16px 22px;margin-bottom:20px}.rtt-fb__h{font-size:26px}.rtt-fb__p{font-size:14.5px}.rtt-fb .rtt-find{margin-top:16px}.rtt-fb__chips{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;margin:12px -16px 0;padding:0 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.rtt-fb__chips::-webkit-scrollbar{display:none}.rtt-fb__chips li{flex:none}}
+/* the book hero slides its watercolor up under the header on phones and tablets (margin-top: -var(--rh-top)); with the band
+   in that spot, the art starts right under the band instead of over it */
+@media (max-width:900px){.rtt-fb{margin-bottom:0}.rh-hero__art{margin-top:0!important}}
+@media (max-width:640px){.rtt-fb__x{display:none}}
 @media (forced-colors:active){.rtt-fb__chips a{border-color:ButtonText}}
 @media print{.rtt-fb{display:none}}
 </style>`;
@@ -134,7 +138,7 @@ export function homeLine(N) {
   const e = Number(N && N.events) || 0, c = Number(N && N.cities) || 0, k = Number(N && N.countries) || 0;
   if (e < 1000 || c < 100 || k < 10) return "Christmas events, Christmas trains and experiences to book, around the world.";
   const fmt = (n) => n.toLocaleString("en-US");
-  return `${fmt(fbDown(e, 1000))}+ Christmas events in ${fmt(fbDown(c, 100))}+ cities and ${k} countries, plus Christmas trains and experiences to book.`;
+  return `${fmt(fbDown(e, 1000))}+ Christmas events in ${fmt(fbDown(c, 100))}+ cities and ${k} countries<span class="rtt-fb__x">, plus Christmas trains and experiences to book</span>.`;
 }
 export function homeFind(html, N) {
   const out = String(html || "");
