@@ -1811,11 +1811,11 @@
   "qa": [
    [
     "When is the Santa Express at Northern Central Railway in 2026?",
-    "From December 5, 2026, on December 5 and 6, 11 to 13, 18 to 20, and 22 and 23, boarding at the Historic New Freedom Train Station, 117 North Front Street, New Freedom."
+    "Still to come: December 11 to 13, 18 to 20, and 22 and 23, 2026, boarding at the Historic New Freedom Train Station, 117 North Front Street, New Freedom."
    ],
    [
     "How much is the Northern Central Railway Santa Express?",
-    "$44.99 for adults 12 and up and $29.99 for children 2 to 12, including a $3 preservation fee."
+    "$44.99 for adults 13 and up and $29.99 for children 2 to 12, in any car, including a $3 preservation fee."
    ],
    [
     "How long is the New Freedom Santa train?",
@@ -1931,7 +1931,8 @@
       "Two restrooms (not wheelchair accessible)",
       "Book this car for a wheelchair or walker; chairs up to 23 inches wide",
       "Coal stove heat"
-     ]
+     ],
+     "child_ages": "2 to 12"
     },
     {
      "name": "New Freedom car",
@@ -1945,7 +1946,8 @@
       "Restrooms are a walk to the Anderson car"
      ],
      "photo": "pa-newfreedom-v2-6",
-     "photo_alt": "Plush red walkover seats inside the New Freedom car"
+     "photo_alt": "Plush red walkover seats inside the New Freedom car",
+     "child_ages": "2 to 12"
     },
     {
      "name": "Abraham Lincoln car",
@@ -1958,7 +1960,8 @@
       "Restrooms are a walk to the Anderson car"
      ],
      "photo": "pa-newfreedom-v2-7",
-     "photo_alt": "Green upholstered seats inside the Abraham Lincoln car"
+     "photo_alt": "Green upholstered seats inside the Abraham Lincoln car",
+     "child_ages": "2 to 12"
     },
     {
      "name": "South Branch car",
@@ -1970,7 +1973,8 @@
       "Seats up to 36",
       "Windows closed in cold weather",
       "Coal stove heat"
-     ]
+     ],
+     "child_ages": "2 to 12"
     }
    ]
   },

@@ -82,6 +82,9 @@ answers fast bursts with a security check and HTTP 429):
   ride's photo files are now copied into R2 ahead of time: `/christmas-train-rides/photos/warm/<ride id>` copies
   any missing file and reports what is in R2, and each ride page does the same in the background once a day. A
   missing photo is no longer cached as a 404 for five minutes.
+- L26 (page 40): a seat card with adult and child prices shows "child 3 to 12" unless the card sets `child_ages`;
+  New Freedom's note said 2 to 12 while every card said 3 to 12. Check the child ages on the cards against the note
+  and the listing.
 
 ## Pages
 
@@ -456,3 +459,12 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/christmas-
 - **Fixed (L8):** "When is it" listed December 5 and 6; now the days still to come.
 - Noted for later: the picker shows six times on each day, a mix of the Saturday evening programs and the daytime
   sessions; the booking calendar is the source for exact times.
+
+### 40. New Freedom, Santa Express (Northern Central Railway of York)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-new-freedom
+- Schema, 12 photos (hero: Santa in a coach full of families), video, referral links, one h1, no sideways scroll,
+  next train Fri Dec 11 (52 departures on 8 days), seat cards with car photos: pass. Title "New Freedom Christmas
+  Train 2026: From $29.99".
+- **Fixed (L26):** every seat card said "child 3 to 12"; the listing sells child tickets for 2 to 12.
+- **Fixed (L8, L14):** "When is it" listed December 5 and 6; the price answer said adults "12 and up" (the listing
+  says 13). Both now match the listing.
