@@ -2603,6 +2603,23 @@ file=ride+"-"+p.d+".ics",blob=URL.createObjectURL(new Blob([ics],{type:"text/cal
 menu(b,"Add "+p.label+" to your calendar",[{k:"A",c:"#2b2622",t:"Apple Calendar",href:blob,dl:file,go:function(){ga("train_add_calendar",{type:"ics_apple"});toast("Opening your calendar. Booking still happens on the railroad's page.")}},{k:"G",c:"#1a73e8",t:"Google Calendar",href:gUrl,blank:1,go:function(){ga("train_add_calendar",{type:"google"})}},{k:"O",c:"#0f6cbd",t:"Outlook",href:oUrl,blank:1,go:function(){ga("train_add_calendar",{type:"outlook"})}},{k:"<svg viewBox=\\"0 0 24 24\\" width=\\"16\\" height=\\"16\\"><path d=\\"M12 4v11M7 10l5 5 5-5M5 20h14\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\"/></svg>",c:"#6b5d52",t:"Other calendar (.ics file)",href:blob,dl:file,go:function(){ga("train_add_calendar",{type:"ics"});toast("Saved. Open the file to add it to your calendar.")}}])}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share],[data-pk-share]");if(b){e.preventDefault();share(b);return}var c=e.target.closest&&e.target.closest("[data-pk-cal]");if(c){e.preventDefault();cal(c)}});
 })();</script>`;
+// Dec 7 2026 (Matt: keep families on the site while they book): FareHarbor's own Lightframe, the booking overlay FHDN
+// affiliates are given. The script loads after the page (or on the first tap) and only our FareHarbor booking links
+// open in it; the referral tags ride in the link, so the commission is tracked as before. Until it loads, a link opens
+// FareHarbor in a new tab as it always did. Wider screens only: on a phone FareHarbor replaces the page instead of
+// opening an overlay, and its close button does not come back (tested Dec 7), so phones keep the new tab, which leaves
+// the ride page open behind it. A ride turns it on with "lightframe": true in its story.
+var TR_LF = `<script id="rtt-lf-js">(function(){if(window.__rttLf)return;window.__rttLf=1;
+var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
+if(!document.querySelector(SEL)||!matchMedia("(min-width:761px)").matches)return;
+function setup(){if(!window.FH||!FH.autoLightframe)return;[].forEach.call(document.querySelectorAll(SEL),function(a){a.classList.add("rtt-fhlf")});
+FH.autoLightframe({className:"rtt-fhlf",callback:function(a){var d=document.querySelector("dialog[open]");if(d)d.close();
+var from=a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link",R=document.querySelector("[data-pk]"),o={ride:ride,from:from,lightframe:"overlay"};
+if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
+try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}}})}
+function go(){if(started)return;started=1;if(window.FH){setup();return}var s=document.createElement("script");s.src="https://fareharbor.com/embeds/api/v1/";s.async=true;s.onload=setup;document.body.appendChild(s)}
+["pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
+if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();</script>`;
 // the calendar event's place: station, street when known, then the town (once)
 function trCalLoc(t) {
   const town = String(t.town || "").split(" to ")[0], st0 = String(t.station || ""), street = trAddress(t).streetAddress || "";
@@ -2875,7 +2892,7 @@ ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Ch
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", trEsc(trLivePeek(t, sn)), `<div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
 ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(faq.length, "question")} families ask about ${trEsc(nmB)}`, `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
 ${order.length > 2 && prev && next && prev !== t ? `<nav class="rtt-wk__nx" aria-label="More ${trEsc(sn)} Christmas trains"><a href="${trEsc(prev.page)}" rel="prev"><small>← ${trEsc(prev.town || sn)}</small><b>${trEsc(trShortName(prev))}</b></a><a href="${trEsc(next.page)}" rel="next"><small>${trEsc(next.town || sn)} →</small><b>${trEsc(trShortName(next))}</b></a></nav>` : ""}<nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>${trEsc(trV(t, "ke1", [`See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${sn}`, `Compare ${trShortName(t)} with every ${sn} Christmas train`, `${sn}: ${trPlural((T.byState.get(t.state) || []).length, "holiday train")} side by side`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(trV(t, "ke2", [`${sn} Christmas trains running today and this weekend`, `What runs near ${t.town || sn} this Saturday and Sunday`, `This weekend's ${sn} train times, sold-out days included`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
-${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trShareMeta(t, own)}`;
+${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trShareMeta(t, own)}${!off && t.fhdn && own && own.lightframe ? TR_LF : ""}`;
   const ev = trEvent(t, day, url);
   if (img) ev.image = img.objs;
   // each departure shows the ride's card images too (Google lists image for every Event)
