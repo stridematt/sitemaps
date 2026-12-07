@@ -11281,7 +11281,7 @@
    "museum": null,
    "lat": 41.67685,
    "lng": -73.08301,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-santa-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-santa-v2-4-1206.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/santa-express-thomaston",
    "sched": {
@@ -11556,8 +11556,16 @@
     "media": {
      "credit": "Railroad Museum of New England",
      "credit_url": "https://www.rmne.org/",
-     "social": "ct-thomaston-santa-v2-social",
+     "social": "ct-thomaston-santa-v2-social2",
      "photos": [
+      {
+       "file": "ct-thomaston-santa-v2-4",
+       "w": 1206,
+       "h": 789,
+       "max": 1206,
+       "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
+       "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
+      },
       {
        "file": "ct-thomaston-santa-v2-1",
        "w": 1500,
@@ -11579,14 +11587,6 @@
        "max": 1024,
        "alt": "Santa with arms spread wide smiling inside a rail car strung with Christmas lights",
        "cap": "Santa greets passengers inside a decorated car."
-      },
-      {
-       "file": "ct-thomaston-santa-v2-4",
-       "w": 1206,
-       "h": 789,
-       "max": 1206,
-       "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
-       "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
       },
       {
        "file": "ct-thomaston-santa-v2-5",
@@ -22982,7 +22982,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-v2-2-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-v2-1-1280.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23178,8 +23178,15 @@
     "media": {
      "credit": "Kentucky Railway Museum",
      "credit_url": "https://kyrail.org/",
-     "social": "ky-new-haven-evening-v2-social2",
+     "social": "ky-new-haven-evening-v2-social3",
      "photos": [
+      {
+       "file": "ky-new-haven-evening-v2-1",
+       "w": 1600,
+       "h": 841,
+       "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
+       "cap": "The conductor checks tickets on a decorated car."
+      },
       {
        "file": "ky-new-haven-evening-v2-2",
        "w": 800,
@@ -23187,13 +23194,6 @@
        "max": 800,
        "alt": "Santa, Mrs. Claus and a man in a conductor's uniform standing beside a silver passenger car",
        "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
-      },
-      {
-       "file": "ky-new-haven-evening-v2-1",
-       "w": 1600,
-       "h": 841,
-       "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
-       "cap": "The conductor checks tickets on a decorated car."
       },
       {
        "file": "ky-new-haven-evening-v2-3",
@@ -57267,7 +57267,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-2-1280.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57426,21 +57426,21 @@
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
      "credit_url": "https://www.tvrail.com/",
-     "social": "tn-chattanooga-holiday-lights-train-v2-social",
+     "social": "tn-chattanooga-holiday-lights-train-v2-social2",
      "photos": [
-      {
-       "file": "tn-chattanooga-holiday-lights-train-v2-1",
-       "w": 1600,
-       "h": 1200,
-       "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
-       "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
-      },
       {
        "file": "tn-chattanooga-holiday-lights-train-v2-2",
        "w": 1600,
        "h": 842,
        "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform sign at night",
        "cap": "A coach trimmed in colored lights at the East Chattanooga platform."
+      },
+      {
+       "file": "tn-chattanooga-holiday-lights-train-v2-1",
+       "w": 1600,
+       "h": 1200,
+       "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
+       "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
       },
       {
        "file": "tn-chattanooga-holiday-lights-train-v2-3",

@@ -681,8 +681,15 @@
   "media": {
    "credit": "Kentucky Railway Museum",
    "credit_url": "https://kyrail.org/",
-   "social": "ky-new-haven-evening-v2-social2",
+   "social": "ky-new-haven-evening-v2-social3",
    "photos": [
+    {
+     "file": "ky-new-haven-evening-v2-1",
+     "w": 1600,
+     "h": 841,
+     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
+     "cap": "The conductor checks tickets on a decorated car."
+    },
     {
      "file": "ky-new-haven-evening-v2-2",
      "w": 800,
@@ -690,13 +697,6 @@
      "max": 800,
      "alt": "Santa, Mrs. Claus and a man in a conductor's uniform standing beside a silver passenger car",
      "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
-    },
-    {
-     "file": "ky-new-haven-evening-v2-1",
-     "w": 1600,
-     "h": 841,
-     "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
-     "cap": "The conductor checks tickets on a decorated car."
     },
     {
      "file": "ky-new-haven-evening-v2-3",

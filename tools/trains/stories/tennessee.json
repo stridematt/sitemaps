@@ -285,21 +285,21 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-chattanooga-holiday-lights-train-v2-social",
+   "social": "tn-chattanooga-holiday-lights-train-v2-social2",
    "photos": [
-    {
-     "file": "tn-chattanooga-holiday-lights-train-v2-1",
-     "w": 1600,
-     "h": 1200,
-     "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
-     "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
-    },
     {
      "file": "tn-chattanooga-holiday-lights-train-v2-2",
      "w": 1600,
      "h": 842,
      "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform sign at night",
      "cap": "A coach trimmed in colored lights at the East Chattanooga platform."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-v2-1",
+     "w": 1600,
+     "h": 1200,
+     "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
+     "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
     },
     {
      "file": "tn-chattanooga-holiday-lights-train-v2-3",

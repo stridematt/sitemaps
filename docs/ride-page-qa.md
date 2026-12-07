@@ -91,6 +91,9 @@ answers fast bursts with a security check and HTTP 429):
 - L28 (page 46): FareHarbor item numbers in a source list can point at a different product. The dinner train's
   "December 5, 6, 7, 12, 13, 14" came from item 275421, which is the Valentine's Dinner Train (February 5 to 14).
   Confirm the item's own title on the booking page before taking dates from it.
+- L29 (page 47): two pages must not lead with the same photo. The Holiday Lights Train had the North Pole Limited's
+  hero; a sweep of all 64 heroes found two more pairs (New Haven brunch and evening, Thomaston lights and Santa).
+  Each second page now leads with its own photo and a new share image.
 
 ## Pages
 
@@ -522,3 +525,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/christmas-din
   Christmas Dinner Train calendar on December 7: tables only on December 11; 13, 18 to 22, 27, 30 and January 3
   full; no trains on December 10 or 12 (removed from the calendar data). The wrong source link is gone.
 - **Fixed:** the page said sold out for now; December 11 is open again.
+
+### 47. Chattanooga, Holiday Lights Train (Tennessee Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/tennessee/holiday-lights-train-chattanooga
+- Schema, 9 photos, video, referral links, one h1, no sideways scroll, every date December 26 to January 10 in the
+  picker, no Santa chip (correct, no Santa): pass. Title "Chattanooga Christmas Train 2026: Holiday Lights From $17".
+- **Fixed (L29):** hero was the same photo as the North Pole Limited's; now the lit car at the East Chattanooga
+  platform. Sweep: New Haven evening now leads with the conductor punching a family's ticket (the brunch keeps
+  Santa), and Thomaston Santa leads with Santa beside a boy in antlers (the lights train keeps locomotive 2019).
