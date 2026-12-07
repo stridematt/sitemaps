@@ -94,6 +94,9 @@ answers fast bursts with a security check and HTTP 429):
 - L29 (page 47): two pages must not lead with the same photo. The Holiday Lights Train had the North Pole Limited's
   hero; a sweep of all 64 heroes found two more pairs (New Haven brunch and evening, Thomaston lights and Santa).
   Each second page now leads with its own photo and a new share image.
+- L30 (page 51): the build's sold-out rule treated "unavailable" as "available", so a ticket line reading "Sold out:
+  ... was unavailable" would not mark the ride sold out. Fixed in build_trains.py with a lookbehind. Knoxville's new
+  line had the same words.
 
 ## Pages
 
@@ -556,3 +559,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/west-virginia/north-pol
   days: pass. Booking item confirmed as "North Pole Express, Standard Coach" (L28).
 - **Fixed (L8):** lede and "When is it" started at December 4; now the days still to come, all open on the
   December 7 calendar, and the answer says no trains run December 24 to 26.
+
+### 51. North Freedom, Santa Express (Mid-Continent Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/wisconsin/santa-express-north-freedom
+- Schema, 6 photos (hero: Santa and Mrs. Claus with a family in a lit coach), video, referral links, one h1, no
+  sideways scroll: pass. Booking item confirmed as "Santa Express" (L28).
+- **Fixed (L20):** the lede said sold out but the picker offered 7 departures on December 12 (December 4 data). The
+  December 7 calendar shows December 12 unavailable, so the day is marked sold and the page reads sold out.
+- **Fixed (L14):** no "Santa on board" chip; the Santa flag is now set.
+- **Fixed (L30):** the sold-out rule in the build.
+- **Fixed (L8):** the lede named December 5 and 6 and the Holiday Flyer's December 5; now the December 7 check.

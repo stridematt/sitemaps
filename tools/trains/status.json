@@ -94,11 +94,13 @@
  "wi-north-freedom": {
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
-  "tickets": "On sale: seats on 2 of the 3 days listed; no online seats on December 5 (checked December 4, 2026)",
+  "tickets": "Sold out: the last day, Saturday, December 12, was unavailable on the booking calendar (checked December 7, 2026)",
   "sold_dates": [
-   "2026-12-05"
+   "2026-12-05",
+   "2026-12-06",
+   "2026-12-12"
   ],
   "tiers": [
    [
@@ -119,7 +121,8 @@
   ],
   "price": "Coach: adults 16+ $30; children 3 to 15 $18; 2 and under free. Includes museum display admission.",
   "price_low": 18,
-  "price_high": 30
+  "price_high": 30,
+  "santa": true
  },
  "mt-lewistown": {
   "status": "soldout",

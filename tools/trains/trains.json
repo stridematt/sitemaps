@@ -64075,13 +64075,13 @@
    "price_low": 18,
    "price_high": 30,
    "free": false,
-   "tickets": "On sale: seats on 2 of the 3 days listed; no online seats on December 5 (checked December 4, 2026)",
-   "sold_out": false,
+   "tickets": "Sold out: the last day, Saturday, December 12, was unavailable on the booking calendar (checked December 7, 2026)",
+   "sold_out": true,
    "few_left": false,
    "best_ages": "All ages; infants free",
    "ages": null,
    "book": "https://www.midcontinent.org/train-ride-information/santa-express/",
-   "santa": false,
+   "santa": true,
    "steam": true,
    "evening": false,
    "dinner": false,
@@ -64139,7 +64139,9 @@
     ]
    },
    "sold_dates": [
-    "2026-12-05"
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-12"
    ],
    "tiers": [
     [
@@ -64159,13 +64161,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 23,
    "status_note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "Mid-Continent Railway Museum's Santa Express in North Freedom is sold out for 2026. Its booking calendar showed the remaining dates, December 5, 6 and 12, as unavailable, and the museum's Holiday Flyer, its hot chocolate train without Santa, was also sold out on December 5. If you already have tickets, the notes below cover the day; if not, see the other Wisconsin choices.",
+    "lede": "Mid-Continent Railway Museum's Santa Express in North Freedom is sold out for 2026. When its booking calendar was checked on December 7, the last day, Saturday, December 12, was unavailable. If you already have tickets, the notes below cover the day; if not, see the other Wisconsin choices.",
     "sections": [
      {
       "h": "What the ride is",
@@ -64202,7 +64204,7 @@
     "qa": [
      [
       "Is the Mid-Continent Santa Express sold out?",
-      "Yes. December 5, 6 and 12 were all unavailable when checked."
+      "Yes. On December 7, 2026, the last day, Saturday, December 12, was unavailable in the booking calendar."
      ],
      [
       "How long is the Santa Express at Mid-Continent?",

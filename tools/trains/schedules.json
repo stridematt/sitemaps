@@ -17059,7 +17059,9 @@
 ]
 },
 "sold": [
-"2026-12-05"
+"2026-12-05",
+"2026-12-06",
+"2026-12-12"
 ],
 "tiers": [
 [
@@ -17085,7 +17087,7 @@
 "source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 23
 },
 "wi-east-troy": {
