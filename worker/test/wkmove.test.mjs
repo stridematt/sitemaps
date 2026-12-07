@@ -137,7 +137,7 @@ await t("best experiences to book: photo cards with their open days, marked spon
 });
 await t("watch it live: the city's videos as cards, with a This weekend badge on events on the page", () => {
   const s = wk.slice(wk.indexOf('id="watch"'), wk.indexOf("</section>", wk.indexOf('id="watch"')));
-  assert.ok(s.includes("Watch Christmas in New York City live") && s.includes("See what it is like before you go"));
+  assert.ok(s.includes("Watch Christmas in New York City live") && s.includes("so you know what to expect before you"));
   assert.ok(s.includes('src="https://rally-social.billowing-wave-c5de.workers.dev/t/v1"') && s.includes("Tree Lighting Elsewhere"));
   assert.ok(s.includes("<b>This weekend</b>") && s.includes("@bronxzoo · Dec 5"));
   assert.ok(!wk.includes('data-rtt-live-cta="wk_row"'), "the rows keep their own Watch live badge; no second link");
@@ -189,5 +189,14 @@ await t("trains near the city this weekend: running rides within a drive, with d
   assert.ok(!h.includes("Far Away Train") && !h.includes("Next Week Train"));
   assert.match(h, /Runs both days · about [0-9a-z ]+ by car/);
   assert.ok(h.includes('href="/christmas-train-rides/near/new-york-city"'));
+});
+await t("Matt and Kelsey's own intro under the heading, in their voice and rules", () => {
+  const a = wk.indexOf('<div class="rtt-wk__intro">'), s = wk.slice(a, wk.indexOf("</div>", a));
+  assert.ok(a > wk.indexOf('class="rtt-wk__h1"') && a < wk.indexOf("data-md-sum"));
+  assert.ok(s.includes("We&#39;re Matt and Kelsey Cecil") || s.includes("We're Matt and Kelsey Cecil") || s.includes("We’re Matt and Kelsey Cecil"), s.slice(0, 120));
+  assert.ok(s.includes("the husband and wife behind Rally Takes the Train"));
+  const txt = s.replace(/<[^>]+>/g, " ");
+  assert.ok(!/[\u2013\u2014!]/.test(txt) && !/magical|unforgettable|nestled|in the heart of/i.test(txt));
+  assert.ok(!/\bwe (went|visited|took)\b/i.test(txt), "no visits claimed");
 });
 console.log(n + " weekend move tests passed");
