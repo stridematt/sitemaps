@@ -228,3 +228,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/north-pole-exp
   Mrs. Claus at the car door now leads, and the share image was remade from it (new file name).
 - **Fixed (L8):** lede and "Is it sold out" listed December 5 and 6; now the nights still to come, from the
   December 4 calendar check.
+
+### 18. New Haven, Brunch with Santa (Kentucky Railway Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/kentucky/brunch-with-santa-new-haven
+- Schema, 4 photos (hero: Santa and Mrs. Claus with a conductor at the train), referral links, one h1, no sideways
+  scroll, both Sundays (Dec 13 and 20) still to come, prices $73 and $58: pass. Title "New Haven Brunch with Santa
+  Train 2026: From $58".
+- **Fixed (L10):** the "Santa on board" chip; Santa meets families at the brunch at The Legacy at Log Still, not
+  on the train (status.json `santa: false`).

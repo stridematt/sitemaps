@@ -1333,7 +1333,7 @@
   "status": "update",
   "source": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
   "checked": "2026-12-04",
-  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
+  "note": "Read from the ride's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026. Dec 7 QA: Santa meets families at the brunch, not on the train.",
   "tickets": "On sale: seats on every one of the 2 days listed, December 13 to December 20 (checked December 4, 2026)",
   "price": "Adults $73; children 2 and up $58; reservations required",
   "price_low": 58,
@@ -1349,7 +1349,8 @@
     58.0,
     ""
    ]
-  ]
+  ],
+  "santa": false
  },
  "nm-chama": {
   "status": "update",

@@ -23322,7 +23322,7 @@
    "best_ages": "All ages; child tickets are for ages 2 and up; not wheelchair accessible",
    "ages": null,
    "book": "https://fareharbor.com/embeds/book/kyrail/items/439788/calendar/",
-   "santa": true,
+   "santa": false,
    "steam": false,
    "evening": false,
    "dinner": true,
