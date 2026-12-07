@@ -288,7 +288,7 @@ b.innerHTML = on ? ICON.check + '<span>' + T('on_my_plan') + (b._rpl.length > 1 
 function ldInit(page) {
 var r = ldList(document, page), list = r.list; if (!list.length) return 0;
 list.forEach(function (d) { onPage[d.k] = d; }); pickList = list; cityList = list; curCity = page;
-var cards = document.querySelectorAll('article.c2-card'), used = {};
+var cards = document.querySelectorAll('article.c2-card, li.cg-card'), used = {};
 if (cards.length) {   // Christmas Eve services: a button on each church's card, for that church's services
 [].forEach.call(cards, function (card) {
 var nm = card.querySelector('h4, h3, h2'), name = nm ? nm.textContent.replace(/\s+/g, ' ').trim() : ''; if (!name) return;
