@@ -192,7 +192,9 @@ await t("trains near the city this weekend: running rides within a drive, with d
 });
 await t("Matt and Kelsey's own intro under the heading, in their voice and rules", () => {
   const a = wk.indexOf('<div class="rtt-wk__intro">'), s = wk.slice(a, wk.indexOf("</div>", a));
-  assert.ok(a > wk.indexOf('class="rtt-wk__h1"') && a < wk.indexOf("data-md-sum"));
+  // facts first: the summary and the how-we-keep-it-current line sit between the heading and the intro
+  assert.ok(wk.indexOf('class="rtt-wk__h1"') < wk.indexOf("data-md-sum") && wk.indexOf("data-md-sum") < wk.indexOf('class="rtt-wk__src"') && wk.indexOf('class="rtt-wk__src"') < a);
+  assert.match(wk, /How we keep this current: every event comes from the organizer's own page/);
   assert.ok(s.includes("We&#39;re Matt and Kelsey Cecil") || s.includes("We're Matt and Kelsey Cecil") || s.includes("We’re Matt and Kelsey Cecil"), s.slice(0, 120));
   assert.ok(s.includes("the husband and wife behind Rally Takes the Train"));
   const txt = s.replace(/<[^>]+>/g, " ");
@@ -211,7 +213,7 @@ await t("where to stay: Booking.com searches for the busiest neighborhoods, Satu
   assert.match(wk, /<a href="#stay">Where to stay<\/a>/);
 });
 await t("sharing: a share row under the intro and a share block at the end, every link tagged by network; each day plan can be texted or emailed", () => {
-  const top = wk.slice(wk.indexOf('<div class="rtt-wk__sh rtt-wk__sh--c"'), wk.indexOf("data-md-sum"));
+  const top = wk.slice(wk.indexOf('<div class="rtt-wk__sh rtt-wk__sh--c"'), wk.indexOf('class="rtt-wk__nav"'));
   assert.ok(top.includes("Planning with someone? Send them this weekend's list"));
   for (const k of ["text", "whatsapp", "email", "facebook", "pinterest", "x"]) assert.ok(top.includes(`data-wk-share-to="${k}"`), k);
   assert.ok(top.includes("utm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dwk_share") || top.includes("utm_source%3Dwhatsapp"));
@@ -278,6 +280,11 @@ await t("parents first: intro, date night and the kids question", () => {
   for (const bad of ["magical", "unforgettable", "nestled", "boasts", "in the heart of", " — ", " – ", "!"]) assert.ok(!(wk.match(/<div class="rtt-wk__intro">[\s\S]*?<\/div>/) || [""])[0].includes(bad), bad);
   const qs = nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name);
   assert.ok(qs.some((q) => /best Christmas events for kids/.test(q)) && qs.some((q) => /date night/.test(q)));
+  const ans = Object.fromEntries(nodes(wk).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => [q.name, q.acceptedAnswer.text]));
+  assert.match(ans["What's free for kids in NYC this weekend?"], /\((?:Saturday|Sunday|both days)[^)]*, (?:Manhattan|Brooklyn|Queens|The Bronx|Staten Island)[^)]*, free\)/);
+  assert.match(ans["What can we do in NYC this weekend if it rains?"], /Indoor Christmas events this weekend: .*Nutcracker at Lincoln Center \(Sunday from 3\Wpm, Manhattan/);
+  assert.ok(!/Times Square/.test(ans["What can we do in NYC this weekend if it rains?"]), "outdoor squares are not indoor");
+  assert.match(ans["Where can we go for a Christmas date night in NYC this weekend?"], /Winter Village at Bryant Park \(Saturday until 10\Wpm, Manhattan, free\)/);
   assert.ok(wk.includes("Date night and after dark this weekend"));
 });
 console.log(n + " weekend move tests passed");
