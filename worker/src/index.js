@@ -1579,7 +1579,12 @@ function healServicesGuide(html, sv, path) {
     t = t.replace(TIMED, (all, n, rest) => fmtLike2(n, g.timed) + rest);
     parts[i] = t;
   }
-  const out = parts.join("");
+  let out = parts.join("");
+  // Dec 7 2026 audit: links inside the guide that carry no class of their own (city names in the table, state headings,
+  // links in paragraphs) fell back to the site theme's light grey (#a8a6a1 on white, 2.43:1; WCAG AA needs 4.5:1).
+  // They take the guide's own navy. Only on guide pages (this healer), never site-wide.
+  if (out.indexOf('<div class="cev"') > -1 && out.indexOf('id="rtt-cev-links"') < 0)
+    out = out.replace(/<div class="cev"/, () => '<style id="rtt-cev-links">.cev th a,.cev h2 a,.cev h3 a,.cev p a:not([class]),.cev li a:not([class]){color:#1f2a44}.cev th a{text-decoration:underline;text-underline-offset:2px}</style><div class="cev"');
   return out === html ? null : out;
 }
 __name(healServicesGuide, "healServicesGuide");
@@ -9520,6 +9525,9 @@ __name(serveLlms, "serveLlms");
 /* Dec 1 2026 (owner): duplicate event pages merged into one. The duplicate's card is off its city page; the
    Squarespace page itself stays published but is never served. */
 var RTT_REDIRECTS = {
+  // Dec 7 2026: one Brooklyn parish had two church pages (two ids for Saint Augustine - Saint Francis Xavier). The page with the
+  // parish's street address is kept; its database row has the verified times (tools/ce/data/overlays/new-york-ny.json)
+  "/churches/saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": "/churches/saint-augustine-saint-francis-xavier-brooklyn-ny",
   // Dec 3 2026 (Matt: "merge the duplicate event pages"): same event, same date and place; the page a flagship guide
   // links (or the organiser's own name for the event) is kept
   "/christmas-events/oak-ridge-tree-lighting-ceremony-tn": "/christmas-events/tree-lighting-ceremony-oak-ridge-tn",

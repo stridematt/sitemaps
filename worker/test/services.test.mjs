@@ -120,4 +120,14 @@ t('hub links to the United States country guide (the states are listed by region
   assert.doesNotMatch(healServicesHub(hub, sv), /All of the United States/, 'a hub without the by-state section is left alone');
 });
 
+t('guide pages: links without their own class are readable (no theme grey), added once, only on guide pages', () => {
+  const page = '<html><body><div class="cev"><table><tr><th scope="row"><a href="/christmas-eve-services/albany-ny">Albany</a></th><td>8</td></tr></table></div></body></html>';
+  const path = Object.keys(sv.guides)[0];
+  const o = healServicesGuide(page, sv, path);
+  assert.ok(o);
+  assert.equal((o.match(/id="rtt-cev-links"/g) || []).length, 1);
+  assert.match(o, /\.cev th a,[^{]*\{color:#1f2a44\}/);
+  assert.equal(healServicesGuide(o, sv, path), null, 'nothing more to change the second time');
+});
+
 console.log(`${n} services tests passed`);

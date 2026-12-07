@@ -78,45 +78,6 @@
     }
    ]
   },
-  "plymouth-church-new-york-ny": {
-   "sources": [
-    {
-     "url": "https://plymouthchurch.org/advent-and-christmas",
-     "note": null
-    }
-   ],
-   "services": [
-    {
-     "date": "2026-12-24",
-     "time": "15:00",
-     "end": null,
-     "name": "Christmas Eve Children's Service",
-     "tags": [
-      "family"
-     ],
-     "note": "Livestreamed"
-    },
-    {
-     "date": "2026-12-24",
-     "time": "18:00",
-     "end": null,
-     "name": "The Celebration of Christmas Eve",
-     "tags": [],
-     "note": "Livestreamed"
-    },
-    {
-     "date": "2026-12-24",
-     "time": "22:00",
-     "end": null,
-     "name": "Christmas Eve Candlelight Communion",
-     "tags": [
-      "candlelight",
-      "communion"
-     ],
-     "note": null
-    }
-   ]
-  },
   "prince-of-peace-lutheran-church-new-york-ny": {
    "suppress_reason": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
    "sources": [],
@@ -572,6 +533,44 @@
     }
    ],
    "verified_on": "2026-12-04"
+  },
+  "saint-augustine-saint-francis-xavier-brooklyn-ny": {
+   "verified_on": "2026-12-07",
+   "church": {
+    "area": "Park Slope, Brooklyn",
+    "denomination": "catholic"
+   },
+   "sources": [
+    {
+     "url": "https://sasfx.org/christmas-mass-times",
+     "note": "Read Dec 7, 2026: Christmas Eve Vigil 5:00 PM at Saint Augustine; Midnight Mass 12:00 AM at Saint Francis Xavier with a prelude of sacred Christmas music from 11:00 PM; the Midnight Mass is livestreamed on Facebook and sasfx.org"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Vigil Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "At Saint Augustine, 6th Avenue at Sterling Place"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Prelude of Sacred Christmas Music and Midnight Mass",
+     "tags": [
+      "communion"
+     ],
+     "note": "At Saint Francis Xavier, 6th Avenue at Carroll Street. Music from 11:00 PM, Mass at 12:00 AM. Livestreamed on Facebook and sasfx.org"
+    }
+   ]
+  },
+  "saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": {
+   "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026)."
   }
  }
 }
