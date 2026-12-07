@@ -108,3 +108,9 @@ assert.deepEqual((await (await offersApi(new Request("https://x.test/__rtt/offer
   assert.deepEqual(bad, []);
 }
 console.log("ok offers");
+
+// a time slot opens straight on its booking form; anything that is not a number is ignored
+const rs = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?from=wk_time&a=1982753014"), env, null, now);
+assert.ok(rs.headers.get("location").startsWith("https://fareharbor.com/embeds/book/empirestatecarriageride/items/725436/availability/1982753014/book/?asn=fhdn&asn-ref=rallytakesthetrain-usd"));
+const rx = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/fareharbor%3Aempirestatecarriageride%3A725436?a=../x"), env, null, now);
+assert.ok(rx.headers.get("location").startsWith("https://fareharbor.com/embeds/book/empirestatecarriageride/items/725436/?asn="));
