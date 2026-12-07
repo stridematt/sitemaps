@@ -1796,10 +1796,10 @@
  },
  "in-north-judson": {
   "status": "update",
-  "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
+  "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
   "note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Economy Coach adult (16+)",
@@ -1833,10 +1833,10 @@
  },
  "pa-bellefonte": {
   "status": "update",
-  "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 only one seat was left on the 4 pm train on December 13 and one on the noon train on December 20; every other train, and all of December 19, was waitlist only",
   "note": "The Bellefonte Historical Railroad Society's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult (13+)",
@@ -1856,7 +1856,12 @@
   ],
   "price": "Adults 13 and up $25; children 3 to 12 $18; under 3 free on a lap",
   "price_low": 18,
-  "price_high": 25
+  "price_high": 25,
+  "few_left": true,
+  "sold_dates": [
+   "2026-12-19"
+  ],
+  "santa": true
  },
  "ga-nashville-santa-train": {
   "status": "update",
@@ -1864,10 +1869,10 @@
   "price": "Coach or Club Car: adults (19 to 64) $49; seniors (65+) and military or first responders $47; children 2 to 18 $37; under 2 free. Private PV Caboose for up to 8: $455",
   "price_low": 37,
   "price_high": 455,
-  "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 only the 8:30 am train on December 12 had seats; every other train was waitlist only",
   "note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult, Coach Car (19 to 64)",
@@ -1914,17 +1919,22 @@
     455.0,
     "whole caboose"
    ]
-  ]
+  ],
+  "sold_dates": [
+   "2026-12-13",
+   "2026-12-19"
+  ],
+  "santa": true
  },
  "az-williams": {
   "status": "update",
   "price": "Adults 16 and up $84.99; children 2 to 15 $69.99",
   "price_low": 69.99,
   "price_high": 84.99,
-  "tickets": "On sale: seats on both the 5:30 and 7:30 pm trains every night it runs from December 4 to January 3 (checked December 4, 2026)",
+  "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
   "note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adults (16+)",
@@ -1952,14 +1962,14 @@
   "price": "Every seat $60 for adults and children 2 and up, in the Summit View dome (upper or lower) or the Double Diner cars; infants under 2 free on a lap",
   "price_low": 60,
   "price_high": 60,
-  "tickets": "On sale online only: seats on all eight days, though a few trains are waitlist only (checked December 4, 2026)",
+  "tickets": "On sale online only: all eight remaining days, December 10 to 20, had seats on the booking calendar (checked December 7, 2026)",
   "about": [
    "The Aberdeen Carolina & Western Railway runs the Carolina Christmas Train from 100 Russell Drive in Star, in Montgomery County, on eight December days. Each ride is about 50 minutes of lights, carols and a visit from Santa, with a souvenir cup of hot chocolate and a cookie for every ticket.",
    "Tickets are sold online only, and the railroad cannot change a reservation once it is made, so pick your car and time carefully. Every seat is $60 for anyone 2 and up, and there are no wheelchair accessible cars this year."
   ],
   "note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Summit View Upper, adult (13+)",
@@ -2000,10 +2010,10 @@
  },
  "pa-elizabethtown-santa-express": {
   "status": "update",
-  "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+  "tickets": "On sale online only: on December 7, 2026 December 11, 12, 18, 19 and 26 were waitlist only for every train; on other days the 4:00 pm Santa Express or the 5:00 pm Light Train still had seats, and December 21 to 23 had daytime seats",
   "note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adult (12+)",
@@ -2023,14 +2033,23 @@
   ],
   "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
   "price_low": 25,
-  "price_high": 25
+  "price_high": 25,
+  "sold_dates": [
+   "2026-12-04",
+   "2026-12-11",
+   "2026-12-12",
+   "2026-12-18",
+   "2026-12-19",
+   "2026-12-26"
+  ],
+  "santa": true
  },
  "pa-williamsport-santa-express": {
   "status": "update",
-  "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+  "tickets": "On sale: every listed train on December 12, 13, 19 and 20 had seats (checked December 7, 2026)",
   "note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "People (3 and up)",
@@ -2045,7 +2064,8 @@
   ],
   "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
   "price_low": 14,
-  "price_high": 14
+  "price_high": 14,
+  "santa": true
  },
  "vt-lyndonville-north-pole-express": {
   "status": "soldout",
@@ -2064,10 +2084,10 @@
  "pa-gettysburg-santa-express": {
   "status": "update",
   "few_left": true,
-  "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+  "tickets": "Nearly sold out: on December 7, 2026 the 3 pm train on December 12 and the 4 pm train on December 18 had seats; December 19 and 20 were waitlist only",
   "note": "Gettysburg Scenic Railway's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Adults, 13 and up",
@@ -2097,14 +2117,20 @@
   ],
   "price": "Adults 13 and up $54.99; children 2 to 12, seniors 65 and up and military $46.99; under 2 free with a paying adult",
   "price_low": 46.99,
-  "price_high": 54.99
+  "price_high": 54.99,
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-19",
+   "2026-12-20"
+  ],
+  "santa": true
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",
-  "tickets": "On sale: seats on all 16 nights left, December 5 to 30 (checked December 4, 2026)",
+  "tickets": "On sale: all 15 remaining nights, December 9 to 30, had tickets on the booking calendar (checked December 7, 2026)",
   "note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "General Admission (13 to 64)",

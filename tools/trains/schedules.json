@@ -5022,20 +5022,16 @@
 "2026-12-12": [
 "08:30",
 "11:00",
-"13:30",
-"16:00"
+"13:30"
 ],
 "2026-12-13": [
-"08:30",
-"11:00",
 "13:30",
 "16:00"
 ],
 "2026-12-19": [
 "08:30",
 "11:00",
-"13:30",
-"16:00"
+"13:30"
 ]
 },
 "sold": [
@@ -5086,7 +5082,7 @@
 "source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 12
 },
 "ga-savannah": {
@@ -14429,8 +14425,7 @@
 "10:00",
 "12:00",
 "14:00",
-"16:00",
-"18:00"
+"16:00"
 ],
 "2026-12-19": [
 "10:00",
@@ -14443,11 +14438,12 @@
 "10:00",
 "12:00",
 "14:00",
-"16:00",
-"18:00"
+"16:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-19"
+],
 "tiers": [
 [
 "Child",
@@ -14467,7 +14463,7 @@
 "source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 15
 },
 "pa-titusville": {
@@ -17588,7 +17584,7 @@
 "source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 80
 },
 "pa-williamsport-santa-express": {
@@ -17596,8 +17592,7 @@
 "2026-12-12": [
 "10:00",
 "11:45",
-"13:30",
-"15:15"
+"13:30"
 ],
 "2026-12-13": [
 "10:00",
@@ -17608,7 +17603,8 @@
 "2026-12-19": [
 "10:00",
 "11:45",
-"13:30"
+"13:30",
+"15:15"
 ],
 "2026-12-20": [
 "10:00",
@@ -17637,7 +17633,7 @@
 "source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 15
 },
 "vt-lyndonville-north-pole-express": {
@@ -17724,7 +17720,6 @@
 },
 "sold": [
 "2026-12-05",
-"2026-12-18",
 "2026-12-19",
 "2026-12-20"
 ],
@@ -17757,7 +17752,7 @@
 "source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 5
 },
 "az-cottonwood-holiday-hoedown": {

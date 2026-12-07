@@ -611,3 +611,88 @@ https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-cruz-h
   as "Holiday Lights Train - Standard Class Canopy Covered Cars" (L28).
 - **Fixed (L20):** December 12 showed two open trains; on the December 7 Standard Class calendar it has none.
 - **Fixed (L8):** "When is it" listed December 5 and 6; now the evenings still to come.
+
+### 56. North Judson, Santa Trains (Hoosier Valley Railroad Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santa-trains-north-judson
+- Schema, 7 photos, referral links, one h1, no sideways scroll, Central Time noted, seat cards (Coach, Economy
+  Coach) with First Class marked sold out, picker 10 departures on 2 Saturdays: pass. Booking item confirmed as
+  "Santa Train" (L28); both Saturdays open on December 7.
+- **Fixed (L8):** lede and "When is it" listed December 5; now December 12 and 19.
+- **Kept:** the hero is the decorated private car, which is First Class (sold out). It is the only Christmas photo;
+  the others are summer locomotives, a motor car at night and a plain coach.
+
+### 57. Star, Carolina Christmas Train (Aberdeen Carolina & Western Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen
+- Schema, 10 photos (hero: a lit car with Santa in the end window), referral links, one h1 naming Star, no sideways
+  scroll, three seat cards at $60, picker 26 departures on 8 days: pass. Both booking items (afternoon and evening
+  "Sugar & Spice", morning "Merry & Bright") confirmed and open on all their days on December 7.
+- **Fixed (L22):** the title said "Aberdeen Christmas Train" with no hint that the train boards in Star, 100 Russell
+  Drive. People search "aberdeen christmas train", so the title keeps the word and adds "Boards in Star". The URL
+  keeps "aberdeen"; changing it would lose the page's search history.
+
+### 58. Bellefonte, Candy Cane Express (Bellefonte Historical Railroad Society)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/candy-cane-express-bellefonte
+- Schema, 6 photos (hero: rail diesel cars in lights at the station), referral links, one h1, no sideways scroll:
+  pass. Booking item confirmed as "Candy Cane Express" (L28).
+- **Fixed (L20):** the picker gave a 6 pm train on all three days; the booking calendar and the "When is it" answer
+  have it on December 19 only. Removed from December 13 and 20.
+- **Fixed (L20):** on December 7 December 19 was waitlist only (now marked sold) and the other two days had one
+  seat each (4 pm on the 13th, noon on the 20th). Ticket line, few-left flag and lede now say so.
+
+### 59. Nashville, Georgia, Santa Train (Azalea Sprinter)
+https://www.rallytakesthetrain.com/christmas-train-rides/georgia/santa-train-nashville
+- Schema, 4 photos, referral links, one h1, no sideways scroll, three seat cards (Club Car, Coach, private caboose):
+  pass. Booking item confirmed as "Santa Train" (L28).
+- **Fixed (L20):** the calendar data gave four trains a day; the booking calendar and the "When is it" answer have
+  three on December 12 and 19 and two on December 13. On December 7 only 8:30 am on December 12 had seats, so
+  December 13 and 19 are marked sold and the lede and answer give the December 7 check.
+- **Open:** the picker cannot mark a single departure full, so December 12 still offers 11:00 am and 1:30 pm,
+  which were waitlist only. Worth a per-departure sold flag in the Worker later.
+
+### 60. Williams, The Polar Express (Grand Canyon Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/arizona/polar-express-train-ride-williams
+- Schema, 10 photos (hero: conductor and chef taking a golden ticket), video, referral links, one h1, no sideways
+  scroll, "Runs today" chip, picker 48 departures on 24 nights: pass. Booking item "Polar Express 2026" matches the
+  picker night for night (no trains December 8, 25, 31 or January 1).
+- **Fixed:** the answers had no "When is it" question, the first thing parents ask. Added, with prices.
+
+### 61. Elizabethtown, Santa Express (Stone Gables Estate)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-elizabethtown
+- Schema, 8 photos (hero: Santa waving from a yellow coach), referral links, one h1, no sideways scroll, answers
+  for daytime ($25) and 5:00 pm Light Train ($35): pass. Both booking items confirmed by title (L28).
+- **Fixed (L20):** read both calendars on December 7. A day is full only when both trains are: December 11, 12, 18,
+  19 and 26 (the picker had only 11 and 12). Ticket line updated.
+- **Open (Worker):** at 6:20 pm Eastern the chip still said "Runs today" after the last 5:00 pm train had left,
+  while the picker had already dropped today (L19). The chip checks the day only; it could use the same
+  last-departure test as the picker.
+
+### 62. Williamsport, Santa Express (Williamsport/Lycoming Chamber of Commerce)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-williamsport
+- Schema, 3 photos (hero: Santa, Mrs. Claus and friends at a silver and purple car), referral links, one h1, no
+  sideways scroll: pass. Booking item confirmed as "Santa Express Train Excursions" (L28).
+- **Fixed (L20):** "When is it" promised a 5:00 pm train that is not on the booking calendar, and the picker had the
+  3:15 pm train on December 12 instead of December 19. Both now match the December 7 calendar.
+- **Added:** the free goodie bags for ages 3 to 10 (booking page), a parent question the page did not answer.
+
+### 63. Gettysburg, Santa Express (Gettysburg Scenic Railway)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-gettysburg
+- Schema, 7 photos (hero: Santa greeting a child at night), referral links, one h1, no sideways scroll: pass.
+  Booking item confirmed as "Santa Express" (L28).
+- **Fixed (L20):** December 18 showed sold out; on the December 7 calendar it is open. December 19 and 20 are full.
+- **Fixed (L8):** "When is it" listed December 4 and 5; now the four trains still to come with their times.
+
+### 64. Cottonwood, Holiday Hoedown Christmas Train (Blazin' M Ranch)
+https://www.rallytakesthetrain.com/christmas-train-rides/arizona/holiday-hoedown-christmas-train-cottonwood
+- Schema, 8 photos (hero: the train under lit arches), video, referral links, one h1, no sideways scroll, seat cards
+  (VIP, General Admission with kids 2 to 12), picker 15 nights: pass. Booking item confirmed as "Holiday Hoedown
+  2026" (L28); its calendar matches the picker night for night.
+- **Fixed (L25):** the price answer said kids 3 to 12, against the booking page and the seat card (2 to 12).
+- **Fixed (L8):** "When is it" said 22 nights from November 27; now the 15 nights still to come.
+
+## Round 3 done (pages 34 to 64)
+Every ride page has now had a live check. Open items for Matt:
+- The picker cannot mark one departure full on a day that still has others (page 59). A per-departure sold flag
+  in the Worker would fix it.
+- The "Runs today" chip stays on after the day's last train has left (page 61). It could use the picker's test.
+- Griffith Park has no lights photo large enough for the hero (page 52).
+- The email popup and cookie banner notes from earlier pages still stand.

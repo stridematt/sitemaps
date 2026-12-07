@@ -1992,7 +1992,7 @@
    "price_low": 69.99,
    "price_high": 84.99,
    "free": false,
-   "tickets": "On sale: seats on both the 5:30 and 7:30 pm trains every night it runs from December 4 to January 3 (checked December 4, 2026)",
+   "tickets": "On sale: every remaining night, December 7 to January 3, had tickets on the booking calendar (checked December 7, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages",
@@ -2152,7 +2152,7 @@
    "departures": 56,
    "status_note": "Grand Canyon Railway's FareHarbor calendar for The Polar Express 2026: two trains a night, no trains December 8, 25 and 31 or January 1. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/thetrain/items/728844/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Grand Canyon Railway has run The Polar Express out of Williams for 25 years, and on a busy night as many as 3,000 people are on the property. Trains leave at 5:30 and 7:30 pm from the 1908 Santa Fe depot, in 1923 Pullman coaches that head out into the dark pines to the North Pole and back in about an hour.",
     "sections": [
@@ -2208,6 +2208,10 @@
      }
     ],
     "qa": [
+     [
+      "When is the Polar Express in Williams in 2026?",
+      "Nightly at 5:30 and 7:30 pm through January 3, 2027, except December 8, 25 and 31 and January 1, from the Williams depot. On December 7 every remaining night had tickets. Adults 16 and up are $84.99 and children 2 to 15 are $69.99."
+     ],
      [
       "How early should we get to the Polar Express in Williams?",
       "About 90 minutes before your train. Will call opens at noon in the Williams depot, Santa's Polar Room opens at 3:30 pm, and boarding starts 15 minutes before departure."
@@ -17158,7 +17162,7 @@
    "price_low": 37,
    "price_high": 455,
    "free": false,
-   "tickets": "Nearly sold out: only the 8:30 am train on December 12 had seats; every other train is waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 only the 8:30 am train on December 12 had seats; every other train was waitlist only",
    "sold_out": false,
    "few_left": true,
    "best_ages": "All ages; under 2 ride free",
@@ -17182,20 +17186,16 @@
     "2026-12-12": [
      "08:30",
      "11:00",
-     "13:30",
-     "16:00"
+     "13:30"
     ],
     "2026-12-13": [
-     "08:30",
-     "11:00",
      "13:30",
      "16:00"
     ],
     "2026-12-19": [
      "08:30",
      "11:00",
-     "13:30",
-     "16:00"
+     "13:30"
     ]
    },
    "sold_dates": [
@@ -17250,13 +17250,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 12,
    "status_note": "The Azalea Sprinter's FareHarbor calendar; prices are the same in Coach and the Club Car. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/azaleasprinter/items/667415/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose.",
+    "lede": "The Azalea Sprinter's Santa Train is a two-hour Christmas round trip from Nashville's Farmers Market, 503 East Marion Avenue in Nashville, Georgia, on the old Georgia and Florida Railroad. Every rider gets unlimited hot cocoa, and each family gets one-on-one time with Santa. It runs on three days in December, and the price is the same whichever regular car you choose. On December 7 only the 8:30 am train on Saturday, December 12 still had seats.",
     "sections": [
      {
       "h": "Dates and times",
@@ -17288,7 +17288,7 @@
     "qa": [
      [
       "When is the Azalea Sprinter Santa Train in 2026?",
-      "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. Most trains were waitlist only by December 4."
+      "December 12 at 8:30 am, 11:00 am and 1:30 pm, December 13 at 1:30 and 4:00 pm, and December 19 at 8:30 am, 11:00 am and 1:30 pm, from 503 East Marion Avenue, Nashville, Georgia. On December 7, only the 8:30 am train on December 12 still had seats; the rest were waitlist only."
      ],
      [
       "How much is the Nashville, Georgia Santa Train?",
@@ -20228,7 +20228,7 @@
    "price_low": 20,
    "price_high": 30,
    "free": false,
-   "tickets": "On sale: seats on all three Saturdays; on December 5 the 10 am and noon trains are full (checked December 4, 2026)",
+   "tickets": "On sale: both remaining Saturdays, December 12 and 19, had Coach and Economy Coach seats (checked December 7, 2026); First Class was sold out",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; up to age 2 free on a lap",
@@ -20326,9 +20326,9 @@
    "departures": 25,
    "status_note": "Hoosier Valley's FareHarbor calendar shows December 5 from 2 pm, and every train on December 12 and 19. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/hoosiervalley/items/457853/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 5, 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked, but Coach and Economy Coach were still listed for sale.",
+    "lede": "The Hoosier Valley Railroad Museum runs one-hour Santa Trains from its North Judson depot, 507 Mulberry Street, on Saturdays, with December 12 and 19, 2026 still to come. Trains leave at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time. All the First Class options were sold out when this page was checked on December 7, but both Saturdays still had Coach and Economy Coach seats.",
     "sections": [
      {
       "h": "Prices",
@@ -20374,7 +20374,7 @@
     "qa": [
      [
       "When are the North Judson Santa Trains in 2026?",
-      "Saturdays, December 5, 12 and 19, 2026, at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time, from 507 Mulberry Street, North Judson, Indiana."
+      "Still to come: Saturdays, December 12 and 19, 2026, at 10:00 am, noon, 2:00, 4:00 and 6:00 pm Central Time, from 507 Mulberry Street, North Judson, Indiana."
      ],
      [
       "How much are the Hoosier Valley Santa Train tickets?",
@@ -43055,7 +43055,7 @@
    "price_low": 60,
    "price_high": 60,
    "free": false,
-   "tickets": "On sale online only: seats on all eight days, though a few trains are waitlist only (checked December 4, 2026)",
+   "tickets": "On sale online only: all eight remaining days, December 10 to 20, had seats on the booking calendar (checked December 7, 2026)",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages in family class; the Mix & Mingle car is adults only",
@@ -43163,7 +43163,7 @@
    "guide_town": "Aberdeen",
    "status_note": "The railroad's FareHarbor listings give the Star boarding address, the times, the $60 fare and the 50 minute length; the railroad is named for Aberdeen, but this ride boards in Star. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/acwr/items/459939/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Aberdeen Carolina & Western Railway's Carolina Christmas Train leaves from 100 Russell Drive in Star, a small Montgomery County town about 70 miles east of Charlotte, for a ride of about 50 minutes past strings of lights, with carols in the cars and Santa stopping to visit every family. Each ticket includes a holiday treat with hot cocoa, every child gets a keepsake from Santa, and every seat is $60.",
     "sections": [
@@ -43359,10 +43359,10 @@
     "share_pitch": "A 50-minute ride in vintage dome and dining cars past holiday lights, with carols, Holly the Elf, cocoa and a treat, and Santa stopping by every family with a keepsake for each child.",
     "lightframe": true,
     "seo": {
-     "why": "Search Console, last 90 days: 'aberdeen christmas train 2026' leads (23 impressions, 1 click, position 3.4), then 'carolina christmas train aberdeen nc' (9 impressions, 1 click).",
+     "why": "Search Console, last 90 days: 'aberdeen christmas train 2026' leads (23 impressions, 1 click, position 3.4), then 'carolina christmas train aberdeen nc' (9 impressions, 1 click). December 7, 2026: the railroad is the Aberdeen Carolina & Western, but the train boards in Star, so the title names Star to keep people from driving to Aberdeen.",
      "titles": [
-      "Aberdeen Christmas Train {year}: Carolina Train {from}",
-      "Aberdeen NC Carolina Christmas Train {year}",
+      "Aberdeen Christmas Train {year}: Boards in Star, {from}",
+      "Aberdeen NC Carolina Christmas Train {year}: Boards in Star",
       "Aberdeen Christmas Train {year}: Carolina Christmas Train"
      ],
      "lead": "A 50-minute Christmas train ride with carols, cocoa and Santa visiting every family."
@@ -54389,9 +54389,9 @@
    "price_low": 18,
    "price_high": 25,
    "free": false,
-   "tickets": "On sale: seats on all three days; the 4 pm train on December 19 is waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 only one seat was left on the 4 pm train on December 13 and one on the noon train on December 20; every other train, and all of December 19, was waitlist only",
    "sold_out": false,
-   "few_left": false,
+   "few_left": true,
    "best_ages": "All ages",
    "ages": null,
    "book": "https://bellefontetrain.org/candycane",
@@ -54414,8 +54414,7 @@
      "10:00",
      "12:00",
      "14:00",
-     "16:00",
-     "18:00"
+     "16:00"
     ],
     "2026-12-19": [
      "10:00",
@@ -54428,8 +54427,7 @@
      "10:00",
      "12:00",
      "14:00",
-     "16:00",
-     "18:00"
+     "16:00"
     ]
    },
    "tiers": [
@@ -54450,13 +54448,13 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 15,
    "status_note": "The Bellefonte Historical Railroad Society's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/bellefontetrain/items/583740/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
-    "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19.",
+    "lede": "The Candy Cane Express is the Bellefonte Historical Railroad Society's hour-long Christmas ride from the Bellefonte station at 320 West High Street, run by volunteers on the Nittany and Bald Eagle line. Santa and his friends parade through the cars, and cookies and candy canes are handed out on the way. It runs on three December days, with an evening train on Saturday December 19. It is nearly sold out: on December 7 the booking calendar had one seat left at 4 pm on December 13 and one at noon on December 20, and everything else, including all of December 19, was waitlist only.",
     "sections": [
      {
       "h": "Three days, four or five trains each",
@@ -54611,6 +54609,9 @@
     "Lock Haven",
     2,
     23
+   ],
+   "sold_dates": [
+    "2026-12-19"
    ]
   },
   {
@@ -65588,7 +65589,7 @@
    "price": "$25 for everyone 3 and up; 2 and under free on a parent's lap",
    "price_low": 25,
    "price_high": 25,
-   "tickets": "On sale online only: weekday 4:00 pm trains and every train December 21 to 23 have seats; December 11, 12, 18, 19 and 26 are waitlist only (checked December 4, 2026)",
+   "tickets": "On sale online only: on December 7, 2026 December 11, 12, 18, 19 and 26 were waitlist only for every train; on other days the 4:00 pm Santa Express or the 5:00 pm Light Train still had seats, and December 21 to 23 had daytime seats",
    "best_ages": "All ages; 2 and under ride free on a lap",
    "book": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
    "santa": true,
@@ -65764,11 +65765,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 80,
    "status_note": "Stone Gables Estate's FareHarbor calendars for the Santa Express and the 5:00 pm Christmas Light Train. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Stone Gables Estate's Santa Express is a 45 minute narrated ride on the Harrisburg, Lincoln & Lancaster Railroad, the estate's own line through its 285 acres in Elizabethtown. A replica of an 1868 steam locomotive pulls replica coaches over a new 400 foot wooden trestle while Christmas songs play, and St. Nick comes aboard with a gift for every child.",
     "sections": [
@@ -65990,7 +65991,7 @@
    "price": "$14 a person, ages 3 and up; children 2 and under free on a lap with a lap ticket",
    "price_low": 14,
    "price_high": 14,
-   "tickets": "On sale: seats on all four days, December 12, 13, 19 and 20 (checked December 4, 2026)",
+   "tickets": "On sale: every listed train on December 12, 13, 19 and 20 had seats (checked December 7, 2026)",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
    "santa": true,
@@ -66017,8 +66018,7 @@
     "2026-12-12": [
      "10:00",
      "11:45",
-     "13:30",
-     "15:15"
+     "13:30"
     ],
     "2026-12-13": [
      "10:00",
@@ -66029,7 +66029,8 @@
     "2026-12-19": [
      "10:00",
      "11:45",
-     "13:30"
+     "13:30",
+     "15:15"
     ],
     "2026-12-20": [
      "10:00",
@@ -66051,11 +66052,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 15,
    "status_note": "The Chamber's FareHarbor calendar; trains at 10:00 am, 11:45 am, 1:30 pm and 3:15 pm (no 3:15 pm train on December 19). Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "The Williamsport/Lycoming Chamber of Commerce brings Santa to town by train: a six-car holiday train from the Williamsport Lumber Yards on Rose Street, about an hour out and back, with Santa and his friends visiting every family, holiday music and the story of The Polar Express. Tickets are $14, and children 2 and under ride free on a lap.",
     "sections": [
@@ -66088,7 +66089,7 @@
     "qa": [
      [
       "When is the Williamsport Santa Express in 2026?",
-      "December 12, 13, 19 and 20, 2026, with departures listed at 10:00 am, 11:45 am, 1:30 pm, 3:15 pm and 5:00 pm, from the Williamsport Lumber Yards, 2 Rose Street, Williamsport."
+      "December 12, 13, 19 and 20, 2026, from the Williamsport Lumber Yards, 2 Rose Street, Williamsport. The booking calendar lists trains at 10:00 am, 11:45 am and 1:30 pm each day, plus 3:15 pm on December 13, 19 and 20."
      ],
      [
       "How much is the Williamsport Santa Express?",
@@ -66101,6 +66102,10 @@
      [
       "Does the Williamsport Santa Express run in bad weather?",
       "Yes. It runs in snow, rain or shine."
+     ],
+     [
+      "Do kids get anything on the Williamsport Santa Express?",
+      "Yes. The Chamber says children 3 to 10 get a free goodie bag, and Santa and his friends visit every family on board."
      ]
     ],
     "teaser": "An hour-long Santa train from the Williamsport Lumber Yards, run by the Williamsport/Lycoming Chamber of Commerce on two December weekends. $14 a seat, with goodie bags for children 3 to 10.",
@@ -66556,7 +66561,7 @@
    "price": "Adults 13 and up $54.99; children 2 to 12, seniors 65 and up and military $46.99; under 2 free with a paying adult",
    "price_low": 46.99,
    "price_high": 54.99,
-   "tickets": "Nearly sold out: only the 3 pm train on December 12 had seats; the other trains are waitlist only (checked December 4, 2026)",
+   "tickets": "Nearly sold out: on December 7, 2026 the 3 pm train on December 12 and the 4 pm train on December 18 had seats; December 19 and 20 were waitlist only",
    "best_ages": "All ages",
    "book": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
    "santa": true,
@@ -66598,7 +66603,6 @@
    },
    "sold_dates": [
     "2026-12-05",
-    "2026-12-18",
     "2026-12-19",
     "2026-12-20"
    ],
@@ -66630,11 +66634,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 5,
    "status_note": "Gettysburg Scenic Railway's FareHarbor calendar. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Gettysburg Scenic Railway's Santa Express leaves the town's 1884 depot at 106 North Washington Street for a one hour round trip in renovated 1950s passenger cars. Santa walks the decorated train to greet every family and pose for photos, each child gets a gift bag and a wish list, and The Night Before Christmas is read along the way.",
     "sections": [
@@ -66667,7 +66671,7 @@
     "qa": [
      [
       "When is the Gettysburg Santa Express in 2026?",
-      "December 4, 5, 12, 18, 19 and 20, 2026, mostly at 3:00 pm, from the depot at 106 North Washington Street, Gettysburg."
+      "Still to come: December 12 at 3:00 pm, December 18 at 4:00 pm, and December 19 and 20 at 3:00 pm, 2026, from the depot at 106 North Washington Street, Gettysburg. On December 7 only December 12 and 18 still had seats."
      ],
      [
       "How much is the Gettysburg Santa Express?",
@@ -66855,7 +66859,7 @@
    "price": "General admission $99 (13 to 64); seniors, military, veterans, teachers and first responders $89; kids 2 to 12 $49; VIP $125; VIP Family 4-Pack $420; under 2 free on a lap. Taxes and fees included.",
    "price_low": 49,
    "price_high": 420,
-   "tickets": "On sale: seats on all 16 nights left, December 5 to 30 (checked December 4, 2026)",
+   "tickets": "On sale: all 15 remaining nights, December 9 to 30, had tickets on the booking calendar (checked December 7, 2026)",
    "best_ages": "All ages; 2 and under free on a lap without their own plate",
    "book": "https://fareharbor.com/embeds/book/blazinm/items/767828/",
    "santa": true,
@@ -66965,7 +66969,7 @@
    "departures": 16,
    "status_note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Blazin' M Ranch in Cottonwood turns its dinner show into a Christmas night: the gates open at 5:00 pm, families ride the ranch's Christmas Train past holiday lights and displays, stop to hand-feed the Highland cows, and visit the petting zoo and Santa before a BBQ dinner and a live holiday comedy show. It all comes on one ticket at the ranch's regular dinner show price.",
     "sections": [
@@ -66993,11 +66997,11 @@
     "qa": [
      [
       "When is the Blazin' M Ranch Holiday Hoedown in 2026?",
-      "On 22 nights from November 27 to December 30, 2026; gates open at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona."
+      "Still to come: December 9, 12, 16 to 23 and 26 to 30, 2026, with gates opening at 5:00 pm at 1875 Mabery Ranch Road, Cottonwood, Arizona. Every one of those nights had tickets on December 7."
      ],
      [
       "How much is the Holiday Hoedown at Blazin' M Ranch?",
-      "$99 for adults 13 to 64, $89 for seniors, military and veterans, and $49 for children 3 to 12, taxes and fees included. Children 2 and under are free on a lap."
+      "$99 for adults 13 to 64, $89 for seniors, military, veterans, teachers and first responders, and $49 for kids 2 to 12, taxes and fees included. Children under 2 are free on a lap. VIP is $125, or $420 for a VIP family 4-pack of two adults and two kids."
      ],
      [
       "Is Santa at the Blazin' M Ranch Holiday Hoedown?",

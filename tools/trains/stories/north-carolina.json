@@ -565,10 +565,10 @@
   "share_pitch": "A 50-minute ride in vintage dome and dining cars past holiday lights, with carols, Holly the Elf, cocoa and a treat, and Santa stopping by every family with a keepsake for each child.",
   "lightframe": true,
   "seo": {
-   "why": "Search Console, last 90 days: 'aberdeen christmas train 2026' leads (23 impressions, 1 click, position 3.4), then 'carolina christmas train aberdeen nc' (9 impressions, 1 click).",
+   "why": "Search Console, last 90 days: 'aberdeen christmas train 2026' leads (23 impressions, 1 click, position 3.4), then 'carolina christmas train aberdeen nc' (9 impressions, 1 click). December 7, 2026: the railroad is the Aberdeen Carolina & Western, but the train boards in Star, so the title names Star to keep people from driving to Aberdeen.",
    "titles": [
-    "Aberdeen Christmas Train {year}: Carolina Train {from}",
-    "Aberdeen NC Carolina Christmas Train {year}",
+    "Aberdeen Christmas Train {year}: Boards in Star, {from}",
+    "Aberdeen NC Carolina Christmas Train {year}: Boards in Star",
     "Aberdeen Christmas Train {year}: Carolina Christmas Train"
    ],
    "lead": "A 50-minute Christmas train ride with carols, cocoa and Santa visiting every family."
