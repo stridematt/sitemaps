@@ -328,3 +328,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/seashore-lin
   train Fri Dec 11 (18 departures on 7 days), prices ($38.95, $34.95, under 2 free): pass. Title "Tuckahoe
   Christmas Train 2026: Santa Express From $34.95".
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6; now the trains still to come from each station.
+
+### 28. Woodstown, Santa Claus Special (Woodstown Central Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/new-jersey/woodstown-central-railroad-christmas-trains
+- Schema, 5 photos (hero: Santa waving in a decorated car), referral links, one h1, no sideways scroll, next train
+  Fri Dec 11: pass. Title "Woodstown Santa Claus Special Train 2026: From $35".
+- **Fixed (L8, L14, L18):** "When is it" listed December 4 and 6 and said December 12 was open, against the lede's
+  December 7 check (coach full on December 12 and 13); the price answer said "$45 a seat". Now the dates still to
+  come with the December 7 coach availability, and coach by age ($45, $35, $5 toddlers).
+- Left as is: the picker still offers December 12 and 13, because private tables and the caboose may still be
+  open on those days; coach being full is said in the answer.
