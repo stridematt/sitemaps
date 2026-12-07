@@ -196,3 +196,14 @@ https://www.rallytakesthetrain.com/christmas-train-rides/indiana/reindeer-expres
   title without a from price. Schema, 12 photos, video, referral links, one h1, no sideways scroll: pass.
 - Seat cards and price answer agree (Standard $95 for two or $180 for four, tables $142 to $284, caboose $800).
 - **Fixed:** "Is it sold out" cited the December 2 check; now the December 7 check (waitlist only, Dec 11 to 23).
+
+### 15. Hesston, Santa's Candy Cane Express (Hesston Steam Museum)
+https://www.rallytakesthetrain.com/christmas-train-rides/indiana/santas-candy-cane-express-hesston
+- The ticket bar fix from page 1 is live here: "From $5, next train Sat Dec 12, Get tickets" sits above the
+  "Add to plan" bar on the phone.
+- Schema, 6 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12, prices ($9 and $5, no
+  admission), Central Time noted: pass. Title "Hesston Santa's Candy Cane Express 2026: From $5".
+- The hero is the museum's own event header with "Santa's Candy Cane Express" printed across it; it is the only
+  Christmas photo the museum has at a usable size, so it stays. The steps' source correctly says "website".
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6; they now say the last two days are December 12
+  and 13.
