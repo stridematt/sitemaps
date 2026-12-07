@@ -119,7 +119,7 @@ def overlay_sql(L, slug, ov, verified_on, tz):
                  % (q(slug), SEASON, q(s['date']), q(s['time']), q(s.get('end')), q(tz), q(s['name']), q(k), cd, fam, cm, q(s.get('note')), q(verified_on), q(slug), q(srcs[0]['url']), q(verified_on)))
         n += 1
     cf = ov.get('church') or {}
-    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination') if c in cf]
+    cols = [c for c in ('street', 'locality', 'region', 'postal_code', 'lat', 'lng', 'phone', 'website', 'area', 'denomination', 'indexable') if c in cf]
     if cols:
         L.append("UPDATE ce_churches SET %s WHERE church_id=%s;" % (', '.join('%s=%s' % (c, q(cf[c])) for c in cols), q(slug)))
     if ov.get('suppress_reason'):
@@ -277,6 +277,10 @@ def build(only=None):
                 L.append("INSERT INTO ce_changes (at, church_id, what, detail, source) SELECT %s, %s, %s, %s, %s WHERE NOT EXISTS (SELECT 1 FROM ce_changes WHERE church_id=%s AND what=%s AND detail=%s);"
                          % (q(wol['verified_on']), q(wol['church']['church_id']), q(ch['what']), q(ch['detail']), q(ch['source']), q(wol['church']['church_id']), q(ch['what']), q(ch['detail'])))
         L.append("UPDATE ce_churches SET research_status = CASE WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live' AND s.verified = 1) THEN 'verified' WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live') THEN 'imported' ELSE 'needs_research' END, indexable = CASE WHEN EXISTS (SELECT 1 FROM ce_services s WHERE s.church_id = ce_churches.church_id AND s.season = %d AND s.status = 'live') THEN 1 ELSE 0 END WHERE city_id = %s;" % (SEASON, SEASON, SEASON, q(cid)))
+        # a new church page waiting for review: overlay "church": {"indexable": 0} keeps it out of search (the Worker serves it noindex) after the rule above
+        hold = sorted(k for k, v in ((city_ov.get(cid) or {}).get('churches') or {}).items() if (v.get('church') or {}).get('indexable') == 0)
+        if hold:
+            L.append("UPDATE ce_churches SET indexable = 0 WHERE church_id IN (%s);" % ', '.join(q(k) for k in hold))
         L.append("INSERT INTO ce_runs (kind, city_id, tool, finished_at, churches, services, verified, note) VALUES ('import', %s, 'tools/ce/build_sql.py', datetime('now'), %d, %d, %d, %s);"
                  % (q(cid), len(chs) + nguide + (2 if cid == 'chico-ca' else 0), nserv, nver, q('imported from the live church pages; only overlay services are verified')))
         out[cid] = ('\n'.join(L) + '\n', len(chs) + nguide, nserv, nver)

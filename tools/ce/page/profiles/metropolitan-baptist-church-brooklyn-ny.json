@@ -1,0 +1,41 @@
+{
+  "church_page": "https://www.mbcbrooklyn.org/events",
+  "website_label": "mbcbrooklyn.org",
+  "svc_links": {
+    "18:00": "https://www.mbcbrooklyn.org/events"
+  },
+  "svc_notes": {
+    "18:00": "A candlelight service from 6 to 6:45 PM."
+  },
+  "langs": {},
+  "transit": "The D train stops at 18th Avenue on the West End line, a short walk from 84th Street.",
+  "train_tip": "Take the D train to 18th Avenue, the way Rally would, and walk over to 84th Street.",
+  "rally_says": "Rally says a 45 minute candlelight service is just right for small paws.",
+  "area": "Bensonhurst, Brooklyn",
+  "nearby_events": [
+    {
+      "title": "Dyker Heights Christmas Lights Tour",
+      "url": "/christmas-events/dyker-heights-christmas-lights-tour-brooklyn-ny",
+      "when": "Nov 27 to Jan 6",
+      "where": "Dyker Heights, Brooklyn",
+      "tag": "Lights",
+      "note": "A tour of the neighborhood's decorated houses, about 0.7 miles away"
+    },
+    {
+      "title": "Lightscape at Brooklyn Botanic Garden",
+      "url": "/christmas-events/lightscape-brooklyn-ny",
+      "when": "Nov 20 to Jan 3",
+      "where": "Brooklyn Botanic Garden",
+      "tag": "Lights",
+      "note": "An evening light trail through the garden, tickets needed, about 4.6 miles away"
+    },
+    {
+      "title": "Selfies with Santa at Brookfield Place",
+      "url": "/christmas-events/selfies-with-santa-at-brookfield-place-new-york-ny",
+      "when": "Dec 5 to Dec 24",
+      "where": "Brookfield Place, Battery Park City",
+      "tag": "Free",
+      "note": "Complimentary, in Lower Manhattan, about 7.1 miles away"
+    }
+  ]
+}

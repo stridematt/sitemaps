@@ -1,0 +1,74 @@
+{
+  "church_id": "fifth-avenue-presbyterian-church-new-york-ny",
+  "tradition": "Presbyterian",
+  "church_page": "https://www.fapc.org/worship/calendar",
+  "website_label": "fapc.org",
+  "svc_links": {
+    "16:00": "https://www.fapc.org/sermon/christmas-eve-family-service-2026",
+    "19:30": "https://www.fapc.org/sermon/christmas-eve-early-evening-2026",
+    "23:00": "https://www.fapc.org/sermon/christmas-eve-late-service"
+  },
+  "svc_notes": {
+    "16:00": "A family friendly service in the Sanctuary in the church's Chapel Church style, a welcoming space for children and adults with music and the story of Jesus's birth.",
+    "19:30": "The early evening service in the Sanctuary, also livestreamed. The Rev. Dr. Scott Black Johnston preaches.",
+    "23:00": "The late service in the Sanctuary. The Rev. Dr. Scott Black Johnston preaches."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCRtg03C8Bv7dBwWge51_DXg",
+    "channel_url": "https://www.youtube.com/@FAPCinNYC",
+    "videos_url": "https://www.youtube.com/@FAPCinNYC",
+    "services": [
+      "19:30"
+    ],
+    "basis": "Fifth Avenue Presbyterian lists its 7:30 PM Christmas Eve service in the Sanctuary and on livestream.",
+    "regular": "Last year's Christmas Eve service is on its YouTube channel."
+  },
+  "watch": {
+    "url": "https://www.youtube.com/@FAPCinNYC",
+    "label": "Fifth Avenue Presbyterian on YouTube",
+    "note": ""
+  },
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 4 PM Christmas Eve Family Service is the one for children. The church says it follows its Chapel Church style, a welcoming space for children and adults alike, with fun music and the story of Jesus's birth."
+    ],
+    "links": [
+      {
+        "label": "Fifth Avenue Presbyterian: Christmas Eve Family Service",
+        "url": "https://www.fapc.org/sermon/christmas-eve-family-service-2026"
+      }
+    ]
+  },
+  "transit": "The E and M stop at Fifth Avenue and 53rd Street, and the N, R and W stop at Fifth Avenue and 59th Street, both a short walk to West 55th Street.",
+  "train_tip": "Take the E or M to Fifth Avenue and 53rd Street, the way Rally would, and walk two blocks up Fifth Avenue.",
+  "rally_says": "Rally's pick for little ones is the 4 PM family service. Then walk a block or two up Fifth Avenue to see the window displays.",
+  "area": "Midtown",
+  "nearby_events": [
+    {
+      "title": "Christmas Spectacular starring the Radio City Rockettes",
+      "url": "/christmas-events/christmas-spectacular-starring-the-radio-city-rockettes-new-york-ny",
+      "when": "Nov 4 to Jan 4",
+      "where": "Radio City Music Hall",
+      "tag": "Show",
+      "note": "Several shows a day, tickets needed, a few minutes on foot"
+    },
+    {
+      "title": "The Rink at Rockefeller Center",
+      "url": "/christmas-events/the-rink-at-rockefeller-center-ice-skating-new-york-ny",
+      "when": "Nov 27 to Jan 3",
+      "where": "Rockefeller Center",
+      "tag": "Skating",
+      "note": "Ice skating in Midtown, tickets needed, a few minutes on foot"
+    },
+    {
+      "title": "Saks Fifth Avenue Holiday Light Show and Windows",
+      "url": "/christmas-events/saks-fifth-avenue-holiday-light-show-and-windows-new-york-ny",
+      "when": "Nov 23 to Jan 3",
+      "where": "Fifth Avenue, Midtown",
+      "tag": "Free",
+      "note": "A free five-minute stop in Midtown, a few minutes on foot"
+    }
+  ]
+}
