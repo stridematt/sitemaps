@@ -9733,8 +9733,7 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  const h0 = p === "/" ? homeFind(html) : html;   // Dec 7 2026: the home page's find band (src/livelink.js)
-  return hnInject(ssInject(menuInject(planInject(siteDietOnly(h0, p), p), p), p), p);   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
+  return hnInject(ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p), p);   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them
@@ -10559,6 +10558,8 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           try { out = mdTopBar(out); } catch (e) {}
           try { out = mdCyberOff(out); } catch (e) {}
           try { out = minText(out); } catch (e) {}
+          // Dec 7 2026: the home page's find band, with the hub's live numbers (src/livelink.js)
+          if (normPath(new URL(req.url).pathname) === "/") { try { let N = null; try { N = await netData(ctx, env); } catch (e) {} out = homeFind(out, N); } catch (e) { console.log("home find", e && e.message); } }
           try { out = siteDiet(out, new URL(req.url).pathname); } catch (e) {}
           // the hub and the flagship guides: fetch a flagship guide as soon as a reader is about to open it
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }

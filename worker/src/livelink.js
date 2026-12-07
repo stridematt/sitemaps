@@ -124,17 +124,25 @@ const HOME_CSS = `<style id="rtt-fb-css">
 @media (forced-colors:active){.rtt-fb__chips a{border-color:ButtonText}}
 @media print{.rtt-fb{display:none}}
 </style>`;
-const HOME_BAND = `<section class="rtt-fb" aria-labelledby="rtt-fb-h"><div class="rtt-fb__in"><p class="rtt-fb__k">Christmas 2026</p><h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you</em></h2><p class="rtt-fb__p">20,000+ events, Christmas trains and experiences to book, in 4,700 cities.</p>`
+const HOME_BAND = `<section class="rtt-fb" aria-labelledby="rtt-fb-h"><div class="rtt-fb__in"><p class="rtt-fb__k">Christmas 2026</p><h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you</em></h2><p class="rtt-fb__p">@@LINE@@</p>`
   + `<div class="rtt-find" role="search" aria-label="Search Christmas events, trains and things to book"><a class="rtt-find__q" href="/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="home_top" aria-label="Search Christmas events, trains and things to book by city, ZIP or kind">${SEARCH_ICON}<span class="rtt-find__t" aria-hidden="true"><span class="rtt-find__w">Search </span><b>a city or ZIP</b><span class="rtt-find__s">, or Santa, lights, trains</span></span><kbd class="rtt-find__k" aria-hidden="true">/</kbd></a>`
   + `<a class="rtt-find__live" href="/christmas-live-around-the-world?utm_source=site&amp;utm_medium=home_find&amp;utm_campaign=christmas-live" data-rtt-live-cta="home_top" aria-label="Watch Christmas live around the world on Christmas Live"><span class="rtt-find__d" aria-hidden="true"></span>Live</a></div>`
   + `<ul class="rtt-fb__chips" aria-label="Popular searches"><li><a href="/christmas-train-rides">Christmas trains</a></li><li><a href="/christmas-events-for-kids?q=santa">Santa near me</a></li><li><a href="/christmas-events-for-kids?q=lights">Christmas lights</a></li><li><a href="/christmas-eve-services-near-me">Christmas Eve services</a></li><li><a href="/best-christmas-gifts-for-kids">Gifts for kids</a></li></ul></div></section>`;
-export function homeFind(html) {
+// the line under the heading: the hub's own live numbers (netData), rounded down so the "+" stays true all day
+const fbDown = (n, s) => Math.floor(n / s) * s;
+export function homeLine(N) {
+  const e = Number(N && N.events) || 0, c = Number(N && N.cities) || 0, k = Number(N && N.countries) || 0;
+  if (e < 1000 || c < 100 || k < 10) return "Christmas events, Christmas trains and experiences to book, around the world.";
+  const fmt = (n) => n.toLocaleString("en-US");
+  return `${fmt(fbDown(e, 1000))}+ Christmas events in ${fmt(fbDown(c, 100))}+ cities and ${k} countries, plus Christmas trains and experiences to book.`;
+}
+export function homeFind(html, N) {
   const out = String(html || "");
   if (!out || out.includes('class="rtt-fb"')) return out;
   const r = out.indexOf('id="page-regions"'); if (r < 0) return out;
   const m = /<div\s+class="content"\s*>/.exec(out.slice(r)); if (!m) return out;
   const k = r + m.index + m[0].length;
-  let o = out.slice(0, k) + HOME_BAND + out.slice(k);
+  let o = out.slice(0, k) + HOME_BAND.replace("@@LINE@@", homeLine(N)) + out.slice(k);
   const hd = o.indexOf("</head>"); if (hd > 0) o = o.slice(0, hd) + FIND_CSS + HOME_CSS + o.slice(hd);
   return o;
 }
