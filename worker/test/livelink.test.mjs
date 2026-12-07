@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind, homeLine } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -57,7 +57,9 @@ t("home page: the find band at the start of the first section's content, once, w
   const home = `<html lang="en-US"><head></head><body><main><article id="page-regions"><section class="region"><section data-test="page-section" class="page-section"><div class="section-background"></div><div class="content-wrapper"><div
       class="content"
     ><div data-fluid-engine="true">Book</div></div></div></section></section></article></main></body></html>`;
-  const o = homeFind(home);
+  const o = homeFind(home, { events: 30207, cities: 3526, countries: 111 });
+  assert.match(o, /30,000\+ Christmas events in 3,500\+ cities and 111 countries, plus Christmas trains and experiences to book\./);
+  assert.equal(homeLine(null), "Christmas events, Christmas trains and experiences to book, around the world.", "no numbers when the counts are missing");
   assert.ok(o.indexOf('class="rtt-fb"') > o.indexOf('class="content"') && o.indexOf('class="rtt-fb"') < o.indexOf("Book"), "above the book, inside the section");
   assert.match(o, /<section class="rtt-fb" aria-labelledby="rtt-fb-h">/); assert.match(o, /<h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you<\/em><\/h2>/);
   assert.match(o, /<div class="rtt-find" role="search"[^>]*><a class="rtt-find__q" href="\/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="home_top"/);
