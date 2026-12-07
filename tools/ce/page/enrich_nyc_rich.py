@@ -650,6 +650,7 @@ U3['the-brick-presbyterian-church-new-york-ny'] = dict(
     story_add=["Gardiner Spring, called in 1810 straight out of seminary, gave Brick its first full choir and the church bell it still has, and led the move to Fifth Avenue."],
     story_src=S("Brick Church: History and Archives", "https://www.brickchurch.org/history-archives"),
     know_add=[{'h': "Children in the choir", 'p': "Brick's Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons, sing on Sundays and lead songs at the Park Avenue Tree Lighting.", 'src': S("Brick Church: Ministry of Music", "https://www.brickchurch.org/ministry-of-music")}],
+    know_add2=[{'h': "Born of the Wall Street Church", 'p': "Brick opened in 1767 because the Wall Street Church had grown too crowded; one set of pastors, led by the Rev. Dr. John Rodgers, served both until Brick became a congregation of its own in 1809.", 'src': S("Brick Church: History and Archives", "https://www.brickchurch.org/history-archives")}],
     faq_add=[["Does Brick Church have a children's choir?", "Yes. The Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons and sing on Sundays and at the Park Avenue Tree Lighting."]],
 )
 U3['saint-peters-church-new-york-ny'] = dict(
@@ -700,6 +701,9 @@ for _cid, _u in U3.items():
         _d['know'] = _k + [k for k in _u['know_add'] if k['h'] not in _hs]
     if 'faq_add' in _u:
         _q = list(_d.get('faq_extra') or _p.get('faq_extra') or []); _d['faq_extra'] = _q + [q for q in _u['faq_add'] if q not in _q]
+    if 'know_add2' in _u:
+        _k = list(_d.get('know') or _p.get('know') or []); _hs = [k['h'] for k in _k]
+        _d['know'] = _k + [k for k in _u['know_add2'] if k['h'] not in _hs]
 
 
 BAD = re.compile(r'[–—!]| - |magical', re.I)
