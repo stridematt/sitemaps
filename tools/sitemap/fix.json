@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-06T21:50Z",
+"generated":"2026-12-07T00:50Z",
 "listed":60918,
 "add":[
 [
@@ -529,6 +529,10 @@
 [
 "/christmas-train-rides/california/santa-train-rancho-cordova",
 "2026-12-04"
+],
+[
+"/christmas-train-rides/california/santa-train-truckee",
+"2026-12-07"
 ],
 [
 "/christmas-train-rides/california/santa-trains-portola",
@@ -1136,6 +1140,7 @@
 ]
 ],
 "remove":[
+"/christmas-events/chelatchie-prairie-railroad-christmas-special-yacolt-wa",
 "/christmas-events/christmas-lantern-express-knoxville-tn",
 "/christmas-events/christmas-songs-and-nisse-dance-at-gladsaxe-main-library-dk",
 "/christmas-events/city-of-bentonvilles-lighting-of-the-square-ar",
@@ -1145,10 +1150,12 @@
 "/christmas-events/het-groot-kerstcircus-den-haag-nl",
 "/christmas-events/het-grote-sinterklaasfeest-3-amstelveen-2-nl",
 "/christmas-events/het-kasteel-van-sinterklaas-helmond-2-nl",
+"/christmas-events/holiday-express-pajama-train-springdale-ar",
 "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
 "/christmas-events/holiday-magic-brookfield-il",
 "/christmas-events/lightscape-jingle-jam-family-nights-glencoe-il",
 "/christmas-events/midwest-city-holiday-lights-spectacular-ok",
+"/christmas-events/nashua-winter-stroll-and-city-tree-lighting-nh",
 "/christmas-events/night-before-christmas-train-at-strasburg-rail-road-ronks-pa",
 "/christmas-events/north-pole-adventure-independence-oh",
 "/christmas-events/north-pole-limited-santa-train-north-bend-wa",
@@ -1156,7 +1163,11 @@
 "/christmas-events/oak-ridge-annual-christmas-parade-tn",
 "/christmas-events/oak-ridge-tree-lighting-ceremony-tn",
 "/christmas-events/recklinghaeuser-weihnachtscircus-recklinghausen-kinder-de",
+"/christmas-events/santa-train-on-the-truckee-river-railroad-ca",
+"/christmas-events/saturday-with-santa-at-navarre-library-fl",
 "/christmas-events/schlossweihnacht-schloss-dyck-juechen-kinder-de",
+"/christmas-events/seaworld-orlando-christmas-celebration-fl",
+"/christmas-events/the-polar-express-train-ride-baltimore-md",
 "/christmas-events/the-polar-express-train-ride-golden-co",
 "/christmas-events/the-polar-express-train-ride-oklahoma-city-ok",
 "/christmas-events/the-polar-express-train-ride-sacramento-ca",
