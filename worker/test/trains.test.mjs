@@ -914,10 +914,10 @@ console.log(`${n} train tests passed`);
 
 // Dec 7 2026: a story's seo block sets the search title and description lead; live dates and price still fill in
 {
-  const t = T.byId.get("ar-springdale");
-  if (t && t.story && t.story.seo) {
-    const h = TR.trRidePage ? null : null;
-    assert.ok(t.story.seo.titles.every((x) => !/[–—!]/.test(x)) && !/[–—!]/.test(t.story.seo.lead), "seo copy has no long dashes or exclamation marks");
-    console.log("ok ride seo copy");
-  }
+  const { readFileSync } = await import("node:fs");
+  const so = JSON.parse(readFileSync(new URL("../../tools/trains/stories/arkansas.json", import.meta.url), "utf8"))["ar-springdale"].seo;
+  assert.ok(so && so.titles.length && so.lead, "Springdale has its seo block");
+  assert.ok(so.titles.every((x) => x.replace("{year}", "2026").replace("{from}", "From $17.50").length <= 60), "titles fit in 60 characters");
+  assert.ok(![...so.titles, so.lead].some((x) => /[\u2013\u2014!]/.test(x)), "no long dashes or exclamation marks");
+  console.log("ok ride seo copy");
 }
