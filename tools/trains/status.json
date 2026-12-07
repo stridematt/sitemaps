@@ -2127,10 +2127,10 @@
  },
  "az-cottonwood-holiday-hoedown": {
   "status": "update",
-  "tickets": "On sale: seats on all 16 nights left, December 5 to 30 (checked December 4, 2026)",
+  "tickets": "On sale: all 15 remaining nights, December 9 to 30, had tickets on the booking calendar (checked December 7, 2026)",
   "note": "Blazin' M Ranch's FareHarbor calendar for the Holiday Hoedown. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/blazinm/items/767828/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "General Admission (13 to 64)",
