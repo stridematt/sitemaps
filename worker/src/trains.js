@@ -2609,17 +2609,20 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 // FareHarbor in a new tab as it always did. Wider screens only: on a phone FareHarbor replaces the page instead of
 // opening an overlay, and its close button does not come back (tested Dec 7), so phones keep the new tab, which leaves
 // the ride page open behind it. A ride turns it on with "lightframe": true in its story.
-var TR_LF = `<script id="rtt-lf-js">(function(){if(window.__rttLf)return;window.__rttLf=1;
-var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
+var TR_LF = `<style id="rtt-lf-css">body:has(#fareharbor-lightframe.fareharbor-is-showing) .rpl-bar,body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-sb,body:has(#fareharbor-lightframe.fareharbor-is-showing) .rtt-toast{display:none!important}</style><script id="rtt-lf-js">(function(){if(window.__rttLf)return;window.__rttLf=1;
+var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ready=0,pending=null,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
 if(!document.querySelector(SEL)||!matchMedia("(min-width:761px)").matches)return;
 function setup(){if(!window.FH||!FH.autoLightframe)return;[].forEach.call(document.querySelectorAll(SEL),function(a){a.classList.add("rtt-fhlf")});
 FH.autoLightframe({className:"rtt-fhlf",callback:function(a){var d=document.querySelector("dialog[open]");if(d)d.close();
 var from=a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link",R=document.querySelector("[data-pk]"),o={ride:ride,from:from,lightframe:"overlay"};
 if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
-try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}}})}
-function go(){if(started)return;started=1;if(window.FH){setup();return}var s=document.createElement("script");s.src="https://fareharbor.com/embeds/api/v1/";s.async=true;s.onload=setup;document.body.appendChild(s)}
-["pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
-if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();</script>`;
+try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}}});
+ready=1;if(pending){var p=pending;pending=null;p.click()}}
+function go(){if(started)return;started=1;if(window.FH){setup();return}var s=document.createElement("script");s.src="https://fareharbor.com/embeds/api/v1/";s.async=true;s.onload=setup;document.head.appendChild(s)}
+// a tap before the script is ready waits for it (up to 3.5 s), then opens in the overlay; past that, a new tab as before
+document.addEventListener("click",function(e){if(ready)return;var a=e.target.closest&&e.target.closest(SEL);if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();e.stopImmediatePropagation();pending=a;go();
+setTimeout(function(){if(pending===a){pending=null;window.open(a.href,"_blank","noopener");try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:"slow_overlay"})}catch(x){}}},3500)},true);
+go()})();</script>`;
 // the calendar event's place: station, street when known, then the town (once)
 function trCalLoc(t) {
   const town = String(t.town || "").split(" to ")[0], st0 = String(t.station || ""), street = trAddress(t).streetAddress || "";
