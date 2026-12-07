@@ -251,10 +251,13 @@ await t("links in: NYC event pages, the New York state guide and the hub's weeke
   assert.ok(hub.includes(`<a href="${NEW}/this-weekend">Christmas events in New York City this weekend</a>`) && hub.indexOf('data-wkx="hub"') < hub.indexOf("<button>"));
 });
 await t("lighter: list Events are slim and Christmas Live thumbnails come from R2", async () => {
-  const e = M.wkSlim({ "@type": "Event", name: "A", description: "Holiday event. " + "Word ".repeat(80), image: ["i1", "i2"], audience: {}, sameAs: ["s"], subjectOf: [{ "@id": "v" }], startDate: "2026-12-12" });
-  assert.ok(e.description.length <= 201 && !e.description.startsWith("Holiday event") && e.image === "i1" && !e.audience && !e.sameAs && !e.subjectOf && e.startDate);
+  const src = { "@type": "Event", name: "A", alternateName: "A2", description: "Holiday event. " + "Word ".repeat(120), image: ["i1", "i2", "i3"], audience: { "@type": "PeopleAudience" }, typicalAgeRange: "0-12", sameAs: ["s"], organizer: { "@type": "Organization", name: "O", url: "u", logo: "l" }, performer: { name: "P" }, offers: { price: "0" }, location: { name: "L" }, subjectOf: [{ "@id": "v" }], mainEntityOfPage: "m", startDate: "2026-12-12", endDate: "2026-12-12", eventStatus: "s", eventAttendanceMode: "a" };
+  const e = M.wkSlim(src);
+  assert.ok(e.description.length <= 301 && !e.description.startsWith("Holiday event"));
+  for (const k of ["name", "alternateName", "image", "audience", "typicalAgeRange", "sameAs", "organizer", "performer", "offers", "location", "startDate", "endDate", "eventStatus", "eventAttendanceMode"]) assert.deepEqual(e[k], src[k], "keeps " + k);
+  assert.ok(!e.subjectOf && !e.mainEntityOfPage);
   const ld = nodes(wk).filter((x) => x["@type"] === "ItemList").flatMap((l) => l.itemListElement).map((x) => x.item).filter(Boolean);
-  assert.ok(ld.length && ld.every((x) => !x.subjectOf && !x.audience && (!x.description || x.description.length <= 201)));
+  assert.ok(ld.length && ld.every((x) => !x.subjectOf && (!x.description || x.description.length <= 301)));
   const store = new Map(), waits = [];
   const R2 = { get: async (k) => store.has(k) ? { body: store.get(k) } : null, put: async (k, v) => { store.set(k, v); } };
   const IM = { input: () => ({ transform: (o) => { assert.deepEqual(o, { width: 240, height: 320, fit: "cover" }); return { output: async () => ({ response: () => new Response(new Uint8Array(500)) }) }; } }) };

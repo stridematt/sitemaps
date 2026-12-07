@@ -4356,7 +4356,7 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   const WCR = WP ? wkCrumbs(html) : null;
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
   // structured data: the page, its breadcrumb and the two lists with their dated Events
-  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n = wkSlim(find(x.c, d, x.st)); out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
+  const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n0 = find(x.c, d, x.st), n = WP ? wkSlim(n0) : n0; out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), ...(WP ? {} : { subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] }) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
   const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: GL || mdText(A.sum), more, img: wkImg });
@@ -4693,7 +4693,7 @@ async function serveWeekend(base, path, request, ctx, env) {
   try { const ob = MOVES.from.get(base) || base; page = livePage(page, ob + "/this-weekend", await getGlobe(ctx), null); } catch (e) { console.log("weekend live", e && e.message); }
   // Dec 7 2026: the shared scripts, styles and icons in cached files, as on the city guides (the HTML goes from about
   // 1 MB to well under half of that; Google reads the first 2 MB of HTML)
-  if (env && env.RTT_ASSETS) {
+  if (env && env.RTT_ASSETS && wkNewBase(base)) {
     try { const sp = await spriteIcons(page); page = sp.html; } catch (e) { console.log("weekend sprite", e && e.message); }
     try { const x = await externalize(page, env.RTT_ASSETS); page = x.html; } catch (e) { console.log("weekend externalize", e && e.message); }
   }
@@ -4760,14 +4760,17 @@ function mdTodaySitemap(day) {
    main node. Copies keep what describes that date (name, dates, url, venue, offers, description, status, one image)
 ; the full image set, audience, sameAs, subjectOf and organizer details stay on the
    main node once. Nothing leaves the page: every fact is still there, just not repeated per date. */
-/* Dec 7 2026 (owner: page under 1.5 MB): an Event in a weekend list keeps what Google's event results read (name,
-   dates, place, offers, organizer, status, one image) and a description cut to about 200 characters; the full
-   description, every photo, audience, sameAs and videos stay on the city guide and the event's own page. */
+/* Dec 7 2026 (owner: page under 1.5 MB, without losing search or AI visibility): an Event in the NYC weekend lists keeps
+   every field that says what, when, where, for whom and with which links (name, alternateName, dates, place, offers,
+   organizer, performer, status, every image, audience, typicalAgeRange, sameAs). Only two things change: the copy of
+   the guide's BlogPosting on every item goes (it repeated the same node 55 times), and the description is the first
+   sentences up to about 300 characters instead of the guide's full paragraph, word for word. */
 function wkSlim(n) {
   if (!n || typeof n !== "object") return n;
-  const e = slimCopy(n);
+  const e = { ...n };
+  delete e.subjectOf; delete e.mainEntityOfPage;
   const ds = typeof n.description === "string" ? n.description.replace(/^Holiday event\.\s*/, "") : "";
-  if (ds) { let s = ds; if (s.length > 200) { const cut = s.slice(0, 200), dot = cut.lastIndexOf(". "); s = dot > 80 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, "") + "…"; } e.description = s; }
+  if (ds) { let s = ds; if (s.length > 300) { const cut = s.slice(0, 300), dot = cut.lastIndexOf(". "); s = dot > 120 ? cut.slice(0, dot + 1) : cut.replace(/\s+\S*$/, "") + "…"; } e.description = s; }
   return e;
 }
 __name(wkSlim, "wkSlim");
