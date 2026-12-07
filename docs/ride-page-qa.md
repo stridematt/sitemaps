@@ -475,3 +475,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/north-pole
   h1, no sideways scroll, Steam chip, December 13 marked sold out in the picker: pass. Title "Scranton North Pole
   Limited Santa Train 2026: From $20" ($20 is the child ticket; the $7.50 infant ticket is not a seat price).
 - **Fixed (L8):** "When is it" listed December 6; now the days still to come, noting December 13 is sold out.
+
+### 42. Hollidaysburg, Santa Express (Everett Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/pennsylvania/santa-express-hollidaysburg
+- Schema, 12 photos (hero: the steam locomotive with a wreath), video, referral links, one h1, no sideways scroll,
+  next train Fri Dec 11 (22 departures on 6 days), seat cards with car photos (First Class $49, Coach $32, $28,
+  $24): pass. Title "Hollidaysburg Santa Express Train 2026: From $24".
+- No "Steam" chip: the railroad says steam "when available" and may use a diesel, so leaving it off is right.
+- **Fixed (L8):** "When is it" listed December 5 and 6; now the days still to come.
