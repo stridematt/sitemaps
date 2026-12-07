@@ -9,9 +9,24 @@
     {
      "url": "https://stjohndivine.org/calendar/58070/christmas-eve-festal-eucharist",
      "note": null
+    },
+    {
+     "url": "https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf",
+     "note": "Cathedral holiday press release, Oct 21 2026. Read Dec 7, 2026"
     }
    ],
    "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Eve Lessons & Carols",
+     "tags": [
+      "carols",
+      "family"
+     ],
+     "note": "Giant pageant puppets retell the Christmas story; in person and livestreamed"
+    },
     {
      "date": "2026-12-24",
      "time": "22:30",
@@ -22,7 +37,11 @@
      ],
      "note": "In person and livestreamed"
     }
-   ]
+   ],
+   "verified_on": "2026-12-07",
+   "church": {
+    "area": "Morningside Heights"
+   }
   },
   "fifth-avenue-presbyterian-church-new-york-ny": {
    "sources": [
@@ -76,7 +95,10 @@
      "tags": [],
      "note": "Prelude at 6:10 PM"
     }
-   ]
+   ],
+   "church": {
+    "area": "NoMad"
+   }
   },
   "prince-of-peace-lutheran-church-new-york-ny": {
    "suppress_reason": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
@@ -112,7 +134,11 @@
      ],
      "note": "Prelude music at 9:30 PM"
     }
-   ]
+   ],
+   "church": {
+    "area": "Carnegie Hill, Upper East Side",
+    "phone": "(212) 289-4400"
+   }
   },
   "trinity-church-wall-street-new-york-ny": {
    "sources": [
@@ -179,7 +205,10 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "church": {
+    "area": "Financial District"
+   }
   },
   "saint-thomas-church-fifth-avenue-new-york-ny": {
    "sources": [
@@ -225,7 +254,10 @@
      ],
      "note": null
     }
-   ]
+   ],
+   "church": {
+    "area": "Midtown"
+   }
   },
   "st-bartholomews-church-new-york-ny": {
    "sources": [
@@ -276,7 +308,10 @@
      ],
      "note": "Choral prelude 10:30 PM"
     }
-   ]
+   ],
+   "church": {
+    "area": "Midtown East"
+   }
   },
   "the-church-of-the-holy-trinity-new-york-ny": {
    "sources": [
@@ -315,7 +350,10 @@
      ],
      "note": "Prelude of carols at 10:30 PM; also online on Facebook"
     }
-   ]
+   ],
+   "church": {
+    "area": "Yorkville, Upper East Side"
+   }
   },
   "hope-church-nyc-new-york-ny": {
    "sources": [
@@ -348,7 +386,8 @@
     "region": "NY",
     "postal_code": "10009",
     "lat": 40.7287756,
-    "lng": -73.9831231
+    "lng": -73.9831231,
+    "area": "East Village"
    }
   },
   "the-riverside-church-new-york-ny": {
@@ -369,7 +408,10 @@
      ],
      "note": "Nave and online"
     }
-   ]
+   ],
+   "church": {
+    "area": "Morningside Heights"
+   }
   },
   "calvary-church-new-york-ny": {
    "sources": [],
@@ -385,7 +427,8 @@
    ],
    "church": {
     "lat": 40.7586362,
-    "lng": -73.9706764
+    "lng": -73.9706764,
+    "area": "Midtown East"
    },
    "services": [
     {
@@ -422,7 +465,9 @@
     "street": "265 W 79th St",
     "locality": "New York",
     "region": "NY",
-    "postal_code": "10024"
+    "postal_code": "10024",
+    "area": "Upper West Side",
+    "phone": "(212) 724-5600"
    },
    "services": [
     {
@@ -445,7 +490,8 @@
    ],
    "church": {
     "lat": 40.7638795,
-    "lng": -73.9696528
+    "lng": -73.9696528,
+    "area": "Upper East Side"
    },
    "services": [
     {
@@ -478,7 +524,9 @@
    ],
    "church": {
     "lat": 40.783806,
-    "lng": -73.9585431
+    "lng": -73.9585431,
+    "area": "Carnegie Hill, Upper East Side",
+    "phone": "(212) 289-3400"
    },
    "services": [
     {
@@ -532,13 +580,17 @@
      "note": "A quiet service of candles and communion"
     }
    ],
-   "verified_on": "2026-12-04"
+   "verified_on": "2026-12-04",
+   "church": {
+    "area": "Brooklyn Heights"
+   }
   },
   "saint-augustine-saint-francis-xavier-brooklyn-ny": {
    "verified_on": "2026-12-07",
    "church": {
     "area": "Park Slope, Brooklyn",
-    "denomination": "catholic"
+    "denomination": "catholic",
+    "phone": "(718) 638-1880"
    },
    "sources": [
     {

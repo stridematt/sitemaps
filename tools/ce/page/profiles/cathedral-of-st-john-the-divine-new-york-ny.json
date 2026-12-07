@@ -6,11 +6,13 @@
     "channel_id": "UCMkEmTeCUErK3y2cwftQCDg",
     "channel_url": "https://www.youtube.com/@CathedralSaintJohn",
     "videos_url": "https://stjohndivine.org/watch-listen",
+    "videos_label": "Watch and listen on the cathedral site",
     "services": [
+      "16:00",
       "22:30"
     ],
-    "basis": "The Cathedral lists the Christmas Eve Festal Eucharist as in person and livestreamed.",
-    "regular": ""
+    "basis": "The cathedral says all of its Christmas services are offered in person and by livestream, and both Christmas Eve services are scheduled on its YouTube channel.",
+    "regular": "Past services stay on the cathedral's YouTube channel and its Watch and Listen page."
   },
   "story": {
     "title": "A cathedral still being built",
@@ -73,5 +75,94 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "stjohndivine.org",
+  "svc_links": {
+    "16:00": "https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf",
+    "22:30": "https://stjohndivine.org/calendar/58070/christmas-eve-festal-eucharist"
+  },
+  "svc_notes": {
+    "16:00": "Lessons and Carols with giant pageant puppets, back at the cathedral for the first time since 2018, retelling Mary and Joseph's journey to Bethlehem. The cathedral calls it a spectacle for all ages.",
+    "22:30": "Prelude music from 10 PM, then the Festal Eucharist at 10:30. The Bishop of New York, the Rt. Rev. Matthew F. Heyd, preaches, and the Cathedral Choirs and Orchestra sing anthems and carols. No passes are needed."
+  },
+  "langs": {},
+  "watch": {
+    "url": "https://stjohndivine.org/watch-listen",
+    "label": "The cathedral's Watch and Listen page",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Fri, Dec 11 · 7:00 PM",
+      "what": "The Joy of Christmas: Gloria in Excelsis",
+      "where": "The Cathedral",
+      "note": "Cathedral Choirs and Orchestra, carols for all to sing. Tickets $55 to $125"
+    },
+    {
+      "when": "Sat, Dec 12 · 4:00 PM",
+      "what": "The Joy of Christmas: Gloria in Excelsis",
+      "where": "The Cathedral",
+      "note": "The afternoon performance, for the Cathedral Choristers' 125th anniversary"
+    },
+    {
+      "when": "Dec 17 to Feb 7",
+      "what": "Consejos de las Estrellas by Guadalupe Maravilla",
+      "where": "Synod Hall",
+      "note": "Nearly 100 new sculptures and woven pieces, with free sound baths and toy drives"
+    },
+    {
+      "when": "Fri, Dec 25 · 10:30 AM",
+      "what": "Christmas Day Holy Eucharist",
+      "where": "The Cathedral",
+      "note": "In person and livestreamed"
+    },
+    {
+      "when": "Thu, Dec 31 · 7:00 PM",
+      "what": "New Year's Eve Concert for Peace",
+      "where": "The Cathedral",
+      "note": "Tickets $50 to $155, followed by the Watchnight service at 11 PM"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Choose the 4 PM Lessons and Carols. The cathedral says giant pageant puppets return for it, made by puppeteer James W. Wojtal Jr. and directed by Ed Valentine, a Sesame Street writer with four Daytime Emmy Awards, to tell the story of the journey to Bethlehem.",
+      "No passes or reservations are needed for any Christmas service, and the 4 PM service streams live too, so a little one who naps late can still watch from home."
+    ],
+    "links": [
+      {
+        "label": "Cathedral holiday programming (PDF)",
+        "url": "https://www.stjohndivine.org/uploads/uploads/Cathedral-Holiday-Programming-Press-Release-1792600627.pdf"
+      }
+    ]
+  },
+  "train_tip": "Take the 1 train uptown to Cathedral Parkway (110th Street), the way Rally would, then walk two blocks north on Amsterdam Avenue to the cathedral steps.",
+  "rally_says": "Rally likes a church big enough to echo. Sit a little back from the front at the 4 PM service so small people can see the puppets come down the aisle.",
+  "area": "Morningside Heights",
+  "nearby_events": [
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 1.0 miles away"
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 1.6 miles away"
+    },
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 1.6 miles away"
+    }
   ]
 }

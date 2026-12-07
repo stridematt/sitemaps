@@ -2,8 +2,8 @@
   "church_id": "marble-collegiate-church-new-york-ny",
   "watch": {
     "url": "https://www.marblechurch.org/watch",
-    "label": "Watch Marble Collegiate online",
-    "note": "Marble's own Watch page. Check the church for what is streamed on Christmas Eve."
+    "label": "Marble's Watch page",
+    "note": ""
   },
   "story": {
     "title": "The oldest congregation in the city, in a marble church",
@@ -46,7 +46,8 @@
     ]
   ],
   "ready": [
-    "Use the 29th Street ramp if you need step-free entry. It usually opens half an hour before the service"
+    "Use the 29th Street ramp if you need step-free entry. It usually opens half an hour before the service",
+    "The prelude for brass, choir and organ starts at 6:10 PM, twenty minutes before the service"
   ],
   "bingo": [
     "A glowing candle",
@@ -58,5 +59,108 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "church_page": "https://www.marblechurch.org/advent",
+  "website_label": "marblechurch.org",
+  "svc_links": {
+    "18:30": "https://www.marblechurch.org/advent"
+  },
+  "svc_notes": {
+    "18:30": "Christmas Eve worship called A Future Begins Here, with a meditation by Dr. Michael Bos. A prelude for brass, choir and organ starts at 6:10 PM."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCkHWxzdPsVkdkdALKMBOhwQ",
+    "channel_url": "https://www.youtube.com/@MarbleChurch",
+    "videos_url": "https://www.marblechurch.org/watch",
+    "videos_label": "Marble's Watch page",
+    "services": [],
+    "basis": "Marble has not said on its Advent page whether Christmas Eve worship will stream.",
+    "regular": "The church streams worship on its own Watch page."
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 13 · 2:00 PM",
+      "what": "A Marble Christmas Concert: Star of Wonder",
+      "where": "Marble Collegiate Church",
+      "note": "Tickets $20",
+      "url": "https://www.marblechurch.org/advent"
+    },
+    {
+      "when": "Sun, Dec 13",
+      "what": "Merry Merry Marble",
+      "where": "Marble Collegiate Church",
+      "note": "",
+      "url": "https://www.marblechurch.org/advent"
+    },
+    {
+      "when": "Wed, Dec 16",
+      "what": "Online Christmas Tea Time",
+      "where": "online",
+      "note": "",
+      "url": "https://www.marblechurch.org/advent"
+    },
+    {
+      "when": "Sun, Dec 20",
+      "what": "Christmas Pageant",
+      "where": "Marble Collegiate Church",
+      "note": "",
+      "url": "https://www.marblechurch.org/advent"
+    },
+    {
+      "when": "Sun, Dec 20",
+      "what": "Caroling on Fifth",
+      "where": "Fifth Avenue",
+      "note": "",
+      "url": "https://www.marblechurch.org/advent"
+    },
+    {
+      "when": "Fri, Dec 25",
+      "what": "Christmas Day Coffee",
+      "where": "on Zoom",
+      "note": "",
+      "url": "https://www.marblechurch.org/advent"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "Marble holds one Christmas Eve service, at 6:30 PM, with the brass, choir and organ prelude from 6:10. For the children's part of the season, look at the Sunday, December 20 pageant and Caroling on Fifth the same day, both on Marble's Advent page."
+    ],
+    "links": [
+      {
+        "label": "Marble Church: Advent and Christmas",
+        "url": "https://www.marblechurch.org/advent"
+      }
+    ]
+  },
+  "train_tip": "Take the N, R or W to 28th Street and Broadway, or the 6 to 28th Street, the way Rally would, then walk to Fifth Avenue at 29th Street.",
+  "rally_says": "Rally's advice for Marble: come for the brass at 6:10. It is the part little ears remember on the train home.",
+  "area": "NoMad",
+  "nearby_events": [
+    {
+      "title": "Herald Holiday Fair with Christmas Carousel",
+      "url": "/christmas-events/herald-holiday-fair-with-christmas-carousel-at-greeley-square-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "Greeley Square, Herald Square",
+      "tag": "Market",
+      "note": "A holiday fair with a Christmas carousel, a few minutes on foot"
+    },
+    {
+      "title": "Bank of America Winter Village at Bryant Park",
+      "url": "/christmas-events/bank-of-america-winter-village-at-bryant-park-new-york-ny",
+      "when": "Oct 28 to Jan 3",
+      "where": "Bryant Park, Midtown",
+      "tag": "Free",
+      "note": "Free to enter, open through Jan 3, about 0.6 miles away"
+    },
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, about 0.7 miles away"
+    }
   ]
 }

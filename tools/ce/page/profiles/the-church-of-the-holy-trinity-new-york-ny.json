@@ -11,12 +11,13 @@
       "23:00"
     ],
     "basis": "Holy Trinity's Christmas schedule says you can also join the Family Service, Lessons and Carols and Midnight Mass online on its Facebook page.",
-    "regular": ""
+    "regular": "",
+    "videos_label": "Holy Trinity on Facebook"
   },
   "watch": {
-    "url": "https://www.holytrinity-nyc.org/worship-leaflets",
-    "label": "Holy Trinity's service leaflets",
-    "note": "The church posts each service leaflet when it is available."
+    "url": "https://facebook.com/holytrinitynyc",
+    "label": "Holy Trinity on Facebook",
+    "note": "Holy Trinity streams its services on Facebook."
   },
   "story": {
     "title": "French Gothic on East 88th Street",
@@ -79,5 +80,67 @@
     "A wreath or garland",
     "A little one yawns",
     "Someone says Merry Christmas"
+  ],
+  "website_label": "holytrinity-nyc.org",
+  "svc_links": {
+    "17:00": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+    "19:00": "https://www.holytrinity-nyc.org/christmas-schedule-2026",
+    "23:00": "https://www.holytrinity-nyc.org/christmas-schedule-2026"
+  },
+  "svc_notes": {
+    "17:00": "Carols and a simple celebration of Holy Communion.",
+    "19:00": "Christmas Lessons and Carols, followed by an optional Holy Communion.",
+    "23:00": "Midnight Mass, after a prelude of carols for choir and congregation from 10:30 PM. The music includes The Mass of the Quiet Hour by George Oldroyd."
+  },
+  "langs": {},
+  "also": [
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Christmas Day Holy Eucharist",
+      "where": "The Church of the Holy Trinity",
+      "note": "Also online on Facebook",
+      "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 5 PM Family Service is the one for children: carols and a simple celebration of Holy Communion, early in the evening. It is also online on Holy Trinity's Facebook page if someone at home wants to follow along."
+    ],
+    "links": [
+      {
+        "label": "Holy Trinity: Christmas schedule",
+        "url": "https://www.holytrinity-nyc.org/christmas-schedule-2026"
+      }
+    ]
+  },
+  "train_tip": "Take the 4, 5 or 6 to 86th Street and Lexington Avenue, or the Q to 86th Street and Second Avenue, the way Rally would, then walk to East 88th Street.",
+  "rally_says": "Rally says peek at the garden when you arrive. Holy Trinity's buildings wrap around it, and it is a calm spot before a busy night.",
+  "area": "Yorkville, Upper East Side",
+  "nearby_events": [
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.7 miles away"
+    },
+    {
+      "title": "Gingerbread NYC at the Museum of the City of New York",
+      "url": "/christmas-events/gingerbread-nyc-at-the-museum-of-the-city-of-new-york-ny",
+      "when": "Dec 5 to Dec 19",
+      "where": "Museum Mile",
+      "tag": "Families",
+      "note": "Ages 3 and up, about 0.9 miles away"
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "tag": "Trains",
+      "note": "Antique toy trains for little train fans, about 1.2 miles away"
+    }
   ]
 }
