@@ -59,6 +59,10 @@ answers fast bursts with a security check and HTTP 429):
   name (L12).
 - L18 (page 19): when a lede is rewritten (round 2 updated Versailles to sold out), the questions can still say the
   opposite ("Almost. One seat remained"). Read the lede and every answer together for agreement.
+- L19 (page 23): after the rename to `-v2` names, the first visit to each page fetches its hero from GitHub before
+  R2 has a copy, so the hero shows a second late on that first visit (seen on several pages). It is one slow load
+  per photo, then R2 and the edge serve it. Not warmed in bulk, because a burst of requests trips the site's
+  rate limit (L4).
 
 ## Pages
 
@@ -274,3 +278,11 @@ https://www.rallytakesthetrain.com/christmas-train-rides/massachusetts/tinseline
 - **Fixed (code):** the picker heading read "Pick a Adams day and time"; it now uses "an" before a vowel.
 - **Fixed (L8):** lede and "When is it" listed December 5 and 6 and old times; now the two days still to come with
   their times from the schedule (Dec 13: 11:30, 1:30, 3:30, 5:00; Dec 19: 11:30, 1:00, 3:00, 5:00).
+
+### 23. Coldwater, Christmas Express (Little River Railroad)
+https://www.rallytakesthetrain.com/christmas-train-rides/michigan/christmas-express-coldwater
+- Sold out, shown consistently (chip, description, picker, "Check for returned seats"). Schema, 8 photos (hero:
+  steam locomotive 110 in lights), referral links, one h1, no sideways scroll, Steam chip: pass. Title "Coldwater
+  Christmas Express Train 2026: From $15".
+- **Fixed (L8):** "When does it run" listed December 5 and 6 and the wrong December 13 times; "Is it sold out"
+  cited December 2. Now the last two days (Dec 12 and 13, 1:00 and 4:00 pm) and the December 7 check.
