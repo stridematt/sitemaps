@@ -1548,7 +1548,8 @@
 ]
 },
 "sold": [
-"2026-12-06"
+"2026-12-06",
+"2026-12-12"
 ],
 "tiers": [
 [
@@ -1584,7 +1585,7 @@
 "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 30
 },
 "ca-irvine": {

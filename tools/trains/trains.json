@@ -5546,7 +5546,7 @@
    "price_low": 38.11,
    "price_high": 74.15,
    "free": false,
-   "tickets": "On sale: December 6 is sold out and several trains are full, but every other evening to December 23 still has seats (checked December 4, 2026)",
+   "tickets": "On sale: on December 7, 2026 the Standard Class calendar had seats every evening from December 13 to 23; Saturday, December 12 had none",
    "sold_out": false,
    "few_left": false,
    "best_ages": "All ages; under 2 ride free",
@@ -5635,7 +5635,8 @@
     ]
    },
    "sold_dates": [
-    "2026-12-06"
+    "2026-12-06",
+    "2026-12-12"
    ],
    "tiers": [
     [
@@ -5665,11 +5666,11 @@
     ]
    ],
    "sched_src": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "sched_checked": "2026-12-04",
+   "sched_checked": "2026-12-07",
    "departures": 30,
    "status_note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
    "status_source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-   "status_checked": "2026-12-04",
+   "status_checked": "2026-12-07",
    "story": {
     "lede": "Roaring Camp's Santa Cruz Holiday Lights Train leaves from in front of the Merry Go Round on the Santa Cruz Beach Boardwalk for a 60-minute round trip in vintage cars strung with thousands of lights, rolling through city streets past Santa Cruz homes to the edge of the forest at Highway 9. Santa and his elves are on board, Steve Bennett plays holiday songs to sing along to, and there is hot cider.",
     "sections": [
@@ -5703,7 +5704,7 @@
     "qa": [
      [
       "When is the Santa Cruz Holiday Lights Train in 2026?",
-      "December 5 and 6 and every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 5 and 19, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk."
+      "Every evening from December 12 to 23, 2026, at 5:00 and 6:30 pm, plus 8:00 pm on December 19, from in front of the Merry Go Round at the Santa Cruz Beach Boardwalk. On December 7, December 12 had no Standard Class seats left; every other evening did."
      ],
      [
       "How much is the Roaring Camp Holiday Lights Train?",

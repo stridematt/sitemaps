@@ -1748,10 +1748,10 @@
  },
  "ca-santacruz": {
   "status": "update",
-  "tickets": "On sale: December 6 is sold out and several trains are full, but every other evening to December 23 still has seats (checked December 4, 2026)",
+  "tickets": "On sale: on December 7, 2026 the Standard Class calendar had seats every evening from December 13 to 23; Saturday, December 12 had none",
   "note": "Roaring Camp's FareHarbor calendar shows open trains on 13 evenings; December 6 has none. Ticket prices read from the FareHarbor listing on December 7, 2026.",
   "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
-  "checked": "2026-12-04",
+  "checked": "2026-12-07",
   "tiers": [
    [
     "Standard Class canopy car, Adult (13+)",
@@ -1781,7 +1781,11 @@
   ],
   "price": "Standard Class canopy cars: adults $58.25, children 2 to 12 $38.11; First Class coach cars: adults $74.15, children $48.71; under 2 free. Every ticket includes a $10 Boardwalk card.",
   "price_low": 38.11,
-  "price_high": 74.15
+  "price_high": 74.15,
+  "sold_dates": [
+   "2026-12-06",
+   "2026-12-12"
+  ]
  },
  "co-golden": {
   "status": "soldout",

@@ -601,3 +601,13 @@ https://www.rallytakesthetrain.com/christmas-train-rides/new-york/polar-express-
   sold on the booking calendar.
 - **Fixed (L14):** Santa boards and visits each family (booking page), so the Santa flag is set.
 - **Fixed:** the lede now names the nine days still to come; ticket line from the December 7 calendar.
+- L31 sweep: three other rides have trains 30 minutes apart (Silverhill Arctic Express, East Windsor Winterfest,
+  St. Paul). Those are short rides that really leave every half hour, so they stay.
+
+### 55. Santa Cruz, Holiday Lights Train (Roaring Camp Railroads)
+https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-cruz-holiday-lights-train
+- Schema, 7 photos (hero: locomotive 2641 in lights at the Boardwalk), video, referral links, one h1, no sideways
+  scroll, seat cards with fee-inclusive prices and the $10 Boardwalk card, Santa chip: pass. Booking item confirmed
+  as "Holiday Lights Train - Standard Class Canopy Covered Cars" (L28).
+- **Fixed (L20):** December 12 showed two open trains; on the December 7 Standard Class calendar it has none.
+- **Fixed (L8):** "When is it" listed December 5 and 6; now the evenings still to come.
