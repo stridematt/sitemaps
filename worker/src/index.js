@@ -1,7 +1,7 @@
 import { nearAllJson, NEAR_ALL_PATH, findJson, FIND_PATH } from "./nearall.js";
 import { hubNumbersHtml, HUB_NUM_CSS, hubWeekendHtml, HUB_WK_JS, hubNetworkLd, networkLine, llmsNetwork, netOk, netWeekendPick, hubMd, hubCopy, HUB_MORE_CSS, HUB_MORE_JS, citySeo, ukCitySeo, frCitySeo, deCitySeo, seoSwap } from "./hubnet.js";
 import { hubAdsLean } from "./hubads.js";
-import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts } from "./livelink.js";
+import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
 import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback } from "./trains.js";
 var __defProp = Object.defineProperty;
@@ -9733,7 +9733,8 @@ function siteDiet(html, path) {
   if (!html) return html;
   const p = (path || "/").replace(/\/+$/, "") || "/";
   if (/^\/(config|cart|checkout|commerce|account)/.test(p)) return html;
-  return hnInject(ssInject(menuInject(planInject(siteDietOnly(html, p), p), p), p), p);   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
+  const h0 = p === "/" ? homeFind(html) : html;   // Dec 7 2026: the home page's find band (src/livelink.js)
+  return hnInject(ssInject(menuInject(planInject(siteDietOnly(h0, p), p), p), p), p);   // Dec 6 2026: header layout, More menu, Login and cart in the footer (src/headnav.js)   // Dec 6 2026: header search on every English page (src/sitesearch.js)   // Create Your Christmas (src/plan.js) and the phone menu (src/menu.js) on every page, once
 }
 // the train pages the Worker builds itself (ride, weekend and city pages) carry the guide's Squarespace shell, so the
 // same diet runs on them (Dec 4 2026: the house promos are off the train pages); nothing else changes on them

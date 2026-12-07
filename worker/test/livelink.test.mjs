@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml } from "../src/livelink.js";
+import { globeIndex, liveFor, liveCardHtml, liveLinks, livePage, pagePlace, liveGifts, findRowHtml, homeFind } from "../src/livelink.js";
 let n = 0; const t = (name, fn) => { fn(); n++; console.log("ok", name); };
 const G = globeIndex({ cities: [
   { hub: "encinitas-ca", city: "Encinitas", lat: 33.04, lng: -117.29, n: 3 }, { hub: "del-mar-ca", city: "Del Mar", lat: 32.96, lng: -117.27, n: 5 },
@@ -52,6 +52,20 @@ t("rows: each event's Watch live opens on its own town; the rest on the page's c
   assert.equal((o.match(/\?city=houston-tx" data-md-live data-mode="live">Watch live/g) || []).length, 1);
   assert.match(o, /\?city=houston-tx" data-md-live>Preview/);   // Katy has no videos: the page's city
   assert.match(o, /<p class="rtt-ag__sum">Sum<\/p><div class="rtt-find"[^]*?data-rtt-live-cta="today_top"/);
+});
+t("home page: the find band at the start of the first section's content, once, with its styles", () => {
+  const home = `<html lang="en-US"><head></head><body><main><article id="page-regions"><section class="region"><section data-test="page-section" class="page-section"><div class="section-background"></div><div class="content-wrapper"><div
+      class="content"
+    ><div data-fluid-engine="true">Book</div></div></div></section></section></article></main></body></html>`;
+  const o = homeFind(home);
+  assert.ok(o.indexOf('class="rtt-fb"') > o.indexOf('class="content"') && o.indexOf('class="rtt-fb"') < o.indexOf("Book"), "above the book, inside the section");
+  assert.match(o, /<section class="rtt-fb" aria-labelledby="rtt-fb-h">/); assert.match(o, /<h2 class="rtt-fb__h" id="rtt-fb-h">Find Christmas <em>near you<\/em><\/h2>/);
+  assert.match(o, /<div class="rtt-find" role="search"[^>]*><a class="rtt-find__q" href="\/christmas-events-for-kids" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="" data-rtt-ss-how="home_top"/);
+  assert.match(o, /class="rtt-find__live" href="\/christmas-live-around-the-world\?utm_source=site/);
+  assert.equal((o.match(/<li><a href=/g) || []).length, 5, "five popular links");
+  assert.ok(o.includes('id="rtt-find-css"') && o.includes('id="rtt-fb-css"'));
+  assert.equal(homeFind(o), o, "once");
+  assert.equal(homeFind("<html><body>x</body></html>"), "<html><body>x</body></html>", "only where the page has its sections");
 });
 t("Christmas Live: the gift guide card takes the top ad slot, once, in the page's HTML", () => {
   const pg = `<html lang="en-US"><head></head><body><header id="rlg-top"><h1>Watch Christmas Live</h1></header>\n\n<div class="rally-globe" data-mode="full"></div></body></html>`;
