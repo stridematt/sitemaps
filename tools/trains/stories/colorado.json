@@ -575,7 +575,7 @@
   "checked": "2026-12-02"
  },
  "co-leadville": {
-  "lede": "The Leadville Railroad's Holiday Express is a two-hour round trip from the depot at 326 E. 7th St. in Leadville, up through the San Isabel National Forest at 10,152 feet, with a stop at Santa's Mountain Outpost where Santa comes aboard to greet riders and pose for photos. It runs most days into January, and when this page was checked almost every December date still had seats.",
+  "lede": "The Leadville Railroad's Holiday Express is a two-hour round trip from the depot at 326 E. 7th St. in Leadville, up through the San Isabel National Forest at 10,152 feet, with a stop at Santa's Mountain Outpost where Santa comes aboard to greet riders, or sends Mrs. Claus or an elf when he cannot make it. It runs most days into January, and when this page was checked almost every December date still had seats.",
   "sections": [
    {
     "h": "Dates and seats left",
@@ -631,7 +631,8 @@
    "https://leadvillerailroad.com/frequently-asked-questions/",
    "https://leadvillerailroad.com/winter-seating/",
    "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
-   "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/leadvillerailroad/items/632884/?full-items=yes&flow=no",
+   "https://leadvillerailroad.com/"
   ],
   "checked": "2026-12-02",
   "book": "https://fareharbor.com/embeds/book/leadvillerailroad/items/calendar/?full-items=yes&flow=1395369",
@@ -642,40 +643,63 @@
    "photos": [
     {
      "file": "co-leadville-1",
+     "w": 2048,
+     "h": 1365,
+     "alt": "Locomotive 1918 with a lit wreath and teal lights pulling cars along a snowy mountainside at dusk",
+     "cap": "Locomotive 1918 leads the Holiday Express along a snowy mountainside at dusk."
+    },
+    {
+     "file": "co-leadville-2",
      "w": 1600,
      "h": 1067,
      "alt": "The Leadville Railroad train lit with blue and green lights on a snowy hillside at night",
      "cap": "The Holiday Express after dark, outlined in lights against the snow."
     },
     {
-     "file": "co-leadville-2",
+     "file": "co-leadville-3",
      "w": 1600,
      "h": 1067,
      "alt": "Garland-trimmed open-air car at the back of the train in a snowy pine forest",
      "cap": "The open-air car, trimmed with garland, as the train runs through snowy forest."
     },
     {
-     "file": "co-leadville-3",
-     "w": 1600,
-     "h": 960,
-     "alt": "Locomotive 1918 with a wreath pulling lit cars along a snowy mountainside, with Holiday Express title text",
-     "cap": "Locomotive 1918 leads the Holiday Express along a snowy mountainside above Leadville."
+     "file": "co-leadville-4",
+     "w": 2048,
+     "h": 1365,
+     "alt": "Locomotive 1918 pulling the train through deep snow between pine trees under a blue sky",
+     "cap": "The train on a sunny winter day in the Rockies above Leadville."
     },
     {
-     "file": "co-leadville-4",
+     "file": "co-leadville-5",
+     "w": 2048,
+     "h": 1365,
+     "alt": "Inside the 1007 Coach: green and red seats under strings of Christmas lights and garland",
+     "cap": "The 1007 Coach, strung with lights for the holiday season."
+    },
+    {
+     "file": "co-leadville-6",
+     "w": 2048,
+     "h": 1365,
+     "alt": "The 1007 Coach lit red and green, with garland and lights around snowy windows",
+     "cap": "Red and green lights and garland fill the 1007 Coach."
+    },
+    {
+     "file": "co-leadville-7",
      "w": 1600,
      "h": 1067,
      "alt": "Inside the Lounge Car: black booths with tables, garland and large windows, with a text label",
      "cap": "The Lounge Car's booths and tables, labeled by the railroad."
-    },
-    {
-     "file": "co-leadville-5",
-     "w": 1600,
-     "h": 1067,
-     "alt": "Inside the 1007 Coach: rows of seats under red and green Christmas lights, with a text label",
-     "cap": "The 1007 Coach, lit for Christmas, labeled by the railroad."
     }
-   ]
+   ],
+   "video": {
+    "yt": "OTqvfVxCpzw",
+    "title": "Leadville Railroad Holiday Express 2024",
+    "mins": "Under 1 minute",
+    "posted": "2024-10-26",
+    "duration": "PT0M31S",
+    "desc": "A 31 second video from the Leadville Railroad of its Holiday Express train lit up in the snow.",
+    "poster": "co-leadville-video"
+   }
   },
   "seats": {
    "title": "Which tickets to book",
@@ -695,7 +719,9 @@
       "Four-seat booths on one side, raised two-seat booths on the other",
       "Strollers and car seats are not recommended in the lounge car",
       "Seat assignments are finalized on the day of the ride"
-     ]
+     ],
+     "photo": "co-leadville-7",
+     "photo_alt": "Booths with tables in the Leadville Railroad's Lounge Car"
     },
     {
      "name": "1007 Coach",
@@ -706,7 +732,9 @@
      "facts": [
       "Heated car",
       "No tables or table service; buy food in the concession or grill car"
-     ]
+     ],
+     "photo": "co-leadville-5",
+     "photo_alt": "Seats inside the 1007 Coach, decorated with Christmas lights"
     },
     {
      "name": "Holiday Coach",
@@ -755,7 +783,16 @@
    ]
   },
   "share_pitch": "A two-hour round trip on a decorated train through the snowy Colorado Rockies from Leadville, with heated cars, cocoa for sale and a visit from Santa or his helpers.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries yet for this page, so the titles follow Springdale's pattern with Leadville, Christmas train and the ride's name, Holiday Express.",
+   "titles": [
+    "Leadville Holiday Express Train {year}: {from}",
+    "Leadville Holiday Express Train {year}",
+    "Leadville Christmas Train {year}: Holiday Express"
+   ],
+   "lead": "A two-hour Christmas train round trip from Leadville into the snowy Colorado Rockies."
+  }
  },
  "co-royalgorge": {
   "lede": "The Royal Gorge Route's Santa Express leaves the Santa Fe Depot at 401 Water St. in Cañon City and rolls into the Royal Gorge to the railroad's North Pole, where Santa and his elves board and give every ticketed child a Christmas bell. It runs November 19 to December 30, 2026, and the railroad warns that most dates sell out weeks or months ahead, so check the calendar before you plan the drive.",

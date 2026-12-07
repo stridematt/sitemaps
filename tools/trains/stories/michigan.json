@@ -113,7 +113,8 @@
   "sources": [
    "https://littleriverrailroad.com/index.php/special-events/",
    "https://littleriverrailroad.com/index.php/schedule-and-fares/",
-   "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/?full-items=yes&flow=1145017"
+   "https://fareharbor.com/embeds/book/littleriverrailroad/items/533515/?full-items=yes&flow=1145017",
+   "https://littleriverrailroad.com/"
   ],
   "checked": "2026-12-02",
   "media": {
@@ -126,30 +127,30 @@
      "w": 1600,
      "h": 1840,
      "alt": "Steam locomotive 110 covered in colored Christmas lights with a lit wreath on the front, at night",
-     "cap": "Locomotive 110 lit up for the Christmas Express after dark."
+     "cap": "Locomotive 110 lit up for the Christmas Express."
     },
     {
      "file": "mi-coldwater-2",
      "w": 1200,
      "h": 1600,
      "max": 1200,
-     "alt": "Little River Railroad steam engine and red cabooses outlined in colored lights at dusk beside a snowy field",
-     "cap": "The whole train, engine to cabooses, strung with lights at dusk."
+     "alt": "Little River Railroad steam engine and red cabooses outlined in colored lights at dusk, snow on the ground",
+     "cap": "The engine and cabooses outlined in lights at dusk."
     },
     {
      "file": "mi-coldwater-3",
-     "w": 1600,
-     "h": 841,
-     "alt": "Black steam locomotive with toy soldier figures on the front, pulling red cabooses through snow with steam rising",
-     "cap": "The steam engine and red cabooses on a snowy day in Coldwater."
+     "w": 2560,
+     "h": 1443,
+     "alt": "Black steam locomotive with toy soldier figures on the front, pulling red cabooses through snow",
+     "cap": "The steam train with its toy soldiers heads out through the snow."
     },
     {
      "file": "mi-coldwater-4",
      "w": 1200,
      "h": 1600,
      "max": 1200,
-     "alt": "Santa in a coach with striped seats and stockings on the wall, greeting families during the ride",
-     "cap": "Santa makes his way through a coach during the trip."
+     "alt": "Santa in a car with striped seats and stockings on the wall, greeting riders",
+     "cap": "Santa visits with riders on board."
     },
     {
      "file": "mi-coldwater-5",
@@ -158,6 +159,22 @@
      "max": 1200,
      "alt": "Santa seated in a green car decorated with lights and candy canes as families take photos",
      "cap": "Families take photos with Santa in a decorated car."
+    },
+    {
+     "file": "mi-coldwater-6",
+     "w": 960,
+     "h": 719,
+     "max": 960,
+     "alt": "Black steam locomotive 110 with its headlight on, standing by a brick platform at sunset",
+     "cap": "Locomotive 110 at the platform at sunset."
+    },
+    {
+     "file": "mi-coldwater-7",
+     "w": 861,
+     "h": 645,
+     "max": 861,
+     "alt": "Steam locomotive 110 pulling passenger cars along a track lined with frosted trees",
+     "cap": "Locomotive 110 and its train on a frosty day."
     }
    ]
   },
@@ -233,7 +250,16 @@
    ]
   },
   "share_pitch": "A 90-minute steam train round trip from Coldwater to Quincy in heated coaches, with Santa on board visiting everyone.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: coldwater christmas train (25 impressions, 3 clicks, position 6.9) and christmas train coldwater michigan (10 impressions, 1 click, position 3.9), so the titles lead with Coldwater Christmas Train.",
+   "titles": [
+    "Coldwater Christmas Express Train {year}: {from}",
+    "Coldwater Christmas Train {year}: Christmas Express",
+    "Christmas Train Coldwater Michigan {year}: Little River"
+   ],
+   "lead": "A steam train round trip from Coldwater to Quincy with Santa visiting on board."
+  }
  },
  "mi-coopersville": {
   "lede": "The Coopersville and Marne Railway's Santa Train near Grand Rapids is a 90-minute ride in heated, 100-year-old coaches where elves bring each child to Santa one at a time and every child gets a gift. When this page was checked, the booking calendar still had seats on December 12, 19 and 20, 2026; December 5, 6 and 13 were full. Book now if you want one.",

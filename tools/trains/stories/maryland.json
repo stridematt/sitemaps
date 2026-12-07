@@ -411,7 +411,8 @@
    "https://wsrr.org/plan-your-visit/",
    "https://wsrr.org/category/ppr-heritage/",
    "https://wsrr.org/category/historic-sites/",
-   "https://wsrr.org/tickets/train-fares/"
+   "https://wsrr.org/tickets/train-fares/",
+   "https://wsrr.org/events/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/wsrr/items/751583/calendar/?full-items=yes&flow=1478818",
@@ -426,6 +427,28 @@
      "h": 1372,
      "alt": "Black switcher locomotive strung with colored Christmas lights, wreaths and red bows at night beside a brick platform",
      "cap": "A Walkersville Southern locomotive dressed in colored lights and wreaths at the station after dark."
+    },
+    {
+     "file": "md-walkersville-christmas-lights-train-2",
+     "w": 2048,
+     "h": 1072,
+     "alt": "Yellow Walkersville station with a black Pennsylvania locomotive beside it under a double rainbow",
+     "cap": "The Walkersville station and a Pennsylvania locomotive under a double rainbow."
+    },
+    {
+     "file": "md-walkersville-christmas-lights-train-3",
+     "w": 1000,
+     "h": 562,
+     "max": 1000,
+     "alt": "Crowd of riders gathered on the platform of the yellow Walkersville station on a sunny day",
+     "cap": "Riders gather at the Walkersville station before a train."
+    },
+    {
+     "file": "md-walkersville-christmas-lights-train-4",
+     "w": 2048,
+     "h": 1536,
+     "alt": "Inside a passenger car with green flip-back bench seats, ceiling fans and open windows",
+     "cap": "The passenger car, where coach riders sit."
     }
    ]
   },
@@ -461,7 +484,9 @@
       "No assigned seats",
       "No restroom on board; use the station facilities before or after",
       "Adults are 13 and up"
-     ]
+     ],
+     "photo": "md-walkersville-christmas-lights-train-4",
+     "photo_alt": "Bench seats in the Walkersville Southern passenger car"
     },
     {
      "name": "Private Caboose",
@@ -529,7 +554,16 @@
    ]
   },
   "share_pitch": "A 70-minute evening ride on a decorated train past homes lit up for Christmas, where riders vote for the best lights display.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: one query, walkersville christmas train (10 impressions, 1 click, position 4.4), so every title starts with Walkersville Christmas.",
+   "titles": [
+    "Walkersville Christmas Lights Train {year}: {from}",
+    "Walkersville Christmas Lights Train {year}",
+    "Walkersville Christmas Train {year}: Christmas Lights Train"
+   ],
+   "lead": "A 70-minute Friday evening train from Walkersville past homes lit for the holidays."
+  }
  },
  "md-walkersville": {
   "lede": "The Walkersville Southern Railroad's Santa Train is a 1 hour 10 minute ride from 34 West Pennsylvania Avenue, Walkersville, on which Santa visits each family for photos and a gift. When this page was checked, the booking calendar still showed December 5, 6, 12, 13, 19 and 20 and Christmas Eve, December 24, as bookable. Coach is $30 for adults, $29 for seniors and $28 for children 2 to 12.",
@@ -618,7 +652,8 @@
    "https://wsrr.org/plan-your-visit/",
    "https://wsrr.org/category/historic-sites/",
    "https://fareharbor.com/embeds/book/wsrr/items/667804/?full-items=yes&flow=no",
-   "https://wsrr.org/tickets/train-fares/"
+   "https://wsrr.org/tickets/train-fares/",
+   "https://wsrr.org/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/wsrr/items/667804/calendar/?full-items=yes&flow=1478818",
@@ -629,10 +664,38 @@
    "photos": [
     {
      "file": "md-walkersville-1",
+     "w": 2048,
+     "h": 1582,
+     "alt": "Santa in a red suit and glasses holding a finger to his lips in front of a round window in a red railroad car",
+     "cap": "Santa at the end door of one of the Walkersville Southern's passenger cars."
+    },
+    {
+     "file": "md-walkersville-2",
      "w": 1365,
      "h": 718,
      "alt": "Santa in a red velvet suit and glasses leaning out from the door of a dark railroad car",
      "cap": "Santa looks out from the end of one of the Walkersville Southern's cars."
+    },
+    {
+     "file": "md-walkersville-3",
+     "w": 2048,
+     "h": 1072,
+     "alt": "A yellow wooden depot and a black Pennsylvania diesel locomotive under a double rainbow",
+     "cap": "The Walkersville depot and a Pennsylvania Railroad diesel under a double rainbow."
+    },
+    {
+     "file": "md-walkersville-4",
+     "w": 2048,
+     "h": 1536,
+     "alt": "Inside a passenger coach: rows of dark green seats, ceiling fans and windows along both sides",
+     "cap": "Inside one of the railroad's passenger coaches."
+    },
+    {
+     "file": "md-walkersville-5",
+     "w": 1839,
+     "h": 1189,
+     "alt": "A boy in a cap leaning out of the window of a dark red passenger car under a blue sky",
+     "cap": "Looking out from one of the red passenger cars."
     }
    ]
   },
@@ -667,7 +730,9 @@
       "Unassigned bench seating",
       "No restroom on board; use the facilities before or after the ride",
       "Heated in cold weather"
-     ]
+     ],
+     "photo": "md-walkersville-4",
+     "photo_alt": "Seats inside a Walkersville Southern passenger coach"
     },
     {
      "name": "Private Caboose",
@@ -729,6 +794,15 @@
    ]
   },
   "share_pitch": "A slow 70-minute ride on a vintage train from Walkersville where Santa stops at each family for a photo and a gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'walkersville santa train' leads (32 impressions, 2 clicks, position 5), followed by 'santa train frederick md' (16 impressions, 2 clicks), so the titles lead with Walkersville Santa Train and work in Frederick.",
+   "titles": [
+    "Walkersville Santa Train {year}: {from}",
+    "Walkersville Santa Train {year}, Near Frederick MD",
+    "Walkersville MD Santa Train {year}: Walkersville Southern"
+   ],
+   "lead": "A 1 hour 10 minute train ride from Walkersville, near Frederick, with a visit from Santa."
+  }
  }
 }

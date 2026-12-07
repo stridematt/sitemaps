@@ -84,7 +84,8 @@
    "https://sugarexpress.com/santa-express-clewiston/",
    "https://sugarexpress.com/faq/",
    "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
-   "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694159/?full-items=yes&flow=no",
+   "https://sugarexpress.com/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694159/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
@@ -96,19 +97,45 @@
    "photos": [
     {
      "file": "fl-clewiston-1",
-     "w": 640,
-     "h": 503,
-     "max": 640,
-     "alt": "Lounge car with armchairs and sofas under garland and strings of white lights",
-     "cap": "A Sugar Express lounge car trimmed with garland and white lights."
+     "w": 2048,
+     "h": 1536,
+     "alt": "Families seated at white-clothed tables in a vintage dining car with green garland along the windows",
+     "cap": "Riders at the tables of the Palmdale dining car, trimmed with garland."
     },
     {
      "file": "fl-clewiston-2",
-     "w": 589,
-     "h": 641,
-     "max": 589,
-     "alt": "Santa leaning over a table to greet two boys in a decorated train car",
-     "cap": "Santa stops at a table to greet riders on the Santa Express."
+     "w": 4032,
+     "h": 3024,
+     "alt": "Steam locomotive pulling yellow and dark passenger cars around a curve beside a marshy canal at sunset",
+     "cap": "The Sugar Express steam train rounds a curve beside the water at sunset."
+    },
+    {
+     "file": "fl-clewiston-3",
+     "w": 2100,
+     "h": 1519,
+     "alt": "Passenger coach with rows of teal upholstered seats and large windows",
+     "cap": "Deluxe Coach 829, one of the coach cars on the train."
+    },
+    {
+     "file": "fl-clewiston-4",
+     "w": 2100,
+     "h": 1575,
+     "alt": "Observation lounge with pink and brown armchairs facing wide windows",
+     "cap": "The observation section of the Bay Biscayne car."
+    },
+    {
+     "file": "fl-clewiston-5",
+     "w": 2100,
+     "h": 1575,
+     "alt": "Lounge car with black leather chairs, small round tables and a long bench under the windows",
+     "cap": "The tavern section of the Bay Biscayne car."
+    },
+    {
+     "file": "fl-clewiston-6",
+     "w": 2560,
+     "h": 1760,
+     "alt": "Open-sided rail car with long benches, yellow frames and ceiling fans",
+     "cap": "The open-air car, with bench seats and open sides."
     }
    ]
   },
@@ -129,7 +156,9 @@
       "Seats four, all ages welcome",
       "Individual tickets cannot be added to a table",
       "Drinks for sale on board, card only"
-     ]
+     ],
+     "photo": "fl-clewiston-1",
+     "photo_alt": "Tables in the Palmdale dining car"
     },
     {
      "name": "Deluxe Coach",
@@ -143,7 +172,9 @@
       "Open, unassigned seating",
       "Climate controlled, with restrooms",
       "Drinks for sale on board, card only"
-     ]
+     ],
+     "photo": "fl-clewiston-3",
+     "photo_alt": "Seats in Deluxe Coach 829"
     },
     {
      "name": "First Class Fort Mitchell",
@@ -166,7 +197,9 @@
       "Not climate controlled",
       "Restrooms are in the next car",
       "All ages"
-     ]
+     ],
+     "photo": "fl-clewiston-6",
+     "photo_alt": "Bench seats in the open-air car"
     },
     {
      "name": "Bay Biscayne Tavern (21+)",
@@ -178,7 +211,9 @@
       "Ages 21 and up",
       "Climate controlled",
       "Eight chairs plus a cushioned bench"
-     ]
+     ],
+     "photo": "fl-clewiston-5",
+     "photo_alt": "Chairs and tables in the Bay Biscayne tavern section"
     },
     {
      "name": "Bay Biscayne Observation (21+)",
@@ -189,7 +224,9 @@
      "facts": [
       "Ages 21 and up",
       "Appetizers and light refreshments included"
-     ]
+     ],
+     "photo": "fl-clewiston-4",
+     "photo_alt": "Armchairs in the Bay Biscayne observation section"
     }
    ]
   },
@@ -226,7 +263,16 @@
    ]
   },
   "share_pitch": "A two-hour round trip on a decorated historic train through the cane fields from Clewiston, where Santa comes aboard with cookies and a gift for every child.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town, Santa Express and Christmas train.",
+   "titles": [
+    "Clewiston Santa Express Train {year}: {from}",
+    "Clewiston Santa Express Train {year}",
+    "Clewiston Christmas Train {year}: Sugar Express Santa Ride"
+   ],
+   "lead": "A two-hour Santa train from Clewiston through Florida's sugarcane fields, with no stops."
+  }
  },
  "fl-milton-santa-express": {
   "lede": "The West Florida Railroad Museum's Santa Express in Milton is a free, one-day event: Saturday, December 19, 2026, from 10:00 am to 3:00 pm at the museum, 5003 Henry Street. There are pictures with Santa from 11:00 am to 2:00 pm, train rides, free cookies and hot cocoa, kids' crafts and model train displays. Admission is free, so you can simply turn up.",
@@ -348,46 +394,59 @@
    "photos": [
     {
      "file": "fl-parrish-1",
+     "w": 1731,
+     "h": 1154,
+     "alt": "Silver passenger cars outlined in green and red lights beside a lit signal bridge at night",
+     "cap": "The North Pole Express train lit up at night at the Florida Railroad Museum."
+    },
+    {
+     "file": "fl-parrish-2",
+     "w": 3240,
+     "h": 2160,
+     "alt": "Santa and two elves waving on a sleigh beside the North Pole station, with a lit train behind them",
+     "cap": "Santa and his elves wave from the North Pole station as the train sits behind them."
+    },
+    {
+     "file": "fl-parrish-3",
+     "w": 3240,
+     "h": 2160,
+     "alt": "Trees, a signal bridge and a passenger train covered in colored lights under a full moon",
+     "cap": "The North Pole grounds and train covered in lights after dark."
+    },
+    {
+     "file": "fl-parrish-4",
+     "w": 1731,
+     "h": 1154,
+     "alt": "A red open-air car trimmed in lights behind a lit gazebo and Santa's sleigh at dusk",
+     "cap": "An open-air car parked by the lit gazebo and sleigh at the North Pole."
+    },
+    {
+     "file": "fl-parrish-5",
+     "w": 2048,
+     "h": 1642,
+     "alt": "A conductor in a dark uniform and cap punching tickets for riders in an open car hung with garland and lights",
+     "cap": "The conductor checks tickets in a garland-trimmed open car."
+    },
+    {
+     "file": "fl-parrish-6",
+     "w": 1944,
+     "h": 1183,
+     "alt": "White wooden station with a North Pole sign, a wreath and purple lights along the roof at night",
+     "cap": "The North Pole station, lit for Christmas."
+    },
+    {
+     "file": "fl-parrish-7",
      "w": 1600,
      "h": 842,
      "alt": "Inside an open-air car with wooden benches, a blue and yellow FGC locomotive ahead, trees blurred by speed",
      "cap": "Riding in one of the museum's open-air cars behind the locomotive."
     },
     {
-     "file": "fl-parrish-2",
+     "file": "fl-parrish-8",
      "w": 1600,
      "h": 842,
      "alt": "Gray and orange Florida Railroad Museum coach 6324 with open windows, parked on the track",
      "cap": "Coach 6324, one of the Coach Class cars on the North Pole Express."
-    },
-    {
-     "file": "fl-parrish-3",
-     "w": 1600,
-     "h": 842,
-     "alt": "Red open-air car FRRM 91982 with a white roof and rows of seats, beside a boarding platform",
-     "cap": "Open-air coach 91982 at the Florida Railroad Museum."
-    },
-    {
-     "file": "fl-parrish-4",
-     "w": 1216,
-     "h": 640,
-     "max": 1216,
-     "alt": "White open-air flat car 86902 with a roof and railings, parked under a blue sky",
-     "cap": "Open-air flat car 86902, the car with the wheelchair spaces."
-    },
-    {
-     "file": "fl-parrish-5",
-     "w": 1600,
-     "h": 842,
-     "alt": "Rows of brown padded seats inside a coach with wide open windows looking onto trees",
-     "cap": "Padded seats beside open windows inside one of the coaches."
-    },
-    {
-     "file": "fl-parrish-6",
-     "w": 1600,
-     "h": 842,
-     "alt": "Rows of dark blue seats under a wooden roof in an open-air car, with trees outside",
-     "cap": "Seats in one of the open-air coach cars."
     }
    ]
   },
@@ -424,7 +483,16 @@
    ]
   },
   "share_pitch": "A 45-minute train ride from Parrish to the museum's North Pole for a private Santa visit, a gift for each child, cookies, cocoa and campfires, then the train back, about 3 hours 45 minutes in all.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'parrish north pole express' (9 impressions, 1 click, position 6.8) and 'north pole express' (8 impressions, 1 click) are the only queries, so the titles lead with Parrish North Pole Express.",
+   "titles": [
+    "Parrish North Pole Express {year}: {from}",
+    "Parrish North Pole Express {year}",
+    "Parrish Christmas Train {year}: North Pole Express"
+   ],
+   "lead": "A 45-minute train ride from Parrish to the museum's North Pole to see Santa, and back."
+  }
  },
  "fl-sebring-santa-express": {
   "lede": "New for 2026, Sugar Express is running a Santa Express out of Sebring on December 6, 18, 19 and 20, with trains at 10:00 am, 1:00 and 4:00 pm each day. It is a two-hour round trip with no stop, decorated coaches and carols, and Santa getting on partway with cookies and a keepsake gift for each child. Every date still had seats on December 2.",
@@ -510,7 +578,8 @@
    "https://sugarexpress.com/santa-express-sebring/",
    "https://sugarexpress.com/faq/",
    "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
-   "https://fareharbor.com/embeds/book/sugarexpress/items/694143/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/sugarexpress/items/694143/?full-items=yes&flow=no",
+   "https://sugarexpress.com/tour-our-train/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/sugarexpress/items/694143/calendar/?ref=https%3A%2F%2Fsugarexpress.com",
@@ -521,11 +590,60 @@
    "photos": [
     {
      "file": "fl-sebring-santa-express-1",
-     "w": 640,
-     "h": 503,
-     "max": 640,
-     "alt": "Lounge car with armchairs and small tables under garland and strings of white lights",
-     "cap": "A lounge car on the Sugar Express trimmed with garland and white lights."
+     "w": 800,
+     "h": 600,
+     "max": 800,
+     "alt": "Inside a coach with blue and white seats, Christmas garland and red bows along the luggage racks",
+     "cap": "Garland and red bows inside one of the Sugar Express coaches."
+    },
+    {
+     "file": "fl-sebring-santa-express-2",
+     "w": 1600,
+     "h": 1066,
+     "alt": "A yellow and silver Sugar Express locomotive and yellow passenger car crossing a low wooden trestle over water",
+     "cap": "The Sugar Express crosses a trestle over the water."
+    },
+    {
+     "file": "fl-sebring-santa-express-3",
+     "w": 1600,
+     "h": 904,
+     "alt": "Black steam locomotive 148 beside a yellow diesel locomotive on parallel tracks under a blue sky",
+     "cap": "Steam locomotive 148 and a diesel side by side."
+    },
+    {
+     "file": "fl-sebring-santa-express-4",
+     "w": 1600,
+     "h": 1200,
+     "alt": "A silver Sugar Express car with yellow trim and open window bays parked on the track in sunshine",
+     "cap": "Open air car Lake Placid, car 2374."
+    },
+    {
+     "file": "fl-sebring-santa-express-5",
+     "w": 1600,
+     "h": 1157,
+     "alt": "Inside a coach with pairs of blue seats facing each other and large windows",
+     "cap": "Deluxe coach 829, with open seating."
+    },
+    {
+     "file": "fl-sebring-santa-express-6",
+     "w": 1600,
+     "h": 2133,
+     "alt": "A dining car with white tablecloths, yellow chairs and flowers on each table in afternoon sun",
+     "cap": "First class table car Palmdale, set for guests."
+    },
+    {
+     "file": "fl-sebring-santa-express-7",
+     "w": 1600,
+     "h": 1200,
+     "alt": "Inside an observation lounge car with patterned armchairs and sofas along wide windows",
+     "cap": "The Bay Biscayne lounge, for guests 21 and over."
+    },
+    {
+     "file": "fl-sebring-santa-express-8",
+     "w": 1600,
+     "h": 1134,
+     "alt": "A private car compartment with green bench seats, a wooden table and cushions by the window",
+     "cap": "A table in the private Clewiston Pullman car."
     }
    ]
   },
@@ -547,7 +665,9 @@
       "Sweets, hot chocolate and desserts served",
       "Climate-controlled with restrooms",
       "Individual seats cannot be added"
-     ]
+     ],
+     "photo": "fl-sebring-santa-express-6",
+     "photo_alt": "The Palmdale dining car with tables set with white cloths"
     },
     {
      "name": "Deluxe Coach",
@@ -561,7 +681,9 @@
       "Open, unassigned seating",
       "Climate-controlled with restrooms",
       "Drinks for sale on board, card only"
-     ]
+     ],
+     "photo": "fl-sebring-santa-express-5",
+     "photo_alt": "Blue seats inside Deluxe Coach 829"
     },
     {
      "name": "Open Air Car",
@@ -573,7 +695,9 @@
       "Not climate-controlled",
       "Restrooms in the next car",
       "All ages"
-     ]
+     ],
+     "photo": "fl-sebring-santa-express-4",
+     "photo_alt": "Open air car Lake Placid, car 2374, from outside"
     },
     {
      "name": "First Class Fort Mitchell",
@@ -596,7 +720,9 @@
       "21 and up only",
       "Tavern $95, Observation $105",
       "Sweets, hot chocolate and desserts served"
-     ]
+     ],
+     "photo": "fl-sebring-santa-express-7",
+     "photo_alt": "Armchairs in the Bay Biscayne observation lounge"
     },
     {
      "name": "Private Clewiston Car",
@@ -607,7 +733,9 @@
      "facts": [
       "Up to 14 guests (the description also says 12)",
       "Lounge, dining room and small kitchen"
-     ]
+     ],
+     "photo": "fl-sebring-santa-express-8",
+     "photo_alt": "A table compartment in the Clewiston Pullman car"
     }
    ]
   },
@@ -639,7 +767,16 @@
    ]
   },
   "share_pitch": "A two-hour round trip from Sebring on decorated vintage cars, with carols and cookies, and Santa climbing aboard partway to give each child a keepsake gift.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles use 'Sebring Christmas Train' and 'Sebring Santa Express' the way Springdale leads with town and ride.",
+   "titles": [
+    "Sebring Christmas Train {year}: Santa Express {from}",
+    "Sebring Santa Express Train Ride {year}",
+    "Sebring Christmas Train {year}: Sugar Express Santa Express"
+   ],
+   "lead": "A two-hour Sugar Express round trip from Sebring, with carols, cookies and Santa on board."
+  }
  },
  "fl-williston": {
   "lede": "The Christmas Train at Kirby Family Farm, 19650 NE 30th Street, Williston, is a whole evening on a nonprofit farm between Ocala and Gainesville: a 20-minute ride through thousands of lights behind one of the farm's 100-year-old narrow-gauge locomotives, plus Santa, a gift for younger children, a carousel and more. It runs on 14 nights through December 26, 2026, and the farm says many nights sell out, so buy ahead.",

@@ -148,7 +148,8 @@
    "https://wwrr.com/route/",
    "https://wwrr.com/greenbank-station/",
    "https://wwrr.com/diesel-locomotives/",
-   "https://fareharbor.com/embeds/book/wwrr/items/707402/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/wwrr/items/707402/?full-items=yes&flow=no",
+   "https://wwrr.com/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/wwrr/items/707402/calendar/2026/12/?flow=1577843&full-items=yes",
@@ -166,11 +167,41 @@
     },
     {
      "file": "de-lights-2",
+     "w": 1536,
+     "h": 2048,
+     "alt": "A train car strung with green and red lights beside Greenbank Station's lit porch and a water tower with a wreath",
+     "cap": "Greenbank Station and the train lit up for the Christmas season at night."
+    },
+    {
+     "file": "de-lights-3",
      "w": 912,
      "h": 912,
      "max": 912,
      "alt": "Inside a coach with green seats, garland and colored lights along the windows",
      "cap": "Inside one of the decorated coaches before boarding."
+    },
+    {
+     "file": "de-lights-4",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Blue Wilmington & Western passenger coach 581 with gold lettering on the track on a sunny day",
+     "cap": "Coach 581, one of the railroad's 100-year-old passenger cars, in daylight."
+    },
+    {
+     "file": "de-lights-5",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Blue diesel locomotive 8408 at the head of blue coaches beside Greenbank Station, with a signal post",
+     "cap": "A diesel locomotive and coaches at Greenbank Station in summer."
+    },
+    {
+     "file": "de-lights-6",
+     "w": 1920,
+     "h": 1080,
+     "alt": "Black steam locomotive puffing smoke near a covered bridge and a pink flowering tree in spring",
+     "cap": "A Wilmington & Western steam locomotive on the line in spring."
     }
    ]
   },
@@ -207,7 +238,16 @@
    ]
   },
   "share_pitch": "An hour-long evening ride from Greenbank Station in heated old coaches covered in Christmas lights, past houses neighbors decorate for the train.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: the top query is the ride's full name, holiday lights express on the wilmington & western railroad (28 impressions, position 10), then wilmington train christmas (5 impressions, 1 click, position 6).",
+   "titles": [
+    "Wilmington Holiday Lights Express {year}: {from}",
+    "Holiday Lights Express, Wilmington & Western Railroad {year}",
+    "Wilmington Christmas Train {year}: Holiday Lights Express"
+   ],
+   "lead": "An hour-long evening ride in coaches covered in lights from Greenbank, Wilmington."
+  }
  },
  "de-santa": {
   "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
@@ -350,7 +390,9 @@
    "https://wwrr.com/steam-locomotives/",
    "https://wwrr.com/directions/",
    "https://wwrr.com/greenbank-station/",
-   "https://fareharbor.com/embeds/book/wwrr/items/707399/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/wwrr/items/707399/?full-items=yes&flow=no",
+   "https://wwrr.com/",
+   "https://wwrr.com/passenger-cars/"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/2026/12/?flow=1577843&full-items=yes",
@@ -364,8 +406,46 @@
      "w": 800,
      "h": 533,
      "max": 800,
-     "alt": "Santa in a red vest stepping out of the door of a blue Wilmington & Western rail car",
-     "cap": "Santa steps out of a blue Wilmington & Western car, ready to greet riders."
+     "alt": "Santa in a red vest stepping out of the door of a blue Wilmington & Western passenger car",
+     "cap": "Santa steps out of one of the railroad's blue coaches."
+    },
+    {
+     "file": "de-santa-2",
+     "w": 1536,
+     "h": 2048,
+     "alt": "Railroad station buildings and a water tower with a wreath, outlined in green, red and white Christmas lights at night",
+     "cap": "The railroad's station buildings and water tower lit up for Christmas."
+    },
+    {
+     "file": "de-santa-3",
+     "w": 1920,
+     "h": 1080,
+     "alt": "A black Wilmington & Western steam locomotive pulling coaches past a small red building and a flowering tree",
+     "cap": "A Wilmington & Western steam train in the Red Clay Valley."
+    },
+    {
+     "file": "de-santa-4",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Black steam locomotive 98 with a red number plate puffing smoke among autumn trees",
+     "cap": "Steam locomotive 98 working through the fall woods."
+    },
+    {
+     "file": "de-santa-5",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Blue Wilmington & Western passenger coach 581 with gold lettering, parked on the track on a sunny day",
+     "cap": "Coach 581, one of the railroad's blue passenger cars."
+    },
+    {
+     "file": "de-santa-6",
+     "w": 1200,
+     "h": 800,
+     "max": 1200,
+     "alt": "Blue and yellow diesel locomotive 8408 with blue coaches beside a small station with a red roof and a signal mast",
+     "cap": "Diesel 8408 and blue coaches beside a station on the line."
     }
    ]
   },
@@ -402,7 +482,16 @@
    ]
   },
   "share_pitch": "A one-hour round trip from Greenbank Station on a historic train where Santa walks through the cars, greets every child with a treat and poses for photos.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: wilmington railroad santa is the main query (46 impressions, 1 click, position 8.4), plus santa train rides near me (8 impressions), so titles lead with Wilmington Railroad and the ride's name.",
+   "titles": [
+    "Wilmington Railroad Santa Claus Special {year}: {from}",
+    "Wilmington Railroad Santa Claus Special {year}",
+    "Wilmington Santa Train {year}: Santa Claus Special"
+   ],
+   "lead": "An hour-long Santa train from Greenbank Station in Wilmington through the Red Clay Valley."
+  }
  },
  "de-yorklyn-holiday-trains": {
   "lede": "Holiday Trains at Auburn Heights is a two-day fundraiser at the Marshall Steam Museum, 3000 Creek Road, Hockessin, in Yorklyn: model train layouts decorated for the season, rides on the 1/8-scale Auburn Valley Railroad around the lit estate, a free photo with Santa in one of the museum's antique cars, and the decorated 1897 Marshall Mansion. It runs Saturday, December 5, 2026, from 3:00 to 6:00 pm and Sunday, December 6, from 1:00 to 4:00 pm.",

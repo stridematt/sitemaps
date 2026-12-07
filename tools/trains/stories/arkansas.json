@@ -461,7 +461,8 @@
    "https://www.amrailroad.com/excursions/holiday-specialty-rides",
    "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
    "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/608379/calendar/?full-items=yes&flow=1583403",
-   "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no"
+   "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632542/?full-items=yes&flow=no",
+   "https://www.amrailroad.com/gallery"
   ],
   "checked": "2026-12-03",
   "book": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/date/2026-11-28/2026/12/?full-items=yes&flow=1583398",
@@ -476,8 +477,40 @@
      "w": 959,
      "h": 657,
      "max": 959,
-     "alt": "Santa waving on the A&M depot platform at night, with red locomotive 44 behind him",
-     "cap": "Santa waves from the depot platform at night, with A&M locomotive 44 behind him."
+     "alt": "Santa in a red suit waving on the A&M depot platform at night, with a lit locomotive behind him",
+     "cap": "Santa waves from the A&M depot platform at night."
+    },
+    {
+     "file": "ar-vanburen-2",
+     "w": 800,
+     "h": 574,
+     "max": 800,
+     "alt": "A red A&M locomotive pulling a silver dome car and coaches across a stone-pier bridge over a calm river",
+     "cap": "The A&M train crosses a river bridge, with the silver dome car behind the locomotive."
+    },
+    {
+     "file": "ar-vanburen-3",
+     "w": 800,
+     "h": 357,
+     "max": 800,
+     "alt": "Two red A&M locomotives beside green and silver vintage passenger cars on a sunny day",
+     "cap": "Red A&M locomotives with the railroad's vintage passenger cars."
+    },
+    {
+     "file": "ar-vanburen-4",
+     "w": 800,
+     "h": 535,
+     "max": 800,
+     "alt": "A red A&M locomotive numbered 68 leaving a stone tunnel with a passenger car behind it",
+     "cap": "An A&M locomotive brings the train out of a tunnel in the Ozarks."
+    },
+    {
+     "file": "ar-vanburen-5",
+     "w": 800,
+     "h": 565,
+     "max": 800,
+     "alt": "A red A&M locomotive numbered 52 leading silver passenger cars over a steel trestle among green trees",
+     "cap": "The A&M passenger train on a high trestle."
     }
    ]
   },
@@ -499,7 +532,9 @@
       "Silver Feather sales close 48 hours before the train",
       "The railroad notes the glass dome can get warm on sunny days",
       "Water, coffee and hot tea are free in this car"
-     ]
+     ],
+     "photo": "ar-vanburen-2",
+     "photo_alt": "The A&M's silver dome car crossing a river bridge behind a red locomotive"
     },
     {
      "name": "Coach",
@@ -561,6 +596,15 @@
    ]
   },
   "share_pitch": "An hour-long round trip from the Van Buren depot to Rudy on a decorated vintage train, with cocoa, cookies, Christmas stories and a visit from Santa.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'van buren christmas train' is the top query (93 impressions, 15 clicks), followed by 'holiday express train van buren ar' and 'van buren holiday express train'.",
+   "titles": [
+    "Van Buren Christmas Train {year}: Holiday Express {from}",
+    "Van Buren Holiday Express Pajama Train {year}",
+    "Van Buren Christmas Train {year}: Holiday Express"
+   ],
+   "lead": "Van Buren's Christmas train: an hour to Rudy and back with cocoa, stories and Santa."
+  }
  }
 }
