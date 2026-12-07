@@ -203,10 +203,23 @@ await t("where to stay: Booking.com searches for the busiest neighborhoods, Satu
   const s = wk.slice(wk.indexOf('id="stay"'), wk.indexOf("</section>", wk.indexOf('id="stay"')));
   assert.ok(s.includes("Make it a weekend: where to stay"));
   assert.ok(s.includes('href="https://www.booking.com/searchresults.html?ss=Midtown%20Manhattan%2C%20New%20York&amp;checkin=2026-12-12&amp;checkout=2026-12-13&amp;group_adults=2&amp;no_rooms=1" rel="sponsored nofollow noopener"'), s.slice(0, 600));
-  assert.ok(s.includes("checkin=2026-12-11&amp;checkout=2026-12-13") && s.includes("Or Friday to Sunday"));
+  assert.ok(s.includes("checkin=2026-12-11&amp;checkout=2026-12-13") && s.includes(">Fri to Sun</a>") && s.includes("Near Santa Photos at Herald Square and ") && s.includes("Sat, Dec 12 to Sun, Dec 13 · 1 night"));
   assert.ok(s.indexOf("<strong>Midtown</strong>") < s.indexOf("<strong>Brooklyn</strong>"), "busiest first");
+  assert.ok(s.includes(">See hotels in Midtown</a>"));
   assert.ok(s.includes("We earn a commission"));
   assert.ok(/Saturday <span>in Midtown<\/span><\/h3>[\s\S]*?<a class="rtt-wk__dps2" href="https:\/\/www\.booking\.com\/searchresults\.html\?ss=Midtown[^"]*checkin=2026-12-11&amp;checkout=2026-12-12[^"]*"[^>]*>Stay in Midtown the night before<\/a>/.test(wk));
   assert.match(wk, /<a href="#stay">Where to stay<\/a>/);
+});
+await t("sharing: a share row under the intro and a share block at the end, every link tagged by network; each day plan can be texted or emailed", () => {
+  const top = wk.slice(wk.indexOf('<div class="rtt-wk__sh rtt-wk__sh--c"'), wk.indexOf("data-md-sum"));
+  assert.ok(top.includes("Planning with someone? Send them this weekend's list"));
+  for (const k of ["text", "whatsapp", "email", "facebook", "pinterest", "x"]) assert.ok(top.includes(`data-wk-share-to="${k}"`), k);
+  assert.ok(top.includes("utm_source%3Dwhatsapp%26utm_medium%3Dshare%26utm_campaign%3Dwk_share") || top.includes("utm_source%3Dwhatsapp"));
+  assert.ok(top.includes('href="sms:?&amp;body=') && top.includes("data-wk-share-native hidden") && top.includes("data-wk-share-copy"));
+  assert.ok(wk.indexOf('id="share"') < wk.indexOf('class="rtt-wk__sec rtt-wk__qa"') && wk.includes("Going with family or friends?"));
+  assert.match(wk, /<div class="rtt-wk__dpsh"><a href="sms:\?&amp;body=Christmas%20in%20New%20York%20City%2C%20Saturday%20in%20Midtown\.%20Morning%3A%20Santa%20Photos/);
+  assert.ok(wk.includes('id="rtt-wk-share"'));
+  const txt = top.replace(/<[^>]+>/g, " ");
+  assert.ok(!/[\u2013\u2014!]/.test(txt));
 });
 console.log(n + " weekend move tests passed");
