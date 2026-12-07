@@ -2009,7 +2009,7 @@
    "museum": "/museums/grand-canyon-railway-williams-arizona",
    "lat": 35.24664,
    "lng": -112.1833,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-williams-1-1280.jpg",
    "museum_address": {
     "name": "Grand Canyon Railway",
     "streetAddress": "233 N. Grand Canyon Blvd.",
@@ -3147,7 +3147,7 @@
    "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 36.19144,
    "lng": -94.15506,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/am-railroad-68-river-bridge-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/am-railroad-santa-depot-720.jpg",
    "ev_name": "Holiday Express Pajama Train at Arkansas & Missouri Railroad",
    "ev_start": "2026-12-12T11:00:00-06:00",
    "ev_end": "2026-12-22",
@@ -3645,7 +3645,7 @@
    "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 35.45118,
    "lng": -94.354,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ar-vanburen-1-959.jpg",
    "museum_address": {
     "name": "Arkansas & Missouri Railroad",
     "streetAddress": "306 East Emma Ave",
@@ -5561,7 +5561,7 @@
    "museum": "/museums/roaring-camp-railroads-felton-california",
    "lat": 36.97438,
    "lng": -122.03527,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-santacruz-1-1280.jpg",
    "museum_address": {
     "name": "Roaring Camp Railroads",
     "streetAddress": "5401 Graham Hill Road",
@@ -6372,7 +6372,7 @@
    "museum": null,
    "lat": 39.40501,
    "lng": -123.34889,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-willits-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/california/skunk-train-to-mr-skunks-giant-christmas-tree-willits",
    "sched": {
@@ -7450,7 +7450,7 @@
    "museum": "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
    "lat": 38.57708,
    "lng": -121.23619,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-ranchocordova-1-1280.jpg",
    "museum_address": {
     "name": "Sacramento Valley Live Steamers Railroad Museum",
     "streetAddress": "2197 Chase Dr.",
@@ -9821,7 +9821,7 @@
    "museum": "/museums/leadville-colorado-and-southern-railroad",
    "lat": 39.24728,
    "lng": -106.29346,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-leadville-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/colorado/holiday-express-leadville",
    "sched": {
@@ -11303,7 +11303,7 @@
    "museum": null,
    "lat": 41.67685,
    "lng": -73.08301,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-santa-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/santa-express-thomaston",
    "sched": {
@@ -11866,7 +11866,7 @@
    "museum": null,
    "lat": 41.67685,
    "lng": -73.08301,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-lights-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/northern-lights-limited-thomaston",
    "sched": {
@@ -13230,7 +13230,7 @@
    "museum": "/museums/wilmington-and-western-railroad-delaware",
    "lat": 39.73565,
    "lng": -75.5321,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-santa-1-800.jpg",
    "museum_address": {
     "name": "Wilmington & Western Railroad",
     "streetAddress": "1601 Railroad Avenue",
@@ -13632,7 +13632,7 @@
    "museum": "/museums/wilmington-and-western-railroad-delaware",
    "lat": 39.73565,
    "lng": -75.5321,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-lights-1-1280.jpg",
    "museum_address": {
     "name": "Wilmington & Western Railroad",
     "streetAddress": "1601 Railroad Avenue",
@@ -14271,7 +14271,7 @@
    "museum": "/museums/florida-railroad-museum-parrish",
    "lat": 27.5762,
    "lng": -82.26346,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-parrish-1-1280.jpg",
    "museum_address": {
     "name": "Florida Railroad Museum",
     "streetAddress": "12210 83rd Street East",
@@ -14598,7 +14598,7 @@
    "museum": "/museums/sugar-express-clewiston-florida",
    "lat": 26.75281,
    "lng": -80.93919,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-clewiston-1-1280.jpg",
    "museum_address": {
     "name": "Sugar Express",
     "streetAddress": "165 Basilan Crescent",
@@ -15021,7 +15021,7 @@
    "museum": "/museums/sugar-express-clewiston-florida",
    "lat": 27.4714,
    "lng": -81.45157,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-sebring-santa-express-1-800.jpg",
    "museum_address": {
     "name": "Sugar Express",
     "streetAddress": "165 Basilan Crescent",
@@ -15813,7 +15813,7 @@
    "museum": "/museums/blue-ridge-scenic-railway-georgia",
    "lat": 34.86649,
    "lng": -84.32186,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-blueridge-1-1080.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/holiday-express-blue-ridge",
    "sched": {
@@ -17193,7 +17193,7 @@
    "museum": null,
    "lat": 31.2057,
    "lng": -83.24639,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-nashville-santa-train-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/santa-train-nashville",
    "sched": {
@@ -19860,7 +19860,7 @@
    "museum": "/museums/nickel-plate-express-noblesville-indiana",
    "lat": 40.03681,
    "lng": -86.00506,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-noblesville-1-1280.jpg",
    "museum_address": {
     "name": "Nickel Plate Express",
     "streetAddress": "825 Forest Park Drive",
@@ -20348,7 +20348,7 @@
    "museum": "/museums/hoosier-valley-railroad-museum-north-judson-indiana",
    "lat": 41.21611,
    "lng": -86.777,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-north-judson-1-1280.jpg",
    "museum_address": {
     "name": "Hoosier Valley Railroad Museum",
     "streetAddress": "507 Mulberry Street",
@@ -20706,7 +20706,7 @@
    "museum": "/museums/hesston-steam-museum-la-porte-indiana",
    "lat": 41.60607,
    "lng": -86.71368,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-hesston-1-1280.jpg",
    "museum_address": {
     "name": "Hesston Steam Museum",
     "streetAddress": "1201 E 1000 N",
@@ -22678,7 +22678,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-day-1-894.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23086,7 +23086,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-1-1280.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23442,7 +23442,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-brunch-with-santa-1-800.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23713,7 +23713,7 @@
    "museum": "/museums/bluegrass-railroad-museum-versailles-kentucky",
    "lat": 38.04907,
    "lng": -84.72497,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-versailles-1-1280.jpg",
    "museum_address": {
     "name": "Bluegrass Railroad Museum",
     "streetAddress": "175 Beasley Road",
@@ -27020,7 +27020,7 @@
    "museum": "/museums/walkersville-southern-railroad-and-museum-maryland",
    "lat": 39.47432,
    "lng": -77.36335,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-1-1280.jpg",
    "museum_address": {
     "name": "Walkersville Southern Railroad & Museum",
     "streetAddress": "34 West Pennsylvania Ave.",
@@ -27448,7 +27448,7 @@
    "museum": "/museums/walkersville-southern-railroad-and-museum-maryland",
    "lat": 39.47432,
    "lng": -77.36335,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-christmas-lights-train-1-1280.jpg",
    "museum_address": {
     "name": "Walkersville Southern Railroad & Museum",
     "streetAddress": "34 West Pennsylvania Ave.",
@@ -28542,7 +28542,7 @@
    "museum": "/museums/berkshire-scenic-railway-museum-lenox-massachusetts",
    "lat": 42.62909,
    "lng": -73.11875,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ma-adams-1-1000.jpg",
    "museum_address": {
     "name": "Berkshire Scenic Railway Museum",
     "streetAddress": "10 Willow Creek Road",
@@ -29668,7 +29668,7 @@
    "museum": "/museums/little-river-railroad-coldwater-michigan",
    "lat": 41.94601,
    "lng": -84.9993,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mi-coldwater-1-1280.jpg",
    "museum_address": {
     "name": "Little River Railroad",
     "streetAddress": "29 W. Park Ave.",
@@ -31915,7 +31915,7 @@
    "museum": null,
    "lat": 30.41949,
    "lng": -89.06902,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-1-1140.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/mississippi/polar-experience-gulfport",
    "sched": {
@@ -32197,7 +32197,7 @@
    "museum": null,
    "lat": 30.41949,
    "lng": -89.06902,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-holiday-lights-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/mississippi/holiday-lights-gulfport",
    "sched": {
@@ -35363,7 +35363,7 @@
    "museum": "/museums/granite-state-railway-lincoln-new-hampshire",
    "lat": 44.06047,
    "lng": -71.67105,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-lincoln-day-1-1280.jpg",
    "museum_address": {
     "name": "Granite State Railway (Hobo Railroad)",
     "streetAddress": "64 Railroad Street",
@@ -37312,7 +37312,7 @@
    "museum": "/museums/cape-may-seashore-lines-cape-may-county-new-jersey",
    "lat": 39.49067,
    "lng": -74.88901,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-cape-may-county-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe",
    "sched": {
@@ -37627,7 +37627,7 @@
    "museum": null,
    "lat": 39.65018,
    "lng": -75.32623,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-woodstown-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/woodstown-central-railroad-christmas-trains",
    "sched": {
@@ -38781,7 +38781,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.09638,
    "lng": -75.22598,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-utica-ny-christmas-nov-22-to-dec-20-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-1-1280.jpg",
    "ev_name": "THE POLAR EXPRESS™ Train Ride at Adirondack Railroad",
    "ev_start": "2026-12-04T17:00:00-05:00",
    "ev_end": "2026-12-21",
@@ -39653,7 +39653,7 @@
    "museum": "/museums/saratoga-corinth-and-hudson-railway-new-york",
    "lat": 43.24566,
    "lng": -73.83035,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-corinth-1-1280.jpg",
    "museum_address": {
     "name": "Saratoga Corinth & Hudson Railway",
     "streetAddress": "9 Railroad Place",
@@ -40095,7 +40095,7 @@
    "museum": "/museums/arcade-and-attica-railroad-new-york",
    "lat": 42.53173,
    "lng": -78.43992,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-arcade-1-1274.jpg",
    "museum_address": {
     "name": "Arcade & Attica Railroad",
     "streetAddress": "278 Main Street",
@@ -40438,7 +40438,7 @@
    "museum": "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york",
    "lat": 42.59047,
    "lng": -74.94687,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-milford-1-1280.jpg",
    "museum_address": {
     "name": "Cooperstown & Charlotte Valley Railroad",
     "streetAddress": "136 East Main Street",
@@ -40985,7 +40985,7 @@
    "museum": null,
    "lat": 42.46043,
    "lng": -78.93452,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-gowanda-1-828.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-express-train-ride-gowanda",
    "sched": {
@@ -43194,7 +43194,7 @@
    "museum": null,
    "lat": 35.3975,
    "lng": -79.7856,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nc-aberdeen-1-1280.jpg",
    "geo_src": "station",
    "page": "/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen",
    "sched": {
@@ -44862,7 +44862,7 @@
    "museum": "/museums/lebanon-mason-monroe-railroad-ohio",
    "lat": 39.42423,
    "lng": -84.218,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-lebanon-1-1280.jpg",
    "museum_address": {
     "name": "Lebanon Mason Monroe Railroad",
     "streetAddress": "16 E South St",
@@ -45259,7 +45259,7 @@
    "museum": "/museums/hocking-valley-scenic-railway-nelsonville-ohio",
    "lat": 39.46017,
    "lng": -82.22137,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-nelsonville-1-1280.jpg",
    "museum_address": {
     "name": "Hocking Valley Scenic Railway",
     "streetAddress": "33 West Canal Street",
@@ -45593,7 +45593,7 @@
    "museum": "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio",
    "lat": 39.88826,
    "lng": -82.19322,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-mount-perry-santa-train-1-896.jpg",
    "museum_address": {
     "name": "Zanesville & Western Scenic Railroad",
     "streetAddress": "5700 SR 204",
@@ -47149,7 +47149,7 @@
    "museum": "/museums/oregon-rail-heritage-center-portland",
    "lat": 45.53695,
    "lng": -122.64997,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-portland-1-1280.jpg",
    "museum_address": {
     "name": "Oregon Rail Heritage Center",
     "streetAddress": "2250 SE Water Ave",
@@ -47576,7 +47576,7 @@
    "museum": "/museums/oregon-coast-scenic-railroad-garibaldi",
    "lat": 45.56078,
    "lng": -123.91135,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-garibaldi-1-1280.jpg",
    "museum_address": {
     "name": "Oregon Coast Scenic Railroad",
     "streetAddress": "306 American Avenue",
@@ -48677,7 +48677,7 @@
    "museum": "/museums/sumpter-valley-railroad-mcewen-oregon",
    "lat": 44.77497,
    "lng": -117.83181,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-mcewen-1-1073.jpg",
    "museum_address": {
     "name": "Sumpter Valley Railroad",
     "streetAddress": "12259 Huckleberry Loop",
@@ -49434,7 +49434,7 @@
    "museum": "/museums/west-chester-railroad-pennsylvania",
    "lat": 39.95988,
    "lng": -75.60542,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-westchester-1-1280.jpg",
    "museum_address": {
     "name": "West Chester Railroad",
     "streetAddress": "230 E. Market Street",
@@ -51083,7 +51083,7 @@
    "museum": "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania",
    "lat": 39.81726,
    "lng": -76.41368,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-muddycreekforks-1-800.jpg",
    "museum_address": {
     "name": "Ma & Pa Railroad Heritage Village",
     "streetAddress": "1258 Muddy Creek Forks Rd",
@@ -51358,7 +51358,7 @@
    "museum": "/museums/northern-central-railway-of-york-new-freedom-pennsylvania",
    "lat": 39.73533,
    "lng": -76.69671,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-newfreedom-1-1227.jpg",
    "museum_address": {
     "name": "Northern Central Railway of York",
     "streetAddress": "117 N Front St",
@@ -52866,7 +52866,7 @@
    "museum": null,
    "lat": 41.40418,
    "lng": -75.66591,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-steamtown-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/north-pole-limited-scranton",
    "sched": {
@@ -54122,7 +54122,7 @@
    "museum": "/museums/everett-railroad-hollidaysburg-pennsylvania",
    "lat": 40.43112,
    "lng": -78.39296,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-hollidaysburg-1-1280.jpg",
    "museum_address": {
     "name": "Everett Railroad",
     "streetAddress": "244 Pullman Drive",
@@ -54504,7 +54504,7 @@
    "museum": null,
    "lat": 40.91421,
    "lng": -77.7682,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-bellefonte-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/candy-cane-express-bellefonte",
    "sched": {
@@ -55308,7 +55308,7 @@
    "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-1-1280.jpg",
    "museum_address": {
     "name": "South Carolina Railroad Museum",
     "streetAddress": "110 Industrial Park Road",
@@ -55666,7 +55666,7 @@
    "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-1-1280.jpg",
    "museum_address": {
     "name": "South Carolina Railroad Museum",
     "streetAddress": "110 Industrial Park Road",
@@ -56438,7 +56438,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-6-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-1-1280.jpg",
    "ev_name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "ev_start": "2026-11-20T18:30:00-06:00",
    "ev_end": "2026-12-23",
@@ -56953,7 +56953,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-1-1280.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57352,7 +57352,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-1-1280.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57688,7 +57688,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-1-1093.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -58076,7 +58076,7 @@
    "museum": "/museums/three-rivers-rambler-knoxville-tennessee",
    "lat": 35.97068,
    "lng": -83.94927,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-knoxville-2-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-knoxville-1-1280.jpg",
    "ev_name": "Christmas Lantern Express at Three Rivers Rambler",
    "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
@@ -63318,7 +63318,7 @@
    "museum": "/museums/potomac-eagle-scenic-railroad-romney-west-virginia",
    "lat": 39.34455,
    "lng": -78.7558,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wv-romney-1-1280.jpg",
    "museum_address": {
     "name": "Potomac Eagle Scenic Railroad",
     "streetAddress": "149 Eagle Drive",
@@ -64174,7 +64174,7 @@
    "museum": "/museums/mid-continent-railway-museum-north-freedom-wisconsin",
    "lat": 43.45797,
    "lng": -89.85383,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wi-north-freedom-1-1280.jpg",
    "museum_address": {
     "name": "Mid-Continent Railway Museum",
     "streetAddress": "E8948 Museum Road",
@@ -65036,7 +65036,7 @@
     "addressRegion": "CA",
     "addressCountry": "US"
    },
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-griffith-park-holiday-lights-1-1280.jpg",
    "extra_src": [
     "https://www.griffithparktrainrides.com/holiday-lights-train-ride/"
    ],
@@ -65715,7 +65715,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-elizabethtown-santa-express",
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
     "https://fareharbor.com/embeds/book/stonegablesestate/items/681778/",
@@ -66117,7 +66117,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-williamsport-santa-express",
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-williamsport-santa-express-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
     "https://www.nshr.com/calendar/ride-121926"
@@ -66683,7 +66683,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-gettysburg-santa-express",
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-gettysburg-santa-express-1-940.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
     "https://www.gettysburgrailway.com/"
@@ -66982,7 +66982,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-cottonwood-holiday-hoedown",
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-cottonwood-holiday-hoedown-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/blazinm/items/767828/",
     "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
