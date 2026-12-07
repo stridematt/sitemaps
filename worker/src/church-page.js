@@ -279,6 +279,13 @@ export const shortName = (n) => {
   return s.length >= 4 && !/^(Christ|First|Saint|St\.)$/.test(s) ? s : full;
 };
 
+// The visible breadcrumb is the same trail as the BreadcrumbList: Home > Christmas Eve > United States > state > city guide (> borough) > church,
+// so a reader (and a crawler) can walk up the hierarchy and back down. Short labels; the schema keeps the full names.
+const CRUMB_SHORT = { "Christmas Eve services": "Christmas Eve" };
+function crumbNav(prof) {
+  const trail = [{ name: 'Home', path: '/' }].concat(prof.crumbs && prof.crumbs.length ? prof.crumbs : [{ name: prof.city_name, path: prof.city_path }]);
+  return '<nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + trail.map(c => '<li><a href="' + esc(c.path) + '">' + esc(CRUMB_SHORT[c.name] || c.name) + '</a></li>').join('');
+}
 export function renderChurch(input) {
   const { churchId, prof, ov, ch, checked, assets } = input;
   const city = prof.city_id;
@@ -449,7 +456,7 @@ export function renderChurch(input) {
   const block = '<script type="application/ld+json">' + ld + '</script>' +
     (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
     '<div class="cp" id="c3v2"><div class="cp-next" id="cp-next" role="status" aria-live="polite">Next service: <b>' + fm(svc[0].time) + '</b></div>' +
-    '<header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + [{ name: 'Home', path: '/' }, { name: prof.city_name, path: prof.city_path }].map(c => '<li><a href="' + esc(c.path) + '">' + esc(c.name) + '</a></li>').join('') + '<li><span aria-current="page">' + esc(ch.short_name || ch.name) + '</span></li></ol></nav>' +
+    '<header class="cp-hero"><div>' + crumbNav(prof) + '<li><span aria-current="page">' + esc(ch.short_name || ch.name) + '</span></li></ol></nav>' +
     '<p class="cp-eye" style="margin-top:14px">' + esc(new Date(date + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })) + ' · ' + esc(prof.tradition) + ' · ' + esc(prof.area) + '</p><p class="cp-h1 cp-vh" aria-hidden="true">' + esc(h1Text) + '</p><p class="cp-sub">' + esc(addr) + '</p>' +
     '<p class="cp-answer"><b>' + svc.length + (isMass ? (svc.length > 1 ? ' Masses' : ' Mass') : svc.length > 1 ? ' services' : ' service') + '</b> on ' + esc(dateLabel) + ': <b>' + esc(list(times)) + '</b> ' + esc(prof.tz_label) + '. ' +
     (kids.length ? 'Families: ' + esc(list(kids.map(s => fm(s.time)))) + '. ' : '') + (candle.length ? 'Candlelight: ' + esc(list(candle.map(s => fm(s.time)))) + '.' : '') + '</p>' +
@@ -487,7 +494,6 @@ export function renderPending(input) {
   const title = !(/\bNYC\b|New York/.test(nm) && place === 'NYC') && (nm + ' Christmas Eve 2026, ' + place).length <= 60 ? nm + ' Christmas Eve 2026, ' + place : nm + ' Christmas Eve 2026';
   const description = (nm + ' has not posted its 2026 Christmas Eve times yet' + (checked ? ' (checked ' + checked.replace(/, \d{4}$/, '') + ')' : '') + '. Address, directions and the nearest churches with confirmed times.').slice(0, 155);
   const mapUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(ch.name + ', ' + addr);
-  const crumbs = [{ name: 'Home', path: '/' }, { name: prof.city_name, path: prof.city_path }];
   const sec = (id, t, inner, tease) => '<details class="cp-sec"><summary><div class="cp-sh"><h2 id="' + id + '">' + esc(t) + '</h2>' + (tease ? '<p class="cp-tease">' + esc(tease) + '</p>' : '') + '</div></summary>' + inner + '</details>';
   const nearHtml = near.map(n => '<li><a href="' + (n.page || '#') + '"><b>' + esc(shortName(n.name)) + '</b><span>' + esc(n.times.join(' · ')) + '</span><i>' + miles(n.km).toFixed(1) + ' mi</i></a></li>').join('');
   const faq = [
@@ -506,7 +512,7 @@ export function renderPending(input) {
   const story = prof.story ? sec('cp-s', prof.story.title, '<div class="cp-story">' + para(prof.story.paras) + (prof.story.source ? '<p class="cp-cite">From <a href="' + esc(prof.story.source.url) + '" target="_blank" rel="noopener">' + esc(prof.story.source.label) + '</a>.</p>' : '') + '</div>', '') : '';
   const block = '<script type="application/ld+json">' + ld + '</script>' +
     (assets && assets.css ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="' + FONTS_URL + '"><link rel="stylesheet" href="' + assets.css + '">' : '<style>' + CHURCH_CSS + '</style>') +
-    '<div class="cp cp-pending" id="c3v2"><header class="cp-hero"><div><nav class="cp-crumbs" aria-label="Breadcrumb"><ol>' + crumbs.map(c => '<li><a href="' + esc(c.path) + '">' + esc(c.name) + '</a></li>').join('') + '<li><span aria-current="page">' + esc(nm) + '</span></li></ol></nav>' +
+    '<div class="cp cp-pending" id="c3v2"><header class="cp-hero"><div>' + crumbNav(prof) + '<li><span aria-current="page">' + esc(nm) + '</span></li></ol></nav>' +
     '<p class="cp-eye" style="margin-top:14px">' + esc(prof.tradition) + (prof.area ? ' · ' + esc(prof.area) : '') + '</p><p class="cp-h1 cp-vh" aria-hidden="true">' + esc(h1) + '</p><p class="cp-sub">' + esc(addr) + '</p>' +
     '<p class="cp-answer"><b>Times not posted yet.</b> ' + esc(nm) + ' has not published its 2026 Christmas Eve times' + (checked ? ' as of ' + esc(checked) : '') + '. They go on this page as soon as it does.</p>' +
     '<div class="cp-cta"><a class="cp-link p" href="' + esc(mapUrl) + '" target="_blank" rel="noopener">Directions to ' + esc(nm) + '</a>' + (site ? '<a class="cp-link" href="' + esc(site) + '" target="_blank" rel="noopener">' + esc(poss(nm)) + ' website</a>' : '') + '<a class="cp-link" href="' + esc(prof.city_path) + '">' + esc(prof.city_name) + ' Christmas Eve guide</a></div></div></header>' +

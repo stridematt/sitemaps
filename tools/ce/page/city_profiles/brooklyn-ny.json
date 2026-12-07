@@ -58,5 +58,10 @@
       "url": "/christmas-train-rides/new-york/this-weekend"
     }
   ],
-  "guide_design": "edge1"
+  "guide_design": "edge1",
+  "parent": {
+    "name": "New York City",
+    "path": "/christmas-eve-services/new-york-ny"
+  },
+  "crumb_title": "Brooklyn"
 }

@@ -209,5 +209,15 @@
   "also_cities": [
     "brooklyn-ny",
     "bronx-ny"
-  ]
+  ],
+  "boroughs": {
+    "Brooklyn": {
+      "name": "Brooklyn",
+      "path": "/christmas-eve-services/brooklyn-ny"
+    },
+    "Bronx": {
+      "name": "The Bronx",
+      "path": "/christmas-eve-services/bronx-ny"
+    }
+  }
 }
