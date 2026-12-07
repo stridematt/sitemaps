@@ -156,24 +156,24 @@
   "media": {
    "credit": "Wilmington & Western Railroad",
    "credit_url": "https://wwrr.com/",
-   "social": "de-lights-social",
+   "social": "de-lights-v2-social",
    "photos": [
     {
-     "file": "de-lights-1",
+     "file": "de-lights-v2-1",
      "w": 1600,
      "h": 1067,
      "alt": "Wilmington & Western coaches 410 and 581 covered in colored lights at night beside a brick platform",
      "cap": "The Holiday Lights Express coaches lit up at the station platform."
     },
     {
-     "file": "de-lights-2",
+     "file": "de-lights-v2-2",
      "w": 1536,
      "h": 2048,
      "alt": "A train car strung with green and red lights beside Greenbank Station's lit porch and a water tower with a wreath",
      "cap": "Greenbank Station and the train lit up for the Christmas season at night."
     },
     {
-     "file": "de-lights-3",
+     "file": "de-lights-v2-3",
      "w": 912,
      "h": 912,
      "max": 912,
@@ -181,7 +181,7 @@
      "cap": "Inside one of the decorated coaches before boarding."
     },
     {
-     "file": "de-lights-4",
+     "file": "de-lights-v2-4",
      "w": 1200,
      "h": 800,
      "max": 1200,
@@ -189,7 +189,7 @@
      "cap": "Coach 581, one of the railroad's 100-year-old passenger cars, in daylight."
     },
     {
-     "file": "de-lights-5",
+     "file": "de-lights-v2-5",
      "w": 1200,
      "h": 800,
      "max": 1200,
@@ -197,7 +197,7 @@
      "cap": "A diesel locomotive and coaches at Greenbank Station in summer."
     },
     {
-     "file": "de-lights-6",
+     "file": "de-lights-v2-6",
      "w": 1920,
      "h": 1080,
      "alt": "Black steam locomotive puffing smoke near a covered bridge and a pink flowering tree in spring",
@@ -250,7 +250,7 @@
   }
  },
  "de-santa": {
-  "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
+  "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. The trains still to come are December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm (only 12:30 and 2:00 on December 13), plus five on Christmas Eve, December 24.",
   "sections": [
    {
     "h": "Prices",
@@ -324,7 +324,7 @@
   "qa": [
    [
     "When is the Wilmington & Western Santa Claus Special in 2026?",
-    "December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, and December 24 from 10:30 am, from Greenbank Station, 2201 Newport Gap Pike, Wilmington."
+    "Still to come: December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm (December 13 at 12:30 and 2:00 only), and December 24 from 10:30 am, from Greenbank Station, 2201 Newport Gap Pike, Wilmington."
    ],
    [
     "How much is the Santa Claus Special?",
@@ -399,10 +399,10 @@
   "media": {
    "credit": "Wilmington & Western Railroad",
    "credit_url": "https://wwrr.com/",
-   "social": "de-santa-social",
+   "social": "de-santa-v2-social",
    "photos": [
     {
-     "file": "de-santa-1",
+     "file": "de-santa-v2-1",
      "w": 800,
      "h": 533,
      "max": 800,
@@ -410,21 +410,21 @@
      "cap": "Santa steps out of one of the railroad's blue coaches."
     },
     {
-     "file": "de-santa-2",
+     "file": "de-santa-v2-2",
      "w": 1536,
      "h": 2048,
      "alt": "Railroad station buildings and a water tower with a wreath, outlined in green, red and white Christmas lights at night",
      "cap": "The railroad's station buildings and water tower lit up for Christmas."
     },
     {
-     "file": "de-santa-3",
+     "file": "de-santa-v2-3",
      "w": 1920,
      "h": 1080,
      "alt": "A black Wilmington & Western steam locomotive pulling coaches past a small red building and a flowering tree",
      "cap": "A Wilmington & Western steam train in the Red Clay Valley."
     },
     {
-     "file": "de-santa-4",
+     "file": "de-santa-v2-4",
      "w": 1200,
      "h": 800,
      "max": 1200,
@@ -432,7 +432,7 @@
      "cap": "Steam locomotive 98 working through the fall woods."
     },
     {
-     "file": "de-santa-5",
+     "file": "de-santa-v2-5",
      "w": 1200,
      "h": 800,
      "max": 1200,
@@ -440,7 +440,7 @@
      "cap": "Coach 581, one of the railroad's blue passenger cars."
     },
     {
-     "file": "de-santa-6",
+     "file": "de-santa-v2-6",
      "w": 1200,
      "h": 800,
      "max": 1200,

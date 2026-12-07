@@ -120,17 +120,17 @@
   "media": {
    "credit": "Little River Railroad",
    "credit_url": "https://littleriverrailroad.com/",
-   "social": "mi-coldwater-social",
+   "social": "mi-coldwater-v2-social",
    "photos": [
     {
-     "file": "mi-coldwater-1",
+     "file": "mi-coldwater-v2-1",
      "w": 1600,
      "h": 1840,
      "alt": "Steam locomotive 110 covered in colored Christmas lights with a lit wreath on the front, at night",
      "cap": "Locomotive 110 lit up for the Christmas Express."
     },
     {
-     "file": "mi-coldwater-2",
+     "file": "mi-coldwater-v2-2",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -138,14 +138,14 @@
      "cap": "The engine and cabooses outlined in lights at dusk."
     },
     {
-     "file": "mi-coldwater-3",
+     "file": "mi-coldwater-v2-3",
      "w": 2560,
      "h": 1443,
      "alt": "Black steam locomotive with toy soldier figures on the front, pulling red cabooses through snow",
      "cap": "The steam train with its toy soldiers heads out through the snow."
     },
     {
-     "file": "mi-coldwater-4",
+     "file": "mi-coldwater-v2-4",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -153,7 +153,7 @@
      "cap": "Santa visits with riders on board."
     },
     {
-     "file": "mi-coldwater-5",
+     "file": "mi-coldwater-v2-5",
      "w": 1200,
      "h": 1600,
      "max": 1200,
@@ -161,7 +161,7 @@
      "cap": "Families take photos with Santa in a decorated car."
     },
     {
-     "file": "mi-coldwater-6",
+     "file": "mi-coldwater-v2-6",
      "w": 960,
      "h": 719,
      "max": 960,
@@ -169,7 +169,7 @@
      "cap": "Locomotive 110 at the platform at sunset."
     },
     {
-     "file": "mi-coldwater-7",
+     "file": "mi-coldwater-v2-7",
      "w": 861,
      "h": 645,
      "max": 861,

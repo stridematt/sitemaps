@@ -2009,7 +2009,7 @@
    "museum": "/museums/grand-canyon-railway-williams-arizona",
    "lat": 35.24664,
    "lng": -112.1833,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-williams-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-williams-v2-1-1280.jpg",
    "museum_address": {
     "name": "Grand Canyon Railway",
     "streetAddress": "233 N. Grand Canyon Blvd.",
@@ -2253,59 +2253,59 @@
     "media": {
      "credit": "Grand Canyon Railway",
      "credit_url": "https://www.thetrain.com/",
-     "social": "az-williams-social",
+     "social": "az-williams-v2-social",
      "photos": [
       {
-       "file": "az-williams-1",
+       "file": "az-williams-v2-1",
        "w": 1920,
        "h": 1080,
        "alt": "A conductor and a chef with a lantern beside the dark blue train as a girl in pajamas hands over a golden ticket",
        "cap": "A golden ticket is checked beside the train before boarding."
       },
       {
-       "file": "az-williams-2",
+       "file": "az-williams-v2-2",
        "w": 2560,
        "h": 1439,
        "alt": "Aerial view of lit red buildings, a Christmas tree, Santa's sleigh and reindeer figures at night",
        "cap": "The railway's North Pole, lit up at night."
       },
       {
-       "file": "az-williams-3",
+       "file": "az-williams-v2-3",
        "w": 1450,
        "h": 875,
        "alt": "Two chefs holding trays of hot chocolate beside a conductor inside a coach hung with garland and lights",
        "cap": "Chefs bring trays of hot chocolate through a decorated coach."
       },
       {
-       "file": "az-williams-4",
+       "file": "az-williams-v2-4",
        "w": 1600,
        "h": 907,
        "alt": "A conductor with a lantern and two chefs greet a child holding out a golden ticket in the steam at night",
        "cap": "The conductor and chefs meet a young rider holding a golden ticket."
       },
       {
-       "file": "az-williams-5",
+       "file": "az-williams-v2-5",
        "w": 1920,
        "h": 1080,
        "alt": "Two smiling chefs and a conductor at the door of the train at night",
        "cap": "Chefs and the conductor wait at the train door."
       },
       {
-       "file": "az-williams-6",
+       "file": "az-williams-v2-6",
        "w": 1920,
        "h": 1080,
        "alt": "A chef holding a tray of cookies in a coach with garland and lights along the ceiling",
        "cap": "A chef brings cookies through the coach."
       },
       {
-       "file": "az-williams-7",
+       "file": "az-williams-v2-7",
        "w": 1450,
        "h": 875,
        "alt": "A chef holding open a large picture book for children in a coach with string lights",
        "cap": "A chef shows the pages of the story book to riders."
       },
       {
-       "file": "az-williams-8",
+       "file": "az-williams-v2-8",
        "w": 1600,
        "h": 907,
        "alt": "Santa sitting by a Christmas tree with a girl in pajamas holding a white polar bear toy",
@@ -3645,7 +3645,7 @@
    "museum": "/museums/arkansas-and-missouri-railroad-springdale",
    "lat": 35.45118,
    "lng": -94.354,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ar-vanburen-1-959.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ar-vanburen-v2-1-959.jpg",
    "museum_address": {
     "name": "Arkansas & Missouri Railroad",
     "streetAddress": "306 East Emma Ave",
@@ -3806,11 +3806,11 @@
      ],
      [
       "Is there Breakfast with Santa on the A&M Railroad?",
-      "Yes, at Van Buren on Sunday, December 6, at 9:00 am, $10 to $15."
+      "There was one, at the Van Buren depot on Sunday, December 6, at 9:00 am, so it is over for 2026."
      ],
      [
       "Which Van Buren trains run after dark?",
-      "December 3 at 6:00 pm, December 4 at 5:00 and 7:00 pm, December 5 and 6 at 4:00 and 6:00 pm, and December 7 at 5:30 pm."
+      "Two evening trains are still to come: Monday, December 7, at 5:30 pm and Tuesday, December 8, at 6:00 pm. The other December 8 and 9 trains run in daylight."
      ],
      [
       "Where do you park for the Van Buren train?",
@@ -3835,18 +3835,19 @@
     "media": {
      "credit": "Arkansas & Missouri Railroad",
      "credit_url": "https://www.amrailroad.com/",
-     "social": "ar-vanburen-social",
+     "social": "ar-vanburen-v2-social",
      "photos": [
       {
-       "file": "ar-vanburen-1",
+       "file": "ar-vanburen-v2-1",
        "w": 959,
        "h": 657,
        "max": 959,
        "alt": "Santa in a red suit waving on the A&M depot platform at night, with a lit locomotive behind him",
-       "cap": "Santa waves from the A&M depot platform at night."
+       "cap": "Santa waves from the A&M depot platform at night.",
+       "by": "Alex Holtby Photography"
       },
       {
-       "file": "ar-vanburen-2",
+       "file": "ar-vanburen-v2-2",
        "w": 800,
        "h": 574,
        "max": 800,
@@ -3854,15 +3855,16 @@
        "cap": "The A&M train crosses a river bridge, with the silver dome car behind the locomotive."
       },
       {
-       "file": "ar-vanburen-3",
+       "file": "ar-vanburen-v2-3",
        "w": 800,
        "h": 357,
        "max": 800,
        "alt": "Two red A&M locomotives beside green and silver vintage passenger cars on a sunny day",
-       "cap": "Red A&M locomotives with the railroad's vintage passenger cars."
+       "cap": "Red A&M locomotives with the railroad's vintage passenger cars.",
+       "by": "Alex Holtby Photography"
       },
       {
-       "file": "ar-vanburen-4",
+       "file": "ar-vanburen-v2-4",
        "w": 800,
        "h": 535,
        "max": 800,
@@ -3870,7 +3872,7 @@
        "cap": "An A&M locomotive brings the train out of a tunnel in the Ozarks."
       },
       {
-       "file": "ar-vanburen-5",
+       "file": "ar-vanburen-v2-5",
        "w": 800,
        "h": 565,
        "max": 800,
@@ -3898,7 +3900,7 @@
         "The railroad notes the glass dome can get warm on sunny days",
         "Water, coffee and hot tea are free in this car"
        ],
-       "photo": "ar-vanburen-2",
+       "photo": "ar-vanburen-v2-2",
        "photo_alt": "The A&M's silver dome car crossing a river bridge behind a red locomotive"
       },
       {
@@ -5561,7 +5563,7 @@
    "museum": "/museums/roaring-camp-railroads-felton-california",
    "lat": 36.97438,
    "lng": -122.03527,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-santacruz-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-santacruz-v2-1-1280.jpg",
    "museum_address": {
     "name": "Roaring Camp Railroads",
     "streetAddress": "5401 Graham Hill Road",
@@ -5732,31 +5734,31 @@
     "media": {
      "credit": "Roaring Camp Railroads",
      "credit_url": "https://roaringcamp.com/",
-     "social": "ca-santacruz-social",
+     "social": "ca-santacruz-v2-social",
      "photos": [
       {
-       "file": "ca-santacruz-1",
+       "file": "ca-santacruz-v2-1",
        "w": 2048,
        "h": 1365,
        "alt": "Locomotive 2641 with wreaths and outlined in lights at night beside a brightly lit Boardwalk building",
        "cap": "The Holiday Lights Train's locomotive, wreathed and lit, at the Santa Cruz Beach Boardwalk."
       },
       {
-       "file": "ca-santacruz-2",
+       "file": "ca-santacruz-v2-2",
        "w": 1600,
        "h": 1067,
        "alt": "Canopy-covered open train cars outlined in colored lights and stars, parked by palm trees at dusk",
        "cap": "The Holiday Lights Train's canopy cars lit up at the Santa Cruz Beach Boardwalk."
       },
       {
-       "file": "ca-santacruz-3",
+       "file": "ca-santacruz-v2-3",
        "w": 2560,
        "h": 2048,
        "alt": "Riders leaning on the rail of a light-trimmed open car as it rolls past shops and parked cars at night",
        "cap": "Riders look out from an open car as the train rolls through town."
       },
       {
-       "file": "ca-santacruz-4",
+       "file": "ca-santacruz-v2-4",
        "w": 1920,
        "h": 1240,
        "alt": "Maroon and white Big Trees and Pacific locomotive 2600 at the Boardwalk on a sunny day",
@@ -5804,7 +5806,7 @@
         "Clear plastic sides go up on rainy evenings",
         "$10 Boardwalk card with every ticket"
        ],
-       "photo": "ca-santacruz-2",
+       "photo": "ca-santacruz-v2-2",
        "photo_alt": "The lit canopy cars of the Santa Cruz Holiday Lights Train"
       }
      ]
@@ -6311,22 +6313,12 @@
     "18:30"
    ],
    "dates": [
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07",
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
@@ -6334,8 +6326,6 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24",
-    "2026-12-25",
     "2026-12-26",
     "2026-12-27",
     "2026-12-28",
@@ -6344,7 +6334,7 @@
     "2026-12-31"
    ],
    "exact": true,
-   "start": "2026-12-01",
+   "start": "2026-12-04",
    "end": "2026-12-31",
    "dated": true,
    "tz": "-08:00",
@@ -6361,7 +6351,7 @@
    "best_ages": "All ages; 2 and under free on a lap",
    "ages": null,
    "book": "https://www.skunktrain.com/magical-christmas-train/",
-   "santa": true,
+   "santa": false,
    "steam": false,
    "evening": false,
    "dinner": false,
@@ -6372,13 +6362,10 @@
    "museum": null,
    "lat": 39.40501,
    "lng": -123.34889,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-willits-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-willits-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/california/skunk-train-to-mr-skunks-giant-christmas-tree-willits",
    "sched": {
-    "2026-12-01": [],
-    "2026-12-02": [],
-    "2026-12-03": [],
     "2026-12-04": [
      "16:30",
      "18:30"
@@ -6394,10 +6381,6 @@
      "13:30",
      "16:30"
     ],
-    "2026-12-07": [],
-    "2026-12-08": [],
-    "2026-12-09": [],
-    "2026-12-10": [],
     "2026-12-11": [
      "13:30",
      "16:30",
@@ -6414,9 +6397,6 @@
      "13:30",
      "16:30"
     ],
-    "2026-12-14": [],
-    "2026-12-15": [],
-    "2026-12-16": [],
     "2026-12-17": [
      "16:30"
     ],
@@ -6455,8 +6435,6 @@
      "16:30",
      "18:30"
     ],
-    "2026-12-24": [],
-    "2026-12-25": [],
     "2026-12-26": [
      "10:30",
      "13:30",
@@ -6486,9 +6464,7 @@
      "13:30"
     ]
    },
-   "sold_dates": [
-    "2026-12-01"
-   ],
+   "sold_dates": [],
    "tiers": [
     [
      "Seats",
@@ -6556,7 +6532,7 @@
     "qa": [
      [
       "When does Mr. Skunk and the Giant Christmas Tree run in 2026?",
-      "On December 3 to 6, 11 to 13, 15 to 23 and 26 to 31, 2026, from the Willits Depot, 299 East Commercial Street, Willits. Choose a date on the booking calendar to see departure times."
+      "Trains still to come run December 11 to 13, 17 to 23 and 26 to 31, 2026, from the Willits Depot, 299 East Commercial Street, Willits (the railroad's FareHarbor calendar, checked December 7). Choose a date on the booking calendar to see departure times."
      ],
      [
       "How much is the Skunk Train Christmas train?",
@@ -6587,59 +6563,59 @@
     "media": {
      "credit": "Skunk Train",
      "credit_url": "https://www.skunktrain.com/",
-     "social": "ca-willits-social",
+     "social": "ca-willits-v2-social",
      "photos": [
       {
-       "file": "ca-willits-1",
+       "file": "ca-willits-v2-1",
        "w": 1600,
        "h": 900,
        "alt": "Red Skunk Train coaches strung with Christmas lights, stopped in a redwood forest",
        "cap": "The Skunk Train's Christmas coaches stopped among the redwoods."
       },
       {
-       "file": "ca-willits-2",
+       "file": "ca-willits-v2-2",
        "w": 2560,
        "h": 1706,
        "alt": "Mr. Skunk in a red Santa coat waving to children in Santa hats on an open train car beside a giant redwood",
        "cap": "Mr. Skunk greets riders on the open car next to a giant redwood."
       },
       {
-       "file": "ca-willits-3",
+       "file": "ca-willits-v2-3",
        "w": 2560,
        "h": 1707,
        "alt": "Children in Santa hats on an open car looking back along the red Skunk Train coaches in the forest",
        "cap": "Riders in Santa hats look back along the train in the redwoods."
       },
       {
-       "file": "ca-willits-4",
+       "file": "ca-willits-v2-4",
        "w": 2560,
        "h": 4550,
        "alt": "Two elves with a basket of treats walking down the aisle of a coach hung with garland",
        "cap": "Elves bring treats down the aisle of a decorated coach."
       },
       {
-       "file": "ca-willits-5",
+       "file": "ca-willits-v2-5",
        "w": 1440,
        "h": 2560,
        "alt": "Looking up a tall redwood trunk wrapped in strings of white and colored Christmas lights",
        "cap": "The lit-up redwood, seen from below."
       },
       {
-       "file": "ca-willits-6",
+       "file": "ca-willits-v2-6",
        "w": 1600,
        "h": 900,
        "alt": "Mr. Skunk in a red Santa suit waving beside a redwood wrapped in string lights",
        "cap": "Mr. Skunk waves next to a lit-up redwood at night."
       },
       {
-       "file": "ca-willits-7",
+       "file": "ca-willits-v2-7",
        "w": 1600,
        "h": 900,
        "alt": "An elf carrying a basket of treats down the aisle of a Skunk Train coach",
        "cap": "An elf hands out treats inside one of the coaches."
       },
       {
-       "file": "ca-willits-8",
+       "file": "ca-willits-v2-8",
        "w": 1600,
        "h": 900,
        "alt": "Conductor playing guitar in an open-air car with a patio heater",
@@ -7450,7 +7426,7 @@
    "museum": "/museums/sacramento-valley-live-steamers-railroad-museum-rancho-cordova-california",
    "lat": 38.57708,
    "lng": -121.23619,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-ranchocordova-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-ranchocordova-v2-1-1280.jpg",
    "museum_address": {
     "name": "Sacramento Valley Live Steamers Railroad Museum",
     "streetAddress": "2197 Chase Dr.",
@@ -7560,7 +7536,7 @@
     "qa": [
      [
       "When is the Rancho Cordova Santa Train in 2026?",
-      "December 5, 6, 12 and 13, 2026, from 10:30 am to 2:30 pm, at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
+      "The last two days are Saturday and Sunday, December 12 and 13, 2026, 10:30 am to 2:30 pm (December 5 and 6 have run), at the Sacramento Valley Live Steamers track in Hagan Community Park, 2197 Chase Drive, Rancho Cordova."
      ],
      [
       "How much is the Sacramento Valley Live Steamers Santa Train?",
@@ -7588,10 +7564,10 @@
     "media": {
      "credit": "Sacramento Valley Live Steamers Railroad Museum",
      "credit_url": "https://www.svlsrm.org/",
-     "social": "ca-ranchocordova-social",
+     "social": "ca-ranchocordova-v2-social",
      "photos": [
       {
-       "file": "ca-ranchocordova-1",
+       "file": "ca-ranchocordova-v2-1",
        "w": 1600,
        "h": 842,
        "alt": "Black scale steam locomotive 1425 pulling riders and Santa past an inflatable Christmas squirrel in a park",
@@ -9821,7 +9797,7 @@
    "museum": "/museums/leadville-colorado-and-southern-railroad",
    "lat": 39.24728,
    "lng": -106.29346,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-leadville-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-leadville-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/colorado/holiday-express-leadville",
    "sched": {
@@ -10081,56 +10057,56 @@
     "media": {
      "credit": "Leadville Railroad",
      "credit_url": "https://leadvillerailroad.com/",
-     "social": "co-leadville-social",
+     "social": "co-leadville-v2-social",
      "photos": [
       {
-       "file": "co-leadville-1",
+       "file": "co-leadville-v2-1",
        "w": 2048,
        "h": 1365,
        "alt": "Locomotive 1918 with a lit wreath and teal lights pulling cars along a snowy mountainside at dusk",
        "cap": "Locomotive 1918 leads the Holiday Express along a snowy mountainside at dusk."
       },
       {
-       "file": "co-leadville-2",
+       "file": "co-leadville-v2-2",
        "w": 1600,
        "h": 1067,
        "alt": "The Leadville Railroad train lit with blue and green lights on a snowy hillside at night",
        "cap": "The Holiday Express after dark, outlined in lights against the snow."
       },
       {
-       "file": "co-leadville-3",
+       "file": "co-leadville-v2-3",
        "w": 1600,
        "h": 1067,
        "alt": "Garland-trimmed open-air car at the back of the train in a snowy pine forest",
        "cap": "The open-air car, trimmed with garland, as the train runs through snowy forest."
       },
       {
-       "file": "co-leadville-4",
+       "file": "co-leadville-v2-4",
        "w": 2048,
        "h": 1365,
        "alt": "Locomotive 1918 pulling the train through deep snow between pine trees under a blue sky",
        "cap": "The train on a sunny winter day in the Rockies above Leadville."
       },
       {
-       "file": "co-leadville-5",
+       "file": "co-leadville-v2-5",
        "w": 2048,
        "h": 1365,
        "alt": "Inside the 1007 Coach: green and red seats under strings of Christmas lights and garland",
        "cap": "The 1007 Coach, strung with lights for the holiday season."
       },
       {
-       "file": "co-leadville-6",
+       "file": "co-leadville-v2-6",
        "w": 2048,
        "h": 1365,
        "alt": "The 1007 Coach lit red and green, with garland and lights around snowy windows",
        "cap": "Red and green lights and garland fill the 1007 Coach."
       },
       {
-       "file": "co-leadville-7",
+       "file": "co-leadville-v2-7b",
        "w": 1600,
-       "h": 1067,
-       "alt": "Inside the Lounge Car: black booths with tables, garland and large windows, with a text label",
-       "cap": "The Lounge Car's booths and tables, labeled by the railroad."
+       "h": 870,
+       "alt": "Inside the Lounge Car: black booths with tables, garland and large windows",
+       "cap": "The Lounge Car's booths and tables."
       }
      ],
      "video": {
@@ -10162,7 +10138,7 @@
         "Strollers and car seats are not recommended in the lounge car",
         "Seat assignments are finalized on the day of the ride"
        ],
-       "photo": "co-leadville-7",
+       "photo": "co-leadville-v2-7b",
        "photo_alt": "Booths with tables in the Leadville Railroad's Lounge Car"
       },
       {
@@ -10175,7 +10151,7 @@
         "Heated car",
         "No tables or table service; buy food in the concession or grill car"
        ],
-       "photo": "co-leadville-5",
+       "photo": "co-leadville-v2-5",
        "photo_alt": "Seats inside the 1007 Coach, decorated with Christmas lights"
       },
       {
@@ -11303,7 +11279,7 @@
    "museum": null,
    "lat": 41.67685,
    "lng": -73.08301,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-santa-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-santa-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/santa-express-thomaston",
    "sched": {
@@ -11412,7 +11388,7 @@
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652339/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Railroad Museum of New England's Santa Express is its afternoon Christmas train from Thomaston Station: Santa, Mrs. Claus, elves and reindeer visit passengers as the train runs through the winter woods of the Naugatuck Valley, and every child gets a gift from Santa's toy bag, a bell and a cookie. It leaves at noon and 2:15 pm on Fridays, Saturdays and Sundays, December 4 to 6, 11 to 13 and 18 to 20, plus Wednesday December 23, 2026.",
+    "lede": "The Railroad Museum of New England's Santa Express is its afternoon Christmas train from Thomaston Station: Santa, Mrs. Claus, elves and reindeer visit passengers as the train runs through the winter woods of the Naugatuck Valley, and every child gets a gift from Santa's toy bag, a bell and a cookie. It leaves at noon and 2:15 pm; the trains still to come are Fridays to Sundays, December 11 to 13 and 18 to 20, plus Wednesday, December 23, 2026.",
     "sections": [
      {
       "h": "The daytime choice",
@@ -11494,11 +11470,11 @@
     "qa": [
      [
       "When is the Thomaston Santa Express in 2026?",
-      "Fridays to Sundays, December 4 to 6, 11 to 13 and 18 to 20, plus December 23, 2026, at noon and 2:15 pm, from Thomaston Station, 242 East Main Street, Thomaston."
+      "Still to come: Fridays to Sundays, December 11 to 13 and 18 to 20, plus Wednesday, December 23, 2026, at noon and 2:15 pm, from Thomaston Station, 242 East Main Street, Thomaston."
      ],
      [
       "How much is the Railroad Museum of New England Santa Express?",
-      "A pair of coach seats is $70. Lounge seats are $80 each, and Hi-Level or Premium Coach pairs are $140. Children under 2 ride free on a lap."
+      "On the booking page, with fees: a pair of coach seats is $74.20, lounge seats are $84.80 each, Sky Lounge swivel seats $111.30, and Hi-Level or Premium Coach pairs $148.40. Children under 2 ride free on a lap."
      ],
      [
       "What do kids get on the Santa Express?",
@@ -11534,7 +11510,7 @@
      ],
      [
       "What is the cheapest Santa Express seat?",
-      "Coach, sold as a pair for $70."
+      "Coach, sold as a pair for $74.20 with fees."
      ],
      [
       "Can we see the river from the Santa Express?",
@@ -11542,7 +11518,7 @@
      ],
      [
       "Is the Santa Express on weekdays?",
-      "On Fridays, December 4, 11 and 18, and on Wednesday, December 23, besides Saturdays and Sundays."
+      "Yes: Fridays, December 11 and 18, and Wednesday, December 23, besides Saturdays and Sundays."
      ],
      [
       "Where do I get hot chocolate at Thomaston?",
@@ -11554,7 +11530,7 @@
      ],
      [
       "Can the whole family sit in one private car?",
-      "Yes, up to 16 people in the Lower Lounge, sold as a whole for $1,600."
+      "Yes, up to 16 people in the Lower Lounge, sold as a whole for $1,696 with fees."
      ],
      [
       "How early should we get to Thomaston Station?",
@@ -11578,24 +11554,24 @@
     "media": {
      "credit": "Railroad Museum of New England",
      "credit_url": "https://www.rmne.org/",
-     "social": "ct-thomaston-santa-social",
+     "social": "ct-thomaston-santa-v2-social",
      "photos": [
       {
-       "file": "ct-thomaston-santa-1",
+       "file": "ct-thomaston-santa-v2-1",
        "w": 1500,
        "h": 1125,
        "alt": "Locomotive 2019 with a lit wreath on its nose leading a train trimmed in Christmas lights through snow",
        "cap": "The museum's locomotive 2019, decorated for the Christmas season, in the snow."
       },
       {
-       "file": "ct-thomaston-santa-2",
+       "file": "ct-thomaston-santa-v2-2",
        "w": 1500,
        "h": 2000,
        "alt": "Santa and Mrs. Claus under a red and white umbrella in falling snow beside a lit train at night",
        "cap": "Santa and Mrs. Claus beside the decorated train on a snowy night."
       },
       {
-       "file": "ct-thomaston-santa-3",
+       "file": "ct-thomaston-santa-v2-3",
        "w": 1024,
        "h": 683,
        "max": 1024,
@@ -11603,7 +11579,7 @@
        "cap": "Santa greets passengers inside a decorated car."
       },
       {
-       "file": "ct-thomaston-santa-4",
+       "file": "ct-thomaston-santa-v2-4",
        "w": 1206,
        "h": 789,
        "max": 1206,
@@ -11611,28 +11587,28 @@
        "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
       },
       {
-       "file": "ct-thomaston-santa-5",
+       "file": "ct-thomaston-santa-v2-5",
        "w": 1500,
        "h": 2000,
        "alt": "Lounge car with leather club chairs, patterned carpet, garland and blue Christmas lights along the ceiling",
        "cap": "The Naugatuck Lounge dressed for Christmas."
       },
       {
-       "file": "ct-thomaston-santa-6",
+       "file": "ct-thomaston-santa-v2-6",
        "w": 1500,
        "h": 1125,
        "alt": "Upper level of a dome car with blue seats at tables under curved glass windows",
        "cap": "The Sky Lounge, under the curved glass of the dome."
       },
       {
-       "file": "ct-thomaston-santa-7",
+       "file": "ct-thomaston-santa-v2-7",
        "w": 1500,
        "h": 1125,
        "alt": "Lounge car with rows of black armchairs facing the windows under strings of colored lights",
        "cap": "Santa's Lounge with its Christmas lights on."
       },
       {
-       "file": "ct-thomaston-santa-8",
+       "file": "ct-thomaston-santa-v2-8",
        "w": 1500,
        "h": 1125,
        "alt": "Coach car with paired seats lit by colored Christmas lights along the ceiling",
@@ -11658,7 +11634,7 @@
         "Restrooms on board, heat and air conditioning",
         "A cookie and a visit from Santa"
        ],
-       "photo": "ct-thomaston-santa-8",
+       "photo": "ct-thomaston-santa-v2-8",
        "photo_alt": "Paired seats in Premium Coach"
       },
       {
@@ -11696,7 +11672,7 @@
         "Heated car",
         "A cookie and a visit from Santa"
        ],
-       "photo": "ct-thomaston-santa-5",
+       "photo": "ct-thomaston-santa-v2-5",
        "photo_alt": "Inside the Naugatuck Lounge, decorated for Christmas"
       },
       {
@@ -11709,7 +11685,7 @@
         "Restrooms on board, heat and air conditioning",
         "Observation area"
        ],
-       "photo": "ct-thomaston-santa-7",
+       "photo": "ct-thomaston-santa-v2-7",
        "photo_alt": "Armchairs facing the windows in Santa's Lounge"
       },
       {
@@ -11723,7 +11699,7 @@
         "Restrooms on board, heat and air conditioning",
         "Balloon animals and time with Santa and Mrs. Claus"
        ],
-       "photo": "ct-thomaston-santa-6",
+       "photo": "ct-thomaston-santa-v2-6",
        "photo_alt": "Seats under the glass dome of the Sky Lounge"
       },
       {
@@ -11866,7 +11842,7 @@
    "museum": null,
    "lat": 41.67685,
    "lng": -73.08301,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-lights-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-thomaston-lights-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/connecticut/northern-lights-limited-thomaston",
    "sched": {
@@ -11983,7 +11959,7 @@
    "status_source": "https://fareharbor.com/embeds/book/rmne/items/652299/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm on December 3 to 6, 10 to 13 and 17 to 23, 2026.",
+    "lede": "The Northern Lights Limited is the Railroad Museum of New England's after-dark Christmas train from Thomaston Station. It leaves at nightfall with every car lit in a soft glow, runs straight to Santa's Workshop to collect Santa and Mrs. Claus, and then carries them back through the dark while they take turns visiting each passenger. Departures are at 5:00 and 7:15 pm; the nights still to come are December 10 to 13 and 17 to 23, 2026.",
     "sections": [
      {
       "h": "How the evening unfolds",
@@ -12063,7 +12039,7 @@
     "qa": [
      [
       "When is the Northern Lights Limited in 2026?",
-      "December 3 to 6, 10 to 13 and 17 to 23, at 5:00 and 7:15 pm, from Thomaston Station, 242 East Main Street."
+      "Still to come: December 10 to 13 and 17 to 23, 2026, at 5:00 and 7:15 pm (some nights have one train), from Thomaston Station, 242 East Main Street."
      ],
      [
       "Where does the Northern Lights Limited pick up Santa?",
@@ -12071,7 +12047,7 @@
      ],
      [
       "How much is a coach seat on the Northern Lights Limited?",
-      "$70 buys two coach seats on one bench, roughly $35 each; babies on a lap pay nothing."
+      "$74.20 with fees buys two coach seats on one bench, about $37 each; babies on a lap ride free."
      ],
      [
       "Which car has the glass ceiling?",
@@ -12099,11 +12075,11 @@
      ],
      [
       "Does the Northern Lights Limited run on weeknights?",
-      "Yes. Thursdays, December 3, 10 and 17, and Monday to Wednesday, December 21 to 23, as well as Fridays to Sundays."
+      "Yes. Thursdays, December 10 and 17, and Monday to Wednesday, December 21 to 23, as well as Fridays to Sundays."
      ],
      [
       "Is there an early bird price?",
-      "Yes. Tickets bought by July 31 cost less in every class except coach, which is $70 a pair either way."
+      "There was, for tickets bought by July 31. Prices now, with fees, start at $74.20 for a pair of coach seats."
      ],
      [
       "Is the Northern Lights Limited good for toddlers?",
@@ -12111,7 +12087,7 @@
      ],
      [
       "How many people fit in the Lower Lounge?",
-      "Sixteen. It is sold only as a whole, for $1,600, with snacks and soft drinks included."
+      "Sixteen. It is sold only as a whole, for $1,696 with fees, with snacks and soft drinks included."
      ],
      [
       "What do adults get in the lounges?",
@@ -12138,45 +12114,45 @@
     "media": {
      "credit": "Railroad Museum of New England",
      "credit_url": "https://www.rmne.org/",
-     "social": "ct-thomaston-lights-social",
+     "social": "ct-thomaston-lights-v2-social",
      "photos": [
       {
-       "file": "ct-thomaston-lights-1",
+       "file": "ct-thomaston-lights-v2-1",
        "w": 2500,
        "h": 1875,
        "alt": "New Haven locomotive 2019 with a lit wreath on its nose, pulling a light-strung train through snow at dusk",
        "cap": "Locomotive 2019, wreath lit, brings the Northern Lights Limited through the snow."
       },
       {
-       "file": "ct-thomaston-lights-2",
+       "file": "ct-thomaston-lights-v2-2",
        "w": 1600,
        "h": 1200,
        "alt": "Silver Naugatuck Railroad car 1001 covered in colored Christmas lights beside the lit brick Thomaston Station at night",
        "cap": "The Northern Lights Limited, strung with lights, waits at Thomaston Station on a snowy night."
       },
       {
-       "file": "ct-thomaston-lights-3",
+       "file": "ct-thomaston-lights-v2-3",
        "w": 2500,
        "h": 1875,
        "alt": "A train lined with blue and red lights along the Thomaston Station platform at night, with a lit tree and lamp posts",
        "cap": "The lit train along the Thomaston Station platform after dark."
       },
       {
-       "file": "ct-thomaston-lights-4",
+       "file": "ct-thomaston-lights-v2-4",
        "w": 2500,
        "h": 1875,
        "alt": "Inside a vintage coach with rows of red bench seats under strings of colored lights and garland",
        "cap": "Colored lights and garland inside one of the restored coaches."
       },
       {
-       "file": "ct-thomaston-lights-5",
+       "file": "ct-thomaston-lights-v2-5",
        "w": 2500,
        "h": 1875,
        "alt": "Inside a lounge car with black leather armchairs, blue lights along the ceiling and garland over the windows",
        "cap": "Armchairs under blue lights in one of the train's lounge cars."
       },
       {
-       "file": "ct-thomaston-lights-6",
+       "file": "ct-thomaston-lights-v2-6",
        "w": 1024,
        "h": 683,
        "max": 1024,
@@ -12184,7 +12160,7 @@
        "cap": "Santa greets passengers on board."
       },
       {
-       "file": "ct-thomaston-lights-7",
+       "file": "ct-thomaston-lights-v2-7",
        "w": 2500,
        "h": 3333,
        "alt": "Santa and Mrs. Claus standing in falling snow beside the lit train at night, Santa holding a red and white umbrella",
@@ -12244,7 +12220,7 @@
         "No seat saving: board together to sit together",
         "No restroom in coach; restrooms are just south of the station"
        ],
-       "photo": "ct-thomaston-lights-4",
+       "photo": "ct-thomaston-lights-v2-4",
        "photo_alt": "Red bench seats inside a restored coach decorated with Christmas lights"
       },
       {
@@ -13230,7 +13206,7 @@
    "museum": "/museums/wilmington-and-western-railroad-delaware",
    "lat": 39.73565,
    "lng": -75.5321,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-santa-1-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-santa-v2-1-800.jpg",
    "museum_address": {
     "name": "Wilmington & Western Railroad",
     "streetAddress": "1601 Railroad Avenue",
@@ -13308,7 +13284,7 @@
    "status_source": "https://fareharbor.com/embeds/book/wwrr/items/707399/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. It runs December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, plus Christmas Eve, December 24. Every train still had seats when this page was checked.",
+    "lede": "The Wilmington & Western Railroad's Santa Claus Special is a 60 to 65 minute round trip from Greenbank Station, 2201 Newport Gap Pike, Wilmington, through the Red Clay Valley, with Santa riding the train, greeting every child, giving each a treat and posing for photos. The trains still to come are December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm (only 12:30 and 2:00 on December 13), plus five on Christmas Eve, December 24.",
     "sections": [
      {
       "h": "Prices",
@@ -13382,7 +13358,7 @@
     "qa": [
      [
       "When is the Wilmington & Western Santa Claus Special in 2026?",
-      "December 5, 6, 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm, and December 24 from 10:30 am, from Greenbank Station, 2201 Newport Gap Pike, Wilmington."
+      "Still to come: December 12, 13, 19 and 20, 2026, at 12:30, 2:00 and 3:30 pm (December 13 at 12:30 and 2:00 only), and December 24 from 10:30 am, from Greenbank Station, 2201 Newport Gap Pike, Wilmington."
      ],
      [
       "How much is the Santa Claus Special?",
@@ -13457,10 +13433,10 @@
     "media": {
      "credit": "Wilmington & Western Railroad",
      "credit_url": "https://wwrr.com/",
-     "social": "de-santa-social",
+     "social": "de-santa-v2-social",
      "photos": [
       {
-       "file": "de-santa-1",
+       "file": "de-santa-v2-1",
        "w": 800,
        "h": 533,
        "max": 800,
@@ -13468,21 +13444,21 @@
        "cap": "Santa steps out of one of the railroad's blue coaches."
       },
       {
-       "file": "de-santa-2",
+       "file": "de-santa-v2-2",
        "w": 1536,
        "h": 2048,
        "alt": "Railroad station buildings and a water tower with a wreath, outlined in green, red and white Christmas lights at night",
        "cap": "The railroad's station buildings and water tower lit up for Christmas."
       },
       {
-       "file": "de-santa-3",
+       "file": "de-santa-v2-3",
        "w": 1920,
        "h": 1080,
        "alt": "A black Wilmington & Western steam locomotive pulling coaches past a small red building and a flowering tree",
        "cap": "A Wilmington & Western steam train in the Red Clay Valley."
       },
       {
-       "file": "de-santa-4",
+       "file": "de-santa-v2-4",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -13490,7 +13466,7 @@
        "cap": "Steam locomotive 98 working through the fall woods."
       },
       {
-       "file": "de-santa-5",
+       "file": "de-santa-v2-5",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -13498,7 +13474,7 @@
        "cap": "Coach 581, one of the railroad's blue passenger cars."
       },
       {
-       "file": "de-santa-6",
+       "file": "de-santa-v2-6",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -13632,7 +13608,7 @@
    "museum": "/museums/wilmington-and-western-railroad-delaware",
    "lat": 39.73565,
    "lng": -75.5321,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-lights-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/de-lights-v2-1-1280.jpg",
    "museum_address": {
     "name": "Wilmington & Western Railroad",
     "streetAddress": "1601 Railroad Avenue",
@@ -13923,24 +13899,24 @@
     "media": {
      "credit": "Wilmington & Western Railroad",
      "credit_url": "https://wwrr.com/",
-     "social": "de-lights-social",
+     "social": "de-lights-v2-social",
      "photos": [
       {
-       "file": "de-lights-1",
+       "file": "de-lights-v2-1",
        "w": 1600,
        "h": 1067,
        "alt": "Wilmington & Western coaches 410 and 581 covered in colored lights at night beside a brick platform",
        "cap": "The Holiday Lights Express coaches lit up at the station platform."
       },
       {
-       "file": "de-lights-2",
+       "file": "de-lights-v2-2",
        "w": 1536,
        "h": 2048,
        "alt": "A train car strung with green and red lights beside Greenbank Station's lit porch and a water tower with a wreath",
        "cap": "Greenbank Station and the train lit up for the Christmas season at night."
       },
       {
-       "file": "de-lights-3",
+       "file": "de-lights-v2-3",
        "w": 912,
        "h": 912,
        "max": 912,
@@ -13948,7 +13924,7 @@
        "cap": "Inside one of the decorated coaches before boarding."
       },
       {
-       "file": "de-lights-4",
+       "file": "de-lights-v2-4",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -13956,7 +13932,7 @@
        "cap": "Coach 581, one of the railroad's 100-year-old passenger cars, in daylight."
       },
       {
-       "file": "de-lights-5",
+       "file": "de-lights-v2-5",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -13964,7 +13940,7 @@
        "cap": "A diesel locomotive and coaches at Greenbank Station in summer."
       },
       {
-       "file": "de-lights-6",
+       "file": "de-lights-v2-6",
        "w": 1920,
        "h": 1080,
        "alt": "Black steam locomotive puffing smoke near a covered bridge and a pink flowering tree in spring",
@@ -14271,7 +14247,7 @@
    "museum": "/museums/florida-railroad-museum-parrish",
    "lat": 27.5762,
    "lng": -82.26346,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-parrish-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-parrish-v2-1-1280.jpg",
    "museum_address": {
     "name": "Florida Railroad Museum",
     "streetAddress": "12210 83rd Street East",
@@ -14427,59 +14403,59 @@
     "media": {
      "credit": "Florida Railroad Museum",
      "credit_url": "https://www.frrm.org/",
-     "social": "fl-parrish-social",
+     "social": "fl-parrish-v2-social",
      "photos": [
       {
-       "file": "fl-parrish-1",
+       "file": "fl-parrish-v2-1",
        "w": 1731,
        "h": 1154,
        "alt": "Silver passenger cars outlined in green and red lights beside a lit signal bridge at night",
        "cap": "The North Pole Express train lit up at night at the Florida Railroad Museum."
       },
       {
-       "file": "fl-parrish-2",
+       "file": "fl-parrish-v2-2",
        "w": 3240,
        "h": 2160,
        "alt": "Santa and two elves waving on a sleigh beside the North Pole station, with a lit train behind them",
        "cap": "Santa and his elves wave from the North Pole station as the train sits behind them."
       },
       {
-       "file": "fl-parrish-3",
+       "file": "fl-parrish-v2-3",
        "w": 3240,
        "h": 2160,
        "alt": "Trees, a signal bridge and a passenger train covered in colored lights under a full moon",
        "cap": "The North Pole grounds and train covered in lights after dark."
       },
       {
-       "file": "fl-parrish-4",
+       "file": "fl-parrish-v2-4",
        "w": 1731,
        "h": 1154,
        "alt": "A red open-air car trimmed in lights behind a lit gazebo and Santa's sleigh at dusk",
        "cap": "An open-air car parked by the lit gazebo and sleigh at the North Pole."
       },
       {
-       "file": "fl-parrish-5",
+       "file": "fl-parrish-v2-5",
        "w": 2048,
        "h": 1642,
        "alt": "A conductor in a dark uniform and cap punching tickets for riders in an open car hung with garland and lights",
        "cap": "The conductor checks tickets in a garland-trimmed open car."
       },
       {
-       "file": "fl-parrish-6",
+       "file": "fl-parrish-v2-6",
        "w": 1944,
        "h": 1183,
        "alt": "White wooden station with a North Pole sign, a wreath and purple lights along the roof at night",
        "cap": "The North Pole station, lit for Christmas."
       },
       {
-       "file": "fl-parrish-7",
+       "file": "fl-parrish-v2-7",
        "w": 1600,
        "h": 842,
        "alt": "Inside an open-air car with wooden benches, a blue and yellow FGC locomotive ahead, trees blurred by speed",
        "cap": "Riding in one of the museum's open-air cars behind the locomotive."
       },
       {
-       "file": "fl-parrish-8",
+       "file": "fl-parrish-v2-8",
        "w": 1600,
        "h": 842,
        "alt": "Gray and orange Florida Railroad Museum coach 6324 with open windows, parked on the track",
@@ -14598,7 +14574,7 @@
    "museum": "/museums/sugar-express-clewiston-florida",
    "lat": 26.75281,
    "lng": -80.93919,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-clewiston-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-clewiston-v2-1-1280.jpg",
    "museum_address": {
     "name": "Sugar Express",
     "streetAddress": "165 Basilan Crescent",
@@ -14780,45 +14756,45 @@
     "media": {
      "credit": "Sugar Express",
      "credit_url": "https://sugarexpress.com/",
-     "social": "fl-clewiston-social",
+     "social": "fl-clewiston-v2-social",
      "photos": [
       {
-       "file": "fl-clewiston-1",
+       "file": "fl-clewiston-v2-1",
        "w": 2048,
        "h": 1536,
        "alt": "Families seated at white-clothed tables in a vintage dining car with green garland along the windows",
        "cap": "Riders at the tables of the Palmdale dining car, trimmed with garland."
       },
       {
-       "file": "fl-clewiston-2",
+       "file": "fl-clewiston-v2-2",
        "w": 4032,
        "h": 3024,
        "alt": "Steam locomotive pulling yellow and dark passenger cars around a curve beside a marshy canal at sunset",
        "cap": "The Sugar Express steam train rounds a curve beside the water at sunset."
       },
       {
-       "file": "fl-clewiston-3",
+       "file": "fl-clewiston-v2-3",
        "w": 2100,
        "h": 1519,
        "alt": "Passenger coach with rows of teal upholstered seats and large windows",
        "cap": "Deluxe Coach 829, one of the coach cars on the train."
       },
       {
-       "file": "fl-clewiston-4",
+       "file": "fl-clewiston-v2-4",
        "w": 2100,
        "h": 1575,
        "alt": "Observation lounge with pink and brown armchairs facing wide windows",
        "cap": "The observation section of the Bay Biscayne car."
       },
       {
-       "file": "fl-clewiston-5",
+       "file": "fl-clewiston-v2-5",
        "w": 2100,
        "h": 1575,
        "alt": "Lounge car with black leather chairs, small round tables and a long bench under the windows",
        "cap": "The tavern section of the Bay Biscayne car."
       },
       {
-       "file": "fl-clewiston-6",
+       "file": "fl-clewiston-v2-6",
        "w": 2560,
        "h": 1760,
        "alt": "Open-sided rail car with long benches, yellow frames and ceiling fans",
@@ -14844,7 +14820,7 @@
         "Individual tickets cannot be added to a table",
         "Drinks for sale on board, card only"
        ],
-       "photo": "fl-clewiston-1",
+       "photo": "fl-clewiston-v2-1",
        "photo_alt": "Tables in the Palmdale dining car"
       },
       {
@@ -14860,7 +14836,7 @@
         "Climate controlled, with restrooms",
         "Drinks for sale on board, card only"
        ],
-       "photo": "fl-clewiston-3",
+       "photo": "fl-clewiston-v2-3",
        "photo_alt": "Seats in Deluxe Coach 829"
       },
       {
@@ -14885,7 +14861,7 @@
         "Restrooms are in the next car",
         "All ages"
        ],
-       "photo": "fl-clewiston-6",
+       "photo": "fl-clewiston-v2-6",
        "photo_alt": "Bench seats in the open-air car"
       },
       {
@@ -14899,7 +14875,7 @@
         "Climate controlled",
         "Eight chairs plus a cushioned bench"
        ],
-       "photo": "fl-clewiston-5",
+       "photo": "fl-clewiston-v2-5",
        "photo_alt": "Chairs and tables in the Bay Biscayne tavern section"
       },
       {
@@ -14912,7 +14888,7 @@
         "Ages 21 and up",
         "Appetizers and light refreshments included"
        ],
-       "photo": "fl-clewiston-4",
+       "photo": "fl-clewiston-v2-4",
        "photo_alt": "Armchairs in the Bay Biscayne observation section"
       }
      ]
@@ -15021,7 +14997,7 @@
    "museum": "/museums/sugar-express-clewiston-florida",
    "lat": 27.4714,
    "lng": -81.45157,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-sebring-santa-express-1-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/fl-sebring-santa-express-v2-1-800.jpg",
    "museum_address": {
     "name": "Sugar Express",
     "streetAddress": "165 Basilan Crescent",
@@ -15199,10 +15175,10 @@
     "media": {
      "credit": "Sugar Express",
      "credit_url": "https://sugarexpress.com/",
-     "social": "fl-sebring-santa-express-social",
+     "social": "fl-sebring-santa-express-v2-social",
      "photos": [
       {
-       "file": "fl-sebring-santa-express-1",
+       "file": "fl-sebring-santa-express-v2-1",
        "w": 800,
        "h": 600,
        "max": 800,
@@ -15210,49 +15186,49 @@
        "cap": "Garland and red bows inside one of the Sugar Express coaches."
       },
       {
-       "file": "fl-sebring-santa-express-2",
+       "file": "fl-sebring-santa-express-v2-2",
        "w": 1600,
        "h": 1066,
        "alt": "A yellow and silver Sugar Express locomotive and yellow passenger car crossing a low wooden trestle over water",
        "cap": "The Sugar Express crosses a trestle over the water."
       },
       {
-       "file": "fl-sebring-santa-express-3",
+       "file": "fl-sebring-santa-express-v2-3",
        "w": 1600,
        "h": 904,
        "alt": "Black steam locomotive 148 beside a yellow diesel locomotive on parallel tracks under a blue sky",
        "cap": "Steam locomotive 148 and a diesel side by side."
       },
       {
-       "file": "fl-sebring-santa-express-4",
+       "file": "fl-sebring-santa-express-v2-4",
        "w": 1600,
        "h": 1200,
        "alt": "A silver Sugar Express car with yellow trim and open window bays parked on the track in sunshine",
        "cap": "Open air car Lake Placid, car 2374."
       },
       {
-       "file": "fl-sebring-santa-express-5",
+       "file": "fl-sebring-santa-express-v2-5",
        "w": 1600,
        "h": 1157,
        "alt": "Inside a coach with pairs of blue seats facing each other and large windows",
        "cap": "Deluxe coach 829, with open seating."
       },
       {
-       "file": "fl-sebring-santa-express-6",
+       "file": "fl-sebring-santa-express-v2-6",
        "w": 1600,
        "h": 2133,
        "alt": "A dining car with white tablecloths, yellow chairs and flowers on each table in afternoon sun",
        "cap": "First class table car Palmdale, set for guests."
       },
       {
-       "file": "fl-sebring-santa-express-7",
+       "file": "fl-sebring-santa-express-v2-7",
        "w": 1600,
        "h": 1200,
        "alt": "Inside an observation lounge car with patterned armchairs and sofas along wide windows",
        "cap": "The Bay Biscayne lounge, for guests 21 and over."
       },
       {
-       "file": "fl-sebring-santa-express-8",
+       "file": "fl-sebring-santa-express-v2-8",
        "w": 1600,
        "h": 1134,
        "alt": "A private car compartment with green bench seats, a wooden table and cushions by the window",
@@ -15279,7 +15255,7 @@
         "Climate-controlled with restrooms",
         "Individual seats cannot be added"
        ],
-       "photo": "fl-sebring-santa-express-6",
+       "photo": "fl-sebring-santa-express-v2-6",
        "photo_alt": "The Palmdale dining car with tables set with white cloths"
       },
       {
@@ -15295,7 +15271,7 @@
         "Climate-controlled with restrooms",
         "Drinks for sale on board, card only"
        ],
-       "photo": "fl-sebring-santa-express-5",
+       "photo": "fl-sebring-santa-express-v2-5",
        "photo_alt": "Blue seats inside Deluxe Coach 829"
       },
       {
@@ -15309,7 +15285,7 @@
         "Restrooms in the next car",
         "All ages"
        ],
-       "photo": "fl-sebring-santa-express-4",
+       "photo": "fl-sebring-santa-express-v2-4",
        "photo_alt": "Open air car Lake Placid, car 2374, from outside"
       },
       {
@@ -15334,7 +15310,7 @@
         "Tavern $95, Observation $105",
         "Sweets, hot chocolate and desserts served"
        ],
-       "photo": "fl-sebring-santa-express-7",
+       "photo": "fl-sebring-santa-express-v2-7",
        "photo_alt": "Armchairs in the Bay Biscayne observation lounge"
       },
       {
@@ -15347,7 +15323,7 @@
         "Up to 14 guests (the description also says 12)",
         "Lounge, dining room and small kitchen"
        ],
-       "photo": "fl-sebring-santa-express-8",
+       "photo": "fl-sebring-santa-express-v2-8",
        "photo_alt": "A table compartment in the Clewiston Pullman car"
       }
      ]
@@ -15813,7 +15789,7 @@
    "museum": "/museums/blue-ridge-scenic-railway-georgia",
    "lat": 34.86649,
    "lng": -84.32186,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-blueridge-1-1080.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-blueridge-v2-1-1080.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/holiday-express-blue-ridge",
    "sched": {
@@ -15958,10 +15934,10 @@
     "media": {
      "credit": "Blue Ridge Scenic Railway",
      "credit_url": "https://brscenic.com/",
-     "social": "ga-blueridge-social",
+     "social": "ga-blueridge-v2-social",
      "photos": [
       {
-       "file": "ga-blueridge-1",
+       "file": "ga-blueridge-v2-1",
        "w": 1080,
        "h": 1080,
        "max": 1080,
@@ -15969,21 +15945,21 @@
        "cap": "Santa and Mrs. Claus wave from the front of locomotive 8705."
       },
       {
-       "file": "ga-blueridge-2",
+       "file": "ga-blueridge-v2-2",
        "w": 2000,
        "h": 2500,
        "alt": "Dark blue locomotive 7529 with a lit wreath and string lights, leading a train through bare winter trees",
        "cap": "Locomotive 7529 dressed in a wreath and lights for the holidays."
       },
       {
-       "file": "ga-blueridge-3",
+       "file": "ga-blueridge-v2-3",
        "w": 2000,
        "h": 2500,
        "alt": "Blue locomotive 4631 with a wreath at the Blue Ridge depot, next to an inflatable reindeer on the platform",
        "cap": "A wreath-decorated train waits at the Blue Ridge depot."
       },
       {
-       "file": "ga-blueridge-4",
+       "file": "ga-blueridge-v2-4",
        "w": 1090,
        "h": 1454,
        "max": 1090,
@@ -15991,7 +15967,7 @@
        "cap": "A closed coach trimmed with garland and lights."
       },
       {
-       "file": "ga-blueridge-5",
+       "file": "ga-blueridge-v2-5",
        "w": 1027,
        "h": 683,
        "max": 1027,
@@ -15999,7 +15975,7 @@
        "cap": "A closed coach, with seats in facing pairs."
       },
       {
-       "file": "ga-blueridge-6",
+       "file": "ga-blueridge-v2-6",
        "w": 1080,
        "h": 1080,
        "max": 1080,
@@ -17193,7 +17169,7 @@
    "museum": null,
    "lat": 31.2057,
    "lng": -83.24639,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-nashville-santa-train-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ga-nashville-santa-train-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/georgia/santa-train-nashville",
    "sched": {
@@ -17409,24 +17385,24 @@
     "media": {
      "credit": "Azalea Sprinter",
      "credit_url": "https://azaleasprinter.com/",
-     "social": "ga-nashville-santa-train-social",
+     "social": "ga-nashville-santa-train-v2-social",
      "photos": [
       {
-       "file": "ga-nashville-santa-train-1",
+       "file": "ga-nashville-santa-train-v2-1",
        "w": 2000,
        "h": 1333,
        "alt": "Blue and silver streamlined locomotive 5000 leading silver passenger cars past a puddle beside the tracks",
        "cap": "The Azalea Sprinter's blue locomotive 5000 at the head of its passenger cars."
       },
       {
-       "file": "ga-nashville-santa-train-2",
+       "file": "ga-nashville-santa-train-v2-2",
        "w": 2000,
        "h": 1052,
        "alt": "Blue diesel locomotive 7005 pulling a blue car and silver passenger cars along a grassy, tree-lined track",
        "cap": "The Azalea Sprinter train on a tree-lined stretch of track."
       },
       {
-       "file": "ga-nashville-santa-train-3",
+       "file": "ga-nashville-santa-train-v2-3",
        "w": 2000,
        "h": 891,
        "alt": "Blue locomotive 7005 and passenger cars seen from track level against a clear blue sky",
@@ -18362,12 +18338,11 @@
     "10:00"
    ],
    "dates": [
-    "2026-12-12",
-    "2026-12-13"
+    "2026-12-12"
    ],
    "exact": true,
    "start": "2026-12-12",
-   "end": "2026-12-13",
+   "end": "2026-12-12",
    "dated": true,
    "tz": "-06:00",
    "length": "A train ride from the Wabash Depot",
@@ -18412,8 +18387,7 @@
    "sched": {
     "2026-12-12": [
      "10:00"
-    ],
-    "2026-12-13": []
+    ]
    },
    "tiers": [
     [
@@ -18519,7 +18493,8 @@
     "Champaign",
     11,
     17
-   ]
+   ],
+   "sold_dates": []
   },
   {
    "about": [
@@ -19790,40 +19765,12 @@
     "19:30"
    ],
    "dates": [
-    "2026-11-14",
-    "2026-11-15",
-    "2026-11-16",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-19",
-    "2026-11-20",
-    "2026-11-21",
-    "2026-11-22",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25",
-    "2026-11-26",
-    "2026-11-27",
-    "2026-11-28",
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07",
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
@@ -19832,7 +19779,7 @@
     "2026-12-23"
    ],
    "exact": true,
-   "start": "2026-11-14",
+   "start": "2026-12-04",
    "end": "2026-12-23",
    "dated": true,
    "tz": "-05:00",
@@ -19860,7 +19807,7 @@
    "museum": "/museums/nickel-plate-express-noblesville-indiana",
    "lat": 40.03681,
    "lng": -86.00506,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-noblesville-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-noblesville-v2-1-1280.jpg",
    "museum_address": {
     "name": "Nickel Plate Express",
     "streetAddress": "825 Forest Park Drive",
@@ -19872,26 +19819,6 @@
    "geo_src": "town",
    "page": "/christmas-train-rides/indiana/reindeer-express-noblesville",
    "sched": {
-    "2026-11-14": [],
-    "2026-11-15": [],
-    "2026-11-16": [],
-    "2026-11-17": [],
-    "2026-11-18": [],
-    "2026-11-19": [],
-    "2026-11-20": [],
-    "2026-11-21": [],
-    "2026-11-22": [],
-    "2026-11-23": [],
-    "2026-11-24": [],
-    "2026-11-25": [],
-    "2026-11-26": [],
-    "2026-11-27": [],
-    "2026-11-28": [],
-    "2026-11-29": [],
-    "2026-11-30": [],
-    "2026-12-01": [],
-    "2026-12-02": [],
-    "2026-12-03": [],
     "2026-12-04": [
      "19:30"
     ],
@@ -19905,10 +19832,6 @@
      "12:00",
      "18:30"
     ],
-    "2026-12-07": [],
-    "2026-12-08": [],
-    "2026-12-09": [],
-    "2026-12-10": [],
     "2026-12-11": [
      "17:30",
      "19:30"
@@ -19921,10 +19844,6 @@
      "14:00",
      "16:30"
     ],
-    "2026-12-14": [],
-    "2026-12-15": [],
-    "2026-12-16": [],
-    "2026-12-17": [],
     "2026-12-18": [
      "17:30"
     ],
@@ -19955,40 +19874,12 @@
     ]
    },
    "sold_dates": [
-    "2026-11-14",
-    "2026-11-15",
-    "2026-11-16",
-    "2026-11-17",
-    "2026-11-18",
-    "2026-11-19",
-    "2026-11-20",
-    "2026-11-21",
-    "2026-11-22",
-    "2026-11-23",
-    "2026-11-24",
-    "2026-11-25",
-    "2026-11-26",
-    "2026-11-27",
-    "2026-11-28",
-    "2026-11-29",
-    "2026-11-30",
-    "2026-12-01",
-    "2026-12-02",
-    "2026-12-03",
     "2026-12-04",
     "2026-12-05",
     "2026-12-06",
-    "2026-12-07",
-    "2026-12-08",
-    "2026-12-09",
-    "2026-12-10",
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14",
-    "2026-12-15",
-    "2026-12-16",
-    "2026-12-17",
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
@@ -20099,45 +19990,45 @@
     "media": {
      "credit": "Nickel Plate Heritage Railroad",
      "credit_url": "https://nickelplateexpress.com/",
-     "social": "in-noblesville-social",
+     "social": "in-noblesville-v2-social",
      "photos": [
       {
-       "file": "in-noblesville-1",
+       "file": "in-noblesville-v2-1",
        "w": 2000,
        "h": 1500,
        "alt": "Nickel Plate Express locomotive with blue holiday lights on the tracks at night between bare trees",
        "cap": "The Nickel Plate Express locomotive lit up for the holiday season."
       },
       {
-       "file": "in-noblesville-2",
+       "file": "in-noblesville-v2-2",
        "w": 1600,
        "h": 1600,
        "alt": "Silver passenger cars trimmed with colored lights beside snowy tracks at night",
        "cap": "Passenger cars outlined in Christmas lights on a snowy evening."
       },
       {
-       "file": "in-noblesville-3",
+       "file": "in-noblesville-v2-3",
        "w": 1600,
        "h": 1101,
        "alt": "Santa leaning over a seat to greet riders in a car hung with garland and ornaments",
        "cap": "Santa stops at each seat during the ride."
       },
       {
-       "file": "in-noblesville-4",
+       "file": "in-noblesville-v2-4",
        "w": 1600,
        "h": 1600,
        "alt": "Empty booth tables in a train car decorated with ornaments, garland and stockings",
        "cap": "Booth-style tables in a decorated car, ready for riders."
       },
       {
-       "file": "in-noblesville-5",
+       "file": "in-noblesville-v2-5",
        "w": 1600,
        "h": 1600,
        "alt": "Black tables and chairs in a lounge car under hanging ornaments and lit garland",
        "cap": "Table seating in a lounge car decked out for Christmas."
       },
       {
-       "file": "in-noblesville-6",
+       "file": "in-noblesville-v2-6",
        "w": 940,
        "h": 598,
        "max": 940,
@@ -20145,7 +20036,7 @@
        "cap": "Coach seats in a car decorated for Christmas, shown by the railroad as its Standard Class seating."
       },
       {
-       "file": "in-noblesville-7",
+       "file": "in-noblesville-v2-7",
        "w": 1600,
        "h": 1068,
        "alt": "Conductor in a cap chatting with a rider wearing a Santa hat inside a decorated car",
@@ -20181,7 +20072,7 @@
         "Hot chocolate and a holiday cookie",
         "No lap children; every child needs a ticket"
        ],
-       "photo": "in-noblesville-5",
+       "photo": "in-noblesville-v2-5",
        "photo_alt": "Tables and chairs in the lounge car under hanging ornaments and lit garland"
       },
       {
@@ -20197,7 +20088,7 @@
         "Hot chocolate in a souvenir mug for each rider",
         "No lap children"
        ],
-       "photo": "in-noblesville-4",
+       "photo": "in-noblesville-v2-4",
        "photo_alt": "Booth tables in the Meijer car decorated with ornaments and garland"
       },
       {
@@ -20213,7 +20104,7 @@
         "Odd-numbered groups buy the next size up",
         "Chocolate milk and a holiday cookie"
        ],
-       "photo": "in-noblesville-6",
+       "photo": "in-noblesville-v2-6",
        "photo_alt": "Red striped coach seats in a car decorated for Christmas"
       },
       {
@@ -20348,7 +20239,7 @@
    "museum": "/museums/hoosier-valley-railroad-museum-north-judson-indiana",
    "lat": 41.21611,
    "lng": -86.777,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-north-judson-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-north-judson-v2-1-1280.jpg",
    "museum_address": {
     "name": "Hoosier Valley Railroad Museum",
     "streetAddress": "507 Mulberry Street",
@@ -20518,38 +20409,38 @@
     "media": {
      "credit": "Hoosier Valley Railroad Museum",
      "credit_url": "https://www.hoosiervalley.org/",
-     "social": "in-north-judson-social",
+     "social": "in-north-judson-v2-social",
      "photos": [
       {
-       "file": "in-north-judson-1",
+       "file": "in-north-judson-v2-1",
        "w": 1600,
        "h": 964,
        "alt": "Wood-paneled private rail car with armchairs, lamps, small Christmas trees and garland",
        "cap": "The museum's private car, dressed for Christmas with small trees and garland."
       },
       {
-       "file": "in-north-judson-2",
+       "file": "in-north-judson-v2-2",
        "w": 1600,
        "h": 900,
        "alt": "The North Judson depot at night with a lit platform, benches and a small red rail speeder on the track",
        "cap": "The North Judson depot after dark."
       },
       {
-       "file": "in-north-judson-3",
+       "file": "in-north-judson-v2-3",
        "w": 1600,
        "h": 900,
        "alt": "Maroon and yellow diesel locomotive pulling passenger cars past trees on a sunny day",
        "cap": "A Hoosier Valley excursion train on the line out of North Judson."
       },
       {
-       "file": "in-north-judson-4",
+       "file": "in-north-judson-v2-4",
        "w": 1600,
        "h": 900,
        "alt": "Gray and maroon Erie Lackawanna switcher 310 crossing a street at a railroad crossing sign",
        "cap": "Erie Lackawanna 310 crossing Mulberry Street in North Judson."
       },
       {
-       "file": "in-north-judson-5",
+       "file": "in-north-judson-v2-5",
        "w": 1600,
        "h": 792,
        "alt": "Rows of reclining coach seats in red, cream and black upholstery beside large windows",
@@ -20588,7 +20479,7 @@
         "Adults are 16 and up",
         "Buy the whole group into the same car to sit together"
        ],
-       "photo": "in-north-judson-5",
+       "photo": "in-north-judson-v2-5",
        "photo_alt": "Reclining seats in the Economy Coach"
       }
      ]
@@ -20706,7 +20597,7 @@
    "museum": "/museums/hesston-steam-museum-la-porte-indiana",
    "lat": 41.60607,
    "lng": -86.71368,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-hesston-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/in-hesston-v2-1-1280.jpg",
    "museum_address": {
     "name": "Hesston Steam Museum",
     "streetAddress": "1201 E 1000 N",
@@ -20887,38 +20778,38 @@
     "media": {
      "credit": "Hesston Steam Museum",
      "credit_url": "https://hesston.org/",
-     "social": "in-hesston-social",
+     "social": "in-hesston-v2-social",
      "photos": [
       {
-       "file": "in-hesston-1",
+       "file": "in-hesston-v2-1",
        "w": 2100,
        "h": 2254,
        "alt": "A small steam engine with a wreath and red pilot puffing smoke on a snowy track, with the event name over it",
        "cap": "A wreath-trimmed steam engine on the Santa's Candy Cane Express, from the museum's event page."
       },
       {
-       "file": "in-hesston-2",
+       "file": "in-hesston-v2-2",
        "w": 2048,
        "h": 1365,
        "alt": "A steam train beside a tan wooden depot with a crowd of visitors waiting on the grass",
        "cap": "Visitors line up beside the depot as a steam train pulls in."
       },
       {
-       "file": "in-hesston-3",
+       "file": "in-hesston-v2-3",
        "w": 1896,
        "h": 1148,
        "alt": "Green steam locomotive No. 2 trailing smoke as it pulls a train around a curve through the woods",
        "cap": "Locomotive No. 2 on a curve through the woods at Hesston."
       },
       {
-       "file": "in-hesston-4",
+       "file": "in-hesston-v2-4",
        "w": 2048,
        "h": 1175,
        "alt": "Volunteers in overalls standing in a row beside steam locomotive No. 2 and a second engine",
        "cap": "Museum volunteers with locomotive No. 2."
       },
       {
-       "file": "in-hesston-5",
+       "file": "in-hesston-v2-5",
        "w": 1100,
        "h": 816,
        "max": 1100,
@@ -22678,7 +22569,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-day-1-894.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-day-v2-1-894.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -22899,10 +22790,10 @@
     "media": {
      "credit": "Kentucky Railway Museum",
      "credit_url": "https://kyrail.org/",
-     "social": "ky-new-haven-day-social",
+     "social": "ky-new-haven-day-v2-social",
      "photos": [
       {
-       "file": "ky-new-haven-day-1",
+       "file": "ky-new-haven-day-v2-1",
        "w": 894,
        "h": 470,
        "max": 894,
@@ -22910,7 +22801,7 @@
        "cap": "Santa waves from the door of a Kentucky Railway Museum coach."
       },
       {
-       "file": "ky-new-haven-day-2",
+       "file": "ky-new-haven-day-v2-2",
        "w": 1000,
        "h": 1000,
        "max": 1000,
@@ -22918,14 +22809,14 @@
        "cap": "Santa and Mrs. Claus at the museum, decorated for Christmas."
       },
       {
-       "file": "ky-new-haven-day-3",
+       "file": "ky-new-haven-day-v2-3",
        "w": 2044,
        "h": 1062,
        "alt": "Yellow and blue Santa Fe locomotive pulling passenger cars past a fence under a blue sky",
        "cap": "A Kentucky Railway Museum train on the line out of New Haven."
       },
       {
-       "file": "ky-new-haven-day-4",
+       "file": "ky-new-haven-day-v2-4",
        "w": 898,
        "h": 673,
        "max": 898,
@@ -23086,7 +22977,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-evening-v2-1-1280.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23282,17 +23173,17 @@
     "media": {
      "credit": "Kentucky Railway Museum",
      "credit_url": "https://kyrail.org/",
-     "social": "ky-new-haven-evening-social",
+     "social": "ky-new-haven-evening-v2-social",
      "photos": [
       {
-       "file": "ky-new-haven-evening-1",
+       "file": "ky-new-haven-evening-v2-1",
        "w": 1600,
        "h": 841,
        "alt": "A conductor in a cap punching a ticket for a mother and young girl in pajamas inside a decorated car",
        "cap": "The conductor checks tickets on a decorated car."
       },
       {
-       "file": "ky-new-haven-evening-2",
+       "file": "ky-new-haven-evening-v2-2",
        "w": 800,
        "h": 1000,
        "max": 800,
@@ -23300,21 +23191,21 @@
        "cap": "Santa and Mrs. Claus with a museum conductor beside the train."
       },
       {
-       "file": "ky-new-haven-evening-3",
+       "file": "ky-new-haven-evening-v2-3",
        "w": 2044,
        "h": 1062,
        "alt": "A yellow and blue Santa Fe locomotive pulling blue passenger cars past a wire fence under a summer sky",
        "cap": "A Kentucky Railway Museum train on the line out of New Haven."
       },
       {
-       "file": "ky-new-haven-evening-4",
+       "file": "ky-new-haven-evening-v2-4",
        "w": 1923,
        "h": 1197,
        "alt": "A Monon locomotive at the head of a train beside the brick New Sherwood Hotel, seen from above",
        "cap": "A museum train passes the New Sherwood Hotel."
       },
       {
-       "file": "ky-new-haven-evening-5",
+       "file": "ky-new-haven-evening-v2-5",
        "w": 2000,
        "h": 1040,
        "alt": "A dark blue passenger car and a yellow locomotive parked on tracks between green trees",
@@ -23442,7 +23333,7 @@
    "museum": "/museums/kentucky-railway-museum-new-haven",
    "lat": 37.65919,
    "lng": -85.58913,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-brunch-with-santa-1-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-new-haven-brunch-with-santa-v2-1-800.jpg",
    "museum_address": {
     "name": "Kentucky Railway Museum",
     "streetAddress": "136 South Main Street",
@@ -23606,10 +23497,10 @@
     "media": {
      "credit": "Kentucky Railway Museum",
      "credit_url": "https://kyrail.org/",
-     "social": "ky-new-haven-brunch-with-santa-social",
+     "social": "ky-new-haven-brunch-with-santa-v2-social",
      "photos": [
       {
-       "file": "ky-new-haven-brunch-with-santa-1",
+       "file": "ky-new-haven-brunch-with-santa-v2-1",
        "w": 800,
        "h": 1000,
        "max": 800,
@@ -23617,14 +23508,14 @@
        "cap": "A museum conductor with Santa and Mrs. Claus beside a silver passenger car."
       },
       {
-       "file": "ky-new-haven-brunch-with-santa-2",
+       "file": "ky-new-haven-brunch-with-santa-v2-2",
        "w": 2044,
        "h": 1062,
        "alt": "Yellow and blue Santa Fe diesel locomotive pulling blue passenger cars past a fence and field on a sunny day",
        "cap": "A Santa Fe diesel leads the museum's passenger cars through the countryside."
       },
       {
-       "file": "ky-new-haven-brunch-with-santa-3",
+       "file": "ky-new-haven-brunch-with-santa-v2-3",
        "w": 1923,
        "h": 1197,
        "alt": "Aerial view of black and gold Monon locomotive 32 and passenger cars beside the brick New Sherwood Hotel in New Haven",
@@ -23713,7 +23604,7 @@
    "museum": "/museums/bluegrass-railroad-museum-versailles-kentucky",
    "lat": 38.04907,
    "lng": -84.72497,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-versailles-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ky-versailles-v2-1-1280.jpg",
    "museum_address": {
     "name": "Bluegrass Railroad Museum",
     "streetAddress": "175 Beasley Road",
@@ -23851,24 +23742,24 @@
     "media": {
      "credit": "Bluegrass Railroad Museum",
      "credit_url": "https://www.bluegrassrailroad.com/",
-     "social": "ky-versailles-social",
+     "social": "ky-versailles-v2-social",
      "photos": [
       {
-       "file": "ky-versailles-1",
+       "file": "ky-versailles-v2-1",
        "w": 1284,
        "h": 675,
        "alt": "Santa saluting and Mrs. Claus standing on the back platform of a red caboose with a Santa Train sign",
        "cap": "Santa and Mrs. Claus arrive on the back of a red caboose."
       },
       {
-       "file": "ky-versailles-2",
+       "file": "ky-versailles-v2-2",
        "w": 1284,
        "h": 675,
        "alt": "Santa walking down the aisle of a vintage coach hung with garland and colored lights, past seated families",
        "cap": "Santa makes his way down the aisle of a decorated Bluegrass Railroad coach."
       },
       {
-       "file": "ky-versailles-3",
+       "file": "ky-versailles-v2-3",
        "w": 1000,
        "h": 750,
        "max": 1000,
@@ -23876,28 +23767,28 @@
        "cap": "The train passes the old Tyrone sign on a snowy day."
       },
       {
-       "file": "ky-versailles-4",
+       "file": "ky-versailles-v2-4",
        "w": 2000,
        "h": 1335,
        "alt": "Orange diesel locomotive pulling blue and silver passenger cars past a fence and a path under bare trees",
        "cap": "The museum's train on the line near Versailles."
       },
       {
-       "file": "ky-versailles-5",
+       "file": "ky-versailles-v2-5",
        "w": 1333,
        "h": 2000,
        "alt": "Rows of blue padded reclining seats with white headrest covers inside a long passenger car",
        "cap": "Padded reclining seats in one of the museum's passenger cars."
       },
       {
-       "file": "ky-versailles-6",
+       "file": "ky-versailles-v2-6",
        "w": 2000,
        "h": 1333,
        "alt": "Orange Illinois Central Gulf locomotive 7738 crossing a wooden trestle under a blue sky",
        "cap": "Locomotive 7738 crosses a wooden trestle in summer."
       },
       {
-       "file": "ky-versailles-7",
+       "file": "ky-versailles-v2-7",
        "w": 2000,
        "h": 1333,
        "alt": "Side of a dark blue passenger car lettered Bluegrass Railroad, number 3478, under green trees",
@@ -23924,7 +23815,7 @@
         "Winding hallway: wheelchairs generally cannot pass",
         "Service animals ride in Coach only"
        ],
-       "photo": "ky-versailles-5",
+       "photo": "ky-versailles-v2-5",
        "photo_alt": "Individual blue reclining seats with headrest covers"
       },
       {
@@ -23940,7 +23831,7 @@
         "Bring layers or a blanket; the railroad suggests bundling up in Coach",
         "Service animals allowed"
        ],
-       "photo": "ky-versailles-2",
+       "photo": "ky-versailles-v2-2",
        "photo_alt": "Vinyl bench seats in a vintage coach decorated for Christmas, with Santa in the aisle"
       }
      ]
@@ -27020,7 +26911,7 @@
    "museum": "/museums/walkersville-southern-railroad-and-museum-maryland",
    "lat": 39.47432,
    "lng": -77.36335,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-v2-1-1280.jpg",
    "museum_address": {
     "name": "Walkersville Southern Railroad & Museum",
     "streetAddress": "34 West Pennsylvania Ave.",
@@ -27231,38 +27122,38 @@
     "media": {
      "credit": "Walkersville Southern Railroad & Museum",
      "credit_url": "https://wsrr.org/",
-     "social": "md-walkersville-social",
+     "social": "md-walkersville-v2-social",
      "photos": [
       {
-       "file": "md-walkersville-1",
+       "file": "md-walkersville-v2-1",
        "w": 2048,
        "h": 1582,
        "alt": "Santa in a red suit and glasses holding a finger to his lips in front of a round window in a red railroad car",
        "cap": "Santa at the end door of one of the Walkersville Southern's passenger cars."
       },
       {
-       "file": "md-walkersville-2",
+       "file": "md-walkersville-v2-2",
        "w": 1365,
        "h": 718,
        "alt": "Santa in a red velvet suit and glasses leaning out from the door of a dark railroad car",
        "cap": "Santa looks out from the end of one of the Walkersville Southern's cars."
       },
       {
-       "file": "md-walkersville-3",
+       "file": "md-walkersville-v2-3",
        "w": 2048,
        "h": 1072,
        "alt": "A yellow wooden depot and a black Pennsylvania diesel locomotive under a double rainbow",
        "cap": "The Walkersville depot and a Pennsylvania Railroad diesel under a double rainbow."
       },
       {
-       "file": "md-walkersville-4",
+       "file": "md-walkersville-v2-4",
        "w": 2048,
        "h": 1536,
        "alt": "Inside a passenger coach: rows of dark green seats, ceiling fans and windows along both sides",
        "cap": "Inside one of the railroad's passenger coaches."
       },
       {
-       "file": "md-walkersville-5",
+       "file": "md-walkersville-v2-5",
        "w": 1839,
        "h": 1189,
        "alt": "A boy in a cap leaning out of the window of a dark red passenger car under a blue sky",
@@ -27302,7 +27193,7 @@
         "No restroom on board; use the facilities before or after the ride",
         "Heated in cold weather"
        ],
-       "photo": "md-walkersville-4",
+       "photo": "md-walkersville-v2-4",
        "photo_alt": "Seats inside a Walkersville Southern passenger coach"
       },
       {
@@ -27448,7 +27339,7 @@
    "museum": "/museums/walkersville-southern-railroad-and-museum-maryland",
    "lat": 39.47432,
    "lng": -77.36335,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-christmas-lights-train-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/md-walkersville-christmas-lights-train-v2-1-1280.jpg",
    "museum_address": {
     "name": "Walkersville Southern Railroad & Museum",
     "streetAddress": "34 West Pennsylvania Ave.",
@@ -27606,24 +27497,24 @@
     "media": {
      "credit": "Walkersville Southern Railroad & Museum",
      "credit_url": "https://wsrr.org/",
-     "social": "md-walkersville-christmas-lights-train-social",
+     "social": "md-walkersville-christmas-lights-train-v2-social",
      "photos": [
       {
-       "file": "md-walkersville-christmas-lights-train-1",
+       "file": "md-walkersville-christmas-lights-train-v2-1",
        "w": 1600,
        "h": 1372,
        "alt": "Black switcher locomotive strung with colored Christmas lights, wreaths and red bows at night beside a brick platform",
        "cap": "A Walkersville Southern locomotive dressed in colored lights and wreaths at the station after dark."
       },
       {
-       "file": "md-walkersville-christmas-lights-train-2",
+       "file": "md-walkersville-christmas-lights-train-v2-2",
        "w": 2048,
        "h": 1072,
        "alt": "Yellow Walkersville station with a black Pennsylvania locomotive beside it under a double rainbow",
        "cap": "The Walkersville station and a Pennsylvania locomotive under a double rainbow."
       },
       {
-       "file": "md-walkersville-christmas-lights-train-3",
+       "file": "md-walkersville-christmas-lights-train-v2-3",
        "w": 1000,
        "h": 562,
        "max": 1000,
@@ -27631,7 +27522,7 @@
        "cap": "Riders gather at the Walkersville station before a train."
       },
       {
-       "file": "md-walkersville-christmas-lights-train-4",
+       "file": "md-walkersville-christmas-lights-train-v2-4",
        "w": 2048,
        "h": 1536,
        "alt": "Inside a passenger car with green flip-back bench seats, ceiling fans and open windows",
@@ -27672,7 +27563,7 @@
         "No restroom on board; use the station facilities before or after",
         "Adults are 13 and up"
        ],
-       "photo": "md-walkersville-christmas-lights-train-4",
+       "photo": "md-walkersville-christmas-lights-train-v2-4",
        "photo_alt": "Bench seats in the Walkersville Southern passenger car"
       },
       {
@@ -28542,7 +28433,7 @@
    "museum": "/museums/berkshire-scenic-railway-museum-lenox-massachusetts",
    "lat": 42.62909,
    "lng": -73.11875,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ma-adams-1-1000.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ma-adams-v2-1-1000.jpg",
    "museum_address": {
     "name": "Berkshire Scenic Railway Museum",
     "streetAddress": "10 Willow Creek Road",
@@ -28702,10 +28593,10 @@
     "media": {
      "credit": "Berkshire Scenic Railway Museum",
      "credit_url": "https://www.berkshiretrains.org/",
-     "social": "ma-adams-social",
+     "social": "ma-adams-v2-social",
      "photos": [
       {
-       "file": "ma-adams-1",
+       "file": "ma-adams-v2-1",
        "w": 1000,
        "h": 535,
        "max": 1000,
@@ -28713,7 +28604,7 @@
        "cap": "Santa visits passengers on the Tinseliner."
       },
       {
-       "file": "ma-adams-2",
+       "file": "ma-adams-v2-2",
        "w": 1000,
        "h": 458,
        "max": 1000,
@@ -28721,7 +28612,7 @@
        "cap": "Budd car 6126 on the Hoosac Valley line."
       },
       {
-       "file": "ma-adams-3",
+       "file": "ma-adams-v2-3",
        "w": 960,
        "h": 720,
        "max": 960,
@@ -28729,7 +28620,7 @@
        "cap": "Car 6126, which the museum is restoring to carry passengers this holiday season."
       },
       {
-       "file": "ma-adams-4",
+       "file": "ma-adams-v2-4",
        "w": 1600,
        "h": 1067,
        "alt": "A red, white and black New Haven locomotive numbered 2058 pulling silver cars past Lenox station",
@@ -29668,7 +29559,7 @@
    "museum": "/museums/little-river-railroad-coldwater-michigan",
    "lat": 41.94601,
    "lng": -84.9993,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mi-coldwater-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mi-coldwater-v2-1-1280.jpg",
    "museum_address": {
     "name": "Little River Railroad",
     "streetAddress": "29 W. Park Ave.",
@@ -29798,17 +29689,17 @@
     "media": {
      "credit": "Little River Railroad",
      "credit_url": "https://littleriverrailroad.com/",
-     "social": "mi-coldwater-social",
+     "social": "mi-coldwater-v2-social",
      "photos": [
       {
-       "file": "mi-coldwater-1",
+       "file": "mi-coldwater-v2-1",
        "w": 1600,
        "h": 1840,
        "alt": "Steam locomotive 110 covered in colored Christmas lights with a lit wreath on the front, at night",
        "cap": "Locomotive 110 lit up for the Christmas Express."
       },
       {
-       "file": "mi-coldwater-2",
+       "file": "mi-coldwater-v2-2",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -29816,14 +29707,14 @@
        "cap": "The engine and cabooses outlined in lights at dusk."
       },
       {
-       "file": "mi-coldwater-3",
+       "file": "mi-coldwater-v2-3",
        "w": 2560,
        "h": 1443,
        "alt": "Black steam locomotive with toy soldier figures on the front, pulling red cabooses through snow",
        "cap": "The steam train with its toy soldiers heads out through the snow."
       },
       {
-       "file": "mi-coldwater-4",
+       "file": "mi-coldwater-v2-4",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -29831,7 +29722,7 @@
        "cap": "Santa visits with riders on board."
       },
       {
-       "file": "mi-coldwater-5",
+       "file": "mi-coldwater-v2-5",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -29839,7 +29730,7 @@
        "cap": "Families take photos with Santa in a decorated car."
       },
       {
-       "file": "mi-coldwater-6",
+       "file": "mi-coldwater-v2-6",
        "w": 960,
        "h": 719,
        "max": 960,
@@ -29847,7 +29738,7 @@
        "cap": "Locomotive 110 at the platform at sunset."
       },
       {
-       "file": "mi-coldwater-7",
+       "file": "mi-coldwater-v2-7",
        "w": 861,
        "h": 645,
        "max": 861,
@@ -31915,7 +31806,7 @@
    "museum": null,
    "lat": 30.41949,
    "lng": -89.06902,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-1-1140.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-v2-1-1140.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/mississippi/polar-experience-gulfport",
    "sched": {
@@ -32079,10 +31970,10 @@
     "media": {
      "credit": "TrainTastic",
      "credit_url": "https://traintastic.com/",
-     "social": "ms-gulfport-social",
+     "social": "ms-gulfport-v2-social",
      "photos": [
       {
-       "file": "ms-gulfport-1",
+       "file": "ms-gulfport-v2-1",
        "w": 1140,
        "h": 761,
        "max": 1140,
@@ -32090,7 +31981,7 @@
        "cap": "TrainTastic's outdoor train runs through a tunnel of lights."
       },
       {
-       "file": "ms-gulfport-2",
+       "file": "ms-gulfport-v2-2",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -32098,7 +31989,7 @@
        "cap": "Santa and a conductor in TrainTastic's Christmas set."
       },
       {
-       "file": "ms-gulfport-3",
+       "file": "ms-gulfport-v2-3",
        "w": 1226,
        "h": 1208,
        "max": 1226,
@@ -32106,7 +31997,7 @@
        "cap": "Santa and an elf greet a young guest in pajamas at the Polar Experience."
       },
       {
-       "file": "ms-gulfport-4",
+       "file": "ms-gulfport-v2-4",
        "w": 1140,
        "h": 759,
        "max": 1140,
@@ -32197,7 +32088,7 @@
    "museum": null,
    "lat": 30.41949,
    "lng": -89.06902,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-holiday-lights-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ms-gulfport-holiday-lights-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/mississippi/holiday-lights-gulfport",
    "sched": {
@@ -32356,17 +32247,17 @@
     "media": {
      "credit": "TrainTastic",
      "credit_url": "https://traintastic.com/",
-     "social": "ms-gulfport-holiday-lights-social",
+     "social": "ms-gulfport-holiday-lights-v2-social",
      "photos": [
       {
-       "file": "ms-gulfport-holiday-lights-1",
+       "file": "ms-gulfport-holiday-lights-v2-1",
        "w": 2048,
        "h": 1536,
        "alt": "A small red open-car train wrapped in colored lights at a covered station with a TrainTastic sign",
        "cap": "The outdoor train, wrapped in lights, waits at TrainTastic's station."
       },
       {
-       "file": "ms-gulfport-holiday-lights-2",
+       "file": "ms-gulfport-holiday-lights-v2-2",
        "w": 1140,
        "h": 761,
        "max": 1140,
@@ -32374,7 +32265,7 @@
        "cap": "Riders on the holiday train pass through a tunnel of lights."
       },
       {
-       "file": "ms-gulfport-holiday-lights-3",
+       "file": "ms-gulfport-holiday-lights-v2-3",
        "w": 1140,
        "h": 759,
        "max": 1140,
@@ -32382,7 +32273,7 @@
        "cap": "The light displays around the outdoor track after dark."
       },
       {
-       "file": "ms-gulfport-holiday-lights-4",
+       "file": "ms-gulfport-holiday-lights-v2-4",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -32390,14 +32281,14 @@
        "cap": "Santa and a conductor at the Santa photo set."
       },
       {
-       "file": "ms-gulfport-holiday-lights-5",
+       "file": "ms-gulfport-holiday-lights-v2-5",
        "w": 2656,
        "h": 1992,
        "alt": "A model steam locomotive passing small snowy buildings and trees on a model railroad layout",
        "cap": "A model train runs through a winter scene inside the museum."
       },
       {
-       "file": "ms-gulfport-holiday-lights-6",
+       "file": "ms-gulfport-holiday-lights-v2-6",
        "w": 1536,
        "h": 2048,
        "alt": "A railroad crossing sign wrapped in colored lights, with lit candy canes and arches behind it at dusk",
@@ -35363,7 +35254,7 @@
    "museum": "/museums/granite-state-railway-lincoln-new-hampshire",
    "lat": 44.06047,
    "lng": -71.67105,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-lincoln-day-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-lincoln-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "Granite State Railway (Hobo Railroad)",
     "streetAddress": "64 Railroad Street",
@@ -35547,31 +35438,31 @@
     "media": {
      "credit": "Granite State Railway",
      "credit_url": "https://gsscenic.com/",
-     "social": "nh-lincoln-day-social",
+     "social": "nh-lincoln-day-v2-social",
      "photos": [
       {
-       "file": "nh-lincoln-day-1",
+       "file": "nh-lincoln-day-v2-1",
        "w": 2560,
        "h": 1708,
        "alt": "Santa and Mrs. Claus waving beside the steps of a red dining car in the snow",
        "cap": "Santa and Mrs. Claus wave beside the train on a snowy day."
       },
       {
-       "file": "nh-lincoln-day-2",
+       "file": "nh-lincoln-day-v2-2",
        "w": 1600,
        "h": 2400,
        "alt": "Santa leaning in to talk with riders in a train car hung with greenery and red ornaments, Mrs. Claus beside him",
        "cap": "Santa stops at each seat in a decorated Granite State Railway car."
       },
       {
-       "file": "nh-lincoln-day-3",
+       "file": "nh-lincoln-day-v2-3",
        "w": 1600,
        "h": 1220,
        "alt": "Santa and Mrs. Claus waving as they walk down a snowy lane past a red Santa mailbox and candy canes",
        "cap": "Santa and Mrs. Claus wave on a snowy day beside a Santa mailbox."
       },
       {
-       "file": "nh-lincoln-day-4",
+       "file": "nh-lincoln-day-v2-4",
        "w": 2854,
        "h": 2000,
        "alt": "Aerial view of a red passenger train crossing green fields in a valley ringed by mountains",
@@ -37312,7 +37203,7 @@
    "museum": "/museums/cape-may-seashore-lines-cape-may-county-new-jersey",
    "lat": 39.49067,
    "lng": -74.88901,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-cape-may-county-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-cape-may-county-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/seashore-lines-santa-express-richland-and-tuckahoe",
    "sched": {
@@ -37440,17 +37331,17 @@
     "media": {
      "credit": "Cape May Seashore Lines",
      "credit_url": "https://www.seashorelines.org/",
-     "social": "nj-cape-may-county-social",
+     "social": "nj-cape-may-county-v2-social",
      "photos": [
       {
-       "file": "nj-cape-may-county-1",
+       "file": "nj-cape-may-county-v2-1",
        "w": 1600,
        "h": 1067,
        "alt": "Santa in a red suit with arms spread beside a silver Seashore Lines passenger car on a sunny day",
        "cap": "Santa beside one of the Seashore Lines' silver cars."
       },
       {
-       "file": "nj-cape-may-county-2",
+       "file": "nj-cape-may-county-v2-2",
        "w": 873,
        "h": 583,
        "max": 873,
@@ -37458,7 +37349,7 @@
        "cap": "Families wait trackside as the Santa Express pulls in."
       },
       {
-       "file": "nj-cape-may-county-3",
+       "file": "nj-cape-may-county-v2-3",
        "w": 900,
        "h": 506,
        "max": 900,
@@ -37466,28 +37357,28 @@
        "cap": "Christmas garland in a lounge car on the Santa Express."
       },
       {
-       "file": "nj-cape-may-county-4",
+       "file": "nj-cape-may-county-v2-4",
        "w": 2000,
        "h": 1124,
        "alt": "A blue and white locomotive by the small yellow Tuckahoe station, with the Tuckahoe water tower behind",
        "cap": "A Seashore Lines locomotive at Tuckahoe station."
       },
       {
-       "file": "nj-cape-may-county-5",
+       "file": "nj-cape-may-county-v2-5",
        "w": 2000,
        "h": 1124,
        "alt": "The Richland station sign and ticket office sign with an American flag, a blue locomotive in the background",
        "cap": "Richland station, the Santa Express's other boarding point."
       },
       {
-       "file": "nj-cape-may-county-6",
+       "file": "nj-cape-may-county-v2-6",
        "w": 2000,
        "h": 1333,
        "alt": "A blue Seashore Lines locomotive and a silver car crossing a road between snowy pine woods",
        "cap": "A Seashore Lines train crosses a road in the snow."
       },
       {
-       "file": "nj-cape-may-county-7",
+       "file": "nj-cape-may-county-v2-7",
        "w": 1344,
        "h": 1080,
        "alt": "Santa seated in a train car decorated with garland and lights, with a family gathered around him",
@@ -37627,7 +37518,7 @@
    "museum": null,
    "lat": 39.65018,
    "lng": -75.32623,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-woodstown-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-woodstown-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/woodstown-central-railroad-christmas-trains",
    "sched": {
@@ -37784,31 +37675,31 @@
     "media": {
      "credit": "Woodstown Central Railroad",
      "credit_url": "https://woodstowncentral.com/",
-     "social": "nj-woodstown-social",
+     "social": "nj-woodstown-v2-social",
      "photos": [
       {
-       "file": "nj-woodstown-1",
+       "file": "nj-woodstown-v2-1",
        "w": 1600,
        "h": 800,
        "alt": "Santa waving to riders in a vintage car hung with garland, red bows and lights",
        "cap": "Santa makes his way through a decorated car."
       },
       {
-       "file": "nj-woodstown-2",
+       "file": "nj-woodstown-v2-2",
        "w": 1600,
        "h": 1200,
        "alt": "Santa leaning out of the open window of a dark green vintage passenger car",
        "cap": "Santa waves from the window of a vintage coach."
       },
       {
-       "file": "nj-woodstown-3",
+       "file": "nj-woodstown-v2-3",
        "w": 1600,
        "h": 1200,
        "alt": "Inside a restored vintage coach with rows of red velvet seats and a long center aisle",
        "cap": "Red velvet flip-over seats in a restored coach."
       },
       {
-       "file": "nj-woodstown-4",
+       "file": "nj-woodstown-v2-4",
        "w": 1800,
        "h": 720,
        "alt": "Green Woodstown Central diesel locomotive with a wreath, pulling passenger cars on a track through trees",
@@ -38781,7 +38672,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.09638,
    "lng": -75.22598,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-utica-v2-1-1280.jpg",
    "ev_name": "THE POLAR EXPRESS™ Train Ride at Adirondack Railroad",
    "ev_start": "2026-12-04T17:00:00-05:00",
    "ev_end": "2026-12-21",
@@ -39120,17 +39011,17 @@
     "media": {
      "credit": "Adirondack Railroad",
      "credit_url": "https://adirondackrr.com/",
-     "social": "ny-utica-social",
+     "social": "ny-utica-v2-social",
      "photos": [
       {
-       "file": "ny-utica-1",
+       "file": "ny-utica-v2-1",
        "w": 1500,
        "h": 2000,
        "alt": "Aisle of a passenger car with red seats, blue-covered tables and garland along the luggage racks",
        "cap": "Red seats and blue-covered tables in a car trimmed with garland."
       },
       {
-       "file": "ny-utica-2",
+       "file": "ny-utica-v2-2",
        "w": 960,
        "h": 505,
        "max": 960,
@@ -39138,35 +39029,35 @@
        "cap": "Adirondack Railroad passenger cars in falling snow."
       },
       {
-       "file": "ny-utica-3",
+       "file": "ny-utica-v2-3",
        "w": 2000,
        "h": 1127,
        "alt": "The grand waiting room of Utica's Union Station with marble columns, wooden benches and a skylight ceiling",
        "cap": "Utica's Union Station, where the evening begins with an opening scene in the lobby."
       },
       {
-       "file": "ny-utica-4",
+       "file": "ny-utica-v2-4",
        "w": 1500,
        "h": 2000,
        "alt": "Long passenger car with striped seats facing tables covered in blue cloths, garland along the windows",
        "cap": "Seats facing tables in a car decorated with garland."
       },
       {
-       "file": "ny-utica-5",
+       "file": "ny-utica-v2-5",
        "w": 1500,
        "h": 2000,
        "alt": "Green and patterned seats facing each other across a small blue-covered table by a train window",
        "cap": "Facing seats around a small table by the window."
       },
       {
-       "file": "ny-utica-6",
+       "file": "ny-utica-v2-6",
        "w": 1500,
        "h": 2000,
        "alt": "Two pairs of tan seats facing each other across a small blue-covered table beside red curtains",
        "cap": "Tan seats around a small table, with red curtains at the windows."
       },
       {
-       "file": "ny-utica-7",
+       "file": "ny-utica-v2-7",
        "w": 2000,
        "h": 1500,
        "alt": "Lounge car with orange and blue armchairs, round metal side tables and large windows",
@@ -39653,7 +39544,7 @@
    "museum": "/museums/saratoga-corinth-and-hudson-railway-new-york",
    "lat": 43.24566,
    "lng": -73.83035,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-corinth-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-corinth-v2-1-1280.jpg",
    "museum_address": {
     "name": "Saratoga Corinth & Hudson Railway",
     "streetAddress": "9 Railroad Place",
@@ -39859,45 +39750,45 @@
     "media": {
      "credit": "Saratoga, Corinth and Hudson Railway",
      "credit_url": "https://corinthtrain.com/",
-     "social": "ny-corinth-social",
+     "social": "ny-corinth-v2-social",
      "photos": [
       {
-       "file": "ny-corinth-1",
+       "file": "ny-corinth-v2-1",
        "w": 1600,
        "h": 1066,
        "alt": "Green observation car with garland and lights on its back platform, Santa waving, in the snow",
        "cap": "Santa waves from the decorated back platform on a snowy day."
       },
       {
-       "file": "ny-corinth-2",
+       "file": "ny-corinth-v2-2",
        "w": 1600,
        "h": 1200,
        "alt": "Green and yellow diesel locomotive pulling a train along snowy tracks through the woods",
        "cap": "The train on a snow-covered line through the Adirondack woods."
       },
       {
-       "file": "ny-corinth-3",
+       "file": "ny-corinth-v2-3",
        "w": 1600,
        "h": 1000,
        "alt": "Small Corinth station building covered in colored lights at night, a locomotive and lit tree behind it",
        "cap": "The Corinth station lit up for Christmas after dark."
       },
       {
-       "file": "ny-corinth-4",
+       "file": "ny-corinth-v2-4",
        "w": 1600,
        "h": 1200,
        "alt": "Santa and a conductor on a covered open-air car with snow on the benches",
        "cap": "Santa and a conductor on the open-air car."
       },
       {
-       "file": "ny-corinth-5",
+       "file": "ny-corinth-v2-5",
        "w": 1600,
        "h": 1200,
        "alt": "Santa standing in the aisle of a coach decorated with garland and candy cane bows",
        "cap": "Santa in the aisle of a decorated coach."
       },
       {
-       "file": "ny-corinth-6",
+       "file": "ny-corinth-v2-6",
        "w": 1179,
        "h": 1228,
        "max": 1179,
@@ -39925,7 +39816,7 @@
         "Pick your seats when you book",
         "Private table for 4 is $200"
        ],
-       "photo": "ny-corinth-6",
+       "photo": "ny-corinth-v2-6",
        "photo_alt": "A First Class table with metal chairs in a car decorated for Christmas"
       },
       {
@@ -39952,7 +39843,7 @@
         "Roomy coach seats",
         "Lap tickets for ages 1 to 3"
        ],
-       "photo": "ny-corinth-5",
+       "photo": "ny-corinth-v2-5",
        "photo_alt": "Roomy dark coach seats in the Deluxe Coach decorated with garland and candy cane bows"
       },
       {
@@ -40095,7 +39986,7 @@
    "museum": "/museums/arcade-and-attica-railroad-new-york",
    "lat": 42.53173,
    "lng": -78.43992,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-arcade-1-1274.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-arcade-v2-1-1274.jpg",
    "museum_address": {
     "name": "Arcade & Attica Railroad",
     "streetAddress": "278 Main Street",
@@ -40269,10 +40160,10 @@
     "media": {
      "credit": "Arcade and Attica Railroad",
      "credit_url": "https://www.aarailroad.com/",
-     "social": "ny-arcade-social",
+     "social": "ny-arcade-v2-social",
      "photos": [
       {
-       "file": "ny-arcade-1",
+       "file": "ny-arcade-v2-1",
        "w": 1274,
        "h": 956,
        "max": 1274,
@@ -40280,7 +40171,7 @@
        "cap": "Riders head along the train toward the lit Arcade depot on a snowy night."
       },
       {
-       "file": "ny-arcade-2",
+       "file": "ny-arcade-v2-2",
        "w": 1274,
        "h": 956,
        "max": 1274,
@@ -40288,7 +40179,7 @@
        "cap": "The Arcade and Attica depot on Main Street, lit for Christmas in the snow."
       },
       {
-       "file": "ny-arcade-3",
+       "file": "ny-arcade-v2-3",
        "w": 1274,
        "h": 956,
        "max": 1274,
@@ -40296,7 +40187,7 @@
        "cap": "A vintage coach trimmed with garland for Christmas."
       },
       {
-       "file": "ny-arcade-4",
+       "file": "ny-arcade-v2-4",
        "w": 1274,
        "h": 956,
        "max": 1274,
@@ -40304,7 +40195,7 @@
        "cap": "The lit doorways between cars 311 and 312 on a winter night."
       },
       {
-       "file": "ny-arcade-5",
+       "file": "ny-arcade-v2-5",
        "w": 810,
        "h": 1080,
        "max": 810,
@@ -40312,7 +40203,7 @@
        "cap": "An Arcade and Attica diesel in the snow on a winter night."
       },
       {
-       "file": "ny-arcade-6",
+       "file": "ny-arcade-v2-6",
        "w": 1255,
        "h": 956,
        "max": 1255,
@@ -40320,7 +40211,7 @@
        "cap": "Snow-covered tracks and a caboose in the Arcade yard at night."
       },
       {
-       "file": "ny-arcade-7",
+       "file": "ny-arcade-v2-7",
        "w": 1280,
        "h": 709,
        "alt": "A small pink wooden station with a Curriers sign beside the tracks and an open car in summer",
@@ -40438,7 +40329,7 @@
    "museum": "/museums/cooperstown-and-charlotte-valley-railroad-milford-new-york",
    "lat": 42.59047,
    "lng": -74.94687,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-milford-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-milford-v2-1-1280.jpg",
    "museum_address": {
     "name": "Cooperstown & Charlotte Valley Railroad",
     "streetAddress": "136 East Main Street",
@@ -40597,31 +40488,31 @@
     "media": {
      "credit": "Cooperstown and Charlotte Valley Railroad",
      "credit_url": "https://www.cooperstowntrain.com/",
-     "social": "ny-milford-social",
+     "social": "ny-milford-v2-social",
      "photos": [
       {
-       "file": "ny-milford-1",
+       "file": "ny-milford-v2-1",
        "w": 2560,
        "h": 1920,
        "alt": "Santa handing a wrapped gift to riders at a table in a coach hung with red and green tinsel",
        "cap": "Santa hands out a gift in a decorated coach on the Santa Claus Express."
       },
       {
-       "file": "ny-milford-2",
+       "file": "ny-milford-v2-2",
        "w": 1356,
        "h": 1021,
        "alt": "Red and yellow striped diesel locomotives beside the yellow Milford depot on a sunny day",
        "cap": "Cooperstown and Charlotte Valley locomotives at the Milford depot."
       },
       {
-       "file": "ny-milford-3",
+       "file": "ny-milford-v2-3",
        "w": 2560,
        "h": 1706,
        "alt": "Black and yellow diesel locomotive pulling passenger cars through autumn woods with steam rising",
        "cap": "The train on the line through the woods in fall."
       },
       {
-       "file": "ny-milford-4",
+       "file": "ny-milford-v2-4",
        "w": 2027,
        "h": 1520,
        "alt": "Railroad track running past a trackside pavilion and fence toward wooded hills in fall color",
@@ -40985,7 +40876,7 @@
    "museum": null,
    "lat": 42.46043,
    "lng": -78.93452,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-gowanda-1-828.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-gowanda-v2-1-828.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-york/santa-express-train-ride-gowanda",
    "sched": {
@@ -41103,10 +40994,10 @@
     "media": {
      "credit": "New York and Lake Erie Railroad",
      "credit_url": "https://nylerailroad.com/",
-     "social": "ny-gowanda-social",
+     "social": "ny-gowanda-v2-social",
      "photos": [
       {
-       "file": "ny-gowanda-1",
+       "file": "ny-gowanda-v2-1",
        "w": 828,
        "h": 686,
        "max": 828,
@@ -41114,14 +41005,14 @@
        "cap": "Locomotive 6764 wears a wreath for the Santa Express."
       },
       {
-       "file": "ny-gowanda-2",
+       "file": "ny-gowanda-v2-2",
        "w": 1728,
        "h": 1296,
        "alt": "The blue and yellow train at a snowy station platform with a crowd of passengers waiting beside it",
        "cap": "Passengers gather by the train at the depot on a snowy day."
       },
       {
-       "file": "ny-gowanda-3",
+       "file": "ny-gowanda-v2-3",
        "w": 960,
        "h": 640,
        "max": 960,
@@ -41129,7 +41020,7 @@
        "cap": "The train leaves a stone tunnel on the line."
       },
       {
-       "file": "ny-gowanda-4",
+       "file": "ny-gowanda-v2-4",
        "w": 960,
        "h": 640,
        "max": 960,
@@ -41137,14 +41028,14 @@
        "cap": "The New York and Lake Erie train in the woods."
       },
       {
-       "file": "ny-gowanda-5",
+       "file": "ny-gowanda-v2-5",
        "w": 1554,
        "h": 909,
        "alt": "Two blue and yellow locomotives reflected in still water beside the track under a cloudy sky",
        "cap": "New York and Lake Erie locomotives reflected in a pond."
       },
       {
-       "file": "ny-gowanda-6",
+       "file": "ny-gowanda-v2-6",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -43194,7 +43085,7 @@
    "museum": null,
    "lat": 35.3975,
    "lng": -79.7856,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nc-aberdeen-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nc-aberdeen-v2-1-1280.jpg",
    "geo_src": "station",
    "page": "/christmas-train-rides/north-carolina/carolina-christmas-train-aberdeen",
    "sched": {
@@ -43349,24 +43240,24 @@
     "media": {
      "credit": "Aberdeen Carolina & Western Railway",
      "credit_url": "https://www.acwr.com/",
-     "social": "nc-aberdeen-social",
+     "social": "nc-aberdeen-v2-social",
      "photos": [
       {
-       "file": "nc-aberdeen-1",
+       "file": "nc-aberdeen-v2-1",
        "w": 1365,
        "h": 1365,
        "alt": "A maroon passenger car outlined in colored lights at night, with Santa and a wreath in its end windows",
        "cap": "A Carolina Christmas Train car lit for the season, Santa in the window."
       },
       {
-       "file": "nc-aberdeen-2",
+       "file": "nc-aberdeen-v2-2",
        "w": 1600,
        "h": 1068,
        "alt": "Long dome car with booths and tables under curved glass windows, stockings and garland",
        "cap": "Inside the Summit View dome car, decorated for Christmas."
       },
       {
-       "file": "nc-aberdeen-3",
+       "file": "nc-aberdeen-v2-3",
        "w": 1055,
        "h": 701,
        "max": 1055,
@@ -43374,35 +43265,35 @@
        "cap": "ACWR locomotive 271 at the head of a passenger train."
       },
       {
-       "file": "nc-aberdeen-4",
+       "file": "nc-aberdeen-v2-4",
        "w": 1600,
        "h": 1068,
        "alt": "Dining car with white tablecloths and wood paneling, a frosted Christmas tree at the end of the aisle",
        "cap": "A dining car set up for the Christmas train."
       },
       {
-       "file": "nc-aberdeen-5",
+       "file": "nc-aberdeen-v2-5",
        "w": 1748,
        "h": 925,
        "alt": "A maroon and yellow passenger train led by locomotive 271 passing pine trees and a green field, seen from above",
        "cap": "The ACWR passenger train runs past the pines."
       },
       {
-       "file": "nc-aberdeen-6",
+       "file": "nc-aberdeen-v2-6",
        "w": 2048,
        "h": 1360,
        "alt": "A maroon Aberdeen Carolina & Western passenger car lit at night under a starry sky",
        "cap": "An ACWR passenger car at night."
       },
       {
-       "file": "nc-aberdeen-7",
+       "file": "nc-aberdeen-v2-7",
        "w": 1600,
        "h": 1068,
        "alt": "Gingerbread house and candy cane decorations on a table in the dome car, with red ribbons",
        "cap": "Gingerbread and candy canes on a dome car table."
       },
       {
-       "file": "nc-aberdeen-8",
+       "file": "nc-aberdeen-v2-8",
        "w": 1600,
        "h": 1068,
        "alt": "Rail car interior with a white Christmas tree and peppermint-striped ribbons",
@@ -43428,7 +43319,7 @@
         "Booth seating at tables",
         "Not wheelchair accessible"
        ],
-       "photo": "nc-aberdeen-2",
+       "photo": "nc-aberdeen-v2-2",
        "photo_alt": "Booths under the curved glass of the Summit View dome"
       },
       {
@@ -44862,7 +44753,7 @@
    "museum": "/museums/lebanon-mason-monroe-railroad-ohio",
    "lat": 39.42423,
    "lng": -84.218,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-lebanon-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-lebanon-v2-1-1280.jpg",
    "museum_address": {
     "name": "Lebanon Mason Monroe Railroad",
     "streetAddress": "16 E South St",
@@ -45045,17 +44936,17 @@
     "media": {
      "credit": "Lebanon Mason Monroe Railroad",
      "credit_url": "https://lebanonrr.com/",
-     "social": "oh-lebanon-social",
+     "social": "oh-lebanon-v2-social",
      "photos": [
       {
-       "file": "oh-lebanon-1",
+       "file": "oh-lebanon-v2-1",
        "w": 2048,
        "h": 1252,
        "alt": "Red vintage coaches at night beside a tree wrapped in lights and a signal tower lit green",
        "cap": "The LM&M's coaches and signal tower lit up for the holidays."
       },
       {
-       "file": "oh-lebanon-2",
+       "file": "oh-lebanon-v2-2",
        "w": 1126,
        "h": 750,
        "max": 1126,
@@ -45063,14 +44954,14 @@
        "cap": "The coaches wait by the station and signal tower at dusk."
       },
       {
-       "file": "oh-lebanon-3",
+       "file": "oh-lebanon-v2-3",
        "w": 1500,
        "h": 1125,
        "alt": "Santa leaning in to talk with children in red pajamas inside a coach hung with garland",
        "cap": "Santa visits families on board a decorated coach."
       },
       {
-       "file": "oh-lebanon-4",
+       "file": "oh-lebanon-v2-4",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -45078,7 +44969,7 @@
        "cap": "Santa sits with a family in a decorated car."
       },
       {
-       "file": "oh-lebanon-5",
+       "file": "oh-lebanon-v2-5",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -45086,21 +44977,21 @@
        "cap": "Elves line up beside the train."
       },
       {
-       "file": "oh-lebanon-6",
+       "file": "oh-lebanon-v2-6",
        "w": 1500,
        "h": 1000,
        "alt": "Blue and yellow diesel locomotive 5704 leading red passenger cars around a curve by trees",
        "cap": "Diesel 5704 brings the train around a curve."
       },
       {
-       "file": "oh-lebanon-7",
+       "file": "oh-lebanon-v2-7",
        "w": 1600,
        "h": 899,
        "alt": "Black and white photo of the snowy Lebanon station with a locomotive at night",
        "cap": "The Lebanon station and a locomotive on a snowy night."
       },
       {
-       "file": "oh-lebanon-8",
+       "file": "oh-lebanon-v2-8",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -45259,7 +45150,7 @@
    "museum": "/museums/hocking-valley-scenic-railway-nelsonville-ohio",
    "lat": 39.46017,
    "lng": -82.22137,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-nelsonville-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-nelsonville-v2-1-1280.jpg",
    "museum_address": {
     "name": "Hocking Valley Scenic Railway",
     "streetAddress": "33 West Canal Street",
@@ -45446,17 +45337,17 @@
     "media": {
      "credit": "Hocking Valley Scenic Railway",
      "credit_url": "https://www.hvsry.org/",
-     "social": "oh-nelsonville-social",
+     "social": "oh-nelsonville-v2-social",
      "photos": [
       {
-       "file": "oh-nelsonville-1",
+       "file": "oh-nelsonville-v2-1",
        "w": 2560,
        "h": 2202,
        "alt": "Diesel locomotive 701 and coaches outlined in blue, green and white Christmas lights at night, with snow on the ground",
        "cap": "The Santa Train lit up for an evening run."
       },
       {
-       "file": "oh-nelsonville-2",
+       "file": "oh-nelsonville-v2-2",
        "w": 1080,
        "h": 608,
        "max": 1080,
@@ -45464,7 +45355,7 @@
        "cap": "The Nelsonville Depot dressed for Christmas in the snow."
       },
       {
-       "file": "oh-nelsonville-3",
+       "file": "oh-nelsonville-v2-3",
        "w": 959,
        "h": 504,
        "max": 959,
@@ -45472,7 +45363,7 @@
        "cap": "Santa walks the snowy platform with a young elf."
       },
       {
-       "file": "oh-nelsonville-4",
+       "file": "oh-nelsonville-v2-4",
        "w": 2048,
        "h": 1574,
        "alt": "Blue and yellow diesel locomotive pulling passenger coaches around a curve past green trees",
@@ -45593,7 +45484,7 @@
    "museum": "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio",
    "lat": 39.88826,
    "lng": -82.19322,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-mount-perry-santa-train-1-896.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-mount-perry-santa-train-v2-1-896.jpg",
    "museum_address": {
     "name": "Zanesville & Western Scenic Railroad",
     "streetAddress": "5700 SR 204",
@@ -45773,10 +45664,10 @@
     "media": {
      "credit": "Zanesville & Western Scenic Railroad",
      "credit_url": "https://zwsr.org/events/santa-train",
-     "social": "oh-mount-perry-santa-train-social",
+     "social": "oh-mount-perry-santa-train-v2-social",
      "photos": [
       {
-       "file": "oh-mount-perry-santa-train-1",
+       "file": "oh-mount-perry-santa-train-v2-1",
        "w": 896,
        "h": 471,
        "max": 896,
@@ -45784,21 +45675,21 @@
        "cap": "The Santa Train lit up with Christmas lights after dark."
       },
       {
-       "file": "oh-mount-perry-santa-train-2",
+       "file": "oh-mount-perry-santa-train-v2-2",
        "w": 1500,
        "h": 903,
        "alt": "A green locomotive trimmed with garland and lights arriving at a road crossing at night, with people waiting",
        "cap": "The Santa Train arrives at night, its locomotive trimmed with garland and lights."
       },
       {
-       "file": "oh-mount-perry-santa-train-3",
+       "file": "oh-mount-perry-santa-train-v2-3",
        "w": 1500,
        "h": 948,
        "alt": "A blue vintage passenger car lettered Georgia & Florida standing on a snowy track under bare trees",
        "cap": "One of the railroad's vintage passenger cars in the snow."
       },
       {
-       "file": "oh-mount-perry-santa-train-4",
+       "file": "oh-mount-perry-santa-train-v2-4",
        "w": 1125,
        "h": 1500,
        "max": 1125,
@@ -45806,7 +45697,7 @@
        "cap": "The rear platform of a vintage car in winter."
       },
       {
-       "file": "oh-mount-perry-santa-train-5",
+       "file": "oh-mount-perry-santa-train-v2-5",
        "w": 1118,
        "h": 520,
        "max": 1118,
@@ -47149,7 +47040,7 @@
    "museum": "/museums/oregon-rail-heritage-center-portland",
    "lat": 45.53695,
    "lng": -122.64997,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-portland-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-portland-v2-1-1280.jpg",
    "museum_address": {
     "name": "Oregon Rail Heritage Center",
     "streetAddress": "2250 SE Water Ave",
@@ -47388,52 +47279,52 @@
     "media": {
      "credit": "Oregon Rail Heritage Foundation",
      "credit_url": "https://orhf.org/",
-     "social": "or-portland-social",
+     "social": "or-portland-v2-social",
      "photos": [
       {
-       "file": "or-portland-1",
+       "file": "or-portland-v2-1",
        "w": 1600,
        "h": 1046,
        "alt": "Steam locomotive number 2 covered in colored lights, steaming outside the Oregon Rail Heritage Center at night",
        "cap": "Polson No. 2 lit up for the Holiday Express outside the Oregon Rail Heritage Center."
       },
       {
-       "file": "or-portland-2",
+       "file": "or-portland-v2-2",
        "w": 2048,
        "h": 1536,
        "alt": "Polson Logging Co. steam locomotive No. 2 strung with colored lights, sending up steam at night",
        "cap": "Polson No. 2, trimmed in lights, steams up at night."
       },
       {
-       "file": "or-portland-3",
+       "file": "or-portland-v2-3",
        "w": 1536,
        "h": 2048,
        "alt": "Santa walking down a vintage car with teal seats and garland and lights, as riders turn to see him",
        "cap": "Santa makes his way through a decorated car."
       },
       {
-       "file": "or-portland-4",
+       "file": "or-portland-v2-4",
        "w": 2016,
        "h": 1512,
        "alt": "Santa, elves in green shirts and riders seated together in a car hung with silver tinsel and snowflakes",
        "cap": "Santa and his elves with riders in a tinsel-trimmed car."
       },
       {
-       "file": "or-portland-5",
+       "file": "or-portland-v2-5",
        "w": 2048,
        "h": 1536,
        "alt": "Santa leaning in beside a family of four adults and a toddler seated in a decorated car",
        "cap": "Santa stops to greet a family on board."
       },
       {
-       "file": "or-portland-6",
+       "file": "or-portland-v2-6",
        "w": 1536,
        "h": 2048,
        "alt": "Two riders in Santa hats on an open car with benches, the river and hills behind them",
        "cap": "Riders in Santa hats on an open car beside the river."
       },
       {
-       "file": "or-portland-7",
+       "file": "or-portland-v2-7",
        "w": 1200,
        "h": 1600,
        "max": 1200,
@@ -47576,7 +47467,7 @@
    "museum": "/museums/oregon-coast-scenic-railroad-garibaldi",
    "lat": 45.56078,
    "lng": -123.91135,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-garibaldi-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-garibaldi-v2-1-1280.jpg",
    "museum_address": {
     "name": "Oregon Coast Scenic Railroad",
     "streetAddress": "306 American Avenue",
@@ -47794,59 +47685,59 @@
     "media": {
      "credit": "Oregon Coast Scenic Railroad",
      "credit_url": "https://oregoncoastscenic.org/",
-     "social": "or-garibaldi-social",
+     "social": "or-garibaldi-v2-social",
      "photos": [
       {
-       "file": "or-garibaldi-1",
+       "file": "or-garibaldi-v2-1",
        "w": 1600,
        "h": 842,
        "alt": "Steam locomotive and passenger cars covered in blue and colored Christmas lights at dusk, with a wreath on the engine",
        "cap": "The Candy Cane Express steam locomotive lit up for Christmas at dusk."
       },
       {
-       "file": "or-garibaldi-2",
+       "file": "or-garibaldi-v2-2",
        "w": 1600,
        "h": 842,
        "alt": "Steam locomotive outlined in blue lights at night, with steam rising and lit cars behind it",
        "cap": "The locomotive and train glow in blue lights after dark."
       },
       {
-       "file": "or-garibaldi-3",
+       "file": "or-garibaldi-v2-3",
        "w": 1600,
        "h": 842,
        "alt": "Santa waving from the aisle of a vintage coach decorated with garland and lights",
        "cap": "Santa walks through a decorated coach to visit riders."
       },
       {
-       "file": "or-garibaldi-4",
+       "file": "or-garibaldi-v2-4",
        "w": 1600,
        "h": 842,
        "alt": "Train strung with Christmas lights running beside trees and a rocky shoreline",
        "cap": "The lit train runs along the Oregon coast."
       },
       {
-       "file": "or-garibaldi-5",
+       "file": "or-garibaldi-v2-5",
        "w": 1600,
        "h": 842,
        "alt": "Santa in a green vest standing beside a steam locomotive trimmed with blue lights and a wreath",
        "cap": "Santa beside the decorated steam locomotive."
       },
       {
-       "file": "or-garibaldi-6",
+       "file": "or-garibaldi-v2-6",
        "w": 1600,
        "h": 842,
        "alt": "A crew member in a red vest handing a cup of cocoa to a rider in a decorated coach",
        "cap": "Cocoa is brought to riders at their seats."
       },
       {
-       "file": "or-garibaldi-7",
+       "file": "or-garibaldi-v2-7",
        "w": 1600,
        "h": 842,
        "alt": "A singer and a guitarist performing Christmas songs on board the train",
        "cap": "Live musicians play Christmas songs on board."
       },
       {
-       "file": "or-garibaldi-8",
+       "file": "or-garibaldi-v2-8",
        "w": 1600,
        "h": 842,
        "alt": "Blue passenger cars with Christmas lights rounding a curve through mossy coastal forest",
@@ -47883,7 +47774,7 @@
         "The 1910 table car has the gift shop",
         "Only service animals in indoor cars"
        ],
-       "photo": "or-garibaldi-3",
+       "photo": "or-garibaldi-v2-3",
        "photo_alt": "Inside an enclosed vintage coach decorated with garland and lights"
       },
       {
@@ -48677,7 +48568,7 @@
    "museum": "/museums/sumpter-valley-railroad-mcewen-oregon",
    "lat": 44.77497,
    "lng": -117.83181,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-mcewen-1-1073.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-mcewen-v2-1-1073.jpg",
    "museum_address": {
     "name": "Sumpter Valley Railroad",
     "streetAddress": "12259 Huckleberry Loop",
@@ -48801,10 +48692,10 @@
     "media": {
      "credit": "Sumpter Valley Railroad",
      "credit_url": "https://www.sumptervalleyrailroad.org/",
-     "social": "or-mcewen-social",
+     "social": "or-mcewen-v2-social",
      "photos": [
       {
-       "file": "or-mcewen-1",
+       "file": "or-mcewen-v2-1",
        "w": 1073,
        "h": 1369,
        "max": 1073,
@@ -48812,28 +48703,28 @@
        "cap": "Locomotive 19 wears a Christmas wreath at the water tower."
       },
       {
-       "file": "or-mcewen-2",
+       "file": "or-mcewen-v2-2",
        "w": 1500,
        "h": 965,
        "alt": "Black and white photo of a steam locomotive pulling cars through snow, with a second train smoking in the distance",
        "cap": "Sumpter Valley steam trains in the snow."
       },
       {
-       "file": "or-mcewen-3",
+       "file": "or-mcewen-v2-3",
        "w": 2155,
        "h": 1271,
        "alt": "Heisler steam locomotive 3 with a tall stack at the head of vintage passenger cars under a cloudy sky",
        "cap": "Heisler locomotive 3 with the railroad's vintage coaches."
       },
       {
-       "file": "or-mcewen-4",
+       "file": "or-mcewen-v2-4",
        "w": 2098,
        "h": 994,
        "alt": "A steam locomotive and red caboose beside a tall red wooden water tower under dark clouds",
        "cap": "A Sumpter Valley train at the water tower."
       },
       {
-       "file": "or-mcewen-5",
+       "file": "or-mcewen-v2-5",
        "w": 800,
        "h": 485,
        "max": 800,
@@ -48841,7 +48732,7 @@
        "cap": "Locomotive 19 pulls the train past spring trees."
       },
       {
-       "file": "or-mcewen-6",
+       "file": "or-mcewen-v2-6",
        "w": 1499,
        "h": 1199,
        "alt": "Black and white photo of a steam locomotive with a tall stack coming down the track through pines",
@@ -49434,7 +49325,7 @@
    "museum": "/museums/west-chester-railroad-pennsylvania",
    "lat": 39.95988,
    "lng": -75.60542,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-westchester-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-westchester-v2-1-1280.jpg",
    "museum_address": {
     "name": "West Chester Railroad",
     "streetAddress": "230 E. Market Street",
@@ -49543,52 +49434,52 @@
     "media": {
      "credit": "West Chester Railroad",
      "credit_url": "https://wcrailroad.com/",
-     "social": "pa-westchester-social",
+     "social": "pa-westchester-v2-social",
      "photos": [
       {
-       "file": "pa-westchester-1",
+       "file": "pa-westchester-v2-1",
        "w": 2560,
        "h": 1476,
        "alt": "Santa waving from the front of gray and red locomotive 7706, decorated with a wreath and big red bow",
        "cap": "Santa waves from the front of locomotive 7706."
       },
       {
-       "file": "pa-westchester-2",
+       "file": "pa-westchester-v2-2",
        "w": 2560,
        "h": 1920,
        "alt": "Locomotive 7706 with a wreath at night beside a Victorian station and a cart trimmed with Christmas lights",
        "cap": "Locomotive 7706 waits at a lit-up station after dark."
       },
       {
-       "file": "pa-westchester-3",
+       "file": "pa-westchester-v2-3",
        "w": 1600,
        "h": 1068,
        "alt": "Gray and red West Chester Railroad locomotive 7706 with a Christmas wreath at a brick station platform",
        "cap": "Locomotive 7706 with its wreath at the station platform."
       },
       {
-       "file": "pa-westchester-4",
+       "file": "pa-westchester-v2-4",
        "w": 1717,
        "h": 1339,
        "alt": "Black locomotive 6499 on snowy tracks beside a snow-covered Victorian brick station",
        "cap": "A snowy day at the station."
       },
       {
-       "file": "pa-westchester-5",
+       "file": "pa-westchester-v2-5",
        "w": 1600,
        "h": 1205,
        "alt": "Empty vintage coach with rows of brown seats, garland and paper snowflakes along the ceiling",
        "cap": "A coach decorated with garland and paper snowflakes."
       },
       {
-       "file": "pa-westchester-6",
+       "file": "pa-westchester-v2-6",
        "w": 1600,
        "h": 1068,
        "alt": "Conductor in uniform standing in a decorated coach aisle as families in plaid take their seats",
        "cap": "A conductor greets families in a decorated coach."
       },
       {
-       "file": "pa-westchester-7",
+       "file": "pa-westchester-v2-7",
        "w": 1000,
        "h": 750,
        "max": 1000,
@@ -51083,7 +50974,7 @@
    "museum": "/museums/ma-and-pa-railroad-heritage-village-muddy-creek-forks-pennsylvania",
    "lat": 39.81726,
    "lng": -76.41368,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-muddycreekforks-1-800.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-muddycreekforks-v2-1-800.jpg",
    "museum_address": {
     "name": "Ma & Pa Railroad Heritage Village",
     "streetAddress": "1258 Muddy Creek Forks Rd",
@@ -51253,10 +51144,10 @@
     "media": {
      "credit": "Ma & Pa Railroad Heritage Village",
      "credit_url": "https://maandparailroad.com/",
-     "social": "pa-muddycreekforks-social",
+     "social": "pa-muddycreekforks-v2-social",
      "photos": [
       {
-       "file": "pa-muddycreekforks-1",
+       "file": "pa-muddycreekforks-v2-1",
        "w": 800,
        "h": 500,
        "max": 800,
@@ -51358,7 +51249,7 @@
    "museum": "/museums/northern-central-railway-of-york-new-freedom-pennsylvania",
    "lat": 39.73533,
    "lng": -76.69671,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-newfreedom-1-1227.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-newfreedom-v2-1-1227.jpg",
    "museum_address": {
     "name": "Northern Central Railway of York",
     "streetAddress": "117 N Front St",
@@ -51543,10 +51434,10 @@
     "media": {
      "credit": "Northern Central Railway of York",
      "credit_url": "https://northerncentralrailway.com/",
-     "social": "pa-newfreedom-social",
+     "social": "pa-newfreedom-v2-social",
      "photos": [
       {
-       "file": "pa-newfreedom-1",
+       "file": "pa-newfreedom-v2-1",
        "w": 1227,
        "h": 720,
        "max": 1227,
@@ -51554,7 +51445,7 @@
        "cap": "Santa visits a coach full of families on the Santa Express."
       },
       {
-       "file": "pa-newfreedom-2",
+       "file": "pa-newfreedom-v2-2",
        "w": 1200,
        "h": 1200,
        "max": 1200,
@@ -51562,42 +51453,42 @@
        "cap": "No. 17, the railway's replica 1860s steam engine, in the snow by the station."
       },
       {
-       "file": "pa-newfreedom-3",
+       "file": "pa-newfreedom-v2-3",
        "w": 1707,
        "h": 2560,
        "alt": "Santa carrying a red sack down the aisle of a coach with lights and garland along the windows",
        "cap": "Santa walks the aisle with his sack of gifts."
       },
       {
-       "file": "pa-newfreedom-4",
+       "file": "pa-newfreedom-v2-4",
        "w": 1600,
        "h": 1067,
        "alt": "Smiling conductor in a cap posing with Santa inside a decorated wood-paneled coach",
        "cap": "Santa and a conductor on board one of the coaches."
       },
       {
-       "file": "pa-newfreedom-5",
+       "file": "pa-newfreedom-v2-5",
        "w": 1440,
        "h": 1800,
        "alt": "Mrs. Claus and an elf in green standing behind trays of frosted sugar cookies by a decorated column",
        "cap": "Mrs. Claus and an elf with trays of cookies."
       },
       {
-       "file": "pa-newfreedom-6",
+       "file": "pa-newfreedom-v2-6",
        "w": 1600,
        "h": 1067,
        "alt": "Vintage coach interior with rows of plush red seats and green iron ends, wood walls and windows",
        "cap": "The New Freedom car, with plush red walkover seats."
       },
       {
-       "file": "pa-newfreedom-7",
+       "file": "pa-newfreedom-v2-7",
        "w": 1600,
        "h": 1067,
        "alt": "Coach interior with pale green upholstered seats, dark red walls and patterned window valances",
        "cap": "The Abraham Lincoln car, with green seats."
       },
       {
-       "file": "pa-newfreedom-8",
+       "file": "pa-newfreedom-v2-8",
        "w": 1600,
        "h": 1067,
        "alt": "Coach interior with tan walkover seats, red-brown walls and a door at the end",
@@ -51645,7 +51536,7 @@
         "Coal stove heat",
         "Restrooms are a walk to the Anderson car"
        ],
-       "photo": "pa-newfreedom-6",
+       "photo": "pa-newfreedom-v2-6",
        "photo_alt": "Plush red walkover seats inside the New Freedom car"
       },
       {
@@ -51658,7 +51549,7 @@
         "Coal stove heat",
         "Restrooms are a walk to the Anderson car"
        ],
-       "photo": "pa-newfreedom-7",
+       "photo": "pa-newfreedom-v2-7",
        "photo_alt": "Green upholstered seats inside the Abraham Lincoln car"
       },
       {
@@ -52866,7 +52757,7 @@
    "museum": null,
    "lat": 41.40418,
    "lng": -75.66591,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-steamtown-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-steamtown-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/north-pole-limited-scranton",
    "sched": {
@@ -52996,52 +52887,52 @@
     "media": {
      "credit": "The Iron Horse Society",
      "credit_url": "https://www.theironhorsesociety.org/",
-     "social": "pa-steamtown-social",
+     "social": "pa-steamtown-v2-social",
      "photos": [
       {
-       "file": "pa-steamtown-1",
+       "file": "pa-steamtown-v2-1",
        "w": 1500,
        "h": 1000,
        "alt": "Steam locomotive trimmed in green Christmas lights at night with families gathered on the platform",
        "cap": "Families gather by the lit steam locomotive at Steamtown after dark."
       },
       {
-       "file": "pa-steamtown-2",
+       "file": "pa-steamtown-v2-2",
        "w": 1366,
        "h": 1707,
        "alt": "Santa and Mrs. Claus standing in front of a black steam locomotive with a wreath on its front",
        "cap": "Santa and Mrs. Claus beside the steam locomotive at Steamtown."
       },
       {
-       "file": "pa-steamtown-3",
+       "file": "pa-steamtown-v2-3",
        "w": 1500,
        "h": 1000,
        "alt": "Mrs. Claus with a basket greeting riders in a coach with painted Christmas windows and colored lights",
        "cap": "Mrs. Claus visits riders in a decorated coach."
       },
       {
-       "file": "pa-steamtown-4",
+       "file": "pa-steamtown-v2-4",
        "w": 1600,
        "h": 1067,
        "alt": "A woman playing an accordion in the aisle of a coach strung with colored lights, full of families",
        "cap": "An accordion player walks the aisle of a decorated coach."
       },
       {
-       "file": "pa-steamtown-5",
+       "file": "pa-steamtown-v2-5",
        "w": 1600,
        "h": 1067,
        "alt": "Santa posing with grandparents and a toddler in a coach with painted windows and colored lights",
        "cap": "Santa stops for a photo with a family in their seats."
       },
       {
-       "file": "pa-steamtown-6",
+       "file": "pa-steamtown-v2-6",
        "w": 1600,
        "h": 1067,
        "alt": "A man singing and playing an acoustic guitar in the doorway of a wood-paneled coach",
        "cap": "A guitarist sings carols at the end of a coach."
       },
       {
-       "file": "pa-steamtown-7",
+       "file": "pa-steamtown-v2-7",
        "w": 1600,
        "h": 1067,
        "alt": "A group of adults and children gathered around Santa between seats in a vintage coach",
@@ -54122,7 +54013,7 @@
    "museum": "/museums/everett-railroad-hollidaysburg-pennsylvania",
    "lat": 40.43112,
    "lng": -78.39296,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-hollidaysburg-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-hollidaysburg-v2-1-1280.jpg",
    "museum_address": {
     "name": "Everett Railroad",
     "streetAddress": "244 Pullman Drive",
@@ -54277,31 +54168,31 @@
     "media": {
      "credit": "Everett Railroad",
      "credit_url": "https://everettrailroad.com/",
-     "social": "pa-hollidaysburg-social",
+     "social": "pa-hollidaysburg-v2-social",
      "photos": [
       {
-       "file": "pa-hollidaysburg-1",
+       "file": "pa-hollidaysburg-v2-1",
        "w": 1600,
        "h": 842,
        "alt": "Black steam locomotive with a wreath and red bow on its front, pulling green coaches and trailing white smoke",
        "cap": "The Everett steam locomotive, wreath on its nose, leads the Santa Express."
       },
       {
-       "file": "pa-hollidaysburg-2",
+       "file": "pa-hollidaysburg-v2-2",
        "w": 2560,
        "h": 1703,
        "alt": "Close view of steam locomotive 11 with a wreath on its smokebox door, venting steam at the station",
        "cap": "Locomotive 11, decorated for Christmas, at the Hollidaysburg station."
       },
       {
-       "file": "pa-hollidaysburg-3",
+       "file": "pa-hollidaysburg-v2-3",
        "w": 2560,
        "h": 1703,
        "alt": "Inside a coach with rows of blue seats, garland and wrapped gift boxes on the luggage racks",
        "cap": "Garland and gift boxes over the blue seats of a Santa Express coach."
       },
       {
-       "file": "pa-hollidaysburg-4",
+       "file": "pa-hollidaysburg-v2-4",
        "w": 945,
        "h": 497,
        "max": 945,
@@ -54309,7 +54200,7 @@
        "cap": "Booth seating with Christmas garland in a first class car."
       },
       {
-       "file": "pa-hollidaysburg-5",
+       "file": "pa-hollidaysburg-v2-5",
        "w": 945,
        "h": 497,
        "max": 945,
@@ -54317,21 +54208,21 @@
        "cap": "Upholstered chairs and tables under garland in one of the cars."
       },
       {
-       "file": "pa-hollidaysburg-6",
+       "file": "pa-hollidaysburg-v2-6",
        "w": 2560,
        "h": 1703,
        "alt": "Santa in a red hat sitting at a table with a family aboard the train, smiling",
        "cap": "Santa stops at a family's table during the ride."
       },
       {
-       "file": "pa-hollidaysburg-7",
+       "file": "pa-hollidaysburg-v2-7",
        "w": 2560,
        "h": 1703,
        "alt": "Steam locomotive with a wreath and smoke rising, beside the platform and benches on a sunny day",
        "cap": "The Santa Express steams at the station platform."
       },
       {
-       "file": "pa-hollidaysburg-8",
+       "file": "pa-hollidaysburg-v2-8",
        "w": 945,
        "h": 497,
        "max": 945,
@@ -54367,7 +54258,7 @@
         "Enhanced onboard service",
         "Limited seats that often sell out"
        ],
-       "photo": "pa-hollidaysburg-4",
+       "photo": "pa-hollidaysburg-v2-4",
        "photo_alt": "Green booths with tables in a first class car decorated for Christmas"
       },
       {
@@ -54383,7 +54274,7 @@
         "Groups of 16 or more in Coach get reserved seats",
         "Heat and restrooms vary by car"
        ],
-       "photo": "pa-hollidaysburg-3",
+       "photo": "pa-hollidaysburg-v2-3",
        "photo_alt": "Rows of blue coach seats under garland and gift boxes"
       }
      ]
@@ -54504,7 +54395,7 @@
    "museum": null,
    "lat": 40.91421,
    "lng": -77.7682,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-bellefonte-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-bellefonte-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/pennsylvania/candy-cane-express-bellefonte",
    "sched": {
@@ -54620,38 +54511,38 @@
     "media": {
      "credit": "Bellefonte Historical Railroad Society",
      "credit_url": "https://bellefontetrain.org/",
-     "social": "pa-bellefonte-social",
+     "social": "pa-bellefonte-v2-social",
      "photos": [
       {
-       "file": "pa-bellefonte-1",
+       "file": "pa-bellefonte-v2-1",
        "w": 2500,
        "h": 1667,
        "alt": "Silver rail diesel cars trimmed with Christmas lights and candy canes beside the lit Bellefonte station at night",
        "cap": "The Candy Cane Express waits at the Bellefonte station after dark."
       },
       {
-       "file": "pa-bellefonte-2",
+       "file": "pa-bellefonte-v2-2",
        "w": 2500,
        "h": 1666,
        "alt": "Riders walking along the station platform beside a silver rail car trimmed with lights, wreaths and red bows",
        "cap": "Riders head along the platform to board the decorated train."
       },
       {
-       "file": "pa-bellefonte-3",
+       "file": "pa-bellefonte-v2-3",
        "w": 2500,
        "h": 1667,
        "alt": "Two silver and blue rail diesel cars running beside a wide creek with autumn trees",
        "cap": "The society's rail diesel cars run along the creek."
       },
       {
-       "file": "pa-bellefonte-4",
+       "file": "pa-bellefonte-v2-4",
        "w": 2500,
        "h": 1666,
        "alt": "Blue, yellow and silver rail diesel car 9153 crossing a road at a signal",
        "cap": "Rail diesel car 9153 at a road crossing."
       },
       {
-       "file": "pa-bellefonte-5",
+       "file": "pa-bellefonte-v2-5",
        "w": 2498,
        "h": 3124,
        "alt": "Silver and blue rail diesel cars approaching on a curve past a steel bridge and fall trees",
@@ -55308,7 +55199,7 @@
    "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-day-v2-1-1280.jpg",
    "museum_address": {
     "name": "South Carolina Railroad Museum",
     "streetAddress": "110 Industrial Park Road",
@@ -55463,45 +55354,45 @@
     "media": {
      "credit": "South Carolina Railroad Museum",
      "credit_url": "https://www.scrm.org/",
-     "social": "sc-winnsboro-day-social",
+     "social": "sc-winnsboro-day-v2-social",
      "photos": [
       {
-       "file": "sc-winnsboro-day-1",
+       "file": "sc-winnsboro-day-v2-1",
        "w": 1600,
        "h": 841,
        "alt": "Santa holding a strap of sleigh bells, stepping down from the door of a silver, blue and orange passenger car",
        "cap": "Santa steps down from one of the museum's double-deck cars."
       },
       {
-       "file": "sc-winnsboro-day-2",
+       "file": "sc-winnsboro-day-v2-2",
        "w": 1500,
        "h": 1125,
        "alt": "Families lining up on a wooden platform to board a silver double-deck passenger car",
        "cap": "Families line up to board the Santa train."
       },
       {
-       "file": "sc-winnsboro-day-3",
+       "file": "sc-winnsboro-day-v2-3",
        "w": 1500,
        "h": 649,
        "alt": "Black and white photo of a crowd boarding vintage coaches from a wooden platform",
        "cap": "Riders board the museum's Santa train from the platform."
       },
       {
-       "file": "sc-winnsboro-day-4",
+       "file": "sc-winnsboro-day-v2-4",
        "w": 2500,
        "h": 1406,
        "alt": "Silver double-deck commuter cars with blue and orange stripes parked on the museum grounds",
        "cap": "The museum's double-deck commuter cars."
       },
       {
-       "file": "sc-winnsboro-day-5",
+       "file": "sc-winnsboro-day-v2-5",
        "w": 1500,
        "h": 1000,
        "alt": "Inside a double-deck commuter car with rows of green seats below an upper level gallery",
        "cap": "Inside one of the double-deck coaches."
       },
       {
-       "file": "sc-winnsboro-day-6",
+       "file": "sc-winnsboro-day-v2-6",
        "w": 2292,
        "h": 1719,
        "alt": "Dining car with red tablecloths, four-seat tables and large picture windows",
@@ -55528,7 +55419,7 @@
         "Light snack and a drink",
         "Groups without a paid ticket for every rider are moved to Coach"
        ],
-       "photo": "sc-winnsboro-day-6",
+       "photo": "sc-winnsboro-day-v2-6",
        "photo_alt": "The museum's 1924 dining car with four-seat tables and red tablecloths"
       },
       {
@@ -55543,7 +55434,7 @@
         "Lap children under 3 ride free",
         "Reversible bench backs for groups of four"
        ],
-       "photo": "sc-winnsboro-day-4",
+       "photo": "sc-winnsboro-day-v2-4",
        "photo_alt": "The museum's silver double-deck commuter cars used as coaches"
       }
      ]
@@ -55666,7 +55557,7 @@
    "museum": "/museums/south-carolina-railroad-museum-winnsboro",
    "lat": 34.3686,
    "lng": -81.09138,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/sc-winnsboro-twilight-v2-1-1280.jpg",
    "museum_address": {
     "name": "South Carolina Railroad Museum",
     "streetAddress": "110 Industrial Park Road",
@@ -55816,31 +55707,31 @@
     "media": {
      "credit": "South Carolina Railroad Museum",
      "credit_url": "https://www.scrm.org/",
-     "social": "sc-winnsboro-twilight-social",
+     "social": "sc-winnsboro-twilight-v2-social",
      "photos": [
       {
-       "file": "sc-winnsboro-twilight-1",
+       "file": "sc-winnsboro-twilight-v2-1",
        "w": 1500,
        "h": 649,
        "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
        "cap": "Families boarding the museum's Santa Train in 2016."
       },
       {
-       "file": "sc-winnsboro-twilight-2",
+       "file": "sc-winnsboro-twilight-v2-2",
        "w": 2000,
        "h": 1500,
        "alt": "Inside a dining car with red tablecloths, white napkins, small Christmas centerpieces and rows of chairs",
        "cap": "A dining car set with red tablecloths and small Christmas decorations."
       },
       {
-       "file": "sc-winnsboro-twilight-3",
+       "file": "sc-winnsboro-twilight-v2-3",
        "w": 2000,
        "h": 958,
        "alt": "Black and white photo of diesel locomotive 1276 pulling two vintage coaches past a wooden platform",
        "cap": "Locomotive 1276 with the museum's vintage coaches."
       },
       {
-       "file": "sc-winnsboro-twilight-4",
+       "file": "sc-winnsboro-twilight-v2-4",
        "w": 1023,
        "h": 1365,
        "max": 1023,
@@ -55848,7 +55739,7 @@
        "cap": "Inside one of the museum's vintage coaches."
       },
       {
-       "file": "sc-winnsboro-twilight-5",
+       "file": "sc-winnsboro-twilight-v2-5",
        "w": 960,
        "h": 463,
        "max": 960,
@@ -56438,7 +56329,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-v2-1-1280.jpg",
    "ev_name": "North Pole Limited at Tennessee Valley Railroad Museum",
    "ev_start": "2026-11-20T18:30:00-06:00",
    "ev_end": "2026-12-23",
@@ -56715,17 +56606,17 @@
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
      "credit_url": "https://www.tvrail.com/",
-     "social": "tn-chattanooga-social",
+     "social": "tn-chattanooga-v2-social",
      "photos": [
       {
-       "file": "tn-chattanooga-1",
+       "file": "tn-chattanooga-v2-1",
        "w": 2560,
        "h": 1920,
        "alt": "A locomotive with a lit wreath and a train trimmed in colored lights beside the North Pole platform at night",
        "cap": "A train trimmed in lights at the museum's North Pole platform after dark."
       },
       {
-       "file": "tn-chattanooga-2",
+       "file": "tn-chattanooga-v2-2",
        "w": 1052,
        "h": 553,
        "max": 1052,
@@ -56733,21 +56624,21 @@
        "cap": "The North Pole stop lit up at night."
       },
       {
-       "file": "tn-chattanooga-3",
+       "file": "tn-chattanooga-v2-3",
        "w": 2560,
        "h": 2560,
        "alt": "Passenger cars outlined in colored lights alongside a covered platform hung with white lights at night",
        "cap": "Lit passenger cars wait beside the platform."
       },
       {
-       "file": "tn-chattanooga-4",
+       "file": "tn-chattanooga-v2-4",
        "w": 2560,
        "h": 1920,
        "alt": "Inside a railcar decorated with Christmas trees, giant ornaments, presents and garland beside rows of seats",
        "cap": "Santa's Private Car, decorated with trees, presents and garland."
       },
       {
-       "file": "tn-chattanooga-5",
+       "file": "tn-chattanooga-v2-5",
        "w": 960,
        "h": 640,
        "max": 960,
@@ -56755,7 +56646,7 @@
        "cap": "A coach trimmed with garland and lights."
       },
       {
-       "file": "tn-chattanooga-6",
+       "file": "tn-chattanooga-v2-6",
        "w": 1000,
        "h": 667,
        "max": 1000,
@@ -56763,14 +56654,14 @@
        "cap": "Santa's Warehouse, one of the lit displays along the way."
       },
       {
-       "file": "tn-chattanooga-7",
+       "file": "tn-chattanooga-v2-7",
        "w": 1600,
        "h": 841,
        "alt": "Santa waving under an arch of red, white and blue lights with a lit stop in the background at night",
        "cap": "Santa waves from under a lighted arch near the train."
       },
       {
-       "file": "tn-chattanooga-8",
+       "file": "tn-chattanooga-v2-8",
        "w": 1076,
        "h": 566,
        "max": 1076,
@@ -56832,7 +56723,7 @@
         "Evening: $230, $240 or $280 by party size",
         "Souvenir cocoa cup and a storybook for the family"
        ],
-       "photo": "tn-chattanooga-4",
+       "photo": "tn-chattanooga-v2-4",
        "photo_alt": "Christmas trees and decorations inside Santa's Private Car"
       }
      ]
@@ -56953,7 +56844,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-christmas-dinner-train-v2-1-1280.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57115,59 +57006,59 @@
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
      "credit_url": "https://www.tvrail.com/",
-     "social": "tn-chattanooga-christmas-dinner-train-social",
+     "social": "tn-chattanooga-christmas-dinner-train-v2-social",
      "photos": [
       {
-       "file": "tn-chattanooga-christmas-dinner-train-1",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-1",
        "w": 1600,
        "h": 842,
        "alt": "Dining car with white tablecloths, table lamps and Christmas garland along the windows",
        "cap": "Tables set for dinner in one of the museum's decorated dining cars."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-2",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-2",
        "w": 2000,
        "h": 1500,
        "alt": "Dining car tables with red roses and black lamps under garland with red bows and colored lights outside",
        "cap": "Tables set for the Christmas Dinner Train under garland and red bows."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-3",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-3",
        "w": 1600,
        "h": 900,
        "alt": "Green-painted rail car with booth tables and a lit wreath hanging in the window",
        "cap": "Booth tables and a lit wreath in a restored green rail car."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-4",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-4",
        "w": 1600,
        "h": 842,
        "alt": "Side of a vintage passenger car outlined in colored Christmas lights at night",
        "cap": "A vintage car outlined in colored lights after dark."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-5",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-5",
        "w": 1600,
        "h": 842,
        "alt": "Long view down a dining car with lamps on every table and garland overhead",
        "cap": "Looking down the dining car before guests arrive."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-6",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-6",
        "w": 1600,
        "h": 842,
        "alt": "Table lamp by a train window with colored lights glowing outside",
        "cap": "A table by the window with Christmas lights outside."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-7",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-7",
        "w": 1600,
        "h": 842,
        "alt": "Dining car tables with red roses under garland and red bows",
        "cap": "Roses and garland in another dining car."
       },
       {
-       "file": "tn-chattanooga-christmas-dinner-train-8",
+       "file": "tn-chattanooga-christmas-dinner-train-v2-8",
        "w": 1600,
        "h": 842,
        "alt": "Stainless steel dining car with rows of set tables, lamps and garland with red bows along the ceiling",
@@ -57202,7 +57093,7 @@
         "Your party never shares a table",
         "Four-course dinner with coffee, tea, lemonade and iced tea"
        ],
-       "photo": "tn-chattanooga-christmas-dinner-train-1",
+       "photo": "tn-chattanooga-christmas-dinner-train-v2-1",
        "photo_alt": "Set tables in a decorated dining car"
       },
       {
@@ -57352,7 +57243,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.06596,
    "lng": -85.24839,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-chattanooga-holiday-lights-train-v2-1-1280.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57511,52 +57402,52 @@
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
      "credit_url": "https://www.tvrail.com/",
-     "social": "tn-chattanooga-holiday-lights-train-social",
+     "social": "tn-chattanooga-holiday-lights-train-v2-social",
      "photos": [
       {
-       "file": "tn-chattanooga-holiday-lights-train-1",
+       "file": "tn-chattanooga-holiday-lights-train-v2-1",
        "w": 1600,
        "h": 1200,
        "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
        "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-2",
+       "file": "tn-chattanooga-holiday-lights-train-v2-2",
        "w": 1600,
        "h": 842,
        "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform sign at night",
        "cap": "A coach trimmed in colored lights at the East Chattanooga platform."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-3",
+       "file": "tn-chattanooga-holiday-lights-train-v2-3",
        "w": 1600,
        "h": 842,
        "alt": "Locomotive 606 strung with colored lights at dusk next to a lighted toy soldier figure",
        "cap": "Locomotive 606 dressed in lights at dusk."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-4",
+       "file": "tn-chattanooga-holiday-lights-train-v2-4",
        "w": 1600,
        "h": 842,
        "alt": "A silver passenger car lined with colored lights beside a lit toy soldier sign reading North Pole 3800 Miles",
        "cap": "A light-trimmed car beside the North Pole sign."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-5",
+       "file": "tn-chattanooga-holiday-lights-train-v2-5",
        "w": 1600,
        "h": 842,
        "alt": "Riders walking along the lit East Chattanooga platform beside a coach trimmed in lights",
        "cap": "Riders on the lit platform before boarding."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-6",
+       "file": "tn-chattanooga-holiday-lights-train-v2-6",
        "w": 1600,
        "h": 842,
        "alt": "A long covered train platform lined with white lights and a light-up tree at night",
        "cap": "The covered platform outlined in white lights."
       },
       {
-       "file": "tn-chattanooga-holiday-lights-train-7",
+       "file": "tn-chattanooga-holiday-lights-train-v2-7",
        "w": 1200,
        "h": 631,
        "max": 1200,
@@ -57688,7 +57579,7 @@
    "museum": "/museums/tennessee-valley-railroad-museum-georgia-trips-chickamauga-area",
    "lat": 35.25645,
    "lng": -84.56173,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-1-1093.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-delano-hiwassee-holiday-v2-1-1093.jpg",
    "museum_address": {
     "name": "Tennessee Valley Railroad Museum: Georgia Trips",
     "streetAddress": "4119 Cromwell Road",
@@ -57846,10 +57737,10 @@
     "media": {
      "credit": "Tennessee Valley Railroad Museum",
      "credit_url": "https://www.tvrail.com/",
-     "social": "tn-delano-hiwassee-holiday-social",
+     "social": "tn-delano-hiwassee-holiday-v2-social",
      "photos": [
       {
-       "file": "tn-delano-hiwassee-holiday-1",
+       "file": "tn-delano-hiwassee-holiday-v2-1",
        "w": 1093,
        "h": 575,
        "max": 1093,
@@ -57857,28 +57748,28 @@
        "cap": "Santa stops to talk with riders in the dome car."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-2",
+       "file": "tn-delano-hiwassee-holiday-v2-2",
        "w": 1452,
        "h": 764,
        "alt": "Santa and Mrs. Claus with riders by a window overlooking a river",
        "cap": "Santa and Mrs. Claus sit with riders by a river-view window."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-3",
+       "file": "tn-delano-hiwassee-holiday-v2-3",
        "w": 1452,
        "h": 1936,
        "alt": "Santa seated beside a rider in a coach trimmed with garland as Mrs. Claus and an elf stand in the aisle",
        "cap": "Santa, Mrs. Claus and an elf visit riders in a decorated coach."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-4",
+       "file": "tn-delano-hiwassee-holiday-v2-4",
        "w": 1452,
        "h": 764,
        "alt": "An elf carrying a tray of chocolate milk down the aisle of a decorated coach",
        "cap": "An elf brings chocolate milk down the aisle."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-5",
+       "file": "tn-delano-hiwassee-holiday-v2-5",
        "w": 1093,
        "h": 1457,
        "max": 1093,
@@ -57886,21 +57777,21 @@
        "cap": "An elf plays ukulele for riders while the conductor looks on."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-6",
+       "file": "tn-delano-hiwassee-holiday-v2-6",
        "w": 1452,
        "h": 764,
        "alt": "Santa looking out an open train door at a sunny field and wooded hills",
        "cap": "Santa looks out at the fields along the route."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-7",
+       "file": "tn-delano-hiwassee-holiday-v2-7",
        "w": 1600,
        "h": 841,
        "alt": "A conductor in a top hat standing with Santa inside a passenger car",
        "cap": "A conductor and Santa inside a passenger car."
       },
       {
-       "file": "tn-delano-hiwassee-holiday-8",
+       "file": "tn-delano-hiwassee-holiday-v2-8",
        "w": 1452,
        "h": 764,
        "alt": "Santa bending to greet a small child seen from behind in a green coach seat",
@@ -57935,7 +57826,7 @@
         "A keepsake ornament with premium seats",
         "Not recommended for anyone with limited mobility"
        ],
-       "photo": "tn-delano-hiwassee-holiday-1",
+       "photo": "tn-delano-hiwassee-holiday-v2-1",
        "photo_alt": "Santa visiting riders under the curved glass roof of the dome car"
       },
       {
@@ -57961,7 +57852,7 @@
         "Assigned seats; one booking sits together",
         "Cookie, chocolate milk, letter kit and bell"
        ],
-       "photo": "tn-delano-hiwassee-holiday-4",
+       "photo": "tn-delano-hiwassee-holiday-v2-4",
        "photo_alt": "Rows of coach seats in a decorated coach as an elf brings chocolate milk"
       }
      ]
@@ -58076,7 +57967,7 @@
    "museum": "/museums/three-rivers-rambler-knoxville-tennessee",
    "lat": 35.97068,
    "lng": -83.94927,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-knoxville-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/tn-knoxville-v2-1-1280.jpg",
    "ev_name": "Christmas Lantern Express at Three Rivers Rambler",
    "ev_start": "2026-12-05T09:15:00-06:00",
    "ev_end": "2026-12-23",
@@ -58227,38 +58118,38 @@
     "media": {
      "credit": "Three Rivers Rambler",
      "credit_url": "https://www.threeriversrambler.com/",
-     "social": "tn-knoxville-social",
+     "social": "tn-knoxville-v2-social",
      "photos": [
       {
-       "file": "tn-knoxville-1",
+       "file": "tn-knoxville-v2-1",
        "w": 1600,
        "h": 2000,
        "alt": "Santa waving from the front of black steam locomotive No. 154 under a blue sky",
        "cap": "Santa waves from the front of steam engine No. 154."
       },
       {
-       "file": "tn-knoxville-2",
+       "file": "tn-knoxville-v2-2",
        "w": 1600,
        "h": 2000,
        "alt": "Santa standing in the open cab doorway of a steam locomotive beside its gauges and pipes",
        "cap": "Santa in the cab of the Rambler's steam locomotive."
       },
       {
-       "file": "tn-knoxville-3",
+       "file": "tn-knoxville-v2-3",
        "w": 2000,
        "h": 1339,
        "alt": "A steam locomotive pouring white smoke as it pulls passenger cars through snow-dusted woods",
        "cap": "The Rambler's steam train in light snow."
       },
       {
-       "file": "tn-knoxville-4",
+       "file": "tn-knoxville-v2-4",
        "w": 1600,
        "h": 2000,
        "alt": "Santa standing on gravel beside the large driving wheels of a steam locomotive, waving",
        "cap": "Santa beside the wheels of the Rambler's steam engine."
       },
       {
-       "file": "tn-knoxville-5",
+       "file": "tn-knoxville-v2-5",
        "w": 1150,
        "h": 742,
        "max": 1150,
@@ -58266,14 +58157,14 @@
        "cap": "Steam locomotive 154 with the Rambler's passenger cars."
       },
       {
-       "file": "tn-knoxville-6",
+       "file": "tn-knoxville-v2-6",
        "w": 1429,
        "h": 2000,
        "alt": "A Three Rivers Rambler conductor in a black uniform and red vest beside a Christmas tree and stockings",
        "cap": "A Rambler conductor in the depot gift shop, decorated for Christmas."
       },
       {
-       "file": "tn-knoxville-7",
+       "file": "tn-knoxville-v2-7",
        "w": 2000,
        "h": 1500,
        "alt": "Brick Three Rivers Rambler depot building with glass double doors and a black iron fence",
@@ -63318,7 +63209,7 @@
    "museum": "/museums/potomac-eagle-scenic-railroad-romney-west-virginia",
    "lat": 39.34455,
    "lng": -78.7558,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wv-romney-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wv-romney-v2-1-1280.jpg",
    "museum_address": {
     "name": "Potomac Eagle Scenic Railroad",
     "streetAddress": "149 Eagle Drive",
@@ -63532,59 +63423,59 @@
     "media": {
      "credit": "Potomac Eagle Scenic Railroad",
      "credit_url": "https://potomaceagle.com/",
-     "social": "wv-romney-social",
+     "social": "wv-romney-v2-social",
      "photos": [
       {
-       "file": "wv-romney-1",
+       "file": "wv-romney-v2-1",
        "w": 2560,
        "h": 1920,
        "alt": "Santa waving and ringing a bell at a table in a coach trimmed with garland",
        "cap": "Santa waves from a table in one of the Potomac Eagle's decorated cars."
       },
       {
-       "file": "wv-romney-2",
+       "file": "wv-romney-v2-2",
        "w": 2560,
        "h": 2198,
        "alt": "Santa reading a large red storybook at a table by a train window, with garland above",
        "cap": "Santa reads a Christmas story on board."
       },
       {
-       "file": "wv-romney-3",
+       "file": "wv-romney-v2-3",
        "w": 1766,
        "h": 2048,
        "alt": "Santa with arms spread on a wooden platform beside a lit Christmas tree and a silver passenger car",
        "cap": "Santa on the platform beside the train."
       },
       {
-       "file": "wv-romney-4",
+       "file": "wv-romney-v2-4",
        "w": 2560,
        "h": 1709,
        "alt": "A Frosty the Snowman costume character waving in the aisle of a coach with red bench seats and garland",
        "cap": "Frosty dances through a Standard Coach car."
       },
       {
-       "file": "wv-romney-5",
+       "file": "wv-romney-v2-5",
        "w": 2560,
        "h": 1709,
        "alt": "A lounge car with curved red couches, round tables and garland with lights along the windows",
        "cap": "First Class seating, decorated for Christmas."
       },
       {
-       "file": "wv-romney-6",
+       "file": "wv-romney-v2-6",
        "w": 2560,
        "h": 1920,
        "alt": "Santa with a mug at a white table in a dining car with blue booths and garland",
        "cap": "Santa takes a break with his cocoa in a dining car."
       },
       {
-       "file": "wv-romney-7",
+       "file": "wv-romney-v2-7",
        "w": 2560,
        "h": 2024,
        "alt": "Three women in Santa hats smiling in a red-walled coach hung with garland",
        "cap": "Riders in Santa hats in one of the coaches."
       },
       {
-       "file": "wv-romney-8",
+       "file": "wv-romney-v2-8",
        "w": 1600,
        "h": 842,
        "alt": "Santa seen from behind sitting on a red bench seat in an empty coach",
@@ -63621,7 +63512,7 @@
         "Fully climate controlled",
         "Windows do not open"
        ],
-       "photo": "wv-romney-5",
+       "photo": "wv-romney-v2-5",
        "photo_alt": "Couches and tables in a Potomac Eagle First Class car decorated for Christmas"
       },
       {
@@ -63638,7 +63529,7 @@
         "Not climate controlled; only limited heat, so dress warmly",
         "You pick a class, not a specific car or seat style"
        ],
-       "photo": "wv-romney-4",
+       "photo": "wv-romney-v2-4",
        "photo_alt": "Red bench seats in a Potomac Eagle Standard Coach car"
       }
      ]
@@ -64174,7 +64065,7 @@
    "museum": "/museums/mid-continent-railway-museum-north-freedom-wisconsin",
    "lat": 43.45797,
    "lng": -89.85383,
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wi-north-freedom-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/wi-north-freedom-v2-1-1280.jpg",
    "museum_address": {
     "name": "Mid-Continent Railway Museum",
     "streetAddress": "E8948 Museum Road",
@@ -64316,31 +64207,31 @@
     "media": {
      "credit": "Mid-Continent Railway Museum",
      "credit_url": "https://www.midcontinent.org/",
-     "social": "wi-north-freedom-social",
+     "social": "wi-north-freedom-v2-social",
      "photos": [
       {
-       "file": "wi-north-freedom-1",
+       "file": "wi-north-freedom-v2-1",
        "w": 1600,
        "h": 1200,
        "alt": "Santa and Mrs. Claus posing with a family inside a vintage coach strung with colored Christmas lights",
        "cap": "Santa and Mrs. Claus stop for photos inside one of Mid-Continent's decorated coaches."
       },
       {
-       "file": "wi-north-freedom-2",
+       "file": "wi-north-freedom-v2-2",
        "w": 1600,
        "h": 900,
        "alt": "Black diesel locomotive 1256 pulling dark green vintage coaches through snowy woods",
        "cap": "Locomotive 1256 and the museum's century-old coaches on a snowy day."
       },
       {
-       "file": "wi-north-freedom-3",
+       "file": "wi-north-freedom-v2-3",
        "w": 1600,
        "h": 1200,
        "alt": "Santa leaning over a coach seat to talk with children as Mrs. Claus and an elf look on",
        "cap": "Santa visits each family at their seat during the ride."
       },
       {
-       "file": "wi-north-freedom-4",
+       "file": "wi-north-freedom-v2-4",
        "w": 1600,
        "h": 1200,
        "alt": "A conductor in a black cap chatting with riders in a coach decorated with lights and tinsel",
@@ -65036,7 +64927,7 @@
     "addressRegion": "CA",
     "addressCountry": "US"
    },
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-griffith-park-holiday-lights-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ca-griffith-park-holiday-lights-v2-1-1280.jpg",
    "extra_src": [
     "https://www.griffithparktrainrides.com/holiday-lights-train-ride/"
    ],
@@ -65342,31 +65233,31 @@
     "media": {
      "credit": "Griffith Park & Southern Railroad",
      "credit_url": "https://www.griffithparktrainrides.com/",
-     "social": "ca-griffith-park-holiday-lights-social",
+     "social": "ca-griffith-park-holiday-lights-v2-social",
      "photos": [
       {
-       "file": "ca-griffith-park-holiday-lights-1",
+       "file": "ca-griffith-park-holiday-lights-v2-1",
        "w": 1500,
        "h": 1125,
        "alt": "A miniature train with blue-roofed open cars curving along a track through green ivy and tall trees",
        "cap": "The Griffith Park and Southern train on its one-mile loop."
       },
       {
-       "file": "ca-griffith-park-holiday-lights-2",
+       "file": "ca-griffith-park-holiday-lights-v2-2",
        "w": 1500,
        "h": 1125,
        "alt": "Close view of a red miniature locomotive cab lettered Courage 1991 in gold script",
        "cap": "The locomotive Courage, one of the railroad's trains."
       },
       {
-       "file": "ca-griffith-park-holiday-lights-3",
+       "file": "ca-griffith-park-holiday-lights-v2-3",
        "w": 1500,
        "h": 1125,
        "alt": "A red miniature tender lettered Travel Town Railroad in gold, coupled to a red locomotive cab",
        "cap": "Courage and its Travel Town Railroad tender."
       },
       {
-       "file": "ca-griffith-park-holiday-lights-4",
+       "file": "ca-griffith-park-holiday-lights-v2-4",
        "w": 1000,
        "h": 530,
        "max": 1000,
@@ -65374,7 +65265,7 @@
        "cap": "The Melody Ranch Special diesel locomotive."
       },
       {
-       "file": "ca-griffith-park-holiday-lights-5",
+       "file": "ca-griffith-park-holiday-lights-v2-5",
        "w": 1500,
        "h": 1125,
        "alt": "Old West style wooden building fronts, including a blacksmith shop, along a narrow track under trees",
@@ -65715,7 +65606,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-elizabethtown-santa-express",
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-elizabethtown-santa-express-v2-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/stonegablesestate/items/613692/",
     "https://fareharbor.com/embeds/book/stonegablesestate/items/681778/",
@@ -65940,52 +65831,52 @@
     "media": {
      "credit": "Stone Gables Estate",
      "credit_url": "https://www.stonegablesestate.com/",
-     "social": "pa-elizabethtown-santa-express-social",
+     "social": "pa-elizabethtown-santa-express-v2-social",
      "photos": [
       {
-       "file": "pa-elizabethtown-santa-express-1",
+       "file": "pa-elizabethtown-santa-express-v2-1",
        "w": 1600,
        "h": 1066,
        "alt": "Santa waving from the platform of a yellow coach trimmed with garland and red bows",
        "cap": "Santa on the end platform of one of the estate's decorated coaches."
       },
       {
-       "file": "pa-elizabethtown-santa-express-2",
+       "file": "pa-elizabethtown-santa-express-v2-2",
        "w": 1280,
        "h": 854,
        "alt": "Replica steam locomotive with red wheels pulling yellow coaches through bare winter woods",
        "cap": "The replica steam locomotive and coaches on the estate's line through the woods."
       },
       {
-       "file": "pa-elizabethtown-santa-express-3",
+       "file": "pa-elizabethtown-santa-express-v2-3",
        "w": 1280,
        "h": 854,
        "alt": "Steam locomotive with a wreath and flags stopped beside a small station labeled Belmont",
        "cap": "The locomotive steams beside the Belmont station on the estate."
       },
       {
-       "file": "pa-elizabethtown-santa-express-4",
+       "file": "pa-elizabethtown-santa-express-v2-4",
        "w": 1600,
        "h": 1066,
        "alt": "Santa standing in the aisle of a wood-paneled coach lit by lamps, with riders in winter hats in their seats",
        "cap": "Santa visits riders inside a wood-paneled coach."
       },
       {
-       "file": "pa-elizabethtown-santa-express-5",
+       "file": "pa-elizabethtown-santa-express-v2-5",
        "w": 1280,
        "h": 854,
        "alt": "Steam locomotive with flags coming out of a red building with steam around it, between trees",
        "cap": "The locomotive leaves a red engine building in a cloud of steam."
       },
       {
-       "file": "pa-elizabethtown-santa-express-6",
+       "file": "pa-elizabethtown-santa-express-v2-6",
        "w": 1280,
        "h": 854,
        "alt": "Riders in winter coats boarding a yellow coach decorated with garland and red bows",
        "cap": "Families board the decorated coaches."
       },
       {
-       "file": "pa-elizabethtown-santa-express-7",
+       "file": "pa-elizabethtown-santa-express-v2-7",
        "w": 1280,
        "h": 854,
        "alt": "Model train running through a Christmas display with lights, candy canes and ornaments",
@@ -66117,7 +66008,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-williamsport-santa-express",
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-williamsport-santa-express-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-williamsport-santa-express-v2-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/williamsportchamberofcommerce/items/415162/",
     "https://www.nshr.com/calendar/ride-121926"
@@ -66224,17 +66115,17 @@
     "media": {
      "credit": "Williamsport/Lycoming Chamber of Commerce",
      "credit_url": "https://www.williamsport.org/",
-     "social": "pa-williamsport-santa-express-social",
+     "social": "pa-williamsport-santa-express-v2-social",
      "photos": [
       {
-       "file": "pa-williamsport-santa-express-1",
+       "file": "pa-williamsport-santa-express-v2-1",
        "w": 1600,
        "h": 842,
        "alt": "Santa, Mrs. Claus, a snowman, a reindeer and a green furry character beside a decorated silver and purple passenger car",
        "cap": "Santa and his friends beside the Santa Express."
       },
       {
-       "file": "pa-williamsport-santa-express-2",
+       "file": "pa-williamsport-santa-express-v2-2",
        "w": 1425,
        "h": 750,
        "alt": "Purple and silver passenger car and red coaches parked on snowy ground, with a green chair and sign boards",
@@ -66683,7 +66574,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-gettysburg-santa-express",
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-gettysburg-santa-express-1-940.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-gettysburg-santa-express-v2-1-940.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/gettysburgrailway/items/681096/",
     "https://www.gettysburgrailway.com/"
@@ -66806,10 +66697,10 @@
     "media": {
      "credit": "Gettysburg Scenic Railway",
      "credit_url": "https://www.gettysburgrailway.com/",
-     "social": "pa-gettysburg-santa-express-social",
+     "social": "pa-gettysburg-santa-express-v2-social",
      "photos": [
       {
-       "file": "pa-gettysburg-santa-express-1",
+       "file": "pa-gettysburg-santa-express-v2-1",
        "w": 940,
        "h": 788,
        "max": 940,
@@ -66817,7 +66708,7 @@
        "cap": "Santa greets a family beside the train."
       },
       {
-       "file": "pa-gettysburg-santa-express-2",
+       "file": "pa-gettysburg-santa-express-v2-2",
        "w": 1200,
        "h": 800,
        "max": 1200,
@@ -66825,28 +66716,28 @@
        "cap": "A Gettysburg Railway car decorated for the holidays."
       },
       {
-       "file": "pa-gettysburg-santa-express-3",
+       "file": "pa-gettysburg-santa-express-v2-3",
        "w": 2048,
        "h": 1365,
        "alt": "Blue locomotive 1863 and silver passenger cars beside the Gettysburg depot on a sunny day",
        "cap": "Locomotive 1863 and its cars at the Gettysburg depot."
       },
       {
-       "file": "pa-gettysburg-santa-express-4",
+       "file": "pa-gettysburg-santa-express-v2-4",
        "w": 2560,
        "h": 1707,
        "alt": "Blue locomotive 1863 with headlights on, leading silver passenger cars through green trees",
        "cap": "Locomotive 1863 leads the train through the trees."
       },
       {
-       "file": "pa-gettysburg-santa-express-5",
+       "file": "pa-gettysburg-santa-express-v2-5",
        "w": 2048,
        "h": 1152,
        "alt": "Blue locomotive and silver passenger cars crossing open fields near a red barn",
        "cap": "The train crosses farm fields outside Gettysburg."
       },
       {
-       "file": "pa-gettysburg-santa-express-6",
+       "file": "pa-gettysburg-santa-express-v2-6",
        "w": 2048,
        "h": 1536,
        "alt": "Aerial view of the train beside the Gettysburg station and its parking area in town",
@@ -66982,7 +66873,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-cottonwood-holiday-hoedown",
-   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-cottonwood-holiday-hoedown-1-1280.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/az-cottonwood-holiday-hoedown-v2-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/blazinm/items/767828/",
     "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
@@ -67131,38 +67022,38 @@
     "media": {
      "credit": "Blazin' M Ranch",
      "credit_url": "https://blazinm.com/",
-     "social": "az-cottonwood-holiday-hoedown-social",
+     "social": "az-cottonwood-holiday-hoedown-v2-social",
      "photos": [
       {
-       "file": "az-cottonwood-holiday-hoedown-1",
+       "file": "az-cottonwood-holiday-hoedown-v2-1",
        "w": 1280,
        "h": 720,
        "alt": "A steam-style train covered in warm white and red Christmas lights passing under lighted arches at night",
        "cap": "A train covered in Christmas lights rolls under lighted arches at night."
       },
       {
-       "file": "az-cottonwood-holiday-hoedown-2",
+       "file": "az-cottonwood-holiday-hoedown-v2-2",
        "w": 2000,
        "h": 1125,
        "alt": "Red miniature steam locomotive and tender lettered Dream West Express on a track beside a wooden fence",
        "cap": "The ranch's red Dream West Express train in daylight."
       },
       {
-       "file": "az-cottonwood-holiday-hoedown-3",
+       "file": "az-cottonwood-holiday-hoedown-v2-3",
        "w": 1600,
        "h": 1067,
        "alt": "Santa in a red suit pointing upward in front of a snowy mountain and cabin backdrop",
        "cap": "Santa in front of a snowy North Pole scene at Blazin' M Ranch."
       },
       {
-       "file": "az-cottonwood-holiday-hoedown-4",
+       "file": "az-cottonwood-holiday-hoedown-v2-4",
        "w": 1600,
        "h": 900,
        "alt": "An actor dressed as an elf in a toy workshop set with signs about mischief and Christmas spirit",
        "cap": "An elf in a toy workshop set."
       },
       {
-       "file": "az-cottonwood-holiday-hoedown-5",
+       "file": "az-cottonwood-holiday-hoedown-v2-5",
        "w": 1221,
        "h": 643,
        "max": 1221,
@@ -67170,7 +67061,7 @@
        "cap": "Two elves from the Holiday Hoedown show in their workshop set."
       },
       {
-       "file": "az-cottonwood-holiday-hoedown-6",
+       "file": "az-cottonwood-holiday-hoedown-v2-6",
        "w": 1600,
        "h": 901,
        "alt": "A performer in a red Santa dress and hat beside a North Pole Beach sign on a snowy backdrop",

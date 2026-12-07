@@ -287,59 +287,59 @@
   "media": {
    "credit": "Oregon Coast Scenic Railroad",
    "credit_url": "https://oregoncoastscenic.org/",
-   "social": "or-garibaldi-social",
+   "social": "or-garibaldi-v2-social",
    "photos": [
     {
-     "file": "or-garibaldi-1",
+     "file": "or-garibaldi-v2-1",
      "w": 1600,
      "h": 842,
      "alt": "Steam locomotive and passenger cars covered in blue and colored Christmas lights at dusk, with a wreath on the engine",
      "cap": "The Candy Cane Express steam locomotive lit up for Christmas at dusk."
     },
     {
-     "file": "or-garibaldi-2",
+     "file": "or-garibaldi-v2-2",
      "w": 1600,
      "h": 842,
      "alt": "Steam locomotive outlined in blue lights at night, with steam rising and lit cars behind it",
      "cap": "The locomotive and train glow in blue lights after dark."
     },
     {
-     "file": "or-garibaldi-3",
+     "file": "or-garibaldi-v2-3",
      "w": 1600,
      "h": 842,
      "alt": "Santa waving from the aisle of a vintage coach decorated with garland and lights",
      "cap": "Santa walks through a decorated coach to visit riders."
     },
     {
-     "file": "or-garibaldi-4",
+     "file": "or-garibaldi-v2-4",
      "w": 1600,
      "h": 842,
      "alt": "Train strung with Christmas lights running beside trees and a rocky shoreline",
      "cap": "The lit train runs along the Oregon coast."
     },
     {
-     "file": "or-garibaldi-5",
+     "file": "or-garibaldi-v2-5",
      "w": 1600,
      "h": 842,
      "alt": "Santa in a green vest standing beside a steam locomotive trimmed with blue lights and a wreath",
      "cap": "Santa beside the decorated steam locomotive."
     },
     {
-     "file": "or-garibaldi-6",
+     "file": "or-garibaldi-v2-6",
      "w": 1600,
      "h": 842,
      "alt": "A crew member in a red vest handing a cup of cocoa to a rider in a decorated coach",
      "cap": "Cocoa is brought to riders at their seats."
     },
     {
-     "file": "or-garibaldi-7",
+     "file": "or-garibaldi-v2-7",
      "w": 1600,
      "h": 842,
      "alt": "A singer and a guitarist performing Christmas songs on board the train",
      "cap": "Live musicians play Christmas songs on board."
     },
     {
-     "file": "or-garibaldi-8",
+     "file": "or-garibaldi-v2-8",
      "w": 1600,
      "h": 842,
      "alt": "Blue passenger cars with Christmas lights rounding a curve through mossy coastal forest",
@@ -376,7 +376,7 @@
       "The 1910 table car has the gift shop",
       "Only service animals in indoor cars"
      ],
-     "photo": "or-garibaldi-3",
+     "photo": "or-garibaldi-v2-3",
      "photo_alt": "Inside an enclosed vintage coach decorated with garland and lights"
     },
     {
@@ -679,10 +679,10 @@
   "media": {
    "credit": "Sumpter Valley Railroad",
    "credit_url": "https://www.sumptervalleyrailroad.org/",
-   "social": "or-mcewen-social",
+   "social": "or-mcewen-v2-social",
    "photos": [
     {
-     "file": "or-mcewen-1",
+     "file": "or-mcewen-v2-1",
      "w": 1073,
      "h": 1369,
      "max": 1073,
@@ -690,28 +690,28 @@
      "cap": "Locomotive 19 wears a Christmas wreath at the water tower."
     },
     {
-     "file": "or-mcewen-2",
+     "file": "or-mcewen-v2-2",
      "w": 1500,
      "h": 965,
      "alt": "Black and white photo of a steam locomotive pulling cars through snow, with a second train smoking in the distance",
      "cap": "Sumpter Valley steam trains in the snow."
     },
     {
-     "file": "or-mcewen-3",
+     "file": "or-mcewen-v2-3",
      "w": 2155,
      "h": 1271,
      "alt": "Heisler steam locomotive 3 with a tall stack at the head of vintage passenger cars under a cloudy sky",
      "cap": "Heisler locomotive 3 with the railroad's vintage coaches."
     },
     {
-     "file": "or-mcewen-4",
+     "file": "or-mcewen-v2-4",
      "w": 2098,
      "h": 994,
      "alt": "A steam locomotive and red caboose beside a tall red wooden water tower under dark clouds",
      "cap": "A Sumpter Valley train at the water tower."
     },
     {
-     "file": "or-mcewen-5",
+     "file": "or-mcewen-v2-5",
      "w": 800,
      "h": 485,
      "max": 800,
@@ -719,7 +719,7 @@
      "cap": "Locomotive 19 pulls the train past spring trees."
     },
     {
-     "file": "or-mcewen-6",
+     "file": "or-mcewen-v2-6",
      "w": 1499,
      "h": 1199,
      "alt": "Black and white photo of a steam locomotive with a tall stack coming down the track through pines",
@@ -829,52 +829,52 @@
   "media": {
    "credit": "Oregon Rail Heritage Foundation",
    "credit_url": "https://orhf.org/",
-   "social": "or-portland-social",
+   "social": "or-portland-v2-social",
    "photos": [
     {
-     "file": "or-portland-1",
+     "file": "or-portland-v2-1",
      "w": 1600,
      "h": 1046,
      "alt": "Steam locomotive number 2 covered in colored lights, steaming outside the Oregon Rail Heritage Center at night",
      "cap": "Polson No. 2 lit up for the Holiday Express outside the Oregon Rail Heritage Center."
     },
     {
-     "file": "or-portland-2",
+     "file": "or-portland-v2-2",
      "w": 2048,
      "h": 1536,
      "alt": "Polson Logging Co. steam locomotive No. 2 strung with colored lights, sending up steam at night",
      "cap": "Polson No. 2, trimmed in lights, steams up at night."
     },
     {
-     "file": "or-portland-3",
+     "file": "or-portland-v2-3",
      "w": 1536,
      "h": 2048,
      "alt": "Santa walking down a vintage car with teal seats and garland and lights, as riders turn to see him",
      "cap": "Santa makes his way through a decorated car."
     },
     {
-     "file": "or-portland-4",
+     "file": "or-portland-v2-4",
      "w": 2016,
      "h": 1512,
      "alt": "Santa, elves in green shirts and riders seated together in a car hung with silver tinsel and snowflakes",
      "cap": "Santa and his elves with riders in a tinsel-trimmed car."
     },
     {
-     "file": "or-portland-5",
+     "file": "or-portland-v2-5",
      "w": 2048,
      "h": 1536,
      "alt": "Santa leaning in beside a family of four adults and a toddler seated in a decorated car",
      "cap": "Santa stops to greet a family on board."
     },
     {
-     "file": "or-portland-6",
+     "file": "or-portland-v2-6",
      "w": 1536,
      "h": 2048,
      "alt": "Two riders in Santa hats on an open car with benches, the river and hills behind them",
      "cap": "Riders in Santa hats on an open car beside the river."
     },
     {
-     "file": "or-portland-7",
+     "file": "or-portland-v2-7",
      "w": 1200,
      "h": 1600,
      "max": 1200,

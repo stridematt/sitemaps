@@ -137,11 +137,20 @@ function trIndex(d, db) {
       if (tiers && tiers.length) t.tiers = tiers;
       if (meta) { if (meta.fee_note) t.fee_note = meta.fee_note; if (meta.source_url) t.sched_src = meta.source_url; if (meta.checked_at) t.sched_checked = meta.checked_at; if (meta.minutes && !t.minutes) t.minutes = meta.minutes; }
     }
+    // Dec 7 2026 (QA, Willits): a calendar that gives times for some days lists the others with none because nothing
+    // runs then; those days are not running days ("Runs today" and "next train" were naming days with no train)
+    if (t.sched && Object.values(t.sched).some((v) => v && v.length) && Object.values(t.sched).some((v) => !v || !v.length)) {
+      const sc = Object.fromEntries(Object.entries(t.sched).filter(([, v]) => v && v.length)), dates = Object.keys(sc).sort();
+      t = { ...t, sched: sc, dates, start: dates[0], end: dates[dates.length - 1], sold_dates: (t.sold_dates || []).filter((d) => sc[d]) };
+    }
     if (t.free && t.price && !/^\s*free\b/i.test(t.price)) t = { ...t, free: false };
     if (t.tickets) { const tk = trTicketsNow(t, trLocal(t.tz).day); if (tk !== t.tickets) t = { ...t, tickets: tk }; }
     // Dec 4 2026: the lowest price a family pays for a seat, not a lap baby's, a fee or an add-on (trFromPrice). It only
     // ever raises price_low, so cards, the Under $30 filter, sorting and the Offer all show a real seat price
-    { const fp = trFromPrice(t); if (fp > 0 && t.price_low != null && fp > t.price_low) t = { ...t, price_low: fp, price_high: t.price_high != null && t.price_high < fp ? fp : t.price_high }; }
+    { const fp = trFromPrice(t); if (fp > 0 && t.price_low != null && fp > t.price_low) t = { ...t, price_low: fp, price_high: t.price_high != null && t.price_high < fp ? fp : t.price_high }; 
+      // Dec 7 2026 (QA, Thomaston): when the cheapest seats are sold as pairs or pods there is no honest per-seat "from"
+      // price, so none is shown ("From $74.20" was two coach seats)
+      else if (fp === 0 && !t.free && (t.tiers || []).some((x) => x[1] > 0 && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0])) && t.price_low != null && (t.tiers || []).some((x) => x[1] === t.price_low && /groups? of|includes? \d|\d people|\bpair\b|for (?:two|\d)|\btable\b|\bguests\b/i.test(x[0]))) t = { ...t, price_low: null }; }
     // Dec 4 2026: a ride that FareHarbor sells through its affiliate network (FHDN) books through Rally's referral link;
     // the railroad's own link is kept for matching its old links on the guides
     { const fh = FHDN_RIDES[t.dup_of || t.id]; if (fh && t.status !== "cancelled") t = { ...t, book_direct: t.book, book: fhdnLink(fh[0], fh[1]), fhdn: true }; }
@@ -189,7 +198,7 @@ function trWd(day) { return new Date(day + "T12:00:00Z").getUTCDay(); }
 function trDateLong(day) { const t = new Date(day + "T12:00:00Z"); return `${WDN[t.getUTCDay()]}, ${MON[t.getUTCMonth()]} ${t.getUTCDate()}`; }
 function trDateShort(day) { const t = new Date(day + "T12:00:00Z"); return `${MO3[t.getUTCMonth()]} ${t.getUTCDate()}`; }
 function trTime(hm) { if (!hm) return ""; let [h, m] = hm.split(":").map(Number); const pm = h >= 12; h = h % 12 || 12; return m ? `${h}:${String(m).padStart(2, "0")} ${pm ? "pm" : "am"}` : (h === 12 && pm ? "noon" : `${h} ${pm ? "pm" : "am"}`); }
-function trSpan(t) { if (!t.start && !t.end) return ""; if (t.start === t.end) return trDateShort(t.start); return `${t.start ? trDateShort(t.start) : "Late Nov"} to ${t.end ? trDateShort(t.end) : "Dec"}`; }
+function trSpan(t) { if (!t.start && !t.end) return ""; if (t.start === t.end) return trDateShort(t.start); const ny = t.start && t.end && t.end.slice(0, 4) > t.start.slice(0, 4) ? `, ${t.end.slice(0, 4)}` : ""; return `${t.start ? trDateShort(t.start) : "Late Nov"} to ${t.end ? trDateShort(t.end) : "Dec"}${ny}`; }
 function trMoney(n) { return n == null ? "" : n === 0 ? "Free" : "$" + (Number.isInteger(n) ? n : n.toFixed(2)); }
 function trPrice(t) { if (t.free) return "Free"; if (t.price_low == null) return ""; return t.price_high && t.price_high !== t.price_low ? `${trMoney(t.price_low)} to ${trMoney(t.price_high)}` : `From ${trMoney(t.price_low)}`; }
 function trMiles(a, b) { if (a.lat == null || b.lat == null) return Infinity; const R = 3958.8, r = Math.PI / 180, dl = (b.lat - a.lat) * r, dg = (b.lng - a.lng) * r; const x = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(x)); }
@@ -1815,10 +1824,14 @@ document.addEventListener("click",function(e){var a=e.target.closest("[data-pk-g
 var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=first;times(first)}
 try{var Q=new URLSearchParams(location.search),qd=(Q.get("d")||"").replace(/[^0-9-]/g,""),qt=(Q.get("t")||"").replace(/[^0-9:]/g,""),db=qd&&R.querySelector('.rtt-pk__day[data-d="'+qd+'"]');if(db&&!db.disabled){day(db,0);var tb=qt&&box.querySelector('[data-hm="'+qt+'"]');if(tb&&!tb.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===tb?"true":"false")});sel.t=qt;sel.shared=1;show()}}}catch(e){}})();</script>`;
 function trPicker(t, byDay, day, tiers, st) {
-  const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
+  const L = trLocal(t.tz);
+  // Dec 7 2026 (QA, Elizabethtown): today drops out once its last departure has left, so the picker never opens on a
+  // day with nothing left to book (its times were all greyed out and Add to calendar had no departure to add)
+  const gone = (d, ts) => d === L.day && ts.length && ts.every((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; });
+  const entries = [...byDay.entries()].filter(([d, o]) => !gone(d, o.ts || [])).slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
   const lows = tiers.filter((x) => !/\blap\b|toddler|infant|\bdogs?\b|\bpets?\b|parking|add-?on/i.test(x[0])).map((x) => +x[1]).filter((x) => x > 0);
-  const from = lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
+  const fpk = trFromPrice(t), from = fpk > 0 ? fpk : t.price_low == null ? null : lows.length ? Math.min(...lows) : (t.price_low > 0 ? t.price_low : null);
   const nDeps = entries.reduce((a, [, o]) => a + (o.sold ? 0 : Math.max(1, o.ts.length)), 0);
   const label = (d) => `${WDN[trWd(d)]}, ${trDateShort(d)}`;
   const pastOf = (d, ts) => d === L.day ? ts.filter((hm) => { const [h, m] = hm.split(":").map(Number); return h * 60 + m < L.mins; }) : [];
@@ -2586,10 +2599,12 @@ function trJumpNav(t, own, o) {
 }
 // Dec 7 2026 (Matt: bold new look): the railroad's first photo across the top of the page. Tapping it opens the photo
 // viewer (with its Get tickets button); it is the page's largest image, so it loads first
+// a photo the railroad shares with a photographer's mark on it names the photographer too ("by")
+function trPhCredit(x, cr) { return x && x.by ? `${x.by} for ${cr}` : cr; }
 function trRideHero(t, m) {
   const x = m && (m.photos || [])[0]; if (!x) return "";
   const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
-  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(cr)}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
+  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(trPhCredit(x, cr))}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
 }
 // Dec 7 2026: price, next train and the ticket button right under the title, on the first screen of a phone
 function trHeroGo(t, day, st) {
@@ -2732,7 +2747,7 @@ function trStickyBar(t, day, st) {
   return `<div class="rtt-sb" role="region" aria-label="Tickets" data-sb hidden><span class="rtt-sb__t"><b>${trEsc(top)}</b>${sub ? `<small data-pk-bar>${trEsc(sub)}</small>` : `<small data-pk-bar></small>`}</span><a class="rtt-sb__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-sb-go>${sold ? "Returned seats" : "Get tickets"}<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))} (opens in a new tab)</span></a></div>${TR_SB}`;
 }
 var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:10px;bottom:calc(10px + var(--rtt-sb-off,0px) + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:999px;background:#2b2622;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.28);font:700 14px/1.3 "Nunito",sans-serif;transform:translateY(0);transition:transform .2s,opacity .2s}
-.rtt-sb[hidden]{display:none}html.rtt-sb-on body{padding-bottom:84px}.rtt-sb__t{min-width:0;display:flex;flex-direction:column;line-height:1.2}.rtt-sb__t b{font:800 16px/1.2 "Nunito",sans-serif}.rtt-sb__t small{font:600 12.5px/1.3 "Nunito",sans-serif;color:#e9dfd4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rtt-sb__t small:empty{display:none}
+.rtt-sb[hidden]{display:none}html.rtt-sb-on body{padding-bottom:calc(84px + var(--rtt-sb-off,0px))}.rtt-sb__t{min-width:0;display:flex;flex-direction:column;line-height:1.2}.rtt-sb__t b{font:800 16px/1.2 "Nunito",sans-serif}.rtt-sb__t small{font:600 12.5px/1.3 "Nunito",sans-serif;color:#e9dfd4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rtt-sb__t small:empty{display:none}
 .rtt-sb__go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 15px/1 "Nunito",sans-serif;white-space:nowrap}
 .rtt-sb__go:focus-visible{outline:3px solid #f3c969;outline-offset:2px}
 @media (min-width:761px){.rtt-sb{display:none!important}}
@@ -2793,7 +2808,7 @@ a.rtt-rp__tixalt{font:700 15px/1.4 "Nunito",sans-serif;color:#2b2622!important;t
 @media (prefers-reduced-motion:reduce){.rtt-wk *,.rtt-md *,.rtt-sb{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>`;
 var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B)return;var PK=document.querySelector("[data-pk]"),PL=PK&&PK.getAttribute("data-sel-label"),PB=B.querySelector("[data-pk-bar]");if(PL&&PB&&PK.getAttribute("data-sel-t"))PB.textContent="Your train: "+PL;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
-function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});B.style.setProperty("--rtt-sb-off",h+"px")}
+function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});var P=document.querySelector(".rpl-bar.is-on");if(P){var q=P.getBoundingClientRect();if(q.height>0&&q.bottom>=W-40)h=Math.max(h,W-q.top-2)}document.documentElement.style.setProperty("--rtt-sb-off",h+"px")}
 function upd(){var on=!document.querySelector("dialog[open]")&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
 if(window.MutationObserver)[].forEach.call(document.querySelectorAll("dialog"),function(d){new MutationObserver(upd).observe(d,{attributes:true,attributeFilter:["open"]})});
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("[data-sb-go],[data-tix-go],[data-tixbox-go],[data-seat-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,from:a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-seat-go")?"seat_card":"tix_box",seat:a.getAttribute("data-seat")||""})}catch(x){}});
@@ -2807,6 +2822,9 @@ document.addEventListener("close",upd,true);addEventListener("resize",upd);setIn
 var TR_MEDIA_RAW = "https://raw.githubusercontent.com/stridematt/sitemaps/main/tools/trains/media/";
 var TR_MEDIA_RE = /^\/christmas-train-rides\/photos\/([a-z0-9-]+-(?:640|[7-9]\d\d|1[0-2]\d\d)\.(?:jpg|webp))$/;
 function trMediaBig(x) { return x && x.max ? x.max : 1280; }
+// A photo file name is never reused for a different picture: R2 keeps the first copy it was given and the edge and
+// browsers keep it for 30 days (immutable). A changed photo gets a new name (Dec 7 2026: round 2 reused round 1's
+// <ride>-<n> names, so pages showed round 1's pictures under round 2's alt text; every name moved to <ride>-v2-<n>).
 // Dec 7 2026 (Matt): the photos live in R2 (rally-event-images, under trains/), the bucket that holds the site's
 // event images. A photo not in R2 yet is read once from this repo and copied in, so adding a photo is still one PR.
 async function trMediaFile(request, ctx, name, env) {
@@ -2837,7 +2855,7 @@ function trMediaLd(m, t) {
   const org = { "@type": "Organization", ...(t ? { "@id": trRailroadId(t) } : {}), name: m.credit, ...(m.credit_url ? { url: m.credit_url } : {}) };
   return m.photos.map((x) => { const b = trMediaBig(x), u = TR_SITE + trMediaUrl(x.file, b, "jpg");
     return { "@type": "ImageObject", "@id": TR_SITE + TR_HUB + "/photos/" + x.file + "#image", url: u, contentUrl: u, thumbnailUrl: TR_SITE + trMediaUrl(x.file, 640, "jpg"), encodingFormat: "image/jpeg", width: b, height: Math.round(b * x.h / x.w),
-      name: x.alt, caption: x.cap || x.alt, description: x.alt, inLanguage: "en-US", creditText: m.credit, creator: org, copyrightHolder: org, copyrightNotice: "Photo: " + m.credit, isFamilyFriendly: true }; });
+      name: x.alt, caption: x.cap || x.alt, description: x.alt, inLanguage: "en-US", creditText: trPhCredit(x, m.credit), creator: x.by ? { "@type": "Person", name: x.by } : org, copyrightHolder: x.by ? { "@type": "Person", name: x.by } : org, copyrightNotice: "Photo: " + trPhCredit(x, m.credit), isFamilyFriendly: true }; });
 }
 // the railroad's video, for the page's structured data (Google needs the upload date, so a video without one is left out)
 function trVideoLd(m, t, url) {
@@ -2853,7 +2871,7 @@ function trMediaHtml(t, m, st) {
   const off = t.status === "postponed" || t.status === "cancelled", book = !off && t.book;
   const pic = (x, w, sizes, cls, lazy) => `<picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, trMediaBig(x), "webp")} ${trMediaBig(x)}w" sizes="${sizes}"><img class="${cls}" src="${trMediaUrl(x.file, w, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, trMediaBig(x), "jpg")} ${trMediaBig(x)}w" sizes="${sizes}" width="${w}" height="${Math.round(w * x.h / x.w)}" alt="${trEsc(x.alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async"></picture>`;
   const v = m.video && trVidEmbed(m.video) ? `<div class="rtt-md__it rtt-md__vid" role="listitem"><button type="button" class="rtt-md__play" data-md-video="${trEsc(trVidEmbed(m.video))}" aria-label="Play the video: ${trEsc(m.video.title || "the train")}, from ${trEsc(cr)} on ${trYtId(m.video) ? "YouTube" : "Facebook"}">${m.video.poster ? pic({ file: m.video.poster, w: 16, h: 9, alt: "" }, 640, "(max-width:640px) 130px, 160px", "rtt-md__poster", true) : ""}<span class="rtt-md__pb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><span class="rtt-md__vt">${trEsc(m.video.title || "Video")}${m.video.mins ? ` <b>${trEsc(m.video.mins)}</b>` : ""}</span></button></div>` : "";
-  const items = ph.map((x, i) => `<figure class="rtt-md__it rtt-md__ph" role="listitem" style="--ar:${x.w}/${x.h}"><button type="button" data-md-i="${i}" aria-label="Open photo ${i + 1} of ${ph.length}: ${trEsc(x.alt)}">${pic(x, 640, "(max-width:640px) 200px, 340px", "rtt-md__img", i > 0)}</button><figcaption>Photo: ${trEsc(cr)}</figcaption></figure>`).join("");
+  const items = ph.map((x, i) => `<figure class="rtt-md__it rtt-md__ph" role="listitem" style="--ar:${x.w}/${x.h}"><button type="button" data-md-i="${i}" aria-label="Open photo ${i + 1} of ${ph.length}: ${trEsc(x.alt)}">${pic(x, 640, "(max-width:640px) 200px, 340px", "rtt-md__img", i > 0)}</button><figcaption>Photo: ${trEsc(trPhCredit(x, cr))}</figcaption></figure>`).join("");
   const cta = book ? `<a class="rtt-md__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-md-go>${st && st.k === "sold" ? "Check for returned seats" : "Get tickets now"}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>${t.fhdn ? `<p class="rtt-md__aff">Sold by ${trEsc(t.railroad)} through FareHarbor. Rally may earn a commission at no cost to you.</p>` : ""}` : "";
   const dlg = ph.length ? `<dialog class="rtt-md__dlg" aria-label="Photos of ${trEsc(trShortName(t))}"><div class="rtt-md__bar"><span class="rtt-md__n" aria-live="polite"></span><button type="button" class="rtt-md__x" data-md-x aria-label="Close photos"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div><div class="rtt-md__stage">${ph.length > 1 ? `<button type="button" class="rtt-md__nav rtt-md__prev" data-md-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}<picture><source type="image/webp" data-md-src><img class="rtt-md__big" alt="" data-md-img></picture>${ph.length > 1 ? `<button type="button" class="rtt-md__nav rtt-md__next" data-md-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}</div><div class="rtt-md__foot"><p class="rtt-md__cap" data-md-cap></p><p class="rtt-md__crd">Photo: ${crA}</p>${cta}</div></dialog>` : "";
   const data = ph.map((x) => [x.file, x.cap || x.alt, x.alt, trMediaBig(x)]);
@@ -2942,7 +2960,7 @@ function trRidePage(guideHtml, t, T, day, deps, img, out) {
     const tt = (so.titles || []).map((x) => x.replace("{year}", TR_YEAR).replace("{from}", from ? from[0].toUpperCase() + from.slice(1) : "").replace(/[:\s]+$/, "")).filter((x) => x.length <= 60 && !/[{}]/.test(x));
     if (tt.length) title = tt[0];
     if (so.lead) {
-      const span = trSpan(t), tail = (n) => `${span ? ` ${span}, ${TR_YEAR}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
+      const span = trSpan(t), tail = (n) => `${span ? ` ${span}${/\d{4}$/.test(span) ? "" : `, ${TR_YEAR}`}` : ` ${TR_YEAR}`}${n && dNow ? ` (${dNow})` : ""}${from ? `, ${from}` : ""}.`;
       const dd = [so.lead + tail(1), so.lead + tail(0)].find((x) => x.length <= 158);
       if (dd) desc = dd;
     }

@@ -639,56 +639,56 @@
   "media": {
    "credit": "Leadville Railroad",
    "credit_url": "https://leadvillerailroad.com/",
-   "social": "co-leadville-social",
+   "social": "co-leadville-v2-social",
    "photos": [
     {
-     "file": "co-leadville-1",
+     "file": "co-leadville-v2-1",
      "w": 2048,
      "h": 1365,
      "alt": "Locomotive 1918 with a lit wreath and teal lights pulling cars along a snowy mountainside at dusk",
      "cap": "Locomotive 1918 leads the Holiday Express along a snowy mountainside at dusk."
     },
     {
-     "file": "co-leadville-2",
+     "file": "co-leadville-v2-2",
      "w": 1600,
      "h": 1067,
      "alt": "The Leadville Railroad train lit with blue and green lights on a snowy hillside at night",
      "cap": "The Holiday Express after dark, outlined in lights against the snow."
     },
     {
-     "file": "co-leadville-3",
+     "file": "co-leadville-v2-3",
      "w": 1600,
      "h": 1067,
      "alt": "Garland-trimmed open-air car at the back of the train in a snowy pine forest",
      "cap": "The open-air car, trimmed with garland, as the train runs through snowy forest."
     },
     {
-     "file": "co-leadville-4",
+     "file": "co-leadville-v2-4",
      "w": 2048,
      "h": 1365,
      "alt": "Locomotive 1918 pulling the train through deep snow between pine trees under a blue sky",
      "cap": "The train on a sunny winter day in the Rockies above Leadville."
     },
     {
-     "file": "co-leadville-5",
+     "file": "co-leadville-v2-5",
      "w": 2048,
      "h": 1365,
      "alt": "Inside the 1007 Coach: green and red seats under strings of Christmas lights and garland",
      "cap": "The 1007 Coach, strung with lights for the holiday season."
     },
     {
-     "file": "co-leadville-6",
+     "file": "co-leadville-v2-6",
      "w": 2048,
      "h": 1365,
      "alt": "The 1007 Coach lit red and green, with garland and lights around snowy windows",
      "cap": "Red and green lights and garland fill the 1007 Coach."
     },
     {
-     "file": "co-leadville-7",
+     "file": "co-leadville-v2-7b",
      "w": 1600,
-     "h": 1067,
-     "alt": "Inside the Lounge Car: black booths with tables, garland and large windows, with a text label",
-     "cap": "The Lounge Car's booths and tables, labeled by the railroad."
+     "h": 870,
+     "alt": "Inside the Lounge Car: black booths with tables, garland and large windows",
+     "cap": "The Lounge Car's booths and tables."
     }
    ],
    "video": {
@@ -720,7 +720,7 @@
       "Strollers and car seats are not recommended in the lounge car",
       "Seat assignments are finalized on the day of the ride"
      ],
-     "photo": "co-leadville-7",
+     "photo": "co-leadville-v2-7b",
      "photo_alt": "Booths with tables in the Leadville Railroad's Lounge Car"
     },
     {
@@ -733,7 +733,7 @@
       "Heated car",
       "No tables or table service; buy food in the concession or grill car"
      ],
-     "photo": "co-leadville-5",
+     "photo": "co-leadville-v2-5",
      "photo_alt": "Seats inside the 1007 Coach, decorated with Christmas lights"
     },
     {

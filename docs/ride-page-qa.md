@@ -1,0 +1,140 @@
+# FareHarbor ride pages: page by page QA log
+
+Started December 7, 2026. Each of the 64 FareHarbor Christmas train ride pages is opened live, one at a time, at
+phone size (390x844) in a real browser, checked against the checklist below, and fixed in this PR before moving on.
+Every page adds what it taught to "Lessons", and every later page is checked for those too.
+
+How a page is checked (live, gently: one page at a time, never a burst, because the site's Cloudflare rate limit
+answers fast bursts with a security check and HTTP 429):
+1. Schema: every JSON-LD block parses; the Event has name, dates, location, image, offers; video, image, FAQ,
+   breadcrumb and step-by-step entries are complete; no undefined, NaN or unfilled {year}/{from}.
+2. Photos: every photo on the page loads (R2 or the repo fallback); the hero is a real Christmas photo of this train.
+3. Booking: every FareHarbor link carries the referral (asn=fhdn); prices and the from price are honest.
+4. Features: share menu, day and time picker, add to calendar, photo viewer, video, sticky ticket bar.
+5. Phone layout and accessibility: no sideways scroll; one h1; alt text; tap targets 24px or larger; the
+   automated accessibility check (WCAG 2.2 AA) runs locally on the same page before each PR push.
+6. Copy: title, description, lede, seat cards and steps read right for this ride, with no stale dates.
+
+## Lessons (grow with every page)
+- L1 (Dec 7, before this log): the steps' source link must use the referral booking link, not the bare listing.
+- L2 (Dec 7): Add to calendar must work when a railroad lists days but no times (all day event).
+- L3 (Dec 7): a story photo's schema image must use a size that exists (`max` or 1280).
+- L4 (Dec 7): never load pages in a burst; the site's Cloudflare rate limit shows "Just a moment" and 429s.
+
+- L5 (page 1): check live, with the site's own overlays on: the "Add to plan" bar (.rpl-bar, z-index 2147482000) sat
+  exactly on top of the ride's sticky "Get tickets" bar on phones, so the ticket bar was invisible on every ride page.
+  Local renders do not include that bar, so only the live check caught it.
+- L6 (page 1): the site's email pop-up (#rxp, Squarespace code injection) opens over ride pages on phones after 60%
+  scroll; hide it only inside the check (CSS on the test tab), never by clicking it, and judge the page under it.
+- L7 (page 2): photos the railroad shares can carry a photographer's mark (Van Buren: Alex Holtby Photography).
+  Name the photographer: a photo can now carry `by`, shown as "Photo: <by> for <railroad>" and used as the
+  ImageObject creator. Check every hero and gallery photo for a mark.
+- L8 (page 2): story questions written before the season can name dates that have now passed (Van Buren's Breakfast
+  with Santa on Dec 6, evening trains on Dec 3 to 6). Read every answer against today's date and the schedule.
+- L9 (page 3): a FareHarbor calendar lists days with no departures (Willits Dec 7 to 10, 14 to 16, 24, 25). Those
+  were treated as running days, so the page said "Runs today" and "next train Mon Dec 7" when the next train was Fri
+  Dec 11. Days without times are now dropped wherever some days have times (worker and build). Check the hero chips
+  and the description's "next train" against the picker on every page.
+- L10 (page 3): the "Santa on board" chip comes from the research flag, not the story. Check it against the story and
+  listing; a status.json entry can now set `santa` to correct it.
+- L11 (page 5): a season that runs into January read "Dec 4 to Jan 11, 2026" in the search description. The span
+  now names the end year when it differs ("Dec 4 to Jan 11, 2027"). Check every description's year.
+- L12 (page 5): photos the railroad captioned in the image itself (a text box burned into the photo) need cropping,
+  and a recropped photo needs a NEW file name: photos are copied into R2 and cached at the edge for 30 days, so a
+  file replaced under the same name would keep serving the old picture.
+- L13 (page 6): the picker, the hero price strip and the sticky bar each had their own "from" price and did not use
+  the honest from price (trFromPrice), so Thomaston showed "from $74.20" for two coach seats sold together. When the
+  cheapest seats are pairs or pods, no per-seat from price is shown anywhere; the picker now uses trFromPrice.
+- L14 (page 6): story answers quoted last year's prices without fees ($70 pair) while the listing now shows $74.20
+  with fees. Compare every price in the questions with the seat cards.
+- L15 (page 7, the big one): round 2 saved its new photos under round 1's file names (`<ride>-1` and so on). R2 and
+  the edge had already stored round 1's pictures under those names and never refetch, so live pages showed round 1's
+  pictures with round 2's alt text and captions (Northern Lights: the hero showed the station, the alt said the
+  locomotive in snow). Every ride photo, share image and seat photo moved to new names (`<ride>-v2-<n>`), 434 names
+  and 1,547 files. Rule written into the code: a file name is never reused for a different picture.
+- L16 (page 7): late in the day the picker opened on "today" even when all of today's departures had left, so every
+  time was greyed out and Add to calendar had nothing to add. Today now drops out after its last departure.
+
+## Pages
+
+### 1. Springdale, Holiday Express Pajama Train (reference page)
+https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale
+- Schema: 3 JSON-LD blocks parse; 11 Event nodes (season plus departures) with image, offers and location; VideoObject
+  complete; no placeholders. Pass.
+- Photos: hero (Santa at the depot) and all 8 photo files load. Pass.
+- Booking: every FareHarbor link has the referral. Title "Springdale Holiday Express Pajama Train 2026: From $17.50".
+- Layout: no sideways scroll at 390; one h1. Picker, seat carousel and steps look right.
+- **Fixed:** on phones the site's "Add to plan" bar covered the ride's "Get tickets" bar completely. The ticket bar
+  now measures the plan bar and sits just above it (`adOff` in worker/src/trains.js), and the page's bottom padding
+  grows to match so nothing is hidden. Applies to every ride page.
+- **Needs Matt:** the email pop-up opens over ride pages on phones after 60% scroll (and the cookie banner covers both
+  bars until answered). On a page whose job is to sell a train ticket, consider adding ride pages to the pop-up's
+  `skip` list in Squarespace Code Injection.
+
+### 2. Van Buren, Holiday Express Pajama Train
+https://www.rallytakesthetrain.com/christmas-train-rides/arkansas/holiday-express-pajama-train-van-buren
+- Schema, photos (7 load), referral links, one h1, no sideways scroll: pass. Title "Van Buren Christmas Train 2026:
+  Holiday Express From $21.50". Steps' source now says "booking page" with the referral (#681 is live).
+- **Fixed:** two photos carry the mark "Alex Holtby Photography"; they now credit him ("Photo: Alex Holtby
+  Photography for Arkansas & Missouri Railroad") in the caption and in the ImageObject creator.
+- **Fixed:** two answers named past dates: Breakfast with Santa (Dec 6) now says it is over for 2026, and "Which
+  trains run after dark" now lists only what is still to come (Dec 7 at 5:30 pm, Dec 8 at 6:00 pm, from the schedule).
+- Noted: the lede says December 3 to 9 while the schedule data starts December 4; the railroad's dates are
+  December 3 to 9 in the story's sources, and the schedule's first day only matters for past dates now.
+
+### 3. Willits, Skunk Train to Mr. Skunk's giant Christmas tree
+https://www.rallytakesthetrain.com/christmas-train-rides/california/skunk-train-to-mr-skunks-giant-christmas-tree-willits
+- Schema, 10 photos, video, referral links, one h1, no sideways scroll: pass. Title "Willits Christmas Train 2026:
+  Mr. Skunk, From $89.45". Photos checked by eye: no marks, all Christmas.
+- **Fixed:** "Runs today" and "next train Mon Dec 7" were wrong (no trains Dec 7 to 10); the description now says
+  "next train Fri Dec 11". Same fix for Noblesville and Monticello, the other rides with empty calendar days.
+- **Fixed:** the "Santa on board" chip; the ride is built around Mr. Skunk and the listing promises a visit with
+  Mr. Skunk, not Santa (status.json `santa: false`).
+- **Fixed:** "When does it run" listed Dec 3 to 6 (past) and Dec 15 to 16 (no trains); it now lists what is still
+  to come from the calendar: Dec 11 to 13, 17 to 23 and 26 to 31.
+
+### 4. Rancho Cordova, Santa Train (Sacramento Valley Live Steamers)
+https://www.rallytakesthetrain.com/christmas-train-rides/california/santa-train-rancho-cordova
+- Schema, photo, referral links, one h1, no sideways scroll, chips ("This weekend", "Santa on board"), next train
+  (Sat Dec 12) and picker (21 departures on 2 days): pass. Title "Rancho Cordova Santa Train 2026: From $12.72".
+- One photo only: the club's site has nothing 800px or wider (noted in round 2). No photographer mark.
+- **Fixed (L8):** "When is it" still listed December 5 and 6; it now says the last two days are December 12 and 13.
+
+### 5. Leadville, Holiday Express
+https://www.rallytakesthetrain.com/christmas-train-rides/colorado/holiday-express-leadville
+- Schema, 11 photos, video, referral links, one h1, no sideways scroll, chips and next train (Mon Dec 7, two
+  departures): pass. Title "Leadville Holiday Express Train 2026: From $71.60".
+- **Fixed (code, every ride):** description said "Dec 4 to Jan 11, 2026"; now "Dec 4 to Jan 11, 2027".
+- **Fixed:** the Lounge Car photo (also the Lounge Car seat card photo) had the railroad's caption printed in a red
+  box across the bottom; cropped off and saved as a new file (co-leadville-7b) so R2 serves the new crop.
+
+### 6. Thomaston, Santa Express (Railroad Museum of New England)
+https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/santa-express-thomaston
+- Schema, 13 photos, referral links, one h1, no sideways scroll, next train Fri Dec 11: pass. Title "Thomaston
+  Santa Express Train 2026" (no from price, correct since the cheapest seats are pairs). No photographer marks; the
+  one photo with a child shows Santa as the main subject.
+- **Fixed (code):** picker, hero strip and sticky bar said "from $74.20", which buys two coach seats. They now show
+  no per-seat price when the cheapest seats are sold in pairs or pods.
+- **Fixed:** lede and three answers listed December 4 to 6 (past); now only dates still to come.
+- **Fixed:** price answers used pre-fee prices ($70 pair, $80 lounge, $140 pods, $1,600 car); now the booking page's
+  prices with fees ($74.20, $84.80, $111.30, $148.40, $1,696).
+
+### 7. Thomaston, Northern Lights Limited
+https://www.rallytakesthetrain.com/christmas-train-rides/connecticut/northern-lights-limited-thomaston
+- Schema, 10 photos, video, referral links, one h1, no sideways scroll, next train Thu Dec 10: pass. Title
+  "Thomaston Christmas Train 2026: Northern Lights".
+- **Fixed (every ride, L15):** the hero showed a different picture from its alt text, because R2 was serving round
+  1's file under a reused name. All ride photos renamed so R2 and the edge fetch the right pictures.
+- **Fixed (every ride, L16):** the picker no longer opens on a day whose departures have all left (found by the
+  local check on Elizabethtown at 6 pm Eastern).
+- **Fixed:** lede and four answers named December 3 to 6 (past) and pre-fee prices ($70 pair, $1,600 car, an early
+  bird price that ended July 31); now dates still to come and the booking page's prices with fees.
+- All 64 pages re-rendered and re-checked locally after the renames: 64 of 64 pass.
+
+### 8. Wilmington, Santa Claus Special (Wilmington & Western)
+https://www.rallytakesthetrain.com/christmas-train-rides/delaware/santa-claus-special-wilmington
+- Schema, 7 photos, referral links, one h1, no sideways scroll, next train Sat Dec 12 (16 departures on 5 days),
+  prices match the listing ($29, $28, $25, under 2 free): pass. Title "Wilmington Railroad Santa Claus Special 2026:
+  From $25". Hero: Santa at the door of a W&W car; no photographer marks.
+- **Fixed (L8):** lede and "When is it" listed December 5 and 6 (past) and said every train had seats (old check);
+  now the dates still to come, with December 13's two trains, and Christmas Eve's five.

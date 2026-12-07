@@ -293,17 +293,17 @@
   "media": {
    "credit": "Cape May Seashore Lines",
    "credit_url": "https://www.seashorelines.org/",
-   "social": "nj-cape-may-county-social",
+   "social": "nj-cape-may-county-v2-social",
    "photos": [
     {
-     "file": "nj-cape-may-county-1",
+     "file": "nj-cape-may-county-v2-1",
      "w": 1600,
      "h": 1067,
      "alt": "Santa in a red suit with arms spread beside a silver Seashore Lines passenger car on a sunny day",
      "cap": "Santa beside one of the Seashore Lines' silver cars."
     },
     {
-     "file": "nj-cape-may-county-2",
+     "file": "nj-cape-may-county-v2-2",
      "w": 873,
      "h": 583,
      "max": 873,
@@ -311,7 +311,7 @@
      "cap": "Families wait trackside as the Santa Express pulls in."
     },
     {
-     "file": "nj-cape-may-county-3",
+     "file": "nj-cape-may-county-v2-3",
      "w": 900,
      "h": 506,
      "max": 900,
@@ -319,28 +319,28 @@
      "cap": "Christmas garland in a lounge car on the Santa Express."
     },
     {
-     "file": "nj-cape-may-county-4",
+     "file": "nj-cape-may-county-v2-4",
      "w": 2000,
      "h": 1124,
      "alt": "A blue and white locomotive by the small yellow Tuckahoe station, with the Tuckahoe water tower behind",
      "cap": "A Seashore Lines locomotive at Tuckahoe station."
     },
     {
-     "file": "nj-cape-may-county-5",
+     "file": "nj-cape-may-county-v2-5",
      "w": 2000,
      "h": 1124,
      "alt": "The Richland station sign and ticket office sign with an American flag, a blue locomotive in the background",
      "cap": "Richland station, the Santa Express's other boarding point."
     },
     {
-     "file": "nj-cape-may-county-6",
+     "file": "nj-cape-may-county-v2-6",
      "w": 2000,
      "h": 1333,
      "alt": "A blue Seashore Lines locomotive and a silver car crossing a road between snowy pine woods",
      "cap": "A Seashore Lines train crosses a road in the snow."
     },
     {
-     "file": "nj-cape-may-county-7",
+     "file": "nj-cape-may-county-v2-7",
      "w": 1344,
      "h": 1080,
      "alt": "Santa seated in a train car decorated with garland and lights, with a family gathered around him",
@@ -577,31 +577,31 @@
   "media": {
    "credit": "Woodstown Central Railroad",
    "credit_url": "https://woodstowncentral.com/",
-   "social": "nj-woodstown-social",
+   "social": "nj-woodstown-v2-social",
    "photos": [
     {
-     "file": "nj-woodstown-1",
+     "file": "nj-woodstown-v2-1",
      "w": 1600,
      "h": 800,
      "alt": "Santa waving to riders in a vintage car hung with garland, red bows and lights",
      "cap": "Santa makes his way through a decorated car."
     },
     {
-     "file": "nj-woodstown-2",
+     "file": "nj-woodstown-v2-2",
      "w": 1600,
      "h": 1200,
      "alt": "Santa leaning out of the open window of a dark green vintage passenger car",
      "cap": "Santa waves from the window of a vintage coach."
     },
     {
-     "file": "nj-woodstown-3",
+     "file": "nj-woodstown-v2-3",
      "w": 1600,
      "h": 1200,
      "alt": "Inside a restored vintage coach with rows of red velvet seats and a long center aisle",
      "cap": "Red velvet flip-over seats in a restored coach."
     },
     {
-     "file": "nj-woodstown-4",
+     "file": "nj-woodstown-v2-4",
      "w": 1800,
      "h": 720,
      "alt": "Green Woodstown Central diesel locomotive with a wreath, pulling passenger cars on a track through trees",

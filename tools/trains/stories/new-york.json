@@ -285,17 +285,17 @@
   "media": {
    "credit": "Adirondack Railroad",
    "credit_url": "https://adirondackrr.com/",
-   "social": "ny-utica-social",
+   "social": "ny-utica-v2-social",
    "photos": [
     {
-     "file": "ny-utica-1",
+     "file": "ny-utica-v2-1",
      "w": 1500,
      "h": 2000,
      "alt": "Aisle of a passenger car with red seats, blue-covered tables and garland along the luggage racks",
      "cap": "Red seats and blue-covered tables in a car trimmed with garland."
     },
     {
-     "file": "ny-utica-2",
+     "file": "ny-utica-v2-2",
      "w": 960,
      "h": 505,
      "max": 960,
@@ -303,35 +303,35 @@
      "cap": "Adirondack Railroad passenger cars in falling snow."
     },
     {
-     "file": "ny-utica-3",
+     "file": "ny-utica-v2-3",
      "w": 2000,
      "h": 1127,
      "alt": "The grand waiting room of Utica's Union Station with marble columns, wooden benches and a skylight ceiling",
      "cap": "Utica's Union Station, where the evening begins with an opening scene in the lobby."
     },
     {
-     "file": "ny-utica-4",
+     "file": "ny-utica-v2-4",
      "w": 1500,
      "h": 2000,
      "alt": "Long passenger car with striped seats facing tables covered in blue cloths, garland along the windows",
      "cap": "Seats facing tables in a car decorated with garland."
     },
     {
-     "file": "ny-utica-5",
+     "file": "ny-utica-v2-5",
      "w": 1500,
      "h": 2000,
      "alt": "Green and patterned seats facing each other across a small blue-covered table by a train window",
      "cap": "Facing seats around a small table by the window."
     },
     {
-     "file": "ny-utica-6",
+     "file": "ny-utica-v2-6",
      "w": 1500,
      "h": 2000,
      "alt": "Two pairs of tan seats facing each other across a small blue-covered table beside red curtains",
      "cap": "Tan seats around a small table, with red curtains at the windows."
     },
     {
-     "file": "ny-utica-7",
+     "file": "ny-utica-v2-7",
      "w": 2000,
      "h": 1500,
      "alt": "Lounge car with orange and blue armchairs, round metal side tables and large windows",
@@ -566,10 +566,10 @@
   "media": {
    "credit": "Arcade and Attica Railroad",
    "credit_url": "https://www.aarailroad.com/",
-   "social": "ny-arcade-social",
+   "social": "ny-arcade-v2-social",
    "photos": [
     {
-     "file": "ny-arcade-1",
+     "file": "ny-arcade-v2-1",
      "w": 1274,
      "h": 956,
      "max": 1274,
@@ -577,7 +577,7 @@
      "cap": "Riders head along the train toward the lit Arcade depot on a snowy night."
     },
     {
-     "file": "ny-arcade-2",
+     "file": "ny-arcade-v2-2",
      "w": 1274,
      "h": 956,
      "max": 1274,
@@ -585,7 +585,7 @@
      "cap": "The Arcade and Attica depot on Main Street, lit for Christmas in the snow."
     },
     {
-     "file": "ny-arcade-3",
+     "file": "ny-arcade-v2-3",
      "w": 1274,
      "h": 956,
      "max": 1274,
@@ -593,7 +593,7 @@
      "cap": "A vintage coach trimmed with garland for Christmas."
     },
     {
-     "file": "ny-arcade-4",
+     "file": "ny-arcade-v2-4",
      "w": 1274,
      "h": 956,
      "max": 1274,
@@ -601,7 +601,7 @@
      "cap": "The lit doorways between cars 311 and 312 on a winter night."
     },
     {
-     "file": "ny-arcade-5",
+     "file": "ny-arcade-v2-5",
      "w": 810,
      "h": 1080,
      "max": 810,
@@ -609,7 +609,7 @@
      "cap": "An Arcade and Attica diesel in the snow on a winter night."
     },
     {
-     "file": "ny-arcade-6",
+     "file": "ny-arcade-v2-6",
      "w": 1255,
      "h": 956,
      "max": 1255,
@@ -617,7 +617,7 @@
      "cap": "Snow-covered tracks and a caboose in the Arcade yard at night."
     },
     {
-     "file": "ny-arcade-7",
+     "file": "ny-arcade-v2-7",
      "w": 1280,
      "h": 709,
      "alt": "A small pink wooden station with a Curriers sign beside the tracks and an open car in summer",
@@ -779,45 +779,45 @@
   "media": {
    "credit": "Saratoga, Corinth and Hudson Railway",
    "credit_url": "https://corinthtrain.com/",
-   "social": "ny-corinth-social",
+   "social": "ny-corinth-v2-social",
    "photos": [
     {
-     "file": "ny-corinth-1",
+     "file": "ny-corinth-v2-1",
      "w": 1600,
      "h": 1066,
      "alt": "Green observation car with garland and lights on its back platform, Santa waving, in the snow",
      "cap": "Santa waves from the decorated back platform on a snowy day."
     },
     {
-     "file": "ny-corinth-2",
+     "file": "ny-corinth-v2-2",
      "w": 1600,
      "h": 1200,
      "alt": "Green and yellow diesel locomotive pulling a train along snowy tracks through the woods",
      "cap": "The train on a snow-covered line through the Adirondack woods."
     },
     {
-     "file": "ny-corinth-3",
+     "file": "ny-corinth-v2-3",
      "w": 1600,
      "h": 1000,
      "alt": "Small Corinth station building covered in colored lights at night, a locomotive and lit tree behind it",
      "cap": "The Corinth station lit up for Christmas after dark."
     },
     {
-     "file": "ny-corinth-4",
+     "file": "ny-corinth-v2-4",
      "w": 1600,
      "h": 1200,
      "alt": "Santa and a conductor on a covered open-air car with snow on the benches",
      "cap": "Santa and a conductor on the open-air car."
     },
     {
-     "file": "ny-corinth-5",
+     "file": "ny-corinth-v2-5",
      "w": 1600,
      "h": 1200,
      "alt": "Santa standing in the aisle of a coach decorated with garland and candy cane bows",
      "cap": "Santa in the aisle of a decorated coach."
     },
     {
-     "file": "ny-corinth-6",
+     "file": "ny-corinth-v2-6",
      "w": 1179,
      "h": 1228,
      "max": 1179,
@@ -845,7 +845,7 @@
       "Pick your seats when you book",
       "Private table for 4 is $200"
      ],
-     "photo": "ny-corinth-6",
+     "photo": "ny-corinth-v2-6",
      "photo_alt": "A First Class table with metal chairs in a car decorated for Christmas"
     },
     {
@@ -872,7 +872,7 @@
       "Roomy coach seats",
       "Lap tickets for ages 1 to 3"
      ],
-     "photo": "ny-corinth-5",
+     "photo": "ny-corinth-v2-5",
      "photo_alt": "Roomy dark coach seats in the Deluxe Coach decorated with garland and candy cane bows"
     },
     {
@@ -987,10 +987,10 @@
   "media": {
    "credit": "New York and Lake Erie Railroad",
    "credit_url": "https://nylerailroad.com/",
-   "social": "ny-gowanda-social",
+   "social": "ny-gowanda-v2-social",
    "photos": [
     {
-     "file": "ny-gowanda-1",
+     "file": "ny-gowanda-v2-1",
      "w": 828,
      "h": 686,
      "max": 828,
@@ -998,14 +998,14 @@
      "cap": "Locomotive 6764 wears a wreath for the Santa Express."
     },
     {
-     "file": "ny-gowanda-2",
+     "file": "ny-gowanda-v2-2",
      "w": 1728,
      "h": 1296,
      "alt": "The blue and yellow train at a snowy station platform with a crowd of passengers waiting beside it",
      "cap": "Passengers gather by the train at the depot on a snowy day."
     },
     {
-     "file": "ny-gowanda-3",
+     "file": "ny-gowanda-v2-3",
      "w": 960,
      "h": 640,
      "max": 960,
@@ -1013,7 +1013,7 @@
      "cap": "The train leaves a stone tunnel on the line."
     },
     {
-     "file": "ny-gowanda-4",
+     "file": "ny-gowanda-v2-4",
      "w": 960,
      "h": 640,
      "max": 960,
@@ -1021,14 +1021,14 @@
      "cap": "The New York and Lake Erie train in the woods."
     },
     {
-     "file": "ny-gowanda-5",
+     "file": "ny-gowanda-v2-5",
      "w": 1554,
      "h": 909,
      "alt": "Two blue and yellow locomotives reflected in still water beside the track under a cloudy sky",
      "cap": "New York and Lake Erie locomotives reflected in a pond."
     },
     {
-     "file": "ny-gowanda-6",
+     "file": "ny-gowanda-v2-6",
      "w": 1200,
      "h": 800,
      "max": 1200,
@@ -1217,31 +1217,31 @@
   "media": {
    "credit": "Cooperstown and Charlotte Valley Railroad",
    "credit_url": "https://www.cooperstowntrain.com/",
-   "social": "ny-milford-social",
+   "social": "ny-milford-v2-social",
    "photos": [
     {
-     "file": "ny-milford-1",
+     "file": "ny-milford-v2-1",
      "w": 2560,
      "h": 1920,
      "alt": "Santa handing a wrapped gift to riders at a table in a coach hung with red and green tinsel",
      "cap": "Santa hands out a gift in a decorated coach on the Santa Claus Express."
     },
     {
-     "file": "ny-milford-2",
+     "file": "ny-milford-v2-2",
      "w": 1356,
      "h": 1021,
      "alt": "Red and yellow striped diesel locomotives beside the yellow Milford depot on a sunny day",
      "cap": "Cooperstown and Charlotte Valley locomotives at the Milford depot."
     },
     {
-     "file": "ny-milford-3",
+     "file": "ny-milford-v2-3",
      "w": 2560,
      "h": 1706,
      "alt": "Black and yellow diesel locomotive pulling passenger cars through autumn woods with steam rising",
      "cap": "The train on the line through the woods in fall."
     },
     {
-     "file": "ny-milford-4",
+     "file": "ny-milford-v2-4",
      "w": 2027,
      "h": 1520,
      "alt": "Railroad track running past a trackside pavilion and fence toward wooded hills in fall color",

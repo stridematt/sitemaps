@@ -99,59 +99,59 @@
   "media": {
    "credit": "Grand Canyon Railway",
    "credit_url": "https://www.thetrain.com/",
-   "social": "az-williams-social",
+   "social": "az-williams-v2-social",
    "photos": [
     {
-     "file": "az-williams-1",
+     "file": "az-williams-v2-1",
      "w": 1920,
      "h": 1080,
      "alt": "A conductor and a chef with a lantern beside the dark blue train as a girl in pajamas hands over a golden ticket",
      "cap": "A golden ticket is checked beside the train before boarding."
     },
     {
-     "file": "az-williams-2",
+     "file": "az-williams-v2-2",
      "w": 2560,
      "h": 1439,
      "alt": "Aerial view of lit red buildings, a Christmas tree, Santa's sleigh and reindeer figures at night",
      "cap": "The railway's North Pole, lit up at night."
     },
     {
-     "file": "az-williams-3",
+     "file": "az-williams-v2-3",
      "w": 1450,
      "h": 875,
      "alt": "Two chefs holding trays of hot chocolate beside a conductor inside a coach hung with garland and lights",
      "cap": "Chefs bring trays of hot chocolate through a decorated coach."
     },
     {
-     "file": "az-williams-4",
+     "file": "az-williams-v2-4",
      "w": 1600,
      "h": 907,
      "alt": "A conductor with a lantern and two chefs greet a child holding out a golden ticket in the steam at night",
      "cap": "The conductor and chefs meet a young rider holding a golden ticket."
     },
     {
-     "file": "az-williams-5",
+     "file": "az-williams-v2-5",
      "w": 1920,
      "h": 1080,
      "alt": "Two smiling chefs and a conductor at the door of the train at night",
      "cap": "Chefs and the conductor wait at the train door."
     },
     {
-     "file": "az-williams-6",
+     "file": "az-williams-v2-6",
      "w": 1920,
      "h": 1080,
      "alt": "A chef holding a tray of cookies in a coach with garland and lights along the ceiling",
      "cap": "A chef brings cookies through the coach."
     },
     {
-     "file": "az-williams-7",
+     "file": "az-williams-v2-7",
      "w": 1450,
      "h": 875,
      "alt": "A chef holding open a large picture book for children in a coach with string lights",
      "cap": "A chef shows the pages of the story book to riders."
     },
     {
-     "file": "az-williams-8",
+     "file": "az-williams-v2-8",
      "w": 1600,
      "h": 907,
      "alt": "Santa sitting by a Christmas tree with a girl in pajamas holding a white polar bear toy",
@@ -508,38 +508,38 @@
   "media": {
    "credit": "Blazin' M Ranch",
    "credit_url": "https://blazinm.com/",
-   "social": "az-cottonwood-holiday-hoedown-social",
+   "social": "az-cottonwood-holiday-hoedown-v2-social",
    "photos": [
     {
-     "file": "az-cottonwood-holiday-hoedown-1",
+     "file": "az-cottonwood-holiday-hoedown-v2-1",
      "w": 1280,
      "h": 720,
      "alt": "A steam-style train covered in warm white and red Christmas lights passing under lighted arches at night",
      "cap": "A train covered in Christmas lights rolls under lighted arches at night."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-2",
+     "file": "az-cottonwood-holiday-hoedown-v2-2",
      "w": 2000,
      "h": 1125,
      "alt": "Red miniature steam locomotive and tender lettered Dream West Express on a track beside a wooden fence",
      "cap": "The ranch's red Dream West Express train in daylight."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-3",
+     "file": "az-cottonwood-holiday-hoedown-v2-3",
      "w": 1600,
      "h": 1067,
      "alt": "Santa in a red suit pointing upward in front of a snowy mountain and cabin backdrop",
      "cap": "Santa in front of a snowy North Pole scene at Blazin' M Ranch."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-4",
+     "file": "az-cottonwood-holiday-hoedown-v2-4",
      "w": 1600,
      "h": 900,
      "alt": "An actor dressed as an elf in a toy workshop set with signs about mischief and Christmas spirit",
      "cap": "An elf in a toy workshop set."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-5",
+     "file": "az-cottonwood-holiday-hoedown-v2-5",
      "w": 1221,
      "h": 643,
      "max": 1221,
@@ -547,7 +547,7 @@
      "cap": "Two elves from the Holiday Hoedown show in their workshop set."
     },
     {
-     "file": "az-cottonwood-holiday-hoedown-6",
+     "file": "az-cottonwood-holiday-hoedown-v2-6",
      "w": 1600,
      "h": 901,
      "alt": "A performer in a red Santa dress and hat beside a North Pole Beach sign on a snowy backdrop",
