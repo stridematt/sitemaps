@@ -1729,8 +1729,8 @@ var TR_PK_CSS = `<style id="rtt-pk-css">.rtt-pk{margin:18px 0 26px;padding:20px 
 .rtt-pk__sum small{display:block;font-size:13px;color:#6b5d52}
 a.rtt-pk__btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 16px/1.2 "Nunito",sans-serif;box-shadow:0 6px 16px rgba(200,16,46,.28);transition:transform .15s,box-shadow .15s}
 a.rtt-pk__btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(200,16,46,.32)}
-.rtt-pk__more{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px}
-.rtt-pk__sec{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #e2d3c0;background:#fff;color:#2b2622;cursor:pointer;font:800 14px/1.2 "Nunito",sans-serif}
+.rtt-pk__more{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:420px}.rtt-pk__more .rtt-shm,.rtt-pk__more .rtt-pk__msg{grid-column:1/-1}
+.rtt-pk__sec{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 10px;white-space:nowrap;border-radius:999px;border:2px solid #e2d3c0;background:#fff;color:#2b2622;cursor:pointer;font:800 14px/1.2 "Nunito",sans-serif}
 .rtt-pk__sec:hover{border-color:#c9b39a}.rtt-pk__sec:disabled{opacity:.5;cursor:not-allowed}.rtt-pk__sec:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
 .rtt-pk__msg{flex:1 1 100%;margin:0!important;font:600 13px/1.4 "Nunito",sans-serif!important;color:#2f5d46}.rtt-pk__msg:empty{display:none}
 .rtt-pk__note{flex:1 1 100%;margin:0!important;font:500 12px/1.45 "Nunito",sans-serif!important;color:#6b5d52}
@@ -1742,7 +1742,7 @@ function lab(b){return b.getAttribute("data-label")}
 function tm(hm){var p=hm.split(":"),h=+p[0],m=p[1],pm=h>=12;h=h%12||12;return h+(m!=="00"?":"+m:"")+(pm?" pm":" am")}
 function rove(g){if(!g)return;var bs=[].slice.call(g.querySelectorAll("[role=radio]")),on=bs.filter(function(b){return b.getAttribute("aria-checked")==="true"&&!b.disabled})[0]||bs.filter(function(b){return !b.disabled})[0];bs.forEach(function(b){b.tabIndex=b===on?0:-1})}
 function show(){rove(days[0]&&days[0].closest("[role=radiogroup]"));rove(box);var dl=sel.d?lab(sel.d):"",txt=dl+(sel.t?" at "+tm(sel.t):"");sum.innerHTML=sel.d?("Your train: <b>"+txt+"</b><small>"+(sel.t?"Choose this day and time on the railroad's page.":"Now pick a departure.")+"</small>"):"Pick a day to see its departures.";
-bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textContent="Your train: "+txt}var cb=R.querySelector("[data-pk-cal]");if(cb){cb.disabled=!sel.t;cb.title=sel.t?"":"Pick a departure first"}}
+bt=document.querySelector("[data-sb] [data-pk-bar]");if(bt&&sel.t){bt.textContent="Your train: "+txt}R.setAttribute("data-sel-d",sel.d?sel.d.getAttribute("data-d"):"");R.setAttribute("data-sel-t",sel.t||"");R.setAttribute("data-sel-label",sel.t?txt:"");if(sel.shared&&sel.t){sum.innerHTML="Shared with you: <b>"+txt+"</b><small>This is the train you were sent. Get tickets on the railroad&rsquo;s page.</small>"}}
 function times(b){var ts=(b.getAttribute("data-t")||"").split(",").filter(Boolean),past=(b.getAttribute("data-past")||"").split(",");box.innerHTML="";sel.t=null;
 if(!ts.length){box.innerHTML='<p class="rtt-pk__note">This day has no fixed departures listed. Check the railroad\\'s calendar.</p>';show();return}
 ts.forEach(function(hm){var x=document.createElement("button");x.type="button";x.className="rtt-pk__time";x.setAttribute("role","radio");x.setAttribute("aria-checked","false");x.textContent=tm(hm);x.setAttribute("data-hm",hm);if(past.indexOf(hm)>-1){x.disabled=true;x.title="Already left"}box.appendChild(x)});show()}
@@ -1751,23 +1751,8 @@ R.addEventListener("click",function(e){var d=e.target.closest(".rtt-pk__day");if
 var t=e.target.closest(".rtt-pk__time");if(t&&!t.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===t?"true":"false")});sel.t=t.getAttribute("data-hm");show();try{window.gtag&&gtag("event","train_pick_time",{ride:ride,day:sel.d.getAttribute("data-d"),time:sel.t})}catch(e2){}}});
 R.addEventListener("keydown",function(e){var b=e.target.closest&&e.target.closest("[role=radio]");if(!b)return;var g=b.closest("[role=radiogroup]"),bs=[].slice.call(g.querySelectorAll("[role=radio]")).filter(function(x){return !x.disabled}),i=bs.indexOf(b),k=e.key,n=null;if(k==="ArrowRight"||k==="ArrowDown")n=bs[(i+1)%bs.length];else if(k==="ArrowLeft"||k==="ArrowUp")n=bs[(i-1+bs.length)%bs.length];else if(k==="Home")n=bs[0];else if(k==="End")n=bs[bs.length-1];if(!n)return;e.preventDefault();n.click();var f=g===box?box.querySelector('[aria-checked="true"]'):n;(f||n).focus()});
 document.addEventListener("click",function(e){var a=e.target.closest("[data-pk-go],[data-pk-bar-go]");if(a)try{window.gtag&&gtag("event","train_ticket_click",{ride:ride,day:sel.d?sel.d.getAttribute("data-d"):"",time:sel.t||"",from:a.hasAttribute("data-pk-bar-go")?"bar":"picker"})}catch(e3){}});
-var msg=R.querySelector("[data-pk-msg]");function say(x){if(msg){msg.textContent=x}}
-function utc(d,hm,tz){var p=d.split("-").map(Number),q=hm.split(":").map(Number),g=Date.UTC(p[0],p[1]-1,p[2],q[0],q[1]);try{var f=new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(g)),o={};f.forEach(function(x){o[x.type]=x.value});var seen=Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute);return new Date(g-(seen-g))}catch(e){return new Date(g)}}
-function ics(x){return x.toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/,"")}
-function esc(x){return String(x).replace(/[\\\\,;]/g,function(c){return"\\\\"+c}).replace(/\\n/g,"\\\\n")}
-R.addEventListener("click",function(e){var sh=e.target.closest("[data-pk-share]"),ca=e.target.closest("[data-pk-cal]");if(!sh&&!ca)return;
-var name=R.getAttribute("data-name"),url=R.getAttribute("data-url"),when=sel.d?lab(sel.d)+(sel.t?" at "+tm(sel.t):""):"";
-if(sh){var u=url+"?utm_source=share&utm_medium=family&utm_campaign=train",text=(when?"Want to do this? "+name+", "+when+".":"Want to do this? "+name+".");try{window.gtag&&gtag("event","train_share",{ride:ride,day:sel.d?sel.d.getAttribute("data-d"):"",time:sel.t||""})}catch(x){}
-if(navigator.share){navigator.share({title:name,text:text,url:u}).catch(function(){});return}
-if(/iPhone|iPad|Android/i.test(navigator.userAgent)){location.href="sms:?&body="+encodeURIComponent(text+" "+u);return}
-if(navigator.clipboard){navigator.clipboard.writeText(text+" "+u).then(function(){say("Link copied. Paste it into a text or email.")},function(){say(u)})}else say(u);return}
-if(ca&&sel.t){var tz=R.getAttribute("data-tz"),a=utc(sel.d.getAttribute("data-d"),sel.t,tz),b=new Date(a.getTime()+(+R.getAttribute("data-min")||60)*60000),loc=R.getAttribute("data-loc"),
-desc="Arrive about 30 minutes early to park and pick up tickets. Train details: "+url,
-body=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rally Takes the Train//Christmas trains//EN","BEGIN:VEVENT","UID:"+ride+"-"+sel.d.getAttribute("data-d")+"-"+sel.t.replace(":","")+"@rallytakesthetrain.com","DTSTAMP:"+ics(new Date()),"DTSTART:"+ics(a),"DTEND:"+ics(b),"SUMMARY:"+esc(name),"LOCATION:"+esc(loc),"DESCRIPTION:"+esc(desc),"URL:"+url,"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+esc(name),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\\r\\n");
-try{window.gtag&&gtag("event","train_add_calendar",{ride:ride,day:sel.d.getAttribute("data-d"),time:sel.t})}catch(x){}
-var blob=new Blob([body],{type:"text/calendar;charset=utf-8"}),l=document.createElement("a");l.href=URL.createObjectURL(blob);l.download=ride+"-"+sel.d.getAttribute("data-d")+".ics";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove()},1500);
-say("Added to your downloads: open the file to save it to your calendar. Booking still happens on the railroad's page.")}});
-var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=first;times(first)}})();</script>`;
+var first=R.querySelector('.rtt-pk__day[aria-checked="true"]');if(first){sel.d=first;times(first)}
+try{var Q=new URLSearchParams(location.search),qd=(Q.get("d")||"").replace(/[^0-9-]/g,""),qt=(Q.get("t")||"").replace(/[^0-9:]/g,""),db=qd&&R.querySelector('.rtt-pk__day[data-d="'+qd+'"]');if(db&&!db.disabled){day(db,0);var tb=qt&&box.querySelector('[data-hm="'+qt+'"]');if(tb&&!tb.disabled){[].forEach.call(box.children,function(x){x.setAttribute("aria-checked",x===tb?"true":"false")});sel.t=qt;sel.shared=1;show()}}}catch(e){}})();</script>`;
 function trPicker(t, byDay, day, tiers, st) {
   const L = trLocal(t.tz), entries = [...byDay.entries()].slice(0, 60);
   const firstOpen = entries.find(([, o]) => !o.sold);
@@ -1780,12 +1765,12 @@ function trPicker(t, byDay, day, tiers, st) {
   const firstTimes = firstOpen ? firstOpen[1].ts.map((hm) => `<button type="button" class="rtt-pk__time" role="radio" aria-checked="false" data-hm="${hm}"${pastOf(firstOpen[0], firstOpen[1].ts).includes(hm) ? " disabled" : ""}>${trTime(hm)}</button>`).join("") : "";
   const rr = trEsc(trClip(t.railroad, 40));
   const sub = [`${trPlural(nDeps, "departure")} on ${trPlural(entries.filter(([, o]) => !o.sold).length, "day")} left`, from ? `from $${from % 1 ? from.toFixed(2) : from}` : "", st.k === "sold" ? "sold out for now" : ""].filter(Boolean).join(" · ");
-  return `${TR_PK_CSS}<section class="rtt-pk" id="tr-pick" data-pk data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}" data-tz="${trEsc(t.tz || "America/New_York")}" data-min="${+t.minutes || 60}" data-loc="${trEsc(trCalLoc(t))}" data-url="${trEsc(TR_SITE + t.page)}" aria-labelledby="tr-dates">
+  return `${TR_PK_CSS}<section class="rtt-pk" id="tr-pick" data-pk data-ride="${trEsc(t.id)}" aria-labelledby="tr-dates">
 <p class="rtt-pk__eb">Pick your Christmas train</p><h2 class="rtt-pk__h" id="tr-dates">${trEsc(trV(t, "pkh", [`Pick a ${t.town || "train"} day and time`, `When to ride ${trShortName(t)}`, `${t.town ? t.town + " departures" : "Departures"}, day by day`, `Your ${t.town ? t.town + " " : ""}train: day, then time`]))}</h2><p class="rtt-pk__sub">${sub}</p>
 <p class="rtt-pk__lbl"><i>1</i>Pick a day</p><div class="rtt-pk__days" role="radiogroup" aria-label="Day">${entries.map(dayBtn).join("")}</div>
 <p class="rtt-pk__lbl"><i>2</i>Pick a departure</p><div class="rtt-pk__times" role="radiogroup" aria-label="Departure time">${firstTimes}</div>
 <div class="rtt-pk__go"><p class="rtt-pk__sum" data-pk-sum aria-live="polite">${firstOpen ? `Your train: <b>${trEsc(label(firstOpen[0]))}</b><small>Now pick a departure.</small>` : "Pick a day to see its departures."}</p><a class="rtt-pk__btn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-pk-go>${st.k === "sold" ? "Check for returned seats" : "Get tickets"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${rr} (opens in a new tab)</span></a>
-<div class="rtt-pk__more"><button type="button" class="rtt-pk__sec" data-pk-share><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Send to someone</button><button type="button" class="rtt-pk__sec" data-pk-cal disabled><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add to calendar</button><p class="rtt-pk__msg" data-pk-msg role="status" aria-live="polite"></p></div>
+<div class="rtt-pk__more"><button type="button" class="rtt-pk__sec" data-pk-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button><button type="button" class="rtt-pk__sec" data-pk-cal aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Add to calendar</button></div>
 ${t.fhdn ? "" : `<p class="rtt-pk__note">${trV(t, "pkn", [`${rr} sells these tickets; Rally does not. Pick the same day and time on its page, which opens in a new tab.`, `Booking happens on ${rr}&rsquo;s own site (new tab). Choose this day and departure again there.`, `You buy from ${rr} directly. In the new tab, select the same date and train time.`, t.fhdn ? `${rr} sells every seat through FareHarbor. Match the day and time on its booking page (new tab).` : `Rally takes no cut: ${rr} sells every seat. Match the day and time on its booking page (new tab).`])}</p>`}</div>
 </section>${TR_PK_JS}`;
 }
@@ -2524,18 +2509,26 @@ function trTixBox(t, day, tix, o) {
   // Dec 7 2026 (Matt: next level conversion): the ticket button sits in the box, so a phone reader sees it on the first
   // or second screen instead of below the photos, plus a link down to the day and time picker
   o = o || {}; const sold = o.st && o.st.k === "sold", rr = trEsc(trClip(t.railroad || "the railroad", 40));
-  const go = t.book ? `<div class="rtt-rp__tixgo"><a class="rtt-rp__tixbtn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-tixbox-go>${sold ? "Check for returned seats" : "Get tickets"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${rr} (opens in a new tab)</span></a>${o.pick ? `<a class="rtt-rp__tixalt" href="#tr-dates">Pick a day and time first</a>` : ""}</div>` : "";
+  const go = t.book ? `<div class="rtt-rp__tixgo"><a class="rtt-rp__tixbtn" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-tixbox-go>${sold ? "Check for returned seats" : "Get tickets"}<span aria-hidden="true">→</span><span class="rtt-tr-sr"> from ${rr} (opens in a new tab)</span></a></div>` : "";
   return `<section class="rtt-rp__tix" aria-labelledby="tr-tix" style="margin:14px 0 6px;padding:14px 18px;border-radius:16px;background:#fbf3e6;border:1px solid rgba(43,38,34,.08)"><h2 id="tr-tix" style="margin:0 0 6px!important;font:800 19px/1.3 'Nunito',sans-serif;color:#2b2622">${trEsc(trTixName(t))} tickets and prices</h2><p class="rtt-rp__tixa" style="margin:0!important;font:500 16px/1.55 'Nunito',sans-serif;color:#2b2622">${trEsc(tix[1])}</p>${go}</section>`;
 }
 // Dec 7 2026: a ticket bar on phones once the reader has scrolled past the ticket button. It stays out of the way while
 // any other ticket button is on screen, sits above an ad bar fixed to the bottom, and is a real, labelled link for
 // screen readers (hidden, not just invisible, while it is off). The day and time picker writes the chosen train into it.
+// Dec 7 2026 (Matt: "10x10 next level"): chips that jump to each part of a long page (Google can show them as "Jump to"
+// links); a section inside a closed drop-down opens on the way
+function trJumpNav(t, own, o) {
+  const L = [o.tix && ["tr-tix", "Prices"], o.pick && ["tr-dates", "Pick a time"], own && own.seats && (own.seats.cards || []).length && ["tr-seats", "Seats"],
+    own && own.expect && (own.expect.steps || []).length && ["tr-expect", "What to expect"], own && own.media && ((own.media.photos || []).length || own.media.video) && ["tr-md", "Photos"], o.faq && ["tr-qa", "Questions"]].filter(Boolean);
+  if (L.length < 3) return "";
+  return `<nav class="rtt-jn" aria-label="On this page"><ul role="list">${L.map(([id, l]) => `<li><a href="#${id}" data-jn>${l}</a></li>`).join("")}</ul></nav><script id="rtt-jn-js">(function(){if(window.__rttJn)return;window.__rttJn=1;document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-jn]");if(!a)return;var el=document.getElementById(a.getAttribute("href").slice(1));if(!el)return;var d=el.closest("details");if(d&&!d.open)d.open=true;e.preventDefault();el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});try{history.replaceState(null,"","#"+el.id)}catch(x){}el.setAttribute("tabindex","-1");el.focus({preventScroll:true})})})();</script>`;
+}
 // Dec 7 2026 (Matt: bold new look): the railroad's first photo across the top of the page. Tapping it opens the photo
 // viewer (with its Get tickets button); it is the page's largest image, so it loads first
 function trRideHero(t, m) {
   const x = m && (m.photos || [])[0]; if (!x) return "";
   const b = trMediaBig(x), cr = m.credit || t.railroad, n = (m.photos || []).length + (m.video ? 1 : 0);
-  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(cr)}</figcaption></figure>`;
+  return `<figure class="rtt-rh"><button type="button" class="rtt-rh__btn" data-md-hero aria-label="Open ${n > 1 ? `all ${n} photos and video` : "the photo"}: ${trEsc(x.alt)}"><picture><source type="image/webp" srcset="${trMediaUrl(x.file, 640, "webp")} 640w, ${trMediaUrl(x.file, b, "webp")} ${b}w" sizes="(max-width:760px) 100vw, 780px"><img class="rtt-rh__img" src="${trMediaUrl(x.file, b, "jpg")}" srcset="${trMediaUrl(x.file, 640, "jpg")} 640w, ${trMediaUrl(x.file, b, "jpg")} ${b}w" sizes="(max-width:760px) 100vw, 780px" width="${b}" height="${Math.round(b * x.h / x.w)}" alt="${trEsc(x.alt)}" fetchpriority="high" decoding="async"></picture>${n > 1 ? `<span class="rtt-rh__n" aria-hidden="true">${n} photos and video</span>` : ""}</button><figcaption class="rtt-rh__cr">Photo: ${trEsc(cr)}</figcaption><button type="button" class="rtt-rh__share" data-share aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Share</button></figure>`;
 }
 // Dec 7 2026: price, next train and the ticket button right under the title, on the first screen of a phone
 function trHeroGo(t, day, st) {
@@ -2558,6 +2551,75 @@ function trExpectLd(x, url, t) {
   return { "@type": "HowTo", "@id": url + "#expect", name: x.title ? `${x.title}: ${trShortName(t)}` : `What to expect on ${trShortName(t)}`, ...(x.intro ? { description: x.intro } : {}), ...(t.minutes ? { totalTime: `PT${Math.round(+t.minutes + 30)}M` } : {}),
     step: x.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.h, text: `${s.when}: ${s.p}`, url: url + "#tr-expect" })) };
 }
+// Dec 7 2026 (Matt: make sharing and the calendar better): one element carries what a shared message and a calendar
+// event need; TR_SHARE turns the Share and Add to calendar buttons into small menus (the phone's own share sheet when
+// there is one), and a shared link opens the page with the same train picked (?d=&t=, read by the picker)
+function trShareMeta(t, own) {
+  const town = String(t.town || "").split(" to ")[0], fp = trFromPrice(t);
+  const pitch = (own && own.share_pitch) || "";
+  return `<div hidden data-rmeta data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}" data-place="${trEsc(town ? `${town}, ${t.st}` : t.st || "")}" data-tz="${trEsc(t.tz || "America/New_York")}" data-min="${+t.minutes || 60}" data-loc="${trEsc(trCalLoc(t))}" data-url="${trEsc(TR_SITE + t.page)}" data-book="${trEsc(t.book || "")}" data-from="${fp ? trEsc(`From ${trMoney(fp)}`) : t.free ? "Free" : ""}" data-pitch="${trEsc(pitch)}"></div><div class="rtt-toast" role="status" aria-live="polite" data-toast></div>${TR_SHARE}`;
+}
+var TR_SHARE = `<style id="rtt-share-css">.rtt-rh__share{position:absolute;top:12px;right:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.95);color:#2b2622;cursor:pointer;font:800 14px/1 "Nunito",sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.2)}
+.rtt-rh__share:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
+.rtt-shm{position:relative;z-index:30;display:grid;gap:6px;margin:8px 0 4px;padding:10px;border-radius:16px;background:#fff;border:2px solid #eadfcf;box-shadow:0 12px 30px rgba(43,38,34,.16);min-width:240px;max-width:340px}
+.rtt-rh .rtt-shm{position:absolute;top:58px;right:12px;margin:0}
+.rtt-shm__h{margin:0 4px 2px!important;font:800 13px/1.3 "Nunito",sans-serif!important;color:#6b5d52}
+.rtt-shm a,.rtt-shm button{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 12px;border-radius:10px;cursor:pointer;color:#2b2622!important;font:700 15px/1.2 "Nunito",sans-serif;text-decoration:none!important}
+.rtt-shm a:hover,.rtt-shm button:hover{background:#f6f1e8}.rtt-shm a:focus-visible,.rtt-shm button:focus-visible{outline:3px solid #b8322a;outline-offset:-2px}
+.rtt-shm i{flex:0 0 28px;height:28px;border-radius:8px;display:grid;place-items:center;font:800 12px/1 "Nunito",sans-serif;font-style:normal;color:#fff;background:#2b2622}
+.rtt-toast{position:fixed;left:16px;right:16px;margin:0 auto;width:fit-content;bottom:calc(96px + env(safe-area-inset-bottom));z-index:9500;max-width:420px;visibility:hidden;padding:12px 18px;border-radius:14px;background:#2f5d46;color:#fff;font:700 14px/1.4 "Nunito",sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}
+.rtt-toast.is-on{opacity:1;visibility:visible}@media (min-width:761px){.rtt-toast{bottom:24px}}
+@media (prefers-reduced-motion:reduce){.rtt-toast{transition:none}}</style>
+<script id="rtt-share-js">(function(){var M=document.querySelector("[data-rmeta]");if(!M||window.__rttShare)return;window.__rttShare=1;
+function g(k){return M.getAttribute("data-"+k)||""}var ride=g("ride"),T=document.querySelector("[data-toast]"),tt;
+function toast(x){if(!T)return;T.textContent=x;T.classList.add("is-on");clearTimeout(tt);tt=setTimeout(function(){T.classList.remove("is-on")},3200)}
+function ga(n,o){o.ride=ride;try{window.gtag&&gtag("event",n,o)}catch(e){}}
+function pick(){var R=document.querySelector("[data-pk]");return R?{d:R.getAttribute("data-sel-d"),t:R.getAttribute("data-sel-t"),label:R.getAttribute("data-sel-label")}:{}}
+function link(src){var p=pick(),q=[];if(p.d&&p.t){q.push("d="+p.d,"t="+encodeURIComponent(p.t))}q.push("utm_source="+src,"utm_medium=share","utm_campaign=train");return g("url")+"?"+q.join("&")}
+function msg(){var p=pick(),w=p.label?" on "+p.label:"",bits=["Want to do this? "+g("name")+" in "+g("place")+w+"."];if(g("pitch"))bits.push(g("pitch"));if(g("from"))bits.push(g("from")+".");return bits.join(" ")}
+var touch=matchMedia("(pointer:coarse)").matches,open=null;
+function closeM(){if(open){open.m.remove();open.b.setAttribute("aria-expanded","false");open=null}}
+function menu(b,title,items){closeM();var m=document.createElement("div");m.className="rtt-shm";m.setAttribute("role","group");m.setAttribute("aria-label",title);m.innerHTML='<p class="rtt-shm__h">'+title+"</p>";items.forEach(function(x){var e=document.createElement(x.href?"a":"button");if(x.href){e.href=x.href;if(x.blank){e.target="_blank";e.rel="noopener"}if(x.dl)e.download=x.dl}else e.type="button";e.innerHTML='<i aria-hidden="true" style="background:'+x.c+'">'+x.k+"</i>"+x.t+(x.blank?'<span class="rtt-tr-sr"> (opens in a new tab)</span>':"");e.addEventListener("click",function(ev){x.go&&x.go(ev);setTimeout(closeM,60)});m.appendChild(e)});
+var host=b.closest(".rtt-rh")||null;if(host)host.appendChild(m);else b.insertAdjacentElement("afterend",m);b.setAttribute("aria-expanded","true");open={m:m,b:b};var f=m.querySelector("a,button");f&&f.focus()}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&open){var b=open.b;closeM();b.focus()}});
+document.addEventListener("click",function(e){if(open&&!open.m.contains(e.target)&&!open.b.contains(e.target))closeM()});
+function share(b){if(open&&open.b===b){closeM();return}var text=msg();
+if(navigator.share&&touch){navigator.share({title:g("name"),text:text,url:link("native")}).then(function(){ga("train_share",{method:"native"})}).catch(function(){});return}
+var items=[{k:"<svg viewBox=\\"0 0 24 24\\" width=\\"16\\" height=\\"16\\"><path d=\\"M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\"/></svg>",c:"#2b2622",t:"Copy link",go:function(){var u=link("copy"),done=function(){toast("Link copied. Paste it into a text or email.")};if(navigator.clipboard)navigator.clipboard.writeText(text+" "+u).then(done,function(){toast(u)});else toast(u);ga("train_share",{method:"copy"})}}];
+if(touch)items.push({k:"<svg viewBox=\\"0 0 24 24\\" width=\\"16\\" height=\\"16\\"><path d=\\"M4 5h16v11H9l-5 4z\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linejoin=\\"round\\"/></svg>",c:"#2f5d46",t:"Text message",href:"sms:?&body="+encodeURIComponent(text+" "+link("sms")),go:function(){ga("train_share",{method:"sms"})}});
+items.push({k:"<svg viewBox=\\"0 0 24 24\\" width=\\"16\\" height=\\"16\\"><path d=\\"M3 6h18v12H3zM3 7l9 6 9-6\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linejoin=\\"round\\"/></svg>",c:"#b4441a",t:"Email",href:"mailto:?subject="+encodeURIComponent(g("name")+(pick().label?", "+pick().label:""))+"&body="+encodeURIComponent(text+"\\n\\n"+link("email")),go:function(){ga("train_share",{method:"email"})}});
+items.push({k:"W",c:"#1f8f4e",t:"WhatsApp",href:"https://wa.me/?text="+encodeURIComponent(text+" "+link("whatsapp")),blank:1,go:function(){ga("train_share",{method:"whatsapp"})}});
+menu(b,"Send this train to someone",items)}
+function utc(d,hm,tz){var p=d.split("-").map(Number),q=hm.split(":").map(Number),x=Date.UTC(p[0],p[1]-1,p[2],q[0],q[1]);try{var o={};new Intl.DateTimeFormat("en-US",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}).formatToParts(new Date(x)).forEach(function(z){o[z.type]=z.value});return new Date(x-(Date.UTC(+o.year,+o.month-1,+o.day,+o.hour%24,+o.minute)-x))}catch(e){return new Date(x)}}
+function z(x){return x.toISOString().replace(/[-:]/g,"").replace(/\\.\\d{3}/,"")}
+function esc(x){return String(x).replace(/[\\\\,;]/g,function(c){return"\\\\"+c}).replace(/\\n/g,"\\\\n")}
+function cal(b){if(open&&open.b===b){closeM();return}var p=pick();if(!p.t){toast("Pick a departure first, then add it to your calendar.");var R=document.querySelector("[data-pk]"),f=R&&(R.querySelector(".rtt-pk__time:not(:disabled)")||R.querySelector(".rtt-pk__day:not(:disabled)"));if(f){f.scrollIntoView({block:"center",behavior:"smooth"});f.focus({preventScroll:true})}return}
+var a=utc(p.d,p.t,g("tz")),e=new Date(a.getTime()+(+g("min")||60)*60000),title=g("name")+" ("+g("place")+")",bk=g("book"),
+det="Arrive about 30 minutes early to park and pick up tickets."+(bk?"\\nNot booked yet? Tickets: "+bk:"")+"\\nTrain details: "+g("url"),
+ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Rally Takes the Train//Christmas trains//EN","METHOD:PUBLISH","BEGIN:VEVENT","UID:"+ride+"-"+p.d+"-"+p.t.replace(":","")+"@rallytakesthetrain.com","DTSTAMP:"+z(new Date()),"DTSTART:"+z(a),"DTEND:"+z(e),"SUMMARY:"+esc(title),"LOCATION:"+esc(g("loc")),"DESCRIPTION:"+esc(det),"URL:"+g("url"),"BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+esc(title),"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\\r\\n"),
+gUrl="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(title)+"&dates="+z(a)+"/"+z(e)+"&details="+encodeURIComponent(det)+"&location="+encodeURIComponent(g("loc")),
+oUrl="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&subject="+encodeURIComponent(title)+"&startdt="+a.toISOString()+"&enddt="+e.toISOString()+"&body="+encodeURIComponent(det)+"&location="+encodeURIComponent(g("loc")),
+file=ride+"-"+p.d+".ics",blob=URL.createObjectURL(new Blob([ics],{type:"text/calendar;charset=utf-8"}));
+menu(b,"Add "+p.label+" to your calendar",[{k:"A",c:"#2b2622",t:"Apple Calendar",href:blob,dl:file,go:function(){ga("train_add_calendar",{type:"ics_apple"});toast("Opening your calendar. Booking still happens on the railroad's page.")}},{k:"G",c:"#1a73e8",t:"Google Calendar",href:gUrl,blank:1,go:function(){ga("train_add_calendar",{type:"google"})}},{k:"O",c:"#0f6cbd",t:"Outlook",href:oUrl,blank:1,go:function(){ga("train_add_calendar",{type:"outlook"})}},{k:"<svg viewBox=\\"0 0 24 24\\" width=\\"16\\" height=\\"16\\"><path d=\\"M12 4v11M7 10l5 5 5-5M5 20h14\\" fill=\\"none\\" stroke=\\"#fff\\" stroke-width=\\"2.2\\" stroke-linecap=\\"round\\" stroke-linejoin=\\"round\\"/></svg>",c:"#6b5d52",t:"Other calendar (.ics file)",href:blob,dl:file,go:function(){ga("train_add_calendar",{type:"ics"});toast("Saved. Open the file to add it to your calendar.")}}])}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-share],[data-pk-share]");if(b){e.preventDefault();share(b);return}var c=e.target.closest&&e.target.closest("[data-pk-cal]");if(c){e.preventDefault();cal(c)}});
+})();</script>`;
+// Dec 7 2026 (Matt: keep families on the site while they book): FareHarbor's own Lightframe, the booking overlay FHDN
+// affiliates are given. The script loads after the page (or on the first tap) and only our FareHarbor booking links
+// open in it; the referral tags ride in the link, so the commission is tracked as before. Until it loads, a link opens
+// FareHarbor in a new tab as it always did. Wider screens only: on a phone FareHarbor replaces the page instead of
+// opening an overlay, and its close button does not come back (tested Dec 7), so phones keep the new tab, which leaves
+// the ride page open behind it. A ride turns it on with "lightframe": true in its story.
+var TR_LF = `<script id="rtt-lf-js">(function(){if(window.__rttLf)return;window.__rttLf=1;
+var SEL='a[href*="fareharbor.com/embeds/book/"]',started=0,ride=(document.querySelector("[data-tr-ride]")||{getAttribute:function(){return""}}).getAttribute("data-tr-ride");
+if(!document.querySelector(SEL)||!matchMedia("(min-width:761px)").matches)return;
+function setup(){if(!window.FH||!FH.autoLightframe)return;[].forEach.call(document.querySelectorAll(SEL),function(a){a.classList.add("rtt-fhlf")});
+FH.autoLightframe({className:"rtt-fhlf",callback:function(a){var d=document.querySelector("dialog[open]");if(d)d.close();
+var from=a.hasAttribute("data-sb-go")?"sticky_bar":a.hasAttribute("data-tix-go")?"hero":a.hasAttribute("data-tixbox-go")?"tix_box":a.hasAttribute("data-seat-go")?"seat_card":a.hasAttribute("data-pk-go")?"picker":a.hasAttribute("data-md-go")?"photo_modal":"link",R=document.querySelector("[data-pk]"),o={ride:ride,from:from,lightframe:"overlay"};
+if(a.getAttribute("data-seat"))o.seat=a.getAttribute("data-seat");if(R&&R.getAttribute("data-sel-d")){o.day=R.getAttribute("data-sel-d");o.time=R.getAttribute("data-sel-t")||""}
+try{if(window.gtag){gtag("event","train_ticket_click",Object.assign({transport_type:"beacon"},o));gtag("event","train_lightframe_open",o)}}catch(e){}}})}
+function go(){if(started)return;started=1;if(window.FH){setup();return}var s=document.createElement("script");s.src="https://fareharbor.com/embeds/api/v1/";s.async=true;s.onload=setup;document.body.appendChild(s)}
+["pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,go,{once:true,passive:true})});
+if("requestIdleCallback" in window)requestIdleCallback(go,{timeout:4000});else setTimeout(go,2500)})();</script>`;
 // the calendar event's place: station, street when known, then the town (once)
 function trCalLoc(t) {
   const town = String(t.town || "").split(" to ")[0], st0 = String(t.station || ""), street = trAddress(t).streetAddress || "";
@@ -2575,7 +2637,7 @@ function trSeatsHtml(t, sc, st) {
 <p class="rtt-st__who">${trEsc(c.who || "")}</p>${(c.facts || []).length ? `<ul class="rtt-st__f">${c.facts.map((f) => `<li>${trEsc(f)}</li>`).join("")}</ul>` : ""}
 <a class="rtt-st__go" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-seat-go data-seat="${trEsc(c.name)}">${sold ? "Check for returned seats" : `Book ${trEsc(c.short || c.name)}`}<span aria-hidden="true" class="rtt-st__ar">→</span><span class="rtt-tr-sr"> (opens in a new tab)</span></a></div></li>`;
   };
-  return `<section class="rtt-st" aria-labelledby="tr-seats"><h2 class="rtt-st__h" id="tr-seats">${trEsc(sc.title || "Which seats to book")}</h2>${sc.note ? `<p class="rtt-st__note">${trEsc(sc.note)}</p>` : ""}<ul class="rtt-st__l" role="list">${sc.cards.map(card).join("")}</ul>${sc.lap ? `<p class="rtt-st__note">${trEsc(sc.lap)}</p>` : ""}</section>`;
+  return `<section class="rtt-st" aria-labelledby="tr-seats"><h2 class="rtt-st__h" id="tr-seats">${trEsc(sc.title || "Which seats to book")}</h2>${sc.note ? `<p class="rtt-st__note">${trEsc(sc.note)}</p>` : ""}<p class="rtt-st__swipe" aria-hidden="true">Swipe to compare ${sc.cards.length} seat types →</p><ul class="rtt-st__l" role="list">${sc.cards.map(card).join("")}</ul>${sc.lap ? `<p class="rtt-st__note">${trEsc(sc.lap)}</p>` : ""}</section>`;
 }
 function trStickyBar(t, day, st) {
   if (!t.book) return "";
@@ -2590,6 +2652,15 @@ var TR_SB_CSS = `<style id="rtt-sb-css">.rtt-sb{position:fixed;left:10px;right:1
 .rtt-sb__go{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:#c8102e;color:#fff!important;text-decoration:none!important;font:800 15px/1 "Nunito",sans-serif;white-space:nowrap}
 .rtt-sb__go:focus-visible{outline:3px solid #f3c969;outline-offset:2px}
 @media (min-width:761px){.rtt-sb{display:none!important}}
+.rtt-jn{margin:14px 0 6px}.rtt-jn ul{list-style:none!important;display:flex;gap:8px;overflow-x:auto;margin:0 -2px!important;padding:2px 2px 6px!important;scrollbar-width:none}.rtt-jn ul::-webkit-scrollbar{display:none}
+.rtt-jn li{position:relative;margin:0!important;padding:0!important;flex:0 0 auto}.rtt-jn li::before{content:none!important}
+.rtt-jn a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1.5px solid #e2d3c0;color:#2b2622!important;text-decoration:none!important;font:800 14px/1 "Nunito",sans-serif;white-space:nowrap}
+.rtt-jn a:hover{border-color:#b8322a}
+.rtt-post .rtt-st .rtt-st__h,.rtt-post .rtt-ex .rtt-ex__h,.rtt-post .rtt-md .rtt-md__h,.rtt-post .rtt-rp__tix h2{font:600 clamp(22px,3.4vw,26px)/1.2 "Fraunces",Georgia,serif!important;color:#2b2622!important;letter-spacing:0}
+[id^="tr-"]{scroll-margin-top:96px}
+.rtt-st,.rtt-jn,.rtt-ex{min-width:0;max-width:100%}@media (max-width:599px){.rtt-st__l{display:flex!important;overflow-x:auto;min-width:0;max-width:calc(100% + 20px);scroll-snap-type:x mandatory;gap:12px!important;margin:0 -20px 10px 0!important;padding:2px 20px 10px 0!important;scrollbar-width:none}.rtt-st__l::-webkit-scrollbar{display:none}.rtt-st__c{flex:0 0 84%;scroll-snap-align:start}.rtt-st__img{height:130px}.rtt-st__swipe{display:block!important}}
+.rtt-st__swipe{display:none;margin:-4px 0 10px!important;font:700 13px/1.4 "Nunito",sans-serif!important;color:#6b5d52}
+@media (max-width:760px){.rtt-post .rtt-wk__bc{font-size:13px!important}.rtt-post .rtt-wk__bc>span[aria-current],.rtt-post .rtt-wk__bc>span[aria-hidden]:has(+span[aria-current]){position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important}.rtt-post .rtt-wk__bc>a,.rtt-post .rtt-wk__bc>span{min-height:28px}}
 .rtt-rh{position:relative;margin:4px 0 16px!important;padding:0!important}
 .rtt-rh__btn{all:unset;box-sizing:border-box;display:block;width:100%;cursor:zoom-in;position:relative;border-radius:22px;overflow:hidden;background:#e9e1d6;aspect-ratio:2/1;box-shadow:0 14px 34px rgba(43,38,34,.18)}
 .rtt-rh__btn:focus-visible{outline:3px solid #b8322a;outline-offset:3px}
@@ -2611,12 +2682,12 @@ a.rtt-hgo__btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-cont
 .rtt-ex__dot{flex:0 0 32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#2f5d46;color:#fff;font:800 14px/1 "Nunito",sans-serif}
 .rtt-ex__w{margin:4px 0 0!important;font:800 12px/1.3 "Nunito",sans-serif!important;letter-spacing:.08em;text-transform:uppercase;color:#a3171f}
 .rtt-ex .rtt-ex__t{margin:2px 0 2px!important;font:800 17px/1.3 "Nunito",sans-serif!important;color:#2b2622}
-.rtt-ex__p{margin:0!important;font:500 15px/1.55 "Nunito",sans-serif!important;color:#2b2622}
+.rtt-ex__p{margin:0!important;font:500 15px/1.55 "Nunito",sans-serif!important;color:#2b2622}@media (max-width:599px){.rtt-ex{padding:18px 16px}.rtt-ex__p{font-size:14.5px!important;line-height:1.5!important}.rtt-ex__s{gap:12px;padding-bottom:12px!important}}
 .rtt-ex__src{margin:4px 0 0!important;font:500 13px/1.5 "Nunito",sans-serif!important;color:#5f5650}.rtt-ex__src a{color:inherit}
 .rtt-st{margin:22px 0 10px}.rtt-st .rtt-st__h{margin:0 0 4px!important;font:800 22px/1.25 "Nunito",sans-serif!important;color:#2b2622}
 .rtt-st__note{margin:0 0 12px!important;font:500 14px/1.5 "Nunito",sans-serif!important;color:#5f5650}
 .rtt-st__l{list-style:none!important;margin:0 0 10px!important;padding:0!important;display:grid;grid-template-columns:1fr;gap:12px}@media (min-width:600px){.rtt-st__l{grid-template-columns:1fr 1fr}}
-.rtt-st__c{margin:0!important;padding:0!important;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:2px solid #f0dcc2}
+.rtt-st__c{position:relative;margin:0!important;padding:0!important;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:#fff;border:2px solid #f0dcc2}
 .rtt-st__c::before{content:none!important}.rtt-st__c.is-top{border-color:#2f5d46;box-shadow:0 8px 22px rgba(47,93,70,.16)}
 .rtt-st__img{display:block;width:100%;height:150px;object-fit:cover}
 .rtt-st__ph{height:64px;display:flex;align-items:center;padding:0 16px;background:#f4ede2;color:#6b5d52;font:800 13px/1.2 "Nunito",sans-serif;letter-spacing:.06em;text-transform:uppercase}
@@ -2637,7 +2708,7 @@ a.rtt-rp__tixalt{font:700 15px/1.4 "Nunito",sans-serif;color:#2b2622!important;t
 .rtt-wk a:focus-visible,.rtt-wk button:focus-visible,.rtt-wk summary:focus-visible,.rtt-wk [tabindex]:focus-visible,.rtt-md a:focus-visible,.rtt-md button:focus-visible{outline:3px solid #b8322a!important;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.rtt-wk *,.rtt-md *,.rtt-sb{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>`;
-var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B)return;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
+var TR_SB = `<script id="rtt-sb-js">(function(){var B=document.querySelector("[data-sb]");if(!B)return;var PK=document.querySelector("[data-pk]"),PL=PK&&PK.getAttribute("data-sel-label"),PB=B.querySelector("[data-pk-bar]");if(PL&&PB&&PK.getAttribute("data-sel-t"))PB.textContent="Your train: "+PL;var ride=(document.querySelector("[data-ride]")||{getAttribute:function(){return""}}).getAttribute("data-ride");
 function adOff(){var h=0,W=innerHeight;[].forEach.call(document.querySelectorAll("[id*=adhesion],[class*=adhesion],[class*=sticky-footer],[id*=sticky-footer]"),function(e){var r=e.getBoundingClientRect();if(r.height>0&&r.height<200&&r.bottom>=W-2)h=Math.max(h,r.height)});B.style.setProperty("--rtt-sb-off",h+"px")}
 function upd(){var on=!document.querySelector("dialog[open]")&&innerWidth<=760;if(on){adOff();B.hidden=false}else B.hidden=true;document.documentElement.classList.toggle("rtt-sb-on",on)}
 if(window.MutationObserver)[].forEach.call(document.querySelectorAll("dialog"),function(d){new MutationObserver(upd).observe(d,{attributes:true,attributeFilter:["open"]})});
@@ -2812,8 +2883,8 @@ ${trRideHero(t, own && own.media)}<h1 class="rtt-wk__h1">${trEsc(nm)}${t.town ? 
 <div class="rtt-ride-tags">${trTags(t, day)}</div>${off ? "" : trHeroGo(t, day, st)}
 <p class="rtt-ag__sum">${trEsc(trLede(t))}</p>
 <p class="rtt-rp__by"><img src="${TR_GATE_SEAL}" alt="" width="40" height="40" loading="lazy"><span>${trByline(t, nmB)}</span></p>
-${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${pick}${trExpectHtml(own && own.expect)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
-${off ? "" : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` })}
+${off ? "" : trJumpNav(t, own, { tix: !!tix, pick: !!pick, faq: faq.length })}${off ? "" : trTixBox(t, day, tix, { st, pick: !!pick })}${pick}${off ? "" : trSeatsHtml(t, own && own.seats, st)}${trExpectHtml(own && own.expect)}${trMediaHtml(t, own && own.media, st)}${pick || off ? "" : `<a class="rtt-tr__book" href="${trEsc(t.book || t.railroad_url || "#")}" target="_blank" rel="${trRel(t)}" data-tr-book>${st.k === "sold" ? "Check for returned seats" : "Check dates and tickets"} with ${trEsc(trClip(t.railroad, 40))}<span class="rtt-tr-sr"> (opens in a new tab)</span></a>`}${off ? "" : trFhdnNote(t)}
+${off ? "" : (own && own.seats && (own.seats.cards || []).length ? trGlance(t, day, { after: `${pick ? "" : cal}` }).replace('href="#tr-prices">Every ticket price</a>', 'href="#tr-seats">Compare every seat</a>') : trGlance(t, day, { after: `${pick ? "" : cal}${prices}` }))}
 ${own ? trStoryHtml(own, nmB) : (t.about || []).slice(1).length ? trNotes(nmB, [["What to know before you go", t.about.slice(1)]]) : ""}
 ${sisHtml}${trRideMetros(t, T, day)}${trPolarWatchRead(t)}
 ${trDayOutHtml(t, T, out, day)}
@@ -2821,7 +2892,7 @@ ${near.length ? trAcc("near", "rtt-rp__nearsec", "tr-near", sameState ? `More Ch
 ${trAcc("live", "rtt-rp__livesec", "tr-live", "Watch Christmas live around the world", trEsc(trLivePeek(t, sn)), `<div class="rtt-tr__live" data-tr-live-lazy></div><a class="rtt-rp__lvgo" href="${trEsc(TR_LIVE)}">Open the live Christmas globe<span aria-hidden="true">→</span></a>`, "", `<span class="rtt-rp__eb"><i aria-hidden="true"></i>Live on Rally's globe</span>`)}
 ${trAcc("qa", "rtt-wk__qa rtt-rp__qas", "tr-qa", "Quick answers", `${trPlural(faq.length, "question")} families ask about ${trEsc(nmB)}`, `<div class="rtt-rp__qgrid">${faq.map(([q, a]) => `<div class="rtt-rp__qa"><h3 class="rtt-wk__q">${trEsc(q)}</h3><p class="rtt-wk__a">${trEsc(a)}</p></div>`).join("")}</div>`)}${trAccJs()}
 ${order.length > 2 && prev && next && prev !== t ? `<nav class="rtt-wk__nx" aria-label="More ${trEsc(sn)} Christmas trains"><a href="${trEsc(prev.page)}" rel="prev"><small>← ${trEsc(prev.town || sn)}</small><b>${trEsc(trShortName(prev))}</b></a><a href="${trEsc(next.page)}" rel="next"><small>${trEsc(next.town || sn)} →</small><b>${trEsc(trShortName(next))}</b></a></nav>` : ""}<nav class="rtt-rp__more" aria-label="Keep exploring"><p class="rtt-rp__eb">Keep exploring</p><div class="rtt-rp__mgrid"><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trGuideUrl(t.state)}"><small>${trEsc(sn)} guide</small><span>${trEsc(trV(t, "ke1", [`See all ${trPlural((T.byState.get(t.state) || []).length, "Christmas train")} in ${sn}`, `Compare ${trShortName(t)} with every ${sn} Christmas train`, `${sn}: ${trPlural((T.byState.get(t.state) || []).length, "holiday train")} side by side`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a><a class="rtt-ag__all rtt-wk__guide rtt-rp__mt" href="${trWkUrl(t.state)}"><small>Plan the weekend</small><span>${trEsc(trV(t, "ke2", [`${sn} Christmas trains running today and this weekend`, `What runs near ${t.town || sn} this Saturday and Sunday`, `This weekend's ${sn} train times, sold-out days included`]))}</span><span class="rtt-ag__all-go" aria-hidden="true">→</span></a></div>
-${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}`;
+${trNextUp()}</nav></div></div>${off ? "" : trGate(t)}${off ? "" : trStickyBar(t, day, st)}${off ? "" : trShareMeta(t, own)}${!off && t.fhdn && own && own.lightframe ? TR_LF : ""}`;
   const ev = trEvent(t, day, url);
   if (img) ev.image = img.objs;
   // each departure shows the ride's card images too (Google lists image for every Event)
