@@ -739,6 +739,9 @@
     0.0,
     "free on a lap"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-19"
   ]
  },
  "fl-sebring-santa-express": {
@@ -925,6 +928,10 @@
     0.0,
     "must sit on an adult's lap"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-05",
+   "2026-12-06"
   ]
  },
  "ny-gowanda": {
@@ -1181,6 +1188,9 @@
     77.0,
     "separate FareHarbor item; price from the railroad's page"
    ]
+  ],
+  "sold_dates": [
+   "2026-12-04"
   ]
  },
  "ca-griffith-park-holiday-lights": {
@@ -2573,7 +2583,10 @@
   ],
   "price": "Coach $25 for ages 3 and up, lap children under 3 free; Dining Car $30 for every rider, babies included",
   "price_low": 25,
-  "price_high": 30
+  "price_high": 30,
+  "sold_dates": [
+   "2026-12-12"
+  ]
  },
  "tn-chattanooga-christmas-dinner-train": {
   "status": "soldout",

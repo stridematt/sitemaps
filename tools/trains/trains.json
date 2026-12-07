@@ -14343,7 +14343,7 @@
    "status_source": "https://fareharbor.com/embeds/book/frrm/items/400247/calendar/",
    "status_checked": "2026-12-04",
    "story": {
-    "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; the private cabooses sold out early.",
+    "lede": "The Florida Railroad Museum's North Pole Express is an evening, not just a ride: a 45-minute train trip from Parrish to the museum's North Pole, about two and a half hours there with campfires, unlimited cookies and hot chocolate, activities and Santa in his private office, then the train back. Allow about 3 hours 45 minutes. The evenings still to come run from December 9 to 22, 2026, most with trains at 5:15 and 7:15 pm; on the December 4 check every evening but December 19 still had seats, and the private cabooses had sold out.",
     "sections": [
      {
       "h": "Times",
@@ -14385,7 +14385,7 @@
      ],
      [
       "Is the Parrish North Pole Express sold out?",
-      "Not entirely. The booking calendar still showed Coach departures on every evening from December 9 to 22 when this page was checked on December 7; the private cabooses were sold out."
+      "Not entirely. When the calendar was checked on December 4, every evening still to come had seats except December 19, and the private cabooses were sold out."
      ],
      [
       "Is the Parrish train air conditioned?",
@@ -14513,6 +14513,9 @@
     "Ellenton",
     2,
     16
+   ],
+   "sold_dates": [
+    "2026-12-19"
    ]
   },
   {
@@ -40531,7 +40534,11 @@
      "lead": "A 2.5-hour daytime Santa train from the Milford depot along the upper Susquehanna."
     }
    },
-   "notes": []
+   "notes": [],
+   "sold_dates": [
+    "2026-12-05",
+    "2026-12-06"
+   ]
   },
   {
    "about": [
@@ -55498,6 +55505,9 @@
     "Columbia",
     11,
     25
+   ],
+   "sold_dates": [
+    "2026-12-12"
    ]
   },
   {
@@ -63590,6 +63600,9 @@
     "Bel Air",
     3,
     17
+   ],
+   "sold_dates": [
+    "2026-12-04"
    ]
   },
   {

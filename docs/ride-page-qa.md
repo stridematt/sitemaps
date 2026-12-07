@@ -70,6 +70,12 @@ answers fast bursts with a security check and HTTP 429):
   Mississippi 2026: From $25"). Every title should name the town or the ride as well as the query words.
 - L22 (page 25): when the story and the calendar data disagree on a date and neither check is clearly newer, read
   the booking calendar itself in the Claude browser (the listing page, never FareHarbor's API).
+- L23 (page 30): a status entry can say "no online seats on December 19" in its ticket line while carrying no
+  `sold_dates`, so the picker never marks that day. Swept every FareHarbor ride: Parrish, Milford, Romney and
+  Winnsboro (day) had the same gap; their sold dates are now set.
+- L24 (page 30, correcting page 10): every claim about availability must name the check it came from. Page 10's
+  Parrish fix said the December 7 check showed seats every evening; no December 7 availability check exists for
+  Parrish. Corrected to the December 4 check (all evenings but December 19).
 
 ## Pages
 
