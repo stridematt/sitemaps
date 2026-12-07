@@ -48,6 +48,19 @@ const SQSP = '<html><head><title>old</title><meta name="description" content="ol
   assert.match(r.block, /to midnight Eastern/);
   ok('NYC guide: midnight Masses on Christmas Eve night, other boroughs, at a glance');
 }
+{
+  // the hierarchy walks up and down: the visible breadcrumb is the BreadcrumbList, a borough guide sits under the NYC guide, a Brooklyn church under both
+  const names = (r) => graph(r).find((x) => x['@type'] === 'BreadcrumbList').itemListElement.map((e) => e.name);
+  const vis = (html) => [...(/<nav class="cp-crumbs"[\s\S]*?<\/nav>/.exec(html) || [''])[0].matchAll(/<li>([\s\S]*?)<\/li>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+  const bk = await renderGuidePage(env, city('brooklyn-ny'), null, prof('brooklyn-ny'));
+  assert.deepEqual(names(bk), ['Home', 'Christmas Eve services', 'United States', 'New York', 'New York City', 'Brooklyn']);
+  assert.deepEqual(vis(bk.block), ['Home', 'Christmas Eve', 'United States', 'New York', 'New York City', 'Brooklyn']);
+  const ny = await renderGuidePage(env, city('new-york-ny'), null, prof('new-york-ny'));
+  assert.match(ny.block, /class="cg-bl"><a href="\/christmas-eve-services\/brooklyn-ny">/, 'NYC guide links down to the Brooklyn guide');
+  const pl = await renderChurchPage(env, 'plymouth-church-brooklyn-ny');
+  if (pl) { assert.deepEqual(vis(pl.block), ['Home', 'Christmas Eve', 'United States', 'New York', 'New York City', 'Brooklyn', 'Plymouth Church']); }
+  ok('breadcrumbs: same trail on screen and in schema, boroughs under New York City');
+}
 if (existsSync(ce('out/bronx-ny.sql'))) {
   const sp = prof('state-ny'), r = await renderStatePage(env, sp), g = graph(r);
   assert.ok(r.head.title.length <= 60 && r.head.description.length <= 155, r.head.title + ' | ' + r.head.description);

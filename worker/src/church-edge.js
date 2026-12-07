@@ -112,7 +112,7 @@ export async function loadChurchInput(db, churchId, opt = {}) {
     tradition: DENOMINATION[ch.denomination] || (ch.denomination ? ch.denomination.replace(/\b\w/g, (m) => m.toUpperCase()) : "Christian"),
     area: ch.area || ch.locality, tzid: tz, tz_label: TZ_LABEL[tz] || tz.split("/").pop().replace(/_/g, " "), tz_hours: off / 60, tz_offset: offsetStr(off),
     languages: langs, church_page: site, website_label: hostLabel(site), transit: "",
-    nearby_events: churchP.nearby_events || nearestEvents(cityP.events, ch), crumbs: crumbsFor({ name: cityP.crumb_name || ch.city_name, guide_path: ch.guide_path, region: ch.city_region, country: ch.city_country }), trains: churchP.trains || cityP.trains || [], hubs: churchP.hubs || cityP.hubs || [],
+    nearby_events: churchP.nearby_events || nearestEvents(cityP.events, ch), crumbs: crumbsFor({ name: cityP.crumb_name || ch.city_name, guide_path: ch.guide_path, region: ch.city_region, country: ch.city_country }).concat((cityP.boroughs || {})[ch.locality] ? [(cityP.boroughs || {})[ch.locality]] : []), trains: churchP.trains || cityP.trains || [], hubs: churchP.hubs || cityP.hubs || [],
   }, cityP.defaults || {}, churchP);
   if (!prof.stream && stream && (stream.channel_id || stream.channel_url)) {
     prof.stream = {
