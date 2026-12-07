@@ -312,6 +312,17 @@ const plan = (w) => JSON.parse(w.localStorage.getItem("rtt-plan-v1") || '{"items
   assert.match(lv.textContent, /live in Del Mar/); assert.match(lv.textContent, /6 mi away/);
   ok("the page's own live city carries into the plan");
 }
+/* the find row's Live button carries the city too */
+{
+  const w = await run("/christmas-events/encinitas-ca", `<div class="rtt-find" role="search"><a class="rtt-find__q" href="/christmas-events-for-kids?q=Encinitas">x</a><a class="rtt-find__live" href="/christmas-live-around-the-world?city=del-mar-ca" data-rtt-live-cta="city_top" data-rtt-live-hub="del-mar-ca" data-rtt-live-city="Del Mar" data-rtt-live-n="12" data-rtt-live-mi="6">Live</a></div><section class="rtt-pe-ride" id="ev-x" data-cal='{"n":"Lightscape","l":"Encinitas","d":[["2099-12-10","","",""]]}'><a class="rtt-pe-ride__book" data-rtt-evp="lightscape-encinitas-ca" href="/christmas-events/lightscape-encinitas-ca">x</a></section>`);
+  const d = w.document;
+  d.querySelector('.rpl-add[data-rpl-k="lightscape-encinitas-ca"]').click();
+  w.RallyPlan.open();
+  const lv = d.querySelector('.rpl-sheet a.rpl-lnk[data-live]');
+  assert.equal(lv.getAttribute("href"), "/christmas-live-around-the-world?city=del-mar-ca");
+  assert.match(lv.textContent, /live in Del Mar/); assert.match(lv.textContent, /6 mi away/);
+  ok("the find row's live city carries into the plan");
+}
 
 
 /* Christmas Live: the video card gets Add to plan, and "Plan a visit" becomes "See event" (v2.4) */

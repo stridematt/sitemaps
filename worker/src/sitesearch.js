@@ -625,12 +625,12 @@ function render(q,j,near,refilter){busy(0);var i=0,h='',total=0;LJ=j;LQ=q;LN=!!n
  say(total?plural(total,'result','results')+(pl?' near '+pl:'')+'.':'No quick matches. Press Enter to search every guide.')}
 function setInert(on){if(on){inerted=[];[].forEach.call(d.body.children,function(el){if(el!==root&&!/^(SCRIPT|STYLE|LINK)$/.test(el.tagName)&&!el.hasAttribute('inert')){el.setAttribute('inert','');inerted.push(el)}})}else{inerted.forEach(function(el){el.removeAttribute('inert')});inerted=[]}}
 function lock(on){var v=on?'hidden':'';d.documentElement.style.overflow=v;d.body.style.overflow=v}
-function open(btn,h,tmp){if(!root)build();if(!root.hidden){input.focus();return}picked=false;opener=btn||d.activeElement;how=h||'';root.hidden=false;
+function open(btn,h,tmp,pre){if(!root)build();if(!root.hidden){input.focus();return}picked=false;opener=btn||d.activeElement;how=h||'';root.hidden=false;if(pre){input.value=pre+' ';clr.hidden=false}
  input.focus({preventScroll:true});if(tmp&&tmp.parentNode)tmp.parentNode.removeChild(tmp);
- setInert(true);lock(true);[].forEach.call(d.querySelectorAll('.rtt-ss-btn'),function(b){b.setAttribute('aria-expanded','true')});
- if(input.value.trim().length>=2)onInput();else idle();track('site_search_open',{placement:how})}
+ setInert(true);lock(true);[].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','true')});
+ if(input.value.trim().length>=2)onInput();else idle();if(pre)try{input.setSelectionRange(input.value.length,input.value.length)}catch(e){}track('site_search_open',{placement:how})}
 function close(back){if(!root||root.hidden)return;if(lastView&&!picked)logS('left');lastView='';picked=false;root.hidden=true;setInert(false);lock(false);busy(0);
- [].forEach.call(d.querySelectorAll('.rtt-ss-btn'),function(b){b.setAttribute('aria-expanded','false')});
+ [].forEach.call(d.querySelectorAll('.rtt-ss-btn,[data-rtt-ss-open]'),function(b){b.setAttribute('aria-expanded','false')});
  if(ctl)try{ctl.abort()}catch(e){}if(back&&opener&&opener.focus)try{opener.focus()}catch(e){}}
 w.addEventListener('pageshow',function(e){if(e.persisted&&root&&!root.hidden)close(false)});
 w.RTTSS={open:open,close:close};
@@ -654,13 +654,16 @@ export const SS_LOADER = `<style id="rtt-ss-css0">
 </style><script id="rtt-ss0">(function(){var d=document,w=window;if(w.__rttSS)return;w.__rttSS=1;
 var ICON='${ICON}';var st=0,cbs=[];
 function load(cb){if(w.RTTSS){cb&&cb();return}cb&&cbs.push(cb);if(st)return;st=1;var s=d.createElement('script');s.src='${SS_JS_PATH}';s.async=true;s.onload=function(){var c=cbs;cbs=[];c.forEach(function(f){try{f()}catch(e){}})};s.onerror=function(){st=0;var c=cbs;cbs=[];if(c.length)location.href='/christmas-events-for-kids'};d.head.appendChild(s)}
-function open(btn,how){var tmp=null;if(!w.RTTSS){tmp=d.createElement('input');tmp.setAttribute('aria-hidden','true');tmp.setAttribute('tabindex','-1');tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;width:1px;font-size:16px';d.body.appendChild(tmp);try{tmp.focus()}catch(e){}}
-load(function(){w.RTTSS.open(btn,how,tmp)})}
+function open(btn,how,pre){var tmp=null;if(!w.RTTSS){tmp=d.createElement('input');tmp.setAttribute('aria-hidden','true');tmp.setAttribute('tabindex','-1');tmp.style.cssText='position:fixed;top:0;left:0;opacity:0;height:1px;width:1px;font-size:16px';d.body.appendChild(tmp);try{tmp.focus()}catch(e){}}
+load(function(){w.RTTSS.open(btn,how,tmp,pre)})}
 function mk(m){var b=d.createElement('button');b.type='button';b.className='rtt-ss-btn '+(m?'rtt-ss-btn--m':'rtt-ss-btn--d');b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Search Christmas events, trains and Christmas Eve services');b.innerHTML=ICON+(m?'<span class="rtt-ss-btn__t">Search trains, events, cities</span><span class="rtt-ss-btn__s">Search</span>':'<span class="rtt-ss-btn__t" data-short="Search">Search Christmas trains, events and cities</span><kbd class="rtt-ss-btn__k" aria-hidden="true">/</kbd>');
 b.addEventListener('click',function(){open(b,m?'header_mobile':'header_desktop')});['pointerenter','focus','touchstart'].forEach(function(e){b.addEventListener(e,function(){load()},{passive:true,once:true})});return b}
 function place(){var n=0;d.documentElement.classList.add('rtt-ss-on');[].forEach.call(d.querySelectorAll('.header-display-desktop .header-actions--right'),function(r){if(!r.querySelector('.rtt-ss-btn')){r.insertBefore(mk(0),r.firstChild);n++}});
 [].forEach.call(d.querySelectorAll('.header-display-mobile .header-burger'),function(b){var p=b.parentNode;if(p&&!p.querySelector('.rtt-ss-btn--m')){p.insertBefore(mk(1),b);n++}});return n}
 if(!place())d.addEventListener('DOMContentLoaded',place);
+d.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-rtt-ss-open]');if(!t||e.metaKey||e.ctrlKey||e.shiftKey||e.button)return;e.preventDefault();open(t,t.getAttribute('data-rtt-ss-how')||'in_page',t.getAttribute('data-rtt-ss-q')||'')});
+d.addEventListener('keydown',function(e){var t=e.target;if(e.key===' '&&t&&t.hasAttribute&&t.hasAttribute('data-rtt-ss-open')){e.preventDefault();t.click()}});
+['pointerover','focusin','touchstart'].forEach(function(n){d.addEventListener(n,function(e){if(e.target.closest&&e.target.closest('[data-rtt-ss-open]'))load()},{passive:true})});
 d.addEventListener('keydown',function(e){var t=e.target,tag=t&&t.tagName;if(e.defaultPrevented||(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(tag))))return;if((e.key==='/'&&!e.metaKey&&!e.ctrlKey&&!e.altKey)||((e.metaKey||e.ctrlKey)&&(e.key==='k'||e.key==='K'))){e.preventDefault();open(d.querySelector('.rtt-ss-btn'),'shortcut')}})})();</script>`;
 
 export function ssInject(html, path) {

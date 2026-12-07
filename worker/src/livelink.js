@@ -61,6 +61,48 @@ export function liveCardHtml(L, place, cta) {
   const sub = `${pl ? `In ${esc(L.city)}${L.mi ? `, ${L.mi} mi away` : ""}: ` : ""}${L.n === 1 ? "a video" : `${L.n} videos`} of tree lightings, markets and Santa, filmed by the people who run them. Free, on Rally&rsquo;s globe.`;
   return `<a class="rtt-golive" href="${liveUrl(L)}" data-rtt-live-cta="${esc(cta)}" data-rtt-live-hub="${esc(L.hub)}"><span class="rtt-golive__dot" aria-hidden="true"></span><span class="rtt-golive__t"><b>${head}</b><small>${sub}</small></span><span class="rtt-golive__go">Watch <span aria-hidden="true">&rarr;</span></span></a>`;
 }
+/* The find row (Dec 7 2026, Matt: "put a search bar in the page itself ... make it better and more mobile friendly and
+   ada compliant, make the ux next level"). On city guides (under the title) and event pages (under the main button)
+   the Live card becomes one row: a large search field scoped to the place, with the Christmas Live button attached to
+   its end. It takes less room than the card did, and search is the first thing after the title or the main button.
+   - The field is a link to the events hub's search for the place, so it works before any script loads; with the
+     header search loaded (sitesearch.js) a tap opens the search sheet already showing the place's results, keyboard up.
+   - The Live button keeps the card's link, its click tracking (data-rtt-live-cta) and the city, video count and
+     distance the planner reads (data-rtt-live-*).
+   - Accessible: a search landmark named for the place, the field announced as a button that opens a dialog, visible
+     focus rings on the dark hero, 48px+ targets, text at 7:1 contrast, no motion when the visitor asks for none, and
+     outlines in Windows high contrast. */
+export const FIND_CSS = `<style id="rtt-find-css">
+.rtt-find{box-sizing:border-box;display:flex;align-items:center;gap:6px;width:100%;max-width:760px;margin:22px 0 16px;padding:6px;border-radius:999px;background:#fff;box-shadow:0 14px 34px rgba(4,10,30,.32),0 0 0 1px rgba(255,255,255,.1);font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;position:relative;z-index:3}
+.rtt-find *{box-sizing:border-box}
+.rtt-find__q{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px 0 18px;border-radius:999px;color:#14213d!important;text-decoration:none!important;-webkit-tap-highlight-color:transparent;cursor:text}
+.rtt-find__q:hover .rtt-find__t{color:#14213d}
+.rtt-find__q:focus-visible,.rtt-find__live:focus-visible{outline:3px solid #f2c14e;outline-offset:4px}
+.rtt-find__i{flex:none;width:22px;height:22px;color:#b8443a}
+.rtt-find__t{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:18px;line-height:1.2;font-weight:600;color:#3f475a}
+.rtt-find__t b{font-weight:800;color:#14213d}
+.rtt-find__k{flex:none;display:inline-grid;place-items:center;min-width:26px;height:26px;border:1px solid #cfd5e1;border-radius:7px;background:#f4f6fa;font:700 13px/1 system-ui,sans-serif;color:#4a5266}
+.rtt-find__live{flex:none;display:inline-flex;align-items:center;gap:9px;min-height:52px;padding:0 20px 0 17px;border-radius:999px;background:#d11f17;color:#fff!important;text-decoration:none!important;font-weight:800;font-size:15px;line-height:1;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 6px 16px rgba(209,31,23,.35);-webkit-tap-highlight-color:transparent;white-space:nowrap}
+.rtt-find__live:hover{background:#b31a13}
+.rtt-find__d{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:rttfd 1.6s ease-out infinite}
+.rtt-find__n{display:inline-grid;place-items:center;min-width:24px;height:22px;padding:0 7px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px;letter-spacing:0;text-transform:none}
+@keyframes rttfd{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}80%,100%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+@media (max-width:640px){.rtt-find{margin:18px 0 14px;padding:5px;gap:5px}.rtt-find__q{min-height:52px;gap:10px;padding:0 8px 0 15px}.rtt-find__t{font-size:17px}.rtt-find__s,.rtt-find__k,.rtt-find__n{display:none}.rtt-find__live{min-height:48px;padding:0 14px 0 13px;gap:7px;font-size:14px}}
+@media (max-width:360px){.rtt-find__w{display:none}.rtt-find__q{padding-left:13px}}
+@media (prefers-reduced-motion:reduce){.rtt-find__d{animation:none}}
+@media (forced-colors:active){.rtt-find{border:2px solid CanvasText}.rtt-find__live{border:2px solid ButtonText}}
+@media print{.rtt-find{display:none}}
+</style>`;
+const SEARCH_ICON = '<svg class="rtt-find__i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><circle cx="11" cy="11" r="6.8"/><path d="m16.2 16.2 4.3 4.3"/></svg>';
+export function findRowHtml(L, place, cta) {
+  let city = String(place || (L && L.city) || "").split(",")[0].trim();
+  if (L && L.city && city.length > L.city.length && city.startsWith(L.city)) city = L.city;   // "New York City" reads as "New York"
+  if (!city) return "";
+  const q = `/christmas-events-for-kids?q=${encodeURIComponent(city)}`;
+  const field = `<a class="rtt-find__q" href="${q}" role="button" aria-haspopup="dialog" data-rtt-ss-open data-rtt-ss-q="${esc(city)}" data-rtt-ss-how="${esc(cta)}" aria-label="Search Christmas events, trains and things to book in ${esc(city)}">${SEARCH_ICON}<span class="rtt-find__t" aria-hidden="true"><span class="rtt-find__w">Search </span><b>${esc(city)}</b><span class="rtt-find__s">: Santa, lights, trains, things to book</span></span><kbd class="rtt-find__k" aria-hidden="true">/</kbd></a>`;
+  const live = L ? `<a class="rtt-find__live" href="${liveUrl(L)}" data-rtt-live-cta="${esc(cta)}" data-rtt-live-hub="${esc(L.hub)}" data-rtt-live-city="${esc(L.city)}" data-rtt-live-n="${L.n || 0}"${L.near && L.mi ? ` data-rtt-live-mi="${L.mi}"` : ""} aria-label="Watch Christmas live in ${esc(L.city)}${L.n ? `, ${L.n === 1 ? "1 video" : `${L.n} videos`}` : ""}, on Christmas Live"><span class="rtt-find__d" aria-hidden="true"></span>Live${L.n ? `<span class="rtt-find__n" aria-hidden="true">${L.n}</span>` : ""}</a>` : "";
+  return `<div class="rtt-find" role="search" aria-label="Search Christmas in ${esc(city)}">${field}${live}</div>`;
+}
 // every link to Christmas Live on the page opens on a city: an event row's own "Watch live" / preview link opens on that
 // event's town (its slug ends with the town, "...-pasadena-tx") when the globe has it, everything else on the page's city
 // (Dec 4 2026, Matt: "all live links in today sections and city pages ... link to their place on the globe")
@@ -97,20 +139,23 @@ export function pagePlace(html, path) {
 // a city or event page: the card near the top, and every Christmas Live link opening on that city
 export function livePage(html, path, G, extra) {
   let out = String(html);
-  if (!G || out.includes('class="rtt-golive"')) return out;
+  if (!G || out.includes('class="rtt-golive"') || out.includes('class="rtt-find"')) return out;
   // English pages only (the card's words), and only a city page (its agenda names the city) or an event page
   const ev = out.includes('id="rvx"');
   if (!/<html[^>]*\blang="en/i.test(out.slice(0, 3000))) return out;
   if (!ev && !/class="rtt-ag\b[^"]*"[^>]*data-city="/.test(out)) return out;   // city pages and their today-and-this-weekend pages
   const q = Object.assign(pagePlace(out, path), extra || {}), L = liveFor(G, q); if (!L) return out;
   out = liveLinks(out, L, G);
-  const card = liveCardHtml(L, q.name || (L.near ? "" : L.city), ev ? "event_top" : /\/this-weekend\/?$/.test(path) ? "today_top" : "city_top");
+  const cta = ev ? "event_top" : /\/this-weekend\/?$/.test(path) ? "today_top" : "city_top";
+  const card = findRowHtml(L, q.name || L.city, cta) || liveCardHtml(L, q.name || (L.near ? "" : L.city), cta);
   let k = -1;
-  if (ev) { const m = out.search(/<p class="rvx-micro"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
-  else { const m = out.search(/<p class="rtt-post__lede"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
+  // a city guide: right under its title, in the hero
+  if (!ev) { const h = out.search(/<h1 class="entry-title[^"]*"[^>]*>/); if (h > 0) { const e = out.indexOf("</h1>", h); if (e > 0) k = e + 5; } }
+  if (k < 0 && ev) { const m = out.search(/<p class="rvx-micro"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
+  else if (k < 0) { const m = out.search(/<p class="rtt-post__lede"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }
   if (k < 0 && !ev) { const m = out.search(/<p class="rtt-ag__sum"[^>]*>/); if (m > 0) { const e = out.indexOf("</p>", m); if (e > 0) k = e + 4; } }   // a today-and-this-weekend page
   if (k > 0) out = out.slice(0, k) + card + out.slice(k);
-  const hd = out.indexOf("</head>"); if (hd > 0) out = out.slice(0, hd) + LIVE_CSS + out.slice(hd);
+  const hd = out.indexOf("</head>"); if (hd > 0) out = out.slice(0, hd) + LIVE_CSS + FIND_CSS + out.slice(hd);
   const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + LIVE_CLICK_JS + out.slice(b);
   return out;
 }
