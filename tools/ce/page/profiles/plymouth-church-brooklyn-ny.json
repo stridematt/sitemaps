@@ -136,7 +136,7 @@
       }
     ]
   },
-  "train_tip": "Take the 2 or 3 to Clark Street, the way Rally would. It is the closest stop, a short walk through the quiet streets of Brooklyn Heights.",
+  "train_tip": "Take the 2 or 3 to Clark Street. It is the closest stop, a short walk through the quiet streets of Brooklyn Heights.",
   "rally_says": "Rally loves a church with history. Before the late service, walk to the Promenade for the skyline, then come back for candles and a silent night.",
   "nearby_events": [
     {
@@ -145,7 +145,8 @@
       "when": "Dec 5 to Dec 24",
       "where": "Brookfield Place, Battery Park City",
       "tag": "Free",
-      "note": "Complimentary, in Lower Manhattan, about 1.4 miles away"
+      "note": "Complimentary, in Lower Manhattan, about 1.4 miles away",
+      "miles": 1.4
     },
     {
       "title": "Union Square Holiday Market",
@@ -153,7 +154,8 @@
       "when": "Nov 12 to Dec 24",
       "where": "Union Square",
       "tag": "Free",
-      "note": "Gifts made by real people, open through Dec 24, about 2.5 miles away"
+      "note": "Gifts made by real people, open through Dec 24, about 2.5 miles away",
+      "miles": 2.5
     },
     {
       "title": "Lightscape at Brooklyn Botanic Garden",
@@ -161,7 +163,8 @@
       "when": "Nov 20 to Jan 3",
       "where": "Brooklyn Botanic Garden",
       "tag": "Lights",
-      "note": "An evening light trail through the garden, tickets needed, about 2.7 miles away"
+      "note": "An evening light trail through the garden, tickets needed, about 2.7 miles away",
+      "miles": 2.7
     }
   ],
   "embed": {

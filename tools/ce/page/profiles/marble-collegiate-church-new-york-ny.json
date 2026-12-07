@@ -134,7 +134,7 @@
       }
     ]
   },
-  "train_tip": "Take the N, R or W to 28th Street and Broadway, or the 6 to 28th Street, the way Rally would, then walk to Fifth Avenue at 29th Street.",
+  "train_tip": "Take the N, R or W to 28th Street and Broadway, or the 6 to 28th Street, then walk to Fifth Avenue at 29th Street.",
   "rally_says": "Rally's advice for Marble: come for the brass at 6:10. It is the part little ears remember on the train home.",
   "area": "NoMad",
   "nearby_events": [
@@ -144,7 +144,8 @@
       "when": "Nov 27 to Jan 2",
       "where": "Greeley Square, Herald Square",
       "tag": "Market",
-      "note": "A holiday fair with a Christmas carousel, a few minutes on foot"
+      "note": "A holiday fair with a Christmas carousel, a few minutes on foot",
+      "miles": 0.2
     },
     {
       "title": "Bank of America Winter Village at Bryant Park",
@@ -152,7 +153,8 @@
       "when": "Oct 28 to Jan 3",
       "where": "Bryant Park, Midtown",
       "tag": "Free",
-      "note": "Free to enter, open through Jan 3, about 0.6 miles away"
+      "note": "Free to enter, open through Jan 3, about 0.6 miles away",
+      "miles": 0.6
     },
     {
       "title": "Union Square Holiday Market",
@@ -160,7 +162,8 @@
       "when": "Nov 12 to Dec 24",
       "where": "Union Square",
       "tag": "Free",
-      "note": "Gifts made by real people, open through Dec 24, about 0.7 miles away"
+      "note": "Gifts made by real people, open through Dec 24, about 0.7 miles away",
+      "miles": 0.7
     }
   ]
 }

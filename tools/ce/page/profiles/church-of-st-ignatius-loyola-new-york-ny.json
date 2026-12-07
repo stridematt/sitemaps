@@ -58,13 +58,13 @@
     }
   ],
   "families": {
-    "title": "For families with children",
+    "title": "Children at St. Ignatius",
     "paras": [
-      "The 4 PM Family Mass is the one for children on Christmas Eve. Earlier in the month the parish holds Bambinelli Sunday and the Wallace Hall Christmas Pageant, both on Sunday, December 13."
+      "St. Ignatius sets aside its 4 PM Mass on Christmas Eve as the Family Mass. Two weeks before, on Sunday, December 13, the parish holds Bambinelli Sunday at 11 AM, when children bring the baby Jesus from their home nativity to be blessed, and the Wallace Hall Christmas Pageant at noon."
     ],
     "links": [
       {
-        "label": "St. Ignatius Loyola: Christmas events",
+        "label": "St. Ignatius: Christmas events",
         "url": "https://ignatius.nyc/events/category/christmas/"
       }
     ]
@@ -73,7 +73,7 @@
     "The Parish House closes at 11:30 PM on Christmas Eve"
   ],
   "transit": "The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a short walk to Park Avenue at 84th Street.",
-  "train_tip": "Take the 4, 5 or 6 to 86th Street, the way Rally would, and walk two blocks south and one block west to Park Avenue.",
+  "train_tip": "The 4, 5 and 6 stop at 86th Street and Lexington; from there it is a short walk to Park Avenue at 84th.",
   "rally_says": "Rally says the 4 PM Family Mass is the one for small paws. If you stay up late, the Midnight Mass is livestreamed for anyone at home.",
   "area": "Upper East Side",
   "nearby_events": [
@@ -83,7 +83,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, a few minutes on foot"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "Holiday Express: Toys and Trains at The New York Historical",
@@ -91,7 +92,8 @@
       "when": "Through Dec 22",
       "where": "Upper West Side",
       "tag": "Trains",
-      "note": "Antique toy trains for little train fans, about 0.8 miles away"
+      "note": "Antique toy trains for little train fans, about 0.8 miles away",
+      "miles": 0.8
     },
     {
       "title": "The Origami Holiday Tree",
@@ -99,7 +101,55 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 0.8 miles away"
+      "note": "A holiday tree decorated with folded paper, about 0.8 miles away",
+      "miles": 0.8
     }
+  ],
+  "story": {
+    "title": "A Jesuit church on Park Avenue",
+    "paras": [
+      "St. Ignatius was founded in 1851 by Irish immigrants who had fled the famine and settled in Yorkville. The Jesuits took over the parish in 1866, and the present limestone church, a classical take on 17th century Italian churches, was dedicated on December 11, 1898 and finished in 1900, with marble, mosaics and pink granite columns inside.",
+      "Its N.P. Mander organ, dedicated in 1993, weighs 30 tons and has about 5,000 pipes, the largest tracker organ in New York, the parish says. The church is a New York City Landmark and has been on the National Register of Historic Places since 1980."
+    ],
+    "source": {
+      "label": "St. Ignatius Loyola: Our History",
+      "url": "https://ignatius.nyc/our-parish/our-history/"
+    }
+  },
+  "know": [
+    {
+      "h": "Midnight Mass, online",
+      "p": "After the 4, 6 and 8 PM Masses, Midnight Mass is livestreamed. The 10 AM Mass on Christmas Day is livestreamed too.",
+      "src": {
+        "label": "St. Ignatius: Christmas Observance",
+        "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
+      }
+    },
+    {
+      "h": "Parish House hours",
+      "p": "The Parish House at 980 Park Avenue closes at 11:30 PM on Christmas Eve and at 1 PM on Christmas Day.",
+      "src": {
+        "label": "St. Ignatius: Christmas Observance",
+        "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
+      }
+    },
+    {
+      "h": "Follow the Star",
+      "p": "The parish's Christmas concerts, on December 13 and 20 at 3 PM, bring Margaret Bonds' Ballad of the Brown King, O Holy Night and the Hallelujah Chorus, with carols to sing. The parish says they sell out quickly.",
+      "src": {
+        "label": "St. Ignatius: Follow the Star",
+        "url": "https://ignatius.nyc/music/concerts/follow-star/"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "Is there a Midnight Mass at St. Ignatius Loyola?",
+      "Yes. Midnight Mass follows the 8 PM Vigil Mass and is livestreamed."
+    ],
+    [
+      "How big is the organ at St. Ignatius Loyola?",
+      "The N.P. Mander organ, dedicated in 1993, has about 5,000 pipes and weighs 30 tons. The parish calls it the largest tracker organ in New York."
+    ]
   ]
 }

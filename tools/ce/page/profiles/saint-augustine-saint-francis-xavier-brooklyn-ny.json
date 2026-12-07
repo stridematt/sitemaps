@@ -77,7 +77,7 @@
     "The Vigil Mass and Midnight Mass are at two different churches on Sixth Avenue, Saint Augustine and Saint Francis Xavier"
   ],
   "transit": "The R stops at Union Street on Fourth Avenue, two avenues from Saint Francis Xavier at Carroll Street. For Saint Augustine at Sterling Place, the B and Q stop at 7th Avenue on Flatbush Avenue.",
-  "train_tip": "Take the R to Union Street, the way Rally would, and walk up the hill to Sixth Avenue. Park Slope is lovely at night with the brownstones lit for Christmas.",
+  "train_tip": "Take the R to Union Street, and walk up the hill to Sixth Avenue. Park Slope is lovely at night with the brownstones lit for Christmas.",
   "rally_says": "Rally says the Midnight Mass is worth staying up for. An hour of Christmas music first, then Mass at midnight, and Christmas morning starts on the walk home.",
   "area": "Park Slope, Brooklyn",
   "nearby_events": [
@@ -87,7 +87,8 @@
       "when": "Nov 20 to Jan 3",
       "where": "Brooklyn Botanic Garden",
       "tag": "Lights",
-      "note": "An evening light trail through the garden, tickets needed, about 0.9 miles away"
+      "note": "An evening light trail through the garden, tickets needed, about 0.9 miles away",
+      "miles": 0.9
     },
     {
       "title": "Selfies with Santa at Brookfield Place",
@@ -95,7 +96,8 @@
       "when": "Dec 5 to Dec 24",
       "where": "Brookfield Place, Battery Park City",
       "tag": "Free",
-      "note": "Complimentary, in Lower Manhattan, about 3.1 miles away"
+      "note": "Complimentary, in Lower Manhattan, about 3.1 miles away",
+      "miles": 3.1
     },
     {
       "title": "Union Square Holiday Market",
@@ -103,7 +105,8 @@
       "when": "Nov 12 to Dec 24",
       "where": "Union Square",
       "tag": "Free",
-      "note": "Gifts made by real people, open through Dec 24, about 4 miles away"
+      "note": "Gifts made by real people, open through Dec 24, about 4 miles away",
+      "miles": 4.0
     }
   ],
   "embed": {

@@ -40,19 +40,19 @@
     }
   ],
   "families": {
-    "title": "For families with children",
+    "title": "West End's pageant and a 5 PM Christmas Eve",
     "paras": [
-      "West End's Christmas Pageant is part of Sunday worship on December 20. On Christmas Eve the church holds one service, at 5 PM, early enough for young children."
+      "West End's Christmas Pageant is part of Sunday worship on December 20, with backdrops the church says its own artists help paint. On Christmas Eve the one service is at 5 PM, early enough for young children to be home for dinner."
     ],
     "links": [
       {
-        "label": "West End Church: December calendar",
-        "url": "https://www.westendchurch.org/calendar?view=calendar&month=12-2026"
+        "label": "West End Church: Worship",
+        "url": "https://www.westendchurch.org/worship"
       }
     ]
   },
   "transit": "The 1 train stops at 79th Street and Broadway, a short walk to West 77th Street and West End Avenue.",
-  "train_tip": "Take the 1 train to 79th Street, the way Rally would, and walk two blocks down to West End Avenue at 77th Street.",
+  "train_tip": "Ride the 1 to 79th Street, then walk two blocks south and one block west to West End Avenue at 77th.",
   "rally_says": "Rally likes a 5 PM Christmas Eve. Church, then home for dinner, and still time to leave cookies out.",
   "area": "Upper West Side",
   "nearby_events": [
@@ -62,7 +62,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 0.4 miles away"
+      "note": "A holiday tree decorated with folded paper, about 0.4 miles away",
+      "miles": 0.4
     },
     {
       "title": "Holiday Express: Toys and Trains at The New York Historical",
@@ -70,7 +71,8 @@
       "when": "Through Dec 22",
       "where": "Upper West Side",
       "tag": "Trains",
-      "note": "Antique toy trains for little train fans, about 0.4 miles away"
+      "note": "Antique toy trains for little train fans, about 0.4 miles away",
+      "miles": 0.4
     },
     {
       "title": "George Balanchine's The Nutcracker",
@@ -78,7 +80,64 @@
       "when": "Nov 27 to Jan 2",
       "where": "David H. Koch Theater, Lincoln Center",
       "tag": "Show",
-      "note": "New York City Ballet, recommended for ages 5 and up, about 0.7 miles away"
+      "note": "New York City Ballet, recommended for ages 5 and up, about 0.7 miles away",
+      "miles": 0.7
     }
+  ],
+  "story": {
+    "title": "A Dutch church on West End Avenue",
+    "paras": [
+      "West End is part of the Collegiate Church of New York, which traces its start to Dutch settlers worshiping in a loft above a gristmill in New Amsterdam in 1628. The millstones from that mill are in the church's vestibule. Its sister churches are Middle Church in the East Village and Marble Church in NoMad.",
+      "The church went up in 1891 and 1892 on West End Avenue at 77th Street, a site it shares with Collegiate School. Architect Robert W. Gibson modeled it on the 1606 Vleeshal, the old meat hall in Haarlem, in long brown Roman brick trimmed with buff terra cotta.",
+      "Look up at the round window in the south gable: it carries the coats of arms of the Dutch provinces of the Union of Utrecht beside the symbols of the United States and of New York. Three of the church's windows are from the Tiffany studios."
+    ],
+    "source": {
+      "label": "West End Church: Our History",
+      "url": "https://www.westendchurch.org/our-history"
+    }
+  },
+  "know": [
+    {
+      "h": "One service, at 5",
+      "p": "West End holds a single Christmas Eve service, at 5 PM, listed on its worship page.",
+      "src": {
+        "label": "West End Church: Worship",
+        "url": "https://www.westendchurch.org/worship"
+      }
+    },
+    {
+      "h": "Music on Sundays",
+      "p": "A volunteer sanctuary choir with professional soloists sings every Sunday, and hymns old and new are part of each service, the church says.",
+      "src": {
+        "label": "West End Church: Music and Arts",
+        "url": "https://www.westendchurch.org/music-and-arts"
+      }
+    },
+    {
+      "h": "Pastor",
+      "p": "The Rev. William Critzman has led West End since 2018 and is the 58th Senior Minister of the Collegiate Church.",
+      "src": {
+        "label": "West End Church: Who We Are",
+        "url": "https://www.westendchurch.org/who-we-are"
+      }
+    },
+    {
+      "h": "Inside the church",
+      "p": "The large octagonal pulpit has a carved oak base with the arms of the Reformed Church, and the carved oak pulpit chairs are in the Old Dutch style, as the 1893 yearbook describes them.",
+      "src": {
+        "label": "West End Church: Our History",
+        "url": "https://www.westendchurch.org/our-history"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "What denomination is West End Collegiate Church?",
+      "In November 2024 its members voted to affiliate with the United Church of Christ. It remains part of the Collegiate Church of New York, which keeps its Reformed Church in America ties and Dutch heritage."
+    ],
+    [
+      "Where are the millstones at West End Collegiate Church?",
+      "In the vestibule. They come from the New Amsterdam gristmill whose loft held the Collegiate Church's first services in 1628."
+    ]
   ]
 }

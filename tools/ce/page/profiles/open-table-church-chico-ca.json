@@ -1,0 +1,19 @@
+{
+  "church_id": "open-table-church-chico-ca",
+  "svc_notes": {
+    "16:00": "At Little Chico Creek Elementary School on Amanda Way, where Open Table meets, listed from 4 to 5:30 PM."
+  },
+  "story": {
+    "title": "A church that meets in a school",
+    "paras": [
+      "Open Table gathers in Little Chico Creek Elementary School at 2090 Amanda Way. Its name comes from Luke 13:29, people coming from east and west, north and south to recline at the table in the kingdom of God, and the church says it wants to gather often and invite anyone to belong.",
+      "It describes its aim as meeting people where they are to share Jesus as He is, and seeking the welfare of Chico."
+    ],
+    "source": {"label": "Open Table Church: About", "url": "https://www.opentable.church/about"}
+  },
+  "families": {
+    "title": "The Kids Table",
+    "paras": ["On Sundays, children go to the Kids Table for Bible stories, games, music and hands-on activities. Every volunteer is background checked, and families use a check-in system. The Christmas Eve service at 4 PM ends at 5:30, in time for dinner."],
+    "links": [{"label": "Open Table Church: Kids", "url": "https://www.opentable.church/kids"}]
+  }
+}

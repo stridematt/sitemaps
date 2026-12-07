@@ -1,0 +1,26 @@
+{
+  "church_id": "redeemer-evangelical-lutheran-church-chico-ca",
+  "tradition": "Lutheran (Missouri Synod)",
+  "svc_notes": {
+    "19:00": "The Christmas Candlelight Service for the Nativity of Our Lord, listed in the church's November and December newsletter, the Redeemer Review."
+  },
+  "story": {
+    "title": "Advent at Redeemer",
+    "paras": [
+      "Redeemer is a Lutheran Church Missouri Synod congregation on Moss Avenue, led by the Rev. Brennan DeForest. Through Advent it keeps the Hymn of Praise out of Sunday worship, so it can be sung again with the angels at Christmas, the pastor writes in the newsletter.",
+      "He also tells where the Advent wreath came from: a German Lutheran pastor in the 1800s made one with about 24 candles, so children could count the days to Christmas by the candles still unlit. Only the four larger Sunday candles stayed on the wreath once it caught on in the early 1900s."
+    ],
+    "source": {
+      "label": "Redeemer Review, November and December 2026",
+      "url": "https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf"
+    }
+  },
+  "also": [
+    {"when": "Wed, Dec 2, 9 and 16 · 12:00 PM and 7:00 PM", "what": "Advent services: Matins at noon, Evening Prayer at 7", "where": "Redeemer", "note": "", "url": "https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf"},
+    {"when": "Fri, Dec 25 · 10:00 AM", "what": "Christmas Day Divine Service", "where": "Redeemer", "note": "", "url": "https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf"},
+    {"when": "Thu, Dec 31 · 12:00 PM", "what": "New Year's Eve Matins", "where": "Redeemer", "note": "Eve of the Name of Jesus", "url": "https://media.triglotta.com/redeemerchico/2026/10/2026_11-12_redeemer_review.pdf"}
+  ],
+  "faq_extra": [
+    ["Can I hear Redeemer's sermons on the radio?", "Yes. The pastor's sermons air on KKXX 930 AM and 103.9 FM on Saturdays and Sundays at 1 and 5 PM, and as the North State Redeemed podcast."]
+  ]
+}

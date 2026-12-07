@@ -9,12 +9,21 @@
     "title": "Why it is called the Brick Church",
     "paras": [
       "Brick Presbyterian has served New York since 1767. It is named for its building material: the congregation raised a brick church near City Hall Park that year, at a time when a brick church was a surprise. A second brick church stood at Fifth Avenue and 37th Street, on a site Lord & Taylor later occupied.",
-      "The present church, at Park Avenue and 91st Street, was finished in 1940."
+      "The present church, at Park Avenue and 91st Street, was finished in 1940.",
+      "Brick has a particular claim on Christmas. Henry van Dyke, its pastor from 1883, wrote the words of Joyful, Joyful We Adore Thee and the Christmas tale The Story of the Other Wise Man, and the church credits him with starting to keep Christmas Day as a church holiday.",
+      "During the Revolutionary War the British took over the first building, on Beekman Street, as a hospital and later a prison. The congregation moved to Fifth Avenue and 37th Street in 1858 and to Park Avenue in 1940.",
+      "Gardiner Spring, called in 1810 straight out of seminary, gave Brick its first full choir and the church bell it still has, and led the move to Fifth Avenue."
     ],
     "source": {
       "label": "Brick Presbyterian Church: How the Brick Church Got Its Name",
       "url": "https://www.brickchurch.org/post/how-the-brick-church-got-its-name"
-    }
+    },
+    "sources": [
+      {
+        "label": "Brick Church: History and Archives",
+        "url": "https://www.brickchurch.org/history-archives"
+      }
+    ]
   },
   "know": [
     {
@@ -31,6 +40,30 @@
       "src": {
         "label": "Brick Presbyterian Church",
         "url": "https://www.brickchurch.org/"
+      }
+    },
+    {
+      "h": "Two organs and a Steinway",
+      "p": "The Sanctuary organ is a 2005 Casavant Frères, the Chapel organ a 1996 Guilbault-Thérien, and a restored 1898 Steinway C grand stands in the Sanctuary. The Chancel Choir sings at the Christmas services, led by Minister of Music Raymond Nagem.",
+      "src": {
+        "label": "Brick Church: Ministry of Music",
+        "url": "https://www.brickchurch.org/ministry-of-music"
+      }
+    },
+    {
+      "h": "The angel tree",
+      "p": "Brick's Be an Angel toy drive asks you to take an angel ornament from the tree, buy a gift for the child it represents and bring it to the Garden Room by December 11, or give online.",
+      "src": {
+        "label": "Brick Church: Be an Angel This Christmas",
+        "url": "https://www.brickchurch.org/post/be-an-angel-this-christmas-toy-drive"
+      }
+    },
+    {
+      "h": "Children in the choir",
+      "p": "Brick's Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons, sing on Sundays and lead songs at the Park Avenue Tree Lighting.",
+      "src": {
+        "label": "Brick Church: Ministry of Music",
+        "url": "https://www.brickchurch.org/ministry-of-music"
       }
     }
   ],
@@ -52,6 +85,14 @@
     [
       "Is there a children's service at Brick Church on Christmas Eve?",
       "Yes. The 4:00 PM service is the Children's Christmas Pageant."
+    ],
+    [
+      "Who wrote Joyful, Joyful We Adore Thee?",
+      "Henry van Dyke, pastor of the Brick Church from 1883. He also wrote The Story of the Other Wise Man."
+    ],
+    [
+      "Does Brick Church have a children's choir?",
+      "Yes. The Youth Choirs, led by Liz Richter, rehearse on Wednesday afternoons and sing on Sundays and at the Park Avenue Tree Lighting."
     ]
   ],
   "ready": [
@@ -100,7 +141,7 @@
       }
     ]
   },
-  "train_tip": "Take the 6 train to 86th Street or 96th Street, the way Rally would, and walk over to Park Avenue at 92nd Street.",
+  "train_tip": "Take the 6 train to 86th Street or 96th Street, and walk over to Park Avenue at 92nd Street.",
   "rally_says": "Rally likes the late service at Brick. Prelude music at 9:30, candles at 10, and Park Avenue lit up for the walk home.",
   "area": "Carnegie Hill, Upper East Side",
   "nearby_events": [
@@ -110,7 +151,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.5 miles away"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.5 miles away",
+      "miles": 0.5
     },
     {
       "title": "Gingerbread NYC at the Museum of the City of New York",
@@ -118,7 +160,8 @@
       "when": "Dec 5 to Dec 19",
       "where": "Museum Mile",
       "tag": "Families",
-      "note": "Ages 3 and up, about 0.6 miles away"
+      "note": "Ages 3 and up, about 0.6 miles away",
+      "miles": 0.6
     },
     {
       "title": "The Origami Holiday Tree",
@@ -126,7 +169,8 @@
       "when": "Nov 23 to Jan 15",
       "where": "American Museum of Natural History",
       "tag": "Free",
-      "note": "A holiday tree decorated with folded paper, about 1.0 miles away"
+      "note": "A holiday tree decorated with folded paper, about 1.0 miles away",
+      "miles": 1.0
     }
   ]
 }

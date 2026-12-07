@@ -9,7 +9,8 @@
     "bundle:sqsp": "node scripts/bundle_sqsp.mjs",
     "test:sqsp": "node test/sqsp.test.mjs",
     "test:sitemap": "node test/sitemap.test.mjs",
-    "test:church": "node test/church.test.mjs"
+    "test:church": "node test/church.test.mjs",
+    "test:unique": "node --no-warnings test/uniqueness.test.mjs"
   },
   "devDependencies": {
     "esbuild": "^0.28.2",

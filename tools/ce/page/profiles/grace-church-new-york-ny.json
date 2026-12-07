@@ -71,7 +71,7 @@
     ]
   },
   "transit": "The 6 stops at Astor Place and the R and W at 8th Street and Broadway, both a short walk to Broadway at 10th Street. The 4, 5, 6, L, N, Q, R and W stop at Union Square.",
-  "train_tip": "Take the R or W to 8th Street, the way Rally would, and walk two blocks up Broadway to the church.",
+  "train_tip": "From Union Square (4, 5, 6, L, N, Q, R, W), walk south on Broadway; Grace is on the left between 10th and 11th.",
   "rally_says": "Rally says come at 3:30 for the pageant. The friendly beasts are the best part, and the doors open half an hour early.",
   "area": "Greenwich Village",
   "nearby_events": [
@@ -81,7 +81,8 @@
       "when": "Nov 12 to Dec 24",
       "where": "Union Square",
       "tag": "Free",
-      "note": "Gifts made by real people, open through Dec 24, a few minutes on foot"
+      "note": "Gifts made by real people, open through Dec 24, a few minutes on foot",
+      "miles": 0.3
     },
     {
       "title": "Herald Holiday Fair with Christmas Carousel",
@@ -89,7 +90,8 @@
       "when": "Nov 27 to Jan 2",
       "where": "Greeley Square, Herald Square",
       "tag": "Market",
-      "note": "A holiday fair with a Christmas carousel, about 1.1 miles away"
+      "note": "A holiday fair with a Christmas carousel, about 1.1 miles away",
+      "miles": 1.1
     },
     {
       "title": "Bank of America Winter Village at Bryant Park",
@@ -97,7 +99,43 @@
       "when": "Oct 28 to Jan 3",
       "where": "Bryant Park, Midtown",
       "tag": "Free",
-      "note": "Free to enter, open through Jan 3, about 1.5 miles away"
+      "note": "Free to enter, open through Jan 3, about 1.5 miles away",
+      "miles": 1.5
     }
+  ],
+  "story": {
+    "title": "Renwick's Gothic church at the bend in Broadway",
+    "paras": [
+      "Grace Church held its first service on December 21, 1808, at Broadway and Rector Street. As the city moved north, the parish bought part of Henry Brevoort Jr.'s apple orchard at Broadway and 10th Street, and the church there was consecrated on March 7, 1846.",
+      "Its architect, James Renwick Jr., was a young civil engineer who had never built anything so grand; he drew the Gothic design mostly from books. The first steeple was wood, replaced in marble in 1883, and most of the 46 stained glass windows came after Catharine Lorillard Wolfe gave the great Te Deum window."
+    ],
+    "source": {
+      "label": "Grace Church: History",
+      "url": "https://gracechurchnyc.org/about/history/"
+    }
+  },
+  "know": [
+    {
+      "h": "Step-free entry",
+      "p": "Grace offers accessible entry whenever it is open. Come to the 802 Broadway entrance, where ushers take you to the accessible north entrance, and accessible restrooms are on site.",
+      "src": {
+        "label": "Grace Church: Visit",
+        "url": "https://gracechurchnyc.org/visit/"
+      }
+    },
+    {
+      "h": "An audio tour",
+      "p": "A free phone tour of the windows, the Bicentennial Organ and famous parishioners plays at (917) 791-5000. Walk clockwise around the church as it plays.",
+      "src": {
+        "label": "Grace Church: Architecture",
+        "url": "https://gracechurchnyc.org/about/architecture/"
+      }
+    }
+  ],
+  "faq_extra": [
+    [
+      "When does Grace Church open for the Christmas Pageant?",
+      "Doors open at 3:30 PM for the 4 PM pageant."
+    ]
   ]
 }

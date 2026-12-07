@@ -23,12 +23,20 @@
     "title": "French Gothic on East 88th Street",
     "paras": [
       "Holy Trinity grew from Serena Rhinelander's wish to build a memorial to her father and grandfather. The architect J. Stewart Barney designed the complex in a 13th-century French Gothic style, finishing the mission house in 1897 and the church in 1899.",
-      "A cloister joins the buildings around a garden. The complex is faced in golden brick and terra-cotta."
+      "A cloister joins the buildings around a garden. The complex is faced in golden brick and terra-cotta.",
+      "Serena Rhinelander bought extra land toward 87th Street so the church could be set back behind a lawn and trees. In 1899 the New York Evening Post called the garden a park for the surrounding tenements.",
+      "The open bell tower rises 150 feet from the center of the block, crowned with terra-cotta finials, fleurs de lis and 15 gargoyles. A cloister links the rectory, the church and St. Christopher's House, so you can walk the whole complex without going outside."
     ],
     "source": {
       "label": "Church of the Holy Trinity: Architecture",
       "url": "https://www.holytrinity-nyc.org/architecture"
-    }
+    },
+    "sources": [
+      {
+        "label": "Holy Trinity: Architecture",
+        "url": "https://www.holytrinity-nyc.org/architecture"
+      }
+    ]
   },
   "know": [
     {
@@ -65,6 +73,10 @@
     [
       "Is there a prelude before Midnight Mass at Holy Trinity?",
       "Yes. The church lists a 10:30 PM prelude before the 11:00 PM Midnight Mass."
+    ],
+    [
+      "Does Holy Trinity have a garden?",
+      "Yes. The church sits back from East 88th Street behind a garden, which the New York Evening Post in 1899 called a park for the surrounding tenements."
     ]
   ],
   "ready": [
@@ -114,7 +126,7 @@
       }
     ]
   },
-  "train_tip": "Take the 4, 5 or 6 to 86th Street and Lexington Avenue, or the Q to 86th Street and Second Avenue, the way Rally would, then walk to East 88th Street.",
+  "train_tip": "Take the 4, 5 or 6 to 86th Street and Lexington Avenue, or the Q to 86th Street and Second Avenue, then walk to East 88th Street.",
   "rally_says": "Rally says peek at the garden when you arrive. Holy Trinity's buildings wrap around it, and it is a calm spot before a busy night.",
   "area": "Yorkville, Upper East Side",
   "nearby_events": [
@@ -124,7 +136,8 @@
       "when": "Nov 24 to Jan 6",
       "where": "The Metropolitan Museum of Art, Fifth Avenue",
       "tag": "Museum",
-      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.7 miles away"
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, about 0.7 miles away",
+      "miles": 0.7
     },
     {
       "title": "Gingerbread NYC at the Museum of the City of New York",
@@ -132,7 +145,8 @@
       "when": "Dec 5 to Dec 19",
       "where": "Museum Mile",
       "tag": "Families",
-      "note": "Ages 3 and up, about 0.9 miles away"
+      "note": "Ages 3 and up, about 0.9 miles away",
+      "miles": 0.9
     },
     {
       "title": "Holiday Express: Toys and Trains at The New York Historical",
@@ -140,7 +154,8 @@
       "when": "Through Dec 22",
       "where": "Upper West Side",
       "tag": "Trains",
-      "note": "Antique toy trains for little train fans, about 1.2 miles away"
+      "note": "Antique toy trains for little train fans, about 1.2 miles away",
+      "miles": 1.2
     }
   ]
 }
