@@ -1,0 +1,105 @@
+{
+  "church_id": "church-of-st-ignatius-loyola-new-york-ny",
+  "tradition": "Catholic",
+  "church_page": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+  "website_label": "ignatius.nyc",
+  "svc_links": {
+    "16:00": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+    "18:00": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+    "20:00": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
+  },
+  "svc_notes": {
+    "16:00": "The Family Mass.",
+    "18:00": "An evening Mass on Christmas Eve.",
+    "20:00": "The Vigil Mass. Midnight Mass follows at midnight and is livestreamed."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UCiSi7Vce8pL3F-I3NvC8Orw",
+    "channel_url": "https://www.youtube.com/@StIgnatiusNYC",
+    "videos_url": "https://www.youtube.com/@StIgnatiusNYC",
+    "services": [],
+    "basis": "St. Ignatius says its Midnight Mass and its 10 AM Christmas Day Mass are livestreamed.",
+    "regular": "Last year's Midnight Mass is on its YouTube channel."
+  },
+  "watch": {
+    "url": "https://www.youtube.com/@StIgnatiusNYC",
+    "label": "St. Ignatius Loyola on YouTube",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 13 · 11:00 AM",
+      "what": "Bambinelli Sunday",
+      "where": "Church of St. Ignatius Loyola",
+      "note": "",
+      "url": "https://ignatius.nyc/events/category/christmas/"
+    },
+    {
+      "when": "Sun, Dec 13 · 12:00 PM",
+      "what": "Wallace Hall Christmas Pageant",
+      "where": "Wallace Hall",
+      "note": "",
+      "url": "https://ignatius.nyc/event/wallace-hall-christmas-pageant/"
+    },
+    {
+      "when": "Fri, Dec 25 · 10:00 AM",
+      "what": "Christmas Day Mass",
+      "where": "Church of St. Ignatius Loyola",
+      "note": "Livestreamed",
+      "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
+    },
+    {
+      "when": "Fri, Dec 25 · 12:00 PM",
+      "what": "Noon Solemn Mass",
+      "where": "Church of St. Ignatius Loyola",
+      "note": "",
+      "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 4 PM Family Mass is the one for children on Christmas Eve. Earlier in the month the parish holds Bambinelli Sunday and the Wallace Hall Christmas Pageant, both on Sunday, December 13."
+    ],
+    "links": [
+      {
+        "label": "St. Ignatius Loyola: Christmas events",
+        "url": "https://ignatius.nyc/events/category/christmas/"
+      }
+    ]
+  },
+  "ready": [
+    "The Parish House closes at 11:30 PM on Christmas Eve"
+  ],
+  "transit": "The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a short walk to Park Avenue at 84th Street.",
+  "train_tip": "Take the 4, 5 or 6 to 86th Street, the way Rally would, and walk two blocks south and one block west to Park Avenue.",
+  "rally_says": "Rally says the 4 PM Family Mass is the one for small paws. If you stay up late, the Midnight Mass is livestreamed for anyone at home.",
+  "area": "Upper East Side",
+  "nearby_events": [
+    {
+      "title": "Christmas Tree and Neapolitan Baroque Creche",
+      "url": "/christmas-events/christmas-tree-and-neapolitan-baroque-creche-new-york-ny",
+      "when": "Nov 24 to Jan 6",
+      "where": "The Metropolitan Museum of Art, Fifth Avenue",
+      "tag": "Museum",
+      "note": "A Christmas tree and an 18th-century Neapolitan creche, a few minutes on foot"
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "tag": "Trains",
+      "note": "Antique toy trains for little train fans, about 0.8 miles away"
+    },
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 0.8 miles away"
+    }
+  ]
+}

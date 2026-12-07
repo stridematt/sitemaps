@@ -77,7 +77,13 @@
      "tags": [],
      "note": null
     }
-   ]
+   ],
+   "church": {
+    "area": "Midtown",
+    "phone": "(212) 247-0490",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
   },
   "marble-collegiate-church-new-york-ny": {
    "sources": [
@@ -101,9 +107,9 @@
    }
   },
   "prince-of-peace-lutheran-church-new-york-ny": {
-   "suppress_reason": "poplutheran.org is Prince of Peace Lutheran Church in Gaithersburg, MD, not a New York church. Removed Dec 4 until the right church is found.",
    "sources": [],
-   "services": []
+   "services": [],
+   "suppress_reason": "Website on file (poplutheran.org) belongs to Prince of Peace Lutheran Church in Gaithersburg, MD (phone 301-869-3666). Times removed until the Cambria Heights church is identified."
   },
   "the-brick-presbyterian-church-new-york-ny": {
    "sources": [
@@ -623,6 +629,177 @@
   },
   "saint-augustine-saint-francis-xavier-roman-catholic-church-brooklyn-ny": {
    "suppress_reason": "Duplicate of saint-augustine-saint-francis-xavier-brooklyn-ny (same parish, two Squarespace pages). Its page 301-redirects there (RTT_REDIRECTS, Dec 7 2026)."
+  },
+  "grace-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
+     "note": "Grace Church service leaflet, Dec 6 2026. Read Dec 7, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Christmas Pageant",
+     "tags": [
+      "family"
+     ],
+     "note": "Doors open at 3:30 PM; livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": null,
+     "name": "A Festival of Nine Lessons and Carols",
+     "tags": [
+      "carols"
+     ],
+     "note": "Festive music for violin, trumpet and organ from 7:30 PM; livestreamed"
+    },
+    {
+     "date": "2026-12-24",
+     "time": "23:00",
+     "end": null,
+     "name": "Candlelight Choral Eucharist",
+     "tags": [
+      "candlelight",
+      "communion"
+     ],
+     "note": "Festive music for violin, trumpet and organ from 10:30 PM"
+    }
+   ],
+   "church": {
+    "area": "Greenwich Village",
+    "phone": "(212) 254-2000",
+    "website": "https://gracechurchnyc.org/",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
+  },
+  "church-of-st-ignatius-loyola-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+     "note": "Read Dec 7, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "16:00",
+     "end": null,
+     "name": "Family Mass",
+     "tags": [
+      "family"
+     ],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": null,
+     "name": "Christmas Eve Mass",
+     "tags": [],
+     "note": null
+    },
+    {
+     "date": "2026-12-24",
+     "time": "20:00",
+     "end": null,
+     "name": "Vigil Mass",
+     "tags": [],
+     "note": "Midnight Mass follows at midnight and is livestreamed"
+    }
+   ],
+   "church": {
+    "area": "Upper East Side",
+    "phone": "(212) 288-3588",
+    "website": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
+  },
+  "west-end-collegiate-church-new-york-ny": {
+   "sources": [
+    {
+     "url": "https://www.westendchurch.org/worship",
+     "note": "Worship page lists Christmas Eve (5pm) with the Dec 20 pageant and Dec 27 Lessons and Carols; the December 2026 calendar lists Christmas Eve Worship on Dec 24. Read Dec 7, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "17:00",
+     "end": null,
+     "name": "Christmas Eve Worship",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "area": "Upper West Side",
+    "phone": "(212) 787-1566",
+    "website": "https://www.westendchurch.org/worship",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
+  },
+  "danish-seamens-church-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.dskny.org/b/julegudstjeneste-5244819",
+     "note": "Read Dec 7, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "14:00",
+     "end": "15:00",
+     "name": "Julegudstjeneste (Christmas Eve service in Danish)",
+     "tags": [],
+     "note": null
+    }
+   ],
+   "church": {
+    "area": "Brooklyn Heights",
+    "phone": "(718) 875-0042",
+    "indexable": 0
+   },
+   "verified_on": "2026-12-07"
+  },
+  "danish-seamens-and-expatriate-church-new-york-dskny-new-york-ny": {
+   "sources": [],
+   "services": [],
+   "suppress_reason": "Duplicate of danish-seamens-church-brooklyn-ny, the church page made Dec 7 2026."
+  },
+  "metropolitan-baptist-church-brooklyn-ny": {
+   "sources": [
+    {
+     "url": "https://www.mbcbrooklyn.org/events",
+     "note": "Read Dec 7, 2026"
+    }
+   ],
+   "services": [
+    {
+     "date": "2026-12-24",
+     "time": "18:00",
+     "end": "18:45",
+     "name": "Christmas Eve Candlelight Service",
+     "tags": [
+      "candlelight"
+     ],
+     "note": null
+    }
+   ],
+   "church": {
+    "area": "Bensonhurst, Brooklyn",
+    "lat": 40.6107051,
+    "lng": -74.0055241
+   },
+   "verified_on": "2026-12-07"
   }
  }
 }

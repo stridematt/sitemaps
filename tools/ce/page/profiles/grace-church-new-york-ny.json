@@ -1,0 +1,103 @@
+{
+  "church_id": "grace-church-new-york-ny",
+  "tradition": "Episcopal",
+  "church_page": "https://gracechurchnyc.org/",
+  "website_label": "gracechurchnyc.org",
+  "svc_links": {
+    "16:00": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
+    "20:00": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
+    "23:00": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf"
+  },
+  "svc_notes": {
+    "16:00": "The Christmas Pageant, with a cast of friendly beasts, angels, shepherds and villagers. Doors open at 3:30 PM, and the service is livestreamed.",
+    "20:00": "A Festival of Nine Lessons and Carols with the Choir of Men and Boys and the Girls' and Adult Choirs, and a sermon by the Rector. From 7:30 PM, festive music for violin, trumpet and organ. Livestreamed.",
+    "23:00": "Candlelight Choral Eucharist with the Adult Choir and a sermon by the Rector, after festive music for violin, trumpet and organ from 10:30 PM."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UChVgnDB7zSJhJu-20qLoCtg",
+    "channel_url": "https://www.youtube.com/@GraceChurchNYC",
+    "videos_url": "https://gracechurchnyc.org/worship/live/",
+    "videos_label": "Grace Church livestream page",
+    "services": [
+      "16:00",
+      "20:00"
+    ],
+    "basis": "Grace Church's December 6 leaflet says the 4 PM pageant and the 8 PM Lessons and Carols will be livestreamed.",
+    "regular": "It streams its Sunday 11 AM service on its own livestream page."
+  },
+  "watch": {
+    "url": "https://gracechurchnyc.org/worship/live/",
+    "label": "Grace Church livestream",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Wed, Dec 9 · 12:15 PM",
+      "what": "The Community Carol Sing",
+      "where": "Grace Church",
+      "note": "Sing classic carols with the choristers, until 12:45"
+    },
+    {
+      "when": "Sun, Dec 13 · 4:00 PM",
+      "what": "A Ceremony of Carols by Benjamin Britten",
+      "where": "Grace Church",
+      "note": "The Girls' Choir with alumni and members of the Adult Choir"
+    },
+    {
+      "when": "Fri, Dec 25 · 11:00 AM",
+      "what": "Holy Eucharist with Carols",
+      "where": "Grace Church",
+      "note": "The Adult Choir, sermon by the Rector"
+    },
+    {
+      "when": "Sun, Jan 10 · 4:00 PM",
+      "what": "Amahl and the Night Visitors",
+      "where": "Grace Church",
+      "note": "The Adult Choir"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "The 4 PM Christmas Pageant is the family service, with a cast of friendly beasts, angels, shepherds and villagers. Doors open at 3:30 PM, so come early for a good view, and it is livestreamed if someone is watching from home.",
+      "On Sundays Grace runs a staffed nursery for ages 0 to 4 and a Children's Chapel for ages 5 and up."
+    ],
+    "links": [
+      {
+        "label": "Grace Church leaflet with the Christmas schedule (PDF)",
+        "url": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf"
+      }
+    ]
+  },
+  "transit": "The 6 stops at Astor Place and the R and W at 8th Street and Broadway, both a short walk to Broadway at 10th Street. The 4, 5, 6, L, N, Q, R and W stop at Union Square.",
+  "train_tip": "Take the R or W to 8th Street, the way Rally would, and walk two blocks up Broadway to the church.",
+  "rally_says": "Rally says come at 3:30 for the pageant. The friendly beasts are the best part, and the doors open half an hour early.",
+  "area": "Greenwich Village",
+  "nearby_events": [
+    {
+      "title": "Union Square Holiday Market",
+      "url": "/christmas-events/union-square-holiday-market-new-york-ny",
+      "when": "Nov 12 to Dec 24",
+      "where": "Union Square",
+      "tag": "Free",
+      "note": "Gifts made by real people, open through Dec 24, a few minutes on foot"
+    },
+    {
+      "title": "Herald Holiday Fair with Christmas Carousel",
+      "url": "/christmas-events/herald-holiday-fair-with-christmas-carousel-at-greeley-square-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "Greeley Square, Herald Square",
+      "tag": "Market",
+      "note": "A holiday fair with a Christmas carousel, about 1.1 miles away"
+    },
+    {
+      "title": "Bank of America Winter Village at Bryant Park",
+      "url": "/christmas-events/bank-of-america-winter-village-at-bryant-park-new-york-ny",
+      "when": "Oct 28 to Jan 3",
+      "where": "Bryant Park, Midtown",
+      "tag": "Free",
+      "note": "Free to enter, open through Jan 3, about 1.5 miles away"
+    }
+  ]
+}

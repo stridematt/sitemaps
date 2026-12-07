@@ -440,6 +440,17 @@ as rules so the next build does not pay for them again.
     video and the page says to use the Facebook link at service time (Holy Trinity). On the guide, every schedule
     button names the church ("Watch Trinity", "Holy Trinity's stream", from `shortName`) and links to its Rally page,
     never straight to an outside site.
+44. **Making a new church page** (Dec 7, five NYC churches). In a signed-in Squarespace admin tab, read any church post
+    (`GET /api/content/blogs/6afeb36328735f61ebf24095/text-posts/<id>`) as a template and `POST` a new one to
+    `/api/content/blogs/6afeb36328735f61ebf24095/text-posts` with header `X-CSRF-Token` = the `crumb` cookie: `urlId` =
+    the church id, `workflowState: 1`, `seoData.seoHidden: true`, and a body of one html block (type 1337) holding a
+    short line plus the church's `Church` JSON-LD (name, url, telephone, address, geo). `tools/ce/extract.py` reads that
+    JSON-LD into `data/churches.json`. Then give the church an overlay entry with verified times and
+    `"church": {"indexable": 0}`: the build keeps it out of search and the Worker serves it `x-robots-tag: noindex`
+    (header `x-rtt-church: edge-review`) until it is reviewed. To publish one after review:
+    `UPDATE ce_churches SET indexable = 1 WHERE church_id = '...'` and remove `indexable` from its overlay entry.
+45. **Check the website on file belongs to the right church.** Two NYC listings pointed at churches of the same name in
+    other states (Calvary in Grand Rapids, Prince of Peace in Gaithersburg). The phone area code on the site gives it away.
 
 ### Shipping
 

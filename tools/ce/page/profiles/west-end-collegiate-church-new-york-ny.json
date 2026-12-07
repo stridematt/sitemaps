@@ -1,0 +1,84 @@
+{
+  "church_id": "west-end-collegiate-church-new-york-ny",
+  "tradition": "Reformed",
+  "church_page": "https://www.westendchurch.org/worship",
+  "website_label": "westendchurch.org",
+  "svc_links": {
+    "17:00": "https://www.westendchurch.org/calendar?view=calendar&month=12-2026"
+  },
+  "svc_notes": {
+    "17:00": "Christmas Eve Worship. The church lists it at 5 PM, between its Christmas Pageant on Sunday, December 20 and Lessons and Carols on Sunday, December 27."
+  },
+  "langs": {},
+  "stream": {
+    "channel_id": "UC4af6sbiPoMY8BS_WsTAWZw",
+    "channel_url": "https://www.youtube.com/@westendchurch5320",
+    "videos_url": "https://www.youtube.com/@westendchurch5320",
+    "services": [],
+    "basis": "West End has not said whether Christmas Eve will stream.",
+    "regular": "It streams Sunday worship at 11 AM on YouTube."
+  },
+  "watch": {
+    "url": "https://www.youtube.com/@westendchurch5320",
+    "label": "West End Church on YouTube",
+    "note": ""
+  },
+  "also": [
+    {
+      "when": "Sun, Dec 20",
+      "what": "Sunday Worship and Christmas Pageant",
+      "where": "West End Church",
+      "note": "",
+      "url": "https://www.westendchurch.org/calendar?view=calendar&month=12-2026"
+    },
+    {
+      "when": "Sun, Dec 27",
+      "what": "Lessons and Carols Worship",
+      "where": "West End Church",
+      "note": "",
+      "url": "https://www.westendchurch.org/calendar?view=calendar&month=12-2026"
+    }
+  ],
+  "families": {
+    "title": "For families with children",
+    "paras": [
+      "West End's Christmas Pageant is part of Sunday worship on December 20. On Christmas Eve the church holds one service, at 5 PM, early enough for young children."
+    ],
+    "links": [
+      {
+        "label": "West End Church: December calendar",
+        "url": "https://www.westendchurch.org/calendar?view=calendar&month=12-2026"
+      }
+    ]
+  },
+  "transit": "The 1 train stops at 79th Street and Broadway, a short walk to West 77th Street and West End Avenue.",
+  "train_tip": "Take the 1 train to 79th Street, the way Rally would, and walk two blocks down to West End Avenue at 77th Street.",
+  "rally_says": "Rally likes a 5 PM Christmas Eve. Church, then home for dinner, and still time to leave cookies out.",
+  "area": "Upper West Side",
+  "nearby_events": [
+    {
+      "title": "The Origami Holiday Tree",
+      "url": "/christmas-events/the-origami-holiday-tree-new-york-ny",
+      "when": "Nov 23 to Jan 15",
+      "where": "American Museum of Natural History",
+      "tag": "Free",
+      "note": "A holiday tree decorated with folded paper, about 0.4 miles away"
+    },
+    {
+      "title": "Holiday Express: Toys and Trains at The New York Historical",
+      "url": "/christmas-events/holiday-express-toys-and-trains-at-the-new-york-historical-ny",
+      "when": "Through Dec 22",
+      "where": "Upper West Side",
+      "tag": "Trains",
+      "note": "Antique toy trains for little train fans, about 0.4 miles away"
+    },
+    {
+      "title": "George Balanchine's The Nutcracker",
+      "url": "/christmas-events/george-balanchines-the-nutcracker-new-york-ny",
+      "when": "Nov 27 to Jan 2",
+      "where": "David H. Koch Theater, Lincoln Center",
+      "tag": "Show",
+      "note": "New York City Ballet, recommended for ages 5 and up, about 0.7 miles away"
+    }
+  ]
+}

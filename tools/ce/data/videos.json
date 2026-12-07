@@ -130,6 +130,46 @@
    "christmas_eve_confirmed": 0,
    "source_url": "https://www.youtube.com/@FAPCinNYC",
    "checked_on": "2026-12-07"
+  },
+  {
+   "church_id": "grace-church-new-york-ny",
+   "channel_id": "UChVgnDB7zSJhJu-20qLoCtg",
+   "channel_url": "https://www.youtube.com/@GraceChurchNYC",
+   "channel_name": "Grace Church in New York",
+   "streams_live": 1,
+   "christmas_eve_confirmed": 1,
+   "source_url": "https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "church_id": "church-of-st-ignatius-loyola-new-york-ny",
+   "channel_id": "UCiSi7Vce8pL3F-I3NvC8Orw",
+   "channel_url": "https://www.youtube.com/@StIgnatiusNYC",
+   "channel_name": "Church of St. Ignatius Loyola, NYC",
+   "streams_live": 1,
+   "christmas_eve_confirmed": 1,
+   "source_url": "https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "church_id": "west-end-collegiate-church-new-york-ny",
+   "channel_id": "UC4af6sbiPoMY8BS_WsTAWZw",
+   "channel_url": "https://www.youtube.com/@westendchurch5320",
+   "channel_name": "West End Church",
+   "streams_live": 1,
+   "christmas_eve_confirmed": 0,
+   "source_url": "https://www.westendchurch.org/calendar",
+   "checked_on": "2026-12-07"
+  },
+  {
+   "church_id": "danish-seamens-church-brooklyn-ny",
+   "channel_id": "UCCP8Y0PkiZTl4wJd3TWo27Q",
+   "channel_url": "https://www.youtube.com/@danishseamenschurch3172",
+   "channel_name": "Danish Seamen's Church",
+   "streams_live": 0,
+   "christmas_eve_confirmed": 0,
+   "source_url": "https://www.youtube.com/@danishseamenschurch3172",
+   "checked_on": "2026-12-07"
   }
  ],
  "videos": [
@@ -507,6 +547,66 @@
    "note": "Holy Trinity's Blue Christmas service from 2020, the newest Christmas service on its YouTube channel. Its Christmas Eve services stream on Facebook.",
    "verified_on": "2026-12-07",
    "source_url": "https://www.youtube.com/watch?v=rCSH9w9Ck1o"
+  },
+  {
+   "video_id": "P8fcUSFIW6g",
+   "church_id": "grace-church-new-york-ny",
+   "channel_id": "UChVgnDB7zSJhJu-20qLoCtg",
+   "title": "2024 - A Festival of Nine Lessons and Carols",
+   "description": "Grace Church's Festival of Nine Lessons and Carols on Christmas Eve 2024, in person and streamed, with a sermon by the Rev. J. Donald Waring, Rector, and music by the Choir of Men and Boys with the Girls' and Adult Choirs.",
+   "published_at": "2024-12-25T07:36:48-08:00",
+   "duration_sec": 8173,
+   "kind": "christmas_eve_service",
+   "christmas_year": 2024,
+   "rank": 1,
+   "note": "Grace's Christmas Eve Lessons and Carols from 2024, the same service it holds at 8 PM this year.",
+   "verified_on": "2026-12-07",
+   "source_url": "https://www.youtube.com/watch?v=P8fcUSFIW6g"
+  },
+  {
+   "video_id": "VRKJ5Dr7-1I",
+   "church_id": "church-of-st-ignatius-loyola-new-york-ny",
+   "channel_id": "UCiSi7Vce8pL3F-I3NvC8Orw",
+   "title": "Midnight Mass | Christmas Eve, Wednesday, December 24, 2025",
+   "description": "St. Ignatius Loyola's Midnight Mass on Christmas Eve 2025, live from the church.",
+   "published_at": "2025-12-25T11:12:21-08:00",
+   "duration_sec": 7950,
+   "kind": "christmas_eve_service",
+   "christmas_year": 2025,
+   "rank": 1,
+   "note": "Last year's Midnight Mass, which St. Ignatius livestreams again this year.",
+   "verified_on": "2026-12-07",
+   "source_url": "https://www.youtube.com/watch?v=VRKJ5Dr7-1I"
+  },
+  {
+   "video_id": "1AJ36yYccC0",
+   "church_id": "west-end-collegiate-church-new-york-ny",
+   "channel_id": "UC4af6sbiPoMY8BS_WsTAWZw",
+   "title": "West End Church Christmas Eve",
+   "description": "West End Church's Christmas Eve service, posted on its YouTube channel in January 2021.",
+   "published_at": "2021-01-12T05:53:13-08:00",
+   "duration_sec": 4290,
+   "kind": "christmas_eve_service",
+   "christmas_year": 2020,
+   "rank": 1,
+   "note": "West End's Christmas Eve service from 2020, the newest one on its channel.",
+   "verified_on": "2026-12-07",
+   "source_url": "https://www.youtube.com/watch?v=1AJ36yYccC0"
+  },
+  {
+   "video_id": "uAIYEWq4PnY",
+   "church_id": "danish-seamens-church-brooklyn-ny",
+   "channel_id": "UCCP8Y0PkiZTl4wJd3TWo27Q",
+   "title": "Julegudstjeneste i Sømandskirken i New York 2020",
+   "description": "The Danish Seamen's Church Christmas service from 2020, in Danish, with pastor Julie Sløk, pianist Rasmus Sørensen and singer Anne Thostrup Lyngsø, and carols such as Det kimer nu til julefest and Dejlig er jorden.",
+   "published_at": "2020-12-22T14:52:24-08:00",
+   "duration_sec": 1340,
+   "kind": "christmas_eve_service",
+   "christmas_year": 2020,
+   "rank": 1,
+   "note": "A 22 minute Danish Christmas service from the church, so you know what to expect at 2 PM.",
+   "verified_on": "2026-12-07",
+   "source_url": "https://www.youtube.com/watch?v=uAIYEWq4PnY"
   }
  ]
 }

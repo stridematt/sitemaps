@@ -259,10 +259,13 @@ export async function churchLayer(html, du, env, ctx, version) {
   let cache = null; try { cache = caches.default; } catch (e) { }
   // D1 and the first request after a deploy occasionally throw: every database step is tried twice before the page falls back
   const twice = async (fn) => { try { return await fn(); } catch (e) { console.log("church step retry", id, e && e.message); await new Promise((z) => setTimeout(z, 200)); return await fn(); } };
+  let hidden = false;
   try {
     if (!preview) {
-      const row = await twice(() => env.EVENTS_DB.prepare("SELECT design FROM ce_churches WHERE church_id = ?1 AND status = 'live'").bind(id).first());
+      const row = await twice(() => env.EVENTS_DB.prepare("SELECT design, indexable FROM ce_churches WHERE church_id = ?1 AND status = 'live'").bind(id).first());
       if (!row || row.design !== EDGE_DESIGN) return { html, how: "skip" };
+      // a new page waits for review: built from the database like any other, but served noindex until indexable = 1
+      if (row.indexable === 0) hidden = true;
     }
     let r = null;
     try { const hit = !preview && cache && await cache.match(key); if (hit) r = await hit.json(); } catch (e) { }
@@ -273,12 +276,12 @@ export async function churchLayer(html, du, env, ctx, version) {
     }
     const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx));
     if (!out) return { html, how: "skip" };
-    return { html: out, how: preview ? "edge-preview" : "edge", preview };
+    return { html: out, how: preview ? "edge-preview" : hidden ? "edge-review" : "edge", preview: preview || hidden };
   } catch (e) {
     console.log("church layer", id, e && e.message);
     const err = String(e && e.message || e).replace(/[^\x20-\x7e]/g, "?").slice(0, 120);
     // the last good copy of this church's database page (up to a day old) beats the old Squarespace page
-    try { const hit = !preview && cache && await cache.match(lastKey); if (hit) { const r = await hit.json(); const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx)); if (out) return { html: out, how: "edge-stale", err }; } } catch (e2) { }
+    try { const hit = !preview && cache && await cache.match(lastKey); if (hit) { const r = await hit.json(); const out = applyChurchPage(html, r, await bannerCode(du, cache, ctx)); if (out) return { html: out, how: "edge-stale", err, preview: hidden }; } } catch (e2) { }
     return { html, how: "error", err };
   }
 }

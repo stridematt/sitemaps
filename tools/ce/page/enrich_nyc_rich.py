@@ -21,6 +21,9 @@ GEO = {
     'st-bartholomews-church-new-york-ny': (40.75724, -73.97385), 'the-brick-presbyterian-church-new-york-ny': (40.78351, -73.95486),
     'the-church-of-the-holy-trinity-new-york-ny': (40.77895, -73.9504), 'the-first-baptist-church-in-the-city-of-new-york-ny': (40.7842704, -73.9802365),
     'the-riverside-church-new-york-ny': (40.81189, -73.96352), 'saint-augustine-saint-francis-xavier-brooklyn-ny': (40.67868, -73.97585),
+    'fifth-avenue-presbyterian-church-new-york-ny': (40.76182, -73.97513), 'grace-church-new-york-ny': (40.7322, -73.99127),
+    'church-of-st-ignatius-loyola-new-york-ny': (40.77842, -73.95857), 'west-end-collegiate-church-new-york-ny': (40.78264, -73.98106),
+    'danish-seamens-church-brooklyn-ny': (40.6979892, -73.9957724), 'metropolitan-baptist-church-brooklyn-ny': (40.6107051, -74.0055241),
 }
 
 
@@ -342,6 +345,107 @@ D['saint-augustine-saint-francis-xavier-brooklyn-ny'] = dict(
     rally_says="Rally says the Midnight Mass is worth staying up for. An hour of Christmas music first, then Mass at midnight, and Christmas morning starts on the walk home.",
 )
 
+D['fifth-avenue-presbyterian-church-new-york-ny'] = dict(
+    church_id='fifth-avenue-presbyterian-church-new-york-ny', tradition='Presbyterian', church_page='https://www.fapc.org/worship/calendar', website_label='fapc.org',
+    svc_links={'16:00': 'https://www.fapc.org/sermon/christmas-eve-family-service-2026', '19:30': 'https://www.fapc.org/sermon/christmas-eve-early-evening-2026', '23:00': 'https://www.fapc.org/sermon/christmas-eve-late-service'},
+    svc_notes={'16:00': "A family friendly service in the Sanctuary in the church's Chapel Church style, a welcoming space for children and adults with music and the story of Jesus's birth.",
+               '19:30': "The early evening service in the Sanctuary, also livestreamed. The Rev. Dr. Scott Black Johnston preaches.",
+               '23:00': "The late service in the Sanctuary. The Rev. Dr. Scott Black Johnston preaches."},
+    langs={},
+    stream={'channel_id': 'UCRtg03C8Bv7dBwWge51_DXg', 'channel_url': 'https://www.youtube.com/@FAPCinNYC', 'videos_url': 'https://www.youtube.com/@FAPCinNYC', 'services': ['19:30'],
+            'basis': "Fifth Avenue Presbyterian lists its 7:30 PM Christmas Eve service in the Sanctuary and on livestream.", 'regular': "Last year's Christmas Eve service is on its YouTube channel."},
+    watch={'url': 'https://www.youtube.com/@FAPCinNYC', 'label': 'Fifth Avenue Presbyterian on YouTube', 'note': ''},
+    families={'title': 'For families with children', 'paras': ["The 4 PM Christmas Eve Family Service is the one for children. The church says it follows its Chapel Church style, a welcoming space for children and adults alike, with fun music and the story of Jesus's birth."],
+              'links': [L('Fifth Avenue Presbyterian: Christmas Eve Family Service', 'https://www.fapc.org/sermon/christmas-eve-family-service-2026')]},
+    transit="The E and M stop at Fifth Avenue and 53rd Street, and the N, R and W stop at Fifth Avenue and 59th Street, both a short walk to West 55th Street.",
+    train_tip="Take the E or M to Fifth Avenue and 53rd Street, the way Rally would, and walk two blocks up Fifth Avenue.",
+    rally_says="Rally's pick for little ones is the 4 PM family service. Then walk a block or two up Fifth Avenue to see the window displays.",
+)
+
+D['grace-church-new-york-ny'] = dict(
+    church_id='grace-church-new-york-ny', tradition='Episcopal', church_page='https://gracechurchnyc.org/', website_label='gracechurchnyc.org',
+    svc_links={t: 'https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf' for t in ('16:00', '20:00', '23:00')},
+    svc_notes={'16:00': "The Christmas Pageant, with a cast of friendly beasts, angels, shepherds and villagers. Doors open at 3:30 PM, and the service is livestreamed.",
+               '20:00': "A Festival of Nine Lessons and Carols with the Choir of Men and Boys and the Girls' and Adult Choirs, and a sermon by the Rector. From 7:30 PM, festive music for violin, trumpet and organ. Livestreamed.",
+               '23:00': "Candlelight Choral Eucharist with the Adult Choir and a sermon by the Rector, after festive music for violin, trumpet and organ from 10:30 PM."},
+    langs={},
+    stream={'channel_id': 'UChVgnDB7zSJhJu-20qLoCtg', 'channel_url': 'https://www.youtube.com/@GraceChurchNYC', 'videos_url': 'https://gracechurchnyc.org/worship/live/', 'videos_label': 'Grace Church livestream page', 'services': ['16:00', '20:00'],
+            'basis': "Grace Church's December 6 leaflet says the 4 PM pageant and the 8 PM Lessons and Carols will be livestreamed.", 'regular': "It streams its Sunday 11 AM service on its own livestream page."},
+    watch={'url': 'https://gracechurchnyc.org/worship/live/', 'label': 'Grace Church livestream', 'note': ''},
+    also=[A('Wed, Dec 9 · 12:15 PM', 'The Community Carol Sing', 'Grace Church', None, 'Sing classic carols with the choristers, until 12:45'),
+          A('Sun, Dec 13 · 4:00 PM', 'A Ceremony of Carols by Benjamin Britten', 'Grace Church', None, "The Girls' Choir with alumni and members of the Adult Choir"),
+          A('Fri, Dec 25 · 11:00 AM', 'Holy Eucharist with Carols', 'Grace Church', None, 'The Adult Choir, sermon by the Rector'),
+          A('Sun, Jan 10 · 4:00 PM', 'Amahl and the Night Visitors', 'Grace Church', None, 'The Adult Choir')],
+    families={'title': 'For families with children', 'paras': ["The 4 PM Christmas Pageant is the family service, with a cast of friendly beasts, angels, shepherds and villagers. Doors open at 3:30 PM, so come early for a good view, and it is livestreamed if someone is watching from home.",
+              "On Sundays Grace runs a staffed nursery for ages 0 to 4 and a Children's Chapel for ages 5 and up."],
+              'links': [L('Grace Church leaflet with the Christmas schedule (PDF)', 'https://gracechurchnyc.org/wp-content/uploads/2026/12/FULL-TEXT-11AM-Advent-2-Dec-6-26.pdf')]},
+    transit="The 6 stops at Astor Place and the R and W at 8th Street and Broadway, both a short walk to Broadway at 10th Street. The 4, 5, 6, L, N, Q, R and W stop at Union Square.",
+    train_tip="Take the R or W to 8th Street, the way Rally would, and walk two blocks up Broadway to the church.",
+    rally_says="Rally says come at 3:30 for the pageant. The friendly beasts are the best part, and the doors open half an hour early.",
+)
+
+D['church-of-st-ignatius-loyola-new-york-ny'] = dict(
+    church_id='church-of-st-ignatius-loyola-new-york-ny', tradition='Catholic', church_page='https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/', website_label='ignatius.nyc',
+    svc_links={t: 'https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/' for t in ('16:00', '18:00', '20:00')},
+    svc_notes={'16:00': "The Family Mass.", '18:00': "An evening Mass on Christmas Eve.", '20:00': "The Vigil Mass. Midnight Mass follows at midnight and is livestreamed."},
+    langs={},
+    stream={'channel_id': 'UCiSi7Vce8pL3F-I3NvC8Orw', 'channel_url': 'https://www.youtube.com/@StIgnatiusNYC', 'videos_url': 'https://www.youtube.com/@StIgnatiusNYC', 'services': [],
+            'basis': "St. Ignatius says its Midnight Mass and its 10 AM Christmas Day Mass are livestreamed.", 'regular': "Last year's Midnight Mass is on its YouTube channel."},
+    watch={'url': 'https://www.youtube.com/@StIgnatiusNYC', 'label': 'St. Ignatius Loyola on YouTube', 'note': ''},
+    also=[A('Sun, Dec 13 · 11:00 AM', 'Bambinelli Sunday', 'Church of St. Ignatius Loyola', 'https://ignatius.nyc/events/category/christmas/'),
+          A('Sun, Dec 13 · 12:00 PM', 'Wallace Hall Christmas Pageant', 'Wallace Hall', 'https://ignatius.nyc/event/wallace-hall-christmas-pageant/'),
+          A('Fri, Dec 25 · 10:00 AM', 'Christmas Day Mass', 'Church of St. Ignatius Loyola', 'https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/', 'Livestreamed'),
+          A('Fri, Dec 25 · 12:00 PM', 'Noon Solemn Mass', 'Church of St. Ignatius Loyola', 'https://ignatius.nyc/event/christmas-observance-parish-house-mass-schedule-2026/')],
+    families={'title': 'For families with children', 'paras': ["The 4 PM Family Mass is the one for children on Christmas Eve. Earlier in the month the parish holds Bambinelli Sunday and the Wallace Hall Christmas Pageant, both on Sunday, December 13."],
+              'links': [L('St. Ignatius Loyola: Christmas events', 'https://ignatius.nyc/events/category/christmas/')]},
+    ready=["The Parish House closes at 11:30 PM on Christmas Eve"],
+    transit="The 4, 5 and 6 stop at 86th Street and Lexington Avenue, a short walk to Park Avenue at 84th Street.",
+    train_tip="Take the 4, 5 or 6 to 86th Street, the way Rally would, and walk two blocks south and one block west to Park Avenue.",
+    rally_says="Rally says the 4 PM Family Mass is the one for small paws. If you stay up late, the Midnight Mass is livestreamed for anyone at home.",
+)
+
+D['west-end-collegiate-church-new-york-ny'] = dict(
+    church_id='west-end-collegiate-church-new-york-ny', tradition='Reformed', church_page='https://www.westendchurch.org/worship', website_label='westendchurch.org',
+    svc_links={'17:00': 'https://www.westendchurch.org/calendar?view=calendar&month=12-2026'},
+    svc_notes={'17:00': "Christmas Eve Worship. The church lists it at 5 PM, between its Christmas Pageant on Sunday, December 20 and Lessons and Carols on Sunday, December 27."},
+    langs={},
+    stream={'channel_id': 'UC4af6sbiPoMY8BS_WsTAWZw', 'channel_url': 'https://www.youtube.com/@westendchurch5320', 'videos_url': 'https://www.youtube.com/@westendchurch5320', 'services': [],
+            'basis': "West End has not said whether Christmas Eve will stream.", 'regular': "It streams Sunday worship at 11 AM on YouTube."},
+    watch={'url': 'https://www.youtube.com/@westendchurch5320', 'label': 'West End Church on YouTube', 'note': ''},
+    also=[A('Sun, Dec 20', 'Sunday Worship and Christmas Pageant', 'West End Church', 'https://www.westendchurch.org/calendar?view=calendar&month=12-2026'),
+          A('Sun, Dec 27', 'Lessons and Carols Worship', 'West End Church', 'https://www.westendchurch.org/calendar?view=calendar&month=12-2026')],
+    families={'title': 'For families with children', 'paras': ["West End's Christmas Pageant is part of Sunday worship on December 20. On Christmas Eve the church holds one service, at 5 PM, early enough for young children."],
+              'links': [L('West End Church: December calendar', 'https://www.westendchurch.org/calendar?view=calendar&month=12-2026')]},
+    transit="The 1 train stops at 79th Street and Broadway, a short walk to West 77th Street and West End Avenue.",
+    train_tip="Take the 1 train to 79th Street, the way Rally would, and walk two blocks down to West End Avenue at 77th Street.",
+    rally_says="Rally likes a 5 PM Christmas Eve. Church, then home for dinner, and still time to leave cookies out.",
+)
+
+D['danish-seamens-church-brooklyn-ny'] = dict(
+    church_id='danish-seamens-church-brooklyn-ny', tradition='Lutheran', church_page='https://www.dskny.org/b/julegudstjeneste-5244819', website_label='dskny.org',
+    svc_links={'14:00': 'https://www.dskny.org/b/julegudstjeneste-5244819'},
+    svc_notes={'14:00': "Julegudstjeneste, the Christmas Eve service in Danish, from 2 to 3 PM in the church's brownstone on Willow Street."},
+    langs={'14:00': 'Danish'},
+    stream={'channel_id': 'UCCP8Y0PkiZTl4wJd3TWo27Q', 'channel_url': 'https://www.youtube.com/@danishseamenschurch3172', 'videos_url': 'https://www.youtube.com/@danishseamenschurch3172', 'services': [],
+            'basis': "The church has not said whether Christmas Eve will stream.", 'regular': "Its YouTube channel has a Christmas service from 2020."},
+    watch={'url': 'https://www.youtube.com/@danishseamenschurch3172', 'label': "Danish Seamen's Church on YouTube", 'note': ''},
+    families={'title': 'For families with children', 'paras': ["The service is at 2 PM and lasts about an hour, a gentle fit for children. It is in Danish, with carols many Danish families know."],
+              'links': [L("Danish Seamen's Church: Julegudstjeneste", 'https://www.dskny.org/b/julegudstjeneste-5244819')]},
+    transit="The 2 and 3 stop at Clark Street, a few minutes' walk from Willow Street in Brooklyn Heights.",
+    train_tip="Take the 2 or 3 to Clark Street, the way Rally would, and walk over to Willow Street.",
+    rally_says="Rally loves a Christmas in Danish. Glædelig jul, and stay for a walk along the Brooklyn Heights Promenade after.",
+)
+
+D['metropolitan-baptist-church-brooklyn-ny'] = dict(
+    church_page='https://www.mbcbrooklyn.org/events', website_label='mbcbrooklyn.org',
+    svc_links={'18:00': 'https://www.mbcbrooklyn.org/events'},
+    svc_notes={'18:00': "A candlelight service from 6 to 6:45 PM."},
+    langs={},
+    transit="The D train stops at 18th Avenue on the West End line, a short walk from 84th Street.",
+    train_tip="Take the D train to 18th Avenue, the way Rally would, and walk over to 84th Street.",
+    rally_says="Rally says a 45 minute candlelight service is just right for small paws.",
+)
+
 BAD = re.compile(r'[–—!]| - |magical', re.I)
 for cid, keys in D.items():
     f = os.path.join(P, cid + '.json')
@@ -355,7 +459,7 @@ for cid, keys in D.items():
             'plymouth-church-brooklyn-ny': 'Brooklyn Heights', 'saint-peters-church-new-york-ny': 'Midtown East', 'saint-thomas-church-fifth-avenue-new-york-ny': 'Midtown',
             'st-bartholomews-church-new-york-ny': 'Midtown East', 'the-brick-presbyterian-church-new-york-ny': 'Carnegie Hill, Upper East Side',
             'the-church-of-the-holy-trinity-new-york-ny': 'Yorkville, Upper East Side', 'the-first-baptist-church-in-the-city-of-new-york-ny': 'Upper West Side',
-            'the-riverside-church-new-york-ny': 'Morningside Heights', 'saint-augustine-saint-francis-xavier-brooklyn-ny': 'Park Slope, Brooklyn'}[cid]
+            'the-riverside-church-new-york-ny': 'Morningside Heights', 'saint-augustine-saint-francis-xavier-brooklyn-ny': 'Park Slope, Brooklyn', 'fifth-avenue-presbyterian-church-new-york-ny': 'Midtown', 'grace-church-new-york-ny': 'Greenwich Village', 'church-of-st-ignatius-loyola-new-york-ny': 'Upper East Side', 'west-end-collegiate-church-new-york-ny': 'Upper West Side', 'danish-seamens-church-brooklyn-ny': 'Brooklyn Heights', 'metropolitan-baptist-church-brooklyn-ny': 'Bensonhurst, Brooklyn'}[cid]
         keys['nearby_events'] = nearby(cid)
     if 'ready' in keys and cid != 'hope-church-nyc-new-york-ny':  # add to what is there, do not drop the church's own lines
         keys['ready'] = list(dict.fromkeys((p.get('ready') or []) + keys['ready']))
