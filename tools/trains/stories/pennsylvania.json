@@ -51,7 +51,7 @@
   "checked": "2026-12-02"
  },
  "pa-westchester": {
-  "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat.",
+  "lede": "Santa's Express runs on one of the oldest railroad corridors in the country: West Chester's first railroad was chartered in 1831, and this line, the old Pennsylvania Railroad Media branch, opened in 1858. Santa greets everyone on the platform at Market Street, then rides the whole 75 minutes down the Chester Creek Valley to Glen Mills and back, stopping at every seat. On December 7, 2026 the railroad's website showed every Santa's Express train sold out, with a day-of waiting list at the ticket window.",
   "sections": [
    {
     "h": "A fallen flag flying again",
@@ -75,6 +75,10 @@
    }
   ],
   "qa": [
+   [
+    "Is Santa's Express at West Chester sold out?",
+    "Yes. On December 7, 2026 the railroad's website marked every remaining train sold out. The railroad keeps a day-of waiting list in person at the ticket window."
+   ],
    [
     "How long is Santa's Express at West Chester?",
     "About 75 minutes, from Market Street Station in West Chester to Glen Mills and back, with Santa on board the whole way."
@@ -1076,7 +1080,7 @@
   "qa": [
    [
     "When is the Everett Railroad Santa Express in 2026?",
-    "The remaining dates are December 5 and 6, 11 to 13, and 18 to 20, 2026, from 244 Pullman Drive, Hollidaysburg. Pick a date on the booking calendar to see departure times."
+    "Still to come: December 11 to 13 and 18 to 20, 2026, from 244 Pullman Drive, Hollidaysburg. Pick a date on the booking calendar to see departure times."
    ],
    [
     "How much is the Everett Railroad Santa Express?",
@@ -1688,7 +1692,7 @@
   "qa": [
    [
     "When is the Christmas City Express in 2026?",
-    "December 5 and 6, 12 and 13, and 19 and 20, 2026, at the Ma and Pa Railroad Heritage Village, 1258 Muddy Creek Forks Road, Airville. Saturday programs on the 5th and 12th are at 5 and 7 pm; the other days run from 11:30 am to 5:30 pm."
+    "Still to come: December 12 and 13 and 19 and 20, 2026, at the Ma and Pa Railroad Heritage Village, 1258 Muddy Creek Forks Road, Airville. Saturday, December 12, has programs at 5 and 7 pm; the other days run from 11:30 am to 5:30 pm. Pick a time on the booking calendar."
    ],
    [
     "How much are Christmas City Express tickets?",
@@ -1807,11 +1811,11 @@
   "qa": [
    [
     "When is the Santa Express at Northern Central Railway in 2026?",
-    "From December 5, 2026, on December 5 and 6, 11 to 13, 18 to 20, and 22 and 23, boarding at the Historic New Freedom Train Station, 117 North Front Street, New Freedom."
+    "Still to come: December 11 to 13, 18 to 20, and 22 and 23, 2026, boarding at the Historic New Freedom Train Station, 117 North Front Street, New Freedom."
    ],
    [
     "How much is the Northern Central Railway Santa Express?",
-    "$44.99 for adults 12 and up and $29.99 for children 2 to 12, including a $3 preservation fee."
+    "$44.99 for adults 13 and up and $29.99 for children 2 to 12, in any car, including a $3 preservation fee."
    ],
    [
     "How long is the New Freedom Santa train?",
@@ -1927,7 +1931,8 @@
       "Two restrooms (not wheelchair accessible)",
       "Book this car for a wheelchair or walker; chairs up to 23 inches wide",
       "Coal stove heat"
-     ]
+     ],
+     "child_ages": "2 to 12"
     },
     {
      "name": "New Freedom car",
@@ -1941,7 +1946,8 @@
       "Restrooms are a walk to the Anderson car"
      ],
      "photo": "pa-newfreedom-v2-6",
-     "photo_alt": "Plush red walkover seats inside the New Freedom car"
+     "photo_alt": "Plush red walkover seats inside the New Freedom car",
+     "child_ages": "2 to 12"
     },
     {
      "name": "Abraham Lincoln car",
@@ -1954,7 +1960,8 @@
       "Restrooms are a walk to the Anderson car"
      ],
      "photo": "pa-newfreedom-v2-7",
-     "photo_alt": "Green upholstered seats inside the Abraham Lincoln car"
+     "photo_alt": "Green upholstered seats inside the Abraham Lincoln car",
+     "child_ages": "2 to 12"
     },
     {
      "name": "South Branch car",
@@ -1966,7 +1973,8 @@
       "Seats up to 36",
       "Windows closed in cold weather",
       "Coal stove heat"
-     ]
+     ],
+     "child_ages": "2 to 12"
     }
    ]
   },
@@ -2102,7 +2110,7 @@
   "qa": [
    [
     "When is the North Pole Limited at Steamtown in 2026?",
-    "On December 6, 12, 13, 19 and 20, 2026, at Steamtown National Historic Site, 350 Cliff Street, Scranton."
+    "Still to come: December 12, 13, 19 and 20, 2026 (December 13 showed sold out), at Steamtown National Historic Site, 350 Cliff Street, Scranton."
    ],
    [
     "How much are North Pole Limited tickets?",

@@ -287,7 +287,7 @@ def parse_guide(state, html, raw=None):
             'included': inc,
             'price': price, 'price_low': lo, 'price_high': hi, 'free': free,
             'tickets': tickets,
-            'sold_out': bool(re.search(r'\bsold out\b', tickets, re.I)) and not re.search(r'(?:seats|tickets) (?:left|remain)|available|on sale', tickets, re.I),
+            'sold_out': bool(re.search(r'\bsold out\b', tickets, re.I)) and not re.search(r'(?:seats|tickets) (?:left|remain)|(?<!un)available|on sale', tickets, re.I),
             'few_left': bool(re.search(r'few (?:seats|tickets)|selling fast|sells out fast|limited', tickets, re.I)),
             'best_ages': text(dl.get('Best ages', '')),
             'ages': ages(dl.get('Best ages', '')),
@@ -855,7 +855,7 @@ def apply_update(r, s):
         # Dec 4 2026: the checked ticket line replaces the guide's, so the sold-out and few-left flags follow it too (the
         # guide's "Sold out at 4:00 pm on December 13..." had marked Bellefonte's whole season sold out)
         tk = s['tickets']
-        r['sold_out'] = bool(re.search(r'\bsold out\b|over for \d{4}|sales are closed', tk, re.I)) and not re.search(r'(?:seats|tickets) (?:left|remain)|available|on sale|seats on', tk, re.I)
+        r['sold_out'] = bool(re.search(r'\bsold out\b|over for \d{4}|sales are closed', tk, re.I)) and not re.search(r'(?:seats|tickets) (?:left|remain)|(?<!un)available|on sale|seats on', tk, re.I)
         r['few_left'] = bool(s.get('few_left')) or bool(re.search(r'few (?:seats|tickets)|selling fast|sells out fast|limited|nearly sold out|almost sold out', tk, re.I))
     if s.get('status') == 'soldout':
         r['sold_out'], r['few_left'] = True, False

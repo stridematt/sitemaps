@@ -824,8 +824,16 @@
   "media": {
    "credit": "Railroad Museum of New England",
    "credit_url": "https://www.rmne.org/",
-   "social": "ct-thomaston-santa-v2-social",
+   "social": "ct-thomaston-santa-v2-social2",
    "photos": [
+    {
+     "file": "ct-thomaston-santa-v2-4",
+     "w": 1206,
+     "h": 789,
+     "max": 1206,
+     "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
+     "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
+    },
     {
      "file": "ct-thomaston-santa-v2-1",
      "w": 1500,
@@ -847,14 +855,6 @@
      "max": 1024,
      "alt": "Santa with arms spread wide smiling inside a rail car strung with Christmas lights",
      "cap": "Santa greets passengers inside a decorated car."
-    },
-    {
-     "file": "ct-thomaston-santa-v2-4",
-     "w": 1206,
-     "h": 789,
-     "max": 1206,
-     "alt": "Santa sitting beside a young boy in reindeer antlers inside a decorated vintage rail car",
-     "cap": "Santa visits a young passenger on board a decorated car of the Santa Express."
     },
     {
      "file": "ct-thomaston-santa-v2-5",

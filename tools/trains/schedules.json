@@ -1548,7 +1548,8 @@
 ]
 },
 "sold": [
-"2026-12-06"
+"2026-12-06",
+"2026-12-12"
 ],
 "tiers": [
 [
@@ -1584,7 +1585,7 @@
 "source": "https://fareharbor.com/embeds/book/roaringcamp/items/188951/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 30
 },
 "ca-irvine": {
@@ -10451,85 +10452,55 @@
 "ny-utica": {
 "sched": {
 "2026-12-04": [
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-05": [
 "13:30",
-"14:00",
-"16:30",
-"17:00",
-"19:30"
+"16:30"
 ],
 "2026-12-06": [
-"14:00",
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-10": [
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-11": [
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-12": [
 "13:30",
-"14:00",
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-13": [
 "13:30",
-"14:00",
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-17": [
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-18": [
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-19": [
 "13:30",
-"14:00",
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-20": [
 "13:30",
-"14:00",
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ],
 "2026-12-21": [
 "16:30",
-"17:00",
-"19:00",
-"19:30"
+"19:00"
 ]
 },
 "sold": [
@@ -10565,7 +10536,7 @@
 "source": "https://fareharbor.com/embeds/book/adirondackrr/items/371547/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 57
 },
 "ny-medina": {
@@ -12075,6 +12046,10 @@
 ]
 },
 "sold": [
+"2026-11-28",
+"2026-11-29",
+"2026-12-03",
+"2026-12-04",
 "2026-12-05",
 "2026-12-06",
 "2026-12-10",
@@ -12083,6 +12058,7 @@
 "2026-12-13",
 "2026-12-17",
 "2026-12-18",
+"2026-12-19",
 "2026-12-20"
 ],
 "tiers": [
@@ -12114,7 +12090,7 @@
 "source": "https://fareharbor.com/embeds/book/hvsry/items/100563/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 26
 },
 "oh-mount-perry-santa-train": {
@@ -13050,7 +13026,11 @@
 "13:30"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-11",
+"2026-12-12",
+"2026-12-13"
+],
 "tiers": [],
 "fee": null,
 "minutes": null,
@@ -13059,7 +13039,7 @@
 "source": "https://fareharbor.com/embeds/book/sumptervalleyrailroad/items/460162/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 10
 },
 "pa-strasburg": {
@@ -13303,7 +13283,12 @@
 "17:00"
 ]
 },
-"sold": [],
+"sold": [
+"2026-12-12",
+"2026-12-13",
+"2026-12-19",
+"2026-12-20"
+],
 "tiers": [],
 "fee": null,
 "minutes": 75,
@@ -13312,7 +13297,7 @@
 "source": "https://fareharbor.com/embeds/book/wcrailroad/items/665235/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 24
 },
 "pa-colebrookdale": {
@@ -14679,10 +14664,9 @@
 ]
 },
 "sold": [
-"2026-12-05",
+"2026-12-04",
 "2026-12-11",
-"2026-12-12",
-"2026-12-19"
+"2026-12-12"
 ],
 "tiers": [],
 "fee": "Plus a $2 fee per ticket.",
@@ -14692,7 +14676,7 @@
 "source": "https://fareharbor.com/embeds/book/scrm/items/665572/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 6
 },
 "sc-north-myrtle-beach": {
@@ -15016,7 +15000,6 @@
 "2026-12-12",
 "2026-12-13",
 "2026-12-18",
-"2026-12-19",
 "2026-12-20"
 ],
 "tiers": [
@@ -15058,7 +15041,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257268/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 111
 },
 "tn-chattanooga-christmas-dinner-train": {
@@ -15066,13 +15049,7 @@
 "2026-11-06": [
 "18:45"
 ],
-"2026-12-10": [
-"18:45"
-],
 "2026-12-11": [
-"18:45"
-],
-"2026-12-12": [
 "18:45"
 ],
 "2026-12-13": [
@@ -15104,9 +15081,7 @@
 ]
 },
 "sold": [
-"2026-12-10",
-"2026-12-11",
-"2026-12-12",
+"2026-11-06",
 "2026-12-13",
 "2026-12-18",
 "2026-12-19",
@@ -15151,7 +15126,7 @@
 "source": "https://fareharbor.com/embeds/book/tvrail/items/257266/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 13
 },
 "tn-chattanooga-holiday-lights-train": {
@@ -17060,7 +17035,9 @@
 ]
 },
 "sold": [
-"2026-12-05"
+"2026-12-05",
+"2026-12-06",
+"2026-12-12"
 ],
 "tiers": [
 [
@@ -17086,7 +17063,7 @@
 "source": "https://fareharbor.com/embeds/book/midcontinent/items/286509/calendar/",
 "status": "posted",
 "from": "research",
-"checked": "2026-12-04",
+"checked": "2026-12-07",
 "departures": 23
 },
 "wi-east-troy": {

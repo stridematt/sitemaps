@@ -1,6 +1,6 @@
 {
  "tn-chattanooga-christmas-dinner-train": {
-  "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. In December the booking calendar showed tables only on December 5, 6, 7, 12, 13 and 14 when this page was checked.",
+  "lede": "The Chattanooga Christmas Dinner Train is a grown-up evening: a four-course holiday dinner served in restored vintage railcars on a leisurely round trip of about two and a half hours from Grand Junction Depot, 4119 Cromwell Road. It is for ages 10 and up, so leave toddlers at home. When the booking calendar was checked on December 7, 2026, Friday, December 11 was the only evening left with tables; the rest of December and January 3 were full.",
   "sections": [
    {
     "h": "Prices and seating",
@@ -30,7 +30,7 @@
   "qa": [
    [
     "When is the Chattanooga Christmas Dinner Train?",
-    "Select evenings from November 6, 2026 to January 3, 2027, from Grand Junction Depot, 4119 Cromwell Road. In December, tables were open on the 5th, 6th, 7th, 12th, 13th and 14th when checked."
+    "Select evenings through January 3, 2027, boarding at 6:45 pm from Grand Junction Depot, 4119 Cromwell Road. On December 7, only Friday, December 11 still had tables."
    ],
    [
     "How much is the Chattanooga Christmas Dinner Train?",
@@ -52,7 +52,6 @@
   "teaser": "A four-course holiday dinner on vintage railcars in Chattanooga for ages 10 and up, from $280 a table. Only six December dates had tables.",
   "sources": [
    "https://www.tvrail.com/train-rides/christmas-special-dinner-train/",
-   "https://fareharbor.com/embeds/book/tvrail/items/275421/calendar/?ref=https%3A%2F%2Fwww.tvrail.com&branding=yes",
    "https://fareharbor.com/embeds/book/tvrail/items/257266/?full-items=yes&flow=no"
   ],
   "checked": "2026-12-02",
@@ -286,21 +285,21 @@
   "media": {
    "credit": "Tennessee Valley Railroad Museum",
    "credit_url": "https://www.tvrail.com/",
-   "social": "tn-chattanooga-holiday-lights-train-v2-social",
+   "social": "tn-chattanooga-holiday-lights-train-v2-social2",
    "photos": [
-    {
-     "file": "tn-chattanooga-holiday-lights-train-v2-1",
-     "w": 1600,
-     "h": 1200,
-     "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
-     "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
-    },
     {
      "file": "tn-chattanooga-holiday-lights-train-v2-2",
      "w": 1600,
      "h": 842,
      "alt": "A passenger car outlined in colored lights beside the lit East Chattanooga platform sign at night",
      "cap": "A coach trimmed in colored lights at the East Chattanooga platform."
+    },
+    {
+     "file": "tn-chattanooga-holiday-lights-train-v2-1",
+     "w": 1600,
+     "h": 1200,
+     "alt": "A locomotive outlined in colored lights with a lit wreath, beside the light-trimmed East Chattanooga platform at night",
+     "cap": "The Holiday Lights Train waits at East Chattanooga, lit for the season."
     },
     {
      "file": "tn-chattanooga-holiday-lights-train-v2-3",
@@ -394,7 +393,7 @@
   }
  },
  "tn-chattanooga": {
-  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When this page was checked, the booking calendar still had seats on December 3, 4, 5, 11, 18, 21, 22 and 23; the weekend dates of December 6, 12, 13, 19 and 20 were full. Book one of those weekdays now, or join the waitlist for a full departure.",
+  "lede": "The North Pole Limited is the Tennessee Valley Railroad Museum's 75-minute Santa train from Grand Junction Depot, 4119 Cromwell Road, Chattanooga, and the museum says most 2026 dates are sold out. When the booking calendar was checked on December 7, seats were left on December 11, 19, 21, 22 and 23; December 10, 12, 13, 18 and 20 were full. Book one of the open days now, or join the waitlist for a full departure.",
   "sections": [
    {
     "h": "What happens on board",
@@ -424,7 +423,7 @@
   "qa": [
    [
     "When is the North Pole Limited in 2026?",
-    "Select dates from November 13 to December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. When checked, seats remained on December 3, 4, 5, 11, 18, 21, 22 and 23."
+    "Select dates through December 23, 2026, from Grand Junction Depot, 4119 Cromwell Road, Chattanooga. On December 7, seats remained on December 11, 19, 21, 22 and 23."
    ],
    [
     "How much is the North Pole Limited?",
@@ -432,7 +431,7 @@
    ],
    [
     "Is the North Pole Limited sold out?",
-    "Most dates are. The December 6, 12, 13, 19 and 20 departures were full when checked, and the museum runs a waitlist."
+    "Most dates are. On December 7, the December 10, 12, 13, 18 and 20 departures were full, and the museum runs a waitlist."
    ],
    [
     "How long is the North Pole Limited?",
@@ -626,7 +625,7 @@
   }
  },
  "tn-delano-hiwassee-holiday": {
-  "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. It runs December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, and every date still had seats when this page was checked.",
+  "lede": "Santa's Hiwassee Holiday is the Tennessee Valley Railroad Museum's shorter, cheaper Santa train, and it leaves from Delano Depot, 9406 Highway 411, Delano, not from the museum's Chattanooga depot. The ride is under an hour through the Hiwassee River Gorge in heated vintage coaches, with Santa, a letter to Santa, a cookie and chocolate milk. The days still to come are December 12, 13, 19, 20, 21 and 22, 2026, and every one had seats when the booking calendar was checked on December 7.",
   "sections": [
    {
     "h": "Which seat to buy",
@@ -656,7 +655,7 @@
   "qa": [
    [
     "When is Santa's Hiwassee Holiday in 2026?",
-    "December 5, 6, 12, 13, 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee."
+    "Still to come: December 12, 13, 19, 20, 21 and 22, 2026, from Delano Depot, 9406 Highway 411, Delano, Tennessee. Weekday and Saturday trains leave at 11:00 am, 1:00, 3:00 and 5:00 pm; Sundays at 1:00, 3:00 and 5:00 pm."
    ],
    [
     "How much is the Hiwassee Holiday train?",
@@ -852,7 +851,7 @@
   }
  },
  "tn-knoxville": {
-  "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When this page was checked, every remaining departure in the Three Rivers Rambler's booking calendar, December 5, 6, 12, 13 and 18 to 23, was no longer available. The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which still had seats on every date.",
+  "lede": "The Christmas Lantern Express in Knoxville is sold out for 2026. When the Three Rivers Rambler's booking calendar was checked on December 7, every remaining departure, December 12, 13 and 18 to 23, was unavailable. The railroad's tickets are non-refundable and cannot be exchanged. For a Santa train in East Tennessee this month, look at Santa's Hiwassee Holiday from Delano, which had seats on every remaining date on December 7.",
   "sections": [
    {
     "h": "What the ride is",
@@ -883,7 +882,7 @@
   "qa": [
    [
     "Is the Christmas Lantern Express sold out?",
-    "Yes. On December 2, 2026, every remaining December departure was unavailable in the booking calendar."
+    "Yes. On December 7, 2026, every remaining departure, December 12 to 23, was unavailable in the booking calendar."
    ],
    [
     "How long is the Christmas Lantern Express?",
@@ -899,7 +898,7 @@
    ],
    [
     "Is there another Santa train near Knoxville?",
-    "Santa's Hiwassee Holiday from Delano had seats on every December date when checked."
+    "Santa's Hiwassee Holiday from Delano had seats on all six remaining days (December 12, 13 and 19 to 22) on December 7."
    ],
    [
     "Do I need a printed ticket for the Christmas Lantern Express?",

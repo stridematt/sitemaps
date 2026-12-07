@@ -58,7 +58,7 @@
   "checked": "2026-12-03"
  },
  "sc-winnsboro-day": {
-  "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. It runs Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 7, tickets were still on sale for December 12 and 19.",
+  "lede": "Santa's North Pole Express at the South Carolina Railroad Museum, 110 Industrial Park Road, Winnsboro, is a train ride of about 90 minutes on which Santa walks through the train and talks to every child, so there is no line. The Saturdays still to come are December 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm. When this page was checked on December 7, tickets were still on sale for December 12 and 19.",
   "sections": [
    {
     "h": "What is left",
@@ -109,7 +109,7 @@
   "qa": [
    [
     "When is Santa's North Pole Express in Winnsboro in 2026?",
-    "Saturdays, December 5, 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm, from 110 Industrial Park Road, Winnsboro, SC."
+    "Still to come: Saturdays, December 12 and 19, 2026, at 10:00 am, 11:00 am, noon, 2:00 and 3:00 pm, from 110 Industrial Park Road, Winnsboro, SC."
    ],
    [
     "How much is the South Carolina Railroad Museum Santa train?",
@@ -323,7 +323,7 @@
   "qa": [
    [
     "Is Santa's Twilight Express sold out?",
-    "Nearly. When checked, only December 4 (two seats), December 12 (one seat) and December 18 (one seat) at 6:00 pm had tickets."
+    "Nearly. On December 7, 2026, only Friday, December 18, and Saturday, December 19, had tickets, one seat each at 6:00 pm; December 11 and 12 were waitlisted."
    ],
    [
     "How much is Santa's Twilight Express?",
@@ -367,21 +367,21 @@
   "media": {
    "credit": "South Carolina Railroad Museum",
    "credit_url": "https://www.scrm.org/",
-   "social": "sc-winnsboro-twilight-v2-social",
+   "social": "sc-winnsboro-twilight-v2-social2",
    "photos": [
-    {
-     "file": "sc-winnsboro-twilight-v2-1",
-     "w": 1500,
-     "h": 649,
-     "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
-     "cap": "Families boarding the museum's Santa Train in 2016."
-    },
     {
      "file": "sc-winnsboro-twilight-v2-2",
      "w": 2000,
      "h": 1500,
      "alt": "Inside a dining car with red tablecloths, white napkins, small Christmas centerpieces and rows of chairs",
      "cap": "A dining car set with red tablecloths and small Christmas decorations."
+    },
+    {
+     "file": "sc-winnsboro-twilight-v2-1",
+     "w": 1500,
+     "h": 649,
+     "alt": "Black and white photo of families crowding a wooden boarding platform beside a vintage passenger car",
+     "cap": "Families boarding the museum's Santa Train in 2016."
     },
     {
      "file": "sc-winnsboro-twilight-v2-3",
