@@ -267,5 +267,8 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
     assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /Schedule/.test(M.titles[0]) && /Richland/.test(M.h1) && /Tuckahoe/.test(M.h1), "schedule title; H1 names both boarding stations");
     assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
+  { const op = "/museums/strasburg-rail-road-pennsylvania"; const O = P.replace(/train-museums-indiana/g, "train-museums-pennsylvania");
+    const on = TR.trMuseumNextStop(O, op, T); assert.ok(on && on.includes('class="rtt-nx2"'), "next-stop box on any museum guide");
+    assert.equal(TR.trMuseumNextStop(O, "/museums/train-museums-pennsylvania", T), null, "not on the state lists"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
