@@ -103,6 +103,17 @@ await t("Wollman Rink: written as Kelsey and Matt, from their own night, with Ma
   const g = JSON.parse(P.ld.replace(/^<script[^>]*>|<\/script>$/g, ""))["@graph"];
   assert.deepEqual(g[0].author.map((a) => a.name), ["Kelsey Cecil", "Matt Cecil"]);
   assert.ok(P.body.includes('href="https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/"') && P.body.includes("There is no re-entry") && P.body.includes("Artists' Gate") && P.body.includes("Melba's on the Overlook") && P.body.includes("7:30 pm") && P.body.includes("started at $28") && P.body.includes("check in together"));
+  assert.ok(P.body.includes("Book an igloo with friends") && P.body.includes('data-instgrm-permalink="https://www.instagram.com/p/DgdFRDlJN77/') && P.body.includes('src="/rtt/img/extra/wollman-rink-night.webp"') && P.img.wide.url.endsWith("/rtt/img/extra/wollman-rink-night.webp") && P.body.includes("Photo: Viator"));
   assert.ok(P.body.indexOf("Our night at Wollman Rink") < P.body.indexOf("Buy tickets before you go") && P.body.indexOf("Buy tickets before you go") < P.body.indexOf("Planning your visit"));
+});
+await t("Wollman Rink photo: served from R2 at /rtt/img/extra/..., 404 when it is not there", async () => {
+  const body = new Uint8Array([82, 73, 70, 70]);
+  const env = { TR_PHOTOS: { get: async (k) => (k === "extra/wollman-rink-night.webp" ? { body } : null) } };
+  const r = await W.fetch(new Request(SITE + "/rtt/img/extra/wollman-rink-night.webp"), env, { waitUntil() {} });
+  assert.equal(r.status, 200); assert.equal(r.headers.get("content-type"), "image/webp");
+  const r2 = await W.fetch(new Request(SITE + "/rtt/img/extra/missing.webp"), env, { waitUntil() {} });
+  assert.equal(r2.status, 404);
+  const r3 = await W.fetch(new Request(SITE + "/rtt/img/../secret.webp"), env, { waitUntil() {} });
+  assert.notEqual(r3.status, 200);
 });
 console.log(n, "passed");

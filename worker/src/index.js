@@ -34,7 +34,7 @@ import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 import { viatorBannerAdd } from "./viator-banner.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
-import { extraCards, extraByPath, extraPageParts, extraUrl, EXTRA_EVENTS } from "./extra-events.js";
+import { extraCards, extraByPath, extraPageParts, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH } from "./extra-events.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -4869,6 +4869,16 @@ async function fhSlots(offers, days) {
 /* Dec 7 2026 (owner: "store images in R2"): Christmas Live thumbnails are 720x1280 Instagram JPEGs (150 to 300 KB).
    /rtt/live-thumb/<id>.webp makes a 240x320 WebP once (Cloudflare Images binding), keeps it in R2 (live-thumb/<id>.webp)
    and serves it with a year of cache. If anything fails, it sends the visitor to the original picture instead. */
+/* Dec 8 2026: /rtt/img/<name>.webp|jpg|png from R2 (TR_PHOTOS, rally-event-images) under extra/. Upload with
+   npx wrangler r2 object put rally-event-images/extra/<name> --file <file> --content-type image/webp --remote */
+async function serveExtraImg(path, request, env) {
+  const name = (path.slice(EXTRA_IMG_PATH.length).match(/^extra\/([a-z0-9-]+\.(?:webp|jpg|png))$/) || [])[1];
+  const r2 = env && env.TR_PHOTOS; if (!name || !r2) return new Response("Not found", { status: 404 });
+  let o = null; try { o = await r2.get("extra/" + name); } catch (e) { o = null; }
+  if (!o) return new Response("Not found", { status: 404, headers: { "cache-control": "public, max-age=60" } });
+  const type = /\.webp$/.test(name) ? "image/webp" : /\.png$/.test(name) ? "image/png" : "image/jpeg";
+  return new Response(request.method === "HEAD" ? null : o.body, { headers: { "content-type": type, "cache-control": "public, max-age=31536000, immutable", "x-rtt-img": "r2" } });
+}
 var LIVE_THUMB = "/rtt/live-thumb/";
 async function serveLiveThumb(path, request, ctx, env) {
   const id = (path.slice(LIVE_THUMB.length).match(/^(\d{5,25})\.webp$/) || [])[1];
@@ -11322,7 +11332,7 @@ async function extraEventPage(E, request, env, ctx) {
   const h = await mdCityHtml(E.oldBase, request, ctx, env);
   if (!h) return null;
   const P = extraPageParts(E);
-  let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: E.guide + ".md", body: P.body, ld: P.ld, img: null });
+  let page = mdShell(h.html, { title: P.title, desc: P.desc, url: P.url, md: E.guide + ".md", body: P.body, ld: P.ld, img: P.img });
   if (!page) return null;
   try { page = evMoveLinks(rewriteMoves(page)); } catch (e) { }
   // a new page stays out of Google until Matt has reviewed it (AGENTS.md rule 8); E.index switches it on
@@ -11434,6 +11444,8 @@ var index_default = {
       // Dec 7 2026: Christmas Live thumbnails, small WebP kept in R2 (serveLiveThumb). Here, before the rule that hands
       // every address ending in a file extension to Squarespace.
       if (du.pathname.startsWith(LIVE_THUMB) && (request.method === "GET" || request.method === "HEAD")) return await serveLiveThumb(du.pathname, request, ctx, env);
+      // Dec 8 2026: pictures for the Worker's own event pages, kept in R2 (extra-events.js)
+      if (du.pathname.startsWith(EXTRA_IMG_PATH) && (request.method === "GET" || request.method === "HEAD")) return await serveExtraImg(du.pathname, request, env);
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });

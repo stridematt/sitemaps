@@ -58,6 +58,17 @@ export const EXTRA_EVENTS = [{
     "The rink is wheelchair and stroller accessible, service animals are allowed, and there are infant seats.",
     "Skating isn't recommended if you're pregnant or have back problems.",
   ],
+  // Dec 8 2026 (Matt): the photo from Viator's listing, the Igloo Village (facts from wollmanrinknyc.com/host-your-event,
+  // Dec 8) and their Instagram post
+  // stored in R2 (rally-event-images, key extra/wollman-rink-night.webp), served by the Worker at /rtt/img/...
+  img: { key: "extra/wollman-rink-night.webp", w: 1200, h: 857, alt: "Wollman Rink at night, skaters on the lit ice with the Midtown skyline rising over Central Park", credit: "Photo: Viator" },
+  igloo: {
+    ours: "Wollman also has an Igloo Village, and it is super fun to book with friends.",
+    facts: "The igloos are heated and see-through, right beside the rink, each with an electric fireplace, soft lighting and seating for eight, plus food and drinks. They take groups of 8 to 40 during the holiday season, in 90-minute reservations.",
+    book: "https://tickets.wollmanrinknyc.com/overview/4630",
+    more: "https://wollmanrinknyc.com/host-your-event/#igloos",
+    insta: "https://www.instagram.com/p/DgdFRDlJN77/",
+  },
   waiver: "https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/",
   // Dec 8 2026: Matt and Kelsey's own advice for before you go, getting there, the ice cuts and food (Matt, Dec 8)
   prep: [
@@ -112,6 +123,8 @@ const md = (d) => `${MON[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}`;
 const longDate = (d) => `${MONL[+d.slice(5, 7) - 1]} ${+d.slice(8, 10)}, ${d.slice(0, 4)}`;
 const mapUrl = (E) => "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(E.mapQ);
 export const extraUrl = (E) => `${E.guide}/${E.slug}`;
+// pictures for these pages live in R2 (TR_PHOTOS, bucket rally-event-images) under extra/, served at this path
+export const EXTRA_IMG_PATH = "/rtt/img/";
 const VIATOR_ATTRS = 'target="_blank" rel="sponsored nofollow noopener" data-partner="viator"';
 
 // the card, in the stored card's own markup (the Worker's card features, explorer, agenda and counts all read it)
@@ -195,6 +208,7 @@ export function extraPageParts(E) {
   const body = `<style id="rtt-xev-css">${XEV_CSS}</style><div class="rtt-post"><article class="rtt-xev" id="rtt-xev" data-ev="${esc(E.slug)}">
 <nav class="rtt-xev__bc" aria-label="Breadcrumb">${crumbs.slice(0, -1).map(([n, u]) => `<a href="${esc(u.replace(SITE, ""))}">${esc(n)}</a><span aria-hidden="true">/</span>`).join("")}<span aria-current="page">${esc(E.short)}</span></nav>
 <h1 class="rtt-xev__h1">${esc(h1)}</h1>
+${E.img ? `<figure class="rtt-xev__fig"><img src="${EXTRA_IMG_PATH}${E.img.key}" width="${E.img.w}" height="${E.img.h}" alt="${esc(E.img.alt)}" fetchpriority="high" decoding="async" onerror="this.parentNode.hidden=true"><figcaption>${esc(E.img.credit)}</figcaption></figure>` : ""}
 <p class="rtt-xev__by">By <a href="/our-story">Kelsey and Matt Cecil</a> · Updated <time datetime="${E.checked}">${longDate(E.checked)}</time></p>
 <section class="rtt-xev__ours" aria-labelledby="xev-h-ours"><h2 id="xev-h-ours">Our night at Wollman Rink</h2>${E.ours.map((p) => `<p>${esc(p)}</p>`).join("")}</section>
 <section class="rtt-xev__s rtt-xev__s--tix" aria-labelledby="xev-h-tix"><h2 id="xev-h-tix">Buy tickets before you go</h2><p>${esc(E.tickets)}</p>
@@ -212,6 +226,7 @@ export function extraPageParts(E) {
 </dl></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-hours"><h2 id="xev-h-hours">Skating hours</h2><table class="rtt-xev__t"><tbody>${E.hours.map((h) => `<tr><th scope="row">${esc(h[0])}</th><td>${esc(h[1])}</td></tr>`).join("")}</tbody></table><p class="rtt-xev__sm">The ice closes for short resurfacing breaks during the day.</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-prices"><h2 id="xev-h-prices">Prices by day</h2><p>${esc(E.intro[1])}</p><div class="rtt-xev__tw"><table class="rtt-xev__t rtt-xev__t--p"><thead><tr><th scope="col">Ticket</th><th scope="col">Off-peak</th><th scope="col">Peak</th><th scope="col">Prime</th></tr></thead><tbody>${E.prices.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody></table></div><p class="rtt-xev__sm">All prices include tax. The rink's calendar marks each day as off-peak, peak or prime.</p></section>
+${E.igloo ? `<section class="rtt-xev__s" aria-labelledby="xev-h-igloo"><h2 id="xev-h-igloo">Book an igloo with friends</h2><p>${esc(E.igloo.ours)} ${esc(E.igloo.facts)}</p><p><a class="rtt-xev__go rtt-xev__go--alt" href="${esc(E.igloo.book)}" target="_blank" rel="noopener">Book an igloo at Wollman Rink<span class="rtt-sr"> (opens in a new tab)</span></a> <a href="${esc(E.igloo.more)}" target="_blank" rel="noopener">Igloo details<span class="rtt-sr"> (opens in a new tab)</span></a></p><div class="rtt-xev__ig"><blockquote class="instagram-media" data-instgrm-permalink="${esc(E.igloo.insta)}?utm_source=ig_embed&amp;utm_campaign=loading" data-instgrm-version="14" style="background:#fff;border:0;border-radius:3px;box-shadow:0 0 1px 0 rgba(0,0,0,.5),0 1px 10px 0 rgba(0,0,0,.15);margin:1px auto;max-width:540px;min-width:326px;padding:0;width:calc(100% - 2px)"><a href="${esc(E.igloo.insta)}" target="_blank" rel="noopener">See this post on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></div></section>` : ""}
 <section class="rtt-xev__s" aria-labelledby="xev-h-addons"><h2 id="xev-h-addons">Add-ons and special tickets</h2><table class="rtt-xev__t"><tbody>${E.addons.map((r) => `<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join("")}</tbody></table></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-eat"><h2 id="xev-h-eat">Where to eat: Melba's on the Overlook</h2><p>${esc(E.food)}</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-good"><h2 id="xev-h-good">Good to know</h2><ul class="rtt-xev__l">${E.extras.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}<li><b>Our tip:</b> ${esc(E.tip)}</li></ul></section>
@@ -220,15 +235,16 @@ export function extraPageParts(E) {
 <section class="rtt-xev__s" aria-labelledby="xev-h-more"><h2 id="xev-h-more">More Christmas in New York City</h2><ul class="rtt-xev__m">${rel}</ul></section>
 <p class="rtt-xev__ck">We checked the dates, hours and prices on the host's own site, <a href="${esc(E.host.url)}" target="_blank" rel="noopener">${esc(E.host.name)}</a>, on <time datetime="${E.checked}">${longDate(E.checked)}</time>. Hosts change details, so check before you go.</p>
 </article></div>`;
-  const ev = { ...extraEventLd(E, guideUrl), "@id": url + "#event", url, mainEntityOfPage: url };
+  const imgUrl = E.img ? SITE + EXTRA_IMG_PATH + E.img.key : "";
+  const ev = { ...extraEventLd(E, guideUrl), "@id": url + "#event", url, mainEntityOfPage: url, ...(imgUrl ? { image: [imgUrl] } : {}) };
   const g = [
-    { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", author: [{ "@type": "Person", "@id": SITE + "/#kelsey", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", "@id": SITE + "/#matt", name: "Matt Cecil", url: SITE + "/our-story" }], isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" }, mainEntity: { "@id": url + "#event" }, dateModified: E.checked, lastReviewed: E.checked },
+    { "@type": "WebPage", "@id": url, url, name: title, description: desc, inLanguage: "en-US", author: [{ "@type": "Person", "@id": SITE + "/#kelsey", name: "Kelsey Cecil", url: SITE + "/our-story" }, { "@type": "Person", "@id": SITE + "/#matt", name: "Matt Cecil", url: SITE + "/our-story" }], isPartOf: { "@id": SITE + "/#website" }, breadcrumb: { "@id": url + "#breadcrumb" }, mainEntity: { "@id": url + "#event" }, ...(imgUrl ? { primaryImageOfPage: { "@type": "ImageObject", url: imgUrl, width: E.img.w, height: E.img.h } } : {}), dateModified: E.checked, lastReviewed: E.checked },
     { "@type": "BreadcrumbList", "@id": url + "#breadcrumb", itemListElement: crumbs.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: u })) },
     ev,
     { "@type": "FAQPage", "@id": url + "#faq", mainEntity: E.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
   ];
   const ld = `<script type="application/ld+json" id="rtt-xev-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
-  return { title, desc, url, body, ld };
+  return { title, desc, url, body, ld, img: imgUrl ? { wide: { url: imgUrl, w: E.img.w, h: E.img.h } } : null };
 }
 
 const XEV_CSS = `.rtt-xev{max-width:780px;margin:0 auto!important;padding:calc(var(--header-height,120px) + 28px) 18px 64px!important;font:400 16.5px/1.6 Nunito,-apple-system,"Segoe UI",sans-serif;color:#2b2622}
@@ -237,7 +253,9 @@ const XEV_CSS = `.rtt-xev{max-width:780px;margin:0 auto!important;padding:calc(v
 .rtt-xev__lede{font-size:18px;margin:0 0 16px}
 .rtt-xev__by{margin:0 0 18px;font:700 14px/1.4 Nunito,sans-serif;color:#6b625b}.rtt-xev__by a{color:#b8443a!important}
 .rtt-xev__ours{margin:0 0 6px;padding:20px 20px 8px;border-radius:18px;background:#fbf8f2;border-left:4px solid #b8443a}.rtt-xev__ours p{font-size:17.5px}
-.rtt-xev__q--in{margin:12px 0 4px}.rtt-xev__vb{margin:22px 0 0;text-align:center;min-height:90px}.rtt-xev__vb img{max-width:100%;height:auto}
+.rtt-xev__q--in{margin:12px 0 4px}
+.rtt-xev__fig{margin:0 0 14px}.rtt-xev__fig img{display:block;width:100%;height:auto;border-radius:18px}.rtt-xev__fig figcaption{margin:6px 2px 0;font:600 12px/1.4 Nunito,sans-serif;color:#6b625b}
+.rtt-post a.rtt-xev__go--alt{min-height:46px;font-size:15.5px!important;background:#b8443a!important;margin:0 12px 8px 0}.rtt-xev__ig{margin:12px 0 0;min-height:200px}.rtt-xev__vb{margin:22px 0 0;text-align:center;min-height:90px}.rtt-xev__vb img{max-width:100%;height:auto}
 .rtt-xev__q{display:grid;gap:10px;margin:0 0 16px;padding:16px 18px;border-radius:18px;background:#fbf8f2;border:1px solid rgba(43,38,34,.1)}.rtt-xev__q div{display:grid;grid-template-columns:72px 1fr;gap:10px}.rtt-xev__q dt{font:800 13px/1.6 Nunito,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#7a5643}.rtt-xev__q dd{margin:0}
 .rtt-xev__cta{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 26px}
 .rtt-post a.rtt-xev__go{display:inline-flex;align-items:center;min-height:52px;padding:0 24px!important;border-radius:999px;background:#24392f!important;color:#fff!important;font:800 17px/1 Nunito,sans-serif!important;text-decoration:none!important;box-shadow:0 10px 24px -14px rgba(36,57,47,.9)}.rtt-post a.rtt-xev__go:hover{background:#18291f!important}
