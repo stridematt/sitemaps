@@ -66,7 +66,7 @@ export function commonChecks(assert, base, events, data) {
     // the guide's main heading keeps the start mdCity reads, then the title's count, free count and the city's own words
     { const a = M.mdAudience(cityPage(base, events)), h = (a.match(/<h1[^>]*>([\s\S]*?)<\/h1>/) || [])[1] || "", gn = (M.guideSeo(a).match(/<title>[^<]*?: (\d+) /) || [])[1];
       assert.match(h, new RegExp(`^Christmas Events in [^<]+ for Kids, Families and Couples \\(2026\\): (?:Christmas Parades?, )?\\d+ ${C.h1Things || "Activities and Things to Do"}(?:, \\d+ Free)?$`), "guide heading: " + h);
-      if (gn) assert.ok(h.includes(`(2026): ${gn} `), "the heading and the title count the same events: " + h); }
+      if (gn) assert.ok(new RegExp(`\\(2026\\): (?:Christmas Parades?, )?${gn} `).test(h), "the heading and the title count the same events: " + h); }
     if (/Christmas Events 20\d\d/.test(gt)) { assert.ok(gt.startsWith(`${C.guideName || C.seo || C.short} Christmas Events 2026: `), "guide title: " + gt); assert.ok(gt.length <= 60, gt); } }
   assert.ok(p.includes(`By ${C.unit}, with times, prices and weather`), "the description uses the city's area word");
   assert.ok(p.includes(C.intro[0].slice(0, 60).replace(/'/g, "&#39;")) || p.includes(C.intro[0].slice(0, 60)), "the city's own intro");
