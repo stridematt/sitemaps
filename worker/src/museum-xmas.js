@@ -189,10 +189,10 @@ export const MUSEUM_XMAS = {
     why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
-    titles: ["New Freedom Train Ride {year}: Santa Express", "Northern Central Railway Santa Express {year}"],
-    h1: "Northern Central Railway of York: Santa Express ({year})",
-    lead: "The Santa Express: a one-hour, 10-mile round trip from New Freedom to Glen Rock, with Kris Kringle walking the train.",
-    why: "'new freedom train ride' (81) leads; 'new freedom santa train' is the Christmas query." },
+    titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
+    h1: "Northern Central Railway of York: New Freedom Train Rides and the Santa Express ({year})",
+    lead: "New Freedom train rides on the Northern Central Railway of York: the one-hour Santa Express to Glen Rock, most trips behind steam engine No. 17.",
+    why: "Dec 8 2026, Search Console 90 days: 'new freedom train ride' (166 impressions, position 9.0), 'northern central railway of york' (46), 'northern central railway' (45), 'new freedom pa train ride' (36), 'new freedom railroad tickets' (32, position 5.6), 'new freedom railroad' (28), 'new freedom railroad museum' (27), 'new freedom train schedule' (26), 'steam into history' variants; no clicks outside unknown queries, so the title leads with the train ride and adds the railroad's name, and the H1 keeps the Santa Express." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
     titles: ["Oregon Coast Scenic Railroad {year}: Garibaldi Train Schedule", "Oregon Coast Scenic Railroad {year}: Schedule, Depots, Fares", "Oregon Coast Scenic Railroad {year}: Candy Cane Express"],
@@ -279,10 +279,10 @@ export const MUSEUM_XMAS = {
     why: "'walkersville santa train' (51) and 'santa train walkersville' (21) lead." },
   "/museums/wilmington-and-western-railroad-delaware": {
     rides: ["de-santa", "de-lights"],
-    titles: ["Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
-    h1: "Wilmington & Western Railroad: Santa and Holiday Lights Trains ({year})",
-    lead: "The Wilmington & Western's Christmas trains from Greenbank: the Santa Claus Special by day and the Holiday Lights Express at night.",
-    why: "'wilmington western railroad schedule' (43) and 'schedule today' variants lead; 'wilmington santa train' is the Christmas query." },
+    titles: ["Wilmington & Western Railroad Schedule {year}: Santa Train", "Wilmington & Western Railroad {year}: Santa Train Schedule", "Wilmington Santa Train {year}: Wilmington & Western"],
+    h1: "Wilmington & Western Railroad Schedule: Santa Claus Special and Holiday Lights Express ({year})",
+    lead: "The Wilmington & Western's Christmas trains from Greenbank Station: the Santa Claus Special by day, with Santa greeting every child, and the Holiday Lights Express after dark.",
+    why: "Dec 8 2026, Search Console 90 days: 'wilmington western railroad schedule' (64), 'wilmington and western railroad schedule today' (43), 'wilmington christmas train' (29), 'wilmington western railroad' (20), 'wilmington and western railroad' (14), 'wilmington santa train' (13), 'wilmington and western railroad schedule' (10). The title and H1 lead with the railroad's name and Schedule; the post opens with a day-by-day December calendar." },
   "/museums/zanesville-and-western-scenic-railroad-mt-perry-ohio": {
     rides: ["oh-mount-perry-santa-train"],
     titles: ["Zanesville & Western Scenic Railroad {year}: Santa Train", "Zanesville Train Ride {year}: Santa Train"],

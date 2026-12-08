@@ -111,6 +111,14 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
   const m = o.match(/<script id="rtt-mxs-js">([\s\S]*?)<\/script>/); assert.doesNotThrow(() => new Function(m[1]), "the sticky script parses");
   assert.equal(TR.trMuseumXmas(page, "/museums/no-such-museum", T), null);
   for (const [p, v] of Object.entries(MUSEUM_XMAS)) { assert.ok(v.titles.some((x) => x.replace("{year}", "2026").length <= 60), p); assert.ok(!/[\u2013\u2014!]|magical/i.test([...v.titles, v.h1, v.lead].join(" ")), p + " copy rules"); for (const id of v.rides) assert.ok(D.trains.some((t) => t.id === id), id); }
+  // Dec 8 2026: Northern Central Railway of York, search title from Search Console ('new freedom train ride' leads)
+  { const np = "/museums/northern-central-railway-of-york-new-freedom-pennsylvania", nx = MUSEUM_XMAS[np];
+    const pg = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Northern Central Railway of York in New Freedom, Pennsylvania</h1><div class="rtt-post rtt-mu-page"><p class="rtt-post__lede">Old lede.</p></div></body></html>`;
+    const on = TR.trMuseumXmas(pg, np, T);
+    if (on) { assert.match(on, /<title>New Freedom Train Ride 20\d\d: Northern Central Railway<\/title>/, "title leads with the train ride");
+      assert.match(on, /<h1 class="entry-title">Northern Central Railway of York: New Freedom Train Rides and the Santa Express \(20\d\d\)<\/h1>/, "H1");
+      const d = (/<meta name="description" content="([^"]*)"/.exec(on) || [])[1] || ""; assert.ok(d.length <= 160 && /New Freedom train rides/.test(d) && !/\$\d/.test(d), "description: no prices"); }
+    assert.ok(nx.titles.every((x) => !/\$\d/.test(x)), "no prices in the titles"); }
   // Dec 8 2026: the title H1 by its class even when another H1 comes first; Christmas questions on the end of the FAQ
   // (page and FAQPage), and Event schema when the page has none
   { const faq = `<h2 id="faq">Leadville: <em>2 questions riders ask</em></h2><div class="rtt-post__faq"><details id="faq-1"><summary>A?</summary><p>a</p></details><details id="faq-2"><summary>B?</summary><p>b</p></details></div>`;
@@ -224,5 +232,13 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.equal(t0, "Oregon Coast Scenic Railroad 2026: Garibaldi Train Schedule", "schedule title fits");
     assert.ok(/Rockaway Beach/.test(o.h1) && /Candy Cane Express/.test(o.h1), "H1 names Rockaway Beach and keeps the Christmas train");
     assert.ok(!/\$\d/.test(o.titles.join(" ") + o.lead), "no prices in the search title or description"); }
+  // Dec 8 2026: the Wilmington & Western page has no photo header yet, but gets the next-stop box and its schedule title
+  { const wp = "/museums/wilmington-and-western-railroad-delaware";
+    const W = P.replace(/train-museums-indiana/g, "train-museums-delaware").replace(/Hoosier Valley Railroad Museum/g, "Wilmington &amp; Western Railroad");
+    assert.equal(TR.trMuseumHero(W, wp, T), null, "no photos approved yet, no photo header");
+    const wn = TR.trMuseumNextStop(W, wp, T); assert.ok(wn && wn.includes('class="rtt-nx2"'), "next-stop box on the page");
+    const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[wp];
+    assert.ok(M.titles[0].replace("{year}", "2026").length <= 60 && /Schedule/.test(M.titles[0]) && /Schedule/.test(M.h1), "schedule leads, as people search it");
+    assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
