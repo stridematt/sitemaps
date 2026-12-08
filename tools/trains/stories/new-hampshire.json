@@ -316,7 +316,112 @@
    "https://www.conwayscenic.com/excursions/santas-holiday-express/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'north conway polar express 2026' leads (73 impressions), then 'journey to the north pole north conway', so the titles say North Conway and North Pole train.",
+   "titles": [
+    "North Conway North Pole Christmas Train {year}: {from}",
+    "Journey to the North Pole North Conway {year}",
+    "North Conway Christmas Train {year}: North Pole"
+   ],
+   "lead": "Journey to the North Pole from North Conway: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+  },
+  "share_pitch": "A 2.5-hour Christmas train from North Conway, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat classes and prices on the Journey to the North Pole booking page for North Conway (checked December 7, 2026). Every seat gets the full experience.",
+   "cards": [
+    {
+     "name": "Upper Dome",
+     "short": "the dome",
+     "each": 105,
+     "each_label": "per person",
+     "badge": "Best view",
+     "top": true,
+     "photo": "nh-conway-evening-v2-2",
+     "photo_alt": "Blue seats under the glass roof of the dome car",
+     "who": "Seats on the observation deck of a restored dome car, priority seating at Santa's Workshop and a coloring book for each child.",
+     "facts": []
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "each": 75,
+     "each_label": "per person",
+     "badge": "Lowest price",
+     "who": "The full Journey to the North Pole experience in coach cars with conventional wide benches.",
+     "facts": []
+    },
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "each": 90,
+     "each_label": "per person",
+     "who": "The full experience with more spacious seating in the First Class cars, and a Journey coloring book for each child on the way back.",
+     "facts": []
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Journey to the North Pole from North Conway, from the event's booking page.",
+   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Board at North Conway",
+     "p": "The train leaves from the Conway Scenic Railroad station, 38 Norcross Circle, North Conway. The trip takes about two and a half hours."
+    },
+    {
+     "when": "On board",
+     "h": "Santa's treats",
+     "p": "Once you are aboard, the event's chefs bring Santa's exclusive treats to your seat."
+    },
+    {
+     "when": "At the North Pole",
+     "h": "Walk up to Santa's Workshop",
+     "p": "Santa's helpers lead you up the hill to the Workshop, past the North Pole Post Office, where you can leave letters for Santa, and the Print Shop."
+    },
+    {
+     "when": "In the Workshop",
+     "h": "Elves, a story and Santa",
+     "p": "Families sit together while the elves entertain, someone reads The Night Before Christmas, everyone sings along, and Santa welcomes you himself."
+    },
+    {
+     "when": "The ride back",
+     "h": "A gift for every child",
+     "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Journey to the North Pole",
+   "credit_url": "https://www.journeytothenorthpole.org/",
+   "social": "nh-conway-evening-v2-social",
+   "photos": [
+    {
+     "file": "nh-conway-evening-v2-1",
+     "w": 1642,
+     "h": 864,
+     "alt": "A maroon diesel locomotive with a large Christmas wreath on its nose, standing in deep snow at the station",
+     "cap": "Locomotive 4266 with its wreath at North Conway."
+    },
+    {
+     "file": "nh-conway-evening-v2-2",
+     "w": 2560,
+     "h": 1920,
+     "alt": "Rows of blue seats under the curved glass roof of a dome car on a sunny day",
+     "cap": "Upper dome seating under the glass roof."
+    },
+    {
+     "file": "nh-conway-evening-v2-3",
+     "w": 2560,
+     "h": 1920,
+     "alt": "A vintage coach with garland along the luggage racks and rows of tan seats",
+     "cap": "A coach car trimmed with garland."
+    }
+   ]
+  }
  },
  "nh-lincoln-day": {
   "lede": "The Granite State Railway's Santa Express is a 60-minute train from Lincoln Station, 64 Railroad Street, along the Pemigewasset River, with Christmas music, cookies and a visit from Santa and Mrs. Claus. Trains run Fridays at 2:00 pm, Saturdays and Sundays at noon and 2:00 pm, and Tuesday and Wednesday, December 22 and 23, at 2:00 pm. Coach is about $27 for children.",
@@ -697,6 +802,91 @@
    "https://gsscenic.com/granite-state-railway/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'journey to the north pole lincoln nh' leads (76 impressions), with Polar Express searches for Lincoln and New Hampshire behind it.",
+   "titles": [
+    "Journey to the North Pole Lincoln NH {year}: {from}",
+    "Journey to the North Pole Lincoln NH {year}",
+    "Lincoln NH North Pole Christmas Train {year}"
+   ],
+   "lead": "Journey to the North Pole from Lincoln: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+  },
+  "share_pitch": "A 2.5-hour Christmas train from Lincoln, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat classes and prices on the Journey to the North Pole booking page for Lincoln (checked December 7, 2026). Every seat gets the full experience.",
+   "cards": [
+    {
+     "name": "Premier",
+     "short": "Premier",
+     "each": 95,
+     "each_label": "per person",
+     "badge": "Front seats at the Workshop",
+     "top": true,
+     "who": "Spacious seating in the premium cars, priority seating at Santa's Workshop and a coloring book for each child.",
+     "facts": []
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "each": 75,
+     "each_label": "per person",
+     "badge": "Lowest price",
+     "who": "The full Journey to the North Pole experience in coach cars with conventional wide benches.",
+     "facts": []
+    },
+    {
+     "name": "First Class",
+     "short": "First Class",
+     "each": 90,
+     "each_label": "per person",
+     "who": "The full experience with more spacious seating in the First Class cars, and a Journey coloring book for each child on the way back.",
+     "facts": []
+    },
+    {
+     "name": "Presidential",
+     "short": "Presidential",
+     "each": 105,
+     "each_label": "per person",
+     "who": "The highest fare on the Lincoln train.",
+     "facts": [
+      "Sold only on trains from Lincoln"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Journey to the North Pole from Lincoln, from the event's booking page.",
+   "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Board at Lincoln",
+     "p": "The train leaves from the Granite State Scenic Railway station, 64 Railroad Street, Lincoln. The trip takes about two and a half hours."
+    },
+    {
+     "when": "On board",
+     "h": "Santa's treats",
+     "p": "Once you are aboard, the event's chefs bring Santa's exclusive treats to your seat."
+    },
+    {
+     "when": "At the North Pole",
+     "h": "Walk up to Santa's Workshop",
+     "p": "Santa's helpers lead you up the hill to the Workshop, past the North Pole Post Office, where you can leave letters for Santa, and the Print Shop."
+    },
+    {
+     "when": "In the Workshop",
+     "h": "Elves, a story and Santa",
+     "p": "Families sit together while the elves entertain, someone reads The Night Before Christmas, everyone sings along, and Santa welcomes you himself."
+    },
+    {
+     "when": "The ride back",
+     "h": "A gift for every child",
+     "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
+    }
+   ]
+  }
  }
 }

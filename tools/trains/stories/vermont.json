@@ -286,6 +286,65 @@
    "https://simpletix.com/e/the-north-pole-express-2023-tickets-146491"
   ],
   "checked": "2026-12-04",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'north pole express lyndonville vt' and 'polar express lyndonville vt 2026' lead (top three positions), so the titles keep North Pole Express next to Lyndonville.",
+   "titles": [
+    "North Pole Express Lyndonville VT {year}",
+    "Lyndonville North Pole Express Train {year}",
+    "North Pole Express Vermont {year}: Lyndonville"
+   ],
+   "lead": "Lyndonville's North Pole Express: an hour and a half on decorated vintage coaches, picking up elves, Mrs. Claus and Santa on the way to the North Pole."
+  },
+  "share_pitch": "An hour and a half on decorated vintage coaches from Lyndonville, Vermont, with cocoa, a holiday cookie, caroling, elves, Mrs. Claus and Santa, and a souvenir for every passenger.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A North Pole Express trip, from the booking page.",
+   "source": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "1000 Broad Street",
+     "p": "The train boards at 1000 Broad Street in Lyndon. The train is not handicap accessible, and passengers are responsible for helping their own family on and off."
+    },
+    {
+     "when": "On board",
+     "h": "Cocoa and carols",
+     "p": "Decorated vintage coaches, a holiday cookie, hot cocoa, holiday narration and caroling as the train heads north."
+    },
+    {
+     "when": "On the way",
+     "h": "Elves, Mrs. Claus and Santa",
+     "p": "The train picks up the elves, Mrs. Claus and Santa on the way to the North Pole."
+    },
+    {
+     "when": "About an hour and a half",
+     "h": "A souvenir for everyone",
+     "p": "Every passenger gets a special souvenir. The trip takes about an hour and a half, including boarding and unloading."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Freighthouse Market & Cafe",
+   "credit_url": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+   "social": "vt-lyndonville-north-pole-express-v2-social",
+   "photos": [
+    {
+     "file": "vt-lyndonville-north-pole-express-v2-1",
+     "w": 2560,
+     "h": 1920,
+     "alt": "Young women dressed as elves in red and green hats in a decorated coach",
+     "cap": "Elves come aboard on the way to the North Pole."
+    },
+    {
+     "file": "vt-lyndonville-north-pole-express-v2-2",
+     "w": 800,
+     "h": 600,
+     "alt": "A crowd waiting at night beside a lit station and a train of coaches",
+     "cap": "Boarding at the Lyndonville freight house at night.",
+     "max": 800
+    }
+   ]
+  }
  }
 }

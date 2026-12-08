@@ -691,6 +691,107 @@
    "https://trainride.org/about/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: the event's own name ('santa's train shop & caboose rides', 'santas train shop st paul') leads, so the titles keep the name next to St. Paul.",
+   "titles": [
+    "Santa's Train Shop St. Paul {year}: Caboose Rides {from}",
+    "Santa's Train Shop St. Paul {year}: Caboose Rides",
+    "St. Paul Santa Train {year}: Santa's Train Shop"
+   ],
+   "lead": "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: a Christmas caboose ride, Santa on the North Pole Mail Train, crafts and a Lego village."
+  },
+  "share_pitch": "Santa's Train Shop at St. Paul's Jackson Street Roundhouse: a Christmas caboose ride, photos with Santa on the North Pole Mail Train, crafts, story time and a Lego village.",
+  "seats": {
+   "title": "Which tickets to book",
+   "note": "Ticket types on the Minnesota Transportation Museum's FareHarbor booking page (checked December 7, 2026); prices include fees. The time you pick is your caboose ride, and admission starts at 10:00 am.",
+   "lap": "Infants 0 to 3 are free and ride on a lap.",
+   "cards": [
+    {
+     "name": "Santa's Train Shop",
+     "short": "tickets",
+     "adult": 21.4,
+     "child": 12.84,
+     "child_ages": "4 to 15",
+     "family": 58.85,
+     "badge": "Weekends in December",
+     "top": true,
+     "who": "All-day admission from 10:00 am to 4:00 pm with a Christmas caboose ride at the time you choose, photos with Santa on the North Pole Mail Train, crafts, a scavenger hunt, story time and the Lego village.",
+     "facts": [
+      "A Family of 4 Bundle is $58.85",
+      "Adults are 16 and up",
+      "Food is sold separately"
+     ]
+    },
+    {
+     "name": "Sensory Friendly day",
+     "short": "sensory friendly",
+     "adult": 21.4,
+     "child": 12.84,
+     "child_ages": "4 to 15",
+     "family": 58.85,
+     "who": "A three-hour visit with lighting and sounds turned down for sensory sensitive guests, with the caboose ride, warm drinks, crafts and unhurried time with Santa.",
+     "facts": [
+      "Toddlers 3 to 5 are $10.70",
+      "The museum is accessible; the caboose ride is not"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Train Shop visit, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Pick a caboose ride time",
+     "p": "The time you choose is your caboose ride, which is included in the ticket. Your admission starts at 10:00 am whatever time you pick."
+    },
+    {
+     "when": "At the roundhouse",
+     "h": "193 Pennsylvania Avenue East",
+     "p": "Santa's Train Shop is at the Jackson Street Roundhouse, 193 Pennsylvania Avenue East in St. Paul, open 10:00 am to 4:00 pm."
+    },
+    {
+     "when": "Your ride time",
+     "h": "A Christmas caboose ride",
+     "p": "Ride the caboose at your ticket time, then climb aboard the North Pole Mail Train for pictures with Santa."
+    },
+    {
+     "when": "The rest of the day",
+     "h": "Crafts, stories and Lego",
+     "p": "Make a craft to take home, do the scavenger hunt, listen to story time and see the Lego village. Food is sold on site."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Minnesota Transportation Museum",
+   "credit_url": "https://trainride.org/",
+   "social": "mn-st-paul-v2-social",
+   "photos": [
+    {
+     "file": "mn-st-paul-v2-1",
+     "w": 1536,
+     "h": 2048,
+     "alt": "Steam locomotive 328 inside the roundhouse with a lit Christmas tree on each side and a bench in front",
+     "cap": "Locomotive 328 between Christmas trees at the Jackson Street Roundhouse."
+    },
+    {
+     "file": "mn-st-paul-v2-2",
+     "w": 2048,
+     "h": 1808,
+     "alt": "A museum display with candy cane posts, garland and railroad exhibits under glass",
+     "cap": "Exhibits trimmed for Santa's Train Shop."
+    },
+    {
+     "file": "mn-st-paul-v2-3",
+     "w": 1536,
+     "h": 2048,
+     "alt": "Santa in a red coat greeting a child in a bright jacket outside the museum",
+     "cap": "Santa meets families outside."
+    }
+   ]
+  }
  }
 }

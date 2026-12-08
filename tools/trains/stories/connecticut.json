@@ -48,7 +48,105 @@
   ],
   "checked": "2026-12-02",
   "book": "https://www.danburyrail.org/santa",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'danbury christmas train' and 'danbury santa train' lead, so the titles say Danbury next to The First Gift Express.",
+   "titles": [
+    "Danbury Santa Train {year}: The First Gift Express",
+    "Danbury Christmas Train {year}: First Gift Express",
+    "The First Gift Express Danbury {year}"
+   ],
+   "lead": "Danbury Railway Museum's Santa train: a ride through the lit rail yard, then the first gift of Christmas from Santa and Mrs. Claus."
+  },
+  "share_pitch": "A ride through Danbury's lit rail yard on a 1950s rail diesel car, then a no-rush visit where Santa and Mrs. Claus hand out the first gift of Christmas.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "The First Gift Express from start to finish, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Plan the first gift",
+     "p": "This is a gift-giving visit: bring one pre-wrapped present per child, or choose one from the museum's online menu, which includes wrapping and batteries."
+    },
+    {
+     "when": "At the station",
+     "h": "Check in at the 1903 station",
+     "p": "Check in at the restored station at 120 White Street. While you wait there are model railroads, museum exhibits and a Letters to Santa coloring station; add your mailing address, because Santa writes back."
+    },
+    {
+     "when": "On the train",
+     "h": "A short ride through the lit yard",
+     "p": "The Snow Clipper, a restored 1950s rail diesel car, takes a short trip through the historic Danbury rail yard. The 5:00, 6:30 and 8:00 pm trains run after dark, the best time to see the lights."
+    },
+    {
+     "when": "Back inside",
+     "h": "Santa's living room",
+     "p": "You are walked back to the station for a no-rush visit with Santa and Mrs. Claus, who hand each child the first gift of Christmas."
+    },
+    {
+     "when": "Before you leave",
+     "h": "Cocoa, a cookie and the yard",
+     "p": "Walk the rail yard with hot chocolate and a fresh baked cookie. Tickets also take 10% off in the museum store. The museum building is accessible, but the trains are not."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Danbury Railway Museum",
+   "credit_url": "https://www.danburyrail.org/",
+   "social": "ct-danbury-v2-social",
+   "photos": [
+    {
+     "file": "ct-danbury-v2-1",
+     "w": 2560,
+     "h": 1703,
+     "alt": "A silver Budd rail diesel car and a diesel locomotive outlined in Christmas lights in the Danbury rail yard at night",
+     "cap": "The Snow Clipper and the lit rail yard after dark."
+    },
+    {
+     "file": "ct-danbury-v2-2",
+     "w": 2560,
+     "h": 1703,
+     "alt": "Santa with a small boy on his lap holding a wrapped present, Mrs. Claus beside them under stockings",
+     "cap": "Santa hands out the first gift of Christmas in his living room."
+    },
+    {
+     "file": "ct-danbury-v2-3",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Steam locomotive 1455 hung with lights beside a silver New Haven dome car at dusk",
+     "cap": "Locomotive 1455 and a New Haven dome car dressed for Christmas."
+    },
+    {
+     "file": "ct-danbury-v2-4",
+     "w": 2560,
+     "h": 1703,
+     "alt": "A small trackside shed covered in colored lights with an inflatable Grinch, the rail diesel car behind it",
+     "cap": "Lit buildings and inflatables line the yard."
+    },
+    {
+     "file": "ct-danbury-v2-5",
+     "w": 2540,
+     "h": 2560,
+     "alt": "Families in Santa hats in the aisle of a rail diesel car strung with colored lights",
+     "cap": "Inside the lit rail diesel car."
+    },
+    {
+     "file": "ct-danbury-v2-6",
+     "w": 2560,
+     "h": 1703,
+     "alt": "Santa and Mrs. Claus with a family of children in front of a fireplace hung with stockings",
+     "cap": "A no-rush visit with Santa and Mrs. Claus."
+    },
+    {
+     "file": "ct-danbury-v2-7",
+     "w": 2560,
+     "h": 1703,
+     "alt": "Families with children in the decorated station by a refreshments sign",
+     "cap": "The restored station, with cookies and hot chocolate."
+    }
+   ]
+  }
  },
  "ct-east-windsor-storytime-trolley": {
   "lede": "Storytime with Santa is the Connecticut Trolley Museum's daytime Christmas event in East Windsor, on Saturdays, December 12 and 19, 2026. Families ride a decorated vintage closed trolley with Santa on board the whole way, hear him read a holiday story at the end of the line, and finish in a Visitor Center turned into a winter wonderland, where each child gets a small gift. Trolleys leave at 10 am, 11 am, 1 pm and 2 pm.",

@@ -871,7 +871,93 @@
    "https://ageofsteamroundhouse.org/our-collection/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no Christmas queries for this page yet, so the titles say Sugarcreek with Santa and the roundhouse.",
+   "titles": [
+    "Sugarcreek Santa Train {year}: Santa at the Roundhouse {from}",
+    "Sugarcreek Santa Train {year}: Age of Steam Roundhouse",
+    "Santa Comes to the Roundhouse Sugarcreek {year}"
+   ],
+   "lead": "Sugarcreek's Santa train: a 15-minute caboose ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
+  },
+  "share_pitch": "A caboose ride behind a steam-powered train to the Age of Steam Roundhouse in Sugarcreek to meet Santa among the old engines, with a craft, cookies, hot chocolate and a gift bag for the kids.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Comes to the Roundhouse visit, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
+   "steps": [
+    {
+     "when": "When you book",
+     "h": "Caboose tickets",
+     "p": "Tickets are $31 for adults and $21 for kids, and children 2 and under ride free. The museum is at 213 Smokey Lane Road SW in Sugarcreek."
+    },
+    {
+     "when": "On the train",
+     "h": "A 15-minute steam ride",
+     "p": "A steam-powered train carries you in the caboose to the historic roundhouse."
+    },
+    {
+     "when": "In the roundhouse",
+     "h": "Santa among the engines",
+     "p": "Have a keepsake photo taken with Santa among the preserved steam locomotives, make a holiday craft and have cookies and hot chocolate. Each child gets a gift bag."
+    },
+    {
+     "when": "Good to know",
+     "h": "No roundhouse tour",
+     "p": "The visit takes about an hour, and a tour of the roundhouse is not included."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Age of Steam Roundhouse Museum",
+   "credit_url": "https://ageofsteamroundhouse.org/",
+   "social": "oh-sugarcreek-v2-social",
+   "photos": [
+    {
+     "file": "oh-sugarcreek-v2-1",
+     "w": 2560,
+     "h": 1920,
+     "alt": "Santa on a bench with two young boys in front of a huge steam locomotive and a decorated tree",
+     "cap": "Visiting Santa among the roundhouse engines."
+    },
+    {
+     "file": "oh-sugarcreek-v2-2",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Families lined up to see Santa beside steam locomotive 13 with small Christmas trees",
+     "cap": "Santa's bench beside locomotive 13."
+    },
+    {
+     "file": "oh-sugarcreek-v2-3",
+     "w": 2560,
+     "h": 1707,
+     "alt": "The headlight and number plate of locomotive 12 with a wreath and bells on its smokebox",
+     "cap": "Locomotive 12 wears a wreath for the season."
+    },
+    {
+     "file": "oh-sugarcreek-v2-4",
+     "w": 1920,
+     "h": 1080,
+     "alt": "A red Wheeling and Lake Erie caboose on snowy ground beside the roundhouse",
+     "cap": "The caboose that carries riders to the roundhouse."
+    },
+    {
+     "file": "oh-sugarcreek-v2-5",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Children making holiday crafts at a table while parents watch",
+     "cap": "The holiday craft table."
+    },
+    {
+     "file": "oh-sugarcreek-v2-6",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Small children reaching for cookies laid out on napkins",
+     "cap": "Cookies for every rider."
+    }
+   ]
+  }
  },
  "oh-wellington": {
   "lede": "The Lorain and West Virginia Railway's Santa Train is a short, decorated train ride from the Wellington station at 46485 State Route 18, with a chance to visit Santa and a reindeer bell for every child under 12. It runs on its last weekend this year, Saturday and Sunday December 12 and 13, 2026, after the Thanksgiving weekend and December 5 and 6 trains.",

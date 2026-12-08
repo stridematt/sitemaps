@@ -511,7 +511,59 @@
    "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'santa train wayne nj', 'nj transit santa train' and 'wayne santa train ride' lead, so the titles say Wayne, NJ and Santa train.",
+   "titles": [
+    "Wayne NJ Santa Train {year}: Ride with Santa {from}",
+    "Wayne NJ Santa Train {year}: Ride with Santa",
+    "Ride with Santa Wayne NJ {year}"
+   ],
+   "lead": "Wayne's Santa train: an hour on an NJ Transit train with musicians, costumed characters and a small gift from Santa."
+  },
+  "share_pitch": "An hour-long Santa train from Wayne, New Jersey on a climate-controlled NJ Transit train, with sing-along musicians, costumed characters and a small gift from Santa for every child.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "Ride with Santa from start to finish, from the society's booking page.",
+   "source": "https://fareharbor.com/embeds/book/tristaterail/items/338116/",
+   "steps": [
+    {
+     "when": "On board",
+     "h": "A modern, climate-controlled train",
+     "p": "Ride with Santa runs on one of NJ Transit's modern trains, so the cars are warm and there are no steps to a vintage coach to worry about."
+    },
+    {
+     "when": "About an hour",
+     "h": "Musicians and characters",
+     "p": "The hour is full of entertainment: sing along with the musicians and meet a cast of costumed characters."
+    },
+    {
+     "when": "At your seat",
+     "h": "A visit and a gift from Santa",
+     "p": "Santa comes through the train, and every child meets him and gets a small gift."
+    },
+    {
+     "when": "Why it runs",
+     "h": "A fundraiser for railroad history",
+     "p": "The ride is the Tri-State Railway Historical Society's annual fundraiser for preserving, restoring and running New Jersey's railroad history."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Tri-State Railway Historical Society",
+   "credit_url": "https://www.tristaterail.org/",
+   "social": "nj-wayne-v2-social",
+   "photos": [
+    {
+     "file": "nj-wayne-v2-1",
+     "w": 749,
+     "h": 394,
+     "alt": "Santa with his arms raised in the aisle of a modern commuter train full of families",
+     "cap": "Santa comes through the car on Ride with Santa.",
+     "max": 749
+    }
+   ]
+  }
  },
  "nj-woodstown": {
   "lede": "Woodstown Central's Santa Claus Special is a 60-minute, 14-mile round trip from South Woodstown Station, 650 Alloway-Woodstown Road, in heated vintage cars, with Santa visiting each family and a gift for every child. Coach seats are $45 for adults, $35 for children 4 to 12 and $5 for toddlers. When this page was checked on December 7, 2026, coach was still on sale for December 11 and 18 to 23.",

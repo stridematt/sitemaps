@@ -1406,7 +1406,59 @@
   ],
   "checked": "2026-12-03",
   "book": "https://adirondackrr.com/utica/adirondack-christmas-train/",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'utica christmas train' and 'utica santa train' lead, so the titles say Utica with the ride's name.",
+   "titles": [
+    "Utica Christmas Train {year}: Adirondack Christmas Train {from}",
+    "Utica Christmas Train {year}: Adirondack Christmas Train",
+    "Adirondack Christmas Train Utica to Old Forge {year}"
+   ],
+   "lead": "The Adirondack Christmas Train from Utica: a day trip to Old Forge for Christmas on Main Street and the tree lighting."
+  },
+  "share_pitch": "A day on the Adirondack Railroad from Utica to Thendara for Old Forge's Christmas on Main Street, with shops, carriage rides and the tree lighting before the train home.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "An Adirondack Christmas Train day, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/131284/",
+   "steps": [
+    {
+     "when": "10:00 am",
+     "h": "Leave from Utica Union Station",
+     "p": "The train leaves Union Station, 321 Main Street in Utica, at 10:00 am. The Cafe Car sells light and hearty food on the way."
+    },
+    {
+     "when": "12:30 pm",
+     "h": "Arrive in Thendara",
+     "p": "Two and a half hours of winter scenery later, the train reaches Thendara, by Old Forge."
+    },
+    {
+     "when": "The afternoon",
+     "h": "Christmas on Main Street",
+     "p": "You have about six hours in Old Forge for Christmas on Main Street: shops decorated for the season, carriage rides and the carillon bells, then the Christmas Tree Lighting."
+    },
+    {
+     "when": "7:00 pm",
+     "h": "Back to Utica",
+     "p": "The train leaves Thendara at 7:00 pm and is back in Utica at 9:30 pm, eleven and a half hours after you left."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Adirondack Railroad",
+   "credit_url": "https://adirondackrr.com/",
+   "social": "ny-oldforge-v2-social",
+   "photos": [
+    {
+     "file": "ny-oldforge-v2-1",
+     "w": 960,
+     "h": 505,
+     "alt": "Silver Adirondack Railroad coaches at the platform in falling snow, evergreens beside the track",
+     "cap": "Adirondack coaches in early snow.",
+     "max": 960
+    }
+   ]
+  }
  },
  "ny-rush-holly-trolley": {
   "lede": "Holly Trolley Rides at the New York Museum of Transportation in Rush, just south of Rochester, are a small, low-key Christmas outing: a visit with Santa in the holiday-decorated museum, a ride on what the museum calls the only electric trolley ride in New York State, the model railroad running, and free hot chocolate and cookies. It runs on three days only, Sunday December 6, Saturday December 12 and Sunday December 13, 2026.",
@@ -1626,7 +1678,58 @@
    "https://adirondackrr.com/faq-general/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'adirondack christmas train' is the main query, so the titles say Thendara with Santa Train and Adirondack.",
+   "titles": [
+    "Thendara Santa Train {year}: Adirondack Railroad {from}",
+    "Thendara Santa Train {year}: Adirondack Railroad",
+    "Adirondack Santa Train Thendara to Otter Lake {year}"
+   ],
+   "lead": "The Adirondack Railroad's Santa Train from Thendara: an hour and a half to Otter Lake and back with Santa and Mrs. Claus, and cocoa at the station after."
+  },
+  "share_pitch": "An hour and a half on the Adirondack Railroad from Thendara to Otter Lake and back, with Santa and Mrs. Claus visiting every family and hot cocoa at the station after.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Train trip, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/131297/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Thendara Station",
+     "p": "The Santa Train leaves Thendara Station, 2568 State Route 28, at 1:00 pm or 3:00 pm. The railroad says the train is wheelchair accessible with limitations."
+    },
+    {
+     "when": "The first half hour",
+     "h": "To Otter Lake",
+     "p": "The train reaches Otter Lake half an hour later, waits there for half an hour, then heads back. The Cafe Car sells food on the way."
+    },
+    {
+     "when": "On board",
+     "h": "Santa and Mrs. Claus",
+     "p": "Santa and Mrs. Claus visit every family on the train."
+    },
+    {
+     "when": "Back at Thendara",
+     "h": "Cocoa at the station",
+     "p": "You are back at Thendara an hour and a half after you left, and hot cocoa is served in the station."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Adirondack Railroad",
+   "credit_url": "https://adirondackrr.com/",
+   "social": "ny-thendara-santa-train-v2-social",
+   "photos": [
+    {
+     "file": "ny-thendara-santa-train-v2-1",
+     "w": 2048,
+     "h": 1077,
+     "alt": "Santa leaning in to greet a girl in pajamas and her father at their seat in a decorated coach",
+     "cap": "Santa visits every family on board."
+    }
+   ]
+  }
  },
  "ny-tupper-lake-christmas-train": {
   "lede": "Tupper Lake's Adirondack Christmas Train is a 90-minute round trip from the Tupper Lake station at 37 Depot Street, where woodland creatures lead the way to Santa and Mrs. Claus, everyone gets a cookie and a holiday ornament, and hot cocoa waits back at the station. In 2026 it ran on the weekends around Thanksgiving, November 21 and 22 and November 27, 28 and 29, so it is over for this year.",
@@ -1732,6 +1835,43 @@
    "https://adirondackrr.com/tupper-lake/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'tupper lake christmas train' leads (position 2.6), so the titles start with it.",
+   "titles": [
+    "Tupper Lake Christmas Train {year}: {from}",
+    "Tupper Lake Christmas Train {year}",
+    "Tupper Lake's Adirondack Christmas Train {year}"
+   ],
+   "lead": "Tupper Lake's Christmas train: an hour and a half with Santa and Mrs. Claus, a cookie and an ornament, and cocoa at the station."
+  },
+  "share_pitch": "An hour and a half on the Adirondack Railroad from Tupper Lake, where woodland creatures lead the way to Santa and Mrs. Claus, with a cookie and an ornament for everyone and cocoa back at the station.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Tupper Lake Christmas Train trip, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/adirondackrr/items/751619/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "37 Depot Street",
+     "p": "The train leaves the Tupper Lake station at 37 Depot Street at noon, 3:00 pm or 6:00 pm."
+    },
+    {
+     "when": "On board",
+     "h": "Woodland creatures and Santa",
+     "p": "Woodland creatures help lead the way to Santa and Mrs. Claus, who visit every family."
+    },
+    {
+     "when": "For everyone",
+     "h": "A cookie and an ornament",
+     "p": "Everyone on the train gets a cookie and a holiday ornament."
+    },
+    {
+     "when": "Back at the station",
+     "h": "Hot cocoa",
+     "p": "The round trip takes about an hour and a half, and hot cocoa is served when you get back to the station."
+    }
+   ]
+  }
  }
 }

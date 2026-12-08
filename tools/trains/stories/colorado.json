@@ -157,7 +157,99 @@
   ],
   "checked": "2026-12-04",
   "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier.",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'polar express colorado' (280 impressions) and 'polar express golden colorado' lead, with 'polar express denver' close behind, so the titles name Golden and Colorado.",
+   "titles": [
+    "Polar Express Golden Colorado {year}: {from}",
+    "Polar Express Train Ride Golden, Colorado {year}",
+    "Polar Express Colorado {year}: Golden Railroad Museum"
+   ],
+   "lead": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a cabaret-style pre-show, then the train to the North Pole."
+  },
+  "share_pitch": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a pre-show with the Hot Chocolate song, then the train to the North Pole and a silver bell.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two ways to ride, from the museum's FareHarbor booking pages (checked December 7, 2026). Standard seats are sold per person; First Class only as a whole table.",
+   "lap": "Lap riders under 2 ride free and do not get their own seat.",
+   "cards": [
+    {
+     "name": "First Class table",
+     "short": "First Class",
+     "each": 475,
+     "each_label": "per table of up to four",
+     "badge": "Best view",
+     "top": true,
+     "who": "A private table of four in one of two parlor cars, with center-stage seats in the pavilion for the show. Santa comes to you on the return trip to hand out silver bells.",
+     "facts": [
+      "Preferred Viewing tables are $505, with front seats in the pavilion and window seats facing the North Pole",
+      "Each table gets four travel tumblers, an ornament and a First Class silver bell",
+      "Up to two lap riders per table",
+      "ADA seating is only in First Class"
+     ]
+    },
+    {
+     "name": "Standard seating",
+     "short": "Standard",
+     "adult": 100,
+     "child": 80,
+     "child_ages": "2 to 15",
+     "badge": "Lowest price",
+     "who": "Your group sits together in the pavilion for the show, then rides the train to the North Pole. Cocoa, cookies, a visit with Santa after the ride and a silver bell are included.",
+     "facts": [
+      "Buy every ticket in one order to sit together"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A night at THE POLAR EXPRESS Train Ride in Golden, from the museum's booking pages.",
+   "source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/",
+   "steps": [
+    {
+     "when": "30 minutes before",
+     "h": "Arrive for the pre-show",
+     "p": "The museum suggests arriving at 4:30, 6:00 or 7:30 pm for the 5:00, 6:30 and 8:00 pm shows, because seating in the pavilion matters and the shows start promptly. The museum is at 17155 West 44th Avenue in Golden."
+    },
+    {
+     "when": "In the pavilion",
+     "h": "The cabaret-style show",
+     "p": "Your group sits together for the pre-show: the Hot Chocolate song and dance and a dramatic reading and re-enactment of The Polar Express story."
+    },
+    {
+     "when": "On the train",
+     "h": "To the North Pole",
+     "p": "Then you board the train for the ride to the North Pole, with hot cocoa and cookies. First Class sits at private tables in parlor cars, and Santa visits them on the way back."
+    },
+    {
+     "when": "After the ride",
+     "h": "Santa and the silver bell",
+     "p": "Standard riders visit Santa after the train ride, and every ticket includes a silver bell. The whole experience takes about two hours."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Colorado Railroad Museum",
+   "credit_url": "https://coloradorailroadmuseum.org/",
+   "social": "co-golden-v2-social",
+   "photos": [
+    {
+     "file": "co-golden-v2-1",
+     "w": 2442,
+     "h": 1536,
+     "alt": "Children and a woman in Santa hats at a table by the train window, looking out at a lit Christmas village",
+     "cap": "Riders in First Class look out at the lit North Pole village."
+    },
+    {
+     "file": "co-golden-v2-2",
+     "w": 2560,
+     "h": 1440,
+     "alt": "Performers dressed as chefs raising trays of cocoa on a stage during the pre-show",
+     "cap": "The Hot Chocolate number in the pavilion pre-show."
+    }
+   ]
+  }
  },
  "co-antonito": {
   "lede": "Santa's Holiday Express is the Cumbres & Toltec Scenic Railroad's one-weekend Santa train from the Antonito Depot, 5234 US Hwy 285, Antonito: a round trip to Lava and back with Santa on board, hot chocolate, holiday treats and candy canes. It runs only on Saturday, December 12, 2026 at 1:00, 3:00 and 5:00 pm, and Sunday, December 13 at 10:00 am, 1:00 and 3:00 pm.",
@@ -263,7 +355,97 @@
   ],
   "checked": "2026-12-03",
   "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town and the ride's name.",
+   "titles": [
+    "Antonito Santa's Holiday Express {year}: {from}",
+    "Antonito Santa Train {year}: Santa's Holiday Express",
+    "Cumbres & Toltec Santa Train {year}: Antonito"
+   ],
+   "lead": "Antonito's Santa train: a round trip to Lava and back with Santa on board, hot chocolate, cookies and candy canes."
+  },
+  "share_pitch": "A round trip from Antonito to Lava on the Cumbres & Toltec with Santa on board, hot chocolate, a holiday cookie and candy canes.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two classes on the Cumbres & Toltec's FareHarbor booking page (checked December 7, 2026). The railroad says its full prices include the online booking fee and a 7% preservation fee. Family of four means two adults and two children 2 to 10.",
+   "lap": "Infants under 2 ride free on a lap in either class.",
+   "cards": [
+    {
+     "name": "Deluxe",
+     "short": "Deluxe",
+     "adult": 50,
+     "child": 35,
+     "child_ages": "2 to 10",
+     "badge": "Upgraded seats",
+     "top": true,
+     "who": "Upgraded seating with one drink ticket, on the same trip to Lava and back.",
+     "facts": [
+      "All sales are final; changes cost $4 a ticket, subject to space"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 25,
+     "child": 15,
+     "child_ages": "2 to 10",
+     "badge": "Lowest price",
+     "who": "The railroad's coaches. Santa, hot chocolate, a holiday cookie and a candy cane are in every ticket.",
+     "facts": [
+      "The railroad says its coach cars are not heated, so dress warmly"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Holiday Express trip from Antonito, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/581334/",
+   "steps": [
+    {
+     "when": "30 minutes before",
+     "h": "Pick up tickets at the gift shop",
+     "p": "Tickets are picked up at the Ticket Office and Gift Shop in the Antonito station, 5234 US Highway 285, no later than 30 minutes before departure. Parking is free. The train cannot wait for latecomers."
+    },
+    {
+     "when": "Before you board",
+     "h": "Dress for the mountains",
+     "p": "Wear layers, a warm coat, a hat and gloves, and sturdy closed-toe shoes for the yard and the train. In the open-air gondola car, wear sunglasses or glasses against cinders; safety glasses are sold at the station."
+    },
+    {
+     "when": "On board",
+     "h": "Cocoa, cookies and Santa",
+     "p": "The train runs from Antonito to Lava and back. Everyone gets hot chocolate, a holiday cookie and a candy cane, and Santa joins the train to visit the children, so have a camera ready."
+    },
+    {
+     "when": "Back in Antonito",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so you arrive back at the Antonito depot. The railroad is collecting toys and canned food for local food pantries and children's charities, if you want to bring something."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Cumbres & Toltec Scenic Railroad",
+   "credit_url": "https://cumbrestoltec.com/",
+   "social": "co-antonito-v2-social",
+   "photos": [
+    {
+     "file": "co-antonito-v2-1",
+     "w": 2560,
+     "h": 1588,
+     "alt": "Black steam locomotive 463 with a Christmas wreath on its front, pulling maroon coaches past the snowy Antonito depot",
+     "cap": "The Santa train behind locomotive 463 at Antonito, wreath on the smokebox."
+    },
+    {
+     "file": "co-antonito-v2-2",
+     "w": 1641,
+     "h": 2560,
+     "alt": "A steam train trailing a tall plume of smoke across a snowy plain under a deep blue sky",
+     "cap": "Steam over the snowy San Luis Valley."
+    }
+   ]
+  }
  },
  "co-georgetown-day": {
   "lede": "Santa's Rocky Mountain Adventure is the Georgetown Loop Railroad's daylight Christmas train: about an hour from the Devil's Gate depot in Georgetown up the 1884 Loop toward Silver Plume and back, across the 95-foot High Bridge, with Santa visiting the children on board. It runs daily through Christmas Eve, and it is the holiday train to pick if you want to see the mountains and the engineering, not just the lights.",
