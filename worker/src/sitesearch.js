@@ -136,9 +136,12 @@ async function coordsFor(env, e) {
 function evRow(x) { return { u: x.u, nm: x.nm, city: x.city || "", st: x.st || "", mi: x.mi == null ? null : Math.round(x.mi), d: x.nx || x.s || "", e: x.end || x.e || "", free: x.free ? 1 : 0, one: x.one ? 1 : 0, w: x.w ? 1 : 0 }; }
 const has = (s, ws) => { const h = norm(s); return ws.every((w) => h.includes(w)); };
 
-const CUR = { USD: "$", CAD: "CA$", AUD: "A$", NZD: "NZ$", GBP: "\u00a3", EUR: "\u20ac" };
-function money(n, cur) { const c = String(cur || "USD").toUpperCase(), v = Math.round(n * 100) / 100, s = Number.isInteger(v) ? String(v) : v.toFixed(2);
-  return CUR[c] ? (c === "EUR" ? s + "\u00a0\u20ac" : CUR[c] + s) : s + " " + c; }
+// Dec 8 2026: Viator tours abroad are priced in the destination's own currency. Symbols before the number, the euro and
+// the Nordic krone/krona after it; currencies without cents (yen, won, forint, krona of Iceland) are whole numbers.
+const CUR = { USD: "$", CAD: "CA$", AUD: "A$", NZD: "NZ$", GBP: "\u00a3", EUR: "\u20ac", JPY: "\u00a5", CHF: "CHF\u00a0", INR: "\u20b9", HKD: "HK$", SGD: "S$", MXN: "MX$", BRL: "R$", ZAR: "R", KRW: "\u20a9", ILS: "\u20aa", PHP: "\u20b1", THB: "\u0e3f", TWD: "NT$", PLN: "z\u0142", CZK: "K\u010d", DKK: "kr", SEK: "kr", NOK: "kr", ISK: "kr", HUF: "Ft" };
+const CUR_AFTER = new Set(["EUR", "PLN", "CZK", "DKK", "SEK", "NOK", "ISK", "HUF"]), NO_CENTS = new Set(["JPY", "KRW", "HUF", "ISK", "CLP", "VND", "IDR", "COP", "TWD"]);
+export function money(n, cur) { const c = String(cur || "USD").toUpperCase(), v = NO_CENTS.has(c) ? Math.round(n) : Math.round(n * 100) / 100, s = Number.isInteger(v) ? (v >= 10000 ? v.toLocaleString("en-US") : String(v)) : v.toFixed(2);
+  return CUR[c] ? (CUR_AFTER.has(c) ? s + "\u00a0" + CUR[c] : CUR[c] + s) : s + " " + c; }
 export async function offersFor(env, toks, place, kind, day, opt) {
   opt = opt || {};
   const db = env && env.OFFERS_DB; if (!db) return [];
@@ -162,7 +165,7 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
     // three cards: FareHarbor first, and the third goes to the best Viator tour when there is one (Viator fills any
     // place FareHarbor leaves empty)
-    { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)).sort((a, b) => viatorRank(a.nm, a.lo) - viatorRank(b.nm, b.lo)), nf = Math.min(fh.length, vi.length ? 2 : 3);
+    { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)).sort((a, b) => viatorRank(a.nm, a.lo, a.cur) - viatorRank(b.nm, b.lo, b.cur)), nf = Math.min(fh.length, vi.length ? 2 : 3);
       rows = [...fh.slice(0, nf), ...vi.slice(0, 3 - nf)]; }
     if (opt.keep) return rows;
     return rows.map(({ co, ...o }) => o);

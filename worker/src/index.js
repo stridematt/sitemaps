@@ -30,7 +30,8 @@ import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
-import { viatorTick, viatorCities, viatorRank } from "./viator.js";
+import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
+import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -4031,7 +4032,8 @@ function mdWkSchema(o) {
 // Dec 7 2026: one settings file per city in ./wk-cities (so several cities can be built at once without touching shared
 // lines). WK_CITY is keyed by the old city base, as before.
 var WK_CITY = Object.fromEntries(WK_CITIES.map((c) => [c.base, c]));
-var VIATOR_CITIES = viatorCities(WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
+// Dec 8 2026: every Viator destination that covers our city pages (tools/offers/build_viator_dests.mjs), weekend cities first
+var VIATOR_DESTS = viatorDestList(VIATOR_DEST_FILE, WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
 function wkAreaSlug(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""); }
 /* Dec 7 2026: which wording a city gets for a general line. By the city's place in WK_CITIES (alphabetical), shifted
    per line, so two cities next to each other never share a wording and no pair shares the same wording everywhere. */
@@ -4807,7 +4809,7 @@ async function wkData(base, env, day, ctx) {
   const trains = pickOffers(troffs, 3), rest = (offs || []).filter((o) => !trains.some((x) => x.id === o.id)), skip = trains.map((x) => x.co);
   // Dec 7 2026: FareHarbor first (it books on our page); up to two of the six go to Viator tours when there are any,
   // and Viator fills whatever FareHarbor leaves empty
-  const vRows = rest.filter((o) => o.pv === "viator").sort((a, b) => viatorRank(a.name, a.lo) - viatorRank(b.name, b.lo)), fh = pickOffers(rest.filter((o) => o.pv !== "viator"), 6 - Math.min(2, pickOffers(vRows, 2, skip).length), skip);
+  const vRows = rest.filter((o) => o.pv === "viator").sort((a, b) => viatorRank(a.name, a.lo, a.cur) - viatorRank(b.name, b.lo, b.cur)), fh = pickOffers(rest.filter((o) => o.pv !== "viator"), 6 - Math.min(2, pickOffers(vRows, 2, skip).length), skip);
   const offers = [...fh, ...pickOffers(vRows, 6 - fh.length, skip)];
   try { await fhSlots([...trains, ...offers], wkDays.filter((d) => d >= day)); } catch (e) { console.log("wk slots", e && e.message); }
   let trainsHtml = ""; try { if (T) trainsHtml = trWeekendNearHtml({ lat: C.lat, lng: C.lng, city: C.city || "New York City" }, T, wkDays, { metro: C.metro, n: 6 }); } catch (e) { console.log("wk trains", e && e.message); }
@@ -11181,8 +11183,8 @@ var index_default = {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
     if (env && env.OFFERS_DB) ctx.waitUntil(offersTick(env, controller.scheduledTime || Date.now()).catch((e) => console.log("offers tick", String(e))));
-    // Dec 7 2026: Viator's Christmas tours for the weekend cities, one city per run once a day (src/viator.js)
-    if (env && env.OFFERS_DB && env.VIATOR_API_KEY) ctx.waitUntil(viatorTick(env, VIATOR_CITIES, controller.scheduledTime || Date.now()).then((r) => r && !r.idle && console.log("viator", JSON.stringify(r))).catch((e) => console.log("viator tick", String(e))));
+    // Dec 8 2026: Viator's Christmas tours for every destination on the list, a steady few per run (src/viator.js)
+    if (env && env.OFFERS_DB && env.VIATOR_API_KEY) ctx.waitUntil(viatorTick(env, VIATOR_DESTS, controller.scheduledTime || Date.now()).then((r) => r && !r.idle && console.log("viator", JSON.stringify(r))).catch((e) => console.log("viator tick", String(e))));
     ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt into the shared copy every 10 minutes
     // Dec 7 2026: what FareHarbor's referral channel really has for sale, ride by ride (trFhTick in src/trains.js)
     ctx.waitUntil(trFhTick(env, controller.scheduledTime || Date.now()).then((r) => r && console.log("fh avail", JSON.stringify(r))).catch((e) => console.log("fh avail", String(e))));

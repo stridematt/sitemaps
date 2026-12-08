@@ -26,12 +26,12 @@ export function viatorHeaders(env) {
 }
 async function vPost(env, path, body, f) {
   const r = await f(`${API}${path}${path.includes("?") ? "&" : "?"}campaign-value=${VIATOR_CAMPAIGN}`, { method: "POST", headers: viatorHeaders(env), body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(`viator ${path.split("?")[0]} ${r.status} ${(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200)}`);
+  if (!r.ok) { const e = new Error(`viator ${path.split("?")[0]} ${r.status} ${(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200)}`); e.status = r.status; throw e; }
   return r.json();
 }
 async function vGet(env, path, f) {
   const r = await f(`${API}${path}`, { headers: viatorHeaders(env) });
-  if (!r.ok) throw new Error(`viator ${path} ${r.status}`);
+  if (!r.ok) { const e = new Error(`viator ${path} ${r.status}`); e.status = r.status; throw e; }
   return r.json();
 }
 
@@ -55,10 +55,13 @@ export function scheduleDates(s, from, to) {
   return [...out].sort();
 }
 export function scheduleFrom(s) { const p = s && s.summary && s.summary.fromPrice; return p > 0 ? p : null; }
+// Dec 8 2026: a schedule's prices are in the supplier's own currency (Viator docs, "Availability schedules"), which can
+// differ from the currency the tour is shown in; the schedule's price is used only when the two agree
+export function scheduleCur(s) { return String((s && s.currency) || "").toUpperCase() || null; }
 
 export async function viatorDates(env, o, from, to, f = fetch) {
   const s = await vGet(env, `/availability/schedules/${encodeURIComponent(o.item)}`, f);
-  o.__from = scheduleFrom(s);
+  o.__from = scheduleFrom(s); o.__cur = scheduleCur(s);
   return scheduleDates(s, from, to);
 }
 
@@ -114,15 +117,49 @@ export async function viatorXmasTags(env, f = fetch, kv = env.RTT_ASSETS) {
   return ids;
 }
 
-/* One city: its Viator destination, then its Christmas tours. Returns the rows to upsert; rows.meta says which
-   destination was searched and how many tours Viator returned before the title rules (for the health page). */
-export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
-  const D = await viatorDest(env, c, f, kv);
-  if (!D) { const none = []; none.meta = { dest: null }; return none; }
-  const dest = D.id;
+/* Dec 8 2026 (Matt: "load Viator Christmas tours for all of the roughly 4,000 cities"): the search runs per Viator
+   DESTINATION, not per city page. tools/offers/build_viator_dests.mjs maps every city page to the nearest destination
+   within 40 km (Plano and Frisco are Dallas) and writes tools/offers/viator-destinations.json: the weekend cities
+   first, then by how many of our cities a destination covers. The list is kept apart from the searches below, so a
+   bulk catalog feed (if Viator grants Full access) can replace the searches and keep the list and the title rules. */
+// currencies /search/freetext accepts (docs.viator.com/partner-api/technical, update of Feb 4 2025)
+export const VIATOR_CURRENCIES = new Set("USD AUD BRL CAD CHF DKK EUR GBP HKD INR JPY NOK NZD SEK SGD TWD ZAR AED ARS CLP CNY COP FJD IDR ILS ISK KRW MXN MYR PEN PHP PLN RUB THB TRY VND".split(" "));
+const TZ = { tx: "America/Chicago", il: "America/Chicago", ut: "America/Denver", co: "America/Denver", ca: "America/Los_Angeles", wa: "America/Los_Angeles", ny: "America/New_York", ga: "America/New_York" };
+const keyOf = (d) => d.id ? "d" + d.id : "wk:" + d.wk;
+
+// the weekend-page cities (src/wk-cities) in the shape the search wants; `first` go to the front of the queue
+export function viatorCities(wk, first = []) {
+  const out = (wk || []).map((c) => { const st = String(c.hub || "").split("-").pop(); return { slug: c.hub, city: c.city, lat: c.lat, lng: c.lng, tz: TZ[st] || "America/New_York", region: st.toUpperCase(), guide: c.guide || c.base }; })
+    .filter((c) => c.slug && c.city && c.lat != null);
+  return out.sort((a, b) => (first.includes(b.slug) - first.includes(a.slug)) || (first.indexOf(a.slug) - first.indexOf(b.slug)));
+}
+/* The queue the cron works through: the generated destination list, with every weekend city on it (a weekend city the
+   list has not placed yet goes first and finds its destination the old way, by name and distance, kept in KV). With
+   an empty list (before the first build) this is exactly the weekend cities. */
+export function viatorDestList(file, wk, first = []) {
+  const cities = viatorCities(wk, first), list = ((file && file.destinations) || []).filter((d) => d && d.id && d.lat != null && d.path)
+    .map((d) => ({ id: String(d.id), name: d.name, lat: +d.lat, lng: +d.lng, cc: d.cc || "US", region: d.region || null, tz: d.tz || "UTC", cur: VIATOR_CURRENCIES.has(d.cur) ? d.cur : "USD", path: d.path, cities: d.cities || 0, ...(d.wk ? { wk: d.wk, wk_lat: d.wk_lat, wk_lng: d.wk_lng } : {}) }));
+  const have = new Set(list.map((d) => d.wk).filter(Boolean));
+  const extra = cities.filter((c) => !have.has(c.slug)).map((c) => ({ id: null, name: c.city, lat: c.lat, lng: c.lng, cc: "US", region: c.region, tz: c.tz, cur: "USD", path: c.guide, cities: 1, wk: c.slug, wk_lat: c.lat, wk_lng: c.lng }));
+  // every weekend city first, in the weekend order (`first` at the front), whether the list placed it or not
+  const at = (d) => { const i = cities.findIndex((c) => c.slug === d.wk); return i < 0 ? 1e6 : i; };
+  return [...[...extra, ...list.filter((d) => d.wk)].sort((a, b) => at(a) - at(b)), ...list.filter((d) => !d.wk)];
+}
+
+function fromPrice(p) { const v = p && p.pricing && p.pricing.summary && p.pricing.summary.fromPrice; return v > 0 ? v : null; }
+/* One destination: its Christmas tours, priced in the destination's own currency. Returns the rows to upsert;
+   rows.meta says what was searched and how many tours Viator returned before the title rules (for the health page).
+   Every tour sits at the destination's center, so the 0.7 degree search box shows it in the towns around it. */
+export async function viatorSearch(env, d, f = fetch, kv = env.RTT_ASSETS) {
+  let id = d.id, D = null;
+  if (!id) { D = await viatorDest(env, { slug: d.wk, city: d.name, lat: d.lat, lng: d.lng, region: d.region }, f, kv); id = D && D.id; }
+  if (!id) { const none = []; none.meta = { dest: null }; return none; }
+  const cur = VIATOR_CURRENCIES.has(d.cur) ? d.cur : "USD";
   const today = new Date().toISOString().slice(0, 10), to = new Date(Date.now() + 40 * 864e5).toISOString().slice(0, 10);
   const seen = new Map(), all = new Set();
-  const res = await Promise.allSettled(TERMS.map((term) => vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: dest, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: "USD" }, f)));
+  const res = await Promise.allSettled(TERMS.map((term) => vPost(env, "/search/freetext", { searchTerm: term, productFiltering: { destination: id, dateRange: { from: today, to } }, searchTypes: [{ searchType: "PRODUCTS", pagination: { start: 1, count: 50 } }], currency: cur }, f)));
+  // a 429 on any term means Viator wants us to slow down: the whole run stops (the destination retries in 30 minutes)
+  const r429 = res.find((r) => r.status === "rejected" && r.reason && r.reason.status === 429); if (r429) throw r429.reason;
   if (res.every((r) => r.status === "rejected")) throw res[0].reason;
   for (const r of res) {
     for (const p of (r.status === "fulfilled" && r.value.products && r.value.products.results) || []) {
@@ -132,81 +169,106 @@ export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
       seen.set(p.productCode, p);
     }
   }
+  // Viator's Christmas tags, looked at for the weekend cities only (reported on the health page, never shown): two or
+  // three more calls per destination would cost a quarter of the day's search budget across the whole list
   let tag = null;
-  try { const tags = await viatorXmasTags(env, f, kv); tag = { tags: tags.map((t) => t.n), tagged: 0, tag_only: [] };
-    const tr = await Promise.allSettled(tags.map((t) => vPost(env, "/products/search", { filtering: { destination: dest, tags: [t.id], startDate: today, endDate: to }, pagination: { start: 1, count: 50 }, currency: "USD" }, f)));
+  if (d.wk) try { const tags = await viatorXmasTags(env, f, kv); tag = { tags: tags.map((t) => t.n), tagged: 0, tag_only: [] };
+    const tr = await Promise.allSettled(tags.map((t) => vPost(env, "/products/search", { filtering: { destination: id, tags: [t.id], startDate: today, endDate: to }, pagination: { start: 1, count: 50 }, currency: cur }, f)));
     const got = new Map(); for (const r of tr) for (const p of (r.status === "fulfilled" && r.value.products) || []) if (p && p.productCode) got.set(p.productCode, String(p.title || ""));
     tag.tagged = got.size; tag.tag_only = [...got].filter(([code, t]) => !seen.has(code) && !SKIP_RE.test(t)).slice(0, 8).map(([, t]) => t.slice(0, 70));
     const bad = tr.find((r) => r.status === "rejected"); if (bad) tag.tag_error = String(bad.reason && bad.reason.message).slice(0, 160);
   } catch (e) { tag = { tag_error: String(e && e.message).slice(0, 160) }; }
-  const rows = [...seen.values()].slice(0, 24).map((p) => ({
+  const rows = [...seen.values()].slice(0, d.wk ? 24 : 12).map((p) => ({
     id: `viator:${p.productCode.toLowerCase()}:${p.productCode}`, company: p.productCode.toLowerCase(), item: p.productCode,
-    name: String(p.title).slice(0, 140), place: c.city, lat: c.lat, lng: c.lng, cell4: geohash(c.lat, c.lng, 4), cell5: geohash(c.lat, c.lng, 5),
-    region: c.region || null, tz: c.tz, city_path: c.guide || null, kinds: viatorKinds(p.title), image: photo(p), url: p.productUrl,
+    name: String(p.title).slice(0, 140), place: d.name, lat: d.lat, lng: d.lng, cell4: geohash(d.lat, d.lng, 4), cell5: geohash(d.lat, d.lng, 5),
+    cc: d.cc || "US", region: d.region || null, tz: d.tz, currency: cur, city_path: d.path || null, kinds: viatorKinds(p.title), image: photo(p), url: p.productUrl, price: fromPrice(p),
     duration: p.duration && p.duration.fixedDurationInMinutes ? `${Math.round(p.duration.fixedDurationInMinutes / 6) / 10} hours` : null,
   }));
-  rows.meta = { dest: D.id, dest_name: D.name, dest_km: D.km, dest_by: D.by, seen: all.size, ...(tag || {}) };
+  rows.meta = { dest: id, dest_name: (D && D.name) || d.name, ...(D ? { dest_km: D.km, dest_by: D.by } : {}), cur, seen: all.size, ...(tag || {}) };
   return rows;
 }
-
-const TZ = { tx: "America/Chicago", il: "America/Chicago", ut: "America/Denver", co: "America/Denver", ca: "America/Los_Angeles", wa: "America/Los_Angeles", ny: "America/New_York", ga: "America/New_York" };
-// the weekend-page cities (src/wk-cities) in the shape viatorCity wants; `first` go to the front of the queue
-export function viatorCities(wk, first = []) {
-  const out = (wk || []).map((c) => { const st = String(c.hub || "").split("-").pop(); return { slug: c.hub, city: c.city, lat: c.lat, lng: c.lng, tz: TZ[st] || "America/New_York", region: st.toUpperCase(), guide: c.base }; })
-    .filter((c) => c.slug && c.city && c.lat != null);
-  return out.sort((a, b) => (first.includes(b.slug) - first.includes(a.slug)) || (first.indexOf(a.slug) - first.indexOf(b.slug)));
+// the weekend-city call kept for the tools and tests that use it
+export function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
+  return viatorSearch(env, { id: null, name: c.city, lat: c.lat, lng: c.lng, cc: "US", region: c.region, tz: c.tz, cur: "USD", path: c.guide, wk: c.slug }, f, kv);
 }
 
 /* Dec 7 2026 (Matt: yes to favoring family tours): which Viator tour goes first where only one or two show. Every tour
-   in a city sits at the city's center, so distance cannot choose; a lower price wins, private tours and drinking-age
-   tours go last, and tours made for kids (Santa, North Pole, scavenger hunts, lights) get a nudge. Lower is better. */
+   in a destination sits at its center, so distance cannot choose; a lower price wins, private tours and drinking-age
+   tours go last, and tours made for kids (Santa, North Pole, scavenger hunts, lights) get a nudge. Lower is better.
+   Dec 8 2026: prices abroad are in the local currency, so they are put in rough dollars first (ranking only). */
 const FAMILY_RE = /santa|north pole|kids?\b|famil|scavenger|polar express|elf|reindeer|gingerbread|lights? (tour|trolley|cruise|ride)|sleigh/i;
-export function viatorRank(name, price) {
-  const t = String(name || ""), p = +price > 0 ? +price : 120;
+const USD_PER = { USD: 1, EUR: 1.08, GBP: 1.27, CAD: 0.73, AUD: 0.66, NZD: 0.6, CHF: 1.13, JPY: 0.0067, SEK: 0.095, NOK: 0.093, DKK: 0.145, PLN: 0.25, MXN: 0.055, BRL: 0.19, ZAR: 0.055, INR: 0.012, SGD: 0.74, HKD: 0.128, CZK: 0.043, HUF: 0.0028, ISK: 0.0072, KRW: 0.00072, TWD: 0.031, PHP: 0.017, THB: 0.028, ILS: 0.27, AED: 0.27, TRY: 0.03 };
+export function viatorRank(name, price, cur) {
+  const t = String(name || ""), r = USD_PER[String(cur || "USD").toUpperCase()] || 1, p = +price > 0 ? +price * r : 120;
   return Math.min(p, 400) + (/private|1-\d+ ?ppl|vip/i.test(t) ? 500 : 0) - (FAMILY_RE.test(t) ? 60 : 0);
 }
 
-/* Every 10 minutes the cron searches up to PER_RUN cities that have not been searched for 20 hours, so all the weekend
-   cities are done within half an hour of a deploy and then once a day. New products go live with a check due now;
-   products that left the search stay until their schedule empties. Each city's last result is kept in KV
-   ("viator:status") for /__rtt/offers/health, since Worker logs are not visible to the agents.
-   DONE is versioned: raising it makes every city search again on the next runs (no manual KV clean-up). */
-const PER_RUN = 4, DONE = "viator:done5:";
-export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
-  const r = await viatorRun(env, cities, now, f);
-  if (r && r.cities && r.cities.length && env.RTT_ASSETS) {
-    const all = (await env.RTT_ASSETS.get("viator:status", "json").catch(() => null)) || {}, at = new Date(now).toISOString();
-    for (const c of r.cities) { const { city, ...rest } = c; all[city] = { at, ...rest }; }
-    await env.RTT_ASSETS.put("viator:status", JSON.stringify(all), { expirationTtl: 7 * 86400 });
-  }
-  return r;
-}
-async function viatorRun(env, cities, now, f) {
+/* The cron (every 10 minutes) works through the destination list at a steady pace, so the whole list cycles in about
+   a day instead of one burst: perRun is the list length over 120 runs (20 hours), between 4 and 14 destinations, about
+   nine calls each. A destination with Christmas tours (or a weekend city) is searched again after 20 hours; one with
+   none after a week. The first 429 (or a server error) stops the run and that destination retries in 30 minutes. When
+   each destination is due again is one KV value (viator:next3), read and written once a run, not one key per place.
+   Each destination's last result is kept in KV ("viator:status") for /__rtt/offers/health. */
+export const VIATOR_DAY = 20 * 3600e3, VIATOR_WEEK = 7 * 864e5, VIATOR_RETRY = 30 * 60e3;
+const NEXT = "viator:next3", TIME_BUDGET = 25e3;
+export function viatorPerRun(n) { return Math.max(4, Math.min(14, Math.ceil(n / 120))); }
+export async function viatorTick(env, list, now = Date.now(), f = fetch, clock = Date.now) {
   if (!env || !env.VIATOR_API_KEY || !env.OFFERS_DB || !env.RTT_ASSETS) return null;
-  const kv = env.RTT_ASSETS, db = env.OFFERS_DB, out = [];
-  for (const c of cities) {
-    if (out.length >= PER_RUN) break;
-    const k = DONE + c.slug, at = +(await kv.get(k)) || 0;
-    if (now - at < 20 * 3600e3) continue;
+  const kv = env.RTT_ASSETS, next = (await kv.get(NEXT, "json").catch(() => null)) || {};
+  const r = await viatorRun(env, list, next, now, f, clock);
+  if (r.cities.length) {
+    await kv.put(NEXT, JSON.stringify(next), { expirationTtl: 30 * 86400 });
+    const all = (await kv.get("viator:status", "json").catch(() => null)) || {}, at = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
+    for (const c of r.cities) { const { key, ...rest } = c; all[key] = { at, ...rest }; }
+    const keep = new Set(list.map(keyOf)); for (const k of Object.keys(all)) if (!keep.has(k) && !(all[k].wk && keep.has("wk:" + all[k].wk))) delete all[k];
+    await kv.put("viator:status", JSON.stringify(all), { expirationTtl: 30 * 86400 });
+    await kv.put("viator:sum", JSON.stringify(viatorSummary(list, next, all, now)), { expirationTtl: 30 * 86400 });
+  }
+  return r.cities.length ? r : { idle: true };
+}
+// for the health page: how far through the list the cron is
+export function viatorSummary(list, next, status, now) {
+  let due = 0, withTours = 0, none = 0, errors = 0, never = 0;
+  for (const d of list) { const k = keyOf(d), n = next[k], s = status[k]; if (!n || n <= now) due++; if (!s) never++; else if (s.error) errors++; else if (s.found > 0) withTours++; else none++; }
+  return { at: new Date(now).toISOString().replace(/\.\d+Z$/, "Z"), destinations: list.length, per_run: viatorPerRun(list.length), due_now: due, never_searched: never, with_tours: withTours, none_weekly: none, errors };
+}
+async function viatorRun(env, list, next, now, f, clock) {
+  const kv = env.RTT_ASSETS, db = env.OFFERS_DB, out = [], per = viatorPerRun(list.length), t0 = clock();
+  for (const d of list) {
+    const k = keyOf(d); if ((next[k] || 0) > now) continue;
+    if (out.length >= per || clock() - t0 > TIME_BUDGET) break;
     let rows = [];
-    // a failed search waits 30 minutes before the next try (and ends this run: the API may be down); a good one waits a day
-    try { rows = await viatorCity(env, c, f, kv); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: String(e && e.message) }); break; }
+    try { rows = await viatorSearch(env, d, f, kv); }
+    catch (e) {
+      next[k] = now + VIATOR_RETRY; const st = e && e.status;
+      out.push({ key: k, name: d.name, ...(d.wk ? { wk: d.wk } : {}), error: String(e && e.message).slice(0, 200) });
+      if (st === 429 || !st || st >= 500) break;   // slow down (429) or Viator is down: stop the run; other errors are this place's own
+      continue;
+    }
     const iso = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
     const st = [db.prepare("INSERT OR IGNORE INTO providers (id, name, aff_id) VALUES ('viator', 'Viator', 'P00336553')")];
+    // Dec 8 2026: tours stored for a weekend city before the destination list sit at the city's own point; they move to
+    // the destination's center and its guide (once: the match is on the old point)
+    if (d.id && d.wk && d.wk_lat != null && (d.wk_lat !== d.lat || d.wk_lng !== d.lng)) st.push(db.prepare(`UPDATE offers SET lat=?3, lng=?4, cell4=?5, cell5=?6, place=?7, cc=?8, region=?9, tz=?10, city_path=?11
+      WHERE provider = 'viator' AND lat = ?1 AND lng = ?2`).bind(d.wk_lat, d.wk_lng, d.lat, d.lng, geohash(d.lat, d.lng, 4), geohash(d.lat, d.lng, 5), d.name, d.cc || "US", d.region || null, d.tz, d.path));
+    if (d.wk && d.path) st.push(db.prepare("UPDATE offers SET city_path = ?3 WHERE provider = 'viator' AND lat = ?1 AND lng = ?2 AND city_path IS NOT ?3").bind(d.lat, d.lng, d.path));
     for (const r of rows) {
+      // a product is stored once: the first destination that finds it keeps it (the update leaves its place alone)
       st.push(db.prepare(`INSERT INTO offers (id, provider, company, item, name, place, lat, lng, cell4, cell5, cc, region, tz, city_path, kinds, duration, basis, currency, image, url, tier, status, updated_at)
-        VALUES (?1, 'viator', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, 'US', ?10, ?11, ?12, ?13, ?14, 'person', 'USD', ?15, ?16, 'auto', 'live', ?17)
+        VALUES (?1, 'viator', ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 'person', ?16, ?17, ?18, 'auto', 'live', ?19)
         ON CONFLICT(id) DO UPDATE SET name=excluded.name, image=excluded.image, url=excluded.url, kinds=excluded.kinds, duration=excluded.duration, updated_at=excluded.updated_at`)
-        .bind(r.id, r.company, r.item, r.name, r.place, r.lat, r.lng, r.cell4, r.cell5, r.region, r.tz, r.city_path, r.kinds, r.duration, r.image, r.url, iso));
+        .bind(r.id, r.company, r.item, r.name, r.place, r.lat, r.lng, r.cell4, r.cell5, r.cc, r.region, r.tz, r.city_path, r.kinds, r.duration, r.currency, r.image, r.url, iso));
       st.push(db.prepare("INSERT OR IGNORE INTO offer_avail (offer_id, due_at) VALUES (?1, '1970-01-01T00:00:00Z')").bind(r.id));
+      // the search's "from" price is in the currency we asked for; it stands until the schedule gives one in the same currency
+      if (r.price) st.push(db.prepare("UPDATE offer_avail SET price_low = ?2, price_high = ?2, priced_at = ?3 WHERE offer_id = ?1 AND (SELECT currency FROM offers WHERE id = ?1) = ?4").bind(r.id, r.price, iso, r.currency));
     }
-    // tours stored earlier that the title rules no longer allow are hidden; a hidden tour stays hidden (the insert above
+    // tours stored here earlier that the title rules no longer allow are hidden; a hidden tour stays hidden (the insert
     // never changes status), so a tour can also be hidden by hand: UPDATE offers SET status='hidden' WHERE id='viator:...'
-    try { const had = (await db.prepare("SELECT id, name FROM offers WHERE provider = 'viator' AND city_path = ?1 AND status = 'live'").bind(c.guide).all()).results || [];
+    try { const had = (await db.prepare("SELECT id, name FROM offers WHERE provider = 'viator' AND lat = ?1 AND lng = ?2 AND status = 'live'").bind(d.lat, d.lng).all()).results || [];
       for (const o of had) if (!viatorOk(o.name)) st.push(db.prepare("UPDATE offers SET status = 'hidden', hide_reason = 'title rules' WHERE id = ?1").bind(o.id)); } catch (e) { }
-    try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: "db " + String(e && e.message) }); break; }
-    await kv.put(k, String(now), { expirationTtl: 3 * 86400 });
-    out.push({ city: c.slug, found: rows.length, ...(rows.meta || {}) });
+    try { await db.batch(st); } catch (e) { next[k] = now + VIATOR_RETRY; out.push({ key: k, name: d.name, error: "db " + String(e && e.message).slice(0, 180) }); break; }
+    next[k] = now + (rows.length || d.wk ? VIATOR_DAY : VIATOR_WEEK);
+    out.push({ key: k, name: d.name, ...(d.wk ? { wk: d.wk } : {}), found: rows.length, ...(rows.meta || {}) });
   }
-  return out.length ? { cities: out } : { idle: true };
+  return { cities: out };
 }

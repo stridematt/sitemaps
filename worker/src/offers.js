@@ -16,7 +16,12 @@ export const OFFERS_PATH = "/__rtt/offers";
 export const BOOK_PATH = "/__rtt/book/";
 const DAYS = 90;            // availability window
 const FRESH_H = 14;         // an offer unchecked for longer than this is hidden
-const BATCH = 40;           // offers refreshed per cron run (every 10 minutes: 5,760 checks a day)
+const BATCH = 40;           // FareHarbor offers refreshed per cron run (every 10 minutes: 5,760 checks a day)
+// Dec 8 2026: Viator tours (thousands once every destination is searched) have their own share, taken after FareHarbor's
+// batch and only while the run is still quick, so FareHarbor is never starved: up to 40 more a run (5,760 a day), one
+// check every 20 hours per tour, shown for 30 hours after a check (FRESH_BY)
+const VIATOR_BATCH = 40, SECOND_BATCH_MS = 15e3;
+const FRESH_BY = { viator: 30 };
 const CONC = 8;             // parallel calls to one seller
 const TILE_TTL = 60 * 60 * 24 * 3;
 
@@ -101,9 +106,11 @@ export const PROVIDERS = {
   // the schedule's "from" price, read in the same call.
   viator: {
     link: (o) => o.url,
-    every: 8,   // hours between checks: a tour's schedule changes slowly, and FareHarbor needs the refresh slots
+    every: 20,  // hours between checks: a tour's schedule changes slowly, and FareHarbor needs the refresh slots
     dates: (o, from, to, f, env) => viatorDates(env, o, from, to, f),
-    async price(o) { return o.__from ? { low: o.__from, high: o.__from } : null; },
+    // the schedule's price is in the supplier's currency: used only when it is the currency the tour is shown in (the
+    // search's own price, in the destination's currency, stands otherwise)
+    async price(o) { return o.__from && (!o.__cur || !o.currency || o.__cur === String(o.currency).toUpperCase()) ? { low: o.__from, high: o.__from } : null; },
   },
 };
 
@@ -141,11 +148,16 @@ export async function refreshOne(o, now, f = fetch, env) {
 export async function offersTick(env, now = Date.now(), f = fetch) {
   const db = env && env.OFFERS_DB; if (!db) return null;
   const t0 = Date.now(), iso = new Date(now).toISOString().replace(/\.\d+Z$/, "Z");
-  const due = (await db.prepare(
-    `SELECT o.id, o.provider, o.company, o.item, o.tz, o.cell4, o.tier, a.priced_at, a.fails FROM offer_avail a JOIN offers o ON o.id = a.offer_id
-     JOIN providers p ON p.id = o.provider WHERE o.status IN ('live','candidate') AND p.status = 'on' AND a.due_at <= ?1 ORDER BY a.due_at LIMIT ?2`).bind(iso, BATCH).all()).results || [];
-  if (!due.length) return { checked: 0 };
+  const DUE = `SELECT o.id, o.provider, o.company, o.item, o.tz, o.cell4, o.tier, o.currency, a.priced_at, a.fails FROM offer_avail a JOIN offers o ON o.id = a.offer_id
+     JOIN providers p ON p.id = o.provider WHERE o.status IN ('live','candidate') AND p.status = 'on' AND a.due_at <= ?1`;
+  // FareHarbor (and any other seller) first, at the full batch; then Viator's share while the run is still quick
+  const due = (await db.prepare(DUE + ` AND o.provider <> 'viator' ORDER BY a.due_at LIMIT ?2`).bind(iso, BATCH).all()).results || [];
   const res = await pool(due, CONC, (o) => refreshOne(o, now, f, env));
+  if (Date.now() - t0 < SECOND_BATCH_MS) {
+    const vdue = (await db.prepare(DUE + ` AND o.provider = 'viator' ORDER BY a.due_at LIMIT ?2`).bind(iso, VIATOR_BATCH).all()).results || [];
+    res.push(...(await pool(vdue, CONC, (o) => refreshOne(o, now, f, env)))); due.push(...vdue);
+  }
+  if (!due.length) return { checked: 0 };
   const st = [], cells = new Set();
   let ok = 0, failed = 0;
   due.forEach((o, i) => {
@@ -184,7 +196,7 @@ export async function rebuildTiles(env, cells) {
 // the one rule for "can this be shown right now"
 export function visible(o, now = Date.now()) {
   if (!o || o.ps === "paused" || (o.pf || 0) >= 6 || (o.f || 0) >= 3) return false;
-  if (!o.ck || Date.parse(o.ck) < now - FRESH_H * 3600e3) return false;
+  if (!o.ck || Date.parse(o.ck) < now - (FRESH_BY[o.p] || FRESH_H) * 3600e3) return false;
   const today = localDay(o.tz, now);
   return openDays(o.base, o.m, today).length > 0;
 }
@@ -283,6 +295,10 @@ export async function offersHealth(env, now = Date.now()) {
     db.prepare("SELECT id, status, last_ok, fails FROM providers").all(),
     db.prepare("SELECT offer_id, SUM(n) n FROM offer_clicks WHERE day >= ?1 GROUP BY offer_id ORDER BY n DESC LIMIT 10").bind(new Date(now - 7 * 864e5).toISOString().slice(0, 10)).all(),
   ]);
-  const viator = env.RTT_ASSETS ? await env.RTT_ASSETS.get("viator:status", "json").catch(() => null) : null;
+  // Dec 8 2026: thousands of destinations, so the page shows the summary, every weekend city, the errors and the 40
+  // most recent searches (the full per-destination record stays in KV viator:status)
+  const [vst, vsum] = env.RTT_ASSETS ? await Promise.all([env.RTT_ASSETS.get("viator:status", "json").catch(() => null), env.RTT_ASSETS.get("viator:sum", "json").catch(() => null)]) : [null, null];
+  const ve = Object.entries(vst || {}), viator = vst ? { summary: vsum, weekend: Object.fromEntries(ve.filter(([, v]) => v.wk).map(([, v]) => [v.wk, v])),
+    errors: Object.fromEntries(ve.filter(([, v]) => v.error).slice(0, 30)), recent: Object.fromEntries(ve.filter(([, v]) => !v.error && !v.wk).sort((a, b) => String(b[1].at).localeCompare(String(a[1].at))).slice(0, 40)) } : null;
   return new Response(JSON.stringify({ viator, offers: st.results, stale: stale && stale.n, no_dates: none && none.n, providers: prov.results, runs: runs.results, top_clicks_7d: clicks.results }), { headers: { ...JH, "cache-control": "no-store" } });
 }
