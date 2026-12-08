@@ -62,10 +62,18 @@ and checks the area and hood splits, the METRO note and that nothing from New Yo
 - Buffalo Bayou Partnership Holiday Boat Tour (reviewed, Dec 18 to 30): inside the box, shows from next weekend.
 - The Woodlands Ice Rink Tuesday Night Carol Karaoke (weekdays only), The Good Vibe Farm Front Porch Sleigh and Christmas
   Dock Set (Tomball) and Goat Yoga Katy ornament painting (Brookshire): in the database, no open dates.
-- Still to do: the Marketplace scan (`tools/offers/scan_city.js`, box about ne 30.20,-94.70 to sw 29.20,-95.90, in a
-  partner.fareharbor.com tab signed in as hello@) for listings not yet in the database; Chrome was not connected.
+- **Marketplace scan, Dec 7** (built-in browser, partner.fareharbor.com as hello@; box ne 30.25,-94.70 to sw 29.20,-95.95;
+  holiday and winter words as for Chicago): 788 listings, 51 hits. Open dates and prices from fareharbor.com's
+  bookability and price-preview calls. Two were missing and added: **Tinsel Trek on Buffalo Bayou** (free with
+  booking, Wednesdays Dec 9 and 16, 6:30 pm) and **WALKabout Old League City at Christmas** ($15 a person, Saturday
+  Dec 12, 10 am, so on this weekend's cards: 5 partners). Everything else either was in the database already, had no
+  open dates (Segway River Oaks lights, Moody Mansion, Letters to Santa at the Farm, the Galveston kayak lights tour,
+  Cistern After Hours) or isn't a family Christmas outing. Recorded in `tools/offers/cities/houston.json`.
+- **Loaded into rally-offers on Dec 7** (Matt asked that every offer found goes into the database): the two rows from
+  `tools/offers/houston-2026-12-07.sql` were run directly on D1 and read back as `live`, `reviewed`; the availability
+  job fills their open dates. Re-running the file is safe (upserts).
 
-**6. Still open:** Matt's intro and landmark approval, the FareHarbor Marketplace scan, the live check
+**6. Still open:** Matt's intro and landmark approval, the live check
 after deploy (`await wkCheck("/christmas-events/houston-tx", "/texas-events/houston/best-christmas-activities")`), the
 phone booking test, and the Search Console check a week after launch.
 
