@@ -1,0 +1,82 @@
+
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mu-badges{display:flex!important;flex-wrap:wrap;gap:6px 8px;margin:14px 0 0!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mu-badges .rtt-mu-tag{background:#f8f4ee!important;color:#231c19!important;border:1.5px solid #e2d9cc!important;border-radius:3px!important;font:800 12.5px/1.2 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important;padding:5px 9px!important;box-shadow:none!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mu-badges .rtt-mu-tag--hr{background:#1f3326!important;border-color:#1f3326!important;color:#fff!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mp-status{border-color:#b8862a!important;background:#fffdf8!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mp-row{display:flex!important;flex-wrap:wrap;gap:8px 10px;justify-content:flex-start!important;margin:12px 0 4px!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mp-row :is(.rtt-mu-pass,.rtt-hx-share__btn){border:2px solid #231c19!important;border-radius:3px!important;background:#fff!important;color:#231c19!important;font:800 14.5px/1.2 "Nunito",sans-serif!important;min-height:44px;box-shadow:none!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mp-row :is(.rtt-mu-pass,.rtt-hx-share__btn):hover{background:#231c19!important;color:#fff!important}
+#rtt-mp-arkansas-and-missouri-railroad-springdale .rtt-mp-row .rtt-mu-pass[aria-pressed="true"]{background:#1f3326!important;border-color:#1f3326!important;color:#fff!important}
+.rtt-post.rtt-post.amx-page aside.amx-only{margin:30px 0 8px!important;padding:20px 22px 22px!important;background:#231c19!important;border:0!important;border-radius:0!important;border-left:8px solid var(--brass)!important;box-shadow:none!important;background-image:none!important}
+.rtt-post.rtt-post.amx-page .amx-only .rtt-mp-unique__k{display:inline-block;background:none!important;color:var(--brass)!important;padding:0!important;margin:0 0 6px!important;font:800 15px/1.2 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.rtt-post.rtt-post.amx-page .amx-only h2{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(26px,3.8vw,32px)!important;line-height:1.05!important;color:#fff!important;margin:0 0 8px!important;padding:0!important;border:0!important}
+.rtt-post.rtt-post.amx-page .amx-only p:not(.rtt-mp-unique__k){color:#e9e2d6!important;font-size:16.5px!important;line-height:1.55!important;margin:0!important}
+.rtt-post.rtt-post.amx-page aside.amx-dm{margin:30px 0 10px!important;padding:0!important}
+.rtt-post.rtt-post.amx-page .amx-dm .rtt-mp-dm{background:none!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .amx-dm .rtt-mu-k{font:800 24px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:72%!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 10px!important}
+.rtt-post.rtt-post.amx-page .amx-dm ol.rtt-mp-dm__list{list-style:none!important;margin:0!important;padding:0!important;counter-reset:amxdm;border-top:2px solid var(--ink)}
+.rtt-post.rtt-post.amx-page .amx-dm ol.rtt-mp-dm__list>li{counter-increment:amxdm;position:relative;margin:0!important;padding:12px 0 13px 46px!important;background:none!important;border:0!important;border-bottom:1px solid var(--rule)!important;border-radius:0!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .amx-dm ol.rtt-mp-dm__list>li::before{content:counter(amxdm)!important;display:block!important;position:absolute;left:0;top:8px;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;font:800 34px/1 "Archivo",sans-serif!important;font-stretch:62%!important;color:var(--red)!important}
+.rtt-post.rtt-post.amx-page .amx-dm li b{display:block;font:800 19px/1.15 "Archivo",sans-serif!important;font-stretch:76%!important;color:var(--ink)!important}
+.rtt-post.rtt-post.amx-page .amx-dm li span{display:block;margin-top:3px;font-size:15px!important;line-height:1.5!important;color:var(--ink)!important}
+.rtt-post.rtt-post.amx-page .amx-glance{display:grid;grid-template-columns:1fr;gap:14px;margin:26px 0 6px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important}
+@media (min-width:760px){.rtt-post.rtt-post.amx-page .amx-glance{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-glance{margin:0!important;padding:18px 20px 20px!important;background:var(--tint)!important;border:0!important;border-top:5px solid var(--pine)!important;border-radius:0!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-route-facts__k{font:800 24px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:72%!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 10px!important}
+.rtt-post.rtt-post.amx-page .amx-glance dl{display:grid!important;grid-template-columns:minmax(0,118px) minmax(0,1fr);gap:0!important;margin:0!important}
+.rtt-post.rtt-post.amx-page .amx-glance dt{margin:0!important;padding:9px 10px 9px 0!important;border-top:1px solid var(--rule);font:800 14px/1.35 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--pine)!important}
+.rtt-post.rtt-post.amx-page .amx-glance dd{margin:0!important;padding:9px 0!important;border-top:1px solid var(--rule);font-size:15px!important;line-height:1.5!important;color:var(--ink)!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-checked{margin:10px 0 0!important;font-size:13px!important;color:var(--mute)!important}
+.rtt-post.rtt-post.amx-page .amx-glance ul.rtt-mp-hl{list-style:none!important;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0!important;padding:0!important}
+.rtt-post.rtt-post.amx-page .amx-glance ul.rtt-mp-hl>li{margin:0!important;padding:5px 9px!important;background:#fff!important;border:1.5px solid var(--rule)!important;border-radius:3px!important;font:800 13px/1.25 "Nunito",sans-serif!important;color:var(--ink)!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .amx-glance ul.rtt-mp-hl>li::before,.rtt-post.rtt-post.amx-page .amx-glance ul.rtt-mp-hl>li::marker{content:none!important;display:none!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact{margin:0!important;padding:18px 20px 20px!important;background:var(--pine)!important;color:#f3efe6!important;border:0!important;border-radius:0!important;box-shadow:none!important;align-self:start}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact .rtt-mu-k{font:800 24px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:72%!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important;margin:0 0 8px!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact__list{list-style:none!important;margin:0!important;padding:0!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact__list>li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;margin:0!important;padding:8px 0!important;border-top:1px solid #3d5544;font-size:15px!important;line-height:1.4!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact__list>li::before{content:none!important;display:none!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact__list span{font:800 13.5px/1.4 "Nunito",sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#c9d4c4!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-contact__list a{color:#fff!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px;overflow-wrap:anywhere}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-act{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:9px 13px!important;border:2px solid #f3efe6!important;border-radius:3px!important;background:transparent!important;color:#fff!important;font:800 14.5px/1.2 "Nunito",sans-serif!important;text-decoration:none!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-act svg{width:17px;height:17px;flex:none}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-act--main{background:var(--red)!important;border-color:var(--red)!important}
+.rtt-post.rtt-post.amx-page .amx-glance .rtt-mp-act:hover{background:#f3efe6!important;color:var(--pine)!important}
+.rtt-post.rtt-post.amx-tail{margin-top:0}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally>h2{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:clamp(30px,4.8vw,42px)!important;line-height:1.02!important;letter-spacing:-.005em!important;color:var(--ink)!important;margin:0 0 14px!important;padding-top:18px!important;border-top:6px solid var(--red)}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally>h2 em{font-style:normal!important;color:var(--red)!important;font-family:inherit!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-art--framed img{border-radius:3px!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-art--framed{border-radius:3px!important;box-shadow:none!important;border:2px solid var(--ink)!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-art figcaption{font-family:"Nunito",sans-serif!important;font-style:normal!important;font-size:13.5px!important;color:var(--mute)!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-free{border:2px dashed var(--brass)!important;border-radius:0!important;background:#fffdf8!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-free__k{color:var(--pine)!important;letter-spacing:0!important;text-transform:none!important;font:800 14px/1.2 "Nunito",sans-serif!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-free__h{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;font-size:24px!important;line-height:1.1!important;color:var(--ink)!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-free__btn{border-radius:3px!important;background:var(--red)!important;color:#fff!important;box-shadow:none!important;font-weight:800!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-post__cta{border-radius:0!important;background:var(--ink)!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-post__cta b{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:76%!important;font-weight:800!important;font-size:22px!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-post__cta .rtt-post__btn{border-radius:3px!important;background:var(--red)!important;color:#fff!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally a:not([class]){color:var(--red)!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more{margin:30px 0 0!important;padding:18px 0 4px!important;border:0!important;border-top:2px solid var(--ink)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more .rtt-post__box-k{font:800 24px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:72%!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 6px!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more ul{list-style:none!important;margin:0!important;padding:0!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more ul>li{margin:0!important;padding:9px 0 9px 22px!important;position:relative;border-bottom:1px solid var(--rule);font-size:15.5px!important;line-height:1.45!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more ul>li::before{content:""!important;display:block!important;position:absolute;left:2px;top:16px;width:9px;height:9px;background:var(--red)!important;border-radius:0!important}
+.rtt-post.rtt-post.amx-page .rtt-route-more a{color:var(--red)!important;font-weight:800}
+.rtt-post.rtt-post.amx-page .rtt-mp-claim{margin:26px 0 22px!important;padding:18px 20px 20px!important;background:var(--tint)!important;border:2px solid var(--ink)!important;border-left:8px solid var(--pine)!important;border-radius:0!important;box-shadow:none!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-claim .rtt-post__box-k{font:800 22px/1.1 "Archivo","Nunito",sans-serif!important;font-stretch:72%!important;letter-spacing:0!important;text-transform:none!important;color:var(--ink)!important;margin:0 0 6px!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-claim p:not(.rtt-post__box-k){font-size:15.5px!important;line-height:1.55!important;color:var(--ink)!important;margin:0!important}
+.rtt-post.rtt-post.amx-page .rtt-mp-claim a{color:var(--red)!important;font-weight:800;overflow-wrap:anywhere}
+#rtt-look-inside .rtt-s1__title{font-family:"Archivo","Nunito",sans-serif!important;font-stretch:72%!important;font-weight:800!important;letter-spacing:-.005em!important;color:#231c19!important}
+#rtt-look-inside .rtt-s1__title em{font-family:inherit!important;font-style:normal!important;color:#8c1005!important}
+#rtt-look-inside :is(.rtt-s1__eyebrow,.rtt-s1__k){color:#8c1005!important}
+section.rtt-xl.rtt-xl{--cream:#f8f4ee;--coral:#8c1005;--coral-deep:#8c1005;--ink:#231c19;--line:#e2d9cc;border:0;border-top:6px solid #8c1005;border-radius:0;background:#f8f4ee;max-width:1000px}
+section.rtt-xl.rtt-xl .rtt-xl__eyebrow{letter-spacing:0;text-transform:none;font-size:14px;font-weight:800;color:#1f3326}
+section.rtt-xl.rtt-xl h2.rtt-xl__h{font-family:"Archivo","Nunito",sans-serif;font-stretch:72%!important;font-weight:800;font-size:clamp(28px,4vw,38px);line-height:1.05}
+section.rtt-xl.rtt-xl .rtt-xl__grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 22px}
+section.rtt-xl.rtt-xl .rtt-xl__card{border:0;border-top:2px solid #231c19;border-radius:0;background:transparent;padding:12px 0 16px;box-shadow:none;transform:none}
+section.rtt-xl.rtt-xl .rtt-xl__card:hover{border-color:#8c1005;box-shadow:none;transform:none}
+section.rtt-xl.rtt-xl .rtt-xl__tag{letter-spacing:0;text-transform:none;font-size:13px;font-weight:800;color:#1f3326}
+section.rtt-xl.rtt-xl .rtt-xl__t{font-family:"Archivo","Nunito",sans-serif;font-stretch:76%!important;font-weight:800;font-size:21px;line-height:1.1}
+section.rtt-xl.rtt-xl .rtt-xl__go{color:#8c1005;font-weight:800}
+.rtt-post.rtt-post.amx-page section.amx-xmas .amx-list>li.amx-trip:last-child{border-bottom:0}
+.rtt-post.rtt-post.amx-page .rtt-mp-rally .rtt-post__cta a:not([class]){color:#f3efe6!important;text-decoration:underline!important}
