@@ -1977,7 +1977,8 @@ var TR_MH_CSS = `<style id="rtt-mh-css">
 // Dec 8 2026: Cape May Seashore Lines and Colebrookdale added (rebuilt posts, photos waiting for the railroads' OK)
 var TR_NX_ON = new Set(["/museums/wilmington-and-western-railroad-delaware", "/museums/cape-may-seashore-lines-cape-may-county-new-jersey", "/museums/colebrookdale-railroad-boyertown-pennsylvania"]);
 function trMuseumNextStop(html, path, T) {
-  if (!(TR_MPX_ON.has(path) || MUSEUM_HERO[path] || TR_NX_ON.has(path)) || !html || html.includes('class="rtt-nx2"')) return null;
+  // Dec 8 2026: on every museum guide (not the state lists); a page without the site script or a nearby list keeps what it has
+  if (!/^\/museums\/(?!train-museums-)[a-z0-9-]+$/.test(path) || !html || html.includes('class="rtt-nx2"')) return null;
   const si = html.search(/<script id="rtt-ns-js"[^>]*>/); if (si < 0) return null;
   const se = html.indexOf("</script>", si); if (se < 0) return null;
   const E = trEsc, txt = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&middot;/g, "\u00b7").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
