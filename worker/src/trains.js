@@ -1959,7 +1959,12 @@ var TR_MH_CSS = `<style id="rtt-mh-css">
 .rtt-mh__band figcaption{font-family:"Nunito",sans-serif!important;font-style:normal!important;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;margin:8px 0 0!important;font-size:13px!important;line-height:1.4!important;color:#5f554f!important}
 .rtt-mh__band figcaption>span:first-child{font-weight:800;color:#231c19}
 .rtt-mh__band figcaption a{color:inherit!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
-.rtt-mh--band .rtt-mh__tb{margin-top:26px;padding-top:18px;border-top:6px solid #8c1005}
+.rtt-mh--band .rtt-mh__tb{margin-top:26px;padding-top:18px;border-top:6px solid #8c1005;text-align:center}
+.rtt-mh--band .rtt-mh__tb h1.rtt-mh__h{margin-left:auto!important;margin-right:auto!important}
+.rtt-mh--band .rtt-mh__meta,.rtt-mh--band .rtt-mh__now{justify-content:center}
+.rtt-mh--band .rtt-mh__meta span:first-child::before{display:none}
+.rtt-mh--band .rtt-mh__now{display:block}.rtt-mh--band .rtt-mh__now i{display:inline-block;vertical-align:1px;margin-right:9px}
+@media (max-width:600px){.rtt-mh--band .rtt-mh__meta{gap:2px 16px}.rtt-mh--band .rtt-mh__meta span{margin-right:0}.rtt-mh--band .rtt-mh__meta span::before{display:none}}
 .rtt-mh--band h1.rtt-mh__h{font-family:"Archivo","Fraunces",Georgia,serif!important;font-stretch:72%;font-weight:800!important;font-size:clamp(36px,5.2vw,56px)!important;line-height:.98!important;letter-spacing:-.015em!important;max-width:24ch}
 .rtt-mh--band .rtt-mh__crumb a{color:#8c1005!important}
 .rtt-mh--band .rtt-mh__now i{background:#8c1005;box-shadow:0 0 0 4px rgba(140,16,5,.16)}
