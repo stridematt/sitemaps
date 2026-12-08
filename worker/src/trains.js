@@ -1974,7 +1974,7 @@ var TR_MH_CSS = `<style id="rtt-mh-css">
 // of stations by distance, plus the Christmas trains still running near the museum (the trains data, so it changes
 // with the season and drops off when they end), the state's guides, and the teachers' lesson plans line folded in.
 // Dec 8 2026: rebuilt museum posts without a photo header yet (photos waiting for the railroad's OK) still get the box
-var TR_NX_ON = new Set(["/museums/wilmington-and-western-railroad-delaware"]);
+var TR_NX_ON = new Set(["/museums/wilmington-and-western-railroad-delaware", "/museums/colebrookdale-railroad-boyertown-pennsylvania"]);
 function trMuseumNextStop(html, path, T) {
   if (!(TR_MPX_ON.has(path) || MUSEUM_HERO[path] || TR_NX_ON.has(path)) || !html || html.includes('class="rtt-nx2"')) return null;
   const si = html.search(/<script id="rtt-ns-js"[^>]*>/); if (si < 0) return null;
