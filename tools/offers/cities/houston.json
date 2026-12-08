@@ -1,0 +1,47 @@
+{
+ "city": "Houston",
+ "path": "/texas-events/houston/best-christmas-activities",
+ "cc": "US",
+ "region": "TX",
+ "tz": "America/Chicago",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 30.25, "ne_lng": -94.7, "sw_lat": 29.2, "sw_lng": -95.95 },
+   "listings": 788,
+   "christmas": 51,
+   "note": "First checked our own rally-offers database (Matt): Heritage Society Candlelight and Carols, Life of the Party Bus Lost in Houston (shared and private), Pedal Party River Oaks lights, Carriagehaus Galveston Christmas Lights Tour and Buffalo Bayou Holiday Boat Tour were already live; the Good Vibe Farm sets, Goat Yoga Katy ornaments and The Woodlands rink carol karaoke were in it too. Marketplace scan (built-in browser, hello@): 788 listings, 51 with holiday or winter words. Added here: 2 with open December dates (bookability checked on fareharbor.com).",
+   "left_out": [
+    { "item": "segwaytoursofhouston:479116", "name": "Christmas Light River Oaks Tour", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "buffalobayou:736681", "name": "Cistern After Hours", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "thegoodvibefarm:777609", "name": "Letters to Santa at the Farm", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "spookygalveston:592195", "name": "Holiday Hex Tour", "why": "no open dates; a ghost tour" },
+    { "item": "moodymansion:761518", "name": "An Evening of Christmas Past", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "beachtowntours:194416", "name": "Sunset / Christmas Light Tour (kayak)", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "trillonwheels:678766", "name": "A Very Trill Christmas party bike", "why": "adults party bike with bar stops, no open dates in the next 30 days" },
+    { "item": "blumoonscents:738690", "name": "Resemas Brunch", "why": "21 and over brunch" },
+    { "item": "artistboat:749084", "name": "Winter Eco-Art Day Camp", "why": "drop-off kids camp, not a Christmas outing" },
+    { "item": "various", "name": "party bikes, fishing, kayak, ghost, food, slingshot and ice rink theme nights", "why": "matched winter, lights or holiday words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "buffalobayou", "item": 575284, "operator": "Buffalo Bayou Partnership",
+   "lat": 29.762198, "lng": -95.376166, "kinds": "lights walk", "basis": "person", "low": 0,
+   "image": "RjPbgfHPSVOEmZUxjntQ",
+   "en": { "name": "Tinsel Trek on Buffalo Bayou", "place": "Buffalo Bayou Park and Downtown, Houston", "price": "Free, booking required",
+     "blurb": "A guided three-mile evening walk through Buffalo Bayou Park and downtown past the holiday lights, with pop-up music along the way. Good for kids who can manage the distance.",
+     "duration": "90 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "leaguecityhistory", "item": 333898, "operator": "League City Historical Society",
+   "lat": 29.511355, "lng": -95.092206, "kinds": "history walk", "basis": "person", "low": 15,
+   "image": "GldfnuVhS2CXvccOdMku",
+   "en": { "name": "WALKabout Old League City at Christmas", "place": "Old League City, League City", "price": "$15 a person",
+     "blurb": "A Christmas walking tour of Old League City with stops that tell the town's history, run by the local historical society and supporting its museum.",
+     "duration": "90 minutes", "ages": "All ages" }
+  }
+ ]
+}
