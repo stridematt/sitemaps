@@ -48,6 +48,16 @@ export const EXTRA_EVENTS = [{
   ],
   tickets: "If you show up without tickets, the lines are huge. Buy your tickets online before you go.",
   afterSkate: "When we were done skating, we took a walk through Central Park, just the two of us, staying in the well-lit areas. Skating and then that walk made for a special night and a wonderful Christmas night out. If you go after dark, stick to the lit main paths too.",
+  // Dec 8 2026 (Matt): what the Viator ticket says, put in our own words (never Viator's text), and its price that day
+  viatorFrom: 28, viatorChecked: "2026-12-08",
+  ticket: [
+    "Viator confirms your booking within 48 hours, depending on availability.",
+    "You can arrive up to 30 minutes before your entry time. Use that time to get through the door, pick up skates and get on the ice.",
+    "Your whole group has to check in together, so meet up before you walk in.",
+    "Kids 3 and under skate free and kids 4 to 12 need a child ticket; both come with one non-skating adult chaperone ticket.",
+    "The rink is wheelchair and stroller accessible, service animals are allowed, and there are infant seats.",
+    "Skating isn't recommended if you're pregnant or have back problems.",
+  ],
   waiver: "https://waiver.smartwaiver.com/w/cnw1l2xmcba9ntyt2593mc/web/",
   // Dec 8 2026: Matt and Kelsey's own advice for before you go, getting there, the ice cuts and food (Matt, Dec 8)
   prep: [
@@ -192,6 +202,7 @@ export function extraPageParts(E) {
 <section class="rtt-xev__s" aria-labelledby="xev-h-prep"><h2 id="xev-h-prep">Before you go</h2><ul class="rtt-xev__l">${E.prep.map(([k, v], i) => `<li><b>${esc(k)}:</b> ${esc(v)}${i === 0 ? ` <a href="${esc(E.waiver)}" target="_blank" rel="noopener">Sign the Wollman Rink waiver<span class="rtt-sr"> (opens in a new tab)</span></a>.` : ""}</li>`).join("")}</ul>
 <p class="rtt-xev__sm">Ice cuts:</p><table class="rtt-xev__t"><tbody>${E.cuts.map((c) => `<tr><th scope="row">${esc(c[0])}</th><td>${esc(c[1])}</td></tr>`).join("")}</tbody></table></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-get"><h2 id="xev-h-get">Getting there</h2><ul class="rtt-xev__l">${E.getting.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join("")}</ul></section>
+<section class="rtt-xev__s" aria-labelledby="xev-h-tk"><h2 id="xev-h-tk">If you book on Viator</h2><p>When we checked on ${longDate(E.viatorChecked)}, Viator's Wollman Rink ticket started at $${E.viatorFrom}. A few things to know about it:</p><ul class="rtt-xev__l">${E.ticket.map((v) => `<li>${esc(v)}</li>`).join("")}</ul></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-after"><h2 id="xev-h-after">After skating: a walk in the park</h2><p>${esc(E.afterSkate)}</p></section>
 <section class="rtt-xev__s" aria-labelledby="xev-h-plan"><h2 id="xev-h-plan">Planning your visit</h2><p>${esc(E.intro[0])}</p><dl class="rtt-xev__q rtt-xev__q--in">
 <div><dt>When</dt><dd>${esc(E.whenText)}</dd></div>
