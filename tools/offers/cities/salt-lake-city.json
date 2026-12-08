@@ -1,0 +1,24 @@
+{
+ "city": "Salt Lake City",
+ "path": "/utah-events/salt-lake-city/best-christmas-activities",
+ "cc": "US",
+ "region": "UT",
+ "tz": "America/Denver",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 41.4, "ne_lng": -111.3, "sw_lat": 40.15, "sw_lng": -112.3 },
+   "listings": 420,
+   "christmas": 48,
+   "note": "First checked our own rally-offers database: Bonsai Baime holiday wreath classes (Salt Lake City and American Fork), Wasatch Back Alpacas Christmas with Alpacas and Santa (Heber City, Dec 12), Morgan Sleigh and Wagon Rides and Wolf Creek group sleigh rides (Eden, from Dec 16) were already live. Marketplace scan (built-in browser, hello@): 420 listings, 48 with holiday or winter words; nothing new to add.",
+   "left_out": [
+    { "item": "ogdennaturecenter:768706", "name": "Faux Stained Glass Ornaments Workshop", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "walkercentertours:615897", "name": "Salt Lake After Dark: Night Lights", "why": "21 and over history tour, no open dates" },
+    { "item": "utahpettingzoo:702544", "name": "Farm Party", "why": "private party booking, no open dates" },
+    { "item": "various", "name": "snowmobile, snowshoe, ski, ice climbing, avalanche and heli-ski listings", "why": "matched winter, snow or cocoa words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": []
+}
