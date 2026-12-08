@@ -1495,7 +1495,7 @@ function trBookBtn(t0, day, from, cls) {
   const ix = trState && trState.ix, t = t0 && t0.dup_of && ix && ix.byId ? ix.byId.get(t0.dup_of) || t0 : t0;
   if (!t || !t.fhdn || !t.book || t.status === "postponed" || t.status === "cancelled") return "";
   const s = trCmpState(t, day || trLocal(t.tz).day); if (s[2] === "ended" || s[2] === "sold") return "";
-  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book instantly<span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
+  return `<a class="rtt-bi${cls ? ` ${cls}` : ""}" href="${trEsc(t.book)}" target="_blank" rel="${trRel(t)}" data-tr-book data-ke-skip data-buy-go="${from}" data-ride="${trEsc(t.id)}" data-name="${trEsc(trShortName(t))}${t.town ? ` (${trEsc(String(t.town).split(" to ")[0])})` : ""}"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Book<span class="rtt-bi__x"> instantly</span><span class="rtt-tr-sr"> for ${trEsc(trShortName(t))}${t.town ? ` in ${trEsc(String(t.town).split(" to ")[0])}` : ""}</span></a>`;
 }
 // Dec 7 2026 (Matt: put the trains Rally earns on first): true when a ride gets the Book instantly button, and a stable
 // reorder that moves those rides to the top of a list while keeping the list's own order within each group
@@ -1543,9 +1543,18 @@ a.rtt-bi.rtt-bi.rtt-bi svg,button.rtt-so.rtt-so.rtt-so svg{flex:none;width:14px;
 button.rtt-so.rtt-so.rtt-so{color:#fff!important;background:#172235!important;min-height:44px!important;font-family:"Nunito",sans-serif!important;font-weight:800!important;line-height:1.2!important;letter-spacing:0!important;text-transform:none!important;border:0!important}
 button.rtt-so.rtt-so.rtt-so:hover{background:#0b1220!important}
 a.rtt-bi.rtt-bi.rtt-bi:focus-visible,button.rtt-so.rtt-so.rtt-so:focus-visible{outline:3px solid #172235!important;outline-offset:3px!important;box-shadow:0 0 0 6px #fff!important}
-.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi{font-size:14px!important;padding:0 14px!important}
-.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{font-size:13.5px!important;padding:6px 14px!important}
-@media (max-width:620px){.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{flex:1 1 100%;width:100%;margin:6px 0 4px!important}.rtt-bn__c a.rtt-bi.rtt-bi.rtt-bi{min-height:48px!important}}
+/* Dec 7 2026 (Matt: the button looked heavy in the hub's kind lists): in a list row the button is a compact pill on the
+   right of the ride's name and town (a two-column row), 34px to look at with a 44px tap area around it */
+.rtt-hx__rides li:has(>a.rtt-bi),.rtt-hx__rides li:has(>button.rtt-so){display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;row-gap:1px;align-items:center}
+.rtt-hx__rides li:has(>a.rtt-bi)>*:not(.rtt-bi),.rtt-hx__rides li:has(>button.rtt-so)>*:not(.rtt-so){grid-column:1;overflow-wrap:normal;word-break:normal;min-width:0}
+.rtt-hx__rides li>a.rtt-bi .rtt-bi__x,.rtt-cx__st li>a.rtt-bi .rtt-bi__x{display:none}
+.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so{grid-column:2;grid-row:1 / span 2;align-self:center}
+.rtt-cx__st li:has(>a.rtt-bi),.rtt-cx__st li:has(>button.rtt-so){display:flex!important;flex-wrap:wrap;align-items:center;column-gap:6px}
+.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{margin-left:auto!important}
+.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so{min-height:34px!important;padding:0 12px!important;margin:4px 0!important;font-size:13px!important;gap:5px!important;box-shadow:none!important;white-space:nowrap!important}
+.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi::after,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi::after,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so::after,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so::after{content:"";position:absolute;inset:-5px -2px}
+.rtt-hx__rides li>a.rtt-bi.rtt-bi.rtt-bi svg,.rtt-cx__st li>a.rtt-bi.rtt-bi.rtt-bi svg,.rtt-hx__rides li>button.rtt-so.rtt-so.rtt-so svg,.rtt-cx__st li>button.rtt-so.rtt-so.rtt-so svg{width:12px;height:12px}
+@media (max-width:620px){.rtt-bn__c a.rtt-bi.rtt-bi.rtt-bi{min-height:48px!important}}
 @media (forced-colors:active){a.rtt-bi.rtt-bi.rtt-bi,button.rtt-so.rtt-so.rtt-so{border:2px solid ButtonText!important}}
 a.rtt-bi:hover{background:#a50d26}a.rtt-bi:focus-visible{outline:3px solid #b8322a;outline-offset:2px}
 a.rtt-bi.rtt-bi--lg{min-height:46px;padding:0 20px;font-size:15px!important}
