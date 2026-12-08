@@ -11092,6 +11092,15 @@ async function baGuideCached(env, path) {
   if (cache) await cache.put(key, new Response(JSON.stringify(src || {}), { headers: { "cache-control": "public, max-age=600" } }));
   return src;
 }
+// Dec 7 2026 (Matt: "exclude your traffic"): automated browsers (Playwright, Puppeteer, Selenium and other test runs set
+// navigator.webdriver) send nothing to GA4 or Google Ads, so test clicks never show up as train_ticket_click,
+// train_lightframe_open or any other event. Set first thing in <head>, before Google's tags read it. Real visitors
+// are untouched.
+const NO_BOT_GA = '<script id="rtt-nobot">if(navigator.webdriver){window["ga-disable-G-XZGK9M350Q"]=true;window["ga-disable-AW-18500435134"]=true}</script>';
+function noBotAnalytics(res) {
+  if (typeof HTMLRewriter === "undefined" || !res || !(res.headers.get("content-type") || "").includes("text/html")) return res;
+  return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } }).transform(res);
+}
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)
   async scheduled(controller, env, ctx) {
@@ -11115,7 +11124,9 @@ var index_default = {
     try { out = await eventNoGoogle(out, new URL(request.url).pathname, env, ctx); } catch (e) { }
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
-    try { return await deadlineFix(out, new URL(request.url).pathname); } catch (e) { return out; }
+    try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
+    // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
+    try { const np = new URL(request.url).pathname; if (request.method !== "GET" || MD_BYPASS.test(np) || /\.[a-z0-9]{1,5}$/i.test(np)) return out; return noBotAnalytics(out); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
     try {
