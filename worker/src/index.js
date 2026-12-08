@@ -4438,10 +4438,13 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
   if (WCR && WCR.length > 2) main = main.replace(/<nav class="rtt-wk__bc"([^>]*)>[\s\S]*?<\/nav>/, (m, at) => `<nav class="rtt-wk__bc"${at}>` + WCR.slice(1, -1).map((x) => `<a href="${mdEsc(x.item.replace(/^https?:\/\/[^/]+/, ""))}">${mdEsc(x.name)}</a><span aria-hidden="true">/</span>`).join("") + `<a href="${canon.replace(/^https?:\/\/[^/]+/, "")}">${A.city}</a><span aria-hidden="true">/</span><span>This weekend</span></nav>`);
   // structured data: the page, its breadcrumb and the two lists with their dated Events
   const items = (xs, d) => { const seen = new Set(), out = []; for (const x of xs) { if (seen.has(x.c.id)) continue; seen.add(x.c.id); const n0 = find(x.c, d, x.st), n = WP ? wkSlim(n0) : n0; out.push(n ? { "@type": "ListItem", position: out.length + 1, item: { ...n, ...(x.c.free && n.isAccessibleForFree === undefined ? { isAccessibleForFree: true } : {}), url: /^https?:/.test(n.url || "") ? n.url : SITE_ORIGIN + mdHref(x.c), ...(WP ? {} : { subjectOf: [{ "@type": "BlogPosting", "@id": canon + "#post", url: canon, headline: F(`Christmas Events for Kids in ${A.city} (${day.slice(0, 4)})`, `Noël ${aC} : que faire avec les enfants, en famille et en amoureux (${day.slice(0, 4)})`, `Weihnachten ${frA(A.city)} mit Kindern, als Familie und zu zweit (${day.slice(0, 4)})`, `Kerst ${frA(A.city)} met kinderen, met het gezin en met z’n tweeën (${day.slice(0, 4)})`, `Natale ${frA(A.city)} con i bambini, in famiglia e in coppia (${day.slice(0, 4)})`, `Navidad ${frA(A.city)} con niños, en familia y en pareja (${day.slice(0, 4)})`, `Natal ${frA(A.city)} com crianças, em família e a dois (${day.slice(0, 4)})`) }, { "@id": url }] }) } } : { "@type": "ListItem", position: out.length + 1, name: mdText(x.c.name), url: SITE_ORIGIN + mdHref(x.c) }); } return out; };
-  const L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
+  let L0 = items([...P.D0.timed, ...P.D0.runs], P.d0), LW = items([...W.flatMap((w) => w.timed.map((x) => ({ ...x, _d: w.d }))), ...A.both], W[0].d);
+  if (WP) [L0, LW] = wkLdTrim(L0, LW, day, mdText(A.city));
   const wkImg = mdWkImg(base);
   const g = mdWkSchema({ html, url, canon, cityT, h1, stamp, P, W, L0, LW, qa, sum: GL || mdText(A.sum), more, img: wkImg });
   if (WCR && WCR.length > 2) { const bc = g.find((n) => n && n["@type"] === "BreadcrumbList"); if (bc) bc.itemListElement = [...WCR.slice(0, -1), { name: cityT, item: canon }, { name: "This weekend", item: url }].map((x, i) => ({ "@type": "ListItem", position: i + 1, name: x.name, item: x.item })); }
+  // Dec 7 2026 (QA): the moved weekend pages are written by both of us, as the byline says
+  if (WP) { const cp = g.find((n) => n && n["@type"] === "CollectionPage"); if (cp) cp.author = [{ "@type": "Person", "@id": SITE_ORIGIN + "/#kelsey", name: "Kelsey Cecil", url: SITE_ORIGIN + "/our-story" }, { "@type": "Person", "@id": SITE_ORIGIN + "/#matt", name: "Matt Cecil", url: SITE_ORIGIN + "/our-story" }]; }
   const ld = `<script type="application/ld+json" id="rtt-wk-ld">${JSON.stringify({ "@context": "https://schema.org", "@graph": g }).replace(/</g, "\\u003c")}</script>`;
   // owner request (Nov 30 2026): search title and description lead with the broad phrase people type,
   // "Christmas events in <city> today and this weekend", not a kids-only phrase
@@ -4888,6 +4891,24 @@ function mdTodaySitemap(day) {
    organizer, performer, status, every image, audience, typicalAgeRange, sameAs). Only two things change: the copy of
    the guide's BlogPosting on every item goes (it repeated the same node 55 times), and the description is the first
    sentences up to about 300 characters instead of the guide's full paragraph, word for word. */
+/* Dec 7 2026 (QA, page weight and schema): the moved weekend page's two lists. An event already in today's list is
+   listed again on the weekend by reference to its @id (25 of LA's 43 weekend Events were identical copies, 51 KB); an
+   event that has already ended is left out; each Event keeps two image crops (16:9 and 1:1, of the three); an Event
+   with no description gets one plain line from its own venue and town. Positions are renumbered. */
+function wkLdTrim(L0, LW, day, city) {
+  const ended = (e) => { const d = String((e && (e.endDate || e.startDate)) || "").slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(d) && d < day; };
+  const imgs = (im) => { if (!Array.isArray(im) || im.length <= 2) return im; const by = (re) => im.find((x) => re.test(typeof x === "string" ? x : (x && (x.url || x.contentUrl)) || "")); const pick = [by(/ar_16:9|16x9/), by(/ar_1:1|1x1/)].filter(Boolean); return pick.length === 2 ? pick : im.slice(0, 2); };
+  const line = (e) => { const L = e.location && !Array.isArray(e.location) ? e.location : {}, a = L.address && typeof L.address === "object" ? L.address : {}, town = a.addressLocality || "", venue = L.name || "";
+    const nm = String(e.name || ""), at = venue && !nm.includes(venue) ? ` at ${venue}` : "", inT = town && !nm.includes(town) && !venue.includes(town) ? ` in ${town}` : "";
+    return at || inT ? `A Christmas event${at}${inT}.` : city ? `A Christmas event in and around ${city}.` : ""; };
+  const fix = (it) => { const e = it && it.item; if (!e || e["@type"] !== "Event") return it; const o = { ...e }; if (o.image) o.image = imgs(o.image); if (!o.description) { const d = line(o); if (d) o.description = d; } return { ...it, item: o }; };
+  const seen = new Set(), out0 = [], outW = [];
+  for (const it of L0) { if (it.item && ended(it.item)) continue; const f = fix(it); if (f.item && f.item["@id"]) seen.add(f.item["@id"]); out0.push({ ...f, position: out0.length + 1 }); }
+  for (const it of LW) { if (it.item && ended(it.item)) continue; const id = it.item && it.item["@id"];
+    if (id && seen.has(id)) { outW.push({ "@type": "ListItem", position: outW.length + 1, url: it.item.url, item: { "@id": id } }); continue; }
+    const f = fix(it); if (id) seen.add(id); outW.push({ ...f, position: outW.length + 1 }); }
+  return [out0, outW];
+}
 function wkSlim(n) {
   if (!n || typeof n !== "object") return n;
   const e = { ...n };
