@@ -32,7 +32,7 @@ import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
-import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts } from "./viator-banner.js";
+import { viatorBannerAdd, vbNearest, vbByName, vbPageFacts, vbDestUrl } from "./viator-banner.js";
 import { evMoveLinks, evMoveRoute, EV_INTERNAL, EV_TO } from "./evmove.js";
 import { extraCards, extraByPath, extraUrl, EXTRA_EVENTS, EXTRA_IMG_PATH, extraWeekendFeature } from "./extra-events.js";
 import { extraPageParts, extraMarkdown } from "./extra-page.js";
@@ -8906,11 +8906,46 @@ function evPlaceFromLd(html) {
       const t = [].concat(n && n["@type"] || []); if (!t.some((x) => /Event$/.test(x))) continue;
       const loc = [].concat(n.location || [])[0] || {}, a = loc.address || {}, g = loc.geo || {};
       const city = typeof a === "string" ? "" : String(a.addressLocality || "").trim();
-      return { city, lat: g.latitude, lng: g.longitude };
+      const ev = String(n.name || "").replace(/\s+in\s+[^,]+,\s*[A-Z]{2}$/, "").trim(), venue = String(loc.name || "").trim();
+      return { city, lat: g.latitude, lng: g.longitude, ev, venue: venue && venue !== city ? venue : "", start: String(n.startDate || "").slice(0, 10) };
     }
   }
   return null;
 }
+/* Dec 8 2026 (Matt: "make the copy better and more customized for each city so that this converts"): the two sections
+   speak about this event, its venue and its city. A few big cities get a line on where to stay (facts we are sure of);
+   everywhere else the copy is built from the event itself, in one of a few wordings picked by the city, so pages in
+   the same city read alike and different cities don't. */
+const EV_STAY_TIP = {
+  "New York City": "Midtown puts Rockefeller Center, the Fifth Avenue windows and Radio City within walking distance, so you can skip the subway at bedtime.",
+  "Chicago": "The Loop and the Magnificent Mile put Christkindlmarket, the State Street windows and Michigan Avenue's lights within walking distance.",
+  "Los Angeles": "Los Angeles is spread out, so a hotel near the event can save you an hour in traffic each way.",
+  "San Diego": "Downtown and the waterfront keep you close to the Gaslamp Quarter, the bay and Balboa Park.",
+  "Houston": "Houston is spread out, so staying near the event saves a long drive home after dark.",
+  "Dallas": "Dallas is spread out, so staying near the event saves a long drive home after dark.",
+  "Washington": "Downtown and the National Mall area keep the tree, the museums and the monuments close.",
+};
+function evPick(key, arr) { let h = 0; for (const c of String(key)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return arr[h % arr.length]; }
+function evHotelCopy(L, city) {
+  const ev = L.ev ? mdEsc(L.ev) : "the event", at = L.venue ? mdEsc(L.venue) : (city ? mdEsc(city) : "the event");
+  const lines = [
+    `Stay close to ${at} and the night ends with a short trip back to your room, not a long drive with sleepy kids in the back seat.`,
+    `Make ${ev} part of a weekend away. Book a hotel near ${at}, get there early, and head back the minute the little ones are done.`,
+    `The easiest way to do ${ev} with kids is to sleep nearby: no rushing to beat traffic, and no watching the clock while the kids are having fun.`,
+  ];
+  const tip = EV_STAY_TIP[city] ? ` ${mdEsc(EV_STAY_TIP[city])}` : "";
+  return `${evPick(city || at, lines)}${tip} The map shows hotels around ${at} with prices for the weekend; tap a price to see rooms that fit the whole family.`;
+}
+function evTodoCopy(L, city, dstName) {
+  const ev = L.ev ? mdEsc(L.ev) : "your Christmas outing", where = mdEsc(dstName || city || "the area");
+  const lines = [
+    `Make a day of it. Before or after ${ev}, these are the top-rated tours, tickets and activities families book around ${where}.`,
+    `Turn ${ev} into a whole trip. These are the things families book most around ${where}, with prices and reviews from other travelers.`,
+    `Got a free morning before ${ev}? These are the most-booked family tours and tickets around ${where}, and many have free cancellation.`,
+  ];
+  return evPick((city || where) + "todo", lines);
+}
+const VIATOR_PID = "pid=P00336553&mcid=42383&medium=link";
 function evHotelMap(html, place) {
   if (!html || html.includes('id="rtt-ev-stay"') || !html.includes('id="rvx"') || !/<html[^>]*\blang="en/i.test(html.slice(0, 3000))) return html;
   const L = evPlaceFromLd(html) || {}, lat = Number(L.lat || (place && place.lat)), lng = Number(L.lng || (place && place.lng));
@@ -8922,7 +8957,7 @@ function evHotelMap(html, place) {
   while ((t = re.exec(html))) { d += t[1] ? -1 : 1; if (!d) { end = t.index; break; } }
   if (end < 0) return html;
   const h = city ? `Traveling to ${mdEsc(city)} for the holidays? Here are the best hotels for families` : "Traveling for the holidays? Here are the best hotels for families";
-  const sec = `<section class="rtt-wk__stay rtt-evh" id="rtt-ev-stay" aria-labelledby="rtt-evh-h"><h2 id="rtt-evh-h">${h}</h2><p>The map shows hotels near this event, with prices for your dates. Pick one close by so little ones can get back for a nap or an early night.</p><p class="rtt-evh__n" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>`;
+  const sec = `<section class="rtt-wk__stay rtt-evh" id="rtt-ev-stay" aria-labelledby="rtt-evh-h"><h2 id="rtt-evh-h">${h}</h2><p>${evHotelCopy(L, city)}</p><p class="rtt-evh__n" data-nosnippet>We earn a commission if you book through this map, at no cost to you.</p></section>`;
   const css = `<style id="rtt-evh-css">.rtt-evh{margin:44px 0 8px;padding:22px 20px;border-radius:18px;background:#f6f1e8;text-align:left}.rtt-evh h2{margin:0 0 8px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}.rtt-evh p{margin:0 0 6px!important}.rtt-evh .rtt-evh__n{font-size:13px!important;color:#6b625b!important}</style>`;
   let out = html.slice(0, end) + sec + html.slice(end);
   out = out.replace("</head>", css + "</head>");
@@ -8945,9 +8980,11 @@ function evViatorWidget(html, path, place, dests, today) {
   const ev = (html.match(/"startDate":"(\d{4}-\d{2}-\d{2})/) || [])[1]; if (ev && ev > from) from = ev;
   const to = new Date(Date.parse(from + "T12:00:00Z") + 3 * 864e5).toISOString().slice(0, 10);
   const sec = `<section class="rtt-evw" id="rtt-ev-vw" aria-labelledby="rtt-evw-h"><h2 id="rtt-evw-h">More things to do with your family${city ? ` in and around ${mdEsc(city)}` : ""}</h2>
+<p>${evTodoCopy(L, city, dst && dst.name)}</p>
 <div data-vi-partner-id="P00336553" data-vi-widget-ref="${EV_VWIDGET_REF}" data-vi-search-term="${mdEsc(term)}" data-vi-currency="USD" data-vi-language="EN" data-vi-travel-date-from="${from}" data-vi-travel-date-to="${to}" data-vi-travellers-adults="2"></div>
+${dst ? `<p class="rtt-evw__go"><a href="${mdEsc(vbDestUrl(dst) + "?" + VIATOR_PID)}" target="_blank" rel="sponsored nofollow noopener" data-partner="viator" data-place="event_todo_all">See more things to do in ${mdEsc(dst.name)} on Viator<span class="rtt-sr"> (opens in a new tab)</span></a></p>` : ""}
 <p class="rtt-evh__n" data-nosnippet>We earn a commission if you book through Viator, at no cost to you.</p></section>`;
-  const css = `<style id="rtt-evw-css">.rtt-evw{margin:28px 0 8px;text-align:left}.rtt-evw h2{margin:0 0 12px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}.rtt-evw [data-vi-widget-ref]{min-height:320px}.rtt-evw .rtt-evh__n{font-size:13px!important;color:#6b625b!important}</style>`;
+  const css = `<style id="rtt-evw-css">.rtt-evw__go{margin:14px 0 8px!important}.rtt-evw__go a{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:999px;background:#24392f;color:#fff!important;font:800 15.5px/1.2 Nunito,sans-serif;text-decoration:none!important}.rtt-evw__go a:hover{background:#18291f}.rtt-evw{margin:28px 0 8px;text-align:left}.rtt-evw h2{margin:0 0 12px!important;font-size:clamp(22px,3vw,28px)!important;line-height:1.2!important}.rtt-evw [data-vi-widget-ref]{min-height:320px}.rtt-evw .rtt-evh__n{font-size:13px!important;color:#6b625b!important}</style>`;
   let out = html, at = out.indexOf('id="rtt-ev-stay"');
   if (at > 0) { const e = out.indexOf("</section>", at); at = e > 0 ? e + 10 : -1; }
   if (at < 0) { const a = out.indexOf('id="rvx"'), s0 = out.lastIndexOf("<article", a), re = /<(\/?)article\b[^>]*>/g; re.lastIndex = s0; let d = 0, t; while ((t = re.exec(out))) { d += t[1] ? -1 : 1; if (!d) { at = t.index; break; } } }
