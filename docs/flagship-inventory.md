@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **21 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **40 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -44,28 +44,28 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/tennessee-events/nashville/best-christmas-activities` | `/tennessee-events/nashville/best-christmas-activities/this-weekend` (Nashville) |  |  |
 | `/washington-events/seattle/best-christmas-activities` | `/washington-events/seattle/best-christmas-activities/this-weekend` (Seattle) |  | seattle.json, 1 kept (2026-12-07: 541 listings, 42 hits) |
 | `/colorado-events/denver/best-christmas-activities` | `/colorado-events/denver/best-christmas-activities/this-weekend` (Denver) |  | denver.json, 1 kept (2026-12-07: 602 listings, 50 hits) |
-| `/oklahoma-events/oklahoma-city/best-christmas-activities` |  |  |  |
+| `/oklahoma-events/oklahoma-city/best-christmas-activities` | `/oklahoma-events/oklahoma-city/best-christmas-activities/this-weekend` (OKC) |  |  |
 | `/texas-events/el-paso/best-christmas-activities` |  |  |  |
-| `/massachusetts-events/boston/best-christmas-activities` |  |  |  |
-| `/nevada-events/las-vegas/best-christmas-activities` |  |  |  |
-| `/michigan-events/detroit/best-christmas-activities` |  |  |  |
-| `/kentucky-events/louisville/best-christmas-activities` |  |  |  |
-| `/kansas-events/wichita/best-christmas-activities` |  |  |  |
-| `/missouri-events/kansas-city/best-christmas-activities` |  |  |  |
-| `/florida-events/orlando/best-christmas-activities` |  |  |  |
+| `/massachusetts-events/boston/best-christmas-activities` | `/massachusetts-events/boston/best-christmas-activities/this-weekend` (Boston) |  |  |
+| `/nevada-events/las-vegas/best-christmas-activities` | `/nevada-events/las-vegas/best-christmas-activities/this-weekend` (Las Vegas) |  |  |
+| `/michigan-events/detroit/best-christmas-activities` | `/michigan-events/detroit/best-christmas-activities/this-weekend` (Detroit) |  |  |
+| `/kentucky-events/louisville/best-christmas-activities` | `/kentucky-events/louisville/best-christmas-activities/this-weekend` (Louisville) |  |  |
+| `/kansas-events/wichita/best-christmas-activities` | `/kansas-events/wichita/best-christmas-activities/this-weekend` (Wichita) |  |  |
+| `/missouri-events/kansas-city/best-christmas-activities` | `/missouri-events/kansas-city/best-christmas-activities/this-weekend` (Kansas City) |  |  |
+| `/florida-events/orlando/best-christmas-activities` | `/florida-events/orlando/best-christmas-activities/this-weekend` (Orlando) |  |  |
 | `/utah-events/salt-lake-city/best-christmas-activities` | `/utah-events/salt-lake-city/best-christmas-activities/this-weekend` (Salt Lake) |  | salt-lake-city.json, 0 kept (2026-12-07: 420 listings, 48 hits) |
 | `/georgia-events/atlanta/best-christmas-activities` | `/georgia-events/atlanta/best-christmas-activities/this-weekend` (Atlanta) |  | atlanta.json, 5 kept (2026-12-07: 419 listings, 41 hits) |
-| `/maryland-events/baltimore/best-christmas-activities` |  |  |  |
-| `/florida-events/st-petersburg/best-christmas-activities` |  |  |  |
-| `/michigan-events/grand-rapids/best-christmas-activities` |  |  |  |
-| `/north-carolina-events/raleigh/best-christmas-activities` |  |  |  |
-| `/florida-events/fort-myers/best-christmas-activities` |  |  |  |
-| `/florida-events/miami/best-christmas-activities` |  |  |  |
-| `/wisconsin-events/milwaukee/best-christmas-activities` |  |  |  |
-| `/texas-events/plano/best-christmas-activities` |  |  |  |
-| `/virginia-events/richmond/best-christmas-activities` |  |  |  |
-| `/florida-events/west-palm-beach/best-christmas-activities` |  |  |  |
-| `/new-mexico-events/albuquerque/best-christmas-activities` |  |  |  |
+| `/maryland-events/baltimore/best-christmas-activities` | `/maryland-events/baltimore/best-christmas-activities/this-weekend` (Baltimore) |  |  |
+| `/florida-events/st-petersburg/best-christmas-activities` | `/florida-events/st-petersburg/best-christmas-activities/this-weekend` (St. Pete) |  |  |
+| `/michigan-events/grand-rapids/best-christmas-activities` | `/michigan-events/grand-rapids/best-christmas-activities/this-weekend` (Grand Rapids) |  |  |
+| `/north-carolina-events/raleigh/best-christmas-activities` | `/north-carolina-events/raleigh/best-christmas-activities/this-weekend` (Raleigh) |  |  |
+| `/florida-events/fort-myers/best-christmas-activities` | `/florida-events/fort-myers/best-christmas-activities/this-weekend` (Fort Myers) |  |  |
+| `/florida-events/miami/best-christmas-activities` | `/florida-events/miami/best-christmas-activities/this-weekend` (Miami) |  |  |
+| `/wisconsin-events/milwaukee/best-christmas-activities` | `/wisconsin-events/milwaukee/best-christmas-activities/this-weekend` (Milwaukee) |  |  |
+| `/texas-events/plano/best-christmas-activities` | `/texas-events/plano/best-christmas-activities/this-weekend` (Plano) |  |  |
+| `/virginia-events/richmond/best-christmas-activities` | `/virginia-events/richmond/best-christmas-activities/this-weekend` (Richmond) |  |  |
+| `/florida-events/west-palm-beach/best-christmas-activities` | `/florida-events/west-palm-beach/best-christmas-activities/this-weekend` (West Palm) |  |  |
+| `/new-mexico-events/albuquerque/best-christmas-activities` | `/new-mexico-events/albuquerque/best-christmas-activities/this-weekend` (Albuquerque) |  |  |
 | `/florida-events/sarasota/best-christmas-activities` |  |  |  |
 | `/arizona-events/tucson/best-christmas-activities` |  |  |  |
 | `/ohio-events/akron/best-christmas-activities` |  |  |  |
