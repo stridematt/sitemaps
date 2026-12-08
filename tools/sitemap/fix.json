@@ -1,5 +1,5 @@
 {
-"generated":"2026-12-08T06:45Z",
+"generated":"2026-12-08T09:43Z",
 "listed":60923,
 "add":[
 [
@@ -52,6 +52,10 @@
 ],
 [
 "/christmas-train-rides/new-jersey/santa-express-flemington",
+"2026-12-08"
+],
+[
+"/christmas-train-rides/new-york/holiday-nostalgia-train-on-the-subway-new-york-city",
 "2026-12-08"
 ],
 [
@@ -114,6 +118,8 @@
 "/christmas-events/holiday-express-pajama-train-springdale-ar",
 "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
 "/christmas-events/holiday-magic-brookfield-il",
+"/christmas-events/holiday-nostalgia-rides-new-york-ny",
+"/christmas-events/holiday-toddler-time-baltimore-md-2",
 "/christmas-events/holiday-tree-lighting-in-centennial-park-in-university-park-tx",
 "/christmas-events/holidays-in-the-wild-holiday-market-norfolk-va-2",
 "/christmas-events/indiana-christmas-train-pleasant-lake-in",
@@ -130,11 +136,7 @@
 "/christmas-events/oak-ridge-annual-christmas-parade-tn",
 "/christmas-events/oak-ridge-tree-lighting-ceremony-tn",
 "/christmas-events/polar-express-trolley-ride-at-north-fork-trolley-in-calverton-ny",
-"/christmas-events/port-orange-fl",
-"/christmas-events/port-saint-lucie-fl",
 "/christmas-events/recklinghaeuser-weihnachtscircus-recklinghausen-kinder-de",
-"/christmas-events/sacramento-ca",
-"/christmas-events/saint-paul-mn",
 "/christmas-events/santa-claus-express-at-pine-creek-railroad-in-allaire-state-wall-township-nj",
 "/christmas-events/santa-express-at-black-river-and-western-railroad-flemington-nj",
 "/christmas-events/santa-express-new-hope-valley-railway-new-hill-nc",
