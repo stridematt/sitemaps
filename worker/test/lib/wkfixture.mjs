@@ -57,6 +57,10 @@ export function commonChecks(assert, base, events, data) {
   const others = Object.values(M.wkCities().cities).filter((x) => x.base !== base);
   const faq = nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.map((q) => q.name + " " + q.acceptedAnswer.text).join(" ");
   for (const o of others) { if (o.short !== C.short) assert.ok(!faq.includes(o.short + " this weekend"), "nothing from " + o.city); if (o.landmark && (!C.landmark || o.landmark.name !== C.landmark.name)) assert.ok(!faq.includes(o.landmark.name), "no " + o.landmark.name); }
+  // Dec 7 2026: the description names the city's headline event when it is on this weekend
+  const dsc = ((p.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "").replace(/&amp;/g, "&");
+  assert.ok(dsc.length <= 160 && !/[\u2013\u2014!]/.test(dsc) && !/\bpresents\b/i.test(dsc), "description: " + dsc);
+  if (C.landmark && events.some((e) => C.landmark.re.test(e[2]) && (e[3] || []).some((r) => r[0] <= "2026-12-13" && (r[3] || r[0]) >= "2026-12-12"))) assert.ok(C.landmark.re.test(dsc), "the landmark leads the description: " + dsc);
   if (C.landmark) assert.ok(nodes(p).find((x) => x["@type"] === "FAQPage").mainEntity.some((q) => q.name === `Is it worth going to ${C.landmark.name} with kids this weekend?`) || !events.some((e) => C.landmark.re.test(e[2])), "the landmark question when its event is on");
   return p;
 }
