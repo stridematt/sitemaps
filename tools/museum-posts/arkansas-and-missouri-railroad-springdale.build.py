@@ -61,7 +61,7 @@ cars=f'''<section class="rtt-mp-sec amx amx-cars" id="cars" aria-labelledby="amx
 line=f'''<section class="rtt-mp-sec amx" id="story" aria-labelledby="amx-story-h"><h2 id="amx-story-h">A freight railroad that takes passengers</h2>
 <p>Most scenic trains run on track kept alive for tourists. The A&amp;M is a real Class III railroad, in business since 1986, running freight along a 150-mile corridor from Fort Smith, Arkansas, to Monett, Missouri, and handing cars off to three of the big Class I railroads. In the River Valley it even works with barges on the Arkansas River.</p>
 <p>The passenger train shares those rails. That is why the railroad asks for a little patience: it keeps to the schedule as closely as it can, but a freight move can hold you up. Most riders count that as part of the charm. The conductors fill the time with stories about the towns and the mountains you are passing through.</p>
-{img("trestle","The A&amp;M passenger train crossing a low steel trestle over a still river, the cars reflected in the water",1600,1148,"Crossing a river trestle on the way to Van Buren.")}
+{img("trestle","The A&amp;M passenger train crossing a low steel trestle over a still river, the cars reflected in the water",1600,1148,"A river trestle on the A&amp;M line.")}
 <p>One car has a film credit. Coach 104, a 1917 Pullman with open end platforms, appeared in Neil Simon&rsquo;s <i>Biloxi Blues</i>, which filmed at Fort Chaffee, in Van Buren and on this railroad. It is not in service now, but ask a conductor about it.</p></section>'''
 
 kids='''<section class="rtt-mp-sec amx" id="kids" aria-labelledby="amx-kids-h"><h2 id="amx-kids-h">Which trip for which kid</h2>
