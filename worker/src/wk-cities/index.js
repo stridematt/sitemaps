@@ -12,9 +12,11 @@ import baltimoreMd from "./baltimore-md.js";
 import batonRougeLa from "./baton-rouge-la.js";
 import birminghamAl from "./birmingham-al.js";
 import bostonMa from "./boston-ma.js";
+import buffaloNy from "./buffalo-ny.js";
 import charlotteNc from "./charlotte-nc.js";
 import chicagoIl from "./chicago-il.js";
 import cincinnatiOh from "./cincinnati-oh.js";
+import clevelandOh from "./cleveland-oh.js";
 import columbusOh from "./columbus-oh.js";
 import dallasTx from "./dallas-tx.js";
 import denverCo from "./denver-co.js";
@@ -23,6 +25,7 @@ import detroitMi from "./detroit-mi.js";
 import durhamNc from "./durham-nc.js";
 import fortMyersFl from "./fort-myers-fl.js";
 import fortWorthTx from "./fort-worth-tx.js";
+import fresnoCa from "./fresno-ca.js";
 import gainesvilleFl from "./gainesville-fl.js";
 import grandRapidsMi from "./grand-rapids-mi.js";
 import hartfordCt from "./hartford-ct.js";
@@ -42,6 +45,7 @@ import miamiFl from "./miami-fl.js";
 import milwaukeeWi from "./milwaukee-wi.js";
 import minneapolisMn from "./minneapolis-mn.js";
 import montgomeryAl from "./montgomery-al.js";
+import napervilleIl from "./naperville-il.js";
 import nashvilleTn from "./nashville-tn.js";
 import newOrleansLa from "./new-orleans-la.js";
 import newYorkNy from "./new-york-ny.js";
@@ -53,6 +57,8 @@ import philadelphiaPa from "./philadelphia-pa.js";
 import phoenixAz from "./phoenix-az.js";
 import pittsburghPa from "./pittsburgh-pa.js";
 import planoTx from "./plano-tx.js";
+import portOrangeFl from "./port-orange-fl.js";
+import portSaintLucieFl from "./port-saint-lucie-fl.js";
 import portlandOr from "./portland-or.js";
 import raleighNc from "./raleigh-nc.js";
 import renoNv from "./reno-nv.js";
@@ -65,16 +71,20 @@ import sanAntonioTx from "./san-antonio-tx.js";
 import sanDiegoCa from "./san-diego-ca.js";
 import sanFranciscoCa from "./san-francisco-ca.js";
 import sanJoseCa from "./san-jose-ca.js";
+import santaRosaCa from "./santa-rosa-ca.js";
 import sarasotaFl from "./sarasota-fl.js";
 import savannahGa from "./savannah-ga.js";
 import scottsdaleAz from "./scottsdale-az.js";
 import seattleWa from "./seattle-wa.js";
 import shreveportLa from "./shreveport-la.js";
+import southBendIn from "./south-bend-in.js";
 import springfieldMo from "./springfield-mo.js";
 import stLouisMo from "./st-louis-mo.js";
 import stPetersburgFl from "./st-petersburg-fl.js";
+import stocktonCa from "./stockton-ca.js";
 import syracuseNy from "./syracuse-ny.js";
 import tampaFl from "./tampa-fl.js";
+import topekaKs from "./topeka-ks.js";
 import tucsonAz from "./tucson-az.js";
 import virginiaBeachVa from "./virginia-beach-va.js";
 import waukeganIl from "./waukegan-il.js";
@@ -93,9 +103,11 @@ export const WK_CITIES = [
   batonRougeLa,
   birminghamAl,
   bostonMa,
+  buffaloNy,
   charlotteNc,
   chicagoIl,
   cincinnatiOh,
+  clevelandOh,
   columbusOh,
   dallasTx,
   denverCo,
@@ -104,6 +116,7 @@ export const WK_CITIES = [
   durhamNc,
   fortMyersFl,
   fortWorthTx,
+  fresnoCa,
   gainesvilleFl,
   grandRapidsMi,
   hartfordCt,
@@ -123,6 +136,7 @@ export const WK_CITIES = [
   milwaukeeWi,
   minneapolisMn,
   montgomeryAl,
+  napervilleIl,
   nashvilleTn,
   newOrleansLa,
   newYorkNy,
@@ -134,6 +148,8 @@ export const WK_CITIES = [
   phoenixAz,
   pittsburghPa,
   planoTx,
+  portOrangeFl,
+  portSaintLucieFl,
   portlandOr,
   raleighNc,
   renoNv,
@@ -146,16 +162,20 @@ export const WK_CITIES = [
   sanDiegoCa,
   sanFranciscoCa,
   sanJoseCa,
+  santaRosaCa,
   sarasotaFl,
   savannahGa,
   scottsdaleAz,
   seattleWa,
   shreveportLa,
+  southBendIn,
   springfieldMo,
   stLouisMo,
   stPetersburgFl,
+  stocktonCa,
   syracuseNy,
   tampaFl,
+  topekaKs,
   tucsonAz,
   virginiaBeachVa,
   waukeganIl,

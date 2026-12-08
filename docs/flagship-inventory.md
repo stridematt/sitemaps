@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **79 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **89 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -110,16 +110,16 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/minnesota-events/minneapolis/best-christmas-activities` | `/minnesota-events/minneapolis/best-christmas-activities/this-weekend` (Minneapolis) |  | minneapolis.json, 1 kept (2026-12-05: 437 listings, 58 hits) |
 | `/minnesota-events/saint-paul/best-christmas-activities` | `/minnesota-events/saint-paul/best-christmas-activities/this-weekend` (Saint Paul) |  | saint-paul.json, 2 kept (2026-12-05: 704 listings, 155 hits) |
 | `/connecticut-events/hartford/best-christmas-activities` | `/connecticut-events/hartford/best-christmas-activities/this-weekend` (Hartford) |  | hartford.json, 1 kept (2026-12-05: 131 listings, 4 hits) |
-| `/new-york-events/buffalo/best-christmas-activities` |  |  | buffalo.json, 0 kept (2026-12-05: 204 listings, 15 hits) |
-| `/california-events/stockton/best-christmas-activities` |  |  | stockton.json, 0 kept (2026-12-05: 28 listings, 2 hits) |
-| `/indiana-events/south-bend/best-christmas-activities` |  |  | south-bend.json, 0 kept (2026-12-05: 7 listings, 0 hits) |
-| `/california-events/fresno/best-christmas-activities` |  |  | fresno.json, 0 kept (2026-12-05: 54 listings, 9 hits) |
-| `/ohio-events/cleveland/best-christmas-activities` |  |  | cleveland.json, 0 kept (2026-12-05: 74 listings, 5 hits) |
-| `/kansas-events/topeka/best-christmas-activities` |  |  | topeka.json, 0 kept (2026-12-05: 8 listings, 0 hits) |
-| `/california-events/santa-rosa/best-christmas-activities` |  |  | santa-rosa.json, 0 kept (2026-12-05: 129 listings, 8 hits) |
-| `/florida-events/port-saint-lucie/best-christmas-activities` |  |  | port-saint-lucie.json, 0 kept (2026-12-05: 57 listings, 2 hits) |
-| `/florida-events/port-orange/best-christmas-activities` |  |  | port-orange.json, 0 kept (2026-12-05: 353 listings, 21 hits) |
-| `/illinois-events/naperville/best-christmas-activities` |  |  | naperville.json, 1 kept (2026-12-05: 124 listings, 14 hits) |
+| `/new-york-events/buffalo/best-christmas-activities` | `/new-york-events/buffalo/best-christmas-activities/this-weekend` (Buffalo) |  | buffalo.json, 0 kept (2026-12-05: 204 listings, 15 hits) |
+| `/california-events/stockton/best-christmas-activities` | `/california-events/stockton/best-christmas-activities/this-weekend` (Stockton) |  | stockton.json, 0 kept (2026-12-05: 28 listings, 2 hits) |
+| `/indiana-events/south-bend/best-christmas-activities` | `/indiana-events/south-bend/best-christmas-activities/this-weekend` (South Bend) |  | south-bend.json, 0 kept (2026-12-05: 7 listings, 0 hits) |
+| `/california-events/fresno/best-christmas-activities` | `/california-events/fresno/best-christmas-activities/this-weekend` (Fresno) |  | fresno.json, 0 kept (2026-12-05: 54 listings, 9 hits) |
+| `/ohio-events/cleveland/best-christmas-activities` | `/ohio-events/cleveland/best-christmas-activities/this-weekend` (Cleveland) |  | cleveland.json, 0 kept (2026-12-05: 74 listings, 5 hits) |
+| `/kansas-events/topeka/best-christmas-activities` | `/kansas-events/topeka/best-christmas-activities/this-weekend` (Topeka) |  | topeka.json, 0 kept (2026-12-05: 8 listings, 0 hits) |
+| `/california-events/santa-rosa/best-christmas-activities` | `/california-events/santa-rosa/best-christmas-activities/this-weekend` (Santa Rosa) |  | santa-rosa.json, 0 kept (2026-12-05: 129 listings, 8 hits) |
+| `/florida-events/port-saint-lucie/best-christmas-activities` | `/florida-events/port-saint-lucie/best-christmas-activities/this-weekend` (Port St. Lucie) |  | port-saint-lucie.json, 0 kept (2026-12-05: 57 listings, 2 hits) |
+| `/florida-events/port-orange/best-christmas-activities` | `/florida-events/port-orange/best-christmas-activities/this-weekend` (Port Orange) |  | port-orange.json, 0 kept (2026-12-05: 353 listings, 21 hits) |
+| `/illinois-events/naperville/best-christmas-activities` | `/illinois-events/naperville/best-christmas-activities/this-weekend` (Naperville) |  | naperville.json, 1 kept (2026-12-05: 124 listings, 14 hits) |
 
 ## France (1)
 
