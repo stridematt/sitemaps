@@ -176,7 +176,124 @@
   ],
   "checked": "2026-12-03",
   "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'rockaway tree lighting 2026' and 'rockaway beach tree lighting' lead, so the titles start with Rockaway Beach Tree Lighting.",
+   "titles": [
+    "Rockaway Beach Tree Lighting Train {year}: {from}",
+    "Rockaway Beach Tree Lighting Train {year}",
+    "Rockaway Beach Christmas Train {year}: Tree Lighting"
+   ],
+   "lead": "The Oregon Coast Scenic Railroad's Tree Lighting Train: a decorated steam train from Garibaldi to the Rockaway Beach tree lighting and back."
+  },
+  "share_pitch": "A decorated steam train from Garibaldi to the Rockaway Beach Tree Lighting, with live Christmas music and Santa on the way and no parking to find.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Seat types on the Oregon Coast Scenic Railroad's Tree Lighting Train booking page, with the 2026 fares. Family of four means two adults and two children 3 to 12.",
+   "lap": "Infants 2 and under ride free.",
+   "cards": [
+    {
+     "name": "Indoor cars",
+     "short": "indoor",
+     "cars": "1920s coach, 1950s Art Deco table cars, 1910 table car",
+     "adult": 40,
+     "child": 32,
+     "badge": "Warmest",
+     "top": true,
+     "photo": "or-garibaldi-tree-lighting-v2-5",
+     "photo_alt": "A conductor checking tickets in an enclosed vintage coach",
+     "who": "Fully enclosed cars with windows. The 1950s and 1910 table cars have tables, and the 1910 car has the gift shop.",
+     "facts": []
+    },
+    {
+     "name": "Covered outdoor car",
+     "short": "outdoor",
+     "adult": 34,
+     "child": 26,
+     "badge": "Lowest price",
+     "photo": "or-garibaldi-tree-lighting-v2-6",
+     "photo_alt": "The covered outdoor car with walls of Christmas lights",
+     "who": "A car with a roof but no windows, for the scenery and the sea air. Dress for the weather.",
+     "facts": []
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Tree Lighting Train evening, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199558/",
+   "steps": [
+    {
+     "when": "Before 5:00 pm",
+     "h": "Board in Garibaldi",
+     "p": "The train leaves 306 American Avenue in Garibaldi at 5:00 pm. If you need the portable wheelchair lift, call ahead and arrive at least 30 minutes early."
+    },
+    {
+     "when": "5:00 to 5:30 pm",
+     "h": "Music and Santa on the way",
+     "p": "Live performances of Christmas classics and a visit from Santa on the half hour to Rockaway Beach. This trip has no cookies and cocoa, unlike the Candy Cane Express."
+    },
+    {
+     "when": "6:00 pm",
+     "h": "The tree lighting",
+     "p": "The annual Tree Lighting Ceremony is at the Rockaway Beach Wayside, with live entertainment and time to shop in town, and no parking to find."
+    },
+    {
+     "when": "7:15 pm sharp",
+     "h": "Back to Garibaldi",
+     "p": "The train leaves Rockaway Beach at 7:15 pm exactly and is back in Garibaldi by 7:45 pm."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Oregon Coast Scenic Railroad",
+   "credit_url": "https://oregoncoastscenic.org/",
+   "social": "or-garibaldi-tree-lighting-v2-social",
+   "photos": [
+    {
+     "file": "or-garibaldi-tree-lighting-v2-1",
+     "w": 2560,
+     "h": 1920,
+     "alt": "A crowd at night beside a passenger train covered in Christmas lights at Rockaway Beach",
+     "cap": "The train arrives for the Rockaway Beach tree lighting."
+    },
+    {
+     "file": "or-garibaldi-tree-lighting-v2-2",
+     "w": 2560,
+     "h": 1708,
+     "alt": "A lit train running beside windswept trees and a rocky shoreline at dusk",
+     "cap": "Along the coast to Rockaway Beach."
+    },
+    {
+     "file": "or-garibaldi-tree-lighting-v2-3",
+     "w": 2560,
+     "h": 1709,
+     "alt": "A steam locomotive outlined in blue lights at night with smoke rising over a crowd",
+     "cap": "The steam engine lit up for the evening run."
+    },
+    {
+     "file": "or-garibaldi-tree-lighting-v2-4",
+     "w": 2560,
+     "h": 1707,
+     "alt": "A singer and a guitarist performing Christmas songs on board",
+     "cap": "Christmas classics played live on the way."
+    },
+    {
+     "file": "or-garibaldi-tree-lighting-v2-5",
+     "w": 2560,
+     "h": 1707,
+     "alt": "A conductor in a top hat punching a ticket held by a small child in a coach",
+     "cap": "The conductor checks tickets in a coach car."
+    },
+    {
+     "file": "or-garibaldi-tree-lighting-v2-6",
+     "w": 4032,
+     "h": 3024,
+     "alt": "An open-sided covered car with benches and walls of colored lights",
+     "cap": "The covered outdoor car, strung with lights."
+    }
+   ]
+  }
  },
  "or-garibaldi": {
   "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. The days still to come are December 11 to 13 and 18 to 23, 2026.",

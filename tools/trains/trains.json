@@ -964,9 +964,9 @@
    "length": "About 45 minutes on the train, plus time on the grounds",
    "minutes": 45,
    "included": "A decorated train ride, a photo with Santa on the museum grounds, and a ride on the narrow-gauge steam train down Candy Cane Lane",
-   "price": "From $20",
-   "price_low": 20.0,
-   "price_high": 20.0,
+   "price": "Everyone $20 (adults, children 2 to 11, seniors)",
+   "price_low": 20,
+   "price_high": 20,
    "free": false,
    "tickets": "On sale now online; walk-ups only if seats remain",
    "sold_out": false,
@@ -1067,7 +1067,44 @@
      "https://www.hodrrm.org/body.cfm?id=6"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'calera christmas train' and 'calera train ride christmas' lead, so the titles say Calera Christmas train next to the event's name.",
+     "titles": [
+      "Calera Christmas Train {year}: Christmas at the Station {from}",
+      "Calera Christmas Train {year}: Christmas at the Station",
+      "Christmas at the Station Calera {year}"
+     ],
+     "lead": "Calera's daytime Christmas train: a decorated train ride, a narrow gauge steam run down Candy Cane Lane and Santa on the grounds."
+    },
+    "share_pitch": "A daytime Christmas train in Calera with a decorated train ride, a narrow gauge steam run down Candy Cane Lane, Santa photos and a vendor fair.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Christmas at the Station morning or afternoon, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+     "steps": [
+      {
+       "when": "When you book",
+       "h": "One price for everyone",
+       "p": "Adults, children 2 to 11 and seniors are all $20, and you ride in an open-air railcar or a historic enclosed coach. Wheelchair spaces are in select coaches only; call the museum for details."
+      },
+      {
+       "when": "At the depot",
+       "h": "Meet at 1919 9th Street",
+       "p": "The event starts at the Calera depot, 1919 9th Street, and the whole visit takes about two hours."
+      },
+      {
+       "when": "On the train",
+       "h": "A 30-minute decorated train ride",
+       "p": "The Calera & Shelby train, decorated for the season, makes a 30-minute daytime run."
+      },
+      {
+       "when": "On the grounds",
+       "h": "Santa, steam and vendors",
+       "p": "Visit Santa for a photo, ride the narrow gauge steam train of the Shelby & Southern down Candy Cane Lane, and browse the vendors and activities, which change each week. All of it is included in the ticket."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -1075,7 +1112,27 @@
     "Alabaster",
     3,
     8
-   ]
+   ],
+   "tiers": [
+    [
+     "Adult (12+)",
+     20.0,
+     ""
+    ],
+    [
+     "Child (2-11)",
+     20.0,
+     ""
+    ],
+    [
+     "Senior (65+)",
+     20.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -8218,7 +8275,7 @@
    "museum": "/museums/colorado-railroad-museum-golden",
    "lat": 39.74248,
    "lng": -105.21056,
-   "image": "https://www.rallytakesthetrain.com/img/events/the-polar-express-train-ride-golden-co-christmas-nov-6-to-dec-23-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-golden-v2-1-1280.jpg",
    "ev_name": "THE POLAR EXPRESS Train Ride at Colorado Railroad Museum",
    "ev_start": "2026-11-06T17:00:00-07:00",
    "ev_end": "2026-12-23",
@@ -8653,7 +8710,99 @@
     ],
     "checked": "2026-12-04",
     "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier.",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'polar express colorado' (280 impressions) and 'polar express golden colorado' lead, with 'polar express denver' close behind, so the titles name Golden and Colorado.",
+     "titles": [
+      "Polar Express Golden Colorado {year}: {from}",
+      "Polar Express Train Ride Golden, Colorado {year}",
+      "Polar Express Colorado {year}: Golden Railroad Museum"
+     ],
+     "lead": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a cabaret-style pre-show, then the train to the North Pole."
+    },
+    "share_pitch": "THE POLAR EXPRESS Train Ride at the Colorado Railroad Museum in Golden: a pre-show with the Hot Chocolate song, then the train to the North Pole and a silver bell.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Two ways to ride, from the museum's FareHarbor booking pages (checked December 7, 2026). Standard seats are sold per person; First Class only as a whole table.",
+     "lap": "Lap riders under 2 ride free and do not get their own seat.",
+     "cards": [
+      {
+       "name": "First Class table",
+       "short": "First Class",
+       "each": 475,
+       "each_label": "per table of up to four",
+       "badge": "Best view",
+       "top": true,
+       "who": "A private table of four in one of two parlor cars, with center-stage seats in the pavilion for the show. Santa comes to you on the return trip to hand out silver bells.",
+       "facts": [
+        "Preferred Viewing tables are $505, with front seats in the pavilion and window seats facing the North Pole",
+        "Each table gets four travel tumblers, an ornament and a First Class silver bell",
+        "Up to two lap riders per table",
+        "ADA seating is only in First Class"
+       ]
+      },
+      {
+       "name": "Standard seating",
+       "short": "Standard",
+       "adult": 100,
+       "child": 80,
+       "child_ages": "2 to 15",
+       "badge": "Lowest price",
+       "who": "Your group sits together in the pavilion for the show, then rides the train to the North Pole. Cocoa, cookies, a visit with Santa after the ride and a silver bell are included.",
+       "facts": [
+        "Buy every ticket in one order to sit together"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A night at THE POLAR EXPRESS Train Ride in Golden, from the museum's booking pages.",
+     "source": "https://fareharbor.com/embeds/book/coloradorailroadmuseum/items/334118/",
+     "steps": [
+      {
+       "when": "30 minutes before",
+       "h": "Arrive for the pre-show",
+       "p": "The museum suggests arriving at 4:30, 6:00 or 7:30 pm for the 5:00, 6:30 and 8:00 pm shows, because seating in the pavilion matters and the shows start promptly. The museum is at 17155 West 44th Avenue in Golden."
+      },
+      {
+       "when": "In the pavilion",
+       "h": "The cabaret-style show",
+       "p": "Your group sits together for the pre-show: the Hot Chocolate song and dance and a dramatic reading and re-enactment of The Polar Express story."
+      },
+      {
+       "when": "On the train",
+       "h": "To the North Pole",
+       "p": "Then you board the train for the ride to the North Pole, with hot cocoa and cookies. First Class sits at private tables in parlor cars, and Santa visits them on the way back."
+      },
+      {
+       "when": "After the ride",
+       "h": "Santa and the silver bell",
+       "p": "Standard riders visit Santa after the train ride, and every ticket includes a silver bell. The whole experience takes about two hours."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Colorado Railroad Museum",
+     "credit_url": "https://coloradorailroadmuseum.org/",
+     "social": "co-golden-v2-social",
+     "photos": [
+      {
+       "file": "co-golden-v2-1",
+       "w": 2442,
+       "h": 1536,
+       "alt": "Children and a woman in Santa hats at a table by the train window, looking out at a lit Christmas village",
+       "cap": "Riders in First Class look out at the lit North Pole village."
+      },
+      {
+       "file": "co-golden-v2-2",
+       "w": 2560,
+       "h": 1440,
+       "alt": "Performers dressed as chefs raising trays of cocoa on a stage during the pre-show",
+       "cap": "The Hot Chocolate number in the pavilion pre-show."
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -10660,7 +10809,7 @@
    "museum": "/museums/cumbres-and-toltec-scenic-railroad-antonito-colorado",
    "lat": 37.07625,
    "lng": -106.01033,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/co-antonito-v2-1-1280.jpg",
    "museum_address": {
     "name": "Cumbres & Toltec Scenic Railroad",
     "streetAddress": "5234 B US Hwy 285",
@@ -10812,7 +10961,97 @@
     ],
     "checked": "2026-12-03",
     "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale pattern with the town and the ride's name.",
+     "titles": [
+      "Antonito Santa's Holiday Express {year}: {from}",
+      "Antonito Santa Train {year}: Santa's Holiday Express",
+      "Cumbres & Toltec Santa Train {year}: Antonito"
+     ],
+     "lead": "Antonito's Santa train: a round trip to Lava and back with Santa on board, hot chocolate, cookies and candy canes."
+    },
+    "share_pitch": "A round trip from Antonito to Lava on the Cumbres & Toltec with Santa on board, hot chocolate, a holiday cookie and candy canes.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Two classes on the Cumbres & Toltec's FareHarbor booking page (checked December 7, 2026). The railroad says its full prices include the online booking fee and a 7% preservation fee. Family of four means two adults and two children 2 to 10.",
+     "lap": "Infants under 2 ride free on a lap in either class.",
+     "cards": [
+      {
+       "name": "Deluxe",
+       "short": "Deluxe",
+       "adult": 50,
+       "child": 35,
+       "child_ages": "2 to 10",
+       "badge": "Upgraded seats",
+       "top": true,
+       "who": "Upgraded seating with one drink ticket, on the same trip to Lava and back.",
+       "facts": [
+        "All sales are final; changes cost $4 a ticket, subject to space"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "adult": 25,
+       "child": 15,
+       "child_ages": "2 to 10",
+       "badge": "Lowest price",
+       "who": "The railroad's coaches. Santa, hot chocolate, a holiday cookie and a candy cane are in every ticket.",
+       "facts": [
+        "The railroad says its coach cars are not heated, so dress warmly"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa's Holiday Express trip from Antonito, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/cumbrestoltec/items/581334/",
+     "steps": [
+      {
+       "when": "30 minutes before",
+       "h": "Pick up tickets at the gift shop",
+       "p": "Tickets are picked up at the Ticket Office and Gift Shop in the Antonito station, 5234 US Highway 285, no later than 30 minutes before departure. Parking is free. The train cannot wait for latecomers."
+      },
+      {
+       "when": "Before you board",
+       "h": "Dress for the mountains",
+       "p": "Wear layers, a warm coat, a hat and gloves, and sturdy closed-toe shoes for the yard and the train. In the open-air gondola car, wear sunglasses or glasses against cinders; safety glasses are sold at the station."
+      },
+      {
+       "when": "On board",
+       "h": "Cocoa, cookies and Santa",
+       "p": "The train runs from Antonito to Lava and back. Everyone gets hot chocolate, a holiday cookie and a candy cane, and Santa joins the train to visit the children, so have a camera ready."
+      },
+      {
+       "when": "Back in Antonito",
+       "h": "You finish where you started",
+       "p": "It is a round trip, so you arrive back at the Antonito depot. The railroad is collecting toys and canned food for local food pantries and children's charities, if you want to bring something."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Cumbres & Toltec Scenic Railroad",
+     "credit_url": "https://cumbrestoltec.com/",
+     "social": "co-antonito-v2-social",
+     "photos": [
+      {
+       "file": "co-antonito-v2-1",
+       "w": 2560,
+       "h": 1588,
+       "alt": "Black steam locomotive 463 with a Christmas wreath on its front, pulling maroon coaches past the snowy Antonito depot",
+       "cap": "The Santa train behind locomotive 463 at Antonito, wreath on the smokebox."
+      },
+      {
+       "file": "co-antonito-v2-2",
+       "w": 1641,
+       "h": 2560,
+       "alt": "A steam train trailing a tall plume of smoke across a snowy plain under a deep blue sky",
+       "cap": "Steam over the snowy San Luis Valley."
+      }
+     ]
+    }
    },
    "notes": []
   },
@@ -12544,7 +12783,7 @@
    "museum": "/museums/danbury-railway-museum-connecticut",
    "lat": 41.39874,
    "lng": -73.4781,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ct-danbury-v2-1-1280.jpg",
    "museum_address": {
     "name": "Danbury Railway Museum",
     "streetAddress": "120 White Street",
@@ -12654,7 +12893,105 @@
     ],
     "checked": "2026-12-02",
     "book": "https://www.danburyrail.org/santa",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'danbury christmas train' and 'danbury santa train' lead, so the titles say Danbury next to The First Gift Express.",
+     "titles": [
+      "Danbury Santa Train {year}: The First Gift Express",
+      "Danbury Christmas Train {year}: First Gift Express",
+      "The First Gift Express Danbury {year}"
+     ],
+     "lead": "Danbury Railway Museum's Santa train: a ride through the lit rail yard, then the first gift of Christmas from Santa and Mrs. Claus."
+    },
+    "share_pitch": "A ride through Danbury's lit rail yard on a 1950s rail diesel car, then a no-rush visit where Santa and Mrs. Claus hand out the first gift of Christmas.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "The First Gift Express from start to finish, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/danburyrail/items/664694/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Plan the first gift",
+       "p": "This is a gift-giving visit: bring one pre-wrapped present per child, or choose one from the museum's online menu, which includes wrapping and batteries."
+      },
+      {
+       "when": "At the station",
+       "h": "Check in at the 1903 station",
+       "p": "Check in at the restored station at 120 White Street. While you wait there are model railroads, museum exhibits and a Letters to Santa coloring station; add your mailing address, because Santa writes back."
+      },
+      {
+       "when": "On the train",
+       "h": "A short ride through the lit yard",
+       "p": "The Snow Clipper, a restored 1950s rail diesel car, takes a short trip through the historic Danbury rail yard. The 5:00, 6:30 and 8:00 pm trains run after dark, the best time to see the lights."
+      },
+      {
+       "when": "Back inside",
+       "h": "Santa's living room",
+       "p": "You are walked back to the station for a no-rush visit with Santa and Mrs. Claus, who hand each child the first gift of Christmas."
+      },
+      {
+       "when": "Before you leave",
+       "h": "Cocoa, a cookie and the yard",
+       "p": "Walk the rail yard with hot chocolate and a fresh baked cookie. Tickets also take 10% off in the museum store. The museum building is accessible, but the trains are not."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Danbury Railway Museum",
+     "credit_url": "https://www.danburyrail.org/",
+     "social": "ct-danbury-v2-social",
+     "photos": [
+      {
+       "file": "ct-danbury-v2-1",
+       "w": 2560,
+       "h": 1703,
+       "alt": "A silver Budd rail diesel car and a diesel locomotive outlined in Christmas lights in the Danbury rail yard at night",
+       "cap": "The Snow Clipper and the lit rail yard after dark."
+      },
+      {
+       "file": "ct-danbury-v2-2",
+       "w": 2560,
+       "h": 1703,
+       "alt": "Santa with a small boy on his lap holding a wrapped present, Mrs. Claus beside them under stockings",
+       "cap": "Santa hands out the first gift of Christmas in his living room."
+      },
+      {
+       "file": "ct-danbury-v2-3",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Steam locomotive 1455 hung with lights beside a silver New Haven dome car at dusk",
+       "cap": "Locomotive 1455 and a New Haven dome car dressed for Christmas."
+      },
+      {
+       "file": "ct-danbury-v2-4",
+       "w": 2560,
+       "h": 1703,
+       "alt": "A small trackside shed covered in colored lights with an inflatable Grinch, the rail diesel car behind it",
+       "cap": "Lit buildings and inflatables line the yard."
+      },
+      {
+       "file": "ct-danbury-v2-5",
+       "w": 2540,
+       "h": 2560,
+       "alt": "Families in Santa hats in the aisle of a rail diesel car strung with colored lights",
+       "cap": "Inside the lit rail diesel car."
+      },
+      {
+       "file": "ct-danbury-v2-6",
+       "w": 2560,
+       "h": 1703,
+       "alt": "Santa and Mrs. Claus with a family of children in front of a fireplace hung with stockings",
+       "cap": "A no-rush visit with Santa and Mrs. Claus."
+      },
+      {
+       "file": "ct-danbury-v2-7",
+       "w": 2560,
+       "h": 1703,
+       "alt": "Families with children in the decorated station by a refreshments sign",
+       "cap": "The restored station, with cookies and hot chocolate."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -29910,7 +30247,7 @@
    "museum": "/museums/southern-michigan-railroad-society-clinton",
    "lat": 42.06828,
    "lng": -83.96573,
-   "image": "https://www.rallytakesthetrain.com/img/events/santa-express-at-the-southern-michigan-railroad-clinton-mi-christmas-nov-28-to-dec-12-2026-16x9.jpg",
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mi-clinton-v2-1-1280.jpg",
    "ev_name": "Santa Express at Southern Michigan Railroad Society",
    "ev_start": "2026-11-28T10:00:00-05:00",
    "ev_end": "2026-12-13",
@@ -30052,7 +30389,116 @@
      "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'santa express clinton mi' and 'southern michigan railroad santa express' lead, so the titles say Clinton, Michigan and Santa Express.",
+     "titles": [
+      "Clinton MI Santa Express Train {year}: {from}",
+      "Clinton MI Santa Express Train {year}",
+      "Southern Michigan Railroad Santa Express {year}"
+     ],
+     "lead": "Clinton's Santa Express: a 15-minute train ride to Santa's Caboose, a visit with Santa, a gift for every child and hot cocoa."
+    },
+    "share_pitch": "A short train ride in Clinton, Michigan to Santa's Caboose, with a visit and a gift from Santa for every child and hot cocoa from the elves.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Three ways to ride on the Southern Michigan Railroad's booking page. Prices are from the railroad's 2026 fares. Family of four means two adults and two children 3 to 15.",
+     "lap": "Children 2 and under ride free.",
+     "cards": [
+      {
+       "name": "South Shore commuter car",
+       "short": "the commuter car",
+       "cars": "1926 interurban car",
+       "adult": 20,
+       "child": 15,
+       "child_ages": "3 to 15",
+       "badge": "Lowest price",
+       "top": true,
+       "photo": "mi-clinton-v2-2",
+       "photo_alt": "Inside the decorated South Shore commuter car",
+       "who": "Indoor seats in a 1926 Chicago, South Shore & South Bend commuter car, with big picture windows and walk-over seats you can flip to face your group.",
+       "facts": [
+        "Seniors 65 and up are $15",
+        "No refunds"
+       ]
+      },
+      {
+       "name": "Private Conrail caboose",
+       "short": "the Conrail caboose",
+       "each": 150,
+       "each_label": "for up to 8 people",
+       "who": "A whole caboose for your own group of up to eight.",
+       "facts": [
+        "No refunds"
+       ]
+      },
+      {
+       "name": "Private DWP caboose",
+       "short": "the DWP caboose",
+       "each": 175,
+       "each_label": "for up to 10 people",
+       "who": "A larger private caboose for a group of up to ten, a good fit for two families.",
+       "facts": [
+        "No refunds"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Express trip, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/southernmichiganrailroad/items/502470/",
+     "steps": [
+      {
+       "when": "20 minutes before",
+       "h": "Arrive at the church boarding area",
+       "p": "Board at the Clinton United Methodist Church, 10990 Tecumseh-Clinton Highway. Arrive at least 20 minutes early; the conductor starts boarding 15 minutes before departure, and the train leaves on time without late passengers."
+      },
+      {
+       "when": "On the train",
+       "h": "15 minutes to Santa's Caboose",
+       "p": "A historic diesel locomotive pulls the train across Lenawee County for a 15-minute ride to Clinton Station."
+      },
+      {
+       "when": "At Clinton Station",
+       "h": "45 minutes with Santa",
+       "p": "Get off the train to share Christmas wishes with Santa. Every child gets a gift from Santa, and every rider gets hot chocolate from the elves in the gift shop."
+      },
+      {
+       "when": "Back to the church",
+       "h": "15 minutes back to your car",
+       "p": "Reboard for the 15-minute ride back. The railroad's historic equipment is not handicap accessible, and it is a Toys for Tots drop site if you want to bring a new, unwrapped toy."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Southern Michigan Railroad Society",
+     "credit_url": "https://southernmichiganrailroad.com/",
+     "social": "mi-clinton-v2-social",
+     "photos": [
+      {
+       "file": "mi-clinton-v2-1",
+       "w": 2560,
+       "h": 1347,
+       "alt": "A red diesel locomotive with a Christmas wreath on its nose pulling vintage cars over snowy track",
+       "cap": "The Santa Express locomotive with its wreath, in snow."
+      },
+      {
+       "file": "mi-clinton-v2-2",
+       "w": 1799,
+       "h": 946,
+       "alt": "Inside a vintage commuter car with garland, Christmas lights and walk-over seats",
+       "cap": "The 1926 South Shore commuter car decorated for the Santa Express."
+      },
+      {
+       "file": "mi-clinton-v2-3",
+       "w": 2560,
+       "h": 1347,
+       "alt": "A Southern Michigan Railroad sign in the snow in front of an orange vintage passenger car",
+       "cap": "The South Shore car behind the railroad's sign."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -31429,9 +31875,9 @@
    "length": "A short caboose ride plus museum activities",
    "minutes": null,
    "included": "Christmas caboose rides, photos with Santa aboard the North Pole Mail Train, crafts, story time and snacks",
-   "price": "See the museum's events page",
-   "price_low": null,
-   "price_high": null,
+   "price": "Adults (16+) $21.40, children 4 to 15 $12.84, infants free; Family of 4 Bundle $58.85; prices include fees",
+   "price_low": 12.84,
+   "price_high": 58.85,
    "free": false,
    "tickets": "On sale now; sells out quickly",
    "sold_out": false,
@@ -31450,7 +31896,7 @@
    "museum": "/museums/minnesota-transportation-museum-st-paul",
    "lat": 44.9489,
    "lng": -93.10406,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mn-st-paul-v2-1-1280.jpg",
    "museum_address": {
     "name": "Minnesota Transportation Museum",
     "streetAddress": "193 Pennsylvania Avenue East",
@@ -31543,7 +31989,108 @@
      "https://trainride.org/about/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: the event's own name ('santa's train shop & caboose rides', 'santas train shop st paul') leads, so the titles keep the name next to St. Paul.",
+     "titles": [
+      "Santa's Train Shop St. Paul {year}: Caboose Rides {from}",
+      "Santa's Train Shop St. Paul {year}: Caboose Rides",
+      "St. Paul Santa Train {year}: Santa's Train Shop"
+     ],
+     "lead": "Santa's Train Shop at the Jackson Street Roundhouse in St. Paul: a Christmas caboose ride, Santa on the North Pole Mail Train, crafts and a Lego village."
+    },
+    "share_pitch": "Santa's Train Shop at St. Paul's Jackson Street Roundhouse: a Christmas caboose ride, photos with Santa on the North Pole Mail Train, crafts, story time and a Lego village.",
+    "seats": {
+     "title": "Which tickets to book",
+     "note": "Ticket types on the Minnesota Transportation Museum's FareHarbor booking page (checked December 7, 2026); prices include fees. The time you pick is your caboose ride, and admission starts at 10:00 am.",
+     "lap": "Infants 0 to 3 are free and ride on a lap.",
+     "cards": [
+      {
+       "name": "Santa's Train Shop",
+       "short": "tickets",
+       "adult": 21.4,
+       "child": 12.84,
+       "child_ages": "4 to 15",
+       "family": 58.85,
+       "badge": "Weekends in December",
+       "top": true,
+       "who": "All-day admission from 10:00 am to 4:00 pm with a Christmas caboose ride at the time you choose, photos with Santa on the North Pole Mail Train, crafts, a scavenger hunt, story time and the Lego village.",
+       "facts": [
+        "A Family of 4 Bundle is $58.85",
+        "Adults are 16 and up",
+        "Food is sold separately"
+       ]
+      },
+      {
+       "name": "Sensory Friendly day",
+       "short": "sensory friendly",
+       "adult": 21.4,
+       "child": 12.84,
+       "child_ages": "4 to 15",
+       "family": 58.85,
+       "who": "A three-hour visit with lighting and sounds turned down for sensory sensitive guests, with the caboose ride, warm drinks, crafts and unhurried time with Santa.",
+       "facts": [
+        "Toddlers 3 to 5 are $10.70",
+        "The museum is accessible; the caboose ride is not"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa's Train Shop visit, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
+     "steps": [
+      {
+       "when": "When you book",
+       "h": "Pick a caboose ride time",
+       "p": "The time you choose is your caboose ride, which is included in the ticket. Your admission starts at 10:00 am whatever time you pick."
+      },
+      {
+       "when": "At the roundhouse",
+       "h": "193 Pennsylvania Avenue East",
+       "p": "Santa's Train Shop is at the Jackson Street Roundhouse, 193 Pennsylvania Avenue East in St. Paul, open 10:00 am to 4:00 pm."
+      },
+      {
+       "when": "Your ride time",
+       "h": "A Christmas caboose ride",
+       "p": "Ride the caboose at your ticket time, then climb aboard the North Pole Mail Train for pictures with Santa."
+      },
+      {
+       "when": "The rest of the day",
+       "h": "Crafts, stories and Lego",
+       "p": "Make a craft to take home, do the scavenger hunt, listen to story time and see the Lego village. Food is sold on site."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Minnesota Transportation Museum",
+     "credit_url": "https://trainride.org/",
+     "social": "mn-st-paul-v2-social",
+     "photos": [
+      {
+       "file": "mn-st-paul-v2-1",
+       "w": 1536,
+       "h": 2048,
+       "alt": "Steam locomotive 328 inside the roundhouse with a lit Christmas tree on each side and a bench in front",
+       "cap": "Locomotive 328 between Christmas trees at the Jackson Street Roundhouse."
+      },
+      {
+       "file": "mn-st-paul-v2-2",
+       "w": 2048,
+       "h": 1808,
+       "alt": "A museum display with candy cane posts, garland and railroad exhibits under glass",
+       "cap": "Exhibits trimmed for Santa's Train Shop."
+      },
+      {
+       "file": "mn-st-paul-v2-3",
+       "w": 1536,
+       "h": 2048,
+       "alt": "Santa in a red coat greeting a child in a bright jacket outside the museum",
+       "cap": "Santa meets families outside."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -31551,7 +32098,32 @@
     "Saint Paul",
     16,
     0
-   ]
+   ],
+   "tiers": [
+    [
+     "Adult (16+)",
+     21.4,
+     ""
+    ],
+    [
+     "Child (4-15)",
+     12.84,
+     ""
+    ],
+    [
+     "Infant (0-3, on a lap)",
+     0.0,
+     ""
+    ],
+    [
+     "Family of 4 Bundle",
+     58.85,
+     "for four"
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -32841,9 +33413,9 @@
    "length": "About 1 hour round trip to Exeter",
    "minutes": 60,
    "included": "A holiday train ride with hot cocoa and cookies",
-   "price": "See the booking page",
-   "price_low": null,
-   "price_high": null,
+   "price": "Coach $25 adults, $19.60 children 3 to 12; Premium and Silver Feather downstairs $35 and $24.50; Silver Feather dome $45 and $31.50; toddlers under 3 on a lap $2",
+   "price_low": 19.6,
+   "price_high": 45,
    "free": false,
    "tickets": "On sale now",
    "sold_out": false,
@@ -32862,7 +33434,7 @@
    "museum": "/museums/missouri-pacific-depot-museum-newport-arkansas",
    "lat": 36.92147,
    "lng": -93.92711,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/mo-monett-v2-1-1280.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/missouri/monett-holiday-express",
    "sched": {
@@ -32930,7 +33502,110 @@
      "https://www.amrailroad.com/excursions/holiday-specialty-rides"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale and Van Buren pattern for the same railroad's Holiday Express.",
+     "titles": [
+      "Monett Holiday Express Christmas Train {year}: {from}",
+      "Monett Christmas Train {year}: Holiday Express",
+      "Monett Holiday Express Train {year}"
+     ],
+     "lead": "Monett's Christmas train: an hour to Exeter and back with cocoa, cookies, Christmas stories and Santa."
+    },
+    "share_pitch": "An hour from Monett to Exeter and back on a decorated vintage train, with cocoa, cookies, Christmas stories and Santa.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+     "lap": "Toddlers under 3 ride on a lap for $2 in any car.",
+     "cards": [
+      {
+       "name": "Silver Feather dome",
+       "short": "the dome",
+       "cars": "Car 108, upstairs",
+       "adult": 45,
+       "child": 31.5,
+       "badge": "Best view",
+       "top": true,
+       "who": "Seats up in the glass-topped dome of the Silver Feather.",
+       "facts": [
+        "Online sales close 48 hours before the train"
+       ]
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "cars": "Cars 105 and 106",
+       "adult": 25,
+       "child": 19.6,
+       "badge": "Lowest price",
+       "who": "The 1920s coach cars, with velvet bench seats that flip so you can face the way you like.",
+       "facts": []
+      },
+      {
+       "name": "Premium",
+       "short": "Premium",
+       "cars": "Cars 107 and 109",
+       "adult": 35,
+       "child": 24.5,
+       "who": "Seats in the premium cars.",
+       "facts": [
+        "Online sales close 48 hours before the train"
+       ]
+      },
+      {
+       "name": "Silver Feather downstairs",
+       "short": "downstairs",
+       "cars": "Car 108, lower level",
+       "adult": 35,
+       "child": 24.5,
+       "who": "The lower level of the Silver Feather dome car, at the same price as Premium.",
+       "facts": [
+        "Online sales close 48 hours before the train"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Monett Holiday Express trip, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Meet at the Monett Soccer Fields",
+       "p": "The Monett Holiday Express boards at the Monett Soccer Fields, not at a depot."
+      },
+      {
+       "when": "On board",
+       "h": "An hour to Exeter and back",
+       "p": "The decorated vintage train runs from Monett to Exeter and back in about an hour, with twinkling lights and Christmas music."
+      },
+      {
+       "when": "On the way",
+       "h": "Cocoa, stories and Santa",
+       "p": "Riders get hot cocoa and holiday treats while listening to classic Christmas stories, and Santa comes through to greet everyone and pose for photos."
+      },
+      {
+       "when": "Back in Monett",
+       "h": "You finish where you started",
+       "p": "It is a round trip, so the train brings you back to where you boarded."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Arkansas & Missouri Railroad",
+     "credit_url": "https://www.amrailroad.com/",
+     "social": "mo-monett-v2-social",
+     "photos": [
+      {
+       "file": "mo-monett-v2-1",
+       "w": 2048,
+       "h": 1536,
+       "alt": "Santa waving in front of a red Frisco caboose with a red carpet and candy cane post",
+       "cap": "Santa beside the Frisco caboose."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -32938,7 +33613,57 @@
     "Neosho",
     1,
     25
-   ]
+   ],
+   "tiers": [
+    [
+     "Coach Seating - Adults (13 to 99)",
+     25.0,
+     ""
+    ],
+    [
+     "Coach Seating - Children (3 to 12)",
+     19.6,
+     ""
+    ],
+    [
+     "Premium Seating - Adults (13 to 99)",
+     35.0,
+     ""
+    ],
+    [
+     "Premium Seating - Children (3 to 12)",
+     24.5,
+     ""
+    ],
+    [
+     "Silver Feather Downstairs Seating - Adults (13 to 99)",
+     35.0,
+     ""
+    ],
+    [
+     "Silver Feather Downstairs Seating - Children (3 to 12)",
+     24.5,
+     ""
+    ],
+    [
+     "Silver Feather Dome Seating - Adults (13 to 99)",
+     45.0,
+     ""
+    ],
+    [
+     "Silver Feather Dome Seating - Children (3 to 12)",
+     31.5,
+     ""
+    ],
+    [
+     "Toddlers in lap (under 3)",
+     2.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -35583,8 +36308,8 @@
    "minutes": 150,
    "included": "A themed evening train ride to Santa's Workshop, a visit with Santa, and a coloring book for children in upper classes",
    "price": "Coach $75, First Class $90, Upper Dome $105",
-   "price_low": 75.0,
-   "price_high": 105.0,
+   "price_low": 75,
+   "price_high": 105,
    "free": false,
    "tickets": "On sale now; seats left on every show as of Nov 2, 2026, but the early shows on Nov 27 and 28 and Dec 5, 12 and 19 are nearly full",
    "sold_out": false,
@@ -35603,7 +36328,7 @@
    "museum": "/museums/conway-scenic-railroad-north-conway-new-hampshire",
    "lat": 44.03572,
    "lng": -71.11723,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nh-conway-evening-v2-1-1280.jpg",
    "museum_address": {
     "name": "Conway Scenic Railroad",
     "streetAddress": "38 Norcross Circle",
@@ -35894,7 +36619,112 @@
      "https://www.conwayscenic.com/excursions/santas-holiday-express/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'north conway polar express 2026' leads (73 impressions), then 'journey to the north pole north conway', so the titles say North Conway and North Pole train.",
+     "titles": [
+      "North Conway North Pole Christmas Train {year}: {from}",
+      "Journey to the North Pole North Conway {year}",
+      "North Conway Christmas Train {year}: North Pole"
+     ],
+     "lead": "Journey to the North Pole from North Conway: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+    },
+    "share_pitch": "A 2.5-hour Christmas train from North Conway, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Seat classes and prices on the Journey to the North Pole booking page for North Conway (checked December 7, 2026). Every seat gets the full experience.",
+     "cards": [
+      {
+       "name": "Upper Dome",
+       "short": "the dome",
+       "each": 105,
+       "each_label": "per person",
+       "badge": "Best view",
+       "top": true,
+       "photo": "nh-conway-evening-v2-2",
+       "photo_alt": "Blue seats under the glass roof of the dome car",
+       "who": "Seats on the observation deck of a restored dome car, priority seating at Santa's Workshop and a coloring book for each child.",
+       "facts": []
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "each": 75,
+       "each_label": "per person",
+       "badge": "Lowest price",
+       "who": "The full Journey to the North Pole experience in coach cars with conventional wide benches.",
+       "facts": []
+      },
+      {
+       "name": "First Class",
+       "short": "First Class",
+       "each": 90,
+       "each_label": "per person",
+       "who": "The full experience with more spacious seating in the First Class cars, and a Journey coloring book for each child on the way back.",
+       "facts": []
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Journey to the North Pole from North Conway, from the event's booking page.",
+     "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Board at North Conway",
+       "p": "The train leaves from the Conway Scenic Railroad station, 38 Norcross Circle, North Conway. The trip takes about two and a half hours."
+      },
+      {
+       "when": "On board",
+       "h": "Santa's treats",
+       "p": "Once you are aboard, the event's chefs bring Santa's exclusive treats to your seat."
+      },
+      {
+       "when": "At the North Pole",
+       "h": "Walk up to Santa's Workshop",
+       "p": "Santa's helpers lead you up the hill to the Workshop, past the North Pole Post Office, where you can leave letters for Santa, and the Print Shop."
+      },
+      {
+       "when": "In the Workshop",
+       "h": "Elves, a story and Santa",
+       "p": "Families sit together while the elves entertain, someone reads The Night Before Christmas, everyone sings along, and Santa welcomes you himself."
+      },
+      {
+       "when": "The ride back",
+       "h": "A gift for every child",
+       "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Journey to the North Pole",
+     "credit_url": "https://www.journeytothenorthpole.org/",
+     "social": "nh-conway-evening-v2-social",
+     "photos": [
+      {
+       "file": "nh-conway-evening-v2-1",
+       "w": 1642,
+       "h": 864,
+       "alt": "A maroon diesel locomotive with a large Christmas wreath on its nose, standing in deep snow at the station",
+       "cap": "Locomotive 4266 with its wreath at North Conway."
+      },
+      {
+       "file": "nh-conway-evening-v2-2",
+       "w": 2560,
+       "h": 1920,
+       "alt": "Rows of blue seats under the curved glass roof of a dome car on a sunny day",
+       "cap": "Upper dome seating under the glass roof."
+      },
+      {
+       "file": "nh-conway-evening-v2-3",
+       "w": 2560,
+       "h": 1920,
+       "alt": "A vintage coach with garland along the luggage racks and rows of tan seats",
+       "cap": "A coach car trimmed with garland."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -35902,7 +36732,10 @@
     "Conway",
     0,
     3
-   ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -35950,8 +36783,8 @@
    "minutes": 150,
    "included": "A themed evening train ride to Santa's Workshop, a visit with Santa, and a coloring book for children in upper classes",
    "price": "Coach $75, First Class $90, Premier $95, Presidential $105",
-   "price_low": 75.0,
-   "price_high": 105.0,
+   "price_low": 75,
+   "price_high": 105,
    "free": false,
    "tickets": "On sale now; seats left on every show as of Nov 2, 2026, but the early shows on Dec 5 and 12 are nearly full",
    "sold_out": false,
@@ -36042,12 +36875,12 @@
      ""
     ],
     [
-     "Premier seat (Lincoln only)",
+     "Premier seat",
      95.0,
      ""
     ],
     [
-     "Presidential seat (Lincoln only)",
+     "Presidential seat",
      105.0,
      ""
     ]
@@ -36249,9 +37082,97 @@
      "https://gsscenic.com/granite-state-railway/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'journey to the north pole lincoln nh' leads (76 impressions), with Polar Express searches for Lincoln and New Hampshire behind it.",
+     "titles": [
+      "Journey to the North Pole Lincoln NH {year}: {from}",
+      "Journey to the North Pole Lincoln NH {year}",
+      "Lincoln NH North Pole Christmas Train {year}"
+     ],
+     "lead": "Journey to the North Pole from Lincoln: a 2.5-hour Christmas train trip to Santa's Workshop with treats, elves, The Night Before Christmas and Santa."
+    },
+    "share_pitch": "A 2.5-hour Christmas train from Lincoln, New Hampshire to the North Pole, with treats on board, elves and a reading of The Night Before Christmas in Santa's Workshop, and a gift for every child.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Seat classes and prices on the Journey to the North Pole booking page for Lincoln (checked December 7, 2026). Every seat gets the full experience.",
+     "cards": [
+      {
+       "name": "Premier",
+       "short": "Premier",
+       "each": 95,
+       "each_label": "per person",
+       "badge": "Front seats at the Workshop",
+       "top": true,
+       "who": "Spacious seating in the premium cars, priority seating at Santa's Workshop and a coloring book for each child.",
+       "facts": []
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "each": 75,
+       "each_label": "per person",
+       "badge": "Lowest price",
+       "who": "The full Journey to the North Pole experience in coach cars with conventional wide benches.",
+       "facts": []
+      },
+      {
+       "name": "First Class",
+       "short": "First Class",
+       "each": 90,
+       "each_label": "per person",
+       "who": "The full experience with more spacious seating in the First Class cars, and a Journey coloring book for each child on the way back.",
+       "facts": []
+      },
+      {
+       "name": "Presidential",
+       "short": "Presidential",
+       "each": 105,
+       "each_label": "per person",
+       "who": "The highest fare on the Lincoln train.",
+       "facts": [
+        "Sold only on trains from Lincoln"
+       ]
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Journey to the North Pole from Lincoln, from the event's booking page.",
+     "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Board at Lincoln",
+       "p": "The train leaves from the Granite State Scenic Railway station, 64 Railroad Street, Lincoln. The trip takes about two and a half hours."
+      },
+      {
+       "when": "On board",
+       "h": "Santa's treats",
+       "p": "Once you are aboard, the event's chefs bring Santa's exclusive treats to your seat."
+      },
+      {
+       "when": "At the North Pole",
+       "h": "Walk up to Santa's Workshop",
+       "p": "Santa's helpers lead you up the hill to the Workshop, past the North Pole Post Office, where you can leave letters for Santa, and the Print Shop."
+      },
+      {
+       "when": "In the Workshop",
+       "h": "Elves, a story and Santa",
+       "p": "Families sit together while the elves entertain, someone reads The Night Before Christmas, everyone sings along, and Santa welcomes you himself."
+      },
+      {
+       "when": "The ride back",
+       "h": "A gift for every child",
+       "p": "On the return trip each child gets a special gift; in First Class and the higher classes they also get a Journey coloring book. The event raises money for the Believe in Books Literacy Foundation."
+      }
+     ]
+    }
    },
-   "notes": []
+   "notes": [],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -37073,7 +37994,7 @@
    "museum": null,
    "lat": 40.94586,
    "lng": -74.24508,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/nj-wayne-v2-1-749.jpg",
    "geo_src": "town",
    "page": "/christmas-train-rides/new-jersey/ride-with-santa-wayne",
    "sched": {
@@ -37146,7 +38067,59 @@
      "https://fareharbor.com/embeds/book/blackriverandwesternrailroad/items/403022/calendar/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'santa train wayne nj', 'nj transit santa train' and 'wayne santa train ride' lead, so the titles say Wayne, NJ and Santa train.",
+     "titles": [
+      "Wayne NJ Santa Train {year}: Ride with Santa {from}",
+      "Wayne NJ Santa Train {year}: Ride with Santa",
+      "Ride with Santa Wayne NJ {year}"
+     ],
+     "lead": "Wayne's Santa train: an hour on an NJ Transit train with musicians, costumed characters and a small gift from Santa."
+    },
+    "share_pitch": "An hour-long Santa train from Wayne, New Jersey on a climate-controlled NJ Transit train, with sing-along musicians, costumed characters and a small gift from Santa for every child.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "Ride with Santa from start to finish, from the society's booking page.",
+     "source": "https://fareharbor.com/embeds/book/tristaterail/items/338116/",
+     "steps": [
+      {
+       "when": "On board",
+       "h": "A modern, climate-controlled train",
+       "p": "Ride with Santa runs on one of NJ Transit's modern trains, so the cars are warm and there are no steps to a vintage coach to worry about."
+      },
+      {
+       "when": "About an hour",
+       "h": "Musicians and characters",
+       "p": "The hour is full of entertainment: sing along with the musicians and meet a cast of costumed characters."
+      },
+      {
+       "when": "At your seat",
+       "h": "A visit and a gift from Santa",
+       "p": "Santa comes through the train, and every child meets him and gets a small gift."
+      },
+      {
+       "when": "Why it runs",
+       "h": "A fundraiser for railroad history",
+       "p": "The ride is the Tri-State Railway Historical Society's annual fundraiser for preserving, restoring and running New Jersey's railroad history."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Tri-State Railway Historical Society",
+     "credit_url": "https://www.tristaterail.org/",
+     "social": "nj-wayne-v2-social",
+     "photos": [
+      {
+       "file": "nj-wayne-v2-1",
+       "w": 749,
+       "h": 394,
+       "alt": "Santa with his arms raised in the aisle of a modern commuter train full of families",
+       "cap": "Santa comes through the car on Ride with Santa.",
+       "max": 749
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -41189,7 +42162,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.09638,
    "lng": -75.22598,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-oldforge-v2-1-960.jpg",
    "museum_address": {
     "name": "Adirondack Railroad",
     "streetAddress": "321 Main Street",
@@ -41303,7 +42276,59 @@
     ],
     "checked": "2026-12-03",
     "book": "https://adirondackrr.com/utica/adirondack-christmas-train/",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'utica christmas train' and 'utica santa train' lead, so the titles say Utica with the ride's name.",
+     "titles": [
+      "Utica Christmas Train {year}: Adirondack Christmas Train {from}",
+      "Utica Christmas Train {year}: Adirondack Christmas Train",
+      "Adirondack Christmas Train Utica to Old Forge {year}"
+     ],
+     "lead": "The Adirondack Christmas Train from Utica: a day trip to Old Forge for Christmas on Main Street and the tree lighting."
+    },
+    "share_pitch": "A day on the Adirondack Railroad from Utica to Thendara for Old Forge's Christmas on Main Street, with shops, carriage rides and the tree lighting before the train home.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "An Adirondack Christmas Train day, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/adirondackrr/items/131284/",
+     "steps": [
+      {
+       "when": "10:00 am",
+       "h": "Leave from Utica Union Station",
+       "p": "The train leaves Union Station, 321 Main Street in Utica, at 10:00 am. The Cafe Car sells light and hearty food on the way."
+      },
+      {
+       "when": "12:30 pm",
+       "h": "Arrive in Thendara",
+       "p": "Two and a half hours of winter scenery later, the train reaches Thendara, by Old Forge."
+      },
+      {
+       "when": "The afternoon",
+       "h": "Christmas on Main Street",
+       "p": "You have about six hours in Old Forge for Christmas on Main Street: shops decorated for the season, carriage rides and the carillon bells, then the Christmas Tree Lighting."
+      },
+      {
+       "when": "7:00 pm",
+       "h": "Back to Utica",
+       "p": "The train leaves Thendara at 7:00 pm and is back in Utica at 9:30 pm, eleven and a half hours after you left."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Adirondack Railroad",
+     "credit_url": "https://adirondackrr.com/",
+     "social": "ny-oldforge-v2-social",
+     "photos": [
+      {
+       "file": "ny-oldforge-v2-1",
+       "w": 960,
+       "h": 505,
+       "alt": "Silver Adirondack Railroad coaches at the platform in falling snow, evergreens beside the track",
+       "cap": "Adirondack coaches in early snow.",
+       "max": 960
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -41371,7 +42396,7 @@
    "museum": "/museums/adirondack-railroad-utica-new-york",
    "lat": 43.70377,
    "lng": -74.9969,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/ny-thendara-santa-train-v2-1-1280.jpg",
    "museum_address": {
     "name": "Adirondack Railroad",
     "streetAddress": "321 Main Street",
@@ -41528,7 +42553,58 @@
      "https://adirondackrr.com/faq-general/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'adirondack christmas train' is the main query, so the titles say Thendara with Santa Train and Adirondack.",
+     "titles": [
+      "Thendara Santa Train {year}: Adirondack Railroad {from}",
+      "Thendara Santa Train {year}: Adirondack Railroad",
+      "Adirondack Santa Train Thendara to Otter Lake {year}"
+     ],
+     "lead": "The Adirondack Railroad's Santa Train from Thendara: an hour and a half to Otter Lake and back with Santa and Mrs. Claus, and cocoa at the station after."
+    },
+    "share_pitch": "An hour and a half on the Adirondack Railroad from Thendara to Otter Lake and back, with Santa and Mrs. Claus visiting every family and hot cocoa at the station after.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Train trip, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/adirondackrr/items/131297/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "Thendara Station",
+       "p": "The Santa Train leaves Thendara Station, 2568 State Route 28, at 1:00 pm or 3:00 pm. The railroad says the train is wheelchair accessible with limitations."
+      },
+      {
+       "when": "The first half hour",
+       "h": "To Otter Lake",
+       "p": "The train reaches Otter Lake half an hour later, waits there for half an hour, then heads back. The Cafe Car sells food on the way."
+      },
+      {
+       "when": "On board",
+       "h": "Santa and Mrs. Claus",
+       "p": "Santa and Mrs. Claus visit every family on the train."
+      },
+      {
+       "when": "Back at Thendara",
+       "h": "Cocoa at the station",
+       "p": "You are back at Thendara an hour and a half after you left, and hot cocoa is served in the station."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Adirondack Railroad",
+     "credit_url": "https://adirondackrr.com/",
+     "social": "ny-thendara-santa-train-v2-social",
+     "photos": [
+      {
+       "file": "ny-thendara-santa-train-v2-1",
+       "w": 2048,
+       "h": 1077,
+       "alt": "Santa leaning in to greet a girl in pajamas and her father at their seat in a decorated coach",
+       "cap": "Santa visits every family on board."
+      }
+     ]
+    }
    },
    "notes": []
   },
@@ -41761,7 +42837,44 @@
      "https://adirondackrr.com/tupper-lake/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'tupper lake christmas train' leads (position 2.6), so the titles start with it.",
+     "titles": [
+      "Tupper Lake Christmas Train {year}: {from}",
+      "Tupper Lake Christmas Train {year}",
+      "Tupper Lake's Adirondack Christmas Train {year}"
+     ],
+     "lead": "Tupper Lake's Christmas train: an hour and a half with Santa and Mrs. Claus, a cookie and an ornament, and cocoa at the station."
+    },
+    "share_pitch": "An hour and a half on the Adirondack Railroad from Tupper Lake, where woodland creatures lead the way to Santa and Mrs. Claus, with a cookie and an ornament for everyone and cocoa back at the station.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Tupper Lake Christmas Train trip, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/adirondackrr/items/751619/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "37 Depot Street",
+       "p": "The train leaves the Tupper Lake station at 37 Depot Street at noon, 3:00 pm or 6:00 pm."
+      },
+      {
+       "when": "On board",
+       "h": "Woodland creatures and Santa",
+       "p": "Woodland creatures help lead the way to Santa and Mrs. Claus, who visit every family."
+      },
+      {
+       "when": "For everyone",
+       "h": "A cookie and an ornament",
+       "p": "Everyone on the train gets a cookie and a holiday ornament."
+      },
+      {
+       "when": "Back at the station",
+       "h": "Hot cocoa",
+       "p": "The round trip takes about an hour and a half, and hot cocoa is served when you get back to the station."
+      }
+     ]
+    }
    },
    "notes": []
   },
@@ -44580,9 +45693,9 @@
    "length": "About 1 hour, with a 15-minute train ride",
    "minutes": 60,
    "included": "A steam train ride to the roundhouse, a photo with Santa among the locomotives, a craft, cookies, cocoa and a gift bag for each child",
-   "price": "From $15; under 3 free",
-   "price_low": 15.0,
-   "price_high": 15.0,
+   "price": "Caboose: adults $31, kids $21, children 2 and under free",
+   "price_low": 21,
+   "price_high": 31,
    "free": false,
    "tickets": "Online only, in advance; tickets left in every time slot as of Nov 2, 2026",
    "sold_out": false,
@@ -44601,7 +45714,7 @@
    "museum": "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio",
    "lat": 40.50774,
    "lng": -81.64057,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/oh-sugarcreek-v2-1-1280.jpg",
    "museum_address": {
     "name": "Age of Steam Roundhouse Museum",
     "streetAddress": "213 Smokey Lane Rd SW",
@@ -44676,7 +45789,93 @@
      "https://ageofsteamroundhouse.org/our-collection/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: no Christmas queries for this page yet, so the titles say Sugarcreek with Santa and the roundhouse.",
+     "titles": [
+      "Sugarcreek Santa Train {year}: Santa at the Roundhouse {from}",
+      "Sugarcreek Santa Train {year}: Age of Steam Roundhouse",
+      "Santa Comes to the Roundhouse Sugarcreek {year}"
+     ],
+     "lead": "Sugarcreek's Santa train: a 15-minute caboose ride to the Age of Steam Roundhouse to meet Santa, with a craft, cookies, cocoa and a gift bag."
+    },
+    "share_pitch": "A caboose ride behind a steam-powered train to the Age of Steam Roundhouse in Sugarcreek to meet Santa among the old engines, with a craft, cookies, hot chocolate and a gift bag for the kids.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Comes to the Roundhouse visit, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
+     "steps": [
+      {
+       "when": "When you book",
+       "h": "Caboose tickets",
+       "p": "Tickets are $31 for adults and $21 for kids, and children 2 and under ride free. The museum is at 213 Smokey Lane Road SW in Sugarcreek."
+      },
+      {
+       "when": "On the train",
+       "h": "A 15-minute steam ride",
+       "p": "A steam-powered train carries you in the caboose to the historic roundhouse."
+      },
+      {
+       "when": "In the roundhouse",
+       "h": "Santa among the engines",
+       "p": "Have a keepsake photo taken with Santa among the preserved steam locomotives, make a holiday craft and have cookies and hot chocolate. Each child gets a gift bag."
+      },
+      {
+       "when": "Good to know",
+       "h": "No roundhouse tour",
+       "p": "The visit takes about an hour, and a tour of the roundhouse is not included."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Age of Steam Roundhouse Museum",
+     "credit_url": "https://ageofsteamroundhouse.org/",
+     "social": "oh-sugarcreek-v2-social",
+     "photos": [
+      {
+       "file": "oh-sugarcreek-v2-1",
+       "w": 2560,
+       "h": 1920,
+       "alt": "Santa on a bench with two young boys in front of a huge steam locomotive and a decorated tree",
+       "cap": "Visiting Santa among the roundhouse engines."
+      },
+      {
+       "file": "oh-sugarcreek-v2-2",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Families lined up to see Santa beside steam locomotive 13 with small Christmas trees",
+       "cap": "Santa's bench beside locomotive 13."
+      },
+      {
+       "file": "oh-sugarcreek-v2-3",
+       "w": 2560,
+       "h": 1707,
+       "alt": "The headlight and number plate of locomotive 12 with a wreath and bells on its smokebox",
+       "cap": "Locomotive 12 wears a wreath for the season."
+      },
+      {
+       "file": "oh-sugarcreek-v2-4",
+       "w": 1920,
+       "h": 1080,
+       "alt": "A red Wheeling and Lake Erie caboose on snowy ground beside the roundhouse",
+       "cap": "The caboose that carries riders to the roundhouse."
+      },
+      {
+       "file": "oh-sugarcreek-v2-5",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Children making holiday crafts at a table while parents watch",
+       "cap": "The holiday craft table."
+      },
+      {
+       "file": "oh-sugarcreek-v2-6",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Small children reaching for cookies laid out on napkins",
+       "cap": "Cookies for every rider."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -44684,7 +45883,27 @@
     "New Philadelphia",
     1,
     11
-   ]
+   ],
+   "tiers": [
+    [
+     "Adult caboose",
+     31.0,
+     ""
+    ],
+    [
+     "Kids caboose",
+     21.0,
+     ""
+    ],
+    [
+     "Child 2 and under",
+     0.0,
+     ""
+    ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -47920,7 +49139,7 @@
    "museum": "/museums/oregon-coast-scenic-railroad-garibaldi",
    "lat": 45.56078,
    "lng": -123.91135,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/or-garibaldi-tree-lighting-v2-1-1280.jpg",
    "museum_address": {
     "name": "Oregon Coast Scenic Railroad",
     "streetAddress": "306 American Avenue",
@@ -48075,7 +49294,124 @@
     ],
     "checked": "2026-12-03",
     "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'rockaway tree lighting 2026' and 'rockaway beach tree lighting' lead, so the titles start with Rockaway Beach Tree Lighting.",
+     "titles": [
+      "Rockaway Beach Tree Lighting Train {year}: {from}",
+      "Rockaway Beach Tree Lighting Train {year}",
+      "Rockaway Beach Christmas Train {year}: Tree Lighting"
+     ],
+     "lead": "The Oregon Coast Scenic Railroad's Tree Lighting Train: a decorated steam train from Garibaldi to the Rockaway Beach tree lighting and back."
+    },
+    "share_pitch": "A decorated steam train from Garibaldi to the Rockaway Beach Tree Lighting, with live Christmas music and Santa on the way and no parking to find.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Seat types on the Oregon Coast Scenic Railroad's Tree Lighting Train booking page, with the 2026 fares. Family of four means two adults and two children 3 to 12.",
+     "lap": "Infants 2 and under ride free.",
+     "cards": [
+      {
+       "name": "Indoor cars",
+       "short": "indoor",
+       "cars": "1920s coach, 1950s Art Deco table cars, 1910 table car",
+       "adult": 40,
+       "child": 32,
+       "badge": "Warmest",
+       "top": true,
+       "photo": "or-garibaldi-tree-lighting-v2-5",
+       "photo_alt": "A conductor checking tickets in an enclosed vintage coach",
+       "who": "Fully enclosed cars with windows. The 1950s and 1910 table cars have tables, and the 1910 car has the gift shop.",
+       "facts": []
+      },
+      {
+       "name": "Covered outdoor car",
+       "short": "outdoor",
+       "adult": 34,
+       "child": 26,
+       "badge": "Lowest price",
+       "photo": "or-garibaldi-tree-lighting-v2-6",
+       "photo_alt": "The covered outdoor car with walls of Christmas lights",
+       "who": "A car with a roof but no windows, for the scenery and the sea air. Dress for the weather.",
+       "facts": []
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Tree Lighting Train evening, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/oregoncoastscenic/items/199558/",
+     "steps": [
+      {
+       "when": "Before 5:00 pm",
+       "h": "Board in Garibaldi",
+       "p": "The train leaves 306 American Avenue in Garibaldi at 5:00 pm. If you need the portable wheelchair lift, call ahead and arrive at least 30 minutes early."
+      },
+      {
+       "when": "5:00 to 5:30 pm",
+       "h": "Music and Santa on the way",
+       "p": "Live performances of Christmas classics and a visit from Santa on the half hour to Rockaway Beach. This trip has no cookies and cocoa, unlike the Candy Cane Express."
+      },
+      {
+       "when": "6:00 pm",
+       "h": "The tree lighting",
+       "p": "The annual Tree Lighting Ceremony is at the Rockaway Beach Wayside, with live entertainment and time to shop in town, and no parking to find."
+      },
+      {
+       "when": "7:15 pm sharp",
+       "h": "Back to Garibaldi",
+       "p": "The train leaves Rockaway Beach at 7:15 pm exactly and is back in Garibaldi by 7:45 pm."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Oregon Coast Scenic Railroad",
+     "credit_url": "https://oregoncoastscenic.org/",
+     "social": "or-garibaldi-tree-lighting-v2-social",
+     "photos": [
+      {
+       "file": "or-garibaldi-tree-lighting-v2-1",
+       "w": 2560,
+       "h": 1920,
+       "alt": "A crowd at night beside a passenger train covered in Christmas lights at Rockaway Beach",
+       "cap": "The train arrives for the Rockaway Beach tree lighting."
+      },
+      {
+       "file": "or-garibaldi-tree-lighting-v2-2",
+       "w": 2560,
+       "h": 1708,
+       "alt": "A lit train running beside windswept trees and a rocky shoreline at dusk",
+       "cap": "Along the coast to Rockaway Beach."
+      },
+      {
+       "file": "or-garibaldi-tree-lighting-v2-3",
+       "w": 2560,
+       "h": 1709,
+       "alt": "A steam locomotive outlined in blue lights at night with smoke rising over a crowd",
+       "cap": "The steam engine lit up for the evening run."
+      },
+      {
+       "file": "or-garibaldi-tree-lighting-v2-4",
+       "w": 2560,
+       "h": 1707,
+       "alt": "A singer and a guitarist performing Christmas songs on board",
+       "cap": "Christmas classics played live on the way."
+      },
+      {
+       "file": "or-garibaldi-tree-lighting-v2-5",
+       "w": 2560,
+       "h": 1707,
+       "alt": "A conductor in a top hat punching a ticket held by a small child in a coach",
+       "cap": "The conductor checks tickets in a coach car."
+      },
+      {
+       "file": "or-garibaldi-tree-lighting-v2-6",
+       "w": 4032,
+       "h": 3024,
+       "alt": "An open-sided covered car with benches and walls of colored lights",
+       "cap": "The covered outdoor car, strung with lights."
+      }
+     ]
+    }
    },
    "notes": []
   },
@@ -50456,7 +51792,7 @@
    "museum": "/museums/wanamaker-kempton-and-southern-railroad-pennsylvania",
    "lat": 40.62884,
    "lng": -75.85558,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-kempton-v2-1-960.jpg",
    "museum_address": {
     "name": "Wanamaker",
     "streetAddress": "Kempton & Southern Railroad",
@@ -50572,7 +51908,59 @@
      "https://kemptontrain.com/faqs/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'kempton santa train' and 'kempton christmas train' lead, so the titles say Kempton with Santa Claus Express.",
+     "titles": [
+      "Kempton Santa Train {year}: Santa Claus Express {from}",
+      "Kempton Santa Train {year}: Santa Claus Express",
+      "Santa Claus Express Kempton PA {year}"
+     ],
+     "lead": "Kempton's Santa train: 40 minutes on the Wanamaker, Kempton & Southern with Santa, Mrs. Claus, Frosty and the elves, and a gift for every child."
+    },
+    "share_pitch": "A 40-minute Santa train in Kempton, Pennsylvania with Santa, Mrs. Claus, Frosty the Snowman and the elves, a free gift for every child and treats for everyone.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa Claus Express trip, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/kemptontrain/items/287927/",
+     "steps": [
+      {
+       "when": "15 minutes before",
+       "h": "Board early",
+       "p": "You may board the train up to 15 minutes before your departure. The train, the gift shop and the restrooms are heated."
+      },
+      {
+       "when": "On board",
+       "h": "Santa and friends",
+       "p": "Santa, Mrs. Claus, Frosty the Snowman and the elves ride along. Santa walks through the train with a free gift for each child, and there are treats for everyone."
+      },
+      {
+       "when": "About 40 minutes",
+       "h": "Bring your camera",
+       "p": "The ride takes about 40 minutes, so have a camera ready for family photos."
+      },
+      {
+       "when": "Before you leave",
+       "h": "The model trains",
+       "p": "The Schuylkill & Lehigh Model Railroad Club runs a model train display in the red coach behind the ticket office."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Wanamaker, Kempton & Southern Railroad",
+     "credit_url": "https://kemptontrain.com/",
+     "social": "pa-kempton-v2-social",
+     "photos": [
+      {
+       "file": "pa-kempton-v2-1",
+       "w": 960,
+       "h": 640,
+       "alt": "Santa with two smiling boys and an elf carrying a basket of treats in a coach",
+       "cap": "Santa and his helpers walk through the train.",
+       "max": 960
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -50752,7 +52140,39 @@
      "https://kemptontrain.com/faqs/"
     ],
     "checked": "2026-12-03",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'kempton christmas train' and 'kempton santa train' lead, so the titles say Kempton with Mrs. Claus.",
+     "titles": [
+      "Kempton Christmas Train {year}: A Night With Mrs. Claus",
+      "A Night With Mrs. Claus Kempton {year}",
+      "Kempton Mrs. Claus Train {year}: North Pole Bakery"
+     ],
+     "lead": "Kempton's Mrs. Claus train: a caboose ride to the North Pole Bakery to decorate cookies, drink hot chocolate and hear a Christmas story."
+    },
+    "share_pitch": "A 40-minute caboose ride in Kempton to the North Pole Bakery, where Mrs. Claus has cookies ready to decorate, hot chocolate and a favorite Christmas story.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Night With Mrs. Claus, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/kemptontrain/items/287922/",
+     "steps": [
+      {
+       "when": "On the caboose",
+       "h": "Singing all the way",
+       "p": "Families travel by caboose to the North Pole Bakery, singing on the way."
+      },
+      {
+       "when": "At the bakery",
+       "h": "Cookies to decorate",
+       "p": "Mrs. Claus has the cookies baked and waiting for the children to decorate, with hot chocolate to go with them."
+      },
+      {
+       "when": "Story time",
+       "h": "One of Mrs. Claus's favorites",
+       "p": "Mrs. Claus reads one of her favorite Christmas stories. The whole evening takes about 40 minutes."
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -53658,9 +55078,9 @@
    "length": "About 1 hour",
    "minutes": 60,
    "included": "Santa visits every family with a gift for each child, plus a cookie and hot chocolate for every passenger",
-   "price": "2026 fares: Coach $28 adults (13+), $22 children 2 to 12; Caboose $32 and $26; under 2 free on a lap with a paying adult",
-   "price_low": 22.0,
-   "price_high": 28.0,
+   "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
+   "price_low": 22,
+   "price_high": 32,
    "free": false,
    "tickets": "On sale now; seats left on every departure as of Nov 2, 2026",
    "sold_out": false,
@@ -53679,7 +55099,7 @@
    "museum": "/museums/east-broad-top-railroad-rockhill-furnace-pennsylvania",
    "lat": 40.24188,
    "lng": -77.90018,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-ebt-v2-1-1280.jpg",
    "museum_address": {
     "name": "East Broad Top Railroad",
     "streetAddress": "421 Meadow Street",
@@ -53726,28 +55146,28 @@
    },
    "tiers": [
     [
-     "Under 2 (lap)",
-     0.0,
-     ""
-    ],
-    [
-     "Child (2-12), coach",
-     22.0,
-     ""
-    ],
-    [
-     "Child (2-12), caboose",
-     26.0,
-     ""
-    ],
-    [
-     "Adult (13+), coach",
+     "Adult coach (13+)",
      28.0,
      ""
     ],
     [
-     "Adult (13+), caboose",
+     "Child coach (2-12)",
+     22.0,
+     ""
+    ],
+    [
+     "Adult caboose (13+)",
      32.0,
+     ""
+    ],
+    [
+     "Child caboose (2-12)",
+     26.0,
+     ""
+    ],
+    [
+     "Toddler (1 and under, lap)",
+     0.0,
      ""
     ]
    ],
@@ -53808,7 +55228,102 @@
      "https://eastbroadtop.com/about/history/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: the event's own name ('christmas in coal country', 'christmas in coal country train ride') leads, so the titles start with it.",
+     "titles": [
+      "Christmas in Coal Country Train {year}: {from}",
+      "Christmas in Coal Country Train Ride {year}",
+      "East Broad Top Christmas Train {year}: Coal Country"
+     ],
+     "lead": "The East Broad Top's Christmas train: an hour behind a 107-year-old steam engine in coal-stove-heated cars, with Santa and a coal-themed gift."
+    },
+    "share_pitch": "An hour behind a 107-year-old steam locomotive in coal-stove-heated cars on the East Broad Top, with Santa, a coal-themed gift for every child, a cookie and hot chocolate.",
+    "seats": {
+     "title": "Which seats to book",
+     "note": "Two places to ride, with the prices on the East Broad Top's FareHarbor booking page (checked December 7, 2026). Family of four means two adults and two children 2 to 12.",
+     "lap": "Children 1 and under ride free on a lap in either car. Wheelchair spaces in the coach are free and are not seats.",
+     "cards": [
+      {
+       "name": "Caboose",
+       "short": "the caboose",
+       "adult": 32,
+       "child": 26,
+       "child_ages": "2 to 12",
+       "badge": "Most unusual",
+       "top": true,
+       "who": "Ride in the caboose instead of a coach, on the same one-hour trip with Santa, a cookie and hot chocolate.",
+       "facts": []
+      },
+      {
+       "name": "Coach",
+       "short": "Coach",
+       "adult": 28,
+       "child": 22,
+       "child_ages": "2 to 12",
+       "badge": "Lowest price",
+       "photo": "pa-ebt-v2-3",
+       "photo_alt": "A wood-paneled coach trimmed with garland",
+       "who": "The railroad's coaches, heated by original coal stoves.",
+       "facts": []
+      }
+     ]
+    },
+    "expect": {
+     "title": "What to expect",
+     "intro": "Christmas in Coal Country from start to finish, from the railroad's booking page.",
+     "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
+     "steps": [
+      {
+       "when": "Before the train",
+       "h": "Letters to Santa",
+       "p": "Arrive early, or stay after, to write a letter to Santa in the historic Orbisonia station. There is a model train display, and food trucks and outdoor seating are behind the station."
+      },
+      {
+       "when": "On board",
+       "h": "An hour behind a steam engine",
+       "p": "The train runs for an hour behind a 107-year-old steam locomotive, in cars kept warm by authentic coal stoves."
+      },
+      {
+       "when": "On the way",
+       "h": "Santa boards the train",
+       "p": "Santa boards the train to visit every family and gives each child a coal-themed gift. Every passenger gets a cookie and a cup of hot chocolate."
+      },
+      {
+       "when": "Back at Orbisonia",
+       "h": "You finish where you started",
+       "p": "The train brings you back to the decorated station where you boarded."
+      }
+     ]
+    },
+    "media": {
+     "credit": "East Broad Top Railroad",
+     "credit_url": "https://eastbroadtop.com/",
+     "social": "pa-ebt-v2-social",
+     "photos": [
+      {
+       "file": "pa-ebt-v2-1",
+       "w": 2560,
+       "h": 1707,
+       "alt": "Santa holding a lantern and waving beside steam locomotive 16 and green coaches",
+       "cap": "Santa meets the train at the East Broad Top."
+      },
+      {
+       "file": "pa-ebt-v2-2",
+       "w": 2560,
+       "h": 1347,
+       "alt": "Santa waving to a passing green passenger train at sunset",
+       "cap": "Santa waves the train on at sunset."
+      },
+      {
+       "file": "pa-ebt-v2-3",
+       "w": 3024,
+       "h": 2268,
+       "alt": "A wood-paneled coach with garland along the ceiling and rows of seats",
+       "cap": "A coal-stove-heated coach trimmed for Christmas."
+      }
+     ]
+    }
    },
    "notes": [
     [
@@ -53829,7 +55344,10 @@
     "Shippensburg",
     1,
     24
-   ]
+   ],
+   "status_note": "Ticket prices read from the FareHarbor listing on December 7, 2026.",
+   "status_source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
+   "status_checked": "2026-12-07"
   },
   {
    "about": [
@@ -53884,7 +55402,7 @@
    "museum": "/museums/rockhill-trolley-museum-rockhill-furnace-pennsylvania",
    "lat": 40.24188,
    "lng": -77.90018,
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/pa-rockhill-santas-trolley-v2-1-1280.jpg",
    "museum_address": {
     "name": "Rockhill Trolley Museum",
     "streetAddress": "430 Meadow Street",
@@ -53976,7 +55494,58 @@
      "https://eastbroadtop.com/events/christmas-coal-country/"
     ],
     "checked": "2026-12-02",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles name Rockhill and Santa's Trolley.",
+     "titles": [
+      "Santa's Trolley Rockhill Furnace {year}: {from}",
+      "Santa's Trolley Rockhill Trolley Museum {year}",
+      "Rockhill Santa Trolley Ride {year}"
+     ],
+     "lead": "Rockhill Trolley Museum's Santa ride: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board."
+    },
+    "share_pitch": "A heated antique trolley ride at the Rockhill Trolley Museum out to Blacklog Narrows, where Santa boards and visits every child.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A Santa's Trolley ride, from the museum's booking page.",
+     "source": "https://fareharbor.com/embeds/book/rockhilltrolley/items/414978/",
+     "steps": [
+      {
+       "when": "10:00 am to 2:00 pm",
+       "h": "A Saturday daytime event",
+       "p": "Santa's Trolley runs on Saturdays from 10:00 am to 2:00 pm at the museum, 430 Meadow Street in Rockhill Furnace."
+      },
+      {
+       "when": "On board",
+       "h": "A heated antique trolley",
+       "p": "Ride out to the Blacklog Narrows platform aboard a heated antique trolley decked out for Christmas."
+      },
+      {
+       "when": "At Blacklog Narrows",
+       "h": "Santa boards",
+       "p": "Santa boards the trolley with a \"Ho, Ho, Ho\" and visits each child on board."
+      },
+      {
+       "when": "30 to 40 minutes",
+       "h": "Back to the museum",
+       "p": "The whole ride takes 30 to 40 minutes."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Rockhill Trolley Museum",
+     "credit_url": "https://rockhilltrolley.org/",
+     "social": "pa-rockhill-santas-trolley-v2-social",
+     "photos": [
+      {
+       "file": "pa-rockhill-santas-trolley-v2-1",
+       "w": 1540,
+       "h": 1015,
+       "alt": "A red and cream antique trolley with a wreath on the front and garland, Santa standing beside it in the snow",
+       "cap": "Santa's Trolley at Rockhill."
+      }
+     ]
+    }
    },
    "notes": [],
    "near_city": [
@@ -66303,7 +67872,7 @@
     "addressCountry": "US"
    },
    "anchor": "ride-lyndonville-north-pole-express",
-   "image": null,
+   "image": "https://www.rallytakesthetrain.com/christmas-train-rides/photos/vt-lyndonville-north-pole-express-v2-1-1280.jpg",
    "extra_src": [
     "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
     "https://web.railpictures.net/photo/719345",
@@ -66387,7 +67956,66 @@
      "https://simpletix.com/e/the-north-pole-express-2023-tickets-146491"
     ],
     "checked": "2026-12-04",
-    "lightframe": true
+    "lightframe": true,
+    "seo": {
+     "why": "Search Console, last 90 days: 'north pole express lyndonville vt' and 'polar express lyndonville vt 2026' lead (top three positions), so the titles keep North Pole Express next to Lyndonville.",
+     "titles": [
+      "North Pole Express Lyndonville VT {year}",
+      "Lyndonville North Pole Express Train {year}",
+      "North Pole Express Vermont {year}: Lyndonville"
+     ],
+     "lead": "Lyndonville's North Pole Express: an hour and a half on decorated vintage coaches, picking up elves, Mrs. Claus and Santa on the way to the North Pole."
+    },
+    "share_pitch": "An hour and a half on decorated vintage coaches from Lyndonville, Vermont, with cocoa, a holiday cookie, caroling, elves, Mrs. Claus and Santa, and a souvenir for every passenger.",
+    "expect": {
+     "title": "What to expect",
+     "intro": "A North Pole Express trip, from the booking page.",
+     "source": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+     "steps": [
+      {
+       "when": "Before you go",
+       "h": "1000 Broad Street",
+       "p": "The train boards at 1000 Broad Street in Lyndon. The train is not handicap accessible, and passengers are responsible for helping their own family on and off."
+      },
+      {
+       "when": "On board",
+       "h": "Cocoa and carols",
+       "p": "Decorated vintage coaches, a holiday cookie, hot cocoa, holiday narration and caroling as the train heads north."
+      },
+      {
+       "when": "On the way",
+       "h": "Elves, Mrs. Claus and Santa",
+       "p": "The train picks up the elves, Mrs. Claus and Santa on the way to the North Pole."
+      },
+      {
+       "when": "About an hour and a half",
+       "h": "A souvenir for everyone",
+       "p": "Every passenger gets a special souvenir. The trip takes about an hour and a half, including boarding and unloading."
+      }
+     ]
+    },
+    "media": {
+     "credit": "Freighthouse Market & Cafe",
+     "credit_url": "https://fareharbor.com/embeds/book/freighthousemarketandcafe/items/766027/",
+     "social": "vt-lyndonville-north-pole-express-v2-social",
+     "photos": [
+      {
+       "file": "vt-lyndonville-north-pole-express-v2-1",
+       "w": 2560,
+       "h": 1920,
+       "alt": "Young women dressed as elves in red and green hats in a decorated coach",
+       "cap": "Elves come aboard on the way to the North Pole."
+      },
+      {
+       "file": "vt-lyndonville-north-pole-express-v2-2",
+       "w": 800,
+       "h": 600,
+       "alt": "A crowd waiting at night beside a lit station and a train of coaches",
+       "cap": "Boarding at the Lyndonville freight house at night.",
+       "max": 800
+      }
+     ]
+    }
    },
    "notes": [
     [

@@ -297,6 +297,109 @@
    "https://www.amrailroad.com/excursions/holiday-specialty-rides"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles follow the Springdale and Van Buren pattern for the same railroad's Holiday Express.",
+   "titles": [
+    "Monett Holiday Express Christmas Train {year}: {from}",
+    "Monett Christmas Train {year}: Holiday Express",
+    "Monett Holiday Express Train {year}"
+   ],
+   "lead": "Monett's Christmas train: an hour to Exeter and back with cocoa, cookies, Christmas stories and Santa."
+  },
+  "share_pitch": "An hour from Monett to Exeter and back on a decorated vintage train, with cocoa, cookies, Christmas stories and Santa.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Four kinds of seat, with the prices on the A&M's Monett Holiday Express booking page (checked December 7, 2026). Family of four means two adults and two children 3 to 12.",
+   "lap": "Toddlers under 3 ride on a lap for $2 in any car.",
+   "cards": [
+    {
+     "name": "Silver Feather dome",
+     "short": "the dome",
+     "cars": "Car 108, upstairs",
+     "adult": 45,
+     "child": 31.5,
+     "badge": "Best view",
+     "top": true,
+     "who": "Seats up in the glass-topped dome of the Silver Feather.",
+     "facts": [
+      "Online sales close 48 hours before the train"
+     ]
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "cars": "Cars 105 and 106",
+     "adult": 25,
+     "child": 19.6,
+     "badge": "Lowest price",
+     "who": "The 1920s coach cars, with velvet bench seats that flip so you can face the way you like.",
+     "facts": []
+    },
+    {
+     "name": "Premium",
+     "short": "Premium",
+     "cars": "Cars 107 and 109",
+     "adult": 35,
+     "child": 24.5,
+     "who": "Seats in the premium cars.",
+     "facts": [
+      "Online sales close 48 hours before the train"
+     ]
+    },
+    {
+     "name": "Silver Feather downstairs",
+     "short": "downstairs",
+     "cars": "Car 108, lower level",
+     "adult": 35,
+     "child": 24.5,
+     "who": "The lower level of the Silver Feather dome car, at the same price as Premium.",
+     "facts": [
+      "Online sales close 48 hours before the train"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Monett Holiday Express trip, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
+   "steps": [
+    {
+     "when": "Before you go",
+     "h": "Meet at the Monett Soccer Fields",
+     "p": "The Monett Holiday Express boards at the Monett Soccer Fields, not at a depot."
+    },
+    {
+     "when": "On board",
+     "h": "An hour to Exeter and back",
+     "p": "The decorated vintage train runs from Monett to Exeter and back in about an hour, with twinkling lights and Christmas music."
+    },
+    {
+     "when": "On the way",
+     "h": "Cocoa, stories and Santa",
+     "p": "Riders get hot cocoa and holiday treats while listening to classic Christmas stories, and Santa comes through to greet everyone and pose for photos."
+    },
+    {
+     "when": "Back in Monett",
+     "h": "You finish where you started",
+     "p": "It is a round trip, so the train brings you back to where you boarded."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Arkansas & Missouri Railroad",
+   "credit_url": "https://www.amrailroad.com/",
+   "social": "mo-monett-v2-social",
+   "photos": [
+    {
+     "file": "mo-monett-v2-1",
+     "w": 2048,
+     "h": 1536,
+     "alt": "Santa waving in front of a red Frisco caboose with a red carpet and candy cane post",
+     "cap": "Santa beside the Frisco caboose."
+    }
+   ]
+  }
  }
 }

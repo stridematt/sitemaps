@@ -1046,7 +1046,102 @@
    "https://eastbroadtop.com/about/history/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: the event's own name ('christmas in coal country', 'christmas in coal country train ride') leads, so the titles start with it.",
+   "titles": [
+    "Christmas in Coal Country Train {year}: {from}",
+    "Christmas in Coal Country Train Ride {year}",
+    "East Broad Top Christmas Train {year}: Coal Country"
+   ],
+   "lead": "The East Broad Top's Christmas train: an hour behind a 107-year-old steam engine in coal-stove-heated cars, with Santa and a coal-themed gift."
+  },
+  "share_pitch": "An hour behind a 107-year-old steam locomotive in coal-stove-heated cars on the East Broad Top, with Santa, a coal-themed gift for every child, a cookie and hot chocolate.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Two places to ride, with the prices on the East Broad Top's FareHarbor booking page (checked December 7, 2026). Family of four means two adults and two children 2 to 12.",
+   "lap": "Children 1 and under ride free on a lap in either car. Wheelchair spaces in the coach are free and are not seats.",
+   "cards": [
+    {
+     "name": "Caboose",
+     "short": "the caboose",
+     "adult": 32,
+     "child": 26,
+     "child_ages": "2 to 12",
+     "badge": "Most unusual",
+     "top": true,
+     "who": "Ride in the caboose instead of a coach, on the same one-hour trip with Santa, a cookie and hot chocolate.",
+     "facts": []
+    },
+    {
+     "name": "Coach",
+     "short": "Coach",
+     "adult": 28,
+     "child": 22,
+     "child_ages": "2 to 12",
+     "badge": "Lowest price",
+     "photo": "pa-ebt-v2-3",
+     "photo_alt": "A wood-paneled coach trimmed with garland",
+     "who": "The railroad's coaches, heated by original coal stoves.",
+     "facts": []
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "Christmas in Coal Country from start to finish, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
+   "steps": [
+    {
+     "when": "Before the train",
+     "h": "Letters to Santa",
+     "p": "Arrive early, or stay after, to write a letter to Santa in the historic Orbisonia station. There is a model train display, and food trucks and outdoor seating are behind the station."
+    },
+    {
+     "when": "On board",
+     "h": "An hour behind a steam engine",
+     "p": "The train runs for an hour behind a 107-year-old steam locomotive, in cars kept warm by authentic coal stoves."
+    },
+    {
+     "when": "On the way",
+     "h": "Santa boards the train",
+     "p": "Santa boards the train to visit every family and gives each child a coal-themed gift. Every passenger gets a cookie and a cup of hot chocolate."
+    },
+    {
+     "when": "Back at Orbisonia",
+     "h": "You finish where you started",
+     "p": "The train brings you back to the decorated station where you boarded."
+    }
+   ]
+  },
+  "media": {
+   "credit": "East Broad Top Railroad",
+   "credit_url": "https://eastbroadtop.com/",
+   "social": "pa-ebt-v2-social",
+   "photos": [
+    {
+     "file": "pa-ebt-v2-1",
+     "w": 2560,
+     "h": 1707,
+     "alt": "Santa holding a lantern and waving beside steam locomotive 16 and green coaches",
+     "cap": "Santa meets the train at the East Broad Top."
+    },
+    {
+     "file": "pa-ebt-v2-2",
+     "w": 2560,
+     "h": 1347,
+     "alt": "Santa waving to a passing green passenger train at sunset",
+     "cap": "Santa waves the train on at sunset."
+    },
+    {
+     "file": "pa-ebt-v2-3",
+     "w": 3024,
+     "h": 2268,
+     "alt": "A wood-paneled coach with garland along the ceiling and rows of seats",
+     "cap": "A coal-stove-heated coach trimmed for Christmas."
+    }
+   ]
+  }
  },
  "pa-hollidaysburg": {
   "lede": "The Everett Railroad's Santa Express is a one-hour round trip from its station at 244 Pullman Drive in Hollidaysburg, normally pulled by a steam locomotive. Santa walks the train and stops for photos with your own phone, every child gets a small gift, and everyone gets hot cocoa and fresh cookies. Pajamas are welcome.",
@@ -1469,7 +1564,59 @@
    "https://kemptontrain.com/faqs/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'kempton santa train' and 'kempton christmas train' lead, so the titles say Kempton with Santa Claus Express.",
+   "titles": [
+    "Kempton Santa Train {year}: Santa Claus Express {from}",
+    "Kempton Santa Train {year}: Santa Claus Express",
+    "Santa Claus Express Kempton PA {year}"
+   ],
+   "lead": "Kempton's Santa train: 40 minutes on the Wanamaker, Kempton & Southern with Santa, Mrs. Claus, Frosty and the elves, and a gift for every child."
+  },
+  "share_pitch": "A 40-minute Santa train in Kempton, Pennsylvania with Santa, Mrs. Claus, Frosty the Snowman and the elves, a free gift for every child and treats for everyone.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Claus Express trip, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/kemptontrain/items/287927/",
+   "steps": [
+    {
+     "when": "15 minutes before",
+     "h": "Board early",
+     "p": "You may board the train up to 15 minutes before your departure. The train, the gift shop and the restrooms are heated."
+    },
+    {
+     "when": "On board",
+     "h": "Santa and friends",
+     "p": "Santa, Mrs. Claus, Frosty the Snowman and the elves ride along. Santa walks through the train with a free gift for each child, and there are treats for everyone."
+    },
+    {
+     "when": "About 40 minutes",
+     "h": "Bring your camera",
+     "p": "The ride takes about 40 minutes, so have a camera ready for family photos."
+    },
+    {
+     "when": "Before you leave",
+     "h": "The model trains",
+     "p": "The Schuylkill & Lehigh Model Railroad Club runs a model train display in the red coach behind the ticket office."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Wanamaker, Kempton & Southern Railroad",
+   "credit_url": "https://kemptontrain.com/",
+   "social": "pa-kempton-v2-social",
+   "photos": [
+    {
+     "file": "pa-kempton-v2-1",
+     "w": 960,
+     "h": 640,
+     "alt": "Santa with two smiling boys and an elf carrying a basket of treats in a coach",
+     "cap": "Santa and his helpers walk through the train.",
+     "max": 960
+    }
+   ]
+  }
  },
  "pa-kempton-mrs-claus-bakery": {
   "lede": "A Night with Mrs. Claus at the North Pole Bakery is the Wanamaker, Kempton and Southern's one-evening Christmas trip, on Friday, December 4 only. Families ride a caboose from Kempton, singing on the way, to a bakery where Mrs. Claus has cookies ready to decorate, hot chocolate poured and a Christmas story to read.",
@@ -1553,7 +1700,39 @@
    "https://kemptontrain.com/faqs/"
   ],
   "checked": "2026-12-03",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'kempton christmas train' and 'kempton santa train' lead, so the titles say Kempton with Mrs. Claus.",
+   "titles": [
+    "Kempton Christmas Train {year}: A Night With Mrs. Claus",
+    "A Night With Mrs. Claus Kempton {year}",
+    "Kempton Mrs. Claus Train {year}: North Pole Bakery"
+   ],
+   "lead": "Kempton's Mrs. Claus train: a caboose ride to the North Pole Bakery to decorate cookies, drink hot chocolate and hear a Christmas story."
+  },
+  "share_pitch": "A 40-minute caboose ride in Kempton to the North Pole Bakery, where Mrs. Claus has cookies ready to decorate, hot chocolate and a favorite Christmas story.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Night With Mrs. Claus, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/kemptontrain/items/287922/",
+   "steps": [
+    {
+     "when": "On the caboose",
+     "h": "Singing all the way",
+     "p": "Families travel by caboose to the North Pole Bakery, singing on the way."
+    },
+    {
+     "when": "At the bakery",
+     "h": "Cookies to decorate",
+     "p": "Mrs. Claus has the cookies baked and waiting for the children to decorate, with hot chocolate to go with them."
+    },
+    {
+     "when": "Story time",
+     "h": "One of Mrs. Claus's favorites",
+     "p": "Mrs. Claus reads one of her favorite Christmas stories. The whole evening takes about 40 minutes."
+    }
+   ]
+  }
  },
  "pa-kutztown": {
   "lede": "The Allentown and Auburn Railroad runs its Santa trains from the Kutztown train station at 232 Railroad Street, an 8-mile round trip through Berks County farm country to Topton and back in a little over an hour. Santa and Mrs. Claus ride along, every child gets a candy cane, and the train is small enough that you pick your own car on the platform.",
@@ -2082,7 +2261,58 @@
    "https://eastbroadtop.com/events/christmas-coal-country/"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: no queries recorded for this page yet, so the titles name Rockhill and Santa's Trolley.",
+   "titles": [
+    "Santa's Trolley Rockhill Furnace {year}: {from}",
+    "Santa's Trolley Rockhill Trolley Museum {year}",
+    "Rockhill Santa Trolley Ride {year}"
+   ],
+   "lead": "Rockhill Trolley Museum's Santa ride: a heated antique trolley out to Blacklog Narrows, and Santa greets every child on board."
+  },
+  "share_pitch": "A heated antique trolley ride at the Rockhill Trolley Museum out to Blacklog Narrows, where Santa boards and visits every child.",
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa's Trolley ride, from the museum's booking page.",
+   "source": "https://fareharbor.com/embeds/book/rockhilltrolley/items/414978/",
+   "steps": [
+    {
+     "when": "10:00 am to 2:00 pm",
+     "h": "A Saturday daytime event",
+     "p": "Santa's Trolley runs on Saturdays from 10:00 am to 2:00 pm at the museum, 430 Meadow Street in Rockhill Furnace."
+    },
+    {
+     "when": "On board",
+     "h": "A heated antique trolley",
+     "p": "Ride out to the Blacklog Narrows platform aboard a heated antique trolley decked out for Christmas."
+    },
+    {
+     "when": "At Blacklog Narrows",
+     "h": "Santa boards",
+     "p": "Santa boards the trolley with a \"Ho, Ho, Ho\" and visits each child on board."
+    },
+    {
+     "when": "30 to 40 minutes",
+     "h": "Back to the museum",
+     "p": "The whole ride takes 30 to 40 minutes."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Rockhill Trolley Museum",
+   "credit_url": "https://rockhilltrolley.org/",
+   "social": "pa-rockhill-santas-trolley-v2-social",
+   "photos": [
+    {
+     "file": "pa-rockhill-santas-trolley-v2-1",
+     "w": 1540,
+     "h": 1015,
+     "alt": "A red and cream antique trolley with a wreath on the front and garland, Santa standing beside it in the snow",
+     "cap": "Santa's Trolley at Rockhill."
+    }
+   ]
+  }
  },
  "pa-steamtown": {
   "lede": "The North Pole Limited is a two-hour Santa visit at Steamtown National Historic Site, 350 Cliff Street in Scranton, built around a one-hour ride behind Baldwin No. 26, a steam locomotive nearly 100 years old. Santa stops at every family's seat, Mrs. Claus gives each child a small gift, musicians play carols in the aisles, and the museum before and after has a Santa letter station, a gingerbread village and hot cocoa.",

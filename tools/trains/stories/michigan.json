@@ -57,7 +57,116 @@
    "https://fareharbor.com/embeds/book/mitrain/items/319552/calendar/?ref=https%3A%2F%2Fmitrain.net"
   ],
   "checked": "2026-12-02",
-  "lightframe": true
+  "lightframe": true,
+  "seo": {
+   "why": "Search Console, last 90 days: 'santa express clinton mi' and 'southern michigan railroad santa express' lead, so the titles say Clinton, Michigan and Santa Express.",
+   "titles": [
+    "Clinton MI Santa Express Train {year}: {from}",
+    "Clinton MI Santa Express Train {year}",
+    "Southern Michigan Railroad Santa Express {year}"
+   ],
+   "lead": "Clinton's Santa Express: a 15-minute train ride to Santa's Caboose, a visit with Santa, a gift for every child and hot cocoa."
+  },
+  "share_pitch": "A short train ride in Clinton, Michigan to Santa's Caboose, with a visit and a gift from Santa for every child and hot cocoa from the elves.",
+  "seats": {
+   "title": "Which seats to book",
+   "note": "Three ways to ride on the Southern Michigan Railroad's booking page. Prices are from the railroad's 2026 fares. Family of four means two adults and two children 3 to 15.",
+   "lap": "Children 2 and under ride free.",
+   "cards": [
+    {
+     "name": "South Shore commuter car",
+     "short": "the commuter car",
+     "cars": "1926 interurban car",
+     "adult": 20,
+     "child": 15,
+     "child_ages": "3 to 15",
+     "badge": "Lowest price",
+     "top": true,
+     "photo": "mi-clinton-v2-2",
+     "photo_alt": "Inside the decorated South Shore commuter car",
+     "who": "Indoor seats in a 1926 Chicago, South Shore & South Bend commuter car, with big picture windows and walk-over seats you can flip to face your group.",
+     "facts": [
+      "Seniors 65 and up are $15",
+      "No refunds"
+     ]
+    },
+    {
+     "name": "Private Conrail caboose",
+     "short": "the Conrail caboose",
+     "each": 150,
+     "each_label": "for up to 8 people",
+     "who": "A whole caboose for your own group of up to eight.",
+     "facts": [
+      "No refunds"
+     ]
+    },
+    {
+     "name": "Private DWP caboose",
+     "short": "the DWP caboose",
+     "each": 175,
+     "each_label": "for up to 10 people",
+     "who": "A larger private caboose for a group of up to ten, a good fit for two families.",
+     "facts": [
+      "No refunds"
+     ]
+    }
+   ]
+  },
+  "expect": {
+   "title": "What to expect",
+   "intro": "A Santa Express trip, from the railroad's booking page.",
+   "source": "https://fareharbor.com/embeds/book/southernmichiganrailroad/items/502470/",
+   "steps": [
+    {
+     "when": "20 minutes before",
+     "h": "Arrive at the church boarding area",
+     "p": "Board at the Clinton United Methodist Church, 10990 Tecumseh-Clinton Highway. Arrive at least 20 minutes early; the conductor starts boarding 15 minutes before departure, and the train leaves on time without late passengers."
+    },
+    {
+     "when": "On the train",
+     "h": "15 minutes to Santa's Caboose",
+     "p": "A historic diesel locomotive pulls the train across Lenawee County for a 15-minute ride to Clinton Station."
+    },
+    {
+     "when": "At Clinton Station",
+     "h": "45 minutes with Santa",
+     "p": "Get off the train to share Christmas wishes with Santa. Every child gets a gift from Santa, and every rider gets hot chocolate from the elves in the gift shop."
+    },
+    {
+     "when": "Back to the church",
+     "h": "15 minutes back to your car",
+     "p": "Reboard for the 15-minute ride back. The railroad's historic equipment is not handicap accessible, and it is a Toys for Tots drop site if you want to bring a new, unwrapped toy."
+    }
+   ]
+  },
+  "media": {
+   "credit": "Southern Michigan Railroad Society",
+   "credit_url": "https://southernmichiganrailroad.com/",
+   "social": "mi-clinton-v2-social",
+   "photos": [
+    {
+     "file": "mi-clinton-v2-1",
+     "w": 2560,
+     "h": 1347,
+     "alt": "A red diesel locomotive with a Christmas wreath on its nose pulling vintage cars over snowy track",
+     "cap": "The Santa Express locomotive with its wreath, in snow."
+    },
+    {
+     "file": "mi-clinton-v2-2",
+     "w": 1799,
+     "h": 946,
+     "alt": "Inside a vintage commuter car with garland, Christmas lights and walk-over seats",
+     "cap": "The 1926 South Shore commuter car decorated for the Santa Express."
+    },
+    {
+     "file": "mi-clinton-v2-3",
+     "w": 2560,
+     "h": 1347,
+     "alt": "A Southern Michigan Railroad sign in the snow in front of an orange vintage passenger car",
+     "cap": "The South Shore car behind the railroad's sign."
+    }
+   ]
+  }
  },
  "mi-coldwater": {
   "lede": "The Little River Railroad's Christmas Express from Coldwater is sold out for 2026: its booking page marks it sold out, and every date, December 5, 6, 12 and 13, was full in the calendar when this page was checked. It is a steam-powered round trip to Quincy with Santa visiting on board.",

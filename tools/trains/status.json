@@ -2704,5 +2704,237 @@
   "checked": "2026-12-07",
   "note": "Read from the ride's FareHarbor calendar.",
   "tickets": "Sold out: every remaining departure, December 12 to 23, was unavailable on the booking calendar (checked December 7, 2026)"
+ },
+ "al-calera-day": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/heartofdixierailroadmuseum/items/402798/",
+  "checked": "2026-12-07",
+  "price": "Everyone $20 (adults, children 2 to 11, seniors)",
+  "price_low": 20,
+  "price_high": 20,
+  "tiers": [
+   [
+    "Adult (12+)",
+    20.0,
+    ""
+   ],
+   [
+    "Child (2-11)",
+    20.0,
+    ""
+   ],
+   [
+    "Senior (65+)",
+    20.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "mn-st-paul": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/transportationmuseum/items/661363/",
+  "checked": "2026-12-07",
+  "price": "Adults (16+) $21.40, children 4 to 15 $12.84, infants free; Family of 4 Bundle $58.85; prices include fees",
+  "price_low": 12.84,
+  "price_high": 58.85,
+  "tiers": [
+   [
+    "Adult (16+)",
+    21.4,
+    ""
+   ],
+   [
+    "Child (4-15)",
+    12.84,
+    ""
+   ],
+   [
+    "Infant (0-3, on a lap)",
+    0.0,
+    ""
+   ],
+   [
+    "Family of 4 Bundle",
+    58.85,
+    "for four"
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "mo-monett": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/arkansasandmissourirailroad/items/632554/",
+  "checked": "2026-12-07",
+  "price": "Coach $25 adults, $19.60 children 3 to 12; Premium and Silver Feather downstairs $35 and $24.50; Silver Feather dome $45 and $31.50; toddlers under 3 on a lap $2",
+  "price_low": 19.6,
+  "price_high": 45,
+  "tiers": [
+   [
+    "Coach Seating - Adults (13 to 99)",
+    25.0,
+    ""
+   ],
+   [
+    "Coach Seating - Children (3 to 12)",
+    19.6,
+    ""
+   ],
+   [
+    "Premium Seating - Adults (13 to 99)",
+    35.0,
+    ""
+   ],
+   [
+    "Premium Seating - Children (3 to 12)",
+    24.5,
+    ""
+   ],
+   [
+    "Silver Feather Downstairs Seating - Adults (13 to 99)",
+    35.0,
+    ""
+   ],
+   [
+    "Silver Feather Downstairs Seating - Children (3 to 12)",
+    24.5,
+    ""
+   ],
+   [
+    "Silver Feather Dome Seating - Adults (13 to 99)",
+    45.0,
+    ""
+   ],
+   [
+    "Silver Feather Dome Seating - Children (3 to 12)",
+    31.5,
+    ""
+   ],
+   [
+    "Toddlers in lap (under 3)",
+    2.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "nh-lincoln-evening": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/666978/",
+  "checked": "2026-12-07",
+  "price": "Coach $75, First Class $90, Premier $95, Presidential $105",
+  "price_low": 75,
+  "price_high": 105,
+  "tiers": [
+   [
+    "Coach seat",
+    75.0,
+    ""
+   ],
+   [
+    "First Class seat",
+    90.0,
+    ""
+   ],
+   [
+    "Premier seat",
+    95.0,
+    ""
+   ],
+   [
+    "Presidential seat",
+    105.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "nh-conway-evening": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/journeytothenorthpole/items/667101/",
+  "checked": "2026-12-07",
+  "price": "Coach $75, First Class $90, Upper Dome $105",
+  "price_low": 75,
+  "price_high": 105,
+  "tiers": [
+   [
+    "Coach seat",
+    75.0,
+    ""
+   ],
+   [
+    "First Class seat",
+    90.0,
+    ""
+   ],
+   [
+    "Upper Dome seat",
+    105.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "oh-sugarcreek": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/ageofsteamroundhouse/items/607250/",
+  "checked": "2026-12-07",
+  "price": "Caboose: adults $31, kids $21, children 2 and under free",
+  "price_low": 21,
+  "price_high": 31,
+  "tiers": [
+   [
+    "Adult caboose",
+    31.0,
+    ""
+   ],
+   [
+    "Kids caboose",
+    21.0,
+    ""
+   ],
+   [
+    "Child 2 and under",
+    0.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "pa-ebt": {
+  "status": "update",
+  "source": "https://fareharbor.com/embeds/book/eastbroadtop/items/358097/",
+  "checked": "2026-12-07",
+  "price": "Coach $28 adults, $22 children 2 to 12; caboose $32 and $26; 1 and under free on a lap",
+  "price_low": 22,
+  "price_high": 32,
+  "tiers": [
+   [
+    "Adult coach (13+)",
+    28.0,
+    ""
+   ],
+   [
+    "Child coach (2-12)",
+    22.0,
+    ""
+   ],
+   [
+    "Adult caboose (13+)",
+    32.0,
+    ""
+   ],
+   [
+    "Child caboose (2-12)",
+    26.0,
+    ""
+   ],
+   [
+    "Toddler (1 and under, lap)",
+    0.0,
+    ""
+   ]
+  ],
+  "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
  }
 }
