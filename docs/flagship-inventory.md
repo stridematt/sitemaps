@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **60 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **69 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -91,15 +91,15 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/colorado-events/aurora/best-christmas-activities` | `/colorado-events/aurora/best-christmas-activities/this-weekend` (Aurora) |  |  |
 | `/illinois-events/waukegan/best-christmas-activities` | `/illinois-events/waukegan/best-christmas-activities/this-weekend` (Waukegan) |  |  |
 | `/virginia-events/roanoke/best-christmas-activities` |  |  |  |
-| `/north-carolina-events/durham/best-christmas-activities` |  |  |  |
-| `/alabama-events/birmingham/best-christmas-activities` |  |  |  |
-| `/georgia-events/athens/best-christmas-activities` |  |  |  |
-| `/alabama-events/montgomery/best-christmas-activities` |  |  |  |
-| `/ohio-events/cincinnati/best-christmas-activities` |  |  |  |
-| `/texas-events/fort-worth/best-christmas-activities` |  |  |  |
-| `/arizona-events/scottsdale/best-christmas-activities` |  |  |  |
-| `/virginia-events/norfolk/best-christmas-activities` |  |  |  |
-| `/michigan-events/lansing/best-christmas-activities` |  |  |  |
+| `/north-carolina-events/durham/best-christmas-activities` | `/north-carolina-events/durham/best-christmas-activities/this-weekend` (Durham) |  |  |
+| `/alabama-events/birmingham/best-christmas-activities` | `/alabama-events/birmingham/best-christmas-activities/this-weekend` (Birmingham) |  |  |
+| `/georgia-events/athens/best-christmas-activities` | `/georgia-events/athens/best-christmas-activities/this-weekend` (Athens) |  |  |
+| `/alabama-events/montgomery/best-christmas-activities` | `/alabama-events/montgomery/best-christmas-activities/this-weekend` (Montgomery) |  |  |
+| `/ohio-events/cincinnati/best-christmas-activities` | `/ohio-events/cincinnati/best-christmas-activities/this-weekend` (Cincinnati) |  |  |
+| `/texas-events/fort-worth/best-christmas-activities` | `/texas-events/fort-worth/best-christmas-activities/this-weekend` (Fort Worth) |  |  |
+| `/arizona-events/scottsdale/best-christmas-activities` | `/arizona-events/scottsdale/best-christmas-activities/this-weekend` (Scottsdale) |  |  |
+| `/virginia-events/norfolk/best-christmas-activities` | `/virginia-events/norfolk/best-christmas-activities/this-weekend` (Norfolk) |  |  |
+| `/michigan-events/lansing/best-christmas-activities` | `/michigan-events/lansing/best-christmas-activities/this-weekend` (Lansing) |  |  |
 | `/louisiana-events/shreveport/best-christmas-activities` |  |  | shreveport.json, 0 kept (2026-12-05: 8 listings, 1 hits) |
 | `/tennessee-events/memphis/best-christmas-activities` |  |  | memphis.json, 0 kept (2026-12-05: 67 listings, 3 hits) |
 | `/virginia-events/virginia-beach/best-christmas-activities` |  |  | virginia-beach.json, 0 kept (2026-12-05: 183 listings, 5 hits) |

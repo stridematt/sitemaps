@@ -539,6 +539,15 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 
 - **Thin guides are held** (Dec 7, El Paso: 10 Events, 4 on the weekend): a small guide's weekend page is mostly the
   shared template and fails the 80% cross-city check. Hold it until the guide has more events.
+- **The uniqueness check runs on a fixed day** (Dec 8, `freezeClock` in wkcity.test.mjs). It flipped day to day as each
+  weekend list shrank. Thin pages (under about 12 weekend events) still sit near 80%: give them local detail in
+  `around` (where things are, how they connect) until every pair clears about 80.5%. Each new batch can push older
+  thin cities down, so list all pairs under 81% before every PR, not only the first failure.
+- **Moved pages and a new Worker copy** (Dec 8 QA): `loadMoves` must not hand out an empty map while its first load is
+  in flight, or the weekend pages answer Squarespace's 404 (NYC, San Jose and Winston-Salem did). test/moves-race.test.mjs.
+- **QA the live pages after every merge**: scrape each `<guide>/this-weekend` (rawHtml) and check one title, one
+  description, canonical and og:url equal to the address, one H1, FAQPage and BreadcrumbList once, no em dashes. Firecrawl
+  inlines iframes (Stay22) as extra documents: strip those before counting meta tags.
 - **Vary the intros' stock lines.** "Bringing the whole family, grandparents and all? Our day plans below..." in every
   city pulled pairs under 80%; batch 1 and 2 cities each word the grandparents line for their own city.
 
