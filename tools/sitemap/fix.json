@@ -1,7 +1,11 @@
 {
-"generated":"2026-12-08T12:41Z",
+"generated":"2026-12-08T15:38Z",
 "listed":60923,
 "add":[
+[
+"/christmas-train-rides/arizona/holiday-lights-scottsdale",
+"2026-12-08"
+],
 [
 "/christmas-train-rides/arkansas/holiday-express-pajama-train-springdale",
 "2026-12-04"
@@ -99,6 +103,14 @@
 "2026-12-04"
 ],
 [
+"/christmas-train-rides/pennsylvania/santa-trolley-washington",
+"2026-12-08"
+],
+[
+"/christmas-train-rides/south-dakota/holiday-express-hill-city",
+"2026-12-08"
+],
+[
 "/christmas-train-rides/tennessee/christmas-lantern-express-knoxville",
 "2026-12-04"
 ],
@@ -124,6 +136,7 @@
 ]
 ],
 "remove":[
+"/christmas-events/1880-train-holiday-express-hill-city-sd",
 "/christmas-events/chelatchie-prairie-railroad-christmas-special-yacolt-wa",
 "/christmas-events/christmas-lantern-express-knoxville-tn",
 "/christmas-events/christmas-songs-and-nisse-dance-at-gladsaxe-main-library-dk",
@@ -137,6 +150,7 @@
 "/christmas-events/het-grote-sinterklaasfeest-3-amstelveen-2-nl",
 "/christmas-events/het-kasteel-van-sinterklaas-helmond-2-nl",
 "/christmas-events/holiday-express-pajama-train-springdale-ar",
+"/christmas-events/holiday-lights-at-mccormick-stillman-railroad-park-scottsdale-az",
 "/christmas-events/holiday-lights-train-ride-at-griffith-park-and-southern-railroad-los-angeles-ca",
 "/christmas-events/holiday-magic-brookfield-il",
 "/christmas-events/holiday-nostalgia-rides-new-york-ny",
@@ -167,6 +181,7 @@
 "/christmas-events/santa-train-carson-city-nv",
 "/christmas-events/santa-train-on-the-truckee-river-railroad-ca",
 "/christmas-events/santa-trains-at-nevada-state-railroad-museum-boulder-city-nv",
+"/christmas-events/santa-trolley-at-the-pennsylvania-trolley-museum-washington-pa",
 "/christmas-events/saturday-with-santa-at-navarre-library-fl",
 "/christmas-events/schlossweihnacht-schloss-dyck-juechen-kinder-de",
 "/christmas-events/the-polar-express-train-ride-at-whippany-nj",
