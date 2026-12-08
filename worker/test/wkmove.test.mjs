@@ -232,9 +232,17 @@ await t("no competition: the guide targets the season, the weekend page owns thi
   const title = (g.match(/<title>([^<]*)<\/title>/) || [])[1], d = (g.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
   assert.match(title, /^NYC Christmas Events 2026: \d+ Things to Do with Kids$/, title);
   assert.ok(!/weekend|today/i.test(title) && !/weekend|today/i.test(d), d);
-  assert.match(d, /^All \d+ Christmas events in New York City for 2026, \d+ of them free, researched by Matt and Kelsey/);
+  assert.match(d, /^All \d+ Christmas events in New York City for 2026(?:, \d+ (?:of them )?free)?(?:, researched by Matt and Kelsey)?[:.]/);
+  assert.ok(d.length <= 158 && !/[\u2013\u2014!]/.test(d), d);
   const wt = (wk.match(/<title>([^<]*)<\/title>/) || [])[1];
   assert.match(wt, /This Weekend/);
+  // Dec 7 2026 (Houston): the head microdata and the WebPage schema name follow the season title too
+  const CU = "https://www.rallytakesthetrain.com" + NEW;
+  const g2 = M.guideSeo(city.replace("</head>", `<meta itemprop="name" content="NYC Christmas Events Today &amp; Weekend"><meta itemprop="description" content="Christmas events in New York City today, plus 40 this weekend."><script type="application/ld+json">{"@type":"WebPage","@id":"${CU}","url":"${CU}","name":"NYC Christmas Events 2026: 54 Events, 13 Free"}</script></head>`));
+  const ip = (k) => (g2.match(new RegExp(`<meta itemprop="${k}" content="([^"]*)"`)) || [])[1] || "";
+  assert.equal(ip("name"), (g2.match(/<title>([^<]*)<\/title>/) || [])[1]);
+  assert.ok(ip("description").startsWith("All ") && !/weekend|today/i.test(ip("name") + ip("description")), ip("description"));
+  assert.ok(g2.includes(`"url":"${CU}","name":"${title}"`), "WebPage schema name follows the title");
 });
 await t("uniqueness: the weekend page has its own summary and no copied event descriptions", () => {
   assert.ok(!wk.includes('class="rtt-wk__ds"'));

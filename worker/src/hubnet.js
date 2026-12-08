@@ -299,6 +299,12 @@ export function seoSwap(html, seo) {
   out = out.replace(/<title>[^<]*<\/title>/, `<title>${esc(seo.title)}</title>`);
   out = out.replace(/(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b);
   out = out.replace(/(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*(")/g, (_, a, b) => a + esc(seo.desc) + b);
+  /* Dec 7 2026: Squarespace's head microdata (itemprop name and description) kept the post's own SEO fields, so a guide
+     whose weekend page had moved still said "Today & Weekend" there (Houston). They follow the title and description
+     now; head only, so itemprops in the page body are left alone. */
+  const h = out.indexOf("</head>");
+  if (h > 0) out = out.slice(0, h).replace(/(<meta itemprop="name" content=")[^"]*(")/g, (_, a, b) => a + esc(seo.title) + b)
+    .replace(/(<meta itemprop="description" content=")[^"]*(")/g, (_, a, b) => a + esc(seo.desc) + b) + out.slice(h);
   return out;
 }
 export function hubCopy(html, N) {
