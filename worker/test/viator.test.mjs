@@ -76,8 +76,8 @@ assert.deepEqual(r1.cities.map((c) => c.city), cities.slice(0, 4).map((c) => c.s
 assert.equal(r1.cities[0].city, "san-antonio-tx"); assert.equal(r1.cities[0].found, 1); assert.equal(r1.cities[0].seen, 3);
 const r2 = await viatorTick(env, cities, now, fake);
 assert.equal(r2.cities[0].city, cities[4].slug, "the first four are done for today");
-await viatorTick(env, cities, now, fake);
-assert.deepEqual(await viatorTick(env, cities, now, fake), { idle: true }, "all eleven done in three runs");
+for (let i = 2; i < Math.ceil(cities.length / 4); i++) await viatorTick(env, cities, now, fake);
+assert.deepEqual(await viatorTick(env, cities, now, fake), { idle: true }, "every weekend city done, four per run");
 assert.equal(Object.keys(await env.RTT_ASSETS.get("viator:status", "json")).length, cities.length, "every city's last result is kept for the health page");
 // one failed term does not lose the city; every term failing does
 let n429 = 0; const flaky = async (url, init) => { const b = init.body ? JSON.parse(init.body) : {}; if (b.searchTerm === "santa") { n429++; return new Response("{}", { status: 429 }); } return fake(url, init); };

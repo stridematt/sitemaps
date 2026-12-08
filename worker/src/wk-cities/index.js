@@ -4,26 +4,46 @@
 // two cities land next to each other, keep both lines.
 import atlantaGa from "./atlanta-ga.js";
 import austinTx from "./austin-tx.js";
+import charlotteNc from "./charlotte-nc.js";
 import chicagoIl from "./chicago-il.js";
+import columbusOh from "./columbus-oh.js";
 import dallasTx from "./dallas-tx.js";
 import denverCo from "./denver-co.js";
 import houstonTx from "./houston-tx.js";
+import indianapolisIn from "./indianapolis-in.js";
+import jacksonvilleFl from "./jacksonville-fl.js";
 import losAngelesCa from "./los-angeles-ca.js";
+import nashvilleTn from "./nashville-tn.js";
 import newYorkNy from "./new-york-ny.js";
+import philadelphiaPa from "./philadelphia-pa.js";
+import phoenixAz from "./phoenix-az.js";
 import saltLakeCityUt from "./salt-lake-city-ut.js";
 import sanAntonioTx from "./san-antonio-tx.js";
+import sanDiegoCa from "./san-diego-ca.js";
+import sanFranciscoCa from "./san-francisco-ca.js";
+import sanJoseCa from "./san-jose-ca.js";
 import seattleWa from "./seattle-wa.js";
 
 export const WK_CITIES = [
   atlantaGa,
   austinTx,
+  charlotteNc,
   chicagoIl,
+  columbusOh,
   dallasTx,
   denverCo,
   houstonTx,
+  indianapolisIn,
+  jacksonvilleFl,
   losAngelesCa,
+  nashvilleTn,
   newYorkNy,
+  philadelphiaPa,
+  phoenixAz,
   saltLakeCityUt,
   sanAntonioTx,
+  sanDiegoCa,
+  sanFranciscoCa,
+  sanJoseCa,
   seattleWa,
 ];
