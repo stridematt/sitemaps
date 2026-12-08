@@ -30,6 +30,7 @@ import { sharedRows } from "./dbcache.js";
 import { rescue404 } from "./rescue.js";
 import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
+import { viatorTick, viatorCities } from "./viator.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -4030,6 +4031,7 @@ function mdWkSchema(o) {
 // Dec 7 2026: one settings file per city in ./wk-cities (so several cities can be built at once without touching shared
 // lines). WK_CITY is keyed by the old city base, as before.
 var WK_CITY = Object.fromEntries(WK_CITIES.map((c) => [c.base, c]));
+var VIATOR_CITIES = viatorCities(WK_CITIES, ["san-antonio-tx", "salt-lake-city-ut"]);
 function wkAreaSlug(s) { return String(s).toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, ""); }
 /* Dec 7 2026: which wording a city gets for a general line. By the city's place in WK_CITIES (alphabetical), shifted
    per line, so two cities next to each other never share a wording and no pair shares the same wording everywhere. */
@@ -4131,7 +4133,8 @@ function wkPlus(o) {
   const famLine = (x) => x.fam ? `<span class="rtt-wk__xfam">About $${x.fam.usd} for a family of four${x.fam.fees ? ", before fees" : ""}</span>` : "";
   const times = (x) => { if (!x.slots || !x.slots.length) return ""; const by = new Map(); for (const s of x.slots) { if (!by.has(s.d)) by.set(s.d, []); by.get(s.d).push(s); }
     return `<div class="rtt-wk__xt"><span class="rtt-wk__xtl">Pick a time</span>` + [...by.entries()].map(([d, ss]) => `<span class="rtt-wk__xtd"><b>${wdn(d).slice(0, 3)}</b>` + ss.slice(0, 4).map((s) => `<a href="${mdEsc(tagU(x.u, "wk_time", s.id))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}" data-wk-slot="${s.id}" data-wk-t="${mdEsc(d + " " + s.st)}" aria-label="Book ${mdEsc(x.nm)}, ${mdLongNoYear(d)} at ${mdShortTime(s.st)}">${mdShortTime(s.st)}${s.left ? `<small>${s.left} left</small>` : ""}</a>`).join("") + `</span>`).join("") + `</div>`; };
-  const card = (x, cta, pos) => `<li${x.slots && x.slots.length ? ' class="rtt-wk__xh"' : ""}><a href="${mdEsc(tagU(x.u, "wk_card"))}" rel="sponsored nofollow" data-wk-book="${mdEsc(x.id)}" data-wk-nm="${mdEsc(x.nm)}" data-wk-pos="${pos}"${x.lo > 0 ? ` data-wk-lo="${x.lo}"` : ""}${x.cur ? ` data-wk-cur="${mdEsc(x.cur)}"` : ""}>${x.img ? `<span class="rtt-wk__xi"><img src="${mdEsc(x.img)}" alt="" width="300" height="200" loading="lazy" decoding="async"><b>Partner</b></span>` : `<span class="rtt-wk__xi rtt-wk__xi--none"><b>Partner</b></span>`}<span class="rtt-wk__xb"><strong>${mdEsc(x.nm)}</strong><span>${mdEsc(x.place || "")}</span><span class="rtt-wk__xf"><em>${spots(x)}</em>${x.price ? `<i>${mdEsc(x.price)}</i>` : ""}</span>${famLine(x)}${x.slots && x.slots.length ? "" : `<span class="rtt-wk__xc">${cta}</span>`}</span></a>${times(x)}</li>`;
+  // Dec 7 2026: a Viator tour books on viator.com, so its card opens a new tab (the sheet is for FareHarbor)
+  const card = (x, cta, pos) => `<li${x.slots && x.slots.length ? ' class="rtt-wk__xh"' : ""}><a href="${mdEsc(tagU(x.u, "wk_card"))}" ${x.pv === "viator" ? 'target="_blank" rel="sponsored nofollow noopener" data-wk-pv="viator"' : 'rel="sponsored nofollow"'} data-wk-book="${mdEsc(x.id)}" data-wk-nm="${mdEsc(x.nm)}" data-wk-pos="${pos}"${x.lo > 0 ? ` data-wk-lo="${x.lo}"` : ""}${x.cur ? ` data-wk-cur="${mdEsc(x.cur)}"` : ""}>${x.img ? `<span class="rtt-wk__xi"><img src="${mdEsc(x.img)}" alt="" width="300" height="200" loading="lazy" decoding="async"><b>${x.pv === "viator" ? "Viator" : "Partner"}</b></span>` : `<span class="rtt-wk__xi rtt-wk__xi--none"><b>${x.pv === "viator" ? "Viator" : "Partner"}</b></span>`}<span class="rtt-wk__xb"><strong>${mdEsc(x.nm)}</strong><span>${mdEsc(x.place || "")}</span><span class="rtt-wk__xf"><em>${spots(x)}</em>${x.price ? `<i>${mdEsc(x.price)}</i>` : ""}</span>${famLine(x)}${x.slots && x.slots.length ? "" : `<span class="rtt-wk__xc">${cta}</span>`}</span></a>${times(x)}</li>`;
   const offs = (xd.offers || []).filter((x) => x.days.length).slice(0, 6);
   let book = "";
   if (offs.length) book = `<section class="rtt-wk__sec rtt-wk__xp" id="book" aria-labelledby="wk-book"><h2 class="rtt-wk__h2" id="wk-book">Christmas experiences to book in ${CT} this weekend</h2><p class="rtt-wk__p">${offs.length === 1 ? "One experience" : `${offs.length} experiences`} near ${CT} still ${offs.length === 1 ? "has" : "have"} open spots on ${dd}, including ${mdEsc(offs[0].nm)}${offs[0].price ? ` (${mdEsc(offs[0].price)})` : ""}. ${V("book", [`If we were booking one thing in ${CT} this weekend, we'd start here.`, `These are the ${CT} ones we'd book before Friday.`, `Tickets for these go first in ${CT}, so we'd look here early.`, `Book one of these and the rest of a ${CT} weekend plans itself.`])} Spots are checked with the seller every day; the seller's page has the final word.</p><ul class="rtt-wk__xs" role="list">`
@@ -4280,8 +4283,10 @@ d.body.appendChild(sh);fr=sh.querySelector("iframe");nt=sh.querySelector(".rtt-w
 fr.addEventListener("load",function(){if(open&&fr.src!=="about:blank")try{window.rttBk.step()}catch(x){}});
 sh.addEventListener("click",function(e){if(e.target===sh)close(true,"outside")});nt.onclick=function(){try{window.gtag&&gtag("event","wk_book_new_tab",{id:nt.getAttribute("data-id")||""});window.rttBk.newTab()}catch(x){}close(true,"new_tab")};
 addEventListener("popstate",function(){if(open)close(false,"browser_back")});addEventListener("keydown",function(e){if(e.key==="Escape")close(true,"escape")})}
-d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-wk-book][href^='/__rtt/book/']");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();e.stopImmediatePropagation();
-if(!sh)build();var id=a.getAttribute("data-wk-book")||"",card=a.closest("li"),c=card&&card.querySelector("a[data-wk-nm]")||a,pl=/[?&]from=wk_time/.test(a.href)?"wk_time":"wk_card",root=a.closest("[data-city]"),sec=a.closest("section");
+d.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[data-wk-book][href^='/__rtt/book/']");if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+var id=a.getAttribute("data-wk-book")||"";if(id.indexOf("viator:")===0){var vc=a.closest("li"),v=vc&&vc.querySelector("a[data-wk-nm]")||a,vr=a.closest("[data-city]"),vo={surface:"weekend",lightframe:"new_tab",placement:"wk_card",id:id,name:v.getAttribute("data-wk-nm")||"",partner:"viator",price:+(v.getAttribute("data-wk-lo")||0),cur:v.getAttribute("data-wk-cur")||"USD",pos:+(v.getAttribute("data-wk-pos")||0),city:vr?vr.getAttribute("data-city"):"",kind:"christmas_experience",page_type:"weekend"};
+try{window.gtag&&gtag("event","wk_book",{id:id,lightframe:"new_tab",placement:"wk_card",item_name:vo.name,city:vo.city,transport_type:"beacon"})}catch(x){}try{window.rttBk.open(vo);window.rttBk.newTab()}catch(x){}return}
+e.preventDefault();e.stopImmediatePropagation();if(!sh)build();var card=a.closest("li"),c=card&&card.querySelector("a[data-wk-nm]")||a,pl=/[?&]from=wk_time/.test(a.href)?"wk_time":"wk_card",root=a.closest("[data-city]"),sec=a.closest("section");
 var o={surface:"weekend",lightframe:"sheet",placement:pl,id:id,name:c.getAttribute("data-wk-nm")||"",partner:id.split(":")[1]||"",price:+(c.getAttribute("data-wk-lo")||0),cur:c.getAttribute("data-wk-cur")||"USD",pos:+(c.getAttribute("data-wk-pos")||0),city:root?root.getAttribute("data-city"):"",slot:a.getAttribute("data-wk-t")||"",kind:sec&&sec.id==="book-trains"?"christmas_train":"christmas_experience",page_type:"weekend"};
 var u=a.href;try{u=window.rttBk.link(a.href)}catch(x){}fr.src=u;nt.href=a.href;nt.setAttribute("data-id",id);sh.hidden=false;open=1;d.documentElement.style.overflow="hidden";try{history.pushState({rttWkBk:1},"")}catch(x){}
 try{window.gtag&&gtag("event","wk_book",{id:id,lightframe:"sheet",placement:pl,item_name:o.name,city:o.city,transport_type:"beacon"})}catch(x){}try{window.rttBk.open(o)}catch(x){}
@@ -4772,12 +4777,12 @@ async function wkData(base, env, day, ctx) {
   const cap = (p) => Promise.race([p.catch(() => null), new Promise((r) => setTimeout(() => r(null), 900))]);
   const wd = mdDate(day).getUTCDay(), sat = wd === 0 ? mdAddDays(day, 6) : wd === 6 ? day : mdAddDays(day, 6 - wd), wkDays = [sat, mdAddDays(sat, 1)];
   const q = (sql, ...b) => (db ? db.prepare(sql).bind(...b).all().then((r) => r.results || []) : Promise.resolve([]));
-  const OFF_SQL = `SELECT o.id, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
+  const OFF_SQL = `SELECT o.id, o.provider pv, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.status = 'live' AND a.open_days > 0 AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'`;
   const [plans, opens, offs, live, troffs, T] = await Promise.all([
     cap(q(`SELECT slug, SUM(n) n FROM plan_counts WHERE day >= date('now','-7 days') GROUP BY slug ORDER BY n DESC LIMIT 300`)),
     cap(q(`SELECT q, url, SUM(n) n FROM search_picks WHERE day >= date('now','-7 days') AND url LIKE '/christmas-events/%' GROUP BY q, url ORDER BY n DESC LIMIT 800`)),
-    cap(q(`SELECT o.id, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
+    cap(q(`SELECT o.id, o.provider pv, o.name, o.place, o.price_text pt, o.image img, o.company co, o.currency cur, o.basis bs, o.lat, o.lng, a.price_low lo, a.base, a.mask
       FROM offers o JOIN offer_avail a ON a.offer_id = o.id WHERE o.status = 'live' AND a.open_days > 0 AND (' ' || o.kinds || ' ') NOT LIKE '% nonxmas %'
       AND o.lat BETWEEN ?1 AND ?2 AND o.lng BETWEEN ?3 AND ?4 LIMIT 120`, C.lat - C.r, C.lat + C.r, C.lng - C.r * 1.4, C.lng + C.r * 1.4)),
     cap(fetch(`https://rally-social.billowing-wave-c5de.workers.dev/api/live?limit=30&hub=${encodeURIComponent(C.hub)}`, { cf: { cacheTtl: 600, cacheEverything: true } }).then((r) => (r.ok ? r.json() : null))),
@@ -4789,17 +4794,21 @@ async function wkData(base, env, day, ctx) {
   for (const r of opens || []) { const s = slug(r.url); if (!s) continue; op.set(s, (op.get(s) || 0) + r.n); const k = String(r.q || "").trim(); if (k) { const o = qs.get(k) || { q: k, s, n: 0 }; o.n += r.n; qs.set(k, o); } }
   const dayIdx = (b, d) => Math.round((mdDate(d) - mdDate(b)) / 864e5);
   const pickOffers = (rows, n, skip) => { const seen = new Set(skip || []), offers = [];
-  for (const o of (rows || []).map((o) => ({ ...o, mi: Math.hypot((o.lat - C.lat) * 69, (o.lng - C.lng) * 52) })).sort((a, b) => (!!b.img - !!a.img) || a.mi - b.mi)) {
+  for (const o of (rows || []).map((o) => ({ ...o, mi: Math.hypot((o.lat - C.lat) * 69, (o.lng - C.lng) * 52) })).sort((a, b) => ((a.pv === "viator") - (b.pv === "viator")) || (!!b.img - !!a.img) || a.mi - b.mi)) {
     const co = o.co || o.id; if (seen.has(co)) continue;
     const days = wkDays.filter((d) => { const i = dayIdx(o.base || d, d); return o.mask && i >= 0 && o.mask[i] === "1"; });
     if (!days.length) continue; seen.add(co);
     const cur = String(o.cur || "USD").toUpperCase(), price = o.pt || (o.lo > 0 ? `From ${cur === "USD" ? "$" + Math.round(o.lo) : Math.round(o.lo) + " " + cur}${o.bs === "group" ? " per group" : ""}` : "");
-    offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days, bs: o.bs || "", lo: +o.lo || 0, cur, lat: o.lat, lng: o.lng,
+    offers.push({ id: o.id, u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price, days, bs: o.bs || "", lo: +o.lo || 0, cur, lat: o.lat, lng: o.lng, pv: o.pv || "fareharbor",
       img: o.img ? (/^https?:/.test(o.img) ? o.img : "https://cdn.filestackcontent.com/resize=width:480,height:320,fit:crop/output=format:webp,quality:70/" + o.img) : "", co });
     if (offers.length >= n) break;
   }
   return offers; };
-  const trains = pickOffers(troffs, 3), offers = pickOffers((offs || []).filter((o) => !trains.some((x) => x.id === o.id)), 6, trains.map((x) => x.co));
+  const trains = pickOffers(troffs, 3), rest = (offs || []).filter((o) => !trains.some((x) => x.id === o.id)), skip = trains.map((x) => x.co);
+  // Dec 7 2026: FareHarbor first (it books on our page); up to two of the six go to Viator tours when there are any,
+  // and Viator fills whatever FareHarbor leaves empty
+  const vRows = rest.filter((o) => o.pv === "viator"), fh = pickOffers(rest.filter((o) => o.pv !== "viator"), 6 - Math.min(2, pickOffers(vRows, 2, skip).length), skip);
+  const offers = [...fh, ...pickOffers(vRows, 6 - fh.length, skip)];
   try { await fhSlots([...trains, ...offers], wkDays.filter((d) => d >= day)); } catch (e) { console.log("wk slots", e && e.message); }
   let trainsHtml = ""; try { if (T) trainsHtml = trWeekendNearHtml({ lat: C.lat, lng: C.lng, city: C.city || "New York City" }, T, wkDays, { metro: C.metro, n: 6 }); } catch (e) { console.log("wk trains", e && e.message); }
   return { plans: [...(plans || [])].map((r) => [r.slug, r.n]), opens: [...op.entries()], qs: [...qs.values()].sort((a, b) => b.n - a.n), offers, trains, trainsHtml, live: (live && live.posts) || [] };
@@ -11172,6 +11181,8 @@ var index_default = {
   async scheduled(controller, env, ctx) {
     ctx.waitUntil(runScheduler(env, controller.scheduledTime || Date.now()));
     if (env && env.OFFERS_DB) ctx.waitUntil(offersTick(env, controller.scheduledTime || Date.now()).catch((e) => console.log("offers tick", String(e))));
+    // Dec 7 2026: Viator's Christmas tours for the weekend cities, one city per run once a day (src/viator.js)
+    if (env && env.OFFERS_DB && env.VIATOR_API_KEY) ctx.waitUntil(viatorTick(env, VIATOR_CITIES, controller.scheduledTime || Date.now()).then((r) => r && !r.idle && console.log("viator", JSON.stringify(r))).catch((e) => console.log("viator tick", String(e))));
     ctx.waitUntil(warmWeekend(env, ctx));   // Dec 7 2026: the moved weekend pages, rebuilt into the shared copy every 10 minutes
   },
   async fetch(request, env, ctx) {

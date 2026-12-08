@@ -9,6 +9,7 @@
 //
 // Freshness is enforced when an offer is read, not only when it is written: an offer shows only if it has an open date
 // today or later in its own time zone, was checked within FRESH_H hours, and its seller is not paused or failing.
+import { viatorDates } from "./viator.js";
 import { FHDN_AFF } from "./fhdn.js";
 
 export const OFFERS_PATH = "/__rtt/offers";
@@ -95,6 +96,14 @@ export const PROVIDERS = {
       return { low: Math.min(...paid) / 100, high: Math.max(...paid) / 100 };
     },
   },
+  // Dec 7 2026: Viator affiliate products (src/viator.js). The link is Viator's productUrl exactly as the API returned
+  // it (it carries our pid, mcid and campaign); dates come from the product's availability schedule, and the price is
+  // the schedule's "from" price, read in the same call.
+  viator: {
+    link: (o) => o.url,
+    dates: (o, from, to, f, env) => viatorDates(env, o, from, to, f),
+    async price(o) { return o.__from ? { low: o.__from, high: o.__from } : null; },
+  },
 };
 
 /* ---------- refresh ---------- */
@@ -110,11 +119,11 @@ async function pool(items, n, fn) {
   return out;
 }
 
-export async function refreshOne(o, now, f = fetch) {
+export async function refreshOne(o, now, f = fetch, env) {
   const P = PROVIDERS[o.provider]; if (!P) return { ok: false };
   const today = localDay(o.tz, now), to = addDays(today, DAYS - 1);
   try {
-    const dates = await P.dates(o, today, to, f);
+    const dates = await P.dates(o, today, to, f, env);
     const next = dates[0] || null, out = { ok: true, base: today, mask: maskOf(today, dates), next_open: next, last_open: dates[dates.length - 1] || null, open_days: dates.length };
     // reviewed offers keep the price a person checked (their written price line); the seller's cheapest customer type
     // can be an add-on or a child seat, so automatic prices are only for auto-tier offers
@@ -135,7 +144,7 @@ export async function offersTick(env, now = Date.now(), f = fetch) {
     `SELECT o.id, o.provider, o.company, o.item, o.tz, o.cell4, o.tier, a.priced_at, a.fails FROM offer_avail a JOIN offers o ON o.id = a.offer_id
      JOIN providers p ON p.id = o.provider WHERE o.status IN ('live','candidate') AND p.status = 'on' AND a.due_at <= ?1 ORDER BY a.due_at LIMIT ?2`).bind(iso, BATCH).all()).results || [];
   if (!due.length) return { checked: 0 };
-  const res = await pool(due, CONC, (o) => refreshOne(o, now, f));
+  const res = await pool(due, CONC, (o) => refreshOne(o, now, f, env));
   const st = [], cells = new Set();
   let ok = 0, failed = 0;
   due.forEach((o, i) => {
@@ -182,7 +191,7 @@ export function visible(o, now = Date.now()) {
 // public card shape: no seller internals, dates already filtered to the venue's today
 export function card(o, from, to, now = Date.now(), origin = "") {
   const today = localDay(o.tz, now), ds = openDays(o.base, o.m, from && from > today ? from : today, to);
-  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: o.img ? `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${o.img}` : "", cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
+  return { id: o.id, name: o.n, operator: o.op, place: o.pl, lat: o.la, lng: o.lo, kinds: o.k, ages: o.ag || "", duration: o.du || "", basis: o.bs, price: o.pt || "", from: o.lw, currency: o.cur, blurb: o.t === "reviewed" ? o.b || "" : "", image: !o.img ? "" : /^https:\/\//.test(o.img) ? o.img : `https://cdn.filestackcontent.com/resize=width:560,height:315,fit:crop/${o.img}`, partner: o.p, cta: o.cta || "Get tickets", tier: o.t, guide: o.cp || "", event: o.ev || "", next: ds[0] || null, dates: ds.slice(0, 12), more: Math.max(0, ds.length - 12), book: `${origin}${BOOK_PATH}${encodeURIComponent(o.id)}` };
 }
 
 // filters: from/to (YYYY-MM-DD), kinds (any of), featured (reviewed only)
@@ -227,10 +236,10 @@ export async function bookRedirect(request, env, ctx, now = Date.now()) {
   const u = new URL(request.url), id = decodeURIComponent(u.pathname.slice(BOOK_PATH.length));
   const db = env && env.OFFERS_DB;
   const H = { "cache-control": "no-store", "x-robots-tag": "noindex, nofollow", "referrer-policy": "no-referrer-when-downgrade" };
-  if (!db || !/^[a-z]+:[a-z0-9-]+:\d+$/.test(id)) return new Response("Not found", { status: 404, headers: H });
-  const o = await db.prepare("SELECT id, provider, company, item, currency, status FROM offers WHERE id = ?1").bind(id).first();
+  if (!db || !/^[a-z]+:[a-z0-9-]+:[A-Za-z0-9-]+$/.test(id)) return new Response("Not found", { status: 404, headers: H });
+  const o = await db.prepare("SELECT * FROM offers WHERE id = ?1").bind(id).first();
   const P = o && PROVIDERS[o.provider];
-  if (!P || o.status === "gone") return new Response("Not found", { status: 404, headers: H });
+  if (!P || o.status === "gone" || (o.provider === "viator" && !/^https:\/\/www\.viator\.com\//.test(o.url || ""))) return new Response("Not found", { status: 404, headers: H });
   // Dec 7 2026: crawlers follow these links too, and were counted as bookings clicks (offer_clicks showed 69 weekend
   // clicks in an evening GA4 saw almost no visitors for). A bot's click is stored under "<page>:bot", so the plain
   // rows are people and nothing is lost.
