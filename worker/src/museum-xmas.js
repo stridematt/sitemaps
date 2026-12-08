@@ -15,10 +15,10 @@
 export const MUSEUM_XMAS = {
   "/museums/adirondack-railroad-utica-new-york": {
     rides: ["ny-utica", "ny-utica-return-santa"],
-    titles: ["Adirondack Railroad Polar Express {year}: Utica Tickets", "Adirondack Railroad Polar Express {year}"],
-    h1: "Adirondack Railroad: The Polar Express from Utica ({year})",
-    lead: "The Adirondack Railroad's licensed Polar Express leaves Utica's Union Station for a two-hour evening with hot chocolate, the story and Santa on board.",
-    why: "No Search Console data yet for this page; the title names the railroad and the licensed ride people search for." },
+    titles: ["Adirondack Railroad {year}: Polar Express, Trips and Tickets", "Adirondack Railroad {year}: Polar Express from Utica", "Adirondack Railroad Polar Express {year}"],
+    h1: "Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake ({year})",
+    lead: "The Adirondack Railroad's Polar Express opens with a show in Utica's Union Station, then rides north with hot chocolate, cookies, the story and Santa.",
+    why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
     titles: ["Age of Steam Roundhouse Tickets {year}: Santa Train", "Age of Steam Roundhouse {year}: Santa Train"],
@@ -63,10 +63,10 @@ export const MUSEUM_XMAS = {
     why: "'buckingham branch railroad excursions' (16) and the railroad's name." },
   "/museums/cape-may-seashore-lines-cape-may-county-new-jersey": {
     rides: ["nj-cape-may-county"],
-    titles: ["Cape May Seashore Lines {year}: Santa Express Tickets", "Cape May Seashore Lines Santa Express {year}"],
-    h1: "Cape May Seashore Lines: Santa Express ({year})",
-    lead: "The Seashore Lines Santa Express: an 85-minute train from Richland or Tuckahoe, with Santa visiting every child on board.",
-    why: "'cape may seashore lines' is the only query so far." },
+    titles: ["Cape May Seashore Lines {year}: Santa Express Schedule", "Cape May Christmas Train {year}: Seashore Lines Santa Express", "Seashore Lines Santa Express {year}"],
+    h1: "Cape May Seashore Lines: Santa Express Schedule from Richland and Tuckahoe ({year})",
+    lead: "The Seashore Lines Santa Express, the Cape May County Christmas train: 85 minutes from Richland or Tuckahoe, with Santa visiting each child at their seat.",
+    why: "Dec 8 2026, Search Console 90 days: 'cape may seashore lines' (60) leads, then 'cape may christmas train' (7), 'seashore lines railroad' (6), 'cape may seashore lines railroad' (5), 'seashore line' (5), 'cape may santa train' (3), 'cape may train ride' (3), 'cape may seashore lines schedule' (2), 'seashore lines santa express' (2), 'tuckahoe nj train station'. Title keeps the railroad's name and Schedule; the H1 names both boarding stations; the post opens with a station chooser and answers 'train to cape may' in the FAQ." },
   "/museums/colebrookdale-railroad-boyertown-pennsylvania": {
     rides: ["pa-colebrookdale", "pa-colebrookdale-night"],
     titles: ["Colebrookdale Railroad Tickets {year}: Boyertown Christmas", "Colebrookdale Railroad {year}: Boyertown Train Rides"],

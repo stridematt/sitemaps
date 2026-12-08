@@ -119,6 +119,14 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
       assert.match(on, /<h1 class="entry-title">Northern Central Railway of York: New Freedom Train Rides and the Santa Express \(20\d\d\)<\/h1>/, "H1");
       const d = (/<meta name="description" content="([^"]*)"/.exec(on) || [])[1] || ""; assert.ok(d.length <= 160 && /New Freedom train rides/.test(d) && !/\$\d/.test(d), "description: no prices"); }
     assert.ok(nx.titles.every((x) => !/\$\d/.test(x)), "no prices in the titles"); }
+  // Dec 8 2026: Adirondack Railroad, search title from Search Console ('adirondack railroad' leads, Polar Express kept)
+  { const ap = "/museums/adirondack-railroad-utica-new-york", ax = MUSEUM_XMAS[ap];
+    const pg = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Adirondack Railroad in Utica, Thendara and Tupper Lake, New York</h1><div class="rtt-post rtt-mu-page"><p class="rtt-post__lede">Old lede.</p></div></body></html>`;
+    const oa = TR.trMuseumXmas(pg, ap, T);
+    if (oa) { assert.match(oa, /<title>Adirondack Railroad 20\d\d: Polar Express, Trips and Tickets<\/title>/, "title leads with the railroad");
+      assert.match(oa, /<h1 class="entry-title">Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake \(20\d\d\)<\/h1>/, "H1");
+      const d = (/<meta name="description" content="([^"]*)"/.exec(oa) || [])[1] || ""; assert.ok(d.length <= 160 && /Union Station/.test(d) && !/\$\d/.test(d), "description: no prices"); }
+    assert.ok(ax.titles.every((x) => !/\$\d/.test(x)) && ax.lead.length <= 158, "no prices in the titles, the lead fits a description"); }
   // Dec 8 2026: the title H1 by its class even when another H1 comes first; Christmas questions on the end of the FAQ
   // (page and FAQPage), and Event schema when the page has none
   { const faq = `<h2 id="faq">Leadville: <em>2 questions riders ask</em></h2><div class="rtt-post__faq"><details id="faq-1"><summary>A?</summary><p>a</p></details><details id="faq-2"><summary>B?</summary><p>b</p></details></div>`;
@@ -250,6 +258,14 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     const t0 = M.titles.map((x) => x.replace("{year}", "2026")).find((x) => x.length <= 60);
     assert.ok(/^Colebrookdale Railroad Tickets/.test(t0) && /Tickets/.test(M.h1) && /Dinner/.test(M.h1), "tickets lead the title, dinner trains in the H1");
     assert.ok(M.lead.length <= 158, "the lead fits a description on its own");
+    assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
+  // Dec 8 2026: Cape May Seashore Lines, rebuilt post without photos yet: next-stop box, and a schedule title that names both stations in the H1
+  { const cp = "/museums/cape-may-seashore-lines-cape-may-county-new-jersey";
+    const C = P.replace(/train-museums-indiana/g, "train-museums-new-jersey").replace(/Hoosier Valley Railroad Museum/g, "Cape May Seashore Lines");
+    assert.equal(TR.trMuseumHero(C, cp, T), null, "no photos approved yet, no photo header");
+    const cn = TR.trMuseumNextStop(C, cp, T); assert.ok(cn && cn.includes('class="rtt-nx2"'), "next-stop box on the page");
+    const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[cp];
+    assert.ok(M.titles.some((t) => t.replace("{year}", "2026").length <= 60) && /Schedule/.test(M.titles[0]) && /Richland/.test(M.h1) && /Tuckahoe/.test(M.h1), "schedule title; H1 names both boarding stations");
     assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");

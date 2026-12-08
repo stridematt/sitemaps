@@ -1,0 +1,147 @@
+
+.adk-page{--ink:#1f2421;--bark:#3a2a1f;--bark2:#4b3829;--sign:#f0c02f;--lake:#1d4b5c;--lake2:#2c6a80;--sky:#8cc3d3;--birch:#f4f5f2;--rule:#d6dad3;--mute:#59605a}
+.adk-page .adk,.adk-page .adk *{box-sizing:border-box}
+.rtt-post.rtt-post .adk :is(h2,h3){font-family:"Overpass","Nunito",sans-serif!important;color:var(--ink)!important;text-transform:none!important;letter-spacing:-.01em!important}
+.rtt-post.rtt-post section.adk>h2,.rtt-post.rtt-post .adk-alert>h2,.rtt-post.rtt-post .adk-share>h2{display:flex;align-items:flex-start;gap:12px;font-size:clamp(28px,4.2vw,38px)!important;font-weight:800!important;line-height:1.08!important;margin:0 0 16px!important;padding:26px 0 0!important}
+/* the round yellow trail marker the Adirondack trails use, before each section title */
+.rtt-post.rtt-post section.adk>h2::before{content:"";flex:none;width:20px;height:20px;margin-top:.3em;border-radius:50%;background:var(--sign);box-shadow:0 0 0 4px var(--bark)}
+.rtt-post.rtt-post .adk h3{font-weight:800!important}
+.rtt-post.rtt-post .adk .adk-h3{font-size:23px!important;line-height:1.15!important;margin:30px 0 10px!important}
+.rtt-post.rtt-post .adk p{font-size:17px;line-height:1.62}
+.rtt-post.rtt-post .adk a:not(.adk-btn):not(.adk-chip){color:var(--lake)!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px}
+.rtt-post.rtt-post .adk :is(ul,ol):is(.adk-key,.adk-facts,.adk-dos,.adk-tl){list-style:none!important;margin:0!important;padding:0!important}
+.rtt-post.rtt-post .adk :is(.adk-key,.adk-facts,.adk-dos,.adk-tl)>li{margin:0!important;padding:0!important}
+.rtt-post.rtt-post .adk :is(.adk-key,.adk-facts,.adk-dos,.adk-tl)>li::before,.rtt-post.rtt-post .adk :is(.adk-key,.adk-facts,.adk-dos,.adk-tl)>li::marker{content:none!important;display:none!important}
+.adk-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 18px;border:2px solid var(--bark);border-radius:6px;background:#fff;color:var(--bark)!important;font:800 15px/1.2 "Overpass","Nunito",sans-serif;text-decoration:none!important;cursor:pointer;text-align:center}
+.adk-btn:hover{background:var(--bark);color:#fff!important}
+.adk-btn--go{background:var(--sign);border-color:var(--sign);color:var(--bark)!important}
+.adk-btn--go:hover{background:#ffd34d;border-color:#ffd34d;color:var(--bark)!important}
+.adk-btn--s{min-height:40px;padding:7px 14px;font-size:14px}
+.adk-btn .rtt-sr,.adk-page .rtt-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+.adk-page :is(a,button,input):focus-visible{outline:3px solid var(--lake2)!important;outline-offset:2px}
+.adk-link--btn{appearance:none;background:none;border:0;padding:0;font:inherit;color:var(--lake);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}
+
+/* the line */
+.adk-line__g{display:grid;gap:22px}
+.adk-line{container-type:inline-size}
+@container (min-width:900px){.adk-line__g{grid-template-columns:minmax(0,1fr) 420px;align-items:start;gap:34px}}
+.rtt-post.rtt-post .adk ul.adk-key{display:grid;gap:9px;margin-top:16px!important}
+.rtt-post.rtt-post .adk-key>li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;font-size:15px;line-height:1.45;color:var(--mute)}
+.adk-key__sw{display:block;width:30px;height:9px;margin-top:6px;border-radius:5px;background:var(--sign);box-shadow:0 0 0 2px var(--bark)}
+.adk-key__sw--ab{background:#e7eae3}.adk-key__sw--ev{background:var(--sky)}
+.rtt-post.rtt-post figure.adk-map{margin:0!important;padding:0!important}
+.adk-map__board{background:var(--bark);border-radius:12px;padding:16px 8px 10px;box-shadow:inset 0 0 0 3px var(--bark2)}
+.adk-map__svg{display:block;width:100%;height:auto;max-width:540px;margin:0 auto}
+.adk-trk path{stroke:#c9bba8;stroke-width:2;fill:none}
+.adk-st circle{fill:var(--bark);stroke:var(--sign);stroke-width:3}
+.adk-st--big circle{fill:var(--sign);stroke:var(--sign)}
+.adk-st__n{font:800 16px "Overpass","Nunito",sans-serif;fill:var(--sign)}
+.adk-st--big .adk-st__n{font-size:18px}
+.adk-st__d{font:600 12.5px "Nunito",sans-serif;fill:#d8cbb8}
+.adk-ln path{stroke-width:7;stroke-linecap:round;fill:none}
+.adk-ln circle{stroke:var(--bark);stroke-width:2}
+.adk-ln text{font:800 13px "Overpass","Nunito",sans-serif}
+.adk-ln--out path{stroke:var(--sign)}.adk-ln--out circle,.adk-ln--out text{fill:var(--sign)}
+.adk-ln--ab path{stroke:#e7eae3}.adk-ln--ab circle,.adk-ln--ab text{fill:#e7eae3}
+.adk-ln--ev path{stroke:var(--sky)}.adk-ln--ev circle,.adk-ln--ev text{fill:var(--sky)}
+.rtt-post.rtt-post .adk-map figcaption{font:600 13px/1.4 "Nunito",sans-serif!important;font-style:normal!important;color:var(--mute)!important;text-align:left!important;margin-top:8px!important}
+
+/* the trip picker */
+.adk-filt{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 6px}
+.adk-chip{appearance:none;display:inline-flex;align-items:center;min-height:42px;padding:8px 15px;border:2px solid var(--rule);border-radius:999px;background:#fff;color:var(--ink)!important;font:700 14.5px/1.2 "Nunito",sans-serif;cursor:pointer;text-decoration:none!important}
+.adk-chip:hover{border-color:var(--bark)}
+.adk-chip[aria-pressed="true"]{background:var(--bark);border-color:var(--bark);color:var(--sign)!important}
+.adk-chip--x{border-style:dashed}
+.adk-page .adk-chip[hidden],.adk-page .adk-btn[hidden]{display:none!important}
+.rtt-post.rtt-post p.adk-filt__n{min-height:1.4em;margin:4px 0 10px!important;font-size:14.5px!important;font-weight:700;color:var(--lake)}
+.adk-tbl{container-type:inline-size;border-top:3px solid var(--bark)}
+.rtt-post.rtt-post .adk-tbl table{width:100%;border-collapse:collapse;margin:0!important;font-family:"Nunito",sans-serif}
+.rtt-post.rtt-post .adk-tbl :is(th,td){padding:11px 10px!important;border:0!important;border-bottom:1px solid var(--rule)!important;text-align:left!important;vertical-align:top!important;font-size:14.5px!important;line-height:1.42!important;background:none!important;color:var(--ink)!important}
+.rtt-post.rtt-post .adk-tbl thead th{font:800 13px/1.3 "Overpass","Nunito",sans-serif!important;color:var(--mute)!important;border-bottom:2px solid var(--bark)!important}
+.rtt-post.rtt-post .adk-tbl tbody th{font-weight:800!important;font-size:15.5px!important}
+.rtt-post.rtt-post .adk-tbl tbody th a{color:var(--ink)!important;text-decoration-color:var(--sign)!important;text-decoration-thickness:3px!important}
+.adk-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.adk-tbl tr[data-off]{display:none}
+.adk-act{white-space:nowrap}
+@container (min-width:560px) and (max-width:1000px){.rtt-post.rtt-post .adk-tbl tbody tr{grid-template-columns:7.6em minmax(0,1fr) 7.6em minmax(0,1fr)!important}}
+@container (max-width:1000px){
+ .adk-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .adk-tbl table,.adk-tbl tbody{display:block}
+ .rtt-post.rtt-post .adk-tbl tbody tr{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;padding:16px 0!important;border-bottom:1px solid var(--rule)}
+ .adk-tbl tbody tr[data-off]{display:none}
+ .rtt-post.rtt-post .adk-tbl tbody :is(th,td){display:contents!important}
+ .rtt-post.rtt-post .adk-tbl tbody th>a{grid-column:1/-1;display:block;font-size:19px!important;margin-bottom:6px;font-family:"Overpass","Nunito",sans-serif}
+ .adk-tbl tbody td::before{content:attr(data-l);font:800 13px/1.42 "Overpass","Nunito",sans-serif;color:var(--mute);padding:3px 0}
+ .adk-tbl tbody td{white-space:normal}
+ .adk-tbl tbody td:not(.adk-act)>*{padding:3px 0}
+ .adk-tbl tbody td.adk-act::before{display:none}
+ .adk-tbl tbody td.adk-act>*{grid-column:1/-1;justify-self:start;margin-top:8px}
+}
+.rtt-post.rtt-post p.adk-note{font-size:14.5px!important;line-height:1.55!important;color:var(--mute)!important;margin-top:12px!important}
+
+/* Christmas */
+.adk-xmas__g{display:grid;gap:26px}
+@media (min-width:900px){.adk-xmas__g{grid-template-columns:1.25fr 1fr;gap:30px}}
+.adk-xt{border-top:5px solid var(--lake);padding-top:14px}
+.rtt-post.rtt-post .adk-xt h3{font-size:26px!important;line-height:1.1!important;margin:0!important}
+.rtt-post.rtt-post p.adk-xt__k{margin:4px 0 10px!important;font-weight:800!important;font-size:15px!important;color:var(--lake)!important}
+.rtt-post.rtt-post .adk ul.adk-facts{display:grid;gap:6px;margin:12px 0 14px!important;padding:12px 16px!important;background:var(--birch);border-left:4px solid var(--sign)}
+.rtt-post.rtt-post .adk-facts>li{font-size:15.5px;line-height:1.45}
+.adk-facts b{font-family:"Overpass","Nunito",sans-serif}
+.adk-xt__act{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px}
+.rtt-post.rtt-post p.adk-xmas__past{margin-top:24px!important;padding-top:16px!important;border-top:1px solid var(--rule);font-size:16px!important}
+
+/* Union Station */
+.rtt-post.rtt-post dl.adk-us__k{margin:18px 0 0!important;padding:0!important;border-top:2px solid var(--ink)}
+.adk-us__k>div{display:grid;grid-template-columns:1fr;gap:2px;padding:11px 0;border-bottom:1px solid var(--rule)}
+@media (min-width:600px){.adk-us__k>div{grid-template-columns:8em minmax(0,1fr);gap:16px}}
+.rtt-post.rtt-post .adk-us__k :is(dt,dd){margin:0!important;padding:0!important;font-size:16px!important;line-height:1.5!important}
+.rtt-post.rtt-post .adk-us__k dt{font-family:"Overpass","Nunito",sans-serif!important;font-weight:800!important;color:var(--lake)!important}
+
+/* station signs */
+.adk-sts__g{display:grid;gap:22px}
+.rtt-post.rtt-post .adk-sign h3{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px!important;padding:9px 16px 7px!important;background:var(--bark);border-radius:8px;box-shadow:inset 0 0 0 2px var(--bark2);color:var(--sign)!important;font-size:22px!important;line-height:1.15!important}
+.adk-sign h3 span{color:var(--sign)}
+.adk-sign h3 small{font:700 14px "Nunito",sans-serif;color:#d8cbb8}
+.rtt-post.rtt-post .adk-sign p{margin:0!important}
+
+/* the story */
+.rtt-post.rtt-post .adk ol.adk-tl{margin:18px 0 22px!important}
+.rtt-post.rtt-post .adk-tl>li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:16px}
+.adk-tl__y{font:900 30px/1 "Overpass","Nunito",sans-serif;color:var(--lake);font-variant-numeric:tabular-nums;padding-top:4px;text-align:right}
+.adk-tl li>div{padding:0 0 20px 18px;border-left:3px solid var(--rule);position:relative}
+.adk-tl li>div::before{content:"";position:absolute;left:-8px;top:9px;width:13px;height:13px;border-radius:50%;background:#fff;border:3px solid var(--lake)}
+.rtt-post.rtt-post .adk-tl h3{font-size:20px!important;line-height:1.2!important;margin:0 0 4px!important}
+.rtt-post.rtt-post .adk-tl p{margin:0!important;font-size:16px!important}
+@media (max-width:520px){.rtt-post.rtt-post .adk-tl>li{grid-template-columns:3.4em minmax(0,1fr);gap:10px}.adk-tl__y{font-size:21px}}
+
+/* kids and tickets */
+.rtt-post.rtt-post .adk ul.adk-dos{display:grid;gap:12px;margin-top:14px!important}
+@media (min-width:760px){.rtt-post.rtt-post .adk ul.adk-dos{grid-template-columns:1fr 1fr;gap:14px 28px}}
+.rtt-post.rtt-post .adk-dos>li{font-size:16px;line-height:1.55;padding-top:10px!important;border-top:2px solid var(--rule)}
+.adk-dos b{font-family:"Overpass","Nunito",sans-serif;color:var(--bark)}
+
+/* ticket alerts */
+.adk-alert{background:var(--lake);color:#fff;border-radius:14px;padding:6px 22px 22px;margin-top:30px}
+.rtt-post.rtt-post .adk-alert>h2{color:#fff!important;padding-top:20px!important}
+.rtt-post.rtt-post .adk-alert p{color:#e6f0f2!important}
+.adk-alert fieldset{border:0;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.adk-alert label{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:7px 14px;border:2px solid rgba(255,255,255,.35);border-radius:999px;cursor:pointer;font:700 14.5px/1.25 "Nunito",sans-serif;color:#fff}
+.adk-alert label:has(input:checked){background:#fff;color:var(--lake);border-color:#fff}
+.adk-alert input[type=checkbox]{width:18px;height:18px;accent-color:var(--bark);margin:0}
+.adk-alert__row{display:flex;flex-wrap:wrap;gap:10px}
+.adk-alert__row input{flex:1 1 230px;min-height:50px;padding:10px 14px;border:2px solid #fff;border-radius:6px;font:600 16px "Nunito",sans-serif;color:var(--ink);background:#fff}
+.adk-alert__row .adk-btn{min-height:50px}
+.rtt-post.rtt-post .adk-alert p.adk-alert__err{color:#ffd9a0!important;font-weight:700;margin:8px 0 0!important;min-height:0}
+.rtt-post.rtt-post .adk-alert p.adk-alert__fine{font-size:13.5px!important;margin:10px 0 0!important}
+.rtt-post.rtt-post .adk .adk-alert p.adk-alert__fine a:not(.adk-btn){color:#fff!important}
+.rtt-post.rtt-post .adk-alert p.adk-alert__ok{background:var(--sign);color:var(--bark)!important;font-weight:800;padding:12px 14px!important;border-radius:6px;margin:12px 0 0!important}
+.adk-alert.done fieldset,.adk-alert.done .adk-alert__row{display:none}
+.adk-al.adk-flash .adk-alert{box-shadow:0 0 0 4px var(--sign)}
+
+/* share */
+.adk-share{margin:34px 0 10px;padding:18px 0 0;border-top:2px solid var(--ink)}
+.rtt-post.rtt-post .adk-share>h2{font-size:26px!important;padding-top:0!important;margin-bottom:4px!important}
+.adk-share__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.adk-chip--a{min-height:46px}
+@media (prefers-reduced-motion:no-preference){.adk-tbl tbody tr{transition:background-color .25s}.adk-tbl tbody tr.adk-hit{background:#fff7d6}}
