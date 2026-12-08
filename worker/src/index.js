@@ -6618,7 +6618,7 @@ function mdAudience(html) {
   if (wkGuideMoved(html)) { try { const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, g = wkGuideCounts(html);
     // Dec 8 2026 (Search Console): "Activities and Things to Do" (activities 3,386 impressions, things to do 1,932),
     // and a parade city with its parade still to come says so (GUIDE_PARADE)
-    if (g && g.n) H += `: ${wkGuideParade(html, g) ? `Christmas ${wkGuideParadeWord(g)}, ` : ""}${g.n} ${S.h1Things || "Activities and Things to Do"}${g.fr ? `, ${g.fr} Free` : ""}`; } catch (e) { } }
+    if (g && g.n) H += `: ${wkGuideParades(html, g).some((x) => wkParadeLocal(html, x)) ? `Christmas ${wkGuideParadeWord(html, g)}, ` : ""}${g.n} ${S.h1Things || "Activities and Things to Do"}${g.fr ? `, ${g.fr} Free` : ""}`; } catch (e) { } }
   const ty = new Set([...html.matchAll(CARD_RE)].flatMap((m) => ((/\bdata-xf-ty="([^"]*)"/.exec(m[0]) || [])[1] || "").split(" ")));
   const what = [ty.has("santa") ? "Santa visits" : "", ty.has("lights") ? "tree lightings" : "", ty.has("market") || ty.has("food") ? "holiday markets" : "", ty.has("show") ? "shows" : ""].filter(Boolean);
   // Nov 30 2026: each description names the page's own top events, so no two cities share a search snippet
@@ -9125,11 +9125,26 @@ var GUIDE_PARADE = new Set(["/alabama-events/birmingham/best-christmas-activitie
 function wkGuideParade(html, g) {
   const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "");
   if (!GUIDE_PARADE.has(cp) || !g || !g.up) return "";
-  const c = g.up.find((x) => /\bparade\b/i.test(mdText(x.name || "")));
+  const c = wkGuideParades(html, g)[0];
   return c ? mdSponsorless(mdText(c.name)) : "";
 }
+/* Dec 8 2026 (live QA): many guides' next parade is in a nearby town (Annapolis for Baltimore, Ripon for Stockton).
+   Those still lead the description, which covers the whole area, but only a parade in the city itself (its name or
+   its address names the city) puts "Christmas Parade" in the title and the heading. Local parades come first. */
+function wkGuideParades(html, g) {
+  const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, "");
+  if (!GUIDE_PARADE.has(cp) || !g || !g.up) return [];
+  const ps = g.up.filter((x) => /\bparade\b/i.test(mdText(x.name || "")));
+  return ps.filter((x) => wkParadeLocal(html, x)).concat(ps.filter((x) => !wkParadeLocal(html, x)));
+}
+function wkParadeLocal(html, c) {
+  const cp = String(mdCanon(html) || "").replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""), S = WK_CITY[MOVES.from.get(cp)] || {};
+  const names = [mdText(mdCity(html)), S.city, S.short, S.seo].filter((x) => x && x.length > 2).map((x) => x.replace(/,.*$/, "").toLowerCase());
+  const txt = (mdText(c.name || "") + " " + (c.facts || []).map((f) => f[1]).join(" ")).toLowerCase();
+  return names.some((n) => new RegExp("(?:^|[^a-z])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?:[^a-z]|$)").test(txt));
+}
 /* "Parades" when the guide has two or more still to come */
-function wkGuideParadeWord(g) { return g && g.up && g.up.filter((x) => /\bparade\b/i.test(mdText(x.name || ""))).length > 1 ? "Parades" : "Parade";
+function wkGuideParadeWord(html, g) { return wkGuideParades(html, g).filter((x) => wkParadeLocal(html, x)).length > 1 ? "Parades" : "Parade";
 }
 function guideSeo(html) {
   const isFr = /<html[^>]*\blang="fr/i.test(String(html).slice(0, 3000)), isDe = /<html[^>]*\blang="de/i.test(String(html).slice(0, 3000));
@@ -9182,7 +9197,7 @@ function guideSeo(html) {
     if (pd) { const lo = pd.toLowerCase(), sn = tops.find((t) => /parade/i.test(t) && lo.includes(t.toLowerCase())); if (sn) pd = sn;
       tops = [pd, ...tops.filter((t) => !lo.includes(t.toLowerCase()) && !t.toLowerCase().includes(pd.toLowerCase()))].slice(0, 6); }
     const frT = fr ? `, ${fr} Free` : "";
-    const PW = wkGuideParadeWord(gc), title = (pd ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
+    const pl = wkGuideParades(html, gc).filter((x) => wkParadeLocal(html, x)).length > 0, PW = wkGuideParadeWord(html, gc), title = (pd && pl ? [`${sh} Christmas ${PW} and Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} & Events ${yr}: ${n} Activities`, `${sh} Christmas ${PW} and Events: ${n} Activities`, `${sh} Christmas ${PW} and Events ${yr}`, `${sh} Christmas ${PW} & Events ${yr}`] : [])
       .concat([`${sh} Christmas Events ${yr}: ${n} Activities for Kids${frT}`, `${sh} Christmas Events ${yr}: ${n} Kids Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities${frT}`, `${sh} Christmas Events ${yr}: ${n} Activities for Kids`, `${sh} Christmas Events ${yr}: ${n} Activities`, `${sh} Christmas Events and Activities ${yr}`])
       .find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
