@@ -4,6 +4,7 @@
 // two cities land next to each other, keep both lines.
 import austinTx from "./austin-tx.js";
 import chicagoIl from "./chicago-il.js";
+import denverCo from "./denver-co.js";
 import houstonTx from "./houston-tx.js";
 import losAngelesCa from "./los-angeles-ca.js";
 import newYorkNy from "./new-york-ny.js";
@@ -12,6 +13,7 @@ import sanAntonioTx from "./san-antonio-tx.js";
 export const WK_CITIES = [
   austinTx,
   chicagoIl,
+  denverCo,
   houstonTx,
   losAngelesCa,
   newYorkNy,

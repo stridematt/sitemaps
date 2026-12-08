@@ -1,0 +1,35 @@
+{
+ "city": "Denver",
+ "path": "/colorado-events/denver/best-christmas-activities",
+ "cc": "US",
+ "region": "CO",
+ "tz": "America/Denver",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 40.15, "ne_lng": -104.6, "sw_lat": 39.4, "sw_lng": -105.75 },
+   "listings": 602,
+   "christmas": 50,
+   "note": "First checked our own rally-offers database: Holiday Lights and History Tour (Best Tours of Denver), Holiday Lights, Bites and Drinks Tour, Fused Glass Holiday Ornaments (The Furnace), Holiday Ornament Class (Glass Class Denver), Fused Holiday Suncatcher and Ornament Workshop (DL Art Glass) and the Daytime Christmas Ride (Colorado Railbike Adventures) all had Dec 12 or 13 dates. Marketplace scan (built-in browser, hello@): 602 listings, 50 with holiday or winter words. Added here: 1 with open December dates (bookability checked on fareharbor.com).",
+   "left_out": [
+    { "item": "coloradorailroadmuseum:334118", "name": "Polar Express: Standard Seating", "why": "already in the database; no bookable dates Dec 7 to Jan 6 (sold out)" },
+    { "item": "coloradorailroadmuseum:334127", "name": "Polar Express: First Class", "why": "already in the database; no bookable dates Dec 7 to Jan 6 (sold out)" },
+    { "item": "thekangarooranch:774853", "name": "Jingle Bells & Joeys", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "rockymtnpaddleboard:774528", "name": "Ice Skating at Georgetown", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "furnaceglassworks:118184", "name": "Make Your Own Ornament Workshop (5 to 8 and 9 to 12 people)", "why": "larger group versions of the same workshop; the 1 to 4 version is added below" },
+    { "item": "various", "name": "snowmobile, ice drift, snowshoe, ski, hiking, paddle, wellness and city tours", "why": "matched winter, lights or holiday words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "furnaceglassworks", "item": 118161, "operator": "The Furnace: A Glassworks",
+   "lat": 39.739919, "lng": -105.086864, "kinds": "craft", "basis": "person", "low": 53,
+   "image": "JBUqDI9SXOuj9MIAUCVD",
+   "en": { "name": "Make Your Own Ornament Workshop", "place": "The Furnace, Lakewood", "price": "$53 a person, groups of up to 4",
+     "blurb": "Make your own glass ornament with the team at The Furnace in Lakewood, a Christmas tradition to start this year. Booked for groups of one to four.",
+     "duration": "", "ages": "" }
+  }
+ ]
+}
