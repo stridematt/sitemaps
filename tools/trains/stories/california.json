@@ -340,7 +340,8 @@
    "https://fareharbor.com/embeds/book/ymsprr/items/678093/calendar/?ref=https%3A%2F%2Fymsprr.com",
    "https://ymsprr.com/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "ca-griffith-park-holiday-lights": {
   "lede": "The Griffith Park and Southern Railroad's Holiday Lights Train Ride is a short evening loop, about 10 minutes, around the railroad's one-mile track in Griffith Park, past festive scenes made of thousands of lights. It runs nightly from November 21, 2026 to January 3, 2027 at 4400 Crystal Springs Drive, and the railroad says general entry starts at $10 before online fees; on the booking page, Monday, December 7 was $17.17 a person with fees. Santa is not part of it.",
@@ -671,7 +672,8 @@
    "https://www.winetrain.com/our-experiences/santa-train-jolly-journeys/",
    "https://www.winetrain.com/faq/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "ca-niles": {
   "lede": "Niles Canyon Railway's Train of Lights is sold out for 2026: every seat on every date was gone by early October, so treat this page as your plan for next year. If you already hold tickets, it is a 90-minute round trip through Niles Canyon at night in antique coaches and open cars lit inside and out, leaving Niles in Fremont at 4:30 pm or Sunol at 7:30 pm.",
@@ -731,7 +733,8 @@
    "https://www.ncry.org/ride/train-of-lights/",
    "https://www.ncry.org/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  },
  "ca-portola": {
   "lede": "The Western Pacific Railroad Museum in Portola opens on five winter evenings for its Santa Trains: a holiday train of cabooses covered in lights that runs from 5 pm until everyone has had a ride, with Santa and Mrs. Claus, free homemade cookies, hot cider, coffee and hot chocolate. Admission is by the carload, not by the person, at 700 Western Pacific Way, just west of Old Town Portola.",
@@ -1510,6 +1513,7 @@
    "https://www.riverfoxtrain.com/trains/magical-christmas-train/",
    "https://fareharbor.com/embeds/book/sacramentorivertrain/items/134604/?full-items=yes&flow=145013"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  }
 }

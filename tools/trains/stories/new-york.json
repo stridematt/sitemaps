@@ -1405,7 +1405,8 @@
    "https://adirondackrr.com/faq-thendara/"
   ],
   "checked": "2026-12-03",
-  "book": "https://adirondackrr.com/utica/adirondack-christmas-train/"
+  "book": "https://adirondackrr.com/utica/adirondack-christmas-train/",
+  "lightframe": true
  },
  "ny-rush-holly-trolley": {
   "lede": "Holly Trolley Rides at the New York Museum of Transportation in Rush, just south of Rochester, are a small, low-key Christmas outing: a visit with Santa in the holiday-decorated museum, a ride on what the museum calls the only electric trolley ride in New York State, the model railroad running, and free hot chocolate and cookies. It runs on three days only, Sunday December 6, Saturday December 12 and Sunday December 13, 2026.",
@@ -1624,7 +1625,8 @@
    "https://adirondackrr.com/faq-thendara/",
    "https://adirondackrr.com/faq-general/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "ny-tupper-lake-christmas-train": {
   "lede": "Tupper Lake's Adirondack Christmas Train is a 90-minute round trip from the Tupper Lake station at 37 Depot Street, where woodland creatures lead the way to Santa and Mrs. Claus, everyone gets a cookie and a holiday ornament, and hot cocoa waits back at the station. In 2026 it ran on the weekends around Thanksgiving, November 21 and 22 and November 27, 28 and 29, so it is over for this year.",
@@ -1729,6 +1731,7 @@
    "https://adirondackrr.com/faq-general/",
    "https://adirondackrr.com/tupper-lake/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  }
 }

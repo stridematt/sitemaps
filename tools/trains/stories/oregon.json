@@ -68,7 +68,8 @@
    "https://www.mthoodrr.com/train-rides/hood-river-summer-train/"
   ],
   "checked": "2026-12-02",
-  "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel."
+  "tip": "Put 113 Portway Avenue, Hood River in your map, not the depot, and check it does not send you to Mt. Angel.",
+  "lightframe": true
  },
  "or-garibaldi-tree-lighting": {
   "lede": "The Rockaway Beach Tree Lighting Train has already run for 2026: it was one night only, Friday, November 27. Families who want a holiday steam train on the north Oregon coast this month should book the same railroad's Candy Cane Express from Garibaldi, which was still bookable on twelve December dates when this page was checked.",
@@ -174,7 +175,8 @@
    "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
   ],
   "checked": "2026-12-03",
-  "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/"
+  "book": "https://oregoncoastscenic.org/train-rides/candy-cane-express/",
+  "lightframe": true
  },
  "or-garibaldi": {
   "lede": "The Candy Cane Express is the Oregon Coast Scenic Railroad's one-hour steam train from Garibaldi to Rockaway Beach and back, with cocoa and locally baked cookies brought to your seat, letters to Santa, a visit and a candy cane from Santa, and a live musician leading carols. The days still to come are December 11 to 13 and 18 to 23, 2026.",

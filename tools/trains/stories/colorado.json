@@ -156,7 +156,8 @@
    "https://coloradorailroadmuseum.org/railyard/"
   ],
   "checked": "2026-12-04",
-  "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier."
+  "tip": "Arrive 30 to 45 minutes early but not more than an hour: the pre-show starts 30 minutes before showtime, and check-in will not hold you earlier.",
+  "lightframe": true
  },
  "co-antonito": {
   "lede": "Santa's Holiday Express is the Cumbres & Toltec Scenic Railroad's one-weekend Santa train from the Antonito Depot, 5234 US Hwy 285, Antonito: a round trip to Lava and back with Santa on board, hot chocolate, holiday treats and candy canes. It runs only on Saturday, December 12, 2026 at 1:00, 3:00 and 5:00 pm, and Sunday, December 13 at 10:00 am, 1:00 and 3:00 pm.",
@@ -261,7 +262,8 @@
    "https://cumbrestoltec.com/things-to-do/"
   ],
   "checked": "2026-12-03",
-  "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/"
+  "book": "https://cumbrestoltec.com/unique-rail-experiences/antonito-holiday-express/",
+  "lightframe": true
  },
  "co-georgetown-day": {
   "lede": "Santa's Rocky Mountain Adventure is the Georgetown Loop Railroad's daylight Christmas train: about an hour from the Devil's Gate depot in Georgetown up the 1884 Loop toward Silver Plume and back, across the 95-foot High Bridge, with Santa visiting the children on board. It runs daily through Christmas Eve, and it is the holiday train to pick if you want to see the mountains and the engineering, not just the lights.",
@@ -379,7 +381,8 @@
    "https://www.georgetownlooprr.com/faqs-directions/",
    "https://fareharbor.com/embeds/book/georgetownlooprr/items/661457/?full-items=yes&flow=1481525"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "co-georgetown-night": {
   "lede": "Santa's Lighted Forest is the Georgetown Loop Railroad's after-dark Christmas train: a round trip of just under an hour from the Devil's Gate depot through more than 300,000 lights strung over the station, the mountainside and the forest along the track, with Santa on every departure before Christmas. Trains leave at 5:00 and 6:30 pm, and most nights at 8:00 pm.",
@@ -513,7 +516,8 @@
    "https://www.georgetownlooprr.com/our-history/",
    "https://fareharbor.com/embeds/book/georgetownlooprr/items/661461/?full-items=yes&flow=1481525"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "co-granby": {
   "lede": "The Moffat Road Railroad Museum in Granby is not a long Santa train ride. It is a small museum with Colorado's largest permanent Christmas train display, a short Family Train Ride around the yard, and a Santa visit on December 18, 19 and 20 from 10 am to 3 pm. Plan it as an easy hour or two with young children, not a scenic excursion.",

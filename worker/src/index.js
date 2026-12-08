@@ -11112,9 +11112,24 @@ async function baGuideCached(env, path) {
 // train_lightframe_open or any other event. Set first thing in <head>, before Google's tags read it. Real visitors
 // are untouched.
 const NO_BOT_GA = '<script id="rtt-nobot">if(navigator.webdriver){window["ga-disable-G-XZGK9M350Q"]=true;window["ga-disable-AW-18500435134"]=true}</script>';
+// Dec 7 2026 (Matt: "we should be earning on every page and link"): every FareHarbor booking link on any page this
+// Worker works on (museum pages, event pages, Squarespace posts, anything not already built with them) carries Rally's
+// FareHarbor referral tags, the same ones the Marketplace's own referral links use. A link that already has them is
+// left alone; the railroad's own ref is replaced by ours, everything else in the link stays.
+function fhTag(href) {
+  try {
+    const u = new URL(href);
+    if (!/(^|\.)fareharbor\.com$/.test(u.hostname) || !u.pathname.startsWith("/embeds/book/") || u.searchParams.get("asn") === "fhdn") return null;
+    u.searchParams.set("asn", "fhdn"); u.searchParams.set("asn-ref", "rallytakesthetrain-usd"); u.searchParams.set("ref", "rallytakesthetrain-usd");
+    return u.toString();
+  } catch (e) { return null; }
+}
+export { fhTag };
 function noBotAnalytics(res) {
   if (typeof HTMLRewriter === "undefined" || !res || !(res.headers.get("content-type") || "").includes("text/html")) return res;
-  return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } }).transform(res);
+  return new HTMLRewriter().on("head", { element(el) { el.prepend(NO_BOT_GA, { html: true }); } })
+    .on('a[href*="fareharbor.com/embeds/book/"]', { element(el) { let h = fhTag((el.getAttribute("href") || "").replace(/&amp;/g, "&")); if (h) h = h.replace(/&/g, "&amp;"); if (h) { el.setAttribute("href", h); const r = (el.getAttribute("rel") || "").split(/\s+/).filter(Boolean); if (!r.includes("sponsored")) el.setAttribute("rel", ["sponsored", ...r].join(" ")); } } })
+    .transform(res);
 }
 var index_default = {
   // Cloudflare cron (every 10 minutes): start the GitHub jobs on time (src/scheduler.js)

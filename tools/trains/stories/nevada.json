@@ -59,7 +59,8 @@
    "https://vtrailway.com/history/equipment-2/"
   ],
   "checked": "2026-12-02",
-  "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat."
+  "tip": "Count benches, not seats: coach is sold by the two-person bench, so a family of three or five needs to buy an extra seat.",
+  "lightframe": true
  },
  "nv-boulder-day": {
   "lede": "The Boulder City Santa Train is the Nevada State Railroad Museum's daytime Christmas ride, and every 2026 seat is sold. A vintage railroad car runs out toward Henderson and back in about 45 minutes while everyone sings and Santa and his helpers walk the aisle with candy canes and stop for photos. At $12 a seat it was the cheapest Santa ride around Las Vegas.",

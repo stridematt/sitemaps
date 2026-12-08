@@ -49,7 +49,8 @@
    "https://duluthtrains.com/event/christmas-city-express/",
    "https://duluthtrains.com/about/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "mn-duluth-julebyen-express": {
   "lede": "The Julebyen Express takes families from the Duluth Depot up the North Shore to Knife River for Julebyen, a traditional Scandinavian Christmas festival with food, music, dancing and artisan gift huts, on Saturday December 5 and Sunday December 6, 2026. It is a full day: the train leaves at 9 am and is back around 3 pm, with three hours at the festival and an optional Troll Train ride for the kids.",
@@ -121,7 +122,8 @@
    "https://duluthtrains.com/about/",
    "https://julebyen.org/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "mn-duluth": {
   "lede": "The Christmas City Express is the North Shore Scenic Railroad's storybook Christmas show at the Duluth Depot: a reading of the Christmas City Express story with carolers and a visit from Santa inside the Lake Superior Railroad Museum, then a 30-minute train ride out along Lake Superior with holiday music, lights, hot chocolate and cookies. The whole thing takes about 90 minutes, and the railroad built it for children under 10.",
@@ -200,7 +202,8 @@
    "https://duluthtrains.com/about/policies/",
    "https://duluthtrains.com/about/"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  },
  "mn-excelsior-christmas-in-excelsior": {
   "lede": "The Minnesota Streetcar Museum's Jingle Bells Trolley ran in Excelsior, on Lake Minnetonka, during the town's Christmas in Excelsior weekend: Friday and Saturday, November 27 and 28, 2026, from noon to 4 pm, with carols, treats and postcards to Santa for a $4 fare. It has run for this year.",
@@ -687,6 +690,7 @@
    "https://trainride.org/events/",
    "https://trainride.org/about/"
   ],
-  "checked": "2026-12-02"
+  "checked": "2026-12-02",
+  "lightframe": true
  }
 }

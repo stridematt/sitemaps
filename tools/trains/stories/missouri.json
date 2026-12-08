@@ -296,6 +296,7 @@
   "sources": [
    "https://www.amrailroad.com/excursions/holiday-specialty-rides"
   ],
-  "checked": "2026-12-03"
+  "checked": "2026-12-03",
+  "lightframe": true
  }
 }
