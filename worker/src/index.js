@@ -4997,7 +4997,7 @@ function wkLdExtra(WP, o) {
     if (sl.length) n.subEvent = sl.filter((t) => hm(t.st)).slice(0, 12).map((t) => ({ "@type": "Event", name: x.nm, startDate: `${t.d}T${hm(t.st)}`, location: { "@type": "Place", name: x.place || o.city }, url: S + x.u + "?a=" + t.id, ...(t.left != null ? { remainingAttendeeCapacity: +t.left } : {}) }));
     return n; };
   const list = (id, name, items) => items.length && out.push({ "@type": "ItemList", "@id": o.url + id, name, numberOfItems: items.length, itemListOrder: "https://schema.org/ItemListUnordered", itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, ...it })) });
-  list("#book", `Christmas experiences to book in ${o.city} this weekend`, (X.offers || []).map((x) => ({ item: ev(x, "Christmas experience") })));
+  list("#book", `Christmas experiences to book in ${o.city} this weekend`, (X.offers || []).filter((x) => x.pv !== "viator").map((x) => ({ item: ev(x, "Christmas experience") })));   // Viator's content stays out of structured data (their terms)
   const rides = [...String(X.trainsHtml || "").matchAll(/<a[^>]+href="(\/christmas-train-rides\/[^"#?]+)"[^>]*>([\s\S]*?)<\/a>/g)].map((m) => [m[1], mdText(m[2].replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim()]).filter((r, i, a) => r[1] && a.findIndex((y) => y[0] === r[0]) === i);
   list("#trains", `Christmas trains near ${o.city} this weekend`, [...(X.trains || []).map((x) => ({ item: ev(x, "Christmas train ride") })), ...rides.map(([u, n]) => ({ name: n, url: S + u }))]);
   for (const p of X.plans || []) {

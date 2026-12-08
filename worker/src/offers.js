@@ -101,6 +101,7 @@ export const PROVIDERS = {
   // the schedule's "from" price, read in the same call.
   viator: {
     link: (o) => o.url,
+    every: 8,   // hours between checks: a tour's schedule changes slowly, and FareHarbor needs the refresh slots
     dates: (o, from, to, f, env) => viatorDates(env, o, from, to, f),
     async price(o) { return o.__from ? { low: o.__from, high: o.__from } : null; },
   },
@@ -129,7 +130,7 @@ export async function refreshOne(o, now, f = fetch, env) {
     // can be an add-on or a child seat, so automatic prices are only for auto-tier offers
     const stale = o.tier !== "reviewed" && (!o.priced_at || Date.parse(o.priced_at) < now - 24 * 3600e3);
     if (next && stale) { try { const p = await P.price(o, next, f); if (p) { out.price_low = p.low; out.price_high = p.high; out.priced = true; } } catch (e) { } }
-    out.due_at = nextDue(now, next, today, 0);
+    out.due_at = P.every ? new Date(now + P.every * 3600e3).toISOString().replace(/\.\d+Z$/, "Z") : nextDue(now, next, today, 0);
     return out;
   } catch (e) {
     const fails = (o.fails || 0) + 1;
@@ -282,6 +283,6 @@ export async function offersHealth(env, now = Date.now()) {
     db.prepare("SELECT id, status, last_ok, fails FROM providers").all(),
     db.prepare("SELECT offer_id, SUM(n) n FROM offer_clicks WHERE day >= ?1 GROUP BY offer_id ORDER BY n DESC LIMIT 10").bind(new Date(now - 7 * 864e5).toISOString().slice(0, 10)).all(),
   ]);
-  const viator = env.RTT_ASSETS ? await env.RTT_ASSETS.get("viator:last", "json").catch(() => null) : null;
+  const viator = env.RTT_ASSETS ? await env.RTT_ASSETS.get("viator:status", "json").catch(() => null) : null;
   return new Response(JSON.stringify({ viator, offers: st.results, stale: stale && stale.n, no_dates: none && none.n, providers: prov.results, runs: runs.results, top_clicks_7d: clicks.results }), { headers: { ...JH, "cache-control": "no-store" } });
 }
