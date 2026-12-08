@@ -3,7 +3,7 @@
 Written by `node tools/docs/build_inventory.mjs` from `worker/src/flagship-pages.js`, `worker/src/wk-cities/`,
 `worker/src/bookahead.js` (`BA_ALIAS`) and `tools/offers/cities/`. Do not edit by hand; rerun it in the PR that adds a city.
 
-**112 flagship guides** (EXT_PAGES), **50 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
+**112 flagship guides** (EXT_PAGES), **60 moved this-weekend pages**, **2 international language pairs**, **44 cities with a recorded FareHarbor scan**.
 
 Columns: the guide path; its this-weekend page (moved pages only, see docs/weekend-page-playbook.md); its other-language guide
 (international pairs, see docs/city-flagship-playbook.md section 14); its FareHarbor scan file (tools/offers/cities/) with offers kept.
@@ -80,16 +80,16 @@ Columns: the guide path; its this-weekend page (moved pages only, see docs/weeke
 | `/texas-events/corpus-christi/best-christmas-activities` |  |  |  |
 | `/north-carolina-events/greensboro/best-christmas-activities` |  |  |  |
 | `/tennessee-events/knoxville/best-christmas-activities` |  |  |  |
-| `/florida-events/gainesville/best-christmas-activities` |  |  |  |
-| `/iowa-events/des-moines/best-christmas-activities` |  |  |  |
-| `/georgia-events/savannah/best-christmas-activities` |  |  |  |
-| `/california-events/sacramento/best-christmas-activities` |  |  |  |
-| `/missouri-events/st-louis/best-christmas-activities` |  |  |  |
-| `/missouri-events/springfield/best-christmas-activities` |  |  |  |
-| `/pennsylvania-events/pittsburgh/best-christmas-activities` |  |  |  |
-| `/arkansas-events/little-rock/best-christmas-activities` |  |  |  |
-| `/colorado-events/aurora/best-christmas-activities` |  |  |  |
-| `/illinois-events/waukegan/best-christmas-activities` |  |  |  |
+| `/florida-events/gainesville/best-christmas-activities` | `/florida-events/gainesville/best-christmas-activities/this-weekend` (Gainesville) |  |  |
+| `/iowa-events/des-moines/best-christmas-activities` | `/iowa-events/des-moines/best-christmas-activities/this-weekend` (Des Moines) |  |  |
+| `/georgia-events/savannah/best-christmas-activities` | `/georgia-events/savannah/best-christmas-activities/this-weekend` (Savannah) |  |  |
+| `/california-events/sacramento/best-christmas-activities` | `/california-events/sacramento/best-christmas-activities/this-weekend` (Sacramento) |  |  |
+| `/missouri-events/st-louis/best-christmas-activities` | `/missouri-events/st-louis/best-christmas-activities/this-weekend` (St. Louis) |  |  |
+| `/missouri-events/springfield/best-christmas-activities` | `/missouri-events/springfield/best-christmas-activities/this-weekend` (Springfield) |  |  |
+| `/pennsylvania-events/pittsburgh/best-christmas-activities` | `/pennsylvania-events/pittsburgh/best-christmas-activities/this-weekend` (Pittsburgh) |  |  |
+| `/arkansas-events/little-rock/best-christmas-activities` | `/arkansas-events/little-rock/best-christmas-activities/this-weekend` (Little Rock) |  |  |
+| `/colorado-events/aurora/best-christmas-activities` | `/colorado-events/aurora/best-christmas-activities/this-weekend` (Aurora) |  |  |
+| `/illinois-events/waukegan/best-christmas-activities` | `/illinois-events/waukegan/best-christmas-activities/this-weekend` (Waukegan) |  |  |
 | `/virginia-events/roanoke/best-christmas-activities` |  |  |  |
 | `/north-carolina-events/durham/best-christmas-activities` |  |  |  |
 | `/alabama-events/birmingham/best-christmas-activities` |  |  |  |
