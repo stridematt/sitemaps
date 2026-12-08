@@ -226,5 +226,13 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
     assert.ok(!/ 3000w/.test(ah), "srcset never claims more than is served");
     const an = TR.trMuseumNextStop(ah, ap, T); assert.ok(an && an.includes('class="rtt-nx2"'), "next-stop box on the page");
     const r = await TR.trMuseumPhoto("/rtt/img/museum/am-dome-800.webp", req, null, {}); assert.equal(r.status, 302, "post photos are on the same route"); }
+  // Dec 8 2026: the Wilmington & Western page has no photo header yet, but gets the next-stop box and its schedule title
+  { const wp = "/museums/wilmington-and-western-railroad-delaware";
+    const W = P.replace(/train-museums-indiana/g, "train-museums-delaware").replace(/Hoosier Valley Railroad Museum/g, "Wilmington &amp; Western Railroad");
+    assert.equal(TR.trMuseumHero(W, wp, T), null, "no photos approved yet, no photo header");
+    const wn = TR.trMuseumNextStop(W, wp, T); assert.ok(wn && wn.includes('class="rtt-nx2"'), "next-stop box on the page");
+    const { MUSEUM_XMAS } = await import("../src/museum-xmas.js"), M = MUSEUM_XMAS[wp];
+    assert.ok(M.titles[0].replace("{year}", "2026").length <= 60 && /Schedule/.test(M.titles[0]) && /Schedule/.test(M.h1), "schedule leads, as people search it");
+    assert.ok(!/\$|—|–|!|magical/i.test(M.titles.join(" ") + M.h1 + M.lead), "no prices, dashes or exclamation marks"); }
   console.log("ok   museum header with credited R2 photos and breadcrumbs; next-stop box from the Worker"); }
 console.log("9 FareHarbor and museum link tests passed");
