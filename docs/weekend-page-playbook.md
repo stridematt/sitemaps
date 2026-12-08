@@ -87,8 +87,8 @@ time: see section 0b.
 12. **Check Google found it** (three days after launch): Search Console by day (section 7a) should show impressions on
    the new weekend address. On Dec 7 Google had seen only 2 of the 11 new weekend addresses three days after launch
    and was showing the guides, with stale weekend titles it wrote itself, for weekend searches. AGENTS.md says never to
-   request indexing; whether to make an exception for new weekend addresses is Matt's call (section 7). Until he
-   changes that rule, report what Search Console shows and stop there.
+   request indexing: agents never do it. Matt requests indexing himself (Dec 7), so give him the new weekend page and
+   guide addresses, weekend pages first, and report what Search Console shows.
 13. **Event-page titles for the city** (section 7c): the city's own event pages that Google shows a lot but nobody
    clicks get titles in the words people searched.
 14. **Search Console again a week later** through Supermetrics: the new address has impressions; the guide and the
@@ -306,12 +306,11 @@ All in `worker/src/index.js` unless noted. Search for these names:
   Dec 7 result: every pair 83% or more (was 67 to 78%).
 - Check Search Console through Supermetrics (`GW`, account `sc-domain:rallytakesthetrain.com`, report `STANDARD`, fields
   `page,query,impressions,clicks,position`, filter on both paths) for queries where both pages show.
-- **Never request indexing** (AGENTS.md safety rule). Open question for Matt (Dec 7): the 301 and the sitemap were slow
-  here. Three days after launch Google had impressions for only 2 of 11 new weekend pages and showed the guides for
-  weekend searches, with titles it wrote itself from the old cached pages ("Christmas Events in Salt Lake City This
-  Weekend: Dec 5 & 6"). If Matt allows an exception, it would be URL Inspection for the new weekend page first, then its
-  guide (about 10 requests a day for the whole site), never the old `/christmas-events/` addresses under the manual
-  action. Update this line and AGENTS.md together when he decides.
+- **Agents never request indexing** (AGENTS.md safety rule); Matt does it himself (Dec 7). The 301 and the sitemap were
+  slow here: three days after launch Google had impressions for only 2 of 11 new weekend pages and showed the guides
+  for weekend searches, with titles it wrote itself from the old cached pages ("Christmas Events in Salt Lake City This
+  Weekend: Dec 5 & 6"). So after a city's live check, hand Matt its new weekend page and guide addresses, weekend page
+  first. Never the old `/christmas-events/` addresses under the manual action.
 
 ### 7a. Search Console decides the names (Dec 7 2026)
 
@@ -521,7 +520,7 @@ After Matt merges (the deploy takes a few minutes; poll the page until the new m
 - **One-word names in descriptions**: a hook cut down to "Holiday" or "Lights" reads as no name. `mdHookName` only cuts
   when two or more real words remain; the description skips plain names.
 - **Google rewrites titles from H1s** that disagree with them: keep the H1 and the title in step (section 5).
-- **New addresses are slow to appear** in Google even with the 301 and the sitemap (section 7, open question for Matt).
+- **New addresses are slow to appear** in Google even with the 301 and the sitemap (Matt requests indexing himself; section 7).
 - **Don't change the user agent** to get past the site's 403: the permission check refuses it. Use Firecrawl, the
   browser, or the Squarespace host from the admin tab.
 - **FareHarbor start times need the offset**: a `startDate` without it is read as UTC (`hm()` with `L.off`).
