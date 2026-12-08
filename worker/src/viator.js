@@ -21,7 +21,7 @@ export function viatorHeaders(env) {
 }
 async function vPost(env, path, body, f) {
   const r = await f(`${API}${path}${path.includes("?") ? "&" : "?"}campaign-value=${VIATOR_CAMPAIGN}`, { method: "POST", headers: viatorHeaders(env), body: JSON.stringify(body) });
-  if (!r.ok) throw new Error(`viator ${path} ${r.status}`);
+  if (!r.ok) throw new Error(`viator ${path.split("?")[0]} ${r.status} ${(await r.text().catch(() => "")).replace(/\s+/g, " ").slice(0, 200)}`);
   return r.json();
 }
 async function vGet(env, path, f) {
@@ -110,7 +110,14 @@ export function viatorCities(wk, first = []) {
 
 /* Every 10 minutes the cron does at most one city that hasn't been searched for 20 hours, so the API sees a few calls
    at a time. New products go live with a check due now; products that left the search stay until their schedule empties. */
+// the last city run, kept in KV for /__rtt/offers/health (Dec 7 2026: the first live run showed nothing in the database
+// and Worker logs are not visible from here)
 export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
+  const r = await viatorRun(env, cities, now, f);
+  if (r && !r.idle && env.RTT_ASSETS) await env.RTT_ASSETS.put("viator:last", JSON.stringify({ at: new Date(now).toISOString(), ...r }), { expirationTtl: 7 * 86400 });
+  return r;
+}
+async function viatorRun(env, cities, now, f) {
   if (!env || !env.VIATOR_API_KEY || !env.OFFERS_DB || !env.RTT_ASSETS) return null;
   const kv = env.RTT_ASSETS, db = env.OFFERS_DB;
   for (const c of cities) {
