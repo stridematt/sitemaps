@@ -150,15 +150,20 @@ export async function offersFor(env, toks, place, kind, day, opt) {
     if (place && place.lat != null) { const r0 = opt.trains ? 1.2 : 0.7; sql += ` AND o.lat BETWEEN ?2 AND ?3 AND o.lng BETWEEN ?4 AND ?5`; b.push(place.lat - r0, place.lat + r0, place.lng - r0 * 1.4, place.lng + r0 * 1.4); }
     else { if (!toks.length) return []; toks.slice(0, 4).forEach((t, i) => { sql += ` AND (lower(o.name) LIKE ?${b.length + 1} OR lower(COALESCE(o.place,'')) LIKE ?${b.length + 1} OR lower(o.kinds) LIKE ?${b.length + 1})`; b.push(`%${t}%`); }); }
     if (!opt.trains && kind && /^(santa|lights|show|market|crafts|train)$/.test(kind)) { sql += ` AND (' ' || o.kinds || ' ') LIKE ?${b.length + 1}`; b.push(`% ${kind === "crafts" ? "craft" : kind} %`); }
-    sql += ` ORDER BY a.next_open LIMIT 40`;
-    const r = await db.prepare(sql).bind(...b).all();
-    let rows = (r.results || []).map((o) => ({ id: o.id, co: o.co || "", lo: o.lo > 0 ? o.lo : 0, cur: o.cur || "USD", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
+    // Dec 7 2026 (Matt: "I want them to show here"): FareHarbor and Viator are read separately, so a city full of
+    // FareHarbor listings cannot push every Viator tour past the row limit
+    const [r, rv] = await Promise.all([db.prepare(sql + ` AND o.provider <> 'viator' ORDER BY a.next_open LIMIT 40`).bind(...b).all(), db.prepare(sql + ` AND o.provider = 'viator' ORDER BY a.next_open LIMIT 12`).bind(...b).all()]);
+    let rows = [...(r.results || []), ...(rv.results || [])].map((o) => ({ id: o.id, co: o.co || "", lo: o.lo > 0 ? o.lo : 0, cur: o.cur || "USD", u: "/__rtt/book/" + encodeURIComponent(o.id), nm: o.name, place: o.place || "", price: o.price || (o.lo > 0 ? "From " + money(o.lo, o.cur) + (o.bs === "group" ? " per group" : "") : ""), d: o.nx || "", img: /^https:\/\//.test(o.img || "") ? o.img : /^[A-Za-z0-9_-]{8,64}$/.test(o.img || "") ? "https://cdn.filestackcontent.com/resize=width:160,height:160,fit:crop/" + o.img : "", dur: o.dur || "", mi: place && place.lat != null && o.lat != null ? Math.round(miles(place, o)) : null }));
     if (place && place.lat != null) rows.sort((a, b) => (a.mi ?? 1e9) - (b.mi ?? 1e9));
     // Dec 7 2026: FareHarbor experiences first (they book in our sheet), Viator tours after (they book on viator.com)
     rows.sort((a, b) => (/^viator:/.test(a.id) - /^viator:/.test(b.id)));
     // one per seller: several listings from one company are usually the same outing by age group or seat class
     const cos = new Set(opt.skip || []); rows = rows.filter((o) => { const c = o.co || o.id; if (cos.has(c) || cos.has(o.id)) return false; cos.add(c); return true; });
-    rows = rows.slice(0, 3); if (opt.keep) return rows;
+    // three cards: FareHarbor first, and the third goes to the best Viator tour when there is one (Viator fills any
+    // place FareHarbor leaves empty)
+    { const fh = rows.filter((o) => !/^viator:/.test(o.id)), vi = rows.filter((o) => /^viator:/.test(o.id)), nf = Math.min(fh.length, vi.length ? 2 : 3);
+      rows = [...fh.slice(0, nf), ...vi.slice(0, 3 - nf)]; }
+    if (opt.keep) return rows;
     return rows.map(({ co, ...o }) => o);
   } catch (e) { console.log("ss offers", e && e.message); return []; }
 }
