@@ -5,4 +5,4 @@
 - Scope: /museums/adirondack-railroad-utica-new-york (Squarespace post body, search title and H1 entry)
 - Files I will change: tools/museum-posts/adirondack-railroad-utica-new-york.*, worker/src/museum-xmas.js (this page's entry only), worker/test/
 - Files I will regenerate: none
-- Status: working
+- Status: PR open, post published (see PR)

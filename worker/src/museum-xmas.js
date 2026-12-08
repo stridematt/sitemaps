@@ -15,10 +15,10 @@
 export const MUSEUM_XMAS = {
   "/museums/adirondack-railroad-utica-new-york": {
     rides: ["ny-utica", "ny-utica-return-santa"],
-    titles: ["Adirondack Railroad Polar Express {year}: Utica Tickets", "Adirondack Railroad Polar Express {year}"],
-    h1: "Adirondack Railroad: The Polar Express from Utica ({year})",
-    lead: "The Adirondack Railroad's licensed Polar Express leaves Utica's Union Station for a two-hour evening with hot chocolate, the story and Santa on board.",
-    why: "No Search Console data yet for this page; the title names the railroad and the licensed ride people search for." },
+    titles: ["Adirondack Railroad {year}: Polar Express, Trips and Tickets", "Adirondack Railroad {year}: Polar Express from Utica", "Adirondack Railroad Polar Express {year}"],
+    h1: "Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake ({year})",
+    lead: "The Adirondack Railroad's Polar Express opens with a show in Utica's Union Station, then rides north with hot chocolate, cookies, the story and Santa.",
+    why: "Dec 8 2026, Search Console 90 days: 'adirondack railroad' (33 impressions, position 9.1) leads; 'adirondack scenic railroad schedule and prices' (5), 'adirondack railroad tickets price' and 'adirondack railroad tickets'; about 25 impressions across Polar Express Utica variants ('polar express utica', 'utica polar express', 'polar express adirondack railroad', 'the polar express utica ny'); 'thendara station', 'tupper lake train ride', 'old forge train ride', 'adirondack mountaineer train', 'big moose explorer train', 'tupper lake explorer train'. The title leads with the railroad, keeps the Polar Express, and adds trips and tickets; the H1 names Utica, Old Forge and Tupper Lake." },
   "/museums/age-of-steam-roundhouse-museum-sugarcreek-ohio": {
     rides: ["oh-sugarcreek"],
     titles: ["Age of Steam Roundhouse Tickets {year}: Santa Train", "Age of Steam Roundhouse {year}: Santa Train"],

@@ -119,6 +119,14 @@ console.log("ok   FareHarbor links open in a new tab and send fareharbor_paid_cl
       assert.match(on, /<h1 class="entry-title">Northern Central Railway of York: New Freedom Train Rides and the Santa Express \(20\d\d\)<\/h1>/, "H1");
       const d = (/<meta name="description" content="([^"]*)"/.exec(on) || [])[1] || ""; assert.ok(d.length <= 160 && /New Freedom train rides/.test(d) && !/\$\d/.test(d), "description: no prices"); }
     assert.ok(nx.titles.every((x) => !/\$\d/.test(x)), "no prices in the titles"); }
+  // Dec 8 2026: Adirondack Railroad, search title from Search Console ('adirondack railroad' leads, Polar Express kept)
+  { const ap = "/museums/adirondack-railroad-utica-new-york", ax = MUSEUM_XMAS[ap];
+    const pg = `<html><head><title>Old</title><meta name="description" content="old"/></head><body><h1 class="entry-title">Adirondack Railroad in Utica, Thendara and Tupper Lake, New York</h1><div class="rtt-post rtt-mu-page"><p class="rtt-post__lede">Old lede.</p></div></body></html>`;
+    const oa = TR.trMuseumXmas(pg, ap, T);
+    if (oa) { assert.match(oa, /<title>Adirondack Railroad 20\d\d: Polar Express, Trips and Tickets<\/title>/, "title leads with the railroad");
+      assert.match(oa, /<h1 class="entry-title">Adirondack Railroad: The Polar Express from Utica, and Every Trip to Old Forge and Tupper Lake \(20\d\d\)<\/h1>/, "H1");
+      const d = (/<meta name="description" content="([^"]*)"/.exec(oa) || [])[1] || ""; assert.ok(d.length <= 160 && /Union Station/.test(d) && !/\$\d/.test(d), "description: no prices"); }
+    assert.ok(ax.titles.every((x) => !/\$\d/.test(x)) && ax.lead.length <= 158, "no prices in the titles, the lead fits a description"); }
   // Dec 8 2026: the title H1 by its class even when another H1 comes first; Christmas questions on the end of the FAQ
   // (page and FAQPage), and Event schema when the page has none
   { const faq = `<h2 id="faq">Leadville: <em>2 questions riders ask</em></h2><div class="rtt-post__faq"><details id="faq-1"><summary>A?</summary><p>a</p></details><details id="faq-2"><summary>B?</summary><p>b</p></details></div>`;
