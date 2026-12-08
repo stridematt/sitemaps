@@ -11108,7 +11108,8 @@ var index_default = {
     try { out = await flagshipPlanPast(out, new URL(request.url).pathname); } catch (e) { }
     try { out = await flagshipBookAhead(out, new URL(request.url).pathname, env); } catch (e) { }
     try { out = await deadlineFix(out, new URL(request.url).pathname); } catch (e) { }
-    try { return noBotAnalytics(out); } catch (e) { return out; }
+    // only on the pages this Worker works on: Squarespace's own machinery and files stay untouched
+    try { const np = new URL(request.url).pathname; if (request.method !== "GET" || MD_BYPASS.test(np) || /\.[a-z0-9]{1,5}$/i.test(np)) return out; return noBotAnalytics(out); } catch (e) { return out; }
   },
   async serve(request, env, ctx) {
     try {
