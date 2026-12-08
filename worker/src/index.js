@@ -32,6 +32,7 @@ import { FLAGSHIP_PAGES } from "./flagship-pages.js";
 import { WK_CITIES } from "./wk-cities/index.js";
 import { viatorTick, viatorDestList, viatorRank } from "./viator.js";
 import VIATOR_DEST_FILE from "../../tools/offers/viator-destinations.json" with { type: "json" };
+import { viatorBannerAdd } from "./viator-banner.js";
 
 // src/heal.js
 var num = /* @__PURE__ */ __name((n) => Number(n).toLocaleString("en-US"), "num");
@@ -11355,13 +11356,17 @@ return await discover(request, await goLive(request, await slimLive(request, awa
           { const pp = normPath(new URL(req.url).pathname); if (EXT_PAGES.has(pp) || SHARED_MORE.has(pp)) { try { out = flagshipPrefetch(out); } catch (e) {} } }
           if (/^\/christmas-events\//.test(new URL(req.url).pathname) || MOVES.from.has(normPath(new URL(req.url).pathname))) { try { out = mdPerf(out); } catch (e) {} }
           // Dec 4 2026: city and event pages open Christmas Live on their own city ("Watch Christmas happen live in Encinitas")
+          let vbPlace = null;   // Dec 8 2026: the event's place, kept for the Viator banner below
           { const lp = normPath(new URL(req.url).pathname), op = MOVES.from.get(lp) || lp;
             if (/^\/christmas-events\/[a-z0-9-]+$/.test(op) && !/^\/christmas-events\/(category|tag)$/.test(op)) { try { const G = await getGlobe(ctx); let ex = null;
               // an event page: its place from the events database (name and coordinates), for the closest city with videos
               if (G && out.includes('id="rvx"') && env && env.EVENTS_DB) { try { ex = await env.EVENTS_DB.prepare("SELECT p.name AS name, p.lat AS lat, p.lng AS lng FROM pages pg JOIN events_v3 e ON e.event_id = pg.event_id JOIN places p ON p.place_id = e.place_id WHERE pg.slug = ?1 LIMIT 1").bind(op.split("/").pop()).first(); } catch (e) { ex = null; } }
-              out = livePage(out, op, G, ex || null); } catch (e) { console.log("live page", e && e.message); } } }
+              vbPlace = ex; out = livePage(out, op, G, ex || null); } catch (e) { console.log("live page", e && e.message); } } }
           // event pages: the journey rail, after the live card so "Watch it live" is one of its stops
           if (out.includes('id="rvx"')) { try { out = evAddRail(out); } catch (e) { console.log("event rail", e && e.message); } }
+          // Dec 8 2026 (Matt: "install a Viator banner on all Christmas events pages that are for individual events"): one
+          // Viator banner under the event card, linked to the event's own Viator destination (src/viator-banner.js)
+          if (out.includes('id="rvx"')) { try { out = viatorBannerAdd(out, VIATOR_DEST_FILE.destinations, vbPlace); } catch (e) { console.log("viator banner", e && e.message); } }
           // event pages (article#rvx): a way back to the city or today page the reader came from
           if (/^\/christmas-events\/[a-z0-9-]+\/?$/.test(new URL(req.url).pathname) && out.includes('id="rvx"') && !out.includes('id="rtt-ev-back"')) { const b = out.lastIndexOf("</body>"); if (b > 0) out = out.slice(0, b) + MD_EV_BACK + out.slice(b); }
           // the live page: a way back to the city or today page the reader came from
