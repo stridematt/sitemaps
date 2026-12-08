@@ -1793,6 +1793,222 @@ var TR_MPX_CSS = `<style id="rtt-mpx-css">
 .rtt-post.rtt-post .rtt-mpx a:focus-visible{outline:3px solid #f2c14e!important;outline-offset:2px}
 @media (max-width:520px){.rtt-mpx__tt{padding:18px 16px 14px}.rtt-mpx__top,.rtt-mpx__stub{padding-left:18px;padding-right:18px}.rtt-post.rtt-post p.rtt-mpx__addr{font-size:25px!important}.rtt-post.rtt-post .rtt-mpx h2.rtt-mpx__h{font-size:23px!important}}
 </style>`;
+// Dec 8 2026 (Matt: "make a header with images ... get from their website and make sure to credit them. use
+// breadcrumbs to link the page through the train museum hierarchy"). The museum's own photos, fetched once from its
+// website, stored in R2 (TR_PHOTOS, museum/<key>-<size>) and served at /rtt/img/museum/. The railroad agreed to the use;
+// every photo is credited on the page and in the structured data. Only real museum photos, no stock pictures.
+var TR_MPHOTO_PATH = "/rtt/img/museum/";
+var MUSEUM_HERO = {
+  "/museums/hoosier-valley-railroad-museum-north-judson-indiana": {
+    credit: { name: "Hoosier Valley Railroad Museum", url: "https://www.hoosiervalley.org/" },
+    photos: [
+      { key: "hoosier-valley-kankakee-bridge", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/8616/8834/8600/DM_and_IR_814_Crossing_Kankakee_River.jpg",
+        alt: "Duluth, Missabe and Iron Range diesel No. 814 pulling a passenger car across the Kankakee River bridge at English Lake, trees reflected in the water", cap: "Crossing the Kankakee River at English Lake" },
+      { key: "hoosier-valley-erie-310", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/1616/8834/7383/Erie_Lackawanna_310_Crossing_Mulberry.jpg",
+        alt: "Erie Lackawanna locomotive 310, yellow and maroon, crossing Mulberry Street in North Judson at a railroad crossing sign", cap: "Erie Lackawanna 310 on Mulberry Street" },
+      { key: "hoosier-valley-grasselli", w: 1600, h: 900, src: "https://www.hoosiervalley.org/application/files/1316/8903/0803/Grasselli_Tower_with_BL2.jpg",
+        alt: "The green Grasselli interlocking tower beside a blue and white BL2 diesel locomotive and a signal mast", cap: "Grasselli Tower" },
+      { key: "hoosier-valley-depot", w: 1200, h: 630, src: "https://www.hoosiervalley.org/application/files/9916/8607/6401/North_Judson_Depot_05.jpg",
+        alt: "The gray North Judson depot, built in 1999, with a railroad signal and the museum tracks in front", cap: "The North Judson depot" },
+    ],
+  },
+};
+var TR_MPHOTOS = new Map();
+for (const p of Object.keys(MUSEUM_HERO)) for (const ph of MUSEUM_HERO[p].photos) TR_MPHOTOS.set(ph.key, { ...ph, credit: MUSEUM_HERO[p].credit.name });
+function trMphotoUrl(key, size, abs) { return `${abs ? TR_SITE : ""}${TR_MPHOTO_PATH}${key}-${size}.${size === "og" ? "jpg" : "webp"}`; }
+async function trMuseumPhoto(path, request, ctx, env) {
+  const m = path.slice(TR_MPHOTO_PATH.length).match(/^([a-z0-9-]+)-(800|1600|og)\.(webp|jpg)$/);
+  const ph = m && TR_MPHOTOS.get(m[1]);
+  if (!ph || (m[2] === "og") !== (m[3] === "jpg")) return new Response("Not found", { status: 404 });
+  const key = `museum/${m[1]}-${m[2]}.${m[3]}`, r2 = env && env.TR_PHOTOS, type = m[3] === "jpg" ? "image/jpeg" : "image/webp";
+  const ok = (body, how) => new Response(request.method === "HEAD" ? null : body, { headers: { "content-type": type, "cache-control": "public, max-age=31536000, immutable", "x-rtt-img": how, "access-control-allow-origin": "*" } });
+  try { if (r2) { const o = await r2.get(key); if (o) return ok(o.body, "r2"); } } catch (e) { }
+  try {
+    if (!env || !env.IMAGES) throw new Error("no images binding");
+    const up = await fetch(ph.src, { headers: { "user-agent": "Mozilla/5.0 (compatible; RallyTakesTheTrain/1.0; +https://www.rallytakesthetrain.com)" } });
+    if (!up.ok || !up.body) throw new Error("source " + up.status);
+    const tf = m[2] === "og" ? { width: 1200, height: 630, fit: "cover" } : { width: Math.min(+m[2], ph.w || 1600), fit: "scale-down" };
+    const out = await env.IMAGES.input(up.body).transform(tf).output({ format: type, quality: m[2] === "og" ? 82 : 78 });
+    const buf = await out.response().arrayBuffer();
+    if (!buf || buf.byteLength < 500) throw new Error("empty");
+    const put = r2 ? r2.put(key, buf, { httpMetadata: { contentType: type }, customMetadata: { source: ph.src, credit: ph.credit } }).catch(() => { }) : null;
+    if (put) { if (ctx && ctx.waitUntil) ctx.waitUntil(put); else await put; }
+    return ok(buf, "made");
+  } catch (e) {
+    console.log("museum photo", key, e && e.message);
+    return new Response(null, { status: 302, headers: { location: ph.src, "cache-control": "public, max-age=300", "x-rtt-img": "fallback" } });
+  }
+}
+// the header: breadcrumbs from Home down the museum hierarchy, the title, the updated line, the museum's next train,
+// then the photos with the credit. Replaces Squarespace's date and author line; the post's own crumb, date line and
+// tags leave the body (the crumb stays, hidden, for the site scripts that read it)
+function trMuseumHero(html, path, T) {
+  const H = MUSEUM_HERO[path]; if (!H || !html || html.includes('class="rtt-mh"')) return null;
+  const top = html.indexOf('<div class="blog-item-top-wrapper">'); if (top < 0) return null;
+  const blk = trMpxBlock(html, top); if (!blk) return null;
+  const h1 = html.slice(blk[0], blk[1]).match(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/); if (!h1) return null;
+  const E = trEsc, txt = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&middot;/g, "\u00b7").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const crumb = (html.match(/<nav class="rtt-mp-crumb"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || "";
+  const links = [...crumb.matchAll(/<a href="([^"]*)">([\s\S]*?)<\/a>/g)].map((m) => [m[1], txt(m[2])]);
+  const here = txt((crumb.match(/<li aria-current="page">([\s\S]*?)<\/li>/) || [])[1]) || txt(h1[2]);
+  const trail = [["/", "Home"], ...links.map(([h, t]) => [h, /^train museums$/i.test(t) ? "Train museums" : t])];
+  const meta = txt((html.match(/<p class="rtt-post__meta">([\s\S]*?)<\/p>/) || [])[1]).split(/\s*\u00b7\s*/).filter(Boolean);
+  const place = meta.find((x) => !/^updated|min read$/i.test(x)) || "";
+  const upd = (meta.find((x) => /^updated /i.test(x)) || "").replace(/^updated /i, "");
+  const iso = (() => { const d = new Date(upd + " 12:00 UTC"); return isNaN(d) ? "" : d.toISOString().slice(0, 10); })();
+  // reading time from the article as it now stands
+  const a0 = html.indexOf('<div class="rtt-post'), a1 = html.indexOf('<script type="application/ld+json">', a0);
+  const words = a0 > 0 ? html.slice(a0, a1 > a0 ? a1 : undefined).replace(/<(script|style)\b[\s\S]*?<\/\1>/g, " ").replace(/<[^>]+>/g, " ").split(/\s+/).filter((w) => /\w/.test(w)).length : 0;
+  const mins = words ? Math.max(3, Math.round(words / 230)) : 0;
+  // the museum's next train, from the trains data
+  let now = "";
+  const rides = ((typeof MUSEUM_XMAS !== "undefined" && MUSEUM_XMAS[path] && MUSEUM_XMAS[path].rides) || []).map((id) => T && T.byId && T.byId.get(id)).filter(Boolean);
+  for (const t of rides) {
+    const d = trLocal(t.tz).day; if (trDayState(t, d) === "ended" || t.status === "cancelled") continue;
+    const n = trNextRun(t, d); if (!n || !t.exact) continue;
+    const nm = trShortName(t).replace(/^Magical /, "").replace(/ at .*$/, "");
+    now = `<p class="rtt-mh__now"><i aria-hidden="true"></i><a href="${html.includes('id="trains"') ? "#trains" : E(t.page)}">${E(nm)}: next train ${n === d ? "today" : E(trDateLong(n))}</a></p>`;
+    break;
+  }
+  const ph = H.photos, cr = H.credit;
+  const tile = (p, i) => `<div class="rtt-mh__t rtt-mh__t--${i}"><img src="${trMphotoUrl(p.key, i ? 800 : 1600)}" srcset="${trMphotoUrl(p.key, 800)} 800w, ${trMphotoUrl(p.key, 1600)} ${p.w}w" sizes="${i ? "(min-width: 900px) 300px, 33vw" : "(min-width: 900px) 760px, 100vw"}" width="${p.w}" height="${p.h}" alt="${E(p.alt)}"${i ? ' loading="lazy"' : ' fetchpriority="high"'} decoding="async"><span class="rtt-mh__cap">${E(p.cap)}</span></div>`;
+  const hero = `<header class="rtt-mh" data-ke-skip>`
+    + `<nav class="rtt-mh__crumb" aria-label="Breadcrumb"><ol>${trail.map(([h, t]) => `<li><a href="${E(h)}">${E(t)}</a></li>`).join("")}<li aria-current="page">${E(here)}</li></ol></nav>`
+    + `<h1${h1[1].replace(/\bentry-title--large\b/, "rtt-mh__h")}>${h1[2]}</h1>`
+    + `<p class="rtt-mh__meta">${place ? `<span>${E(place)}</span>` : ""}${upd ? `<span>Updated ${iso ? `<time datetime="${iso}">${E(upd)}</time>` : E(upd)}</span>` : ""}${mins ? `<span>${mins} min read</span>` : ""}</p>`
+    + now
+    + `<figure class="rtt-mh__fig"><div class="rtt-mh__grid rtt-mh__grid--${ph.length}">${ph.map(tile).join("")}</div>`
+    + `<figcaption class="rtt-mh__credit">Photos courtesy of the <a href="${E(cr.url)}" target="_blank" rel="noopener">${E(cr.name)}<span class="rtt-sr"> (opens in a new tab)</span></a></figcaption></figure>`
+    + `</header>`;
+  let out = html.slice(0, blk[0]) + hero + html.slice(blk[1]);
+  out = out.replace(/<p class="rtt-post__meta">[\s\S]*?<\/p>/, "").replace(/<p class="rtt-mu-badges">[\s\S]*?<\/p>/, "");
+  // the share picture: the museum's lead photo, cropped to 1200 by 630
+  const og = trMphotoUrl(ph[0].key, "og", true);
+  out = out.replace(/(<meta (?:property="og:image"|name="twitter:image"|itemprop="image"|itemprop="thumbnailUrl") content=")[^"]*/g, (m, k) => k + og)
+    .replace(/(<meta property="og:image:width" content=")\d+/, "$11200").replace(/(<meta property="og:image:height" content=")\d+/, "$1630");
+  if (!/<meta property="og:image:alt"/.test(out)) out = out.replace("</head>", () => `<meta property="og:image:alt" content="${E(ph[0].alt)}"><meta name="twitter:image:alt" content="${E(ph[0].alt)}"></head>`);
+  // the photos in the structured data, on the museum, credited
+  const url = TR_SITE + path, org = { "@type": "Organization", name: cr.name, url: cr.url };
+  const imgs = ph.map((p) => ({ "@type": "ImageObject", "@id": `${url}#photo-${p.key}`, contentUrl: trMphotoUrl(p.key, 1600, true), url: trMphotoUrl(p.key, 1600, true), width: Math.min(1600, p.w), height: Math.round(p.h * Math.min(1600, p.w) / p.w), caption: p.cap, description: p.alt, creditText: cr.name, creator: org, copyrightHolder: org, copyrightNotice: `Photo courtesy of the ${cr.name}` }));
+  const ld = { "@context": "https://schema.org", "@graph": [{ "@id": `${url}#museum`, image: imgs.map((i) => ({ "@id": i["@id"] })), photo: imgs.map((i) => ({ "@id": i["@id"] })) }, ...imgs] };
+  out = out.replace("</head>", () => `<link rel="preload" as="image" href="${trMphotoUrl(ph[0].key, 1600)}" imagesrcset="${trMphotoUrl(ph[0].key, 800)} 800w, ${trMphotoUrl(ph[0].key, 1600)} ${ph[0].w}w" imagesizes="(min-width: 900px) 760px, 100vw" fetchpriority="high">${TR_MH_CSS}<script type="application/ld+json" id="rtt-mh-ld">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script></head>`);
+  return out;
+}
+var TR_MH_CSS = `<style id="rtt-mh-css">
+.rtt-mh{--ink:#2b2622;--mute:#6f6259;--rule:#e7dccb;--coral:#b8443a;--night:#1b252d;--go:#2f9e63;box-sizing:border-box;margin:0 0 30px;color:var(--ink);font-family:"Nunito",-apple-system,"Segoe UI",sans-serif}
+.rtt-mh *{box-sizing:border-box}
+.rtt-post .rtt-mp-crumb{display:none!important}
+.rtt-mh__crumb ol{list-style:none!important;display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;margin:0 0 18px!important;padding:0!important;font-size:14px;font-weight:700;line-height:1.5}
+.rtt-mh__crumb li{margin:0!important;padding:0!important;color:var(--mute)}
+.rtt-mh__crumb li::before{content:none}
+.rtt-mh__crumb li+li::before{content:"/";display:inline-block;margin:0 9px;color:#c9bfb5;font-weight:400}
+.rtt-mh__crumb a{color:var(--coral)!important;text-decoration:none!important;border-bottom:1px solid transparent}
+.rtt-mh__crumb a:hover{border-bottom-color:currentColor}
+.rtt-mh__crumb a:focus-visible,.rtt-mh__credit a:focus-visible,.rtt-mh__now a:focus-visible{outline:3px solid #f2b84b;outline-offset:2px;border-radius:2px}
+.rtt-mh h1.rtt-mh__h{margin:0!important;font-family:"Fraunces",Georgia,serif!important;font-weight:600!important;font-size:clamp(32px,4.6vw,52px)!important;line-height:1.06!important;letter-spacing:-.02em!important;color:var(--ink)!important;text-wrap:balance;max-width:20ch}
+.rtt-mh__meta{display:flex;flex-wrap:wrap;gap:4px 0;overflow:hidden;margin:16px 0 0!important;font-size:15px!important;line-height:1.5!important;color:var(--mute)!important;font-variant-numeric:tabular-nums}
+.rtt-mh__meta span{position:relative;margin-right:23px}.rtt-mh__meta span::before{content:"";position:absolute;left:-14px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#c9bfb5}
+.rtt-mh__now{display:flex;align-items:center;gap:10px;margin:14px 0 0!important;font-size:15.5px!important;font-weight:700;line-height:1.4!important}
+.rtt-mh__now i{flex:none;width:10px;height:10px;border-radius:50%;background:var(--go);box-shadow:0 0 0 4px rgba(47,158,99,.18)}
+.rtt-mh__now a{color:var(--ink)!important;text-decoration:underline!important;text-decoration-color:rgba(43,38,34,.3)!important;text-underline-offset:4px}
+.rtt-mh__fig{container-type:inline-size;width:min(1180px,calc(100vw - 32px));margin:28px 0 0 calc((100% - min(1180px,calc(100vw - 32px))) / 2)!important;padding:0!important}
+.rtt-mh__grid{display:grid;gap:6px;grid-template-columns:repeat(3,1fr);grid-template-areas:"a a a" "b c d"}
+.rtt-mh__t{position:relative;overflow:hidden;background:#e9e1d4;margin:0}
+.rtt-mh__t--0{grid-area:a;aspect-ratio:16/9}.rtt-mh__t--1{grid-area:b}.rtt-mh__t--2{grid-area:c}.rtt-mh__t--3{grid-area:d}
+.rtt-mh__t:not(.rtt-mh__t--0){aspect-ratio:1}
+.rtt-mh__t img{position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;object-fit:cover;display:block;margin:0!important}
+.rtt-mh__cap{position:absolute;left:0;right:0;bottom:0;padding:28px 14px 11px;background:linear-gradient(transparent,rgba(15,12,10,.62));color:#fff;font-size:13px;font-weight:700;line-height:1.3;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.rtt-mh__t:not(.rtt-mh__t--0) .rtt-mh__cap{display:none}
+@container (min-width:760px){
+.rtt-mh__grid{grid-template-columns:2.15fr 1fr 1fr;grid-template-rows:1fr 1fr;grid-template-areas:"a b b" "a c d";height:min(500px,44cqi)}
+.rtt-mh__t,.rtt-mh__t:not(.rtt-mh__t--0){aspect-ratio:auto}
+.rtt-mh__t:not(.rtt-mh__t--0) .rtt-mh__cap{display:block;padding:24px 12px 9px;font-size:12.5px}
+.rtt-mh__t--0{border-radius:6px 0 0 6px}.rtt-mh__t--1{border-radius:0 6px 0 0}.rtt-mh__t--3{border-radius:0 0 6px 0}}
+@container (max-width:759px){.rtt-mh__t--0{border-radius:6px 6px 0 0}.rtt-mh__t--1{border-radius:0 0 0 6px}.rtt-mh__t--3{border-radius:0 0 6px 0}}
+.rtt-mh__credit{margin:10px 0 0!important;font-size:13px!important;line-height:1.45!important;color:var(--mute)!important;text-align:right}
+.rtt-mh__credit a{color:inherit!important;font-weight:700;text-decoration:underline!important;text-underline-offset:3px}
+.blog-item-wrapper .blog-item-top-wrapper{display:none}
+</style>`;
+// the box after the article, in place of the site script's "Keep exploring" list (rtt-ns-js), which read the nearby
+// list in the browser and linked the old /blog Christmas train posts. Drawn here from the same nearby list, as a line
+// of stations by distance, plus the Christmas trains still running near the museum (the trains data, so it changes
+// with the season and drops off when they end), the state's guides, and the teachers' lesson plans line folded in.
+function trMuseumNextStop(html, path, T) {
+  if (!TR_MPX_ON.has(path) || !html || html.includes('class="rtt-nx2"')) return null;
+  const si = html.search(/<script id="rtt-ns-js"[^>]*>/); if (si < 0) return null;
+  const se = html.indexOf("</script>", si); if (se < 0) return null;
+  const E = trEsc, txt = (h) => String(h || "").replace(/<[^>]+>/g, "").replace(/&middot;/g, "\u00b7").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+  const crumb = (html.match(/<nav class="rtt-mp-crumb"[^>]*>([\s\S]*?)<\/nav>/) || [])[1] || "";
+  const stA = crumb.match(/<a href="\/museums\/train-museums-([a-z-]+)">([\s\S]*?)<\/a>/), stSlug = stA ? stA[1] : "", stName = stA ? txt(stA[2]) : "";
+  const town = txt((crumb.match(/<a href="[^"]*#city-[^"]*">([\s\S]*?)<\/a>/) || [])[1]);
+  const here = txt((crumb.match(/<li aria-current="page">([\s\S]*?)<\/li>/) || [])[1]);
+  const ST = Object.fromEntries(Object.entries(TR_STATE_NAMES));
+  const near = [...((html.match(/<ul class="rtt-mp-near"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || "").matchAll(/<a href="([^"]+)"><b>([\s\S]*?)<\/b><span>([\s\S]*?)<\/span><\/a>/g)].map((m) => {
+    const s = txt(m[3]), mi = (s.match(/(\d+)\s*mi\b/) || [])[1], pl = s.split(/\s*\u00b7\s*/)[0].replace(/, ([A-Z]{2})$/, (x, c) => `, ${ST[c] || c}`);
+    return { href: m[1], name: txt(m[2]), place: pl, mi: mi ? +mi : null };
+  }).slice(0, 5);
+  if (!near.length) return null;
+  // Christmas trains still running near the museum, the museum's own left out (its board is up the page)
+  const own = new Set(((typeof MUSEUM_XMAS !== "undefined" && MUSEUM_XMAS[path] && MUSEUM_XMAS[path].rides) || []));
+  const g = html.match(/"latitude":\s*(-?[\d.]+),\s*"longitude":\s*(-?[\d.]+)/), at = g ? { lat: +g[1], lng: +g[2] } : null;
+  let xm = [];
+  if (at && T && T.uniq) xm = T.uniq.filter((t) => !own.has(t.id) && t.status !== "cancelled" && t.status !== "postponed" && t.page && trDayState(t, trLocal(t.tz).day) !== "ended")
+    .map((t) => [t, trMiles(at, t)]).filter((x) => x[1] <= 120).sort((a, b) => a[1] - b[1]).slice(0, 3).map(([t, mi]) => {
+      const d = trLocal(t.tz).day, n = trNextRun(t, d);
+      return { href: t.page, name: trShortName(t).replace(/^Magical /, ""), place: `${String(t.town || "").split(" to ")[0]}, ${trStateName(t)}`, mi: Math.round(mi), next: n && t.exact ? (n === d ? "Next train today" : `Next train ${trDateLong(n)}`) : trSpan(t) ? `Runs ${trSpan(t)}` : "", bk: trBk(t) };
+    });
+  const from = town || here || "here";
+  const stop = (x) => `<li><span class="rtt-nx2__mi">${x.mi != null ? `${x.mi}<small> mi</small>` : ""}</span><a href="${E(x.href)}"><b>${E(x.name)}</b><span>${E(x.place)}</span></a></li>`;
+  const guides = [stSlug && [`/museums/train-museums-${stSlug}`, `Every train museum in ${stName}`], stSlug && [`${TR_HUB}/${stSlug}`, `Christmas train rides in ${stName}`], stSlug && [`/christmas-events/${stSlug}`, `Christmas events for kids in ${stName}`], ["/train-museums", "Train museums in every state"]].filter(Boolean);
+  const box = `<nav class="rtt-nx2" id="rtt-ns" aria-labelledby="rtt-nx2-h" data-ke-skip>`
+    + `<h2 class="rtt-nx2__h" id="rtt-nx2-h">Next stops from ${E(from)}</h2>`
+    + `<p class="rtt-nx2__p">More train museums down the line, nearest first. Distances are approximate.</p>`
+    + `<ol class="rtt-nx2__line" role="list"><li class="rtt-nx2__here"><span class="rtt-nx2__mi"></span><p><b>${E(here || "This museum")}</b><span>You are here</span></p></li>${near.map(stop).join("")}</ol>`
+    + (xm.length ? `<h3 class="rtt-nx2__h3">Christmas trains still running nearby</h3><ul class="rtt-nx2__xm" role="list">${xm.map((x) => `<li><a href="${E(x.href)}"><b>${E(x.name)}</b><span>${E(x.place)}, ${x.mi} mi${x.next ? `. ${E(x.next)}` : ""}</span>${x.bk ? `<em>Book instantly</em>` : ""}</a></li>`).join("")}</ul>` : "")
+    + `<ul class="rtt-nx2__more" role="list">${guides.map(([h, t]) => `<li><a href="${E(h)}">${E(t)}</a></li>`).join("")}</ul>`
+    + `<p class="rtt-nx2__teach"><a href="/for-educators">Teachers: 43 free lesson plans</a> from Pre-K to 5th grade, built on the picture book <i>Rally Takes the Train</i>, that take children from storytime to museums like these.</p>`
+    + `</nav>`;
+  let out = html.slice(0, si) + box + html.slice(se + 9);
+  out = out.replace(/<!-- Teachers: free lesson plans[^>]*-->\s*<aside class="rte-teach"[\s\S]*?<\/aside>/, "");
+  return out.replace("</head>", () => TR_NX2_CSS + "</head>");
+}
+var TR_NX2_CSS = `<style id="rtt-nx2-css">
+.item-pagination{display:none!important}
+.rtt-nx2{--ink:#2b2622;--paper:#fffaf1;--rule:#e7dccb;--mute:#6f6259;--coral:#b8443a;--night:#1b252d;box-sizing:border-box;max-width:720px;margin:40px auto 36px;padding:clamp(22px,4vw,34px);background:var(--paper);border:1px solid var(--rule);border-radius:10px;color:var(--ink);font-family:"Nunito",-apple-system,"Segoe UI",sans-serif;text-align:start}
+.rtt-nx2 *{box-sizing:border-box}
+.rtt-nx2 :is(h2,h3,p,ol,ul,li){margin:0!important;padding:0!important;letter-spacing:normal!important;text-transform:none!important}
+.rtt-nx2 :is(ol,ul){list-style:none!important}.rtt-nx2 li::before,.rtt-nx2 li::marker{content:none!important}
+.rtt-nx2 .rtt-nx2__h{font:600 clamp(24px,3.6vw,31px)/1.12 "Fraunces",Georgia,serif!important;letter-spacing:-.015em!important;color:var(--ink)!important;text-wrap:balance}
+.rtt-nx2 .rtt-nx2__p{margin-top:8px!important;font-size:15px!important;line-height:1.5!important;color:var(--mute)!important}
+.rtt-nx2 .rtt-nx2__line{position:relative;margin-top:22px!important}
+.rtt-nx2__line::before{content:"";position:absolute;left:73px;top:14px;bottom:14px;width:4px;background:repeating-linear-gradient(180deg,var(--ink) 0 2px,transparent 2px 9px),linear-gradient(var(--ink),var(--ink)) center/2px 100% no-repeat;opacity:.85}
+.rtt-nx2__line li{position:relative;display:grid;grid-template-columns:56px 34px minmax(0,1fr);align-items:center}
+.rtt-nx2__line li::after{content:"";position:absolute;left:68px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:var(--paper);border:3px solid var(--ink)}
+.rtt-nx2__line li.rtt-nx2__here::after{background:var(--coral);border-color:var(--coral);box-shadow:0 0 0 4px rgba(184,68,58,.18)}
+.rtt-nx2__mi{grid-column:1;text-align:right;font:600 21px/1 "Fraunces",Georgia,serif;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rtt-nx2__mi small{font:700 12px/1 "Nunito",sans-serif;color:var(--mute)}
+.rtt-nx2__line li>a,.rtt-nx2__line li>p{grid-column:3;display:flex;flex-direction:column;gap:2px;padding:12px 12px!important;margin:2px 0!important;border-radius:6px;text-decoration:none!important;color:var(--ink)!important}
+.rtt-nx2__line li>a:hover{background:#f4eadb}
+.rtt-nx2__line b{font-size:16.5px;font-weight:800;line-height:1.3}
+.rtt-nx2__line li>a b{text-decoration:underline;text-decoration-color:rgba(43,38,34,.25);text-underline-offset:3px}
+.rtt-nx2__line li>a:hover b{text-decoration-color:currentColor}
+.rtt-nx2__line span:not(.rtt-nx2__mi){font-size:14px;line-height:1.35;color:var(--mute)}
+.rtt-nx2__here span:not(.rtt-nx2__mi){color:var(--coral)!important;font-weight:700}
+.rtt-nx2 .rtt-nx2__h3{margin-top:28px!important;padding-top:22px!important;border-top:1px solid var(--rule);font:600 20px/1.2 "Fraunces",Georgia,serif!important;color:var(--ink)!important}
+.rtt-nx2 .rtt-nx2__xm{display:grid;gap:8px;margin-top:14px!important}
+.rtt-nx2__xm a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:13px 15px;background:var(--night);border-radius:6px;color:#fff!important;text-decoration:none!important}
+.rtt-nx2__xm a:hover{background:#26333d}
+.rtt-nx2__xm b{grid-column:1;font-size:16px;font-weight:800;line-height:1.3}
+.rtt-nx2__xm span{grid-column:1;font-size:14px;line-height:1.4;color:#c3ccd2}
+.rtt-nx2__xm em{grid-column:2;grid-row:1/span 2;font-style:normal;font-size:12.5px;font-weight:800;padding:6px 9px;border-radius:4px;background:#ee7b6c;color:#1b1512;white-space:nowrap}
+.rtt-nx2 .rtt-nx2__more{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px!important;padding-top:22px!important;border-top:1px solid var(--rule)}
+.rtt-nx2__more a{display:inline-flex;align-items:center;min-height:42px;padding:9px 14px;border:1.5px solid var(--ink);border-radius:6px;font-size:14.5px;font-weight:800;line-height:1.2;color:var(--ink)!important;text-decoration:none!important;background:#fff}
+.rtt-nx2__more a:hover{background:var(--ink);color:#fff!important}
+.rtt-nx2 .rtt-nx2__teach{margin-top:20px!important;font-size:14.5px!important;line-height:1.55!important;color:var(--mute)!important}
+.rtt-nx2__teach a{color:var(--coral)!important;font-weight:800;text-decoration:underline!important;text-underline-offset:3px}
+.rtt-nx2 a:focus-visible{outline:3px solid #f2b84b;outline-offset:2px}
+@media (max-width:480px){.rtt-nx2__line li{grid-template-columns:44px 30px minmax(0,1fr)}.rtt-nx2__line::before{left:57px}.rtt-nx2__line li::after{left:52px}.rtt-nx2__mi{font-size:18px}}
+</style>`;
 var TR_MX_CSS = `<style id="rtt-mx-css">
 .rtt-mx .rtt-tr-sr,.rtt-mxs .rtt-tr-sr{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
 .rtt-mx{margin:18px 0 26px;padding:20px 18px 14px;border-radius:20px;background:#fbf3e6;border:2px solid #f2c14e}
@@ -5765,7 +5981,7 @@ async function trainsLayer(request, res, ctx, env) {
     try {
       if (isBy) { out = trDiet(trAddNextUp(trByStateLayer(html, T))); kind = "bystate"; }
       else if (isHome) { out = trHomeLayer(html, T); kind = "home"; }
-      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } kind = out ? "museum" : ""; }
+      else if (isMu) { out = MUSEUM_XMAS[path] ? trMuseumXmas(html, path, T) : null; if (!out) out = trMuseumTrains(html, path, T); if (!out) out = trMuseumLayer(html, path, T, trLocal("America/Chicago").day); { const p2 = trMuseumPanel(out || html, path); if (p2) out = p2; } try { const p3 = trMuseumHero(out || html, path, T); if (p3) out = p3; } catch (e) { console.log("museum hero", e && e.message); } try { const p4 = trMuseumNextStop(out || html, path, T); if (p4) out = p4; } catch (e) { console.log("museum next stop", e && e.message); } kind = out ? "museum" : ""; }
       else if (g) { out = trBuyAssets(trDiet(await trGuideLayer(html, g[1], T, env))); kind = "guide"; }
       else if (isHub) { out = trBuyAssets(trDiet(trAddNextUp(trHubLayer(html, T)))); kind = "hub"; }
       else if (isKids) { let k = html; try { k = trKidsAudience(html); } catch (e) { k = html; } try { k = trKidsNoBook(k); } catch (e) { } try { k = trKidsBelowGlobe(k, await trKindCounts(env), T); } catch (e) { console.log("below globe", e && e.message); } out = trKidsLayer(k, T) || (k !== html ? k : null); kind = "kids"; }
@@ -5878,4 +6094,4 @@ function trWeekendNearHtml(pl, T, days, o = {}) {
 ${m ? `<a class="rtt-tr__all" href="${trMetroUrl(m)}" data-wk-trains><span>Every Christmas train near ${trEsc(m.short)}, with drive times</span><span aria-hidden="true">→</span></a>` : ""}</section>`;
 }
 export { trWeekendNearHtml };
-export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK, trMuseumPanel };
+export { trMuseumXmas, trMuseumTrains, TR_FH_TRACK, trMuseumPanel, trMuseumHero, trMuseumNextStop, trMuseumPhoto, TR_MPHOTO_PATH, MUSEUM_HERO };

@@ -4,7 +4,7 @@ import { hubAdsLean } from "./hubads.js";
 import { BK_TRACK } from "./bktrack.js";
 import { livePage, getGlobe, liveFor, LIVE_CSS, liveGifts, homeFind } from "./livelink.js";
 import { HUB_SEARCH_JS, xfHash, XN_Z3, geoShard, hubHouseAdUp, hubMapTop, hubMapLand } from "./hubsearch.js";
-import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK } from "./trains.js";
+import { trainsRoute, trainsLayer, trSitemapIndex, trEventRedirect, trEventLinks, getTrains, trLocal, trWeekend, trGoodFallback, trWeekendNearHtml, trFhTick, TR_FH_TRACK, trMuseumPhoto, TR_MPHOTO_PATH } from "./trains.js";
 var __defProp = Object.defineProperty;
 var __name = (target, value) => __defProp(target, "name", { value, configurable: true });
 import { runScheduler, schedulerStatus, STATUS_PATH } from "./scheduler.js";
@@ -10865,6 +10865,7 @@ async function handle(request, ctx, env) {
   if (path === STATUS_PATH) return schedulerStatus(env || {});
   if (path === "/ad-free") return serveAdFree(request);
   if (path.startsWith(LIVE_THUMB)) return serveLiveThumb(path, request, ctx, env);
+  if (path.startsWith(TR_MPHOTO_PATH)) return trMuseumPhoto(path, request, ctx, env);
   if (LLMS[path]) return serveLlms(path, request, ctx, env);
   if (isSitemapPath(path)) return moveXml(await serveSitemap(path, request, ctx, env));
   // Dec 2 2026: a moved city page (NYC) keeps its plain-text copy for AI readers at the new address; the old .md
@@ -11465,6 +11466,8 @@ var index_default = {
       if (du.pathname.startsWith(LIVE_THUMB) && (request.method === "GET" || request.method === "HEAD")) return await serveLiveThumb(du.pathname, request, ctx, env);
       // Dec 8 2026: pictures for the Worker's own event pages, kept in R2 (extra-events.js)
       if (du.pathname.startsWith(EXTRA_IMG_PATH) && (request.method === "GET" || request.method === "HEAD")) return await serveExtraImg(du.pathname, request, env);
+      // Dec 8 2026: museum photos from the museum's own site, kept in R2 (trains.js trMuseumPhoto)
+      if (du.pathname.startsWith(TR_MPHOTO_PATH) && (request.method === "GET" || request.method === "HEAD")) return await trMuseumPhoto(du.pathname, request, ctx, env);
       // Create Your Christmas: the planner core (src/plan.js)
       if (du.pathname === PLAN_EV_PATH && request.method === "GET") return await planEvJson(du, env, ctx);
       if (du.pathname.startsWith("/rtt/plan/") && (request.method === "GET" || request.method === "HEAD")) return planAsset(du.pathname, request.method) || new Response("Not found", { status: 404 });
