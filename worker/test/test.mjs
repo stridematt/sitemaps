@@ -80,7 +80,11 @@ const mf = new Miniflare({
   outboundService: outbound,
 });
 
-const get = (p, init) => mf.dispatchFetch(SITE + p, init);
+// Dec 7 2026: every page the Worker works on starts its <head> with the one-line no-analytics-for-automated-browsers
+// script (noBotAnalytics). getRaw sees it; get() hands the other tests the page without it, as before.
+const NOBOT = /<script id="rtt-nobot">[^<]*<\/script>/;
+const getRaw = (p, init) => mf.dispatchFetch(SITE + p, init);
+const get = async (p, init) => { const r = await getRaw(p, init); if ([101, 204, 205, 304].includes(r.status) || !(r.headers.get('content-type') || '').includes('text/html')) return r; const t = await r.text(); return new Response(t.replace(NOBOT, ''), { status: r.status, headers: r.headers }); };
 const head = (html) => html.slice(0, html.indexOf('</head>'));
 const altCount = (html) => (head(html).match(/<link rel="alternate" hreflang=/g) || []).length;
 const data = JSON.parse(clustersText);
@@ -122,7 +126,7 @@ await t('page not in any cluster passes through byte for byte (plus the large-pr
   const r = await get('/christmas-eve-services/united-states');
   assert.equal(r.headers.get('x-rtt-hreflang'), null);
   // Dec 7 2026: plus the one-line no-analytics-for-automated-browsers script first in <head> (noBotAnalytics)
-  assert.equal((await r.text()).replace(/<script id="rtt-nobot">[^<]*<\/script>/, ''), M.noDeadline(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/us.html', 'utf8')))))), '/christmas-eve-services/united-states')));   // Dec 3 2026: plus siteDiet (code injection blocks only where they run)   // Dec 3 2026: and the Dec 1 deadline text swap (noDeadline, deadline.test.mjs)   // plus the side-rail ad note fix (mdAdNoteFix), on every page
+  assert.equal(await r.text(), M.noDeadline(M.siteDiet(M.minText(M.mdCyberOff(M.mdTopBar(M.mdAdNoteFix(mdRobots(readFileSync(FIX + '/us.html', 'utf8')))))), '/christmas-eve-services/united-states')));   // Dec 3 2026: plus siteDiet (code injection blocks only where they run)   // Dec 3 2026: and the Dec 1 deadline text swap (noDeadline, deadline.test.mjs)   // plus the side-rail ad note fix (mdAdNoteFix), on every page
 });
 
 await t('tagged pages: every inline script still compiles; only the planned lines differ', async () => {
@@ -142,7 +146,7 @@ await t('tagged pages: every inline script still compiles; only the planned line
       .filter(([, code]) => !(code.includes('data-rtt-expired') && code.includes('c.remove()') && !out.includes(code)));
     // the address-tap script (goLayer) is added on purpose; it has its own tests in go.test.mjs
     // ...and so is the journey rail on city pages (its own test is in today.test.mjs)
-    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-nobot"') && !attrs.includes('id="rtt-ft-js"') && !attrs.includes('id="xn-more-js"') && !attrs.includes('id="rtt-rail-fit-js"') && !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-ha-hub"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"'));   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
+    const after = inlineScripts(out).filter(([attrs]) => !attrs.includes('id="rtt-ft-js"') && !attrs.includes('id="xn-more-js"') && !attrs.includes('id="rtt-rail-fit-js"') && !attrs.includes('id="rtt-xf-hash"') && !attrs.includes('id="rtt-ha-hub"') && !attrs.includes('id="rtt-go-js"') && !attrs.includes('id="rtt-rail-js"') && !attrs.includes('id="rtt-back-name"') && !attrs.includes('id="rtt-ev-from"') && !attrs.includes('id="rtt-md-js"') && !attrs.includes('id="rtt-cta-js"') && !attrs.includes('id="rtt-ag-ld"') && !attrs.includes('id="rtt-alc-js"') && !attrs.includes('id="rtt-perf-js"') && !attrs.includes('id="rtt-prefetch"') && !attrs.includes('id="xn-cg-js"'));   // the flagship prefetch rules (pageswr.test.mjs) and the hub's closest-guides script (hubguides.test.mjs, PR #394)   // the mobile perf layer (mdPerf) is checked in today.test.mjs   // the New York format on switched-on cities (MD_PAGES, Denver among them) adds its own scripts, tested in today.test.mjs
     assert.equal(after.length, before.length, path);
     let changed = 0;
     after.forEach(([attrs, code], i) => {
@@ -208,6 +212,13 @@ await t('sitemap on www matches the Python build exactly', async () => {
   assert.equal(r.headers.get('content-type'), 'application/xml; charset=utf-8');
   const xml = await r.text();
   assert.equal(xml, readFileSync(ROOT + 'hreflang-sitemap.xml', 'utf8'));
+});
+
+await t('no analytics from automated browsers: first in <head> on pages, never on Squarespace files or API', async () => {
+  const h = await (await getRaw('/christmas-events-for-kids')).text();
+  assert.match(h, /<head[^>]*>\s*<script id="rtt-nobot">if\(navigator\.webdriver\)\{window\["ga-disable-G-XZGK9M350Q"\]=true;window\["ga-disable-AW-18500435134"\]=true\}<\/script>/);
+  assert.equal((h.match(/id="rtt-nobot"/g) || []).length, 1);
+  for (const p of ['/api/commerce/cart', '/s/guide.pdf']) assert.doesNotMatch(await (await getRaw(p)).text(), /rtt-nobot/, p);
 });
 
 await t('robots.txt passes through untouched (it has its own route to rally-indexnow)', async () => {
