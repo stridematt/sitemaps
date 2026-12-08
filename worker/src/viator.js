@@ -16,7 +16,9 @@ export const VIATOR_CAMPAIGN = "rally";
 const TERMS = ["christmas", "holiday", "christmas lights", "lights tour", "santa", "winter", "festive", "nutcracker"];
 // a product counts as Christmas only when its own title says so
 export const XMAS_RE = /christmas|xmas|holiday|santa|nutcracker|festive|winter ?wonderland|yuletide|noel|navidad|carol|light(s)? (tour|display|show|cruise|trolley|ride)|lights tour|polar express|gingerbread|grinch|reindeer|north pole|sleigh/i;
-const SKIP_RE = /halloween|thanksgiving|new year'?s eve|pub crawl|bar crawl|booze|brewery|wine tasting|ghost|haunted|lgbt|bachelorette|adults only|21\+/i;
+// family pages: no drinking tours (Dec 7 2026: the first Atlanta pull had a "BYOB Holiday Lights Tour")
+const SKIP_RE = /halloween|thanksgiving|new year'?s eve|pub crawl|bar crawl|bar hop|booze|byob|cocktail|brewery|distillery|beer|wine|whiske?y|drinks?\b|happy hour|ghost|haunted|lgbt|bachelorette|adults?[ -]only|21\+/i;
+export const viatorOk = (title) => XMAS_RE.test(title || "") && !SKIP_RE.test(title || "");
 
 export function viatorHeaders(env) {
   return { "exp-api-key": env.VIATOR_API_KEY, "Accept-Language": "en-US", accept: "application/json;version=2.0", "content-type": "application/json" };
@@ -91,7 +93,7 @@ export async function viatorCity(env, c, f = fetch, kv = env.RTT_ASSETS) {
   for (const r of res) {
     for (const p of (r.status === "fulfilled" && r.value.products && r.value.products.results) || []) {
       if (!p.productCode || !p.productUrl || seen.has(p.productCode)) continue;
-      if (!XMAS_RE.test(p.title || "") || SKIP_RE.test(p.title || "")) continue;
+      if (!viatorOk(p.title)) continue;
       seen.set(p.productCode, p);
     }
   }
@@ -116,7 +118,7 @@ export function viatorCities(wk, first = []) {
    products that left the search stay until their schedule empties. Each city's last result is kept in KV
    ("viator:status") for /__rtt/offers/health, since Worker logs are not visible to the agents.
    DONE is versioned: raising it makes every city search again on the next runs (no manual KV clean-up). */
-const PER_RUN = 4, DONE = "viator:done2:";
+const PER_RUN = 4, DONE = "viator:done3:";
 export async function viatorTick(env, cities, now = Date.now(), f = fetch) {
   const r = await viatorRun(env, cities, now, f);
   if (r && r.cities && r.cities.length && env.RTT_ASSETS) {
@@ -145,6 +147,10 @@ async function viatorRun(env, cities, now, f) {
         .bind(r.id, r.company, r.item, r.name, r.place, r.lat, r.lng, r.cell4, r.cell5, r.region, r.tz, r.city_path, r.kinds, r.duration, r.image, r.url, iso));
       st.push(db.prepare("INSERT OR IGNORE INTO offer_avail (offer_id, due_at) VALUES (?1, '1970-01-01T00:00:00Z')").bind(r.id));
     }
+    // tours stored earlier that the title rules no longer allow are hidden; a hidden tour stays hidden (the insert above
+    // never changes status), so a tour can also be hidden by hand: UPDATE offers SET status='hidden' WHERE id='viator:...'
+    try { const had = (await db.prepare("SELECT id, name FROM offers WHERE provider = 'viator' AND city_path = ?1 AND status = 'live'").bind(c.guide).all()).results || [];
+      for (const o of had) if (!viatorOk(o.name)) st.push(db.prepare("UPDATE offers SET status = 'hidden', hide_reason = 'title rules' WHERE id = ?1").bind(o.id)); } catch (e) { }
     try { await db.batch(st); } catch (e) { await kv.put(k, String(now - 19.5 * 3600e3), { expirationTtl: 3 * 86400 }); out.push({ city: c.slug, error: "db " + String(e && e.message) }); break; }
     await kv.put(k, String(now), { expirationTtl: 3 * 86400 });
     out.push({ city: c.slug, found: rows.length });

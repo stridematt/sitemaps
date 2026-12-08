@@ -1,7 +1,7 @@
 import assert from "node:assert";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorTick, viatorCities, XMAS_RE } from "../src/viator.js";
+import { scheduleDates, scheduleFrom, viatorKinds, viatorCity, viatorTick, viatorCities, viatorOk, XMAS_RE } from "../src/viator.js";
 import { PROVIDERS, offersTick, bookRedirect, card } from "../src/offers.js";
 import { WK_CITIES } from "../src/wk-cities/index.js";
 
@@ -74,6 +74,13 @@ assert.equal(o.status, "live"); assert.equal(o.provider, "viator"); assert.equal
 await offersTick(env, now, fake);
 const a = await env.OFFERS_DB.prepare("SELECT * FROM offer_avail WHERE offer_id='viator:12345p1:12345P1'").first();
 assert.equal(a.next_open, "2026-12-11"); assert.equal(a.price_low, 49.5);
+assert.equal(a.due_at, "2026-12-08T04:00:00Z", "Viator tours are checked every 8 hours");
+// family rules: no drinking tours; a stored tour the rules no longer allow is hidden on the city's next search and stays hidden
+assert.ok(viatorOk("North Pole Express Atlanta Bus Tour with Santa") && !viatorOk("BYOB Holiday Lights Tour Atlanta on a Double Decker Bus") && !viatorOk("Christmas Cocktail Walk") && !viatorOk("Holiday Wine and Lights Cruise"));
+env.OFFERS_DB.exec("INSERT INTO offers (id, provider, company, item, name, city_path, status, url) VALUES ('viator:9p9:9P9', 'viator', '9p9', '9P9', 'BYOB Holiday Lights Tour', '/christmas-events/san-antonio-tx', 'live', 'https://www.viator.com/z')");
+await viatorTick(env, cities, now + 21 * 3600e3, fake);
+assert.equal((await env.OFFERS_DB.prepare("SELECT status FROM offers WHERE id='viator:9p9:9P9'").first()).status, "hidden");
+assert.equal((await env.OFFERS_DB.prepare("SELECT status FROM offers WHERE id='viator:12345p1:12345P1'").first()).status, "live");
 
 // the click: counted, then straight to Viator's own link
 const res = await bookRedirect(new Request("https://www.rallytakesthetrain.com/__rtt/book/viator%3A12345p1%3A12345P1?from=/christmas-events/san-antonio-tx&g4=yes", { headers: { "user-agent": "Mozilla/5.0 Firefox/130" } }), env, null, now);

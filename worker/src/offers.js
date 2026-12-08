@@ -101,6 +101,7 @@ export const PROVIDERS = {
   // the schedule's "from" price, read in the same call.
   viator: {
     link: (o) => o.url,
+    every: 8,   // hours between checks: a tour's schedule changes slowly, and FareHarbor needs the refresh slots
     dates: (o, from, to, f, env) => viatorDates(env, o, from, to, f),
     async price(o) { return o.__from ? { low: o.__from, high: o.__from } : null; },
   },
@@ -129,7 +130,7 @@ export async function refreshOne(o, now, f = fetch, env) {
     // can be an add-on or a child seat, so automatic prices are only for auto-tier offers
     const stale = o.tier !== "reviewed" && (!o.priced_at || Date.parse(o.priced_at) < now - 24 * 3600e3);
     if (next && stale) { try { const p = await P.price(o, next, f); if (p) { out.price_low = p.low; out.price_high = p.high; out.priced = true; } } catch (e) { } }
-    out.due_at = nextDue(now, next, today, 0);
+    out.due_at = P.every ? new Date(now + P.every * 3600e3).toISOString().replace(/\.\d+Z$/, "Z") : nextDue(now, next, today, 0);
     return out;
   } catch (e) {
     const fails = (o.fails || 0) + 1;
