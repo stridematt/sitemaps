@@ -36,6 +36,7 @@ await t('timetable: counts hourly at :50, full every 3 hours at :20, health hour
   assert.deepEqual(due('2026-11-27T05:40:00Z'), ['counts-health', 'services-counts']);
   assert.deepEqual(due('2026-11-27T06:40:00Z'), ['counts-health', 'indexnow-recent', 'services-counts']);
   assert.deepEqual(due('2026-11-27T05:30:00Z'), ['verify-live']);
+  assert.deepEqual(due('2026-11-27T05:10:00Z'), ['commission-health']); // Dec 7 2026: hourly, at ten past
   // each hour has exactly one counts start
   let counts = 0;
   for (let mi = 0; mi < 60; mi += 10) if (byId('hreflang-counts').when(5, mi)) counts++;

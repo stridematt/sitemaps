@@ -5310,6 +5310,18 @@ async function trainsRoute(request, ctx, env, deps) {
     if (path === "/christmas-events-for-kids/now.json") { const j = await trNowJson(request, env, ctx, await getTrains(ctx, env)); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "private, max-age=300" } }); }
     if (path === TR_HUB + "/live.json") { const T0 = await getTrains(ctx, env); if (!T0) return null; const j = await trTrainLiveJson(T0); return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=600" } }); }
     if (path === TR_PEX_AD_PATH) return await trPexAdResponse(ctx);
+    // Dec 7 2026: what the FareHarbor seat check (trFhTick) last found, for the commission health check
+    // (tools/trains/commission_health.mjs); counts and ages only, no prices or links
+    if (path === TR_HUB + "/fh-avail.json") {
+      await getTrains(ctx, env); let st = null; try { st = env && env.RTT_ASSETS ? await env.RTT_ASSETS.get(TR_FH_KEY, "json") : null; } catch (e) { }
+      const now = Date.now(), rs = st && st.rides ? st.rides : {}, ids = Object.keys(rs), ages = ids.map((k) => now - rs[k].at);
+      const live = Object.keys(FHDN_RIDES).filter((id) => { const t = trState.data && trState.data.trains.find((x) => x.id === id); return t && t.status !== "cancelled" && t.status !== "postponed" && (!t.end || t.end >= trLocal(t.tz).day); });
+      const j = { at: st ? st.at || null : null, fhdn_rides: Object.keys(FHDN_RIDES).length, in_season: live.length, checked: ids.length,
+        with_seats: ids.filter((k) => rs[k].fh > 0).length, railroad_only: ids.filter((k) => rs[k].fh === 0 && rs[k].dir > 0).length, sold_out: ids.filter((k) => rs[k].fh === 0 && rs[k].dir === 0).length,
+        newest_min: ages.length ? Math.round(Math.min(...ages) / 6e4) : null, oldest_min: ages.length ? Math.round(Math.max(...ages) / 6e4) : null,
+        stale: ids.filter((k) => now - rs[k].at > TR_FH_MAX).length, rides: Object.fromEntries(ids.sort().map((k) => [k, [rs[k].fh, rs[k].dir ?? null, Math.round((now - rs[k].at) / 6e4)]])) };
+      return new Response(request.method === "HEAD" ? null : JSON.stringify(j), { headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+    }
     { const pm = TR_MEDIA_RE.exec(path); if (pm) return await trMediaFile(request, ctx, pm[1], env); }
     // /christmas-train-rides/photos/warm/<ride id>: puts that ride's photos in R2 now and says what is there
     { const wm = /^\/christmas-train-rides\/photos\/warm\/([a-z0-9-]+)$/.exec(path);
