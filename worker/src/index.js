@@ -4508,10 +4508,22 @@ function mdWeekendPage0(html, base, sv, wx, xd) {
     const tt = [`${nW} Christmas Events in ${WP.short} ${nxt} (${dd})`, `${nW} ${WP.short} Christmas Events ${nxt} (${dd})`, `Christmas Events in ${WP.short} ${nxt} (${dd})`].find((x) => nW && x.length <= 60) || `Christmas Events in ${WP.short} ${nxt} (${dd})`;
     // Dec 7 2026 (San Antonio): a long city name keeps its count by putting the city first ("32 San Antonio Christmas Events This Weekend (Dec 12 and 13)")
     title = tt;
-    const top = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x) => [x.c.id, mdText(x.c.name)])).values()].slice(0, 3);
-    const dsc = [3, 2, 1].map((k) => `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}, like ${top.slice(0, k).join(", ")}. By ${WP.unit || "area"}, with times, prices and weather.`).concat([
-      `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}. By ${WP.unit || "area"}, with times, prices and weather.`]);
-    desc = dsc.find((x) => x.length <= 160) || mdClip(dsc[dsc.length - 1], 158);
+    /* Dec 7 2026 (Matt: optimize for clicks): the weekend's best-known events, not the first ones on the clock. The city's
+       landmark leads, then the events that score highest as picks; the description names as many as fit in 158
+       characters (a long name is skipped, never cut). LA had no name at all and Austin named a train 50 miles out. */
+    const LM = WP.landmark || (WK_CITY[base] || {}).landmark, lm = (t) => (LM && LM.re && LM.re.test(t) ? (LM.main && LM.main.test(t) ? 2 : 1) : 0);
+    const sc = (c) => { try { return mdPickScore(c); } catch (e) { return 0; } };
+    const cand = [...new Map([...W.flatMap((w) => w.timed), ...A.both].map((x, i) => [x.c.id, [mdSponsorless(mdText(mdHookName(x.c.name) || x.c.name)), lm(x.c.name), sc(x.c), i]])).values()]
+      .sort((a, b) => b[1] - a[1] || b[2] - a[2] || a[3] - b[3]).map((x) => x[0]).filter((t, i, a) => t && a.indexOf(t) === i).slice(0, 6);
+    const head = `${nW} Christmas events in ${WP.short} ${nxt.toLowerCase()}, ${dd}${nF ? `, ${nF} free` : ""}`, tail = `. By ${WP.unit || "area"}, with times, prices and weather.`;
+    const and = (ps) => ps.length > 1 ? ps.slice(0, -1).join(", ") + " and " + ps[ps.length - 1] : ps[0];
+    const dsc = (ps) => `${head}${ps.length ? `, like ${and(ps)}` : ""}${tail}`;
+    let fit = [], rk = Infinity;
+    for (let a = 0; a < cand.length; a++) for (let b = a; b < cand.length; b++) for (let c = b; c < cand.length; c++) {
+      const ix = [...new Set([a, b, c])], ps = ix.map((i) => cand[i]), r = ix.reduce((m, i) => m + i, 0);
+      if (dsc(ps).length <= 158 && (ps.length > fit.length || (ps.length === fit.length && r < rk))) { fit = ps; rk = r; }
+    }
+    desc = dsc(fit).length <= 160 ? dsc(fit) : mdClip(dsc([]), 158);
   }
   }
   let page = mdShell(html, { title, desc, url, md: base + ".md", body: main.replace(/href="#(ev-[a-z0-9-]+)"/g, (mm, id) => `href="${base}#${id}"`), ld, img: wkImg });
@@ -6252,6 +6264,8 @@ function mdHookName(n) {
 /* the page's strongest events, one of each kind (shared by the opening hook, the meta description and the FAQ) */
 var MD_PLAIN_RE = /\b(?:the|a|an|and|of|with|at|in|on|for|to|our|annual|christmas|holiday|holidays|xmas|tree|trees|lighting|lightings|ceremony|santa|claus|winter|festival|fest|concert|parade|party|celebration|celebrate|wonderland|market|movie|night|nights|light|lights|family|families|kids|community|day|show|merry|bright|jolly|season|seasonal|event|celebrations|visit|visits|photo|photos|pictures|meet|greet)\b|[^a-z]+/g;
 function mdPlainName(n) { return !String(n).toLowerCase().replace(MD_PLAIN_RE, "").trim(); }
+/* Dec 7 2026: search snippets read better without the sponsor ("TXU Energy presents Zoo Lights" -> "Zoo Lights") */
+function mdSponsorless(t) { const x = String(t || "").replace(/^.{2,40}?\bpresents?:?\s+/i, "").replace(/,?\s+(?:powered|presented|sponsored|brought to you) by\s+.{2,40}$/i, ""); return x.length >= 4 ? x : String(t || ""); }
 function mdPickScore(c) { const plain = mdPlainName; return (plain(c.name) ? -4 : 0) + (c.run ? 3 : 0) + (MD_HOOK_TOP.test(c.name) ? 3 : 0) + (c.ty.some((t) => ["lights", "market", "parade", "show", "trains"].includes(t)) ? 1 : 0) - (MD_HOOK_LOW.test(c.name) ? 6 : 0) - (/\bsanta\b/i.test(c.name) && !MD_HOOK_TOP.test(c.name) ? 2 : 0); }
 function mdTopPicks(html, today, max) {
   const cs = mdCardList(html).filter((c) => c.slug && c.name && (!c.last || c.last >= today) && html.includes(`href="/christmas-events/${c.slug}"`));
@@ -8936,7 +8950,11 @@ function guideSeo(html) {
     const S = WK_CITY[MOVES.from.get(String(mdCanon(html)).replace(/^https?:\/\/[^/]+/, "").replace(/\/$/, ""))] || {}, sh = S.short || city;
     /* Dec 7 2026: flagship guides link their event pages with full addresses, which mdTopPicks didn't count, so every
        moved guide's description lost its named picks (Houston, Chicago, NYC). Read them as site paths here only. */
-    let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 6).picks.map((x) => mdText(x[1])); } catch (e) { }
+    let tops = []; try { tops = mdTopPicks(html.replace(/href="https:\/\/www\.rallytakesthetrain\.com\/christmas-events\//g, 'href="/christmas-events/'), day, 40).picks.map((x) => mdSponsorless(mdText(x[1]))); } catch (e) { }
+    // Dec 7 2026 (Matt: optimize for clicks): the city's headline event (its landmark in wk-cities) leads, so Austin
+    // names the Trail of Lights rather than a light show in the next town
+    if (S.landmark) { const lm = (t) => (S.landmark.re && S.landmark.re.test(t) ? (S.landmark.main && S.landmark.main.test(t) ? 2 : 1) : 0); tops = tops.map((t, i) => [t, i]).sort((a, b) => lm(b[0]) - lm(a[0]) || a[1] - b[1]).map((x) => x[0]); }
+    tops = tops.slice(0, 6);
     const title = [`${sh} Christmas Events ${yr}: ${n} Things to Do with Kids`, `${sh} Christmas Events ${yr}: ${n} for Kids and Families`, `${sh} Christmas Events ${yr} for Kids and Families`].find((x) => x.length <= 60) || `${sh} Christmas Events ${yr}`;
     /* Dec 7 2026 (Matt: maximize CTR): named events are what searchers click, so the description takes the best-ranked
        picks that fit in 158 characters, up to three, in rank order (a long name is skipped, never cut). It tries the
