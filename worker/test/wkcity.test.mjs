@@ -54,7 +54,9 @@ console.log(moved.length + " weekend cities checked");
 // left out). CI saves the guides (worker.yml, "Save the test pages"); a city whose guide isn't saved is skipped.
 {
   const { DYN } = await import("./paths.mjs");
-  const { loadAllMoves, EMPTY_DATA } = await import("./lib/wkfixture.mjs");
+  const { loadAllMoves, EMPTY_DATA, freezeClock } = await import("./lib/wkfixture.mjs");
+  // Dec 8 2026: one fixed day, so the check doesn't flip as each guide's weekend list shrinks through the week
+  freezeClock();
   const M = await import("../src/index.js");
   const { readFileSync, existsSync: ex } = await import("node:fs");
   await loadAllMoves();
