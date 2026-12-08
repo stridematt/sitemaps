@@ -146,8 +146,13 @@ async function trFhTick(env, now, f) {
   const rides = trState.data.trains.filter((t) => !t.dup_of && FHDN_RIDES[t.id] && t.status !== "cancelled" && t.status !== "postponed" && (!t.end || t.end >= trLocal(t.tz, now).day));
   rides.sort((a, b) => ((st.rides[a.id] || {}).at || 0) - ((st.rides[b.id] || {}).at || 0));
   const out = { checked: 0, errors: 0 };
-  for (const t of rides.slice(0, TR_FH_BATCH)) {
+  // Dec 8 2026: the cron run is shared with other jobs and is sometimes cut short, which lost the whole batch (the
+  // commission check saw the seat data go 50 to 70 minutes stale), so the results are saved halfway through as well
+  const batch = rides.slice(0, TR_FH_BATCH), half = Math.ceil(batch.length / 2);
+  for (let i = 0; i < batch.length; i++) {
+    const t = batch[i];
     try { const r = await trFhCheck(t, f, now); if (r) { st.rides[t.id] = r; out.checked++; } } catch (e) { out.errors++; }
+    if (i + 1 === half && out.checked) { st.v = now; st.at = now; try { await env.RTT_ASSETS.put(TR_FH_KEY, JSON.stringify(st)); } catch (e) { } }
   }
   st.v = now; st.at = now;
   await env.RTT_ASSETS.put(TR_FH_KEY, JSON.stringify(st));
@@ -3329,7 +3334,9 @@ function trVidUrl(v) { const y = trYtId(v); return y ? `https://www.youtube.com/
 // the ImageObjects for the page's structured data, credited to the railroad
 function trMediaLd(m, t) {
   if (!m || !m.photos || !m.photos.length) return [];
-  const org = { "@type": "Organization", ...(t ? { "@id": trRailroadId(t) } : {}), name: m.credit, ...(m.credit_url ? { url: m.credit_url } : {}) };
+  // Dec 8 2026: a credit link that is a FareHarbor booking page is not the railroad's site (and is not a referral link),
+  // so it stays out of the schema (the commission check flagged Calera's)
+  const org = { "@type": "Organization", ...(t ? { "@id": trRailroadId(t) } : {}), name: m.credit, ...(m.credit_url && !/fareharbor\.com/i.test(m.credit_url) ? { url: m.credit_url } : {}) };
   return m.photos.map((x) => { const b = trMediaBig(x), u = TR_SITE + trMediaUrl(x.file, b, "jpg");
     return { "@type": "ImageObject", "@id": TR_SITE + TR_HUB + "/photos/" + x.file + "#image", url: u, contentUrl: u, thumbnailUrl: TR_SITE + trMediaUrl(x.file, 640, "jpg"), encodingFormat: "image/jpeg", width: b, height: Math.round(b * x.h / x.w),
       name: x.alt, caption: x.cap || x.alt, description: x.alt, inLanguage: "en-US", creditText: trPhCredit(x, m.credit), creator: x.by ? { "@type": "Person", name: x.by } : org, copyrightHolder: x.by ? { "@type": "Person", name: x.by } : org, copyrightNotice: "Photo: " + trPhCredit(x, m.credit), isFamilyFriendly: true }; });
