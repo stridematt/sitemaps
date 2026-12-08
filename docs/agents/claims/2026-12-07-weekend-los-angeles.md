@@ -5,4 +5,4 @@
 - Scope: Los Angeles (`/christmas-events/los-angeles-ca`)
 - Files I will change: worker/src/wk-cities/los-angeles-ca.js, worker/src/wk-cities/index.js (one import, one list line), worker/test/wk-city-los-angeles-ca.test.mjs, docs/weekend-cities/los-angeles-ca.md, tools/offers/cities/los-angeles.json, tools/offers/los-angeles-2026-12-07.sql
 - Files I will regenerate: none
-- Status: working
+- Status: PR open

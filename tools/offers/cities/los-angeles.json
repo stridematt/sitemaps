@@ -1,0 +1,78 @@
+{
+ "city": "Los Angeles",
+ "path": "/california-events/los-angeles/best-christmas-activities",
+ "cc": "US",
+ "region": "CA",
+ "tz": "America/Los_Angeles",
+ "currency": "USD",
+ "scans": [
+  {
+   "date": "2026-12-07",
+   "box": { "ne_lat": 34.45, "ne_lng": -117.85, "sw_lat": 33.7, "sw_lng": -118.85 },
+   "listings": 973,
+   "christmas": 152,
+   "note": "First checked our own rally-offers database: Terranea (gingerbread, wreath, Polar Express breakfast), Anthelion Downtown Lights helicopter tour, Underground Donut Tour holiday tours, PCH Electric Boats Christmas Duffy rental, Griffith Park Train Rides Holiday Light Festival and Glass Arts Collective ornament classes were already live. Marketplace scan (built-in browser, hello@): 973 listings, 152 matching holiday or winter words, most of them only because of Santa Monica in the name. Open dates and prices from fareharbor.com bookability and price-preview. Added here: 6 with open December dates.",
+   "left_out": [
+    { "item": "boatandbottle:592531", "name": "Merry Christmas Christmas Cruise", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "gondolagetawayinc:168365", "name": "December Lights Gondola Cruise", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "gondolagetawayinc:179145", "name": "Gondola Cruise (romance)", "why": "same cruise as 179185, sold as a romantic outing" },
+    { "item": "socalwhalewatching:585714", "name": "Naples Lights and Canals", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "homealone:686440", "name": "The World's Largest Gingerbread House by Disney+", "why": "no bookable dates (Dec 18 and 19 event)" },
+    { "item": "iceskatewoodlandhills:672368", "name": "Woodland Hills On Ice", "why": "no open dates Dec 7 to Jan 6" },
+    { "item": "griffithparktrainrides:496324", "name": "Holiday Light Festival PRIORITY", "why": "no open dates; the GENERAL ticket is already live" },
+    { "item": "terranea:587005", "name": "Deck Your Stay", "why": "hotel package, not an outing" },
+    { "item": "various", "name": "Santa Monica bike, surf, helicopter, yacht and city tours", "why": "matched Santa Monica or lights words but are not Christmas outings" }
+   ]
+  }
+ ],
+ "offers": [
+  {
+   "company": "holidayicerinkdowntownla", "item": 409282, "operator": "Holiday Ice Rink Pershing Square",
+   "lat": 34.048649, "lng": -118.253028, "kinds": "skating", "basis": "person", "low": 23.32,
+   "image": "M8QqrxjMSlGad7c3x0zf",
+   "en": { "name": "Holiday Ice Rink Pershing Square", "place": "Pershing Square, Downtown Los Angeles", "price": "$23.32 a skater, fees included",
+     "blurb": "An hour on the downtown holiday rink, with skate helpers for kids under 48 inches. Sessions are timed, so pick a time when you book.",
+     "duration": "1 hour", "ages": "All ages" }
+  },
+  {
+   "company": "ice-at-santa-monica", "item": 484626, "operator": "Frost on 5th",
+   "lat": 34.017976, "lng": -118.495662, "kinds": "skating", "basis": "person", "low": 24.05,
+   "image": "lQym5L7HQBWdRqjZz8F7",
+   "en": { "name": "Frost on 5th Ice Skating", "place": "Fifth Street, Santa Monica", "price": "$24.05 a skater, fees included",
+     "blurb": "An hour of outdoor skating a few blocks from the beach, with helpers for kids under 48 inches and fire pits you can book rinkside.",
+     "duration": "1 hour", "ages": "All ages" }
+  },
+  {
+   "company": "shoplakes", "item": 760591, "operator": "The Lakes at Thousand Oaks",
+   "lat": 34.173602, "lng": -118.846504, "kinds": "skating", "basis": "person", "low": 21.2,
+   "image": "XcuTsyQsS02UhFo7Arf6",
+   "en": { "name": "Holiday Ice Skating at The Lakes", "place": "The Lakes at Thousand Oaks", "price": "$21.20 a skater, $26.50 with skate rental, fees included",
+     "blurb": "A seasonal outdoor rink on the two-level pond at The Lakes, open all day for every age.",
+     "duration": "All day", "ages": "All ages" }
+  },
+  {
+   "company": "gondolagetawayinc", "item": 179185, "operator": "Gondola Getaway",
+   "lat": 33.753083, "lng": -118.130886, "kinds": "lights water private", "basis": "group", "low": 267.5,
+   "image": "q0sYPaliTiyB8BTUyI0e",
+   "en": { "name": "Holiday Lights Gondola Cruise in Naples", "place": "Naples Island, Long Beach", "price": "$267.50 a gondola for 2 to 4, fees included",
+     "blurb": "A private 50-minute gondola through the canals of Naples Island past the holiday lights, with blankets on board. A good date night, or a small family outing.",
+     "duration": "50 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "gondolagetawayinc", "item": 173564, "operator": "Gondola Getaway",
+   "lat": 33.753083, "lng": -118.130886, "kinds": "lights water private show", "basis": "group", "low": 267.5,
+   "image": "xqLCoUKoRTuTcca1Z3P4",
+   "en": { "name": "Naples Boat Parade Gondola Cruise", "place": "Naples Island, Long Beach", "price": "$267.50 for 2, up to $374.50 for 4, fees included",
+     "blurb": "A private 90-minute gondola in the Naples Island holiday boat parade on Saturday, December 12, with a pre-party and blankets.",
+     "duration": "90 minutes", "ages": "All ages" }
+  },
+  {
+   "company": "redondoboatrentals", "item": 671290, "operator": "Redondo Boat Rentals",
+   "lat": 33.843065, "lng": -118.392189, "kinds": "water show", "basis": "person", "low": 10.6,
+   "image": "qi8ibMPS02CtoujmBr35",
+   "en": { "name": "Ugly Sweater Paddle Parade", "place": "King Harbor, Redondo Beach", "price": "$10.60 entry, $42.40 with a paddleboard or kayak, fees included",
+     "blurb": "Paddle the harbor in your ugliest holiday sweater on Saturday, December 12, with judging and fun awards, then stay for the King Harbor boat parade at 5:30.",
+     "duration": "", "ages": "All ages" }
+  }
+ ]
+}
