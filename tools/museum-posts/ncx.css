@@ -1,0 +1,139 @@
+<style id="ncx-css">
+.ncx-page{--nk:#1d2329;--ni:#3a4754;--nr:#9e2b25;--nb:#b4862b;--ng:#e8ebe4;--nc:#2e5b4b;--np:#fbfcfa;--nl:#c9cfc6}
+.ncx-page.ncx-page .ncx{color:var(--nk)}
+.ncx-page.ncx-page .ncx h2{font:700 clamp(26px,3.4vw,36px)/1.12 "Zilla Slab",Georgia,serif!important;letter-spacing:-.01em!important;color:var(--nk)!important;margin:0 0 14px!important;text-wrap:balance}
+.ncx-page.ncx-page .ncx h3{font:700 21px/1.2 "Zilla Slab",Georgia,serif!important;color:var(--nk)!important;margin:0 0 4px!important;letter-spacing:0!important}
+.ncx-page.ncx-page .ncx p{max-width:68ch}
+.ncx-page.ncx-page .rtt-mp-sec.ncx{margin:56px 0 0;padding:0}
+.ncx-page.ncx-page .ncx a:not(.ncx-go):not(.ncx-chip){color:var(--nr);text-decoration-thickness:2px;text-underline-offset:3px}
+.ncx-page .ncx-note{font-size:14px;line-height:1.55;color:#4b5560;border-left:3px solid var(--nl);padding-left:12px;margin-top:18px}
+.ncx-page .ncx-acts{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.ncx-page .ncx-acts+.ncx-note{margin-top:22px}
+.ncx-page.ncx-page .ncx-go{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border:2px solid var(--ni);border-radius:4px;background:#fff;color:var(--nk)!important;font:700 15.5px/1.1 inherit;text-decoration:none!important;cursor:pointer;-webkit-appearance:none;appearance:none}
+.ncx-page.ncx-page .ncx-go--main{background:var(--nr);border-color:var(--nr);color:#fff!important}
+.ncx-page.ncx-page .ncx-go:hover{border-color:var(--nk)}
+.ncx-page.ncx-page .ncx-go--main:hover{background:#82211c;border-color:#82211c}
+.ncx-page .ncx-go:focus-visible,.ncx-page .ncx-chip:focus-visible,.ncx-page .ncx input:focus-visible{outline:3px solid var(--nb);outline-offset:2px}
+/* the line, drawn to scale */
+.ncx-page .ncx-line{position:relative;height:96px;margin:26px 8px 6px}
+.ncx-page .ncx-rail{position:absolute;left:0;right:0;top:44px;height:12px;border-top:2px solid var(--ni);border-bottom:2px solid var(--ni);background:repeating-linear-gradient(90deg,transparent 0 9px,#8b938c 9px 12px)}
+.ncx-page .ncx-stop{position:absolute;top:0;height:96px;width:0}
+.ncx-page .ncx-stop i{position:absolute;left:-8px;top:42px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--nk)}
+.ncx-page .ncx-stop:first-of-type i{background:var(--nr);border-color:var(--nr)}
+.ncx-page .ncx-stop b{position:absolute;top:8px;left:0;transform:translateX(-50%);white-space:nowrap;font:700 14px/1.1 "Zilla Slab",Georgia,serif}
+.ncx-page .ncx-stop:nth-of-type(2) b{left:6px;transform:none}
+.ncx-page .ncx-stop:first-of-type b{transform:none;left:-8px}
+.ncx-page .ncx-stop:nth-of-type(3) b{transform:translateX(-100%);left:8px}
+.ncx-page .ncx-stop:nth-of-type(4) b{top:72px}
+.ncx-page .ncx-stop:nth-of-type(5) b{transform:translateX(-100%);left:8px}
+.ncx-page .ncx-stop:nth-of-type(6) b{transform:translateX(-100%);left:8px;top:72px}
+.ncx-page .ncx-md,.ncx-page .ncx-york{position:absolute;top:74px;font-size:12.5px;color:#56606a}
+.ncx-page .ncx-md{left:-8px}.ncx-page .ncx-york{display:none}
+/* rides */
+.ncx-page.ncx-page .ncx-list{list-style:none;margin:8px 0 0;padding:0}
+.ncx-page.ncx-page .ncx-ride{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 28px;margin:0;padding:22px 0 24px;border-top:1px solid var(--nl)}
+.ncx-page .ncx-reach{grid-column:1/-1;height:10px;margin:0 8px 12px;background:var(--ng);border-radius:0}
+.ncx-page .ncx-reach span{display:block;height:100%;background:var(--nr);position:relative}
+.ncx-page .ncx-reach span:after{content:"";position:absolute;right:-3px;top:-5px;width:6px;height:20px;background:var(--nk)}
+.ncx-page.ncx-page .ncx-hrs{margin:0 0 2px;font-size:14.5px;color:#56606a}
+.ncx-page.ncx-page .ncx-hrs b{font-weight:800;color:var(--nk)}
+.ncx-page.ncx-page .ncx-sub{margin:2px 0 0;font-size:15px;line-height:1.45;color:#3d4650}
+.ncx-page.ncx-page .ncx-ride__b p{margin:0 0 10px}
+.ncx-page.ncx-page .ncx-fare{font-weight:600;font-size:15.5px;line-height:1.55;color:var(--nc)}
+/* Santa table */
+.ncx-page .ncx-tbl{overflow-x:auto;margin:18px 0 12px;border:2px solid var(--nk);background:#fff}
+.ncx-page.ncx-page .ncx-tbl table{width:100%;border-collapse:collapse;margin:0;font-size:15.5px}
+.ncx-page.ncx-page .ncx-tbl caption{caption-side:top;text-align:left;padding:12px 14px;background:var(--nk);color:#fff;font-size:14px;line-height:1.45}
+.ncx-page.ncx-page .ncx-tbl th,.ncx-page.ncx-page .ncx-tbl td{padding:10px 14px;border-bottom:1px solid var(--nl);text-align:left;vertical-align:top}
+.ncx-page.ncx-page .ncx-tbl thead th{font-size:13px;color:#56606a;font-weight:700;background:var(--ng)}
+.ncx-page.ncx-page .ncx-tbl tbody th{white-space:nowrap;font:700 16px/1.3 "Zilla Slab",Georgia,serif}
+.ncx-page .ncx-tbl tbody th span{display:inline-block;width:2.4em;color:#56606a;font-weight:500}
+.ncx-page .ncx-t{display:inline-block;margin:0 10px 2px 0;font-variant-numeric:tabular-nums;font-weight:700}
+.ncx-page .ncx-pw{white-space:nowrap;color:#56606a}
+.ncx-page .ncx-pw.is-steam{color:var(--nk);font-weight:700}
+.ncx-page .ncx-pw.is-steam:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px;background:var(--nb);border-radius:50%}
+/* engines */
+.ncx-page .ncx-loco{display:block;width:min(100%,360px);height:auto;margin:18px 0 8px}
+.ncx-page.ncx-page .ncx-roster{margin:0;display:grid;gap:0}
+.ncx-page .ncx-roster>div{padding:16px 0;border-top:1px solid var(--nl);display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:4px 32px}
+.ncx-page .ncx-roster>div.is-steam{border-top:3px solid var(--nk)}
+.ncx-page .ncx-roster dt b,.ncx-page .ncx-cars__l dt b{display:block;font:700 19px/1.2 "Zilla Slab",Georgia,serif}
+.ncx-page .ncx-roster dt span,.ncx-page .ncx-cars__l dt span{display:block;font-size:14px;color:#56606a;margin-top:2px}
+.ncx-page.ncx-page .ncx-roster dd,.ncx-page.ncx-page .ncx-cars__l dd{margin:0;line-height:1.6}
+/* cars */
+.ncx-page .ncx-consist{display:flex;gap:10px;margin:20px 0 6px;padding-bottom:14px;position:relative}
+.ncx-page .ncx-consist:after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--nk)}
+.ncx-page .ncx-car{flex-basis:0;min-width:0;height:62px;background:var(--ni);color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 10px;position:relative;border-radius:3px 3px 0 0}
+.ncx-page .ncx-car+.ncx-car:before{content:"";position:absolute;left:-10px;top:38px;width:10px;height:3px;background:var(--nk)}
+.ncx-page .ncx-car--combine{background:var(--nc)}.ncx-page .ncx-car--caboose{background:var(--nr)}.ncx-page .ncx-car--gondola{background:#6b6f68;height:40px;align-self:flex-end}.ncx-page .ncx-car--open{background:#56677a}
+.ncx-page .ncx-car b{font:700 20px/1 "Zilla Slab",Georgia,serif}
+.ncx-page .ncx-car i{font-style:normal;font-size:12px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.9}
+.ncx-page.ncx-page .ncx-cars__l{margin:6px 0 16px;display:grid;grid-template-columns:1fr 1fr;gap:0 32px}
+.ncx-page .ncx-cars__l>div{padding:14px 0;border-top:1px solid var(--nl)}
+.ncx-page.ncx-page .ncx-tip{background:var(--ng);padding:14px 16px;border-left:4px solid var(--nc);max-width:none}
+/* timeline on a rail */
+.ncx-page.ncx-page .ncx-tl{list-style:none;margin:22px 0 18px;padding:0 0 0 34px;position:relative}
+.ncx-page .ncx-tl:before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:10px;border-left:2px solid var(--ni);border-right:2px solid var(--ni);background:repeating-linear-gradient(180deg,transparent 0 10px,#8b938c 10px 13px)}
+.ncx-page.ncx-page .ncx-tl li{margin:0;padding:0 0 16px;display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;position:relative}
+.ncx-page .ncx-tl li:before{content:"";position:absolute;left:-33px;top:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--nk)}
+.ncx-page .ncx-tl li:nth-child(4):before,.ncx-page .ncx-tl li:nth-child(5):before{background:var(--nr);border-color:var(--nr)}
+.ncx-page .ncx-tl b{font:700 21px/1.1 "Zilla Slab",Georgia,serif;color:var(--nr)}
+.ncx-page.ncx-page .ncx-tl p{margin:0;line-height:1.55}
+/* trail, kids, year */
+.ncx-page.ncx-page .ncx-pair{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.ncx-page.ncx-page .ncx-pair li{margin:0;padding:14px 0 0;border-top:3px solid var(--nc)}
+.ncx-page.ncx-page .ncx-pair p{margin:6px 0 0}
+.ncx-page.ncx-page .ncx-ages{list-style:none;margin:16px 0 18px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--nk)}
+.ncx-page.ncx-page .ncx-ages li{margin:0;padding:14px 16px;background:#fff}
+.ncx-page.ncx-page .ncx-ages li+li{border-left:1px solid var(--nl)}
+.ncx-page .ncx-ages b{display:block;font:700 20px/1.1 "Zilla Slab",Georgia,serif;color:var(--nr);margin-bottom:6px}
+.ncx-page .ncx-ages span{display:block;font-size:15px;line-height:1.5}
+.ncx-page.ncx-page .ncx-cal{margin:16px 0 26px}
+.ncx-page .ncx-cal>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:11px 0;border-top:1px solid var(--nl)}
+.ncx-page .ncx-cal dt{font:700 17px/1.4 "Zilla Slab",Georgia,serif}
+.ncx-page.ncx-page .ncx-cal dd{margin:0;line-height:1.55}
+.ncx-page .ncx-alert{background:var(--nk);color:#fff;padding:24px;border-radius:4px}
+.ncx-page.ncx-page .ncx-alert h3{color:#fff!important}
+.ncx-page.ncx-page .ncx-alert p{color:#dfe3e6!important}
+.ncx-page .ncx-alert fieldset{border:0;margin:14px 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ncx-page .ncx-alert label{display:inline-flex}
+.ncx-page .ncx-alert fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+.ncx-page .ncx-alert fieldset span{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid #6c7782;border-radius:4px;cursor:pointer;font-size:14.5px;font-weight:700;color:#fff}
+.ncx-page .ncx-alert fieldset input:checked+span{background:var(--nb);border-color:var(--nb);color:var(--nk)}
+.ncx-page .ncx-alert fieldset input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.ncx-page .ncx-alert__row{display:flex;gap:10px;flex-wrap:wrap}
+.ncx-page.ncx-page .ncx-alert__row input{flex:1 1 240px;min-height:48px;padding:0 14px;border:2px solid #fff;border-radius:4px;font-size:16px;color:var(--nk);background:#fff;margin:0}
+.ncx-page.ncx-page .ncx-alert .ncx-go--main{background:var(--nb);border-color:var(--nb);color:var(--nk)!important}
+.ncx-page.ncx-page .ncx-alert__err{color:#ffc9c2!important;margin:8px 0 0;min-height:1px}
+.ncx-page.ncx-page .ncx-alert__fine{font-size:13px;margin:8px 0 0}
+.ncx-page.ncx-page .ncx-alert__fine a{color:#fff!important}
+.ncx-page.ncx-page .ncx-alert__ok{font-weight:700;color:#fff!important;margin:10px 0 0}
+.ncx-page .ncx-alert.done fieldset,.ncx-page .ncx-alert.done .ncx-alert__row{display:none}
+/* visit */
+.ncx-page .ncx-addr{border:2px solid var(--nk);padding:18px;background:#fff}
+.ncx-page.ncx-page .ncx-addr p{margin:0}
+.ncx-page .ncx-addr p b{display:block;font:700 20px/1.2 "Zilla Slab",Georgia,serif;margin-bottom:4px}
+.ncx-page.ncx-page .ncx-steps{list-style:none;counter-reset:s;margin:20px 0;padding:0}
+.ncx-page.ncx-page .ncx-steps li{counter-increment:s;position:relative;margin:0;padding:10px 0 10px 44px;border-top:1px solid var(--nl);line-height:1.55}
+.ncx-page .ncx-steps li:before{content:counter(s);position:absolute;left:0;top:9px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--nk);color:#fff;font:700 15px/1 "Zilla Slab",Georgia,serif}
+/* share */
+.ncx-page .ncx-share{margin:48px 0 0;padding:22px 0 0;border-top:3px solid var(--nk)}
+.ncx-page.ncx-page .ncx-share h2{font-size:26px!important}
+.ncx-page .ncx-share__b{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ncx-page.ncx-page .ncx-chip{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--nl);border-radius:4px;background:#fff;color:var(--nk)!important;font-weight:700;font-size:14.5px;text-decoration:none!important}
+.ncx-page.ncx-page .ncx-chip:hover{border-color:var(--nk)}
+@media (max-width:700px){
+.ncx-page.ncx-page .ncx-ride,.ncx-page .ncx-roster>div{grid-template-columns:1fr;gap:6px}
+.ncx-page.ncx-page .ncx-cars__l,.ncx-page.ncx-page .ncx-pair{grid-template-columns:1fr;gap:0 }
+.ncx-page.ncx-page .ncx-pair{gap:18px}
+.ncx-page.ncx-page .ncx-ages{grid-template-columns:1fr}
+.ncx-page.ncx-page .ncx-ages li+li{border-left:0;border-top:1px solid var(--nl)}
+.ncx-page .ncx-cal>div{grid-template-columns:1fr;gap:2px}
+.ncx-page .ncx-car{padding:0 4px;height:52px}.ncx-page .ncx-car i{display:none}.ncx-page .ncx-car b{font-size:16px}
+.ncx-page .ncx-consist{gap:6px}.ncx-page .ncx-car+.ncx-car:before{left:-6px;width:6px}
+.ncx-page .ncx-stop b{font-size:12px}.ncx-page .ncx-stop:nth-of-type(2) b{top:72px}
+.ncx-page.ncx-page .ncx-tbl tbody th span{display:block}
+.ncx-page.ncx-page .ncx-tl li{grid-template-columns:1fr;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){.ncx-page *{scroll-behavior:auto}}
+</style>

@@ -189,10 +189,10 @@ export const MUSEUM_XMAS = {
     why: "'bardstown dinner train' (65) and 'my old kentucky dinner train prices' (61) lead; 'bardstown christmas train ride' and 'bardstown christmas train' are the Christmas queries." },
   "/museums/northern-central-railway-of-york-new-freedom-pennsylvania": {
     rides: ["pa-newfreedom"],
-    titles: ["New Freedom Train Ride {year}: Santa Express", "Northern Central Railway Santa Express {year}"],
-    h1: "Northern Central Railway of York: Santa Express ({year})",
-    lead: "The Santa Express: a one-hour, 10-mile round trip from New Freedom to Glen Rock, with Kris Kringle walking the train.",
-    why: "'new freedom train ride' (81) leads; 'new freedom santa train' is the Christmas query." },
+    titles: ["New Freedom Train Ride {year}: Northern Central Railway", "Northern Central Railway of York {year}: New Freedom Trains", "New Freedom Train Ride {year}: Santa Express"],
+    h1: "Northern Central Railway of York: New Freedom Train Rides and the Santa Express ({year})",
+    lead: "New Freedom train rides on the Northern Central Railway of York: the one-hour Santa Express to Glen Rock, most trips behind steam engine No. 17.",
+    why: "Dec 8 2026, Search Console 90 days: 'new freedom train ride' (166 impressions, position 9.0), 'northern central railway of york' (46), 'northern central railway' (45), 'new freedom pa train ride' (36), 'new freedom railroad tickets' (32, position 5.6), 'new freedom railroad' (28), 'new freedom railroad museum' (27), 'new freedom train schedule' (26), 'steam into history' variants; no clicks outside unknown queries, so the title leads with the train ride and adds the railroad's name, and the H1 keeps the Santa Express." },
   "/museums/oregon-coast-scenic-railroad-garibaldi": {
     rides: ["or-garibaldi"],
     titles: ["Oregon Coast Scenic Railroad {year}: Candy Cane Express", "Tillamook Christmas Train {year}: Candy Cane Express"],
