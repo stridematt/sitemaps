@@ -103,6 +103,7 @@ Written Dec 7 2026 from a full working session; keep it current (section 9).
 | Counts (home, hub, guides) | `index.js` (healers), `tools/truth/`, `sqsp.js` | the `rally-country-builder` skill, `claude/counts-sync.md` | `counts`, `sqsp` |
 | Sitemaps, llms.txt, IndexNow | `index.js` (`serveSitemap`, `LLMS`), `tools/sitemap/`, `tools/llms/`, `tools/indexnow/` | README.md | `sitemap` |
 | Gift guides: search, gift list, sharing, gifts in the planner and on Christmas Live | `gifts/public/inject.js` (widget, released by R2 upload), `gifts/worker/` (rally-gift-hub), `plan-core.js` (`giftHtml`), `livelink.js` (`liveGifts`) | [agents/gifts-handoff.md](agents/gifts-handoff.md), [gift-search.md](gift-search.md), [gift-seo-changes.md](gift-seo-changes.md) | `gifts/test/`, `plan`, `livelink` |
+| Booking window analytics (weekend, search and train booking windows: GA4 events, FareHarbor GA4 linking, bot clicks) | `bktrack.js`, `index.js` (`WK_BOOK_JS`), `sitesearch.js` (`bookOpen`), `trains.js` (`TR_LF`), `offers.js` (`bookRedirect`, `fhGa4`, `isBot`) | [booking-analytics.md](booking-analytics.md) | `wkmove`, `sitesearch`, `lightframe`, `offers` |
 | Speed (externalized files, thumbnails, images) | `index.js` (`externalize`, `spriteIcons`, `serveLiveThumb`), `images-worker/` | weekend playbook 8b | `assets`, `sprite`, `pagecache` |
 | Ads, analytics, pop-ups, ad-free pass | Squarespace code injection | [squarespace-code-injection.md](squarespace-code-injection.md) | none (not in repo) |
 

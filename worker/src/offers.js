@@ -231,12 +231,34 @@ export async function bookRedirect(request, env, ctx, now = Date.now()) {
   const o = await db.prepare("SELECT id, provider, company, item, currency, status FROM offers WHERE id = ?1").bind(id).first();
   const P = o && PROVIDERS[o.provider];
   if (!P || o.status === "gone") return new Response("Not found", { status: 404, headers: H });
-  const page = (u.searchParams.get("from") || "").replace(/[^a-z0-9/_-]/gi, "").slice(0, 160) || "-";
+  // Dec 7 2026: crawlers follow these links too, and were counted as bookings clicks (offer_clicks showed 69 weekend
+  // clicks in an evening GA4 saw almost no visitors for). A bot's click is stored under "<page>:bot", so the plain
+  // rows are people and nothing is lost.
+  const page = ((u.searchParams.get("from") || "").replace(/[^a-z0-9/_-]/gi, "").slice(0, 150) || "-") + (isBot(request) ? ":bot" : "");
   const day = new Date(now).toISOString().slice(0, 10);
   const w = db.prepare("INSERT INTO offer_clicks (day, offer_id, page, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(day, offer_id, page) DO UPDATE SET n = n + 1").bind(day, id, page).run().catch(() => {});
   if (ctx && ctx.waitUntil) ctx.waitUntil(w); else await w;
   const slot = (u.searchParams.get("a") || "").match(/^\d{1,15}$/) ? u.searchParams.get("a") : "";
-  return new Response(null, { status: 302, headers: { ...H, location: P.link(o, slot) } });
+  return new Response(null, { status: 302, headers: { ...H, location: fhGa4(P.link(o, slot), u) } });
+}
+/* Dec 7 2026: FareHarbor's own GA4 linking, passed through from the booking sheet (src/bktrack.js): g4=yes, ga4t (our
+   measurement id, client and session) and back (the page the sheet sits on). Only well-formed values pass. */
+export function fhGa4(link, u) {
+  try {
+    const out = new URL(link); if (!/(^|\.)fareharbor\.com$/.test(out.hostname)) return link;
+    const g4 = u.searchParams.get("g4"), t = u.searchParams.get("ga4t") || "", back = u.searchParams.get("back") || "";
+    if (g4 === "yes") out.searchParams.set("g4", "yes");
+    if (/^G-[A-Z0-9]{6,12},[0-9.]{6,40}__[0-9]{0,20};$/.test(t)) out.searchParams.set("ga4t", t);
+    if (/^https:\/\/(www\.)?rallytakesthetrain\.com\/[^\s<>"]{0,300}$/.test(back)) out.searchParams.set("back", back);
+    return out.toString();
+  } catch (e) { return link; }
+}
+const BOT_RE = /bot|crawl|spider|slurp|preview|headless|python|curl|wget|go-http|node-fetch|axios|okhttp|java\/|httpclient|scrapy|firecrawl|gptbot|claude|perplexity|bytespider|petalbot|ahrefs|semrush|mj12|facebookexternalhit|lighthouse|pagespeed/i;
+export function isBot(request) {
+  const h = request.headers, ua = h.get("user-agent") || "";
+  if (!ua || BOT_RE.test(ua)) return true;
+  // every Chrome since 2019 sends Sec-Fetch-* headers on a real navigation or frame load
+  return /Chrome\//.test(ua) && !h.get("sec-fetch-dest");
 }
 
 export async function offersHealth(env, now = Date.now()) {
