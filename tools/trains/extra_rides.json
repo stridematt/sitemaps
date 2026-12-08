@@ -507,6 +507,78 @@
     "https://azbigmedia.com/experience-az-play-ball/blazin-m-ranch-saddles-up-for-christmas/"
    ],
    "anchor": "ride-cottonwood-holiday-hoedown"
+  },
+  {
+   "id": "ny-utica-return-santa",
+   "anchor": "ride-utica-return-santa",
+   "state": "new-york",
+   "st": "NY",
+   "guide": "/blog/christmas-train-ride-new-york",
+   "headline": "Utica: Return Santa to the North Pole on the Adirondack Railroad",
+   "name": "Return Santa to the North Pole at Adirondack Railroad",
+   "town": "Utica",
+   "tag": "Santa train after Christmas",
+   "licensed": false,
+   "railroad": "Adirondack Railroad",
+   "railroad_url": "https://adirondackrr.com/",
+   "station": "Utica Union Station, Utica",
+   "season": "December 26 and 27, 2026 at 11:00 am and 1:30 pm",
+   "times": [
+    "11:00",
+    "13:30"
+   ],
+   "dates": [
+    "2026-12-26",
+    "2026-12-27"
+   ],
+   "exact": true,
+   "start": "2026-12-26",
+   "end": "2026-12-27",
+   "dated": true,
+   "tz": "-05:00",
+   "length": "About 1 hour round trip",
+   "minutes": 60,
+   "included": "A round trip from Union Station, a visit from Santa with each family, and a contract for every child to fill in and give to Santa",
+   "price": "Adults (13 to 61) $28, seniors (62 and up) $26, military and first responders $23, children 3 to 12 $20",
+   "price_low": 20,
+   "price_high": 28,
+   "free": false,
+   "tickets": "On sale: all four departures, December 26 and 27, had seats on the booking calendar (checked December 8, 2026)",
+   "sold_out": false,
+   "few_left": false,
+   "best_ages": "Best for ages 3 to 10",
+   "ages": [
+    3,
+    10
+   ],
+   "book": "https://adirondackrr.com/return-santa-to-the-north-pole/",
+   "santa": true,
+   "steam": false,
+   "evening": false,
+   "dinner": false,
+   "sensory": false,
+   "museum_verified": false,
+   "about": [
+    "Christmas is over, and Santa needs a ride home. The Adirondack Railroad's day-after-Christmas train leaves Utica's Union Station for a one hour round trip, and Santa visits with each family along the way.",
+    "Every child gets a contract to fill in and hand to Santa, a promise to help him get ready for next Christmas. Seats are at tables for four, so a party of four has its own table; smaller parties share."
+   ],
+   "event": null,
+   "museum": "/museums/adirondack-railroad-utica-new-york",
+   "lat": 43.09638,
+   "lng": -75.22598,
+   "geo_src": "station",
+   "station_address": {
+    "streetAddress": "321 Main Street",
+    "addressLocality": "Utica",
+    "postalCode": "13501",
+    "addressRegion": "NY",
+    "addressCountry": "US"
+   },
+   "sources": [
+    "https://adirondackrr.com/return-santa-to-the-north-pole/",
+    "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/"
+   ],
+   "checked": "2026-12-08"
   }
  ]
 }

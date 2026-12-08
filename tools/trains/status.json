@@ -2962,5 +2962,35 @@
    ]
   ],
   "note": "Ticket prices read from the FareHarbor listing on December 7, 2026."
+ },
+ "ny-utica-return-santa": {
+  "status": "update",
+  "tickets": "On sale: all four departures, December 26 and 27, had seats on the booking calendar (checked December 8, 2026)",
+  "note": "Adirondack Railroad's FareHarbor calendar for Return Santa to the North Pole. Prices from the railroad's page and FareHarbor listing on December 8, 2026.",
+  "source": "https://fareharbor.com/embeds/book/adirondackrr/items/776061/calendar/",
+  "checked": "2026-12-08",
+  "tiers": [
+   [
+    "Adult (13 to 61)",
+    28.0,
+    "tables seat four; parties under four may share"
+   ],
+   [
+    "Senior (62 and up)",
+    26.0,
+    ""
+   ],
+   [
+    "Military and first responders",
+    23.0,
+    ""
+   ],
+   [
+    "Child (3 to 12)",
+    20.0,
+    ""
+   ]
+  ],
+  "santa": true
  }
 }
